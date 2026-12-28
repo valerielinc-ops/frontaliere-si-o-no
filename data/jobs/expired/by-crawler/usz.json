@@ -1039,27 +1039,31 @@
     },
     "slugByLocale": {
       "it": "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-72579e0ce3",
-      "en": "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich",
+      "en": "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich-08a397ed",
       "de": "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59",
-      "fr": "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich"
+      "fr": "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich-5572f6d3"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-23T09:33:32.362Z",
-    "previousSlugs": [
-      "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich",
-      "bma-fur-die-klinische-chemie-80-100-usz-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129",
         "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich",
         "bma-fur-die-klinische-chemie-80-100-usz-ch"
       ],
       "en": [
-        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129",
+        "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "fr": [
-        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129",
+        "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich"
+      ],
+      "de": [
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129"
       ]
     },
     "postalCode": "8001",
@@ -1098,18 +1102,31 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129": "ZH"
       },
       "de": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129": "ZH"
       },
       "en": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH",
+        "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich-08a397ed": "ZH",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129": "ZH"
       },
       "fr": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH",
+        "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich-5572f6d3": "ZH",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich",
+      "bma-fur-die-klinische-chemie-80-100-usz-ch",
+      "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-77656129",
+      "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich",
+      "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich"
+    ]
   },
   {
     "id": "usz-ae29d699e953",
@@ -1192,7 +1209,7 @@
   },
   {
     "id": "usz-61cacd9189ce",
-    "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+    "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
     "title": "Radiologiefachperson Nuklearmedizin 80-100%",
     "titleByLocale": {
       "it": "Specialista di radiologia Medicina nucleare 80-100 %",
@@ -1212,25 +1229,22 @@
       "fr": "Campus USZ\n\n## Par accord\nFaites partie d'une équipe reconnaissante qui vit chaque jour le respect, la cohésion et la diversité et favorise activement votre développement professionnel et personnel. Dans le cadre d'un centre de référence universitaire de premier plan, vous travaillerez avec les dernières technologies de l'équipement, concevrez des procédures d'investigation novatrices et vous aurez des idées passionnantes sur la recherche et le développement.\n\n## Vos principales tâches\n• Nos patients pour la plupart à long terme sont soignés de A à Z: à l'arrivée, pendant l'examen et aussi après\n• Vous êtes responsable des examens médicaux nucléaires avec le TEP/CT, le TEP/MR, le SPECT/CT ainsi qu'avec le CT autonome et l'IRM et travaillez indépendamment dans le laboratoire chaud\n• Grâce à vos contrôles de qualité, les erreurs possibles sont évitées et d'excellents résultats sont obtenus\n• Vous participez à des études cliniques et scientifiques\n• Vous participerez également à la planification et à la mise en oeuvre de thérapies radioactives\n\n## Votre profil\n• Vous avez suivi une formation de spécialiste en radiologie HF / spécialiste en radiologie HF ou une formation étrangère comparable\n• Vous êtes tech-savvy et appréciez le traitement personnel de nos patients\n• Grâce à votre talent organisationnel et à votre sensibilisation à la qualité, nous pouvons toujours compter sur vous\n• Vous êtes un joueur d'équipe franc et appréciez la coopération interdisciplinaire\n• Vous avez une bonne connaissance de l'allemand en paroles et en écriture\n\n## Notre offre\nLa Clinique de Médecine Nucléaire de l'Hôpital Universitaire de Zurich est l'une des principales cliniques de médecine nucléaire en Europe et est équipée des équipements les plus récents. En utilisant le PET, le SPECT et d'autres techniques scintigraphiques, nous pouvons visualiser les processus biochimiques dans le corps et les localiser précisément dans le corps grâce à la combinaison avec le CT et l'IRM.\nUne équipe jeune et motivée et une coopération particulièrement appréciée vous attendent. Vous travaillez dans un large spectre thérapeutique, avez du temps pour vos patients et souvent les accompagner pendant de nombreuses années. Il n'y a pas de services de nuit avec nous – mais beaucoup de place pour le développement professionnel et le travail d'équipe réel. Si un traitement respectueux, une médecine moderne et un environnement collégial sont importants pour vous, vous êtes au bon endroit avec nous.\nPour ce poste, les dossiers des recruteurs ne peuvent être examinés. Merci de votre compréhension.\nNos avantages\n\n## Kita sur place\nDans nos garderies, vos enfants seront pris en charge avec amour. De longues heures d'ouverture sans vacances d'entreprise et des places de soins subventionnés vous soulagent dans la vie quotidienne.\n\n## Santé\nNous soutenons votre santé. En plus des consultations personnelles et des cours de notre gestion de la santé qui favorisent votre bien-être, nous vous offrons l'accès à plus de 120 sports avec un abonnement annuel subventionné à l'ASVZ.\n\n## Flexibilité\nNous favorisons un équilibre entre le travail et la vie personnelle : près de la moitié de nos employés travaillent à temps partiel, et environ 50 % des tâches peuvent être effectuées au bureau à domicile – si votre journée de travail le permet.\n\n## Amabilité de la famille\nNous vous aidons à concilier famille et travail. Les mères ont droit à au moins 6 mois de congé de maternité (dont 16 semaines sont payées intégralement), les pères à au moins 2 mois de congé de paternité (dont 2 semaines sont payées intégralement).\n\n## Enseignement supérieur et développement\nNous vous accompagnons sur votre parcours professionnel et soutenons votre développement avec des opportunités individuelles de carrière et de formation continue.\n\n## Assurances\nNous couvrons 60% de vos cotisations de fonds de pension et offrons des conditions spéciales attrayantes pour l'assurance complémentaire.\n\n## Mobilité\nVous bénéficiez d'un BonusPass ZVV personnel à un prix spécial ou recevez un montant fixe pour un abonnement général (GA) ou demi-taxe PLUS.\n\n## Téléphonie\nVous et les membres de votre famille bénéficiez de conditions spéciales pour les abonnements mobiles privés.\nAutres avantages: Détails\n\n## Rapports du travail quotidien\nEnsemble, nous fixons de nouvelles normes pour nos patients en diagnostic et en thérapie. Chez USZ, les physiothérapeutes, les spécialistes de radiologie, les nutritionnistes, les ergothérapeutes et bien d'autres de 89 pays travaillent main dans la main chaque jour. Ce que cela signifie dans la vie quotidienne, les collègues vous disent dans nos rapports. Sur les rapports\nCarrière et développement"
     },
     "slugByLocale": {
-      "it": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
-      "en": "radiology-specialist-nuclear-medicine-80-100-universitatsspital-zurich-usz-zurich",
+      "it": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
+      "en": "radiology-specialist-nuclear-medicine-80-100-universitatsspital-zurich-usz-zurich-3eb396b7",
       "de": "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
-      "fr": "specialiste-en-radiologie-medecine-nucleaire-80-100-universitatsspital-zurich-usz-zurich"
+      "fr": "specialiste-en-radiologie-medecine-nucleaire-80-100-universitatsspital-zurich-usz-zurich-f9793196"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-22T21:35:14.707Z",
     "previousSlugsByLocale": {
       "it": [
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f"
       ],
       "en": [
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f"
       ],
       "fr": [
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f"
       ]
     },
     "postalCode": "8001",
@@ -1244,50 +1258,50 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/cerca-lavoro-ticino/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
+        "path": "/cerca-lavoro-ticino/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
         "canton": "TI"
       },
       {
         "locale": "en",
-        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/en/find-jobs-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
+        "path": "/en/find-jobs-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
         "canton": "ZH"
       },
       {
         "locale": "de",
-        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/de/jobs-in-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
+        "path": "/de/jobs-in-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
         "canton": "ZH"
       },
       {
         "locale": "fr",
-        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/fr/trouver-emploi-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
+        "path": "/fr/trouver-emploi-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55",
         "canton": "ZH"
       }
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH",
+        "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich-2a3f1b55": "ZH"
       },
       "en": {
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH",
+        "radiology-specialist-nuclear-medicine-80-100-universitatsspital-zurich-usz-zurich-3eb396b7": "ZH"
       },
       "de": {
         "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
       },
       "fr": {
-        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH",
+        "specialiste-en-radiologie-medecine-nucleaire-80-100-universitatsspital-zurich-usz-zurich-f9793196": "ZH"
       }
-    },
-    "previousSlugs": [
-      "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
-    ]
+    }
   },
   {
     "id": "usz-58f491e859a2",
-    "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
+    "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
     "title": "Senior System Engineer/Architect (Fokus OneIdentity und IAM-Gesamtarchitektur) 80-100%",
     "titleByLocale": {
       "it": "Senior System Ingegnere/Architetto (Fokus OneIdentity e IAM-Gesamtarchitektur) 80-100%",
@@ -1307,7 +1321,7 @@
       "fr": "États-Unis\n\n## Par accord\nVous êtes le cœur technique de notre solution IAM et assumez le rôle d'ingénieur principal et d'architecte pour notre plateforme de gouvernance d'identité centrale. Avec le propriétaire du produit et Team Coach, vous façonnerez l'avenir technique de notre paysage IAM et assurerez une architecture durable, évolutive et sécurisée. Vous regardez à l'extérieur de la boîte (Privileged Access Management, Partner IAM, Customer IAM) et vous assurez que tous les composants fusionnent dans un système global sécurisé et efficace, tout en se concentrant systématiquement sur la normalisation.\n\n## Vos tâches\n• Responsable de l'architecture et de l'ingénierie OneIdentity : Vous êtes responsable de l'architecture technique de la suite OneIdentity (designer, manager, web designer et navigateur objet). Vous implémentez des logiques d'affaires complexes et des workflows d'approbation, mais préférez toujours les fonctionnalités standard à la personnalisation complexe\n• Compréhension et coordination générales de l'IAM : Vous comprenez les flux d'identité dans tous les systèmes. Vous conseillerez les propriétaires de produits et les domaines spécialisés sur l'impact technique des exigences et veillerez à ce que les principes d'architecture et les lignes directrices IAM soient pris en compte dans les solutions\n• Fonctions d'architecture (Tech-Lead): Vous entraînez les ingénieurs sur des questions techniques, favorisez le transfert de connaissances au sein de l'équipe, réalisez des revues d'architecture et de code (QS) et évaluez les variantes de solutions sur leur durabilité. De plus, vous êtes responsable de la documentation architecturale et planifiez de réduire la contamination technique.\n• Contact technique pour les intégrations d'applications: Vous agissez comme homologue technique de l'équipe de bord de l'IAM et les conseillez sur la connexion des applications complexes au système IAM. Vous définissez les chemins d'intégration technique et vous assurez que les nouveaux systèmes sont connectés selon les spécifications architecturales\n• Feuille de route et développement ultérieur: Vous définissez la feuille de route pour le développement ultérieur de la plate-forme OneIdentity vers une architecture moderne d'identité cloud (Entra ID). Vous soutenez le propriétaire du produit dans l'évaluation technique et la planification de l'architecture de la poursuite du développement de la plate-forme OneIdentity et tirez les exigences techniques et les décisions d'architecture de cette\n• Support pour AD et Entra ID: Vous avez une connaissance approfondie dans l'environnement Microsoft hybride et soutenir l'équipe dans la zone AD/Entra ID en ingénierie et conseiller sur la connexion technique à l'IAM\n• 3ème niveau Support et DevOps: Vous résolvez les problèmes profondément ancrés (par exemple erreurs SQL, conflits de synchronisation) et optimisez les processus de manière durable pour augmenter en permanence l'efficacité des opérations IAM\n\n## Votre profil\n• Formation: Diplômé en informatique, formation en informatique ou qualification technique comparable\n• Expertise IAM: Plusieurs années d'expérience professionnelle dans l'administration et l'ingénierie de systèmes IAM complexes et d'architectures hybrides (AD, Entra ID)\n• OneIdentity Deep Dive: Connaissance approfondie du gestionnaire OneIdentity (ou d'un outil comparable IGA/IAM). Vous comprenez le modèle de données et pouvez techniquement cartographier la logique d'affaires\n• Compréhension générale technique: Connaissance approfondie de l'environnement Microsoft (Active Directory, Entra ID et M365) ainsi que très bonne connaissance SQL et PowerShell. Vous comprenez les connexions techniques au-delà des frontières du système, supportez les spécialistes de Microsoft au niveau des yeux et êtes en mesure de lire, d'analyser et d'adapter les scripts et les logiques d'affaires dans l'environnement OneIdentity (par exemple VB.NET/C#)\n• Leadership méthodologique : Expérience dans le leadership méthodologique de partenaires (externes) ou d'ingénieurs dans des implémentations complexes de l'IAM sans responsabilité directe\n• Plus Infrastructure as Code (IaC): Idéalement, vous aurez de l'expérience avec les concepts IaC (p. ex. les pipelines git) pour automatiser et professionnaliser le déploiement et la configuration du paysage système IAM.\n• Architecture Mindset: Connaissance approfondie du rôle et de la gestion des droits et de la gouvernance de l'accès. Vous pouvez techniquement justifier des décisions technologiques et les représenter à divers intervenants\n• Langues: Très bonne connaissance de l'allemand et de l'anglais\n\n## Notre offre\nAvec nous, vous travaillez dans un environnement agile SAFe et assumez un rôle technique central dans notre équipe IAM. Avec le Product Owner et Team Coach, vous façonnez l'avenir de notre plateforme d'identité. Vous obtenez beaucoup de liberté pour les décisions techniques, apportez vos propres idées et façonnez l'architecture d'une plateforme stratégiquement importante pour l'USZ. Des horaires flexibles et la possibilité de travailler dans le bureau à domicile vous aident à bien combiner travail et vie privée.\nPour ce poste, les dossiers des recruteurs ne peuvent être examinés. Merci de votre compréhension.\nNos avantages\n\n## Kita sur place\nDans nos garderies, vos enfants seront pris en charge avec amour. De longues heures d'ouverture sans vacances d'entreprise et des places de soins subventionnés vous soulagent dans la vie quotidienne.\n\n## Santé\nNous soutenons votre santé. En plus des consultations personnelles et des cours de notre gestion de la santé qui favorisent votre bien-être, nous vous offrons l'accès à plus de 120 sports avec un abonnement annuel subventionné à l'ASVZ.\n\n## Flexibilité\nNous favorisons un équilibre entre le travail et la vie personnelle : près de la moitié de nos employés travaillent à temps partiel, et environ 50 % des tâches peuvent être effectuées au bureau à domicile – si votre journée de travail le permet.\n\n## Amabilité de la famille\nNous vous aidons à concilier famille et travail. Les mères ont droit à au moins 6 mois de congé de maternité (dont 16 semaines sont payées intégralement), les pères à au moins 2 mois de congé de paternité (dont 2 semaines sont payées intégralement).\n\n## Enseignement supérieur et développement\nNous vous accompagnons sur votre parcours professionnel et soutenons votre développement avec des opportunités individuelles de carrière et de formation continue.\n\n## Assurances\nNous couvrons 60% de vos cotisations de fonds de pension et offrons des conditions spéciales attrayantes pour l'assurance complémentaire.\n\n## Mobilité\nVous bénéficiez d'un BonusPass ZVV personnel à un prix spécial ou recevez un montant fixe pour un abonnement général (GA) ou demi-taxe PLUS.\n\n## Téléphonie\nVous et les membres de votre famille bénéficiez de conditions spéciales pour les abonnements mobiles privés.\nAutres avantages: Détails\n\n## Rapports du travail quotidien\nÀ l'USZ, des personnes de plus de 120 groupes professionnels travaillent, de l'informatique aux cuisines alimentaires à la gestion des cliniques. Ce qui les unit: l'expérience que l'USZ ouvre des chemins qui n'ont jamais été pensés possibles. En savoir plus dans les rapports de nos collègues. Sur les rapports\nCarrière et développement"
     },
     "slugByLocale": {
-      "it": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
+      "it": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
       "en": "senior-system-engineer-architect-focus-on-oneidentity-and-iam-enterprise-architecture-80-100-universitatsspital-zurich",
       "de": "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
       "fr": "ingenieur-systeme-senior-architecte-specialisation-oneidentity-et-architecture-iam-globale-80-100-universitatsspital"
@@ -1316,16 +1330,13 @@
     "expiredAt": "2026-12-22T21:35:14.704Z",
     "previousSlugsByLocale": {
       "it": [
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046"
       ],
       "en": [
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046"
       ],
       "fr": [
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046"
       ]
     },
     "postalCode": "8001",
@@ -1339,32 +1350,33 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/cerca-lavoro-ticino/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
+        "path": "/cerca-lavoro-ticino/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
         "canton": "TI"
       },
       {
         "locale": "en",
-        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/en/find-jobs-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
+        "path": "/en/find-jobs-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
         "canton": "ZH"
       },
       {
         "locale": "de",
-        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/de/jobs-in-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
+        "path": "/de/jobs-in-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
         "canton": "ZH"
       },
       {
         "locale": "fr",
-        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
-        "path": "/fr/trouver-emploi-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
+        "slug": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
+        "path": "/fr/trouver-emploi-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091",
         "canton": "ZH"
       }
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH",
+        "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-8442e091": "ZH"
       },
       "en": {
         "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
@@ -1375,10 +1387,7 @@
       "fr": {
         "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
       }
-    },
-    "previousSlugs": [
-      "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
-    ]
+    }
   },
   {
     "id": "usz-7b3571b6d3f1",
@@ -6597,7 +6606,8 @@
       ],
       "fr": [
         "spezialpflege-pflegefachperson-aufwachraum-50-100-usz-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -7274,29 +7284,33 @@
     },
     "slugByLocale": {
       "it": "cure-specialistiche-infermiere-a-per-l-imc-cardiologica-cardiochirurgica-80-100-universitatsspital-zurich-usz-zurich",
-      "en": "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich",
+      "en": "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich-af667b08",
       "de": "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
-      "fr": "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich"
+      "fr": "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich-ad271699"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-24T21:29:03.235Z",
-    "previousSlugs": [
-      "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
-      "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99",
         "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
       ],
       "en": [
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99",
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
+        "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "fr": [
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99",
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
+        "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich"
+      ],
+      "de": [
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99"
       ]
     },
     "postalCode": "8001",
@@ -7310,19 +7324,31 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich": "ZH",
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH",
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99": "ZH"
       },
       "en": {
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH",
+        "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich-af667b08": "ZH",
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99": "ZH"
       },
       "fr": {
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH",
+        "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich-ad271699": "ZH",
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99": "ZH"
       },
       "de": {
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH",
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
+      "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
+      "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-4221fc99",
+      "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich",
+      "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich"
+    ]
   },
   {
     "id": "usz-1bcd38ba298d",
@@ -10568,9 +10594,11 @@
         "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "en": [
+        "mitarbeiter-in-versorgungslogistik-80-100-usz-ch-01af598e",
         "mitarbeiter-in-versorgungslogistik-80-100-usz-ch"
       ],
       "fr": [
+        "mitarbeiter-in-versorgungslogistik-80-100-usz-ch-01af598e",
         "mitarbeiter-in-versorgungslogistik-80-100-usz-ch"
       ]
     },
@@ -10589,13 +10617,13 @@
         "mitarbeiter-in-versorgungslogistik-80-100-usz-ch-01af598e": "ZH"
       },
       "en": {
-        "mitarbeiter-in-versorgungslogistik-80-100-usz-ch": "ZH"
+        "mitarbeiter-in-versorgungslogistik-80-100-usz-ch-01af598e": "ZH"
       },
       "de": {
         "mitarbeiter-in-versorgungslogistik-80-100-usz-ch-01af598e": "ZH"
       },
       "fr": {
-        "mitarbeiter-in-versorgungslogistik-80-100-usz-ch": "ZH"
+        "mitarbeiter-in-versorgungslogistik-80-100-usz-ch-01af598e": "ZH"
       }
     }
   },
@@ -15494,8 +15522,8 @@
     "slugByLocale": {
       "de": "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55",
       "it": "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
-      "en": "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich",
-      "fr": "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich"
+      "en": "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich-a375f959",
+      "fr": "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich-c3df9c6c"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-10T13:23:56.758Z",
@@ -15505,8 +15533,6 @@
       "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-b6154190",
       "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-278b79ea",
       "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-9e51c77f",
-      "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich",
-      "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich",
       "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-b621a051",
       "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-13eb1ac8",
       "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-8083ed0a",
@@ -15569,14 +15595,17 @@
       "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
       "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-e5f813d6",
       "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-e587a269",
-      "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
       "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f",
       "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich-3fed3105",
       "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich-b56e56b4",
       "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-wde9wh",
       "assistente-medico-m-f-d-clinica-per-immunologia-80-100-universitatsspital-zurich-usz-zurich",
       "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852",
-      "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
+      "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich",
+      "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich",
+      "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
+      "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch",
+      "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -15638,7 +15667,8 @@
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-33ae76a9",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-7a8a5c9f",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-36c4f290",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8"
       ],
       "en": [
         "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich-ca521e1b",
@@ -15654,6 +15684,7 @@
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-278b79ea",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-73c3eb78",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
       ],
       "de": [
@@ -15703,7 +15734,8 @@
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-33ae76a9",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-110ad2ca",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-7a8a5c9f",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-36c4f290"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-36c4f290",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8"
       ],
       "fr": [
         "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich-6b1aed97",
@@ -15719,6 +15751,7 @@
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-278b79ea",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-73c3eb78",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
       ]
     },
@@ -15759,24 +15792,26 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich": "ZH",
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f": "ZH",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8": "ZH"
       },
       "de": {
-        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich": "ZH",
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f": "ZH",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8": "ZH"
       },
       "en": {
-        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich": "ZH",
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f": "ZH",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH",
+        "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich-a375f959": "ZH",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8": "ZH"
       },
       "fr": {
-        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich": "ZH",
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f": "ZH",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH",
+        "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich-c3df9c6c": "ZH",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich-14b71dc8": "ZH"
       }
     },
     "canton": "ZH"
