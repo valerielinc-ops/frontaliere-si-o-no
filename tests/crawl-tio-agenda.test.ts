@@ -8,7 +8,7 @@ import {
   resolveTioDates,
   scanTioDays,
   shouldRefreshTioDetail,
-  mergeTioObservedEvents,
+  selectTioDetailUpserts,
   mergeTioEventsById,
   parseTioEventIds,
   selectTioEventsByIds,
@@ -182,38 +182,56 @@ describe('Tio schedule and scan', () => {
     expect(shouldRefreshTioDetail(event, { ...previous, startDate: '2027-01-17' }, '2026-12-27T08:00:00Z')).toBe(true);
   });
 
-  it('writes fresh day-list fields for non-due events without resetting the detail refresh clock', () => {
-    const previous = {
-      ...event,
-      title: 'Titolo precedente',
-      startDate: '2027-02-25',
-      description: 'Descrizione dettagliata conservata',
-      imageUrl: '/images/events/tio-agenda-123.jpg',
-      crawledAt: '2026-12-20T08:00:00Z',
-    };
-    const observed = {
-      ...event,
-      title: 'Titolo aggiornato',
-      startDate: '2027-02-26',
-      imageUrl: 'https://www.tio.ch/images/source.jpg',
-      crawledAt: '2026-12-28T08:00:00Z',
-    };
-    const [merged] = mergeTioObservedEvents([observed], [], new Map([[event.id, previous]]));
+  it('selects only a due event for detail upsert even when a skipped event has new listing dates', async () => {
+    const crawledAt = '2026-12-27T08:00:00Z';
+    const previous = { ...event, startDate: '2027-02-25', crawledAt: '2026-12-26T08:00:00Z' };
+    const skipped = { ...previous, startDate: '2027-02-26' };
+    const due = { ...event, id: 'tio-agenda:456' };
+    const archive = new Map([[previous.id, previous]]);
+    expect(selectTioDetailUpserts([skipped], archive, crawledAt)).toEqual([]);
+    const detailUpserts = selectTioDetailUpserts([due, skipped], archive, crawledAt);
+    const requestedUrls: string[] = [];
+    const detailRows = await enrichEventsWithPrice(detailUpserts, async (url: string) => {
+      requestedUrls.push(url);
+      return range;
+    }, archive);
+    expect(requestedUrls).toEqual([due.url]);
+    expect(detailRows.map(({ id }) => id)).toEqual([due.id]);
+    expect(Reflect.get(detailRows, 'detailAttemptCount')).toBe(1);
 
-    expect(merged).toMatchObject({
-      title: 'Titolo aggiornato',
-      startDate: '2027-02-26',
-      description: 'Descrizione dettagliata conservata',
-      imageUrl: '/images/events/tio-agenda-123.jpg',
-      crawledAt: previous.crawledAt,
-    });
-    expect(shouldRefreshTioDetail(merged, merged, '2026-12-28T08:00:00Z')).toBe(true);
+    const tempDir = mkdtempSync(path.join(os.tmpdir(), 'tio-skipped-detail-'));
+    const slicePath = path.join(tempDir, 'tio-agenda.json');
+    try {
+      writeFileSync(slicePath, JSON.stringify({
+        schemaVersion: 1,
+        sourceKey: 'tio-agenda',
+        sourceName: 'Tio.ch Agenda',
+        canton: 'TI',
+        assembledAt: previous.crawledAt,
+        events: [previous],
+      }));
+      mergeEventsIntoSlice({
+        slicePath,
+        sourceKey: 'tio-agenda',
+        sourceName: 'Tio.ch Agenda',
+        canton: 'TI',
+        freshEvents: detailRows,
+        goneIds: [],
+        crawledAt,
+        detailFailureIds: Reflect.get(detailRows, 'detailFailureIds') || [],
+        detailAttemptCount: Reflect.get(detailRows, 'detailAttemptCount'),
+      });
 
-    const noPreviousImage = mergeTioObservedEvents(
-      [{ ...observed, id: 'tio-agenda:456' }],
-      [],
-      new Map([['tio-agenda:456', { id: 'tio-agenda:456', crawledAt: previous.crawledAt }]]),
-    )[0];
-    expect(noPreviousImage.imageUrl).toBeUndefined();
+      const written = JSON.parse(readFileSync(slicePath, 'utf8'));
+      const skippedRow = written.events.find(({ id }) => id === previous.id);
+      expect(skippedRow).toMatchObject({
+        startDate: previous.startDate,
+        crawledAt: previous.crawledAt,
+      });
+      expect(eventRouteForHistory(skippedRow)).toEqual(eventRouteForHistory(previous));
+      expect(written.events.map(({ id }) => id)).toEqual([previous.id, due.id]);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
   });
 });
