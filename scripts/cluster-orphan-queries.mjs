@@ -36,6 +36,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { iterateAllKnownJobSlugParts } from './lib/all-known-job-slugs-store.mjs';
+import { retainOrphanLandingHistory } from './lib/orphan-landing-path.mjs';
 import { resolveOutputPath, describePath } from './lib/resolve-output-path.mjs';
 import {
   normalize,
@@ -125,8 +126,10 @@ function main() {
     root: ROOT,
   });
 
+  const previous = fs.existsSync(outputPath) ? JSON.parse(fs.readFileSync(outputPath, 'utf8')) : null;
   const input = readJsonSafe(inputPath);
   if (!input || typeof input !== 'object') {
+    if (previous) throw new Error('[cluster-orphan-queries] cannot replace existing routes from a missing or invalid source');
     console.warn(`[cluster-orphan-queries] missing or invalid ${inputPath} — writing empty clusters file`);
     const empty = { generatedAt: new Date().toISOString(), clusters: [] };
     if (!DRY_RUN) {
@@ -233,6 +236,7 @@ function main() {
     totalClusters: clusters.length,
     gates: { minClusterImpressions: MIN_CLUSTER_IMPRESSIONS },
     clusters,
+    retiredRoutes: retainOrphanLandingHistory(previous, clusters),
   };
 
   if (DRY_RUN) {

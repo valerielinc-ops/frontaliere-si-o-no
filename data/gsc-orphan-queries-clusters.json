@@ -5,6 +5,18 @@
   "gates": {
     "minClusterImpressions": 5
   },
+  "retiredRoutes": [
+    {
+      "locale": "fr",
+      "canonicalSlug": "emploi-logisticien-valais",
+      "signature": "[\"fr\",[\"emplo\",\"logisticien\"],[\"vallese\"]]"
+    },
+    {
+      "locale": "fr",
+      "canonicalSlug": "opticien-suisse-emploi",
+      "signature": "[\"fr\",[\"emplo\",\"opticien\"],[\"svizzera\"]]"
+    }
+  ],
   "clusters": [
     {
       "clusterId": "it-offerte-di-lavoro-ticino",

@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_MAX_LANDINGS, orphanQueryLandingPlugin } from '../build-plugins/orphanQueryLandingPlugin';
+import { planRetiredOrphanLandings, retainOrphanLandingHistory } from '../scripts/lib/orphan-landing-path.mjs';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -56,3 +57,52 @@ describe('known orphan-query URLs survive ranking changes', () => {
     await expect(renderClusters(DEFAULT_MAX_LANDINGS + 1)).rejects.toThrow('refusing to silently drop published pages');
   });
 });
+
+it('preserves both historical French paths and only bridges the exact replacement', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'orphan-retention-'));
+  vi.stubEnv('MAX_ORPHAN_LANDINGS', '0');
+  vi.stubEnv('SKIP_ORPHAN_LANDINGS', '0');
+  const cluster = (canonicalSlug: string, role: string, region: string[], queries: string[] = []) => ({
+    clusterId: `fr-${canonicalSlug}`, locale: 'fr', canonicalSlug, canonicalQuery: canonicalSlug.replaceAll('-', ' '),
+    roleTokens: ['emplo', role], regionTokens: region, totalImpressions: 10, totalClicks: 0,
+    queries: queries.map((query) => ({ query, clicks: 0, impressions: 10 })),
+  });
+  const previous = {
+    clusters: [
+      cluster('emploi-logisticien-valais', 'logisticien', ['vallese']),
+      cluster('opticien-suisse-emploi', 'opticien', ['svizzera']),
+    ],
+  };
+  const clusters = [
+    cluster('logisticien-emploi-valais', 'logisticien', ['vallese'], ['emploi logisticien valais']),
+    cluster('opticien-emploi', 'opticien', [], ['opticien suisse emploi']),
+  ];
+  const retiredRoutes = retainOrphanLandingHistory(previous, clusters);
+  const reused = { ...previous.clusters[0], roleTokens: ['emplo', 'another-role'] };
+  expect(retainOrphanLandingHistory(previous, [reused])[0].signature).toBeNull();
+  expect(retainOrphanLandingHistory({ clusters, retiredRoutes }, clusters)).toEqual(retiredRoutes);
+  expect(planRetiredOrphanLandings([...clusters, { ...clusters[0], canonicalSlug: 'logistique-valais' }], retiredRoutes)[0].target).toBeNull();
+  try {
+    fs.mkdirSync(path.join(root, 'data'));
+    fs.writeFileSync(path.join(root, 'data/gsc-orphan-queries-clusters.json'), JSON.stringify({ clusters, retiredRoutes }));
+    const plugin = orphanQueryLandingPlugin(root);
+    await (plugin.closeBundle as () => Promise<void>)();
+    const oldLogistician = '/fr/recherche/emploi-logisticien-valais/';
+    const oldOptician = '/fr/recherche/opticien-suisse-emploi/';
+    const newLogistician = '/fr/recherche/logisticien-emploi-valais/';
+    const html = (route: string) => fs.readFileSync(path.join(root, 'dist', route, 'index.html'), 'utf8');
+    expect(html(oldLogistician)).toContain('content="noindex,follow"');
+    expect(html(oldLogistician)).toContain(`rel="canonical" href="https://frontaliereticino.ch${newLogistician}"`);
+    expect(html(oldOptician)).toContain('content="noindex,follow"');
+    expect(html(oldOptician)).toContain(`rel="canonical" href="https://frontaliereticino.ch${oldOptician}"`);
+    expect(jsonAliases(root)[oldLogistician]).toBeUndefined();
+    expect(jsonAliases(root)[oldOptician]).toBeUndefined();
+    expect(fs.existsSync(path.join(root, 'dist/fr/recherche/opticien-suisse-emploi.html'))).toBe(true);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+function jsonAliases(root: string): Record<string, string> {
+  return JSON.parse(fs.readFileSync(path.join(root, 'dist/orphan-query-aliases.json'), 'utf8')).aliases;
+}
