@@ -6,6 +6,7 @@ const translations: Record<string, string> = {
  'companies.totalEmployees': 'Dipendenti',
  'companies.search': 'Cerca azienda, città, settore...',
  'companies.minEmployees': 'Min. dipendenti',
+ 'companies.sortJobs': 'Annunci in Ticino',
  'companies.sortName': 'Nome',
  'companies.sortCity': 'Città',
  'companies.visitWebsite': 'Visita sito web',
