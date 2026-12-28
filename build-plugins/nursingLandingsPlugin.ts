@@ -257,13 +257,55 @@ function renderApprofondisciDivider(label: string): string {
 
 // ── Featured-jobs + employer-grid renderers (template B) ─────────────────────
 
+// Exact employer aliases from the TI inventory and the institutions’ own
+// directories (Swiss Medical Network, Moncucco, Hildebrand, EOC and Lugano).
+const HEALTHCARE_EMPLOYERS = {
+  private: ['swiss medical network', 'clinica sant’anna', "clinica sant'anna", 'clinica ars medica',
+    'clinica luganese moncucco', 'gruppo ospedaliero moncucco', 'clinica santa chiara',
+    'clinica hildebrand', 'clinica hildebrand centro di riabilitazione brissago', 'hirslanden'],
+  public: ['eoc – ente ospedaliero cantonale', 'ente ospedaliero cantonale (eoc)', 'ente ospedaliero cantonale', 'eoc'],
+  elderly: ['lugano istituti sociali', 'lis – lugano istituti sociali', 'lugano istituti sociali (lis)'],
+};
+
+type HealthcareGroup = keyof typeof HEALTHCARE_EMPLOYERS | 'other';
+
+const HEALTHCARE_GROUPS: Record<HealthcareGroup, {
+  labels: Record<NursingLocale, string>;
+  employer: { name: string; href: string };
+}> = {
+  private: {
+    labels: { it: 'Cliniche private', en: 'Private clinics', de: 'Privatkliniken', fr: 'Cliniques privées' },
+    employer: { name: 'Swiss Medical Network', href: 'https://www.swissmedical.net/' },
+  },
+  public: {
+    labels: { it: 'Ospedali pubblici (EOC)', en: 'Public hospitals (EOC)', de: 'Öffentliche Spitäler (EOC)', fr: 'Hôpitaux publics (EOC)' },
+    employer: { name: 'EOC', href: 'https://www.eoc.ch/' },
+  },
+  elderly: {
+    labels: { it: 'Case per anziani', en: 'Nursing homes', de: 'Pflegeheime', fr: 'Établissements médico-sociaux' },
+    employer: { name: 'Lugano Istituti Sociali', href: 'https://www.lugano-lis.ch/' },
+  },
+  other: {
+    labels: { it: 'Cure a domicilio e altri', en: 'Home care and other employers', de: 'Ambulante Pflege und weitere Arbeitgeber', fr: 'Soins à domicile et autres employeurs' },
+    employer: { name: 'SCuDo', href: 'https://www.scudo.ch/' },
+  },
+};
+
+function healthcareEmployerGroup(company: string): HealthcareGroup {
+  const name = company.trim().toLowerCase();
+  if (HEALTHCARE_EMPLOYERS.private.includes(name)) return 'private';
+  if (HEALTHCARE_EMPLOYERS.public.includes(name)) return 'public';
+  if (HEALTHCARE_EMPLOYERS.elderly.includes(name)) return 'elderly';
+  return 'other';
+}
+
 function renderFeaturedJobs(
   id: NursingLandingId,
   locale: NursingLocale,
   snapshot: NursingJobsSnapshot,
   copy: NursingLandingComposedCopy,
 ): string {
-  const items = snapshot.featured.map((j) => ({
+  const toCard = (j: NursingJobsSnapshot['featured'][number]) => ({
     job: {
       id: j.id,
       slug: j.slug,
@@ -286,25 +328,46 @@ function renderFeaturedJobs(
       url: j.url ?? undefined,
     } satisfies JobCardJob,
     href: buildFeaturedJobUrl(j, locale),
-  }));
-  const emptyHtml = `<p class="s-card" style="color:var(--color-subtle);font-size:14px;margin:0">${esc(pickEmptyState(id, locale))}</p>`;
-  const listHtml = renderJobCardListHtml(items, {
-    locale,
-    emptyStateHtml: emptyHtml,
   });
-  // "See all N offers" CTA → the landing's sector hub (e.g. nurses →
-  // /cerca-lavoro-ticino/infermieri/) so the visitor lands on a filtered
-  // search, not the generic root. Reuses CTA_SECTOR; null (healthcare-ticino,
-  // whose copy says "all openings") falls back to the unfiltered hub.
+  const emptyHtml = `<p class="s-card" style="color:var(--color-subtle);font-size:14px;margin:0">${esc(pickEmptyState(id, locale))}</p>`;
+  const isHealthcare = id === 'healthcare-ticino';
   const ctaSector = CTA_SECTOR[id];
   const ctaHref = ctaSector ? buildSectorHubPath(locale, ctaSector) : buildJobBoardUrl(locale);
   const ctaLabel = snapshot.featured.length > 0 && snapshot.liveCount > 0
     ? pickCtaAllJobs(id, locale, snapshot.liveCount)
     : (copy.featuredJobsCtaAllLabel ?? 'Vedi tutti gli annunci →');
+  const ctaLinks = isHealthcare
+    ? RELATED_LINKS[locale].filter(({ href }) =>
+      href === buildSectorHubPath(locale, 'infermieri') || href === buildSectorHubPath(locale, 'case-anziani'))
+    : snapshot.featured.length > 0 ? [{ href: ctaHref, label: ctaLabel }] : [];
+  let listHtml: string;
+  if (isHealthcare) {
+    const groups: Record<HealthcareGroup, ReturnType<typeof toCard>[]> = { private: [], public: [], elderly: [], other: [] };
+    for (const job of snapshot.jobs ?? snapshot.featured) {
+      groups[healthcareEmployerGroup(job.company)].push(toCard(job));
+    }
+    const order: HealthcareGroup[] = groups.private.length >= 3
+      ? ['private', 'public', 'elderly', 'other']
+      : ['public', 'private', 'elderly', 'other'];
+    const total = order.reduce((count, key) => count + groups[key].length, 0);
+    let positionOffset = 0;
+    listHtml = order.map((key) => {
+      const { labels, employer } = HEALTHCARE_GROUPS[key];
+      const fallback = `<p><a href="${esc(employer.href)}" style="${LINK_ACCENT_STYLE}">${esc(employer.name)}</a></p>`;
+      const cards = renderJobCardListHtml(groups[key], {
+        locale, emptyStateHtml: fallback, positionOffset,
+        hasFollowingItems: positionOffset + groups[key].length < total,
+      });
+      positionOffset += groups[key].length;
+      return `<section><h3>${esc(labels[locale])}</h3>${cards}</section>`;
+    }).join('');
+  } else {
+    listHtml = renderJobCardListHtml(snapshot.featured.map(toCard), { locale, emptyStateHtml: emptyHtml });
+  }
   return `<section id="${PROFESSION_JOURNEY_ANCHORS.offers}" class="s-KZc0LQ">
     <h2 class="s-8dKmAe">${esc(copy.shell.featuredJobsTitle)}</h2>
     ${listHtml}
-    ${snapshot.featured.length > 0 ? `<a href="${esc(ctaHref)}" style="${LINK_ACCENT_STYLE};font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:8px 0;margin-top:14px">${esc(ctaLabel)}</a>` : ''}
+    ${ctaLinks.map(({ href, label }) => `<div><a href="${esc(href)}" style="${LINK_ACCENT_STYLE};font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:8px 0;margin-top:14px">${esc(label)}</a></div>`).join('')}
   </section>`;
 }
 
