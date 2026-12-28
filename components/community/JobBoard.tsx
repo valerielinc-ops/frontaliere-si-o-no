@@ -344,6 +344,7 @@ import {
 import {
  clearLocalAssistedApplicationPaymentAttempt,
  markAssistedApplicationPaymentAttempt,
+ getAssistedApplicationPaymentRecoveryQuotedPriceEurCents,
  resumeAssistedApplicationPayment,
 } from '@/services/assistedApplicationPaymentRecovery';
 
@@ -9538,6 +9539,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     return;
    }
    const result = await resumeAssistedApplicationPayment(payment.orderId, payment.user, {
+    quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(payment.amountCents),
     verifyPaymentStatus: true,
     expectedCheckoutId: payment.checkoutId,
    });
@@ -9605,6 +9607,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   setSumUpPaymentBusy(true);
   try {
    const result = await resumeAssistedApplicationPayment(payment.orderId, payment.user, {
+    quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(payment.amountCents),
     verifyPaymentStatus: true,
     retryTerminalCheckout: true,
     expectedCheckoutId: expiredCheckoutId,

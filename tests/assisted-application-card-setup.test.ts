@@ -668,8 +668,9 @@ describe('the «paga dopo» price a page showed (quotedPriceEurCents)', () => {
     await applyCardSetupCheckout(paidSetup(sumup, 'setup-1'), { db: deps.db, sumup: sumup.client });
     expect(memory.read(path)!.paymentStatus).toBe('authorized');
     expect(memory.read(`${path}/events/payment-authorized-1`)).toMatchObject({ amountCents: expected });
-    // A repeat on the registered card names the same amount.
-    expect((await call(quoted(799))).body).toMatchObject({ status: 'authorized', amountCents: expected });
+    // A repeat from the current-price page keeps the authorization already accepted on this order.
+    expect((await call(quoted(599))).body).toMatchObject({ status: 'authorized', amountCents: expected });
+    expect(sumup.created).toHaveLength(1);
   });
 
   it.each([399, 500, 'abc', '599', 599.5, -599, 0, null])('refuses %j and registers nothing', async (price) => {

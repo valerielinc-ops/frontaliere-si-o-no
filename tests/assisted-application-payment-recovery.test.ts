@@ -876,6 +876,22 @@ describe('assisted-application payment recovery policy', () => {
     expect(result).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'open-1', amountCents } });
   });
 
+  it.each([299, 399])('keeps the stored %i-cent pay-now amount when a checkout is renewed', async (expectedAmountCents) => {
+    const order = pendingOrder('order-renewed-price', {
+      paymentProvider: 'sumup', sumupCheckoutId: 'expired-1', expectedAmountCents,
+    });
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents: expectedAmountCents },
+    }, {
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      postingClosed: mocks.postingClosedForOrder,
+      inspectPayment: vi.fn(async () => ({ status: 'renewed', checkoutId: 'renewed-1' })),
+    });
+    expect(result).toMatchObject({ status: 200, body: {
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'renewed-1', amountCents: expectedAmountCents,
+    } });
+  });
+
   it.each([undefined, 299])('gives a page showing 2,99 € (%s) no payment form for a 3,99 € order', async (quotedPriceEurCents) => {
     const order = pendingOrder('order-dear', { paymentProvider: 'sumup', sumupCheckoutId: 'open-1', expectedAmountCents: 399 });
     const db = makeDb({ assisted_applications: { [order.orderId]: order } });

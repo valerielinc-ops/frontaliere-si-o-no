@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   clearLocalAssistedApplicationPaymentAttempt,
+  getAssistedApplicationPaymentRecoveryQuotedPriceEurCents,
   hasLocalAssistedApplicationPaymentAttempt,
   markAssistedApplicationPaymentAttempt,
   resumeAssistedApplicationPayment,
@@ -25,6 +26,23 @@ afterEach(() => {
 });
 
 describe('resumeAssistedApplicationPayment', () => {
+  it.each([
+    ['current pay-now order', 299, 299],
+    ['previously quoted pay-now order', 399, 399],
+    ['legacy order without an allowed stored quote', undefined, 299],
+    ['pay-later authorization is not a pay-now quote', 799, 299],
+  ] as const)('sends the accepted pay-now quote for %s', async (_label, expectedAmountCents, expectedQuote) => {
+    const fetchMock = stubResponse({
+      ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'order-safe', checkoutId: 'sumup-same',
+    });
+    await expect(resumeAssistedApplicationPayment('order-safe', user, {
+      quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(expectedAmountCents),
+    })).resolves.toMatchObject({ status: 'open', orderId: 'order-safe' });
+    expect(JSON.parse(fetchMock.mock.calls[0][1]?.body as string)).toMatchObject({
+      orderId: 'order-safe', quotedPriceEurCents: expectedQuote,
+    });
+  });
+
   it('sends a read-only check for the exact checkout and accepts its retryable proof', async () => {
     const fetchMock = stubResponse({
       ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'order-safe',

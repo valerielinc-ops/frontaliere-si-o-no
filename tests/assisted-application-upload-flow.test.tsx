@@ -448,31 +448,37 @@ describe('assisted application consent and CV upload flow', () => {
     expect(mocks.trackEvent.mock.calls.some(([event]) => event === 'checkout_completed')).toBe(false);
   });
 
-  it('offers a 5,99 € payment on an order whose charge after sending failed', async () => {
+  it.each([599, 799] as const)('offers the stored pay-later amount on a failed charge (%i cents)', async (amountCents) => {
     orderData = paidOrder({
       paymentStatus: 'charge_failed',
       paymentOption: 'on_submission',
       submissionStatus: 'submitted',
       paymentProvider: 'sumup',
       sumupCheckoutId: 'sumup-fee',
-      paymentAuthorization: { amountCents: 599 },
+      expectedAmountCents: amountCents,
+      paymentAuthorization: { amountCents },
     });
     mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
-      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-fee', orderId: ORDER_ID, recoveryState: 'retryable',
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-fee', orderId: ORDER_ID,
+      amountCents, recoveryState: 'retryable',
     }) });
     const user = userEvent.setup();
     render(<AssistedApplicationUpload orderId={ORDER_ID} />);
 
     const notice = await screen.findByTestId('assisted-application-charge-failed');
-    expect(notice).toHaveTextContent('5,99');
+    expect(notice).toHaveTextContent(amountCents === 599 ? '5,99' : '7,99');
     await user.click(within(notice).getByRole('button', { name: /Paga/ }));
 
     expect(await screen.findByRole('dialog', { name: 'SumUp' })).toHaveTextContent('sumup-fee');
-    expect(screen.getByTestId('sumup-amount-cents')).toHaveTextContent('599');
-    expect(mocks.fetch).toHaveBeenCalledWith(
-      expect.stringContaining('/resumeAssistedApplicationPayment'),
-      expect.objectContaining({ method: 'POST', body: expect.stringContaining('"verifyPaymentStatus":true') }),
-    );
+    expect(screen.getByTestId('sumup-amount-cents')).toHaveTextContent(String(amountCents));
+    const request = mocks.fetch.mock.calls[0][1] as RequestInit;
+    expect(mocks.fetch.mock.calls[0][0]).toEqual(expect.stringContaining('/resumeAssistedApplicationPayment'));
+    expect(JSON.parse(request.body as string)).toMatchObject({
+      orderId: ORDER_ID,
+      quotedPriceEurCents: 299,
+      verifyPaymentStatus: true,
+      expectedCheckoutId: 'sumup-fee',
+    });
   });
 
   it('does not open the 2,99 € form while the server is still confirming a card just registered', async () => {
@@ -524,12 +530,18 @@ describe('assisted application consent and CV upload flow', () => {
     expect(screen.queryByText(itCore['jobBoard.assisted.paymentFailed'])).toBeNull();
   });
 
-  it('offers a server-verified payment resume action while the order is pending', async () => {
+  it.each([
+    ['current quote', 299, 299],
+    ['previously quoted order', 399, 399],
+    ['legacy order with no persisted amount', undefined, 299],
+  ] as const)('offers a server-verified payment resume with the %s', async (_label, expectedAmountCents, quotedPriceEurCents) => {
     orderData = paidOrder({
       paymentStatus: 'pending',
+      paymentOption: 'now',
       submissionStatus: 'awaiting_payment',
       paymentProvider: 'stripe',
       stripeCheckoutSessionId: 'cs_pending',
+      ...(expectedAmountCents === undefined ? {} : { expectedAmountCents }),
     });
     mocks.fetch.mockResolvedValue({
       ok: true,
@@ -543,7 +555,7 @@ describe('assisted application consent and CV upload flow', () => {
     await user.click(resumeButton);
     await waitFor(() => expect(mocks.fetch).toHaveBeenCalledWith(
       expect.stringContaining('/resumeAssistedApplicationPayment'),
-      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID, quotedPriceEurCents: 399 }) }),
+      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID, quotedPriceEurCents }) }),
     ));
     expect(screen.getByText(itCore['jobBoard.assisted.pending'])).toBeTruthy();
   });

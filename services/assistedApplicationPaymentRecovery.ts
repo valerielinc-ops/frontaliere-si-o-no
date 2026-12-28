@@ -1,5 +1,8 @@
 import { CREATE_ASSISTED_APPLICATION_CARD_SETUP_URL, RESUME_ASSISTED_APPLICATION_PAYMENT_URL } from './functionsBase';
-import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedApplicationConstants.js';
+import {
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS,
+} from '@/functions/src/assistedApplicationConstants.js';
 import {
   ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION,
@@ -77,10 +80,26 @@ export function getAssistedApplicationPaymentRecoveryErrorCode(error: unknown): 
   return httpErrorCode((error as AssistedApplicationPaymentRecoveryError | null)?.status) || 'unknown';
 }
 
+/**
+ * The resume endpoint validates the browser's pay-now quote, then uses the stored order amount for any checkout.
+ * Keep a supported stored pay-now amount; an order without one uses today's quote for the legacy request shape.
+ */
+export function getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(expectedAmountCents: unknown): number {
+  const amount = Number(expectedAmountCents);
+  return Number.isSafeInteger(amount) && ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS.includes(amount)
+    ? amount
+    : ASSISTED_APPLICATION_PRICE_EUR_CENTS;
+}
+
 export async function resumeAssistedApplicationPayment(
   orderId: string,
   user: { getIdToken: () => Promise<string> },
-  options: { verifyPaymentStatus?: boolean; retryTerminalCheckout?: boolean; expectedCheckoutId?: string } = {},
+  options: {
+    verifyPaymentStatus?: boolean;
+    retryTerminalCheckout?: boolean;
+    expectedCheckoutId?: string;
+    quotedPriceEurCents?: number;
+  } = {},
 ): Promise<AssistedApplicationPaymentRecoveryResult> {
   const normalizedOrderId = String(orderId || '').trim();
   if (!normalizedOrderId) throw recoveryError('order_id_missing');
@@ -102,7 +121,7 @@ export async function resumeAssistedApplicationPayment(
       },
       body: JSON.stringify({
         orderId: normalizedOrderId,
-        quotedPriceEurCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+        quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(options.quotedPriceEurCents),
         ...(options.verifyPaymentStatus ? { verifyPaymentStatus: true, expectedCheckoutId } : {}),
         ...(options.retryTerminalCheckout ? { retryTerminalCheckout: true } : {}),
       }),

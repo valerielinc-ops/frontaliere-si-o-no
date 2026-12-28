@@ -21,6 +21,7 @@ import {
   clearLocalAssistedApplicationPaymentAttempt,
   markAssistedApplicationPaymentAttempt,
   getAssistedApplicationPaymentRecoveryErrorCode,
+  getAssistedApplicationPaymentRecoveryQuotedPriceEurCents,
   resumeAssistedApplicationPayment,
 } from '@/services/assistedApplicationPaymentRecovery';
 import {
@@ -471,20 +472,29 @@ export default function AssistedApplicationUpload({
         return;
       }
       const isSumUpOrder = order?.paymentProvider === 'sumup' || Boolean(order?.sumupCheckoutId);
+      // Pay-now recovery repeats the order's persisted quote. The pay-later charge path keeps its existing
+      // recovery request shape; its amount comes from the stored authorization on the server.
+      const payNowQuote = order?.paymentOption === 'on_submission'
+        ? {}
+        : { quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(order?.expectedAmountCents) };
       if (isSumUpOrder) {
         if (!order?.sumupCheckoutId) throw new Error('payment_processing');
         sumUpPaymentSubmissionLockRef.current = true;
         setSumUpPaymentRecoveryStatus('checking');
       }
-      let result = await resumeAssistedApplicationPayment(orderId, currentUser, isSumUpOrder ? {
-        verifyPaymentStatus: true,
-        expectedCheckoutId: order?.sumupCheckoutId,
-      } : {});
+      let result = await resumeAssistedApplicationPayment(orderId, currentUser, {
+        ...payNowQuote,
+        ...(isSumUpOrder ? {
+          verifyPaymentStatus: true,
+          expectedCheckoutId: order?.sumupCheckoutId,
+        } : {}),
+      });
       // The existing order CTA is the explicit retry action. Only a server-confirmed EXPIRED checkout
       // may open its replacement; FAILED and unknown states stay blocked.
       if (source === 'manual' && result.status === 'terminal' && result.terminalStatus === 'EXPIRED'
         && result.paymentProvider === 'sumup' && result.checkoutId === order?.sumupCheckoutId) {
         result = await resumeAssistedApplicationPayment(orderId, currentUser, {
+          ...payNowQuote,
           verifyPaymentStatus: true,
           retryTerminalCheckout: true,
           expectedCheckoutId: result.checkoutId,
@@ -649,7 +659,11 @@ export default function AssistedApplicationUpload({
     setSumUpPaymentRecoveryStatus('checking');
     setSumUpPaymentError(null);
     try {
+      const payNowQuote = order?.paymentOption === 'on_submission'
+        ? {}
+        : { quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(order?.expectedAmountCents ?? payment.amountCents) };
       const result = await resumeAssistedApplicationPayment(payment.orderId, payment.user, {
+        ...payNowQuote,
         verifyPaymentStatus: true,
         expectedCheckoutId: payment.checkoutId,
       });
@@ -702,7 +716,7 @@ export default function AssistedApplicationUpload({
     } finally {
       sumUpPaymentRecoveryCheckInFlight.current = false;
     }
-  }, [refreshOrder, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
+  }, [order?.expectedAmountCents, order?.paymentOption, refreshOrder, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
 
   const closeSumUpPayment = () => {
     if (sumUpPaymentBusy) return;

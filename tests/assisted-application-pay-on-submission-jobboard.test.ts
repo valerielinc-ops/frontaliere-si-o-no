@@ -192,6 +192,16 @@ describe('JobBoard, two ways to pay', () => {
     expect(response).toMatch(/if \(type === 'invalid'\) \{[^]*?sumUpPaymentSubmissionLockRef\.current = true;[^]*?updateSumUpPaymentRecoveryStatus\('pending'\);/);
   });
 
+  it('reuses the pay-now order quote and keeps pay-later recovery on card setup verification', () => {
+    const check = between('const checkSumUpPaymentStatus = useCallback(', 'const handleSumUpReady = useCallback(');
+    const retry = between('const retryExpiredPaymentCheckout = useCallback(', 'const handleSumUpReady');
+    expect(check).toContain('quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(payment.amountCents)');
+    expect(retry).toContain('quotedPriceEurCents: getAssistedApplicationPaymentRecoveryQuotedPriceEurCents(payment.amountCents)');
+    expect(check).toContain("if (assistedPayOption === 'on_submission') {");
+    expect(check).toContain('verifyAssistedApplicationCardSetup({');
+    expect(check).toMatch(/if \(assistedPayOption === 'on_submission'\) \{[^]*?return;\s*\}\s*const result = await resumeAssistedApplicationPayment/);
+  });
+
   it('allows replacement only after an explicit EXPIRED status, using the same order and old checkout identity', () => {
     const paymentRetry = between('const retryExpiredPaymentCheckout = useCallback(', 'const handleSumUpReady');
     expect(paymentRetry).toContain('retryTerminalCheckout: true');
