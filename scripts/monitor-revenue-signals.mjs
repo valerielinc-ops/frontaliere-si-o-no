@@ -172,16 +172,19 @@ export async function runMonitor({ argv = [], env = process.env, now = new Date(
     const currentHour = replayHour || dateHourInZone(now);
     const token = await getToken();
     if (!token) throw new Error('no GA4 credentials: set GOOGLE_APPLICATION_CREDENTIALS or FIREBASE_SERVICE_ACCOUNT_JSON');
-    const [hours] = await Promise.all([
+    const [hours, checkoutFailureReasonReportStatus] = await Promise.all([
       fetchHourlyCounts({ token, currentHour, fetchImpl }),
       // Keep checkout failures dimensioned separately. The counts remain
-      // private until a reason-specific alert threshold is ratified.
-      fetchCheckoutFailureReasonCounts({ token, currentHour, fetchImpl }),
+      // private until a reason-specific alert threshold is ratified. Its
+      // failure cannot suppress an otherwise valid hourly decision.
+      fetchCheckoutFailureReasonCounts({ token, currentHour, fetchImpl })
+        .then(() => 'available', () => 'unavailable'),
     ]);
     const decision = monitorDecision({ hours, currentHour });
     const result = {
       currentHour,
       status: decision.status,
+      checkoutFailureReasonReportStatus,
       latestAvailableHour: decision.evaluation.latestAvailableHour,
       alarms: decision.evaluation.alarms.map((a) => a.signal),
       lastAlarmHour: decision.lastAlarmHour ?? null,
@@ -191,7 +194,7 @@ export async function runMonitor({ argv = [], env = process.env, now = new Date(
     if (out) writeFileSync(out, `${json}\n`);
     else log.log(json);
     if (bodyOut && decision.status === 'alarm') writeFileSync(bodyOut, `${buildIssueBody({ decision, runUrl: env.RUN_URL || '' })}\n`);
-    if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `status=${result.status}\nalarms=${result.alarms.join(',')}\n`);
+    if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `status=${result.status}\nalarms=${result.alarms.join(',')}\ncheckout_report_status=${result.checkoutFailureReasonReportStatus}\n`);
     log.error(`[revenue-signals] status=${result.status}; measurements withheld`);
     return 0;
   } catch (error) {
