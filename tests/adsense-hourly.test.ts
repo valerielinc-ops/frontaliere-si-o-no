@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+ fetchFormatZeros,
  isAdSenseSnapshotDateIndexNotReady,
  loadSnapshots,
 } from '../scripts/adsense-hourly-monitor.mjs';
@@ -20,6 +21,7 @@ import {
  SNAPSHOT_RETENTION_DAYS,
  snapshotId,
 } from '../scripts/lib/adsense-hourly.mjs';
+import { closedFormatWindow, evaluateFormatZeros } from '../scripts/lib/adsense-format-zero.mjs';
 import { LOOP_CLOCK_ENTRIES } from '../functions/src/loopClockTable.js';
 
 const snap = (date: string, minuteOfDay: number, earnings: number, pageViews = 1000) => ({
@@ -197,7 +199,92 @@ describe('adsense-hourly-monitor.yml', () => {
   expect(workflow).toContain('[loop-clock');
  });
 
+ it('isolates the public format dry run from every issue and snapshot write step', () => {
+  const [monitor, dryRun] = workflow.split('  format-dry-run:');
+  expect(monitor).toContain("if: github.event_name != 'workflow_dispatch' || !inputs.dry_run");
+  expect(dryRun).toContain("if: github.event_name == 'workflow_dispatch' && inputs.dry_run");
+  expect(dryRun).toContain('contents: read');
+  expect(dryRun).toContain('node scripts/adsense-hourly-monitor.mjs --format-dry-run');
+  expect(dryRun).not.toMatch(/issues: write|github-issue-creator|--ack|--out|upload-artifact/);
+ });
+
  it('acknowledges an alarm only after the issue exists', () => {
   expect(workflow.indexOf('github-issue-creator.mjs')).toBeLessThan(workflow.indexOf('--ack='));
+ });
+});
+
+describe('closed days by AdSense format', () => {
+ const clock = { date: '2026-11-02', hour: 12 };
+ const window = closedFormatWindow(clock);
+ const calendar = (date: string) => {
+  const [year, month, day] = date.split('-').map(Number);
+  return { year, month, day };
+ };
+ const report = (codes: string[], values: string[]) => {
+  const rows = codes.flatMap((code) => values.map((amount, i) => ({
+   cells: [shiftDate(window.start, i), code, amount].map((value) => ({ value })),
+  })));
+  return {
+   headers: [{ name: 'DATE' }, { name: 'AD_FORMAT_CODE' }, { name: 'ESTIMATED_EARNINGS', currencyCode: 'CHF' }],
+   startDate: calendar(window.start), endDate: calendar(window.end), rows, totalMatchedRows: String(rows.length),
+  };
+ };
+ const codes = ['ANCHOR', 'ON_PAGE', 'INTERSTITIAL', 'MANUAL_REWARDED'];
+
+ it('uses the latest three settled consecutive calendar days', () => {
+  expect(window).toEqual({ start: '2026-10-30', end: '2026-11-01' });
+  expect(closedFormatWindow({ ...clock, hour: 11 })).toEqual({ start: '2026-10-29', end: '2026-10-31' });
+ });
+
+ it.each(codes)('detects explicit zeros for %s independently of adjacent ad formats', (code) => {
+  const input = report([...codes, 'MANUAL_INTERSTITIAL', 'SHOPPING_ANCHOR'], ['0', '0.00', '1']);
+  input.rows.find(({ cells }) => cells[0].value === window.end && cells[1].value === code)!.cells[2].value = '0.00';
+  const verdict = evaluateFormatZeros(input, window);
+  expect(verdict.status).toBe('alarm');
+  expect(verdict.formats.filter((format) => format.status === 'alarm').map((format) => format.code)).toEqual([code]);
+ });
+
+ it('reports a normal window and treats a negative adjustment as nonzero', () => {
+  expect(evaluateFormatZeros(report(codes, ['0', '-0.01', '1']), window).status).toBe('ok');
+ });
+
+ it('keeps an absent format, duplicate date, or blank earnings unknown', () => {
+  const input = report(codes.slice(0, 3), ['0', '0', '']);
+  input.rows.push(input.rows[0]);
+  input.totalMatchedRows = String(input.rows.length);
+  const verdict = evaluateFormatZeros(input, window);
+  expect(verdict.status).toBe('unknown');
+  expect(verdict.formats.map((format) => format.status)).toEqual(codes.map(() => 'unknown'));
+  expect(verdict.formats[0].days.map((day) => day.earnings)).toEqual([null, 0, null]);
+ });
+
+ it('cannot prove zero with incomplete coverage, warnings, or a different window', () => {
+  const input = report(codes, ['0', '0', '0']);
+  for (const patch of [{ totalMatchedRows: '100' }, { warnings: ['partial data'] }, { startDate: calendar('2026-10-29') }]) {
+   expect(evaluateFormatZeros({ ...input, ...patch }, window).status).toBe('unknown');
+  }
+ });
+
+ it.each([403, 429])('keeps HTTP %d unknown instead of inventing zeros', async (status) => {
+  const calls: URL[] = [];
+  const fetchImpl = async (url: string) => {
+   calls.push(new URL(url));
+   return calls.length === 1
+    ? Response.json({ timeZone: { id: 'Europe/Rome' } })
+    : new Response(null, { status });
+  };
+  expect((await fetchFormatZeros({ token: 'fixture', clock, fetchImpl })).status).toBe('unknown');
+  expect(calls[1].searchParams.getAll('dimensions')).toEqual(['DATE', 'AD_FORMAT_CODE']);
+  expect(calls[1].searchParams.get('reportingTimeZone')).toBe('ACCOUNT_TIME_ZONE');
+ });
+
+ it('refuses a differently zoned account without reading a report', async () => {
+  const calls: string[] = [];
+  const fetchImpl = async (url: string) => {
+   calls.push(url);
+   return Response.json({ timeZone: { id: 'America/Los_Angeles' } });
+  };
+  expect((await fetchFormatZeros({ token: 'fixture', clock, fetchImpl })).status).toBe('unknown');
+  expect(calls).toHaveLength(1);
  });
 });
