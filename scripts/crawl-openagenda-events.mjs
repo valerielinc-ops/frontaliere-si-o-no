@@ -335,7 +335,8 @@ export function mapOpenAgendaEvent(raw, agenda) {
     ...(venue ? { venue } : {}),
     ...(city ? { region: city } : {}),
     ...(comune ? { comune, comuneMatch: method } : {}),
-    ...(comune && canton ? { canton } : {}),
+    // Always a string, like every other source: '' means «no canton yet».
+    canton: (comune && canton) || '',
     url: openAgendaEventUrl(agenda, raw),
     ...(street || postalCode || city
       ? { address: { ...(street ? { street } : {}), ...(postalCode ? { postalCode } : {}), ...(city ? { locality: city } : {}) } }
