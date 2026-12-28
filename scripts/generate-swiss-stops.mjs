@@ -13,7 +13,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_URL = 'https://data.geo.admin.ch/ch.bav.haltestellen-oev/haltestellen-oev/haltestellen-oev_2056_de.csv.zip';
@@ -59,7 +60,7 @@ export function parseStops(csv) {
     .sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[0].localeCompare(b[0], 'de'));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   const option = (flag) => process.argv[process.argv.indexOf(flag) + 1];
   if (!process.argv.includes('--csv') || !/^\d{4}-\d{2}-\d{2}$/.test(option('--version') ?? '')) {
     console.error('usage: node scripts/generate-swiss-stops.mjs --csv <Betriebspunkt.csv> --version <YYYY-MM-DD>');
