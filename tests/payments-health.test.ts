@@ -382,6 +382,9 @@ describe('five-day successful payments monitor', () => {
     ['sumup', 'ok'],
     ['empty', 'alert'],
     ['partial', 'unknown'],
+    ['delayed', 'unknown'],
+    ['old_refund', 'unknown'],
+    ['change_error', 'unknown'],
     ['error', 'unknown'],
   ])('returns the expected status for %s evidence in dry-run', async (scenario, expected) => {
     const fixture = runtimeFixture();
@@ -401,7 +404,23 @@ describe('five-day successful payments monitor', () => {
         expect(url.searchParams.get('created[gte]')).toBe(String(Math.ceil((nowMs - 2 * day) / 1000)));
       }
       if (url.searchParams.get('types[]') === 'PAYMENT') {
-        expect(url.searchParams.get('oldest_time')).toBe(new Date(nowMs - 5 * day).toISOString());
+        const start = new Date(nowMs - 5 * day).toISOString();
+        if (url.searchParams.has('changes_since')) {
+          expect(url.searchParams.get('changes_since')).toBe(start);
+          expect(url.searchParams.has('oldest_time')).toBe(false);
+          if (scenario === 'change_error') return new Response(null, { status: 503 });
+          if (!url.searchParams.has('oldest_ref')) {
+            return json({ items: [], links: [{ rel: 'next', href: 'oldest_ref=fixture_ref' }] });
+          }
+          return json({ items: [
+            { type: 'PAYMENT', timestamp: new Date(nowMs - 6 * day).toISOString(), status: 'SUCCESSFUL', amount: 0 },
+            {
+              type: 'PAYMENT', timestamp: new Date(nowMs - 6 * day).toISOString(), amount: 1,
+              status: scenario === 'delayed' ? 'SUCCESSFUL' : scenario === 'old_refund' ? 'REFUNDED' : 'FAILED',
+            },
+          ] });
+        }
+        expect(url.searchParams.get('oldest_time')).toBe(start);
         if (scenario === 'error') return new Response(null, { status: 503 });
         return json({ items: [{
           type: 'PAYMENT', timestamp: new Date(nowMs - 3 * day).toISOString(),
@@ -412,7 +431,10 @@ describe('five-day successful payments monitor', () => {
     });
     const summary = await runPaymentsHealth({ ...fixture, nowMs, fetchImpl, record: false, notify: false });
     expect(summary.successfulPaymentsFiveDays).toBe(expected);
-    expect(paymentsHealthExitCode(summary)).toBe(expected === 'unknown' ? 1 : 0);
+    expect(paymentsHealthExitCode(summary)).toBe(['partial', 'error', 'change_error'].includes(scenario) ? 1 : 0);
+    if (scenario !== 'sumup' && scenario !== 'error') {
+      expect(fetchImpl.mock.calls.some(([input]) => new URL(input).searchParams.has('changes_since'))).toBe(true);
+    }
     expect(fixture.reportIssue).not.toHaveBeenCalled();
     expect(fetchImpl.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(false);
   });

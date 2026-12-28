@@ -237,12 +237,14 @@ function sumUpNext(source, links, initialUrl, pageLength) {
 async function sumUpHistory(request, merchantCode, start, nowMs, mode = 'transactions') {
   const source = `sumup.${mode}`;
   const typedCardOnly = mode === 'typed_card_attempts';
-  const successfulOnly = mode === 'successful_payments';
+  const changedPayments = mode === 'changed_payments';
+  const successfulOnly = mode === 'successful_payments' || changedPayments;
   const types = mode === 'transactions' ? SUMUP_TYPES : ['PAYMENT'];
   const initialUrl = new URL(`/v2.1/merchants/${merchantCode}/transactions/history`, SUMUP_ORIGIN);
   initialUrl.search = new URLSearchParams({
     limit: String(PAGE_SIZE), order: 'descending',
-    oldest_time: new Date(start).toISOString(), newest_time: new Date(nowMs).toISOString(),
+    [changedPayments ? 'changes_since' : 'oldest_time']: new Date(start).toISOString(),
+    newest_time: new Date(nowMs).toISOString(),
   }).toString();
   for (const type of types) initialUrl.searchParams.append('types[]', type);
   // History includes failed attempts. No success/status filter is applied.
@@ -261,7 +263,7 @@ async function sumUpHistory(request, merchantCode, start, nowMs, mode = 'transac
       if (!Number.isFinite(timestamp) || (row.merchant_code != null && row.merchant_code !== merchantCode)) {
         fail(source, 'invalid_response');
       }
-      if (timestamp < start || timestamp >= nowMs) continue;
+      if (timestamp >= nowMs || (changedPayments ? timestamp >= start : timestamp < start)) continue;
       if (!types.includes(row.type) || (typedCardOnly && row.entry_mode !== 'customer entry')) {
         fail(source, 'invalid_response');
       }
@@ -431,7 +433,14 @@ async function collectSumUpPaymentSuccess({ apiKey, merchantCode, nowMs, fetchIm
   const history = await sumUpHistory(
     request, merchantCode, nowMs - PAYMENT_SUCCESS_WINDOW_MS, nowMs, 'successful_payments',
   );
-  return history.PAYMENT > 0;
+  if (history.PAYMENT > 0) return true;
+
+  // Updates to older transactions can include a delayed success or a later refund.
+  // History reports the current status, without the time of transition to success.
+  const changed = await sumUpHistory(
+    request, merchantCode, nowMs - PAYMENT_SUCCESS_WINDOW_MS, nowMs, 'changed_payments',
+  );
+  return changed.PAYMENT > 0 ? null : false;
 }
 
 async function reportGithubIssue({ title, description }) {
