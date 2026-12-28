@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { loadCursor, saveCursor, mergeEventsIntoSlice, loadGenericCursor, saveGenericCursor } from '../scripts/lib/crawl-checkpoint.mjs';
+import { allEndedEvents, eventRouteForHistory, keepStableStart, preserveEventHistory, publishedEventRoutes } from '../scripts/lib/events-retention.mjs';
+import { upcomingEvents } from '../scripts/lib/events-utils.mjs';
 
 describe('loadCursor / saveCursor', () => {
   let dir: string;
@@ -76,6 +78,84 @@ describe('loadGenericCursor / saveGenericCursor', () => {
   });
 });
 
+describe('keepStableStart', () => {
+  it('keeps the old start and time for a continuous multi-day event, while taking the new end', () => {
+    const previous = {
+      id: 'guidle:continuous',
+      startDate: '2027-01-01',
+      endDate: '2027-01-05',
+      startTime: '09:30',
+    };
+    const incoming = {
+      id: 'guidle:continuous',
+      startDate: '2027-01-06',
+      endDate: '2027-01-12',
+      startTime: '20:00',
+    };
+
+    expect(keepStableStart(previous, incoming)).toEqual({
+      ...incoming,
+      startDate: '2027-01-01',
+      startTime: '09:30',
+    });
+    expect(previous.startDate).toBe('2027-01-01');
+    expect(incoming.startDate).toBe('2027-01-06');
+  });
+
+  it('keeps a recurring start when the new row is the first one marked recurring', () => {
+    expect(keepStableStart(
+      { id: 'myswitzerland:recurring', startDate: '2027-02-01', startTime: '10:00' },
+      { id: 'myswitzerland:recurring', startDate: '2027-02-02', recurring: true, startTime: '11:00' },
+    )).toEqual({
+      id: 'myswitzerland:recurring', startDate: '2027-02-01', recurring: true, startTime: '10:00',
+    });
+  });
+
+  it('uses the new row when any continuity condition is missing', () => {
+    const previous = { id: 'guidle:bounded', startDate: '2027-03-01', endDate: '2027-03-05' };
+    const differentId = { id: 'guidle:other', startDate: '2027-03-02', endDate: '2027-03-06' };
+    const earlierOldStart = { ...previous, startDate: '2027-03-07', endDate: '2027-03-12' };
+    const singleDay = { ...previous, endDate: undefined };
+    const tooFar = { ...previous, endDate: '2027-03-04' };
+    const invalidOldEnd = { ...previous, endDate: 'not-a-date' };
+
+    expect(keepStableStart(previous, differentId)).toBe(differentId);
+    const earlierIncoming = { id: previous.id, startDate: '2027-03-02', endDate: '2027-03-06' };
+    expect(keepStableStart(earlierOldStart, earlierIncoming)).toBe(earlierIncoming);
+    const singleDayIncoming = { id: previous.id, startDate: '2027-03-02' };
+    expect(keepStableStart(singleDay, singleDayIncoming)).toBe(singleDayIncoming);
+    const tooFarIncoming = { id: previous.id, startDate: '2027-03-06' };
+    expect(keepStableStart(tooFar, tooFarIncoming)).toBe(tooFarIncoming);
+    const invalidIncoming = { id: previous.id, startDate: '2027-03-02' };
+    expect(keepStableStart(invalidOldEnd, invalidIncoming)).toBe(invalidIncoming);
+  });
+
+  it('uses the new date when the same identifier returns for the following year', () => {
+    const previous = {
+      id: 'guidle:annual-edition', startDate: '2026-06-01', endDate: '2026-06-07', recurring: true,
+    };
+    const nextEdition = {
+      id: previous.id, startDate: '2027-06-01', endDate: '2027-06-07', recurring: true,
+    };
+
+    expect(keepStableStart(previous, nextEdition)).toBe(nextEdition);
+  });
+
+  it('does not attach a new time to an old date when the previous row had no time', () => {
+    expect(keepStableStart(
+      { id: 'guidle:no-time', startDate: '2027-04-01', endDate: '2027-04-05' },
+      { id: 'guidle:no-time', startDate: '2027-04-02', endDate: '2027-04-06', startTime: '18:30' },
+    )).toEqual({ id: 'guidle:no-time', startDate: '2027-04-01', endDate: '2027-04-06' });
+  });
+
+  it('preserves source times with an unpadded hour', () => {
+    expect(keepStableStart(
+      { id: 'guidle:unpadded-time', startDate: '2027-05-01', endDate: '2027-05-05', startTime: '9:00' },
+      { id: 'guidle:unpadded-time', startDate: '2027-05-02', endDate: '2027-05-06', startTime: '20:00' },
+    )).toMatchObject({ startDate: '2027-05-01', startTime: '9:00' });
+  });
+});
+
 describe('mergeEventsIntoSlice', () => {
   let dir: string;
   let slicePath: string;
@@ -87,6 +167,166 @@ describe('mergeEventsIntoSlice', () => {
 
   afterEach(() => {
     fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('keeps the route stable while extending an event out of the archive', () => {
+    const previous = {
+      id: 'guidle:extended', title: 'Mostra estesa', startDate: '2027-01-01', endDate: '2027-01-05',
+      startTime: '09:30', canton: 'TI', comune: 'Lugano', sourceKey: 'guidle',
+    };
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', freshEvents: [previous], goneIds: [],
+      crawledAt: '2027-01-08T10:00:00Z',
+    });
+
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', goneIds: [],
+      crawledAt: '2027-01-08T11:00:00Z',
+      freshEvents: [{ ...previous, startDate: '2027-01-06', endDate: '2027-01-12', startTime: '20:00' }],
+    });
+
+    const written = JSON.parse(fs.readFileSync(slicePath, 'utf-8'));
+    const merged = written.events[0];
+    expect(merged).toMatchObject({ startDate: '2027-01-01', endDate: '2027-01-12', startTime: '09:30' });
+    expect(eventRouteForHistory(merged).slug).toBe('mostra-estesa-2027-01-01');
+    expect(merged.previousRoutes).toBeUndefined();
+    expect(upcomingEvents(written.events, '2027-01-08')).toEqual([merged]);
+    expect(allEndedEvents(written.events, '2027-01-08')).toEqual([]);
+    expect(publishedEventRoutes(written.events, '2027-01-08').get(merged.id)?.slug)
+      .toBe('mostra-estesa-2027-01-01');
+  });
+
+  it('uses the new date and records the old route when a one-day event moves', () => {
+    const previous = {
+      id: 'guidle:moved', title: 'Concerto spostato', startDate: '2027-02-01',
+      canton: 'TI', comune: 'Lugano', sourceKey: 'guidle',
+    };
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', freshEvents: [previous], goneIds: [],
+      crawledAt: '2027-01-20T10:00:00Z',
+    });
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', goneIds: [],
+      crawledAt: '2027-01-21T10:00:00Z',
+      freshEvents: [{ ...previous, startDate: '2027-02-02' }],
+    });
+
+    const merged = JSON.parse(fs.readFileSync(slicePath, 'utf-8')).events[0];
+    expect(merged.startDate).toBe('2027-02-02');
+    expect(merged.previousRoutes).toEqual([
+      { canton: 'TI', comune: 'Lugano', slug: 'concerto-spostato-2027-02-01' },
+    ]);
+    expect(eventRouteForHistory(merged).slug).toBe('concerto-spostato-2027-02-02');
+  });
+
+  it('does not record an unchanged collision-resolved route as previous', () => {
+    const shared = {
+      title: 'Evento con titolo ripetuto', startDate: '2027-05-01', endDate: '2027-05-02',
+      canton: 'TI', comune: 'Lugano', sourceKey: 'guidle',
+    };
+    const rows = [
+      { ...shared, id: 'guidle:collision-a' },
+      { ...shared, id: 'guidle:collision-b' },
+    ];
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', freshEvents: rows, goneIds: [],
+      crawledAt: '2027-04-20T10:00:00Z',
+    });
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', freshEvents: rows, goneIds: [],
+      crawledAt: '2027-04-21T10:00:00Z',
+    });
+
+    const written = JSON.parse(fs.readFileSync(slicePath, 'utf-8'));
+    const collision = written.events.find((event: { id: string }) => event.id === 'guidle:collision-b');
+    expect(publishedEventRoutes(written.events, '2027-04-21').get(collision.id)?.slug)
+      .toBe('evento-con-titolo-ripetuto-2027-05-01-2');
+    expect(collision.previousRoutes).toBeUndefined();
+
+    const publishedRoute = publishedEventRoutes(written.events, '2027-04-21').get(collision.id)!;
+    const priorWithPublishedRoute = {
+      ...collision,
+      __historySlug: publishedRoute.slug,
+      __historyCanton: publishedRoute.canton,
+      __historyComune: publishedRoute.comune,
+    };
+    expect(preserveEventHistory({ ...collision }, [priorWithPublishedRoute], publishedRoute).previousRoutes)
+      .toBeUndefined();
+    const movedEvent = { ...collision, startDate: '2027-05-03' };
+    const moved = preserveEventHistory(movedEvent, [priorWithPublishedRoute], eventRouteForHistory(movedEvent));
+    expect(moved.previousRoutes).toEqual([
+      { canton: 'TI', comune: 'Lugano', slug: 'evento-con-titolo-ripetuto-2027-05-01-2' },
+    ]);
+  });
+
+  it('records a collision-resolved route only when a sibling move changes the assigned URL', () => {
+    const shared = {
+      title: 'Due edizioni vicine', startDate: '2027-06-01', canton: 'TI', comune: 'Lugano', sourceKey: 'guidle',
+    };
+    const oneDay = { ...shared, id: 'guidle:edition-a' };
+    const multiDay = { ...shared, id: 'guidle:edition-b', endDate: '2027-06-02' };
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', freshEvents: [oneDay, multiDay], goneIds: [],
+      crawledAt: '2027-05-20T10:00:00Z',
+    });
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'guidle', sourceName: 'Guidle', goneIds: [],
+      crawledAt: '2027-05-21T10:00:00Z',
+      freshEvents: [{ ...oneDay, startDate: '2027-06-03' }, multiDay],
+    });
+
+    const written = JSON.parse(fs.readFileSync(slicePath, 'utf-8'));
+    const movedSibling = written.events.find((event: { id: string }) => event.id === multiDay.id);
+    expect(publishedEventRoutes(written.events, '2027-05-21').get(movedSibling.id)?.slug)
+      .toBe('due-edizioni-vicine-2027-06-01');
+    expect(movedSibling.previousRoutes).toEqual([
+      { canton: 'TI', comune: 'Lugano', slug: 'due-edizioni-vicine-2027-06-01-2' },
+    ]);
+  });
+
+  it('keeps MySwitzerland start dates unchanged when the fresh Algolia dates match', () => {
+    const previous = {
+      id: 'myswitzerland:stable', title: 'Mostra svizzera', startDate: '2027-03-01', endDate: '2027-03-05',
+      startTime: '10:00', sourceKey: 'myswitzerland', canton: 'BE', comune: 'Berna',
+      previousRoutes: [{ canton: 'BE', comune: 'Berna', slug: 'mostra-precedente-2027-02-20' }],
+    };
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'myswitzerland', sourceName: 'MySwitzerland', freshEvents: [previous], goneIds: [],
+      crawledAt: '2027-02-25T10:00:00Z',
+    });
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'myswitzerland', sourceName: 'MySwitzerland', goneIds: [],
+      crawledAt: '2027-02-26T10:00:00Z',
+      freshEvents: [{ ...previous, endDate: '2027-03-07' }],
+    });
+
+    const merged = JSON.parse(fs.readFileSync(slicePath, 'utf-8')).events[0];
+    expect(merged).toMatchObject({ startDate: '2027-03-01', endDate: '2027-03-07', startTime: '10:00' });
+    expect(merged.previousRoutes).toEqual(previous.previousRoutes);
+    expect(eventRouteForHistory(merged).slug).toBe('mostra-svizzera-2027-03-01');
+  });
+
+  it('uses the explicit Tio schedule date instead of keeping a prior date', () => {
+    const previous = {
+      id: 'tio-agenda:scheduled', title: 'Fiera in programma', startDate: '2027-04-01', endDate: '2027-04-10',
+      canton: 'TI', comune: 'Bellinzona', sourceKey: 'tio-agenda',
+    };
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'tio-agenda', sourceName: 'Tio', freshEvents: [previous], goneIds: [],
+      crawledAt: '2027-03-20T10:00:00Z',
+    });
+    mergeEventsIntoSlice({
+      slicePath, sourceKey: 'tio-agenda', sourceName: 'Tio', goneIds: [],
+      crawledAt: '2027-03-21T10:00:00Z',
+      freshEvents: [{ ...previous, startDate: '2027-04-05', endDate: '2027-04-12' }],
+    });
+
+    const merged = JSON.parse(fs.readFileSync(slicePath, 'utf-8')).events[0];
+    expect(merged.startDate).toBe('2027-04-05');
+    expect(merged.previousRoutes).toEqual([
+      { canton: 'TI', comune: 'Bellinzona', slug: 'fiera-in-programma-2027-04-01' },
+    ]);
+    expect(eventRouteForHistory(merged).slug).toBe('fiera-in-programma-2027-04-05');
   });
 
   it('leaves a skipped Tio detail and its route history intact', () => {
