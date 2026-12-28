@@ -20,6 +20,7 @@ import {
   withholdingCodeGuideLink,
   withholdingRatesPath,
 } from '../services/fisco/officialWithholdingTaxTables';
+import { formatWithholdingExampleRate } from '../services/fisco/tables2027Examples';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
 import { DEFAULT_EXCHANGE_RATE, SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
@@ -773,8 +774,20 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         ).join('');
         return `<h2>${group.label[locale]}</h2><ul>${profiles}</ul>`;
       }).join('');
+      const exampleCopy = {
+        it: { caption: 'Ritenuta 2027, persona sola senza figli', gross: 'Lordo mensile in CHF' },
+        en: { caption: '2027 withholding tax for a single worker without children', gross: 'Monthly gross pay in CHF' },
+        de: { caption: 'Quellensteuer 2027 für Ledige ohne Kinder', gross: 'Monatsbrutto in CHF' },
+        fr: { caption: 'Retenue 2027 pour une personne seule sans enfant', gross: 'Brut mensuel en CHF' },
+      }[locale];
+      const monthlyFormat = new Intl.NumberFormat(locale, { useGrouping: true });
+      const exampleRows = [4000, 6000, 8000, 10000].map(monthly =>
+        `<tr><th scope="row">${monthlyFormat.format(monthly)}</th><td>${formatWithholdingExampleRate(locale, 'A0', monthly, 2027)}</td><td>${formatWithholdingExampleRate(locale, 'R0', monthly, 2027)}</td></tr>`,
+      ).join('');
+      const examples = `<div class="overflow-x-auto"><table><caption>${exampleCopy.caption}</caption><thead><tr><th scope="col">${exampleCopy.gross}</th><th scope="col">A0</th><th scope="col">R0</th></tr></thead><tbody>${exampleRows}</tbody></table></div>`;
       const { diagramLabel, yearLink } = WITHHOLDING_2027_COPY[locale];
       return `<p>${copy.intro}</p>${groups}
+        ${examples}
         <p><a href="${withholdingRatesPath(2027, locale)}">${yearLink[2027]}</a> · <a href="${withholdingRatesPath(2026, locale)}">${yearLink[2026]}</a></p>
         <p><a href="${WITHHOLDING_2027_DIAGRAM_URL}">${diagramLabel}</a> · <a href="${OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL}">${copy.source}</a></p>`;
     },
