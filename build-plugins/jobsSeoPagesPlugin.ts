@@ -15,6 +15,7 @@ import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './sha
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
+import { collectSeiroArchiveContinuityCandidates, hasExactSeiroProviderEvidence } from '../scripts/lib/seiro-archive-continuity.mjs';
 import { planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
@@ -100,7 +101,7 @@ import np from 'node:path';
 import path from 'path';
 import os from 'node:os';
 import type { Plugin } from 'vite';
-import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
+import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_INDEX_ENHANCED_CONTENT, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
@@ -14390,6 +14391,20 @@ ${staticAnalyticsHtml}
  }
  // The bounded assembled file also supplies localized leaves for registry
  // keys whose own slug differs from the path's final segment.
+ const seiroArchiveSlice = np.join(expiredSlicesDir, 'seiro.json');
+ let seiroContinuity: ReturnType<typeof collectSeiroArchiveContinuityCandidates> = null;
+ if (validJobs.some(hasExactSeiroProviderEvidence) && fs.existsSync(seiroArchiveSlice)) {
+  try {
+   const seiroArchive = Array.from(iterateJsonArrayFile(seiroArchiveSlice))
+    .filter((row) => !isRetiredJobPosting(row));
+   seiroContinuity = collectSeiroArchiveContinuityCandidates(validJobs, seiroArchive);
+  } catch (error) {
+   console.warn(`[jobs-seo-pages] Seiro archive continuity unavailable: ${String(error)}`);
+  }
+ }
+ if (seiroContinuity) {
+  for (const row of expiredJobsData) seiroContinuity.observe(row, false);
+ }
  expiredArchiveOwners.add(
   includeOffensiveRedirectTargets(expiredJobsData), Infinity, _expiredJobRecency, () => true, observeArchive,
   crossLocaleAliasPlanForSelectedOwner,
@@ -14404,7 +14419,10 @@ ${staticAnalyticsHtml}
  for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
  try {
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
-  if (!isRetiredJobPosting(row)) yield row;
+  if (!isRetiredJobPosting(row)) {
+   seiroContinuity?.observe(row, true);
+   yield row;
+  }
  }
  } catch (error) {
   skippedExpiredFiles.push(sliceFile);
@@ -15344,6 +15362,44 @@ ${staticAnalyticsHtml}
  _qwFlat(safeTargets.flatPath!, html);
  return true;
  };
+ const seiroPlans = skippedExpiredFiles.length === 0 ? seiroContinuity?.plans() ?? [] : [];
+ for (const seiroPlan of seiroPlans) {
+  const newBridges: { source: string; target: string; locale: JobSeoLocale }[] = [];
+  const targetProof = new Map<string, boolean>();
+  const shardRoutesProven = seiroPlan.routes.every(({ source, target, locale: routeLocale }) => {
+   const locale = routeLocale as JobSeoLocale;
+   if (!shouldEmitLocale(locale)) return true;
+   const expectedCanonical = `${BASE_URL}${target}`;
+   if (!targetProof.has(target)) {
+    const slug = demandRouteSlug(target);
+    const ownerKey = activeJobPathOwnerKey(seiroPlan.canton, locale, slug);
+    const html = readCachedOrEmittedHtml(jobHtmlCache, jobsSeoHtmlCacheKey(locale, target), distDir, target);
+    targetProof.set(target, emittedActiveJobOwnerIds.get(ownerKey) === seiroPlan.ownerId
+     && Boolean(html && hasExactCanonicalHref(html, expectedCanonical)
+      && !hasNoindexRobotsMeta(html) && html.includes(ROBOTS_INDEX_ENHANCED_CONTENT) && html.includes('"@type":"JobPosting"')
+      && html.includes(`"value":"${seiroPlan.ownerId}"`)));
+   }
+   if (!targetProof.get(target)) return false;
+   if (source === target) return true;
+   const existing = readCachedOrEmittedHtml(jobHtmlCache, jobsSeoHtmlCacheKey(locale, source), distDir, source);
+   if (existing) {
+    return hasExactCanonicalHref(existing, expectedCanonical)
+     && existing.includes(`location.replace("${expectedCanonical}"`);
+   }
+   if (!writeSoftLandingPage(source.slice(1), '', false, locale, true)) return false;
+   newBridges.push({ source, target, locale });
+   return true;
+  });
+  if (shardRoutesProven) {
+   for (const { source, target, locale } of newBridges) {
+    const html = buildFlatBridgeFromSibling('', `${BASE_URL}${target}`);
+    if (!writeSoftLandingPage(source.slice(1), html, false, locale)) {
+     throw new Error(`[jobs-seo-pages] Cannot emit verified Seiro historical route: ${source}`);
+    }
+    bridgeClaimedPaths.add(source);
+   }
+  }
+ }
  const resolveExpiredPathForEmission = (
   locale: JobSeoLocale,
   trackedPath: string,
