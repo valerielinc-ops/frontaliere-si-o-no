@@ -61,6 +61,7 @@ import {
   type SectorHubKey,
 } from './shared/jobSectorPaths';
 import { sectorEvidenceSentence, type SectorHubEvidence } from './shared/sectorHubEvidence';
+import { buildSectorHubCopy } from './shared/sectorHubCopy';
 
 
 /** Display name per locale (used in H1, breadcrumbs). */
@@ -1203,6 +1204,50 @@ export interface SectorHubSeoEntry {
   faq: Array<{ question: string; answer: string }>;
 }
 
+/** Questions that every Ticino sector hub answers in the same way. */
+const COMMON_SECTOR_FAQ: Record<JobBoardLocale, SectorHubSeoEntry['faq']> = {
+  it: [
+    {
+      question: 'Posso candidarmi come frontaliere?',
+      answer: 'La possibilità di candidarsi dipende dai requisiti del datore e dal singolo annuncio. Controlla le condizioni indicate, incluse eventuali autorizzazioni di lavoro.',
+    },
+    {
+      question: 'Come avviene la candidatura?',
+      answer: 'La descrizione è leggibile senza accesso. Per aprire la candidatura sul sito ufficiale del datore di lavoro è richiesto un accesso gratuito a Frontaliere Ticino; il datore può richiedere una propria iscrizione.',
+    },
+  ],
+  en: [
+    {
+      question: 'Can I apply as a cross-border worker?',
+      answer: 'It depends on the employer and on the single ad. Check the conditions stated in the listing, including any work-permit requirement.',
+    },
+    {
+      question: 'How do I apply?',
+      answer: 'Read the full description without signing in. Free sign-in on Frontaliere Ticino is required to open the official application page; the employer may require a separate account.',
+    },
+  ],
+  de: [
+    {
+      question: 'Kann ich mich als Grenzgänger bewerben?',
+      answer: 'Das hängt vom Arbeitgeber und vom einzelnen Inserat ab. Prüfen Sie die genannten Bedingungen, auch eine allfällige Arbeitsbewilligung.',
+    },
+    {
+      question: 'Wie bewerbe ich mich?',
+      answer: 'Die vollständige Beschreibung ist ohne Anmeldung lesbar. Für die offizielle Bewerbung ist eine kostenlose Anmeldung bei Frontaliere Ticino erforderlich; der Arbeitgeber kann ein eigenes Konto verlangen.',
+    },
+  ],
+  fr: [
+    {
+      question: 'Puis-je postuler comme frontalier ?',
+      answer: 'Cela dépend de l’employeur et de chaque annonce. Vérifiez les conditions indiquées, y compris une éventuelle autorisation de travail.',
+    },
+    {
+      question: 'Comment postuler ?',
+      answer: 'La description complète est accessible sans connexion. Une connexion gratuite à Frontaliere Ticino est nécessaire pour ouvrir la candidature officielle ; l’employeur peut demander un compte distinct.',
+    },
+  ],
+};
+
 export function buildSectorHubSeo(
   locale: JobBoardLocale,
   sector: SectorHubKey,
@@ -1232,6 +1277,14 @@ export function buildSectorHubSeo(
     fr: 'Elle contient uniquement des annonces actives.',
   }[locale];
 
+  const copy = buildSectorHubCopy(locale, sector, {
+    count: safeCount, year: yearStr, startYear: evidence?.startYear, live, countNoun,
+  });
+  if (copy) {
+    const { question, answer, ...entry } = copy;
+    return { ...entry, ogD: entry.desc, faq: [{ question, answer }, ...COMMON_SECTOR_FAQ[locale]] };
+  }
+
   if (locale === 'it' && sector === 'informatica') {
     const titleBase = formatSeoTitle({
       keyword: 'Lavoro informatico',
@@ -1255,14 +1308,7 @@ export function buildSectorHubSeo(
           ? 'La pagina raccoglie ' + safeCount + ' offerte attive nel settore informatico in Ticino. La lista viene aggiornata ogni giorno.'
           : 'La lista viene aggiornata ogni giorno; torna a consultarla per le nuove offerte informatiche in Ticino.',
       },
-      {
-        question: 'Posso candidarmi come frontaliere?',
-        answer: 'La possibilità di candidarsi dipende dai requisiti del datore e dal singolo annuncio. Controlla le condizioni indicate, incluse eventuali autorizzazioni di lavoro.',
-      },
-      {
-        question: 'Come avviene la candidatura?',
-        answer: 'La descrizione è leggibile senza accesso. Per aprire la candidatura sul sito ufficiale del datore di lavoro è richiesto un accesso gratuito a Frontaliere Ticino; il datore può richiedere una propria iscrizione.',
-      },
+      ...COMMON_SECTOR_FAQ[locale],
     ];
     return { title, desc, ogT: titleBase, ogD: desc, h1, intro, faq };
   }
@@ -1357,14 +1403,7 @@ export function buildSectorHubSeo(
             ? `Attualmente ci sono ${safeCount} offerte attive per ${noun.toLowerCase()} in Ticino. La lista è aggiornata ogni giorno dai nostri crawler.`
             : `La lista è aggiornata ogni giorno. Torna domani per nuove offerte ${noun.toLowerCase()} in Ticino.`,
         },
-        {
-          question: 'Posso candidarmi come frontaliere?',
-          answer: 'La possibilità di candidarsi dipende dai requisiti del datore e dal singolo annuncio. Controlla le condizioni indicate, incluse eventuali autorizzazioni di lavoro.',
-        },
-        {
-          question: 'Come avviene la candidatura?',
-          answer: 'La descrizione è leggibile senza accesso. Per aprire la candidatura sul sito ufficiale del datore di lavoro è richiesto un accesso gratuito a Frontaliere Ticino; il datore può richiedere una propria iscrizione.',
-        },
+        ...COMMON_SECTOR_FAQ[locale],
       ];
       return { title, desc, ogT: titleBase, ogD: desc, h1, intro, faq };
     }
@@ -1393,14 +1432,7 @@ export function buildSectorHubSeo(
             ? `There are currently ${safeCount} active ${noun.toLowerCase()} jobs in Ticino. The list is updated every day.`
             : `The list is updated every day. Check back tomorrow for new ${noun.toLowerCase()} openings in Ticino.`,
         },
-        {
-          question: 'Can I apply as a cross-border worker?',
-          answer: 'It depends on the employer and on the single ad. Check the conditions stated in the listing, including any work-permit requirement.',
-        },
-        {
-          question: 'How do I apply?',
-          answer: 'Read the full description without signing in. Free sign-in on Frontaliere Ticino is required to open the official application page; the employer may require a separate account.',
-        },
+        ...COMMON_SECTOR_FAQ[locale],
       ];
       return { title, desc, ogT: titleBase, ogD: desc, h1, intro, faq };
     }
@@ -1429,14 +1461,7 @@ export function buildSectorHubSeo(
             ? `Aktuell sind ${safeCount} aktive Stellen für ${noun} im Tessin verfügbar. Die Liste wird täglich aktualisiert.`
             : `Die Liste wird täglich aktualisiert. Schauen Sie morgen wieder für neue Stellen vorbei.`,
         },
-        {
-          question: 'Kann ich mich als Grenzgänger bewerben?',
-          answer: 'Das hängt vom Arbeitgeber und vom einzelnen Inserat ab. Prüfen Sie die genannten Bedingungen, auch eine allfällige Arbeitsbewilligung.',
-        },
-        {
-          question: 'Wie bewerbe ich mich?',
-          answer: 'Die vollständige Beschreibung ist ohne Anmeldung lesbar. Für die offizielle Bewerbung ist eine kostenlose Anmeldung bei Frontaliere Ticino erforderlich; der Arbeitgeber kann ein eigenes Konto verlangen.',
-        },
+        ...COMMON_SECTOR_FAQ[locale],
       ];
       return { title, desc, ogT: titleBase, ogD: desc, h1, intro, faq };
     }
@@ -1465,14 +1490,7 @@ export function buildSectorHubSeo(
             ? `Il y a actuellement ${safeCount} offres actives pour ${noun.toLowerCase()} au Tessin. La liste est mise à jour chaque jour.`
             : `La liste est mise à jour chaque jour. Revenez demain pour de nouvelles offres.`,
         },
-        {
-          question: 'Puis-je postuler comme frontalier ?',
-          answer: 'Cela dépend de l’employeur et de chaque annonce. Vérifiez les conditions indiquées, y compris une éventuelle autorisation de travail.',
-        },
-        {
-          question: 'Comment postuler ?',
-          answer: 'La description complète est accessible sans connexion. Une connexion gratuite à Frontaliere Ticino est nécessaire pour ouvrir la candidature officielle ; l’employeur peut demander un compte distinct.',
-        },
+        ...COMMON_SECTOR_FAQ[locale],
       ];
       return { title, desc, ogT: titleBase, ogD: desc, h1, intro, faq };
     }

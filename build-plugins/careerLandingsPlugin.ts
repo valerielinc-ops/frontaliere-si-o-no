@@ -67,6 +67,7 @@ import {
   type CareerLandingId,
 } from './careerLandingsData';
 import { JOB_OFFICIAL_GAZETTE_LANDING_SLUGS } from './jobEditorialLanding';
+import { buildSectorHubPath } from './shared/jobSectorPaths';
 import {
   SCHOOL_COMPETITIONS_COPY, SCHOOL_COMPETITIONS_DEADLINE, SCHOOL_COMPETITIONS_OFFICIAL,
   SCHOOL_COMPETITIONS_FULL_NOTICE, SCHOOL_COMPETITIONS_PDF,
@@ -254,6 +255,18 @@ function renderStatTiles(
   return `<div class="s-XENO3U">${tile1}${tile2}${tile3}</div>`;
 }
 
+const ALL_INTERNSHIPS_LABEL: Record<CareerLocale, string> = {
+  it: 'Tutte le offerte di stage in Ticino',
+  en: 'All internships in Ticino',
+  de: 'Alle Praktika im Tessin',
+  fr: 'Tous les stages au Tessin',
+};
+
+/** «See all ads»: the hub that lists them when there is one, else the job board. */
+function buildCareerAllJobsUrl(id: CareerLandingId, locale: CareerLocale): string {
+  return id === 'stage-lugano' ? buildSectorHubPath(locale, 'stage') : buildCareerJobBoardUrl(locale);
+}
+
 function renderFeaturedJobs(
   id: CareerLandingId,
   locale: CareerLocale,
@@ -295,7 +308,7 @@ function renderFeaturedJobs(
     locale,
     emptyStateHtml: emptyHtml,
   });
-  const ctaHref = buildCareerJobBoardUrl(locale);
+  const ctaHref = buildCareerAllJobsUrl(id, locale);
   const ctaLabel = snapshot.featured.length > 0 && snapshot.liveCount > 0
     ? pickCtaAllJobs(id, locale, snapshot.liveCount)
     : (shell.featuredJobsCtaAll(snapshot.liveCount) ?? 'Vedi tutti gli annunci →');
@@ -410,10 +423,15 @@ function renderRelevantArticles(locale: CareerLocale, id: CareerRouteId): string
   }, esc);
 }
 
+/** First related link of the two landings that share a topic with another page. */
+const TOPIC_LINK: Partial<Record<CareerLandingId, (locale: CareerLocale) => { href: string; label: string }>> = {
+  'concorsi-pubblici-lugano': schoolCompetitionsLink,
+  'stage-lugano': (locale) => ({ href: buildCareerAllJobsUrl('stage-lugano', locale), label: ALL_INTERNSHIPS_LABEL[locale] }),
+};
+
 function renderRelatedLinks(locale: CareerLocale, label: string, id: CareerLandingId): string {
-  const links = id === 'concorsi-pubblici-lugano'
-    ? [schoolCompetitionsLink(locale), ...RELATED_LINKS[locale]]
-    : RELATED_LINKS[locale];
+  const topicLink = TOPIC_LINK[id]?.(locale);
+  const links = topicLink ? [topicLink, ...RELATED_LINKS[locale]] : RELATED_LINKS[locale];
   const items = links
     .map(
       (l) =>

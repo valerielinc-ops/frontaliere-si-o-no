@@ -40,8 +40,8 @@ const SNAPSHOT_BASE = {
 // PROFESSION_SECTOR_HUB in professionLandingsPlugin.ts).
 const EXPECTED: Array<[string, string]> = [
   ['infermiere', 'infermieri'],
-  ['operaio', 'industria'],
-  ['impiegato', 'commercio'],
+  ['operaio', 'operai'],
+  ['impiegato', 'impiegati'],
   ['ingegnere', 'ingegneri'],
   ['educatore', 'educatori'],
   ['autista', 'autisti'],

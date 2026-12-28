@@ -5,7 +5,6 @@ import { SECTOR_HUB_SIBLINGS } from './sectorHubClusters';
 
 // Extend the editorial sibling map only for hubs outside its coverage.
 const EXTRA_RELATED_SECTORS: Partial<Record<SectorHubKey, readonly SectorHubKey[]>> = {
-  apprendistato: ['scuola', 'educatori'],
   avvocati: ['consulenza', 'assicurazioni'],
   chimica: ['farmaceutica', 'industria'],
   commercio: ['vendite', 'marketing'],

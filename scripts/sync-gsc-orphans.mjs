@@ -51,6 +51,7 @@ import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { fetchGsc } from './lib/gsc-fetch.mjs';
+import { SECTOR_HUB_SLUG } from '../build-plugins/shared/jobSectorSlugs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -65,21 +66,11 @@ const DRY_RUN = process.argv.includes('--dry-run');
  * SPA router treats them as sector/city hubs, not job details. If they leak
  * into the tracking file the soft-landing generator clobbers the hub HTML.
  *
- * Mirror of SECTOR_HUB_SLUG (build-plugins/jobSectorLanding.ts) +
- * CITY_HUB_SLUG (build-plugins/cityJobsHub.ts), kept in sync manually.
+ * Sector hubs come from the shared slug table, so a new hub is reserved as soon
+ * as it exists. The city slugs mirror CITY_HUB_SLUG (build-plugins/cityJobsHub.ts).
  */
 const RESERVED_HUB_SLUGS = new Set([
-  // Sector hubs (10 sectors × 4 locales = 40 slugs)
-  'infermieri', 'nurses', 'pflegepersonal', 'infirmiers',
-  'case-anziani', 'elderly-care', 'altenpflege', 'maisons-retraite',
-  'educatori', 'educators', 'erzieher', 'educateurs',
-  'ingegneri', 'engineers', 'ingenieure', 'ingenieurs',
-  'autisti', 'drivers', 'fahrer', 'chauffeurs',
-  'sviluppatori', 'developers', 'entwickler', 'developpeurs',
-  'ristorazione', 'restaurants', 'gastronomie', 'restauration',
-  'operatori-socio-sanitari', 'healthcare-assistants', 'pflegeassistenten', 'aides-soignants',
-  'logistica', 'logistics', 'logistik', 'logistique',
-  'apprendistato', 'apprenticeships', 'lehrstellen', 'apprentissages',
+  ...Object.values(SECTOR_HUB_SLUG).flatMap((slugs) => Object.values(slugs)),
   // City hubs (5 cities — same slug across all locales)
   'lugano', 'mendrisio', 'bellinzona', 'locarno', 'chiasso',
 ]);
