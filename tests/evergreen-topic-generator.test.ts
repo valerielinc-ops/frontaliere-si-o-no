@@ -148,15 +148,11 @@ describe('buildComuneEvergreenTopics', () => {
   // articles a day to 4. What the test was really defending is still defended
   // below, and more precisely: not "at most 85", but "only comuni within
   // commuting distance", which is the reason a bound exists at all.
-  it('selects only comuni within commuting distance, never all 518', () => {
+  it('applies the distance limit to real and synthetic comuni', () => {
     const MAX_KM = 35; // COMUNE_MAX_DISTANCE_KM in evergreen-topic-generator.mjs
     const computed = buildComuneEvergreenTopics(MUNICIPALITIES as never);
 
-    // Still a real bound, and it must bite against the RESOLVED count, not the
-    // row count: 518 rows resolve to 506 cantons, so `< MUNICIPALITIES.length`
-    // would also pass with no cap at all (506 < 518) — it asserted nothing.
     const resolved = MUNICIPALITIES.filter((m) => m?.name && resolveComuneCanton(m)).length;
-    expect(computed.length).toBeLessThan(resolved);
 
     const selected = new Set(computed.map((t) => t.keyword));
     // `typeof === 'number'` mirrors the implementation, which promises to drop
@@ -168,18 +164,30 @@ describe('buildComuneEvergreenTopics', () => {
       m?.name && resolveComuneCanton(m) && typeof m.distanceKm === 'number';
     const withinRadius = MUNICIPALITIES.filter((m) => usable(m) && m.distanceKm <= MAX_KM);
     const beyondRadius = MUNICIPALITIES.filter((m) => usable(m) && m.distanceKm > MAX_KM);
-    expect(withinRadius.length + beyondRadius.length).toBe(
-      MUNICIPALITIES.filter((m) => m?.name && resolveComuneCanton(m)).length,
-    );
+    expect(withinRadius.length + beyondRadius.length).toBe(resolved);
 
     expect(withinRadius.length).toBeGreaterThan(0);
-    expect(beyondRadius.length).toBeGreaterThan(0);
+    expect(computed.length).toBe(withinRadius.length);
     expect(selected.size).toBe(withinRadius.length);
 
     for (const m of beyondRadius) {
       const canton = resolveComuneCanton(m);
       expect(selected.has(`vivere a ${m.name} e lavorare in ${canton} da frontaliere`)).toBe(false);
     }
+
+    const syntheticBeyondRadius = {
+      name: 'Synthetic outside commute range',
+      province: 'CO',
+      distanceKm: MAX_KM + 1,
+    };
+    const withSynthetic = buildComuneEvergreenTopics([
+      ...MUNICIPALITIES,
+      syntheticBeyondRadius,
+    ] as never);
+    expect(
+      withSynthetic.some((topic) => topic.keyword ===
+        `vivere a ${syntheticBeyondRadius.name} e lavorare in Ticino da frontaliere`),
+    ).toBe(false);
   });
 
   it('applies the same distance bar in every canton, not a per-canton quota', () => {

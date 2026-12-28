@@ -31,7 +31,7 @@ import {
   corridorMunicipalities,
   slugifyMunicipalityName,
 } from './borderMunicipalityData';
-import { borderCrossings, type BorderCrossing } from '../data/borderCrossings';
+import { borderCrossings, isAcrossLakeMaggiore, type BorderCrossing } from '../data/borderCrossings';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { getCantonDisplayName, type CantonDisplayLocale } from './shared/cantonDisplay';
 import { renderNearestComparison } from './shared/nearestMunicipalityComparison';
@@ -752,13 +752,6 @@ function eligibleMunicipalities(): Municipality[] {
   return Number.isFinite(limit) && limit > 0 ? all.slice(0, limit) : all;
 }
 
-/**
- * Lake Maggiore lies between the provinces of Varese and Verbania: a crossing on
- * the other shore is close in a straight line (Verbania-Luino) and hours away.
- */
-const isAcrossLakeMaggiore = (from: string, to: string): boolean =>
-  (from === 'VA' && to === 'VB') || (from === 'VB' && to === 'VA');
-
 function nearestCrossings(municipality: Municipality): Array<{ crossing: BorderCrossing; slug: string; distanceKm: number }> {
   return borderCrossings
     .filter((crossing) => crossing.trafficLevel !== 'closed' && !isAcrossLakeMaggiore(municipality.province, crossing.province))
@@ -1477,9 +1470,9 @@ export function buildHubPatch(
 const HUB_TABLE_ID = 'tabella-comuni';
 
 /**
- * Km from the border, computed on the official swisstopo border and not read
- * from `distanceKm`: that field is an estimate on a few hand-picked border
- * points and is wrong by more than 5 km for 240 of the 518 comuni.
+ * Display distance from the official swisstopo border before rounding so
+ * sub-kilometre municipalities keep the `<1 km` label. `distanceKm` is the
+ * rounded dataset value and cannot preserve that distinction.
  */
 function borderKm(m: Municipality, locale: Locale): string {
   const km = distanceToSwissBorderKm(m);

@@ -1,7 +1,7 @@
 {
   "key": "sicpa",
   "label": "SICPA SA",
-  "generatedAt": "2026-12-28T10:28:20.295Z",
+  "generatedAt": "2026-12-28T22:51:14.714Z",
   "total": 11,
   "discovered": null,
   "parsed": 11,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 11,
-  "durationMs": 19494,
-  "avgDurationMs": 19494,
+  "durationMs": 23470,
+  "avgDurationMs": 23470,
   "durationHistory": [
-    19494
+    23470
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Principal-Software-Engineer-Mobile-SDK-Tooling-&-On%E2%80%91Device-Computer-Vision-%28iOSAndroid%29/1393025833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:04.858Z",
+      "crawledAt": "2026-12-28T22:50:54.808Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -75,7 +75,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:28:04.858Z",
+      "validThrough": "2027-01-27T22:50:54.808Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -98,7 +98,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Electronics-Engineer/1468884133/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:04.490Z",
+      "crawledAt": "2026-12-28T22:50:54.421Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -135,7 +135,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T10:28:04.490Z",
+      "validThrough": "2027-03-23T22:50:54.421Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -158,7 +158,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Senior-Patent-Counsel/1448011633/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:04.128Z",
+      "crawledAt": "2026-12-28T22:50:54.035Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -195,7 +195,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:28:04.128Z",
+      "validThrough": "2027-01-27T22:50:54.035Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Apprenti%28e%29-employ%C3%A9%28e%29-de-commerce/1458129633/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:28:03.680Z",
+      "crawledAt": "2026-12-28T22:50:53.635Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -255,7 +255,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T10:28:03.680Z",
+      "validThrough": "2027-02-15T22:50:53.635Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -278,7 +278,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Apprenti%C2%B7e-op%C3%A9rateur%C2%B7rice-en-informatique-CFC-%28HF%29/1467663833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:28:03.310Z",
+      "crawledAt": "2026-12-28T22:50:53.275Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -315,7 +315,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:28:03.310Z",
+      "validThrough": "2027-03-18T22:50:53.275Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -338,7 +338,7 @@
       "url": "https://jobs.sicpa.com/job/Chavornay-Apprenti%28e%29-logisticien%28ne%29/1458132733/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:28:02.929Z",
+      "crawledAt": "2026-12-28T22:50:52.894Z",
       "addressLocality": "Chavornay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -361,7 +361,7 @@
       "salarySource": "estimated",
       "streetAddress": "Chavornay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:28:02.929Z",
+      "validThrough": "2027-02-15T22:50:52.894Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -383,7 +383,7 @@
       "url": "https://jobs.sicpa.com/job/Chavornay-Op%C3%A9rateur-de-logistique-confirm%C3%A9/1400431333/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:28:02.553Z",
+      "crawledAt": "2026-12-28T22:50:52.530Z",
       "addressLocality": "Chavornay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -406,7 +406,7 @@
       "salarySource": "estimated",
       "streetAddress": "Chavornay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:28:02.553Z",
+      "validThrough": "2027-01-27T22:50:52.530Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -429,7 +429,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Sales-Order-&-Export-Coordinator/1465594333/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:02.154Z",
+      "crawledAt": "2026-12-28T22:50:52.122Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -466,7 +466,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T10:28:02.154Z",
+      "validThrough": "2027-03-11T22:50:52.122Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -488,7 +488,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Senior-Full-Stack-Software-Engineer/1461873833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:01.782Z",
+      "crawledAt": "2026-12-28T22:50:51.754Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -525,7 +525,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T10:28:01.782Z",
+      "validThrough": "2027-02-28T22:50:51.754Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -548,7 +548,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Legal-Trainee/1462463833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:01.348Z",
+      "crawledAt": "2026-12-28T22:50:51.362Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -585,7 +585,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T10:28:01.348Z",
+      "validThrough": "2027-03-02T22:50:51.362Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -608,7 +608,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Physical-Security-Officer/1462417633/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:28:00.891Z",
+      "crawledAt": "2026-12-28T22:50:50.985Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -631,7 +631,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:28:00.891Z",
+      "validThrough": "2027-03-02T22:50:50.985Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -642,5 +642,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

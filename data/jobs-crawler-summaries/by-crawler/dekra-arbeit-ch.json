@@ -1,7 +1,7 @@
 {
   "key": "dekra-arbeit-ch",
   "label": "DEKRA Arbeit Schweiz AG",
-  "generatedAt": "2026-12-28T10:02:41.522Z",
+  "generatedAt": "2026-12-28T22:33:14.515Z",
   "total": 8,
   "discovered": 9,
   "parsed": 8,
@@ -87,19 +87,19 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 6,
-  "durationMs": 27914,
-  "avgDurationMs": 27914,
+  "unchangedCount": 7,
+  "durationMs": 29306,
+  "avgDurationMs": 29306,
   "durationHistory": [
-    27914
+    29306
   ],
   "newJobs": [],
   "updatedJobs": [
     {
       "id": "dekra-arbeit-ch-0d6d3f25e0b2",
-      "slug": "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart",
+      "slug": "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart-cca236c00d",
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
       "companyDomain": "dekra-arbeit.ch",
@@ -109,7 +109,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-automatiker-job-in-landquart/1b5ecbda-cc68-4ba4-880f-75618d005a78?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.629Z",
+      "crawledAt": "2026-12-28T22:33:02.174Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -132,7 +132,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:02:30.629Z",
+      "validThrough": "2027-03-21T22:33:02.174Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -141,10 +141,13 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "dekra-arbeit-ch-b7ec4c4549c1",
-      "slug": "m-f-d-dekra-arbeit-schweiz-ag-domat-ems",
+      "slug": "m-f-d-dekra-arbeit-schweiz-ag-domat-ems-graubunden",
       "company": "DEKRA Arbeit Schweiz AG",
       "companyKey": "dekra-arbeit-ch",
       "companyDomain": "dekra-arbeit.ch",
@@ -154,7 +157,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.628Z",
+      "crawledAt": "2026-12-28T22:33:02.173Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -177,7 +180,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:02:30.628Z",
+      "validThrough": "2027-03-22T22:33:02.173Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -186,10 +189,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "dekra-arbeit-ch-1de849852abe",
       "slug": "cooperazione-con-la-manutenzione-del-giardino-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
@@ -202,7 +202,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.628Z",
+      "crawledAt": "2026-12-28T22:33:02.173Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -225,7 +225,7 @@
       "salaryMax": 86500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:02:30.628Z",
+      "validThrough": "2027-03-18T22:33:02.173Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -247,7 +247,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.627Z",
+      "crawledAt": "2026-12-28T22:33:02.172Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -270,7 +270,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:02:30.627Z",
+      "validThrough": "2027-03-07T22:33:02.172Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -292,7 +292,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.626Z",
+      "crawledAt": "2026-12-28T22:33:02.171Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -315,7 +315,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:02:30.626Z",
+      "validThrough": "2027-03-20T22:33:02.171Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -337,7 +337,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.626Z",
+      "crawledAt": "2026-12-28T22:33:02.171Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -360,7 +360,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:02:30.626Z",
+      "validThrough": "2027-03-07T22:33:02.171Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -382,7 +382,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.625Z",
+      "crawledAt": "2026-12-28T22:33:02.170Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -405,7 +405,7 @@
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T10:02:30.625Z",
+      "validThrough": "2027-03-13T22:33:02.170Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -427,7 +427,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:02:30.622Z",
+      "crawledAt": "2026-12-28T22:33:02.167Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -450,7 +450,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:02:30.622Z",
+      "validThrough": "2027-03-11T22:33:02.167Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -461,5 +461,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

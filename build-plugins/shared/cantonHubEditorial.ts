@@ -321,7 +321,7 @@ export function buildCantonHubEditorial(opts: CantonHubEditorialOpts): string[] 
     out.push(
       `La sezione <strong>offerte lavoro Ticino</strong> raccoglie annunci con informazioni sul ruolo e sulla sede, quando presenti nella fonte. Apri la pagina originale per leggere le condizioni pubblicate dal datore di lavoro e controllare se l’annuncio è ancora disponibile.`,
       `I dettagli mostrati possono includere data di pubblicazione, azienda, località e requisiti. La completezza dipende dalla fonte: verifica sulla pagina originale le informazioni necessarie per valutare e inviare la candidatura.`,
-      `Le condizioni per lavorare in Svizzera dipendono dalla situazione personale. Per verificare autorizzazioni, requisiti e procedura applicabili, consulta le informazioni ufficiali della <a class="s-676LjN" href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt.html" rel="noopener noreferrer">Segreteria di Stato della migrazione (SEM)</a>; questa pagina non determina quale autorizzazione si applichi.`,
+      `Le condizioni per lavorare in Svizzera dipendono dalla situazione personale. Per verificare autorizzazioni, requisiti e procedura applicabili, consulta le informazioni ufficiali della <a class="s-676LjN" href="https://www.sem.admin.ch/it/lavorare-in-svizzera" rel="noopener noreferrer">Segreteria di Stato della migrazione (SEM)</a>; questa pagina non determina quale autorizzazione si applichi.`,
       `Puoi usare la ricerca e i filtri disponibili per esplorare gli annunci. La lingua della pagina o di una traduzione non indica le lingue richieste dal datore: controlla i requisiti espliciti nella fonte originale o chiedi conferma all’azienda.`,
       `<p class="s-M4r-xq">Fonte: <a class="s-676LjN" href="${secoHomepageUrl}" rel="noopener">SECO - Segretariato di Stato dell'economia</a></p>`,
     );
@@ -343,7 +343,7 @@ export function buildCantonHubEditorial(opts: CantonHubEditorialOpts): string[] 
       `<details class="s-01GpQM"><summary class="s-qAjSfB">Domande frequenti sulla ricerca lavoro in Ticino</summary><div class="s-4vhLHi">` +
       `<p class="s-F2hp6o"><strong>Gli annunci raccolti sono ancora disponibili?</strong> La disponibilità può cambiare: controlla la pagina originale prima di candidarti.</p>` +
       `<p class="s-F2hp6o"><strong>Come posso confrontare gli annunci in Ticino?</strong> Esamina mansioni, sede, orari e requisiti riportati nella fonte originale. Le informazioni disponibili possono variare da un annuncio all’altro.</p>` +
-      `<p class="s-F2hp6o"><strong>Dove verifico le autorizzazioni per lavorare in Svizzera?</strong> Dipendono dalla situazione personale. Consulta le informazioni ufficiali della <a class="s-676LjN" href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt.html" rel="noopener noreferrer">SEM</a> per verificare requisiti e procedura; questa pagina non stabilisce quale autorizzazione si applichi.</p>` +
+      `<p class="s-F2hp6o"><strong>Dove verifico le autorizzazioni per lavorare in Svizzera?</strong> Dipendono dalla situazione personale. Consulta le informazioni ufficiali della <a class="s-676LjN" href="https://www.sem.admin.ch/it/lavorare-in-svizzera" rel="noopener noreferrer">SEM</a> per verificare requisiti e procedura; questa pagina non stabilisce quale autorizzazione si applichi.</p>` +
       `<p class="s-F2hp6o"><strong>La lingua dell’annuncio tradotto indica le lingue richieste?</strong> No. Controlla i requisiti linguistici espliciti nell’annuncio originale o chiedi conferma al datore di lavoro.</p>` +
       `<p class="s-F2hp6o"><strong>Come verifico la retribuzione?</strong> Consulta gli importi e le condizioni indicati dal datore nella fonte originale. Questa pagina non stima il salario del ruolo.</p>` +
       `<p class="s-F2hp6o"><strong>Come ritrovare gli annunci che mi interessano?</strong> Usa gli strumenti di ricerca disponibili e verifica sempre i dettagli e la disponibilità sulla pagina originale.</p>` +
@@ -463,25 +463,25 @@ function workAuthorizationParagraph(locale: ArchiveHubLocale): string {
       before: 'Per informazioni ufficiali sul permesso G per cittadini UE/AELS, consulta la ',
       link: 'Segreteria di Stato della migrazione (SEM)',
       after: '. Per il tuo caso, verifica requisiti e procedura presso l’autorità competente.',
-      href: 'https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html',
+      href: 'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri',
     },
     en: {
       before: 'For official information about the G permit for EU/EFTA nationals, consult the ',
       link: 'State Secretariat for Migration (SEM)',
       after: '. Check the applicable requirements and process with the competent authority for your situation.',
-      href: 'https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html',
+      href: 'https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters',
     },
     de: {
       before: 'Offizielle Informationen zur G-Bewilligung für EU/EFTA-Staatsangehörige bietet das ',
       link: 'Staatssekretariat für Migration (SEM)',
       after: '. Prüfen Sie die für Ihre Situation geltenden Anforderungen und das Verfahren bei der zuständigen Behörde.',
-      href: 'https://www.sem.admin.ch/sem/de/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html',
+      href: 'https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung',
     },
     fr: {
       before: 'Pour des informations officielles sur le permis G des ressortissants UE/AELE, consultez le ',
       link: 'Secrétariat d’État aux migrations (SEM)',
       after: '. Vérifiez les exigences et la procédure applicables à votre situation auprès de l’autorité compétente.',
-      href: 'https://www.sem.admin.ch/sem/fr/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html',
+      href: 'https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere',
     },
   };
   const text = copy[locale];

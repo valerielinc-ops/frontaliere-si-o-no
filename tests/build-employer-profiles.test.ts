@@ -1,8 +1,24 @@
 // @vitest-environment node
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { foldDeclaredAliases, groupJobsByEmployerSlug, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { buildTrendMap } from '../scripts/build-employer-profiles.mjs';
+
+it('loads the deploy prep entry point in native Node ESM', () => {
+  const entry = new URL('../scripts/build-employer-profiles.mjs', import.meta.url);
+  // Importing exercises the CLI module graph without running its guarded main().
+  execFileSync(process.execPath, [
+    '--input-type=module',
+    '--eval',
+    'await import(process.argv[1]);',
+    entry.href,
+  ], {
+    cwd: fileURLToPath(new URL('..', import.meta.url)),
+    env: { ...process.env, NODE_OPTIONS: '' },
+  });
+});
 
 describe('build-employer-profiles trend map', () => {
   it('preserves removedCount when compacted company arrays are empty', () => {

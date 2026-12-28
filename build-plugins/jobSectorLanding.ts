@@ -25,6 +25,7 @@ import { firstParsableMs } from './shared/firstParsableDate';
 import { assertLocaleTablesComplete, findMissingLocaleTableEntries } from './shared/localeTableCompleteness';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_RE, ARCHITECT_TECH_QUALIFIER_SRC } from './shared/architectTechQualifier';
+import { HEALTH_SECTOR_TITLE_MATCHERS } from './shared/healthSectorTitleMatchers';
 import {
   FRENCH_WAIT_STAFF,
   SERVICE_STAFF_TITLE,
@@ -446,7 +447,7 @@ const SECURITY_SYSTEM_SUFFIX_VETO_SRC =
 const PHARMA_ASSISTANT_SEP_SRC = String.raw`[\p{Pd}\p{Zs}\t]*`;
 
 export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
-  infermieri: /infermier|infermiere|pfleger|pflegepersonal|pflegefach|krankenpfleg|krankensch|nurse|nursing|infirmier|infirmi[eè]re/i,
+  infermieri: HEALTH_SECTOR_TITLE_MATCHERS.infermieri,
   // NOTE: do NOT add 3-letter abbreviations like \bris\b or \blis\b here —
   // they match high-frequency substrings ("Paris", "Polis", random IT/EN
   // tokens) and inflate the count by ~10× with false positives. Instead,
@@ -480,7 +481,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // — and the closed compound — "Operatori Sociosanitari". The role-noun
   // group now spells the optional `/suffix` out and the join is optional.
   oss:
-    /operat(?:ore|rice|ori|rici)(?:\/\w+)?[ -]socio[ -]?(?:sanitar|assistenz)|socio[ -]?sanitari|\boss\b|\bosa\b|healthcare[ -]assistant|nursing[ -]assistant|nurse[ -]aide|pflegeassistent|pflegehelfer|fachperson[ -]gesundheit|aide[ -]soignant|aide[ -]a[ -]domicile|auxiliaire[ -]de[ -]vie/i,
+    HEALTH_SECTOR_TITLE_MATCHERS.oss,
   logistica:
     /logistic[ao]|logistico|logisticien|logistique|magazzin|magazziner|warehouse|warehouseman|lagerist|lagerlogistik|logistiker|carrellis|fork[ -]?lift|carrelli[ -]elevator|spediz|spedizionier|shipping[ -]clerk|customs[ -]broker|forwarder|spediteur|cargo[ -]handler/i,
   apprendistato:

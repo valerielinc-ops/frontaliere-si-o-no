@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "progetto-eiger-palace-lugano-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/progetto-eiger-palace-lugano-2026/",
-      "ts": "2026-05-08T08:12:53.737Z",
-      "seed": true
-    },
-    {
-      "id": "cartelle-pagamento-cassazione-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/cartelle-pagamento-cassazione-2026/",
-      "ts": "2026-05-08T08:20:33.096Z",
-      "seed": true
-    },
-    {
-      "id": "crd-output-floor-ii-pilastro",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/crd-output-floor-ii-pilastro/",
-      "ts": "2026-05-08T08:28:50.106Z",
-      "seed": true
-    },
-    {
-      "id": "ultimo-svizzero-rientra-incendio-crans-montana",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/ultimo-svizzero-rientra-incendio-crans-montana/",
-      "ts": "2026-05-08T08:35:41.511Z",
-      "seed": true
-    },
-    {
       "id": "universita-insubria-premia-frontalieri",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/universita-insubria-premia-frontalieri/",
       "ts": "2026-05-08T08:48:35.030Z",
@@ -7397,6 +7373,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Una guida sui redditi esteri si legge partendo dal riferimento che cita.",
       "copyCta": "Consulta la fonte indicata nella guida."
+    },
+    {
+      "id": "assunzione-ue-aels-breve",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/assunzione-ue-aels-breve/",
+      "ts": "2026-12-28T22:44:21.366Z",
+      "fbPostId": "951226518080080_122135239857272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "bellinzona-ferito-lite",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/bellinzona-ferito-lite/",
+      "ts": "2026-12-28T22:44:28.207Z",
+      "fbPostId": "951226518080080_122135239893272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "distacco-ore-lavoro",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/distacco-ore-lavoro/",
+      "ts": "2026-12-28T22:44:35.242Z",
+      "fbPostId": "951226518080080_122135239929272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "astuti-sangiano-treno-merci",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/astuti-sangiano-treno-merci/",
+      "ts": "2026-12-28T22:44:40.578Z",
+      "fbPostId": "951226518080080_122135239947272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
     }
   ]
 }

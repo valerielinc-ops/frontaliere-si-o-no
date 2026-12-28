@@ -6,7 +6,7 @@ import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import type { UserProfileData } from '@/components/pages/UserProfile';
-import { useTranslation } from '@/services/i18n';
+import { useTranslation, type Locale } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import ComparisonBlocks from '@/components/shared/ComparisonBlocks';
 import { PERMIT_COMPARISON_PATH, renderPermitComparison } from '@/build-plugins/comparisons/permitComparison';
@@ -19,6 +19,14 @@ import { lppCoordinatedSalaryCHF } from '@/services/pensionParameters';
 import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
 import { DEFAULT_EXCHANGE_RATE, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
+
+// SEM page on the EU/EFTA G permit, one address per language.
+const SEM_G_PERMIT_URL: Record<Locale, string> = {
+ it: 'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri',
+ en: 'https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters',
+ de: 'https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung',
+ fr: 'https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere',
+};
 
 // ── G permit type ──
 type GPermitType = 'new_within_20km' | 'new_beyond_20km' | 'old';
@@ -407,13 +415,13 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  const officialResources = useMemo(
  () => [
  { label: t('permitCompare.docs.linkTi'), url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/accordo-tra-la-svizzera-e-litalia-sullimposizione-dei-lavoratori-frontalieri' },
- { label: t('permitCompare.docs.linkSem'), url: 'https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html' },
+ { label: t('permitCompare.docs.linkSem'), url: SEM_G_PERMIT_URL[locale] },
  { label: t('permitCompare.docs.linkCh'), url: 'https://www.ch.ch/it/stranieri-in-svizzera/lavorare-in-svizzera/' },
  { label: t('permitCompare.docs.linkAire'), url: 'https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/aire_0/' },
  { label: t('permitCompare.docs.linkInps'), url: 'https://www.inps.it/it/it/inps-comunica/dossier/la-naspi/naspi-per-lavoratori-migranti.html' },
  { label: t('permitCompare.docs.linkFaq'), url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/informazioni-sullimposte-alla-fonte' },
  ],
- [t, translationRevision]
+ [t, locale, translationRevision]
  );
 
  const rows: { label: string; gVal: number; bVal: number }[] = [
