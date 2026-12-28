@@ -36,34 +36,8 @@ export const ROAD_EVENTS_SCHEMA_VERSION = 1;
 /** Record types, in display priority (a situation that closes AND has works is a closure). */
 export const ROAD_EVENT_TYPES = Object.freeze(['chiusura', 'cantiere', 'traffico', 'tp']);
 
-export const ROAD_EVENTS_USER_AGENT =
-  'frontaliereticino-road-events/1.0 (+https://frontaliereticino.ch)';
-
-export const DATEX_SITUATIONS_URL =
-  'https://api.opentransportdata.swiss/TDP/Soap_Datex2/TrafficSituations/Pull';
-export const DATEX_SOAP_ACTION =
-  'http://opentransportdata.swiss/TDP/Soap_Datex2/Pull/v1/pullTrafficMessages';
-
-/** SOAP pull body (DATEX II 2.3, opentransportdata.swiss cookbook). */
-export function datexPullRequestBody() {
-  return `<?xml version="1.0" encoding="utf-8"?>
-<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-  <soap:Body>
-    <d2LogicalModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" xmlns="http://datex2.eu/schema/2/2_0">
-      <exchange>
-        <supplierIdentification><country>ch</country><nationalIdentifier>frontaliereticino</nationalIdentifier></supplierIdentification>
-        <subscription>
-          <operatingMode>operatingMode1</operatingMode>
-          <subscriptionStartTime>2025-01-01T00:00:00+00:00</subscriptionStartTime>
-          <subscriptionState>active</subscriptionState>
-          <updateMethod>singleElementUpdate</updateMethod>
-          <target><address></address><protocol>http</protocol></target>
-        </subscription>
-      </exchange>
-    </d2LogicalModel>
-  </soap:Body>
-</soap:Envelope>`;
-}
+export const ROAD_EVENTS_USER_AGENT = 'data-check/1.0';
+export { DATEX_SITUATIONS_URL, DATEX_SOAP_ACTION, datexPullRequestBody } from './astra-situations.mjs';
 
 /**
  * Cantonal feeds. Verified 2026-10-05: HTTP 200, robots.txt of each host does
@@ -508,8 +482,14 @@ function headline(text) {
  * `horizonDays`; drops those whose canton cannot be resolved (counted in
  * `stats.unresolved`, so the collector can print the coverage every run).
  */
-export function parseDatexSituations(xml, { gazetteer, toGroup = (c) => c, now = new Date(), horizonDays = 14 } = {}) {
-  const observedAt = now.toISOString();
+export function parseDatexSituations(xml, {
+  gazetteer,
+  toGroup = (c) => c,
+  now = new Date(),
+  observedAt = now,
+  horizonDays = 14,
+} = {}) {
+  const observedAtIso = observedAt instanceof Date ? observedAt.toISOString() : new Date(observedAt).toISOString();
   const nowMs = now.getTime();
   const horizonMs = nowMs + horizonDays * 86_400_000;
   const stats = { situations: 0, expired: 0, unresolved: 0, kept: 0 };
@@ -531,7 +511,7 @@ export function parseDatexSituations(xml, { gazetteer, toGroup = (c) => c, now =
       for (const s of starts) if (s && (!validFrom || s < validFrom)) validFrom = s;
       for (const e of ends) if (e && (!validTo || e > validTo)) validTo = e;
     }
-    if ((validTo && Date.parse(validTo) < nowMs) || (validFrom && Date.parse(validFrom) > horizonMs)) {
+    if ((validTo && Date.parse(validTo) <= nowMs) || (validFrom && Date.parse(validFrom) > horizonMs)) {
       stats.expired += 1;
       continue;
     }
@@ -566,7 +546,7 @@ export function parseDatexSituations(xml, { gazetteer, toGroup = (c) => c, now =
       validTo,
       publishedAt: null,
       source: 'astra-datex2',
-      observedAt,
+      observedAt: observedAtIso,
       ...(Number.isFinite(lat) && Number.isFinite(lng) && plainText(firstTag(situation, 'latitude') ?? '') !== ''
         ? { geo: { lat, lng } }
         : {}),

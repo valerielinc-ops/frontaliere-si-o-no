@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  applyAstraPublication, parseAstraSituations, projectAstraCrossingNotices,
+  applyAstraPublication,
+  parseAstraSituations,
+  projectAstraCrossingNotices,
+  projectAstraRoadNotices,
 } from '../scripts/lib/astra-situations.mjs';
 
 const now = Date.now();
@@ -63,6 +66,22 @@ const show = (state: ReturnType<typeof full>['state'], at = now) =>
   projectAstraCrossingNotices(state, { now: at, resolveLocation: match });
 
 describe('ASTRA DATEX II offline replay', () => {
+  it('keeps only the verified A2 corridor and San Bernardino A13 notices, with exact cantons', () => {
+    const { state } = full([
+      situation('a2-corridor', record('1', { title: 'A2 Chiasso -> S. Gottardo: lavori' })),
+      situation('a2-outside', record('2', { title: 'A2 Luzern verso Basel: lavori' })),
+      situation('a13-san-bernardino', record('3', { title: 'A13 San Bernardino verso Mesocco: traffico' })),
+      situation('a13-locarno', record('4', { title: 'A13 Ascona verso Locarno: lavori' })),
+      situation('revoked', record('5', { title: 'A2 Airolo: Revocato', cancel: true })),
+      situation('natural-end', record('6', { title: 'A2 Chiasso: lavori terminati', end: 0 })),
+    ].join(''));
+
+    expect(projectAstraRoadNotices(state, { now })).toMatchObject([
+      { road: 'A13', cantons: ['GR'], situationId: 'a13-san-bernardino' },
+      { road: 'A2', cantons: ['TI', 'UR'], situationId: 'a2-corridor' },
+    ]);
+  });
+
   it('projects the two works, excludes the revoked queue and ignores the misleading locality', () => {
     const { state } = full([
       situation('chiasso', record('1')),
@@ -160,9 +179,18 @@ describe('ASTRA shadow on the canton collector full', () => {
     vi.useRealTimers();
   });
 
-  async function collect(xml: string, enabled: string | undefined) {
+  async function collect(
+    xml: string,
+    enabled: string | undefined,
+    expectedExit = 0,
+    functionEnabled = false,
+    rcReady = true,
+  ) {
     vi.resetModules();
     vi.stubEnv(flag, enabled);
+    vi.stubEnv('ASTRA_ROAD_EVENTS_FUNCTION_ENABLED', functionEnabled ? 'true' : 'false');
+    vi.stubEnv('ASTRA_REMOTE_CONFIG_READY', rcReady ? 'true' : 'false');
+    vi.stubEnv('GITHUB_ACTIONS', 'true');
     vi.stubEnv('OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN', 'synthetic-only');
     vi.setSystemTime(now);
     const reads = new Map<string, object>([
@@ -187,8 +215,29 @@ describe('ASTRA shadow on the canton collector full', () => {
     });
     const writes = vi.fn();
     const reserve = vi.fn(async () => ({ allowed: true }));
+    let privateSnapshot: Record<string, unknown> | null = null;
+    const privateRef = {
+      get: async () => ({ exists: privateSnapshot !== null, data: () => privateSnapshot }),
+    };
+    const privateDb = {
+      collection: () => ({ doc: () => privateRef }),
+      runTransaction: async (operation: (transaction: {
+        get: typeof privateRef.get,
+        set: (_ref: typeof privateRef, value: Record<string, unknown>) => void,
+      }) => Promise<unknown>) => {
+        let next: Record<string, unknown> | null = null;
+        const result = await operation({ get: privateRef.get, set: (_ref, value) => { next = value; } });
+        if (next !== null) privateSnapshot = next;
+        return result;
+      },
+    };
     vi.doMock('../scripts/lib/atomic-write-json.mjs', () => ({ writeJsonAtomic: writes }));
     vi.doMock('../functions/src/trafficProviderMesh.js', () => ({ reserveTrafficProviderRequest: reserve }));
+    vi.doMock('../functions/src/newsletterResendWebhookCore.js', () => ({ getAdminDb: () => privateDb }));
+    if (functionEnabled) {
+      const { storeAstraFullSnapshot } = await import('../functions/src/astraRoadEvents.js');
+      await storeAstraFullSnapshot(privateDb, xml, { requestedAt: now, fetchedAt: now });
+    }
     const transport = vi.fn(async (_url: string, options: RequestInit) => options.method === 'POST'
       ? new Response(xml) : new Response('', { status: 503 }));
     vi.stubGlobal('fetch', transport);
@@ -197,10 +246,15 @@ describe('ASTRA shadow on the canton collector full', () => {
     const exit = vi.spyOn(process, 'exit').mockImplementation(() => { throw done; });
     try {
       await expect(import('../scripts/collect-road-events.mjs')).rejects.toBe(done);
-      expect(exit).toHaveBeenCalledWith(0);
-      expect(reserve).toHaveBeenCalledExactlyOnceWith('opentransportdata', 'traffic-situations');
-      expect(transport.mock.calls.filter(([, options]) => options.method === 'POST')).toHaveLength(1);
-      expect(writes).toHaveBeenCalledTimes(2);
+      expect(exit).toHaveBeenCalledWith(expectedExit);
+      const shouldPull = !functionEnabled && rcReady;
+      expect(reserve).toHaveBeenCalledTimes(shouldPull ? 1 : 0);
+      if (shouldPull) {
+        expect(reserve).toHaveBeenCalledExactlyOnceWith('opentransportdata', 'traffic-situations');
+      }
+      expect(transport.mock.calls.filter(([, options]) => options.method === 'POST'))
+        .toHaveLength(shouldPull ? 1 : 0);
+      expect(writes).toHaveBeenCalledTimes(expectedExit === 0 ? 2 : 0);
       return {
         requests: transport.mock.calls.map(([url, options]) => [url, options.method]),
         outputs: writes.mock.calls.map(([path, payload]) => [path, JSON.stringify(payload)]),
@@ -230,10 +284,27 @@ describe('ASTRA shadow on the canton collector full', () => {
     expect(on.shadow[0]).not.toMatch(/test-only-private-id|Chiasso|<s:Envelope|http/u);
 
     // The canton parser accepts the legacy tag layout despite a wrong namespace.
-    const bad = await collect(xml.replace('http://datex2.eu/schema/2/2_0', 'https://example.test/'), 'true');
-    expect(bad.outputs).toEqual(off.outputs);
+    const bad = await collect(xml.replace('http://datex2.eu/schema/2/2_0', 'https://example.test/'), 'true', 1);
+    expect(bad.outputs).toEqual([]);
     expect(bad.requests).toEqual(off.requests);
-    expect(bad.shadow).toEqual(['[collect-road-events] astra-shadow: parse-or-reduce-failed']);
+    expect(bad.shadow).toEqual([]);
+  });
+
+  it('switches the legacy collector to the private Function snapshot without dropping canton source collection', async () => {
+    const xml = document(situation('test-only-private-id', record('1', { title: 'Lavori Chiasso' })));
+    const switched = await collect(xml, undefined, 0, true);
+    expect(switched.requests.filter(([, method]) => method === 'POST')).toEqual([]);
+    expect(switched.requests.filter(([, method]) => method !== 'POST').length).toBeGreaterThan(0);
+    expect(switched.outputs.map(([path]) => path.match(/(?:public\/)?data\/road-events\.json$/u)?.[0]))
+      .toEqual(['data/road-events.json', 'public/data/road-events.json']);
+  });
+
+  it('keeps canton requests running but makes no ASTRA request when Remote Config is unavailable', async () => {
+    const xml = document(situation('test-only-private-id', record('1', { title: 'Lavori Chiasso' })));
+    const unavailable = await collect(xml, undefined, 1, false, false);
+    expect(unavailable.requests.filter(([, method]) => method === 'POST')).toEqual([]);
+    expect(unavailable.requests.filter(([, method]) => method !== 'POST').length).toBeGreaterThan(0);
+    expect(unavailable.outputs).toEqual([]);
   });
 
   it('declares a site-only flag without putting it into either scoped loader group', async () => {

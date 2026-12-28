@@ -3,6 +3,7 @@ import {
   assessWebcamWaitBaseline,
   buildTrafficProviderChain,
   computeProviderBudgetDecision,
+  computeProviderRateDecision,
   estimateWebcamWait,
   getTrafficSegmentTravelTimes,
   parseProviderBudget,
@@ -126,6 +127,38 @@ describe('traffic provider mesh', () => {
     expect(parseProviderBudget('1000', 12)).toBe(1000);
   });
 
+  it('keeps the contractual ASTRA rate and applies a separate ten-minute single-producer dedupe window', () => {
+    const rateLimit = providerQuotaDefinition('opentransportdata', 'traffic-situations').rateLimit;
+    expect(rateLimit).toEqual({ maxPerMinute: 5, minIntervalMs: 12_500, dedupeIntervalMs: 600_000 });
+    const lastRequestAtMs = 100_000;
+    expect(computeProviderRateDecision({
+      lastRequestAtMs,
+      nowMs: lastRequestAtMs + 599_999,
+      rateLimit,
+      reservationExists: true,
+    })).toEqual({ allowed: false, reason: 'dedupe-window', retryAfterMs: 1 });
+    expect(computeProviderRateDecision({
+      lastRequestAtMs,
+      nowMs: lastRequestAtMs + 600_000,
+      rateLimit,
+      reservationExists: true,
+    })).toEqual({ allowed: true });
+
+    const contractualOnly = { maxPerMinute: 5, minIntervalMs: 12_500 };
+    expect(computeProviderRateDecision({
+      lastRequestAtMs,
+      nowMs: lastRequestAtMs + 12_499,
+      rateLimit: contractualOnly,
+      reservationExists: true,
+    })).toMatchObject({ allowed: false, reason: 'rate-limit' });
+    expect(computeProviderRateDecision({
+      lastRequestAtMs,
+      nowMs: lastRequestAtMs + 12_500,
+      rateLimit: contractualOnly,
+      reservationExists: true,
+    })).toEqual({ allowed: true });
+  });
+
   it('clamps every provider cap to a conservative free-tier ceiling', () => {
     expect(providerQuotaDefinition('tomtom', 'route', {
       TOMTOM_ROUTING_MONTHLY_BUDGET: '999999',
@@ -142,6 +175,8 @@ describe('traffic provider mesh', () => {
         rateLimit: { maxPerMinute: 5, minIntervalMs: 12_500 },
       });
     }
+    expect(providerQuotaDefinition('opentransportdata', 'traffic-lights').rateLimit)
+      .toEqual({ maxPerMinute: 5, minIntervalMs: 12_500 });
     expect(providerQuotaDefinition('stadia').unitCost).toBe(20);
     expect(providerQuotaDefinition('graphhopper').rateLimit).toEqual({
       maxPerMinute: 20,

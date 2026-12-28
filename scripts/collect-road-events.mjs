@@ -47,6 +47,12 @@ import {
   parseFeedItems,
   validateRoadEventsPayload,
 } from './lib/road-events.mjs';
+import { parseAstraSituations } from './lib/astra-situations.mjs';
+import {
+  ASTRA_ROAD_EVENTS_MAX_AGE_MS,
+  readAstraFullSnapshot,
+  storeAstraFullSnapshot,
+} from '../functions/src/astraRoadEvents.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -86,38 +92,101 @@ async function reserveDatexRequest() {
   return { allowed: false, reason: 'rate-limit' };
 }
 
+async function getAstraSnapshotDb() {
+  const { getAdminDb } = await import('../functions/src/newsletterResendWebhookCore.js');
+  return getAdminDb();
+}
+
 async function collectDatex({ now, gazetteer, toGroup }) {
-  const token = process.env.OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN;
-  if (!token) return { id: 'astra-datex2', status: 'skipped', reason: 'OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN not set', events: [] };
-  const reservation = await reserveDatexRequest();
-  if (!reservation?.allowed) {
-    return { id: 'astra-datex2', status: 'skipped', reason: `quota guard: ${reservation?.reason ?? 'blocked'}`, events: [] };
+  const remoteConfigReady = process.env.GITHUB_ACTIONS === 'true'
+    ? process.env.ASTRA_REMOTE_CONFIG_READY === 'true'
+    : process.env.ASTRA_REMOTE_CONFIG_READY !== 'false';
+  if (!remoteConfigReady) {
+    return { id: 'astra-datex2', status: 'error', reason: 'Remote Config unavailable; ASTRA pull disabled', events: [] };
   }
-  const shadowEnabled = process.env.ASTRA_ROAD_EVENTS_SHADOW_ENABLED === 'true';
-  const requestedAt = shadowEnabled ? Date.now() : null;
-  const xml = await fetchText(
-    DATEX_SITUATIONS_URL,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'text/xml; charset=utf-8',
-        SOAPAction: DATEX_SOAP_ACTION,
-        'User-Agent': ROAD_EVENTS_USER_AGENT,
+  const functionEnabled = process.env.ASTRA_ROAD_EVENTS_FUNCTION_ENABLED === 'true';
+  let xml;
+  let requestedAt;
+  let fetchedAt;
+
+  if (functionEnabled) {
+    const read = await readAstraFullSnapshot(await getAstraSnapshotDb(), {
+      now: Date.now(),
+      maxAgeMs: ASTRA_ROAD_EVENTS_MAX_AGE_MS,
+    });
+    if (read.status !== 'ok' || !read.snapshot) {
+      return {
+        id: 'astra-datex2',
+        status: 'error',
+        reason: `private ASTRA snapshot ${read.status}`,
+        events: [],
+      };
+    }
+    ({ xml, requestedAt, fetchedAt } = read.snapshot);
+  } else {
+    const token = process.env.OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN;
+    if (!token) {
+      return {
+        id: 'astra-datex2',
+        status: 'error',
+        reason: 'OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN not set',
+        events: [],
+      };
+    }
+    const reservation = await reserveDatexRequest();
+    if (!reservation?.allowed) {
+      return {
+        id: 'astra-datex2',
+        status: 'error',
+        reason: `quota guard: ${reservation?.reason ?? 'blocked'}`,
+        events: [],
+      };
+    }
+    requestedAt = Date.now();
+    xml = await fetchText(
+      DATEX_SITUATIONS_URL,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'text/xml; charset=utf-8',
+          SOAPAction: DATEX_SOAP_ACTION,
+          'User-Agent': ROAD_EVENTS_USER_AGENT,
+        },
+        body: datexPullRequestBody(),
       },
-      body: datexPullRequestBody(),
-    },
-    DATEX_TIMEOUT_MS,
-  );
-  const { events, stats } = parseDatexSituations(xml, { gazetteer, toGroup, now });
-  if (stats.situations === 0) throw new Error('response carries zero situations');
+      DATEX_TIMEOUT_MS,
+    );
+    fetchedAt = Date.now();
+    try {
+      const stored = await storeAstraFullSnapshot(await getAstraSnapshotDb(), xml, { requestedAt, fetchedAt });
+      if (!['stored', 'refreshed'].includes(stored.status)) {
+        throw new Error(`snapshot ${stored.status}`);
+      }
+    } catch (error) {
+      if (/^snapshot (?:stale|conflicting|invalid)/u.test(error?.message ?? '')) throw error;
+      log('astra-datex2: private snapshot seed unavailable');
+    }
+  }
+
+  const publication = parseAstraSituations(xml);
+  const { events: parsedEvents, stats } = parseDatexSituations(xml, {
+    gazetteer,
+    toGroup,
+    now,
+    observedAt: new Date(fetchedAt),
+  });
+  const revokedSituationIds = new Set(publication.situations
+    .filter((situation) => situation.revoked)
+    .map((situation) => `astra-datex2:${situation.id}`));
+  const events = parsedEvents.filter((event) => !revokedSituationIds.has(event.id));
   const active = stats.situations - stats.expired;
-  const coverage = active > 0 ? ((stats.kept / active) * 100).toFixed(1) : '0.0';
+  const coverage = active > 0 ? ((events.length / active) * 100).toFixed(1) : '0.0';
   log(
     `astra-datex2: ${stats.situations} situations, ${stats.expired} outside the window, ` +
-      `${stats.kept} located (${coverage}% canton coverage), ${stats.unresolved} dropped (no single canton)`,
+      `${events.length} located (${coverage}% canton coverage), ${stats.unresolved} dropped (no single canton)`,
   );
-  if (requestedAt !== null) {
+  if (process.env.ASTRA_ROAD_EVENTS_SHADOW_ENABLED === 'true') {
     try {
       const { summarizeAstraShadow } = await import('./lib/astra-situations.mjs');
       log('astra-shadow: ' + JSON.stringify(summarizeAstraShadow(xml, { events, stats }, requestedAt, now.getTime())));
@@ -157,7 +226,7 @@ const results = [];
 try {
   results.push(await collectDatex({ now, gazetteer, toGroup }));
 } catch (err) {
-  results.push({ id: 'astra-datex2', status: 'error', reason: err.message, events: [] });
+  results.push({ id: 'astra-datex2', status: 'error', reason: 'ASTRA full pull or snapshot read failed', events: [] });
 }
 for (const feed of ROAD_EVENT_FEEDS) {
   try {
@@ -174,9 +243,19 @@ if (ok.length === 0) {
 
 // Each source records its own last success; a failing source is carried
 // forward from the previous file only while that timestamp is recent.
+const carriedForward = carryForwardFailedSources(results, previousPayload(), { now, maxHours: CARRY_FORWARD_HOURS });
+const safeAstraCarryForward = carriedForward.filter((event) => {
+  if (event.source !== 'astra-datex2') return true;
+  const observedAt = Date.parse(event.observedAt);
+  const validTo = event.validTo ? Date.parse(event.validTo) : null;
+  return Number.isFinite(observedAt)
+    && now.getTime() - observedAt <= ASTRA_ROAD_EVENTS_MAX_AGE_MS
+    && (validTo === null || (Number.isFinite(validTo) && validTo > now.getTime()));
+});
+
 const events = [
   ...results.flatMap((r) => r.events),
-  ...carryForwardFailedSources(results, previousPayload(), { now, maxHours: CARRY_FORWARD_HOURS }),
+  ...safeAstraCarryForward,
 ];
 
 const payload = {

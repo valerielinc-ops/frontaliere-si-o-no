@@ -16,7 +16,13 @@ import { resolveNewsletterTokenPolicy } from './src/lib/newsletterActionToken.js
 import { sendNewsletterConfirmationEmail } from './src/newsletterConfirmationEmail.js';
 import { sendNewsletterWelcomeEmail } from './src/newsletterWelcomeEmail.js';
 import { handleSendCalculatorReport } from './src/sendCalculatorReport.js';
-import { getNewsletterSecrets, getRemoteConfigValue, getAutologinPolicyConfig, getNewsletterTokenPolicyConfig } from './src/remoteConfigSecrets.js';
+import {
+  getNewsletterSecrets,
+  getRemoteConfigValue,
+  getRemoteConfigValueWithinMaxStaleAge,
+  getAutologinPolicyConfig,
+  getNewsletterTokenPolicyConfig,
+} from './src/remoteConfigSecrets.js';
 import { answerContractRequired } from './src/assistedApplicationAnswerConfirmation.js';
 import { answerMemoryEnabled } from './src/assistedApplicationAnswerMemory.js';
 import { handleChatbotInference } from './src/chatbotInference.js';
@@ -206,6 +212,12 @@ import { reapStalePendingPayments } from './src/publisherPendingReapCore.js';
 import { onDocumentCreated, onDocumentWritten } from 'firebase-functions/v2/firestore';
 import * as functionsV1 from 'firebase-functions/v1';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
+import { reserveTrafficProviderRequest } from './src/trafficProviderMesh.js';
+import {
+  ASTRA_ROAD_EVENTS_FLAG,
+  runAstraRoadEventsPoll,
+  serveAstraRoadEvents,
+} from './src/astraRoadEvents.js';
 import {
   handleForwardApplication,
   handleGetApplicationCvUrl,
@@ -791,6 +803,52 @@ export const getTrafficCurrent = onRequest(
  res.status(503).json({ documents: [], error: 'traffic_snapshot_unavailable' });
  }
  },
+);
+
+// One full ASTRA producer. It remains inert until the coordinator enables the
+// Remote Config gate after the private snapshot is seeded by the legacy run.
+export const collectAstraRoadEvents = onSchedule(
+  {
+    region: 'europe-west6',
+    schedule: 'every 10 minutes',
+    timeZone: 'Europe/Zurich',
+    memory: '512MiB',
+    timeoutSeconds: 180,
+    maxInstances: 1,
+  },
+  async () => {
+    let enabled;
+    let token;
+    try {
+      enabled = await getRemoteConfigValueWithinMaxStaleAge(ASTRA_ROAD_EVENTS_FLAG);
+      if (enabled !== 'true') return;
+      token = await getRemoteConfigValueWithinMaxStaleAge('OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN');
+    } catch {
+      console.warn('[collectAstraRoadEvents] Remote Config unavailable; poll skipped');
+      return;
+    }
+    const result = await runAstraRoadEventsPoll({
+      enabled: enabled === 'true',
+      token,
+      db: getAdminDb(),
+      reserve: reserveTrafficProviderRequest,
+    });
+    if (!['stored', 'refreshed'].includes(result.status)) {
+      console.warn('[collectAstraRoadEvents] poll skipped', result.status, result.reason ?? '');
+    }
+  },
+);
+
+// The public route returns only the verified A2/A13 projection. Raw DATEX XML
+// and the private cross-canton snapshot remain in Firestore behind Admin SDK.
+export const getAstraRoadEvents = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '256MiB',
+    timeoutSeconds: 30,
+    cors: ['https://frontaliereticino.ch'],
+  },
+  async (req, res) => serveAstraRoadEvents(req, res, { db: getAdminDb() }),
 );
 
 // Public traffic history aggregate. The browser must not issue six 500-row

@@ -192,6 +192,9 @@ export const RC_TO_ENV = {
   OPENROUTESERVICE_API_KEY:    ['OPENROUTESERVICE_API_KEY'],
   STADIA_API_KEY:              ['STADIA_API_KEY'],
   ASTRA_ROAD_EVENTS_SHADOW_ENABLED:            ['ASTRA_ROAD_EVENTS_SHADOW_ENABLED'],
+  // Missing/empty means the existing GitHub collector remains the legacy
+  // producer. The scheduled Function is inert until the coordinator enables it.
+  ASTRA_ROAD_EVENTS_FUNCTION_ENABLED:           ['ASTRA_ROAD_EVENTS_FUNCTION_ENABLED'],
   // OpenTransportData exposes three separate ASTRA plans. Keep each token and
   // its dashboard-only token hash distinct so the quota ledger cannot mix
   // plans. The LSA token also feeds the legacy collector variable below.
@@ -1212,10 +1215,11 @@ async function main({ onlyEnvKeys = null } = {}) {
   }
 
   // 5. Write output
-  if (isCI && lines.length > 0) {
+  if (isCI) {
     const { appendFileSync } = await import('node:fs');
     const envFile = process.env.GITHUB_ENV;
-    appendFileSync(envFile, lines.join('\n') + '\n');
+    const exported = [...lines, 'ASTRA_REMOTE_CONFIG_READY=true'];
+    appendFileSync(envFile, exported.join('\n') + '\n');
   } else if (!isCI) {
     // Print to stdout for eval
     for (const line of lines) {
@@ -1245,9 +1249,17 @@ if (directInvocation) {
     process.exitCode = 1;
   }
   if (options) {
-    main(options).catch((err) => {
+    main(options).catch(async (err) => {
       console.warn(`⚠️  load-rc-env failed: ${err?.message || 'Unknown error'}`);
       console.warn('   Falling back to environment variables / GH Secrets.');
+      if (process.env.GITHUB_ENV) {
+        try {
+          const { appendFileSync } = await import('node:fs');
+          appendFileSync(process.env.GITHUB_ENV, 'ASTRA_REMOTE_CONFIG_READY=false\n');
+        } catch {
+          // The collector treats an absent readiness marker as fail-closed in CI.
+        }
+      }
       process.exit(0); // Non-blocking — never break the workflow
     });
   }
