@@ -1,4 +1,5 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
+import { TICINO_EMPLOYERS_METADATA } from '../seo/ticinoEmployersMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const enCore: Record<string, string> = {
@@ -3549,7 +3550,8 @@ Rules:
  'seo.borderMap.description': 'Interactive Italy-Switzerland border map: 9 Ticino crossings (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) with latest waiting times, webcams and nearby towns.',
  'seo.livingCH.description': 'Living in Switzerland as a cross-border worker: cost of living, Ticino rents, the LAMal health system, schools, transport, taxes and red tape in one guide.',
  'seo.livingIT.description': 'Living in Italy while working in Switzerland: pros and cons, lower costs, tax deductions, the SSN health system, Italian schools and quality of life.',
- 'seo.companies.description': 'Companies hiring in Ticino: a list by sector (banking, pharma, industry, ICT) with offices in Lugano, Mendrisio and Chiasso and average salaries.',
+ 'seo.companies.title': TICINO_EMPLOYERS_METADATA.en.title,
+ 'seo.companies.description': TICINO_EMPLOYERS_METADATA.en.description,
  'seo.schools.description': 'Guide to schools in Canton Ticino for cross-border families: nursery, kindergarten, primary, middle and high school, with costs, hours and border proximity.',
  'seo.places.description': 'What to visit in Canton Ticino: mountains, lakes, cities, culture, family activities and shopping, with tips for cross-border workers living nearby.',
  'seo.municipalities.description': 'The {borderMunicipalityCount} Italian municipalities on the official list, wholly or partly within 20 km of the Swiss border: map with distances and IRPEF surtax.',

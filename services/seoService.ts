@@ -1216,7 +1216,7 @@ const SEO_SECTION_TITLE_KEY_MAP: Record<string, string> = {
  vita: 'nav.vita',
  livingCH: 'guide.tabs.livingCH',
  livingIT: 'guide.tabs.livingIT',
- companies: 'guide.tabs.companies',
+ companies: 'seo.companies.title',
  schools: 'guide.tabs.schools',
  places: 'guide.tabs.places',
  municipalities: 'guide.tabs.municipalities',

@@ -12,7 +12,6 @@ export const EVERGREEN_FULL = [
   '/tasse-e-pensione/',
   '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/',
   '/vivere-in-ticino/',
-  '/vivere-in-ticino/aziende-svizzera-italiana/',
   '/vivere-in-ticino/attrazioni-svizzera-italiana/',
   '/calcola-stipendio/confronta-retribuzione-ral/',
   '/calcola-stipendio/simula-cambio-residenza/',

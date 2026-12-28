@@ -5,6 +5,7 @@ const frComparatori: Record<string, string> = {
  'companies.totalEmployees': 'Employés',
  'companies.search': 'Rechercher entreprise, ville, secteur...',
  'companies.minEmployees': 'Min. employés',
+ 'companies.sortJobs': 'Offres au Tessin',
  'companies.sortName': 'Nom',
  'companies.sortCity': 'Ville',
  'companies.visitWebsite': 'Visiter le site web',
