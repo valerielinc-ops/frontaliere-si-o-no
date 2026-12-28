@@ -79,15 +79,18 @@ async function main(work) {
   // timed experiment, when enabled, must seed these same service changes in
   // both lanes and explicitly supply their bytes to the receiving stores.
   const env = { GIT_INDEX_FILE: path.join(work, 'proof.index'), GIT_NO_LAZY_FETCH: '1' };
-  git(baseRepo, ['read-tree', BASE], undefined, env);
+  const indexRepo = path.join(work, 'index.git');
+  git(work, ['init', '--bare', '--quiet', indexRepo]);
+  writeFileSync(path.join(indexRepo, 'objects/info/alternates'), path.join(baseRepo, 'objects') + '\n');
+  git(indexRepo, ['read-tree', BASE], undefined, env);
   const remove = (target) => `0 ${'0'.repeat(40)}\t${target}\0`;
   const write = (target, oid, mode) => `${mode} ${oid}\t${target}\0`;
   if (serviceEntries.some((entry) => entry.oid && entry.type !== 'blob')) throw new Error('Unexpected service object type');
   const update = removals.map(remove).join('')
     + additions.map(({ target, oid }) => write(target, oid, '100644')).join('')
     + serviceEntries.map(({ target, oid, mode }) => oid ? write(target, oid, mode) : remove(target)).join('');
-  git(baseRepo, ['update-index', '-z', '--index-info'], update, env);
-  const tree = git(baseRepo, ['write-tree', '--missing-ok'], undefined, env);
+  git(indexRepo, ['update-index', '-z', '--index-info'], update, env);
+  const tree = git(indexRepo, ['write-tree', '--missing-ok'], undefined, env);
   if (tree !== TREE) throw new Error('The planned index does not match the historical tree');
   const listHash = (paths) => createHash('sha256').update(paths.length ? paths.join('\0') + '\0' : '').digest('hex');
   const proof = { artifactLayout, counts, historicalMixedChanged, covered, unmanifested: additions.length - covered, tree,
@@ -96,6 +99,13 @@ async function main(work) {
     unmanifestedOrder: listHash(additions.filter((entry) => !entry.covered).map((entry) => entry.canonical)),
     services: serviceEntries,
   };
+  if (artifactLayout === 'canonical') {
+    const nul = (paths) => paths.length ? paths.join('\0') + '\0' : '';
+    writeFileSync(path.join(work, 'covered.list'), nul(additions.filter((entry) => entry.covered).map((entry) => entry.canonical)));
+    writeFileSync(path.join(work, 'unmanifested.list'), nul(additions.filter((entry) => !entry.covered).map((entry) => entry.canonical)));
+    writeFileSync(path.join(work, 'payload.list'), nul(additions.map((entry) => entry.canonical).sort()));
+    writeFileSync(path.join(work, 'removed.list'), nul(removals));
+  }
   writeFileSync(path.join(work, 'input-proof.json'), JSON.stringify(proof, null, 2) + '\n');
   console.log(JSON.stringify(proof));
 }

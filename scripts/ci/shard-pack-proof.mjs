@@ -119,26 +119,32 @@ export async function prepareShardPayloadProof({
  * Overlay the exact experiment plan on an immutable base commit. This writes
  * one disposable ref and uses no checkout, index, remote, or production ref.
  */
-export async function writeShardProofPack({ repo, sourceRoot, base, additions, removals }) {
+export async function writeShardProofPack({
+  repo, sourceRoot, base, additions, removals, serviceRoot = sourceRoot, serviceAdditions = [],
+}) {
   if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(base)) throw new Error('Expected an exact base commit');
   const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim();
   if (git('cat-file', '-t', base) !== 'commit') throw new Error('Base object must be a commit');
+  const root = await realpath(sourceRoot);
+  const service = await realpath(serviceRoot);
+  const files = [
+    ...additions.map((entry) => ({ ...entry, root })),
+    ...serviceAdditions.map((entry) => ({ ...entry, root: service })),
+  ];
   const targetPaths = new Set();
-  for (const name of [...removals, ...additions.map(({ target }) => target)]) {
+  for (const name of [...removals, ...files.map(({ target }) => target)]) {
     relativePath(name);
     if (targetPaths.has(name)) throw new Error(`Duplicate shard target: ${name}`);
     targetPaths.add(name);
   }
-  for (const { source } of additions) relativePath(source);
-
-  const root = await realpath(sourceRoot);
+  for (const { source } of files) relativePath(source);
   const ref = 'refs/heads/shard-pack-proof';
   if (git('for-each-ref', '--format=%(refname)', ref)) throw new Error('Proof ref already exists');
   const identity = 'Shard Pack Proof <shard-pack-proof@example.invalid> 0 +0000';
   async function* commands() {
     yield `commit ${ref}\ncommitter ${identity}\ndata 0\n\nfrom ${base}\n`;
     for (const target of removals) yield `D ${quoteGitPath(target)}\n`;
-    for (const { source, target } of additions) {
+    for (const { source, target, root } of files) {
       const local = path.join(root, source);
       if (await realpath(local) !== local) throw new Error(`Unexpected symlink for shard source: ${source}`);
       const handle = await open(local, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);

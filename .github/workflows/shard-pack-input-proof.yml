@@ -6,6 +6,7 @@ on:
       - .github/workflows/shard-pack-input-proof.yml
       - scripts/ci/shard-pack-proof.mjs
       - scripts/ci/validate-zurich-shard-proof.mjs
+      - scripts/ci/benchmark-zurich-shard-pack.mjs
 
 permissions:
   actions: read
@@ -15,7 +16,7 @@ jobs:
   zurich-input:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
         with:
@@ -117,3 +118,25 @@ jobs:
           name: zurich-shard-pack-input-proof
           path: ${{ runner.temp }}/zurich-shard-proof/input-proof.json
           if-no-files-found: error
+      - name: Fetch only the full historical receiver base
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/zurich-shard-proof"
+          available=$(df --output=avail -B1 "$RUNNER_TEMP" | tail -1)
+          if (( available < 20 * 1024 * 1024 * 1024 )); then
+            echo "::error::Insufficient space for the receiver base and matched trials"
+            exit 1
+          fi
+          git init --bare -q "$proof/full-base.git"
+          timeout 360 git -C "$proof/full-base.git" fetch --no-tags --depth=1 \
+            https://github.com/valerielinc-ops/frontaliere-zurigo-en.git 9ec202c2eefbe1b172c1b3c7e4958cc464f0410e
+      - name: Measure isolated paired delta and resumable local push trials
+        run: node scripts/ci/benchmark-zurich-shard-pack.mjs "$RUNNER_TEMP/zurich-shard-proof"
+      - name: Upload paired trial metrics, including a completed prefix if available
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: zurich-shard-pack-paired-metrics
+          path: ${{ runner.temp }}/zurich-shard-proof/pack-benchmark.json
+          if-no-files-found: ignore
