@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   FRESH_LINKS_SALT,
+  NOTIFY_SALT,
   freshLinksPercent,
   inFreshLinksGroup,
   isFreshLinksHoldout,
@@ -70,5 +71,11 @@ describe('fresh job links experiment', () => {
     expect(ROTATION_LINKS_SALT).not.toBe(FRESH_LINKS_SALT);
     expect(inRotationLinksGroup('job-1', 33)).toBe(linkBucket('job-1', ROTATION_LINKS_SALT) < 33);
     expect(inRotationLinksGroup('job-1', 0)).toBe(false);
+  });
+
+  it('pins an independent notification cohort salt for S1-5', () => {
+    expect(NOTIFY_SALT).toBe('s1-notify-2026-12');
+    expect(NOTIFY_SALT).not.toBe(FRESH_LINKS_SALT);
+    expect(NOTIFY_SALT).not.toBe(ROTATION_LINKS_SALT);
   });
 });

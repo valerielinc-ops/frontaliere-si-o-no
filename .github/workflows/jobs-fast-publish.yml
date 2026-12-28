@@ -383,6 +383,8 @@ jobs:
     if: needs.publish.outputs.outcome == 'published'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      INDEXING_API_TOPUP_RESERVE: '60'
     environment: shard-secrets-overflow
     concurrency:
       group: indexing-api-jobs-ledger
