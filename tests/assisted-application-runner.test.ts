@@ -360,6 +360,27 @@ describe('draft mode', () => {
     }));
   });
 
+  it.each([
+    { name: 'portal.handoff=posting_closed', portal: { questions: [], documents: [], handoff: 'posting_closed', portalContract: { currentUrl: 'https://www.coople.com/ch/jobs/de/id' } } },
+    { name: 'portalContract.currentUrl=/ch/jobs/de/404', portal: { questions: [], documents: [], portalContract: { currentUrl: 'https://www.coople.com/ch/jobs/de/404' } } },
+  ])('aborts draft with posting_closed when pre-read reports $name', async ({ portal }) => {
+    const postingUrl = 'https://www.coople.com/ch/jobs/de/7b3bf1a3-8cd2-4d09-b3c4-76751698bce0';
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url === JOB_ACTIVE_IDS_URL) return new Response('', { status: 404 });
+      if (url === postingUrl) return new Response(`<main><p>${POSTING}</p><a href="${postingUrl}">Jetzt bewerben</a></main>`, { status: 200, headers: { 'content-type': 'text/html' } });
+      return new Response('', { status: 404 });
+    });
+    const readPortalRequirements = vi.fn(async () => portal);
+
+    await expect(buildDraft({
+      order: { ...order, jobId: 'coople-7b3bf1a3', jobUrl: postingUrl, jobTitle: 'Mitarbeiter', companyName: 'Coople' },
+      orderId: ORDER_ID,
+      flow: { round: 1, answers: {} }, previousDraft: null, cvBuffer: cvPdf(), cvType: 'pdf',
+      codex: fakeCodex(), bucket: fakeBucket(), runKey: KEY, resolve: publicDns, fetchImpl,
+      readPortalRequirements, log: quiet,
+    } as any)).rejects.toMatchObject({ eventType: 'posting_closed' });
+  });
+
   it('keeps Job-Room’s public API formUrl ahead of the linked external advertisement', async () => {
     const id = 'eeeeeeee-ffff-4000-8111-222222222222';
     const jobId = `seco-jobroom-${id}`;

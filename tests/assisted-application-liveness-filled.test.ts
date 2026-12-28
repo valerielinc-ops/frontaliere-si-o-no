@@ -126,11 +126,20 @@ describe('a portal error page as the final address', () => {
   it.each([
     'https://jobs.stadt-zuerich.ch/errorpage/?errortype=Exception',
     'https://www.stadt-zuerich.ch/jobs-404',
+    'https://www.coople.com/ch/jobs/de/404',
     'https://example.test/404',
     'https://example.test/error',
   ])('reads %s as a hard-closed expired_url', (url) => {
     const page = at(url);
     expect(page).toMatchObject({ result: 'expired', code: 'expired_url' });
+    expect(isHardClosed(page)).toBe(true);
+  });
+  it.each([
+    'Dieser Einsatz ist leider nicht mehr verfügbar.',
+    'Questo incarico non è più disponibile.',
+  ])('reads closed assignment phrase %j as hard-closed expired_body', (phrase) => {
+    const page = classifyLiveness({ status: 200, bodyText: `${padding('Aufgaben')}\n${phrase}\n${padding('Profil')}` });
+    expect(page).toMatchObject({ result: 'expired', code: 'expired_body' });
     expect(isHardClosed(page)).toBe(true);
   });
   it.each([

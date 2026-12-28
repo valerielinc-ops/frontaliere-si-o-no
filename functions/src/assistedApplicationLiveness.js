@@ -63,6 +63,7 @@ const HARD_EXPIRED_PATTERNS = [
   /(offerta|annuncio) scadut[oa]/i,
   /candidature (chiuse|non piu accettate)/i,
   /(diese )?stelle (ist )?(leider )?nicht mehr (verfugbar|aktiv|ausgeschrieben|online)/i,
+  /(?:dies(?:e|er|es)\s+)?(?:einsatz|mission|assignment|incarico)\s+(?:ist\s+)?(?:leider\s+)?(?:nicht\s+mehr|n\s*est\s+plus|is\s+no\s+longer|non\s+e\s+piu)\s+(?:verfugbar|disponible|available|disponibile)/i,
   /(stelle|inserat|stellenanzeige|ausschreibung) (ist |wurde )?(bereits )?(abgelaufen|geschlossen|deaktiviert|geloscht)/i,
   /bewerbungsfrist (ist )?abgelaufen/i,
   /die stelle (?:wurde (?:bereits )?besetzt|(?:bereits )?besetzt wurde)/i,
@@ -181,14 +182,14 @@ const BOT_CHALLENGE_PATTERNS = [
   /please complete the security check/i,
 ];
 const EXPIRED_URL_PATTERNS = [/[?&]error=true/i];
-// A portal's own error page as the FINAL path (SuccessFactors `/errorpage/?errortype=...`, `/jobs-404`): the path
+// A portal's own error page as the FINAL path (SuccessFactors `/errorpage/?errortype=...`, `/jobs-404`, `/ch/jobs/de/404`): the path
 // is the whole segment, never a word inside a posting slug (`/job/error-analyst/123/`), never a home.
 const ERROR_PAGE_SEGMENT_RE = /^(?:errorpage|error|404|[a-z0-9_-]*-404)$/i;
-function isErrorPagePath(value = '') {
+export function isErrorPagePath(value = '') {
   try {
     const url = new URL(String(value || ''));
     const segments = url.pathname.split('/').filter(Boolean);
-    return segments.length > 0 && segments.length <= 2 && ERROR_PAGE_SEGMENT_RE.test(segments[segments.length - 1])
+    return segments.length > 0 && ERROR_PAGE_SEGMENT_RE.test(segments[segments.length - 1])
       && segments[0].toLowerCase() !== 'job';
   } catch {
     return false;
