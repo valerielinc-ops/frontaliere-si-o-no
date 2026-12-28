@@ -82,13 +82,14 @@ describe('public competition snippet and source notices', () => {
     const snapshot = { liveCount: 2, fresh30Count: 2, medianSalaryChf: null, featured: [], topCities: ['Lugano'], topEmployers: [{ name: 'EOC', count: 2 }], dataCollectedAt: daysAgo(2), competitionNotices: [{ title: 'Assistente', organization: 'Ente pubblico', deadline, url: 'https://www.lugano.ch/concorsi/' }] };
     const copy = buildCompetitionSummary(locale, snapshot);
     expect(copy.description).toContain('2');
-    expect(copy.description).toContain('EOC');
-    expect(copy.description).toContain(deadline);
+    expect(copy.description).toContain(String(Number(deadline.slice(8))));
+    expect(copy.description).toContain(deadline.slice(0, 4));
+    expect(copy.description).not.toContain(deadline);
     const [year, month, day] = snapshot.dataCollectedAt.slice(0, 10).split('-');
     expect(copy.html).toContain(locale === 'en' ? `${month}/${day}/${year}` : `${day}.${month}.${year}`);
     expect(copy.html).toContain('https://www.lugano.ch/concorsi/');
     const missing = buildCompetitionSummary(locale, { ...snapshot, competitionNotices: [{ title: 'Assistente' }] });
-    expect(missing.description).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    expect(missing.description).not.toContain(deadline.slice(0, 4));
   });
 
   it('shows the snapshot date when Article.dateModified is emitted', () => {

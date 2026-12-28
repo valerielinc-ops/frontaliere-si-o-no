@@ -37,6 +37,7 @@ import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
+import { topEmployersByAds } from './shared/employerCounts';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -267,16 +268,7 @@ function buildSnapshotForCity(
 
   const medianSalary = reportedSalarySummary(matches).medianChf;
 
-  const employerCounts = new Map<string, number>();
-  for (const job of matches) {
-    const name = (job.company ?? '').trim();
-    if (!name) continue;
-    employerCounts.set(name, (employerCounts.get(name) ?? 0) + 1);
-  }
-  const topEmployers = [...employerCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([name, count]) => ({ name, count }));
+  const topEmployers = topEmployersByAds(matches);
 
   // Featured: top FEATURED_TARGET, strict city scope first. If we have fewer
   // than FEATURED_TARGET strict matches, top up from the cantonal pool

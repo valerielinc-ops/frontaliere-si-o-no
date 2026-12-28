@@ -29,6 +29,7 @@ import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
+import { topEmployersByAds } from './shared/employerCounts';
 
 // Re-export the snapshot/featured types so the plugin imports a single
 // canonical shape — different alias keeps grep-ability without forking the
@@ -195,16 +196,7 @@ function buildSnapshotForId(
 
   const medianSalary = reportedSalarySummary(matches).medianChf;
 
-  const employerCounts = new Map<string, number>();
-  for (const job of matches) {
-    const name = (job.company ?? '').trim();
-    if (!name) continue;
-    employerCounts.set(name, (employerCounts.get(name) ?? 0) + 1);
-  }
-  const topEmployers = [...employerCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([name, count]) => ({ name, count }));
+  const topEmployers = topEmployersByAds(matches);
 
   // Featured: top 3 — prefer `featured: true`, then freshest postedDate.
   const sortedMatches = [...matches].sort((a, b) => {

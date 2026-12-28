@@ -22,6 +22,7 @@ import { ticinoSectorMedian } from './shared/lseSentences';
 import { CLINICS, ROCA, formatChf } from './nursingPayFigures';
 import { EXCHANGE_COMPARISON, EXCHANGE_COMPARISON_PATH } from './comparisons/exchangeComparison';
 import { permitGAnswerHtml } from './shared/permitGGuideLink';
+import { MOBILE_OPERATORS } from '../data/mobileOperators';
 
 export type SectionEditorialMap = Record<string, Record<string, string[]>>;
 
@@ -1969,25 +1970,25 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  // ───── Mobile operator comparison ───────────────────────────
  '/compara-servizi/confronta-operatori-mobili': {
  en: [
- 'The mobile operator comparator evaluates plans from Swiss operators (Swisscom, Salt, Sunrise, Yallo, Aldi Talk CH) and Italian operators (TIM, Vodafone IT, WindTre, Iliad IT) specifically for cross-border workers who need reliable coverage in both countries without excessive roaming charges.',
- 'Key criteria for frontalieri: daily cross-border usage (EU roaming is included in most Italian plans under EU regulation, while Swiss operators are not EU-bound), data allowances for border zone reception gaps, calling between Swiss and Italian numbers, and international transfer costs when sending CHF earnings to an Italian bank account.',
- 'The comparison is structured around three typical cross-border usage profiles: commuter (high data, daily crossing), remote-first (occasional border crossing, video calls priority), and family plan (multiple SIMs, children in Italian schools). Select your profile to see the most relevant operator ranking.',
- 'A key consideration for frontalieri is the dual-SIM strategy: using an Italian SIM for data-heavy usage at home and an eSIM from a Swiss operator for work calls and local Swiss services. The tool calculates the combined monthly cost of this approach versus a single international plan, showing that dual-SIM typically saves EUR 15-25 per month.',
- 'Network coverage quality varies significantly in the border zone: some areas between Chiasso and Como experience frequent handovers between Swiss and Italian cell towers, causing dropped calls and data interruptions. The comparison includes real-world coverage quality scores for the specific border corridors most used by frontalieri commuters.',
+ `The comparison lists ${MOBILE_OPERATORS.length} Italian and Swiss mobile plans. Domestic data, data usable in the other country, whether it is included or charged separately, the check date and the official source are shown per plan.`,
+ 'Switzerland is outside the EU, so EU roaming wording alone does not establish whether a plan includes Swiss data. Near the border, a phone may connect to a network in the other country; check the selected network and your plan conditions.',
+ 'For Italian plans, Iliad, ho., Fastweb, Vodafone, TIM and WindTre have different Swiss roaming conditions. The table shows each plan and its official source; an unstated allowance remains marked as not stated.',
+ 'A dual-SIM setup may be useful when the two plans meet different needs. Compare their current prices and data allowances before choosing; the page does not estimate a general monthly saving.',
+ 'Coverage depends on location, device and network. No measured coverage scores are provided here. Near the border, the phone may connect to a network in the other country and roaming charges may apply.',
  ],
  de: [
- 'Der Mobilfunkanbieter-Vergleich bewertet Tarife von Schweizer Anbietern (Swisscom, Salt, Sunrise, Yallo) und italienischen Anbietern (TIM, Vodafone IT, WindTre, Iliad IT) speziell für Grenzgänger, die in beiden Ländern eine zuverlässige Abdeckung ohne übermässige Roaming-Kosten benötigen.',
- 'Wesentliche Kriterien: tägliche grenzüberschreitende Nutzung (EU-Roaming ist in den meisten italienischen Tarifen enthalten, während Schweizer Anbieter nicht EU-gebunden sind), Datenkontingente für Empfangslücken in der Grenzzone und Anrufkosten zwischen Schweizer und italienischen Nummern.',
- 'Der Vergleich ist nach drei typischen Grenzgänger-Nutzungsprofilen strukturiert: Pendler (hohe Datenmenge, tägliches Überqueren), Remote-First (gelegentliches Grenzüberschreiten, Videokonferenzen) und Familienplan (mehrere SIM-Karten). Wählen Sie Ihr Profil für das relevanteste Anbieterranking.',
- 'Eine wichtige Überlegung für Grenzgänger ist die Dual-SIM-Strategie: eine italienische SIM für datenintensive Nutzung zu Hause und eine eSIM eines Schweizer Anbieters für Arbeitsanrufe. Das Tool berechnet die kombinierten monatlichen Kosten und zeigt, dass Dual-SIM typischerweise EUR 15-25 pro Monat spart.',
- 'Die Netzabdeckungsqualität variiert erheblich in der Grenzzone: Einige Gebiete zwischen Chiasso und Como erleben häufige Wechsel zwischen Schweizer und italienischen Mobilfunkmasten. Der Vergleich enthält reale Abdeckungsqualitätsbewertungen für die von Grenzgänger-Pendlern am häufigsten genutzten Grenzkorridore.',
+ `Der Vergleich umfasst ${MOBILE_OPERATORS.length} italienische und schweizerische Mobilfunktarife. Inländische Daten, im anderen Land nutzbare Daten, enthaltene oder separat kostenpflichtige Nutzung, Prüfdatum und offizielle Quelle sind für jeden Tarif angegeben.`,
+ 'Die Schweiz gehört nicht zur EU. Die Angabe EU-Roaming belegt daher allein nicht, ob ein Tarif Daten in der Schweiz einschliesst. In Grenznähe kann sich das Telefon mit einem Netz im anderen Land verbinden; prüfen Sie Netz und Tarifbedingungen.',
+ 'Bei italienischen Tarifen unterscheiden sich die Bedingungen für Iliad, ho., Fastweb, Vodafone, TIM und WindTre. Die Tabelle nennt Tarif und offizielle Quelle; nicht ausgewiesene Datenmengen bleiben als nicht angegeben markiert.',
+ 'Eine Dual-SIM-Lösung kann sinnvoll sein, wenn die beiden Tarife unterschiedliche Bedürfnisse abdecken. Vergleichen Sie aktuelle Preise und Datenmengen; die Seite behauptet keine allgemeine monatliche Ersparnis.',
+ 'Der Empfang hängt von Standort, Gerät und Netz ab. Hier werden keine gemessenen Abdeckungswerte angegeben. In Grenznähe kann sich das Telefon mit einem Netz im anderen Land verbinden und Roamingkosten verursachen.',
  ],
  fr: [
- 'Le comparateur d\'opérateurs mobiles évalue les forfaits des opérateurs suisses (Swisscom, Salt, Sunrise, Yallo) et italiens (TIM, Vodafone IT, WindTre, Iliad IT) spécifiquement pour les frontaliers ayant besoin d\'une couverture fiable dans les deux pays sans frais d\'itinérance excessifs.',
- 'Critères clés : utilisation transfrontalière quotidienne (le roaming UE est inclus dans la plupart des forfaits italiens selon la réglementation UE, les opérateurs suisses n\'étant pas soumis à l\'UE), quotas de données et coûts d\'appel entre numéros suisses et italiens.',
- 'La comparaison est structurée autour de trois profils d\'utilisation frontalière typiques : pendulaire (données élevées, traversée quotidienne), remote-first (traversée occasionnelle, priorité visioconférence) et forfait famille (plusieurs SIM). Sélectionnez votre profil pour le classement le plus pertinent.',
- 'Une considération clé pour les frontaliers est la stratégie double SIM : utiliser une SIM italienne pour l\'usage intensif de données à domicile et une eSIM d\'un opérateur suisse pour les appels professionnels. L\'outil calcule le coût mensuel combiné, montrant que le double SIM économise typiquement EUR 15-25 par mois.',
- 'La qualité de couverture réseau varie significativement dans la zone frontalière : certaines zones entre Chiasso et Côme subissent des basculements fréquents entre antennes suisses et italiennes. La comparaison inclut des scores de qualité de couverture réels pour les corridors frontaliers les plus empruntés.',
+ `La comparaison présente ${MOBILE_OPERATORS.length} forfaits mobiles italiens et suisses. Pour chaque forfait, le tableau distingue les données nationales de celles utilisables dans l’autre pays et précise si elles sont incluses ou facturées séparément, avec la date de vérification et la source officielle.`,
+ 'La Suisse ne fait pas partie de l’UE. La mention roaming UE ne suffit donc pas à établir si un forfait inclut des données en Suisse. Près de la frontière, le téléphone peut se connecter au réseau de l’autre pays ; vérifiez le réseau et les conditions du forfait.',
+ 'Pour les forfaits italiens, Iliad, ho., Fastweb, Vodafone, TIM et WindTre ont des conditions différentes en Suisse. Le tableau indique chaque forfait et sa source officielle ; une quantité absente de la source reste indiquée comme non précisée.',
+ 'Une configuration double SIM peut répondre à des besoins différents. Comparez les prix et les données des deux forfaits ; cette page ne prétend pas établir une économie mensuelle générale.',
+ 'La couverture dépend du lieu, de l’appareil et du réseau. Aucun score de couverture mesuré n’est publié ici. Près de la frontière, le téléphone peut se connecter au réseau de l’autre pays et entraîner des frais d’itinérance.',
  ],
  },
 

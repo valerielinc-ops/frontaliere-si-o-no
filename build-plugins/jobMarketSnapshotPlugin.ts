@@ -148,6 +148,7 @@ import {
   nameWeek,
   periodCopy,
 } from './shared/jobMarketPeriodCopy';
+import { topEmployersByAds } from './shared/employerCounts';
 import { SECTOR_COPY } from './shared/jobMarketSectorCopy';
 
 // ── Canton-aware section helpers (P2.S1) ──────────────────────────
@@ -2107,16 +2108,7 @@ function aggregateSectorStats(
   // safe to call from tests / future entry points that may pass raw shards.
   const matching = jobs.filter((job) => jobIsActiveForSector(job) && jobMatchesSector(job, sector));
 
-  const employerMap = new Map<string, number>();
-  for (const job of matching) {
-    const name = String(job.company || '').trim();
-    if (!name) continue;
-    employerMap.set(name, (employerMap.get(name) ?? 0) + 1);
-  }
-  const topEmployers = Array.from(employerMap.entries())
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([name, count]) => ({ name, count }));
+  const topEmployers = topEmployersByAds(matching, 5);
 
   const postings = matching.map((job) => ({
     slug: String(job.slug ?? ''),
