@@ -65,6 +65,7 @@ import { finalizeMeta } from '../services/seo/meta-descriptions';
 // must be byte-identical on both sides for
 // tests/render-article-hub-pages-narrow-vs-full.test.ts, has one producer.
 import {
+  articleArchiveItemText,
   buildArchiveTopicsNavHtml,
   computeEligibleTopicKeys,
 } from '../packages/articles/engine/articleHubPagesPlugin';
@@ -1263,6 +1264,7 @@ function renderHubProseAccordion(locale: HubLocale, hubKey: HubKeyName): string 
 
 function buildHtml(args: BuildHtmlArgs): string {
   const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '' } = args;
+  const escapeItemLabel = hubKey === 'articles' ? esc : escLabel;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
   // last partial page still tracks its remainder, bounded to 1 page). The
@@ -1363,7 +1365,7 @@ function buildHtml(args: BuildHtmlArgs): string {
       itemListElement: pageItems.slice(0, 25).map((it, idx) => ({
         '@type': 'ListItem',
         position: (page - 1) * 100 + idx + 1,
-        name: sanitizeJobTitleForDisplay(String(it.label ?? '')),
+        name: hubKey === 'articles' ? it.label : sanitizeJobTitleForDisplay(String(it.label ?? '')),
         // Normalise to absolute: pageItems[].href is usually root-relative but
         // may be already-absolute (per-locale job URLs from all-known-job-slugs)
         // — bare `${BASE_URL}${href}` would double-prefix those (issue #2235).
@@ -1404,16 +1406,16 @@ function buildHtml(args: BuildHtmlArgs): string {
             }
             if (it.emoji !== undefined) {
               const subLabel = { it: 'Esplora →', en: 'Explore →', de: 'Erkunden →', fr: 'Explorer →' }[locale];
-              return `<li><a class="s-pJU7QH" href="${esc(it.href)}"><span class="s-PocAr6" aria-hidden="true">${it.emoji}</span><span class="s-KGNylX"><span class="s-wLg1zr">${escLabel(it.label)}</span><span class="s-Q0Kk4P">${subLabel}</span></span></a></li>`;
+              return `<li><a class="s-pJU7QH" href="${esc(it.href)}"><span class="s-PocAr6" aria-hidden="true">${it.emoji}</span><span class="s-KGNylX"><span class="s-wLg1zr">${escapeItemLabel(it.label)}</span><span class="s-Q0Kk4P">${subLabel}</span></span></a></li>`;
             }
             if (it.excerpt !== undefined) {
-              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${escLabel(it.label)}</span><span class="s-hNvHD_">${escLabel(it.excerpt)}</span></a></li>`;
+              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${escapeItemLabel(it.label)}</span><span class="s-hNvHD_">${escapeItemLabel(it.excerpt)}</span></a></li>`;
             }
-            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`;
+            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escapeItemLabel(it.label)}</a></li>`;
           })
           .join('')}</ul>`
       : `<ul class="s-N93mPe">${pageItems
-          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`)
+          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escapeItemLabel(it.label)}</a></li>`)
           .join('')}</ul>`;
 
   // Stat tiles + primary CTA — universal across hub kinds. Tiles surface the
@@ -2921,11 +2923,11 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       if (!isArticleLocaleEmitted(blogUrlSlugs[slug], locale, slug, bodyIds)) continue;
       const label = localeBySlug.get(slug) ?? itBySlug.get(slug) ?? humanizeSlug(slug);
       const urlSlug = blogUrlSlugs[slug]?.[locale] ?? slug;
-      const rawExcerpt = localeExcerpts.get(slug) ?? itExcerpts.get(slug);
-      const excerpt = rawExcerpt && rawExcerpt.length > 140
-        ? rawExcerpt.slice(0, 137).trimEnd() + '…'
-        : rawExcerpt;
-      items.push({ href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`), label, excerpt, id: slug });
+      items.push({
+        href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`),
+        ...articleArchiveItemText(label, localeExcerpts.get(slug) ?? itExcerpts.get(slug)),
+        id: slug,
+      });
     }
 
     // Newest first. `masterSlugs` is a Set filled from the meta chunk and the
