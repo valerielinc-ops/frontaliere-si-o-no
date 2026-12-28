@@ -1318,6 +1318,20 @@ function sameSectorJobRows(jobs: ReadonlyArray<RawJob>, sector: SectorHubKey): R
   return rows;
 }
 
+/** Address and title of a floor-fill row, or null when the page would not list it. */
+function floorFillJobLink(
+  job: RawJob,
+  locale: Locale,
+  activeJobSitemapLocs: ReadonlySet<string> | null,
+): { href: string; title: string } | null {
+  const href = jobLocalizedUrl(job, locale, activeJobSitemapLocs);
+  if (!href) return null;
+  const title = sanitizeJobTitleForDisplay(
+    localizedJobDisplayTitle(job, locale).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+  );
+  return title ? { href, title } : null;
+}
+
 function selectClusterFloorFillJobs(
   candidate: CandidateEntry,
   matchingJobs: ReadonlyArray<RawJob>,
@@ -1331,12 +1345,16 @@ function selectClusterFloorFillJobs(
 
   const seenRows = new Set(matchingJobs);
   const seenIds = new Set(matchingJobs.map((job) => String(job.id ?? '').trim()).filter(Boolean));
+  const seenHrefs = new Set<string>();
   const selected: RawJob[] = [];
   for (const job of sameSectorJobRows(jobs, sector)) {
-    if (!jobLocalizedUrl(job, candidate.locale, activeJobSitemapLocs)) continue;
+    // The floor counts these rows: only what the page really lists may enter.
+    const link = floorFillJobLink(job, candidate.locale, activeJobSitemapLocs);
+    if (!link || seenHrefs.has(link.href)) continue;
     const id = String(job.id ?? '').trim();
     if (seenRows.has(job) || (id && seenIds.has(id))) continue;
     seenRows.add(job);
+    seenHrefs.add(link.href);
     if (id) seenIds.add(id);
     selected.push(job);
     if (selected.length >= needed) break;
@@ -3548,12 +3566,9 @@ export function buildRelatedSearchClusterFloorFillSection(
   activeJobSitemapLocs: ReadonlySet<string> | null = null,
 ): string {
   const items = jobs.flatMap((job) => {
-    const href = jobLocalizedUrl(job, locale, activeJobSitemapLocs);
-    if (!href) return [];
-    const title = sanitizeJobTitleForDisplay(
-      localizedJobDisplayTitle(job, locale).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-    );
-    if (!title) return [];
+    const link = floorFillJobLink(job, locale, activeJobSitemapLocs);
+    if (!link) return [];
+    const { href, title } = link;
     const meta = [String(job.company || '').trim(), String(job.location || '').trim()]
       .filter(Boolean)
       .join(' · ');

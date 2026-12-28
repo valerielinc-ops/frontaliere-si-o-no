@@ -179,6 +179,30 @@ describe('related-search same-sector floor fill', () => {
     expect(buildRelatedSearchClusterFloorFillSection('it', ctx.floorFillJobs, activeJobSitemapLocs)).toBe('');
   });
 
+  it('does not count rows the page cannot list: an empty title, or an address already listed', () => {
+    const library: RawJob[] = [1, 2].map((n) => ({ id: `library-${n}`, title: 'Biblioteche Lugano', canton: 'TI', slug: `library-${n}` }));
+    const teacher = (n: number, title: string, slug = `teacher-${n}`): RawJob => ({ title, titleByLocale: { it: title }, canton: 'TI', slug });
+    const context = (fallback: RawJob[]) => {
+      const jobs = [...library, ...fallback];
+      return buildClusterContext(candidate, new TokenIndex(jobs), jobs)!;
+    };
+
+    const listed = context([1, 2, 3].map((n) => teacher(n, `Docente di scuola ${n}`)));
+    expect(listed.floorFillJobCount).toBe(3);
+    expect(isClusterBelowFloor(listed, undefined)).toBe(false);
+
+    for (const fallback of [
+      [1, 2, 3].map((n) => teacher(n, `<Docente di scuola ${n}>`)),
+      [1, 2, 3].map((n) => teacher(n, `Docente di scuola ${n}`, 'teacher')),
+    ]) {
+      const ctx = context(fallback);
+      const items = buildRelatedSearchClusterFloorFillSection('it', ctx.floorFillJobs).match(/<li>/gu)?.length ?? 0;
+      expect(ctx.matchingJobCount).toBe(2);
+      expect(ctx.floorFillJobCount).toBe(items);
+      expect(isClusterBelowFloor(ctx, undefined)).toBe(true);
+    }
+  });
+
   it('carries the fill count into foreign-locale summary decisions', () => {
     const jobs: RawJob[] = [
       { id: 'library', title: 'Biblioteche Lugano', canton: 'TI', slug: 'library' },
