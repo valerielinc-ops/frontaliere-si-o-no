@@ -2114,34 +2114,37 @@
     "slugByLocale": {
       "it": "collaboratore-trice-security-control-center-zug-equans-switzerland-zug",
       "en": "associate-security-control-center-zug-equans-switzerland-zug",
-      "de": "mitarbeiter-in-security-control-center-zug-equans-zug",
+      "de": "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
       "fr": "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
     },
     "sector": "Facility Management / Impiantistica",
     "expiredAt": "2026-12-18T01:07:25.825Z",
-    "previousSlugs": [
-      "mitarbeiter-in-security-control-center-zug-equans-zug"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
         "mitarbeiter-in-security-control-center-zug-equans-zug"
       ],
       "en": [
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
         "mitarbeiter-in-security-control-center-zug-equans-zug"
       ],
       "fr": [
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
         "mitarbeiter-in-security-control-center-zug-equans-zug"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
       },
       "en": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
       },
       "fr": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
+      },
+      "de": {
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
       }
     },
     "postalCode": "6300",
@@ -2151,7 +2154,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://ohws.prospective.ch/public/v1/jobs/8f67d46b-2c23-4bf0-95e2-9fc2bd61d34b",
-    "firstSeenAt": "2026-11-09T21:14:43.043Z"
+    "firstSeenAt": "2026-11-09T21:14:43.043Z",
+    "previousSlugs": [
+      "mitarbeiter-in-security-control-center-zug-equans-zug"
+    ]
   },
   {
     "id": "equans-d6780c51e2d7",

@@ -231,6 +231,29 @@ describe('seo source files parse contract (real files)', () => {
     }
   });
 
+  // The compensation page kept a branch under an address it no longer had: its
+  // text never went out and the page showed the generic one of its section.
+  it('selects every dedicated text by an address that still exists', () => {
+    const addresses = ['seo-pages.ts', 'seo-landing.ts'].flatMap((file) => (
+      [...readFileSync(path.resolve(ROOT, 'services', 'seo', file), 'utf-8').matchAll(/canonicalPath: ['"`]([^'"`]+)/g)].map((match) => match[1])
+    ));
+    const branches = [...pluginSource.matchAll(/else if \(canonicalPath\.startsWith\('(\/[^']+\/[^']+[^/'])'\)\)/g)].map((match) => match[1]);
+    expect(branches.length).toBeGreaterThan(20);
+    // Built without an entry of their own: the quiz tab and the crossings index.
+    const elsewhere = ['/calcola-stipendio/quiz-stipendio', '/guida-frontaliere/tempi-attesa-dogana'];
+    expect(branches.filter((branch) => !addresses.some((address) => address.startsWith(branch)))).toEqual(elsewhere);
+  });
+
+  // Work done as a cross-border worker before that date keeps the old status:
+  // the day of a later hiring decides nothing.
+  it('never defines a new cross-border worker by the hiring date', () => {
+    const copy = pluginSource + readFileSync(path.resolve(ROOT, 'build-plugins', 'editorialContent.ts'), 'utf-8');
+    for (const wrong of [
+      'assunti dal 17 luglio 2023', 'hired from 17 July 2023',
+      'ab dem 17. Juli 2023 angestellt', 'engagés à partir du 17 juillet 2023',
+    ]) expect(copy).not.toContain(wrong);
+  });
+
   it('describes civil holidays as dated schedules with no unsupported ticket or performer metadata', () => {
     for (const key of ['holidays', 'holidaysDe']) {
       const metadata = SEO_PAGES_METADATA[key] as { structuredData?: Record<string, any>[] };

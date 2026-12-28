@@ -2149,61 +2149,25 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  a: "Swisscom, Salt et Sunrise incluent le roaming européen (Italie comprise) dans leurs forfaits premium. Yallo et Wingo proposent des forfaits avec roaming UE dès CHF 19.95/mois. Vérifiez toujours les conditions spécifiques."
  }
  },
- "Quale operatore italiano include il roaming in Svizzera per frontalieri?": {
- en: {
- q: "Which Italian operator includes Switzerland roaming for cross-border workers?",
- a: "Since September 2025, Vodafone Italy (32 GB CH included in the Start plan at €9.95), Fastweb Mobile (32 GB CH at €9.95) and ho. Mobile (Roam-Like-Home CH from 8 September 2025) apply national conditions in Switzerland too. Spusu Oltreconfine includes 10 GB dedicated CH data plus 2000 minutes to CH numbers at €9.98/month."
+ "Quale operatore italiano include dati utilizzabili in Svizzera?": {
+  en: { q: "Which Italian operator includes data you can use in Switzerland?", a: "As checked on 28 December 2026, Fastweb Mobile Start includes 32 GB usable in Switzerland for €9.95 a month and spusu Oltreconfine 10 GB for €9.98 a month. In May 2026 Vodafone (32 GB) and ho. Mobile (11.4 GB) included it too. With Iliad you need a paid option: 5 GB in Switzerland for €4.99 a month." },
+  de: { q: "Welcher italienische Anbieter enthält Daten, die in der Schweiz nutzbar sind?", a: "Stand 28. Dezember 2026 enthält Fastweb Mobile Start 32 GB für die Schweiz für 9,95 € im Monat und spusu Oltreconfine 10 GB für 9,98 € im Monat. Im Mai 2026 galt das auch für Vodafone (32 GB) und ho. Mobile (11,4 GB). Bei Iliad braucht es eine kostenpflichtige Option: 5 GB in der Schweiz für 4,99 € im Monat." },
+  fr: { q: "Quel opérateur italien inclut des données utilisables en Suisse ?", a: "Au contrôle du 28 décembre 2026, Fastweb Mobile Start inclut 32 Go utilisables en Suisse pour 9,95 € par mois et spusu Oltreconfine 10 Go pour 9,98 € par mois. En mai 2026, Vodafone (32 Go) et ho. Mobile (11,4 Go) en incluaient aussi. Avec Iliad, il faut une option payante : 5 Go en Suisse pour 4,99 € par mois." }
  },
- de: {
- q: "Welcher italienische Mobilfunkanbieter beinhaltet das Schweiz-Roaming für Grenzgänger?",
- a: "Seit September 2025 wenden Vodafone Italien (32 GB CH im Start-Tarif für 9,95 €), Fastweb Mobile (32 GB CH für 9,95 €) und ho. Mobile (Roam-Like-Home CH ab 8. September 2025) auch in der Schweiz die nationalen Bedingungen an. Spusu Oltreconfine bietet 10 GB dedizierte CH-Daten plus 2000 Minuten zu CH-Nummern für 9,98 €/Monat."
- },
- fr: {
- q: "Quel opérateur italien inclut le roaming en Suisse pour les frontaliers ?",
- a: "Depuis septembre 2025, Vodafone Italie (32 Go CH inclus dans le forfait Start à 9,95 €), Fastweb Mobile (32 Go CH à 9,95 €) et ho. Mobile (Roam-Like-Home CH dès le 8 septembre 2025) appliquent aussi les conditions nationales en Suisse. Spusu Oltreconfine inclut 10 Go dédiés CH et 2000 minutes vers les numéros CH à 9,98 €/mois."
- }
- },
- "Quanto costa un abbonamento mobile in Svizzera per frontalieri?": {
- en: {
- q: "How much does a mobile plan cost in Switzerland for cross-border workers?",
- a: "Plans start from CHF 9.95/month (Aldi Mobile) up to CHF 65/month (Swisscom premium). For cross-border workers, a good plan with Italy roaming costs around CHF 25–40/month."
- },
- de: {
- q: "Was kostet ein Mobilfunkabo in der Schweiz für Grenzgänger?",
- a: "Die Tarife beginnen bei CHF 9.95/Monat (Aldi Mobile) und reichen bis CHF 65/Monat (Swisscom Premium). Für Grenzgänger kostet ein guter Tarif mit Italien-Roaming etwa CHF 25–40/Monat."
- },
- fr: {
- q: "Combien coûte un abonnement mobile en Suisse pour les frontaliers ?",
- a: "Les forfaits vont de CHF 9.95/mois (Aldi Mobile) à CHF 65/mois (Swisscom premium). Pour les frontaliers, un bon forfait avec roaming Italie coûte environ CHF 25 à 40/mois."
- }
+ "Quanto costa un piano mobile svizzero per frontalieri?": {
+  en: { q: "How much does a Swiss mobile plan cost for cross-border workers?", a: "As checked on 28 December 2026: Wingo Europe Go CHF 27.95 a month with 8 GB in the EU (if you order by 19 January 2027), Migros Mobile Swiss Travel CHF 29.95 with 10 GB, Swisscom blue Mobile M CHF 81.80 with 40 GB. Data in Switzerland is unlimited with these three plans." },
+  de: { q: "Was kostet ein Schweizer Handyabo für Grenzgänger?", a: "Stand 28. Dezember 2026: Wingo Europe Go CHF 27.95 im Monat mit 8 GB in der EU (bei Bestellung bis 19. Januar 2027), Migros Mobile Swiss Travel CHF 29.95 mit 10 GB, Swisscom blue Mobile M CHF 81.80 mit 40 GB. In der Schweiz sind die Daten bei diesen drei Abos unbegrenzt." },
+  fr: { q: "Combien coûte un abonnement mobile suisse pour un frontalier ?", a: "Au contrôle du 28 décembre 2026 : Wingo Europe Go CHF 27.95 par mois avec 8 Go dans l’UE (pour une commande jusqu’au 19 janvier 2027), Migros Mobile Swiss Travel CHF 29.95 avec 10 Go, Swisscom blue Mobile M CHF 81.80 avec 40 Go. En Suisse, les données de ces trois abonnements sont illimitées." }
  },
  "Posso usare una SIM italiana in Svizzera come frontaliere?": {
- en: {
- q: "Can I use an Italian SIM card in Switzerland as a cross-border worker?",
- a: "Yes, but EU roaming has usage limits. After 4 months of predominantly using it abroad, the operator may apply surcharges. For daily use in Switzerland, a Swiss operator is more convenient."
+  en: { q: "Can I use an Italian SIM card in Switzerland as a cross-border worker?", a: "Yes, but what counts is how much data the plan allows in Switzerland, which is not in the European Union: EU roaming alone is not enough. Fastweb Mobile Start includes 32 GB, spusu Oltreconfine 10 GB; with other operators you need a paid option. Near the border your phone may pick up the Swiss network even while you are in Italy." },
+  de: { q: "Kann ich als Grenzgänger eine italienische SIM-Karte in der Schweiz nutzen?", a: "Ja, entscheidend ist aber, wie viele Daten der Tarif in der Schweiz erlaubt, die nicht zur Europäischen Union gehört: EU-Roaming allein genügt nicht. Fastweb Mobile Start enthält 32 GB, spusu Oltreconfine 10 GB; bei anderen Anbietern braucht es eine kostenpflichtige Option. In Grenznähe kann sich das Telefon ins Schweizer Netz einwählen, auch wenn Sie in Italien sind." },
+  fr: { q: "Puis-je utiliser une SIM italienne en Suisse en tant que frontalier ?", a: "Oui, mais ce qui compte, ce sont les données que le forfait autorise en Suisse, qui n’est pas dans l’Union européenne : le roaming UE ne suffit pas. Fastweb Mobile Start en inclut 32 Go, spusu Oltreconfine 10 Go ; avec d’autres opérateurs, il faut une option payante. Près de la frontière, le téléphone peut capter le réseau suisse même si vous êtes en Italie." }
  },
- de: {
- q: "Kann ich als Grenzgänger eine italienische SIM-Karte in der Schweiz nutzen?",
- a: "Ja, aber EU-Roaming hat Nutzungslimits. Nach 4 Monaten überwiegender Nutzung im Ausland kann der Anbieter Zuschläge berechnen. Für den täglichen Gebrauch in der Schweiz ist ein Schweizer Anbieter empfehlenswerter."
- },
- fr: {
- q: "Puis-je utiliser une SIM italienne en Suisse en tant que frontalier ?",
- a: "Oui, mais le roaming UE a des limites d'utilisation. Après 4 mois d'utilisation principalement à l'étranger, l'opérateur peut appliquer des surcharges. Pour un usage quotidien en Suisse, un opérateur suisse est plus avantageux."
- }
- },
- "Qual è il piano mobile più economico con roaming per frontalieri?": {
- en: {
- q: "What is the cheapest mobile plan with roaming for cross-border workers?",
- a: "Yallo and Wingo offer the cheapest plans with Italy roaming included, starting from CHF 19.95/month with unlimited calls in Switzerland and roaming data."
- },
- de: {
- q: "Welcher Mobilfunktarif mit Roaming ist für Grenzgänger am günstigsten?",
- a: "Yallo und Wingo bieten die günstigsten Tarife mit Italien-Roaming ab CHF 19.95/Monat, inklusive unbegrenzter Anrufe in der Schweiz und Roaming-Daten."
- },
- fr: {
- q: "Quel est le forfait mobile le moins cher avec roaming pour les frontaliers ?",
- a: "Yallo et Wingo proposent les forfaits les moins chers avec roaming Italie inclus, à partir de CHF 19.95/mois avec appels illimités en Suisse et données en roaming."
- }
+ "Qual è il piano mobile più economico con dati oltreconfine?": {
+  en: { q: "What is the cheapest mobile plan with data across the border?", a: "Among the plans checked on 28 December 2026, in Italy it is Fastweb Mobile Start: €9.95 a month with 32 GB in Switzerland. In Switzerland it is Wingo Europe Go: CHF 27.95 a month with 8 GB in the EU, if you order by 19 January 2027." },
+  de: { q: "Welches ist das günstigste Handyabo mit Daten jenseits der Grenze?", a: "Unter den am 28. Dezember 2026 geprüften Abos ist es in Italien Fastweb Mobile Start: 9,95 € im Monat mit 32 GB in der Schweiz. In der Schweiz ist es Wingo Europe Go: CHF 27.95 im Monat mit 8 GB in der EU, bei Bestellung bis 19. Januar 2027." },
+  fr: { q: "Quel est le forfait mobile le moins cher avec des données de l’autre côté de la frontière ?", a: "Parmi les forfaits contrôlés le 28 décembre 2026, en Italie c’est Fastweb Mobile Start : 9,95 € par mois avec 32 Go en Suisse. En Suisse, c’est Wingo Europe Go : CHF 27.95 par mois avec 8 Go dans l’UE, pour une commande jusqu’au 19 janvier 2027." }
  },
 
  // ── Health insurance (LAMal) FAQs ──
@@ -4832,8 +4796,13 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
       "q": "Qu’est-ce que l’IRPEF et pourquoi concerne-t-il aussi les frontaliers ?",
       "a": "L’IRPEF est l’impôt italien sur le revenu des personnes physiques. Il concerne le salaire suisse des nouveaux frontaliers fiscaux, car l’accord prévoit une imposition italienne avec crédit pour l’impôt suisse. Le salaire des anciens admissibles selon l’article 9 reste imposé seulement en Suisse. Une date d’embauche ne suffit pas à déterminer le régime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
     }
-  }
+  },
 
+ "Quanto versa il Ticino di ristorni?": {
+  en: { q: "How much tax compensation does Ticino pay?", a: "CHF 50,221,177 for tax year 2025. The canton had withheld it as a precaution and pays it after the letter of intent signed with the Region of Lombardy on 18 December 2026." },
+  de: { q: "Wie viel Ausgleich zahlt das Tessin?", a: "50’221’177 Franken für das Steuerjahr 2025. Der Kanton hatte den Betrag vorsorglich zurückbehalten und überweist ihn nach der Absichtserklärung, die er am 18. Dezember 2026 mit der Region Lombardei unterzeichnet hat." },
+  fr: { q: "Combien le Tessin verse-t-il de compensation ?", a: "50’221’177 francs pour l’année fiscale 2025. Le canton avait suspendu ce montant par précaution et le verse après la lettre d’intention signée avec la Région Lombardie le 18 décembre 2026." }
+ },
 };
 
 /** Verified, locale-specific homepage FAQ copy. The Italian keys must exactly
