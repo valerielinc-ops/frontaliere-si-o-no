@@ -286,7 +286,7 @@ import AdSenseBanner from '@/components/shared/AdSenseBanner';
 import { resolveHouseAdImageSector, sanitizeHouseAdContextLabel, type HouseAdCreativeContext } from '@/services/houseAdContext';
 import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
-import { StaticOfferLinks, StaticPageView } from '@/components/shared/StaticPageFrame';
+import { StaticOfferLinks, StaticPageView, StaticSimilarOffers, useStaticPageFrame } from '@/components/shared/StaticPageFrame';
 import { useHeldApplyTap } from '@/hooks/useHeldApplyTap';
 import { dropHeldApplyTap, HELD_APPLY_MAX_MS, showBusy } from '@/services/heldApplyTap';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
@@ -5101,12 +5101,29 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // pin. The same detail CTA is reused after apply; ordinary listings fall back
  // to keyword+canton criteria.
  const isPublisherAd = Boolean((selectedJob as { publisherJobId?: string | null } | null)?.publisherJobId);
+ // V11: the half of the page comes with the served HTML. On a page reached
+ // inside the app there is none, and the detail stays as it is without the trial.
+ const servedSimilarTopGroup = useStaticPageFrame()?.similarTopGroup;
+ const similarTopGroup = (isJobDetailView && servedSimilarTopGroup) || null;
+ const similarTopShown = similarTopGroup === 'test';
+ const similarTopExposedRef = useRef(false);
+ useEffect(() => {
+  if (!similarTopGroup || !authResolved || shouldBypassAssistedApplicationExperiment) return undefined;
+  Analytics.setJobSimilarTopVariant(similarTopGroup);
+  // One document serves one page: coming back to it is not a second exposure.
+  if (!similarTopExposedRef.current) {
+   similarTopExposedRef.current = true;
+   Analytics.trackJobSimilarTopExposure(similarTopGroup, selectedJob?.slug || '');
+  }
+  return () => Analytics.setJobSimilarTopVariant(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the slug only labels the first exposure
+ }, [similarTopGroup, authResolved, shouldBypassAssistedApplicationExperiment]);
  const detailAlertKeyword = selectedJob
   ? (t(categoryTranslationKey(selectedJob)) || '').trim()
   : '';
  const detailAlertEligible = useJobAlertEligibility({
   enabled: enableJobAlerts && Boolean(
-   selectedJob && (isPublisherAd || (appliedAlertSurfaceVisible && detailAlertKeyword)),
+   selectedJob && (isPublisherAd || ((appliedAlertSurfaceVisible || similarTopShown) && detailAlertKeyword)),
   ),
   authResolved,
   userId,
@@ -5117,7 +5134,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   enableJobAlerts
   && isJobDetailView
   && selectedJob
-  && (isPublisherAd || (appliedAlertSurfaceVisible && detailAlertKeyword))
+  && (isPublisherAd || ((appliedAlertSurfaceVisible || similarTopShown) && detailAlertKeyword))
   && userId
   && userEmail
   && detailAlertEligible === true,
@@ -5415,6 +5432,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (!jobReadingIntent || !canShowJobAlertPrompt() || !canShowPromotionalPrompt()) return;
  if (!isJobDetailView || !selectedJob) return;
  if (!enableJobAlerts) return;
+ // That page has its one invite under the similar offers.
+ if (similarTopShown) return;
  if (!userId || !userEmail) {
  // Diagnostic: a visitor who arrived on a newsletter autologin link but is
  // still anonymous here means the autologin never completed — the exact
@@ -5502,7 +5521,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // flake after the 0 s change. A real navigation changes the id and still
  // re-runs / re-arms.
  // eslint-disable-next-line react-hooks/exhaustive-deps
- }, [isJobDetailView, selectedJob?.id, enableJobAlerts, newsletterAutologinInFlight, userId, userEmail, t, jobReadingIntent]);
+ }, [isJobDetailView, selectedJob?.id, enableJobAlerts, newsletterAutologinInFlight, userId, userEmail, t, jobReadingIntent, similarTopShown]);
 
  // Drop the applied receipt when the user moves to a different job / leaves the
  // detail view, so it never leaks onto an unrelated listing.
@@ -10416,7 +10435,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // early-return chain, and the detail-view returns previously did not include
  // it, so the prompt effect fired on the detail view but had no render slot and
  // the toast never appeared. Rendered in the list + both detail returns below.
- const jobDetailPromptJsx = (jobDetailPromptVisible && jobDetailPromptCategory && userEmail && userId) ? (
+ const jobDetailPromptJsx = (jobDetailPromptVisible && !similarTopShown && jobDetailPromptCategory && userEmail && userId) ? (
  <Suspense fallback={null}>
  <JobDetailAlertPrompt
  category={jobDetailPromptCategory}
@@ -10516,6 +10535,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     email={null}
     locale={locale}
     context="category"
+    label={similarTopShown ? t('jobBoard.similarTop.cta') : undefined}
     keywordLabel={detailAlertCategoryLabel}
     cantonCode={selectedJob.canton ?? null}
     formOrigin="job_detail_anonymous"
@@ -10534,7 +10554,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // publisher ad). Keeping one component mounted avoids a second impression
  // when the receipt appears, while its service branch preserves the job pin,
  // keyword, canton and source provenance at write time.
- const detailAlertJobId = isPublisherAd && selectedJob
+ // In the V11 half it offers similar jobs, so not the pin on this ad.
+ const detailAlertJobId = isPublisherAd && selectedJob && !similarTopShown
   ? String(selectedJob.id || (selectedJob as { publisherJobId?: string | null }).publisherJobId || '')
   : null;
  const detailAlertButtonJsx = detailAlertButtonVisible && selectedJob ? (
@@ -10549,7 +10570,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     sourceJobSlug={selectedJob.slug ?? null}
     sourceJobUrl={selectedJob.url ?? null}
     sourceJobTitle={selectedJob.title ?? null}
-    label={appliedAlertSurfaceVisible ? t('jobBoard.applied.alertCta') : undefined}
+    label={similarTopShown ? t('jobBoard.similarTop.cta') : appliedAlertSurfaceVisible ? t('jobBoard.applied.alertCta') : undefined}
+    successLabel={similarTopShown ? t('jobBoard.similarTop.success') : undefined}
     onImpression={() => Analytics.trackJobAlertCtaShown('job_detail_button', detailAlertKeyword || selectedJob.title)}
     onAccepted={() => Analytics.trackJobAlertCtaClick('job_detail_button', 'accept', detailAlertKeyword || selectedJob.title)}
     onSubscribed={() => {
@@ -10569,6 +10591,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
   </Suspense>
  ) : null;
 
+ // V11: the served offers after the description and, under them, the one email
+ // invite of the page: the two CTAs above move here, the toasts stay off.
+ const similarTopJsx = similarTopShown && selectedJob ? (
+  <StaticSimilarOffers
+   inviteText={t('jobBoard.similarTop.invite')}
+   onOpen={(href, position) => Analytics.trackJobSimilarTopClick(selectedJob.slug || '', href, position)}
+  >
+   {detailAlertCtaJsx ?? detailAlertButtonJsx}
+  </StaticSimilarOffers>
+ ) : null;
+
  // Saved-jobs alert nudge toast (#4467).
  //
  // The `&& !jobDetailPromptVisible` that used to be here was the ONLY overlap
@@ -10578,7 +10611,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // BottomPromptShell, which covers every pair — including the two rendered
  // from other subtrees, which no boolean here could have reached — and
  // PROMOTES the loser once the winner is dismissed instead of dropping it.
- const savedJobsNudgeJsx = savedNudge ? (
+ const savedJobsNudgeJsx = savedNudge && !similarTopShown ? (
  <Suspense fallback={null}>
  <SavedJobsAlertNudge
  categoryLabel={savedNudge.categoryLabel}
@@ -12596,6 +12629,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  </div>
 
+ {similarTopJsx}
  {companyFollowCta(selectedJob, 'company_follow_gate')}
  {/* Company banner — gate view */}
  <a
@@ -13565,6 +13599,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  )}
 
+ {similarTopJsx}
+
  {/* In-article ad — mobile/tablet only (desktop has sidebar ad) */}
  {!isDesktopLg && (
  <AdSenseBanner
@@ -13621,9 +13657,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  t={t}
  />
  {!selectedJobActionIsNotice && rewardedCtaDisclosure && ( <p className="mt-2 text-xs text-muted" data-testid="rewarded-cta-disclosure">{rewardedCtaDisclosure}</p> )} {appliedNoticeJsx}
- {detailAlertCtaJsx}
+ {!similarTopShown && detailAlertCtaJsx}
  {renderApplicationIntentConsent()}
- {detailAlertButtonJsx}
+ {!similarTopShown && detailAlertButtonJsx}
 
  {/* Job-specific FAQ accordion — visible counterpart of the FAQPage JSON-LD
  injected by services/seoService.ts (content-parity rule, CLAUDE.md §

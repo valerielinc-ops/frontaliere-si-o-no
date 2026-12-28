@@ -431,6 +431,8 @@ describe('data tables printed through imported code', () => {
     );
     expect(plugin).toMatch(/const softLandingManifestInput[\s\S]*?renderDataDigest:\s*jobsSeoRenderDataDigest,/);
     expect(plugin).toContain('logoUrls: [perJob_logoUrl, ...activeRelatedJobs.map((relatedJob: any) => companyLogo(relatedJob))]');
+    // V11: a page out of the trial keeps its key, one in it gets the key of its half.
+    expect(plugin).toMatch(/const activeJobManifestInput[\s\S]*?\.\.\.\(perJob_similarTop \? \{ similarTop: perJob_similarTop \} : \{\}\),[\s\S]*?const activeJobReuseInput/);
     // Same clock for the published key, the refreshed fragment and the fresh page.
     expect(plugin).toContain('validThrough: resolveJobPostingValidThrough(job as JobInput, perJob_emissionClock)');
     expect(plugin).toContain('resolveOpenActiveJobPostingValidThrough(job as JobInput, perJob_emissionClock)');

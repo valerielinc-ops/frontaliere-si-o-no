@@ -571,6 +571,8 @@ import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs'
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { freshLinksPercent, rotationLinksPercent } from './shared/freshLinksExperiment.mjs';
+import { similarTopGroup, similarTopPercent } from './shared/similarTopExperiment.mjs';
+import { renderSimilarTop } from './shared/similarTopSection';
 import { renderFreshJobsBlock, selectFreshJobLinks, selectRotationJobLinks } from './shared/freshJobsBlock';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
@@ -4774,6 +4776,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return __jobSeed;
  };
  const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
+ const perJob_similarTop = activeRelatedJobs.length > 0 ? similarTopGroup(stableJobId(job), similarTopPercent()) : null;
  const jobPostingDescriptionHtmlPercentForBuild = jobPostingDescriptionHtmlPercent();
  const activeJobManifestInput = incrementalManifests
   ? {
@@ -4804,6 +4807,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    // The profile can gain or lose reported pay without this job changing.
    ...(employerHub ? { employerHubAnchor, employerHubActiveJobs: employerHub.activeJobs } : {}),
    socialImage,
+   ...(perJob_similarTop ? { similarTop: perJob_similarTop } : {}),
   }
  : null;
  const activeJobReuseInput = activeJobManifestInput
@@ -5022,6 +5026,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const __tPh_related = phaseTimer();
  // close related-pool phase (selection done); relatedHtml render goes into
  // the same bucket so the bucket measures the full cross-link block cost.
+ const relatedCards: string[] = [];
  const relatedHtml = related
  .map(({ job: r, href }, i: number) => {
  const relatedTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(r, locale));
@@ -5051,6 +5056,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // location, salary and logo alt text. An explicit aria-label would override
  // those descendants and can omit a fragment of the visible label (WCAG 2.5.3).
  const li = `<li class="rj"><a href="${href}" class="rja">${rLogoImg}<div class="rjw"><div class="rjt">${esc(relatedTitle)}</div><div class="rjs">${esc(rCompany)}${rLocation ? ` · ${esc(rLocation)}` : ''}</div>${rSalary ? `<div class="rjp">${esc(rSalary)}</div>` : ''}</div></a></li>`;
+ relatedCards.push(li);
  // One in-feed ad `<li>` after every Nth related card (shared `shouldPlaceInfeedAd`
  // cadence), never after the last — same logic as `jobCardListBody`. `.rul` is a
  // plain block list (not a grid), so no `spanFull` is needed.
@@ -5362,6 +5368,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const jobRobotsTag = activeJobLocaleIndexable
   ? ROBOTS_INDEX_ENHANCED
   : ROBOTS_NOINDEX_FOLLOW;
+ const similarTop = renderSimilarTop({
+  group: perJob_similarTop, locale, cards: relatedCards, sectionPath: jobSectionPath,
+  category: String(job.category || ''), title: localizedTitle,
+ });
  html = `<!doctype html>
 <html lang="${locale}">
  <head>
@@ -5389,7 +5399,7 @@ ${hreflangHtml}
  <script type="application/ld+json">${jobFaqLd}</script>
  <script type="application/ld+json">${inlineScriptJson({'@context':'https://schema.org','@type':'WebPage',name:localizedTitle,url:canonicalUrl,inLanguage:locale,isPartOf:{'@type':'CollectionPage','@id':`${BASE_URL}${withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g,'/'))}`,name:cantonSectionName(locale,dc)}})}</script>
  <script type="application/ld+json">${inlineScriptJson({"@context":"https://schema.org","@type":"SpeakableSpecification","cssSelector":["h1",".hero-sub",".section"]})}</script>
- ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
+ ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}${similarTop.css}
  ${seedScript}
  ${SPA_ACTION_REDIRECT_SCRIPT}
 ${staticAnalyticsHtml}
@@ -5398,7 +5408,7 @@ ${staticAnalyticsHtml}
   ? jobAction.href
   : referralUrl(jobAction.href, job);
  const actionLabel = jobActionLabel(jobAction.kind, locale, localeCopy[locale].applyNow);
- const staticJobMainHtml = `<main class="seo-static-content static-job-page">
+ const staticJobMainHtml = `<main class="seo-static-content static-job-page"${similarTop.mainAttr}>
  <div class="job-detail-top-row">
  <nav class="bn s-bcr" aria-label="breadcrumb">${jobTrail.map((crumb) => `<a href="${crumb.path}" class="s-bcl">${esc(crumb.name)}</a><span> / </span>`).join('')}<span aria-current="page">${esc(localizedTitle)}</span></nav>
  <div class="job-detail-top-banner-reserve" aria-hidden="true"></div>
@@ -5420,7 +5430,7 @@ ${staticAnalyticsHtml}
  </section>
  <!-- jobs-seo-reuse:mobile-action:start -->${renderMobileActionBlock({ job, locale, canonicalUrl, addressLocality, salaryMin, salaryText, localeLabels: { applyNow: localeCopy[locale].applyNow, quickDetails: localeCopy[locale].quickDetails, location: localeCopy[locale].location, contract: localeCopy[locale].contract }, referralUrl, esc, now: jobsSeoReuseBuildNow })}<!-- jobs-seo-reuse:mobile-action:end -->
  ${fullJobDescriptionHtml}
- <a href="${jobActionHref}" rel="noopener noreferrer" class="cta" data-job-action="${jobAction.kind}">${esc(actionLabel)}</a>
+ <a href="${jobActionHref}" rel="noopener noreferrer" class="cta" data-job-action="${jobAction.kind}">${esc(actionLabel)}</a>${similarTop.section}
  ${jobFaqHtml}
  </article>
  ${renderRightRail({ job, locale, addressLocality, addressRegion, postalCode, salaryMin, salaryText, canonicalKeywords, esc })}

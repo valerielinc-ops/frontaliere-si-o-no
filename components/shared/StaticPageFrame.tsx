@@ -42,7 +42,7 @@ const FRAME_GUTTERS = 'max-sm:!px-0 max-sm:!-mx-1.5';
 
 function StaticPart({ part, name, className, onClickCapture }: {
   part: StaticPagePart;
-  name: 'heading' | 'view' | 'pending-body' | 'related-offers' | 'offer-links';
+  name: 'heading' | 'view' | 'pending-body' | 'related-offers' | 'offer-links' | 'similar-top';
   className: string;
   onClickCapture?: (event: MouseEvent<HTMLElement>) => void;
 }) {
@@ -77,6 +77,38 @@ export function StaticOfferLinks({ hasRelatedOffers }: { hasRelatedOffers: boole
         : null}
       {frame?.offerLinks ? <StaticPart part={frame.offerLinks} name="offer-links" className="" /> : null}
     </>
+  );
+}
+
+/**
+ * The V11 trial: the three offers the served page shows right after the
+ * description, the same nodes and not a list computed again, with the page's
+ * one email invite under them. The invite waits for the session and for Remote
+ * Config: its box has the height of the served one from the start.
+ */
+export function StaticSimilarOffers({ onOpen, inviteText, children }: {
+  onOpen: (href: string, position: number) => void;
+  inviteText: string;
+  /** The button; without one the box stays empty and nothing below it moves. */
+  children: ReactNode;
+}) {
+  const similarTop = useStaticPageFrame()?.similarTop;
+  if (!similarTop) return null;
+  return (
+    <div>
+      <StaticPart
+        part={similarTop}
+        name="similar-top"
+        className=""
+        onClickCapture={(event) => {
+          const link = (event.target as Element).closest?.<HTMLAnchorElement>('a.rja');
+          if (link) onOpen(link.getAttribute('href') ?? '', Array.from(event.currentTarget.querySelectorAll('a.rja')).indexOf(link));
+        }}
+      />
+      <div className="similar-top-invite">
+        {children ? <><p>{inviteText}</p>{children}</> : null}
+      </div>
+    </div>
   );
 }
 

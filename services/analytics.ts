@@ -560,6 +560,21 @@ function maybeEmitL2UsefulAction(eventName: string, params: Record<string, any>)
  }
 }
 
+/** V11, similar offers right after the description: the trial is per page, not per visitor. */
+export const JOB_SIMILAR_TOP_EXPERIMENT_ID = 'job_similar_top_v1';
+let jobSimilarTopVariant: 'test' | 'control' | null = null;
+const JOB_SIMILAR_TOP_EVENTS: ReadonlySet<string> = new Set([
+ 'job_alert_cta_shown', 'job_alert_cta_click', 'job_alert_cta_skipped', 'job_alert_created',
+ 'job_match_similar_click', JOB_APPLY_HANDOFF_EVENT,
+]);
+
+/** The half of the page on screen, on the GA4 copy only: PostHog takes no part in experiments. */
+function withJobSimilarTopVariant(eventName: string, params: Record<string, any>): Record<string, any> {
+ return jobSimilarTopVariant && JOB_SIMILAR_TOP_EVENTS.has(eventName)
+  ? { ...params, experiment_id: JOB_SIMILAR_TOP_EXPERIMENT_ID, variant: jobSimilarTopVariant }
+  : params;
+}
+
 const log = (eventName: string, params?: Record<string, any>) => {
  const enrichedParams = enrichEventParams(eventName, params);
  // Mirror to PostHog (fire-and-forget, independent of Firebase)
@@ -575,7 +590,7 @@ const log = (eventName: string, params?: Record<string, any>) => {
  posthogCapture(eventName, enrichedParams);
  }
 
- logFirebaseOnly(eventName, enrichedParams);
+ logFirebaseOnly(eventName, withJobSimilarTopVariant(eventName, enrichedParams));
  maybeEmitL2UsefulAction(eventName, enrichedParams);
 };
 
@@ -2245,6 +2260,29 @@ export const Analytics = {
  /** Experiment telemetry routed only to Firebase Analytics/GA4. */
  trackExperimentEvent: (eventName: string, params?: Record<string, any>) => {
   logFirebaseOnly(eventName, params);
+ },
+
+ /** Half of the served job page on screen (V11); null once the reader is on another page. */
+ setJobSimilarTopVariant: (variant: 'test' | 'control' | null) => {
+  jobSimilarTopVariant = variant;
+ },
+
+ /** One per served page of the trial, in both halves. Firebase Analytics/GA4 only. */
+ trackJobSimilarTopExposure: (variant: 'test' | 'control', jobSlug: string) => {
+  logFirebaseOnly('experiment_assigned', { experiment_id: JOB_SIMILAR_TOP_EXPERIMENT_ID, variant, job_slug: jobSlug });
+ },
+
+ /** Tap on one of the three offers after the description. Firebase Analytics/GA4 only. */
+ trackJobSimilarTopClick: (sourceJobSlug: string, href: string, position: number) => {
+  logFirebaseOnly('job_similar_top_click', {
+   experiment_id: JOB_SIMILAR_TOP_EXPERIMENT_ID,
+   variant: 'test',
+   source_job_slug: sourceJobSlug,
+   matched_job_slug: href.split('/').filter(Boolean).pop() ?? '',
+   position,
+   // The link loads the next page: the request has to outlive this one.
+   transport_type: 'beacon',
+  });
  },
 
  /** Structured experiment interaction routed only to Firebase Analytics/GA4. */
