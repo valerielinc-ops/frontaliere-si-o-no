@@ -15,6 +15,7 @@ import {
 
 const MINUTE_MS = 60_000;
 const WINDOW_MS = 48 * 60 * MINUTE_MS;
+const PAYMENT_SUCCESS_WINDOW_MS = 5 * 24 * 60 * MINUTE_MS;
 const TIMEOUT_MS = 10_000;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
@@ -233,9 +234,11 @@ function sumUpNext(source, links, initialUrl, pageLength) {
   return candidate;
 }
 
-async function sumUpHistory(request, merchantCode, start, nowMs, typedCardOnly = false) {
-  const source = typedCardOnly ? 'sumup.typed_card_attempts' : 'sumup.transactions';
-  const types = typedCardOnly ? ['PAYMENT'] : SUMUP_TYPES;
+async function sumUpHistory(request, merchantCode, start, nowMs, mode = 'transactions') {
+  const source = `sumup.${mode}`;
+  const typedCardOnly = mode === 'typed_card_attempts';
+  const successfulOnly = mode === 'successful_payments';
+  const types = mode === 'transactions' ? SUMUP_TYPES : ['PAYMENT'];
   const initialUrl = new URL(`/v2.1/merchants/${merchantCode}/transactions/history`, SUMUP_ORIGIN);
   initialUrl.search = new URLSearchParams({
     limit: String(PAGE_SIZE), order: 'descending',
@@ -264,6 +267,12 @@ async function sumUpHistory(request, merchantCode, start, nowMs, typedCardOnly =
       }
       // Card registration can be reported as a PAYMENT without collecting money.
       if (typedCardOnly && (row.amount === 0 || row.product_summary === 'Candidatura assistita: registrazione carta')) continue;
+      if (successfulOnly) {
+        if (!['SUCCESSFUL', 'REFUNDED', 'PENDING', 'FAILED', 'CANCELLED'].includes(row.status)
+            || !Number.isFinite(row.amount) || row.amount < 0) fail(source, 'invalid_response');
+        if (!['SUCCESSFUL', 'REFUNDED'].includes(row.status) || row.amount === 0
+            || row.product_summary === 'Candidatura assistita: registrazione carta') continue;
+      }
       counts[row.type]++;
     }
     url = sumUpNext(source, body.links, initialUrl, body.items.length);
@@ -401,6 +410,30 @@ const OPEN_DISPUTES = [
   'appeal_needs_response', 'appeal_under_review',
 ];
 
+async function collectStripePaymentSuccess({ apiKey, nowMs, fetchImpl }) {
+  windowStart('stripe.successful_payments', apiKey, nowMs, fetchImpl);
+  const request = (source, url) => requestJson(source, fetchImpl, url, apiKey);
+  const paid = await stripeList(request, '/v1/events', 'successful_payments',
+    nowMs - PAYMENT_SUCCESS_WINDOW_MS, nowMs, { type: 'payment_intent.succeeded' }, (event, source) => {
+      const intent = event.data?.object;
+      if (event.type !== 'payment_intent.succeeded' || typeof event.livemode !== 'boolean'
+          || intent?.status !== 'succeeded' || !Number.isSafeInteger(intent.amount_received)
+          || intent.amount_received < 0) fail(source, 'invalid_response');
+      return event.livemode && intent.amount_received > 0;
+    });
+  return paid.includes(true);
+}
+
+async function collectSumUpPaymentSuccess({ apiKey, merchantCode, nowMs, fetchImpl }) {
+  windowStart('sumup.successful_payments', apiKey, nowMs, fetchImpl);
+  if (!identifier(merchantCode)) fail('sumup.successful_payments', 'invalid_scope');
+  const request = (source, url) => requestJson(source, fetchImpl, url, apiKey);
+  const history = await sumUpHistory(
+    request, merchantCode, nowMs - PAYMENT_SUCCESS_WINDOW_MS, nowMs, 'successful_payments',
+  );
+  return history.PAYMENT > 0;
+}
+
 async function reportGithubIssue({ title, description }) {
   // The shared CLI calls createGithubIssue and may print gh diagnostics.
   // Keep those streams out of this monitor's aggregate output.
@@ -487,10 +520,22 @@ export async function runPaymentsHealth({
       windowStart('sumup.typed_card_attempts', apiKey, nowMs, fetchImpl);
       if (!identifier(merchantCode) || nowMs < CARD_ATTEMPT_WINDOW_MS) fail('sumup.typed_card_attempts', 'invalid_scope');
       const request = (source, url) => requestJson(source, fetchImpl, url, apiKey);
-      return sumUpHistory(request, merchantCode, nowMs - CARD_ATTEMPT_WINDOW_MS, nowMs, true);
+      return sumUpHistory(request, merchantCode, nowMs - CARD_ATTEMPT_WINDOW_MS, nowMs, 'typed_card_attempts');
     });
     typedCardAttempts = history === null ? 'unknown' : history.PAYMENT === 0 ? 'alert' : 'ok';
   }
+  const [stripePaid, sumupPaid] = await Promise.all([
+    attempt('stripe.successful_payments.unavailable', () => collectStripePaymentSuccess({
+      apiKey: secret('STRIPE_SECRET_KEY'), nowMs, fetchImpl,
+    })),
+    attempt('sumup.successful_payments.unavailable', () => collectSumUpPaymentSuccess({
+      apiKey: secret('SUMUP_API_KEY'), merchantCode: secret('SUMUP_MERCHANT_CODE'), nowMs, fetchImpl,
+    })),
+  ]);
+  let successfulPaymentsFiveDays = 'unknown';
+  if (stripePaid || sumupPaid) successfulPaymentsFiveDays = 'ok';
+  else if (stripePaid === false && sumupPaid === false) successfulPaymentsFiveDays = 'alert';
+
   const reconciliation = reconcilePayments(records, stripe?.details, sumup?.details, nowMs);
   if (reconciliation.unknown) incomplete.add('reconciliation.insufficient_evidence');
 
@@ -504,6 +549,7 @@ export async function runPaymentsHealth({
     openStripeDisputes: openDisputes,
     reconciliation,
     checkoutSignals: { explicitCheckoutStalls, typedCardAttempts },
+    successfulPaymentsFiveDays,
     incomplete: [],
   };
 
@@ -513,6 +559,11 @@ export async function runPaymentsHealth({
     if (description) return reportIssue({ title, description });
   });
   if (notify) {
+    if (successfulPaymentsFiveDays === 'alert') {
+      await report('Payments health: assenza di pagamenti riusciti', [
+        ['Pagamenti riusciti sotto la soglia.', true],
+      ]);
+    }
     if (explicitCheckoutStalls === 'alert') {
       await report('Payments health: checkout esplicito senza tentativi', [
         ['Un checkout esplicito risulta aperto senza attività oltre il periodo di attesa.', true],
@@ -562,7 +613,8 @@ if (isInvokedDirectly(import.meta.url)) {
       console.log(JSON.stringify({ incomplete: ['payments_health.already_running'] }));
     } else {
       // Actions logs are public. The Firestore snapshot retains aggregate diagnostics.
-      console.log(JSON.stringify({ checkoutSignals: result.checkoutSignals, incomplete: result.incomplete }));
+      console.log(JSON.stringify({ checkoutSignals: result.checkoutSignals,
+        successfulPaymentsFiveDays: result.successfulPaymentsFiveDays, incomplete: result.incomplete }));
       process.exitCode = paymentsHealthExitCode(result);
     }
   } catch {

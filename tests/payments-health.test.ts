@@ -330,6 +330,10 @@ function runtimeFixture({ webhook = false, orders = false, incomplete = false } 
     }
     if (url.hostname === 'api.stripe.com') {
       const created = Math.floor((nowMs - 30 * minute) / 1000);
+      if (url.searchParams.get('type') === 'payment_intent.succeeded') return stripePage([{
+        id: 'evt_paid_fixture', created, type: 'payment_intent.succeeded', livemode: true,
+        data: { object: { status: 'succeeded', amount_received: 1 } },
+      }]);
       if (url.pathname === '/v1/events') return webhook ? stripePage([{ id: 'evt_fixture', created, ...sensitive }]) : stripePage();
       const status = url.searchParams.get('status');
       if (!orders || !status || status === 'open') return stripePage();
@@ -371,6 +375,48 @@ function runtimeFixture({ webhook = false, orders = false, incomplete = false } 
   });
   return { fetchImpl, accessToken, reportIssue };
 }
+
+describe('five-day successful payments monitor', () => {
+  it.each([
+    ['stripe', 'ok'],
+    ['sumup', 'ok'],
+    ['empty', 'alert'],
+    ['partial', 'unknown'],
+    ['error', 'unknown'],
+  ])('returns the expected status for %s evidence in dry-run', async (scenario, expected) => {
+    const fixture = runtimeFixture();
+    const day = 24 * 60 * minute;
+    const fetchImpl = vi.fn(async (input: URL | string, init?: RequestInit) => {
+      const url = new URL(input);
+      if (url.searchParams.get('type') === 'payment_intent.succeeded') {
+        expect(url.searchParams.get('created[gte]')).toBe(String(Math.ceil((nowMs - 5 * day) / 1000)));
+        if (scenario === 'partial') return stripePage([], true);
+        return stripePage([{
+          id: 'evt_fixture', created: Math.floor((nowMs - 3 * day) / 1000),
+          type: 'payment_intent.succeeded', livemode: scenario === 'stripe',
+          data: { object: { status: 'succeeded', amount_received: 1 } },
+        }]);
+      }
+      if (url.hostname === 'api.stripe.com' && url.searchParams.has('created[gte]')) {
+        expect(url.searchParams.get('created[gte]')).toBe(String(Math.ceil((nowMs - 2 * day) / 1000)));
+      }
+      if (url.searchParams.get('types[]') === 'PAYMENT') {
+        expect(url.searchParams.get('oldest_time')).toBe(new Date(nowMs - 5 * day).toISOString());
+        if (scenario === 'error') return new Response(null, { status: 503 });
+        return json({ items: [{
+          type: 'PAYMENT', timestamp: new Date(nowMs - 3 * day).toISOString(),
+          status: scenario === 'sumup' ? 'SUCCESSFUL' : 'FAILED', amount: 1,
+        }] });
+      }
+      return fixture.fetchImpl(input, init);
+    });
+    const summary = await runPaymentsHealth({ ...fixture, nowMs, fetchImpl, record: false, notify: false });
+    expect(summary.successfulPaymentsFiveDays).toBe(expected);
+    expect(paymentsHealthExitCode(summary)).toBe(expected === 'unknown' ? 1 : 0);
+    expect(fixture.reportIssue).not.toHaveBeenCalled();
+    expect(fetchImpl.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(false);
+  });
+});
 
 describe('payments health runtime', () => {
   it('reports a confirmed webhook failure without publishing its count and records by UTC hour', async () => {
@@ -440,7 +486,9 @@ describe('payments health runtime', () => {
     const summary = await runPaymentsHealth({
       ...fixture, nowMs, notify: true,
       fetchImpl: async (input, init) => {
-        if (/api\.sumup\.com.*(?:history|su_wrong)$/.test(new URL(input).origin + new URL(input).pathname)) {
+        const url = new URL(input);
+        if (url.hostname === 'api.sumup.com'
+            && (url.pathname.endsWith('/su_wrong') || url.searchParams.get('types[]') === 'REFUND')) {
           return new Response('private@example.invalid', { status: 503 });
         }
         return fixture.fetchImpl(input, init);
@@ -599,7 +647,7 @@ describe('checkout alerts', () => {
               paymentDoc(collection, `fixture_order_${offset + index}`, {}, overdue, 'createdAt')));
           }
         }
-        if (url.searchParams.get('types[]') === 'PAYMENT') {
+        if (url.searchParams.get('entry_modes[]') === 'customer entry') {
           historyCalls++;
           expect(url.searchParams.get('entry_modes[]')).toBe('customer entry');
           expect(url.searchParams.get('oldest_time')).toBe(windowStart);
