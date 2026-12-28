@@ -280,7 +280,11 @@ describe('assisted application JobBoard handoff', () => {
     expect(warm).toContain("preloadSumUpPaymentWidget('sumup')");
     expect(warm).not.toContain('createAssistedApplicationCheckout(');
     expect(warm).toContain('requestIdleCallback');
-    expect(jobBoardSource.match(/onPointerDown=\{warmAssistedCheckout\} onFocus=\{warmAssistedCheckout\}/g)?.length).toBeGreaterThanOrEqual(3);
+    // An official notice has no paid checkout to warm (#23859): the handlers are
+    // the same on every Candidati button, switched off only for that case.
+    const unlessNotice = String.raw`\{selectedJobActionIsNotice \? undefined : warmAssistedCheckout\}`;
+    expect(jobBoardSource.match(new RegExp(`onPointerDown=${unlessNotice} onFocus=${unlessNotice}`, 'g'))?.length).toBeGreaterThanOrEqual(3);
+    expect(jobBoardSource).toMatch(/const selectedJobActionIsNotice = selectedJobAction\?\.kind === 'official-notice';/);
   });
 
   it('offers the paid application before the Offerwall under the paid-fallback flag', () => {
