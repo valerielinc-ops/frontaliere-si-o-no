@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildCantonArchiveJobHref, emitSeoHubs } from '../../build-plugins/seoHubsPlugin';
+import { readActiveJobCountsSnapshotByLocale } from '../../build-plugins/jobBoardSeo';
 import { HUB_LOCALES, HUB_SLUGS, JOBS_PAGE_SIZE, hubSlugFor } from '../../build-plugins/seoHubsData';
 import { KNOWN_SLUGS_LEGACY_FILE, writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 
@@ -123,9 +124,35 @@ describe('SEO job archive detail links', () => {
       }
     }
 
+    fs.writeFileSync(jobsFile, JSON.stringify([]));
+    const emptyInventoryOutput = emit(registry);
+    const emptyInventoryCopy = {
+      it: '0 offerte attive · 2 pagine in archivio',
+      en: '0 active openings · 1 archive page',
+      de: '0 aktive Stellen · 1 Archivseite',
+      fr: '0 offres actives · 1 page d’archives',
+    };
+    for (const locale of HUB_LOCALES) {
+      expect(archiveHtml(emptyInventoryOutput, HUB_SLUGS[locale].jobsAll)).toContain(emptyInventoryCopy[locale]);
+    }
+
     fs.unlinkSync(jobsFile);
-    expect(archiveHtml(emit(registry), HUB_SLUGS.it.jobsAll))
-      .toContain('Conteggio delle offerte attive non disponibile · 2 pagine in archivio');
+    const missingInventoryOutput = emit(registry);
+    const unavailableCopy = {
+      it: 'Conteggio delle offerte attive non disponibile · 2 pagine in archivio',
+      en: 'Active listing count unavailable · 1 archive page',
+      de: 'Anzahl aktiver Stellen nicht verfügbar · 1 Archivseite',
+      fr: 'Nombre d’offres actives indisponible · 1 page d’archives',
+    };
+    for (const locale of HUB_LOCALES) {
+      expect(archiveHtml(missingInventoryOutput, HUB_SLUGS[locale].jobsAll)).toContain(unavailableCopy[locale]);
+    }
+
+    fs.writeFileSync(jobsFile, '{ malformed inventory');
+    expect(readActiveJobCountsSnapshotByLocale(rootDir)).toEqual({
+      available: false,
+      counts: { it: 0, en: 0, de: 0, fr: 0 },
+    });
   });
 
   it('does not link historical registry entries without an emitted detail page', () => {

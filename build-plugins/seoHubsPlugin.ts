@@ -38,7 +38,7 @@ import { buildSeoPageHtml, renderLocaleVariantNavHtml } from './shared/seoPageSh
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { jobBoardHeadTags } from './jobBoardGpt';
-import { getActiveJobCountsByLocale } from './jobBoardSeo';
+import { readActiveJobCountsSnapshotByLocale } from './jobBoardSeo';
 import {
   ARTICLES_PAGE_SIZE,
   COMPANIES_PAGE_SIZE,
@@ -294,7 +294,11 @@ function jobsActiveLabel(locale: HubLocale, n: number): string {
   }[locale];
 }
 
-function jobArchiveSummary(locale: HubLocale, activeJobs: number, archivePages: number): string {
+function jobArchiveSummary(
+  locale: HubLocale,
+  activeJobs: { available: boolean; count: number },
+  archivePages: number,
+): string {
   const pages = archivePages.toLocaleString(locale);
   const archiveSize = {
     it: archivePages === 1 ? '1 pagina in archivio' : `${pages} pagine in archivio`,
@@ -302,8 +306,7 @@ function jobArchiveSummary(locale: HubLocale, activeJobs: number, archivePages: 
     de: archivePages === 1 ? '1 Archivseite' : `${pages} Archivseiten`,
     fr: archivePages === 1 ? '1 page d’archives' : `${pages} pages d’archives`,
   }[locale];
-  // The job-board loader also returns zero when the active inventory is unavailable.
-  const activeCount = activeJobs > 0 ? jobsActiveLabel(locale, activeJobs) : {
+  const activeCount = activeJobs.available ? jobsActiveLabel(locale, activeJobs.count) : {
     it: 'Conteggio delle offerte attive non disponibile',
     en: 'Active listing count unavailable',
     de: 'Anzahl aktiver Stellen nicht verfügbar',
@@ -1233,7 +1236,7 @@ interface BuildHtmlArgs {
     excerpt?: string;
   }>;
   totalItems: number;
-  activeJobs?: number;
+  activeJobs?: { available: boolean; count: number };
   hasSpaBundle: boolean;
   entryJs: string;
   entryCss: string;
@@ -3098,7 +3101,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
   } = readJobsData(fs, np, rootDir);
   const currentJobCantons = buildCurrentJobCantonIndex(cantonJobs);
   // The archive spans cantons; use the same nationwide active inventory as the job board.
-  const activeJobsByLocale = getActiveJobCountsByLocale(rootDir);
+  const activeJobsByLocale = readActiveJobCountsSnapshotByLocale(rootDir);
   const crawledLogos = readCrawledCompanyLogos(fs, np, rootDir);
   const autoSectorInventory = readAutoSectorHubInventory(rootDir);
 
@@ -3210,7 +3213,9 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       const html = buildHtml({
         locale, hubKey, basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
-        activeJobs: hubKey === 'jobs' ? activeJobsByLocale[locale] : undefined,
+        activeJobs: hubKey === 'jobs'
+          ? { available: activeJobsByLocale.available, count: activeJobsByLocale.counts[locale] }
+          : undefined,
       });
       const canonicalPath = paginatedPath(basePath, page);
       writeFile(canonicalPath, html);
