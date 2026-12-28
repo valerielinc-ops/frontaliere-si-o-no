@@ -5527,6 +5527,33 @@
       "queueId": "job-2026-12-26",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
+    },
+    {
+      "id": "2026-12-21",
+      "kind": "border",
+      "url": "https://frontaliereticino.ch/traffico-dogane/ponte-tresa/oggi/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_weekly_border&utm_content=explainer-v1--2026-12-21",
+      "day": "2026-12-21",
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+e173d959",
+      "voiceId": "cedar",
+      "voiceDirection": "openai-realtime-direction-1/naturale",
+      "hookMotif": "queue",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 17/17 superati",
+      "aiDisclosureInVideo": false,
+      "searchKeyword": "Quando conviene evitare la dogana di Ponte Tresa?",
+      "searchKeywordSource": "domanda",
+      "hookFamily": "classifica",
+      "theme": "attuale",
+      "creativeObjective": "attention-retention",
+      "creativeFormat": "video",
+      "ts": "2026-12-28T10:51:16.114Z",
+      "queueId": "border-2026-12-21",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
     }
   ]
 }
