@@ -80,13 +80,24 @@ import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
 import {
   collapseRepublishedCoopVacancies,
   createRepublishedCollapseForSliceWrite,
-  enrichCoopSourceBackedJobs,
+  applyCoopSourceDetailToJob,
+  parseCoopDetailHtml,
   extractCoopFamilyWorkplace,
   normalizeCoopFamilyWorkplace,
   validateCoopDescription,
 } from './lib/coop-job-parser.mjs';
 import { detailDropSummaryFields } from './lib/crawler-detail-drop.mjs';
 import { preferLocationEncodedCanton } from './lib/job-location-display.mjs';
+import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
+import {
+  DETAIL_REVISION_FIELD,
+  buildRevisionStamp,
+  detailCodeRevision,
+  formatReusePlan,
+  listingRevision,
+  planDetailFetches,
+  resolveRefreshDays,
+} from './lib/detail-reuse.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -202,6 +213,7 @@ function classifyFustMime(headers) {
  * @typedef {Object} FustDiscoveryResult
  * @property {string[]} urls
  * @property {Record<string, FustSeedMeta>} seedMetaByUrl
+ * @property {Record<string, {modifiedAt: string, contentHash: string}>} revisionByUrl
  * @property {number} apiTotal
  * @property {number} droppedNonCh
  * @property {number} droppedMalformedUrl
@@ -394,7 +406,7 @@ function canonicalizeFustDetailUrl(rawUrl = '') {
   try {
     const url = new URL(String(rawUrl || '').trim());
     if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== FUST_DETAIL_HOST) return '';
-    if (url.search || url.hash) return '';
+    if (url.search || url.hash || url.username || url.password || url.port) return '';
     const pathname = url.pathname.replace(/\/+$/, '');
     if (!/^\/(?:offene-stellen|postes-vacants|posti-vacanti)\//i.test(pathname)) return '';
     const canonicalUrl = `https://${FUST_DETAIL_HOST}${pathname}`;
@@ -437,7 +449,18 @@ export function createFustPacedFetch(fetchImpl = resolveProspectorFetch()) {
   };
 }
 
-async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs }) {
+function verifiedFustDetail(html, expectedUrl, responseUrl) {
+  if (canonicalizeFustDetailUrl(responseUrl) !== expectedUrl) return null;
+  const canonicals = scanMarkupStartTags(html, 'link').filter(({ raw }) =>
+    readAttr(raw, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
+  if (canonicals.length !== 1
+    || canonicalizeFustDetailUrl(readAttr(canonicals[0].raw, 'href')) !== expectedUrl) return null;
+  const parsed = parseCoopDetailHtml(html);
+  if (!parsed || (parsed.jsonLd.url && canonicalizeFustDetailUrl(parsed.jsonLd.url) !== expectedUrl)) return null;
+  return { html, parsed, responseUrl: expectedUrl };
+}
+
+async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs, requireExactDetail = false }) {
   const attempts = [];
   for (let attempt = 1; attempt <= FUST_DETAIL_FETCH_ATTEMPTS; attempt += 1) {
     const controller = new AbortController();
@@ -481,9 +504,12 @@ async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs }) {
         };
       }
 
-      const workplace = extractFustWorkplaceFromHtml(await res.text());
+      const html = await res.text();
+      const detail = requireExactDetail ? verifiedFustDetail(html, rawUrl, res.url) : null;
+      const workplace = !requireExactDetail || detail ? extractFustWorkplaceFromHtml(html) : '';
       return {
         workplace,
+        detail,
         parseClass: workplace ? 'found' : 'miss',
         outcome: workplace ? 'workplace_found' : 'parse_miss',
       };
@@ -506,7 +532,7 @@ async function fetchFustWorkplace(rawUrl, { fetchImpl, timeoutMs }) {
         outcome: result.outcome,
       };
       attempts.push(diagnostic);
-      if (result.workplace) return { workplace: result.workplace, attempts };
+      if (result.workplace) return { workplace: result.workplace, detail: result.detail, attempts };
     } catch (error) {
       if (error?.code === 'FUST_HOST_RATE_LIMITED') throw error;
       // Keep transport diagnostics categorical; raw network errors can include
@@ -538,7 +564,7 @@ function summarizeFustDetailDiagnostics(records) {
 }
 
 async function enrichFustSeedMetadata(urls, seedMetaByUrl, options) {
-  const { fetchImpl, timeoutMs } = options;
+  const { fetchImpl, timeoutMs, pageCache } = options;
   const concurrency = Math.max(1, Math.min(
     FUST_DETAIL_CONCURRENCY,
     Number(process.env.JOBS_FUST_DETAIL_CONCURRENCY) || FUST_DETAIL_CONCURRENCY
@@ -553,7 +579,7 @@ async function enrichFustSeedMetadata(urls, seedMetaByUrl, options) {
       const index = cursor;
       cursor += 1;
       const url = urls[index];
-      const fetched = await fetchFustWorkplace(url, { fetchImpl, timeoutMs });
+      const fetched = await fetchFustWorkplace(url, { fetchImpl, timeoutMs, requireExactDetail: Boolean(pageCache) });
       detailDiagnostics[index] = {
         record: index + 1,
         metadataOutcome: 'not_enriched',
@@ -571,6 +597,7 @@ async function enrichFustSeedMetadata(urls, seedMetaByUrl, options) {
       }
       seedMetaByUrl[url].location = fetched.workplace;
       seedMetaByUrl[url].canton = canton;
+      if (pageCache) pageCache.set(url, fetched.detail);
       enriched += 1;
       detailDiagnostics[index].metadataOutcome = 'resolved';
     }
@@ -597,6 +624,7 @@ export async function fetchFustJobUrls(options = {}) {
   const allUrls = new Set();
   /** @type {Record<string, Record<string, string>>} */
   const seedMetaByUrl = {};
+  const revisionByUrl = {};
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000;
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const enrichDetails = options.enrichDetails !== false;
@@ -725,6 +753,8 @@ export async function fetchFustJobUrls(options = {}) {
       allUrls.add(directLink);
       stableIds.add(stableId);
       seedMetaByUrl[directLink] = meta;
+      const revision = listingRevision(job);
+      if (revision) revisionByUrl[directLink] = revision;
     }
 
     fetched = sourceListingKeys.size;
@@ -815,6 +845,7 @@ export async function fetchFustJobUrls(options = {}) {
   return {
     urls,
     seedMetaByUrl,
+    revisionByUrl,
     apiTotal,
     droppedNonCh,
     droppedMalformedUrl,
@@ -823,6 +854,65 @@ export async function fetchFustJobUrls(options = {}) {
     unknownCantonFallbacks,
     detailDiagnostics,
   };
+}
+
+const FUST_DETAIL_CODE_FILES = [
+  fileURLToPath(import.meta.url),
+  path.join(__dirname, 'lib', 'coop-job-parser.mjs'),
+  path.join(__dirname, 'lib', 'source-body-floor.mjs'),
+  path.join(__dirname, 'lib', 'shared-jobs-crawler.mjs'),
+  path.join(__dirname, 'lib', 'dedicated-crawler-common.mjs'),
+  path.join(__dirname, 'lib', 'detail-reuse.mjs'),
+];
+
+export async function prepareFustDetailSnapshot(discovery, priorJobs, {
+  fetchImpl,
+  codeRevision = detailCodeRevision(FUST_DETAIL_CODE_FILES),
+  fetchedAt = new Date().toISOString(),
+  refreshDays = resolveRefreshDays({ envName: 'JOBS_FUST_DETAIL_REFRESH_DAYS' }),
+  timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000,
+} = {}) {
+  const priorByUrl = new Map();
+  const duplicateUrls = new Set();
+  for (const job of priorJobs) {
+    if (priorByUrl.has(job.url)) duplicateUrls.add(job.url);
+    priorByUrl.set(job.url, job);
+  }
+  const eligible = [...priorByUrl.values()].filter((job) => (
+    !duplicateUrls.has(job.url) && job.companyKey === FUST_KEY
+    && canonicalizeFustDetailUrl(job.url) === job.url && Object.hasOwn(SWISS_CANTONS, job.canton)
+    && validateCoopDescription(job.description || '', 0).ok
+  ));
+  const observedAtMs = Date.parse(fetchedAt);
+  const plan = planDetailFetches({
+    urls: discovery.urls,
+    revisionByUrl: discovery.revisionByUrl,
+    previousJobs: eligible,
+    codeRevision,
+    nowMs: observedAtMs,
+    refreshDays,
+    storedBody: (description) => description,
+  });
+  console.log(formatReusePlan('Fust', plan, { refreshDays, codeRevision }));
+  const reusedJobs = new Map();
+  const seedMetaByUrl = structuredClone(discovery.seedMetaByUrl);
+  for (const url of plan.reuseUrls) {
+    const prior = priorByUrl.get(url);
+    const priorCrawledAtMs = Date.parse(prior.crawledAt);
+    const advanced = Number.isFinite(observedAtMs)
+      && !(priorCrawledAtMs >= observedAtMs);
+    // The complete listing confirms liveness without refreshing the detail.
+    reusedJobs.set(url, advanced ? { ...prior, crawledAt: fetchedAt } : prior);
+    Object.assign(seedMetaByUrl[url], { canton: prior.canton, location: prior.location });
+  }
+  const pageCache = new Map();
+  const toRead = [...plan.fetchReasons.keys()];
+  const details = await enrichFustSeedMetadata(toRead, seedMetaByUrl, { fetchImpl, timeoutMs, pageCache });
+  console.log(`[fust-detail-diagnostics] ${JSON.stringify(summarizeFustDetailDiagnostics(details.detailDiagnostics))}`);
+  if (pageCache.size !== toRead.length) {
+    throw new Error(`Fust workplace invariant failed: enriched ${pageCache.size}/${toRead.length} canonical details.`);
+  }
+  return { discovery: { ...discovery, seedMetaByUrl }, pageCache, reusedJobs, codeRevision, fetchedAt };
 }
 
 /* ── Adapter ───────────────────────────────────────────────── */
@@ -1142,29 +1232,40 @@ function readScratchJobs() {
 // (`refreshSource: false`) reads a scratch that no longer contains them.
 const fustCollapsedUrls = new Set();
 
-async function writeReconciledFustScratch(discovery, priorJobs, { refreshSource = true, fetchImpl } = {}) {
+export function applyFustDetailSnapshot(scratchJobs, snapshot) {
+  const { discovery, pageCache, reusedJobs, codeRevision, fetchedAt } = snapshot;
+  const scratchByKey = new Map();
+  for (const job of scratchJobs) {
+    const key = fustStableKey(job);
+    if (!key) continue;
+    const previous = scratchByKey.get(key);
+    if (!previous || jobPayloadScore(job) > jobPayloadScore(previous)) scratchByKey.set(key, job);
+  }
+  return discovery.urls.map((url) => {
+    const prior = reusedJobs.get(url);
+    if (prior) return prior;
+    const cached = pageCache.get(url);
+    const job = scratchByKey.get(fustStableKey(url));
+    if (!cached || !job) throw new Error(`Fust verified detail was not parsed: ${url}`);
+    const { jsonLd, page } = cached.parsed;
+    // A rejected detail is incomplete evidence. Give it no retirement
+    // authority, even though it belonged to a complete listing.
+    const sourced = applyCoopSourceDetailToJob({ ...job, url }, jsonLd, page);
+    const revision = discovery.revisionByUrl[url];
+    if (revision) sourced[DETAIL_REVISION_FIELD] = buildRevisionStamp(revision, { codeRevision, fetchedAt });
+    else delete sourced[DETAIL_REVISION_FIELD];
+    return sourced;
+  });
+}
+
+async function writeReconciledFustScratch(snapshot, priorJobs, { refreshSource = true } = {}) {
   const scratchJobs = readScratchJobs();
   const goneUrls = [...fustCollapsedUrls];
-  const sourceBackedJobs = refreshSource && scratchJobs.length > 0
-    ? await enrichCoopSourceBackedJobs(scratchJobs, {
-        allowedHosts: ['jobs.fust.ch'],
-        fetchImpl,
-        concurrency: 4,
-        dropBudgetDenominator: discovery.urls.length,
-        onDropSummary: (drop) => { fustSummaryCounts.detailDrop = drop; },
-        onGone: (urls) => goneUrls.push(...urls),
-        // A detail payload the enricher rejects one vacancy at a time leaves
-        // the authoritative set by the same door as a withdrawn one: the
-        // completeness check below cannot tell "dropped upstream" from "we
-        // failed to parse it", and the source-detail invariant in the mapper
-        // would throw on the very record the enricher just declined.
-        onRejected: (urls) => goneUrls.push(...urls),
-      })
-    : scratchJobs;
-  // The same ad published twice under two UUIDs (same store address, same body
-  // and facts) is one vacancy. The collapsed URL leaves the authoritative set
-  // like a withdrawn one, so the completeness check does not count it as a
-  // parse failure.
+  const { discovery, pageCache, reusedJobs } = snapshot;
+  const sourceBackedJobs = refreshSource ? applyFustDetailSnapshot(scratchJobs, snapshot) : scratchJobs;
+  if (refreshSource) {
+    fustSummaryCounts.detailDrop = { candidates: pageCache.size, gone: 0, rejected: 0, dropped: 0, unavailable: 0 };
+  }
   const { kept: distinctJobs, collapsed } = collapseRepublishedCoopVacancies(sourceBackedJobs, {
     onRouteHistoryOverflow: (overflowJobs, activeJobs) => {
       archiveRemovedJobsToSlice(overflowJobs, FUST_KEY, { activeJobs });
@@ -1178,18 +1279,23 @@ async function writeReconciledFustScratch(discovery, priorJobs, { refreshSource 
   const reconciled = reconcileFustJobsWithDiscovery(distinctJobs, discovery, priorJobs, { goneUrls });
   const stable = ensureUniqueFustSlugs(reconciled, priorJobs);
   writeJsonAtomic(DATA_JOBS, stable);
-  console.log(`🧭 Fust authoritative reconciliation: ${scratchJobs.length} parsed/retained → ${stable.length} canonical identities, stable slugs enforced.`);
+  console.log(`🧭 Fust authoritative reconciliation: ${stable.length} canonical identities, ${reusedJobs.size} reused without a detail read.`);
   return stable;
 }
 
-/* ── Base Crawler ──────────────────────────────────────────── */
-function runBaseCrawler() {
+function runBaseCrawler(snapshot) {
   return runDedicatedBaseCrawler({
     root: ROOT,
     companyKeys: FUST_KEY,
     localizeOnlyCompanyKeys: FUST_KEY,
     forceLocalizeKeys: FUST_KEY,
     disableWorkdayForce: true,
+    detailPageCache: snapshot.pageCache,
+    verifiedDetailSnapshot: {
+      companyKey: FUST_KEY,
+      lifecycleDomains: [FUST_DETAIL_HOST],
+      unchangedUrls: [...snapshot.reusedJobs.keys()],
+    },
     extraEnv: {
       JOBS_CRAWLER_MAX_JOB_LINKS: process.env.JOBS_CRAWLER_MAX_JOB_LINKS || '100000',
       JOBS_CRAWLER_MAX_GENERIC_DETAIL_PAGES: process.env.JOBS_CRAWLER_MAX_GENERIC_DETAIL_PAGES || '100000',
@@ -1503,11 +1609,7 @@ async function main() {
 
   // Step 1: Discover Fust job URLs from the Prospective.ch API
   const fetchImpl = createFustPacedFetch();
-  const discovery = await fetchFustJobUrls({ fetchImpl });
-  const detailUrls = discovery.urls;
-
-  // Step 2: Update the adapter with discovered seed URLs
-  ensureAdapterSeedUrls(detailUrls, discovery.seedMetaByUrl);
+  const discovery = await fetchFustJobUrls({ fetchImpl, enrichDetails: false });
 
   // Snapshot before crawl for diff summary and slug-stability precedence.
   // The per-crawler slice is already scoped to Fust. Do not re-filter it by
@@ -1521,6 +1623,7 @@ async function main() {
   // upstream cache/WAF incident. Persist the first observation without
   // touching the jobs slice; only a second consecutive zero is authoritative.
   if (discovery.apiTotal === 0) {
+    ensureAdapterSeedUrls(discovery.urls, discovery.seedMetaByUrl);
     const result = await handleFustEmptyDiscovery(discovery, _priorJobs, _beforeSnapshot, {
       durationMs: getCrawlerElapsedMs(),
     });
@@ -1532,12 +1635,22 @@ async function main() {
     return;
   }
 
-  // Step 3: Run the base crawler (fetches JSON-LD from detail pages)
-  await runBaseCrawler();
+  if (discovery.urls.length === 0) {
+    throw new Error('Fust listing is nonempty but yielded no Swiss detail URLs; cannot confirm an empty snapshot.');
+  }
+  const snapshot = await prepareFustDetailSnapshot(discovery, _priorJobs, { fetchImpl });
+  ensureAdapterSeedUrls(discovery.urls, snapshot.discovery.seedMetaByUrl);
 
-  // Step 4: Re-tag any newly crawled Fust jobs
+  // The base parser and source-quality projection consume the same verified
+  // pages. A fully reused snapshot still supplies its lifecycle fingerprint.
+  const { observedJobs } = await runBaseCrawler(snapshot);
+  const observed = new Set(observedJobs.map(({ url }) => canonicalizeFustDetailUrl(url)));
+  if ([...snapshot.pageCache.keys()].some((url) => !observed.has(url))) {
+    throw new Error('Fust verified detail cache was not fully admitted by the shared crawler.');
+  }
   retagFustJobs();
-  await writeReconciledFustScratch(discovery, _priorJobs, { fetchImpl });
+  await writeReconciledFustScratch(snapshot, _priorJobs);
+  snapshot.pageCache.clear();
 
   // Step 5: Translate missing locales
   await translateMissingJobLocales({
@@ -1546,7 +1659,7 @@ async function main() {
   });
   // Translation/local-hardening may fill locale slugs. Re-run the deterministic
   // collision pass so housekeeping never has to delete a valid sibling job.
-  await writeReconciledFustScratch(discovery, _priorJobs, { refreshSource: false });
+  await writeReconciledFustScratch(snapshot, _priorJobs, { refreshSource: false });
 
   // Step 6: Stats + validation
   const _durationMs = getCrawlerElapsedMs();
