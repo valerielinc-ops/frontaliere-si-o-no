@@ -3470,6 +3470,30 @@ interface PluginResult {
   bridgesWritten: number;
 }
 
+export function readBorderWaitPageInputs(rootDir: string, today: Date, distDir: string) {
+  const current = readJsonSafe<BorderWaitCurrent>(np.resolve(rootDir, 'data', 'border-wait-current.json'), {
+    updatedAt: null,
+    perCrossing: {},
+  });
+  const history = readHistory(rootDir);
+  const a9Closures = readJsonSafe<A9ClosuresFile | null>(np.resolve(rootDir, 'data', 'a9-closures.json'), null);
+  const archive = readBorderWaitArchive(
+    np.join(rootDir, 'data', 'border-wait-archive'),
+    np.join(rootDir, 'data', 'border-wait-recovery-archive.json'),
+  );
+  const archives = generateBorderWaitArchives({ history: [...archive, ...history], today, distDir });
+  return { current, history, a9Closures, archives };
+}
+
+export function borderWaitPublicationHtml(path: string, html: string) {
+  const words = countHtmlBodyWords(html);
+  return {
+    words,
+    html: words < MIN_INDEXABLE_WORDS ? renderGuideHubBridge(path) : html,
+    isBridge: words < MIN_INDEXABLE_WORDS,
+  };
+}
+
 export function borderWaitPagesPlugin(rootDir: string): Plugin {
   return {
     name: 'border-wait-pages',
@@ -3497,13 +3521,6 @@ export function borderWaitPagesPlugin(rootDir: string): Plugin {
       ]);
       cleanSitemapFiles(distDir, ['sitemap-border-wait.xml']);
 
-      const currentPath = np.resolve(rootDir, 'data', 'border-wait-current.json');
-      const current = readJsonSafe<BorderWaitCurrent>(currentPath, {
-        updatedAt: null,
-        perCrossing: {},
-      });
-      const history = readHistory(rootDir);
-      const a9Closures = readJsonSafe<A9ClosuresFile | null>(np.resolve(rootDir, 'data', 'a9-closures.json'), null);
       // BUILD_ID (deploy-wide timestamp, derived from DEPLOY_BUILD_ID), NOT a
       // fresh `new Date()` — this "today" gates which past months qualify
       // for archive pages, and on the matrix deploy the it/en/de/fr shards
@@ -3535,11 +3552,7 @@ export function borderWaitPagesPlugin(rootDir: string): Plugin {
         );
       }
 
-      const archivedHistory = readBorderWaitArchive(
-        np.join(rootDir, 'data', 'border-wait-archive'),
-        np.join(rootDir, 'data', 'border-wait-recovery-archive.json'),
-      );
-      const archives = generateBorderWaitArchives({ history: [...archivedHistory, ...history], today, distDir });
+      const { current, history, a9Closures, archives } = readBorderWaitPageInputs(rootDir, today, distDir);
       const pages = generateBorderWaitPages({ current, history, a9Closures, archivePages: archives, today, distDir });
 
       const collector = new WriteCollector({ distDir, pluginName: 'borderWaitPagesPlugin' });
@@ -3550,17 +3563,15 @@ export function borderWaitPagesPlugin(rootDir: string): Plugin {
       const sitemapPaths: string[] = [];
 
       for (const [path, html] of Object.entries(pages)) {
-        const words = countHtmlBodyWords(html);
-        if (words < MIN_INDEXABLE_WORDS) {
+        const page = borderWaitPublicationHtml(path, html);
+        const outDir = np.join(distDir, path.replace(/^\/+/, ''));
+        collector.add(np.join(outDir, 'index.html'), page.html);
+        if (page.isBridge) {
           skipped++;
-          console.warn(`[border-wait-pages] thin content (${words} words) for ${path} — skipping`);
-          const outDir = np.join(distDir, path.replace(/^\/+/, ''));
-          collector.add(np.join(outDir, 'index.html'), renderGuideHubBridge(path));
+          console.warn(`[border-wait-pages] thin content (${page.words} words) for ${path} — skipping`);
           bridgesWritten++;
           continue;
         }
-        const outDir = np.join(distDir, path.replace(/^\/+/, ''));
-        collector.add(np.join(outDir, 'index.html'), html);
         sitemapPaths.push(path);
         pagesWritten++;
       }

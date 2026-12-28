@@ -104,6 +104,7 @@ jobs:
         run: node scripts/publish-border-wait-window.mjs
 
       - name: Commit + push (with rebase-retry)
+        id: collection-push
         # Centralized rebase-retry helper (scripts/lib/git-push-with-retry.sh)
         # survives concurrent pushes from other data-refresh workflows.
         run: |
@@ -118,9 +119,28 @@ jobs:
           bash scripts/lib/git-push-with-retry.sh \
             --branch "${GITHUB_REF_NAME:-main}" \
             --regenerate-cmd "node scripts/collect-traffic.mjs && node scripts/compute-border-wait-averages.mjs && node scripts/publish-border-wait-window.mjs && git add data/border-wait-current.json public/data/border-wait-current.json data/border-wait-history data/border-wait-archive data/border-wait-averages.json public/data/border-wait-averages.json public/data/border-wait-ranking-window.json"
-        # NOTE: Commit + push goes to main BUT deploy-request.yml has paths-ignore on
-        # data/border-wait-* so this won't trigger a deploy storm — periodic
-        # deploys will pick up the new JSON.
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Install rclone for traffic HTML publication
+        if: github.ref == 'refs/heads/main' && steps.collection-push.outputs.commit != ''
+        run: bash scripts/ci/install-pinned-rclone.sh
+
+      - name: Publish and verify canonical traffic HTML
+        if: github.ref == 'refs/heads/main' && steps.collection-push.outputs.commit != ''
+        env:
+          COLLECTION_COMMIT: ${{ steps.collection-push.outputs.commit }}
+          ASSET_CDN: 'https://cdn.frontaliereticino.ch'
+          STATIC_BUILD_ID_META: 'off'
+        run: node --import tsx scripts/publish-border-wait-html.ts "$COLLECTION_COMMIT" "$RUNNER_TEMP/border-wait-html-receipt.json"
+
+      - name: Keep the traffic HTML publication receipt
+        if: always() && steps.collection-push.outputs.commit != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: border-wait-html-receipt
+          path: ${{ runner.temp }}/border-wait-html-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       # Reporter diagnostico (#5437) al posto del body run/trigger/ref: dice
       # quale step è morto (collect / compute averages / publish window / push)
