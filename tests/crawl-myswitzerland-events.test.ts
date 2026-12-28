@@ -1387,3 +1387,24 @@ describe('source optional metadata fallbacks', () => {
     );
   });
 });
+
+describe('MySwitzerland long source text mapping', () => {
+  it('keeps the short lead and exposes combined long source only beside the event', () => {
+    const lead = 'A guided workshop takes place in the library.';
+    const content = `${lead} Participants make a small paper model during the session.`;
+    const executionTime = Math.floor(Date.now() / 1000) + 3600;
+    const mapped = mapEventRecord('ef1-invented-workshop', {
+      it: {
+        title: 'Invented workshop',
+        leadText: lead,
+        content,
+        executionDates: [executionTime],
+        url: '/it/events/ef1-invented-workshop',
+      },
+    });
+
+    expect(mapped?.event.description).toBe(lead);
+    expect(mapped?.longDescription.descriptionByLocale.it).toBe(content);
+    expect(mapped?.event).not.toHaveProperty('longDescription');
+  });
+});

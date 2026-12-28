@@ -138,7 +138,12 @@ import {
   withEventPriceSource,
 } from './lib/events-utils.mjs';
 import { loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
-import { sanitizeEventForPublication, stripDescriptionTranslationCache } from './lib/event-description-policy.mjs';
+import {
+  loadEventDescriptionRewriteCache,
+  sanitizeEventForPublication,
+  stripDescriptionTranslationCache,
+} from './lib/event-description-policy.mjs';
+import { pickSourceText } from './lib/event-source-text.mjs';
 import { fetchEventBookingPrice, supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import {
   extractEventOfferMetadata,
@@ -592,6 +597,7 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   return {
     title,
     description,
+    longDescription: sourceDescription,
     ...summary,
     venue,
     address,
@@ -634,12 +640,18 @@ export function mapGuidleEvent(code, localeResults) {
 
   const titleByLocale = {};
   const descriptionByLocale = {};
+  const longDescriptionByLocale = {};
   for (const locale of LOCALES) {
     const d = localeResults[locale];
     if (!d) continue;
     if (d.title) titleByLocale[locale] = d.title;
     if (d.description) descriptionByLocale[locale] = d.description;
+    if (d.longDescription) longDescriptionByLocale[locale] = d.longDescription;
   }
+  const longDescription = longDescriptionByLocale.it
+    || longDescriptionByLocale.en
+    || longDescriptionByLocale.de
+    || longDescriptionByLocale.fr;
 
   return {
     event: fillEventPeopleDefaults({
@@ -665,6 +677,10 @@ export function mapGuidleEvent(code, localeResults) {
       ...(organizer ? { organizer } : {}),
       ...(performer ? { performer } : {}),
     }, SOURCE),
+    longDescription: {
+      description: longDescription || undefined,
+      descriptionByLocale: Object.keys(longDescriptionByLocale).length ? longDescriptionByLocale : undefined,
+    },
     imageSourceUrl,
     addressLocality: primary.addressLocality,
     cantonHint: primary.canton,
@@ -824,6 +840,9 @@ export function targetedGuidleResumeIndex(checkpoint, selectionKey) {
 
 async function main() {
   const { dryRun, limit, ids } = parseGuidleArgs(process.argv.slice(2));
+  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
+    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
+  );
   const crawledAt = new Date().toISOString();
   const deadline = Date.now() + RUN_BUDGET_MS;
 
@@ -878,7 +897,16 @@ async function main() {
       });
     } else {
       detailOutcomes.push({ id: eventStableId(SOURCE.key, code), kind: 'mapped' });
-      const { event, imageSourceUrl, addressLocality, cantonHint } = mapped;
+      const { event, imageSourceUrl, addressLocality, cantonHint, longDescription } = mapped;
+      const selectedSourceText = pickSourceText({
+        id: event.id,
+        short: { description: event.description, descriptionByLocale: event.descriptionByLocale },
+        long: longDescription,
+        cache: descriptionRewriteCache,
+        event,
+      });
+      event.description = selectedSourceText.description;
+      event.descriptionByLocale = selectedSourceText.descriptionByLocale;
       if (!Number.isFinite(event.price?.amount) && mapped.bookingUrl) {
         const bookingPrice = await fetchEventBookingPrice(event, mapped.bookingUrl);
         // A third-party ticketing page is not a Guidle field: recorded, not reliable.
