@@ -557,3 +557,58 @@ describe('fuel cantons — producer CLI', () => {
     expect(validateFuelCantonsDataset(dataset).ok).toBe(true);
   });
 });
+
+describe('Swiss national fuel carry-over', () => {
+  const now = new Date('2026-12-28T12:00:00.000Z');
+  const offline = {
+    ch: async () => ({ status: 'failed', reason: 'fetch failed', data: {} }),
+    fr: async () => ({ status: 'failed', data: [] }),
+    at: async () => ({ status: 'failed', data: {} }),
+    de: async () => ({ status: 'skipped', data: {} }),
+  };
+  const ch = async () => ({
+    status: 'ok', observedMonth: '2026-11',
+    data: {
+      sp95: { price: 2, observedAt: '2026-11-01T00:00:00.000Z' },
+      diesel: { price: 2.34, observedAt: '2026-11-01T00:00:00.000Z' },
+    },
+  });
+  const prior = () => buildFromInput({}, { now, fetchers: { ...offline, ch } });
+
+  it('carries only the validated monthly Swiss baseline and never refreshes the dates', async () => {
+    const previousDataset = await prior();
+    const first = await buildFromInput({}, { now, fetchers: offline, previousDataset });
+    expect(first.sources.CH).toMatchObject({ status: 'carry-over', observedMonth: '2026-11', reason: 'fetch failed' });
+    expect(first.health.ch).toBe('carry-over');
+    expect(first.sources.IT).toMatchObject({ status: 'failed', stationCount: 0, priceSnapshotDate: null });
+    expect(first.records).toEqual(previousDataset.records);
+    expect(validateFuelCantonsDataset(first).ok).toBe(true);
+
+    const repeated = await buildFromInput({}, { now: new Date('2027-01-15'), fetchers: offline, previousDataset: first });
+    expect(repeated.records).toEqual(first.records);
+    expect(repeated.sources.CH.observedMonth).toBe('2026-11');
+    const expired = await buildFromInput({}, { now: new Date('2027-02-02'), fetchers: offline, previousDataset: repeated });
+    expect(validateFuelCantonsDataset(expired).ok).toBe(false);
+    expect(expired.records).toHaveLength(0);
+  });
+
+  it('rejects an inconsistent, incomplete, or misattributed snapshot', async () => {
+    const previousDataset = await prior();
+    for (const invalid of [
+      { ...previousDataset, records: previousDataset.records.slice(1) },
+      { ...previousDataset, records: [{ ...previousDataset.records[0], avg: 2.1 }, ...previousDataset.records.slice(1)] },
+      { ...previousDataset, sources: { ...previousDataset.sources, CH: { ...previousDataset.sources.CH, observedMonth: '2026-12' } } },
+      { ...previousDataset, sources: { ...previousDataset.sources, CH: { ...previousDataset.sources.CH, url: 'https://example.org/' } } },
+    ]) {
+      const result = await buildFromInput({}, { now, fetchers: offline, previousDataset: invalid });
+      expect(result.sources.CH.status).toBe('failed');
+      expect(validateFuelCantonsDataset(result).ok).toBe(false);
+    }
+  });
+
+  it('uses a successful current observation instead of the previous file', async () => {
+    const dataset = await buildFromInput({}, { now, fetchers: { ...offline, ch }, previousDataset: await prior() });
+    expect(dataset.sources.CH).toMatchObject({ status: 'ok', observedMonth: '2026-11' });
+    expect(dataset.health.ch).toBe('ok');
+  });
+});
