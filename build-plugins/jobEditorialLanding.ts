@@ -980,7 +980,7 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  },
 };
 
-const HEALTHCARE_TITLE_ROLE_REGEX = /\b(nurse|nursing|infermier\w*|infirmi[eè]r\w*|pflegefach\w*|pflegepersonal|pfleger\w*|krankenpfleg\w*|krankenschw\w*|midwife|ostetric\w*|caregiver|healthcare assistant|oss\b|operatore socio\w*|operatrice socio\w*|socioassist\w*|assistente di cura|assistente di studio medico|medical assistant|assistant medical|dietist\w*|therap\w*|physio\w*|ergoterap\w*|educator\w*|educatric\w*|educatori|educatore|socioeduc\w*|social care|geriatri\w*|spitex|medic\w*|sanitar\w*)\b/i;
+const HEALTHCARE_TITLE_ROLE_REGEX = /\b(nurse|nursing|infermier\w*|infirmi[eè]r\w*|pflegefach\w*|pflegepersonal|pfleger\w*|krankenpfleg\w*|krankenschw\w*|fachfrau(?:\/-?(?:fach)?mann)?[\s-]+gesundheit|fachmann[\s-]+gesundheit|aides?[-\s]?soignant(?:e|es|s)?|midwife|ostetric\w*|caregiver|healthcare assistant|oss\b|operatore socio\w*|operatrice socio\w*|socioassist\w*|assistente di cura|assistente di studio medico|medical assistant|assistant medical|dietist\w*|therap\w*|physio\w*|ergoterap\w*|educator\w*|educatric\w*|educatori|educatore|socioeduc\w*|social care|geriatri\w*|spitex|medic\w*|sanitar\w*)\b/i;
 const LOCATION_COPY: Record<JobLandingLocale, {
  heading: (location: string) => string;
  title: (location: string) => string;

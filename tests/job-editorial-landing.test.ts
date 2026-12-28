@@ -325,7 +325,12 @@ describe('jobEditorialLanding', () => {
       'Infermiere di reparto',
       'Registered Nurse',
       'Pflegefachfrau EFZ',
+      'Fachfrau Gesundheit EFZ',
+      'Fachmann Gesundheit EFZ',
+      'Fachfrau/Fachmann Gesundheit EFZ',
       'Infirmière diplômée',
+      'Aide-soignante',
+      'Aides-soignants',
       'Assistente di studio medico',
     ];
     const unrelatedTitles = [
@@ -334,6 +339,9 @@ describe('jobEditorialLanding', () => {
       'Idraulico',
       'Consulente assicurativo',
       'Ingegnere qualità',
+      'Fachfrau Marketing',
+      'Fachmann Verkauf',
+      'Aide administrative',
     ];
     const jobs = [
       ...expectedTitles.map((title, index) => job({
