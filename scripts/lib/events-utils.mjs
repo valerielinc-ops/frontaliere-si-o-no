@@ -14,7 +14,14 @@
  * duplicated literally across ≥2 files MUST live in ONE shared module).
  */
 
-import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { decode as decodeHtmlEntities } from 'html-entities';
@@ -2049,10 +2056,6 @@ export const EVENTS_DATASET_PATH = path.join(REPO_ROOT, 'data', 'events.json');
 export const EVENTS_SLICE_DIR = path.join(REPO_ROOT, 'data', 'events', 'by-source');
 
 /**
- * Read the assembled events dataset. Returns `{ schemaVersion, generatedAt,
- * events: [] }` on missing/malformed file — never throws.
- */
-/**
  * A start time the source did not give must not be shown (#S10). Two
  * placeholders reach the dataset: a plain `00:00` (date-only records, mostly
  * multi-day ones) and, for MySwitzerland, midnight UTC rendered in local time
@@ -2077,15 +2080,153 @@ export function withKnownStartTime(event) {
   return rest;
 }
 
-export function loadEventsDataset(file = EVENTS_DATASET_PATH) {
+function emptyEventsDataset() {
+  return { schemaVersion: 1, generatedAt: null, events: [] };
+}
+
+function datasetFileFor(rootDirOrFile = REPO_ROOT) {
+  const input = path.resolve(rootDirOrFile);
+  return path.extname(input).toLowerCase() === '.json'
+    ? input
+    : path.join(input, 'data', 'events.json');
+}
+
+const MISSING_EVENTS_JSON = Symbol('missing-events-json');
+
+function readDatasetJson(file, label = 'events dataset') {
+  let text;
   try {
-    if (!existsSync(file)) return { schemaVersion: 1, generatedAt: null, events: [] };
-    const raw = JSON.parse(readFileSync(file, 'utf-8'));
-    if (!raw || !Array.isArray(raw.events)) return { schemaVersion: 1, generatedAt: null, events: [] };
-    return { ...raw, events: raw.events.map(withKnownStartTime) };
-  } catch {
-    return { schemaVersion: 1, generatedAt: null, events: [] };
+    text = readFileSync(file, 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT') return MISSING_EVENTS_JSON;
+    throw error;
   }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Invalid ${label} JSON at ${file}: ${error.message}`, { cause: error });
+  }
+}
+
+function partFileFor(dataDir, relativePath, indexFile) {
+  if (typeof relativePath !== 'string' || !relativePath || relativePath.includes('\\')) {
+    throw new Error(`Invalid events part path: ${String(relativePath)}`);
+  }
+  const segments = relativePath.split('/');
+  if (
+    path.posix.isAbsolute(relativePath)
+    || path.win32.isAbsolute(relativePath)
+    || segments.length < 2
+    || segments[0] !== 'events-parti'
+    || segments.some((segment) => !segment || segment === '.' || segment === '..')
+    || path.posix.normalize(relativePath) !== relativePath
+  ) {
+    throw new Error(`Events part path must stay under data/events-parti/: ${relativePath}`);
+  }
+
+  const partsDir = path.join(dataDir, 'events-parti');
+  const partFile = path.resolve(dataDir, ...segments);
+  const lexicalRelative = path.relative(partsDir, partFile);
+  if (!lexicalRelative || lexicalRelative.startsWith(`..${path.sep}`) || lexicalRelative === '..' || path.isAbsolute(lexicalRelative)) {
+    throw new Error(`Events part path escapes data/events-parti/: ${relativePath}`);
+  }
+
+  try {
+    // Parts are regular JSON blobs. Reject symlinks at every level so index
+    // entries cannot escape the directory or alias the same physical part.
+    const partsDirStats = lstatSync(partsDir);
+    if (partsDirStats.isSymbolicLink() || !partsDirStats.isDirectory()) {
+      throw new Error(`Events parts directory must be a regular directory: ${partsDir}`);
+    }
+    let currentPath = partsDir;
+    let partStats;
+    const relativeSegments = segments.slice(1);
+    for (const [index, segment] of relativeSegments.entries()) {
+      currentPath = path.join(currentPath, segment);
+      partStats = lstatSync(currentPath);
+      if (partStats.isSymbolicLink()) throw new Error(`Events part path must not contain symlinks: ${relativePath}`);
+      const isFile = index === relativeSegments.length - 1;
+      if (isFile ? !partStats.isFile() : !partStats.isDirectory()) {
+        throw new Error(`Events part path has an invalid file or directory component: ${relativePath}`);
+      }
+    }
+    const realPartsDir = realpathSync(partsDir);
+    const realPartFile = realpathSync(currentPath);
+    const realRelative = path.relative(realPartsDir, realPartFile);
+    if (realRelative.startsWith(`..${path.sep}`) || realRelative === '..' || path.isAbsolute(realRelative)) {
+      throw new Error(`Events part path escapes data/events-parti/: ${relativePath}`);
+    }
+    return { file: realPartFile, identity: `${partStats.dev}:${partStats.ino}` };
+  } catch (error) {
+    if (error?.code === 'ENOENT') throw new Error(`Missing events part ${relativePath} referenced by ${indexFile}`, { cause: error });
+    throw error;
+  }
+}
+
+function expandEventsParts(index, dataDir, indexFile, normalizeStartTimes) {
+  if (!Array.isArray(index.parts)) throw new Error(`Invalid events parts index at ${indexFile}: parts must be an array`);
+  if (!Number.isSafeInteger(index.totalEvents) || index.totalEvents < 0) {
+    throw new Error(`Invalid events parts index at ${indexFile}: totalEvents must be a non-negative integer`);
+  }
+
+  const seenPaths = new Set();
+  const seenPartIdentities = new Set();
+  const events = [];
+  let declaredTotal = 0;
+  for (const [partIndex, partRef] of index.parts.entries()) {
+    if (!partRef || typeof partRef !== 'object' || Array.isArray(partRef)) {
+      throw new Error(`Invalid events parts index at ${indexFile}: parts[${partIndex}] must be an object`);
+    }
+    if (!Number.isSafeInteger(partRef.count) || partRef.count < 0) {
+      throw new Error(`Invalid events parts index at ${indexFile}: parts[${partIndex}].count must be a non-negative integer`);
+    }
+    if (seenPaths.has(partRef.path)) throw new Error(`Duplicate events part path in ${indexFile}: ${partRef.path}`);
+    seenPaths.add(partRef.path);
+
+    const { file: partFile, identity } = partFileFor(dataDir, partRef.path, indexFile);
+    if (seenPartIdentities.has(identity)) {
+      throw new Error(`Duplicate physical events part referenced by ${indexFile}: ${partRef.path}`);
+    }
+    seenPartIdentities.add(identity);
+    const part = readDatasetJson(partFile, 'events part');
+    if (part === MISSING_EVENTS_JSON) throw new Error(`Missing events part ${partRef.path} referenced by ${indexFile}`);
+    if (!part || typeof part !== 'object' || Array.isArray(part)) {
+      throw new Error(`Invalid events part at ${partFile}: expected a JSON object`);
+    }
+    if (part.schemaVersion !== 1 || !Array.isArray(part.events)) {
+      throw new Error(`Invalid events part at ${partFile}: schemaVersion 1 and an events array are required`);
+    }
+    if (part.events.length !== partRef.count) {
+      throw new Error(`Invalid events part at ${partFile}: index count ${partRef.count} does not match events.length ${part.events.length}`);
+    }
+    declaredTotal += partRef.count;
+    if (!Number.isSafeInteger(declaredTotal)) throw new Error(`Invalid events parts index at ${indexFile}: part counts exceed safe integer range`);
+    for (const event of part.events) events.push(event);
+  }
+  if (declaredTotal !== index.totalEvents || events.length !== index.totalEvents) {
+    throw new Error(`Invalid events parts index at ${indexFile}: totalEvents ${index.totalEvents} does not match part total ${events.length}`);
+  }
+
+  const { parts: _parts, ...metadata } = index;
+  return { ...metadata, events: normalizeStartTimes ? events.map(withKnownStartTime) : events };
+}
+
+/**
+ * Read a monolithic events dataset or expand an index with ordered parts.
+ * Callers may pass either a repository root or a dataset JSON path. A missing
+ * monolithic input remains an empty optional dataset; malformed present data
+ * and broken part indexes fail explicitly.
+ */
+export function loadEventsDataset(rootDirOrFile = REPO_ROOT, { normalizeStartTimes = true } = {}) {
+  const file = datasetFileFor(rootDirOrFile);
+  const raw = readDatasetJson(file);
+  if (raw === MISSING_EVENTS_JSON) return emptyEventsDataset();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error(`Invalid events dataset at ${file}: expected a JSON object`);
+  }
+  if (Object.hasOwn(raw, 'parts')) return expandEventsParts(raw, path.dirname(file), file, normalizeStartTimes);
+  if (!Array.isArray(raw.events)) throw new Error(`Invalid events dataset at ${file}: events must be an array`);
+  return { ...raw, events: normalizeStartTimes ? raw.events.map(withKnownStartTime) : raw.events };
 }
 
 /**

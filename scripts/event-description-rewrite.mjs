@@ -41,6 +41,7 @@ import {
   buildMinimalRewriteDescriptions,
   meetsPoorSourceWordFloor,
 } from './lib/event-description-fallback.mjs';
+import { loadEventsDataset } from './lib/events-utils.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DEFAULT_DATASET = path.join(REPO_ROOT, 'data', 'events.json');
@@ -147,10 +148,6 @@ function parseArgs(argv) {
     dryRun: argv.includes('--dry-run'),
     empty,
   };
-}
-
-function readJson(pathname) {
-  return JSON.parse(readFileSync(pathname, 'utf8'));
 }
 
 function loadSourceRecords(pathname) {
@@ -708,7 +705,7 @@ async function main() {
   if (!existsSync(options.sourceExport)) throw new Error('private source export not found');
   if (!existsSync(options.dataset)) throw new Error('dataset not found');
   const records = loadSourceRecords(options.sourceExport);
-  const dataset = readJson(options.dataset);
+  const dataset = loadEventsDataset(options.dataset);
   const cache = loadEventDescriptionRewriteCache(options.cache);
   cache.entries ||= {};
   cache.rejections ||= {};

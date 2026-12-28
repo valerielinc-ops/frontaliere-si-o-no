@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { EVENT_IMAGE_LICENSES, isEventImageSourceAllowed } from '../lib/events-utils.mjs';
+import { EVENT_IMAGE_LICENSES, isEventImageSourceAllowed, loadEventsDataset } from '../lib/events-utils.mjs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import {
   validateGeneratedImageRecord,
@@ -1377,7 +1377,7 @@ export async function auditRemovedCdnPrefixes({
 }
 
 function loadAuditContext(root) {
-  const eventsDataset = readJson(path.join(root, 'data', 'events.json'), { events: [] });
+  const eventsDataset = loadEventsDataset(root);
   const eventLibrary = readJson(path.join(root, 'data', 'event-image-library.json'), { assets: [] });
   const sharedRegistry = readJson(path.join(root, 'data', 'generated-image-registry.json'), { assets: [] });
   const blogRegistry = readJson(path.join(root, 'data', 'blog-generated-image-registry.json'), { assets: [] });

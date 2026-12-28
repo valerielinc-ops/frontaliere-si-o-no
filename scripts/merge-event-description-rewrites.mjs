@@ -15,6 +15,7 @@ import {
   mergeRewriteCaches,
   summarizeRewriteQueue,
 } from './lib/event-description-throughput.mjs';
+import { loadEventsDataset } from './lib/events-utils.mjs';
 
 function argument(name, fallback = '') {
   const index = process.argv.indexOf(name);
@@ -92,7 +93,7 @@ function mergeStats(statsFiles, plan, mergedCache, datasetPath, recentStatsFiles
   const stats = statsFiles.map((file) => readJson(file, {})).filter(Boolean);
   const sum = (key) => sumStats(stats, key);
   const durationMs = stats.reduce((max, shard) => Math.max(max, Number(shard.durationMs) || 0), 0);
-  const dataset = readJson(datasetPath, { events: [] });
+  const dataset = loadEventsDataset(datasetPath);
   const queueState = summarizeRewriteQueue(dataset, mergedCache);
   const accepted = sum('accepted');
   const currentStats = {

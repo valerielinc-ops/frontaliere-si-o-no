@@ -326,8 +326,25 @@ function createCarriedScenario({ editedOnMain = false, droppedByCrawl = false } 
 
 function dataset(repository: string) {
   return JSON.parse(git(repository, ['show', 'HEAD:data/events.json'])) as {
+    schemaVersion?: number;
+    generatedAt?: string;
     events: Array<Record<string, unknown>>;
   };
+}
+
+function replaceHeadDatasetWithParts(scenario: { repository: string; refresh: string }) {
+  const assembled = dataset(scenario.repository);
+  writeJson(scenario.repository, ['data', 'events-parti', 'part-0001.json'], {
+    schemaVersion: 1,
+    events: assembled.events,
+  });
+  writeJson(scenario.repository, ['data', 'events.json'], {
+    schemaVersion: assembled.schemaVersion ?? 1,
+    generatedAt: assembled.generatedAt,
+    totalEvents: assembled.events.length,
+    parts: [{ path: 'events-parti/part-0001.json', count: assembled.events.length }],
+  });
+  scenario.refresh = commitAll(scenario.repository, 'replace prior assembled dataset with parts index');
 }
 
 describe('events derived dataset reconciliation', () => {
@@ -356,6 +373,20 @@ describe('events derived dataset reconciliation', () => {
     expect(events.find((event) => event.id === 'fantasia:lanterna')?.description)
       .toBe(rewrittenItalianDescription());
     expect(JSON.parse(git(scenario.repository, ['show', 'HEAD:public/data/events.json']))).toEqual(dataset(scenario.repository));
+  });
+
+  it('uses the parts referenced by the prior dataset when reconciling a refresh', () => {
+    const scenario = createScenario('crawl');
+    replaceHeadDatasetWithParts(scenario);
+
+    const result = runReconciler(scenario);
+
+    expect(result.status, result.stderr).toBe(0);
+    const assembled = dataset(scenario.repository);
+    expect(assembled.events.map((event) => event.id)).toEqual(['fantasia:lanterna', 'fantasia:aurora']);
+    expect(assembled.events.find((event) => event.id === 'fantasia:lanterna')?.description)
+      .toBe(rewrittenItalianDescription());
+    expect(JSON.parse(git(scenario.repository, ['show', 'HEAD:public/data/events.json']))).toEqual(assembled);
   });
 
   it('names a conflict the opt-in does not cover, and leaves the branch where it was', () => {
