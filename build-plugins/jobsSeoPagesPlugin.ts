@@ -30,6 +30,11 @@ import {
  renderJobDescriptionVariants,
  renderJobPostingDescription,
 } from './shared/jobDescriptionContent';
+import {
+ jobPostingDescriptionHtmlPercent,
+ jobPostingDescriptionRenderDataDigest,
+ selectJobPostingDescription,
+} from './shared/jobPostingDescriptionHtml';
 import { buildArchiveJobRecommendations } from './shared/archiveJobRecommendations';
 import { releaseExpiredArchiveRowAfterRender } from './shared/expiredArchiveRetention';
 import { pruneSelfHealTracking, pruneSelfHealTrackingRow } from './shared/pruneSelfHealTracking';
@@ -4783,6 +4788,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return __jobSeed;
  };
  const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
+ const jobPostingDescriptionHtmlPercentForBuild = jobPostingDescriptionHtmlPercent();
  const activeJobManifestInput = incrementalManifests
   ? {
    ...buildActiveJobPageInput({
@@ -4791,7 +4797,11 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    slug: perLocaleSlug[locale],
    relatedJobs: activeRelatedJobs,
    logoUrls: [perJob_logoUrl, ...activeRelatedJobs.map((relatedJob: any) => companyLogo(relatedJob))],
-   renderDataDigest: jobsSeoRenderDataDigest,
+   renderDataDigest: jobPostingDescriptionRenderDataDigest(
+    jobsSeoRenderDataDigest,
+    stableJobId(job),
+    jobPostingDescriptionHtmlPercentForBuild,
+   ),
    validThrough: resolveJobPostingValidThrough(job as JobInput, perJob_emissionClock),
    inputCache: incrementalManifestInputCache,
    canonicalJob: job,
@@ -4826,7 +4836,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    throw new Error('current JobPosting description requires full render');
   }
   const variants = renderJobDescriptionVariants(description, locale, requirements);
-  return capJsonLdDescription(variants.schema);
+  return selectJobPostingDescription(
+   stableJobId(job),
+   jobPostingDescriptionHtmlPercentForBuild,
+   capJsonLdDescription(variants.schema),
+   variants.schema,
+  );
  };
  const buildActiveReuseFragments = activeJobManifestInput
   ? (refreshJobPostingDescription = false): ActiveJobReuseFragments => {
@@ -5175,12 +5190,20 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  page: fullJobDescriptionHtml,
  schema: jobPostingSourceDescriptionHtml,
  } = renderJobDescriptionVariants(localizedDescriptionRaw, locale, fullRequirements);
+ const jobPostingDescriptionSource = localizedDescriptionRaw.trim() || fullRequirements.length
+  ? jobPostingSourceDescriptionHtml
+  : finalJobPostingDescription;
  const canonicalJobInput: JobInput = {
  id: job.id,
  slug: job.slug,
  title: localizedTitle,
  sourceTitle: job.title,
- description: capJsonLdDescription(localizedDescriptionRaw.trim() || fullRequirements.length ? jobPostingSourceDescriptionHtml : finalJobPostingDescription),
+ description: selectJobPostingDescription(
+  stableJobId(job),
+  jobPostingDescriptionHtmlPercentForBuild,
+  capJsonLdDescription(jobPostingDescriptionSource),
+  jobPostingDescriptionSource,
+ ),
  company: job.company,
  companyKey: job.companyKey,
  companySlug: job.companySlug,
