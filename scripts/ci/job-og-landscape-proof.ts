@@ -3,8 +3,9 @@ import { appendFileSync, createReadStream, mkdirSync, readdirSync, readFileSync,
 import path from 'node:path';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { iterateJsonArrayFile } from '../lib/read-large-json.mjs';
+import { selectNormalizedActiveJobDetailRows } from '../../build-plugins/shared/activeJobDetailInventory.mjs';
 import { prepareLandscapeOgInventory, renderJobOgImages, type JobMinimal } from '../../build-plugins/jobOgImagesPlugin';
-import { certifyLandscapeCoverage, inspectLandscapeCoverage } from '../../build-plugins/shared/jobOgLandscapeProof';
+import { certifyLandscapeCoverage, inspectLandscapeCoverage, LANDSCAPE_COVERAGE_RECEIPT } from '../../build-plugins/shared/jobOgLandscapeProof';
 
 const SHARDS = 4;
 export type LandscapeShardPlan = {
@@ -17,6 +18,37 @@ export type LandscapeSourceManifest = { sourceRunId: string; snapshotSha256: str
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 const write = (file: string, value: unknown) => writeFileSync(file, `${JSON.stringify(value)}\n`);
 const descriptorKey = (name: string) => createHash('sha256').update(name).digest('hex');
+
+function landscapeProofJobs(snapshot: string): Iterable<JobMinimal> {
+  const rows = iterateJsonArrayFile(snapshot);
+  if (process.env.JOB_OG_LANDSCAPE_SAME_RUN === '1') {
+    return selectNormalizedActiveJobDetailRows(rows).jobs as Iterable<JobMinimal>;
+  }
+  return rows as Iterable<JobMinimal>;
+}
+
+export function landscapeAdmissionManifest(
+  source: LandscapeSourceManifest,
+  sourceRunAttempt: string,
+  sourceSha: string,
+  prepared: ReturnType<typeof prepareLandscapeOgInventory>,
+  coverageReceiptSha256: string,
+) {
+  validatePinnedSource(source.sourceRunId, source.snapshotSha256);
+  if (!/^[1-9]\d{0,8}$/u.test(sourceRunAttempt) || !/^[a-f0-9]{40}$/u.test(sourceSha)
+      || !/^[a-f0-9]{64}$/u.test(coverageReceiptSha256)) {
+    throw new Error('Invalid same-run landscape admission provenance');
+  }
+  return {
+    ...source,
+    sourceRunAttempt,
+    sourceSha,
+    jobsDescriptorKeys: prepared.inventory.jobs,
+    archiveDescriptorKey: prepared.inventory.archive,
+    slugToCacheName: Object.fromEntries(prepared.files),
+    coverageReceiptSha256,
+  };
+}
 
 async function sha256File(filename: string): Promise<string> {
   const hash = createHash('sha256');
@@ -85,14 +117,14 @@ export function assertPinnedSource(
 }
 
 async function main() {
-  const [command, input, third, fourth] = process.argv.slice(2);
+  const [command, input, third, fourth, admissionFile] = process.argv.slice(2);
   if (!input || !third) throw new Error('usage: job-og-landscape-proof.ts plan <snapshot> <output> <cache-root> | render <shard> <snapshot> <cache-root> | certify <source-manifest> <snapshot> <cache-root>');
   if (command === 'plan') {
     if (!fourth) throw new Error('Landscape plan needs an isolated cache root');
     const sourceRunId = process.env.SOURCE_RUN_ID ?? '';
     const snapshotSha256 = await sha256File(input);
     validatePinnedSource(sourceRunId, snapshotSha256);
-    const jobs = iterateJsonArrayFile(input) as Iterable<JobMinimal>;
+    const jobs = landscapeProofJobs(input);
     const { directory, inventory } = prepareLandscapeOgInventory(process.cwd(), jobs, fourth);
     const coverage = inspectLandscapeCoverage(directory, inventory);
     const shards = partitionMissingDescriptors(coverage.missing, inventory.archive, sourceRunId, snapshotSha256);
@@ -108,7 +140,7 @@ async function main() {
     const sourceRunId = process.env.SOURCE_RUN_ID ?? '';
     assertPinnedSource(plan, sourceRunId, await sha256File(third));
     const prepared = prepareLandscapeOgInventory(
-      process.cwd(), iterateJsonArrayFile(third) as Iterable<JobMinimal>, fourth,
+      process.cwd(), landscapeProofJobs(third), fourth,
     );
     const descriptorRows = new Map<string, { name: string; job?: JobMinimal }>();
     for (const [name, job] of prepared.jobsByName) descriptorRows.set(descriptorKey(name), { name, job });
@@ -146,12 +178,21 @@ async function main() {
     const snapshotSha256 = await sha256File(third);
     assertSourceManifest(manifest, sourceRunId, snapshotSha256);
     const prepared = prepareLandscapeOgInventory(
-      process.cwd(), iterateJsonArrayFile(third) as Iterable<JobMinimal>, fourth,
+      process.cwd(), landscapeProofJobs(third), fourth,
     );
     const proof = await certifyLandscapeCoverage(prepared.directory, prepared.inventory);
     const keep = new Set([...prepared.inventory.jobs, prepared.inventory.archive]);
     for (const entry of readdirSync(prepared.directory)) {
       if (entry.endsWith('.webp') && !keep.has(entry)) rmSync(path.join(prepared.directory, entry));
+    }
+    if (admissionFile) {
+      const admission = landscapeAdmissionManifest(
+        manifest, process.env.SOURCE_RUN_ATTEMPT ?? '', process.env.SOURCE_SHA ?? '',
+        prepared, await sha256File(path.join(prepared.directory, LANDSCAPE_COVERAGE_RECEIPT)),
+      );
+      write(admissionFile, admission);
+      const key = descriptorKey(JSON.stringify([...prepared.inventory.jobs, prepared.inventory.archive]));
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `inventory_key=${key}\n`);
     }
     console.log(JSON.stringify({ type: 'landscape-proof', sourceRunId, snapshotSha256, ...proof }));
   } else {
