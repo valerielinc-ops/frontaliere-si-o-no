@@ -40,6 +40,10 @@ describe('headline of the weekly employers page', () => {
     expect(weeklyEmployersHeadline('it', place, 12, 'W40 2026')).toBe('Aziende che assumono a Lugano — W40 2026');
   });
 
+  it('drops the week instead of cutting a word when the city is long', () => {
+    expect(weeklyEmployersHeadline('it', weeklyPlace('it', 'Bellinzona', false), 53)).toBe('Aziende che assumono a Bellinzona: 53 datori');
+  });
+
   it('counts the employers left out of the ranking', () => {
     const jobs = Array.from({ length: 25 }, (_, index) => ({
       ...vacancy(`Datore ${index}`, 'Impiegato'),

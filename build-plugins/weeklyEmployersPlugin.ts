@@ -395,6 +395,9 @@ export function weeklyPlace(locale: WeeklyEmployersLocale, cityDisplay: string, 
   return `${{ it: 'a', en: 'in', de: 'in', fr: 'à' }[locale]} ${cityDisplay}`;
 }
 
+/** Longer headlines are cut in the results page. */
+const WEEKLY_HEADLINE_MAX = 60;
+
 /** The title without the brand: who hires, where, and how many employers this week. */
 export function weeklyEmployersHeadline(
   locale: WeeklyEmployersLocale,
@@ -411,12 +414,14 @@ export function weeklyEmployersHeadline(
   if (archiveWeek) return `${who} — ${archiveWeek}`;
   if (employersCount === 0) return who;
   const count = formatLocalisedInteger(employersCount, locale);
-  return {
-    it: `${who}: ${count} datori questa settimana`,
-    en: `${who}: ${count} employers this week`,
-    de: `${who}: ${count} diese Woche`,
-    fr: `${who} : ${count} cette semaine`,
+  const [counted, week] = {
+    it: [`${who}: ${count} datori`, 'questa settimana'],
+    en: [`${who}: ${count} employers`, 'this week'],
+    de: [`${who}: ${count}`, 'diese Woche'],
+    fr: [`${who} : ${count}`, 'cette semaine'],
   }[locale];
+  const full = `${counted} ${week}`;
+  return full.length <= WEEKLY_HEADLINE_MAX ? full : counted;
 }
 
 function wordCount(s: string | undefined | null): number {
@@ -3531,7 +3536,7 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
   const titleBase = weeklyEmployersHeadline(
     locale, place, companiesCount, variant === 'archive' ? `W${weekNum} ${year}` : undefined,
   );
-  const cityTitleClamped = titleBase.length <= 60 ? titleBase : titleBase.slice(0, 60).replace(/[\s,—-]+$/u, '');
+  const cityTitleClamped = titleBase.length <= WEEKLY_HEADLINE_MAX ? titleBase : titleBase.slice(0, WEEKLY_HEADLINE_MAX).replace(/[\s,—-]+$/u, '');
   const title = buildTitleWithBrand(cityTitleClamped);
   // H1 narrative differs from title (Semrush W3): keep the locale-specific
   // verbose phrasing already in COPY[] which always carries "questa settimana"
