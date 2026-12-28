@@ -8,7 +8,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { copySpecFetchMetadata } from './lib/prospector/spec-crawler.mjs';
-import { prepareMedimeoWorkplaceHolds } from './lib/medimeo-workplace-hold.mjs';
+import { prepareMedimeoWorkplaceHolds, restoreConfirmedMedimeoWorkplaceRows } from './lib/medimeo-workplace-hold.mjs';
 import { isWorkplaceVerificationHeld } from './lib/translation-publication-hold.mjs';
 import { runStandardCrawlerPipeline } from './lib/crawler-template.mjs';
 import {
@@ -33,11 +33,13 @@ runStandardCrawlerPipeline({
       onWorkplaceEvidence: (evidence) => { workplaceEvidence = evidence; },
     });
     const stored = prepareMedimeoWorkplaceHolds(existingJobs, workplaceEvidence);
-    const observedUrls = new Set(fetched.map(({ url }) => url));
-    const holds = stored.filter((row) => isWorkplaceVerificationHeld(row)
+    const incoming = restoreConfirmedMedimeoWorkplaceRows(stored, fetched, workplaceEvidence);
+    const observedUrls = new Set(incoming.map(({ url }) => url));
+    const releasedUrls = new Set(incoming.filter((row) => row.workplaceVerificationHold === null).map(({ url }) => url));
+    const holds = stored.filter((row) => isWorkplaceVerificationHeld(row) && !releasedUrls.has(row.url)
       && (observedUrls.has(row.url) || workplaceEvidence?.unresolved.includes(row.url)));
     const heldUrls = new Set(holds.map(({ url }) => url));
-    return copySpecFetchMetadata([...fetched.filter(({ url }) => !heldUrls.has(url)), ...holds], fetched);
+    return copySpecFetchMetadata([...incoming.filter(({ url }) => !heldUrls.has(url)), ...holds], fetched);
   },
   prepareExistingJobs: (jobs) => prepareMedimeoWorkplaceHolds(jobs, workplaceEvidence),
   isCompanyJob: isMedimeoJob,

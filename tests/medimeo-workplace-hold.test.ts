@@ -1,8 +1,14 @@
 // @vitest-environment node
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
+  medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds, restoreConfirmedMedimeoWorkplaceRows,
 } from '../scripts/lib/medimeo-workplace-hold.mjs';
+import { archiveRemovedJobsToSlice, readExpiredSlice } from '../scripts/lib/expired-jobs-archive.mjs';
+import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { isExactMedimeoDirectDetail, medimeoUnresolvedWorkplaceUrl } from '../scripts/lib/medimeo-job-parser.mjs';
 import {
   canPublishIgnoringTranslationHold, partitionHeldFromPublication,
@@ -45,12 +51,52 @@ describe('Medimeo workplace verification hold', () => {
       .toThrow('ambiguous posting ownership');
   });
 
-  it('requires exact positive evidence and a matching existing route set before release', () => {
+  it('releases only an observed same-canton source row after preserving every exact stored slug through normal merge', () => {
     const [held] = prepareMedimeoWorkplaceHolds([owner], { unresolved: [owner.url] });
-    expect(prepareMedimeoWorkplaceHolds([held])).toEqual([held]);
-    expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [{ ...owner, canton: 'BL' }] })).toEqual([held]);
-    expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [{ ...owner, id: 'other' }] })).toEqual([held]);
-    expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [{ ...owner, slug: 'different-slug' }] })).toEqual([held]);
-    expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [owner] })).toEqual([owner]);
+    const fresh = {
+      ...owner,
+      sourceLang: 'de',
+      slug: 'neu-aus-der-quelle',
+      slugByLocale: { de: 'neu-aus-der-quelle' },
+      title: 'Fachärztin Psychiatrie',
+      description: richBody,
+    };
+    const release = (job: typeof fresh, evidence = { confirmed: [job], unresolved: [] as string[] }) =>
+      restoreConfirmedMedimeoWorkplaceRows([held], [job], evidence)[0];
+    expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [fresh] })).toEqual([held]);
+    expect(release(fresh, { confirmed: [], unresolved: [] })).toBe(fresh);
+    expect(release(fresh, { confirmed: [fresh], unresolved: [owner.url] })).toBe(fresh);
+    expect(release(fresh, { confirmed: [fresh, fresh], unresolved: [] })).toBe(fresh);
+    const wrongCanton = { ...fresh, canton: 'BL' };
+    expect(release(wrongCanton)).toBe(wrongCanton);
+    const released = release(fresh);
+    expect(released).toMatchObject({ id: owner.id, slug: owner.slug, slugByLocale: owner.slugByLocale, workplaceVerificationHold: null });
+    const [merged] = mergePreserveLocaleData([held], [released]);
+    expect(partitionHeldFromPublication([merged])).toEqual({ published: [merged], held: [] });
+    expect(jobDetailOwnershipRouteClaimsFor(merged, { expired: false }))
+      .toEqual(jobDetailOwnershipRouteClaimsFor(owner, { expired: false }));
+  });
+
+  it('archives verified previously public Medimeo paths on removal while ordinary holds remain excluded', () => {
+    const [held] = prepareMedimeoWorkplaceHolds([{
+      ...owner, title: 'Fachärztin Psychiatrie', location: 'Unverified locality',
+      addressLocality: 'Unverified locality', postalCode: '4001',
+    }], { unresolved: [owner.url] });
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'medimeo-verified-retirement-'));
+    try {
+      expect(archiveRemovedJobsToSlice([{ ...held, employerAttributionHold: true }], 'medimeo', { dir })).toBe(0);
+      expect(archiveRemovedJobsToSlice([{
+        ...held, workplaceVerificationHold: { ...held.workplaceVerificationHold, routes: [] },
+      }], 'medimeo', { dir })).toBe(0);
+      expect(archiveRemovedJobsToSlice([held], 'medimeo', { dir })).toBe(1);
+      const [archived] = readExpiredSlice('medimeo', { dir });
+      expect(archived).toMatchObject({ id: owner.id, location: '', addressLocality: '' });
+      expect(archived.postalCode).toBeUndefined();
+      const paths = new Set(jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+        .map(({ path }) => path && path.replace(/\/?$/u, '/')));
+      for (const { path } of medimeoWorkplaceContinuityRoutes([held])) expect(paths.has(path)).toBe(true);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

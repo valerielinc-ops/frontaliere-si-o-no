@@ -1,3 +1,4 @@
+import { productionRuntimeOptionsFor } from '../scripts/lib/prospector/source-adapters.mjs';
 import { describe, it, expect } from 'vitest';
 import {
   MEDIMEO_KEY,
@@ -330,14 +331,15 @@ describe('Medimeo AG crawler parser', () => {
       ['Region Basel', 'Raum Basel', 'Eine Klinik im Kanton Basel-Landschaft ist in zehn Minuten erreichbar.', 'BS'],
       ['Region Basel', 'Basel', 'Gearbeitet wird im Baselbiet.', 'BS'],
     ])('keeps the posting listed without assigning a menu canton for %s', (region, line, text, incumbent) => {
-      const detail = extractMedimeoDetailFields(page(region, line, text), 'https://medimeo.ch/job/beispiel/', {});
+      const runtime = productionRuntimeOptionsFor({ companyKey: 'medimeo' });
+      const detail = runtime!.detailExtractor!(page(region, line, text), 'https://medimeo.ch/job/beispiel/', {});
       const decision = resolveDetailOrListingSwissGeography(detail, {
         location: region, addressCountry: 'CH', addressRegion: `CH-${incumbent}`,
       });
       expect(detail.unresolvedDeclaredWorkplace).toBe(true);
       expect(resolveMedimeoGeography(detail)).toBeNull();
       expect(decision).toMatchObject({ geography: null, explicitlyForeign: false, hasDeclaredLocation: true });
-      expect(isMedimeoExpectedDetailFilter({ reason: 'geography', decision, detail, descriptionSufficient: true })).toBe(true);
+      expect(runtime!.isExpectedDetailFilter!({ reason: 'geography', decision, detail, descriptionSufficient: true })).toBe(true);
       expect(isMedimeoExpectedDetailFilter({ reason: 'geography', decision, detail, descriptionSufficient: false })).toBe(false);
     });
 
