@@ -121,6 +121,10 @@ const BAZG_DECLARATION_BOX_SOURCE: BorderCrossingSource = {
  label: 'BAZG — punti di dichiarazione doganale',
  url: 'https://www.bazg.admin.ch/dam/de/sd-web/GGHknSwDEDN6/standorte-anmeldeboxen-de.pdf',
 };
+const BAZG_GR_BORDER_OFFICES_SOURCE: BorderCrossingSource = {
+ label: 'BAZG — indirizzi e orari degli uffici doganali',
+ url: 'https://www.bazg.admin.ch/dam/bazg/de/dokumente/stab/news/extern_adresse-zollstellen-alle-sprachen-def.pdf.download.pdf/extern_adresse-zollstellen-alle-sprachen-def.pdf',
+};
 const BAZG_BIEL_BENKEN_SOURCE: BorderCrossingSource = {
  label: 'BAZG — riapertura Biel-Benken',
  url: 'https://www.bazg.admin.ch/dam/de/sd-web/KZFsmsvWZQTh/20200403-mm_oeffnung_grenzuebergang_biel-benken_d.pdf',
@@ -410,7 +414,7 @@ export const borderCrossings: BorderCrossing[] = [
  lng: 9.0223,
  type: 'locale',
  open24h: true,
- customsPresent: false,
+ customsPresent: true,
  hours: '24h',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
@@ -584,7 +588,7 @@ export const borderCrossings: BorderCrossing[] = [
  lng: 8.8589,
  type: 'statale',
  open24h: true,
- customsPresent: false,
+ customsPresent: true,
  hours: '24h',
  trafficLevel: 'medium',
  peak: '7:30-8:30, 17:30-18:30',
@@ -940,6 +944,7 @@ export const borderCrossings: BorderCrossing[] = [
  customsPresent: true,
  hours: '24h presunto (bassa quota, non alpino); una fonte lo descrive come "traffico tollerato/limitato" — regime esatto non confermato su fonte BAZG diretta',
  tips: 'border.tips.campocolognoTirano',
+ sources: [BAZG_GR_BORDER_OFFICES_SOURCE],
  // Nessuna webcam trovata sul valico stesso (solo webcam del trenino
  // rosso/viadotto Bernina Express a Brusio, non inquadrano la dogana).
  },
@@ -956,6 +961,7 @@ export const borderCrossings: BorderCrossing[] = [
  customsPresent: true,
  hours: '24h presunto (bassa quota, Val Bregaglia, nessuna chiusura stagionale nota); orari doganali esatti non verificati',
  tips: 'border.tips.castasegna',
+ sources: [BAZG_GR_BORDER_OFFICES_SOURCE],
  // Nessuna webcam trovata sul punto esatto del valico (solo webcam più
  // a monte in Val Bregaglia, es. Soglio, non sul crossing).
  },

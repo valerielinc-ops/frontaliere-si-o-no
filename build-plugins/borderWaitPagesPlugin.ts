@@ -74,6 +74,7 @@ import {
   TOP_5_CROSSINGS,
   buildArchivePath,
   buildOggiPath,
+  buildBorderWaitMapPath,
   parseBorderWaitPath,
   buildRegionalHubPath,
   buildRootHubPath,
@@ -772,6 +773,7 @@ interface Copy {
    */
   leafH1: (crossing: string) => string;
   rootH1: string;
+  mapLink: string;
   regionalH1: (region: string) => string;
   /** What the estimate covers, whatever the reading says. */
   scopeNote: string;
@@ -863,6 +865,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
   it: {
     leafH1: (c) => `Tempi di attesa dogana ${c}: ultimo valore rilevato`,
     rootH1: 'Tempi di attesa alle dogane svizzere — ultimo valore rilevato',
+    mapLink: 'Consulta la mappa dei valichi Ticino–Italia',
     regionalH1: (r) => `Tempi attesa ai valichi ${r}`,
     scopeNote: 'La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.',
     advice: {
@@ -978,6 +981,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
   en: {
     leafH1: (c) => `${c} border wait times: latest recorded reading`,
     rootH1: 'Swiss border wait times — latest recorded readings',
+    mapLink: 'View the Ticino–Italy crossings map',
     regionalH1: (r) => `${r} border crossings — wait times`,
     scopeNote: 'The estimate covers road traffic, not customs checks or crossing opening hours.',
     advice: {
@@ -1093,6 +1097,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
   de: {
     leafH1: (c) => `Wartezeiten am Grenzübergang ${c}: letzter gemessener Wert`,
     rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — letzte Messwerte',
+    mapLink: 'Karte der Tessiner Grenzübergänge nach Italien öffnen',
     regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten`,
     scopeNote: 'Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.',
     advice: {
@@ -1208,6 +1213,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
   fr: {
     leafH1: (c) => `Temps d’attente à la douane ${c} : dernière valeur relevée`,
     rootH1: "Temps d'attente aux douanes suisses — dernières valeurs relevées",
+    mapLink: 'Voir la carte des passages Tessin–Italie',
     regionalH1: (r) => `Douanes ${r} — temps d'attente`,
     scopeNote: "L'estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.",
     advice: {
@@ -2874,6 +2880,7 @@ function renderHubPage(inp: HubInputs): string {
             : 'All crossings',
     )}</h2>
     ${tableHtml}
+    ${region ? '' : `<p class="s-KwuhOL"><a href="${buildBorderWaitMapPath(locale)}" style="${LINK_ACCENT_STYLE}">${esc(copy.mapLink)}</a></p>`}
   </section>
   ${otherLocaleHubsHtml}
   <section class="s-ziawP1">

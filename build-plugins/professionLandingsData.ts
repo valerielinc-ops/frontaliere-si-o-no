@@ -227,7 +227,7 @@ export function isProfessionLandingPath(pathname: string): boolean {
 }
 
 /**
- * Per-profession employer/city/salary snapshot. Derived at AE-3 plan time
+ * Per-profession employer/city snapshot. Derived at AE-3 plan time
  * from data/jobs.json (2,506 records) and frozen here so build-time word
  * counts don't flicker when the JSON snapshot refreshes.
  *
@@ -238,10 +238,8 @@ export function isProfessionLandingPath(pathname: string): boolean {
 export interface ProfessionFacts {
   /** Volume of matching jobs in the 2026-04 dataset. */
   jobsCount: number;
-  /** Median CHF gross annual salary from jobs.json baseSalary intervals. */
-  medianSalaryChf: number;
-  /** Typical salary range (CHF gross annual, CCL-backed). */
-  typicalSalaryRange: readonly [number, number];
+  /** NOGA division for the sector benchmark; null uses all Ticino sectors. */
+  lseDivision: string | null;
   /** Top 5 Ticino / Swiss-Italian employers for this profession. */
   topEmployers: readonly string[];
   /** Top 3 cities. */
@@ -263,9 +261,7 @@ export interface ProfessionFacts {
 export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   infermiere: {
     jobsCount: 89,
-    medianSalaryChf: 78000,
-    // Published scales, 13 salaries: CCL 903009 class 12A to CCL ROCA class 25.
-    typicalSalaryRange: [65000, 94000],
+    lseDivision: '86',
     topEmployers: [
       'EOC – Ente Ospedaliero Cantonale',
       'Clinica Luganese Moncucco',
@@ -283,8 +279,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   operaio: {
     jobsCount: 14,
-    medianSalaryChf: 65000,
-    typicalSalaryRange: [55000, 78000],
+    lseDivision: null,
     topEmployers: [
       'Amministrazione Cantonale Ticino',
       'PEMSA',
@@ -302,8 +297,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   impiegato: {
     jobsCount: 185,
-    medianSalaryChf: 65000,
-    typicalSalaryRange: [55000, 95000],
+    lseDivision: null,
     topEmployers: ['Coop', 'VOLG', 'Interdiscount', 'Läderach (Schweiz) AG', 'BancaStato'],
     topCities: ['Lugano', 'Bellinzona', 'Mendrisio'],
     regulated: false,
@@ -315,8 +309,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   ingegnere: {
     jobsCount: 95,
-    medianSalaryChf: 95000,
-    typicalSalaryRange: [80000, 130000],
+    lseDivision: '71',
     topEmployers: [
       'Hamilton Bonaduz AG',
       'ABB Svizzera (sede Ticino)',
@@ -334,8 +327,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   educatore: {
     jobsCount: 2,
-    medianSalaryChf: 82000,
-    typicalSalaryRange: [70000, 105000],
+    lseDivision: null,
     topEmployers: [
       'Fondazione La Fonte',
       'LIS – Lugano Istituti Sociali',
@@ -353,8 +345,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   autista: {
     jobsCount: 19,
-    medianSalaryChf: 62000,
-    typicalSalaryRange: [55000, 75000],
+    lseDivision: '49',
     topEmployers: ['TSMG', 'Heineken Switzerland', 'Autopostale Svizzera', 'SBB Cargo', 'Planzer Ticino'],
     topCities: ['Bellinzona', 'Lugano', 'Mendrisio'],
     regulated: true,
@@ -366,8 +357,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   muratore: {
     jobsCount: 0, // Not in dataset — copy cites CCL CNM public data instead.
-    medianSalaryChf: 77000,
-    typicalSalaryRange: [68000, 90000],
+    lseDivision: '41',
     topEmployers: [
       'Implenia Svizzera SA',
       'Garzoni SA',
@@ -385,8 +375,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   cuoco: {
     jobsCount: 28,
-    medianSalaryChf: 60000,
-    typicalSalaryRange: [52000, 78000],
+    lseDivision: '56',
     topEmployers: [
       'Kulm Hotel St. Moritz',
       'Grand Hotel Kronenhof',
@@ -404,8 +393,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   cameriere: {
     jobsCount: 7,
-    medianSalaryChf: 54000,
-    typicalSalaryRange: [46000, 66000],
+    lseDivision: '56',
     topEmployers: [
       'Kulm Hotel St. Moritz',
       'Marriott International',
@@ -423,8 +411,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   elettricista: {
     jobsCount: 38,
-    medianSalaryChf: 72000,
-    typicalSalaryRange: [62000, 90000],
+    lseDivision: '43',
     topEmployers: [
       'Grichting & Valterio Electro SA',
       'TZ Stromag',
@@ -448,8 +435,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   // in PR #3393).
   psicologo: {
     jobsCount: 155,
-    medianSalaryChf: 78000,
-    typicalSalaryRange: [70000, 105000],
+    lseDivision: '86',
     topEmployers: [
       'Organizzazione Sociopsichiatrica Cantonale (OSC)',
       'WePractice',
@@ -467,8 +453,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   fisioterapista: {
     jobsCount: 77,
-    medianSalaryChf: 78000,
-    typicalSalaryRange: [68000, 95000],
+    lseDivision: '86',
     topEmployers: [
       'EOC – Ente Ospedaliero Cantonale',
       'Hirslanden Klinik',
@@ -486,8 +471,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   logopedista: {
     jobsCount: 7,
-    medianSalaryChf: 86000,
-    typicalSalaryRange: [72000, 98000],
+    lseDivision: '86',
     topEmployers: [
       'Stiftung Bachtelen',
       'Universitäts-Kinderspital Zürich',
@@ -505,8 +489,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   farmacista: {
     jobsCount: 49,
-    medianSalaryChf: 92500,
-    typicalSalaryRange: [85000, 125000],
+    lseDivision: null,
     topEmployers: [
       'Galenica AG',
       'Hirslanden Klinik',
@@ -524,8 +507,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   ostetrica: {
     jobsCount: 27,
-    medianSalaryChf: 84500,
-    typicalSalaryRange: [75000, 100000],
+    lseDivision: '86',
     topEmployers: [
       'EOC – Ente Ospedaliero Cantonale',
       'Hirslanden Klinik',
@@ -543,8 +525,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   'assistente-dentale': {
     jobsCount: 6,
-    medianSalaryChf: 58000,
-    typicalSalaryRange: [50000, 68000],
+    lseDivision: '86',
     topEmployers: [
       'Universität Zürich (cliniche odontoiatriche)',
       'Universität Bern (cliniche odontoiatriche)',
@@ -562,8 +543,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   'tecnico-radiologia': {
     jobsCount: 62,
-    medianSalaryChf: 86000,
-    typicalSalaryRange: [78000, 102000],
+    lseDivision: '86',
     topEmployers: [
       'EOC – Ente Ospedaliero Cantonale',
       'Hirslanden Klinik',
@@ -581,9 +561,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   oss: {
     jobsCount: 300,
-    medianSalaryChf: 64000,
-    // Published scales, 13 salaries: CCL 903009 class 9A to CCL ROCA class 22.
-    typicalSalaryRange: [53000, 81000],
+    lseDivision: '87',
     topEmployers: [
       'Tertianum',
       'EOC – Ente Ospedaliero Cantonale',
@@ -601,8 +579,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   'ottico-optometrista': {
     jobsCount: 26,
-    medianSalaryChf: 78000,
-    typicalSalaryRange: [65000, 95000],
+    lseDivision: null,
     topEmployers: [
       'Fielmann Group',
       'Visilab',
@@ -620,8 +597,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   contabile: {
     jobsCount: 58,
-    medianSalaryChf: 86000,
-    typicalSalaryRange: [70000, 110000],
+    lseDivision: null,
     topEmployers: [
       'Roche',
       'Sulzer',
@@ -639,8 +615,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   'assistente-sociale': {
     jobsCount: 59,
-    medianSalaryChf: 78000,
-    typicalSalaryRange: [70000, 95000],
+    lseDivision: null,
     topEmployers: [
       'Luzerner Psychiatrie (LUPS)',
       'Psychiatrische Dienste Aargau (PDAG)',
@@ -658,8 +633,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   macellaio: {
     jobsCount: 139,
-    medianSalaryChf: 74000,
-    typicalSalaryRange: [63000, 86000],
+    lseDivision: null,
     topEmployers: [
       'Coop Genossenschaft',
       'Migros',
@@ -677,8 +651,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   saldatore: {
     jobsCount: 7,
-    medianSalaryChf: 72000,
-    typicalSalaryRange: [60000, 85000],
+    lseDivision: null,
     topEmployers: [
       'Sulzer',
       'PEMSA',
@@ -696,8 +669,7 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
   },
   architetto: {
     jobsCount: 9,
-    medianSalaryChf: 88000,
-    typicalSalaryRange: [75000, 110000],
+    lseDivision: '71',
     topEmployers: [
       'Artisa Group',
       'ETH Zürich',

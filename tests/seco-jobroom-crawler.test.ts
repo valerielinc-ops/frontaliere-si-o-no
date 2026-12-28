@@ -639,6 +639,11 @@ describe('fetchAllSecoJobroomJobs', () => {
     type: 'https://job-room.ch/problem/entity-not-found',
     status: 404, path: `/api/jobAdvertisements/${id}`, aggregateId: id, aggregateName: 'JobAdvertisement',
   });
+  const advertisementAt = (id: string, cantonCode: string) => {
+    const advertisement = ad(id, { publication: { startDate: day(-45) } }).jobAdvertisement;
+    advertisement.jobContent.location.cantonCode = cantonCode;
+    return advertisement;
+  };
 
   it('reconciles omitted IDs before admitting the snapshot or proving retirements', async () => {
     const [active, archived, cancelled, absent, expired, restricted] = ['1', '2', '3', '4', '5', '6'].map(storedId);
@@ -665,12 +670,56 @@ describe('fetchAllSecoJobroomJobs', () => {
     expect(validateReconciledSecoSnapshot([...result.jobs])).toBe(false);
   });
 
+  it('retires only an omitted ad from a known out-of-scope canton and recovers an active in-scope ad', async () => {
+    const [outOfScope, inScope] = ['7', '8'].map(storedId);
+    const existingJobs = [storedJob(outOfScope), storedJob(inScope)];
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([
+        [outOfScope, [200, advertisementAt(outOfScope, 'NE')]],
+        [inScope, [200, advertisementAt(inScope, 'TI')]],
+      ]))),
+      existingJobs,
+    });
+
+    expect(result.reconciliation).toEqual({
+      omitted: 2,
+      recovered: 1,
+      retired: { 'canton-out-of-scope': 1 },
+    });
+    expect(result.retiredSourceProof.map(({ job, reason }) => [job.url, reason]))
+      .toEqual([[existingJobs[0].url, 'canton-out-of-scope']]);
+    expect(result.jobs.map((job: any) => job.id)).toEqual([
+      'seco-jobroom-fresh', `seco-jobroom-${inScope}`,
+    ]);
+    expect(validateReconciledSecoSnapshot(result.jobs)).toBe(true);
+  });
+
+  it('keeps the reconciliation fail-closed when a later omitted ad has an unknown canton', async () => {
+    const [outOfScope, unresolved] = ['9', '10'].map(storedId);
+    const existingJobs = [storedJob(outOfScope), storedJob(unresolved)];
+
+    await expect(fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([
+        [outOfScope, [200, advertisementAt(outOfScope, 'NE')]],
+        [unresolved, [200, advertisementAt(unresolved, 'ZZ')]],
+      ]))),
+      existingJobs,
+    })).rejects.toThrow(/incomplete omission reconciliation.*"unresolved":1,"preservedSlice":2/);
+
+    expect(existingJobs.map(({ url }) => url)).toEqual([
+      storedJob(outOfScope).url,
+      storedJob(unresolved).url,
+    ]);
+    expect(validateReconciledSecoSnapshot(existingJobs)).toBe(false);
+  });
+
   it.each([
     [404, { status: 404 }], [404, notFound(storedId('wrong'))], [410, { status: 410 }],
     [403, {}], [503, {}], [200, { id: storedId('2'), status: 'ARCHIVED' }],
     [200, { id: storedId('1'), status: 'UNKNOWN' }],
     [200, ad(storedId('1'), { publication: { endDate: '2000-02-31' } }).jobAdvertisement],
-    [200, ad(storedId('1'), { jobContent: { location: { cantonCode: 'ZH' } } }).jobAdvertisement],
+    [200, ad(storedId('1'), { jobContent: { location: { cantonCode: 'ZZ' } } }).jobAdvertisement],
+    [200, ad(storedId('1'), { jobContent: { location: {} } }).jobAdvertisement],
   ])('refuses the whole slice when an omitted ID lacks conclusive evidence (%s)', async (status, data) => {
     const id = storedId('1');
     const existingJobs = [storedJob(id, day(-1)), storedJob(storedId('2'))];

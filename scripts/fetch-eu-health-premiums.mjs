@@ -4,7 +4,7 @@ import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fetchPremiumsCsv, parseCSV, PREMIUM_CSV_REQUIRED_HEADERS, INSURER_DIRECTORY } from './fetch-health-premiums.mjs';
-import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { writeHealthPremiumSnapshot } from './lib/write-health-premium-snapshot.mjs';
 import { BAG_AGE_CLASSES, BAG_ACCIDENT_COVER, BAG_MODELS, bagFranchiseAmount } from './lib/health-premium-codes.mjs';
 
 export const EU_REQUIRED_HEADERS = PREMIUM_CSV_REQUIRED_HEADERS.map(header => header === 'Kanton' ? 'Land' : header);
@@ -55,9 +55,8 @@ async function main() {
   const snapshot = buildEuPremiumSnapshot(csvText, { year, sourceUrl });
   // Test/investigation runs can redirect both outputs away from tracked cron files.
   const root = process.env.HEALTH_EU_OUTPUT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  for (const folder of ['data', 'public/data']) {
-    writeJsonAtomic(path.join(root, folder, 'health-premiums-eu', `${year}.json`), snapshot);
-  }
+  const paths = ['data', 'public/data'].map((folder) => path.join(root, folder, 'health-premiums-eu', `${year}.json`));
+  writeHealthPremiumSnapshot(paths, snapshot);
   console.log(`EU premiums ${year}: ${Object.keys(snapshot.countries).length} countries; Italy ${Object.keys(snapshot.countries.IT.insurers).length} insurers`);
 }
 if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) main().catch(error => { console.error(error.message); process.exitCode = 1; });

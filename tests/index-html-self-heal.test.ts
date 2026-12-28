@@ -25,7 +25,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 
 const indexHtml = readFileSync(resolve(__dirname, '..', 'index.html'), 'utf8');
 
@@ -65,55 +65,153 @@ describe('index.html inline bootstrap self-heal', () => {
   });
 
   describe('runtime behaviour', () => {
+    const originalLocation = window.location;
+    let reloadSpy: ReturnType<typeof vi.fn>;
+
     beforeAll(() => {
       loadBootstrap();
     });
 
     beforeEach(() => {
+      vi.useFakeTimers();
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+      reloadSpy = vi.fn();
       sessionStorage.clear();
-      // The version-skew listeners intentionally no-op on localhost/127.0.0.1
-      // (dev), so exercise them against a production-like hostname.
       Object.defineProperty(window, 'location', {
         configurable: true,
-        value: { ...window.location, hostname: 'frontaliereticino.ch', reload: vi.fn() },
+        value: { ...originalLocation, hostname: 'frontaliereticino.ch', reload: reloadSpy },
       });
     });
 
-    it('reloads on an unhandledrejection with WebKit\'s "Importing a module script failed" wording', async () => {
-      const reason = new Error('Importing a module script failed.');
-      const ev = Object.assign(new Event('unhandledrejection', { cancelable: true }), { reason });
-      window.dispatchEvent(ev);
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: originalLocation,
+      });
+    });
 
-      await vi.waitFor(() => expect(reloadBudgetTotal()).toBe(1));
-      const info = JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}');
-      expect(info.source).toBe('index_html_import');
+    async function settleRecovery(): Promise<void> {
+      await vi.advanceTimersByTimeAsync(0);
+      await vi.advanceTimersByTimeAsync(3_000);
+    }
+
+    function dispatchImportFailure(reason: Error): void {
+      const event = Object.assign(new Event('unhandledrejection', { cancelable: true }), { reason });
+      window.dispatchEvent(event);
+    }
+
+    it('waits three seconds after cache bust before reloading a chunk failure', async () => {
+      const reason = new Error('Importing a module script failed.');
+      dispatchImportFailure(reason);
+
+      await vi.advanceTimersByTimeAsync(0);
+      await vi.advanceTimersByTimeAsync(2_999);
+      expect(reloadSpy).not.toHaveBeenCalled();
+      expect(reloadBudgetTotal()).toBe(0);
+      expect(sessionStorage.getItem('_forceReloadInfo')).toBeNull();
+
+      await vi.advanceTimersByTimeAsync(1);
+      expect(reloadSpy).toHaveBeenCalledTimes(1);
+      expect(reloadBudgetTotal()).toBe(1);
+      expect(JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}').source).toBe('index_html_import');
     });
 
     it('prevents the Firebase missing-object-store rejection without reloading', () => {
       const reason = new Error('InvalidStateError: Object store cannot be found in the database');
-      const ev = Object.assign(new Event('unhandledrejection', { cancelable: true }), { reason });
-      window.dispatchEvent(ev);
+      const event = Object.assign(new Event('unhandledrejection', { cancelable: true }), { reason });
+      window.dispatchEvent(event);
 
-      expect(ev.defaultPrevented).toBe(true);
+      expect(event.defaultPrevented).toBe(true);
       expect(sessionStorage.getItem('_swReloadCount')).toBeNull();
+      expect(reloadSpy).not.toHaveBeenCalled();
     });
 
-    it('reloads on a link-time module-export skew SyntaxError', async () => {
+    it('reloads on a link-time module-export skew SyntaxError after the settle delay', async () => {
       const err = Object.assign(new SyntaxError("does not provide an export named 'getApp'"), {});
       window.dispatchEvent(Object.assign(new Event('error'), { error: err, message: err.message }));
 
-      await vi.waitFor(() => expect(reloadBudgetTotal()).toBe(1));
-      const info = JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}');
-      expect(info.source).toBe('index_html_skew');
+      await settleRecovery();
+      expect(reloadSpy).toHaveBeenCalledTimes(1);
+      expect(reloadBudgetTotal()).toBe(1);
+      expect(JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}').source).toBe('index_html_skew');
     });
 
-    it('reloads on the stale navigation-wrapper apply TypeError', async () => {
+    it('reloads on the stale navigation-wrapper apply TypeError after the settle delay', async () => {
       const err = Object.assign(new TypeError("Cannot read properties of undefined (reading 'apply')"), {});
       window.dispatchEvent(Object.assign(new Event('error'), { error: err, message: err.message }));
 
-      await vi.waitFor(() => expect(reloadBudgetTotal()).toBe(1));
-      const info = JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}');
-      expect(info.source).toBe('index_html_skew');
+      await settleRecovery();
+      expect(reloadSpy).toHaveBeenCalledTimes(1);
+      expect(reloadBudgetTotal()).toBe(1);
+      expect(JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}').source).toBe('index_html_skew');
+    });
+
+    it.each(['pagehide', 'popstate', 'hashchange'])('cancels the pending reload on %s', async (eventName) => {
+      dispatchImportFailure(new Error('Importing a module script failed.'));
+      window.dispatchEvent(new Event(eventName));
+      await vi.advanceTimersByTimeAsync(5_000);
+
+      expect(reloadSpy).not.toHaveBeenCalled();
+      expect(reloadBudgetTotal()).toBe(0);
+      expect(sessionStorage.getItem('_forceReloadInfo')).toBeNull();
+      const [resourceError] = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+      expect(resourceError.triggeredReload).toBe(false);
+    });
+
+    it('cancels when the URL changed without a navigation event', async () => {
+      dispatchImportFailure(new Error('Importing a module script failed.'));
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: { ...originalLocation, hostname: 'frontaliereticino.ch', href: 'https://frontaliereticino.ch/it/annunci/', reload: reloadSpy },
+      });
+      await vi.advanceTimersByTimeAsync(5_000);
+
+      expect(reloadSpy).not.toHaveBeenCalled();
+      expect(reloadBudgetTotal()).toBe(0);
+      expect(sessionStorage.getItem('_forceReloadInfo')).toBeNull();
+    });
+
+    it('marks an exhausted budget as blocked without starting a reload', () => {
+      const reason = new Error('Importing a module script failed.');
+      sessionStorage.setItem('_swReloadCount', JSON.stringify({ [reason.message]: 2 }));
+      dispatchImportFailure(reason);
+
+      expect(reloadSpy).not.toHaveBeenCalled();
+      expect(reloadBudgetTotal()).toBe(2);
+      const [resourceError] = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+      expect(resourceError.triggeredReload).toBe('blocked');
+      expect(sessionStorage.getItem('_forceReloadInfo')).toBeNull();
+    });
+
+    it('keeps the ad-blocker sentinel and skips reloads for blocked chunks', async () => {
+      dispatchImportFailure(new Error('Failed to fetch dynamically imported module: https://cdn.frontaliereticino.ch/assets/adsbygoogle.js'));
+      await settleRecovery();
+
+      expect(sessionStorage.getItem('_adBlockSeen')).toBe('1');
+      expect(sessionStorage.getItem('_swReloadCount')).toBeNull();
+      expect(reloadSpy).not.toHaveBeenCalled();
+    });
+
+    it('records the resource reload marker only when the delayed reload starts', async () => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.frontaliereticino.ch/assets/stale.js';
+      document.body.appendChild(script);
+      script.dispatchEvent(new Event('error'));
+      script.remove();
+
+      await vi.advanceTimersByTimeAsync(0);
+      const [pendingError] = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+      expect(pendingError.triggeredReload).toBe(false);
+      expect(reloadBudgetTotal()).toBe(0);
+      await vi.advanceTimersByTimeAsync(3_000);
+
+      expect(reloadSpy).toHaveBeenCalledTimes(1);
+      expect(reloadBudgetTotal()).toBe(1);
+      const [reloadedError] = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+      expect(reloadedError.triggeredReload).toBe(true);
+      expect(JSON.parse(sessionStorage.getItem('_forceReloadInfo') || '{}').source).toBe('index_html_script');
     });
   });
 });

@@ -8,7 +8,7 @@ import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.m
  * Reads data/jobs.json once per build, derives per-profession metrics that
  * feed the new template B header (3 stat tiles + complete live inventory +
  * employer grid). PROFESSION_FACTS in professionLandingsData.ts stays as the frozen
- * authority for typicalSalaryRange / CCL / recognition — those are stable
+ * authority for sector salary median / CCL / recognition — those are stable
  * editorial facts, not snapshot-driven.
  *
  * Matching strategy

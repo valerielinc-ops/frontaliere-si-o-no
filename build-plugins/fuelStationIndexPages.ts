@@ -61,6 +61,7 @@ import {
   buildFuelStationPath,
   buildFuelTodayPath,
   frFuelOf,
+  zoneForAddress,
   type FuelDailyLocale,
   type FuelType,
   type FuelZone,
@@ -1506,11 +1507,55 @@ function groupSwissByCanton(stations: readonly SwissStationLeaf[]): Map<string, 
   }
   return new Map(
     [...out.entries()].sort(([a], [b]) => {
+      if (a === 'TI') return -1;
+      if (b === 'TI') return 1;
       if (a === 'UNRESOLVED') return 1;
       if (b === 'UNRESOLVED') return -1;
       return a.localeCompare(b);
     }),
   );
+}
+
+const TICINO_INDEX_AREAS = ['mendrisiotto', 'luganese', 'locarnese', 'bellinzonese', 'other'] as const;
+type TicinoIndexArea = typeof TICINO_INDEX_AREAS[number];
+
+const TICINO_AREA_BY_FUEL_ZONE: Record<FuelZone, TicinoIndexArea> = {
+  chiasso: 'mendrisiotto',
+  mendrisio: 'mendrisiotto',
+  lugano: 'luganese',
+  locarno: 'locarnese',
+  bellinzona: 'bellinzonese',
+};
+
+const TICINO_AREA_LABEL: Record<TicinoIndexArea, Record<FuelDailyLocale, string>> = {
+  mendrisiotto: { it: 'Mendrisiotto', en: 'Mendrisiotto', de: 'Mendrisiotto', fr: 'Mendrisiotto' },
+  luganese: { it: 'Luganese', en: 'Lugano area', de: 'Region Lugano', fr: 'Région de Lugano' },
+  locarnese: { it: 'Locarnese', en: 'Locarno area', de: 'Region Locarno', fr: 'Région de Locarno' },
+  bellinzonese: { it: 'Bellinzonese', en: 'Bellinzona area', de: 'Region Bellinzona', fr: 'Région de Bellinzone' },
+  other: { it: 'Altre stazioni ticinesi', en: 'Other Ticino stations', de: 'Weitere Tessiner Tankstellen', fr: 'Autres stations tessinoises' },
+};
+
+function splitTicinoStations(
+  stations: readonly SwissStationLeaf[],
+  locale: FuelDailyLocale,
+): Array<Omit<GroupedAnchors, 'anchors'> & { rows: SwissStationLeaf[] }> {
+  const byArea = new Map<TicinoIndexArea, SwissStationLeaf[]>();
+  for (const station of stations) {
+    // The route zone can be absent for a station without an emitted detail page.
+    const zone = zoneForAddress(station.address);
+    const area = zone ? TICINO_AREA_BY_FUEL_ZONE[zone] : 'other';
+    const rows = byArea.get(area) ?? [];
+    rows.push(station);
+    byArea.set(area, rows);
+  }
+  return TICINO_INDEX_AREAS.flatMap((area) => {
+    const rows = byArea.get(area);
+    return rows ? [{
+      heading: TICINO_AREA_LABEL[area][locale],
+      slug: `canton-ti-${area}`,
+      rows,
+    }] : [];
+  });
 }
 
 function nationalCantonSlug(canton: string): string {
@@ -1616,7 +1661,20 @@ export function generateFuelIndexPages(inp: FuelIndexInputs): Record<string, str
           : swissByZone;
         const groups: GroupedAnchors[] = [];
 
-        for (const [groupKey, rawList] of groupedSource) {
+        const indexGroups = [...groupedSource].flatMap(([key, rows]) => {
+          if (isNational && key === 'TI') return splitTicinoStations(rows, locale);
+          const zoneKey = key as FuelZone;
+          return [{
+            heading: isNational
+              ? copy.groupHeadingByCanton(key)
+              : copy.groupHeadingByZone(FUEL_ZONE_DISPLAY[zoneKey]),
+            slug: isNational ? nationalCantonSlug(key) : key,
+            zoneKey: isNational ? undefined : zoneKey,
+            rows,
+          }];
+        });
+
+        for (const { rows: rawList, ...group } of indexGroups) {
           const list = isNational
             ? rawList
             : rawList.filter((station) => {
@@ -1682,14 +1740,7 @@ export function generateFuelIndexPages(inp: FuelIndexInputs): Record<string, str
             return anchor;
           });
 
-          groups.push({
-            heading: isNational
-              ? copy.groupHeadingByCanton(groupKey)
-              : copy.groupHeadingByZone(FUEL_ZONE_DISPLAY[groupKey as FuelZone]),
-            slug: isNational ? nationalCantonSlug(groupKey) : groupKey,
-            ...(isNational ? {} : { zoneKey: groupKey as FuelZone }),
-            anchors,
-          });
+          groups.push({ ...group, anchors });
         }
 
         const pages = isNational
