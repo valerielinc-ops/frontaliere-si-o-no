@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 800,
+  "crawlerCount": 803,
   "groups": {
     "10": [
       "atec-personal",
@@ -148,6 +148,7 @@
       "staubli",
       "ubp",
       "uroviva",
+      "vistoria-ch-2",
       "zfv-unternehmungen",
       "zuercherconsulting-ch"
     ],
@@ -184,6 +185,7 @@
       "spital-schwyz",
       "spruengli",
       "stadt-chur",
+      "stellen-profis-ch",
       "thermo-fisher-scientific",
       "tschuggen",
       "wuerth-international"
@@ -273,6 +275,7 @@
       "kidston-ch",
       "kispi",
       "klinik-arlesheim",
+      "kobot-ch",
       "new-yorker",
       "omniapeople-ch",
       "ophtalmique",
@@ -1274,6 +1277,7 @@
     "klinik-susenberg": "data/jobs/by-crawler/klinik-susenberg.json",
     "klinik-wyssholzli": "data/jobs/by-crawler/klinik-wyssholzli.json",
     "kliniken-valens": "data/jobs/by-crawler/kliniken-valens.json",
+    "kobot-ch": "data/jobs/by-crawler/kobot-ch.json",
     "komax": "data/jobs/by-crawler/komax.json",
     "kone": "data/jobs/by-crawler/kone.json",
     "ksa": "data/jobs/by-crawler/ksa.json",
@@ -1542,6 +1546,7 @@
     "stadt-zug": "data/jobs/by-crawler/stadt-zug.json",
     "stadtspital-zuerich": "data/jobs/by-crawler/stadtspital-zuerich.json",
     "staubli": "data/jobs/by-crawler/staubli.json",
+    "stellen-profis-ch": "data/jobs/by-crawler/stellen-profis-ch.json",
     "stellenpartner": "data/jobs/by-crawler/stellenpartner.json",
     "stellentreff": "data/jobs/by-crawler/stellentreff.json",
     "stiftung-diaconis": "data/jobs/by-crawler/stiftung-diaconis.json",
@@ -1626,6 +1631,7 @@
     "visilabgroup-ch": "data/jobs/by-crawler/visilabgroup-ch.json",
     "visionapartments": "data/jobs/by-crawler/visionapartments.json",
     "vista": "data/jobs/by-crawler/vista.json",
+    "vistoria-ch-2": "data/jobs/by-crawler/vistoria-ch-2.json",
     "vistoria-ch-3": "data/jobs/by-crawler/vistoria-ch-3.json",
     "vistoria-ch-vistoria-ch": "data/jobs/by-crawler/vistoria-ch-vistoria-ch.json",
     "vitrea-gesundheit": "data/jobs/by-crawler/vitrea-gesundheit.json",
@@ -1656,5 +1662,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:0c1510c3fd1cd49bddb958cf46f0d4699b755bb0c1eeb1e3ec5d5caa95ccc009"
+  "digest": "sha256:2cf387d07db3164c2a6e66fa4f44ce731b5658d472bd030dbb3c452b83f9f607"
 }
