@@ -81,12 +81,25 @@ export function usesFullHeadlineMetadata(path: string | undefined): boolean {
  * resta scritto «2026» (due script leggono i file SEO come testo), l'anno vero è quello
  * della tariffa usata.
  */
+const PERMIT_COMPARISON_PATH = '/guida-frontaliere/confronta-permesso-g-vs-b/';
 const PATHS_FOLLOWING_THE_TARIFF_YEAR = new Set([
   '/',
   '/calcola-stipendio/',
   '/compara-servizi/confronta-offerte-lavoro/',
-  '/guida-frontaliere/confronta-permesso-g-vs-b/',
+  PERMIT_COMPARISON_PATH,
 ]);
+
+/**
+ * Anno del confronto fra permessi: premi, tariffa, testi e titolo cambiano insieme. I premi
+ * 2027 valgono dalle 00:00 UTC del 1° gennaio, un'ora dopo la tariffa: in quell'ora la
+ * pagina resta tutta 2026.
+ */
+export const permitComparisonYear = (tariffYear: number, now: Date = new Date()): 2026 | 2027 =>
+  tariffYear >= 2027 && now.getTime() >= Date.UTC(2027, 0, 1) ? 2027 : 2026;
+
+/** Anno che titolo e descrizione di una pagina prendono dalla tariffa in uso. */
+export const tariffYearForPath = (path: string | undefined, tariffYear: number, now: Date = new Date()): number =>
+  path === PERMIT_COMPARISON_PATH ? permitComparisonYear(tariffYear, now) : tariffYear;
 
 /**
  * Pagine di stipendio i cui numeri escono dal simulatore con la tariffa in vigore:
@@ -108,8 +121,9 @@ export function headlineFollowsTariffYear(path: string | undefined): boolean {
   return followsTariffYear(path) || (path !== undefined && SALARY_LANDING_PATH.test(path));
 }
 
-export function seoEntryForTariffYear(meta: SEOMetadata, year: number, now: Date = new Date()): SEOMetadata {
+export function seoEntryForTariffYear(meta: SEOMetadata, tariffYear: number, now: Date = new Date()): SEOMetadata {
   const path = meta.canonicalPath;
+  const year = tariffYearForPath(path, tariffYear, now);
   const evergreenHeadline = usesHeadlineYear(path);
   const updatesHeadline = evergreenHeadline || headlineFollowsTariffYear(path);
   if (!updatesHeadline) return meta;

@@ -9,12 +9,11 @@ import { DEFAULT_INPUTS } from '../../constants';
 import { calculateSimulation } from '../../services/calculationService';
 import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../../services/fiscalExamples2026';
 import { formatInteger } from '../../services/seo/simulationFaq';
+import { permitComparisonYear } from '../../services/seo/tariffYearTitle';
 import { BUILD_TARIFF_YEAR } from './buildTariffYear';
 
 export type PermitLocale = 'it' | 'en' | 'de' | 'fr';
 export type PermitZone = 'WITHIN_20KM' | 'OVER_20KM';
-
-type PermitYear = 2026 | 2027;
 
 /**
  * Premi LAMal mensili per anno, UFSP, adulti da 26 anni con franchigia 300.
@@ -46,14 +45,8 @@ export const PERMIT_PREMIUMS = {
   },
 } as const;
 
-/**
- * Anno di premi, tariffa e testi, che cambiano insieme. I premi 2027 valgono dalle 00:00
- * UTC del 1° gennaio, un'ora dopo la tariffa: in quell'ora la pagina resta tutta 2026.
- */
-export const permitYear = (now: number = Date.now(), tariffYear: number = BUILD_TARIFF_YEAR): PermitYear =>
-  tariffYear >= 2027 && now >= Date.UTC(2027, 0, 1) ? 2027 : 2026;
-
-export const PERMIT_YEAR: PermitYear = permitYear();
+/** Anno di premi, tariffa e testi: la regola è la stessa del titolo della pagina. */
+export const PERMIT_YEAR = permitComparisonYear(BUILD_TARIFF_YEAR);
 const { ticino: TICINO_PREMIUMS, italy: ITALY_RESIDENT_PREMIUMS } = PERMIT_PREMIUMS[PERMIT_YEAR];
 
 /** Come si cura il frontaliere: nel servizio sanitario italiano (nessun premio) o con la LAMal. */

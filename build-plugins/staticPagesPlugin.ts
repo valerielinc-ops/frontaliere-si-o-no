@@ -75,6 +75,7 @@ import { fiscalTables2027Editorial, homepageTax2027Html, tables2027NoticeHtml } 
 import {
  followsTariffYear,
  headlineFollowsTariffYear,
+ tariffYearForPath,
  headlineYear,
  usesFullHeadlineMetadata,
  usesHeadlineYear,
@@ -173,12 +174,12 @@ export function withholdingRateExamplesIt(): string {
 }
 
 function staticHeadlineYear(path: string | undefined): number {
- return usesHeadlineYear(path) ? headlineYear() : BUILD_TARIFF_YEAR;
+ return usesHeadlineYear(path) ? headlineYear() : tariffYearForPath(path, BUILD_TARIFF_YEAR);
 }
 
 function staticHeadline(path: string | undefined, text: string): string {
  if (usesHeadlineYear(path)) return withHeadlineYear(text, headlineYear());
- return headlineFollowsTariffYear(path) ? withYear(text, BUILD_TARIFF_YEAR) : text;
+ return headlineFollowsTariffYear(path) ? withYear(text, staticHeadlineYear(path)) : text;
 }
 
 function staticDescription(path: string | undefined, text: string): string {

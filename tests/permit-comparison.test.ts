@@ -2,12 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_INPUTS } from '../constants';
 import { buildPermitNetRows, PERMIT_GROSS_CHF, renderPermitComparison } from '../build-plugins/comparisons/permitComparison';
-import { permitBreakEvenCopy, PERMIT_PREMIUMS, PERMIT_YEAR, permitYear } from '../build-plugins/shared/permitBreakEven';
+import { permitBreakEvenCopy, PERMIT_PREMIUMS, PERMIT_YEAR } from '../build-plugins/shared/permitBreakEven';
 import { calculateSimulation } from '../services/calculationService';
 import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
 import { summarizeItalianAdultPremiums, type EuHealthPremiums } from '../services/healthPremiumResidency';
 import { getFaqTranslation } from '../services/seo/faq-translations';
 import { formatInteger } from '../services/seo/simulationFaq';
+import { permitComparisonYear } from '../services/seo/tariffYearTitle';
 import { emitStaticPages } from './utils/emitStaticPages';
 
 const PATH = '/guida-frontaliere/confronta-permesso-g-vs-b/';
@@ -87,9 +88,9 @@ describe('confronto permesso G / permesso B', () => {
 
   it('il 2027 parte alle 00:00 UTC del 1° gennaio, insieme alla tariffa', () => {
     const newYear = Date.UTC(2027, 0, 1);
-    expect(permitYear(newYear - 1, 2027)).toBe(2026);
-    expect(permitYear(newYear, 2026)).toBe(2026);
-    expect(permitYear(newYear, 2027)).toBe(2027);
+    expect(permitComparisonYear(2027, new Date(newYear - 1))).toBe(2026);
+    expect(permitComparisonYear(2026, new Date(newYear))).toBe(2026);
+    expect(permitComparisonYear(2027, new Date(newYear))).toBe(2027);
   });
 
   it('non lega il permesso G a una distanza dal confine (S6, D2)', () => {

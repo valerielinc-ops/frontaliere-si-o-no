@@ -9,6 +9,7 @@ import {
   headlineYear,
   serpYearForTitle,
   seoEntryForTariffYear,
+  tariffYearForPath,
   usesHeadlineYear,
   withHeadlineYear,
   withYear,
@@ -145,6 +146,21 @@ describe('titoli 2027 e anno della tariffa', () => {
       expect(nextTariff.title).toBe(withYear(meta.title, 2027));
       expect(nextTariff.description).toBe(meta.description);
       expect(nextTariff.ogDescription).toBe(meta.ogDescription);
+    }
+  });
+
+  it('il confronto fra permessi resta 2026 finché non valgono i premi 2027, un’ora dopo la tariffa', () => {
+    const path = '/guida-frontaliere/confronta-permesso-g-vs-b/';
+    const page = Object.values(SEO_PAGES).find((meta) => meta.canonicalPath === path)!;
+    expect(`${page.title} ${page.description}`).toContain('2026');
+    for (const [instant, year] of [['2026-12-31T23:30:00Z', 2026], ['2027-01-01T00:00:00Z', 2027]] as const) {
+      const now = new Date(instant);
+      expect(defaultTicinoCalculatorTaxYear(now)).toBe(2027);
+      const dated = seoEntryForTariffYear(page, 2027, now);
+      expect(dated.title).toBe(withYear(page.title, year));
+      expect(dated.description).toBe(withYear(page.description, year));
+      expect(tariffYearForPath(path, 2027, now)).toBe(year);
+      expect(tariffYearForPath('/calcola-stipendio/', 2027, now)).toBe(2027);
     }
   });
 
