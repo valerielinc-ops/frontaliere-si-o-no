@@ -19,6 +19,14 @@ import {
   renderSearchQueryIntro,
 } from '../build-plugins/shared/jobBoardCommuterContext';
 
+// SEM page on the EU/EFTA G permit: the link follows the language of the prose.
+const SEM_G_PERMIT_URL = {
+  it: 'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri',
+  en: 'https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters',
+  de: 'https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung',
+  fr: 'https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere',
+} as const;
+
 describe('permit information in job landing pages', () => {
   for (const locale of ['it', 'en', 'de', 'fr'] as const) {
     it(`qualifies Ticino fees and links the cantonal source (${locale})`, () => {
@@ -42,7 +50,7 @@ describe('permit information in job landing pages', () => {
     }
     it(`keeps profession-city permit and fiscal rules distinct (${locale})`, () => {
       const html = renderCantonSeoProse({ locale, cantonDisplay: 'Ticino', slot: 'city-landing', entityName: 'Lugano' });
-      expect(html).toContain('href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"');
+      expect(html).toContain(`href="${SEM_G_PERMIT_URL[locale]}"`);
       expect(html).toContain('href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"');
       expect(html).not.toMatch(/38[,.]8|rinnovo annuale|yearly renewal|jährliche Verlängerung|renouvellement annuel/);
       expect(html).toContain('2018');
@@ -115,7 +123,7 @@ describe('canton fiscal and salary prose siblings', () => {
     for (const slot of ['canton-hub', 'editorial-part-time', 'editorial-nursing'] as const) {
       it(`uses verified conditions and actual offer inputs (${locale}, ${slot})`, () => {
         const html = renderCantonSeoProse({ locale, cantonDisplay: 'Zurich', slot });
-        expect(html).toContain('href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"');
+        expect(html).toContain(`href="${SEM_G_PERMIT_URL[locale]}"`);
         expect(html).toContain('href="https://www.bsv.admin.ch/it/telelavoro"');
         expect(html).toContain('href="https://www.recognition.swiss/en/"');
         expect(html).toContain('A1');
@@ -226,7 +234,7 @@ describe('canton snapshot factual siblings', () => {
       expect(html).not.toContain('<Zurich>');
       expect(html).toContain('0');
       expect(html).toContain('href="https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera"');
-      expect(html).toContain('href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"');
+      expect(html).toContain(`href="${SEM_G_PERMIT_URL[locale]}"`);
       expect(html).not.toMatch(/90-150|90 minuti|90 min|80\+|1[., ]500|3[., ]000|accordo fiscale 2026|2026 fiscal agreement|Steuerabkommen 2026|accord fiscal 2026/);
       expect(html).not.toMatch(/insurance abroad|assicurazione all.estero|Auslandsversicherung|assurance à l.étranger/);
     });
