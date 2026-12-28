@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-27T12:21:31.454Z",
+  "assembledAt": "2026-12-28T16:01:17.937Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -294501,6 +294501,527 @@
         "name": "Händlern"
       },
       "sourceDescriptionHash": "2c12c31baa300d86eb8055626b28367fb56d4f1c3320a06f625c8c3aa1241949"
+    },
+    {
+      "id": "myswitzerland:90e316cf1f0b4a569552205ae5add33a",
+      "title": "Pilates donnerstags in Surcuolm",
+      "titleByLocale": {
+        "it": "Pilates donnerstags in Surcuolm",
+        "en": "Pilates donnerstags in Surcuolm",
+        "de": "Pilates donnerstags in Surcuolm",
+        "fr": "Pilates donnerstags in Surcuolm"
+      },
+      "startDate": "2027-01-04",
+      "endDate": "2027-04-04",
+      "category": "Event",
+      "venue": "Surcuolm",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/pilates-donnerstags-in-surcuolm/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7585258,
+        "lng": 9.1441276
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "3acff858ee9ab0e0f1d4aa42b6ac47dcb67d4fe5b86b3957035483f35a2f28b1"
+    },
+    {
+      "id": "myswitzerland:90aaac23ba7a440c96a22bfecd876535",
+      "title": "Live Music: \"Colin\" at the Braunbär Hotel",
+      "titleByLocale": {
+        "it": "Live Music: \"Colin\" at the Braunbär Hotel",
+        "en": "Live Music: \"Colin\" at the Braunbär Hotel",
+        "de": "Live Musik \"Colin\" Hotel Braunbär",
+        "fr": "Concert de « Colin » à l'hôtel Braunbär"
+      },
+      "startDate": "2026-12-29",
+      "endDate": "2027-03-24",
+      "category": "Event",
+      "venue": "Wengen",
+      "comune": "Lauterbrunnen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/live-music-colin-at-the-braunbaer-hotel/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.606278,
+        "lng": 7.920772
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "bf4076def3617a03d9d3274be0ab8bcc42b5d964e5fb99340d19adec932eddbe"
+    },
+    {
+      "id": "myswitzerland:9031b459c9534036a4fa910f98eee0f5",
+      "title": "Lutte contre l'embroussaillement",
+      "titleByLocale": {
+        "it": "Lutte contre l'embroussaillement",
+        "en": "Lutte contre l'embroussaillement",
+        "de": "Lutte contre l'embroussaillement",
+        "fr": "Lutte contre l'embroussaillement"
+      },
+      "startDate": "2027-06-05",
+      "endDate": "2027-06-05",
+      "category": "Event",
+      "venue": "Evionnaz",
+      "comune": "Evionnaz",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lutte-contre-lembroussaillement/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.1707291,
+        "lng": 7.0344632
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ba1abf1fd505524f73ebbea4af58070371dcc2e44660c58bbc2ab025ade6d0fc"
+    },
+    {
+      "id": "myswitzerland:9023b0f15e8d48c7b52ce29dc5b74fa1",
+      "title": "Heiri Känzig & His International Birthday Allstar Band",
+      "titleByLocale": {
+        "it": "Heiri Känzig & His International Birthday Allstar Band",
+        "en": "Heiri Känzig & His International Birthday Allstar Band",
+        "de": "Heiri Känzig & His International Birthday Allstar Band",
+        "fr": "Heiri Känzig & His International Birthday Allstar Band"
+      },
+      "startDate": "2027-04-01",
+      "endDate": "2027-04-01",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/heiri-kaenzig-and-friends/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3888209,
+        "lng": 8.518645
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Franco Ambrosetti"
+        },
+        {
+          "name": "Thierry Lang"
+        },
+        {
+          "name": "Komponist Matthias Rüegg"
+        },
+        {
+          "name": "Matthieu Michel"
+        },
+        {
+          "name": "Komponist"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Vienna Art Orchestra"
+        }
+      ],
+      "sourceDescriptionHash": "d9a7d9e5a2898fc205e5cef26cc57b44b08381c19707375a9e91a0a2fea1205e"
+    },
+    {
+      "id": "myswitzerland:8ffa9b1ccb9f4d19899d3c40ef7aac6d",
+      "title": "English Conversation Club",
+      "titleByLocale": {
+        "it": "English Conversation Club",
+        "en": "English Conversation Club",
+        "de": "English Conversation Club",
+        "fr": "English Conversation Club"
+      },
+      "startDate": "2027-01-07",
+      "endDate": "2027-07-01",
+      "category": "Event",
+      "venue": "Zug",
+      "comune": "Zug",
+      "canton": "ZG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/english-conversation-club/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1644884,
+        "lng": 8.5153211
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "6b64b9a85ecb2c655d457355f7aaa6a2030f1451318730ff04ed8154bb444a66"
+    },
+    {
+      "id": "myswitzerland:8fec38e95dbe451aae801585531359da",
+      "title": "CROSS-COUNTRY SKIING GROUP LESSONS CLASSIC",
+      "titleByLocale": {
+        "it": "CROSS-COUNTRY SKIING GROUP LESSONS CLASSIC",
+        "en": "CROSS-COUNTRY SKIING GROUP LESSONS CLASSIC",
+        "de": "Langlauf Gruppenunterricht Klassisch",
+        "fr": "CROSS-COUNTRY SKIING GROUP LESSONS CLASSIC"
+      },
+      "startDate": "2026-12-21",
+      "endDate": "2027-03-31",
+      "category": "Event",
+      "venue": "Lenzerheide",
+      "comune": "Vaz/Obervaz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cross-country-skiing-group-lessons-classic/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7281156,
+        "lng": 9.5533952
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "3febca383fd9fb755955b4d5134bacfeb792206ee61604b050edbe3b5e34e5a4"
+    },
+    {
+      "id": "myswitzerland:8fc82a12c09a415f93863c8ad7b70516",
+      "title": "PROJEKTIL presents: ENLIGHTENMENT, eine immersive Lichtshow in Bern",
+      "titleByLocale": {
+        "it": "PROJEKTIL presents: ENLIGHTENMENT, eine immersive Lichtshow in Bern",
+        "en": "PROJEKTIL presents: ENLIGHTENMENT, eine immersive Lichtshow in Bern",
+        "de": "PROJEKTIL presents: ENLIGHTENMENT, eine immersive Lichtshow in Bern",
+        "fr": "PROJEKTIL presents: ENLIGHTENMENT, eine immersive Lichtshow in Bern"
+      },
+      "startDate": "2027-01-09",
+      "endDate": "2027-02-07",
+      "category": "Event",
+      "venue": "Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/projektil-presents-enlightenment-eine-immersive-lichtshow-in-bern/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9479919,
+        "lng": 7.4407427
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "a8dc39791a99fa6f35227c4a6063e6be0c4e9c3266a0e04226e226a818a87119"
+    },
+    {
+      "id": "myswitzerland:8f2f10470ad74573b44bc310bed96e3e",
+      "title": "Jahreskonzert und Theater der Musikgesellschaft Seelisberg",
+      "titleByLocale": {
+        "it": "Jahreskonzert und Theater der Musikgesellschaft Seelisberg",
+        "en": "Jahreskonzert und Theater der Musikgesellschaft Seelisberg",
+        "de": "Jahreskonzert und Theater der Musikgesellschaft Seelisberg",
+        "fr": "Jahreskonzert und Theater der Musikgesellschaft Seelisberg"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "category": "Event",
+      "venue": "Seelisberg",
+      "comune": "Seelisberg",
+      "canton": "UR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/jahreskonzert-und-theater-der-musikgesellschaft-seelisberg/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9748598,
+        "lng": 8.5858556
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "6d5a5b0c3ef646742094f1c53cfe61f8773583ae1cdc53f1adb8e61cf96509a1"
+    },
+    {
+      "id": "myswitzerland:8ec82ecdcb5449e78e9b443f817953a3",
+      "title": "Filodrammatica Poschiavina",
+      "titleByLocale": {
+        "it": "Filodrammatica Poschiavina",
+        "en": "Filodrammatica Poschiavina",
+        "de": "Filodrammatica Poschiavina",
+        "fr": "Filodrammatica Poschiavina"
+      },
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-13",
+      "category": "Event",
+      "venue": "Poschiavo",
+      "comune": "Poschiavo",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/filodrammatica-poschiavina-2/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.321206,
+        "lng": 10.0612656
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Tirano",
+        "Villa di Tirano"
+      ],
+      "sourceDescriptionHash": "c9f5bd0ea29ffb39845f03594e3c87b056e666b0eaf22b8745ddff5b6a00851c"
+    },
+    {
+      "id": "myswitzerland:8eb9f52795544154be18b84295f19d7b",
+      "title": "Megora, Support Stürmechop",
+      "titleByLocale": {
+        "it": "Megora, Support Stürmechop",
+        "en": "Megora, Support Stürmechop",
+        "de": "Megora, Support Stürmechop",
+        "fr": "Megora, Support Stürmechop"
+      },
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-12",
+      "category": "Event",
+      "venue": "Dornach",
+      "comune": "Dornach",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/megora-support-stuermechop/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.479819,
+        "lng": 7.6080167
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e2e8c3e88d0c3b107ead98bb2ade66b62c899fbe6aef359fc0f6dfa8b6398502"
+    },
+    {
+      "id": "myswitzerland:8e9c9cb6d32a4c7ca38efe9a1d465f0e",
+      "title": "Workshop Berretto di lana",
+      "titleByLocale": {
+        "it": "Workshop Berretto di lana",
+        "en": "Workshop Berretto di lana",
+        "de": "Workshop Berretto di lana",
+        "fr": "Workshop Berretto di lana"
+      },
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "category": "Event",
+      "venue": "San Bernardino",
+      "comune": "Mesocco",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/workshop-berretto-di-lana/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.463102,
+        "lng": 9.192077
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Madesimo",
+        "Campodolcino"
+      ],
+      "sourceDescriptionHash": "7967fcc4a3b1b5eb4ab56ff74a036d232f91b27837e31cc3371833f5e932b0a8"
+    },
+    {
+      "id": "myswitzerland:8e193fac24b448509282675dc0ff3720",
+      "title": "DJ Kalvin Duo with a Live Performance at Hotel Braunbär",
+      "titleByLocale": {
+        "it": "DJ Kalvin Duo with a Live Performance at Hotel Braunbär",
+        "en": "DJ Kalvin Duo with a Live Performance at Hotel Braunbär",
+        "de": "DJ Kalvin Duo with Live Performance Hotel Braunbär",
+        "fr": "DJ Kalvin Duo en concert à l'hôtel Braunbär"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Wengen",
+      "comune": "Lauterbrunnen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/dj-kalvin-duo-with-a-live-performance-at-hotel-braunbaer/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.606278,
+        "lng": 7.920772
+      },
+      "recurring": false,
+      "performer": {
+        "@type": "PerformingGroup",
+        "name": "Kalvin Duo"
+      },
+      "sourceDescriptionHash": "be6a63634ac3d466a941a6d2624687e39842f619066e18774d5e9c772506a946"
+    },
+    {
+      "id": "myswitzerland:8d9bd61f450f4cd29d058c13c03447f5",
+      "title": "Macht sichtbar machen",
+      "titleByLocale": {
+        "it": "Macht sichtbar machen",
+        "en": "Macht sichtbar machen",
+        "de": "Macht sichtbar machen",
+        "fr": "Macht sichtbar machen"
+      },
+      "startDate": "2027-06-25",
+      "endDate": "2027-06-25",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/macht-sichtbar-machen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3828692,
+        "lng": 8.5356949
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Paula Scher"
+      },
+      "sourceDescriptionHash": "8e8ea40e58837ff494cd867d36ff11df2c5e09c8b105843b3797f098b6e5a989"
+    },
+    {
+      "id": "myswitzerland:8c7020957e1d4d2cb5b0ab23b60bbfda",
+      "title": "Tour in German Sign Language",
+      "titleByLocale": {
+        "it": "Tour in German Sign Language",
+        "en": "Tour in German Sign Language",
+        "de": "Führung in Gebärdensprache (DSGS)",
+        "fr": "Tour in German Sign Language"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/tour-in-german-sign-language/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3698813,
+        "lng": 8.543251
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b85309f99891ee1235f97739038641ee397d9c37d7f3992d1207a6814e3e42ed"
+    },
+    {
+      "id": "myswitzerland:8a934ff3360641868695e3c67db9b4d2",
+      "title": "Les Etoiles de St-Cergue",
+      "titleByLocale": {
+        "it": "Les Etoiles de St-Cergue",
+        "en": "Les Etoiles de St-Cergue",
+        "de": "Les Etoiles de St-Cergue",
+        "fr": "Les Etoiles de St-Cergue"
+      },
+      "startDate": "2026-11-18",
+      "endDate": "2027-01-20",
+      "category": "Event",
+      "venue": "St-Cergue",
+      "comune": "Saint-Cergue",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/les-etoiles-de-st-cergue/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4462432,
+        "lng": 6.15738
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "0a0c5188d3b4824da901c0883c7fb443a62173efc919cfa3105fd7959a26e90b"
+    },
+    {
+      "id": "myswitzerland:8a73d981ea2a4d1880e81bcd68050f2c",
+      "title": "CROSS-COUNTRY SKIING GROUP LESSONS SKATING",
+      "titleByLocale": {
+        "it": "CROSS-COUNTRY SKIING GROUP LESSONS SKATING",
+        "en": "CROSS-COUNTRY SKIING GROUP LESSONS SKATING",
+        "de": "Langlauf Gruppenunterricht Skating",
+        "fr": "CROSS-COUNTRY SKIING GROUP LESSONS SKATING"
+      },
+      "startDate": "2026-12-22",
+      "endDate": "2027-03-31",
+      "category": "Event",
+      "venue": "Lenzerheide",
+      "comune": "Vaz/Obervaz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cross-country-skiing-group-lessons-skating/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7281156,
+        "lng": 9.5533952
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "6007aa44d663bafdc768d08ebc04a4e406b20c9f9c0eeb29da1da48a8474cc45"
+    },
+    {
+      "id": "myswitzerland:896a910eb5eb4599bd6e44c21e35ed54",
+      "title": "Neujahrskonzert mit der Bodensee-Philharmonie Konstanz",
+      "titleByLocale": {
+        "it": "Neujahrskonzert mit der Bodensee-Philharmonie Konstanz",
+        "en": "Neujahrskonzert mit der Bodensee-Philharmonie Konstanz",
+        "de": "Neujahrskonzert mit der Bodensee-Philharmonie Konstanz",
+        "fr": "Neujahrskonzert mit der Bodensee-Philharmonie Konstanz"
+      },
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "category": "Event",
+      "venue": "Schaffhausen",
+      "comune": "Schaffhausen",
+      "canton": "SH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/neujahrskonzert-mit-der-bodensee-philharmonie-konstanz/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.6966647,
+        "lng": 8.6355836
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e944c2ebb6f857d38a71d92a28fc1f326fd0d8cbb111783e44ebbb2d530990ff"
+    },
+    {
+      "id": "myswitzerland:883105bb7ebb4170bbdbb463f15b057b",
+      "title": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+      "titleByLocale": {
+        "it": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+        "en": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+        "de": "Toni Green \"The Memphis Queen\" & The Soul Heroes",
+        "fr": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Coira",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/publiziert-raphael-wressnig-gisele-jackson-autusa-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.85711,
+        "lng": 9.507778
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Gisele Jackson"
+        },
+        {
+          "name": "Enrico Crivellaro"
+        }
+      ],
+      "sourceDescriptionHash": "1562f55b5dab906bcbbe2688c4ae43415b79a214a646bfd59a2795b61bad0683"
+    },
+    {
+      "id": "myswitzerland:882f1f83baf6413ca9408459c50d1846",
+      "title": "Zischtig Karaoke in der Gemmi Taverne",
+      "titleByLocale": {
+        "it": "Zischtig Karaoke in der Gemmi Taverne",
+        "en": "Zischtig Karaoke in der Gemmi Taverne",
+        "de": "Zischtig Karaoke in der Gemmi Taverne",
+        "fr": "Zischtig Karaoke in der Gemmi Taverne"
+      },
+      "startDate": "2026-11-10",
+      "endDate": "2027-01-26",
+      "category": "Event",
+      "venue": "Kandersteg",
+      "comune": "Kandersteg",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/zischtig-karaoke-in-der-gemmi-taverne/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4786659,
+        "lng": 7.6644832
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Publikum"
+      },
+      "sourceDescriptionHash": "bc4fbe6007889f409cc999a1b68f95c70cb11c55e9d7793580af86c84c978e46"
     }
   ]
 }
