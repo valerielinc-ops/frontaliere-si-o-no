@@ -1,7 +1,7 @@
 {
   "key": "energy-vault",
   "label": "Energy Vault",
-  "generatedAt": "2026-12-27T22:15:09.212Z",
+  "generatedAt": "2026-12-28T10:45:28.194Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 11141,
-  "avgDurationMs": 11141,
+  "durationMs": 14326,
+  "avgDurationMs": 14326,
   "durationHistory": [
-    11141
+    14326
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:14:59.813Z",
+      "crawledAt": "2026-12-28T10:45:15.612Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T22:14:59.813Z",
+      "validThrough": "2027-03-20T10:45:15.612Z",
       "firstSeenAt": "2026-12-19T22:03:22.658Z",
       "category": "engineering",
       "experienceLevel": "senior",
@@ -83,11 +83,11 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T22:14:59.812Z",
+      "crawledAt": "2026-12-28T10:45:15.611Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T22:14:59.812Z",
+      "validThrough": "2027-03-20T10:45:15.611Z",
       "firstSeenAt": "2026-12-19T22:03:22.653Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -110,5 +110,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }
