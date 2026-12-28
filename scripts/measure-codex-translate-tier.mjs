@@ -18,7 +18,8 @@ import { realpathSync } from 'node:fs';
  * with the function profile (2026-09-29): one short text 7.1 s, five texts in
  * one request 36.8 s, i.e. 7.1 s plus ~7.4 s per extra text; ~5.9k input
  * tokens of fixed prompt per request, plus the request itself. Time is scaled
- * (SCALE_MS real milliseconds per simulated second), so a run takes a second.
+ * (SCALE_MS real milliseconds per simulated second); the larger scale keeps
+ * timer granularity from skewing ratios under parallel CI load.
  *
  *   node scripts/measure-codex-translate-tier.mjs [--json]
  *   node scripts/measure-codex-translate-tier.mjs --real --input <json|-> [--json]
@@ -31,7 +32,7 @@ import { spawn } from 'node:child_process';
 export const FIXED_PROMPT_TOKENS = 5900;
 const FIRST_TEXT_S = 7.1;
 const EXTRA_TEXT_S = 7.4;
-const SCALE_MS = 3;
+const SCALE_MS = 10;
 const IT = "Il permesso G si rinnova ogni cinque anni presso l'ufficio della migrazione del Cantone Ticino.";
 const REAL_CODEX_MODEL = 'gpt-5.6-luna';
 const REAL_CODEX_EFFORT = 'max';

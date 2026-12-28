@@ -994,7 +994,8 @@ export function buildActiveJobBridgePathPlan(
           continue;
         }
         const targetPath = buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton);
-        if (!admitsHistoricalAlias(baseLocale, foreignSlug, targetPath, bridgePath)
+        if (options.admitPreviousJobAlias?.(baseLocale, canton, foreignSlug, job) === false
+            || !admitsHistoricalAlias(baseLocale, foreignSlug, targetPath, bridgePath)
             || !canEmitBridgePath(baseLocale, bridgePath)) continue;
         if (claimedPaths.has(pathMapKey)) {
           stats.crossLocaleAlreadyClaimed += 1;
@@ -1397,7 +1398,8 @@ export function emitActiveJobCanonAliases(
         if (!canWriteCrossLocalePath(bridgePath)) return;
         if (claimedTiBridgeSlugs.get(baseLocale)!.has(foreignSlug)) return;
         const targetPath = buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton);
-        if (options.admitCrossLocaleDestination?.(baseLocale, foreignSlug, targetPath) === false
+        if (options.admitPreviousJobAlias?.(baseLocale, canton, foreignSlug, job) === false
+            || options.admitCrossLocaleDestination?.(baseLocale, foreignSlug, targetPath) === false
             || options.admitDestination?.(baseLocale, foreignSlug, targetPath) === false) return;
         claimedTiBridgeSlugs.get(baseLocale)!.add(foreignSlug);
         recordDestination(baseLocale, foreignSlug, targetPath);
