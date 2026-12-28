@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "b80da746b45f641e90d046e5e68f5756b6e8e560",
+  "sourceCommit": "1de19c24bb7d7cc60f35e3f4bc91aa856aa6ad71",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "b80da746b45f641e90d046e5e68f5756b6e8e560"
+    "sourceCommit": "1de19c24bb7d7cc60f35e3f4bc91aa856aa6ad71"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 804,
+  "crawlerCount": 805,
   "crawlerRosterCardinality": {
-    "sourceCommit": "b80da746b45f641e90d046e5e68f5756b6e8e560",
+    "sourceCommit": "1de19c24bb7d7cc60f35e3f4bc91aa856aa6ad71",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 804
+    "crawlerCount": 805
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:23761e3b25123c7f42a17f52860271366f0c517206bb4a124544e94de190c086",
+    "rosterDigest": "sha256:49238e151ce038dbe856fc70de99eccd03e921768703391c16c8bac23a8cff08",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -118,6 +118,7 @@
     "scripts/update-4-b-ch-jobs.mjs",
     "scripts/update-a2nails-ch-jobs.mjs",
     "scripts/update-aarreha-schinznach-jobs.mjs",
+    "scripts/update-abad-jobs.mjs",
     "scripts/update-abbott-jobs.mjs",
     "scripts/update-abraxas-jobs.mjs",
     "scripts/update-absolut-liv-ch-jobs.mjs",
@@ -1273,8 +1274,8 @@
     {
       "file": "crawler-group-11.yml",
       "sourceLogic": "crawler-group-11-logic.yml",
-      "sourceSha256": "9c048f67660ed9e78d28804f661eb25e692e754cbe94fceea74f1df3c7c8f32d",
-      "artifactSha256": "52be2c30a65690b4c3dfbdd7dc78d5c5e4203f5c9891d201ac8de9eb8ca1ce00",
+      "sourceSha256": "f980c29056cd0ea4c06f5d464ce293b759335c651ad748c844b30f6aad910d9a",
+      "artifactSha256": "9f885a7c6e3b4ed870e283a7b563d29885a0bed8cc29c6692832aa8aac01c393",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rehab-basel",
@@ -1311,7 +1312,8 @@
         "heitzmann-ch",
         "ferrari-industria",
         "kanton-appenzell-ausserrhoden",
-        "work4youag-ch-work4youag-ch"
+        "work4youag-ch-work4youag-ch",
+        "abad"
       ]
     },
     {
