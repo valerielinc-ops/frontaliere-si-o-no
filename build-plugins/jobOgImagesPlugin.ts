@@ -1315,7 +1315,7 @@ export async function renderJobOgImages(
     else fallbackSlugs.add(slug);
   }
 
-  if (absoluteOutDir && fallbackSlugs.size > 0) {
+  if (absoluteOutDir && includeArchive && fallbackSlugs.size > 0) {
     if (!archiveCardPath || !existsSync(archiveCardPath)) {
       throw new Error('Job OG deferrals require an archive fallback card, but it was not emitted.');
     }
