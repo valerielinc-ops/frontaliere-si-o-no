@@ -10,6 +10,7 @@ import {
   META_DESCRIPTION_MIN_CHARS,
 } from '../../build-plugins/shared/titleSuffix';
 import { buildProfessionLandingCopy } from '../../build-plugins/professionLandingsCopy';
+import { professionSalarySource } from '../../build-plugins/shared/professionSalarySource';
 import { PROFESSION_IDS, PROFESSION_LOCALES } from '../../build-plugins/professionLandingsData';
 import { CAREER_LANDING_COPY } from '../../build-plugins/careerLandingsCopy';
 import { CAREER_LANDING_IDS, CAREER_LOCALES } from '../../build-plugins/careerLandingsData';
@@ -103,14 +104,17 @@ describe('isTruncated — host-ICU independence', () => {
     expect(isTruncated(tooLong)).toBe(true);
   });
 
-  it('the FR median really is locale-formatted (the input to the confound)', () => {
-    // Documents the moving part: whatever separator the host ICU picks, the
-    // rendered description must still be within budget and untruncated.
+  it('the current FR UST sector median really is locale-formatted (the input to the confound)', () => {
+    // Keep this tied to the current source value instead of the former
+    // profession estimate: fr-CH grouping varies by host ICU, but the rendered
+    // description must contain that localized value and remain untruncated.
+    const currentMedian = professionSalarySource('fr', 'autista').chf;
     const rendered = buildProfessionLandingCopy('fr', 'autista', {
       liveCount: 19,
       fresh30Count: 0,
     }).description;
-    expect(rendered).toMatch(/62.000/); // separator is host-dependent
+    expect(rendered).toContain(currentMedian.toLocaleString('fr-CH'));
+    expect(rendered.length).toBeLessThanOrEqual(META_DESCRIPTION_MAX_CHARS);
     expect(isTruncated(rendered)).toBe(false);
   });
 });

@@ -28,7 +28,7 @@
  *
  * Live signal comes from professionJobsAggregate (build-time read of
  * data/jobs.json). PROFESSION_FACTS stays as the editorial authority for
- * typicalSalaryRange / CCL / recognition.
+ * sector median / CCL / recognition.
  *
  * Hub chrome: `hubChrome: { hubKey: 'job-board', activeSubTab: 'jobs' }`.
  * Sitemap: writes `dist/sitemap-professions.xml` (IT canonicals; EN/DE/FR
@@ -544,7 +544,6 @@ function renderPage(opts: {
   });
   const sections = buildProfessionLandingSections(locale, id);
   const faqs = buildProfessionLandingFaqs(locale, id);
-  const facts = PROFESSION_FACTS[id];
   const urlPath = buildProfessionLandingPath(locale, id);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
 
@@ -643,7 +642,7 @@ function renderPage(opts: {
 
   const statTilesHtml = `<div class="seo-fade-in">${renderStatGrid([
     { label: copy.statTileLiveLabel, value: copy.statLiveValue, tone: pickStatTileTone('openings', snapshot.liveCount) },
-    { label: copy.statTileSalaryLabel, value: copy.statSalaryValue, tone: pickStatTileTone('salary', facts.medianSalaryChf) },
+    { label: copy.statTileSalaryLabel, value: copy.statSalaryValue, tone: pickStatTileTone('salary', copy.salaryMedianChf) },
     { label: copy.statTileFreshLabel, value: copy.statFreshValue, tone: pickStatTileTone('fresh', snapshot.fresh30Count) },
   ])}</div>`;
 
@@ -668,7 +667,11 @@ function renderPage(opts: {
   );
   const dividerHtml = renderApprofondisciDivider(copy.approfondisciHeading);
 
-  const sectionsHtml = sections.map((s) => renderSection(
+  const salarySection = sections.find((s) => s.title === copy.sectionHeadings.salary);
+  const salarySectionHtml = salarySection
+    ? renderSection(salarySection.title, salarySection.paragraphs)
+    : '';
+  const sectionsHtml = sections.filter((s) => s !== salarySection).map((s) => renderSection(
     s.title,
     s.paragraphs,
     s.title === (locale === 'it' ? copy.sectionHeadings.application : copy.sectionHeadings.context)
@@ -719,6 +722,7 @@ function renderPage(opts: {
     ${statTilesHtml}
     ${primaryCtaHtml}
     ${featuredHtml}
+    ${salarySectionHtml}
     ${outsideJobsHtml}
     ${recentEmployersHtml}
     ${journeyHtml}

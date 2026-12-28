@@ -29,6 +29,7 @@
 
 import type { ProfessionLocale, ProfessionId } from './professionLandingsData';
 import { PROFESSION_FACTS } from './professionLandingsData';
+import { professionSalarySource } from './shared/professionSalarySource';
 
 /**
  * Build-time "month year" freshness label in the page language (e.g. it:
@@ -61,6 +62,11 @@ export interface ProfessionLandingCopy {
   lede: string;
   /** Template B dense lede: numeric facts in 1 line (used above the fold). */
   denseLede: string;
+  salaryMedianChf: number;
+  salaryYear: number;
+  salarySectorLabel: string;
+  salaryLimited: boolean;
+  salarySourceUrl: string;
   updatedLabel: string;
   breadcrumbHome: string;
   breadcrumbJobs: string;
@@ -1116,9 +1122,9 @@ interface LocaleShell {
    * countless form rather than advertising "0 offerte" (#5365).
    */
   titleTemplate: (role: string, liveCount: number) => string;
-  descriptionTemplate: (role: string, median: number, liveCount: number) => string;
+  descriptionTemplate: (role: string, median: number, year: number, liveCount: number) => string;
   h1Template: (role: string) => string;
-  ledeTemplate: (strings: ProfessionStrings, median: number, jobs: number) => string;
+  ledeTemplate: (strings: ProfessionStrings, median: number, sector: string, year: number, jobs: number) => string;
   updatedLabel: string;
   breadcrumbHome: string;
   breadcrumbJobs: string;
@@ -1138,6 +1144,8 @@ interface LocaleShell {
     live: number;
     fresh30: number;
     median: number;
+    sector: string;
+    year: number;
   }) => string;
   /** Eyebrow line above the H1 (e.g. "Mestiere · Ticino · 2026"). */
   eyebrow: string;
@@ -1165,15 +1173,15 @@ const IT_SHELL: LocaleShell = {
     `Lavoro da ${role} in Ticino: ${liveCount} offerte`,
   // Keep the live count, salary estimate, CCL and Italian-title recognition
   // complete inside the shared 150-character SERP budget.
-  descriptionTemplate: (role, median, liveCount) =>
+  descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} offerte per ${role} in Ticino (${buildMonthYearLabel('it')}). Stipendio lordo stimato CHF ${median.toLocaleString('it-CH')}/anno; CCL e titoli italiani riconosciuti.`
-      : `Lavoro da ${role} in Ticino: nessuna offerta attiva. Stima editoriale lorda CHF ${median.toLocaleString('it-CH')}/anno; CCL e titoli italiani riconosciuti.`,
+      ? `${liveCount} offerte per ${role} in Ticino (${buildMonthYearLabel('it')}). Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`
+      : `Per ${role} in Ticino: nessuna offerta. Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`,
   h1Template: (role) => `Lavoro da ${role} in Ticino: guida 2026 per frontalieri`,
-  ledeTemplate: (s, median, jobs) =>
+  ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Stai cercando ${s.descriptor}? Il mercato ticinese assorbe ogni anno centinaia di candidati italiani: nel dataset pubblico di Frontaliere Ticino risultano ${jobs} posizioni attive di recente per questo ruolo, con un salario medio stimato di CHF ${median.toLocaleString('it-CH')} lordi annui. ${s.roleSummary}`
-      : `Stai cercando ${s.descriptor}? Il mercato ticinese assorbe ogni anno centinaia di candidati italiani, ma al momento non risultano posizioni attive per questo ruolo nel dataset pubblico di Frontaliere Ticino: il salario di riferimento resta stimabile in CHF ${median.toLocaleString('it-CH')} lordi annui. ${s.roleSummary}`,
+      ? `Stai cercando ${s.descriptor}? Nel settore ${sector}, la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; descrive il settore, non il solo mestiere. ${jobs} posizioni attive di recente. ${s.roleSummary}`
+      : `Stai cercando ${s.descriptor}? Non risultano posizioni attive di recente. Nel settore ${sector}, la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; non è una tariffa del mestiere. ${s.roleSummary}`,
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -1185,7 +1193,7 @@ const IT_SHELL: LocaleShell = {
     context: 'Il mestiere in Ticino: domanda, lingue, caratteristiche',
     recognition: 'Riconoscimento del titolo italiano',
     ccl: 'CCL e inquadramento contrattuale',
-    salary: 'Stipendio: range tipico 2026',
+    salary: 'Mediana mensile del settore',
     employers: 'Principali datori di lavoro in Ticino',
     permits: 'Permesso G vs B: cosa scegliere',
     application: 'Come candidarsi con successo',
@@ -1194,21 +1202,21 @@ const IT_SHELL: LocaleShell = {
     employer: 'Datore di lavoro',
     city: 'Sede principale',
     typicalRoles: 'Tipologie di ruolo',
-    salaryLabel: 'Forchetta salariale (CHF lordi annui)',
+    salaryLabel: 'Mediana del settore (CHF lordi/mese)',
   },
   employersTableTitle: 'Top 5 datori di lavoro ticinesi',
   employersTableNote:
     'Datori di lavoro storici del settore in Ticino — non tutti hanno posizioni aperte oggi; vedi sopra chi sta assumendo ora.',
   sourcesLabel: 'Fonti ufficiali',
-  denseLedeTemplate: ({ role, live, fresh30, median }) =>
+  denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} posizioni aperte per ${role} in Ticino · ${fresh30} nuove negli ultimi 30 giorni · stima editoriale CHF ${median.toLocaleString('it-CH')} lordi all'anno.`
-      : `Nessuna posizione aperta al momento per ${role} in Ticino · stima editoriale di riferimento CHF ${median.toLocaleString('it-CH')} lordi all'anno.`,
+      ? `${live} posizioni aperte per ${role} in Ticino · ${fresh30} nuove di recente · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese nel settore ${sector}.`
+      : `Nessuna posizione aperta al momento per ${role} in Ticino · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese nel settore ${sector}.`,
   eyebrow: 'Mestiere · Ticino · 2026',
   statTileLiveLabel: 'Offerte aperte',
-  statTileSalaryLabel: 'Stima editoriale',
+  statTileSalaryLabel: 'Mediana settore · UST',
   statTileFreshLabel: 'Nuove (30 gg)',
-  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('it-CH')}/anno`,
+  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('it-CH')}/mese`,
   statFreshValueFmt: (n) => `${n} nuove`,
   primaryCtaLabel: 'Calcola il tuo netto come frontaliere',
   featuredJobsTitle: 'Offerte di lavoro',
@@ -1229,16 +1237,16 @@ const IT_SHELL: LocaleShell = {
 const EN_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
     `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs Ticino: ${liveCount} openings`,
-  descriptionTemplate: (role, median, liveCount) =>
+  descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} ${role} jobs in Ticino (${buildMonthYearLabel('en')}). Estimated gross CHF ${median.toLocaleString('en-CH')}/year; collective agreement, Italian diploma recognition.`
-      : `${role} jobs in Ticino (${buildMonthYearLabel('en')}): no current openings. Estimated gross CHF ${median.toLocaleString('en-CH')}/year; collective agreement, diploma recognition.`,
+      ? `${liveCount} ${role} jobs in Ticino (${buildMonthYearLabel('en')}). UST ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross.`
+      : `${role} jobs in Ticino: no current openings. UST ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross, not profession-specific.`,
   h1Template: (role) =>
     `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs in Ticino: 2026 cross-border guide`,
-  ledeTemplate: (s, median, jobs) =>
+  ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Considering ${s.descriptor}? Ticino absorbs hundreds of Italian candidates each year: the Frontaliere Ticino public dataset currently lists ${jobs} recent openings for this role, with an estimated CHF ${median.toLocaleString('en-CH')} gross annual average. ${s.roleSummary}`
-      : `Considering ${s.descriptor}? Ticino absorbs hundreds of Italian candidates each year, though the Frontaliere Ticino public dataset lists no active openings for this role right now: the reference salary still averages an estimated CHF ${median.toLocaleString('en-CH')} gross per year. ${s.roleSummary}`,
+      ? `Looking for ${s.descriptor}? The UST ${year} standardised gross monthly median for ${sector} is CHF ${median.toLocaleString('en-CH')}; it describes the whole sector, not this profession alone. ${jobs} recent openings are listed. ${s.roleSummary}`
+      : `Looking for ${s.descriptor}? No recent openings are listed at the moment. The UST ${year} standardised gross monthly median for ${sector} is CHF ${median.toLocaleString('en-CH')}; it is not a profession-specific salary. ${s.roleSummary}`,
   updatedLabel: 'Updated',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Ticino jobs',
@@ -1250,7 +1258,7 @@ const EN_SHELL: LocaleShell = {
     context: 'The role in Ticino: demand, languages, profile',
     recognition: 'Italian diploma recognition',
     ccl: 'Collective agreement and contract framework',
-    salary: '2026 salary range',
+    salary: 'Sector monthly median',
     employers: 'Top Ticino employers',
     permits: 'G-permit vs B-permit',
     application: 'How to apply',
@@ -1259,21 +1267,21 @@ const EN_SHELL: LocaleShell = {
     employer: 'Employer',
     city: 'Main location',
     typicalRoles: 'Typical roles',
-    salaryLabel: 'Salary band (CHF gross / year)',
+    salaryLabel: 'Sector median (gross CHF/month)',
   },
   employersTableTitle: 'Top 5 Ticino employers',
   employersTableNote:
     'Long-standing sector employers in Ticino — not all have openings today; see above for who is hiring right now.',
   sourcesLabel: 'Official sources',
-  denseLedeTemplate: ({ role, live, fresh30, median }) =>
+  denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} open positions for ${role} in Ticino · ${fresh30} new in the last 30 days · editorial gross salary estimate CHF ${median.toLocaleString('en-CH')} per year.`
-      : `No open positions for ${role} in Ticino right now · editorial gross salary estimate CHF ${median.toLocaleString('en-CH')} per year.`,
+      ? `${live} open ${role} jobs in Ticino · ${fresh30} recent · UST ${year} median: CHF ${median.toLocaleString('en-CH')}/month for ${sector}.`
+      : `No current ${role} openings in Ticino · UST ${year} median: CHF ${median.toLocaleString('en-CH')}/month for ${sector}.`,
   eyebrow: 'Profession · Ticino · 2026',
   statTileLiveLabel: 'Open positions',
-  statTileSalaryLabel: 'Editorial salary estimate',
+  statTileSalaryLabel: 'UST sector median',
   statTileFreshLabel: 'New (30 days)',
-  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('en-CH')}/year`,
+  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('en-CH')}/month`,
   statFreshValueFmt: (n) => `${n} new`,
   primaryCtaLabel: 'Calculate your cross-border net',
   featuredJobsTitle: 'Available openings',
@@ -1294,15 +1302,15 @@ const EN_SHELL: LocaleShell = {
 const DE_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
     `${role} im Tessin: ${liveCount} Stellen`,
-  descriptionTemplate: (role, median, liveCount) =>
+  descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} Stellen für ${role} im Tessin (${buildMonthYearLabel('de')}). Brutto CHF ${median.toLocaleString('de-CH')}/Jahr; GAV, ital. Diplomanerkennung.`
-      : `Keine Stellen für ${role} im Tessin (${buildMonthYearLabel('de')}). Brutto CHF ${median.toLocaleString('de-CH')}/Jahr; GAV, ital. Diplomanerkennung.`,
+      ? `${liveCount} Stellen für ${role} im Tessin (${buildMonthYearLabel('de')}). UST-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto.`
+      : `${role} im Tessin: derzeit keine Stellen. UST-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto, kein Berufssalär.`,
   h1Template: (role) => `${role} im Tessin: Grenzgänger-Leitfaden 2026`,
-  ledeTemplate: (s, median, jobs) =>
+  ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Suchen Sie ${s.descriptor}? Das Tessin beschäftigt jedes Jahr hunderte italienische Kandidaten: der öffentliche Datensatz von Frontaliere Ticino weist derzeit ${jobs} kürzlich offene Stellen für diese Rolle aus, mit einem geschätzten Durchschnittslohn von CHF ${median.toLocaleString('de-CH')} brutto pro Jahr. ${s.roleSummary}`
-      : `Suchen Sie ${s.descriptor}? Das Tessin beschäftigt jedes Jahr hunderte italienische Kandidaten, auch wenn der öffentliche Datensatz von Frontaliere Ticino für diese Rolle aktuell keine offenen Stellen ausweist: der Richtlohn liegt geschätzt bei CHF ${median.toLocaleString('de-CH')} brutto pro Jahr. ${s.roleSummary}`,
+      ? `Suchen Sie ${s.descriptor}? Der standardisierte UST-Bruttomedian ${year} für den Sektor ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat. Der Wert gilt für den ganzen Sektor, nicht nur für diesen Beruf. Kürzlich waren ${jobs} passende Stellen aktiv. ${s.roleSummary}`
+      : `Suchen Sie ${s.descriptor}? Zurzeit sind keine passenden Stellen aktiv. Der standardisierte UST-Bruttomedian ${year} für den Sektor ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat und ist kein Berufssalär. ${s.roleSummary}`,
   updatedLabel: 'Aktualisiert',
   breadcrumbHome: 'Startseite',
   breadcrumbJobs: 'Tessin-Jobs',
@@ -1314,7 +1322,7 @@ const DE_SHELL: LocaleShell = {
     context: 'Der Beruf im Tessin: Nachfrage, Sprachen, Profil',
     recognition: 'Anerkennung italienischer Diplome',
     ccl: 'Gesamtarbeitsvertrag und Vertragsrahmen',
-    salary: 'Lohnbandbreite 2026',
+    salary: 'Monatsmedian des Sektors',
     employers: 'Wichtigste Arbeitgeber im Tessin',
     permits: 'G-Bewilligung vs B-Bewilligung',
     application: 'So bewerben Sie sich erfolgreich',
@@ -1323,21 +1331,21 @@ const DE_SHELL: LocaleShell = {
     employer: 'Arbeitgeber',
     city: 'Hauptstandort',
     typicalRoles: 'Typische Rollen',
-    salaryLabel: 'Lohnspanne (CHF brutto/Jahr)',
+    salaryLabel: 'Sektormedian (CHF brutto/Monat)',
   },
   employersTableTitle: 'Top-5-Arbeitgeber im Tessin',
   employersTableNote:
     'Etablierte Arbeitgeber der Branche im Tessin — nicht alle haben aktuell offene Stellen; wer gerade einstellt, steht oben.',
   sourcesLabel: 'Offizielle Quellen',
-  denseLedeTemplate: ({ role, live, fresh30, median }) =>
+  denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} offene Stellen für ${role} im Tessin · ${fresh30} neu in den letzten 30 Tagen · redaktionelle Lohnschätzung CHF ${median.toLocaleString('de-CH')} brutto pro Jahr.`
-      : `Derzeit keine offenen Stellen für ${role} im Tessin · redaktionelle Lohnschätzung CHF ${median.toLocaleString('de-CH')} brutto pro Jahr.`,
+      ? `${live} offene Stellen für ${role} im Tessin · ${fresh30} kürzlich neu · UST-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat im Sektor ${sector}.`
+      : `Zurzeit keine offenen Stellen für ${role} im Tessin · UST-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat im Sektor ${sector}.`,
   eyebrow: 'Beruf · Tessin · 2026',
   statTileLiveLabel: 'Offene Stellen',
-  statTileSalaryLabel: 'redaktionelle Lohnschätzung',
+  statTileSalaryLabel: 'UST-Sektormedian',
   statTileFreshLabel: 'Neu (30 Tage)',
-  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('de-CH')}/Jahr`,
+  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('de-CH')}/Monat`,
   statFreshValueFmt: (n) => `${n} neu`,
   primaryCtaLabel: 'Grenzgänger-Nettolohn berechnen',
   featuredJobsTitle: 'Offene Stellen',
@@ -1362,16 +1370,16 @@ const FR_SHELL: LocaleShell = {
   // are long ("assistant en soins et santé communautaire", 41 chars) and the
   // "de + vowel" form would also need elision. Fronting the role avoids both,
   // and keeps the longest profession under META_DESCRIPTION_MAX_CHARS.
-  descriptionTemplate: (role, median, liveCount) =>
+  descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${liveCount} offres (${buildMonthYearLabel('fr')}). Brut estimé CHF ${median.toLocaleString('fr-CH')}/an ; CCT, reconnaissance du diplôme italien.`
-      : `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin (${buildMonthYearLabel('fr')}) : aucune offre. Brut estimé CHF ${median.toLocaleString('fr-CH')}/an ; CCT et diplôme italien reconnu.`,
+      ? `${liveCount} offres de ${role} au Tessin (${buildMonthYearLabel('fr')}). Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut.`
+      : `${role} au Tessin : aucune offre. Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut, pas le salaire du métier.`,
   h1Template: (role) =>
     `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : guide frontalier 2026`,
-  ledeTemplate: (s, median, jobs) =>
+  ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Vous cherchez ${s.descriptor} ? Le marché tessinois absorbe chaque année des centaines de candidats italiens : le jeu de données public de Frontaliere Ticino recense ${jobs} postes récents pour ce rôle, avec un salaire moyen estimé à CHF ${median.toLocaleString('fr-CH')} brut par an. ${s.roleSummary}`
-      : `Vous cherchez ${s.descriptor} ? Le marché tessinois absorbe chaque année des centaines de candidats italiens, mais le jeu de données public de Frontaliere Ticino ne recense aucun poste actif pour ce rôle en ce moment : le salaire de référence reste estimé à CHF ${median.toLocaleString('fr-CH')} brut par an. ${s.roleSummary}`,
+      ? `Vous cherchez ${s.descriptor} ? La médiane brute mensuelle standardisée de l’OFS ${year} pour le secteur ${sector} est de CHF ${median.toLocaleString('fr-CH')}. Elle décrit le secteur entier, pas ce métier seul. ${jobs} offres récentes sont répertoriées. ${s.roleSummary}`
+      : `Vous cherchez ${s.descriptor} ? Aucune offre récente n’est répertoriée pour le moment. La médiane brute mensuelle standardisée de l’OFS ${year} pour le secteur ${sector} est de CHF ${median.toLocaleString('fr-CH')}; ce n’est pas un salaire propre au métier. ${s.roleSummary}`,
   updatedLabel: 'Mis à jour',
   breadcrumbHome: 'Accueil',
   breadcrumbJobs: 'Emploi Tessin',
@@ -1383,7 +1391,7 @@ const FR_SHELL: LocaleShell = {
     context: 'Le métier au Tessin : demande, langues, profil',
     recognition: 'Reconnaissance du diplôme italien',
     ccl: 'Convention collective et cadre contractuel',
-    salary: 'Fourchette salariale 2026',
+    salary: 'Médiane mensuelle du secteur',
     employers: 'Principaux employeurs tessinois',
     permits: 'Permis G vs permis B',
     application: 'Comment postuler avec succès',
@@ -1392,21 +1400,21 @@ const FR_SHELL: LocaleShell = {
     employer: 'Employeur',
     city: 'Siège principal',
     typicalRoles: 'Rôles typiques',
-    salaryLabel: 'Fourchette salariale (CHF brut/an)',
+    salaryLabel: 'Médiane du secteur (CHF brut/mois)',
   },
   employersTableTitle: 'Top 5 des employeurs tessinois',
   employersTableNote:
     'Employeurs historiques du secteur au Tessin — tous n\'ont pas de postes ouverts aujourd\'hui ; voir plus haut qui recrute actuellement.',
   sourcesLabel: 'Sources officielles',
-  denseLedeTemplate: ({ role, live, fresh30, median }) =>
+  denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} postes ouverts pour ${role} au Tessin · ${fresh30} nouveaux ces 30 derniers jours · estimation salariale éditoriale CHF ${median.toLocaleString('fr-CH')} brut par an.`
-      : `Aucun poste ouvert pour ${role} au Tessin actuellement · estimation salariale éditoriale CHF ${median.toLocaleString('fr-CH')} brut par an.`,
+      ? `${live} offres de ${role} au Tessin · ${fresh30} récentes · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois dans le secteur ${sector}.`
+      : `Aucune offre actuelle de ${role} au Tessin · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois dans le secteur ${sector}.`,
   eyebrow: 'Métier · Tessin · 2026',
   statTileLiveLabel: 'Postes ouverts',
-  statTileSalaryLabel: 'Estimation salariale éditoriale',
+  statTileSalaryLabel: 'Médiane sectorielle OFS',
   statTileFreshLabel: 'Nouveaux (30 j)',
-  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('fr-CH')}/an`,
+  statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('fr-CH')}/mois`,
   statFreshValueFmt: (n) => `${n} nouveaux`,
   primaryCtaLabel: 'Calculer votre net frontalier',
   featuredJobsTitle: 'Offres disponibles',
@@ -1431,6 +1439,50 @@ const LOCALE_SHELLS: Record<ProfessionLocale, LocaleShell> = {
   fr: FR_SHELL,
 };
 
+function salarySourceParagraph(locale: ProfessionLocale, id: ProfessionId): string {
+  const salary = professionSalarySource(locale, id);
+  const numberFmt = { it: 'it-CH', en: 'en-CH', de: 'de-CH', fr: 'fr-CH' }[locale];
+  const amount = salary.chf.toLocaleString(numberFmt);
+  const limited = salary.limited
+    ? {
+        it: 'La fonte segnala affidabilità statistica limitata per questo valore.',
+        en: 'The source flags this value as having limited statistical reliability.',
+        de: 'Die Quelle kennzeichnet diesen Wert als statistisch nur begrenzt zuverlässig.',
+        fr: 'La source signale une fiabilité statistique limitée pour cette valeur.',
+      }[locale]
+    : '';
+
+  if (locale === 'it') {
+    return `Nell’ultima Rilevazione svizzera della struttura dei salari pubblicata dall’UST, la mediana lorda mensile standardizzata ${salary.year} per il settore ${salary.sectorLabel} in Ticino è CHF ${amount}. È un dato del settore, non una stima per il mestiere di ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} né delle offerte attive; la standardizzazione include un dodicesimo della tredicesima. ${limited} [Fonte UST — RSS ${salary.year}](${salary.sourceUrl})`;
+  }
+  if (locale === 'en') {
+    return `In the latest Swiss Earnings Structure Survey published by the FSO, the ${salary.year} standardised gross monthly median for the ${salary.sectorLabel} sector in Ticino is CHF ${amount}. This is a sector statistic, not a salary estimate for ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} or a measure of active listings; standardisation includes one twelfth of the 13th salary. ${limited} [Source: FSO — ESS ${salary.year}](${salary.sourceUrl})`;
+  }
+  if (locale === 'de') {
+    return `In der zuletzt veröffentlichten Schweizerischen Lohnstrukturerhebung des BFS beträgt der standardisierte Bruttomonatsmedian ${salary.year} im Sektor ${salary.sectorLabel} im Tessin CHF ${amount}. Das ist ein Branchenwert, keine Lohnschätzung für den Beruf ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} und keine Messung aktueller Stellenanzeigen; die Standardisierung enthält ein Zwölftel des 13. Monatslohns. ${limited} [Quelle: BFS — LSE ${salary.year}](${salary.sourceUrl})`;
+  }
+  return `Dans la dernière Enquête suisse sur la structure des salaires publiée par l’OFS, la médiane brute mensuelle standardisée ${salary.year} du secteur ${salary.sectorLabel} au Tessin est de CHF ${amount}. Il s’agit d’une statistique sectorielle, pas d’une estimation du salaire de ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} ni d’une mesure des offres actives ; la standardisation comprend un douzième du 13e salaire. ${limited} [Source : OFS — ESS ${salary.year}](${salary.sourceUrl})`;
+}
+
+function salaryContextParagraphs(locale: ProfessionLocale, strings: ProfessionStrings): [string, string] {
+  if (locale === 'it') return [
+    'La mediana è lorda e descrive un dipendente a tempo pieno standardizzato. Il netto personale dipende dal contratto, dalle ore lavorate, dai contributi e dalla situazione fiscale; puoi fare una simulazione con il calcolatore stipendio frontaliero.',
+    `Per ${strings.role}, confronta le mansioni dell’offerta con il profilo descritto: ${strings.typicalTasks}; requisiti come ${strings.requisiti} possono distinguere le posizioni nello stesso settore; la mediana non sostituisce la retribuzione del singolo contratto.`,
+  ];
+  if (locale === 'en') return [
+    'The median is gross pay for a standardised full-time position. Personal net pay depends on the contract, working hours, social contributions and tax situation; use the cross-border salary calculator for an individual estimate.',
+    `For ${strings.role}, compare a vacancy’s duties with the profile described here: ${strings.typicalTasks}; requirements such as ${strings.requisiti} can distinguish jobs in the same sector; the median does not replace the pay in an individual contract.`,
+  ];
+  if (locale === 'de') return [
+    'Der Median ist der Bruttolohn einer standardisierten Vollzeitstelle. Der persönliche Nettolohn hängt vom Vertrag, den Arbeitsstunden, den Sozialabgaben und der Steuersituation ab; für eine individuelle Schätzung dient der Grenzgänger-Lohnrechner.',
+    `Bei ${strings.role} vergleichen Sie die Aufgaben der Stelle mit dem hier beschriebenen Berufsprofil: ${strings.typicalTasks}; Anforderungen wie ${strings.requisiti} unterscheiden Stellen innerhalb desselben Sektors; der Median ersetzt nicht den Lohn im konkreten Arbeitsvertrag.`,
+  ];
+  return [
+    'La médiane correspond au salaire brut d’un poste standardisé à plein temps. Le net personnel dépend du contrat, des heures travaillées, des cotisations sociales et de la situation fiscale ; utilisez le calculateur de salaire frontalier pour une estimation individuelle.',
+    `Pour ${strings.role}, comparez les tâches de l’offre au profil décrit ici : ${strings.typicalTasks} ; des exigences comme ${strings.requisiti} distinguent les postes d’un même secteur ; la médiane ne remplace pas la rémunération d’un contrat précis.`,
+  ];
+}
+
 // ─────────────────────────────────────────────────────────────────
 // Section builders — produce 7 H2 paragraphs per locale.
 // ─────────────────────────────────────────────────────────────────
@@ -1443,9 +1495,7 @@ function buildSections(
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const shell = LOCALE_SHELLS[locale];
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
-  const [minSal, maxSal] = facts.typicalSalaryRange;
-  const numberFmt = { it: 'it-CH', en: 'en-CH', de: 'de-CH', fr: 'fr-CH' }[locale];
-  const fmtN = (n: number) => n.toLocaleString(numberFmt);
+  const salaryParagraphs = [salarySourceParagraph(locale, id), ...salaryContextParagraphs(locale, strings)];
 
   if (locale === 'it') {
     return [
@@ -1476,9 +1526,7 @@ function buildSections(
       },
       {
         title: shell.sectionHeadings.salary,
-        paragraphs: [
-          `La forchetta salariale tipica per ${strings.role} in Ticino nel 2026 è CHF ${fmtN(minSal)}–${fmtN(maxSal)} lordi annui su 13 mensilità; CHF ${fmtN(facts.medianSalaryChf)} è una stima editoriale, non una misura delle offerte attive.`,
-        ],
+        paragraphs: salaryParagraphs,
       },
       {
         title: shell.sectionHeadings.employers,
@@ -1534,11 +1582,7 @@ function buildSections(
       },
       {
         title: shell.sectionHeadings.salary,
-        paragraphs: [
-          `The typical salary range for ${strings.role} in Ticino in 2026 is CHF ${fmtN(minSal)}–${fmtN(maxSal)} gross per year on 13 months, with an editorial estimate of CHF ${fmtN(facts.medianSalaryChf)} as an editorial reference, not measured from active listings. Variable compensation — night shifts, holidays, on-call, overtime — can add 5 to 20% to the total.`,
-          `To estimate the personalised net (old/new cross-border, km from the border, marital status, dependants) use the Frontaliere Ticino salary calculator. The 2020 bilateral agreement distinguishes "new cross-borderers" (hired after 17/07/2023) — taxed at source at 80% in Switzerland plus Italian declaration — from "old cross-borderers" who keep the previous regime. [source: AFC — Withholding tax](https://www.estv.admin.ch/it/imposta-alla-fonte).`,
-          `Inter-cantonal differences are minor on wages (national CLAs) but relevant on municipal tax: Lugano, Mendrisio, Bellinzona have different multipliers. The site calculator models this.`,
-        ],
+        paragraphs: salaryParagraphs,
       },
       {
         title: shell.sectionHeadings.employers,
@@ -1599,11 +1643,7 @@ function buildSections(
       },
       {
         title: shell.sectionHeadings.salary,
-        paragraphs: [
-          `Die typische Lohnspanne für ${strings.role} im Tessin 2026 liegt bei CHF ${fmtN(minSal)}–${fmtN(maxSal)} brutto pro Jahr auf 13 Monate, mit einer redaktionellen Schätzung von CHF ${fmtN(facts.medianSalaryChf)} als redaktioneller Richtwert, nicht aus aktiven Anzeigen gemessen. Variable Bestandteile — Nacht, Feiertag, Pikett, Überstunden — können 5 bis 20 % ergänzen.`,
-          `Für einen personalisierten Nettolohn (alter/neuer Grenzgänger, km-Abstand zur Grenze, Zivilstand, Kinder) den Lohnrechner von Frontaliere Ticino nutzen. Das bilaterale Abkommen 2020 trennt "neue Grenzgänger" (Anstellung nach 17.07.2023) — 80 % Quellensteuer in CH + italienische Deklaration — von "alten Grenzgängern" mit früherem Regime. [Quelle: EStV — Quellensteuer].`,
-          `Kantonale Unterschiede sind beim Lohn minimal (nationale GAV), bei der Gemeindesteuer jedoch relevant: Lugano, Mendrisio, Bellinzona haben verschiedene Steuerfüsse.`,
-        ],
+        paragraphs: salaryParagraphs,
       },
       {
         title: shell.sectionHeadings.employers,
@@ -1664,11 +1704,7 @@ function buildSections(
     },
     {
       title: shell.sectionHeadings.salary,
-      paragraphs: [
-        `La fourchette salariale typique pour ${strings.role} au Tessin en 2026 est CHF ${fmtN(minSal)}–${fmtN(maxSal)} brut par an sur 13 mois, avec une estimation éditoriale à CHF ${fmtN(facts.medianSalaryChf)} comme repère éditorial, non mesuré sur les annonces actives. Les éléments variables — nuit, fériés, astreinte, heures sup — peuvent ajouter 5 à 20 %.`,
-        `Pour estimer le net personnalisé (ancien/nouveau frontalier, km du confin, état civil, enfants) utilisez le calculateur Frontaliere Ticino. L'accord bilatéral 2020 distingue les "nouveaux frontaliers" (embauchés après le 17/07/2023) — imposés à 80 % en CH + déclaration italienne — des "anciens frontaliers" conservant le régime précédent. [source : AFC — Impôt à la source].`,
-        `Les différences inter-cantonales sont minimes sur les salaires (CCT nationales) mais notables sur l'impôt communal : Lugano, Mendrisio, Bellinzona ont des coefficients différents.`,
-      ],
+      paragraphs: salaryParagraphs,
     },
     {
       title: shell.sectionHeadings.employers,
@@ -1705,10 +1741,7 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
   const facts = PROFESSION_FACTS[id];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
-  const numberFmt = { it: 'it-CH', en: 'en-CH', de: 'de-CH', fr: 'fr-CH' }[locale];
-  const medianStr = facts.medianSalaryChf.toLocaleString(numberFmt);
-  const minStr = facts.typicalSalaryRange[0].toLocaleString(numberFmt);
-  const maxStr = facts.typicalSalaryRange[1].toLocaleString(numberFmt);
+  const salaryAnswer = salarySourceParagraph(locale, id);
 
   if (locale === 'it') {
     return [
@@ -1719,8 +1752,8 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
           : `No — ${strings.role} non è una professione regolamentata. Puoi essere assunto direttamente con il diploma italiano. La pratica ${facts.recognitionAuthority} resta facoltativa ma utile per concorsi pubblici. Fonte: ${facts.recognitionAuthorityUrl}.`,
       },
       {
-        question: `Quanto guadagna un/una ${strings.role} in Ticino nel 2026?`,
-        answer: `La forchetta tipica è CHF ${minStr}–${maxStr} lordi annui su 13 mensilità, con una stima editoriale di CHF ${medianStr} come riferimento editoriale, non misurato sulle offerte attive.`,
+        question: `Quale mediana salariale riporta l’UST per il settore di ${strings.role} in Ticino?`,
+        answer: salaryAnswer,
       },
       {
         question: `Quale CCL si applica a ${strings.role} in Ticino?`,
@@ -1742,8 +1775,8 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
           : `No — ${strings.role} is not a regulated profession. You can be hired directly with your Italian diploma. The ${facts.recognitionAuthority} dossier remains optional but useful for public-sector tenders. Source: ${facts.recognitionAuthorityUrl}.`,
       },
       {
-        question: `How much does a ${strings.role} earn in Ticino in 2026?`,
-        answer: `The typical range is CHF ${minStr}–${maxStr} gross per year over 13 months, with an editorial estimate of CHF ${medianStr} as an editorial reference, not measured from active listings.`,
+        question: `What sector median does the UST report for ${strings.role} jobs in Ticino?`,
+        answer: salaryAnswer,
       },
       {
         question: `Which collective agreement applies to ${strings.role} in Ticino?`,
@@ -1765,8 +1798,8 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
           : `Nein — ${strings.role} ist kein reglementierter Beruf. Sie können direkt mit dem italienischen Diplom angestellt werden. Das ${facts.recognitionAuthority}-Dossier bleibt optional, aber für öffentliche Ausschreibungen nützlich. Quelle: ${facts.recognitionAuthorityUrl}.`,
       },
       {
-        question: `Wie viel verdient ein/e ${strings.role} im Tessin 2026?`,
-        answer: `Typische Bandbreite: CHF ${minStr}–${maxStr} brutto pro Jahr auf 13 Monate, mit redaktioneller Schätzung von CHF ${medianStr} als redaktioneller Richtwert, nicht aus aktiven Anzeigen gemessen.`,
+        question: `Welchen Sektormedian nennt das BFS für Stellen als ${strings.role} im Tessin?`,
+        answer: salaryAnswer,
       },
       {
         question: `Welcher GAV gilt für ${strings.role} im Tessin?`,
@@ -1788,8 +1821,8 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
         : `Non — ${strings.role} n'est pas une profession réglementée. Vous pouvez être engagé directement avec votre diplôme italien. Le dossier ${facts.recognitionAuthority} reste facultatif mais utile pour les concours publics. Source : ${facts.recognitionAuthorityUrl}.`,
     },
     {
-      question: `Combien gagne un/une ${strings.role} au Tessin en 2026 ?`,
-      answer: `La fourchette typique est CHF ${minStr}–${maxStr} brut par an sur 13 mois, avec une estimation éditoriale à CHF ${medianStr} comme repère éditorial, non mesuré sur les annonces actives.`,
+      question: `Quelle médiane sectorielle l’OFS publie-t-il pour les postes de ${strings.role} au Tessin ?`,
+      answer: salaryAnswer,
     },
     {
       question: `Quelle CCT s'applique aux ${strings.role} au Tessin ?`,
@@ -1856,7 +1889,7 @@ export function buildProfessionLandingCopy(
 ): ProfessionLandingCopy {
   const shell = LOCALE_SHELLS[locale];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
-  const facts = PROFESSION_FACTS[id];
+  const salary = professionSalarySource(locale, id);
 
   // Always the live aggregate — NEVER the frozen editorial `facts.jobsCount`.
   // A genuine zero must render as zero (with zero-aware copy below), not as
@@ -1868,17 +1901,24 @@ export function buildProfessionLandingCopy(
     title: displayCount === 0
       ? sparseCopy.metaTitle(strings.role)
       : shell.titleTemplate(strings.role, displayCount),
-    description: shell.descriptionTemplate(strings.role, facts.medianSalaryChf, displayCount),
+    description: shell.descriptionTemplate(strings.role, salary.chf, salary.year, displayCount),
     h1: displayCount === 0
       ? sparseCopy.guideTitle(strings.role, snapshot.hasOutsideTicinoJobs ?? false)
       : shell.h1Template(strings.role),
-    lede: shell.ledeTemplate(strings, facts.medianSalaryChf, displayCount),
+    lede: shell.ledeTemplate(strings, salary.chf, salary.sectorLabel, salary.year, displayCount),
     denseLede: shell.denseLedeTemplate({
       role: strings.role,
       live: displayCount,
       fresh30: snapshot.fresh30Count,
-      median: facts.medianSalaryChf,
+      median: salary.chf,
+      sector: salary.sectorLabel,
+      year: salary.year,
     }),
+    salaryMedianChf: salary.chf,
+    salaryYear: salary.year,
+    salarySectorLabel: salary.sectorLabel,
+    salaryLimited: salary.limited,
+    salarySourceUrl: salary.sourceUrl,
     updatedLabel: shell.updatedLabel,
     breadcrumbHome: shell.breadcrumbHome,
     breadcrumbJobs: shell.breadcrumbJobs,
@@ -1898,7 +1938,7 @@ export function buildProfessionLandingCopy(
     statLiveValue: displayCount.toLocaleString(
       ({ it: 'it-CH', en: 'en-CH', de: 'de-CH', fr: 'fr-CH' } as const)[locale],
     ),
-    statSalaryValue: shell.statSalaryValueFmt(facts.medianSalaryChf),
+    statSalaryValue: shell.statSalaryValueFmt(salary.chf),
     statFreshValue: shell.statFreshValueFmt(snapshot.fresh30Count),
     primaryCtaLabel: shell.primaryCtaLabel,
     featuredJobsTitle: shell.featuredJobsTitle,
