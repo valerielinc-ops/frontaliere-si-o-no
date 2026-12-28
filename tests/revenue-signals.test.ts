@@ -31,7 +31,7 @@ import {
 } from '../scripts/lib/revenue-signals.mjs';
 import { buildTargetMarketCountryFilter } from '../scripts/lib/ga4-target-market.mjs';
 import { runGa4Report } from '../scripts/lib/ga4-service-account.mjs';
-import { earliestHourNeeded, fetchHourlyCounts, runMonitor } from '../scripts/monitor-revenue-signals.mjs';
+import { earliestHourNeeded, fetchCheckoutFailureReasonCounts, fetchHourlyCounts, runMonitor } from '../scripts/monitor-revenue-signals.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workflow = readFileSync(resolve(REPO_ROOT, '.github/workflows/revenue-signal-monitor.yml'), 'utf8');
@@ -344,9 +344,65 @@ describe('fetchHourlyCounts', () => {
   });
 });
 
+describe('fetchCheckoutFailureReasonCounts', () => {
+  const report = (rows: unknown[], rowCount = rows.length, metadata = {}) => ({
+    ok: true,
+    json: async () => ({ rows, rowCount, metadata }),
+  });
+
+  it('uses only checkout_failed with the registered reason dimension and redacts labels', async () => {
+    let body: Record<string, unknown> | undefined;
+    const fetchImpl = async (_url: string, init: { body: string }) => {
+      body = JSON.parse(init.body);
+      return report([
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: 'SYNTHETIC_REASON_A' }], metricValues: [{ value: '2' }] },
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: 'SYNTHETIC_REASON_B' }], metricValues: [{ value: '1' }] },
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: '(not set)' }], metricValues: [{ value: '7' }] },
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: '(other)' }], metricValues: [{ value: '8' }] },
+      ]);
+    };
+
+    const counts = await fetchCheckoutFailureReasonCounts({
+      token: 't',
+      currentHour: '2026092816',
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+
+    expect(counts).toEqual([2, 1]);
+    expect(JSON.stringify(counts)).not.toContain('SYNTHETIC_REASON');
+    expect(body?.dateRanges).toEqual([{ startDate: '2026-09-27', endDate: '2026-09-27' }]);
+    expect(body?.dimensions).toEqual([{ name: 'eventName' }, { name: 'customEvent:reason' }]);
+    expect(body?.metrics).toEqual([{ name: 'eventCount' }]);
+    expect(body?.dimensionFilter).toEqual({
+      andGroup: {
+        expressions: [
+          buildTargetMarketCountryFilter(),
+          { filter: { fieldName: 'eventName', stringFilter: { value: 'checkout_failed', matchType: 'EXACT' } } },
+        ],
+      },
+    });
+  });
+
+  it('accepts an empty day and rejects partial, thresholded, or mislabeled reports', async () => {
+    const empty = async () => report([]);
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: empty as unknown as typeof fetch })).resolves.toEqual([]);
+
+    const truncated = async () => report([], 10_001);
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: truncated as unknown as typeof fetch })).rejects.toThrow(/truncated/);
+
+    const thresholded = async () => report([], 0, { subjectToThresholding: true });
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: thresholded as unknown as typeof fetch })).rejects.toThrow(/incomplete/);
+
+    const wrongEvent = async () => report([
+      { dimensionValues: [{ value: 'checkout_invalid' }, { value: 'SYNTHETIC_REASON' }], metricValues: [{ value: '1' }] },
+    ]);
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: wrongEvent as unknown as typeof fetch })).rejects.toThrow(/unexpected event/);
+  });
+});
+
 describe('runMonitor (CLI contract)', () => {
   // Serve hourly counts the way the GA4 Data API returns them.
-  function ga4From(hours: Record<string, Counts>) {
+  function ga4From(hours: Record<string, Counts>, requests: Record<string, unknown>[] = []) {
     const metricRows = Object.entries(hours).map(([k, c]) => ({
       dimensionValues: [{ value: k }],
       metricValues: [c.sessions, c.pageViews, c.impressions, c.revenue].map((v) => ({ value: String(v) })),
@@ -355,22 +411,86 @@ describe('runMonitor (CLI contract)', () => {
       ['ad_filled', 'ad_consent_granted', 'ad_consent_denied'].map((e) => ({ dimensionValues: [{ value: k }, { value: e }], metricValues: [{ value: String(c[e]) }] })),
     );
     return (async (_url: string, init: { body: string }) => {
-      const rows = JSON.parse(init.body).dimensions.length === 1 ? metricRows : eventRows;
+      const body = JSON.parse(init.body);
+      requests.push(body);
+      const dimensions = body.dimensions.map((dimension: { name: string }) => dimension.name);
+      const rows = dimensions[0] === 'dateHour'
+        ? dimensions.length === 1 ? metricRows : eventRows
+        : [{ dimensionValues: [{ value: 'checkout_failed' }, { value: 'SYNTHETIC_REASON' }], metricValues: [{ value: '3' }] }];
       return { ok: true, json: async () => ({ rows, rowCount: rows.length }) };
+    }) as unknown as typeof fetch;
+  }
+  function checkoutReportFailureFrom(hours: Record<string, Counts>, requests: Record<string, unknown>[] = []) {
+    const hourly = ga4From(hours, requests);
+    return (async (url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body);
+      const dimensions = body.dimensions.map((dimension: { name: string }) => dimension.name);
+      if (dimensions[0] === 'eventName' && dimensions[1] === 'customEvent:reason') {
+        requests.push(body);
+        return { ok: false, status: 403, text: async () => 'SYNTHETIC_PRIVATE_GA4_ERROR' };
+      }
+      return hourly(url, init);
     }) as unknown as typeof fetch;
   }
   const quietLog = () => {
     const errors: string[] = [];
-    return { errors, log: { log: () => {}, error: (m: string) => errors.push(m) } };
+    const logs: string[] = [];
+    return { errors, logs, log: { log: (m: string) => logs.push(m), error: (m: string) => errors.push(m) } };
   };
   const tmpOutput = () => resolve(mkdtempSync(resolve(tmpdir(), 'revenue-signals-')), 'github-output');
 
   it('writes status to GITHUB_OUTPUT and exits 0 after a real measurement', async () => {
     const out = tmpOutput();
-    const { log } = quietLog();
-    const code = await runMonitor({ argv: ['--current-hour=2026092816'], env: { GITHUB_OUTPUT: out }, fetchImpl: ga4From(syntheticWeeks()), getToken: async () => 't', log });
+    const { logs, log } = quietLog();
+    const requests: Record<string, unknown>[] = [];
+    const code = await runMonitor({ argv: ['--current-hour=2026092816'], env: { GITHUB_OUTPUT: out }, fetchImpl: ga4From(syntheticWeeks(), requests), getToken: async () => 't', log });
     expect(code).toBe(0);
     expect(readFileSync(out, 'utf8')).toContain('status=recovered');
+    expect(readFileSync(out, 'utf8')).toContain('checkout_report_status=available');
+    expect(requests.some((body) => JSON.stringify(body.dimensions).includes('customEvent:reason'))).toBe(true);
+    expect(logs.join('\n')).not.toContain('SYNTHETIC_REASON');
+  });
+
+  it('keeps a valid hourly alarm when the checkout report is unavailable', async () => {
+    const currentHour = '2026092714';
+    const hours = collapsed();
+    const availableJson = tmpOutput();
+    const unavailableJson = tmpOutput();
+    const availableOutput = tmpOutput();
+    const unavailableOutput = tmpOutput();
+    const requestBodies: Record<string, unknown>[] = [];
+    const availableRun = await runMonitor({
+      argv: [`--current-hour=${currentHour}`, `--out=${availableJson}`],
+      env: { GITHUB_OUTPUT: availableOutput },
+      fetchImpl: ga4From(hours),
+      getToken: async () => 't',
+      log: quietLog().log,
+    });
+    const { errors, logs, log } = quietLog();
+    const unavailableRun = await runMonitor({
+      argv: [`--current-hour=${currentHour}`, `--out=${unavailableJson}`],
+      env: { GITHUB_OUTPUT: unavailableOutput },
+      fetchImpl: checkoutReportFailureFrom(hours, requestBodies),
+      getToken: async () => 't',
+      log,
+    });
+    const available = JSON.parse(readFileSync(availableJson, 'utf8'));
+    const unavailable = JSON.parse(readFileSync(unavailableJson, 'utf8'));
+
+    expect(availableRun).toBe(0);
+    expect(unavailableRun).toBe(0);
+    expect(available.status).toBe('alarm');
+    expect(unavailable.status).toBe(available.status);
+    expect(unavailable.alarms).toEqual(available.alarms);
+    expect(unavailable.checkoutFailureReasonReportStatus).toBe('unavailable');
+    expect(available.checkoutFailureReasonReportStatus).toBe('available');
+    expect(readFileSync(unavailableOutput, 'utf8')).toContain('checkout_report_status=unavailable');
+    expect(requestBodies).toHaveLength(3);
+    expect(JSON.stringify(unavailable)).not.toContain('SYNTHETIC_REASON');
+    expect(JSON.stringify(unavailable)).not.toContain('SYNTHETIC_PRIVATE_GA4_ERROR');
+    expect(readFileSync(unavailableOutput, 'utf8')).not.toContain('SYNTHETIC_PRIVATE_GA4_ERROR');
+    expect(errors.join('\n')).not.toContain('SYNTHETIC_PRIVATE_GA4_ERROR');
+    expect(logs.join('\n')).not.toContain('SYNTHETIC_PRIVATE_GA4_ERROR');
   });
 
   it('writes pending for missing recent metric rows and does not emit an alarm', async () => {
@@ -393,6 +513,39 @@ describe('runMonitor (CLI contract)', () => {
     expect(code).toBe(1);
     expect(errors.join('\n')).toMatch(/::error::.*details withheld/);
     expect(existsSync(out)).toBe(false);
+  });
+
+  it('keeps hourly report failures fatal when the checkout report also fails', async () => {
+    const out = tmpOutput();
+    const requests: Record<string, unknown>[] = [];
+    const hourly = ga4From(syntheticWeeks());
+    const fetchImpl = (async (url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body);
+      const dimensions = body.dimensions.map((dimension: { name: string }) => dimension.name);
+      requests.push(body);
+      if (dimensions[0] === 'dateHour' && dimensions.length === 1) {
+        return { ok: false, status: 403, text: async () => 'SYNTHETIC_PRIVATE_HOURLY_ERROR' };
+      }
+      if (dimensions[0] === 'eventName' && dimensions[1] === 'customEvent:reason') {
+        return { ok: false, status: 403, text: async () => 'SYNTHETIC_PRIVATE_GA4_ERROR' };
+      }
+      return hourly(url, init);
+    }) as unknown as typeof fetch;
+    const { errors, log } = quietLog();
+    const code = await runMonitor({
+      argv: ['--current-hour=2026092816'],
+      env: { GITHUB_OUTPUT: out },
+      fetchImpl,
+      getToken: async () => 't',
+      log,
+    });
+
+    expect(code).toBe(1);
+    expect(errors.join('\n')).toMatch(/::error::.*details withheld/);
+    expect(errors.join('\n')).not.toContain('SYNTHETIC_PRIVATE_HOURLY_ERROR');
+    expect(errors.join('\n')).not.toContain('SYNTHETIC_PRIVATE_GA4_ERROR');
+    expect(existsSync(out)).toBe(false);
+    expect(requests).toHaveLength(3);
   });
 
   it('rejects an hour that does not exist before calling GA4', async () => {
