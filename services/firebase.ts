@@ -58,6 +58,7 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // allowlisted getPublicConfig endpoint. `auto` preserves the deterministic
  // assisted-application split when no global arm is forced.
  ASSISTED_APPLICATION_EXPERIMENT_VARIANT: 'auto',
+ ASSISTED_APPLICATION_EXIT_QUESTION: 'off',
  // Keep the approved "Delega completa" message fixed while the layout test
  // runs. The copy is also pinned in Remote Config for already-open clients.
  ASSISTED_APPLICATION_COPY_VARIANT: 'handled_for_you',
