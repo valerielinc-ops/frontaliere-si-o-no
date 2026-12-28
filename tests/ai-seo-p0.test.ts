@@ -29,7 +29,7 @@ describe('AI SEO P0: Dataset date provenance', () => {
       'Tasso di Disoccupazione Svizzera',
       'Prezzi benzina al confine Italia-Svizzera',
       'Premi cassa malati per comune svizzero',
-      'Ristorni Fiscali Frontalieri per Comune',
+      'Ristorni fiscali del Cantone Ticino, anno fiscale 2025',
     ]);
     const checked = new Set<string>();
     expect(metadata).toBeDefined();

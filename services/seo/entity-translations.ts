@@ -640,18 +640,18 @@ export const DATASET_TRANSLATIONS: Record<string, LocaleBundle<DatasetTranslatio
  description: "Jeu de donnees des primes LAMal par commune et canton suisse, avec evolution historique et comparaison par tranche d'age."
  }
  },
- "Ristorni Fiscali Frontalieri per Comune": {
+ "Ristorni fiscali del Cantone Ticino, anno fiscale 2025": {
  en: {
- name: "Cross-Border Worker Tax Rebates by Municipality",
- description: "Statistics on tax rebates paid to Italian border municipalities"
+ name: "Canton Ticino tax compensation to Italy, tax year 2025",
+ description: "Amount of the tax compensation that Canton Ticino pays for tax year 2025, announced by the Lombardy Region on 18 December 2026."
  },
  de: {
- name: "Grenzgaenger-Steuerrueckverguetungen pro Gemeinde",
- description: "Statistiken ueber Steuerrueckverguetungen an italienische Grenzgemeinden"
+ name: "Ausgleichszahlung des Kantons Tessin an Italien, Steuerjahr 2025",
+ description: "Betrag der Ausgleichszahlung des Kantons Tessin für das Steuerjahr 2025, mitgeteilt von der Region Lombardei am 18. Dezember 2026."
  },
  fr: {
- name: "Retrocessions fiscales frontaliers par commune",
- description: "Statistiques sur les retrocessions fiscales versees aux communes italiennes frontalieres"
+ name: "Compensation fiscale du canton du Tessin à l’Italie, année fiscale 2025",
+ description: "Montant de la compensation fiscale que le canton du Tessin verse pour l’année fiscale 2025, communiqué par la Région Lombardie le 18 décembre 2026."
  }
  }
 };
