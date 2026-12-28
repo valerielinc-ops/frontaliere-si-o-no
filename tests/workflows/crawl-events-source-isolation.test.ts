@@ -61,7 +61,10 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     expect(workflowSource).toContain('data/events/checkpoints/');
     expect(reconcileSource).toContain("const EVENT_SOURCE_CHECKPOINT_ROOT = 'data/events/checkpoints'");
     expect(reconcileSource).toContain('path.posix.dirname(file)');
+    expect(crawlerSource).toContain("loadCursor(SOURCE.key)");
+    expect(crawlerSource).toContain("saveCursor(SOURCE.key, accepted.discoveryCursorNextIndex, crawledAt)");
     expect(crawlerSource).toContain("'guidle-visti.json'");
+    expect(crawlerSource).toContain("data/events/checkpoints/guidle.json");
     expect(crawlerSource).toContain('isEventImageSourceAllowed(SOURCE.key)');
     expect(crawlerSource).toContain("{ includePerformer: 'explicit' }");
   });

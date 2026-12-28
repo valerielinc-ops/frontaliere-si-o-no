@@ -75,12 +75,14 @@ import { readFileSync, realpathSync } from 'node:fs';
  * HTML that did not parse (`drift`) and a detail that never answered
  * (`unreachable`: network error, WAF, 5xx, rate limit) stay failures.
  *
- * Automated refreshes revisit only known future events that lack a usable
- * published description or whose sitemap `lastmod` changed. Their per-code
- * map lives at data/events/checkpoints/guidle-visti.json; the source slice
- * remains available for explicit `--ids` refreshes. A run is bounded by
- * GUIDLE_CRAWL_BUDGET_MS and writes only after sitemap and detail-failure
- * checks pass.
+ * Automated refreshes prioritize known future events that lack a usable
+ * published description or whose sitemap `lastmod` changed, then reserve a
+ * bounded legacy discovery slot for catalog codes absent from the source
+ * slice. Known-event visits live at data/events/checkpoints/guidle-visti.json;
+ * discovery resumes from the legacy data/events/checkpoints/guidle.json
+ * cursor. The source slice remains available for explicit `--ids` refreshes.
+ * A run is bounded by GUIDLE_CRAWL_BUDGET_MS and writes only after sitemap and
+ * detail-failure checks pass.
  *
  * Respectful, non-evasive crawling: plain `fetch`, no headless browser, no
  * bot-identity spoofing, a clearly identifying User-Agent (matches the
@@ -117,7 +119,7 @@ import {
   hasParsedPrice,
   withEventPriceSource,
 } from './lib/events-utils.mjs';
-import { loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
+import { loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
 import {
   loadEventDescriptionRewriteCache,
 } from './lib/event-description-policy.mjs';
@@ -186,6 +188,7 @@ const FETCH_TIMEOUT_MS = 20000;
 const SITEMAP_DELAY_MS = 300; // between sitemap shard fetches
 const DETAIL_DELAY_MS = 400; // between guidle.com origin detail-page fetches
 const RUN_BUDGET_MS = Number(process.env.GUIDLE_CRAWL_BUDGET_MS) || 8 * 60_000; // per-run wall-clock cap
+const KNOWN_REFRESHES_PER_DISCOVERY = 4;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function isGuidleStopStatus(status) {
@@ -962,6 +965,21 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   return [...noDescription, ...changed];
 }
 
+function findNextGuidleDiscoveryEntry(catalogo, startIndex, knownCodes, attemptedCodes) {
+  const entries = Array.isArray(catalogo) ? catalogo : [];
+  if (entries.length === 0) return null;
+  const normalizedStart = Number.isInteger(startIndex) && startIndex >= 0
+    ? startIndex % entries.length
+    : 0;
+  for (let offset = 0; offset < entries.length; offset += 1) {
+    const index = (normalizedStart + offset) % entries.length;
+    const entry = normalizeGuidleCatalogEntry(entries[index]);
+    if (!entry?.code || !entry.pathSuffix || knownCodes.has(entry.code) || attemptedCodes.has(entry.code)) continue;
+    return { entry, index };
+  }
+  return null;
+}
+
 function normalizedComparisonValue(value) {
   if (value == null || value === '') return '';
   if (typeof value === 'string') return value.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLocaleLowerCase('und');
@@ -1047,6 +1065,49 @@ export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadl
   };
 }
 
+/**
+ * Keep the legacy discovery read: new catalog codes are read in all four main
+ * locales before they can enter the source slice.
+ */
+async function readGuidleDiscoveryEvent(entry, fetchLocale, { deadline = Number.POSITIVE_INFINITY } = {}) {
+  const localeResults = {};
+  const pageResults = [];
+  for (const locale of LOCALES) {
+    if (Date.now() >= deadline) {
+      return {
+        mapped: null,
+        budgetInterrupted: true,
+        localeFetches: pageResults.length,
+        successfulDetailFetches: 0,
+        detailAttempts: 0,
+        detailFailures: 0,
+        pageResults,
+      };
+    }
+    const result = await fetchLocale(entry.pathSuffix, locale);
+    localeResults[locale] = result.data;
+    pageResults.push(result);
+  }
+
+  const mapped = mapGuidleEvent(entry.code, localeResults);
+  const outcome = mapped
+    ? 'mapped'
+    : classifyUnmappedGuidleDetail(
+      pageResults.map((result) => result?.status),
+      pageResults.map((result) => result?.undated === true),
+    );
+  const accounting = guidleDetailFailureAccounting([{ id: eventStableId(SOURCE.key, entry.code), kind: outcome }]);
+  return {
+    mapped,
+    outcome,
+    localeFetches: pageResults.length,
+    successfulDetailFetches: pageResults.filter((result) => result?.status >= 200 && result.status < 300).length,
+    detailAttempts: accounting.detailAttemptCount,
+    detailFailures: accounting.detailFailureIds.length,
+    pageResults,
+  };
+}
+
 /** Preserve stable editorial fields while refreshing source facts and prose. */
 export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
   const fresh = mapped.event;
@@ -1090,7 +1151,7 @@ export function guidleRefreshCanPersist(batch) {
     || !Number.isFinite(batch.detailAttempts) || batch.detailAttempts < 0
     || !Number.isFinite(batch.detailFailures) || batch.detailFailures < 0) return false;
   if (batch.detailFailures > 0 && !isDetailFailureWithinGrace(batch.detailFailures, batch.detailAttempts)) return false;
-  return batch.updatedEvents.length > 0 || batch.visitedChanged;
+  return batch.updatedEvents.length > 0 || batch.visitedChanged || batch.discoveryCursorChanged === true;
 }
 
 /** Avoid every disk/private-cache write until sitemap and failure checks pass. */
@@ -1110,6 +1171,8 @@ export async function collectGuidleRefreshBatch({
   descriptionRewriteCache = {},
   crawledAt,
   maxVisits,
+  discoverNew = false,
+  discoveryCursor = 0,
   deadline = Number.POSITIVE_INFINITY,
 }) {
   const initialSeen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
@@ -1123,6 +1186,12 @@ export async function collectGuidleRefreshBatch({
     noDescriptionPlanned: 0,
     noDescriptionVisited: 0,
     noDescriptionRemaining: null,
+    knownVisitedCount: 0,
+    discoveryVisitedCount: 0,
+    discoveredCount: 0,
+    discoveryCursorStartIndex: 0,
+    discoveryCursorNextIndex: 0,
+    discoveryCursorChanged: false,
     visitedCount: 0,
     detailAttempts: 0,
     detailFailures: 0,
@@ -1136,14 +1205,92 @@ export async function collectGuidleRefreshBatch({
   if (!batch.sitemapComplete) return batch;
 
   const plan = planGuidleVisits(catalogo, nostri, archivio, initialSeen);
-  const boundedPlan = Number.isFinite(maxVisits) && maxVisits > 0 ? plan.slice(0, maxVisits) : plan;
-  batch.plannedCount = boundedPlan.length;
-  batch.noDescriptionPlanned = boundedPlan.filter((visit) => visit.needsDescription).length;
-  for (const visit of boundedPlan) {
+  batch.plannedCount = plan.length;
+  batch.noDescriptionPlanned = plan.filter((visit) => visit.needsDescription).length;
+  const catalog = Array.isArray(catalogo) ? catalogo : [];
+  const startCursor = catalog.length > 0 && Number.isInteger(discoveryCursor) && discoveryCursor >= 0
+    ? discoveryCursor % catalog.length
+    : 0;
+  let nextCursor = startCursor;
+  batch.discoveryCursorStartIndex = startCursor;
+  batch.discoveryCursorNextIndex = startCursor;
+  const knownCodes = new Set(eventList(nostri)
+    .map((event) => sourceCodeFromEventId(event?.id))
+    .filter(Boolean));
+  const attemptedDiscoveryCodes = new Set();
+  let knownIndex = 0;
+  let knownSinceDiscovery = 0;
+  let discoveryExhausted = discoverNew !== true || catalog.length === 0;
+  const maxCompleted = Number.isFinite(maxVisits) && maxVisits > 0 ? Math.floor(maxVisits) : Number.POSITIVE_INFINITY;
+
+  while (batch.visitedCount < maxCompleted && (knownIndex < plan.length || !discoveryExhausted)) {
     if (Date.now() >= deadline) {
       batch.timeBudgetReached = true;
       break;
     }
+
+    if (!discoveryExhausted
+      && (knownIndex >= plan.length || knownSinceDiscovery >= KNOWN_REFRESHES_PER_DISCOVERY)) {
+      const candidate = findNextGuidleDiscoveryEntry(catalog, nextCursor, knownCodes, attemptedDiscoveryCodes);
+      if (!candidate) {
+        discoveryExhausted = true;
+        continue;
+      }
+      const result = await readGuidleDiscoveryEvent(candidate.entry, fetchLocale, { deadline });
+      if (result.budgetInterrupted) {
+        batch.timeBudgetReached = true;
+        break;
+      }
+      attemptedDiscoveryCodes.add(candidate.entry.code);
+      nextCursor = (candidate.index + 1) % catalog.length;
+      batch.discoveryCursorNextIndex = nextCursor;
+      batch.discoveryCursorChanged = nextCursor !== startCursor;
+      batch.detailAttempts += result.detailAttempts;
+      batch.detailFailures += result.detailFailures;
+      if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, candidate.entry.code));
+      batch.successfulDetailFetches += result.successfulDetailFetches;
+      if (result.outcome === 'gone') batch.goneCount += 1;
+      if (result.outcome === 'undated') batch.undatedCount += 1;
+      batch.visitedCount += 1;
+      batch.discoveryVisitedCount += 1;
+      knownSinceDiscovery = 0;
+
+      if (result.mapped && result.detailFailures === 0) {
+        const selectedSourceText = pickSourceText({
+          id: result.mapped.event.id,
+          short: {
+            description: result.mapped.event.description,
+            descriptionByLocale: result.mapped.event.descriptionByLocale,
+          },
+          long: result.mapped.longDescription,
+          cache: descriptionRewriteCache,
+          event: result.mapped.event,
+        });
+        const resolved = resolveComuneNationwide(
+          {
+            venue: [result.mapped.event.venue, result.mapped.addressLocality].filter(Boolean).join(' '),
+            title: result.mapped.event.title,
+            region: undefined,
+          },
+          result.mapped.cantonHint,
+        );
+        const discovered = {
+          ...result.mapped.event,
+          description: selectedSourceText.description,
+          descriptionByLocale: selectedSourceText.descriptionByLocale,
+          comune: resolved.comune || undefined,
+          canton: resolved.canton || '',
+          crawledAt,
+        };
+        batch.updatedEvents.push(discovered);
+        batch.discoveredCount += 1;
+      }
+      continue;
+    }
+
+    if (knownIndex >= plan.length) break;
+    const visit = plan[knownIndex];
+    knownIndex += 1;
     const result = await readGuidleKnownEvent(visit, visit.existing, fetchLocale, { deadline });
     if (result.budgetInterrupted) {
       batch.timeBudgetReached = true;
@@ -1157,6 +1304,8 @@ export async function collectGuidleRefreshBatch({
     if (result.outcome === 'gone') batch.goneCount += 1;
     if (result.outcome === 'undated') batch.undatedCount += 1;
     batch.visitedCount += 1;
+    batch.knownVisitedCount += 1;
+    knownSinceDiscovery += 1;
 
     if (result.mapped && result.detailFailures === 0) {
       const selectedSourceText = pickSourceText({
@@ -1185,6 +1334,8 @@ export async function collectGuidleRefreshBatch({
     }
   }
   batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);
+  batch.discoveryCursorNextIndex = nextCursor;
+  batch.discoveryCursorChanged = nextCursor !== startCursor;
   batch.noDescriptionRemaining = planGuidleVisits(catalogo, nostri, archivio, nextSeen)
     .filter((visit) => visit.needsDescription).length;
   return batch;
@@ -1234,6 +1385,7 @@ async function main() {
   if (ids) {
     for (const code of ids) delete initialVisited[code];
   }
+  const discoveryCursor = !ids && !limit ? loadCursor(SOURCE.key) : 0;
   const descriptionRewriteCache = loadEventDescriptionRewriteCache(
     path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
   );
@@ -1248,11 +1400,14 @@ async function main() {
     descriptionRewriteCache,
     crawledAt,
     maxVisits: limit,
+    discoverNew: !ids,
+    discoveryCursor,
     deadline,
   });
   console.log(
-    `[guidle] planned ${batch.plannedCount} known future event(s), visited ${batch.visitedCount}, ` +
-      `updated ${batch.updatedEvents.length}; event-detail failures ${batch.detailFailures}/${batch.detailAttempts}; ` +
+    `[guidle] planned ${batch.plannedCount} known future event(s), visited ${batch.knownVisitedCount} known + ` +
+      `${batch.discoveryVisitedCount} discovery, added ${batch.discoveredCount}; ` +
+      `event-detail failures ${batch.detailFailures}/${batch.detailAttempts}; ` +
       `no-description queue: before ${batch.noDescriptionPlanned}, visited ${batch.noDescriptionVisited}, ` +
       `projected residual ${batch.noDescriptionRemaining}`,
   );
@@ -1294,7 +1449,7 @@ async function main() {
       console.log('[guidle] budget reached before an event completed; codes remain queued and no writes were needed');
       return;
     }
-    console.log('[guidle] no known future event needs a refresh');
+    console.log('[guidle] no known refresh or eligible discovery event needs an update');
     console.log(`[guidle] nostri senza testo: ${batch.noDescriptionRemaining} in coda (checkpoint corrente)`);
     return;
   }
@@ -1319,9 +1474,15 @@ async function main() {
         detailFailureIds: accepted.detailFailureIds,
         detailAttemptCount: accepted.detailAttempts,
       });
-      console.log(`[guidle] merged ${accepted.updatedEvents.length} known event(s) → ${total} total in ${path.relative(process.cwd(), slicePath)}`);
+      console.log(
+        `[guidle] merged ${accepted.updatedEvents.length - accepted.discoveredCount} known refresh(es) + ` +
+          `${accepted.discoveredCount} discovered event(s) → ${total} total in ${path.relative(process.cwd(), slicePath)}`,
+      );
     }
     if (accepted.visitedChanged) saveGenericCursor(checkpointPath, accepted.visited);
+    if (accepted.discoveryCursorChanged && !ids && !limit) {
+      saveCursor(SOURCE.key, accepted.discoveryCursorNextIndex, crawledAt);
+    }
   });
   if (!persisted) console.error('[guidle] accepted batch changed before persistence; no writes performed');
   else console.log(`[guidle] nostri senza testo: ${batch.noDescriptionRemaining} in coda dopo il checkpoint`);
