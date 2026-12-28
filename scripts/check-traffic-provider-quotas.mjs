@@ -170,7 +170,7 @@ const report = {
   guarantees: {
     noRouteProbe: true,
     budgetReservation: 'Firestore transaction immediately before each provider request; fail-closed on check errors',
-    rateLimit: 'OpenTransportData ASTRA plans: independent Firestore interval guards at 12.5 seconds (<=5/minute)',
+    rateLimit: 'OpenTransportData ASTRA plans: provider interval guard at 12.5 seconds (<=5/minute); traffic-situations has a separate 10-minute local single-producer dedupe window',
     mapboxUsage: 'official usage API unavailable; dashboard remains authoritative',
     requiredOtdPlans: requireOtdPlans,
   },

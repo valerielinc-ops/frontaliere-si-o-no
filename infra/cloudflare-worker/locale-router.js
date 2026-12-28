@@ -93,6 +93,8 @@ import {
   renderExpiredJobEdgeHtml,
 } from '../../scripts/lib/expired-job-edge-dataset.mjs';
 import {
+  ASTRA_ROAD_EVENTS_FUNCTION_ENDPOINT,
+  ASTRA_ROAD_EVENTS_PATH,
   PUBLIC_CONFIG_FUNCTION_ENDPOINT,
   PUBLIC_CONFIG_PATH,
 } from '../../services/publicConfigConstants.mjs';
@@ -5798,6 +5800,84 @@ function publicConfigUnavailableResponse(url) {
   return publicConfigFailOpenResponse();
 }
 
+async function fetchAstraRoadEventsSnapshot() {
+  const upstream = await fetch(ASTRA_ROAD_EVENTS_FUNCTION_ENDPOINT, {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+      'Accept-Encoding': 'identity',
+      'User-Agent': 'data-check/1.0',
+    },
+    cf: { cacheEverything: true },
+  });
+  const body = upstream.status >= 500 ? null : await upstream.arrayBuffer();
+  return {
+    body,
+    headers: new Headers(upstream.headers),
+    status: upstream.status,
+    statusText: upstream.statusText,
+  };
+}
+
+function publicAstraRoadEventsResponseFromSnapshot(snapshot) {
+  if (snapshot.status !== 200 || !snapshot.body) return null;
+  const headers = new Headers(snapshot.headers);
+  const restrictsSharedCaching = (headers.get('Cache-Control') ?? '')
+    .split(',')
+    .some((directive) => /^\s*(?:no-store|private)\s*(?:=|$)/iu.test(directive));
+  let payload;
+  try {
+    payload = JSON.parse(new TextDecoder().decode(snapshot.body));
+  } catch {
+    return null;
+  }
+  const freshPayload = payload?.status === 'fresh' && Array.isArray(payload.events);
+  const unknownPayload = payload?.status === 'unknown' && payload.events === null;
+  const cacheable = snapshot.status === 200 && !restrictsSharedCaching
+    && payload?.schemaVersion === 1 && (freshPayload || unknownPayload);
+  headers.set('Content-Type', 'application/json; charset=utf-8');
+  headers.set('Cache-Control', cacheable
+    ? 'public, max-age=0, s-maxage=300, must-revalidate'
+    : 'no-store');
+  return new Response(snapshot.body.slice(0), {
+    status: snapshot.status,
+    statusText: snapshot.statusText,
+    headers,
+  });
+}
+
+function publicAstraRoadEventsFailOpenResponse() {
+  return new Response(JSON.stringify({ schemaVersion: 1, status: 'unknown', events: null }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
+function publicAstraRoadEventsUnavailableResponse(url) {
+  logEdgeFailure('astra-road-events', url);
+  return publicAstraRoadEventsFailOpenResponse();
+}
+
+export async function servePublicAstraRoadEvents(request) {
+  const url = new URL(request.url);
+  if (request.method !== 'GET') {
+    return new Response('Method not allowed', {
+      status: 405,
+      headers: { Allow: 'GET', 'Cache-Control': 'no-store' },
+    });
+  }
+  try {
+    const snapshot = await fetchAstraRoadEventsSnapshot();
+    if (snapshot.status !== 200) {
+      logEdgeFailure('astra-road-events', url, { status: snapshot.status });
+      return publicAstraRoadEventsFailOpenResponse();
+    }
+    return publicAstraRoadEventsResponseFromSnapshot(snapshot) || publicAstraRoadEventsFailOpenResponse();
+  } catch {
+    return publicAstraRoadEventsUnavailableResponse(url);
+  }
+}
+
 /**
  * 2026-11-17: Workers Logs reported "The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response"; all 50 sampled events had trigger "GET /api/public-config/".
  * A module-level promise made requests await I/O started in another request context; if that request ended or was canceled before the I/O resolved, its waiters could hang.
@@ -5830,6 +5910,9 @@ export const router = {
 
     if (url.pathname === PUBLIC_CONFIG_PATH) {
       return servePublicConfig(request);
+    }
+    if (url.pathname === ASTRA_ROAD_EVENTS_PATH) {
+      return servePublicAstraRoadEvents(request);
     }
 
     const socialRedirect = await socialRedirectResponse(request, url);
@@ -6123,6 +6206,7 @@ const PROFILE_ASSET_EXTENSION_RE = /\.[a-z0-9]{2,5}$/iu;
 export function requestProfileClass(url, response) {
   const path = url.pathname;
   if (path === PUBLIC_CONFIG_PATH) return 'public-config';
+  if (path === ASTRA_ROAD_EVENTS_PATH) return 'astra-road-events';
   if (/sitemap[^/]*\.xml$/u.test(path)) return 'sitemap';
   if (path === '/' || /^\/(?:en|de|fr)(?:\.html)?\/?$/u.test(path)) return 'home';
   if (JOB_DETAIL_RE.test(path) && matchSection(path)) {
@@ -6234,6 +6318,10 @@ async function handleRouterRequest(inbound, env, ctx) {
     if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
       logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });
       return publicConfigFailOpenResponse();
+    }
+    if (url.pathname === ASTRA_ROAD_EVENTS_PATH) {
+      logEdgeFailure('astra-road-events', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });
+      return publicAstraRoadEventsFailOpenResponse();
     }
     return edgeFailureResponse(
       url,
