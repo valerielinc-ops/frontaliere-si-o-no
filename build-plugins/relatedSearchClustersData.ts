@@ -60,11 +60,12 @@ export interface RelatedSearchClusterSummaryEntry {
   keyword: string;
   city: string | null;
   matchingJobCount: number;
+  floorFillJobCount: number;
   legacyCantonGroup: string;
 }
 
 export interface RelatedSearchClustersSummaryFile {
-  version: 1;
+  version: 2;
   candidateCount: number;
   jobCount: number;
   entries: RelatedSearchClusterSummaryEntry[];

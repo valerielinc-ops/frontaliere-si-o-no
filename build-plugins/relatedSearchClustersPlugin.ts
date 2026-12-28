@@ -133,6 +133,12 @@ import {
   type CantonLocale,
 } from './shared/cantonSection';
 import { splitClusterTokens } from './shared/clusterQueryTokens';
+import { recoverLocalSectorJobs } from './shared/cantonSectorFallback';
+import {
+  getRelatedSearchClusterFloorFillSector,
+  RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS,
+} from './relatedSearchClusterFloorFill';
+import type { SectorHubKey } from './shared/jobSectorPaths';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import type { Locale } from '../services/i18n';
 import {
@@ -622,9 +628,9 @@ const CACHE_KEY_INPUTS = [
 // until issue #4943: it no longer builds at all — it audits the live site over
 // HTTP — because the monolith build it ran to produce dist/ was OOM-killed by
 // the host on every run since 2026-07-07.)
-// v13: aggregate sitemap URLs have no build-clock lastmod. Reject older
-// manifests before restoring any files; a current cache hit needs no rewriting.
-const CACHE_VERSION = 'v13';
+// v15: floor-fill jobs must have an active localized detail URL before they
+// can affect rendered output or the cluster indexability floor.
+const CACHE_VERSION = 'v15';
 
 // `SITEMAP_SHARD_CAP` and `padShardIndex` are imported from
 // scripts/lib/sitemap-limits.mjs — see that module for why 39,000 and not
@@ -1029,7 +1035,7 @@ function loadRelatedSearchClusterSummary(
   }
 
   if (
-    raw?.version !== 1
+    raw?.version !== 2
     || raw.candidateCount !== candidates.length
     || raw.jobCount !== jobs.length
     || !Array.isArray(raw.entries)
@@ -1052,6 +1058,8 @@ function loadRelatedSearchClusterSummary(
       || (entry.city !== null && typeof entry.city !== 'string')
       || !Number.isInteger(entry.matchingJobCount)
       || entry.matchingJobCount < 0
+      || !Number.isInteger(entry.floorFillJobCount)
+      || entry.floorFillJobCount < 0
       || typeof entry.legacyCantonGroup !== 'string'
       || index.has(entry.key)
     ) {
@@ -1254,6 +1262,10 @@ interface ClusterContext {
   /** Match-result count retained by the context (capped at maxJobs) if rows are dropped. */
   matchingJobCount: number;
   matchingJobs: RawJob[];
+  /** Same-sector rows added to eligible below-floor search landings. */
+  floorFillJobs: RawJob[];
+  /** Count of same-sector rows used by the shared indexability decision. */
+  floorFillJobCount: number;
   topCompanies: string[];
   /** The canonical URL is in the first-seen ledger: it was indexable before. */
   reachedSitemap?: boolean;
@@ -1288,6 +1300,66 @@ function clusterMatchingJobCount(ctx: ClusterContext): number {
   return typeof count === 'number' && Number.isFinite(count)
     ? count
     : ctx.matchingJobs.length;
+}
+
+const floorFillSectorJobsCache = new WeakMap<ReadonlyArray<RawJob>, Map<SectorHubKey, ReadonlyArray<RawJob>>>();
+
+function sameSectorJobRows(jobs: ReadonlyArray<RawJob>, sector: SectorHubKey): ReadonlyArray<RawJob> {
+  let bySector = floorFillSectorJobsCache.get(jobs);
+  if (!bySector) {
+    bySector = new Map();
+    floorFillSectorJobsCache.set(jobs, bySector);
+  }
+  let rows = bySector.get(sector);
+  if (!rows) {
+    rows = recoverLocalSectorJobs(jobs, sector).jobs;
+    bySector.set(sector, rows);
+  }
+  return rows;
+}
+
+/** Address and title of a floor-fill row, or null when the page would not list it. */
+function floorFillJobLink(
+  job: RawJob,
+  locale: Locale,
+  activeJobSitemapLocs: ReadonlySet<string> | null,
+): { href: string; title: string } | null {
+  const href = jobLocalizedUrl(job, locale, activeJobSitemapLocs);
+  if (!href) return null;
+  const title = sanitizeJobTitleForDisplay(
+    localizedJobDisplayTitle(job, locale).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+  );
+  return title ? { href, title } : null;
+}
+
+function selectClusterFloorFillJobs(
+  candidate: CandidateEntry,
+  matchingJobs: ReadonlyArray<RawJob>,
+  matchingJobCount: number,
+  jobs: ReadonlyArray<RawJob>,
+  activeJobSitemapLocs: ReadonlySet<string> | null,
+): RawJob[] {
+  const sector = getRelatedSearchClusterFloorFillSector(candidate.locale, candidate.slug);
+  const needed = RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS - matchingJobCount;
+  if (!sector || needed <= 0) return [];
+
+  const seenRows = new Set(matchingJobs);
+  const seenIds = new Set(matchingJobs.map((job) => String(job.id ?? '').trim()).filter(Boolean));
+  const seenHrefs = new Set<string>();
+  const selected: RawJob[] = [];
+  for (const job of sameSectorJobRows(jobs, sector)) {
+    // The floor counts these rows: only what the page really lists may enter.
+    const link = floorFillJobLink(job, candidate.locale, activeJobSitemapLocs);
+    if (!link || seenHrefs.has(link.href)) continue;
+    const id = String(job.id ?? '').trim();
+    if (seenRows.has(job) || (id && seenIds.has(id))) continue;
+    seenRows.add(job);
+    seenHrefs.add(link.href);
+    if (id) seenIds.add(id);
+    selected.push(job);
+    if (selected.length >= needed) break;
+  }
+  return selected;
 }
 
 /**
@@ -1344,6 +1416,8 @@ export interface ClusterContextBuildOptions {
   readonly stopWhenAtLeast?: number;
   /** Keep the matching rows for rendering; false is for metadata-only shard contexts. */
   readonly retainMatchingJobs?: boolean;
+  /** Restrict floor-fill rows to the active detail URLs that the renderer can link. */
+  readonly activeJobSitemapLocs?: ReadonlySet<string> | null;
 }
 
 interface RelatedJobFingerprint {
@@ -1359,6 +1433,10 @@ export interface RelatedClusterManifestInput {
     canton: string;
   };
   jobs: {
+    membership: RelatedJobFingerprint[];
+    order: RelatedJobFingerprint[];
+  };
+  floorFillJobs: {
     membership: RelatedJobFingerprint[];
     order: RelatedJobFingerprint[];
   };
@@ -1387,6 +1465,7 @@ export function buildRelatedClusterManifestInput(input: {
   locale: Locale;
   canton: string;
   matchingJobs: ReadonlyArray<RawJob>;
+  floorFillJobs?: ReadonlyArray<RawJob>;
   enriched?: EnrichedEntry;
   emission?: RelatedClusterManifestInput['emission'];
   related?: ReadonlyArray<{ keyword: string; url: string }>;
@@ -1408,6 +1487,21 @@ export function buildRelatedClusterManifestInput(input: {
     if (left.digest !== right.digest) return left.digest < right.digest ? -1 : 1;
     return 0;
   });
+  const floorFillOrder = (input.floorFillJobs ?? []).map((job) => {
+    const projection = buildMinimalJobInput(
+      job,
+      input.locale,
+      job.slugByLocale?.[input.locale] ?? job.slug ?? '',
+      [],
+      input.inputCache,
+    ) as { jobId: string; jobRecordDigest: string };
+    return { id: projection.jobId, digest: projection.jobRecordDigest };
+  });
+  const floorFillMembership = [...floorFillOrder].sort((left, right) => {
+    if (left.id !== right.id) return left.id < right.id ? -1 : 1;
+    if (left.digest !== right.digest) return left.digest < right.digest ? -1 : 1;
+    return 0;
+  });
 
   return {
     cluster: {
@@ -1417,6 +1511,7 @@ export function buildRelatedClusterManifestInput(input: {
       canton: String(input.canton),
     },
     jobs: { membership, order },
+    floorFillJobs: { membership: floorFillMembership, order: floorFillOrder },
     enriched: input.enriched ?? null,
     emission: input.emission
       ? {
@@ -2236,6 +2331,13 @@ export function buildClusterContext(
 
   const matchingJobCount = matching.length;
   const retainMatchingJobs = options.retainMatchingJobs !== false;
+  const selectedFloorFillJobs = selectClusterFloorFillJobs(
+    candidate,
+    matching,
+    matchingJobCount,
+    jobs,
+    options.activeJobSitemapLocs ?? null,
+  );
   let topCompanies: string[] = [];
   if (retainMatchingJobs) {
     const __tTop = profileStart();
@@ -2275,6 +2377,8 @@ export function buildClusterContext(
     city,
     matchingJobCount,
     matchingJobs: retainMatchingJobs ? matching : [],
+    floorFillJobs: retainMatchingJobs ? selectedFloorFillJobs : [],
+    floorFillJobCount: selectedFloorFillJobs.length,
     topCompanies,
     cantonGroup,
     legacyCantonGroup,
@@ -2296,6 +2400,8 @@ export function buildClusterContextFromSummary(
     summary.key !== expectedKey
     || summary.matchingJobCount < 0
     || !Number.isInteger(summary.matchingJobCount)
+    || !Number.isInteger(summary.floorFillJobCount)
+    || summary.floorFillJobCount < 0
     || typeof summary.keyword !== 'string'
     || (summary.city !== null && typeof summary.city !== 'string')
     || typeof summary.legacyCantonGroup !== 'string'
@@ -2309,6 +2415,8 @@ export function buildClusterContextFromSummary(
     city: summary.city,
     matchingJobCount: summary.matchingJobCount,
     matchingJobs: [],
+    floorFillJobs: [],
+    floorFillJobCount: summary.floorFillJobCount,
     topCompanies: [],
     cantonGroup: AGGREGATE_KEY,
     legacyCantonGroup: summary.legacyCantonGroup,
@@ -2332,12 +2440,13 @@ function writeRelatedSearchClusterSummary(
       keyword: ctx.keyword,
       city: ctx.city,
       matchingJobCount: ctx.matchingJobCount,
+      floorFillJobCount: ctx.floorFillJobCount,
       legacyCantonGroup: ctx.legacyCantonGroup,
     });
   }
 
   const summary: RelatedSearchClustersSummaryFile = {
-    version: 1,
+    version: 2,
     candidateCount: candidates.length,
     jobCount: jobs.length,
     entries,
@@ -2369,7 +2478,7 @@ export function parseSummaryScope(raw: string | undefined): ReadonlySet<Locale> 
 }
 
 export interface RelatedSearchSummaryPartial {
-  version: 1;
+  version: 2;
   candidateCount: number;
   jobCount: number;
   entries: Array<{ index: number; entry: RelatedSearchClusterSummaryEntry }>;
@@ -2408,6 +2517,7 @@ function writeRelatedSearchClusterSummaryPartial(
         keyword: ctx.keyword,
         city: ctx.city,
         matchingJobCount: ctx.matchingJobCount,
+        floorFillJobCount: ctx.floorFillJobCount,
         legacyCantonGroup: ctx.legacyCantonGroup,
       },
     });
@@ -2419,7 +2529,7 @@ function writeRelatedSearchClusterSummaryPartial(
     if (!contextKeys.has(key)) skipped.push({ index, key });
   });
   const partial: RelatedSearchSummaryPartial = {
-    version: 1,
+    version: 2,
     candidateCount: candidates.length,
     jobCount: jobs.length,
     entries,
@@ -2441,7 +2551,7 @@ export function mergeRelatedSearchSummaryPartials(
   if (partials.length === 0) throw new Error('no related-search summary partials to merge');
   const { candidateCount, jobCount } = partials[0];
   for (const partial of partials) {
-    if (partial.version !== 1 || partial.candidateCount !== candidateCount || partial.jobCount !== jobCount) {
+    if (partial.version !== 2 || partial.candidateCount !== candidateCount || partial.jobCount !== jobCount) {
       throw new Error('related-search summary partials were computed on different inputs');
     }
   }
@@ -2470,7 +2580,7 @@ export function mergeRelatedSearchSummaryPartials(
     );
   }
   return {
-    version: 1,
+    version: 2,
     candidateCount,
     jobCount,
     entries: entries.map(({ entry }) => entry),
@@ -2570,6 +2680,12 @@ export function markReachedSitemap(
  * see CACHE_VERSION v8 history for the incident this de-duplication fixes.
  */
 export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry | undefined): boolean {
+  const floorFillSector = getRelatedSearchClusterFloorFillSector(ctx.candidate.locale, ctx.candidate.slug);
+  if (floorFillSector) {
+    const availableJobs = clusterMatchingJobCount(ctx) + Math.max(0, ctx.floorFillJobCount ?? 0);
+    return availableJobs < RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS;
+  }
+
   const floor = ctx.reachedSitemap ? MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER : MIN_JOBS_FOR_INDEXABLE_CLUSTER;
   if (clusterMatchingJobCount(ctx) >= floor) return false;
 
@@ -3435,6 +3551,44 @@ function jobLocalizedUrl(
   const href = `${BASE_URL}${buildCanonicalJobDetailPath(locale, job, slug)}`;
   if (activeJobSitemapLocs !== null && !activeJobSitemapLocs.has(href)) return null;
   return href;
+}
+
+const FLOOR_FILL_JOBS_HEADING: Record<Locale, string> = {
+  it: 'Altre offerte nello stesso settore',
+  en: 'More jobs in the same sector',
+  de: 'Weitere Stellen in derselben Branche',
+  fr: 'Autres offres dans le même secteur',
+};
+
+export function buildRelatedSearchClusterFloorFillSection(
+  locale: Locale,
+  jobs: ReadonlyArray<RawJob>,
+  activeJobSitemapLocs: ReadonlySet<string> | null = null,
+): string {
+  const items = jobs.flatMap((job) => {
+    const link = floorFillJobLink(job, locale, activeJobSitemapLocs);
+    if (!link) return [];
+    const { href, title } = link;
+    const meta = [String(job.company || '').trim(), String(job.location || '').trim()]
+      .filter(Boolean)
+      .join(' · ');
+    return [`<li><a href="${esc(href.replace(BASE_URL, ''))}">${esc(title)}${meta ? ` — ${esc(meta)}` : ''}</a></li>`];
+  });
+  if (items.length === 0) return '';
+  return `<section class="cluster-floor-fill-jobs"><h2>${esc(FLOOR_FILL_JOBS_HEADING[locale])}</h2><ul>${items.join('')}</ul></section>`;
+}
+
+function appendRelatedSearchClusterFloorFillSection(
+  html: string,
+  locale: Locale,
+  jobs: ReadonlyArray<RawJob>,
+  activeJobSitemapLocs: ReadonlySet<string> | null,
+): string {
+  const section = buildRelatedSearchClusterFloorFillSection(locale, jobs, activeJobSitemapLocs);
+  if (!section) return html;
+  const closeMain = html.lastIndexOf('</main>');
+  if (closeMain >= 0) return `${html.slice(0, closeMain)}${section}${html.slice(closeMain)}`;
+  return html.replace('</body>', `${section}</body>`);
 }
 
 // Locale-specific preposition used to join keyword + city ("Globus a
@@ -6403,6 +6557,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
           ? (summaryEntry === null ? null : buildClusterContextFromSummary(cand, summaryEntry))
           : buildClusterContext(cand, tokenIndex, jobs, {
               retainMatchingJobs: summaryOnly ? false : shouldEmitLocale(cand.locale),
+              activeJobSitemapLocs,
             });
         if (ctx) contexts.push(ctx);
         if (++processedContexts % 10_000 === 0) {
@@ -6879,9 +7034,21 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
         const __clThinned = __clAction === 'thin'
           ? buildClusterThinHtml(out.html, locale, { enrich: !__clNoindex })
           : out.html;
+        const __clBeforeThin = appendRelatedSearchClusterFloorFillSection(
+          out.html,
+          locale,
+          ctx.floorFillJobs,
+          activeJobSitemapLocs,
+        );
+        const __clWithFloorFill = appendRelatedSearchClusterFloorFillSection(
+          __clThinned,
+          locale,
+          ctx.floorFillJobs,
+          activeJobSitemapLocs,
+        );
         const __clHtml = __clNoindex
-          ? replaceRobotsMeta(__clThinned, 'noindex,follow')
-          : __clThinned;
+          ? replaceRobotsMeta(__clWithFloorFill, 'noindex,follow')
+          : __clWithFloorFill;
         const __clMirrorHtml = __clMirrorPaths.size > 0
           ? stripHreflangForClusterMirror(__clHtml).replace(
               '</head>',
@@ -6889,7 +7056,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
             )
           : __clHtml;
         profileRecord('cluster-thin', __tClThin);
-        const __clDelta = __clAction === 'thin' ? out.html.length - __clHtml.length : 0;
+        const __clDelta = __clAction === 'thin' ? __clBeforeThin.length - __clHtml.length : 0;
         if (__clAction === 'thin') clusterThinCount++; else clusterFullCount++;
         if (__clNoindex) clusterNoindexCount++;
 
@@ -6900,6 +7067,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
             locale,
             canton: ctx.cantonGroup,
             matchingJobs: ctx.matchingJobs,
+            floorFillJobs: ctx.floorFillJobs,
             enriched: enriched[enrichedKey],
             emission: {
               action: __clAction,
