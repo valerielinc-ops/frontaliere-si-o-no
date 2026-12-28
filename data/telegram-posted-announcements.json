@@ -145,6 +145,27 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Collegamenti ferroviari: verifica il contesto prima di condividere.",
       "copyCta": "Leggi il dettaglio del collegamento."
+    },
+    {
+      "id": "border-ranking:2026-12-21",
+      "ts": "2026-12-28T17:31:00.676Z",
+      "weekStart": "2026-12-21",
+      "weekEnd": "2026-12-27",
+      "socialReservationType": "border-digest",
+      "socialReservationId": "2026-12-21",
+      "telegramDeliveryId": "f4dbf8f4-32c4-4e9b-8414-e2da92d1cd99",
+      "telegramMessageId": 187,
+      "copyMode": "codex",
+      "copySlot": "border",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "tg-border-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Per un avviso di viabilità, verifica la tratta indicata.",
+      "copyCta": "Consulta la fonte dell’aggiornamento."
     }
   ]
 }
