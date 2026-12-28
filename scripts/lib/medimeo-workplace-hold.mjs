@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonFile } from './read-large-json.mjs';
-import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from './html-attr.mjs';
 import { sourcePostingUrlHref } from './job-identity.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 import { isWorkplaceVerificationHeld } from './translation-publication-hold.mjs';
@@ -78,14 +77,4 @@ export function readMedimeoWorkplaceContinuity(rootDir) {
   const payload = readJsonFile(file);
   if (!Array.isArray(payload?.jobs)) throw new Error('Malformed Medimeo job slice');
   return medimeoWorkplaceContinuityRoutes(payload.jobs);
-}
-
-// Fast publication may resume when each exact route serves the full-build hold page.
-export function isMedimeoWorkplaceContinuityHtml(html, { ownerId, sourceUrl, path: route }) {
-  if (typeof html !== 'string' || html.includes('"JobPosting"')) return false;
-  const canonical = `https://frontaliereticino.ch${route}`;
-  return readAllAttr(html, 'data-workplace-hold-owner').includes(ownerId)
-    && readAllAttr(html, 'href').includes(sourceUrl)
-    && readAttr(readTagByAttr(html, 'rel', 'canonical'), 'href') === canonical
-    && readMetaContent(html, 'robots').split(',').map((part) => part.trim()).includes('noindex');
 }

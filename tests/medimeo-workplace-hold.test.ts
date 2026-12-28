@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
-  isMedimeoWorkplaceContinuityHtml, medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
+  medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
 } from '../scripts/lib/medimeo-workplace-hold.mjs';
 import { isExactMedimeoDirectDetail, medimeoUnresolvedWorkplaceUrl } from '../scripts/lib/medimeo-job-parser.mjs';
 import {
@@ -52,14 +52,5 @@ describe('Medimeo workplace verification hold', () => {
     expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [{ ...owner, id: 'other' }] })).toEqual([held]);
     expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [{ ...owner, slug: 'different-slug' }] })).toEqual([held]);
     expect(prepareMedimeoWorkplaceHolds([held], { confirmed: [owner] })).toEqual([owner]);
-  });
-
-  it('recognises only the neutral exact owner page for fast-publish parity', () => {
-    const [held] = prepareMedimeoWorkplaceHolds([owner], { unresolved: [owner.url] });
-    const [route] = medimeoWorkplaceContinuityRoutes([held]);
-    const page = `<meta name=robots content=noindex,follow><link rel=canonical href="https://frontaliereticino.ch${route.path}"><main data-workplace-hold-owner="${owner.id}"><a href="${owner.url}">Offizielle Stelle</a></main>`;
-    expect(isMedimeoWorkplaceContinuityHtml(page, route)).toBe(true);
-    expect(isMedimeoWorkplaceContinuityHtml(page + '{"@type":"JobPosting"}', route)).toBe(false);
-    expect(isMedimeoWorkplaceContinuityHtml(page, { ...route, ownerId: competing.id })).toBe(false);
   });
 });

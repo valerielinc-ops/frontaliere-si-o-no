@@ -4,8 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { expect, it, vi } from 'vitest';
 import {
-  isMedimeoWorkplaceContinuityHtml, medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
+  medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
 } from '../scripts/lib/medimeo-workplace-hold.mjs';
+import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from '../scripts/lib/html-attr.mjs';
 import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 // @ts-expect-error Worker module has no separate type declaration.
 import worker from '../infra/cloudflare-worker/locale-router.js';
@@ -59,7 +60,10 @@ it('emits and serves exact neutral pages for a held source through the SSG and W
     const pages = new Map<string, string>();
     for (const route of routes) {
       const html = fs.readFileSync(path.join(dist, route.path, 'index.html'), 'utf8');
-      expect(isMedimeoWorkplaceContinuityHtml(html, route)).toBe(true);
+      expect(readAllAttr(html, 'data-workplace-hold-owner')).toEqual([route.ownerId]);
+      expect(readAllAttr(html, 'href')).toContain(route.sourceUrl);
+      expect(readAttr(readTagByAttr(html, 'rel', 'canonical'), 'href')).toBe(`https://frontaliereticino.ch${route.path}`);
+      expect(readMetaContent(html, 'robots').split(',').map((part) => part.trim())).toContain('noindex');
       expect(html).not.toContain('__EXPIRED_JOB_DATA__');
       expect(html).not.toContain('JobPosting');
       pages.set(route.path, html);
