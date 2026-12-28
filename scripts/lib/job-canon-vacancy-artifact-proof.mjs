@@ -53,9 +53,15 @@ async function readArchiveOutput(executable,args,file,streamInput,consume) {
   const close=once(child,'close');
   const timeout=setTimeout(()=>child.kill('SIGKILL'),12000);
   try {
-    const [result,[code]] = await Promise.all([consume(child.stdout),close,input]);
+    const [outputResult,closeResult,inputResult] = await Promise.allSettled([consume(child.stdout),close,input]);
+    if (closeResult.status === 'rejected') throw closeResult.reason;
+    const [code] = closeResult.value;
     requireThat(code===0,'archive member read failed');
-    return result;
+    if (outputResult.status === 'rejected') throw outputResult.reason;
+    if (inputResult.status === 'rejected' && inputResult.reason?.code !== 'ERR_STREAM_PREMATURE_CLOSE') {
+      throw inputResult.reason;
+    }
+    return outputResult.value;
   } finally {
     if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
     await close.catch(()=>{});
