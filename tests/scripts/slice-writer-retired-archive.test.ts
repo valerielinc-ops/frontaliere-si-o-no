@@ -112,19 +112,29 @@ function expiredSlice(key = KEY): Job[] {
  * `proof`: the housekeeping path of writeJobsCrawlerSliceVerified.
  */
 function runWriter(fresh: Job[], {
-  seeded = false, proof, key = KEY, exactProof, expectedError, observedIds,
-}: { seeded?: boolean; proof?: Job[]; key?: string; exactProof?: Job[]; expectedError?: string; observedIds?: string[] } = {}) {
+  seeded = false, proof, key = KEY, exactProof, expectedError, observedIds, pkbSnapshot,
+}: {
+  seeded?: boolean; proof?: Job[]; key?: string; exactProof?: Job[]; expectedError?: string;
+  observedIds?: string[]; pkbSnapshot?: 'complete' | 'incomplete';
+} = {}) {
   fs.writeFileSync(path.join(tmpRoot, 'fresh.json'), JSON.stringify(fresh));
   fs.writeFileSync(path.join(tmpRoot, 'proof.json'), JSON.stringify(exactProof ?? proof ?? []));
   fs.writeFileSync(path.join(tmpRoot, 'write-slice.mjs'), [
     "import fs from 'node:fs';",
-    "import { writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified } from './scripts/assemble-jobs-dataset.mjs';",
+    "import { readExistingCrawlerJobs, writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified } from './scripts/assemble-jobs-dataset.mjs';",
     exactProof ? "import { writeArtificialySlice } from './scripts/update-artificialy-jobs.mjs';" : '',
+    pkbSnapshot ? "import { planPkbAuthoritativeSnapshot, writePkbAuthoritativeSlice } from './scripts/update-pkb-private-bank-jobs.mjs';" : '',
     "import { seedCrawlerSlicesFromDataJobs } from './scripts/lib/dedicated-crawler-common.mjs';",
     "const fresh = JSON.parse(fs.readFileSync('fresh.json', 'utf8'));",
     "const proof = JSON.parse(fs.readFileSync('proof.json', 'utf8'));",
     seeded ? `seedCrawlerSlicesFromDataJobs(process.cwd(), ['${KEY}'], 'fresh.json');` : '',
-    exactProof
+    pkbSnapshot
+      ? `const prior = readExistingCrawlerJobs('${key}');
+        const { mergedJobs, activeSourceIds } = planPkbAuthoritativeSnapshot(prior, fresh, {
+          complete: ${pkbSnapshot === 'complete'}, declaredTotal: fresh.length, detailsParsed: fresh.length, detailsBuilt: fresh.length,
+        });
+        await writePkbAuthoritativeSlice(mergedJobs, prior, activeSourceIds);`
+      : exactProof
       ? 'await writeArtificialySlice(fresh, [], proof);'
       : proof
       ? `await writeJobsCrawlerSliceVerified('${key}', fresh, { housekeepingProof: proof.map((job) => ({ job, reason: 'thin-source', definitive: true })) });`
@@ -142,7 +152,7 @@ function runWriter(fresh: Job[], {
   }
   // The housekeeping sidecar is bound to a run: give the child a fake one,
   // written under the temporary root.
-  const runEnv: Record<string, string> = proof || exactProof
+  const runEnv: Record<string, string> = proof || exactProof || pkbSnapshot
     ? { GITHUB_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '1', GITHUB_RUN_ATTEMPT: '1', RUNNER_TEMP: tmpRoot }
     : {};
   const result = spawnSync(process.execPath, ['write-slice.mjs'], {
@@ -164,10 +174,12 @@ beforeAll(() => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-writer-retired-'));
   tmpRoot = root;
   activeSlicePath = (key) => path.join(root, 'data', 'jobs', 'by-crawler', `${key}.json`);
-  const runner = path.join(REPO_ROOT, 'scripts', 'update-artificialy-jobs.mjs');
+  const runners = ['update-artificialy-jobs.mjs', 'update-pkb-private-bank-jobs.mjs'];
   fs.mkdirSync(path.join(tmpRoot, 'bin'));
   fs.writeFileSync(path.join(tmpRoot, 'bin', 'gh'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
-  for (const abs of listAssembleCodeClosure(runner)) {
+  const closure = new Set(runners.flatMap((runner) =>
+    [...listAssembleCodeClosure(path.join(REPO_ROOT, 'scripts', runner))]));
+  for (const abs of closure) {
     if (!fs.existsSync(abs) || !abs.startsWith(REPO_ROOT + path.sep)) continue;
     const dest = path.join(tmpRoot, path.relative(REPO_ROOT, abs));
     fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -381,6 +393,74 @@ it('allows a partial detail upsert only when exact prior rows survive with their
     expect(written.find((job) => job.id === prior.id)?.crawledAt).toBe(prior.crawledAt);
   }
   expect(expiredSlice(key)).toEqual([]);
+});
+
+it('retires only absent PKB requisition 32 and preserves the active URL of requisition 33', () => {
+  const key = 'pkb-private-bank';
+  const activeAuditor = 'junior-internal-auditor-pkb-private-bank-lugano';
+  const retiredAuditor = 'junior-internal-auditor-pkb-private-bank-sa-lugano-b8c9808943';
+  const job = (id: number, slug: string, other = {}) => posting(id, {
+    id: `${key}-${id}`, company: 'PKB Private Bank SA', companyKey: key,
+    title: id === 31 ? 'Compliance Officer' : 'Junior Internal Auditor',
+    url: `https://careers.pkb.ch/job/view-job.php?id=${id}-lugano&language=it`,
+    slug, slugByLocale: { it: slug }, location: 'Lugano', addressLocality: 'Lugano',
+    ...other,
+  });
+  const primary = job(31, 'compliance-officer-pkb-private-bank-lugano');
+  const retired = job(32, retiredAuditor, {
+    previousSlugs: [activeAuditor],
+    previousSlugsByLocale: { it: [activeAuditor] },
+  });
+  const live = job(33, activeAuditor);
+  const file = activeSlicePath(key);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const storedSlice = (jobs: Job[]) => JSON.stringify({ crawlerKey: key, jobs });
+  const before = storedSlice([primary, retired, live]);
+  fs.writeFileSync(file, before);
+
+  runWriter([primary, live], { key, pkbSnapshot: 'incomplete', expectedError: 'snapshot is incomplete' });
+  expect(fs.readFileSync(file, 'utf8')).toBe(before);
+  expect(expiredSlice(key)).toEqual([]);
+
+  const unverifiable = storedSlice([primary, { ...retired, url: 'https://pkb.ch/careers?id=32' }, live]);
+  fs.writeFileSync(file, unverifiable);
+  runWriter([primary, live], { key, pkbSnapshot: 'complete', expectedError: 'identity is missing or ambiguous' });
+  expect(fs.readFileSync(file, 'utf8')).toBe(unverifiable);
+  expect(expiredSlice(key)).toEqual([]);
+
+  fs.writeFileSync(file, before);
+  runWriter([primary, {
+    ...live, id: 'pkb-private-bank-fresh-33', url: live.url.replace('33-lugano', '33-audit-lugano'),
+  }], { key, pkbSnapshot: 'complete' });
+  const active = JSON.parse(fs.readFileSync(file, 'utf8')).jobs as Job[];
+  expect(active.map(({ id }) => id).sort()).toEqual([primary.id, live.id].sort());
+  expect(active.find(({ id }) => id === live.id)?.slug).toBe(activeAuditor);
+  const archived = expiredSlice(key);
+  expect(archived).toEqual([expect.objectContaining({ id: retired.id, slug: retiredAuditor })]);
+  const pathsFor = (row: Job, expired: boolean) => jobDetailOwnershipRouteClaimsFor(row, { expired })
+    .map(({ path }) => path?.replace(/\/?$/u, '/')).filter(Boolean);
+  const archivePaths = pathsFor(archived[0], true);
+  const liveAuditorPaths = pathsFor(active.find(({ id }) => id === live.id)!, false);
+  expect(archivePaths).toContain(`/cerca-lavoro-ticino/${retiredAuditor}/`);
+  expect(liveAuditorPaths).toContain(`/cerca-lavoro-ticino/${activeAuditor}/`);
+  expect(archivePaths.filter((route) => liveAuditorPaths.includes(route))).toEqual([]);
+
+  const beforeActive = fs.readFileSync(file);
+  const archiveFile = findFiles(`${key}.json`, tmpRoot).find((name) => name.includes(`${path.sep}expired${path.sep}`))!;
+  const beforeArchive = fs.readFileSync(archiveFile);
+  const boilerplate = "L'azienda è un'azienda internazionale leader nel settore. Ha collaboratori in tutto il mondo e offre opportunità uniche.";
+  const unseen = job(34, 'finance-officer-pkb-private-bank-lugano', {
+    title: 'Finance Officer',
+    description: boilerplate,
+    descriptionByLocale: { it: boilerplate },
+  });
+  const rejected = runWriter([...active, unseen], {
+    key, pkbSnapshot: 'complete',
+    expectedError: 'declared=3, prepared=2, uniqueIds=2',
+  });
+  expect(rejected).toContain('quarantined 1 marker-phrase boilerplate job(s)');
+  expect(fs.readFileSync(file)).toEqual(beforeActive);
+  expect(fs.readFileSync(archiveFile)).toEqual(beforeArchive);
 });
 
 
