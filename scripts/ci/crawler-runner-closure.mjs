@@ -215,7 +215,12 @@ export function groupMemberKeys(workflowText) {
   return [...keys].sort();
 }
 
-/** File dati per chiave: slice attiva, archivio scaduto (monolite e shard), summary, sidecar delle spontanee e spec del prospector. Solo se esistono nello SHA. */
+const EXTRA_MEMBER_DATA_PATHS = new Map([
+  // JYSK reads this exact manifest before reconciling requisitions with historical routes.
+  ['jysk', ['data/job-canton-relocations.json']],
+]);
+
+/** File dati per chiave: slice, archivio, summary, sidecar, spec e dipendenze del membro presenti nello SHA. */
 export function memberDataPaths(keys, treeSet, treeList) {
   const wanted = new Set();
   const expiredShard = (key) => new RegExp(`^data/jobs/expired/by-crawler/${key.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}\\.shard-\\d+\\.json$`, 'u');
@@ -228,6 +233,7 @@ export function memberDataPaths(keys, treeSet, treeList) {
       // Sidecar delle candidature spontanee: il writer lo legge per fondere gli avvistamenti.
       `data/spontaneous-channels/by-crawler/${key}.json`,
       `data/prospector/crawlers/${key}.json`,
+      ...(EXTRA_MEMBER_DATA_PATHS.get(key) ?? []),
     ]) if (treeSet.has(candidate)) wanted.add(candidate);
   }
   if (shardRes.length > 0) {

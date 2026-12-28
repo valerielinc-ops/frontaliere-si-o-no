@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-cic",
-  "assembledAt": "2026-12-27T22:12:54.932Z",
-  "runId": "179840527129973421",
+  "assembledAt": "2026-12-28T10:41:09.293Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "clinique-cic-c4f347affb5d",
@@ -35,7 +35,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/f7f6f27d-f1d9-43b2-9e80-c454de4fe77b/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:12:45.214Z",
+      "crawledAt": "2026-12-28T10:40:58.601Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:12:45.214Z",
+      "validThrough": "2027-02-23T10:40:58.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/e009b67c-d3c5-4bb1-ba8b-323b2d3125a2/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:12:44.795Z",
+      "crawledAt": "2026-12-28T10:40:58.159Z",
       "addressLocality": "Saxon",
       "addressRegion": "VS",
       "streetAddress": "Saxon",
@@ -173,7 +173,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:12:44.795Z",
+      "validThrough": "2027-02-28T10:40:58.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:12:44.338Z",
+      "crawledAt": "2026-12-28T10:40:57.714Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -264,7 +264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:12:44.338Z",
+      "validThrough": "2027-03-11T10:40:57.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/4500ff90-c69a-45c7-aab7-4211eb4c7f31/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:12:43.001Z",
+      "crawledAt": "2026-12-28T10:40:56.219Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -322,6 +322,9 @@
       "applyUrl": "https://www.jobup.ch/fr/application/create/4500ff90-c69a-45c7-aab7-4211eb4c7f31?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "brancadrier-clinique-cic-clarens"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "brancadrier-clinique-cic-clarens"
@@ -330,9 +333,6 @@
           "brancadrier-clinique-cic-clarens"
         ]
       },
-      "previousSlugs": [
-        "brancadrier-clinique-cic-clarens"
-      ],
       "firstSeenAt": "2026-12-27T10:17:56.160Z",
       "salaryMin": 85000,
       "salaryMax": 121000,
@@ -348,97 +348,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T22:12:43.001Z",
+      "validThrough": "2027-03-27T10:40:56.219Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "clinique-cic-8152519953b2",
-      "slug": "manager-qualita-sicurezza-dei-pazienti-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
-      "slugByLocale": {
-        "it": "manager-qualita-sicurezza-dei-pazienti-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
-        "en": "quality-patient-safety-manager-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
-        "de": "manager-in-fur-qualitat-patientensicherheit-hpci-anq-m-w-100-clinique-cic-saxon-clarens-clarens",
-        "fr": "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
-      },
-      "company": "Clinique CIC (Saxon & Clarens)",
-      "companyKey": "clinique-cic",
-      "companyDomain": "cliniquecic-saxon.ch",
-      "title": "Manager Qualité & Sécurité des patients HPCI & ANQ (H/F) – 100 %",
-      "titleByLocale": {
-        "it": "Manager Qualità & Sicurezza dei pazienti HPCI & ANQ (M/F) – 100 %",
-        "en": "Quality & Patient Safety Manager HPCI & ANQ (M/F) – 100%",
-        "de": "Manager/in für Qualität & Patientensicherheit HPCI & ANQ (M/W) – 100 %",
-        "fr": "Manager Qualité & Sécurité des patients HPCI & ANQ (H/F) – 100 %"
-      },
-      "description": "Clinique privée d’environ 220 collaborateurs répartis sur deux sites en Suisse romande, la Clinique CIC Suisse place la qualité des soins et la sécurité des patients au cœur de son projet. Pour renforcer cette dynamique, nous recherchons un·e Manager Qualité & Sécurité des patients . VOS MISSIONS\n• Piloter le système de management de la qualité et l’amélioration continue : procédures, indicateurs, audits internes, revues de direction, audits externes et suivi des plans d’amélioration\n• Développer la culture de sécurité : gestion des risques, système de déclaration des événements indésirables (CIRS), analyses de cas et plans d’action\n• Assurer la conformité aux exigences cantonales (VD/VS) et aux normes en vigueur, préparer les certifications et contrôles externes ; coordonner les inspections Swissmedic et le suivi des plans de mesures correctives (dispositifs médicaux, stérilisation, maintenance biomédicale et matériovigilance), en collaboration avec les responsables concernés.\n• Piloter et animer un réseau de 4 référents Q&S/HPCI répartis sur les deux sites\n• Conseiller la Direction et les cadres, animer les groupes de travail et former les équipes sur les deux sites\n• Définir et déployer la stratégie HPCI : surveillance, protocoles, formations, gestion des épidémies, en lien avec Swissnoso\n• Coordonner les mesures ANQ (satisfaction des patients, infections du site chirurgical, réadmissions, etc.), analyser les résultats et en assurer le suivi ; coordonner les démarches qualité H+ et le suivi des exigences de l’art. 58a LAMal VOTRE PROFIL\n• Formation de base dans le domaine de la santé (soins infirmiers HES ou équivalent)\n• Formation postgrade de niveau DAS ou MAS en management de la qualité, sécurité des patients ou management des organisations de santé (ou titre équivalent). Une formation en HPCI est un atout.\n• Expérience confirmée d’au moins 5 ans dans une fonction de management de la qualité en milieu hospitalier\n• Bonne connaissance des recommandations Swissnoso, des mesures ANQ et du paysage sanitaire suisse ; connaissance des exigences Swissmedic, des démarches qualité H+ et de l’art. 58a LAMal.\n• Esprit d’analyse, rigueur, aisance rédactionnelle et sens pédagogique\n• Leadership transversal, capacité à fédérer et à conduire le changement\n• Mobilité entre les sites de Clarens et Saxon NOUS VOUS OFFRONS Un poste clé et transversal, rattaché à la Direction des soins Un environnement à taille humaine, où vos initiatives ont un impact concret Des conditions de travail attractives et des possibilités de formation continue Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup.",
-      "descriptionByLocale": {
-        "it": "Una clinica privata di circa 220 dipendenti situata in due sedi della Svizzera francofona, il Clinique CIC Suisse mette al centro del progetto la qualità della cura e della sicurezza dei pazienti. Per rafforzare questa dinamica, siamo alla ricerca di un Quality & paziente Safety Manager. LE MISSIONI\n• Gestione del sistema di gestione della qualità e miglioramento continuo: procedure, indicatori, audit interni, recensioni di gestione, audit esterni e monitoraggio dei piani di miglioramento\n• Sviluppo della cultura di sicurezza: Gestione dei rischi, Sistema di Reporting degli eventi avversi (IRSC), Analisi dei casi e Piani d'azione\n• Assicurare il rispetto dei requisiti cantonali (VD/VS) e degli standard esistenti, preparare certificazioni e controlli esterni; coordinare ispezioni svizzeremediche e seguire piani di azione correttiva (dispositivi medici, sterilizzazione, manutenzione biomedica e materializzazione), in collaborazione con i funzionari competenti.\n• Pilota e guida una rete di referenti 4 Q&S/HPCI in entrambi i siti\n• Consigli di gestione e manager, gruppi di lavoro di piombo e team di treno in entrambi i siti\n• Definizione e distribuzione della strategia HPCI: sorveglianza, protocolli, formazione, gestione delle epidemie, relativa a Swissnoso\n• Coordinare le misure ANQ (soddisfazione paziente, infezioni del sito chirurgico, leggi, ecc.), analizzare i risultati e monitorarli; coordinare gli approcci di qualità H+ e il monitoraggio dei requisiti di arte. 58a LAMal TUO PROFILE\n• Formazione sanitaria di base (HES infermieristica o equivalente)\n• Formazione post-laurea a livello DAS o MAS in gestione della qualità, sicurezza dei pazienti o gestione dell'organizzazione sanitaria (o equivalente). La formazione di HPCI è una risorsa.\n• Esperienza confermata di almeno 5 anni in una funzione di gestione della qualità ospedaliera\n• Buona conoscenza delle raccomandazioni di Swissnoso, delle misure ANQ e del paesaggio sanitario svizzero; conoscenza dei requisiti svizzeri, approcci di qualità H+ e arte. 58a LAMal.\n• Spirito di analisi, rigore, facilità di scrittura e senso pedagogico\n• leadership trasversale, capacità di federare e guidare il cambiamento\n• Mobilità tra Clarens e i siti Sassoni WE OFFER YOU Una posizione chiave e trasversale all'interno del Care Branch Un ambiente di dimensioni umane, dove le vostre iniziative hanno un impatto concreto Le condizioni di lavoro attraenti e le opportunità di formazione continua Data d'entrata: il prima possibile o da concordare In caso di interesse, inviaci il tuo file completo (CV, lettera di copertura, copia dei diplomi e certificati di lavoro) tramite il sito di Jobup.",
-        "en": "A private clinic of around 220 employees located at two sites in French-speaking Switzerland, the Clinique CIC Suisse places the quality of care and patient safety at the heart of its project. To strengthen this dynamic, we are looking for a Quality & Patient Safety Manager. YOUR MISSIONS\n• Managing the quality management system and continuous improvement: procedures, indicators, internal audits, management reviews, external audits and monitoring of improvement plans\n• Developing the Safety Culture: Risk Management, Adverse Event Reporting System (IRSC), Case Analysis and Action Plans\n• Ensure compliance with cantonal requirements (VD/VS) and existing standards, prepare external certifications and controls; Coordinate Swissmedic inspections and follow-up of corrective action plans (medical devices, sterilization, biomedical maintenance and materialisation), in collaboration with the relevant officials.\n• Pilot and lead a network of 4 Q&S/HPCI referents at both sites\n• Advise management and managers, lead working groups and train teams at both sites\n• Defining and deploying the HPCI strategy: surveillance, protocols, training, epidemic management, related to Swissnoso\n• Coordinate the ANQ measurements (patient satisfaction, surgical site infections, readmissions, etc.), analyze the results and monitor them; coordinating H+ quality approaches and monitoring of art requirements. 58a LAMal YOUR PROFILE\n• Basic health training (HES nursing or equivalent)\n• Post-graduate training at the DAS or MAS level in quality management, patient safety or health organisation management (or equivalent). HPCI training is an asset.\n• Confirmed experience of at least 5 years in a hospital quality management function\n• Good knowledge of Swissnoso recommendations, ANQ measures and the Swiss health landscape; knowledge of Swissmedic requirements, H+ quality approaches and art. 58a LAMal.\n• Spirit of analysis, rigour, ease of writing and pedagogical sense\n• Transversal leadership, ability to federate and drive change\n• Mobility between Clarens and Saxon sites WE OFFER YOU A key and cross-cutting position within the Care Branch A human-sized environment, where your initiatives have a concrete impact Attractive working conditions and continuing training opportunities Date of entry: as soon as possible or to be agreed In case of interest, please send us your complete file (CV, cover letter, copy of diplomas and work certificates) via the Jobup website.",
-        "de": "Als Privatklinik mit rund 220 Mitarbeitern an zwei Standorten in der französischsprachigen Schweiz stellt die Clinique CIC Suisse die Qualität der Versorgung und die Patientensicherheit in den Mittelpunkt ihres Projekts. Um diese Dynamik zu stärken, suchen wir einen Quality & Patient Safety Manager. IHRE MISSIONEN\n• Verwaltung des Qualitätsmanagementsystems und kontinuierliche Verbesserung: Verfahren, Indikatoren, interne Audits, Management Reviews, externe Audits und Überwachung von Verbesserungsplänen\n• Entwicklung der Sicherheitskultur: Risikomanagement, Adverse Event Reporting System (IRSC), Fallanalyse und Aktionspläne\n• Gewährleistung der Einhaltung der kantonalen Anforderungen (VD/VS) und bestehender Normen, Vorbereitung externer Zertifizierungen und Kontrollen; Koordination von Swissmedic-Inspektionen und Nachverfolgung von Korrekturmaßnahmenplänen (Medizinprodukte, Sterilisation, biomedizinische Wartung und Materialisierung) in Zusammenarbeit mit den zuständigen Beamten.\n• Pilot und Leiter eines Netzwerks von 4 Q&S/HPCI-Referenten an beiden Standorten\n• Management und Führungskräfte beraten, Arbeitsgruppen leiten und Teams an beiden Standorten schulen\n• Definition und Einsatz der HPCI-Strategie: Überwachung, Protokolle, Training, Epidemiemanagement, Swissnoso\n• Koordinieren Sie die ANQ-Messungen (Patientenzufriedenheit, chirurgische Infektionen, Wiederaufnahmen usw.), analysieren Sie die Ergebnisse und überwachen Sie sie; Koordinierung der H + -Qualitätsansätze und Überwachung der Kunstanforderungen. 58a LAMAL IHR PROFIL\n• Grundausbildung im Gesundheitswesen (HES-Pflege oder gleichwertig)\n• Postgraduiertenausbildung auf DAS- oder MAS-Ebene in Qualitätsmanagement, Patientensicherheit oder Gesundheitsorganisationsmanagement (oder gleichwertig). HPCI-Training ist ein Gewinn.\n• Bestätigte Erfahrung von mindestens 5 Jahren in einer Krankenhausqualitätsmanagementfunktion\n• Gute Kenntnisse der Swissnoso-Empfehlungen, der ANQ-Maßnahmen und der Schweizer Gesundheitslandschaft; Kenntnisse der Swissmedic-Anforderungen, H+-Qualitätsansätze und Kunst. 58a LAMal.\n• Analysegeist, Strenge, Schreibleichtigkeit und pädagogischer Sinn\n• Transversale Führung, Fähigkeit zu föderieren und Veränderungen voranzutreiben\n• Mobilität zwischen Clarens und den sächsischen Standorten WIR BEFÖRDEN SIE Eine Schlüssel- und Querschnittsposition innerhalb der Pflegebranche Eine menschengroße Umgebung, in der Ihre Initiativen konkrete Auswirkungen haben Attraktive Arbeitsbedingungen und Weiterbildungsmöglichkeiten Datum des Eintritts: so schnell wie möglich oder noch zu vereinbaren Im Falle von Interesse senden Sie uns bitte Ihre vollständige Datei (CV, Anschreiben, Kopie der Diplome und Arbeitszertifikate) über die Jobup-Website.",
-        "fr": "Clinique privée d’environ 220 collaborateurs répartis sur deux sites en Suisse romande, la Clinique CIC Suisse place la qualité des soins et la sécurité des patients au cœur de son projet. Pour renforcer cette dynamique, nous recherchons un·e Manager Qualité & Sécurité des patients . VOS MISSIONS\n• Piloter le système de management de la qualité et l’amélioration continue : procédures, indicateurs, audits internes, revues de direction, audits externes et suivi des plans d’amélioration\n• Développer la culture de sécurité : gestion des risques, système de déclaration des événements indésirables (CIRS), analyses de cas et plans d’action\n• Assurer la conformité aux exigences cantonales (VD/VS) et aux normes en vigueur, préparer les certifications et contrôles externes ; coordonner les inspections Swissmedic et le suivi des plans de mesures correctives (dispositifs médicaux, stérilisation, maintenance biomédicale et matériovigilance), en collaboration avec les responsables concernés.\n• Piloter et animer un réseau de 4 référents Q&S/HPCI répartis sur les deux sites\n• Conseiller la Direction et les cadres, animer les groupes de travail et former les équipes sur les deux sites\n• Définir et déployer la stratégie HPCI : surveillance, protocoles, formations, gestion des épidémies, en lien avec Swissnoso\n• Coordonner les mesures ANQ (satisfaction des patients, infections du site chirurgical, réadmissions, etc.), analyser les résultats et en assurer le suivi ; coordonner les démarches qualité H+ et le suivi des exigences de l’art. 58a LAMal VOTRE PROFIL\n• Formation de base dans le domaine de la santé (soins infirmiers HES ou équivalent)\n• Formation postgrade de niveau DAS ou MAS en management de la qualité, sécurité des patients ou management des organisations de santé (ou titre équivalent). Une formation en HPCI est un atout.\n• Expérience confirmée d’au moins 5 ans dans une fonction de management de la qualité en milieu hospitalier\n• Bonne connaissance des recommandations Swissnoso, des mesures ANQ et du paysage sanitaire suisse ; connaissance des exigences Swissmedic, des démarches qualité H+ et de l’art. 58a LAMal.\n• Esprit d’analyse, rigueur, aisance rédactionnelle et sens pédagogique\n• Leadership transversal, capacité à fédérer et à conduire le changement\n• Mobilité entre les sites de Clarens et Saxon NOUS VOUS OFFRONS Un poste clé et transversal, rattaché à la Direction des soins Un environnement à taille humaine, où vos initiatives ont un impact concret Des conditions de travail attractives et des possibilités de formation continue Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup."
-      },
-      "needsRetranslation": false,
-      "location": "Clarens",
-      "canton": "VD",
-      "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/bb52bd53-dd6f-442f-b0e3-214ad46703fb/",
-      "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:04:29.252Z",
-      "addressLocality": "Clarens",
-      "addressRegion": "VD",
-      "streetAddress": "Clarens",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1815",
-      "hiringOrganization": {
-        "name": "Clinique CIC (Saxon & Clarens)"
-      },
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-25",
-      "postedDate": "2026-11-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/fr/application/create/bb52bd53-dd6f-442f-b0e3-214ad46703fb?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
-        ],
-        "en": [
-          "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
-        ],
-        "de": [
-          "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
-        ]
-      },
-      "firstSeenAt": "2026-11-28T21:31:49.226Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:04:29.252Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:17:58.391Z"
     }
   ]
 }
