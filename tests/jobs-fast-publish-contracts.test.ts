@@ -382,6 +382,25 @@ describe("jobs fast-publish missing assets", () => {
     }
   });
 
+  it("defers only the offer whose landscape image is unavailable", async () => {
+    const root = mkdtempSync(join(tmpdir(), "jobs-fast-assets-"));
+    try {
+      symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
+      const dist = withAssets(root);
+      const card = "/og/jobs-landscape/missing-card.webp";
+      writeFileSync(join(dist, "offerta/index.html"), `<meta property="og:image" content="https://frontaliereticino.ch${card}">`);
+      const request = vi.fn(async (url: URL) => new Response(null, {
+        status: url.pathname === card ? 404 : 200,
+      }));
+      const result = await prepareFastJobAssets(root, receipt, [], dist, join(root, "scratch"), true, request);
+      expect([...result.deferredIds]).toEqual(["missing"]);
+      expect(filterAssetDeferredOffers(receipt, result.deferredIds).pages).toEqual([receipt.pages[2]]);
+      expect(request.mock.calls.map(([url]) => url.pathname)).not.toContain("/og/jobs/archive-landing-card.webp");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("removes a deferred destination from related cards while retaining healthy links", () => {
     const deferred = "https://frontaliereticino.ch/offerta/";
     const healthy = "https://frontaliereticino.ch/altra-offerta/";
