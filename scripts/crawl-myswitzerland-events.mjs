@@ -87,6 +87,7 @@ import {
   loadGeocodeCache,
   saveGeocodeCache,
   enrichEventsWithGeoComune,
+  reverseGeocodeCacheKey,
   hasConfidentPrice,
   hasParsedPrice,
   withEventPriceSource,
@@ -157,6 +158,13 @@ const ALGOLIA_DELAY_MS = 120; // between Algolia queries (index enumeration)
 // 1000 ms (tests/crawl-myswitzerland-events.test.ts pins the floor).
 export const DETAIL_DELAY_MS = 1000;
 const RUN_BUDGET_MS = Number(process.env.MYSWITZERLAND_CRAWL_BUDGET_MS) || 8 * 60_000; // per-run wall-clock cap
+const INDEX_BUDGET_MS = Number(process.env.MYSWITZERLAND_INDEX_BUDGET_MS) || 10 * 60_000;
+const configuredMaxNewPerRun = Number(process.env.MYSWITZERLAND_MAX_NEW_PER_RUN);
+// The workflow sets this to 5000 for the first three runs. Removing that
+// workflow setting restores an uncapped index fallback.
+const INDEX_MAX_NEW_PER_RUN = Number.isSafeInteger(configuredMaxNewPerRun) && configuredMaxNewPerRun > 0
+  ? configuredMaxNewPerRun
+  : Infinity;
 // Caps the locale-fallback translation pass that runs AFTER the visit loop.
 // RUN_BUDGET_MS never covered it, so the process routinely outlived its stated
 // budget by ~18min and was killed by crawl-events.yml's timeout-minutes before
@@ -398,6 +406,142 @@ export function extractDateInfo(hit) {
     ...(occurrences === 1 && (first.getUTCHours() || first.getUTCMinutes()) ? { startTime: startParts.time } : {}),
     endDate: endParts.date,
     recurring: occurrences > 1,
+  };
+}
+
+const GENERIC_EVENT_LABELS = {
+  category: new Set(['event', 'evento', 'veranstaltung', 'manifestation', 'other', 'unknown', 'unbekannt']),
+  venue: new Set(['event', 'evento', 'venue', 'location', 'hall', 'sala', 'salle', 'saal', 'unknown', 'unbekannt', 'tba']),
+  organizer: new Set(['organizer', 'organiser', 'organisator', 'organisateur', 'veranstalter', 'promoter', 'unknown', 'unbekannt']),
+  performer: new Set(['artist', 'artista', 'interpreter', 'interpret', 'performer', 'unknown', 'unbekannt']),
+};
+
+function normalizedDetailLabel(value) {
+  const label = typeof value === 'string' ? value : value?.name;
+  return typeof label === 'string'
+    ? label.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLocaleLowerCase('und').replace(/[\s_-]+/gu, ' ')
+    : '';
+}
+
+function hasUsefulDetailValue(field, value) {
+  if (value === undefined || value === null) return false;
+  if (field === 'price') return hasParsedPrice(value);
+  if (field === 'address') {
+    if (typeof value === 'string') return Boolean(value.trim());
+    return ['street', 'postalCode', 'locality'].some((key) => String(value?.[key] || '').trim());
+  }
+  if (field === 'url') {
+    if (typeof value !== 'string' || !value.trim()) return false;
+    try {
+      const parsed = new URL(value, SITE_ORIGIN);
+      if (!['http:', 'https:'].includes(parsed.protocol)) return false;
+      return !/^\/(?:it-ch|en-ch|de-ch|fr-ch)\/?$/u.test(parsed.pathname);
+    } catch {
+      return false;
+    }
+  }
+  if (typeof value === 'string' && !value.trim()) return false;
+  const label = normalizedDetailLabel(value);
+  return Boolean(label) && !GENERIC_EVENT_LABELS[field]?.has(label);
+}
+
+/** Preserve richer fields already published when the index fallback is generic. */
+export function keepDetailFields(previous, next) {
+  if (!previous) return next;
+  const merged = { ...next };
+  if (previous.title !== undefined && previous.title !== null) merged.title = previous.title;
+  if (previous.comune) merged.comune = previous.comune;
+  for (const field of ['price', 'address', 'organizer', 'performer', 'category', 'venue', 'url']) {
+    if (previous[field] !== undefined && previous[field] !== null && !hasUsefulDetailValue(field, next[field])) {
+      merged[field] = previous[field];
+    }
+  }
+  return merged;
+}
+
+/** Select future index rows in date order, retaining existing rows and staging only new ones. */
+export function selectMySwitzerlandIndexFallbackRecords(records, existingEvents, {
+  today = zurichParts(new Date()).date,
+} = {}) {
+  const existingIds = new Set(existingEvents.map((event) => event?.id).filter(Boolean));
+  const candidates = records.flatMap((record, index) => {
+    const primary = LOCALES.map((locale) => record.perLocaleHits?.[locale]).find(Boolean);
+    const dateInfo = extractDateInfo(primary);
+    const title = LOCALES.map((locale) => record.perLocaleHits?.[locale]?.title)
+      .find((value) => typeof value === 'string' && value.trim()) || '';
+    if (!dateInfo || /^\s*TEST[\s-]/u.test(title)) return [];
+
+    const id = eventStableId(SOURCE.key, record.objectID);
+    const existing = existingIds.has(id);
+    const endDate = dateInfo.endDate || dateInfo.startDate;
+    if (!existing && endDate < today) return [];
+    const ended = endDate < today;
+    const nextDate = ended ? '' : dateInfo.startDate < today ? today : dateInfo.startDate;
+    return [{ record, existing, ended, nextDate, index }];
+  }).sort((a, b) => Number(a.ended) - Number(b.ended)
+    || a.nextDate.localeCompare(b.nextDate)
+    || a.index - b.index);
+
+  const recordsToPrepare = candidates.map((candidate) => candidate.record);
+  const eligibleNewCount = candidates.filter((candidate) => !candidate.existing).length;
+  return {
+    records: recordsToPrepare,
+    eligibleNewCount,
+  };
+}
+
+export async function buildMySwitzerlandIndexFallbackEvents(records, existingEvents, prepareEvent, {
+  today = zurichParts(new Date()).date,
+  budgetMs = INDEX_BUDGET_MS,
+  now = Date.now,
+} = {}) {
+  const selection = selectMySwitzerlandIndexFallbackRecords(records, existingEvents, { today });
+  const deadline = now() + budgetMs;
+  const existingById = new Map(existingEvents.map((event) => [event.id, event]));
+  const events = [];
+  let processed = 0;
+  for (const record of selection.records) {
+    if (now() >= deadline) break;
+    processed += 1;
+    const event = await prepareEvent(record, {});
+    if (event) events.push(keepDetailFields(existingById.get(event.id), event));
+  }
+  return {
+    ...selection,
+    events,
+    budgetExpired: processed < selection.records.length,
+  };
+}
+
+/** Keep new index rows only after a commune lookup has a cached response. */
+export function retainGeoResolvedIndexFallbackEvents(events, existingEvents, geocodeCache) {
+  const existingIds = new Set(existingEvents.map((event) => event?.id).filter(Boolean));
+  return events.filter((event) => {
+    if (existingIds.has(event.id) || event.comune || event.canton) return true;
+    const lat = event.geo?.lat;
+    const lng = event.geo?.lng;
+    return Number.isFinite(lat) && Number.isFinite(lng)
+      && Object.hasOwn(geocodeCache, reverseGeocodeCacheKey(lat, lng));
+  });
+}
+
+/** Apply the temporary first-run cap only to new rows ready for publication. */
+export function capMySwitzerlandIndexFallbackEvents(events, existingEvents, maxNewRecords = INDEX_MAX_NEW_PER_RUN) {
+  const existingIds = new Set(existingEvents.map((event) => event?.id).filter(Boolean));
+  const eligibleNewCount = events.filter((event) => !existingIds.has(event.id)).length;
+  const selected = [];
+  let selectedNewCount = 0;
+  for (const event of events) {
+    const existing = existingIds.has(event.id);
+    if (!existing && selectedNewCount >= maxNewRecords) continue;
+    selected.push(event);
+    if (!existing) selectedNewCount += 1;
+  }
+  return {
+    events: selected,
+    eligibleNewCount,
+    selectedNewCount,
+    deferredNewCount: eligibleNewCount - selectedNewCount,
   };
 }
 
@@ -1163,12 +1307,13 @@ async function main() {
   };
 
   let events = [];
-  const visitedRecords = [];
   const detailFailureIds = [];
   let detailOk = 0;
   let detailFail = 0;
   let visited = 0;
   let cursor = startIndex;
+  let indexFallbackSelection = null;
+  let indexFallbackWaitingForGeo = 0;
 
   while (visited < records.length) {
     if (!limit && Date.now() >= deadline) {
@@ -1180,7 +1325,6 @@ async function main() {
 
     if (detailStats.stopped) break;
     const rec = records[cursor];
-    visitedRecords.push(rec);
     const enrichment = await fetchDetailEnrichment(rec.perLocaleHits);
     if (enrichment) detailOk += 1;
     else {
@@ -1204,23 +1348,26 @@ async function main() {
     throw new Error(`[myswitzerland] detail phase stopped (${detailStats.stopped.reason}); batch not written`);
   }
   if (indexOnlyFallback) {
-    // The Algolia rows are independently source-backed. Rebuild every row
-    // visited in this partial batch without any detail enrichment, so a
-    // successful earlier detail page cannot leak detail-only fields into the
-    // explicitly selected fallback mode.
+    // The Algolia rows are independently source-backed. Rebuild the eligible
+    // catalogue in date order without making more detail requests, while
+    // retaining specific fields already present in the published slice.
     console.warn(
       `[myswitzerland] detail phase stopped (${detailStats.stopped.reason}); `
-      + `rebuilding ${visitedRecords.length} event(s) from Algolia index fields only`,
+      + 'switching to the source-backed Algolia index fallback',
     );
-    events = [];
-    for (const rec of visitedRecords) {
-      const event = await prepareEvent(rec, {});
-      if (event) events.push(event);
-    }
+    indexFallbackSelection = await buildMySwitzerlandIndexFallbackEvents(
+      records,
+      existingSlice.events,
+      prepareEvent,
+    );
+    events = indexFallbackSelection.events;
     detailFailureIds.length = 0;
-    detailFailureIds.push(...visitedRecords.map((rec) => eventStableId(SOURCE.key, rec.objectID)));
+    detailFailureIds.push(...events.map((event) => event.id));
     detailOk = 0;
-    detailFail = visitedRecords.length;
+    detailFail = events.length;
+    if (indexFallbackSelection.budgetExpired) {
+      console.log(`[myswitzerland] index fallback budget (${INDEX_BUDGET_MS}ms) reached; saved rows are the nearest dates`);
+    }
   }
 
   const resolved = events.filter((e) => e.comune).length;
@@ -1241,6 +1388,21 @@ async function main() {
     `[myswitzerland] geo fallback: ${geoStats.cantonFilled} canton / ${geoStats.comuneFilled} comune attributed ` +
       `from coordinates (${geoStats.lookups} reverse-geocode lookup(s) this run)`,
   );
+  if (indexOnlyFallback) {
+    const mappedBeforeGeoGate = events.length;
+    events = retainGeoResolvedIndexFallbackEvents(events, existingSlice.events, geocodeCache);
+    indexFallbackWaitingForGeo = mappedBeforeGeoGate - events.length;
+    const staged = capMySwitzerlandIndexFallbackEvents(events, existingSlice.events);
+    events = staged.events;
+    detailFailureIds.length = 0;
+    detailFailureIds.push(...events.map((event) => event.id));
+    detailFail = events.length;
+    console.log(
+      `[myswitzerland] index fallback selected ${staged.selectedNewCount}/`
+      + `${staged.eligibleNewCount} geo-ready new event(s); ${staged.deferredNewCount} staged for a later run`,
+    );
+    console.log(`[myswitzerland] ${indexFallbackWaitingForGeo} new event(s) held until a comune lookup responds`);
+  }
 
   // #3741: the Algolia per-locale search index very often ships the SAME
   // title/description text across it/en/de/fr (the organizer never
@@ -1254,8 +1416,10 @@ async function main() {
     });
   const titleFilled = translatedEvents.filter((e) => e.titleByLocale && LOCALES.every((l) => e.titleByLocale[l])).length;
   console.log(`[myswitzerland] locale-fallback translation: ${titleFilled}/${translatedEvents.length} event(s) now have title in all ${LOCALES.length} locales`);
+  const indexFallbackIds = indexOnlyFallback ? new Set(events.map((event) => event.id)) : null;
   const priceBackfillGroups = indexOnlyFallback
-    ? [indexedPriceBackfills]
+    ? [[...knownPriceBackfills, ...indexedPriceBackfills, ...bookingPriceBackfills]
+      .filter((event) => indexFallbackIds.has(event.id))]
     : [knownPriceBackfills, indexedPriceBackfills, bookingPriceBackfills];
   const freshEvents = mergePriceBackfillRecords(translatedEvents, ...priceBackfillGroups);
 
@@ -1272,6 +1436,14 @@ async function main() {
   saveGeocodeCache(geocodeCache);
 
   if (events.length === 0) {
+    if (indexOnlyFallback && (indexFallbackSelection?.records.length === 0 || indexFallbackSelection?.budgetExpired)) {
+      console.log('[myswitzerland] no eligible index rows to publish this run — keeping the current slice');
+      return;
+    }
+    if (indexOnlyFallback && indexFallbackWaitingForGeo > 0) {
+      console.log('[myswitzerland] index rows are waiting for geo responses — keeping the current slice');
+      return;
+    }
     // Never overwrite a good slice with an empty run. Distinguish three causes:
     //  - the time budget ran out during Algolia enumeration itself, before any
     //    record was even visited (visited===0) → transient, soft-exit 0. This
@@ -1301,7 +1473,7 @@ async function main() {
     freshEvents,
     crawledAt,
     detailFailureIds,
-    detailAttemptCount: visited,
+    detailAttemptCount: indexOnlyFallback ? detailFailureIds.length : visited,
     detailFailureStrategy: indexOnlyFallback ? 'source-backed-index' : 'reuse-or-reject',
     nextIndex: !limit && records.length > 0 ? cursor : null,
     targeted: ids ? { checkpointPath: targetedCheckpointPath, selectionKey: selection.selectionKey } : null,

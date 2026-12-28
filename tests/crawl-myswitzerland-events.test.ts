@@ -23,6 +23,11 @@ import {
   mergeDetailEventMetadata,
   detailEnrichmentReady,
   mapEventRecord,
+  keepDetailFields,
+  selectMySwitzerlandIndexFallbackRecords,
+  buildMySwitzerlandIndexFallbackEvents,
+  retainGeoResolvedIndexFallbackEvents,
+  capMySwitzerlandIndexFallbackEvents,
   parseMySwitzerlandArgs,
   selectMySwitzerlandRecords,
   targetedMySwitzerlandResumeIndex,
@@ -38,6 +43,7 @@ import {
   mergeEventOfferMetadata,
   parseEventPriceText,
 } from '../scripts/lib/event-metadata.mjs';
+import { reverseGeocodeCacheKey } from '../scripts/lib/events-utils.mjs';
 
 // Provenance stamps (owner decision 2026-10-04): only the JSON-LD fields are
 // structured; every other price is recorded with its field but not reliable.
@@ -1421,5 +1427,146 @@ describe('MySwitzerland long source text mapping', () => {
     expect(mapped?.event.description).toBe(lead);
     expect(mapped?.longDescription.descriptionByLocale.it).toBe(content);
     expect(mapped?.event).not.toHaveProperty('longDescription');
+  });
+});
+
+describe('MySwitzerland index-only fallback', () => {
+  const record = (objectID: string, title: string, startDate: string, endDate = startDate) => {
+    const timestamp = (date: string) => `${date.replaceAll('-', '')}T120000Z`;
+    return {
+      objectID,
+      perLocaleHits: {
+        it: {
+          title,
+          url: `/it-ch/events/${objectID}`,
+          place: 'Lugano',
+          applicableDates: {
+            rules: [{ conditions: { from: timestamp(startDate), to: timestamp(endDate) } }],
+          },
+        },
+      },
+    };
+  };
+
+  it('orders by next date, drops old non-owned and uppercase TEST titles, and keeps Test sci Stöckli', () => {
+    const records = [
+      record('later', 'Later event', '2026-07-11'),
+      record('past-new', 'Past new event', '2026-06-01'),
+      record('old-owned', 'Previously published event', '2026-06-01'),
+      record('test-space', 'TEST fixture', '2026-07-04'),
+      record('test-dash', 'TEST-fixture', '2026-07-05'),
+      record('lower-test', 'Test sci Stöckli', '2026-07-06'),
+      record('soon', 'Soon event', '2026-07-03'),
+    ];
+    const existing = [{ id: 'myswitzerland:old-owned' }];
+
+    const selected = selectMySwitzerlandIndexFallbackRecords(records, existing, {
+      today: '2026-07-01',
+    });
+    expect(selected.records.map(({ objectID }) => objectID)).toEqual(['soon', 'lower-test', 'later', 'old-owned']);
+    expect(selected.eligibleNewCount).toBe(3);
+  });
+
+  it('caps the first staged run at 5000 new rows', () => {
+    const records = Array.from({ length: 5002 }, (_, index) =>
+      record(`staged-${index}`, `Staged event ${index}`, '2026-07-03'));
+    const events = records.map(({ objectID }) => ({ id: `myswitzerland:${objectID}` }));
+    const selected = capMySwitzerlandIndexFallbackEvents(events, [], 5000);
+
+    expect(selected.events).toHaveLength(5000);
+    expect(selected).toMatchObject({ eligibleNewCount: 5002, selectedNewCount: 5000, deferredNewCount: 2 });
+  });
+
+  it('keeps existing title, comune, and rich detail fields when index values are missing or generic', () => {
+    const previous = {
+      id: 'myswitzerland:keep',
+      title: 'Titolo già pubblicato',
+      comune: 'Lugano',
+      price: { amount: 25, currency: 'CHF', isFree: false },
+      address: { street: 'Via Roma 1', postalCode: '6900', locality: 'Lugano', region: 'TI' },
+      organizer: { name: 'Organizzatore confermato' },
+      performer: { name: 'Artista confermato' },
+      category: 'Musica',
+      venue: 'Teatro specifico',
+      url: 'https://www.myswitzerland.com/it-ch/events/keep/',
+    };
+    const indexRow = {
+      id: previous.id,
+      title: 'Indice più recente',
+      comune: 'Zurigo',
+      description: 'Descrizione indice mantenuta',
+      price: undefined,
+      address: { region: 'ZH' },
+      organizer: { name: 'Veranstalter' },
+      performer: 'Unknown',
+      category: 'Event',
+      venue: 'Hall',
+      url: 'https://www.myswitzerland.com/it-ch/',
+    };
+
+    expect(keepDetailFields(previous, indexRow)).toMatchObject({
+      title: previous.title,
+      comune: previous.comune,
+      description: indexRow.description,
+      price: previous.price,
+      address: previous.address,
+      organizer: previous.organizer,
+      performer: previous.performer,
+      category: previous.category,
+      venue: previous.venue,
+      url: previous.url,
+    });
+
+    expect(keepDetailFields(previous, {
+      ...indexRow,
+      price: { amount: 40, currency: 'CHF', isFree: false },
+      address: { locality: 'Winterthur' },
+      organizer: { name: 'New organizer' },
+      performer: { name: 'New performer' },
+      category: 'Music workshop',
+      venue: 'Kulturhaus',
+      url: 'https://www.myswitzerland.com/it-ch/events/new-event/',
+    })).toMatchObject({
+      title: previous.title,
+      comune: previous.comune,
+      price: { amount: 40 },
+      address: { locality: 'Winterthur' },
+      organizer: { name: 'New organizer' },
+      performer: { name: 'New performer' },
+      category: 'Music workshop',
+      venue: 'Kulturhaus',
+      url: 'https://www.myswitzerland.com/it-ch/events/new-event/',
+    });
+  });
+
+  it('uses the nearest dates first when the index-processing budget expires', async () => {
+    const records = [
+      record('later', 'Later event', '2026-07-10'),
+      record('soon', 'Soon event', '2026-07-02'),
+      record('next', 'Next event', '2026-07-03'),
+    ];
+    let clock = 0;
+    const fallback = await buildMySwitzerlandIndexFallbackEvents(
+      records,
+      [],
+      async ({ objectID }) => {
+        clock += 3;
+        return { id: `myswitzerland:${objectID}`, title: objectID };
+      },
+      { today: '2026-07-01', budgetMs: 5, now: () => clock },
+    );
+
+    expect(fallback.events.map(({ id }) => id)).toEqual(['myswitzerland:soon', 'myswitzerland:next']);
+    expect(fallback.budgetExpired).toBe(true);
+  });
+
+  it('holds new rows without comune/canton until the reverse-geocode cache records a response', () => {
+    const waiting = { id: 'myswitzerland:waiting', geo: { lat: 46.1, lng: 8.9 } };
+    const confirmedNoComune = { id: 'myswitzerland:no-comune', geo: { lat: 46.2, lng: 8.8 } };
+    const old = { id: 'myswitzerland:already-owned' };
+    const cache = { [reverseGeocodeCacheKey(46.2, 8.8)]: null };
+
+    expect(retainGeoResolvedIndexFallbackEvents([waiting, confirmedNoComune, old], [old], cache))
+      .toEqual([confirmedNoComune, old]);
   });
 });
