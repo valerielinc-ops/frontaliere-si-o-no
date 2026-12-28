@@ -30,15 +30,27 @@ describe('confronto NASpI / cassa di disoccupazione svizzera', () => {
     const { referenceWage, maxMonthly } = naspiAmountsText(locale);
     expect(blocks[1]).toContain(maxMonthly);
     expect(blocks[1]).toMatch(/80\s?%/);
-    const table = blocks[2];
+    const table = blocks[3];
     expect(table).toContain('<caption');
     expect(table.match(/scope="col"/g)).toHaveLength(3);
     expect(table.match(/scope="row"/g)).toHaveLength(8);
     for (const value of [referenceWage, maxMonthly, 'PD U1', '13', '68']) expect(table).toContain(value);
-    expect(blocks[6]).toContain('2026/2359');
+    expect(blocks[7]).toContain('2026/2359');
     // Data del testo del regolamento (S6, D15), non quella della pagina SECO.
-    expect(blocks[6]).toMatch(/\b2\.? (?:novembre|November) 2028/);
-    expect(blocks[7]).toContain(`arbeit.swiss/${locale}/`);
+    expect(blocks[7]).toMatch(/\b2\.? (?:novembre|November) 2028/);
+    expect(blocks[8]).toContain(`arbeit.swiss/${locale}/`);
+  });
+
+  // Schede INPS «NASpI» e «Disoccupazione lavoratori frontalieri», lette il 28-12-2026.
+  it.each(LOCALES)('%s: i quattro passi vengono prima della tabella e ripetono i suoi termini', (locale) => {
+    const [, , steps, table] = renderUnemploymentComparison(PATH, locale)!;
+    const items = steps.match(/<li>.*?<\/li>/g)!;
+    expect(items).toHaveLength(4);
+    expect(items[0]).toContain('PD U1');
+    expect(items[1]).toMatch(/NASpI.*\b68\b/);
+    expect(items[2]).toContain('INPS');
+    expect(items[3]).toMatch(/centro per l’impiego.*\b15\b/);
+    expect(table).toContain('68');
   });
 
   // LADI art. 17, 18, 20, 27 e 32, OADI art. 50; scheda INPS «NASpI», «Decorrenza e durata».
@@ -49,11 +61,11 @@ describe('confronto NASpI / cassa di disoccupazione svizzera', () => {
     ['fr', /huitième jour/, /Un jour d’attente/, 'habitez en Italie, ces règles ne vous concernent pas', 'trois mois', '5 jours'],
   ] as const)('%s: attesa, durata e termini svizzeri senza offrirli a chi abita in Italia', (locale, naspiStart, shortTimeWait, notForItaly, claimDeadline, wait) => {
     const blocks = renderUnemploymentComparison(PATH, locale)!;
-    expect(blocks[2]).toMatch(naspiStart);
-    expect(blocks[2]).toMatch(shortTimeWait);
+    expect(blocks[3]).toMatch(naspiStart);
+    expect(blocks[3]).toMatch(shortTimeWait);
     // 5 e 520 giorni valgono per la disoccupazione totale: mai nella colonna del lavoro ridotto.
-    expect(blocks[2]).not.toContain('520');
-    const resident = blocks[4];
+    expect(blocks[3]).not.toContain('520');
+    const resident = blocks[5];
     expect(resident).toContain(notForItaly);
     for (const value of [claimDeadline, `${wait}</strong>`, '10, 15', '520', '22', '55', '40', '400', '18', '260', '12', '200']) expect(resident).toContain(value);
   });

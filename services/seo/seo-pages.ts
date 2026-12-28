@@ -2179,7 +2179,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-12-23T00:00:00+01:00"
+ "dateModified": "2026-12-28T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -6838,11 +6838,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // ───────────────────────────────────────────────────────────────
 
  'tassa-salute-frontalieri': {
- title: 'Tassa salute frontalieri: contributo SSN e proposta 2027',
+ title: 'Tassa salute frontalieri 2027: chi paga, quanto e da quando',
  h1: 'Tassa salute frontalieri: decreto, regioni e proposta 2027',
- description: 'Tassa salute frontalieri: contributo SSN sul salario netto, attuazione regionale e proposta di bilancio 2027.',
+ description: 'Tassa salute frontalieri: chi la paga, quanto è (3–6% del salario netto; con la manovra 2027 da 30 a 150 euro al mese) e da quando si versa.',
  keywords: 'tassa salute frontalieri, contributo sanitario SSN, vecchi frontalieri, salario netto, quota regionale',
- ogTitle: 'Tassa salute frontalieri: contributo SSN e proposta 2027',
+ ogTitle: 'Tassa salute frontalieri 2027: chi paga, quanto e da quando',
  ogDescription: 'Il decreto sul contributo SSN, l’attuazione regionale e le modifiche proposte nel bilancio 2027.',
  canonicalPath: '/guida-frontaliere/tassa-salute-frontalieri/',
  structuredData: [
@@ -6854,7 +6854,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-12-24",
+ "dateModified": "2026-12-28",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/`,
  "speakable": SPEAKABLE_SECTION

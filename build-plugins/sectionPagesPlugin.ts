@@ -71,6 +71,7 @@ import type { BlogArticleId } from '../services/blogArticleIds';
 import { imageObjectLd } from '../services/seo/imageObjectLd';
 import { articleSourceDate, compareArticleSourceDates } from '../services/articleSourceDates';
 import { inlineScriptJson } from './shared/inlineJsonScript';
+import { PERMIT_G_GUIDE_ID, permitGAnswerHtml } from './shared/permitGGuideLink';
 import { claim } from './sharedWriteRegistry';
 import { sectionPagesEnabled } from './shared/sectionPageOwnership';
 import {
@@ -1043,6 +1044,12 @@ function renderSectionPage(opts: {
   });
 
   const articlesHtml = renderArticleList(articles, locale);
+  // Same rule as the list: the guide is linked only in a language that has it.
+  const permitGuideRow = BLOG_SLUGS[PERMIT_G_GUIDE_ID as BlogArticleId];
+  const permitGuideHtml = section.id === 'lavoro' && permitGuideRow
+    && isArticleLocaleEmitted(permitGuideRow, locale, PERMIT_G_GUIDE_ID, bodyIds)
+    ? permitGAnswerHtml(locale)
+    : '';
 
   const body = `
     <nav class="s-bcr" aria-label="breadcrumb">
@@ -1056,6 +1063,7 @@ function renderSectionPage(opts: {
     </header>
     <section class="s-KZc0LQ">
       <p class="s-inIfXp">${esc(copy.context)}</p>
+      ${permitGuideHtml}
     </section>
     <section class="s-KZc0LQ">
       <h2 style="${H2_STYLE}">${esc(localeCopy.latestLabel)}</h2>

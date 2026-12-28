@@ -31,7 +31,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
   en: {
     'tassa-salute-frontalieri': {
       title: 'Italy’s Health Contribution for Cross-Border Workers',
-      description: 'Italy’s health contribution for cross-border workers: the published decree, regional rules and proposed changes in the 2027 budget bill.',
+      description: 'Italy’s health contribution for cross-border workers: who pays, how much, from when, the published decree and the proposed changes in the 2027 budget.',
     },
     guide: {
       title: 'Complete Cross-Border Guide',
@@ -73,7 +73,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
   de: {
     'tassa-salute-frontalieri': {
       title: 'Italienische Gesundheitsabgabe für Grenzgänger',
-      description: 'Italienische Gesundheitsabgabe für Grenzgänger: veröffentlichtes Dekret, regionale Umsetzung und Vorschlag im Haushaltsentwurf 2027.',
+      description: 'Italienische Gesundheitsabgabe für Grenzgänger: wer zahlt, wie viel, ab wann, veröffentlichtes Dekret und Vorschlag im Haushaltsentwurf 2027.',
     },
     guide: {
       title: 'Vollständiger Grenzgänger-Leitfaden',
@@ -115,7 +115,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
   fr: {
     'tassa-salute-frontalieri': {
       title: 'Contribution santé italienne des frontaliers',
-      description: 'Contribution santé italienne des frontaliers : décret publié, mise en œuvre régionale et changements proposés dans le projet de budget 2027.',
+      description: 'Contribution santé italienne des frontaliers : qui paie, combien, dès quand, décret publié et changements proposés dans le budget 2027.',
     },
     guide: {
       title: 'Guide complet du frontalier',

@@ -123,6 +123,7 @@ import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBan
 import { renderPermitComparison } from './comparisons/permitComparison';
 import { renderTransportComparison } from './comparisons/transportCarFuel';
 import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
+import { permitGAnswerHtml } from './shared/permitGGuideLink';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
@@ -4806,6 +4807,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/guida-frontaliere/permessi-di-lavoro')) {
  editorialBlocks.push(
+ permitGAnswerHtml('it'),
  `Il confronto permessi analizza le differenze operative tra permesso G (frontaliere, 5 anni con contratto superiore a un anno) e permesso B (dimora, 5 anni): tassazione, accesso ai servizi, diritto di soggiorno e implicazioni per la famiglia.`,
  `La scelta tra permesso G e B dipende dalla distanza dal confine, dalla situazione familiare e fiscale, e dalla durata prevista dell'impiego in Svizzera. Lo strumento aiuta a valutare i pro e i contro di ogni scenario.`,
  `Il confronto include anche le implicazioni previdenziali (AVS, LPP, disoccupazione), la differenza nei diritti di soggiorno per familiari e l'impatto sulla tassazione italiana e svizzera.`,
