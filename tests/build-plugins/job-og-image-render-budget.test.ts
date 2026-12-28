@@ -41,6 +41,21 @@ afterEach(() => {
 });
 
 describe('per-job OG render budget', () => {
+  it('returns targeted deferrals without rendering an archive outside the budget', async () => {
+    const workspace = tempDir();
+    const dist = path.join(workspace, 'dist');
+    const result = await renderJobOgImages(ROOT, [job('missing-job', '2026-11-09')], {
+      format: 'landscape',
+      outDir: dist,
+      cacheRoot: path.join(workspace, 'cache'),
+      includeArchive: false,
+      budgetMs: 0,
+    });
+    expect(result.rendered).toBe(0);
+    expect(result.deferredSlugs).toEqual(['missing-job']);
+    expect(fs.existsSync(path.join(dist, 'og/jobs-landscape/archive-landing-card.webp'))).toBe(false);
+  });
+
   it('uses hits first, defers misses safely, protects deferred cache entries, and treats an unset budget as unlimited', async () => {
     const workspace = tempDir();
     const cacheRoot = path.join(workspace, 'cache');

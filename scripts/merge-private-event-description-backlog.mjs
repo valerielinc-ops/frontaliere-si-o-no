@@ -22,6 +22,39 @@ const DEFAULT_SOURCE_DIR = path.resolve('data/events/by-source');
 const DEFAULT_CACHE_PATH = path.resolve('data/events-description-rewrites.json');
 const DEFAULT_MAX_CAS_ATTEMPTS = 3;
 
+/**
+ * Closed list of refusal reasons. Only these codes may reach a public log:
+ * error messages, record ids, fingerprints and source text never do.
+ */
+export const MERGE_REFUSAL_CODES = Object.freeze([
+  'arguments-invalid',
+  'input-unreadable',
+  'input-record-invalid',
+  'input-fingerprint-mismatch',
+  'scope-invalid',
+  'storage-unavailable',
+  'backlog-unreadable',
+  'backlog-record-invalid',
+  'backlog-fingerprint-mismatch',
+  'collapse-guard',
+  'backup-refused',
+  'write-contention',
+  'write-unconfirmed',
+]);
+
+class MergeRefusal extends Error {
+  constructor(refusalCode, message) {
+    super(message);
+    this.refusalCode = refusalCode;
+  }
+}
+
+export function mergeRefusalCode(error) {
+  return error instanceof MergeRefusal && MERGE_REFUSAL_CODES.includes(error.refusalCode)
+    ? error.refusalCode
+    : 'unexpected';
+}
+
 function parseRecordDocument(raw) {
   const source = Buffer.isBuffer(raw) ? raw.toString('utf8') : String(raw ?? '');
   const trimmed = source.trim();
@@ -40,24 +73,23 @@ function safeSourceKey(value) {
   return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(value);
 }
 
-function validateSourceRecord(record, { requireSourceKey = true } = {}) {
+function validateSourceRecord(record, { origin = 'input', requireSourceKey = true } = {}) {
   const id = typeof record?.id === 'string' ? record.id.trim() : '';
   const sourceKey = typeof record?.sourceKey === 'string' ? record.sourceKey.trim() : '';
   const suppliedHash = record?.sourceDescriptionHash;
   if (!id || !isValidSourceDescriptionHash(suppliedHash)) {
-    throw new Error('private event-description record is invalid');
+    throw new MergeRefusal(`${origin}-record-invalid`, 'private event-description record is invalid');
   }
-  if (requireSourceKey && !safeSourceKey(sourceKey)) {
-    throw new Error('private event-description source key is invalid');
-  }
-  if (sourceKey && !safeSourceKey(sourceKey)) {
-    throw new Error('private event-description source key is invalid');
+  if ((requireSourceKey || sourceKey) && !safeSourceKey(sourceKey)) {
+    throw new MergeRefusal(`${origin}-record-invalid`, 'private event-description source key is invalid');
   }
   const computedHash = sourceDescriptionHash({
     description: record.sourceDescription,
     descriptionByLocale: record.sourceDescriptionByLocale,
   });
-  if (computedHash !== suppliedHash) throw new Error('private event-description fingerprint mismatch');
+  if (computedHash !== suppliedHash) {
+    throw new MergeRefusal(`${origin}-fingerprint-mismatch`, 'private event-description fingerprint mismatch');
+  }
   return { ...record, id, ...(sourceKey ? { sourceKey } : {}) };
 }
 
@@ -95,8 +127,18 @@ function readInputDocument(inputPath) {
     return records.length ? { state: 'records', records } : { state: 'empty', records: [] };
   } catch (error) {
     if (error?.code === 'ENOENT') return { state: 'missing', records: [] };
-    throw new Error('private event-description input could not be read or parsed');
+    throw new MergeRefusal('input-unreadable', 'private event-description input could not be read or parsed');
   }
+}
+
+function readBacklogRecords(content) {
+  let records;
+  try {
+    records = parseRecordDocument(content);
+  } catch {
+    throw new MergeRefusal('backlog-unreadable', 'private event-description backlog could not be parsed');
+  }
+  return records.map((record) => validateSourceRecord(record, { origin: 'backlog', requireSourceKey: false }));
 }
 
 function readRewriteCache(cachePath) {
@@ -153,19 +195,27 @@ function currentSourceRecord(record, sourceSnapshots) {
   return { snapshot, event };
 }
 
+/** Why a baseline row leaves the backlog, or null when it stays. */
+function removalReason(record, snapshot, cache) {
+  const event = snapshot.eventsById.get(record.id);
+  if (!event) return 'missing';
+  if (snapshot.endedIds.has(record.id)) return 'ended';
+  if (event.sourceDescriptionHash !== record.sourceDescriptionHash) return 'superseded';
+  return hasApplicableRewrite(event, record, cache) ? 'rewritten' : null;
+}
+
 function mergeRecords({ baseline, incoming, sourceSnapshots, completedSources, cache, todayIso, preserveBaseline }) {
   const output = stableRecordMap(baseline);
+  const removedByReason = { ended: 0, rewritten: 0, superseded: 0, missing: 0 };
   if (!preserveBaseline) {
     for (const [key, record] of output) {
       if (!completedSources.has(record.sourceKey)) continue;
       const snapshot = sourceSnapshots.get(record.sourceKey);
       if (!snapshot) continue;
-      const event = snapshot.eventsById.get(record.id);
-      if (!event || event.sourceDescriptionHash !== record.sourceDescriptionHash || snapshot.endedIds.has(record.id)) {
-        output.delete(key);
-        continue;
-      }
-      if (hasApplicableRewrite(event, record, cache)) output.delete(key);
+      const reason = removalReason(record, snapshot, cache);
+      if (!reason) continue;
+      output.delete(key);
+      removedByReason[reason] += 1;
     }
   }
 
@@ -178,7 +228,17 @@ function mergeRecords({ baseline, incoming, sourceSnapshots, completedSources, c
     if (preserveBaseline && output.has(key)) continue;
     output.set(key, record);
   }
-  return output;
+  return { output, removedByReason };
+}
+
+/**
+ * A finished job is not a loss: rows of ended events and rows whose rewrite is
+ * already applied leave the baseline before the comparison. What remains must
+ * not halve, so a truncated slice or a changed fingerprint still stops the write.
+ */
+function isBacklogCollapse({ baselineSize, outputSize, removedByReason }) {
+  const stillNeeded = baselineSize - removedByReason.ended - removedByReason.rewritten;
+  return outputSize < stillNeeded / 2;
 }
 
 function countsFor(baseline, output, received) {
@@ -222,15 +282,21 @@ export async function mergePrivateEventDescriptionBacklog({
   readSnapshot = readPrivateEventDescriptionSourcesSnapshot,
   upload = uploadPrivateEventDescriptionSources,
 } = {}) {
-  if (!Number.isInteger(maxCasAttempts) || maxCasAttempts < 1) throw new Error('invalid private event-description retry count');
+  if (!Number.isInteger(maxCasAttempts) || maxCasAttempts < 1) {
+    throw new MergeRefusal('arguments-invalid', 'invalid private event-description retry count');
+  }
   const inputDocument = readInputDocument(inputPath);
   const incoming = inputDocument.records.map((record) => validateSourceRecord(record));
   const expectedSources = new Set(expectedSourceKeys);
   const completedSources = new Set(completedSourceKeys);
-  if ([...expectedSources].some((key) => !safeSourceKey(key))) throw new Error('expected source key is invalid');
-  if ([...completedSources].some((key) => !safeSourceKey(key))) throw new Error('completed source key is invalid');
+  if ([...expectedSources].some((key) => !safeSourceKey(key))) {
+    throw new MergeRefusal('scope-invalid', 'expected source key is invalid');
+  }
+  if ([...completedSources].some((key) => !safeSourceKey(key))) {
+    throw new MergeRefusal('scope-invalid', 'completed source key is invalid');
+  }
   if (expectedSources.size && [...completedSources].some((key) => !expectedSources.has(key))) {
-    throw new Error('completed source is outside the declared run scope');
+    throw new MergeRefusal('scope-invalid', 'completed source is outside the declared run scope');
   }
   const partialSourceCount = [...expectedSources].filter((key) => !completedSources.has(key)).length;
   const sourceScope = expectedSources.size ? (partialSourceCount ? 'partial' : 'complete') : 'unspecified';
@@ -241,7 +307,7 @@ export async function mergePrivateEventDescriptionBacklog({
     log(JSON.stringify(counts));
     return { written: false, skipped: true, counts };
   }
-  if (!bucket) throw new Error('private event-description merge dependencies are required');
+  if (!bucket) throw new MergeRefusal('storage-unavailable', 'private event-description merge dependencies are required');
   const recordsForSnapshots = incoming;
   const sourceSnapshots = sourceSnapshotsFor({ sourceDir, records: recordsForSnapshots, completedSources, todayIso });
   const cache = readRewriteCache(cachePath);
@@ -263,9 +329,9 @@ export async function mergePrivateEventDescriptionBacklog({
 
   let preserveBaseline = false;
   for (let attempt = 0; attempt < maxCasAttempts; attempt += 1) {
-    const baseline = parseRecordDocument(snapshot.content).map((record) => validateSourceRecord(record, { requireSourceKey: false }));
+    const baseline = readBacklogRecords(snapshot.content);
     const baselineMap = stableRecordMap(baseline);
-    const output = mergeRecords({
+    const { output, removedByReason } = mergeRecords({
       baseline,
       incoming,
       sourceSnapshots,
@@ -274,10 +340,10 @@ export async function mergePrivateEventDescriptionBacklog({
       todayIso,
       preserveBaseline,
     });
-    const counts = safeSummary(countsFor(baseline, output, incoming.length));
-    if (counts.total < baseline.length / 2) {
+    const counts = safeSummary({ ...countsFor(baseline, output, incoming.length), removedByReason });
+    if (isBacklogCollapse({ baselineSize: baselineMap.size, outputSize: output.size, removedByReason })) {
       log(JSON.stringify(counts));
-      throw new Error('private event-description collapse guard refused the write');
+      throw new MergeRefusal('collapse-guard', 'private event-description collapse guard refused the write');
     }
     if (mapsEqual(baselineMap, output)) {
       log(JSON.stringify(counts));
@@ -285,7 +351,11 @@ export async function mergePrivateEventDescriptionBacklog({
     }
 
     const payload = Buffer.from(serializeRecords(output.values()));
-    await ensureBackup(bucket, snapshot, { object: backlogObject });
+    try {
+      await ensureBackup(bucket, snapshot, { object: backlogObject });
+    } catch (error) {
+      throw new MergeRefusal('backup-refused', error?.message);
+    }
     try {
       await upload(bucket, payload, backlogObject, { expectedGeneration: snapshot.generation });
       log(JSON.stringify(counts));
@@ -299,9 +369,11 @@ export async function mergePrivateEventDescriptionBacklog({
             return { written: true, skipped: false, counts };
           }
         } catch { /* The next scheduled merge will retry from a fresh snapshot. */ }
-        throw new Error('private event-description write outcome could not be confirmed');
+        throw new MergeRefusal('write-unconfirmed', 'private event-description write outcome could not be confirmed');
       }
-      if (attempt + 1 >= maxCasAttempts) throw new Error('private event-description concurrent writes did not settle');
+      if (attempt + 1 >= maxCasAttempts) {
+        throw new MergeRefusal('write-contention', 'private event-description concurrent writes did not settle');
+      }
       try {
         snapshot = await readSnapshot(bucket, backlogObject);
       } catch {
@@ -319,14 +391,23 @@ export async function mergePrivateEventDescriptionBacklog({
       preserveBaseline = true;
     }
   }
-  throw new Error('private event-description merge attempts exhausted');
+  throw new MergeRefusal('write-contention', 'private event-description merge attempts exhausted');
+}
+
+/** Open the private bucket; its error text stays out of the caller's log. */
+export async function openPrivateBacklogBucket(openBucket = privateEventDescriptionBucket) {
+  try {
+    return await openBucket();
+  } catch {
+    throw new MergeRefusal('storage-unavailable', 'private event-description storage could not be opened');
+  }
 }
 
 function optionValue(args, name, fallback = undefined) {
   const index = args.indexOf(name);
   if (index === -1) return fallback;
   const value = args[index + 1];
-  if (!value || value.startsWith('--')) throw new Error(`${name} requires a value`);
+  if (!value || value.startsWith('--')) throw new MergeRefusal('arguments-invalid', `${name} requires a value`);
   return value;
 }
 
@@ -335,7 +416,7 @@ function repeatedOptionValues(args, name) {
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] !== name) continue;
     const value = args[index + 1];
-    if (!value || value.startsWith('--')) throw new Error(`${name} requires a value`);
+    if (!value || value.startsWith('--')) throw new MergeRefusal('arguments-invalid', `${name} requires a value`);
     values.push(value);
   }
   return values;
@@ -360,15 +441,15 @@ async function main(argv = process.argv.slice(2)) {
   }
   return mergePrivateEventDescriptionBacklog({
     ...dependencies,
-    bucket: await privateEventDescriptionBucket(),
+    bucket: await openPrivateBacklogBucket(),
   });
 }
 
 if (isInvokedDirectly(import.meta.url)) {
   try {
     await main();
-  } catch {
-    console.error('[merge-private-event-description-backlog] merge refused; no source text logged');
+  } catch (error) {
+    console.error(`[merge-private-event-description-backlog] merge refused: ${mergeRefusalCode(error)}; no source text logged`);
     process.exitCode = 1;
   }
 }

@@ -59,6 +59,13 @@ const WhatsNewBellLazy = React.lazy(() => import('@/components/community/WhatsNe
 // al massimo sei voci: Statistiche, la sezione meno visitata, vive nel footer.
 const JOBS_NAV_LABEL: Record<Locale, string> = { it: 'Lavoro', en: 'Jobs', de: 'Jobs', fr: 'Emploi' };
 
+const CHIASSO_ROAD_EVENTS_PAGE_PATHS = new Set([
+ '/traffico-dogane/chiasso-brogeda/oggi/',
+ '/en/border-wait/chiasso-brogeda/today/',
+ '/de/wartezeit-grenze/chiasso-brogeda/heute/',
+ '/fr/temps-attente-douane/chiasso-brogeda/aujourd-hui/',
+]);
+
 // ── SafeLazy ────────────────────────────────────────────────────────────────
 // Wraps a NON-CRITICAL lazy widget (popups, ad rails, footer chrome) so a
 // chunk-load failure or render error degrades the widget to `fallback`
@@ -458,6 +465,32 @@ const App: React.FC = () => {
   ? parsePath(window.location.pathname).route
   : null;
  const contextualPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+
+ // The static slot is hidden and has no layout effect. Load its controller
+ // only on the four Chiasso leaf routes; it reads Remote Config first and
+ // requests the public feed only when the coordinator's switch is on.
+ useEffect(() => {
+  if (!CHIASSO_ROAD_EVENTS_PAGE_PATHS.has(contextualPath)) return;
+  const panel = document.querySelector<HTMLElement>('[data-chiasso-road-events-panel]');
+  if (!panel) return;
+  const locale = panel.dataset.roadEventsLocale;
+  if (locale !== 'it' && locale !== 'en' && locale !== 'de' && locale !== 'fr') return;
+  let cancelled = false;
+  let stop: (() => void) | undefined;
+  void import('@/services/chiassoRoadEventsPanel').then(({ loadChiassoRoadEventsPanel }) => {
+   if (cancelled) return;
+   void loadChiassoRoadEventsPanel(panel, locale, { isActive: () => !cancelled }).then((cleanup) => {
+    if (cancelled) cleanup();
+    else stop = cleanup;
+   });
+  }).catch(() => {
+   // The optional panel must never affect the existing static page.
+  });
+  return () => {
+   cancelled = true;
+   stop?.();
+  };
+ }, [contextualPath]);
  // What the served HTML of this very page already showed (H1, copy, FAQ, cards).
  const servedPageFrame = useServedPageFrame(contextualPath, JSON.stringify([
   activeTab,
