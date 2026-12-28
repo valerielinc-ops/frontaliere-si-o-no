@@ -231,24 +231,15 @@ describe('seo source files parse contract (real files)', () => {
     }
   });
 
-  it('keeps dedicated editorial startsWith routes backed by canonical SEO entries', () => {
-    const src = readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8');
-    const entries = parseEntries(src);
-    const required = [
-      '/tasse-e-pensione/ristorni-fiscali',
-      '/vivere-in-ticino/aziende-svizzera-italiana',
-    ];
-    for (const routePrefix of required) {
-      expect(
-        [...entries.keys()].some((canonicalPath) => canonicalPath === `${routePrefix}/`),
-        `dedicated editorial route ${routePrefix} must exist as a canonicalPath`,
-      ).toBe(true);
-      expect(
-        pluginSource.includes(`sourcePathForContent.startsWith('${routePrefix}')`)
-          || pluginSource.includes(`canonicalPath.startsWith('${routePrefix}')`),
-        `dedicated editorial route ${routePrefix} must be selected by the static page plugin`,
-      ).toBe(true);
-    }
+  // The compensation page kept a branch under an address it no longer had: its
+  // text never went out and the page showed the generic one of its section.
+  it('selects every dedicated text by an address that still exists', () => {
+    const addresses = [...parseEntries(readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8')).keys()];
+    const branches = [...pluginSource.matchAll(/else if \(canonicalPath\.startsWith\('(\/[^']+\/[^']+[^/'])'\)\)/g)].map((match) => match[1]);
+    expect(branches.length).toBeGreaterThan(20);
+    // Built without an entry in seo-pages.ts: the quiz tab and the crossings index.
+    const elsewhere = ['/calcola-stipendio/quiz-stipendio', '/guida-frontaliere/tempi-attesa-dogana'];
+    expect(branches.filter((branch) => !addresses.some((address) => address.startsWith(branch)))).toEqual(elsewhere);
   });
 
   it('describes civil holidays as dated schedules with no unsupported ticket or performer metadata', () => {

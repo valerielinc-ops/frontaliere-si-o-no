@@ -4471,24 +4471,25 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  ristorni: {
- title: 'Ristorni fiscali: importo 2025 e regole',
- description: 'Ristorni fiscali: CHF 50.221.177 per l’anno fiscale 2025, comunicati il 18 dicembre 2026. Chi versa il 40%, chi lo riceve e cosa è successo nel 2026.',
+ title: 'Ristorni Fiscali Frontalieri 2026: Importo e Novità',
+ description: 'Ristorni dei frontalieri: il Ticino versa 50’221’177 franchi per l’anno fiscale 2025. Chi paga il 40%, chi lo riceve e l’intesa del 18 dicembre 2026.',
  keywords: 'ristorni fiscali frontalieri, compensi fiscali svizzera italia, ristorni comuni italiani, ristorni como varese, ristorni frontalieri importo',
- ogTitle: 'Ristorni Fiscali Frontalieri | Come Funzionano',
- ogDescription: 'CHF 50.221.177 per l’anno fiscale 2025: importo comunicato il 18 dicembre 2026 e regole dei ristorni fiscali.',
+ ogTitle: 'Ristorni Fiscali Frontalieri 2026: Importo e Novità',
+ ogDescription: 'Il Ticino versa 50’221’177 franchi per l’anno fiscale 2025. Chi paga il 40%, chi lo riceve e l’intesa del 18 dicembre 2026.',
  canonicalPath: '/tasse-e-pensione/ristorni-fiscali/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Dataset",
- "name": "Ristorni fiscali del Ticino, anno fiscale 2025",
+ "name": "Ristorni fiscali del Cantone Ticino, anno fiscale 2025",
  "url": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/`,
- "description": "Importo dei ristorni del Cantone Ticino relativo all’anno fiscale 2025, annunciato dalla Regione Lombardia il 18 dicembre 2026 e verificato il 28 dicembre 2026.",
- "isBasedOn": [{ "@type": "CreativeWork", "name": "Regione Lombardia: lettera d’intenti e ristorni frontalieri", "url": "https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" }],
+ "description": "Importo dei ristorni che il Cantone Ticino versa per l'anno fiscale 2025, comunicato dalla Regione Lombardia il 18 dicembre 2026.",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Regione Lombardia: intesa con il Ticino sui ristorni dei frontalieri", "url": "https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" }],
+ "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2025/2025",
- "creator": { "@type": "Organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "variableMeasured": [
- { "@type": "PropertyValue", "name": "Importo annunciato", "value": "CHF 50,221,177" }
+ { "@type": "PropertyValue", "name": "Importo dei ristorni", "value": 50221177, "unitText": "CHF" }
  ],
  "distribution": [{ "@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/` }]
  },
@@ -4496,6 +4497,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "Quanto versa il Ticino di ristorni?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "50'221'177 franchi per l'anno fiscale 2025. Il Cantone li aveva sospesi in via cautelativa e li versa dopo la lettera d'intenti firmata con la Regione Lombardia il 18 dicembre 2026."
+ }
+ },
  {
  "@type": "Question",
  "name": "Cosa sono i ristorni fiscali per frontalieri?",

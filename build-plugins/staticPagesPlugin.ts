@@ -4495,14 +4495,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Tra gli scenari più richiesti: il passaggio da single a coniugato (che modifica la tabella dell'imposta alla fonte da A0 a C0-C5), il trasferimento da un comune entro 20 km a uno oltre 20 km dal confine (che richiede di rivalutare le condizioni fiscali dell’accordo), e la riduzione dal 100% al 80% di lavoro (che incide su contributi AVS, LPP e soglie IRPEF in Italia).`,
  `Il risultato mostra il confronto diretto tra la situazione attuale e quella ipotetica, con il delta netto in CHF e in EUR. Puoi anche esportare i risultati in PDF per condividerli con il tuo commercialista o consulente fiscale.`,
  );
- } else if (canonicalPath.startsWith('/calcola-stipendio/confronta-stipendi')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Confronto stipendi Ticino vs Italia</h2>`,
- `Il comparatore di stipendi mette a confronto la retribuzione netta dello stesso ruolo in Ticino (CHF) e in Lombardia/Piemonte (EUR), considerando tassazione, contributi e costo della vita in entrambi i paesi.`,
- `<h2 class="s-o3IET6">Costi indiretti del frontaliere nel confronto</h2>`,
- `I dati di riferimento provengono da statistiche salariali reali per settore e livello di esperienza, integrati con le aliquote fiscali e contributive vigenti in Svizzera e Italia per il 2026.`,
- `Il confronto include costi indiretti tipici del frontaliere (trasporto, cassa malati, cambio valuta) per dare un quadro completo del vantaggio economico netto di lavorare in Svizzera rispetto a un impiego equivalente in Italia.`,
- );
  } else if (canonicalPath.startsWith('/calcola-stipendio/quiz-stipendio')) {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Quiz fiscale per frontalieri</h2>`,
@@ -4615,12 +4607,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Puoi controllare le trattenute nel <a href="/calcola-stipendio/">simulatore dello stipendio da frontaliere</a>, approfondire il credito d’imposta nella <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulazione per nuovi frontalieri</a> e stimare manutenzione e usura nel <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore del costo auto</a>. Per confrontare altre opportunità consulta le <a href="/cerca-lavoro-ticino/">offerte di lavoro in Ticino</a>.`,
  `Fonti: <a href="https://www4.ti.ch/dfe/dipartimento/" rel="noopener">Divisione delle contribuzioni del Ticino</a>, <a href="https://www.estv.admin.ch/it/italia" rel="noopener">AFC, accordo con l’Italia</a>, <a href="https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-aliquote-e-scaglioni" rel="noopener">Agenzia delle Entrate, aliquote IRPEF</a> e <a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html" rel="noopener">INPS, limiti contributivi 2026</a>. Lo strumento interattivo usa il cambio CHF/EUR del sito, rilevato da <a href="https://twelvedata.com/" rel="noopener">TwelveData</a>.`,
  );
- } else if (canonicalPath.startsWith('/compara-servizi/costo-auto')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Costo auto per frontalieri: Svizzera vs Italia</h2>`,
- `Il calcolatore del costo auto confronta le spese annuali di possedere e usare un veicolo in Svizzera e in Italia, includendo assicurazione RC, bollo/imposta di circolazione, manutenzione, carburante e pedaggi.`,
- `Per i frontalieri che attraversano quotidianamente il confine, le targhe svizzere e italiane comportano costi differenti: l'assicurazione svizzera copre la circolazione in tutta Europa, ma i premi possono superare i 1500 CHF/anno.`,
- );
  } else if (canonicalPath.startsWith('/compara-servizi/')) {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Comparatori per frontalieri Svizzera-Italia</h2>`,
@@ -4648,7 +4634,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Il simulatore confronta anche scenari con diversi orizzonti temporali e rendimenti, permettendo di visualizzare l'effetto dell'interesse composto e dell'agevolazione fiscale sul lungo periodo.`,
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="https://www.bsv.admin.ch" rel="noopener">Ufficio federale delle assicurazioni sociali (UFAS)</a></p>`,
  );
- } else if (canonicalPath.startsWith('/tasse-e-pensione/crediti-imposta')) {
+ } else if (canonicalPath.startsWith('/tasse-e-pensione/credito-imposta')) {
  editorialBlocks.push(
  `Il calcolatore dei crediti d'imposta determina il credito per imposte pagate all'estero (Art. 165 TUIR) applicabile nella dichiarazione italiana, evitando la doppia imposizione sul reddito da lavoro svizzero.`,
  `Con l'Accordo del 2020, applicato dal 2024, l'Italia tassa il reddito dei nuovi frontalieri con una franchigia di 10.000 EUR e riconosce un credito per l'imposta alla fonte svizzera pagata, fino a concorrenza dell'imposta italiana dovuta.`,
@@ -4672,41 +4658,16 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<p class="s-tTvoK-">Fonti normative: <a class="s-OsohZU" href="${estvHomeUrl}" rel="noopener">Amministrazione federale delle contribuzioni (AFC)</a> · <a class="s-OsohZU" href="https://www.agenziaentrate.gov.it/portale/" rel="noopener">Agenzia delle Entrate</a> · Accordo CH-IT 23.12.2020 (RS 0.642.045.43)</p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/ristorni-fiscali')) {
- const ristorniCopy = {
-  it: {
-   heading: 'Ristorni: chi versa e chi riceve', year: 'Anno fiscale', amount: 'Importo annunciato', source: 'Fonte e data',
-   related: 'Altri approfondimenti:', article1: 'guida ai ristorni fiscali', article2: 'lo scontro tra Ticino e Lombardia sui ristorni',
-   rules: 'I Cantoni Ticino, Grigioni e Vallese versano all’Italia una compensazione pari al 40% del gettito fiscale riferito ai vecchi frontalieri dell’articolo 9 dell’Accordo del 23 dicembre 2020. L’aliquota resta al 40% fino all’anno fiscale 2033. I beneficiari sono i Comuni italiani di confine, non i lavoratori. Per i nuovi frontalieri assunti dal 17 luglio 2023 l’imposta svizzera alla fonte è l’80% di quella ordinaria: una regola distinta dai ristorni.',
-   news: 'Il 18 dicembre 2026 Regione Lombardia e Cantone Ticino hanno firmato una lettera d’intenti e istituito un tavolo tecnico, con l’obiettivo di raggiungere un’intesa entro aprile 2027. La Regione ha indicato che il Ticino procederà al versamento dell’importo 2025, sospeso in via cautelativa.', checked: 'verificato il 28 dicembre 2026',
-  },
-  en: {
-   heading: 'Tax compensation: who pays and who receives it', year: 'Tax year', amount: 'Announced amount', source: 'Source and date',
-   related: 'Related articles:', article1: 'guide to tax compensation', article2: 'the Ticino-Lombardy dispute over compensation',
-   rules: 'The Cantons of Ticino, Graubünden and Valais pay Italy compensation equal to 40% of tax revenue from former frontier workers covered by Article 9 of the Agreement of 23 December 2020. The rate remains 40% through tax year 2033. Italian border municipalities receive the funds, not workers. For people hired as new frontier workers from 17 July 2023, Swiss withholding tax is 80% of the ordinary rate; this is separate from the compensation.',
-   news: 'On 18 December 2026, Lombardy and Canton Ticino signed a letter of intent and set up a technical panel, aiming for an agreement by April 2027. Lombardy reported that Ticino would pay the announced 2025 amount, which had been withheld as a precaution.', checked: 'checked 28 December 2026',
-  },
-  de: {
-   heading: 'Grenzgänger-Ausgleich: Wer zahlt und wer erhält ihn?', year: 'Steuerjahr', amount: 'Angekündigter Betrag', source: 'Quelle und Datum',
-   related: 'Weitere Beiträge:', article1: 'Erklärung zum Grenzgänger-Ausgleich', article2: 'der Streit zwischen Tessin und Lombardei um den Ausgleich',
-   rules: 'Die Kantone Tessin, Graubünden und Wallis zahlen Italien einen Ausgleich von 40 % der Steuererträge aus ehemaligen Grenzgängern nach Artikel 9 des Abkommens vom 23. Dezember 2020. Der Satz bleibt bis zum Steuerjahr 2033 bei 40 %. Empfänger sind italienische Grenzgemeinden, nicht die Arbeitnehmenden. Für ab dem 17. Juli 2023 neu eingestellte Grenzgänger beträgt die Schweizer Quellensteuer 80 % des ordentlichen Satzes; diese Regel ist vom Ausgleich getrennt.',
-   news: 'Am 18. Dezember 2026 unterzeichneten die Lombardei und der Kanton Tessin eine Absichtserklärung und setzten eine technische Arbeitsgruppe ein; eine Einigung ist bis April 2027 angestrebt. Die Lombardei meldete, dass das Tessin den angekündigten Betrag für 2025 überweisen werde, der vorsorglich zurückbehalten worden war.', checked: 'geprüft am 28. Dezember 2026',
-  },
-  fr: {
-   heading: 'Compensation fiscale : qui paie et qui en bénéficie ?', year: 'Année fiscale', amount: 'Montant annoncé', source: 'Source et date',
-   related: 'À lire aussi :', article1: 'guide sur la compensation des frontaliers', article2: 'le différend Tessin-Lombardie sur la compensation',
-   rules: 'Les cantons du Tessin, des Grisons et du Valais versent à l’Italie une compensation égale à 40 % des recettes fiscales provenant des anciens frontaliers visés par l’article 9 de l’Accord du 23 décembre 2020. Le taux reste à 40 % jusqu’à l’année fiscale 2033. Les bénéficiaires sont les communes italiennes frontalières, pas les travailleurs. Pour les nouveaux frontaliers engagés à partir du 17 juillet 2023, l’impôt suisse à la source correspond à 80 % du taux ordinaire ; cette règle est distincte de la compensation.',
-   news: 'Le 18 décembre 2026, la Lombardie et le Canton du Tessin ont signé une lettre d’intention et créé une table technique, avec l’objectif d’un accord d’ici avril 2027. La Lombardie a indiqué que le Tessin verserait le montant annoncé pour 2025, retenu auparavant par précaution.', checked: 'vérifié le 28 décembre 2026',
-  },
- }[locale as 'it' | 'en' | 'de' | 'fr'];
+ // Italian only: the other languages have their own SECTION_EDITORIAL entry for this page.
  editorialBlocks.push(
- `<h2 class="s-o3IET6">${ristorniCopy.heading}</h2>`,
- `<p>${ristorniCopy.rules}</p>`,
- `<p>${locale === 'en' ? 'Tax rules source' : locale === 'de' ? 'Quelle zu den Steuerregeln' : locale === 'fr' ? 'Source des règles fiscales' : 'Fonte normativa'}: <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">${locale === 'en' ? 'Swiss Federal Tax Administration, Italy-Switzerland agreement factsheet' : locale === 'de' ? 'Eidgenössische Steuerverwaltung, Merkblatt zum Abkommen Schweiz-Italien' : locale === 'fr' ? 'Administration fédérale des contributions, fiche sur l’accord Suisse-Italie' : 'AFC, scheda informativa sull’Accordo Italia-Svizzera'}</a>; ${ristorniCopy.checked}.</p>`,
- `<h2 class="s-o3IET6">${locale === 'en' ? 'Latest announced amount' : locale === 'de' ? 'Letzter angekündigter Betrag' : locale === 'fr' ? 'Dernier montant annoncé' : 'Ultimo importo comunicato'}</h2>`,
- `<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="text-left">${ristorniCopy.year}</th><th class="text-left">${ristorniCopy.amount}</th><th class="text-left">${ristorniCopy.source}</th></tr></thead><tbody><tr><th class="text-left" scope="row">2025</th><td>CHF 50.221.177</td><td><a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">${locale === 'en' ? 'Region of Lombardy, 18 December 2026' : locale === 'de' ? 'Region Lombardei, 18. Dezember 2026' : locale === 'fr' ? 'Région Lombardie, 18 décembre 2026' : 'Regione Lombardia, 18 dicembre 2026'}</a>; ${ristorniCopy.checked}</td></tr></tbody></table></div>`,
- `<h2 class="s-o3IET6">${locale === 'en' ? 'What happened in 2026' : locale === 'de' ? 'Was 2026 geschah' : locale === 'fr' ? 'Ce qui s’est passé en 2026' : 'Che cosa è successo nel 2026'}</h2>`,
- `<p>${ristorniCopy.news} <a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">${locale === 'en' ? 'Region of Lombardy, 18 December 2026' : locale === 'de' ? 'Region Lombardei, 18. Dezember 2026' : locale === 'fr' ? 'Région Lombardie, 18 décembre 2026' : 'Regione Lombardia, 18 dicembre 2026'}</a>; ${ristorniCopy.checked}.</p>`,
- `<p>${ristorniCopy.related} <a href="/articoli-frontaliere/ristorni-fiscali-frontaliere/">${ristorniCopy.article1}</a> · <a href="/articoli-frontaliere/ristorni-frontalieri-scontro-ticino-lombardia-tassa-salute/">${ristorniCopy.article2}</a>.</p>`,
+ `<h2 class="s-o3IET6">Quanto versa il Ticino: ultimo importo comunicato</h2>`,
+ `<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="text-left">Anno fiscale</th><th class="text-left">Importo</th><th class="text-left">Fonte</th></tr></thead><tbody><tr><th class="text-left" scope="row">2025</th><td>50’221’177 franchi</td><td><a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">Regione Lombardia, 18 dicembre 2026</a>; letto il 28 dicembre 2026</td></tr></tbody></table></div>`,
+ `<h2 class="s-o3IET6">Che cosa è successo nel 2026</h2>`,
+ `<p>Il Cantone Ticino aveva sospeso in via cautelativa i ristorni dell’anno fiscale 2025. Il 18 dicembre 2026 Regione Lombardia e Cantone Ticino hanno firmato una lettera d’intenti: un tavolo tecnico cercherà un’intesa entro aprile 2027 e il Cantone versa l’importo sospeso (<a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">comunicato della Regione Lombardia</a>).</p>`,
+ `<h2 class="s-o3IET6">Chi versa e chi riceve</h2>`,
+ `<p>Versano i Cantoni Ticino, Grigioni e Vallese: il 40% dell’imposta alla fonte pagata dai vecchi frontalieri, quelli dell’articolo 9 dell’Accordo del 23 dicembre 2020. La quota resta al 40% fino all’anno fiscale 2033, poi i ristorni finiscono. I soldi vanno ai Comuni italiani di confine, non ai lavoratori, e non cambiano l’imposta sulla busta paga.</p>`,
+ `<p>I nuovi frontalieri, assunti dal 17 luglio 2023, non generano ristorni: la Svizzera trattiene l’80% dell’imposta alla fonte ordinaria e il resto si paga in Italia. Fonte delle regole: <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">Amministrazione federale delle contribuzioni, scheda sull’Accordo Svizzera-Italia</a>, letta il 28 dicembre 2026.</p>`,
+ `<p>Per approfondire: <a href="/articoli-frontaliere/ristorni-fiscali-frontaliere/">guida ai ristorni fiscali</a> e <a href="/articoli-frontaliere/ristorni-frontalieri-scontro-ticino-lombardia-tassa-salute/">lo scontro tra Ticino e Lombardia su ristorni e tassa sulla salute</a>.</p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/festivita-ticino')) {
  editorialBlocks.push(
@@ -4879,7 +4840,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<ul class="s-4FiAM7">${valichiAnchors}</ul>`,
  );
  }
- } else if (canonicalPath.startsWith('/guida-frontaliere/trasferimento-auto')) {
+ } else if (canonicalPath.startsWith('/guida-frontaliere/trasferire-auto-svizzera')) {
  editorialBlocks.push(
  `La guida al trasferimento dell'auto copre le procedure per immatricolare un veicolo italiano in Svizzera e viceversa: sdoganamento, controllo tecnico MFK, assicurazione e tempistiche necessarie per la reimmatricolazione.`,
  `Per i frontalieri che usano un veicolo con targa italiana, vengono spiegate le regole di circolazione in Svizzera: limiti temporali, assicurazione valida per la Svizzera, contravvenzioni e casi particolari con veicolo aziendale.`,
@@ -5167,23 +5128,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Ogni risposta include riferimenti normativi aggiornati e link diretti ai simulatori del sito per calcolare l'impatto sulla propria situazione specifica.`,
  `Le domande sono organizzate per tema — fiscale, previdenziale, sanitario, amministrativo — e vengono aggiornate periodicamente in base alle novità legislative e ai quesiti più ricorrenti della community.`,
  );
- } else if (canonicalPath.startsWith('/vivere-in-ticino/operatori-telefonici')) {
- editorialBlocks.push(
- `Il confronto operatori telefonici analizza le offerte mobili più convenienti per chi vive in Italia e lavora in Svizzera: copertura roaming, piani transfrontalieri, costi di chiamata e dati nelle zone di confine.`,
- `Per i frontalieri, la connettività mobile è critica: servono copertura in entrambi i paesi, nessun costo extra per il roaming quotidiano e opzioni flessibili per navigazione dati durante il pendolarismo.`,
- );
- } else if (canonicalPath.startsWith('/vivere-in-ticino/spesa-e-shopping')) {
- editorialBlocks.push(
- `Il confronto della spesa dipende da prodotti, negozio, cambio CHF-EUR e data: per un risultato utile occorre confrontare lo stesso paniere con prezzi aggiornati presso i rivenditori scelti.`,
- `Non esiste una percentuale di risparmio valida per tutti. Prima di acquistare oltre confine, confronta prezzi e cambio per i prodotti che compri abitualmente e verifica le regole doganali applicabili.`,
- );
- } else if (canonicalPath.startsWith('/vivere-in-ticino/costo-della-vita')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Costo della vita per frontalieri</h2>`,
- `Nell'indice Eurostat 2025 dei livelli dei prezzi per i consumi delle famiglie (media UE=100), la Svizzera è circa 171 e l'Italia circa 100. È un confronto nazionale basato sulle parità di potere d'acquisto: non misura i singoli affitti a Lugano o Como né il budget di una specifica famiglia. <a href="https://ec.europa.eu/eurostat/databrowser/view/tec00120/default/table?lang=en" rel="noopener">Fonte e dati Eurostat</a>.`,
- `<h2 class="s-o3IET6">Permesso G vs B: impatto sul costo della vita</h2>`,
- `Non esiste una percentuale di risparmio valida per tutti. Confronta il canone della città scelta, le spese del nucleo, la copertura sanitaria, il tragitto e la frequenza del pendolarismo. Il permesso di soggiorno e la categoria fiscale del frontaliere sono aspetti distinti: per le regole applicabili consulta le <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">FAQ ufficiali dell'AFC</a>.`,
- );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/aziende-svizzera-italiana')) {
  // H.5: settori, dimensioni, salari medi
  editorialBlocks.push(
@@ -5248,16 +5192,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Come fare il conto sulla tua tratta</h2>`,
  `<ol class="s-F2hp6o"><li>Conta i giorni in cui vai davvero in sede ogni mese.</li><li>Cerca il prezzo dell’abbonamento per la tua relazione sul calcolatore Arcobaleno.</li><li>Moltiplica i chilometri del mese per il consumo della tua auto e per il prezzo del carburante.</li><li>Aggiungi parcheggio, vignetta e una quota per usura e assicurazione.</li></ol>`,
  `Per la parte auto usa il <a class="s-OsohZU" href="/guida-frontaliere/costo-auto-pendolare/">calcolatore del costo dell’auto per pendolari</a>. Se stai valutando un’offerta, inserisci il trasporto nel <a class="s-OsohZU" href="/compara-servizi/confronta-offerte-lavoro/">comparatore di offerte di lavoro</a>.`,
- );
- } else if (canonicalPath.startsWith('/vivere-in-ticino/asili-nido')) {
- editorialBlocks.push(
- `Il comparatore asili nido elenca un campione di strutture per l’infanzia in Ticino, con fasce di retta, orari e liste d’attesa indicativi.`,
- `Per le famiglie frontaliere con figli piccoli, la scelta dell’asilo nido è determinante: in Ticino come in Italia la retta dipende dal comune, dalla struttura e dal reddito familiare. Prima di confrontare chiedi il tariffario aggiornato.`,
- );
- } else if (canonicalPath.startsWith('/vivere-in-ticino/ristrutturazioni')) {
- editorialBlocks.push(
- `Il calcolatore ristrutturazioni confronta i costi di interventi edilizi tra Svizzera e Italia, tenendo conto delle detrazioni fiscali italiane (bonus 50 %, Ecobonus 65 %) e degli incentivi cantonali ticinesi.`,
- `Per i frontalieri proprietari di immobili, le detrazioni italiane per ristrutturazione e risparmio energetico possono essere portate in detrazione nella dichiarazione dei redditi, riducendo significativamente il costo netto dell'intervento.`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/vivere-in-italia')) {
  editorialBlocks.push(

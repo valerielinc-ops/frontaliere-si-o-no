@@ -4834,19 +4834,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
     }
   },
 
- "Quanto ha versato il Ticino nel 2026?": {
- en: {
- q: "How much did Ticino pay in 2026?",
- a: "On 18 December 2026, the Region of Lombardy reported that Canton Ticino would pay CHF 50,221,177 for tax year 2025, previously withheld as a precaution. This figure relates to tax year 2025, not the overall 2026 compensation total. Source checked 28 December 2026: https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/"
- },
- de: {
- q: "Wie viel hat das Tessin 2026 überwiesen?",
- a: "Am 18. Dezember 2026 meldete die Region Lombardei, dass der Kanton Tessin CHF 50.221.177 für das Steuerjahr 2025 überweisen werde; dieser Betrag war vorsorglich zurückbehalten worden. Die Zahl betrifft das Steuerjahr 2025, nicht die Gesamtsumme des Ausgleichs 2026. Quelle, geprüft am 28. Dezember 2026: https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/"
- },
- fr: {
- q: "Quel montant le Tessin a-t-il versé en 2026 ?",
- a: "Le 18 décembre 2026, la Région Lombardie a indiqué que le Canton du Tessin verserait CHF 50 221 177 pour l’année fiscale 2025, somme auparavant retenue par précaution. Ce montant concerne l’année fiscale 2025, et non le total des compensations de 2026. Source vérifiée le 28 décembre 2026 : https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/"
- }
+ "Quanto versa il Ticino di ristorni?": {
+  en: { q: "How much tax compensation does Ticino pay?", a: "CHF 50,221,177 for tax year 2025. The canton had withheld it as a precaution and pays it after the letter of intent signed with the Region of Lombardy on 18 December 2026." },
+  de: { q: "Wie viel Ausgleich zahlt das Tessin?", a: "50’221’177 Franken für das Steuerjahr 2025. Der Kanton hatte den Betrag vorsorglich zurückbehalten und überweist ihn nach der Absichtserklärung, die er am 18. Dezember 2026 mit der Region Lombardei unterzeichnet hat." },
+  fr: { q: "Combien le Tessin verse-t-il de compensation ?", a: "50’221’177 francs pour l’année fiscale 2025. Le canton avait suspendu ce montant par précaution et le verse après la lettre d’intention signée avec la Région Lombardie le 18 décembre 2026." }
  },
  "Quante aziende del Ticino stanno assumendo?": {
  en: {
