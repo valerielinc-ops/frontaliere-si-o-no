@@ -8,10 +8,7 @@ import {
 
 const rootDir = process.cwd();
 const outputDir = process.argv[2];
-const format = process.argv[3] ?? 'portrait';
-if (!outputDir || (format !== 'portrait' && format !== 'landscape')) {
-  throw new Error('usage: prepare-job-og-cache-prewarm.ts <output-directory> [portrait|landscape]');
-}
+if (!outputDir) throw new Error('usage: prepare-job-og-cache-prewarm.ts <output-directory>');
 
 const jobsPath = path.join(rootDir, 'data/jobs.json');
 const parsed = readJsonFile(jobsPath) as unknown;
@@ -24,13 +21,13 @@ if (!Array.isArray(jobs) || jobs.length === 0) {
 
 const shardCount = 4;
 const shards = Array.from({ length: shardCount }, () => [] as JobMinimal[]);
-const missing = findMissingJobOgImageJobs(rootDir, jobs, undefined, format);
+const missing = findMissingJobOgImageJobs(rootDir, jobs);
 missing.jobs.forEach((job, index) => shards[index % shardCount].push(job));
 mkdirSync(outputDir, { recursive: true });
 for (let shard = 0; shard < shardCount; shard += 1) {
   writeFileSync(
     path.join(outputDir, `shard-${shard}.json`),
-    `${JSON.stringify({ jobs: shards[shard], includeArchive: shard === 0 && missing.archiveMissing, format })}\n`,
+    `${JSON.stringify({ jobs: shards[shard], includeArchive: shard === 0 && missing.archiveMissing })}\n`,
   );
 }
 

@@ -41,11 +41,7 @@ import { facebookUrl, FACEBOOK_CAMPAIGN_JOB } from './lib/facebook-links.mjs';
 import { SOCIAL_REDIRECT_ORIGIN, socialRedirectKey } from './lib/social-redirect-links.mjs';
 import { isGeneratedSocialCopyMode, loadSocialCopyPack, releaseUnpublishedSocialCopyAssignmentBestEffort, selectSocialCopyForPublish, socialCopyLedgerFields, socialCopyTrackingContent } from './lib/social-copy-pack.mjs';
 import { getItalianJobTitle } from '../build-plugins/shared/italianJobTitle.mjs';
-import {
-  JOB_OG_IMAGE_VERSION,
-  JOB_OG_LANDSCAPE_IMAGE_VERSION,
-  JOB_OG_LANDSCAPE_PATH,
-} from '../build-plugins/shared/jobOgImageVersion.mjs';
+import { JOB_OG_IMAGE_VERSION } from '../build-plugins/shared/jobOgImageVersion.mjs';
 import {
   markSocialPublishReservationPublished,
   refreshSocialPublishReservation,
@@ -696,10 +692,6 @@ export async function rescrapeOgAndVerify(fetchImpl, url, token, warn = () => {}
           if (!imageUrl) return false;
           try {
             const parsedImageUrl = new URL(imageUrl);
-            const landscape = options.landscapePreview;
-            if (landscape && isTrustedFacebookJobImageUrl(imageUrl, landscape.path, JOB_OG_LANDSCAPE_IMAGE_VERSION)) {
-              return true;
-            }
             if (options.requiredImagePath && parsedImageUrl.pathname !== options.requiredImagePath) return false;
             if (options.requiredImageVersion
               && parsedImageUrl.searchParams.get('v') !== options.requiredImageVersion) return false;
@@ -1108,7 +1100,6 @@ export async function run(opts = {}) {
     const imageUrl = await rescrapeOgAndVerify(fetchImpl, link, token, warn, {
       requiredImagePath,
       requiredImageVersion: JOB_OG_IMAGE_VERSION,
-      landscapePreview: { path: requiredImagePath.replace('/og/jobs/', `${JOB_OG_LANDSCAPE_PATH}/`) },
       rejectFallbackTitle: true,
       requireTrustedImageHost: true,
       returnImageUrl: true,
@@ -1119,16 +1110,11 @@ export async function run(opts = {}) {
       await releasePublishReservation(p, 'image preflight failure');
       return false;
     }
-    // The link preview can be a landscape card. The photo post still uses
-    // the portrait for the same slug, photo selection and employer logo.
-    const portraitUrl = new URL(imageUrl);
-    portraitUrl.pathname = requiredImagePath;
-    portraitUrl.searchParams.set('v', JOB_OG_IMAGE_VERSION);
     unpublishedPhotoId = await uploadFacebookPhotoImpl({
       fetchImpl,
       pageId,
       token,
-      imageUrl: portraitUrl.href,
+      imageUrl,
       requiredImagePath,
     });
     if (!unpublishedPhotoId) throw new Error('Facebook photo upload returned no media ID');
