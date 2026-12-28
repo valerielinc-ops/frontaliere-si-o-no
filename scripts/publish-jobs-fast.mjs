@@ -15,6 +15,7 @@ import {
 import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
+import { readMedimeoWorkplaceContinuity } from "./lib/medimeo-workplace-hold.mjs";
 import { planJobCantonRelocations } from "./lib/job-canton-relocation-plan.mjs";
 import { hasExactCanonicalHref } from "../build-plugins/shared/headLinkPatterns.ts";
 import { sourcePostingUrlHref } from "./lib/job-identity.mjs";
@@ -1441,6 +1442,31 @@ function hubCardHrefs(block) {
     .map(({ raw }) => readAttr(raw, "href"));
 }
 
+/** A fast hub may not remove a held card before the full release does. */
+function hasHeldWorkplaceHubCard(html, workplaceHeldPaths) {
+  return hubCardHrefs(html).some((href) => {
+    let url;
+    try { url = new URL(href, BASE_URL); } catch { return false; }
+    return url.origin === BASE_URL && workplaceHeldPaths.has(url.pathname.replace(/\/+$/, "") + "/");
+  });
+}
+
+export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, fetchLive, write }) {
+  const written = [];
+  const deferred = [];
+  for (const update of updates) {
+    const live = await fetchLive(update.path);
+    if (workplaceHeldPaths.size && hasHeldWorkplaceHubCard(live, workplaceHeldPaths)) {
+      console.log(`[jobs-fast] Held job card stays in the live hub until full publish: ${update.path}`);
+      deferred.push(update);
+      continue;
+    }
+    await write(update, live);
+    written.push(update);
+  }
+  return { written, deferred };
+}
+
 /**
  * The served hub with the list of this run. The clean-up does not depend on the
  * list: a hub that stored edge additions is rewritten even if its list is the same.
@@ -2404,6 +2430,9 @@ export async function runJobsFastPublish({
       "[jobs-fast] JOBS_SEO_SAMPLE must be unset for production rendering",
     );
 
+  const heldRoutes = readMedimeoWorkplaceContinuity(rootDir);
+  const workplaceHeldPaths = new Set(heldRoutes.map(({ path }) => path));
+
   const persistedRetryHubs = await readFastPublishPendingHubs();
   // Pending hubs are durable and acknowledged only after verified publish.
   // Bound the render input so a legacy backlog larger than the page cap is
@@ -2434,8 +2463,10 @@ export async function runJobsFastPublish({
     ]);
   const { jobsSeoPagesPlugin, compareActiveJobsByStableOrder, planFastLaneHubUpdates } = jobRenderer;
   const { employerProfilePagesPlugin } = employerRenderer;
+  const heldOwnerIds = new Set(heldRoutes.map(({ ownerId }) => ownerId));
   const rawJobs = parseJobInput(readJsonFile(dataPath));
   const eligibleJobs = rawJobs
+    .filter((job) => !heldOwnerIds.has(job.id))
     .filter((job) => activeJobLivenessExclusionReason(job) === null)
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))
@@ -2462,7 +2493,7 @@ export async function runJobsFastPublish({
       resolveJobCanton: canton.resolveJobCanton,
       pathOwners: fullBuildPathOwners,
     });
-  const fullBuildActiveJobDetailLocs = new Set();
+  const fullBuildActiveJobDetailLocs = new Set([...workplaceHeldPaths].map((route) => BASE_URL + route));
   for (const job of validJobs) {
     for (const route of pathsForJob(job)) {
       fullBuildActiveJobDetailLocs.add(`${BASE_URL}${route}`);
@@ -2550,8 +2581,9 @@ export async function runJobsFastPublish({
   }
   const publishableDiscovered = discovered.filter((candidate) => {
     if (waitingForCantonHandoff.has(candidate.id)) return false;
-    const pageCount =
-      (discoveredPagePlan.pagesById.get(candidate.id) || []).length;
+    const pages = discoveredPagePlan.pagesById.get(candidate.id) || [];
+    if (pages.some(({ path }) => workplaceHeldPaths.has(path))) return false;
+    const pageCount = pages.length;
     return (
       pageCount > 0 ||
       (candidate.ownershipChangePending === true &&
@@ -2925,13 +2957,23 @@ export async function runJobsFastPublish({
       return payload;
     };
     const prepareHubUpdates = async (heartbeat = null) => {
-      for (const update of receipt.hubUpdates || []) {
-        heartbeat?.assertHealthy();
-        const patched = await patchLiveHubPage(update, await fetchLiveText(`${BASE_URL}${update.path}`));
-        const target = scopePlan.register(update.path, false);
-        fs.writeFileSync(target, patched, "utf8");
-        await assertHubUpdateSelection(update, fs.readFileSync(target, "utf8"));
-      }
+      const { written, deferred } = await prepareFastLaneHubUpdates(receipt.hubUpdates || [], {
+        workplaceHeldPaths,
+        fetchLive: (route) => {
+          heartbeat?.assertHealthy();
+          return fetchLiveText(`${BASE_URL}${route}`);
+        },
+        write: async (update, live) => {
+          heartbeat?.assertHealthy();
+          const patched = await patchLiveHubPage(update, live);
+          const target = scopePlan.register(update.path, false);
+          fs.writeFileSync(target, patched, "utf8");
+          await assertHubUpdateSelection(update, fs.readFileSync(target, "utf8"));
+        },
+      });
+      receipt = { ...receipt, hubUpdates: written };
+      outputPageCount = receipt.pages.length + written.length;
+      return deferred;
     };
 
     const stampScopePages = () => {
@@ -3024,14 +3066,18 @@ export async function runJobsFastPublish({
         );
         return { outcome: "stale-sitemap-snapshot", offers: 0, pages: 0 };
       }
-      await prepareHubUpdates(heartbeat);
+      const allHubUpdates = receipt.hubUpdates;
+      const heldHubUpdates = await prepareHubUpdates(heartbeat);
       heartbeat.assertHealthy();
+      if (heldHubUpdates.length && candidates.length === 0 && outputPageCount === 0) {
+        await updateFastPublishPendingHubs({ add: heldHubUpdates });
+        return heldResult("workplace-hubs-deferred");
+      }
       const markers = stampScopePages();
       const runnerTemp = path.join(tempDir, "runner-temp");
       fs.mkdirSync(runnerTemp, { recursive: true });
       let stateRecords;
       let sitemapPayload = await prepareSitemaps(liveJobsSitemap);
-      const allHubUpdates = receipt.hubUpdates;
       const fetchGeneration = (url) => fetchFastPageGeneration(url, markers.get(new URL(url).pathname), {
         assertHealthy: () => heartbeat.assertHealthy(),
         fetchText: (target) => fetchLiveText(target, { allowMissing: true }),

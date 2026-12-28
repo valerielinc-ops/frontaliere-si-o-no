@@ -2,6 +2,7 @@ import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { regionWageSentence } from './shared/lseSentences';
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { readMedimeoWorkplaceContinuity } from '../scripts/lib/medimeo-workplace-hold.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
@@ -3271,6 +3272,13 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  }
  if (activeJobIds && jobsSeoSample !== null) {
   throw new Error('[jobs-seo-pages] activeJobIds cannot be combined with JOBS_SEO_SAMPLE');
+ }
+ const workplaceRoutes = options.fastLane ? [] : readMedimeoWorkplaceContinuity(rootDir);
+ if (workplaceRoutes.length) {
+  const heldOwners = new Set(workplaceRoutes.map(({ ownerId }) => ownerId));
+  if (validJobs.some(({ id }) => heldOwners.has(String(id)))) {
+   throw new Error('[jobs-seo-pages] A workplace-held vacancy is still in active publication input');
+  }
  }
  type CantonRelocationRoute = { ownerId: string; locale: JobSeoLocale; source: string; target: string };
  const cantonRelocationFile = np.resolve(rootDir, 'data/job-canton-relocations.json');
@@ -14253,7 +14261,10 @@ ${staticAnalyticsHtml}
 
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
- const watchedCantonRoutes = new Set(cantonRoutes.flatMap(({ source, target }) => [source, target]));
+ const watchedCantonRoutes = new Set([
+  ...cantonRoutes.flatMap(({ source, target }) => [source, target]),
+  ...workplaceRoutes.map(({ path }) => path),
+ ]);
  const archiveCantonCollisions = new Set<string>();
  let expiredJobsData: any[] = [];
  // Archive files that are there and could not be read.
@@ -19077,6 +19088,24 @@ ${staticAnalyticsHtml}
  }
  if (exactCantonRelocations) {
   console.log(`[jobs-seo-pages] canton relocations: emitted=${exactCantonRelocations}`);
+ }
+ const workplaceContinuityCopy = {
+  it: ['Sede di lavoro da verificare', 'Consulta l’annuncio ufficiale'],
+  en: ['Workplace awaiting verification', 'View the official vacancy'],
+  de: ['Arbeitsort wird geprüft', 'Offizielles Stelleninserat ansehen'],
+  fr: ['Lieu de travail à vérifier', 'Consulter l’annonce officielle'],
+ } as const;
+ for (const { ownerId, sourceUrl, path: route, locale: routeLocale } of workplaceRoutes) {
+  const locale = routeLocale as JobSeoLocale;
+  if (!shouldEmitLocale(locale)) continue;
+  if (archiveCantonCollisions.has(route) || skippedExpiredFiles.length) {
+   throw new Error(`[jobs-seo-pages] Cannot prove workplace hold route: ${route}`);
+  }
+  const [title, link] = workplaceContinuityCopy[locale];
+  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title></head><body><main data-workplace-hold-owner="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
+  if (!writeSoftLandingPage(route.slice(1), html, false, locale)) {
+   throw new Error(`[jobs-seo-pages] Cannot emit workplace hold route: ${route}`);
+  }
  }
  // Iterate the large registry directly instead of materializing one tuple
  // array per slug. The registry is close to 900k entries on production builds;

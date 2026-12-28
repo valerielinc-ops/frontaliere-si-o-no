@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds } from '../scripts/lib/medimeo-workplace-hold.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 
 const SCRIPT_PATH = path.resolve(process.cwd(), 'scripts/cleanup-jobs.mjs');
@@ -96,9 +97,9 @@ async function runCleanupSlice(slicePath: string, expiredDir: string): Promise<R
   });
 }
 
-async function runCleanupSliceWithUrlValidation(slicePath: string, expiredDir: string): Promise<RunResult> {
+async function runCleanupSliceWithUrlValidation(slicePath: string, expiredDir: string, preload?: string): Promise<RunResult> {
   return await new Promise<RunResult>((resolveRun, rejectRun) => {
-    const child = spawn(process.execPath, [SCRIPT_PATH], {
+    const child = spawn(process.execPath, [...(preload ? ['--import', preload] : []), SCRIPT_PATH], {
       env: {
         ...process.env,
         JOBS_SLICE_FILE: slicePath,
@@ -885,4 +886,55 @@ describe('cleanup-jobs standard mode — archives within-slice slug-dedup losers
     expect(output).toContain('winner identity differs: 0');
     expect(output).toContain('Kept 2 distinct posting(s)');
   }, 60000);
+});
+
+
+it('keeps a stale Medimeo hold through cleanup until exact canonical HTTP closure, then archives its complete route census', async () => {
+  const root = makeTempDir();
+  const slice = path.join(root, 'medimeo.json');
+  const archive = path.join(root, 'expired');
+  const preload = path.join(root, 'fetch-fixture.mjs');
+  const url = 'https://medimeo.ch/job/oberaerztin-oberarzt-psychiatrie-privatklinik-80-100-eine-neue-klinik-von-anfang-an-mitpraegen-3858/';
+  const raw = {
+    id: 'medimeo-edd2b251dd18', companyKey: 'medimeo', company: 'Medimeo AG',
+    title: 'Fachärztin Psychiatrie', url, canton: 'BS', location: 'Basel', addressLocality: 'Basel',
+    slug: 'sezione-psichiatria-3858', slugByLocale: {
+      it: 'psichiatria-3858', en: 'psychiatry-3858', de: 'psychiatrie-3858', fr: 'psychiatrie-fr-3858',
+    },
+    crawledAt: daysAgo(90), firstSeenAt: daysAgo(120),
+  };
+  const [held] = prepareMedimeoWorkplaceHolds([raw], { unresolved: [url] });
+  const expected = medimeoWorkplaceContinuityRoutes([held]).map(({ path }) => path);
+  expect(expected.length).toBeGreaterThan(4);
+  fs.writeFileSync(slice, JSON.stringify({ crawlerKey: 'medimeo', jobs: [held] }));
+  const aged = await runCleanupSlice(slice, archive);
+  expect(aged.code, aged.stderr).toBe(0);
+  expect(JSON.parse(fs.readFileSync(slice, 'utf8')).jobs[0].workplaceVerificationHold).toEqual(held.workplaceVerificationHold);
+  const fixture = (status: number, finalUrl: string) => {
+    fs.writeFileSync(preload, `
+      globalThis.fetch = async (input, options) => {
+        if (String(input) !== ${JSON.stringify(url)} || options.redirect !== 'manual') {
+          throw new Error('Unexpected request in Medimeo cleanup fixture');
+        }
+        const result = new Response('synthetic response', { status: ${status} });
+        Object.defineProperty(result, 'url', { value: ${JSON.stringify(finalUrl)} });
+        return result;
+      };
+    `);
+  };
+  fixture(404, 'https://medimeo.ch/jobs/');
+  const mismatched = await runCleanupSliceWithUrlValidation(slice, archive, preload);
+  expect(mismatched.code, mismatched.stderr).toBe(0);
+  expect(JSON.parse(fs.readFileSync(slice, 'utf8')).jobs).toHaveLength(1);
+  expect(fs.existsSync(path.join(archive, 'medimeo.json'))).toBe(false);
+
+  fixture(410, url);
+  const closed = await runCleanupSliceWithUrlValidation(slice, archive, preload);
+  expect(closed.code, closed.stderr).toBe(0);
+  expect(JSON.parse(fs.readFileSync(slice, 'utf8')).jobs).toEqual([]);
+  const [entry] = JSON.parse(fs.readFileSync(path.join(archive, 'medimeo.json'), 'utf8'));
+  expect(entry).toMatchObject({ id: raw.id, location: '', addressLocality: '' });
+  const restored = jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+    .map(({ path }) => path && path.replace(/\/?$/u, '/'));
+  expect(restored).toEqual(expect.arrayContaining(expected));
 });

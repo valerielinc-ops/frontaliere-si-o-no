@@ -10,6 +10,7 @@ import {
   sourceCrawlerAdapterFor,
   sourceAdapterRuntimeObservationFor,
 } from '../scripts/lib/prospector/source-adapters.mjs';
+import { extractMedimeoDetailFields } from '../scripts/lib/medimeo-job-parser.mjs';
 import { gradeExtraction } from '../scripts/lib/prospector/validate.mjs';
 
 describe('prospector source-crawler adapters', () => {
@@ -53,6 +54,8 @@ describe('prospector source-crawler adapters', () => {
         expect(options?.isExpectedDetailFilter).toBeTypeOf('function');
       }
     }
+    expect(productionRuntimeOptionsFor({ companyKey: 'medimeo' })?.detailExtractor)
+      .toBe(extractMedimeoDetailFields);
     expect(productionRuntimeOptionsFor({ companyKey: 'proman-fleurier' }))
       .toMatchObject({ listingExtractor: expect.any(Function), detailExtractor: expect.any(Function) });
     expect(productionRuntimeOptionsFor({ companyKey: 'apleona-schweiz-ag' })?.detailExtractor)

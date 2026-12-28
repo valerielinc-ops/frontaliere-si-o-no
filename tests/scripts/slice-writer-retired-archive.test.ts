@@ -26,6 +26,8 @@ import {
   listAssembleCodeClosure,
   retiredSliceRows,
 } from '../../scripts/assemble-jobs-dataset.mjs';
+import { medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds } from '../../scripts/lib/medimeo-workplace-hold.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import { localeRouteKeys } from '../../scripts/lib/expired-jobs-archive.mjs';
 import {
   ARTIFICIALY_JAZZHR_LISTING,
@@ -379,4 +381,36 @@ it('allows a partial detail upsert only when exact prior rows survive with their
     expect(written.find((job) => job.id === prior.id)?.crawledAt).toBe(prior.crawledAt);
   }
   expect(expiredSlice(key)).toEqual([]);
+});
+
+
+it('preserves all verified published Medimeo routes when the slice retires a workplace-held posting', () => {
+  const key = 'medimeo';
+  const url = 'https://medimeo.ch/job/oberaerztin-oberarzt-psychiatrie-privatklinik-80-100-eine-neue-klinik-von-anfang-an-mitpraegen-3858/';
+  const raw = posting(3858, {
+    id: 'medimeo-edd2b251dd18', url, companyKey: key, company: 'Medimeo AG',
+    location: 'Basel', addressLocality: 'Basel', canton: 'BS', postalCode: '4051',
+    slug: 'medimeospecialista-3858', slugByLocale: {
+      it: 'medimeospecialista-3858', en: 'medimeospecialist-3858',
+      de: 'medimeofacharzt-3858', fr: 'medimeospecialiste-3858',
+    },
+  });
+  const [held] = prepareMedimeoWorkplaceHolds([raw], { unresolved: [url] });
+  const paths = medimeoWorkplaceContinuityRoutes([held]).map(({ path }) => path);
+  expect(paths.length).toBeGreaterThan(4);
+  const keep = Array.from({ length: 10 }, (_, index) => posting(3900 + index, {
+    id: `medimeo-kept-${index}`, url: `https://medimeo.ch/job/test-${3900 + index}/`,
+    companyKey: key, company: 'Medimeo AG',
+  }));
+  runWriter([...keep, held], { key });
+  expect(JSON.parse(fs.readFileSync(activeSlicePath(key), 'utf8')).jobs).toEqual(
+    expect.arrayContaining([expect.objectContaining({ id: raw.id, workplaceVerificationHold: held.workplaceVerificationHold })]),
+  );
+  runWriter(keep, { key });
+  expect(JSON.parse(fs.readFileSync(activeSlicePath(key), 'utf8')).jobs.some(({ id }) => id === raw.id)).toBe(false);
+  const archived = expiredSlice(key).find(({ id }) => id === raw.id);
+  expect(archived).toMatchObject({ id: raw.id, location: '', addressLocality: '' });
+  const archivedPaths = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+    .map(({ path }) => path && path.replace(/\/?$/u, '/'));
+  expect(archivedPaths).toEqual(expect.arrayContaining(paths));
 });

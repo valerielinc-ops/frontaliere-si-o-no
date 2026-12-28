@@ -340,13 +340,14 @@ async function readResponseText(response, setCleanup, deadlineSignal) {
  * @param {number} [options.timeoutMs]    - Request timeout
  * @param {string} [options.userAgent]    - User-Agent header
  * @param {string} [options.id]           - Pass-through job ID for result
+ * @param {boolean} [options.directHttpClosureOnly] - Only exact no-redirect HTTP 404/410 can retire this source
  * @param {(url: string, html: string) => Promise<{ confidence: number|null }|null>} [options.closedHint]
  *   Optional (default: absent, behaviour unchanged). Asked only for a page the rules call open; an answer is
  *   a suspicion carried apart in `modelHint` / `modelConfidence`, never a verdict. Only the crawler callers
  *   pass it (scripts/lib/job-classifier.mjs `closedHint`); this module reads no environment for it.
  * @returns {Promise<ValidationResult>}
  */
-export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id, closedHint } = {}) {
+export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id, closedHint, directHttpClosureOnly = false } = {}) {
   // A scheme-less row (`med-ipersonal.ch/jobs/1`) reaches here since #7721/#7758
   // claimed it back from the keyless fallback. Fetched as-is it throws on the
   // SHAPE and lands in the `network-error` fail-open branch: a "still live"
@@ -392,7 +393,7 @@ export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id, closedH
       const fetchResult = await settleBeforeDeadline(
         () => fetch(targetUrl, {
           method: 'GET',
-          redirect: 'follow',
+          redirect: directHttpClosureOnly ? 'manual' : 'follow',
           signal: controller.signal,
           headers: {
             Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -414,6 +415,14 @@ export async function validateJobUrl(rawUrl, { timeoutMs, userAgent, id, closedH
       if (timedOut) {
         await boundedBodyCleanup(() => res.body?.cancel?.('job URL validation timeout'));
         return timeoutResult();
+      }
+
+      if (directHttpClosureOnly) {
+        await boundedBodyCleanup(() => res.body?.cancel?.());
+        const exactClosure = res.url === url && !res.redirected && (res.status === 404 || res.status === 410);
+        return exactClosure
+          ? { id, valid: false, status: res.status, reason: `http-${res.status}`, definitive: true }
+          : { id, valid: true, status: res.status, reason: 'exact-source-closure-unproven' };
       }
 
       // Strong HTTP-level signal: 404 / 410 — definitive, bypasses fresh protection
@@ -520,7 +529,7 @@ export function isFreshProtected(job, freshHours) {
 /**
  * Validate multiple job URLs with concurrency control.
  *
- * @param {Array<{id: string, url: string}>} jobs - Array of {id, url} objects
+ * @param {Array<{id: string, url: string, directHttpClosureOnly?: boolean}>} jobs - Source probe requests
  * @param {Object} [options]
  * @param {number} [options.concurrency]   - Max parallel requests
  * @param {number} [options.timeoutMs]     - Per-request timeout
@@ -542,6 +551,7 @@ export async function validateJobUrls(jobs, { concurrency, timeoutMs, userAgent,
         userAgent,
         id: job.id,
         closedHint,
+        directHttpClosureOnly: job.directHttpClosureOnly,
       });
     }
   }

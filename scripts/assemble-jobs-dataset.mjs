@@ -143,6 +143,7 @@ import { migrateLegacyCantonPins } from './lib/job-canton-pin-migration.mjs';
 import {
   applyTranslationHold,
   formatTranslationHoldSummary,
+  canPublishIgnoringTranslationHold,
   includeTranslationHeldFromEnv,
   isEmployerAttributionHeld,
   partitionHeldFromPublication,
@@ -4140,8 +4141,7 @@ async function assembleJobs({ projectionOnly = false } = {}) {
     }
     // Keep an unverified posting in its raw slice for future proof, but keep
     // it out of deduplication so it cannot absorb a verified live posting.
-    slice.jobs = filterRetiredJobPostings(slice.jobs)
-      .filter((job) => !isEmployerAttributionHeld(job));
+    slice.jobs = filterRetiredJobPostings(slice.jobs).filter(canPublishIgnoringTranslationHold);
     slices.push(slice);
     console.log(`  📄 ${path.basename(slicePath)}: ${slice.jobs.length} jobs (assembledAt: ${slice.assembledAt || '?'})`);
   }
@@ -5753,8 +5753,8 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
   if (assembledAll !== null) {
     const hold = partitionHeldFromPublication(assembledAll);
     publishedJobs = hold.published;
-    const translationHeld = hold.held.filter((job) => !isEmployerAttributionHeld(job));
-    assembled = includeHeld ? assembledAll.filter((job) => !isEmployerAttributionHeld(job)) : hold.published;
+    const translationHeld = hold.held.filter(canPublishIgnoringTranslationHold);
+    assembled = includeHeld ? assembledAll.filter(canPublishIgnoringTranslationHold) : hold.published;
     holdSummary = { ...summarizeTranslationHold(translationHeld), populationSlots: countPopulationSlots(translationHeld) };
     console.log(`  ${formatTranslationHoldSummary(holdSummary)}${includeHeld ? ' — inclusi in data/jobs.json per translate-pending' : ''}`);
   }
