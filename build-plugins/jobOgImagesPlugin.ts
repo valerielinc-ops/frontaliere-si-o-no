@@ -75,7 +75,11 @@ import {
   JOB_OG_LANDSCAPE_WIDTH,
 } from './shared/jobOgLandscapeCard';
 
-import { inspectLandscapeCoverage, type LandscapeInventory } from './shared/jobOgLandscapeProof';
+import {
+  inspectLandscapeCoverage,
+  LANDSCAPE_COVERAGE_RECEIPT,
+  type LandscapeInventory,
+} from './shared/jobOgLandscapeProof';
 
 const OUT_SUBDIR = 'og/jobs';
 // Persistent cache dir survives `dist/` cleanup. Cache step in deploy.yml
@@ -1144,27 +1148,41 @@ export function prepareLandscapeOgInventory(rootDir: string, jobs: Iterable<JobM
   return { directory, inventory, jobsByName, files };
 }
 
-function copyProvenLandscapeOg(rootDir: string, jobs: JobMinimal[], outDir: string): void {
+export function copyProvenLandscapeOg(
+  rootDir: string,
+  jobs: Iterable<unknown>,
+  outDir: string,
+  cacheRoot = CACHE_SUBDIR,
+): Set<string> {
+  const copiedSlugs = new Set<string>();
+  const landscapeEnabled = process.env.JOB_OG_LANDSCAPE_ENABLED === '1';
+  if (!landscapeEnabled) return copiedSlugs;
+  const landscapeDirectory = resolveFormatCacheRoot(rootDir, cacheRoot, 'landscape');
+  if (!existsSync(path.join(landscapeDirectory, LANDSCAPE_COVERAGE_RECEIPT))) return copiedSlugs;
   let plan: ReturnType<typeof prepareLandscapeOgInventory>;
   let coverage: ReturnType<typeof inspectLandscapeCoverage>;
   try {
-    plan = prepareLandscapeOgInventory(rootDir, jobs);
+    // SEO-normalized rows have the same serialized fields but a wider nullable
+    // TypeScript shape than the renderer's minimal raw-JSON input interface.
+    plan = prepareLandscapeOgInventory(rootDir, jobs as Iterable<JobMinimal>, cacheRoot);
     coverage = inspectLandscapeCoverage(plan.directory, plan.inventory);
   } catch (error) {
     console.warn(`[job-og-images] landscape proof unavailable; portrait retained: ${error instanceof Error ? error.message : String(error)}`);
-    return;
+    return copiedSlugs;
   }
   const total = plan.inventory.jobs.length + 1;
   console.log(`[job-og-images] landscape coverage=${total - coverage.missing.length}/${total} bytes_checked=${coverage.bytesRead} verification_ms=${coverage.elapsedMs}`);
-  if (coverage.missing.length) return;
+  if (coverage.missing.length) return copiedSlugs;
   const absoluteOutDir = resolveRootPath(rootDir, outDir);
   const copy = (slug: string, name: string) => {
     const target = path.join(absoluteOutDir, jobOgOutputPath(slug, 'landscape'));
     mkdirSync(path.dirname(target), { recursive: true });
     copyFileSync(path.join(plan.directory, name), target);
+    copiedSlugs.add(slug);
   };
   for (const [slug, name] of plan.files) copy(slug, name);
   copy('archive-landing-card', plan.inventory.archive);
+  return copiedSlugs;
 }
 
 export function findMissingJobOgImageJobs(
@@ -1434,15 +1452,11 @@ export default function jobOgImagesPlugin(): Plugin {
           console.warn('[job-og-images] invalid JOB_OG_RENDER_BUDGET_S; using a zero-second render budget.');
         }
       }
-      const publishTarget = process.env.JOB_OG_PUBLISH_TARGET || 'pages';
       await renderJobOgImages(rootDir, jobs, {
         outDir,
         budgetMs,
-        publishTarget,
+        publishTarget: process.env.JOB_OG_PUBLISH_TARGET || 'pages',
       });
-      if (publishTarget === 'r2' && process.env.JOB_OG_LANDSCAPE_ENABLED === '1') {
-        copyProvenLandscapeOg(rootDir, jobs, outDir);
-      }
     },
   };
 }

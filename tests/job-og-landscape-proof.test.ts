@@ -116,9 +116,12 @@ describe('landscape OG coverage', () => {
     const pages = fs.readFileSync(path.resolve('build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
     const production = fs.readFileSync(path.resolve('.github/workflows/deploy.yml'), 'utf8');
     const proof = fs.readFileSync(path.resolve('.github/workflows/job-og-landscape-proof.yml'), 'utf8');
+    const urlHelpers = fs.readFileSync(path.resolve('build-plugins/shared/jobOgImageVersion.mjs'), 'utf8');
     expect(renderer).toContain("process.env.JOB_OG_LANDSCAPE_ENABLED === '1'");
     expect(pages).not.toContain('jobs-landscape');
-    expect(pages).toContain('versionedJobOgImageUrl(');
+    expect(pages).toContain('activeJobOgImageMetadata(');
+    expect(urlHelpers).toContain('versionedJobOgImageUrl(');
+    expect(urlHelpers).toContain('versionedJobOgLandscapeImageUrl(');
     expect(production).not.toMatch(/job-og-cache-r2\.mjs (save|restore) landscape/u);
     expect(proof).toContain('actions: read');
     expect(proof).toContain('jobs-master-${{ inputs.source_run_id }}');

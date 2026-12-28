@@ -228,7 +228,11 @@ import {
  localizedActiveJobSlug,
  ACTIVE_JOB_PAGE_LOCALES,
 } from './shared/activeJobPageSelection';
-import { archivedJobOgImageUrl, versionedJobOgImageUrl } from './shared/jobOgImageVersion.mjs';
+import {
+ activeJobOgImageMetadata,
+ archivedJobOgImageUrl,
+} from './shared/jobOgImageVersion.mjs';
+import { copyProvenLandscapeOg } from './jobOgImagesPlugin';
 import { createJobOgLogoFingerprintResolver } from './shared/jobOgLogoFingerprint.mjs';
 import { selectJobOgPhoto } from './shared/jobPhotoClassification';
 import { getItalianJobTitle } from './shared/italianJobTitle.mjs';
@@ -3301,6 +3305,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    throw new Error(`[jobs-seo-pages] targeted active job IDs are not renderable: ${missingIds.slice(0, 20).join(', ')}`);
   }
  }
+ const landscapeJobImageSlugs = process.env.JOB_OG_LANDSCAPE_ENABLED === '1'
+  ? copyProvenLandscapeOg(rootDir, activeJobsToRender, distDir)
+  : new Set<string>();
  // The same validated pool drives cards, totals and detail emission. A missing
  // description must not hide a usable listing or leave its card pointing at a
  // missing page: the detail renderer provides a noindex page and safe defaults.
@@ -4547,15 +4554,21 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const italianJobPhoto = italianJobTitle
   ? selectJobOgPhoto(job, perLocaleSlug.it)
   : null;
- const italianJobImageUrl = italianJobPhoto
-  ? versionedJobOgImageUrl(
+ const useLandscapeJobImage = Boolean(italianJobPhoto) && landscapeJobImageSlugs.has(perLocaleSlug.it);
+ const jobOgMetadata = italianJobPhoto && perLocaleSlug.it
+  ? activeJobOgImageMetadata(
     BASE_URL,
     perLocaleSlug.it,
     italianJobPhoto.urlPhotoKey,
     jobOgLogoFingerprint(job.companyKey),
+    useLandscapeJobImage,
    )
   : null;
+ const italianJobImageUrl = jobOgMetadata?.url ?? null;
  const socialImage = italianJobImageUrl || `${BASE_URL}/og-image.png`;
+ const socialImageWidth = jobOgMetadata?.width ?? 1200;
+ const socialImageHeight = jobOgMetadata?.height ?? 630;
+ const socialImageType = jobOgMetadata?.type ?? 'image/png';
  const jobCanton = sharedResolveJobCanton(job as { canton?: string; location?: string });
  const perLocaleCanonicalPath = {
  it: buildCanonicalJobDetailPath('it', job, perLocaleSlug.it, jobCanton),
@@ -5349,9 +5362,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  <meta property="og:description" content="${esc(clampMetaDescription(description, undefined, locale))}">
  <meta property="og:url" content="${effectiveCanonicalUrl}">
  <meta property="og:image" content="${socialImage}">
- <meta property="og:image:width" content="${italianJobImageUrl ? '1080' : '1200'}">
- <meta property="og:image:height" content="${italianJobImageUrl ? '1350' : '630'}">
- <meta property="og:image:type" content="${italianJobImageUrl ? 'image/webp' : 'image/png'}">
+ <meta property="og:image:width" content="${socialImageWidth}">
+ <meta property="og:image:height" content="${socialImageHeight}">
+ <meta property="og:image:type" content="${socialImageType}">
  <meta property="og:image:alt" content="${esc(ogTitle)}">
  ${buildTwitterCardMetaTags({ title: ogTitle, description, locale, image: socialImage })}
  <link rel="canonical" href="${effectiveCanonicalUrl}">

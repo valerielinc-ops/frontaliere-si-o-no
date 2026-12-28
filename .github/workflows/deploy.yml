@@ -1033,10 +1033,9 @@ jobs:
       # This compact manifest records the OG bytes from the last successful
       # R2 copy of that prefix. A failure in a later, unrelated prefix does not
       # undo the OG copy, so only the OG-specific completion record is needed.
-      # Each locale also uses the same proof to select job preview dimensions.
       # A cache miss deliberately falls back to one full additive copy.
       - name: Restore last published R2 OG manifest
-        if: ${{ vars.CDN_TARGET == 'r2' || (matrix.locale == 'it' && vars.CDN_TARGET == 'both') }}
+        if: ${{ matrix.locale == 'it' && (vars.CDN_TARGET == 'r2' || vars.CDN_TARGET == 'both') }}
         uses: actions/cache/restore@v6
         with:
           path: .cache/r2-og-published-manifest.json

@@ -5,7 +5,7 @@ import { readImageDimensions } from '../../scripts/lib/company-logo-audit.mjs';
 import { JOB_OG_LANDSCAPE_IMAGE_VERSION } from './jobOgImageVersion.mjs';
 import { JOB_OG_LANDSCAPE_HEIGHT, JOB_OG_LANDSCAPE_WIDTH } from './jobOgLandscapeCard';
 
-const RECEIPT = '.landscape-coverage.json';
+export const LANDSCAPE_COVERAGE_RECEIPT = '.landscape-coverage.json';
 const SCHEMA = 1;
 const MAX_CARD_BYTES = 2 * 1024 * 1024;
 
@@ -24,7 +24,7 @@ function inventoryNames(inventory: LandscapeInventory): string[] {
 
 function readReceipt(directory: string): CoverageReceipt | null {
   try {
-    const receipt = JSON.parse(readFileSync(path.join(directory, RECEIPT), 'utf8'));
+    const receipt = JSON.parse(readFileSync(path.join(directory, LANDSCAPE_COVERAGE_RECEIPT), 'utf8'));
     return receipt?.schema === SCHEMA && receipt.version === JOB_OG_LANDSCAPE_IMAGE_VERSION
       && receipt.files && typeof receipt.files === 'object' && !Array.isArray(receipt.files) ? receipt : null;
   } catch {
@@ -90,7 +90,7 @@ export async function certifyLandscapeCoverage(directory: string, inventory: Lan
     await image.stats();
     proved[name] = cardProof(bytes);
   }
-  const filename = path.join(directory, RECEIPT);
+  const filename = path.join(directory, LANDSCAPE_COVERAGE_RECEIPT);
   const temporary = `${filename}.tmp-${process.pid}`;
   writeFileSync(temporary, JSON.stringify({ schema: SCHEMA, version: JOB_OG_LANDSCAPE_IMAGE_VERSION, files: proved }));
   renameSync(temporary, filename);

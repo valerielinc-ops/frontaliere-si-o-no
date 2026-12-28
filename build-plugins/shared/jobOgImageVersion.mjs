@@ -16,6 +16,29 @@ export function versionedJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFing
   return buildJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint, '/og/jobs', JOB_OG_IMAGE_VERSION);
 }
 
+export function versionedJobOgLandscapeImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint) {
+  return buildJobOgImageUrl(
+    baseUrl,
+    slug,
+    selectedPhotoKey,
+    logoFingerprint,
+    JOB_OG_LANDSCAPE_PATH,
+    JOB_OG_LANDSCAPE_IMAGE_VERSION,
+  );
+}
+
+export function activeJobOgImageMetadata(baseUrl, slug, selectedPhotoKey, logoFingerprint, landscapeAvailable = false) {
+  const landscape = landscapeAvailable === true;
+  return {
+    url: landscape
+      ? versionedJobOgLandscapeImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint)
+      : versionedJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint),
+    width: landscape ? 1200 : 1080,
+    height: landscape ? 630 : 1350,
+    type: 'image/webp',
+  };
+}
+
 function buildJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint, familyPath, version) {
   if (!slug) return null;
   // The selected photo key changes the CDN URL when role classification changes,
