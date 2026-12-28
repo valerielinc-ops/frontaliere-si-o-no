@@ -16,6 +16,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
+import { isExactSeiroPostingUrl, seiroPostingUrlFromApiPath } from './seiro-posting-url.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { extractDetailFields, isSufficientVacancyDescription } from './prospector/extract.mjs';
 import {
@@ -51,14 +52,15 @@ export function extractSeiroListingCandidates(body = '') {
   if (!Array.isArray(data?.records) || data.lastPage > 1) {
     throw new Error('[seiro] the vacancy API did not return the whole listing');
   }
-  return data.records
-    .filter((record) => record?.title && /^\/[a-z0-9-]+$/i.test(String(record.path || '')))
-    .map((record) => ({
+  return data.records.flatMap((record) => {
+    const url = seiroPostingUrlFromApiPath(record?.path);
+    return record?.title && url ? [{
       title: String(record.title).trim(),
-      url: `https://seiro.ch/jobs${record.path}`,
+      url,
       location: String(record.location || '').trim(),
       via: 'seiro-vacancy-api',
-    }));
+    }] : [];
+  });
 }
 
 export function seiroCompletePostingIdentities(body, effectiveUrl) {
@@ -72,9 +74,8 @@ export function seiroCompletePostingIdentities(body, effectiveUrl) {
   const ids = new Set();
   for (const row of data.records) {
     const { id, path } = row || {};
-    if (!Number.isSafeInteger(id) || id < 1 || typeof path !== 'string'
-      || !/^\/[a-z0-9-]+$/u.test(path)) return new Map();
-    const url = `https://seiro.ch/jobs${path}`;
+    const url = seiroPostingUrlFromApiPath(path);
+    if (!Number.isSafeInteger(id) || id < 1 || !url) return new Map();
     if (ids.has(id) || byUrl.has(url)) return new Map();
     ids.add(id);
     byUrl.set(url, id);
@@ -83,7 +84,7 @@ export function seiroCompletePostingIdentities(body, effectiveUrl) {
 }
 
 export function seiroDetailHasExactCanonical(html, effectiveUrl, requestedUrl) {
-  if (effectiveUrl !== requestedUrl || !/^https:\/\/seiro\.ch\/jobs\/[a-z0-9-]+$/u.test(requestedUrl || '')) return false;
+  if (effectiveUrl !== requestedUrl || !isExactSeiroPostingUrl(requestedUrl)) return false;
   const canonicals = scanMarkupStartTags(html, 'link').filter(({ raw }) =>
     readAttr(raw, 'rel').toLowerCase().split(/\s+/u).includes('canonical'));
   return canonicals.length === 1 && readAttr(canonicals[0].raw, 'href') === requestedUrl;

@@ -6,6 +6,11 @@ import {
   collectSeiroArchiveContinuityCandidates,
   planSeiroArchiveContinuity,
 } from '../scripts/lib/seiro-archive-continuity.mjs';
+import {
+  extractSeiroListingCandidates,
+  seiroCompletePostingIdentities,
+  seiroDetailHasExactCanonical,
+} from '../scripts/lib/seiro-job-parser.mjs';
 import { hasExactCanonicalHref } from '../build-plugins/shared/headLinkPatterns';
 import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 
@@ -123,12 +128,29 @@ it('fails closed without exact evidence, on duplicate provider ownership and on 
   expect(sampled.plans()).toEqual([]);
 });
 
-it('derives same-canton routes for a different exact Seiro posting and refuses unapproved cross-canton claims', () => {
-  const url = 'https://seiro.ch/jobs/another-posting-555-c';
+it('preserves case from the listing to exact detail and continuity evidence', () => {
+  const payload = JSON.stringify({
+    currentPage: 1, lastPage: 1, perPage: 25, total: 1,
+    records: [{ path: '/Role-Zurich', id: 555, title: 'Role Zurich' }],
+  });
+  const expectedUrl = 'https://seiro.ch/jobs/Role-Zurich';
+  const [listed] = extractSeiroListingCandidates(payload);
+  expect(listed.url).toBe(expectedUrl);
+  const { url } = listed;
+  const lowerCaseUrl = 'https://seiro.ch/jobs/role-zurich';
+  const canonical = (href: string) => `<link rel="canonical" href="${href}">`;
+  const identities = seiroCompletePostingIdentities(payload, 'https://seiro.ch/api/vacancies?taxonomies=8');
+  expect(identities.get(url)).toBe(555);
+  expect(identities.has(lowerCaseUrl)).toBe(false);
+  expect(seiroDetailHasExactCanonical(canonical(url), lowerCaseUrl, url)).toBe(false);
+  expect(seiroDetailHasExactCanonical(canonical(lowerCaseUrl), url, url)).toBe(false);
+  const detailMatches = seiroDetailHasExactCanonical(canonical(url), url, url);
+  expect(detailMatches).toBe(true);
+  const providerId = detailMatches && identities.get(url);
   const live = {
     id: 'seiro-other-exact-owner', companyKey: 'seiro', url, canton: 'ZH',
     firstSeenAt: '2026-10-01T01:01:01.000Z', slug: 'current-practice',
-    seiroExactPosting: { providerId: 555, url },
+    seiroExactPosting: { providerId, url },
   };
   const old = {
     id: live.id, companyKey: live.companyKey, canton: live.canton,
@@ -141,6 +163,8 @@ it('derives same-canton routes for a different exact Seiro posting and refuses u
       { locale: 'en', source: '/en/find-jobs-zurich/old-practice-en/', target: '/en/find-jobs-zurich/current-practice/' },
     ],
   }]);
+  expect(planSeiroArchiveContinuity([live], [{ ...old, sourceIdentity: 'url:' + lowerCaseUrl }])).toEqual([]);
+  expect(planSeiroArchiveContinuity([{ ...live, seiroExactPosting: { providerId, url: lowerCaseUrl } }], [old])).toEqual([]);
   expect(planSeiroArchiveContinuity([live], [{
     ...old, routeOwners: [{
       canton: 'TI', locale: 'it', slug: 'old-practice',

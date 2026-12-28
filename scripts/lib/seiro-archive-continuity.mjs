@@ -4,7 +4,7 @@ import {
   jobDetailPathsFor,
 } from './published-slug-stability.mjs';
 
-const providerUrl = /^https:\/\/seiro\.ch\/jobs\/[a-z0-9-]+$/u;
+import { isExactSeiroPostingUrl } from './seiro-posting-url.mjs';
 // The old Italian mirror is the only authorized cross-canton source.
 const legacyMirror = {
   ownerId: 'seiro-6d72227d37c4',
@@ -16,7 +16,7 @@ export function hasExactSeiroProviderEvidence(row) {
   const proof = row?.seiroExactPosting;
   return row?.companyKey === 'seiro' && typeof row.id === 'string' && Boolean(row.id)
     && typeof row.firstSeenAt === 'string' && Boolean(row.firstSeenAt)
-    && typeof row.url === 'string' && providerUrl.test(row.url)
+    && isExactSeiroPostingUrl(row.url)
     && proof?.url === row.url && Number.isSafeInteger(proof.providerId) && proof.providerId > 0
     && (Number(row.crawlerMissStreak) || 0) === 0;
 }
