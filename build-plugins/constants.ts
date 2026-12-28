@@ -353,7 +353,240 @@ export const DARK_MODE_INIT_CONTENT = `(function(){if(localStorage.theme==='dark
  *     `crossorigin` attribute in both deploy shapes (CDN cross-origin and
  *     same-origin fallback when `ASSET_CDN` is unset).
  */
-export const SELF_HEAL_SCRIPT_CONTENT = String.raw`(function(){try{if(window.performance&&typeof performance.setResourceTimingBufferSize==='function'){performance.setResourceTimingBufferSize(1000);}}catch(e){}var FR_MAX_RELOADS=2;var FR_MAX_TOTAL_RELOADS=6;function fcb(sig){var b={};try{var p=JSON.parse(sessionStorage.getItem('_swReloadCount')||'{}');if(p&&typeof p==='object'&&!Array.isArray(p))b=p;}catch(e){}var k=String(sig||'unknown').slice(0,150);var t=0;for(var x in b)if(Object.prototype.hasOwnProperty.call(b,x))t+=b[x];var c=b[k]||0;if(c>=FR_MAX_RELOADS||t>=FR_MAX_TOTAL_RELOADS)return false;b[k]=c+1;try{sessionStorage.setItem('_swReloadCount',JSON.stringify(b));}catch(e){}return true;}if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}function bust(){function rl(){try{location.reload();}catch(e){}}function cc(){if(!('caches' in window))return Promise.resolve();return caches.keys().then(function(ns){return Promise.all(ns.map(function(n){return caches.delete(n);}));}).catch(function(){});}var urls=[];try{var es=(window.performance&&performance.getEntriesByType)?performance.getEntriesByType('resource'):[];for(var i=0;i<es.length;i++){var n=es[i].name||'';if(/\/assets\/.+\.(js|css)(\?|$)/.test(n))urls.push(n);}}catch(e){}try{var els=document.querySelectorAll('script[src*="/assets/"], link[href*="/assets/"]');for(var j=0;j<els.length;j++){var u=els[j].src||els[j].href;if(u)urls.push(u);}}catch(e){}var uq=[];for(var k=0;k<urls.length;k++)if(uq.indexOf(urls[k])===-1)uq.push(urls[k]);if(!uq.length||typeof fetch!=='function'){cc().then(rl,rl);return;}var done=false;function fin(){if(done)return;done=true;rl();}setTimeout(fin,4000);cc().then(function(){return Promise.all(uq.map(function(u){return fetch(u,{cache:'reload',mode:'cors',credentials:'same-origin'}).catch(function(){});}));}).then(fin,fin);}window.addEventListener('unhandledrejection',function(e){var r=e.reason;var m=r instanceof Error?r.message:String(r||'');if(/${INDEXED_DB_ERROR_SOURCE}/i.test(m)){e.preventDefault();}});window.addEventListener('error',function(e){if(e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK')){var src=e.target.src||e.target.href||'';var tt=e.target.tagName==='SCRIPT'?'script':'link';var isAsset=src.indexOf('/assets/')!==-1;var adB=/${AD_BLOCKER_SOURCE}/i.test(src);try{if(adB)sessionStorage.setItem('_adBlockSeen','1');var errs=JSON.parse(sessionStorage.getItem('_resourceErrors')||'[]');errs.push({type:tt,rel:e.target.rel||'',vis:document.visibilityState,online:navigator.onLine,url:src.slice(0,300),pagePath:location.pathname+location.search,adBlocked:adB,triggeredReload:false,ts:new Date().toISOString()});if(errs.length>20)errs=errs.slice(-20);sessionStorage.setItem('_resourceErrors',JSON.stringify(errs));}catch(ex){}if(!isAsset)return;if(adB)return;if(!fcb(src)){try{var bl=JSON.parse(sessionStorage.getItem('_resourceErrors')||'[]');if(bl.length>0)bl[bl.length-1].triggeredReload='blocked';sessionStorage.setItem('_resourceErrors',JSON.stringify(bl));}catch(ex){}return;}try{var e2=JSON.parse(sessionStorage.getItem('_resourceErrors')||'[]');if(e2.length>0)e2[e2.length-1].triggeredReload=true;sessionStorage.setItem('_resourceErrors',JSON.stringify(e2));}catch(ex){}try{sessionStorage.setItem('_forceReloadInfo',JSON.stringify({source:'index_html_script',reason:'stale_chunk_'+tt,resource:src.slice(0,300),pagePath:location.pathname+location.search,timestamp:new Date().toISOString()}));}catch(ex){}try{sessionStorage.setItem('_swErrorInfo',JSON.stringify({resource:src,pagePath:location.pathname+location.search,timestamp:new Date().toISOString()}));}catch(ex){}bust();}},true);window.addEventListener('error',function(e){if(e.target&&e.target!==window&&e.target.tagName)return;if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var err=e.error;var nm=(err&&err.name)||'';var m=(err&&err.message)||e.message||'';var sc=nm==='TypeError'&&/${CALL_TIME_SKEW_SOURCE}/i.test(m);var sl=/${MODULE_LINK_SKEW_SOURCE}/.test(m);if(!sc&&!sl)return;if(!fcb(m))return;try{sessionStorage.setItem('_forceReloadInfo',JSON.stringify({source:'index_html_skew',reason:'version_skew_typeerror',resource:m.slice(0,300),pagePath:location.pathname+location.search,timestamp:new Date().toISOString()}));}catch(ex){}bust();});window.addEventListener('unhandledrejection',function(e){if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var reason=(e.reason&&e.reason.message)||String(e.reason||'');if(!/${CHUNK_LOAD_ERROR_SOURCE}/.test(reason)&&!/${MODULE_LINK_SKEW_SOURCE}/.test(reason))return;var adB=/${AD_BLOCKER_SOURCE}/i.test(reason);try{if(adB)sessionStorage.setItem('_adBlockSeen','1');var errs=JSON.parse(sessionStorage.getItem('_resourceErrors')||'[]');errs.push({type:'dynamic_import',vis:document.visibilityState,online:navigator.onLine,url:reason.slice(0,300),pagePath:location.pathname+location.search,adBlocked:adB,triggeredReload:false,ts:new Date().toISOString()});if(errs.length>20)errs=errs.slice(-20);sessionStorage.setItem('_resourceErrors',JSON.stringify(errs));}catch(ex){}if(adB)return;if(!fcb(reason)){try{var bl=JSON.parse(sessionStorage.getItem('_resourceErrors')||'[]');if(bl.length>0)bl[bl.length-1].triggeredReload='blocked';sessionStorage.setItem('_resourceErrors',JSON.stringify(bl));}catch(ex){}return;}try{var e2=JSON.parse(sessionStorage.getItem('_resourceErrors')||'[]');if(e2.length>0)e2[e2.length-1].triggeredReload=true;sessionStorage.setItem('_resourceErrors',JSON.stringify(e2));}catch(ex){}try{sessionStorage.setItem('_forceReloadInfo',JSON.stringify({source:'index_html_import',reason:'dynamic_import_failure',resource:reason.slice(0,300),pagePath:location.pathname+location.search,timestamp:new Date().toISOString()}));}catch(ex){}try{sessionStorage.setItem('_swErrorInfo',JSON.stringify({resource:reason.slice(0,300),pagePath:location.pathname+location.search,timestamp:new Date().toISOString(),type:'dynamic_import'}));}catch(ex){}bust();});})();`;
+export const SELF_HEAL_SCRIPT_CONTENT = String.raw`(function() {
+try {
+  if (window.performance && typeof performance.setResourceTimingBufferSize === 'function') {
+    performance.setResourceTimingBufferSize(1000);
+  }
+} catch (e) {}
+var FR_MAX_RELOADS = 2;
+var FR_MAX_TOTAL_RELOADS = 6;
+function readBudget(signature) {
+  var budget = {};
+  try {
+    var parsed = JSON.parse(sessionStorage.getItem('_swReloadCount') || '{}');
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) budget = parsed;
+  } catch (e) {}
+  var key = String(signature || 'unknown').slice(0, 150);
+  var total = 0;
+  for (var name in budget) if (Object.prototype.hasOwnProperty.call(budget, name)) total += budget[name];
+  var count = budget[key] || 0;
+  return { budget: budget, key: key, count: count, allowed: count < FR_MAX_RELOADS && total < FR_MAX_TOTAL_RELOADS };
+}
+function hasReloadBudget(signature) {
+  return readBudget(signature).allowed;
+}
+function consumeReloadBudget(signature) {
+  var state = readBudget(signature);
+  if (!state.allowed) return false;
+  state.budget[state.key] = state.count + 1;
+  try { sessionStorage.setItem('_swReloadCount', JSON.stringify(state.budget)); } catch (e) {}
+  return true;
+}
+function markResourceError(timestamp, status) {
+  try {
+    var errors = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+    for (var i = errors.length - 1; i >= 0; i--) {
+      if (errors[i].ts === timestamp) {
+        errors[i].triggeredReload = status;
+        sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
+        return;
+      }
+    }
+  } catch (e) {}
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function(registrations) {
+    registrations.forEach(function(registration) { registration.unregister(); });
+  });
+}
+function bustAndReload(signature, onReload, onBlocked) {
+  function markBlocked() {
+    if (!onBlocked) return;
+    try { onBlocked(); } catch (e) {}
+  }
+  if (!hasReloadBudget(signature)) {
+    markBlocked();
+    return;
+  }
+  var expectedHref = window.location.href;
+  var cancelled = false;
+  var finished = false;
+  var cacheReady = false;
+  var cacheTimeout;
+  var navigationTimeout;
+  function cleanup() {
+    window.removeEventListener('pagehide', cancelForNavigation);
+    window.removeEventListener('popstate', cancelForNavigation);
+    window.removeEventListener('hashchange', cancelForNavigation);
+    if (cacheTimeout !== undefined) window.clearTimeout(cacheTimeout);
+    if (navigationTimeout !== undefined) window.clearTimeout(navigationTimeout);
+  }
+  function cancelForNavigation() {
+    if (cancelled || finished) return;
+    cancelled = true;
+    cleanup();
+  }
+  function reloadIfCurrent() {
+    if (cancelled || finished) return;
+    if (window.location.href !== expectedHref) {
+      cancelForNavigation();
+      return;
+    }
+    finished = true;
+    cleanup();
+    if (!consumeReloadBudget(signature)) {
+      markBlocked();
+      return;
+    }
+    try { if (onReload) onReload(); } catch (e) {}
+    try { window.location.reload(); } catch (e) {}
+  }
+  function clearCacheStorage() {
+    if (!('caches' in window)) return Promise.resolve();
+    return caches.keys().then(function(names) {
+      return Promise.all(names.map(function(name) { return caches.delete(name); }));
+    }).catch(function() {});
+  }
+  function finishCacheBust() {
+    if (cancelled || finished || cacheReady) return;
+    if (window.location.href !== expectedHref) {
+      cancelForNavigation();
+      return;
+    }
+    cacheReady = true;
+    if (cacheTimeout !== undefined) {
+      window.clearTimeout(cacheTimeout);
+      cacheTimeout = undefined;
+    }
+    navigationTimeout = window.setTimeout(reloadIfCurrent, 3000);
+  }
+  window.addEventListener('pagehide', cancelForNavigation);
+  window.addEventListener('popstate', cancelForNavigation);
+  window.addEventListener('hashchange', cancelForNavigation);
+  var urls = [];
+  try {
+    var entries = (window.performance && performance.getEntriesByType)
+      ? performance.getEntriesByType('resource') : [];
+    for (var i = 0; i < entries.length; i++) {
+      var resourceName = entries[i].name || '';
+      if (/\/assets\/.+\.(js|css)(\?|$)/.test(resourceName)) urls.push(resourceName);
+    }
+  } catch (e) {}
+  try {
+    var elements = document.querySelectorAll('script[src*="/assets/"], link[href*="/assets/"]');
+    for (var j = 0; j < elements.length; j++) {
+      var url = elements[j].src || elements[j].href;
+      if (url) urls.push(url);
+    }
+  } catch (e) {}
+  var uniqueUrls = [];
+  for (var k = 0; k < urls.length; k++) {
+    if (uniqueUrls.indexOf(urls[k]) === -1) uniqueUrls.push(urls[k]);
+  }
+  if (!uniqueUrls.length || typeof fetch !== 'function') {
+    clearCacheStorage().then(finishCacheBust, finishCacheBust);
+    return;
+  }
+  cacheTimeout = window.setTimeout(finishCacheBust, 4000);
+  clearCacheStorage().then(function() {
+    return Promise.all(uniqueUrls.map(function(url) {
+      return fetch(url, { cache: 'reload', mode: 'cors', credentials: 'same-origin' }).catch(function() {});
+    }));
+  }).then(finishCacheBust, finishCacheBust);
+}
+window.addEventListener('unhandledrejection', function(event) {
+  var reason = event.reason;
+  var message = reason instanceof Error ? reason.message : String(reason || '');
+  if (/${INDEXED_DB_ERROR_SOURCE}/i.test(message)) event.preventDefault();
+});
+// Resource load errors do not bubble; capture lets this window handler see them.
+window.addEventListener('error', function(event) {
+  if (event.target && (event.target.tagName === 'SCRIPT' || event.target.tagName === 'LINK')) {
+    var src = event.target.src || event.target.href || '';
+    var tagType = event.target.tagName === 'SCRIPT' ? 'script' : 'link';
+    var isAsset = src.indexOf('/assets/') !== -1;
+    var isAdBlocked = /${AD_BLOCKER_SOURCE}/i.test(src);
+    var errorTimestamp = new Date().toISOString();
+    try {
+      if (isAdBlocked) sessionStorage.setItem('_adBlockSeen', '1');
+      var errors = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+      errors.push({
+        type: tagType, rel: event.target.rel || '', vis: document.visibilityState, online: navigator.onLine,
+        url: src.slice(0, 300), pagePath: location.pathname + location.search, adBlocked: isAdBlocked,
+        triggeredReload: false, ts: errorTimestamp
+      });
+      if (errors.length > 20) errors = errors.slice(-20);
+      sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
+    } catch (e) {}
+    if (!isAsset || isAdBlocked) return;
+    bustAndReload(src, function() {
+      markResourceError(errorTimestamp, true);
+      try {
+        sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+          source: 'index_html_script', reason: 'stale_chunk_' + tagType, resource: src.slice(0, 300),
+          pagePath: location.pathname + location.search, timestamp: new Date().toISOString()
+        }));
+      } catch (e) {}
+      try {
+        sessionStorage.setItem('_swErrorInfo', JSON.stringify({
+          resource: src, pagePath: location.pathname + location.search, timestamp: new Date().toISOString()
+        }));
+      } catch (e) {}
+    }, function() { markResourceError(errorTimestamp, 'blocked'); });
+    return;
+  }
+  if (event.target && event.target !== window && event.target.tagName) return;
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  var error = event.error;
+  var name = (error && error.name) || '';
+  var message = (error && error.message) || event.message || '';
+  var callSkew = name === 'TypeError' && /${CALL_TIME_SKEW_SOURCE}/i.test(message);
+  var linkSkew = /${MODULE_LINK_SKEW_SOURCE}/.test(message);
+  if (!callSkew && !linkSkew) return;
+  bustAndReload(message, function() {
+    try {
+      sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+        source: 'index_html_skew', reason: 'version_skew_typeerror', resource: message.slice(0, 300),
+        pagePath: location.pathname + location.search, timestamp: new Date().toISOString()
+      }));
+    } catch (e) {}
+  });
+}, true);
+window.addEventListener('unhandledrejection', function(event) {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  var reason = (event.reason && event.reason.message) || String(event.reason || '');
+  if (!/${CHUNK_LOAD_ERROR_SOURCE}/.test(reason) && !/${MODULE_LINK_SKEW_SOURCE}/.test(reason)) return;
+  var isAdBlocked = /${AD_BLOCKER_SOURCE}/i.test(reason);
+  var errorTimestamp = new Date().toISOString();
+  try {
+    if (isAdBlocked) sessionStorage.setItem('_adBlockSeen', '1');
+    var errors = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+    errors.push({
+      type: 'dynamic_import', vis: document.visibilityState, online: navigator.onLine, url: reason.slice(0, 300),
+      pagePath: location.pathname + location.search, adBlocked: isAdBlocked, triggeredReload: false, ts: errorTimestamp
+    });
+    if (errors.length > 20) errors = errors.slice(-20);
+    sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
+  } catch (e) {}
+  if (isAdBlocked) return;
+  bustAndReload(reason, function() {
+    markResourceError(errorTimestamp, true);
+    try {
+      sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+        source: 'index_html_import', reason: 'dynamic_import_failure', resource: reason.slice(0, 300),
+        pagePath: location.pathname + location.search, timestamp: new Date().toISOString()
+      }));
+    } catch (e) {}
+    try {
+      sessionStorage.setItem('_swErrorInfo', JSON.stringify({
+        resource: reason.slice(0, 300), pagePath: location.pathname + location.search,
+        timestamp: new Date().toISOString(), type: 'dynamic_import'
+      }));
+    } catch (e) {}
+  }, function() { markResourceError(errorTimestamp, 'blocked'); });
+});
+})();`;
 
 /**
  * Combined early-boot script — concatenates dark-mode-init (which MUST run

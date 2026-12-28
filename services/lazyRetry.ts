@@ -1,7 +1,9 @@
 import React, { lazy } from 'react';
 import {
   clearAssetCaches,
+  createPageReloadGuard,
   consumeReloadBudget,
+  hasReloadBudget,
   isChunkLoadError,
   isModuleParseError,
 } from '@/services/resilientImport';
@@ -66,8 +68,12 @@ export function lazyRetry<T extends React.ComponentType<any>>(
  // same unusable value counts as a failure instead of silently "succeeding".
  const load = (): Promise<{ default: T }> => factory().then(guardResolvedModule);
 
- return lazy(() =>
- load().catch((err: Error) => {
+ return lazy(() => {
+ const navigation = createPageReloadGuard();
+ return load().then((result) => {
+  navigation.cancel();
+  return result;
+ }).catch((err: Error) => {
  // FETCH-failure signature only (chunk 404 / SPA-fallback HTML / parse).
  // A LINK-TIME version-skew SyntaxError ("does not provide an export
  // named ...", issue #3097) is a DIFFERENT class: the chunk fetched fine
@@ -91,7 +97,10 @@ export function lazyRetry<T extends React.ComponentType<any>>(
  // widening cannot steal the no-retry path that class needs.
  const isChunkError = isChunkLoadError(err) || isModuleParseError(err);
 
- if (!isChunkError) throw err;
+ if (!isChunkError) {
+  navigation.cancel();
+  throw err;
+ }
 
  const trackRetry = (outcome: 'success' | 'failure', msg: string) => {
  import('@/services/analytics').then(m => m.Analytics.trackChunkRetry({
@@ -104,46 +113,45 @@ export function lazyRetry<T extends React.ComponentType<any>>(
  // Retry 1: clear caches and retry immediately
  return clearAssetCaches(err)
  .then(() => load())
- .then(result => { trackRetry('success', err?.message || ''); return result; })
+ .then(result => { navigation.cancel(); trackRetry('success', err?.message || ''); return result; })
  .catch(() =>
  // Retry 2: wait 2s for CDN propagation, then retry
  new Promise<{ default: T }>((resolve, reject) => {
  setTimeout(() => {
  load()
- .then(result => { trackRetry('success', err?.message || ''); resolve(result); })
+ .then(result => { navigation.cancel(); trackRetry('success', err?.message || ''); resolve(result); })
  .catch(() => {
  // All retries failed — the old chunk hash is gone.
  trackRetry('failure', err?.message || 'unknown');
- // Only spend the shared budget HERE, once retries are exhausted — NOT
- // up front. Spending it before the retry attempt would burn a slot on
- // every chunk-load error even when the retry succeeds (the common
- // case), starving the OTHER recovery surfaces that share this budget
- // (index.html / recoverFromStaleChunk / resilientImport) of attempts
- // for unrelated, still-recoverable chunks (recurrence of #3097).
- const blocked = !consumeReloadBudget(err?.message || 'chunk_load');
- import('@/services/analytics').then(m => m.Analytics.trackForceReload({
- source: 'lazyRetry',
- reason: 'chunk_retries_exhausted',
- pagePath: window.location.pathname + window.location.search,
- blocked,
- })).catch(() => {});
- if (blocked) {
- // This signature already spent its budget (or the session hit the
- // total reload ceiling) — let ErrorBoundary handle it instead.
- reject(err);
- return;
+ // Only spend the shared budget after the navigation settle window and just
+ // before an actual reload. A cancelled navigation must leave recovery budget
+ // available for a later, genuinely stale chunk.
+ const signature = err?.message || 'chunk_load';
+ const trackForceReload = (blocked: boolean) => {
+  import('@/services/analytics').then(m => m.Analytics.trackForceReload({
+   source: 'lazyRetry',
+   reason: 'chunk_retries_exhausted',
+   pagePath: window.location.pathname + window.location.search,
+   blocked,
+  })).catch(() => {});
+ };
+ if (!hasReloadBudget(signature)) {
+  trackForceReload(true);
+  navigation.cancel();
+  reject(err);
+  return;
  }
- // Clear both asset cache layers before reloading: a stale-but-200 chunk
- // (SPA-fallback HTML for a .js, or a cached module the retries kept
- // re-linking) would otherwise be re-served from the disk cache and this one
- // reload wasted (#3097).
- void clearAssetCaches(err).finally(() => window.location.reload());
+ void clearAssetCaches(err).then(async () => {
+  const outcome = await navigation.reloadIfCurrent(() => consumeReloadBudget(signature));
+  if (outcome === 'cancelled') return;
+  trackForceReload(outcome === 'blocked');
+ }).catch(() => navigation.cancel());
  // Reject to satisfy the type, though reload will prevent this from running
  reject(err);
  });
  }, 2000);
  })
  );
- })
- );
+ });
+ });
 }

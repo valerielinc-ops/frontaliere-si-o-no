@@ -35,6 +35,7 @@ function rotationRolloutPercent(raw) {
   const value = String(raw ?? '').trim();
   if (value === '33') return 33;
   if (value === '60') return 60;
+  if (value === '80') return 80;
   if (value === '100') return 100;
   return 0;
 }

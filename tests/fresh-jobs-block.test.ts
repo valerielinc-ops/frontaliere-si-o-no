@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   HIGH_COVERAGE_CANTON_FRESH_ROWS_LIMIT,
@@ -132,6 +134,38 @@ describe('fresh canton hub rows', () => {
 });
 
 describe('daily rotation rows', () => {
+  it('loads the 80 percent rollout from a Firebase template and selects only the inside job', () => {
+    const loader = fileURLToPath(new URL('../scripts/load-rc-env.mjs', import.meta.url));
+    const preload = `data:text/javascript,${encodeURIComponent(`
+      globalThis.fetch = async () => Response.json({
+        parameters: { JOB_ROTATION_LINKS_PERCENT: { defaultValue: { value: '80' } } },
+      });
+    `)}`;
+    const result = spawnSync(process.execPath, ['--import', preload, loader, '--only-env=JOB_ROTATION_LINKS_PERCENT'], {
+      env: {
+        REMOTE_CONFIG_ACCESS_TOKEN: 'synthetic-token',
+        REMOTE_CONFIG_PROJECT_ID: 'test-project',
+      },
+      encoding: 'utf8',
+      timeout: 10_000,
+    });
+
+    expect(result.error).toBeUndefined();
+    expect(result.status, result.stderr).toBe(0);
+    const exported = result.stdout.trim().match(/^export JOB_ROTATION_LINKS_PERCENT='(80)'$/u);
+    expect(exported).not.toBeNull();
+    const percent = rotationLinksPercent({ JOB_ROTATION_LINKS_PERCENT: exported?.[1] });
+
+    // With the production rotation salt these IDs have buckets 80 and 79.
+    const firstSeenAt = seenHoursAgo(24 * 20, ROTATION_NOW_MS);
+    const outside = makeJob('rotation-fixture-24', firstSeenAt);
+    const inside = makeJob('rotation-fixture-376', firstSeenAt);
+    const openJobs = selectRotationJobLinks({
+      jobs: [outside, inside], locale: 'it', canton: 'TI', percent, nowMs: ROTATION_NOW_MS, hrefFor,
+    });
+    expect(ids(openJobs)).toEqual([inside.id]);
+  });
+
   it('requires an allowed page, an old first observation and a pre-launch date', () => {
     const beforeStart = makeJob('before-start', '2026-12-26T00:00:00.000Z', 'it');
     const onStart = makeJob('on-start', `${S1_START_ISO}T00:00:00.000Z`, 'it');

@@ -30,13 +30,14 @@ describe('fresh job links experiment', () => {
     expect(freshLinksPercent({})).toBe(0);
   });
 
-  it.each([undefined, '', 'abc', '50', '080', '80'])('keeps rotation off for unsupported value %s', (value) => {
+  it.each([undefined, '', 'abc', '50', '080'])('keeps rotation off for unsupported value %s', (value) => {
     expect(rotationLinksPercent({ JOB_ROTATION_LINKS_PERCENT: value })).toBe(0);
   });
 
   it('accepts only the explicit rotation rollout values', () => {
     expect(rotationLinksPercent({ JOB_ROTATION_LINKS_PERCENT: ' 33 ' })).toBe(33);
     expect(rotationLinksPercent({ JOB_ROTATION_LINKS_PERCENT: '60' })).toBe(60);
+    expect(rotationLinksPercent({ JOB_ROTATION_LINKS_PERCENT: ' 80 ' })).toBe(80);
     expect(rotationLinksPercent({ JOB_ROTATION_LINKS_PERCENT: '100' })).toBe(100);
     expect(rotationLinksPercent({})).toBe(0);
   });
