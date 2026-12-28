@@ -61,6 +61,7 @@ export interface OrphanQueryClustersFile {
   totalClusters?: number;
   gates?: { minClusterImpressions?: number };
   clusters: OrphanQueryCluster[];
+  retiredRoutes?: Array<{ locale: OrphanLandingLocale; canonicalSlug: string; signature: string | null }>;
 }
 
 /** Shape of a job consumed by `filterMatchingJobs`. */

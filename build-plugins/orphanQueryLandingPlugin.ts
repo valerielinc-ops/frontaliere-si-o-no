@@ -101,6 +101,7 @@ import { listSliceFileNames } from '../scripts/lib/crawler-slice-files.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { isHeldFromPublication } from '../scripts/lib/translation-publication-hold.mjs';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
+import { planRetiredOrphanLandings } from '../scripts/lib/orphan-landing-path.mjs';
 import { buildOrphanQueryAliases } from '../scripts/lib/orphan-query-aliases.mjs';
 import {
   isActiveJobDetailLocaleRouteOwner,
@@ -113,6 +114,12 @@ import {
 } from './nursingLandingsData';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 
+const RETIRED_ORPHAN_COPY = {
+  it: { title: 'Ricerca di lavoro aggiornata', body: 'Questa pagina di ricerca è stata archiviata.', cta: 'Torna alla ricerca di lavoro' },
+  en: { title: 'Job search updated', body: 'This search page has been archived.', cta: 'Continue to the job search' },
+  de: { title: 'Stellensuche aktualisiert', body: 'Diese Suchseite wurde archiviert.', cta: 'Zur Stellensuche' },
+  fr: { title: 'Recherche d’emploi mise à jour', body: 'Cette page de recherche a été archivée.', cta: 'Accéder à la recherche d’emploi' },
+};
 const MIN_MATCHING_JOBS = 3;
 /**
  * Sanity ceiling above the current demand-qualified input (3,780 clusters).
@@ -1061,7 +1068,7 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
         console.warn('\x1b[33m[orphan-query-landings]\x1b[0m failed to parse clusters file:', err);
         return;
       }
-      if (!parsed || !Array.isArray(parsed.clusters) || parsed.clusters.length === 0) {
+      if (!parsed || !Array.isArray(parsed.clusters) || (!parsed.clusters.length && !parsed.retiredRoutes?.length)) {
         console.log('\x1b[36m[orphan-query-landings]\x1b[0m 0 clusters in file — nothing to generate');
         return;
       }
@@ -1102,6 +1109,7 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
       const dateStamp = new Date().toISOString().slice(0, 10);
       const sitemapEntries: string[] = [];
       const routes: OrphanLandingRoute[] = [];
+      const retired = planRetiredOrphanLandings(parsed.clusters, parsed.retiredRoutes ?? []);
       let pagesGenerated = 0;
       let pagesIndexable = 0;
       let pagesDemandProtected = 0;
@@ -1435,7 +1443,30 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
       }
 
       const t0 = Date.now();
-      collector.add(path.join(distDir, 'orphan-query-aliases.json'), JSON.stringify({ schema: 1, aliases: buildOrphanQueryAliases(clusters) }));
+      const aliases = buildOrphanQueryAliases(clusters);
+      const emittedCanonical = new Set(routes.map(({ path }) => path));
+      for (const { locale, source, target } of retired) {
+        // A generic query alias cannot take over a previously published path.
+        delete aliases[source];
+        if (!shouldEmitLocale(locale) && !EMIT_LOCALES.has('it')) continue;
+        const provenTarget = target && emittedCanonical.has(target) ? target : null;
+        const copy = RETIRED_ORPHAN_COPY[locale as OrphanLandingLocale];
+        const boardPath = `${ORPHAN_LANDING_LOCALE_PREFIX[locale as OrphanLandingLocale]}/${resolveCantonSection(locale, AGGREGATE_KEY)}/`;
+        const html = buildCanonicalBridgePage({
+          canonicalUrl: `${BASE_URL}${provenTarget ?? source}`,
+          pathLabel: provenTarget ?? boardPath,
+          title: copy.title,
+          description: copy.body,
+          body: copy.body,
+          ctaLabel: copy.cta,
+          lang: locale,
+          noindex: true,
+        });
+        collector.add(path.join(distDir, source, 'index.html'), html);
+        collector.add(path.join(distDir, source.replace(/\/$/u, '') + '.html'), html);
+        pagesGenerated++;
+      }
+      collector.add(path.join(distDir, 'orphan-query-aliases.json'), JSON.stringify({ schema: 1, aliases }));
       const written = await collector.flush();
       console.log(
         `\x1b[36m[orphan-query-landings]\x1b[0m Generated ${pagesGenerated} pages (${pagesIndexable} indexable, ${pagesGenerated - pagesIndexable} noindex, ${pagesDemandProtected} demand-protected by GSC 90d, ${canonicalBridges} canonical nursing bridges); ${pagesIndexableWithWiderTicinoCoverage} indexable Ticino pages use wider matches with ${(pagesIndexableWithWiderTicinoCoverage ? widerTicinoCoverageWords / pagesIndexableWithWiderTicinoCoverage : 0).toFixed(1)} added coverage words/page — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
