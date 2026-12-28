@@ -21,7 +21,7 @@
     },
     "slugByLocale": {
       "it": "collaboratore-tricein-pulizia-klinik-sudhang-kirchlindach",
-      "en": "cleaning-staff-klinik-sudhang-kirchlindach",
+      "en": "cleaning-staff-klinik-sudhang-kirchlindach-e9a14b78",
       "de": "mitarbeiter-in-reinigung-suedhang-ch-f950adc1",
       "fr": "employe-e-de-nettoyage-klinik-sudhang-kirchlindach"
     },
@@ -39,7 +39,8 @@
         "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d",
         "mitarbeiter-in-reinigung-suedhang-ch-f950adc1",
         "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
-        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach"
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
+        "cleaning-staff-klinik-sudhang-kirchlindach"
       ],
       "fr": [
         "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d",
@@ -69,7 +70,8 @@
       "en": {
         "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE",
         "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d": "BE",
-        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985": "BE"
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985": "BE",
+        "cleaning-staff-klinik-sudhang-kirchlindach-e9a14b78": "BE"
       },
       "fr": {
         "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE",
@@ -83,11 +85,12 @@
       }
     },
     "previousSlugs": [
+      "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
+      "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d",
       "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
       "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach",
       "mitarbeiter-in-reinigung-suedhang-ch",
-      "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
-      "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d"
+      "cleaning-staff-klinik-sudhang-kirchlindach"
     ]
   },
   {
@@ -193,14 +196,22 @@
     "previousSlugsByLocale": {
       "it": [
         "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2",
+        "principal-physician-principal-physician-klinik-sudhang-kirchlindach",
+        "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach",
         "leitende-arztin-leitenden-arzt-suedhang-ch"
       ],
       "en": [
         "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2",
+        "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach",
         "principal-physician-principal-physician-klinik-sudhang-kirchlindach"
       ],
       "fr": [
         "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2",
+        "principal-physician-principal-physician-klinik-sudhang-kirchlindach",
+        "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach"
+      ],
+      "de": [
+        "principal-physician-principal-physician-klinik-sudhang-kirchlindach",
         "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach"
       ]
     },

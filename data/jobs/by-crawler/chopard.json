@@ -1,7 +1,7 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-27T21:11:23.732Z",
-  "runId": "179840527129973421",
+  "assembledAt": "2026-12-28T09:11:29.910Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "chopard-cc64eb02f9cf",
@@ -34,7 +34,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.306Z",
+      "crawledAt": "2026-12-28T09:11:19.169Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -70,7 +70,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:11:12.306Z",
+      "validThrough": "2027-01-27T09:11:19.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +104,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.306Z",
+      "crawledAt": "2026-12-28T09:11:19.169Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -160,7 +160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:11:12.306Z",
+      "validThrough": "2027-01-27T09:11:19.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.305Z",
+      "crawledAt": "2026-12-28T09:11:19.168Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:11:12.305Z",
+      "validThrough": "2027-01-27T09:11:19.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.305Z",
+      "crawledAt": "2026-12-28T09:11:19.168Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,7 +328,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:11:12.305Z",
+      "validThrough": "2027-01-27T09:11:19.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.303Z",
+      "crawledAt": "2026-12-28T09:11:19.166Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -406,7 +406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:11:12.303Z",
+      "validThrough": "2027-01-27T09:11:19.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +440,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.303Z",
+      "crawledAt": "2026-12-28T09:11:19.166Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -490,175 +490,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:11:12.303Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-1bc91b2cdfbd",
-      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
-      "slugByLocale": {
-        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
-        "en": "m-f-collaborator-export-chopard-meyrin",
-        "de": "m-w-mitarbeiter-export-chopard-meyrin",
-        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "(H/F) Collaborateur(trice) Export",
-      "titleByLocale": {
-        "it": "(M/F) Collaboratore Esportatore",
-        "en": "(M/F) Collaborator Export",
-        "de": "(M/W) Mitarbeiter Export",
-        "fr": "(H/F) Collaborateur(trice) Export"
-      },
-      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
-      "descriptionByLocale": {
-        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
-        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
-        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
-        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.302Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "jobReqId": "2740",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "h-f-collaborateur-trice-export-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "en": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "de": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T09:25:29.797Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:11:12.302Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-83b93e3059a0",
-      "slug": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
-      "slugByLocale": {
-        "it": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
-        "en": "technical-manager-security-systems-deployment-shop-m-f-chopard-meyrin",
-        "de": "technischer-manager-sicherheitssysteme-deployment-shop-m-w-chopard-meyrin",
-        "fr": "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)",
-      "titleByLocale": {
-        "it": "Gestione tecnica Sistemi di sicurezza e Distribuzione Negozio (M/F)",
-        "en": "Technical Manager Security Systems & Deployment Shop (M/F)",
-        "de": "Technischer Manager Sicherheitssysteme & Deployment Shop (M/W)",
-        "fr": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)"
-      },
-      "description": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté.",
-      "descriptionByLocale": {
-        "it": "La vostra missione legata alla Direzione delle Infrastrutture IT, svolgete un ruolo centrale nel funzionamento, nell'evoluzione e nella sicurezza dei sistemi di sicurezza del Gruppo. Un vero e proprio riferimento tecnico, supporta i team di sicurezza, IT e trade nella definizione e distribuzione di soluzioni di sicurezza fisica ad alte prestazioni e innovative. Gestisci anche gli aspetti tecnici delle aperture, ristrutturazioni e delocalizzazioni internazionali, garantendo al contempo il rispetto degli standard del Gruppo.\n• Assicurare la manutenzione, le prestazioni e l'evoluzione dei sistemi di sicurezza del Gruppo (controllo accessi, videosorveglianza, intrusione, allarmi e supervisione). Per agire come riferimento tecnico per i partner di sicurezza, IT e esterni, fornendo soluzioni su misura per problemi operativi e di sicurezza. Pilota e coordina progetti tecnici relativi a aperture internazionali, ristrutturazioni, ampliamenti, delocalizzazioni e chiusure di negozi. Assicurare l'integrazione dei sistemi di sicurezza con le infrastrutture IT e il rispetto degli standard di sicurezza informatica del Gruppo. Coordinare fornitori, integratori e fornitori in tutto il ciclo di vita dei progetti, dall'analisi delle esigenze all'implementazione. Partecipare al supporto e alla continuità delle operazioni di videosorveglianza, contribuire alla risoluzione di incidenti complessi e garantire una continua supervisione tecnologica delle soluzioni di sicurezza.",
-        "en": "Your mission Attached to the IT Infrastructure Directorate, you play a central role in the operation, evolution and security of the Group's security systems. A true technical reference, you support the Security, IT and trade teams in the definition and deployment of high-performance and innovative physical security solutions. You also manage the technical aspects of international shop openings, renovations and relocations, while ensuring compliance with Group standards.\n• Your major responsibilities Ensure the maintenance, performance and evolution of the Group's security systems (access control, video surveillance, intrusion, alarms and supervision). To act as a technical reference for Security, IT and external partners by providing solutions tailored to operational and security issues. Pilot and coordinate technical projects related to international openings, renovations, extensions, relocations and closures of shops. Ensure the integration of security systems with IT infrastructures and compliance with the Group's cybersecurity standards. Coordinate providers, integrators and suppliers throughout the life cycle of projects, from needs analysis to implementation. Participate in the support and continuity of CCTV operations, contribute to the resolution of complex incidents and ensure ongoing technological oversight of security solutions.",
-        "de": "Ihre Mission Verbunden mit der Direktion IT Infrastruktur spielen Sie eine zentrale Rolle beim Betrieb, der Weiterentwicklung und der Sicherheit der Sicherheitssysteme des Konzerns. Als echte technische Referenz unterstützen Sie die Sicherheits-, IT- und Handelsteams bei der Definition und dem Einsatz von leistungsstarken und innovativen physischen Sicherheitslösungen. Sie verwalten auch die technischen Aspekte internationaler Shop-Eröffnungen, Renovierungen und Umzüge und stellen gleichzeitig die Einhaltung der Gruppenstandards sicher.\n• Ihre Hauptverantwortung Sicherstellen der Wartung, Leistung und Weiterentwicklung der Sicherheitssysteme der Gruppe (Zugriffskontrolle, Videoüberwachung, Eindringen, Alarme und Überwachung). Als technische Referenz für Security, IT und externe Partner durch die Bereitstellung von Lösungen zugeschnitten auf Betriebs- und Sicherheitsfragen. Pilotprojekte und Koordinierung technischer Projekte im Zusammenhang mit internationalen Öffnungen, Renovierungen, Erweiterungen, Umzügen und Schließungen von Geschäften. Gewährleistung der Integration von Sicherheitssystemen in IT-Infrastrukturen und der Einhaltung der Cybersicherheitsstandards der Gruppe. Koordinieren Sie Anbieter, Integratoren und Lieferanten während des gesamten Lebenszyklus von Projekten, von der Bedarfsanalyse bis zur Umsetzung. Beteiligen Sie sich an der Unterstützung und Kontinuität des CCTV-Betriebs, tragen Sie zur Behebung komplexer Vorfälle bei und gewährleisten Sie die fortlaufende technologische Überwachung von Sicherheitslösungen.",
-        "fr": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté."
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.302Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Commerciale",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-09",
-      "postedDate": "2026-11-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
-      "jobReqId": "2693",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ],
-        "en": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ],
-        "de": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-09T21:16:36.798Z",
-      "salaryMin": 72500,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:11:12.302Z",
+      "validThrough": "2027-01-27T09:11:19.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +524,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.301Z",
+      "crawledAt": "2026-12-28T09:11:19.165Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -742,91 +574,175 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:11:12.301Z",
+      "validThrough": "2027-02-22T09:11:19.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-63c75fa8324f",
-      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+      "id": "chopard-1bc91b2cdfbd",
+      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
       "slugByLocale": {
-        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
-        "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
-        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
-        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
+        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
+        "en": "m-f-collaborator-export-chopard-meyrin",
+        "de": "m-w-mitarbeiter-export-chopard-meyrin",
+        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "International Sales Training Manager (H/F/D)",
+      "title": "(H/F) Collaborateur(trice) Export",
       "titleByLocale": {
-        "it": "Responsabile della formazione alle vendite internazionali (M/F/D)",
-        "en": "International Sales Training Manager (H/F/D)",
-        "de": "Manager für internationales Vertriebstraining (M/W/D)",
-        "fr": "Responsable de la formation aux ventes internationales (H/F/D)"
+        "it": "(M/F) Collaboratore Esportatore",
+        "en": "(M/F) Collaborator Export",
+        "de": "(M/W) Mitarbeiter Export",
+        "fr": "(H/F) Collaborateur(trice) Export"
       },
-      "description": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
       "descriptionByLocale": {
-        "it": "La vostra missione L'International Sales Training Manager assicura la formazione di vendite e l'eccellenza al dettaglio di Chopard ha bisogno di soddisfare costantemente i requisiti aziendali. In questo ruolo, sei responsabile della gestione, della gestione, dello sviluppo, dello sviluppo e dell'esecuzione di programmi, sistemi, approccio, strumenti, pratiche, misure e ricompense per la creazione di un'organizzazione focalizzata sul cliente per le boutique Retail e Franchised insieme all'appropriato follow-up insieme al supporto della rete Training. Il tuo principale\n• Responsabilità Sviluppo dei contenuti (per la popolazione di boutique principalmente) Essere la forza trainante chiave nella direzione e lo sviluppo degli standard internazionali di formazione vendite per la popolazione della boutique. Creare e aggiornare il percorso formativo per le seguenti popolazioni: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers e Distributors. Supporta il reparto Retail e la popolazione di boutique Franchised, allineando gli sforzi per affrontare le esigenze e le lacune, aiutando a standardizzare le migliori pratiche, programmi di formazione e moduli per infondere la crescita delle vendite. Assicurare la formazione essenziale per i team di vendita all'ingrosso sono disponibili e implementati (moduli di prodotto) Responsabile per la definizione del processo di onboarding al dettaglio e coordinare il roll out da parte dei team locali di vendita al dettaglio o HR: aggiornamento regolare del processo e follow-up su base globale Responsabile per lo sviluppo, la guida e la distribuzione del programma di coaching al dettaglio Chopard per i seminari di Boutique Managers (seminari on-site o virtuali) Organizza seminari regolari di boutique manager e seminari di benvenuto per i nuovi iscritti. Creare, guidare, comunicare e organizzare programmi di incentivazione al dettaglio all'interno della rete Retail e Corporate Guidare ed eseguire iniziative globali di Train-the-Trainer (TTT) su contenuti specifici di vendita al dettaglio per distribuire contenuti alla rete di formazione regionale, supportando i team di formazione di vendita in-paese per costruire soluzioni commerciali robuste. Efficacemente modellare e coach training manager per agevolare e formare l'eccellenza sul retail e sul contenuto specifico delle vendite (TTT), tra cui i responsabili delle vendite dell'area con sede a Ginevra Coordinate e organizzare tutti i seminari richiesti per i dipendenti di vendita Gestione Essere proattivo, efficiente e mostrare la leadership all'interno di un ambiente matrice in particolare, sviluppare un rapporto di lavoro formale e informale con i formatori locali Monitorare i programmi e i programmi di formazione reali nelle nostre boutique Raccogliere feedback e garantire l'identità e processi di formazione aziendale Anticipare il futuro sviluppo dei membri del team Tenere riunioni mensili con relazioni dirette e tratteggiate (gestori di formazione locali) su argomenti di formazione al dettaglio",
-        "en": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
-        "de": "Der International Sales Training Manager stellt sicher, dass die Anforderungen von Sales Training und Chopard Retail Excellence, die die Geschäftsanforderungen unterstützen, konsequent erfüllt werden. In dieser Rolle sind Sie dafür verantwortlich, Programme, Systeme, Ansätze, Tools, Praktiken, Maßnahmen und Belohnungen zu verwalten, zu leiten, zu entwickeln und auszuführen, um eine vertriebsorientierte - kundenorientierte Organisation für Einzelhandels- und Franchise-Boutiquen zusammen mit der entsprechenden Nachverfolgung zusammen mit der Unterstützung des Trainingsnetzwerks zu etablieren. Dein Main\n• Verantwortlichkeiten Content Development (vor allem für Boutiquen Bevölkerung) Seien Sie die treibende Kraft in Richtung und die Entwicklung der International Sales Training Standards für die Bevölkerung der Boutique. Stellen Sie sicher, dass Inhalte Teams unterstützen, um Einzelhandels-KPIs zu erreichen Erstellen und aktualisieren Sie den Schulungspfad für die folgenden Populationen: Boutique New Hires, Sales Associates, Boutique Manager, Retail Manager, Area Sales Manager, Sales Trainer und Distributoren. Unterstützen Sie die Bevölkerung von Einzelhandelsabteilungen und Franchise-Boutiquen, indem Sie die Bemühungen auf Bedürfnisse und Lücken ausrichten und dabei helfen, Best Practices, Schulungsprogramme und Module zu standardisieren, um das Umsatzwachstum zu steigern. Sicherstellen, dass die wesentlichen Schulungen für Großhandels-Vertriebsteams verfügbar sind und eingesetzt werden (Produktmodule) Verantwortlich für die Definition des Einzelhandels-Onboarding-Prozesses und Koordination der Einführung durch lokale Einzelhandels- oder HR-Teams: regelmäßige Aktualisierung des Prozesses und Folgemaßnahmen auf globaler Ebene Verantwortlich für die Entwicklung, Leitung und Bereitstellung des Chopard-Einzelhandels-Coaching-Programms für Boutique-Manager-Seminare (Vor-Ort- oder virtuelle Seminare) Organisieren Sie regelmäßige Boutique-Manager-Seminare sowie Willkommensseminare für neue Teilnehmer. Erstellen, Leiten, Kommunizieren und Organisieren von Retail-Incentive-Programmen innerhalb des Retail- und Corporate-Netzwerks Lead und führen Sie globale Train-the-Trainer (TTT)-Initiativen zu Einzelhandels- und vertriebsspezifischen Inhalten durch, um Inhalte für regionale Schulungsnetzwerke bereitzustellen und Vertriebsschulungsteams im Land zu unterstützen, um robuste kommerzielle Lösungen zu entwickeln. Modellierung und Coaching von Trainingsmanagern in Bezug auf Erleichterungen und Schulungen zu Einzelhandels- und verkaufsspezifischen Inhalten (TTT), einschließlich der in Genf ansässigen Verkaufsleiter, koordinieren und organisieren Sie alle gewünschten Seminare für das Management von Vertriebsmitarbeitern Seien Sie proaktiv, effizient und zeigen Sie Führung in einer Matrixumgebung, entwickeln Sie eine formelle und informelle Arbeitsbeziehung mit lokalen Trainern Überwachen Sie die aktuellen Schulungslehrpläne und -programme in unseren Boutiquen Sammeln Sie Feedback und stellen Sie die Identität und die Prozesse der Unternehmensschulung sicher Antizipieren Sie die zukünftige Entwicklung der Teammitglieder Halten Sie monatliche Meetings mit direkten und gepunkteten Berichten (lokale Schulungsmanager) zu Einzelhandelsschulungsthemen ab",
-        "fr": "Votre mission Le gestionnaire de la formation sur les ventes internationales veille à ce que les besoins en formation sur les ventes et en excellence du commerce de détail Chopard soient constamment satisfaits. Dans ce rôle, vous êtes responsable de la gestion, de la direction, de l'élaboration et de l'exécution de programmes, de systèmes, d'approche, d'outils, de pratiques, de mesures et de récompenses pour établir une organisation axée sur les ventes – une organisation axée sur les clients pour les boutiques de détail et de franchise, ainsi que le suivi approprié et le soutien du réseau de formation. Votre Main\n• Responsabilités Développement du contenu (pour la population des boutiques principalement) Soyez la force motrice clé dans la direction et l'élaboration des standards de formation aux ventes internationales pour la population boutique. S'assurer que les équipes de soutien du contenu permettent d'atteindre les ICR de détail Créer et mettre à jour le parcours de formation pour les populations suivantes : Nouvelles locations Boutique, Associés de vente, Gestionnaires de boutique, Gestionnaires de vente au détail, Directeurs régionaux de vente, Formateurs de vente et Distributeurs. Appuyer les services de détail et la population des boutiques franchisées, harmoniser les efforts pour combler les besoins et combler les lacunes, aider à normaliser les pratiques exemplaires, les programmes de formation et les modules pour favoriser la croissance des ventes. Veiller à ce que la formation essentielle pour les équipes de vente en gros soit disponible et déployée (modules produits) Responsable de la définition du processus de vente au détail et de la coordination du déploiement par les équipes locales de vente au détail ou de RH : mise à jour régulière du processus et suivi à l'échelle mondiale Responsable de l'élaboration, de la direction et du déploiement du programme de coaching Chopard pour les séminaires Boutique Managers (sur place ou virtuels) Organiser régulièrement des séminaires de gestion de boutiques ainsi que des séminaires de bienvenue pour les nouveaux participants. Créer, diriger, communiquer et organiser des programmes d'incitation au commerce de détail au sein du réseau de vente au détail et d'entreprise Diriger et exécuter des initiatives mondiales de formation au commerce de détail et de vente (TTT) afin de déployer du contenu dans le réseau de formation régional et de soutenir les équipes de formation au commerce dans le pays afin d'élaborer des solutions commerciales solides. Modélisez et coachez efficacement les responsables de la formation en matière de facilitation et de formation à l'excellence en matière de contenu spécifique aux ventes et au commerce (TTT), y compris les directeurs régionaux des ventes basés à Genève Coordonnée et organisez tous les séminaires demandés à l'intention des employés de vente Gestion Être proactif, efficace et faire preuve de leadership dans un environnement matriciel en particulier, développer une relation de travail formelle et informelle avec les formateurs locaux Surveiller les programmes et programmes de formation réels dans nos boutiques Recueillir des commentaires et assurer l'identité et les processus de formation de l'entreprise Prévoir le développement futur des membres de l'équipe Organiser des réunions mensuelles avec des rapports directs et pointillés (gestionnaires locaux de la formation) sur des thèmes de formation au commerce de détail"
+        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
+        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
+        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
+        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
       },
       "location": "Meyrin",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:11:12.299Z",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T09:11:19.165Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
       "postalCode": "1217",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Management",
+      "category": "Amministrazione",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "Orologeria / Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-17",
-      "postedDate": "2026-12-17",
+      "datePosted": "2026-11-23",
+      "postedDate": "2026-11-23",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
-      "jobReqId": "2363",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
+      "jobReqId": "2740",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "international-sales-training-manager-h-f-d-chopard-meyrin"
+        "h-f-collaborateur-trice-export-chopard-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ],
+        "en": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
         ],
         "de": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
-        ],
-        "fr": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
+          "h-f-collaborateur-trice-export-chopard-meyrin"
         ]
       },
-      "firstSeenAt": "2026-12-18T01:05:32.728Z",
-      "salaryMin": 67000,
-      "salaryMax": 107500,
+      "firstSeenAt": "2026-11-24T09:25:29.797Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 107500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:11:12.299Z",
+      "validThrough": "2027-02-21T09:11:19.165Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-83b93e3059a0",
+      "slug": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
+      "slugByLocale": {
+        "it": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
+        "en": "technical-manager-security-systems-deployment-shop-m-f-chopard-meyrin",
+        "de": "technischer-manager-sicherheitssysteme-deployment-shop-m-w-chopard-meyrin",
+        "fr": "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)",
+      "titleByLocale": {
+        "it": "Gestione tecnica Sistemi di sicurezza e Distribuzione Negozio (M/F)",
+        "en": "Technical Manager Security Systems & Deployment Shop (M/F)",
+        "de": "Technischer Manager Sicherheitssysteme & Deployment Shop (M/W)",
+        "fr": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)"
+      },
+      "description": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté.",
+      "descriptionByLocale": {
+        "it": "La vostra missione legata alla Direzione delle Infrastrutture IT, svolgete un ruolo centrale nel funzionamento, nell'evoluzione e nella sicurezza dei sistemi di sicurezza del Gruppo. Un vero e proprio riferimento tecnico, supporta i team di sicurezza, IT e trade nella definizione e distribuzione di soluzioni di sicurezza fisica ad alte prestazioni e innovative. Gestisci anche gli aspetti tecnici delle aperture, ristrutturazioni e delocalizzazioni internazionali, garantendo al contempo il rispetto degli standard del Gruppo.\n• Assicurare la manutenzione, le prestazioni e l'evoluzione dei sistemi di sicurezza del Gruppo (controllo accessi, videosorveglianza, intrusione, allarmi e supervisione). Per agire come riferimento tecnico per i partner di sicurezza, IT e esterni, fornendo soluzioni su misura per problemi operativi e di sicurezza. Pilota e coordina progetti tecnici relativi a aperture internazionali, ristrutturazioni, ampliamenti, delocalizzazioni e chiusure di negozi. Assicurare l'integrazione dei sistemi di sicurezza con le infrastrutture IT e il rispetto degli standard di sicurezza informatica del Gruppo. Coordinare fornitori, integratori e fornitori in tutto il ciclo di vita dei progetti, dall'analisi delle esigenze all'implementazione. Partecipare al supporto e alla continuità delle operazioni di videosorveglianza, contribuire alla risoluzione di incidenti complessi e garantire una continua supervisione tecnologica delle soluzioni di sicurezza.",
+        "en": "Your mission Attached to the IT Infrastructure Directorate, you play a central role in the operation, evolution and security of the Group's security systems. A true technical reference, you support the Security, IT and trade teams in the definition and deployment of high-performance and innovative physical security solutions. You also manage the technical aspects of international shop openings, renovations and relocations, while ensuring compliance with Group standards.\n• Your major responsibilities Ensure the maintenance, performance and evolution of the Group's security systems (access control, video surveillance, intrusion, alarms and supervision). To act as a technical reference for Security, IT and external partners by providing solutions tailored to operational and security issues. Pilot and coordinate technical projects related to international openings, renovations, extensions, relocations and closures of shops. Ensure the integration of security systems with IT infrastructures and compliance with the Group's cybersecurity standards. Coordinate providers, integrators and suppliers throughout the life cycle of projects, from needs analysis to implementation. Participate in the support and continuity of CCTV operations, contribute to the resolution of complex incidents and ensure ongoing technological oversight of security solutions.",
+        "de": "Ihre Mission Verbunden mit der Direktion IT Infrastruktur spielen Sie eine zentrale Rolle beim Betrieb, der Weiterentwicklung und der Sicherheit der Sicherheitssysteme des Konzerns. Als echte technische Referenz unterstützen Sie die Sicherheits-, IT- und Handelsteams bei der Definition und dem Einsatz von leistungsstarken und innovativen physischen Sicherheitslösungen. Sie verwalten auch die technischen Aspekte internationaler Shop-Eröffnungen, Renovierungen und Umzüge und stellen gleichzeitig die Einhaltung der Gruppenstandards sicher.\n• Ihre Hauptverantwortung Sicherstellen der Wartung, Leistung und Weiterentwicklung der Sicherheitssysteme der Gruppe (Zugriffskontrolle, Videoüberwachung, Eindringen, Alarme und Überwachung). Als technische Referenz für Security, IT und externe Partner durch die Bereitstellung von Lösungen zugeschnitten auf Betriebs- und Sicherheitsfragen. Pilotprojekte und Koordinierung technischer Projekte im Zusammenhang mit internationalen Öffnungen, Renovierungen, Erweiterungen, Umzügen und Schließungen von Geschäften. Gewährleistung der Integration von Sicherheitssystemen in IT-Infrastrukturen und der Einhaltung der Cybersicherheitsstandards der Gruppe. Koordinieren Sie Anbieter, Integratoren und Lieferanten während des gesamten Lebenszyklus von Projekten, von der Bedarfsanalyse bis zur Umsetzung. Beteiligen Sie sich an der Unterstützung und Kontinuität des CCTV-Betriebs, tragen Sie zur Behebung komplexer Vorfälle bei und gewährleisten Sie die fortlaufende technologische Überwachung von Sicherheitslösungen.",
+        "fr": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté."
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T09:11:19.165Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-09",
+      "postedDate": "2026-11-09",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
+      "jobReqId": "2693",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ],
+        "en": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ],
+        "de": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-11-09T21:16:36.798Z",
+      "salaryMin": 72500,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72500,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-07T09:11:19.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -860,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.299Z",
+      "crawledAt": "2026-12-28T09:11:19.163Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -941,7 +857,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:11:12.299Z",
+      "validThrough": "2027-03-09T09:11:19.163Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-63c75fa8324f",
+      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+      "slugByLocale": {
+        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+        "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
+        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
+        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "International Sales Training Manager (H/F/D)",
+      "titleByLocale": {
+        "it": "Responsabile della formazione alle vendite internazionali (M/F/D)",
+        "en": "International Sales Training Manager (H/F/D)",
+        "de": "Manager für internationales Vertriebstraining (M/W/D)",
+        "fr": "Responsable de la formation aux ventes internationales (H/F/D)"
+      },
+      "description": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+      "descriptionByLocale": {
+        "it": "La vostra missione L'International Sales Training Manager assicura la formazione di vendite e l'eccellenza al dettaglio di Chopard ha bisogno di soddisfare costantemente i requisiti aziendali. In questo ruolo, sei responsabile della gestione, della gestione, dello sviluppo, dello sviluppo e dell'esecuzione di programmi, sistemi, approccio, strumenti, pratiche, misure e ricompense per la creazione di un'organizzazione focalizzata sul cliente per le boutique Retail e Franchised insieme all'appropriato follow-up insieme al supporto della rete Training. Il tuo principale\n• Responsabilità Sviluppo dei contenuti (per la popolazione di boutique principalmente) Essere la forza trainante chiave nella direzione e lo sviluppo degli standard internazionali di formazione vendite per la popolazione della boutique. Creare e aggiornare il percorso formativo per le seguenti popolazioni: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers e Distributors. Supporta il reparto Retail e la popolazione di boutique Franchised, allineando gli sforzi per affrontare le esigenze e le lacune, aiutando a standardizzare le migliori pratiche, programmi di formazione e moduli per infondere la crescita delle vendite. Assicurare la formazione essenziale per i team di vendita all'ingrosso sono disponibili e implementati (moduli di prodotto) Responsabile per la definizione del processo di onboarding al dettaglio e coordinare il roll out da parte dei team locali di vendita al dettaglio o HR: aggiornamento regolare del processo e follow-up su base globale Responsabile per lo sviluppo, la guida e la distribuzione del programma di coaching al dettaglio Chopard per i seminari di Boutique Managers (seminari on-site o virtuali) Organizza seminari regolari di boutique manager e seminari di benvenuto per i nuovi iscritti. Creare, guidare, comunicare e organizzare programmi di incentivazione al dettaglio all'interno della rete Retail e Corporate Guidare ed eseguire iniziative globali di Train-the-Trainer (TTT) su contenuti specifici di vendita al dettaglio per distribuire contenuti alla rete di formazione regionale, supportando i team di formazione di vendita in-paese per costruire soluzioni commerciali robuste. Efficacemente modellare e coach training manager per agevolare e formare l'eccellenza sul retail e sul contenuto specifico delle vendite (TTT), tra cui i responsabili delle vendite dell'area con sede a Ginevra Coordinate e organizzare tutti i seminari richiesti per i dipendenti di vendita Gestione Essere proattivo, efficiente e mostrare la leadership all'interno di un ambiente matrice in particolare, sviluppare un rapporto di lavoro formale e informale con i formatori locali Monitorare i programmi e i programmi di formazione reali nelle nostre boutique Raccogliere feedback e garantire l'identità e processi di formazione aziendale Anticipare il futuro sviluppo dei membri del team Tenere riunioni mensili con relazioni dirette e tratteggiate (gestori di formazione locali) su argomenti di formazione al dettaglio",
+        "en": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+        "de": "Der International Sales Training Manager stellt sicher, dass die Anforderungen von Sales Training und Chopard Retail Excellence, die die Geschäftsanforderungen unterstützen, konsequent erfüllt werden. In dieser Rolle sind Sie dafür verantwortlich, Programme, Systeme, Ansätze, Tools, Praktiken, Maßnahmen und Belohnungen zu verwalten, zu leiten, zu entwickeln und auszuführen, um eine vertriebsorientierte - kundenorientierte Organisation für Einzelhandels- und Franchise-Boutiquen zusammen mit der entsprechenden Nachverfolgung zusammen mit der Unterstützung des Trainingsnetzwerks zu etablieren. Dein Main\n• Verantwortlichkeiten Content Development (vor allem für Boutiquen Bevölkerung) Seien Sie die treibende Kraft in Richtung und die Entwicklung der International Sales Training Standards für die Bevölkerung der Boutique. Stellen Sie sicher, dass Inhalte Teams unterstützen, um Einzelhandels-KPIs zu erreichen Erstellen und aktualisieren Sie den Schulungspfad für die folgenden Populationen: Boutique New Hires, Sales Associates, Boutique Manager, Retail Manager, Area Sales Manager, Sales Trainer und Distributoren. Unterstützen Sie die Bevölkerung von Einzelhandelsabteilungen und Franchise-Boutiquen, indem Sie die Bemühungen auf Bedürfnisse und Lücken ausrichten und dabei helfen, Best Practices, Schulungsprogramme und Module zu standardisieren, um das Umsatzwachstum zu steigern. Sicherstellen, dass die wesentlichen Schulungen für Großhandels-Vertriebsteams verfügbar sind und eingesetzt werden (Produktmodule) Verantwortlich für die Definition des Einzelhandels-Onboarding-Prozesses und Koordination der Einführung durch lokale Einzelhandels- oder HR-Teams: regelmäßige Aktualisierung des Prozesses und Folgemaßnahmen auf globaler Ebene Verantwortlich für die Entwicklung, Leitung und Bereitstellung des Chopard-Einzelhandels-Coaching-Programms für Boutique-Manager-Seminare (Vor-Ort- oder virtuelle Seminare) Organisieren Sie regelmäßige Boutique-Manager-Seminare sowie Willkommensseminare für neue Teilnehmer. Erstellen, Leiten, Kommunizieren und Organisieren von Retail-Incentive-Programmen innerhalb des Retail- und Corporate-Netzwerks Lead und führen Sie globale Train-the-Trainer (TTT)-Initiativen zu Einzelhandels- und vertriebsspezifischen Inhalten durch, um Inhalte für regionale Schulungsnetzwerke bereitzustellen und Vertriebsschulungsteams im Land zu unterstützen, um robuste kommerzielle Lösungen zu entwickeln. Modellierung und Coaching von Trainingsmanagern in Bezug auf Erleichterungen und Schulungen zu Einzelhandels- und verkaufsspezifischen Inhalten (TTT), einschließlich der in Genf ansässigen Verkaufsleiter, koordinieren und organisieren Sie alle gewünschten Seminare für das Management von Vertriebsmitarbeitern Seien Sie proaktiv, effizient und zeigen Sie Führung in einer Matrixumgebung, entwickeln Sie eine formelle und informelle Arbeitsbeziehung mit lokalen Trainern Überwachen Sie die aktuellen Schulungslehrpläne und -programme in unseren Boutiquen Sammeln Sie Feedback und stellen Sie die Identität und die Prozesse der Unternehmensschulung sicher Antizipieren Sie die zukünftige Entwicklung der Teammitglieder Halten Sie monatliche Meetings mit direkten und gepunkteten Berichten (lokale Schulungsmanager) zu Einzelhandelsschulungsthemen ab",
+        "fr": "Votre mission Le gestionnaire de la formation sur les ventes internationales veille à ce que les besoins en formation sur les ventes et en excellence du commerce de détail Chopard soient constamment satisfaits. Dans ce rôle, vous êtes responsable de la gestion, de la direction, de l'élaboration et de l'exécution de programmes, de systèmes, d'approche, d'outils, de pratiques, de mesures et de récompenses pour établir une organisation axée sur les ventes – une organisation axée sur les clients pour les boutiques de détail et de franchise, ainsi que le suivi approprié et le soutien du réseau de formation. Votre Main\n• Responsabilités Développement du contenu (pour la population des boutiques principalement) Soyez la force motrice clé dans la direction et l'élaboration des standards de formation aux ventes internationales pour la population boutique. S'assurer que les équipes de soutien du contenu permettent d'atteindre les ICR de détail Créer et mettre à jour le parcours de formation pour les populations suivantes : Nouvelles locations Boutique, Associés de vente, Gestionnaires de boutique, Gestionnaires de vente au détail, Directeurs régionaux de vente, Formateurs de vente et Distributeurs. Appuyer les services de détail et la population des boutiques franchisées, harmoniser les efforts pour combler les besoins et combler les lacunes, aider à normaliser les pratiques exemplaires, les programmes de formation et les modules pour favoriser la croissance des ventes. Veiller à ce que la formation essentielle pour les équipes de vente en gros soit disponible et déployée (modules produits) Responsable de la définition du processus de vente au détail et de la coordination du déploiement par les équipes locales de vente au détail ou de RH : mise à jour régulière du processus et suivi à l'échelle mondiale Responsable de l'élaboration, de la direction et du déploiement du programme de coaching Chopard pour les séminaires Boutique Managers (sur place ou virtuels) Organiser régulièrement des séminaires de gestion de boutiques ainsi que des séminaires de bienvenue pour les nouveaux participants. Créer, diriger, communiquer et organiser des programmes d'incitation au commerce de détail au sein du réseau de vente au détail et d'entreprise Diriger et exécuter des initiatives mondiales de formation au commerce de détail et de vente (TTT) afin de déployer du contenu dans le réseau de formation régional et de soutenir les équipes de formation au commerce dans le pays afin d'élaborer des solutions commerciales solides. Modélisez et coachez efficacement les responsables de la formation en matière de facilitation et de formation à l'excellence en matière de contenu spécifique aux ventes et au commerce (TTT), y compris les directeurs régionaux des ventes basés à Genève Coordonnée et organisez tous les séminaires demandés à l'intention des employés de vente Gestion Être proactif, efficace et faire preuve de leadership dans un environnement matriciel en particulier, développer une relation de travail formelle et informelle avec les formateurs locaux Surveiller les programmes et programmes de formation réels dans nos boutiques Recueillir des commentaires et assurer l'identité et les processus de formation de l'entreprise Prévoir le développement futur des membres de l'équipe Organiser des réunions mensuelles avec des rapports directs et pointillés (gestionnaires locaux de la formation) sur des thèmes de formation au commerce de détail"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-28T09:11:19.162Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Management",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-17",
+      "postedDate": "2026-12-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "jobReqId": "2363",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "international-sales-training-manager-h-f-d-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "de": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "fr": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T01:05:32.728Z",
+      "salaryMin": 67000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-17T09:11:19.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.298Z",
+      "crawledAt": "2026-12-28T09:11:19.161Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:11:12.298Z",
+      "validThrough": "2027-03-18T09:11:19.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T21:11:12.296Z",
+      "crawledAt": "2026-12-28T09:11:19.159Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:11:12.296Z",
+      "validThrough": "2027-03-18T09:11:19.159Z",
       "validThroughSource": "last-observed-window"
     }
   ]

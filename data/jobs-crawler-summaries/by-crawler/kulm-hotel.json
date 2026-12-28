@@ -1,7 +1,7 @@
 {
   "key": "kulm-hotel",
   "label": "Kulm Hotel St. Moritz",
-  "generatedAt": "2026-12-27T21:05:08.118Z",
+  "generatedAt": "2026-12-28T09:09:30.211Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -10,19 +10,20 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 4,
-  "resurrectedJobs": 2,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 12390,
-  "avgDurationMs": 12390,
+  "durationMs": 13398,
+  "avgDurationMs": 13398,
   "durationHistory": [
-    12390
+    13398
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "kulm-hotel-190e59d73285",
       "slug": "kitchen-director-chef-de-cuisine-new-all-day-dining-outlet-m-w-d-kulm-hotel-st-moritz",
@@ -35,7 +36,7 @@
       "url": "https://careers.kulm.com/en/vacancies/749",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:04:57.099Z",
+      "crawledAt": "2026-12-28T09:09:18.105Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -56,20 +57,19 @@
       "applyUrl": "https://careers.kulm.com/en/vacancies/749",
       "department": "Kulm Hotel",
       "pensum": "100%",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-11-13T21:24:19.101Z",
       "salaryMin": 79500,
       "salaryMax": 99000,
       "salarySource": "estimated",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T21:04:57.099Z",
+      "validThrough": "2027-02-12T09:09:18.105Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:24:19.101Z",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -85,7 +85,7 @@
       "url": "https://careers.kulm.com/en/vacancies/742",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:04:56.232Z",
+      "crawledAt": "2026-12-28T09:09:17.230Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -106,25 +106,23 @@
       "applyUrl": "https://careers.kulm.com/en/vacancies/742",
       "department": "Kulm Hotel",
       "pensum": "100%",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-20T21:37:15.050Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:04:56.232Z",
+      "validThrough": "2027-03-21T09:09:17.230Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T21:37:15.050Z",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -139,7 +137,7 @@
       "url": "https://careers.kulm.com/en/vacancies/756",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:04:58.047Z",
+      "crawledAt": "2026-12-28T09:09:19.059Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -166,7 +164,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:04:58.047Z",
+      "validThrough": "2027-02-06T09:09:19.059Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -188,7 +186,7 @@
       "url": "https://careers.kulm.com/en/vacancies/762",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:04:57.965Z",
+      "crawledAt": "2026-12-28T09:09:18.984Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -215,7 +213,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:04:57.965Z",
+      "validThrough": "2027-03-23T09:09:18.984Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -226,5 +224,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }
