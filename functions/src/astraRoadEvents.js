@@ -65,6 +65,26 @@ function snapshotRef(db) {
   return db.collection(SNAPSHOT_PATH[0]).doc(SNAPSHOT_PATH[1]);
 }
 
+async function readResponseTextWithinLimit(response, maxBytes) {
+  const reader = response?.body?.getReader?.();
+  if (!reader) throw new Error('response-body-unavailable');
+
+  const decoder = new TextDecoder('utf-8');
+  let text = '';
+  let bytes = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes > maxBytes) {
+      try { await reader.cancel(); } catch { /* the size limit already decides the outcome */ }
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 function validState(state, publicationTime) {
   return state && Number.isSafeInteger(state.watermark) && state.watermark > 0
     && state.publicationTime === publicationTime && Array.isArray(state.situations)
@@ -190,12 +210,12 @@ export async function storeAstraFullSnapshot(db, xml, {
   fetchedAt = Date.now(),
 } = {}) {
   if (typeof xml !== 'string' || !Number.isSafeInteger(requestedAt) || requestedAt <= 0
-    || !Number.isSafeInteger(fetchedAt) || fetchedAt <= 0 || fetchedAt < requestedAt
-    || Buffer.byteLength(xml, 'utf8') > MAX_RESPONSE_BYTES) {
+    || !Number.isSafeInteger(fetchedAt) || fetchedAt <= 0 || fetchedAt < requestedAt) {
     return { status: 'invalid-input' };
   }
   const publication = parseAstraSituations(xml);
   const xmlHash = sha256(xml);
+  const overResponseLimit = Buffer.byteLength(xml, 'utf8') > MAX_RESPONSE_BYTES;
   const ref = snapshotRef(db);
   return db.runTransaction(async (transaction) => {
     const current = await transaction.get(ref);
@@ -213,6 +233,7 @@ export async function storeAstraFullSnapshot(db, xml, {
     let state;
     if (previous && publication.publicationTime === previous.publicationTime) {
       if (xmlHash !== previous.xmlSha256) return { status: 'conflicting-publication' };
+      if (overResponseLimit) return { status: 'input-too-large' };
       state = refreshObservationTimes(previous.state, requestedAt);
     } else {
       const applied = applyAstraPublication(previous?.state ?? null, publication, {
@@ -220,6 +241,7 @@ export async function storeAstraFullSnapshot(db, xml, {
         requestedAt,
       });
       if (applied.status !== 'applied') return { status: applied.status };
+      if (overResponseLimit) return { status: 'input-too-large' };
       state = applied.state;
     }
 
@@ -298,8 +320,8 @@ export async function runAstraRoadEventsPoll({
       signal: AbortSignal.timeout(90_000),
     });
     if (!response.ok) return { status: 'upstream-failed', reason: `http-${response.status}` };
-    xml = await response.text();
-    if (Buffer.byteLength(xml, 'utf8') > MAX_RESPONSE_BYTES) return { status: 'invalid-full-snapshot', reason: 'response-too-large' };
+    xml = await readResponseTextWithinLimit(response, MAX_RESPONSE_BYTES);
+    if (xml === null) return { status: 'invalid-full-snapshot', reason: 'response-too-large' };
     parseAstraSituations(xml);
   } catch {
     return { status: 'invalid-full-snapshot', reason: 'fetch-or-parse-failed' };

@@ -101,6 +101,8 @@ describe('UTC rollover of the official AVS, LPP and pillar 3a figures', () => {
   ] as const;
   const pillar3Route = '/tasse-e-pensione/simula-terzo-pilastro/';
 
+  // Each date reloads the real static plugin. Its first transform can exceed
+  // the default 15 s under CI contention (run 52326849270).
   it.each(rolloverDates)('emits the active edition in the static page at %s', async (clock, year) => {
     vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
     vi.resetModules();
@@ -110,7 +112,7 @@ describe('UTC rollover of the official AVS, LPP and pillar 3a figures', () => {
     expect(html).toContain(`3° pilastro ${year}: limite CHF`);
     expect(html).toContain(`Qual è il limite massimo di versamento nel pilastro 3a nel ${year}?`);
     expect(html).not.toContain('{pension.');
-  });
+  }, 30_000);
 
   it.each(rolloverDates)('uses the active edition in the llms index at %s', async (clock, year, pillar3a) => {
     vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
