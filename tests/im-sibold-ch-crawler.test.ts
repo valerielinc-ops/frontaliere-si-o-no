@@ -4,6 +4,7 @@ import {
   IM_SIBOLD_CH_COMPANY_NAME,
   isImSiboldChJob,
   isTrustedDomain,
+  mapImSiboldChListingsToJobs,
 } from '../scripts/lib/im-sibold-ch-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
@@ -57,6 +58,31 @@ describe('IM Sibold GmbH crawler parser', () => {
       expect(isTrustedDomain('')).toBe(false);
       expect(isTrustedDomain('not-a-url')).toBe(false);
     });
+  });
+
+  it('rejects CTA titles at publication and keeps the detail URL as job identity', () => {
+    const detailUrl = 'https://www.im-sibold.ch/stellenanzeige/2-interim-manager-in.html';
+    const listing = {
+      title: 'Interim Manager/in',
+      url: detailUrl,
+      description: 'Unterstützen Sie unsere Kunden bei verschiedenen Projekten und setzen Sie Ihre Erfahrung gezielt ein. '.repeat(3),
+      location: '5400 Baden',
+      canton: 'AG',
+      addressLocality: 'Baden',
+      addressRegion: 'AG',
+      addressCountry: 'CH',
+      country: 'CH',
+    };
+    const [job] = mapImSiboldChListingsToJobs([listing]);
+    const [sameIdentity] = mapImSiboldChListingsToJobs([{ ...listing, title: 'Senior Interim Manager/in' }]);
+
+    expect(job).toMatchObject({
+      title: 'Interim Manager/in',
+      url: detailUrl,
+      applyUrl: detailUrl,
+    });
+    expect(job.id).toBe(sameIdentity.id);
+    expect(mapImSiboldChListingsToJobs([{ ...listing, title: 'Mehr Info' }])).toHaveLength(0);
   });
 
   // ── slugify (imported from crawler-template) ──

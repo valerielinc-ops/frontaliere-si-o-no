@@ -36,6 +36,9 @@ function fixtureSpec({
   foreignLocationIndex = -1,
   detailDescription = DESCRIPTION,
   detailDescriptions,
+  listingTitle,
+  nativeTitle,
+  detailTitleLeadIn,
 }: {
   firstTwoLocations?: 'missing' | 'foreign';
   populationCount?: number;
@@ -44,10 +47,15 @@ function fixtureSpec({
   foreignLocationIndex?: number;
   detailDescription?: string;
   detailDescriptions?: string[];
+  listingTitle?: string;
+  nativeTitle?: string;
+  detailTitleLeadIn?: string;
 } = {}) {
   const seed = 'https://employer.example/careers/';
   const urls = Array.from({ length: populationCount }, (_, index) => `https://employer.example/jobs/${index + 1}`);
-  const listing = urls.map((url, index) => `<a href="${url}">${index === genericListingTitleIndex ? 'Jobs' : `Platform Engineer ${index + 1}`}</a>`).join('\n');
+  const listing = urls.map((url, index) => `<a href="${url}">${index === genericListingTitleIndex
+    ? 'Jobs'
+    : listingTitle || `Platform Engineer ${index + 1}`}</a>`).join('\n');
   const detailBodies = new Map(urls.map((url, index) => {
     const description = detailDescriptions?.[index] ?? detailDescription;
     const isForeignLocation = index === foreignLocationIndex
@@ -63,9 +71,12 @@ function fixtureSpec({
       description,
       ...(jobLocation ? { jobLocation } : {}),
     };
+    const nativeTitleBlock = detailTitleLeadIn && nativeTitle
+      ? `<p>${detailTitleLeadIn} <strong>${nativeTitle}</strong></p>`
+      : '';
     return [url, `<html><head><title>Header</title></head><body><h1>Header</h1>
       <script type="application/ld+json">${JSON.stringify(posting)}</script>
-      <main><p>Platform Engineer ${index + 1}</p><p>${description}</p></main></body></html>`];
+      <main>${nativeTitleBlock}<p>Platform Engineer ${index + 1}</p><p>${description}</p></main></body></html>`];
   }));
   const fetchImpl = async (input: string | URL | Request) => {
     const url = String(input);
@@ -84,6 +95,7 @@ function fixtureSpec({
       seedUrls: [seed],
       detailTemplate: '/jobs/*',
       detailEnrichment: true,
+      ...(detailTitleLeadIn ? { detailTitleLeadIn } : {}),
       detailFetchWorkers: 4,
     } as any,
     urls,
@@ -183,6 +195,31 @@ describe('Prospector production validation', () => {
       .toBe('Senior > Engineer');
   });
 
+  it('reads a source-configured vacancy title after its native detail label', () => {
+    const title = 'Zerspanungsmechaniker/in (100%)';
+    const leadIn = 'Sie suchen eine neue Herausforderung als';
+    const rawTitles = rawDetailTitleEvidence(
+      `<h1>Offene Stellen</h1><p>${leadIn} <strong>Zerspanungsmechaniker/in &#40;100%&#41;</strong></p>`,
+      { detailTitleLeadIn: leadIn },
+    );
+
+    expect(rawTitles.rawLeadInTitle).toBe(title);
+    expect(isGenericVacancyTitle('Mehr Info')).toBe(true);
+    expect(selectPublishableTitle('Offene Stellen', 'Mehr Info', [
+      rawTitles.rawH1Title,
+      rawTitles.rawOpenGraphTitle,
+      rawTitles.rawLeadInTitle,
+      rawTitles.rawDocumentTitle,
+    ])).toBe(title);
+    expect(isGenericVacancyTitle('Details')).toBe(true);
+    expect(selectPublishableTitle('Offene Stellen', 'Mehr Info', [
+      'Offene Stellen',
+      '',
+      '',
+      'Details - im-sibold.ch',
+    ])).toBe('');
+  });
+
   it('ignores metadata-shaped text inside attributes and raw-text elements', () => {
     const fake = '<meta property="og:title" content="Fake title">';
     const html = `<div data-template='${fake}'></div><script>const decoy = ${JSON.stringify(fake)};</script>`
@@ -212,6 +249,41 @@ describe('Prospector production validation', () => {
     expect(selectPublishableTitle('', card, ['', 'Offene Stellen', role])).toBe(card);
     expect(selectPublishableTitle('', `${role} für die Produktion`, ['', role, role]))
       .toBe(`${role} für die Produktion`);
+  });
+
+  it('publishes the configured native detail title when the listing title is a CTA', async () => {
+    const role = 'Zerspanungsmechaniker/in (100%)';
+    const leadIn = 'Sie suchen eine neue Herausforderung als';
+    const { spec, runtime, urls } = fixtureSpec({
+      populationCount: 1,
+      allLocationsSwiss: true,
+      listingTitle: 'Mehr Info',
+      nativeTitle: role,
+      detailTitleLeadIn: leadIn,
+    });
+    clearPoliteFetchStateForTests();
+    try {
+      const observed = await observeSpecInProduction(spec, runtime);
+      expect(observed.vacancies.map((vacancy) => vacancy.title)).toEqual([role]);
+      expect(observed.vacancies.map((vacancy) => vacancy.url)).toEqual(urls);
+      expect([...observed.titleEvidenceByUrl.values()].map((evidence) => evidence.titleSource))
+        .toEqual(['raw_lead_in']);
+
+      const report = await gradeExtraction(spec, observed.vacancies, {
+        sampleSize: 1,
+        runtimeObservation: observed.observation,
+        observedDetailsByUrl: observed.detailPagesByUrl,
+        titleEvidenceByUrl: observed.titleEvidenceByUrl,
+        sampleDate: new Date(),
+        lookupImpl: async () => PUBLIC_IP,
+        fetchImpl: runtime.fetchImpl,
+        sleepImpl: async () => {},
+      });
+      expect(report).toMatchObject({ vacancyCount: 1, sampled: 1, titleMatchRate: 1 });
+      expect(report.samples[0]).toMatchObject({ titleEvidenceSource: 'raw_lead_in', titleMatch: 1 });
+    } finally {
+      clearPoliteFetchStateForTests();
+    }
   });
 
   it('uses the detail title and labelled workplace when listing data contains CTAs and a company address', async () => {
