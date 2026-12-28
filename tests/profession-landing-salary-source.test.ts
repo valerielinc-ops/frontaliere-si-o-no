@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildProfessionLandingCopy, buildProfessionLandingSections } from '../build-plugins/professionLandingsCopy';
-import { META_DESCRIPTION_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
+import { clampMetaDescription, META_DESCRIPTION_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import {
   PROFESSION_FACTS,
   PROFESSION_IDS,
@@ -39,5 +39,18 @@ describe('profession landing salary provenance', () => {
     expect(professionSalarySource('it', 'cuoco').sectorLabel).toBe('Ristorazione');
     expect(professionSalarySource('it', 'operaio').sectorLabel).toBe('tutti i settori');
     expect(PROFESSION_FACTS.operaio.lseDivision).toBeNull();
+  });
+
+  it('formats the published NOGA 49 Ticino median with an explicit French group separator', () => {
+    const currentMedian = professionSalarySource('fr', 'autista').chf;
+    const rendered = buildProfessionLandingCopy('fr', 'autista', {
+      liveCount: 19,
+      fresh30Count: 0,
+    }).description;
+
+    expect(currentMedian).toBe(5_587);
+    expect(rendered).toMatch(/5['’\u202f\u00a0 ]587/);
+    expect(rendered.length).toBeLessThanOrEqual(META_DESCRIPTION_MAX_CHARS);
+    expect(clampMetaDescription(rendered, undefined, 'fr')).not.toContain('…');
   });
 });
