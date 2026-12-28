@@ -10,6 +10,7 @@ import { SumUpPaymentSheet } from '@/components/community/SumUpPaymentWidget';
 import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
+import { trackAssistedApplicationOrderConfirmedOnce } from '@/services/assistedApplicationOrderConfirmationTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
 import { AssistedApplicationCandidateLinks, candidateLinkRows, cleanCandidateLinks, type CandidateLinkRow } from '@/components/community/AssistedApplicationCandidateLinks';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
@@ -49,6 +50,7 @@ interface AssistedApplicationOrder {
   companyName?: string;
   jobTitle?: string;
   experimentVariant?: AssistedApplicationVariant | 'offerwall_fallback';
+  jobSource?: string;
   copyVariant?: AssistedApplicationCopyVariant;
   layoutVariant?: AssistedApplicationLayoutVariant;
   priceVariant?: AssistedApplicationPriceVariant;
@@ -188,6 +190,7 @@ function orderEventContext(order: AssistedApplicationOrder | null) {
     ...(copyVariant ? { copy_variant: copyVariant } : {}),
     ...(layoutVariant ? { layout_variant: layoutVariant } : {}),
     ...(priceVariant ? { price_variant: priceVariant } : {}),
+    ...(order?.jobSource === 'external_link' ? { source: 'paste_link' } : {}),
     jobId: order?.jobId || 'unknown',
     companyId: order?.companyId || order?.companyName || 'unknown',
   };
@@ -266,7 +269,7 @@ export default function AssistedApplicationUpload({
     };
   }, []);
 
-  const readOrder = useCallback(async (): Promise<AssistedApplicationOrder | null> => {
+  const readOrder = useCallback(async (): Promise<{ data: AssistedApplicationOrder; backendVerified: boolean } | null> => {
     const [{ getApp }, authModule, firestoreModule] = await Promise.all([
       import('@/services/firebase'),
       import('firebase/auth'),
@@ -280,18 +283,29 @@ export default function AssistedApplicationUpload({
       return null;
     }
     const firestore = firestoreModule.getFirestore(await getApp());
-    const snapshot = await firestoreModule.getDoc(
-      firestoreModule.doc(firestore, 'assisted_applications', orderId),
-    );
-    if (!snapshot.exists()) throw new Error('assisted_application_order_not_found');
-    return snapshot.data() as AssistedApplicationOrder;
+    const orderRef = firestoreModule.doc(firestore, 'assisted_applications', orderId);
+    try {
+      const serverSnapshot = await firestoreModule.getDocFromServer(orderRef);
+      if (!serverSnapshot.exists()) throw new Error('assisted_application_order_not_found');
+      return { data: serverSnapshot.data() as AssistedApplicationOrder, backendVerified: true };
+    } catch (error) {
+      if ((error as { message?: string } | null)?.message === 'assisted_application_order_not_found') throw error;
+      // Keep the order UI available from cache when the server cannot be reached. Cached state never confirms analytics.
+      const cachedSnapshot = await firestoreModule.getDoc(orderRef);
+      if (!cachedSnapshot.exists()) throw error;
+      return { data: cachedSnapshot.data() as AssistedApplicationOrder, backendVerified: false };
+    }
   }, [authUser, orderId]);
 
   const refreshOrder = useCallback(async () => {
     try {
       setError(null);
-      const data = await readOrder();
-      if (!data) return false;
+      const read = await readOrder();
+      if (!read) return false;
+      const { data, backendVerified } = read;
+      if (backendVerified) {
+        trackAssistedApplicationOrderConfirmedOnce(orderId, data, orderEventContext(data));
+      }
       setOrder(data);
       setName((value) => value || data.applicantName || '');
       setFacts((value) => (factsComplete(value) ? value : { ...(data.candidateFacts || {}), ...value }));
@@ -313,7 +327,7 @@ export default function AssistedApplicationUpload({
       if (isAssistedApplicationOrderActive(data)) {
         setStatus('paid');
         // A registered card is not revenue: the purchase is counted when the fee is charged, not before.
-        if (data.paymentStatus === 'paid' && !paymentCompletionTracked.current) {
+        if (backendVerified && data.paymentStatus === 'paid' && !paymentCompletionTracked.current) {
           paymentCompletionTracked.current = true;
           trackAssistedApplicationCompletionOnce(orderId, {
             ...orderEventContext(data),
@@ -781,7 +795,8 @@ export default function AssistedApplicationUpload({
     setConsentSaving(true);
     setError(null);
     try {
-      const current = await readOrder();
+      const currentRead = await readOrder();
+      const current = currentRead?.data;
       if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
@@ -940,7 +955,8 @@ export default function AssistedApplicationUpload({
     setSubmitBusy(true);
     setError(null);
     try {
-      const current = await readOrder();
+      const currentRead = await readOrder();
+      const current = currentRead?.data;
       if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
@@ -960,7 +976,8 @@ export default function AssistedApplicationUpload({
     } catch {
       // A server transition can win after our read. The rules reject the stale
       // write; show the current state without retrying or queueing another send.
-      const current = await readOrder().catch(() => null);
+      const currentRead = await readOrder().catch(() => null);
+      const current = currentRead?.data;
       if (current && !canCompleteIntake(current)) {
         await refreshOrder();
         return;

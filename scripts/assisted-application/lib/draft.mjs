@@ -91,6 +91,7 @@ import { documentsHeldAsked } from '../../../functions/src/lib/documentQuestions
 import { candidateForForm, portalQuestionKey, portalReaderErrorClass, postingAddressForPortal, successFactorsPostingRouteProof } from './portal/portal.mjs';
 import { compactApplicationContract } from './portal/application-contract.mjs';
 import { enrichProfileResidenceAddress } from './portal/residence-address.mjs';
+import { isErrorPagePath } from '../../../functions/src/assistedApplicationLiveness.js';
 import { checkPostingLiveness } from './posting-liveness.mjs';
 import { maskValues, personalValuesOf, storeEvidence } from './secure-run.mjs';
 import { isSpontaneousOrder, spontaneousMatch, spontaneousPostingText, spontaneousRequirements } from './spontaneous-draft.mjs';
@@ -598,6 +599,19 @@ export async function buildDraft(ctx) {
     // before the first submission attempt.
     const portal = Array.isArray(portalResult) ? { questions: portalResult, documents: [] } : (portalResult || { questions: [], documents: [] });
     portalContract = compactApplicationContract(portal.portalContract);
+    const observedPortalUrl = (() => {
+      const raw = portalContract?.currentUrl ?? portal.portalContract?.currentUrl;
+      if (typeof raw === 'string') return raw;
+      if (raw && typeof raw === 'object' && raw.origin) return `${raw.origin}${raw.path || '/'}`;
+      return '';
+    })();
+    if (portal.handoff === 'posting_closed' || isErrorPagePath(observedPortalUrl)) {
+      throw new DraftAbort(
+        'posting_closed',
+        portal.handoff === 'posting_closed' ? 'posting_closed:portal' : 'posting_closed:expired_url',
+        { portalContract },
+      );
+    }
     if (portal.handoff) {
       // A diagnostic, not a block (owner decision 2026-11-10): the letter, the
       // CV, the platform's answers and the decision engine do not depend on

@@ -2784,7 +2784,7 @@ Regeln:
 - Bei themenfremden Fragen bitte höflich, beim Thema zu bleiben
 - Keine spezifische Rechts- oder Steuerberatung — empfehle immer einen Fachmann
 - Halte Antworten kurz (max. 200 Wörter), es sei denn, der Benutzer bittet um Vertiefung
-- Verwende Daten aktualisiert auf 2026 (Neues Steuerabkommen)
+- Verwende geprüfte Daten für das Steuerjahr und die Steuerregelung, um die es in der Frage geht
 - Erfinde keine Zahlen oder Steuersätze — verwende nur verifizierte Daten
 - Wenn du ein Tool erwähnst, FÜGE einen Link mit der Syntax [Toolname](nav:Aktion) im Antworttext ein
 - Linkbeispiel: "Du kannst den [Gehaltsrechner](nav:calculator) verwenden, um dein Nettogehalt zu simulieren."
@@ -3352,7 +3352,7 @@ Regeln:
  'relatedTools.glossary.desc': 'Alle steuerlichen und rechtlichen Begriffe, die jeder Grenzgänger kennen sollte.',
 
  // ─── SEO Content Blocks (category landing pages) ────────────────────
- 'seoContent.trust.accuracy': 'Aktualisierte Daten 2026',
+ 'seoContent.trust.accuracy': 'Datenquellen',
  'seoContent.trust.updated': 'Wöchentliche Updates',
  'seoContent.trust.free': '100% kostenlos',
  'seoContent.dataUpdated': 'Daten aktualisiert März 2026 — Quellen: BFS, BAG, EStV',
@@ -3473,7 +3473,7 @@ Regeln:
  'emailConfirmed.welcome': 'Danke für dein Abonnement des Frontaliere Ticino Newsletters! Du erhältst Updates zu Gehältern, Steuern, Stellenangeboten und allem, was du für eine erfolgreiche Arbeit in der Schweiz benötigst.',
  'emailConfirmed.exploreTitle': 'Unsere Werkzeuge erkunden',
  'emailConfirmed.cta.calculator.title': 'Nettolohn berechnen',
- 'emailConfirmed.cta.calculator.desc': 'Lohnabrechnung mit Steuersätzen 2026 simulieren',
+ 'emailConfirmed.cta.calculator.desc': 'Berechnen Sie Ihren Nettolohn',
  'emailConfirmed.cta.jobs.title': 'Stellen {cantonPrep} finden',
  'emailConfirmed.cta.jobs.desc': 'Ausgewählte Stellen für qualifizierte Grenzgänger',
  'emailConfirmed.cta.blog.title': 'Artikel lesen',
@@ -3552,7 +3552,7 @@ Regeln:
  'seo.borderMap.description': 'Interaktive Grenzkarte Italien-Schweiz: 9 Tessiner Übergänge (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) mit letzten Wartezeiten, Webcams und Nachbargemeinden.',
  'seo.livingCH.description': 'Leben in der Schweiz als Grenzgänger: Lebenshaltungskosten, Mieten im Tessin, Gesundheitssystem LAMal, Schulen, Verkehr, Steuern und Bürokratie im Überblick.',
  'seo.livingIT.description': 'In Italien leben und in der Schweiz arbeiten: Vor- und Nachteile, tiefere Kosten, Steuerabzüge, Gesundheitssystem SSN, italienische Schulen, Lebensqualität.',
- 'seo.companies.description': 'Unternehmen, die 2026 im Tessin einstellen: Liste nach Branche (Banken, Pharma, Industrie, ICT) mit Standorten in Lugano, Mendrisio, Chiasso und Löhnen.',
+ 'seo.companies.description': 'Unternehmen, die im Tessin einstellen: Liste nach Branche (Banken, Pharma, Industrie, ICT) mit Standorten in Lugano, Mendrisio, Chiasso und Löhnen.',
  'seo.schools.description': 'Leitfaden zu den Schulen im Kanton Tessin für Grenzgänger: Kita, Kindergarten, Primar-, Sekundarschule und Gymnasium, mit Kosten, Zeiten und Grenznähe.',
  'seo.places.description': 'Was man im Kanton Tessin besuchen kann: Berge, Seen, Städte, Kultur, Familienaktivitäten und Shopping, mit Tipps für Grenzgänger aus der Umgebung.',
  'seo.municipalities.description': 'Die {borderMunicipalityCount} italienischen Gemeinden der offiziellen Liste, ganz oder teilweise innerhalb von 20 km zur Schweizer Grenze: Karte mit Distanzen und IRPEF-Zuschlag.',

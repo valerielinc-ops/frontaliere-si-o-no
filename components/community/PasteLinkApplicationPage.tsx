@@ -297,9 +297,6 @@ export default function PasteLinkApplicationPage({
     }
     if (type === 'success') {
       setPaying(true);
-      trackAssistedApplicationEvent('assisted_application_order_confirmed', eventContext(payment.jobId, {
-        payment_provider: 'sumup', payment_option: 'now', price_eur_cents: payment.amountCents,
-      }));
       const returnUrl = new URL(window.location.pathname, window.location.origin);
       returnUrl.searchParams.set('assisted_application_order_id', payment.orderId);
       window.location.assign(returnUrl.toString());

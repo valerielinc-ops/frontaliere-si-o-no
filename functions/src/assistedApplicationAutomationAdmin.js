@@ -856,7 +856,7 @@ async function countManualSend(db, orderId, nowMs) {
  * that attempt becomes the record of what left.
  * @returns {Promise<{ok:boolean, state?:string, ignored?:string}>}
  */
-export async function recordOwnerSubmission({ db, orderId, adminEmail, via = 'owner', runEffect, nowMs = Date.now() }) {
+export async function recordOwnerSubmission({ db, orderId, adminEmail, via = 'owner', fromQueue = false, runEffect, nowMs = Date.now() }) {
   const flow = (await flowRefFor(db, orderId).get()).data() || {};
   // The extension retries until the owner queue acknowledges the write. If
   // the first response was lost after commit, acknowledge the same fact
@@ -866,14 +866,15 @@ export async function recordOwnerSubmission({ db, orderId, adminEmail, via = 'ow
       .catch((error) => console.warn('[assisted-application] sent record not confirmed', orderId, error instanceof Error ? error.message : String(error)));
     return { ok: true, state: 'submitted', duplicate: true };
   }
-  const allowed = transition(flow, { type: 'owner_submitted' }, { nowMs });
+  const ownerSubmittedEvent = { type: 'owner_submitted', ...(fromQueue === true ? { fromQueue: true } : {}) };
+  const allowed = transition(flow, ownerSubmittedEvent, { nowMs });
   if (allowed.ignored) return { ok: false, ignored: allowed.ignored };
   const guard = submissionGuard(db, orderId, flow.round || 1);
   const existing = await guard.read();
   const draft = (await draftRefFor(db, orderId).get()).data() || {};
   const attemptId = existing?.attemptId || `owner-${randomUUID()}`;
   const result = await applyAutomationEvent({
-    db, orderId, event: { type: 'owner_submitted' }, actor: `owner:${adminEmail}`, runEffect, nowMs,
+    db, orderId, event: ownerSubmittedEvent, actor: `owner:${adminEmail}`, runEffect, nowMs,
     expectedRound: Number(flow.round) || 1, patchFlow: () => ({ submittedVia: via }),
     writeSubmissionReceipt: ({ transaction }) => guard.markSent({
       channel: via, by: adminEmail, sent: draft.sentAttempt || draft.sent || existing?.sent || {},

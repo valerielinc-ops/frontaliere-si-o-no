@@ -146,13 +146,28 @@ describe('JobBoard, two ways to pay', () => {
     expect(prepare).toContain("reason: 'card_setup_failed'");
   });
 
-  it('sends the candidate to the order page after either payment, naming the option in the analytics', () => {
+  it('returns after the widget callback and leaves confirmation measurement to the backend-verified order page', () => {
     const complete = between('const completeSumUpOrder = useCallback(', 'const handleSumUpResponse = useCallback(');
-    expect(complete).toContain("trackAssistedApplicationEvent('assisted_application_order_confirmed'");
-    expect(complete).toContain('payment_option: option');
+    expect(complete).not.toContain("trackAssistedApplicationEvent('assisted_application_order_confirmed'");
     expect(complete).toContain("returnUrl.searchParams.set('assisted_application_order_id', payment.orderId);");
     const response = between('const handleSumUpResponse = useCallback(', 'const handleSumUpReady = useCallback(');
-    expect(response).toContain('completeSumUpOrder(activeSumUpPayment, assistedPayOption, openOrderLaterAmountCents);');
+    expect(response).toContain('completeSumUpOrder(activeSumUpPayment);');
+    expect(response).not.toContain("trackAssistedApplicationEvent('assisted_application_order_confirmed'");
+    const upload = readFileSync(resolve(process.cwd(), 'components/community/AssistedApplicationUpload.tsx'), 'utf8');
+    expect(upload).toContain('getDocFromServer(orderRef)');
+    expect(upload).toContain('trackAssistedApplicationOrderConfirmedOnce(orderId, data, orderEventContext(data));');
+  });
+
+  it('does not count the pasted-link widget callback before the backend-confirmed order page', () => {
+    const pasteLink = readFileSync(resolve(process.cwd(), 'components/community/PasteLinkApplicationPage.tsx'), 'utf8');
+    const start = pasteLink.indexOf('const handlePaymentResponse = useCallback(');
+    const end = pasteLink.indexOf('// The order is paid:', start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const response = pasteLink.slice(start, end);
+    expect(response).toContain("if (type === 'success') {");
+    expect(response).toContain('window.location.assign(returnUrl.toString());');
+    expect(response).not.toContain("trackAssistedApplicationEvent('assisted_application_order_confirmed'");
   });
 
   it('opens the order as the 2.99 € one and says so in the checkout events', () => {
@@ -237,8 +252,8 @@ describe('JobBoard, two ways to pay', () => {
     expect(prepare).toContain('cardSetupLookaheadRef.current.prepare({');
     expect(prepare).toContain("chosen: () => assistedPayOptionRef.current === 'on_submission'");
     // The confirmation goes through the look-ahead, never straight from the hover handler.
-    expect(prepare).toContain("onRegistered: (_orderId, amountCents) => {");
-    expect(prepare).toContain("completeSumUpOrder(payment, 'on_submission', amountCents);");
+    expect(prepare).toContain('onRegistered: (_orderId) => {');
+    expect(prepare).toContain('completeSumUpOrder(payment);');
     const select = between('const selectAssistedPayOption = useCallback(', 'The order may be created');
     expect(select).toContain('assistedPayOptionRef.current = option;');
     expect(source).toContain('onPrepare: () => { void prepareCardSetup(); }');

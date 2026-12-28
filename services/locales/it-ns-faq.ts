@@ -49,7 +49,7 @@ const translations: Record<string, string> = {
  'faq.questions.health.a4': 'I figli residenti in Italia possono essere assicurati con LAMal separata (premio ridotto bambini) o SSN italiano gratuito.',
  'faq.questions.health.q5': 'Come funziona il modello HMO o Telmed?',
  'faq.questions.health.a5': 'Con il modello HMO ti rivolgi prima a un centro medico, con Telmed chiami prima un servizio telefonico: in cambio il premio è più basso. Questi modelli sono riservati a chi abita in Svizzera: se abiti in Italia vale solo il modello ordinario.',
- 'faq.questions.health.q6': 'Quanto costa la LAMal per un frontaliere nel 2026?',
+ 'faq.questions.health.q6': 'Quanto costa la LAMal per un frontaliere nel 2026 e nel 2027?',
  'faq.questions.health.a6': 'Se abiti in Italia non paghi il premio del Ticino: ogni cassa malati fissa un premio per chi risiede in Italia. Nel 2026 un adulto paga tra 279.00 e 487.20 franchi al mese senza infortuni; nel 2027 tra 306.90 e 509.40.',
  'faq.questions.health.q7': 'Posso cambiare da SSN a LAMal dopo la scelta iniziale?',
  'faq.questions.health.a7': "Il cambio non è libero né si rinnova ogni tre anni. Per chi è assicurato LAMal, la nascita di un figlio può riaprire il diritto di opzione entro tre mesi. Le condizioni familiari contano: verifica il tuo caso con l’autorità del Cantone di lavoro e l’ASL.",

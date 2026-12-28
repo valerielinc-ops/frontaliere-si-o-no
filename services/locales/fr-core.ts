@@ -2758,7 +2758,7 @@ Règles :
 - Si la question est hors sujet, demande poliment de rester dans le sujet
 - Ne donne pas de conseil juridique ou fiscal spécifique — suggère toujours de consulter un professionnel
 - Garde les réponses brèves (max 200 mots) sauf si on te demande d'approfondir
-- Utilise des données mises à jour pour 2026 (Nouvel Accord fiscal)
+- Utilise des données vérifiées pour l’année et le régime fiscal concernés par la question
 - N'invente pas de chiffres ou de taux d'imposition — utilise uniquement des données vérifiées
 - Quand tu mentionnes un outil du site, INSÈRE un lien avec la syntaxe [nom de l'outil](nav:action) dans le texte de la réponse
 - Exemple de lien : "Tu peux utiliser le [calculateur de salaire](nav:calculator) pour simuler ton salaire net."
@@ -3326,7 +3326,7 @@ Règles :
  'relatedTools.glossary.desc': 'Tous les termes fiscaux et juridiques que chaque frontalier doit connaître.',
 
  // ─── SEO Content Blocks (category landing pages) ────────────────────
- 'seoContent.trust.accuracy': 'Données actualisées 2026',
+ 'seoContent.trust.accuracy': 'Sources des données',
  'seoContent.trust.updated': 'Mises à jour hebdomadaires',
  'seoContent.trust.free': '100% gratuit',
  'seoContent.dataUpdated': 'Données mises à jour mars 2026 — Sources : OFS, OFSP, AFC',
@@ -3447,7 +3447,7 @@ Règles :
  'emailConfirmed.welcome': 'Merci de vous être abonné à la newsletter Frontaliere Ticino ! Vous recevrez des mises à jour sur les salaires, les impôts, les offres d\'emploi et tout ce dont vous avez besoin pour travailler au mieux en Suisse.',
  'emailConfirmed.exploreTitle': 'Explorer nos outils',
  'emailConfirmed.cta.calculator.title': 'Calculer votre salaire net',
- 'emailConfirmed.cta.calculator.desc': 'Simuler votre fiche de paie avec les taux 2026',
+ 'emailConfirmed.cta.calculator.desc': 'Simulez votre fiche de paie',
  'emailConfirmed.cta.jobs.title': 'Trouver un emploi {cantonPrep}',
  'emailConfirmed.cta.jobs.desc': 'Offres sélectionnées pour les travailleurs frontaliers qualifiés',
  'emailConfirmed.cta.blog.title': 'Lire les articles',
@@ -3526,7 +3526,7 @@ Règles :
  'seo.borderMap.description': 'Carte interactive de la frontière Italie-Suisse : 9 passages tessinois (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) avec temps d\'attente, webcams et communes.',
  'seo.livingCH.description': 'Vivre en Suisse comme frontalier : coût de la vie, loyers au Tessin, système de santé LAMal, écoles, transports, impôts et démarches dans un guide pratique.',
  'seo.livingIT.description': 'Vivre en Italie en travaillant en Suisse : avantages et inconvénients, coûts plus bas, déductions fiscales, santé SSN, écoles italiennes et qualité de vie.',
- 'seo.companies.description': 'Entreprises qui recrutent au Tessin en 2026 : liste par secteur (banques, pharma, industrie, ICT) avec sièges à Lugano, Mendrisio, Chiasso et salaires moyens.',
+ 'seo.companies.description': 'Entreprises qui recrutent au Tessin : liste par secteur (banques, pharma, industrie, ICT) avec sièges à Lugano, Mendrisio, Chiasso et salaires moyens.',
  'seo.schools.description': 'Guide des écoles du canton du Tessin pour frontaliers : crèche, maternelle, primaire, collège et lycée, avec coûts, horaires et proximité des frontières.',
  'seo.places.description': 'Que visiter au canton du Tessin : montagnes, lacs, villes, culture, activités familiales et shopping, avec des conseils pour les frontaliers du coin.',
  'seo.municipalities.description': 'Les {borderMunicipalityCount} communes italiennes de la liste officielle, en tout ou en partie à moins de 20 km de la frontière suisse : carte, distances et surtaxe IRPEF.',

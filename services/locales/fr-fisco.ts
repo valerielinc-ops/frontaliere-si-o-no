@@ -648,8 +648,8 @@ const frFisco: Record<string, string> = {
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Impôts & Prévoyance pour Frontaliers',
- 'fisco.landing.subtitle': 'Gérez impôts, retraite et prévoyance avec nos calculateurs et guides mis à jour pour 2026. Choisissez l\'outil adapté.',
- 'fisco.landing.trust.updated': 'Mis à jour 2026',
+ 'fisco.landing.subtitle': 'Gérez impôts, retraite et prévoyance avec nos calculateurs et guides. Choisissez l\'outil adapté.',
+ 'fisco.landing.trust.updated': 'Outils et guides fiscaux',
  'fisco.landing.trust.free': 'Gratuit',
  'fisco.landing.trust.tools': '8 outils',
  'fisco.landing.intro.p1': 'Le portail fiscal regroupe 9 outils gratuits pour calculer les impôts, planifier la retraite et gérer les échéances fiscales des frontaliers en Suisse et en Italie. Environ 79 000 frontaliers traversent la frontière chaque jour (USTAT — 1er trimestre 2026).',

@@ -108,8 +108,37 @@ function addStableIdentityForRecord(ids, record = {}) {
   if (sourceIdentity) ids.add(sourceIdentity);
 }
 
+/**
+ * The Swiss McDonald's portal identifies a vacancy by its complete
+ * requisition, including the numeric suffix. The language and role path
+ * may change. A merged archive's sourceIdentityHistory is not own evidence.
+ * Returns null for contradictory own requisitions and an empty string
+ * when neither own field names a McDonald's requisition.
+ */
+export function mcdoExactPostingIdentity(record = {}) {
+  const direct = record?.sourceIdentity?.startsWith?.('url:') ? record.sourceIdentity.slice(4) : '';
+  let identity = '';
+  for (const value of [record?.url, direct]) {
+    try {
+      const url = new URL(value);
+      if (url.origin !== 'https://jobs.mcdonalds.ch' || url.username || url.password) continue;
+      const match = /^\/[a-z]{2}-ch\/[^/]+\/job\/(P8-\d+-\d+)\/?$/iu.exec(url.pathname);
+      if (!match) continue;
+      const key = `req:mcdonalds.ch:${match[1].toLowerCase()}`;
+      if (identity && identity !== key) return null;
+      identity = key;
+    } catch {
+      // No exact first-party posting URL on this field.
+    }
+  }
+  return identity;
+}
+
 /** Stable posting identities explicitly carried by an active or archived row. */
 export function stablePostingIdentities(record = {}) {
+  const mcdoIdentity = mcdoExactPostingIdentity(record);
+  if (mcdoIdentity === null) return new Set();
+  if (mcdoIdentity) return new Set([mcdoIdentity]);
   const ids = new Set();
   addStableIdentityForRecord(ids, record);
 
@@ -141,6 +170,9 @@ export function archiveRecordSourceIdentities(expiredJob = {}) {
  * @returns {Set<string>}
  */
 export function declaredSourcePostingIdentities(record = {}) {
+  const mcdoIdentity = mcdoExactPostingIdentity(record);
+  if (mcdoIdentity === null) return new Set();
+  if (mcdoIdentity) return new Set([mcdoIdentity]);
   const identities = new Set();
   if (!record || typeof record !== 'object' || Array.isArray(record)) return identities;
 
@@ -174,6 +206,9 @@ export function declaredSourcePostingIdentities(record = {}) {
  * @returns {boolean}
  */
 export function archiveRecordNamesPosting(expiredJob = {}, activeJob = {}) {
+  const archivedMcdo = mcdoExactPostingIdentity(expiredJob);
+  const activeMcdo = mcdoExactPostingIdentity(activeJob);
+  if (archivedMcdo !== '' || activeMcdo !== '') return Boolean(archivedMcdo && archivedMcdo === activeMcdo);
   const expiredDeclaredIds = declaredSourcePostingIdentities(expiredJob);
   const activeDeclaredIds = declaredSourcePostingIdentities(activeJob);
   if (expiredDeclaredIds.size > 0 && activeDeclaredIds.size > 0) {
@@ -223,6 +258,9 @@ export function sourcePostingUrlHrefs(historical = {}) {
 
 /** Positive posting proof for inferred slug aliases; similar titles are not identity. */
 export function hasSameJobSourcePosting(historical = {}, active = {}) {
+  const priorMcdo = mcdoExactPostingIdentity(historical);
+  const activeMcdo = mcdoExactPostingIdentity(active);
+  if (priorMcdo !== '' || activeMcdo !== '') return Boolean(priorMcdo && priorMcdo === activeMcdo);
   const targetHref = sourcePostingUrlHref(active.url);
   if (!targetHref) return false;
   // Unlike legacy dedup keys, positive proof preserves path case AND fragments.
