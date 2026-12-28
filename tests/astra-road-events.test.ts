@@ -9,6 +9,7 @@ import {
   serveAstraRoadEvents,
   storeAstraFullSnapshot,
 } from '../functions/src/astraRoadEvents.js';
+import { collectLegacyAstraPublication } from '../scripts/lib/astra-road-events-legacy.mjs';
 
 const baseTime = Date.now();
 const iso = (offset = 0) => new Date(baseTime + offset).toISOString();
@@ -74,8 +75,8 @@ function sha256(value: string | Buffer) {
   return createHash('sha256').update(value).digest('hex');
 }
 
-function largeCompressibleSoap(targetBytes: number) {
-  const base = soap();
+function largeCompressibleSoap(targetBytes: number, body = '') {
+  const base = soap(body);
   const commentBytes = targetBytes - Buffer.byteLength(base, 'utf8') - 7;
   if (commentBytes <= 0) throw new Error('fixture target is too small');
   const xml = base.replace('<s:Body>', `<s:Body><!--${'x'.repeat(commentBytes)}-->`);
@@ -226,6 +227,68 @@ describe('ASTRA private full snapshot and public projection', () => {
     expect(db.read()).toEqual(before);
   });
 
+  it('keeps every valid legacy situation when only the private 3 MB seed limit is exceeded', async () => {
+    const db = memoryDb();
+    const xml = largeCompressibleSoap(3_000_001, [
+      situation('legacy-one', record('legacy-record-one')),
+      situation('legacy-two', record('legacy-record-two')),
+    ].join(''));
+    expect(Buffer.byteLength(xml, 'utf8')).toBe(3_000_001);
+
+    await expect(storeAstraFullSnapshot(db, xml, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
+      .resolves.toEqual({ status: 'input-too-large' });
+    const legacy = await collectLegacyAstraPublication({
+      db,
+      xml,
+      requestedAt: baseTime,
+      fetchedAt: baseTime + 1,
+    });
+
+    expect(legacy.seedStatus).toBe('limit');
+    expect(legacy.publication.situations.map(({ id }) => id)).toEqual(['legacy-one', 'legacy-two']);
+    expect(db.read()).toBeNull();
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
+      .resolves.toEqual({ status: 'missing', snapshot: null });
+    await expect(buildAstraRoadEventsResponse(db, { now: baseTime + 2 }))
+      .resolves.toMatchObject({ status: 'unknown', events: null, fetchedAt: null });
+  });
+
+  it.each(['stale-request', 'conflicting-publication', 'invalid-input'])
+    ('keeps semantic snapshot failure %s blocking the legacy wrapper', async (status) => {
+      const parsePublication = vi.fn(() => ({ publicationTime: baseTime, situations: [] }));
+      await expect(collectLegacyAstraPublication({
+        xml: soap(),
+        requestedAt: baseTime,
+        fetchedAt: baseTime + 1,
+        storeSnapshot: vi.fn().mockResolvedValue({ status }),
+        parsePublication,
+      })).rejects.toThrow(`snapshot ${status}`);
+      expect(parsePublication).not.toHaveBeenCalled();
+    });
+
+  it('checks semantic validity, stale order, and publication conflicts before the capacity fallback', async () => {
+    const db = memoryDb();
+    const prior = soap(situation('prior', record('prior-record')));
+    await expect(storeAstraFullSnapshot(db, prior, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
+      .resolves.toMatchObject({ status: 'stored' });
+    const oversized = largeCompressibleSoap(3_000_001, situation('next', record('next-record')));
+
+    await expect(storeAstraFullSnapshot(db, oversized, { requestedAt: baseTime, fetchedAt: baseTime + 2 }))
+      .resolves.toEqual({ status: 'stale-request' });
+    await expect(collectLegacyAstraPublication({
+      db,
+      xml: oversized,
+      requestedAt: baseTime + 2,
+      fetchedAt: baseTime + 3,
+    })).rejects.toThrow('snapshot conflicting-publication');
+    await expect(storeAstraFullSnapshot(db, oversized, { requestedAt: baseTime + 2, fetchedAt: baseTime + 3 }))
+      .resolves.toEqual({ status: 'conflicting-publication' });
+    await expect(storeAstraFullSnapshot(db, `<${'x'.repeat(3_000_000)}`, {
+      requestedAt: baseTime + 2,
+      fetchedAt: baseTime + 3,
+    })).rejects.toThrow('Invalid or unsupported ASTRA XML');
+  });
+
   it('fails closed before the TDP request when disabled, unconfigured, or denied by the shared quota', async () => {
     const db = memoryDb();
     const reserve = vi.fn().mockResolvedValue({ allowed: false, reason: 'dedupe-window' });
@@ -269,6 +332,22 @@ describe('ASTRA private full snapshot and public projection', () => {
     expect(JSON.stringify(db.read())).not.toContain('fixture-only-token');
   });
 
+  it('bounds the scheduled poll response before parsing or writing', async () => {
+    const db = memoryDb();
+    const xml = largeCompressibleSoap(3_000_001);
+    const fetchImpl = vi.fn().mockResolvedValue(new Response(xml, { status: 200 }));
+    const result = await runAstraRoadEventsPoll({
+      enabled: true,
+      token: 'fixture-only-token',
+      db,
+      reserve: vi.fn().mockResolvedValue({ allowed: true }),
+      fetchImpl,
+      now: () => baseTime,
+    });
+    expect(result).toEqual({ status: 'invalid-full-snapshot', reason: 'response-too-large' });
+    expect(db.read()).toBeNull();
+  });
+
   it('returns unknown and no-store when data is missing, stale, or the method is not GET', async () => {
     const db = memoryDb();
     const missing = await buildAstraRoadEventsResponse(db, { now: baseTime });
@@ -294,8 +373,12 @@ describe('ASTRA private full snapshot and public projection', () => {
     await expect(storeAstraFullSnapshot(overResponseLimitDb, largeCompressibleSoap(3_000_001), {
       requestedAt: baseTime,
       fetchedAt: baseTime + 1,
-    })).resolves.toEqual({ status: 'invalid-input' });
+    })).resolves.toEqual({ status: 'input-too-large' });
     expect(overResponseLimitDb.read()).toBeNull();
+    await expect(storeAstraFullSnapshot(overResponseLimitDb, soap(), {
+      requestedAt: baseTime,
+      fetchedAt: baseTime - 1,
+    })).resolves.toEqual({ status: 'invalid-input' });
 
     const db = memoryDb();
     await expect(readAstraFullSnapshot(db, { now: baseTime }))
