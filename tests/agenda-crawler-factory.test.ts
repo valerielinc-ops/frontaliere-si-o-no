@@ -5,10 +5,11 @@
  * non-TI canton). No live network — `fetchImpl` is always injected.
  */
 import { describe, it, expect, afterEach, afterAll, vi } from 'vitest';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createAgendaCrawler } from '../scripts/lib/agenda-crawler-factory.mjs';
+import { failIfSourceUnreachable } from '../scripts/lib/icms-agenda.mjs';
 import { EVENT_SOURCES } from '../scripts/lib/events-utils.mjs';
 
 const TEST_SOURCE_KEY = 'test-agenda-factory';
@@ -202,6 +203,92 @@ describe('createAgendaCrawler — crawl()', () => {
     expect(existsSync(slicePath)).toBe(false);
 
     process.exitCode = previousExitCode;
+  });
+
+  it('stops after three exhausted pages, exposes the outage and preserves the slice', async () => {
+    const savedSlice = JSON.stringify({ events: [{ id: 'src:last-good' }] });
+    writeFileSync(slicePath, savedSlice);
+    const fetchImpl = vi.fn(async (_url: string) => { throw new TypeError('fetch failed'); });
+    const crawler = createAgendaCrawler(makeConfig({
+      fetchImpl, iterations: 40, maxConsecutiveFailures: 3, fetchRetryBaseMs: 0,
+    }));
+
+    const result = await crawler.crawl();
+
+    expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual(
+      [0, 0, 1, 1, 2, 2].map((page) => `https://example.test/agenda?page=${page}`),
+    );
+    expect(result).toMatchObject({ pagesOk: 0, pagesFail: 3, written: false });
+    const setExitCode = vi.fn();
+    expect(failIfSourceUnreachable(TEST_SOURCE_KEY, result, setExitCode)).toBe(true);
+    expect(setExitCode).toHaveBeenCalledWith(1);
+    expect(readFileSync(slicePath, 'utf8')).toBe(savedSlice);
+  });
+
+  it('resets the failed-page streak when a page succeeds', async () => {
+    const event = { id: 'src:recovered', title: 'Recovered event', startDate: '2026-08-01' };
+    const fetchImpl = vi.fn(async (url: string) => (
+      [2, 5].includes(Number(new URL(url).searchParams.get('page')))
+        ? okResponse('<html></html>')
+        : new Response(null, { status: 404 })
+    ));
+    const crawler = createAgendaCrawler(makeConfig({
+      fetchImpl, iterations: 6, maxConsecutiveFailures: 3, parseDayHtml: () => [event],
+    }));
+
+    const result = await crawler.crawl({ dryRun: true });
+
+    expect(fetchImpl).toHaveBeenCalledTimes(6);
+    expect(result).toMatchObject({ pagesOk: 2, pagesFail: 4, events: [expect.objectContaining(event)] });
+  });
+
+  it('preserves the slice if pagination stops after a successful page', async () => {
+    const savedSlice = JSON.stringify({ events: [{ id: 'src:last-good' }] });
+    writeFileSync(slicePath, savedSlice);
+    const fetchImpl = vi.fn(async (url: string) => (
+      url.endsWith('=0') ? okResponse('<html></html>') : new Response(null, { status: 404 })
+    ));
+    const enrichEvent = vi.fn();
+    const crawler = createAgendaCrawler(makeConfig({
+      fetchImpl, iterations: 40, maxConsecutiveFailures: 3, enrichEvent,
+      parseDayHtml: () => [{ id: 'src:partial', title: 'Partial result', startDate: '2026-08-01' }],
+    }));
+
+    await expect(crawler.crawl()).rejects.toThrow('3 consecutive page fetch failures');
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(enrichEvent).not.toHaveBeenCalled();
+    expect(readFileSync(slicePath, 'utf8')).toBe(savedSlice);
+  });
+
+  it.each([403, 429])('stops on listing HTTP %s before a retry or the next page', async (status) => {
+    const fetchImpl = vi.fn(async () => new Response(null, { status }));
+    const crawler = createAgendaCrawler(makeConfig({
+      fetchImpl, iterations: 40, stopOnAccessBlocked: true, fetchRetryBaseMs: 0,
+    }));
+
+    await expect(crawler.crawl()).rejects.toThrow(`HTTP ${status}`);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(existsSync(slicePath)).toBe(false);
+  });
+
+  it('stops on a blocked detail and preserves the previous slice', async () => {
+    const savedSlice = JSON.stringify({ events: [{ id: 'src:last-good' }] });
+    writeFileSync(slicePath, savedSlice);
+    const fetchImpl = vi.fn(async (url: string) => (
+      url.includes('?page=') ? okResponse('<html></html>') : new Response(null, { status: 429 })
+    ));
+    const crawler = createAgendaCrawler(makeConfig({
+      fetchImpl, iterations: 1, stopOnAccessBlocked: true, fetchRetryBaseMs: 0,
+      parseDayHtml: () => [
+        { id: 'src:a', url: 'https://example.test/a' },
+        { id: 'src:b', url: 'https://example.test/b' },
+      ],
+      enrichEvent: async (event, fetchHtml) => { await fetchHtml(event.url); return event; },
+    }));
+
+    await expect(crawler.crawl()).rejects.toThrow('HTTP 429');
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(readFileSync(slicePath, 'utf8')).toBe(savedSlice);
   });
 
   it('retries a transient network failure once and recovers the page', async () => {
