@@ -1,3 +1,6 @@
+import { addPreviousSlugForLocale } from './dedicated-crawler-common.mjs';
+import { moveActiveLocaleSlug, removePreviousSlugRoutes } from './slug-history-journal.mjs';
+
 /**
  * Competitions an employer reopens every year keep one address. The new edition
  * takes the address of the previous one, the one readers and search engines
@@ -41,23 +44,21 @@ export function applyAnnualRecurringJobRoutes(jobs, table = ANNUAL_RECURRING_JOB
     const editions = jobs.filter((job) => job.companyKey === companyKey && titlePattern.test(job.title || ''));
     if (editions.length !== 1 || isTaken(slugs, editions[0], jobs)) continue;
     const [job] = editions;
-    const current = { ...(job.slug ? { it: job.slug } : {}), ...job.slugByLocale };
-    const yearly = new Set(Object.values(slugs));
-    const byLocale = { ...job.previousSlugsByLocale };
-    const replaced = [];
+    let moved = false;
     for (const [locale, slug] of Object.entries(slugs)) {
-      const fresh = current[locale];
-      if (!fresh) continue;
-      if (fresh !== slug) replaced.push(fresh);
-      // The address in use never redirects to itself.
-      byLocale[locale] = [...new Set([...list(byLocale[locale]), fresh])].filter((alias) => alias !== slug);
-      current[locale] = slug;
+      const fresh = job.slugByLocale?.[locale];
+      if (!fresh || fresh === slug) continue;
+      addPreviousSlugForLocale(job, locale, fresh, undefined, 'applyAnnualRecurringJobRoutes');
+      moveActiveLocaleSlug(job, locale, slug, {
+        source: 'applyAnnualRecurringJobRoutes', reason: 'a yearly competition keeps one address',
+      });
+      moved = true;
     }
-    if (replaced.length === 0) continue;
-    job.slug = current.it || job.slug;
-    job.slugByLocale = current;
-    job.previousSlugsByLocale = byLocale;
-    job.previousSlugs = [...new Set([...list(job.previousSlugs), ...replaced])].filter((alias) => !yearly.has(alias));
+    if (!moved) continue;
+    // The address in use never redirects to itself.
+    removePreviousSlugRoutes(job, Object.values(slugs), {
+      source: 'applyAnnualRecurringJobRoutes', reason: 'the yearly address is live again',
+    });
     changed += 1;
   }
   return changed;
