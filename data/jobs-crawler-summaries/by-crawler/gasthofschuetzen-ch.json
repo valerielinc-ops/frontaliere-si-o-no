@@ -1,0 +1,38 @@
+{
+  "key": "gasthofschuetzen-ch",
+  "label": "Gasthof zum Schützen",
+  "generatedAt": "2026-12-28T09:13:21.688Z",
+  "total": 0,
+  "discovered": null,
+  "parsed": null,
+  "lastFetchOutcome": "connection_error",
+  "fetchReceipt": {
+    "specKey": "gasthofschuetzen-ch",
+    "seedUrls": [
+      "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [],
+    "listingTerminalStatus": null,
+    "listingCompletion": null,
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": "Prospector fetch failed for https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678: transport other"
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "abortKind": "connection-level-fetch",
+  "written": 0,
+  "newCount": 0,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "earlyExit": true,
+  "exitCode": 0,
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+}

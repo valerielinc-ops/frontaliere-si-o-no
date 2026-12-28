@@ -1,7 +1,7 @@
 {
   "key": "csl-behring",
   "label": "CSL Behring",
-  "generatedAt": "2026-12-27T21:43:45.855Z",
+  "generatedAt": "2026-12-28T09:50:43.288Z",
   "total": 11,
   "discovered": null,
   "parsed": 11,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 11,
-  "durationMs": 21571,
-  "avgDurationMs": 21571,
+  "durationMs": 23423,
+  "avgDurationMs": 23423,
   "durationHistory": [
-    21571
+    23423
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Glattbrugg-CSL-Behring/Glbl-Principal-Clinical-Scientist-Cardio_R-283631",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:35.616Z",
+      "crawledAt": "2026-12-28T09:50:31.090Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "postalCode": "8152",
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:43:35.616Z",
+      "validThrough": "2027-01-27T09:50:31.090Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Glattbrugg-CSL-Behring/Director--Global-Clinical-Program-Lead_R-295170",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:35.214Z",
+      "crawledAt": "2026-12-28T09:50:30.689Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "postalCode": "8152",
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:43:35.214Z",
+      "validThrough": "2027-02-01T09:50:30.689Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -133,7 +133,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Glattbrugg-CSL-Behring/Principal-Scientist-Toxicology_R-293107",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:34.812Z",
+      "crawledAt": "2026-12-28T09:50:30.286Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -157,7 +157,7 @@
       "postalCode": "8152",
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:43:34.812Z",
+      "validThrough": "2027-02-11T09:50:30.286Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -180,7 +180,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Zurich-Opfikon-CSL-Vifor/Manager--Regional-Regulatory-Lead--EU-_R-294593",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:34.410Z",
+      "crawledAt": "2026-12-28T09:50:29.883Z",
       "addressLocality": "Opfikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -204,7 +204,7 @@
       "postalCode": "8152",
       "streetAddress": "Opfikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:43:34.410Z",
+      "validThrough": "2027-02-18T09:50:29.883Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -227,7 +227,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Senior-CI-Specialist_R-297155-1",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:33.204Z",
+      "crawledAt": "2026-12-28T09:50:28.677Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:43:33.204Z",
+      "validThrough": "2027-03-04T09:50:28.677Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -273,7 +273,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Laboratory-Professional---Analytical-Testing--Tech-Ops-_R-296939",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:43:32.802Z",
+      "crawledAt": "2026-12-28T09:50:28.275Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -297,7 +297,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:43:32.802Z",
+      "validThrough": "2027-03-04T09:50:28.275Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -320,7 +320,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Sterility-Assurance-Roadmap-Program---Global-Topic-Lead_R-295810",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:31.995Z",
+      "crawledAt": "2026-12-28T09:50:27.467Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -344,7 +344,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:43:31.995Z",
+      "validThrough": "2027-03-08T09:50:27.467Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -367,7 +367,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Global-Regulatory-Affairs-CMC-Manager_R-290948",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:28.777Z",
+      "crawledAt": "2026-12-28T09:50:24.250Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -391,7 +391,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:43:28.777Z",
+      "validThrough": "2027-03-18T09:50:24.250Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -414,7 +414,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Commissioning---Qualification--C-Q--Lead_R-293523",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:43:28.375Z",
+      "crawledAt": "2026-12-28T09:50:23.848Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -438,7 +438,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:43:28.375Z",
+      "validThrough": "2027-03-18T09:50:23.848Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -461,7 +461,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Laboratory-Employee_R-297263",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:43:27.571Z",
+      "crawledAt": "2026-12-28T09:50:23.041Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -485,7 +485,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:43:27.571Z",
+      "validThrough": "2027-03-21T09:50:23.041Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -508,7 +508,7 @@
       "url": "https://csl.wd1.myworkdayjobs.com/en-US/CSL_External/job/EMEA-CH-Kanton-Bern-Bern-CSL-Behring/Associate-Scientist--Tech-Ops--Analytical-Testing-_R-298102",
       "source": "CSL Behring Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:43:26.763Z",
+      "crawledAt": "2026-12-28T09:50:22.234Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -532,7 +532,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:43:26.763Z",
+      "validThrough": "2027-03-21T09:50:22.234Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -543,5 +543,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

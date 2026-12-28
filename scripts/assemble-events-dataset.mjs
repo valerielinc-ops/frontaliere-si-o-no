@@ -85,7 +85,9 @@ import {
   EVENT_PRICE_SOURCES,
   hasConfidentPrice,
   isEventImageSourceAllowed,
+  serializeEventsDataset,
 } from './lib/events-utils.mjs';
+import { assertEventDataGitSize } from './lib/event-data-json.mjs';
 import { preserveEventHistory, publishedEventRoutes } from './lib/events-retention.mjs';
 import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
 import { eventDateIssues } from './lib/events-date-quality.mjs';
@@ -1018,8 +1020,8 @@ export function assemble({
   // that leaked into it once must not be carried forward either.
   assertNoPrivateEvents(events, 'data/events.json and public/data/events.json');
   if (privateRecords > 0) console.warn(`[assemble-events] dropped ${privateRecords} private-source record(s) found in public slices`);
-  const json = `${JSON.stringify(out, null, 2)}\n`;
-  writeFileSync(datasetPath, json, 'utf-8');
+  const json = serializeEventsDataset(out);
+  assertEventDataGitSize(json, 'events.json');
 
   // Second copy under public/, mirroring what compute-border-wait-averages.mjs
   // does for its own dataset and for the same reason (issue #4974 item 3).
@@ -1034,6 +1036,7 @@ export function assemble({
   // root computation, so the two copies cannot drift apart if the layout moves.
   const publicPath = path.join(path.dirname(datasetPath), '..', 'public', 'data', 'events.json');
   mkdirSync(path.dirname(publicPath), { recursive: true });
+  writeFileSync(datasetPath, json, 'utf-8');
   writeFileSync(publicPath, json, 'utf-8');
 
   return {

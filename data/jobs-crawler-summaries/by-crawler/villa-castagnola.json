@@ -1,10 +1,10 @@
 {
   "key": "villa-castagnola",
   "label": "Grand Hotel Villa Castagnola",
-  "generatedAt": "2026-12-27T21:12:47.240Z",
+  "generatedAt": "2026-12-28T10:11:03.952Z",
   "total": 2,
   "discovered": null,
-  "parsed": 2,
+  "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5929,
-  "avgDurationMs": 5929,
+  "unchangedCount": 2,
+  "durationMs": 14196,
+  "avgDurationMs": 14196,
   "durationHistory": [
-    5929
+    14196
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "villa-castagnola-0146f927e7f8633f",
       "slug": "estetista-massaggiatrice-villa-castagnola-lugano",
@@ -39,12 +42,12 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=b2eebba30d42eb7b#:~:text=Estetista%20%2F%20Massaggiatrice",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T21:12:42.062Z",
+      "crawledAt": "2026-12-28T10:10:50.515Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-27T21:12:42.062Z",
-      "needsRetranslation": true,
+      "validThrough": "2027-03-28T10:10:50.515Z",
+      "firstSeenAt": "2026-12-27T21:12:42.062Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -56,19 +59,14 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T21:12:42.062Z",
-      "_qualityScore": 80,
+      "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 16,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "villa-castagnola-9c099a1ceac5602e",
       "slug": "concierge-notturno-night-auditor-50-villa-castagnola-lugano",
@@ -103,6 +101,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:10:50.521Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -112,5 +112,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

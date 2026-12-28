@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { assertEventDataGitSize, serializeEventRewriteArchive } from './lib/event-data-json.mjs';
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -199,8 +200,10 @@ const output = {
   entries: merged.entries,
   rejections: merged.rejections,
 };
+const json = serializeEventRewriteArchive(output);
+assertEventDataGitSize(json, 'events-description-rewrites.json');
 mkdirSync(path.dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`, { mode: 0o600 });
+writeFileSync(outputPath, json, { mode: 0o600 });
 
 const plan = planPath ? readJson(planPath, {}) : {};
 const recentStatsFiles = recentStatsDir ? findFiles(recentStatsDir, 'event-description-rewrite-stats.json') : [];

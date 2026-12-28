@@ -173,6 +173,17 @@ export interface Partition {
   inTransit: string[];
 }
 
+export interface InTransitSitemapUrl {
+  locale: string;
+  url: string;
+  isLoc: boolean;
+}
+
+export interface StaleUrlPartition extends Partition {
+  /** Structured URLs excused by the transit window, for downstream integrity checks. */
+  inTransitUrls: InTransitSitemapUrl[];
+}
+
 /**
  * Registry → sitemap. Every localized slug must have its URL in the sitemap;
  * one published beyond the sitemap's own frontier is still on its way there.
@@ -225,10 +236,11 @@ export function partitionStaleUrls(opts: {
   /** Newest publication date in the section's registry. */
   registryFrontier: string | undefined;
   windowMs?: number;
-}): Partition {
+}): StaleUrlPartition {
   const { entries, validSlugs, patterns, registryFrontier, windowMs } = opts;
   const reported: string[] = [];
   const inTransit: string[] = [];
+  const inTransitUrls: InTransitSitemapUrl[] = [];
   for (const entry of entries) {
     const candidates: Array<[string, string | undefined, boolean]> = [
       ['it', entry.loc, true],
@@ -245,10 +257,37 @@ export function partitionStaleUrls(opts: {
       const label = isLoc ? `[${locale}] <loc>: ${url}` : `[${locale}] hreflang href: ${url}`;
       if (isInTransit(entry.timestamp, registryFrontier, windowMs)) {
         inTransit.push(`${label} (published ${entry.timestamp})`);
+        inTransitUrls.push({ locale, url, isLoc });
       } else {
         reported.push(`${label} (published ${entry.timestamp ?? 'unknown'})`);
       }
     }
   }
-  return { reported, inTransit };
+  return { reported, inTransit, inTransitUrls };
+}
+
+export function collectTransitHreflangSlugs(
+  inTransitUrls: readonly InTransitSitemapUrl[],
+  patterns: Record<string, RegExp>,
+): ReadonlyMap<string, ReadonlySet<string>> {
+  const slugsByLocale = new Map<string, Set<string>>();
+  for (const { locale, url, isLoc } of inTransitUrls) {
+    if (isLoc || locale === 'it') continue;
+    const slug = url.match(patterns[locale])?.[1];
+    if (!slug) continue;
+    const slugs = slugsByLocale.get(locale) ?? new Set<string>();
+    slugs.add(slug);
+    slugsByLocale.set(locale, slugs);
+  }
+  return slugsByLocale;
+}
+
+export function hasHreflangSlugOwnerOrInTransit(opts: {
+  locale: string;
+  slug: string;
+  articleIdBySlug: ReadonlyMap<string, string>;
+  transitHreflangSlugs: ReadonlyMap<string, ReadonlySet<string>>;
+}): boolean {
+  const { locale, slug, articleIdBySlug, transitHreflangSlugs } = opts;
+  return articleIdBySlug.has(slug) || transitHreflangSlugs.get(locale)?.has(slug) === true;
 }

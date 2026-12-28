@@ -316,7 +316,7 @@ export function loadJobs({ root = ROOT, fromSlices = false } = {}) {
  * from every sparse worktree in this repo, and a missing table must degrade the
  * report (url:null) rather than crash the audit.
  */
-async function makeUrlResolver(root = ROOT) {
+export async function makeUrlResolver(root = ROOT) {
   try {
     const { createCantonResolvers } = await import('../build-plugins/shared/cantonResolvers.mjs');
     const cantonSlugFile = JSON.parse(fs.readFileSync(path.join(root, 'data', 'canton-url-slugs.json'), 'utf8'));

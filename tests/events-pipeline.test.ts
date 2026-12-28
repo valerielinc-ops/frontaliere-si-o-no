@@ -42,6 +42,8 @@ import {
 } from '../scripts/lib/events-retention.mjs';
 import { mergeEventsIntoSlice } from '../scripts/lib/crawl-checkpoint.mjs';
 import { eventDateIssues, isValidEventIsoDate } from '../scripts/lib/events-date-quality.mjs';
+import { assertEventDataGitSize, serializeEventsDataset } from '../scripts/lib/event-data-json.mjs';
+import { mergeRefreshContent } from '../scripts/ci/open-data-refresh-merge.mjs';
 import { pruneFailedImageRefs } from '../scripts/push-mirrored-event-images-cdn.mjs';
 import { eventLd, zurichOffset } from '../build-plugins/eventsSeoPagesPlugin';
 import { CANTON_CODES } from '../services/cantonList';
@@ -1078,10 +1080,7 @@ describe('pruneFailedImageRefs (#6163 — dataset e manifest si potano insieme)'
     expect(readFileSync(f, 'utf8')).toBe(before);
   });
 
-  it('serializza come i writer del dataset: due spazi e newline finale', () => {
-    // I file sono committati ogni notte: una serializzazione diversa da quella
-    // di crawl-*.mjs / assemble-events-dataset.mjs farebbe un diff di 9 MB per
-    // una potatura di un evento.
+  it('serializza gli eventi potati con una riga per evento', () => {
     const f = write('events.json', {
       events: [
         { id: 'a', imageUrl: '/images/events/ko.webp' },
@@ -1092,7 +1091,38 @@ describe('pruneFailedImageRefs (#6163 — dataset e manifest si potano insieme)'
     const raw = readFileSync(f, 'utf8');
     expect(raw.endsWith('}\n')).toBe(true);
     expect(raw).toBe(
-      `${JSON.stringify({ events: [{ id: 'a' }, { id: 'b', imageUrl: '/images/events/ok.webp' }] }, null, 2)}\n`,
+      '{\n  "events": [\n    {"id":"a"},\n    {"id":"b","imageUrl":"/images/events/ok.webp"}\n  ]\n}\n',
     );
+  });
+});
+
+
+describe('event data JSON in Git', () => {
+  it('preserves metadata and escaped newlines', () => {
+    const dataset = { schemaVersion: 1, events: [{ title: 'Città\nEstate' }, { title: 'été' }] };
+    const json = serializeEventsDataset(dataset);
+    expect(JSON.parse(json)).toEqual(dataset);
+    expect(json.split('\n').filter((line) => line.startsWith('    {'))).toHaveLength(2);
+  });
+
+  it('keeps merged rewrite entries on individual lines without changing their shape', () => {
+    const base = JSON.stringify({ entries: {} });
+    const main = JSON.stringify({ entries: { first: { id: 'first' } } });
+    const refresh = JSON.stringify({ entries: { second: { id: 'second' } } });
+    const json = mergeRefreshContent('data/events-description-rewrites.json', base, main, refresh);
+    expect(JSON.parse(json)).toEqual({ entries: { first: { id: 'first' }, second: { id: 'second' } } });
+    expect(json.split('\n').filter((line) => line.startsWith('    "'))).toHaveLength(2);
+  });
+
+  it('warns at 80 MB and rejects over 95 MB in UTF-8 bytes', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const payload = 'é'.repeat(40_000_000);
+      assertEventDataGitSize(payload, 'events.json');
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('80000000'));
+      expect(() => assertEventDataGitSize(payload + 'é'.repeat(7_500_001), 'events.json')).toThrow('95000002');
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
