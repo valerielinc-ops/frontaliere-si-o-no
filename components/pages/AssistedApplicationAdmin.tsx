@@ -207,6 +207,27 @@ const dunningTime = new Intl.DateTimeFormat('it-CH', {
   timeZone: 'Europe/Zurich', dateStyle: 'medium', timeStyle: 'short',
 });
 
+const OWN_SITE_HOSTS = new Set(['frontaliereticino.ch', 'www.frontaliereticino.ch']);
+const OWN_SITE_JOB_DETAIL_PATH_RE = /^\/(?:cerca-lavoro-ticino|en\/find-jobs-ticino|de\/jobs-tessin|fr\/trouver-emploi-tessin|it\/lavoro)\/[^/]+\/?$/i;
+
+function isOwnSiteUrl(value: string | undefined | null): boolean {
+  try {
+    const url = new URL(String(value || '').trim());
+    return url.protocol === 'https:' && OWN_SITE_HOSTS.has(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function isOwnSiteJobDetailUrl(value: string | undefined | null): boolean {
+  try {
+    const url = new URL(String(value || '').trim());
+    return isOwnSiteUrl(url.href) && OWN_SITE_JOB_DETAIL_PATH_RE.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 function formatDate(value: string | number | null): string {
   if (!value) return '—';
   const date = new Date(value);
@@ -755,20 +776,36 @@ export default function AssistedApplicationAdmin({ locationKey, onSummary }: { l
                     {order.applicantPhone && <span className="mt-0.5 block text-subtle">{order.applicantPhone}</span>}
                   </DataRow>
                   <DataRow label="Annuncio">
-                    <div className="flex flex-col items-start gap-1">
-                      {order.jobUrl ? <a className="inline-flex items-center gap-1 text-link hover:underline" href={normalizeExternalJobDetailUrl(order.jobUrl)} target="_blank" rel="noreferrer">Apri annuncio <ExternalLink size={12} aria-hidden="true" /></a> : order.jobId || '—'}
-                      <button
-                        type="button"
-                        onClick={() => { void toggleCandidatePreview(order); }}
-                        disabled={Boolean(pendingAction) || Boolean(candidatePreviewLoading)}
-                        aria-expanded={candidatePreview?.orderId === order.orderId}
-                        className="inline-flex items-center gap-1 text-left text-link hover:underline disabled:cursor-not-allowed disabled:opacity-60"
-                        data-testid={`assisted-application-candidate-preview-link-${order.orderId}`}
-                      >
-                        {candidatePreviewLoading === order.orderId && <Loader2 size={12} className="animate-spin" aria-hidden="true" />}
-                        {candidatePreview?.orderId === order.orderId ? 'Nascondi stato candidato' : 'Vedi stato candidato'}
-                      </button>
-                    </div>
+                    {(() => {
+                      const publicUrl = order.publicJobUrl || (!isOwnSiteUrl(order.jobUrl) ? order.jobUrl : '');
+                      const publishedUrl = order.publishedJobUrl || (isOwnSiteJobDetailUrl(order.jobUrl) ? order.jobUrl : '');
+                      return (
+                        <div className="flex flex-col items-start gap-1">
+                          {publicUrl && (
+                            <a className="inline-flex items-center gap-1 text-link hover:underline" href={normalizeExternalJobDetailUrl(publicUrl)} target="_blank" rel="noreferrer">
+                              Annuncio pubblico <ExternalLink size={12} aria-hidden="true" />
+                            </a>
+                          )}
+                          {publishedUrl && (
+                            <a className="inline-flex items-center gap-1 text-link hover:underline" href={publishedUrl} target="_blank" rel="noreferrer">
+                              Annuncio sul sito <ExternalLink size={12} aria-hidden="true" />
+                            </a>
+                          )}
+                          {!publicUrl && !publishedUrl && <span>{order.jobId || '—'}</span>}
+                          <button
+                            type="button"
+                            onClick={() => { void toggleCandidatePreview(order); }}
+                            disabled={Boolean(pendingAction) || Boolean(candidatePreviewLoading)}
+                            aria-expanded={candidatePreview?.orderId === order.orderId}
+                            className="inline-flex items-center gap-1 text-left text-link hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+                            data-testid={`assisted-application-candidate-preview-link-${order.orderId}`}
+                          >
+                            {candidatePreviewLoading === order.orderId && <Loader2 size={12} className="animate-spin" aria-hidden="true" />}
+                            {candidatePreview?.orderId === order.orderId ? 'Nascondi stato candidato' : 'Vedi stato candidato'}
+                          </button>
+                        </div>
+                      );
+                    })()}
                   </DataRow>
                   <DataRow label="Pagamento">
                     <PaymentCell

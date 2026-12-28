@@ -49,7 +49,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.health.a4': 'Children residing in Italy can be insured with separate LAMal (reduced child premium) or free Italian SSN.',
  'faq.questions.health.q5': 'How do HMO or Telmed models work?',
  'faq.questions.health.a5': 'With the HMO model you go to a medical centre first, with Telmed you call a phone service first: in return the premium is lower. These models are not available to people who live in Italy, who can only have the standard model.',
- 'faq.questions.health.q6': 'How much does LAMal cost for a cross-border worker in 2026?',
+ 'faq.questions.health.q6': 'How much does LAMal cost for a cross-border worker in 2026 and 2027?',
  'faq.questions.health.a6': 'If you live in Italy you do not pay the Ticino premium: each health insurer sets a premium for people who live in Italy. In 2026 an adult pays between CHF 279.00 and CHF 487.20 a month without accident cover; in 2027 between CHF 306.90 and CHF 509.40.',
  'faq.questions.health.q7': 'Can I switch from SSN to LAMal after the initial choice?',
  'faq.questions.health.a7': "You cannot switch freely or automatically every three years. For someone insured under LAMal, the birth of a child may reopen the right of option within three months. Family circumstances matter: check your case with your canton of employment and Italian ASL.",

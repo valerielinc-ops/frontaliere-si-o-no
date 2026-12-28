@@ -648,8 +648,8 @@ const deFisco: Record<string, string> = {
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Steuern & Vorsorge für Grenzgänger',
- 'fisco.landing.subtitle': 'Verwalten Sie Steuern, Rente und Vorsorge mit unseren Rechnern und Leitfäden, aktualisiert für 2026. Wählen Sie das passende Tool.',
- 'fisco.landing.trust.updated': 'Aktualisiert 2026',
+ 'fisco.landing.subtitle': 'Verwalten Sie Steuern, Rente und Vorsorge mit unseren Rechnern und Leitfäden. Wählen Sie das passende Tool.',
+ 'fisco.landing.trust.updated': 'Steuerrechner und Leitfäden',
  'fisco.landing.trust.free': 'Kostenlos',
  'fisco.landing.trust.tools': '8 Tools',
  'fisco.landing.intro.p1': 'Das Steuerportal vereint 9 kostenlose Tools zur Steuerberechnung, Rentenplanung und Verwaltung steuerlicher Fristen für Grenzgänger in der Schweiz und Italien. Rund 79.000 Grenzgänger überqueren täglich die Grenze (USTAT — 1. Quartal 2026).',

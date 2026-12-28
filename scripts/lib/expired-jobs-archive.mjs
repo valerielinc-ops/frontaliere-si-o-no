@@ -43,6 +43,7 @@ import {
   archiveRecordSourceIdentities,
   buildStableJobIdentity,
   declaredSourcePostingIdentities,
+  mcdoExactPostingIdentity,
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
@@ -1057,7 +1058,9 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
    *   is proven to be this posting: the caller keeps `entry` as it did before.
    */
   const absorb = (entry) => {
-    const identity = entry?.sourceIdentity;
+    const mcdoIdentity = mcdoExactPostingIdentity(entry);
+    if (mcdoIdentity === null) return null;
+    const identity = mcdoIdentity || entry?.sourceIdentity;
     if (!identity) return null;
     const owners = [...(recordsBySourceIdentity.get(identity) || [])];
     const routeClaims = (candidate) => jobDetailOwnershipRouteClaimsFor(candidate, { expired: true });
@@ -1364,6 +1367,11 @@ export function findLiveIdentityTwins(removedJobs, activeJobs) {
     // Explicit source identities (own and merge history) that do not intersect
     // name two different postings, whatever the URL, id, slug or route say.
     if (declaredSourceIdentitiesDisjoint(removed, active)) continue;
+    const mcdoIdentity = mcdoExactPostingIdentity(removed);
+    if (mcdoIdentity && mcdoIdentity === mcdoExactPostingIdentity(active)) {
+      twins.set(removed, active);
+      continue;
+    }
     const removedId = trimmedId(removed);
     const activeId = trimmedId(active);
     if (removedId && activeId && removedId.toLowerCase() !== activeId.toLowerCase()) continue;
@@ -1526,6 +1534,9 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
       const ownerKey = archiveRouteOwnerKey(entry);
       const sameRouteRows = byRouteOwner.get(ownerKey) || [];
       const prev = sameRouteRows.find((candidate) => {
+        if (mcdoExactPostingIdentity(candidate) !== '' || mcdoExactPostingIdentity(entry) !== '') {
+          return archiveRecordNamesPosting(candidate, entry) && archiveRecordNamesPosting(entry, candidate);
+        }
         const priorIdentities = archiveRecordSourceIdentities(candidate);
         const incomingIdentities = archiveRecordSourceIdentities(entry);
         // A route with one identity-less legacy row keeps the historical

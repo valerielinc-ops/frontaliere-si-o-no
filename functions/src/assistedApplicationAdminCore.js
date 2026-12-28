@@ -42,6 +42,7 @@ import { handleFieldMemoryView } from './assistedApplicationFieldMemoryView.js';
 import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from './assistedApplicationSendStats.js';
 import { handleDecisionStats } from './assistedApplicationDecisionStats.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
+import { readAssistedSiteJobUrl } from './assistedApplicationJobCard.js';
 import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
@@ -245,12 +246,61 @@ function dunningForAdmin(order, nowMs = Date.now()) {
   return { dunningSchedule: daily ? DAILY_DUNNING_SCHEDULE : 'legacy', sentNotices, nextNoticeAt: next?.[1] ?? null };
 }
 
+const OWN_SITE_HOSTS = new Set(['frontaliereticino.ch', 'www.frontaliereticino.ch']);
+const OWN_SITE_JOB_DETAIL_PATH_RE = /^\/(?:cerca-lavoro-ticino|en\/find-jobs-ticino|de\/jobs-tessin|fr\/trouver-emploi-tessin|it\/lavoro)\/[^/]+\/?$/i;
+
+function isHttpUrl(value) {
+  try {
+    const protocol = new URL(String(value || '').trim()).protocol;
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function isOwnSiteUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    return url.protocol === 'https:' && OWN_SITE_HOSTS.has(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function cleanOwnSiteJobDetailUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    if (url.protocol !== 'https:' || !OWN_SITE_HOSTS.has(url.hostname.toLowerCase())) return '';
+    if (!OWN_SITE_JOB_DETAIL_PATH_RE.test(url.pathname)) return '';
+    url.search = '';
+    url.hash = '';
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+function orderLinksFrom(data, draft = null) {
+  const externalCandidates = [data?.jobUrl, draft?.job?.postingUrl, draft?.channel?.applyUrl, draft?.job?.applyUrl];
+  const publicJobUrl = externalCandidates
+    .map((candidate) => boundedString(candidate, 500))
+    .find((candidate) => candidate && isHttpUrl(candidate) && !isOwnSiteUrl(candidate)) || '';
+  const siteCandidates = [draft?.job?.publishedPostingUrl, data?.jobUrl, data?.orderPageUrl];
+  const publishedJobUrl = siteCandidates
+    .map((candidate) => cleanOwnSiteJobDetailUrl(candidate))
+    .find(Boolean) || '';
+  return { publicJobUrl, publishedJobUrl };
+}
+
 function serializeOrder(doc, cvUrl) {
   const data = doc.data() || {};
+  const links = orderLinksFrom(data);
   return {
     orderId: doc.id,
     jobId: boundedString(data.jobId, 200),
     jobUrl: boundedString(data.jobUrl, 500),
+    publicJobUrl: links.publicJobUrl,
+    publishedJobUrl: links.publishedJobUrl,
     companyId: boundedString(data.companyId || data.companyName, 200),
     companyName: boundedString(data.companyName, 200),
     jobTitle: boundedString(data.jobTitle, 300),
@@ -423,6 +473,11 @@ export async function handleListAssistedApplications(db, status = null, billingM
       console.error('[manageAssistedApplicationAdmin] automation view failed', doc.id, error instanceof Error ? error.message : String(error));
       return null;
     });
+    const links = orderLinksFrom(data, order.automation?.draft);
+    order.publicJobUrl = links.publicJobUrl;
+    order.publishedJobUrl = links.publishedJobUrl || cleanOwnSiteJobDetailUrl(
+      await readAssistedSiteJobUrl({ jobId: order.jobId, locale: data.locale || 'it' }),
+    );
     return order;
   }));
   orders.sort((left, right) => Date.parse(right.createdAt || '') - Date.parse(left.createdAt || ''));
@@ -583,7 +638,7 @@ async function handleTransition(db, raw, adminEmail) {
   // (owner_submitted), so the automation box agrees with the queue. Only a
   // flow the robot left to her moves; anything else is ignored.
   if (toStatus === 'submitted' && automated) {
-    await recordOwnerSubmission({ db, orderId, adminEmail, via: 'owner', runEffect: runAutomationEffect }).catch((error) => console.error('[manageAssistedApplicationAdmin] flow not closed', orderId, error instanceof Error ? error.message : String(error)));
+    await recordOwnerSubmission({ db, orderId, adminEmail, via: 'owner', fromQueue: true, runEffect: runAutomationEffect }).catch((error) => console.error('[manageAssistedApplicationAdmin] flow not closed', orderId, error instanceof Error ? error.message : String(error)));
   }
   return { status: 200, body: { ok: true, orderId, submissionStatus: toStatus } };
 }

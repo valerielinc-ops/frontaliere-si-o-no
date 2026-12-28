@@ -214,8 +214,13 @@ async function main() {
   // Cross-posting answers are re-read from their attested sources for this
   // execution only. Never persist them into the target order's flow, where
   // they could outlive the source's consent or retention window.
+  // When drafting a regenerated round (candidate_reject / owner_regenerate),
+  // previousDraft.round still trails flow.round until writeDraft commits.
+  const draftForAnswerContext = mode === 'draft' && previousDraft && Number(flow?.round) > (Number(previousDraft.round) || 0)
+    ? { ...previousDraft, round: Number(flow.round) || 1 }
+    : previousDraft;
   let answerContext = await loadRunnerAnswerContext({
-    db, orderId, order, flow, draft: previousDraft, nowMs: Date.now(),
+    db, orderId, order, flow, draft: draftForAnswerContext, nowMs: Date.now(),
   });
   let executionFlow = answerContext.flow;
   maskValues([Object.values(executionFlow.answers || {}), Object.values(executionFlow.questionAnswers || {})]);
