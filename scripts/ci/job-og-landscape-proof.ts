@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, createReadStream, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { iterateJsonArrayFile } from '../lib/read-large-json.mjs';
 import { prepareLandscapeOgInventory, renderJobOgImages, type JobMinimal } from '../../build-plugins/jobOgImagesPlugin';
 import { certifyLandscapeCoverage, inspectLandscapeCoverage } from '../../build-plugins/shared/jobOgLandscapeProof';
@@ -159,4 +159,4 @@ async function main() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (isInvokedDirectly(import.meta.url)) await main();
