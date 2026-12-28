@@ -43,7 +43,7 @@ function writeSync(filePath: string, content: string): void {
   fs.writeFileSync(filePath, content, 'utf-8');
 }
 
-it('emits byte-identical canonical archive links and ItemList URLs for redirects and overrides', async () => {
+it('emits matching canonical routes, editorial typography and ItemList data in both archives', async () => {
   const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'seohubs-routes-'));
   const origin = 'https://frontaliereticino.ch';
   const sections = [
@@ -64,7 +64,9 @@ it('emits byte-identical canonical archive links and ItemList URLs for redirects
       const slugs = { redirected: { it: 'previous-leaf' }, consolidated: { it: 'shadowed-leaf' } };
       write(`services/${router}.ts`, `export const ${slugConst} = ${JSON.stringify(slugs)};`);
       write(`services/locales/${meta}-it.ts`, translation({
-        'blog.article.redirected.title': 'Articolo aggiornato',
+        'blog.article.redirected.title': 'Articolo **aggiornato** a 91\u202fkm',
+        'blog.article.redirected.excerpt': 'Il tragitto è di 91\u202fkm e costa 10\u00a0franchi.',
+        'blog.article.consolidated.excerpt': 'Il permesso vale <<non ancora specificato>>.',
         'blog.article.consolidated.title': 'Articolo consolidato',
       }));
       for (const id of Object.keys(slugs)) {
@@ -90,6 +92,13 @@ it('emits byte-identical canonical archive links and ItemList URLs for redirects
           expect(html).toContain(`href="${href}"`);
           expect(html).toContain(`"url":"${origin}${href}"`);
         }
+      }
+      for (const html of [fullHtml, narrowHtml]) {
+        expect(html).toContain('Articolo aggiornato a 91\u202fkm</span>');
+        expect(html).toContain('Il tragitto è di 91\u202fkm e costa 10\u00a0franchi.');
+        expect(html).toContain('"name":"Articolo aggiornato a 91\u202fkm"');
+        expect(html).toContain('Articolo consolidato</a>');
+        expect(html).not.toContain('non ancora specificato');
       }
       expect(narrowHtml === fullHtml, `byte mismatch in ${archivePath}`).toBe(true);
     }
