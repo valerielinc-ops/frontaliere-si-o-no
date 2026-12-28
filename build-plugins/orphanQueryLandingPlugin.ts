@@ -115,7 +115,8 @@ import {
   type NursingOrphanQueryTarget,
 } from './nursingLandingsData';
 import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
-import { countEmployers, selectPublicSectorListings } from './shared/publicSectorListings';
+import { countEmployers } from './shared/employerCounts';
+import { selectPublicSectorListings } from './shared/publicSectorListings';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 
 const RETIRED_ORPHAN_COPY = {

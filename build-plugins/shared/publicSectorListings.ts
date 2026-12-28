@@ -8,7 +8,7 @@
 
 import { extractDeadline } from '../../scripts/lib/ticino-comuni-notice.mjs';
 import { resolveKnownJobCanton } from './cantonSection';
-import { employerProfileSlugForJob, withoutRepeatedBoardAds } from './employerProfileRecords.mjs';
+import { withoutRepeatedBoardAds } from './employerProfileRecords.mjs';
 import { postingCalendarDay } from './jobPostedDate';
 import { publicEmployerOf } from './publicEmployers';
 
@@ -141,13 +141,4 @@ export function selectPublicSectorListings<T extends PublicListingInput>(
     current: current.filter((listing) => once.has(listing.job)).sort(byDeadline),
     unverified: unverified.sort(byDeadline),
   };
-}
-
-/** One key per employer, whichever of its declared names the ad carries. */
-export function employerKey(job: PublicListingInput): string {
-  return employerProfileSlugForJob(job) || (job.company ?? '').trim();
-}
-
-export function countEmployers(jobs: readonly PublicListingInput[]): number {
-  return new Set(jobs.map(employerKey).filter(Boolean)).size;
 }
