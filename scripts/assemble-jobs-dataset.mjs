@@ -3772,13 +3772,10 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     throw new Error(`Duplicate-id reconciliation failed for ${crawlerKey}; slice not written: ${err.message}`);
   }
 
-  // Recurring postings have an explicit, reviewed address mapping. Apply it
-  // only after ownership and duplicate reconciliation chose the final rows,
-  // before the writer archives retirements and persists the new slice.
-  const recurringRoutes = applyAnnualRecurringJobRoutes(finalJobs);
-  if (recurringRoutes.changed > 0) {
-    console.log(`  🔁 Annual recurring routes: reused prior-edition address for ${recurringRoutes.changed} posting(s)`);
-  }
+  // After ownership and duplicates chose the final rows, before the writer
+  // archives what left: the yearly address must not look like a removed one.
+  const recurring = applyAnnualRecurringJobRoutes(finalJobs);
+  if (recurring > 0) console.log(`  🔁 Concorsi annuali: ${recurring} con l'indirizzo dell'edizione precedente`);
 
   // ── Soglia di ammissione agenzie (decisione del proprietario 2026-10-03) ──
   // Timbra qui, sui job che stanno davvero per essere scritti e contro lo slice
