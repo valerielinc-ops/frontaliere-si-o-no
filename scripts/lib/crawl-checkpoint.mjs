@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { EVENTS_SLICE_DIR } from './events-utils.mjs';
 import { applyDetailFailureReuse } from './detail-failure-reuse-policy.mjs';
-import { mergeEventHistory, publishedEventRoutes } from './events-retention.mjs';
+import { keepStableStart, mergeEventHistory, publishedEventRoutes } from './events-retention.mjs';
 import { appendPrivateEventDescriptionSources, sanitizeEventForPublication } from './event-description-policy.mjs';
 
 // A source may opt into a listing/index fallback only when its listing already
@@ -161,19 +161,30 @@ export function mergeEventsIntoSlice({
   }
 
   const byId = new Map(safeExistingEvents.map((event) => [event.id, event]));
+  const previousById = new Map(byId);
+  const crawledDay = typeof crawledAt === 'string' ? crawledAt.slice(0, 10) : undefined;
   const previousRoutes = publishedEventRoutes(
     safeExistingEvents,
-    typeof crawledAt === 'string' ? crawledAt.slice(0, 10) : undefined,
+    crawledDay,
   );
   // Deliberately retain goneIds: source disappearance is a crawl observation,
   // not authorization to erase a public event URL.
   const rowsToMerge = canPublishSourceBackedFallback ? safeFreshEvents : detailReuse.rows;
+  const updatedIds = new Set();
   for (const event of rowsToMerge) {
     if (!event?.id) continue;
-    const previous = byId.get(event.id);
+    const previous = previousById.get(event.id);
+    const stableEvent = previous ? keepStableStart(previous, event) : event;
+    byId.set(event.id, stableEvent);
+    if (previous) updatedIds.add(event.id);
+  }
+  const currentRoutes = publishedEventRoutes([...byId.values()], crawledDay);
+  for (const id of updatedIds) {
+    const previous = previousById.get(id);
+    const incoming = byId.get(id);
     byId.set(
-      event.id,
-      previous ? mergeEventHistory(previous, event, previousRoutes.get(event.id)) : event,
+      id,
+      mergeEventHistory(previous, incoming, previousRoutes.get(id), currentRoutes.get(id)),
     );
   }
 
