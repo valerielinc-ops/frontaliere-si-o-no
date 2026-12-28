@@ -25,6 +25,7 @@ import { realpathSync } from 'node:fs';
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
@@ -36,6 +37,7 @@ import {
   buildFuelCantonsDataset,
   buildItRecords,
   DE_SOURCE_ATTRIBUTION,
+  FUELS,
   validateFuelCantonsDataset,
 } from './lib/fuel-cantons-dataset.mjs';
 import {
@@ -47,6 +49,7 @@ import {
   fetchFrenchStations,
   fetchGermanStations,
   fetchSwissNationalFuelPrices,
+  isCurrentSwissFuelObservation,
 } from './lib/fuel-foreign-sources.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -69,20 +72,53 @@ function sourceSummary(result, extra) {
   return { ...extra, ...rest };
 }
 
-export async function buildFromInput(input, { fetchers = {}, now = new Date() } = {}) {
+function carrySwissNationalPrices(previous, cantonCodes, now, failedFetch) {
+  const source = previous?.sources?.CH;
+  if ((source?.status !== 'ok' && source?.status !== 'carry-over')
+    || source.url !== BFS_FUEL_PRICES_URL || source.scope !== 'national-monthly'
+    || !Array.isArray(previous.records)
+    || previous.records.some((record) => !record || typeof record !== 'object')
+    || !Array.isArray(previous.coverage?.expectedCantons)
+    || !validateFuelCantonsDataset(previous).ok) return failedFetch;
+
+  const priorRecords = previous.records.filter(({ side }) => side === 'CH');
+  const data = {};
+  for (const fuel of FUELS) {
+    const record = priorRecords.find((row) => row.fuel === fuel);
+    const period = record?.observedAt?.match?.(/^(\d{4}-(?:0[1-9]|1[0-2]))-01T00:00:00\.000Z$/u)?.[1];
+    if (!period || !isCurrentSwissFuelObservation({ period }, now)) return failedFetch;
+    data[fuel] = { price: record.avg, observedAt: record.observedAt };
+  }
+  const observedMonth = Object.values(data).map(({ observedAt }) => observedAt.slice(0, 7)).sort().at(-1);
+  if (observedMonth !== source.observedMonth) return failedFetch;
+
+  // Rebuild the full canonical CH projection. Missing/duplicate cantons,
+  // inconsistent copies, and records without exact BFS provenance fail closed.
+  const byKey = new Map(priorRecords.map((record) => [`${record.canton}/${record.fuel}`, record]));
+  const expected = buildSwissNationalRecords({ nationalPrices: data, cantonCodes });
+  if (priorRecords.length !== expected.length || byKey.size !== expected.length
+    || expected.some((record) => !isDeepStrictEqual(record, byKey.get(`${record.canton}/${record.fuel}`)))) return failedFetch;
+
+  return { status: 'carry-over', observedMonth, reason: failedFetch.reason, data };
+}
+
+export async function buildFromInput(input, { fetchers = {}, now = new Date(), previousDataset = null } = {}) {
   const cantonSlugFile = readJson(path.join(REPO_ROOT, 'data', 'canton-url-slugs.json'));
   const cantonCodes = Object.keys(cantonSlugFile.cantons);
   const safeInput = input || {};
   const nowMs = now.getTime();
   const nowIso = now.toISOString();
 
-  const [ch, fr, at, de] = await Promise.all([
-    (fetchers.ch || fetchSwissNationalFuelPrices)(),
+  const [swissFetch, fr, at, de] = await Promise.all([
+    (fetchers.ch || fetchSwissNationalFuelPrices)({ now }),
     (fetchers.fr || fetchFrenchStations)(),
     (fetchers.at || fetchAustrianStations)(),
     (fetchers.de || fetchGermanStations)(),
   ]);
 
+  const ch = swissFetch.status === 'failed'
+    ? carrySwissNationalPrices(previousDataset, cantonCodes, now, swissFetch)
+    : swissFetch;
   const records = [
     ...buildSwissNationalRecords({ nationalPrices: ch.data, cantonCodes }),
     ...buildItRecords({ italyStations: safeInput.italyStations, nowMs }),
@@ -140,7 +176,13 @@ async function main() {
     log(`input ${inputPath} not found (generator skipped this run) — building the BFS Swiss baseline without the foreign Italy overlay`);
   }
 
-  const dataset = await buildFromInput(fs.existsSync(inputPath) ? readJson(inputPath) : {});
+  let previousDataset;
+  try {
+    previousDataset = readJson(path.join(outRoot, 'data', OUT_NAME));
+  } catch (err) {
+    if (err?.code !== 'ENOENT') log('previous cantonal dataset unreadable; Swiss fallback unavailable');
+  }
+  const dataset = await buildFromInput(fs.existsSync(inputPath) ? readJson(inputPath) : {}, { previousDataset });
   const verdict = validateFuelCantonsDataset(dataset);
   for (const [side, info] of Object.entries(dataset.sources)) {
     const health = dataset.health?.[side.toLowerCase()] || 'failed:unknown';

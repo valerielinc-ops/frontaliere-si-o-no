@@ -89,6 +89,14 @@ function monthPeriodEndMs(observation) {
   return Date.parse(observation?.observedAt || '');
 }
 
+/** Freshness is measured from the end of the observed monthly period. */
+export function isCurrentSwissFuelObservation(observation, now) {
+  const observedMs = monthPeriodEndMs(observation);
+  return Number.isFinite(observedMs)
+    && now.getTime() - observedMs <= MAX_NATIONAL_PRICE_AGE_DAYS * 86_400_000
+    && observedMs <= now.getTime() + 3_600_000;
+}
+
 export async function fetchFrenchStations({ fetchImpl, retries } = {}) {
   const departments = [...new Set(Object.values(FR_DEPARTMENTS_BY_CANTON).flat())];
   try {
@@ -113,12 +121,7 @@ export async function fetchSwissNationalFuelPrices({ fetchImpl, retries, now = n
     const observedMonths = Object.entries(prices)
       .map(([fuel, observation]) => ({ fuel, observation }))
       .sort((a, b) => a.observation.observedAt.localeCompare(b.observation.observedAt));
-    const staleFuel = observedMonths.find(({ observation }) => {
-      const observedMs = monthPeriodEndMs(observation);
-      return !Number.isFinite(observedMs)
-        || now.getTime() - observedMs > MAX_NATIONAL_PRICE_AGE_DAYS * 86_400_000
-        || observedMs > now.getTime() + 3_600_000;
-    });
+    const staleFuel = observedMonths.find(({ observation }) => !isCurrentSwissFuelObservation(observation, now));
     if (staleFuel) {
       return {
         status: 'failed',
