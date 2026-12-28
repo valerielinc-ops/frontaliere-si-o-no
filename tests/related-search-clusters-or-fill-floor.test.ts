@@ -29,6 +29,8 @@ import {
   getRelatedSearchClusterFloorFillEntries,
   RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS,
 } from '../build-plugins/relatedSearchClusterFloorFill';
+import { BASE_URL } from '../build-plugins/constants';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import type {
   CandidateEntry,
   RawJob,
@@ -155,6 +157,26 @@ describe('related-search same-sector floor fill', () => {
     const below = buildClusterContext(candidate, new TokenIndex(jobs.slice(0, 3)), jobs.slice(0, 3))!;
     expect(below.floorFillJobCount + below.matchingJobCount).toBe(3);
     expect(isClusterBelowFloor(below, undefined)).toBe(true);
+  });
+
+  it('does not count same-sector rows whose localized detail URLs are inactive', () => {
+    const jobs: RawJob[] = [
+      { id: 'library-1', title: 'Biblioteche Lugano', canton: 'TI', slug: 'library-1' },
+      { id: 'library-2', title: 'Biblioteche Lugano', canton: 'TI', slug: 'library-2' },
+      { id: 'teacher-1', title: 'Docente di scuola secondaria', titleByLocale: { it: 'Docente di scuola secondaria' }, canton: 'TI', slug: 'teacher-1' },
+      { id: 'teacher-2', title: 'Docente di scuola primaria', titleByLocale: { it: 'Docente di scuola primaria' }, canton: 'ZH', slug: 'teacher-2' },
+      { id: 'teacher-3', title: 'Primary school teacher', titleByLocale: { it: 'Primary school teacher' }, canton: 'BE', slug: 'teacher-3' },
+    ];
+    const activeJobSitemapLocs = new Set(
+      jobs.slice(0, 2).map((job) => `${BASE_URL}${buildCanonicalJobDetailPath('it', job, job.slug ?? '')}`),
+    );
+    const ctx = buildClusterContext(candidate, new TokenIndex(jobs), jobs, { activeJobSitemapLocs })!;
+
+    expect(ctx.matchingJobCount).toBe(2);
+    expect(ctx.floorFillJobs).toEqual([]);
+    expect(ctx.floorFillJobCount).toBe(0);
+    expect(isClusterBelowFloor(ctx, undefined)).toBe(true);
+    expect(buildRelatedSearchClusterFloorFillSection('it', ctx.floorFillJobs, activeJobSitemapLocs)).toBe('');
   });
 
   it('carries the fill count into foreign-locale summary decisions', () => {

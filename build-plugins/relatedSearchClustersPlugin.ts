@@ -628,9 +628,9 @@ const CACHE_KEY_INPUTS = [
 // until issue #4943: it no longer builds at all — it audits the live site over
 // HTTP — because the monolith build it ran to produce dist/ was OOM-killed by
 // the host on every run since 2026-07-07.)
-// v14: related-sector jobs participate in the cluster output and indexability
-// floor, so older manifests cannot restore pages without those jobs.
-const CACHE_VERSION = 'v14';
+// v15: floor-fill jobs must have an active localized detail URL before they
+// can affect rendered output or the cluster indexability floor.
+const CACHE_VERSION = 'v15';
 
 // `SITEMAP_SHARD_CAP` and `padShardIndex` are imported from
 // scripts/lib/sitemap-limits.mjs — see that module for why 39,000 and not
@@ -1035,7 +1035,7 @@ function loadRelatedSearchClusterSummary(
   }
 
   if (
-    raw?.version !== 1
+    raw?.version !== 2
     || raw.candidateCount !== candidates.length
     || raw.jobCount !== jobs.length
     || !Array.isArray(raw.entries)
@@ -1323,6 +1323,7 @@ function selectClusterFloorFillJobs(
   matchingJobs: ReadonlyArray<RawJob>,
   matchingJobCount: number,
   jobs: ReadonlyArray<RawJob>,
+  activeJobSitemapLocs: ReadonlySet<string> | null,
 ): RawJob[] {
   const sector = getRelatedSearchClusterFloorFillSector(candidate.locale, candidate.slug);
   const needed = RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS - matchingJobCount;
@@ -1332,6 +1333,7 @@ function selectClusterFloorFillJobs(
   const seenIds = new Set(matchingJobs.map((job) => String(job.id ?? '').trim()).filter(Boolean));
   const selected: RawJob[] = [];
   for (const job of sameSectorJobRows(jobs, sector)) {
+    if (!jobLocalizedUrl(job, candidate.locale, activeJobSitemapLocs)) continue;
     const id = String(job.id ?? '').trim();
     if (seenRows.has(job) || (id && seenIds.has(id))) continue;
     seenRows.add(job);
@@ -1396,6 +1398,8 @@ export interface ClusterContextBuildOptions {
   readonly stopWhenAtLeast?: number;
   /** Keep the matching rows for rendering; false is for metadata-only shard contexts. */
   readonly retainMatchingJobs?: boolean;
+  /** Restrict floor-fill rows to the active detail URLs that the renderer can link. */
+  readonly activeJobSitemapLocs?: ReadonlySet<string> | null;
 }
 
 interface RelatedJobFingerprint {
@@ -2309,7 +2313,13 @@ export function buildClusterContext(
 
   const matchingJobCount = matching.length;
   const retainMatchingJobs = options.retainMatchingJobs !== false;
-  const selectedFloorFillJobs = selectClusterFloorFillJobs(candidate, matching, matchingJobCount, jobs);
+  const selectedFloorFillJobs = selectClusterFloorFillJobs(
+    candidate,
+    matching,
+    matchingJobCount,
+    jobs,
+    options.activeJobSitemapLocs ?? null,
+  );
   let topCompanies: string[] = [];
   if (retainMatchingJobs) {
     const __tTop = profileStart();
@@ -2418,7 +2428,7 @@ function writeRelatedSearchClusterSummary(
   }
 
   const summary: RelatedSearchClustersSummaryFile = {
-    version: 1,
+    version: 2,
     candidateCount: candidates.length,
     jobCount: jobs.length,
     entries,
@@ -2450,7 +2460,7 @@ export function parseSummaryScope(raw: string | undefined): ReadonlySet<Locale> 
 }
 
 export interface RelatedSearchSummaryPartial {
-  version: 1;
+  version: 2;
   candidateCount: number;
   jobCount: number;
   entries: Array<{ index: number; entry: RelatedSearchClusterSummaryEntry }>;
@@ -2501,7 +2511,7 @@ function writeRelatedSearchClusterSummaryPartial(
     if (!contextKeys.has(key)) skipped.push({ index, key });
   });
   const partial: RelatedSearchSummaryPartial = {
-    version: 1,
+    version: 2,
     candidateCount: candidates.length,
     jobCount: jobs.length,
     entries,
@@ -2523,7 +2533,7 @@ export function mergeRelatedSearchSummaryPartials(
   if (partials.length === 0) throw new Error('no related-search summary partials to merge');
   const { candidateCount, jobCount } = partials[0];
   for (const partial of partials) {
-    if (partial.version !== 1 || partial.candidateCount !== candidateCount || partial.jobCount !== jobCount) {
+    if (partial.version !== 2 || partial.candidateCount !== candidateCount || partial.jobCount !== jobCount) {
       throw new Error('related-search summary partials were computed on different inputs');
     }
   }
@@ -2552,7 +2562,7 @@ export function mergeRelatedSearchSummaryPartials(
     );
   }
   return {
-    version: 1,
+    version: 2,
     candidateCount,
     jobCount,
     entries: entries.map(({ entry }) => entry),
@@ -6532,6 +6542,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
           ? (summaryEntry === null ? null : buildClusterContextFromSummary(cand, summaryEntry))
           : buildClusterContext(cand, tokenIndex, jobs, {
               retainMatchingJobs: summaryOnly ? false : shouldEmitLocale(cand.locale),
+              activeJobSitemapLocs,
             });
         if (ctx) contexts.push(ctx);
         if (++processedContexts % 10_000 === 0) {
