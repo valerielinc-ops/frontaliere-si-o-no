@@ -599,7 +599,9 @@ describe('jobEditorialLanding', () => {
       job({ slug: 'nearby-oss-it', title: 'Operatore sociosanitario OSS', category: 'health' }),
       job({ slug: 'nearby-assistant-en', title: 'Nursing assistant', category: 'health' }),
       job({ slug: 'nearby-fage-de', title: 'Fachfrau Gesundheit EFZ', category: 'health' }),
+      job({ slug: 'nearby-fage-slash-de', title: 'Fachfrau/-mann Gesundheit EFZ', category: 'health', description: '' }),
       job({ slug: 'nearby-aide-fr', title: 'Aide-soignante', category: 'health' }),
+      job({ slug: 'nearby-home-admin-en', title: 'Nursing Home Administrator', category: 'health', description: '' }),
       job({
         slug: 'unrelated-health-description',
         title: 'Payroll administrator',
@@ -609,7 +611,7 @@ describe('jobEditorialLanding', () => {
     ];
     const partition = partitionCareClusters(jobs);
     const nurseSlugs = ['nurse-it', 'nurse-en', 'nurse-de', 'nurse-fr'];
-    const nearbySlugs = ['nearby-oss-it', 'nearby-assistant-en', 'nearby-fage-de', 'nearby-aide-fr'];
+    const nearbySlugs = ['nearby-oss-it', 'nearby-assistant-en', 'nearby-fage-de', 'nearby-fage-slash-de', 'nearby-aide-fr', 'nearby-home-admin-en'];
     const nearbyLabels = {
       it: 'Ruoli vicini',
       en: 'Nearby roles',
@@ -631,7 +633,7 @@ describe('jobEditorialLanding', () => {
       const withoutPartition = buildJobNursesHubLandingModel(options);
 
       expect(model).toEqual(withoutPartition);
-      expect(model.totalJobs).toBe(8);
+      expect(model.totalJobs).toBe(10);
       expect(model.feed.jobs).toHaveLength(4);
       expect(model.feed.jobs.every((item) => nurseSlugs.includes(String(item.slug)))).toBe(true);
       expect(model.nearbyRoles?.label).toBe(nearbyLabels[locale]);

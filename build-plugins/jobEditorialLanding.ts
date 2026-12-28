@@ -962,7 +962,7 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
  const contextText = normalizeSpace(`${job.title || ''} ${job.description || ''}`);
- return HEALTHCARE_TITLE_ROLE_REGEX.test(titleText) && /\b(casa anziani|case anziani|geriatria|geriatric|rsa\b|ems\b|elderly|long[-\s]?term care|senior living)\b/i.test(contextText);
+ return HEALTHCARE_TITLE_ROLE_REGEX.test(titleText) && /\b(casa anziani|case anziani|geriatria|geriatric|rsa\b|ems\b|elderly|nursing[-\s]+home|long[-\s]?term care|senior living)\b/i.test(contextText);
  },
  },
  oss: {
@@ -1905,11 +1905,11 @@ function isNursingHubJob(job: JobLike): boolean {
  return (Object.values(CARE_CLUSTER_DEFS) as Array<{ matcher: (job: JobLike) => boolean }>).some((cluster) => cluster.matcher(job));
 }
 
-const NURSE_ASSISTANT_TITLE_REGEX = /\b(nursing assistant|nurse assistant|nurse aide|healthcare assistant)\b/i;
+const NURSE_TITLE_EXCLUSION_REGEX = /\b(nursing[ -]+home[ -]+administrators?|nursing assistant|nurse assistant|nurse aide|healthcare assistant)\b/i;
 
 function isNursesHubNurseTitle(job: JobLike): boolean {
  const title = normalizeSpace(`${job.title || ''}`);
- return !NURSE_ASSISTANT_TITLE_REGEX.test(title) && HEALTH_SECTOR_TITLE_MATCHERS.infermieri.test(title);
+ return !NURSE_TITLE_EXCLUSION_REGEX.test(title) && HEALTH_SECTOR_TITLE_MATCHERS.infermieri.test(title);
 }
 
 /**
