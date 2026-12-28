@@ -77,6 +77,7 @@ import {
   stablePostingIdentities,
 } from './lib/job-identity.mjs';
 import { createAssemblerDedupIdentity } from './lib/assembler-dedup-identity.mjs';
+import { applyAnnualRecurringJobRoutes } from './lib/annual-recurring-job-routes.mjs';
 import { deduplicateAssembledJobsBySlug } from './lib/assemble-job-slug-dedup.mjs';
 import {
   applyDeclaredBrandRelabel,
@@ -3769,6 +3770,14 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     }
   } catch (err) {
     throw new Error(`Duplicate-id reconciliation failed for ${crawlerKey}; slice not written: ${err.message}`);
+  }
+
+  // Recurring postings have an explicit, reviewed address mapping. Apply it
+  // only after ownership and duplicate reconciliation chose the final rows,
+  // before the writer archives retirements and persists the new slice.
+  const recurringRoutes = applyAnnualRecurringJobRoutes(finalJobs);
+  if (recurringRoutes.changed > 0) {
+    console.log(`  🔁 Annual recurring routes: reused prior-edition address for ${recurringRoutes.changed} posting(s)`);
   }
 
   // ── Soglia di ammissione agenzie (decisione del proprietario 2026-10-03) ──
