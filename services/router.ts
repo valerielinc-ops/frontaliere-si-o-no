@@ -56,6 +56,7 @@ import {
  resolveEditorialJobLandingDescriptor,
 } from '../build-plugins/jobEditorialLanding';
 import { getJobIntentLandingSlug } from '../build-plugins/jobIntentLanding';
+import { SECTION_LEGACY_TI_PATH } from '../build-plugins/shared/cantonSection';
 import { JOB_RECENCY_LANDING_SLUGS as RECENCY_LANDING_SLUGS } from '../build-plugins/jobRecencyLanding';
 import { FUEL_DAILY_ROUTES, isFuelDailyPath } from '../build-plugins/fuelDailyData';
 import { HEALTH_PREMIUMS_ROUTES, isHealthPremiumsPath } from '../build-plugins/shared/healthPremiumsPaths';
@@ -3365,7 +3366,7 @@ export function parsePath(pathname: string): ParseResult {
          return {
            route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
            locale,
-           redirectTo: `/cerca-lavoro-ticino/${getJobPartTimeLandingSlug('it', 'TI')}/`,
+           redirectTo: `${SECTION_LEGACY_TI_PATH.it}${getJobPartTimeLandingSlug('it', 'TI')}/`,
          };
        }
        if (locale === 'it' && rawSecond === 'ricerca-commessa') {
@@ -3692,7 +3693,7 @@ export function parsePath(pathname: string): ParseResult {
    return {
      route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
      locale,
-     redirectTo: `/cerca-lavoro-ticino/${getJobPartTimeLandingSlug('it', 'TI')}/`,
+     redirectTo: `${SECTION_LEGACY_TI_PATH.it}${getJobPartTimeLandingSlug('it', 'TI')}/`,
    };
  }
  if (locale === 'it' && rawSecond === 'ricerca-commessa') {

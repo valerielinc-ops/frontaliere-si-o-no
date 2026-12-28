@@ -53,8 +53,11 @@ describe('job intent landing routing', () => {
       .toBe('/cerca-lavoro-ticino/lavoro-weekend-ticino/');
   });
 
-  it('redirects the part-time search alias to the existing editorial landing', () => {
-    expect(parsePath('/cerca-lavoro-ticino/ricerca-part-time/').redirectTo)
+  it.each([
+    '/cerca-lavoro-ticino/ricerca-part-time/',
+    '/cerca-lavoro-san-gallo/ricerca-part-time/',
+  ])('redirects the part-time search alias %s to the existing editorial landing', (path) => {
+    expect(parsePath(path).redirectTo)
       .toBe('/cerca-lavoro-ticino/lavoro-part-time-ticino/');
   });
 
