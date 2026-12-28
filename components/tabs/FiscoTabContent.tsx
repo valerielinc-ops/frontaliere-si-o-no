@@ -3,6 +3,7 @@ import { lazyRetry } from '@/services/lazyRetry';
 import { useTranslation } from '@/services/i18n';
 import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
+import Tables2027Notice from '@/components/fisco/Tables2027Notice';
 import { SkeletonFisco } from '@/components/shared/Skeletons';
 import AiExtractableTable from '@/components/shared/AiExtractableTable';
 import FaqAccordion from '@/components/shared/FaqAccordion';
@@ -38,6 +39,7 @@ export default function FiscoTabContent() {
  <Suspense fallback={<div className="min-h-[44px]" />}>
  <SeoContentBlock context="fisco" />
  </Suspense>
+ {!fiscoSubTab && <Tables2027Notice />}
  {fiscoSubTab === 'tax-return' ? (
  <TaxReturnGuide initialCountry={taxReturnCountry} onCountryChange={setTaxReturnCountry} />
  ) : withholdingYear ? (

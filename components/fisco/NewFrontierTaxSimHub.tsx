@@ -16,6 +16,8 @@ import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
 import { buildReferenceNetScenario } from '@/services/referenceNetScenario';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
+import Tables2027Notice from './Tables2027Notice';
+import { s2WithholdingComparison } from '@/services/fisco/tables2027Examples';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 const EXAMPLE = buildReferenceNetScenario(undefined, undefined, defaultTicinoCalculatorTaxYear());
@@ -417,6 +419,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
 export default function NewFrontierTaxSimHub() {
  const [locale] = useLocale();
  const c = COPY_BY_LOCALE[locale] || COPY_BY_LOCALE.it;
+ const s2 = s2WithholdingComparison(locale);
 
  return (
  <article className="max-w-4xl mx-auto px-4 py-6 space-y-6">
@@ -428,7 +431,26 @@ export default function NewFrontierTaxSimHub() {
  <ToolTitle className="text-3xl sm:text-4xl font-extrabold font-display text-heading leading-tight">{c.title}</ToolTitle>
  <p className="text-base sm:text-lg text-subtle leading-relaxed max-w-3xl">{c.intro}</p>
  <p className="text-xs text-muted italic">{c.disclaimer}</p>
+ <Tables2027Notice />
  </header>
+
+ <section className="space-y-3">
+ <h2 className="text-2xl font-bold font-display text-heading">{s2.title}</h2>
+ <p className="text-sm text-body">{s2.profile}</p>
+ <div className="overflow-x-auto">
+ <table className="w-full text-sm">
+ <thead><tr><th scope="col" className="p-2 text-left">{s2.gross}</th><th scope="col" className="p-2">2026</th><th scope="col" className="p-2">2027</th></tr></thead>
+ <tbody>{s2.rows.map(row => (
+ <tr key={row.monthly} className="border-t border-edge">
+ <th scope="row" className="p-2 text-left">{row.gross}</th>
+ <td className="p-2 text-center">{row.rate2026}</td>
+ <td className="p-2 text-center">{row.rate2027}</td>
+ </tr>
+ ))}</tbody>
+ </table>
+ </div>
+ <a href={s2.source.url} className="font-semibold text-link underline">{s2.source.label}</a>
+ </section>
 
  {/* Regime explanation cards */}
  <section className="space-y-4" data-speakable>

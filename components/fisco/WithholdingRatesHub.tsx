@@ -21,6 +21,7 @@ import {
 } from '@/services/fisco/officialWithholdingTaxTables';
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
+import Tables2027Notice from './Tables2027Notice';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 type TableCode = 'A' | 'B' | 'C' | 'H';
@@ -567,7 +568,9 @@ export default function WithholdingRatesHub({ year = 2026 }: { year?: Withholdin
  </div>
  </section>
  )}
- <a href={yearLink.href} className="inline-block font-semibold text-link underline">{yearLink.label}</a>
+ {year === 2026
+ ? <Tables2027Notice />
+ : <a href={yearLink.href} className="inline-block font-semibold text-link underline">{yearLink.label}</a>}
 
  <section className="rounded-2xl border border-success-border bg-success-subtle p-4 sm:p-6 shadow-sm">
  <div className="flex items-center gap-3">
