@@ -29120,9 +29120,9 @@
       "id": "bkw-3c03e5ae95a9",
       "slug": "gestione-operativa-it-aziendale-bkw-ostermundigen",
       "slugByLocale": {
-        "it": "gestione-operativa-it-aziendale-bkw-ostermundigen",
-        "en": "business-it-operation-manager-bkw-ch",
         "de": "business-it-operation-manager-bkw-ch",
+        "it": "gestione-operativa-it-aziendale-bkw-ostermundigen",
+        "en": "business-it-operations-manager-bkw-ostermundigen",
         "fr": "gestionnaire-des-operations-informatiques-d-affaires-bkw-ostermundigen"
       },
       "company": "BKW",
@@ -29167,18 +29167,6 @@
       "applyUrl": "https://job.bkw.com/offene-stellen/business-it-operation-manager/6ae3df61-7ad0-4957-8f70-01abf084b150",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "business-it-operation-manager-bkw-ch"
-        ],
-        "fr": [
-          "business-it-operation-manager-bkw-ch"
-        ]
-      },
-      "previousSlugs": [
-        "business-it-operation-manager-bkw-ch"
-      ],
-      "firstSeenAt": "2026-12-27T10:17:18.858Z",
       "salaryMin": 72500,
       "salaryMax": 100000,
       "salarySource": "estimated",
@@ -29194,7 +29182,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-27T22:21:19.983Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-27T10:17:18.858Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-it-operation-manager-bkw-ch"
+        ],
+        "fr": [
+          "business-it-operation-manager-bkw-ch"
+        ],
+        "en": [
+          "business-it-operation-manager-bkw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "business-it-operation-manager-bkw-ch"
+      ]
     },
     {
       "id": "bkw-7d9bb0c1a969",
