@@ -783,6 +783,7 @@ function buildScopePlan(receipt, slugToSection, sourceDist, rootTemp) {
 }
 
 const ASSET_FAILURE_CODE = "first-party-asset-unavailable";
+const JOB_OG_CARD_PATH = /^\/og\/(jobs|jobs-landscape)\/([a-z0-9][a-z0-9._-]*)\.webp$/iu;
 
 function assetFailure(message) {
   return Object.assign(new Error(message), { code: ASSET_FAILURE_CODE });
@@ -808,7 +809,7 @@ export async function validateFirstPartyAssets(receipt, distDir, fetchAsset = fe
   // else (scripts, styles, icons) is shared by every page and stops the run.
   const isOfferImage = ({ origin, pathname }) =>
     /^\/images\/brands\/./u.test(pathname) ||
-    (origin === CDN_ASSET_ORIGIN && /^\/og\/jobs\/[a-z0-9][a-z0-9._-]*\.webp$/iu.test(pathname));
+    (origin === CDN_ASSET_ORIGIN && JOB_OG_CARD_PATH.test(pathname));
   const request = (url, method) => fetchAsset(url, {
     method,
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -858,24 +859,30 @@ function jobOgFallbackFile(rootDir) {
 
 function missingJobOgCards(failures) {
   return failures.flatMap(({ url, status, ids }) => {
-    const match = /^\/og\/jobs\/([a-z0-9][a-z0-9._-]*)\.webp$/iu.exec(url.pathname);
+    const match = JOB_OG_CARD_PATH.exec(url.pathname);
     if (url.origin !== CDN_ASSET_ORIGIN || (status !== 404 && status !== 410) || !match ||
-      match[1] === "archive-landing-card") return [];
-    return [{ slug: match[1], key: url.pathname.slice(1), ids }];
+      match[2] === "archive-landing-card") return [];
+    return [{ format: match[1] === "jobs-landscape" ? "landscape" : "portrait", slug: match[2], key: url.pathname.slice(1), ids }];
   });
 }
 
 async function renderAndUploadJobOgCards(rootDir, cards, candidates, tempDir) {
-  const wantedIds = new Set(cards.flatMap(({ ids }) => [...ids]));
-  const jobs = candidates.filter(({ id }) => wantedIds.has(id)).map(({ job }) => job);
   const outDir = path.join(tempDir, "job-og-dist");
   try {
     const { renderJobOgImages } = await import("../build-plugins/jobOgImagesPlugin.ts");
-    await renderJobOgImages(rootDir, jobs, {
-      outDir,
-      cacheRoot: path.join(tempDir, "job-og-cache"),
-      budgetMs: 45_000,
-    });
+    const deadline = Date.now() + 45_000;
+    for (const format of ["portrait", "landscape"]) {
+      const wantedIds = new Set(cards.filter((card) => card.format === format).flatMap(({ ids }) => [...ids]));
+      if (wantedIds.size === 0 || Date.now() >= deadline) continue;
+      const jobs = candidates.filter(({ id }) => wantedIds.has(id)).map(({ job }) => job);
+      await renderJobOgImages(rootDir, jobs, {
+        format,
+        includeArchive: false,
+        outDir,
+        cacheRoot: path.join(tempDir, "job-og-cache"),
+        budgetMs: Math.max(0, deadline - Date.now()),
+      });
+    }
   } catch (error) {
     console.warn(`[jobs-fast] job OG render unavailable; trying the build fallback: ${error.message}`);
   }
@@ -955,7 +962,7 @@ export async function prepareFastJobAssets(rootDir, receipt, candidates, distDir
     const attempted = await renderAndUploadJobOgCards(rootDir, missingCards, candidates, tempDir);
     if (attempted > 0) failures = await validateFirstPartyAssets(receipt, offloadedDist, fetchAsset);
   }
-  const fallbackCards = missingJobOgCards(failures);
+  const fallbackCards = missingJobOgCards(failures).filter(({ format }) => format === "portrait");
   if (fallbackCards.length > 0) {
     const existing = fs.existsSync(fallbackFile) ? readJsonFile(fallbackFile) : [];
     fallbackFile = path.join(tempDir, JOB_OG_DEFERRED_FALLBACKS);
