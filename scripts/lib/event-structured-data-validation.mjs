@@ -50,7 +50,7 @@ function isHttpUrl(value) {
   }
 }
 
-function validateEventLocation(schema, filePath, errors) {
+function validateEventLocation(schema, filePath, errors, { allowUnknownAddressCountry = false } = {}) {
   const requestedModes = schema.eventAttendanceMode === undefined
     ? ['OfflineEventAttendanceMode']
     : schemaTypeNames(schema.eventAttendanceMode);
@@ -90,9 +90,13 @@ function validateEventLocation(schema, filePath, errors) {
         if (!schemaTypeMatches(address['@type'], 'PostalAddress')) {
           errors.push({ file: filePath, type: 'Event', field: `${field}.address.@type`, message: `Event "${field}.address" must use PostalAddress` });
         }
-        const requiredAddressFields = [address.addressLocality, address.addressCountry];
-        if (!requiredAddressFields.every(isNonEmpty)) {
-          errors.push({ file: filePath, type: 'Event', field: `${field}.address`, message: `Event "${field}.address" needs addressLocality and addressCountry` });
+        const requiredAddressFields = allowUnknownAddressCountry
+          ? [address.addressLocality]
+          : [address.addressLocality, address.addressCountry];
+        const invalidKnownCountry = address.addressCountry !== undefined && !isNonEmpty(address.addressCountry);
+        if (!requiredAddressFields.every(isNonEmpty) || invalidKnownCountry) {
+          const requiredNames = allowUnknownAddressCountry ? 'addressLocality' : 'addressLocality and addressCountry';
+          errors.push({ file: filePath, type: 'Event', field: `${field}.address`, message: `Event "${field}.address" needs ${requiredNames}` });
         }
       }
     } else if (isVirtualLocation && !isPhysicalLocation) {
@@ -168,7 +172,7 @@ function validateOffer(offer, index, schema, filePath, errors) {
 }
 
 /** Validate Google's required Event properties and the integrity of optional claims. */
-export function validateEventStructuredData(schema, filePath) {
+export function validateEventStructuredData(schema, filePath, options = {}) {
   const errors = [];
   if (schema?.['@type'] !== 'Event') return errors;
   const eventStatuses = schemaTypeNames(schema.eventStatus);
@@ -192,7 +196,9 @@ export function validateEventStructuredData(schema, filePath) {
     errors.push({ file: filePath, type: 'Event', field: 'description', message: `Event description too short (${length} chars, need >= 30)` });
   }
 
-  validateEventLocation(schema, filePath, errors);
+  validateEventLocation(schema, filePath, errors, {
+    allowUnknownAddressCountry: options?.allowUnknownAddressCountry === true,
+  });
 
   if (schema.eventStatus !== undefined && !areSupportedGoogleEventStatuses(eventStatuses)) {
     errors.push({ file: filePath, type: 'Event', field: 'eventStatus', message: 'Event "eventStatus" is not a supported status' });

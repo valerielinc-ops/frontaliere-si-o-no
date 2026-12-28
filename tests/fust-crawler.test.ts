@@ -10,6 +10,7 @@ vi.mock('node:child_process', async () => {
 });
 
 import {
+  applyFustDetailSnapshot,
   assertFustAdapterParity,
   buildFustAdapterConfig,
   buildFustPublishPlan,
@@ -21,6 +22,7 @@ import {
   fetchFustJobUrls,
   handleFustEmptyDiscovery,
   isCanonicalFustDetailUrl,
+  prepareFustDetailSnapshot,
   readFustSummarySlice,
   readFustSummarySliceLive,
   reconcileFustJobsWithDiscovery,
@@ -153,6 +155,133 @@ describe('Fust authoritative discovery', () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('uses one verified response for every detail and reuses only durable matching revisions', async () => {
+    const sample = fixture.details.find((item) => item.url.includes('/postes-vacants/'))!;
+    const jobs = Array.from({ length: 79 }, (_, index) => ({
+      ...fixture.api.jobs[0],
+      id: String(101000 + index),
+      last_modification_timestamp: '2026-12-26T09:00:00Z',
+      links: { directlink: sample.url.replace(/[^/]+$/, `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`) },
+    }));
+    const node = JSON.parse(sample.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+    const longDescription = Array.from({ length: 85 }, (_, index) => `Verantwortungsbereich${index + 1}`).join(' ');
+    const requests = new Map();
+    const fetchImpl = async (input: string | URL | Request) => {
+      const url = String(input);
+      requests.set(url, (requests.get(url) || 0) + 1);
+      if (url.startsWith('https://ohws.prospective.ch/')) {
+        return new Response(JSON.stringify({ total: jobs.length, jobs }), { status: 200 });
+      }
+      const html = `<link rel="canonical" href="${url}">${sample.html}`.replace(/(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/,
+          (_full, open, close) => `${open}${JSON.stringify({ ...node, description: longDescription })}${close}`);
+      return responseWithFinalUrl(html, { finalUrl: url });
+    };
+    const discovery = await fetchFustJobUrls({ fetchImpl, enrichDetails: false });
+    expect(discovery.urls).toHaveLength(79);
+    const initial = { fetchImpl, codeRevision: 'fixture-parser', fetchedAt: '2026-12-27T01:00:00Z', refreshDays: 14 };
+    const snapshot = await prepareFustDetailSnapshot(discovery, [], initial);
+    expect(snapshot.pageCache.size).toBe(79);
+    expect(snapshot.reusedJobs.size).toBe(0);
+    const sharedFetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('unexpected shared network access'));
+    try {
+      const runShared = async (input: typeof snapshot, cache = input.pageCache) => {
+        const adapter = buildFustAdapterConfig({ enabled: true }, discovery.urls, input.discovery.seedMetaByUrl);
+        expect(adapter).not.toHaveProperty('skipDetailFetchUrls');
+        expect(adapter).not.toHaveProperty('authoritativeDetailSnapshot');
+        sharedCrawlerTestables.setCompanyAdaptersForTests(new Map([['fust', adapter]]));
+        return sharedCrawlerTestables.processCompany(
+          { key: 'fust', name: 'Fust', website: 'https://jobs.fust.ch/', city: 'Zürich' },
+          /career|job|stellen/i,
+          { minQualityScore: 0, minDescriptionChars: 0 },
+          new Set(),
+          {
+            detailPageCache: cache,
+            verifiedDetailSnapshot: {
+              companyKey: 'fust',
+              lifecycleDomains: ['jobs.fust.ch'],
+              unchangedUrls: [...input.reusedJobs.keys()],
+            },
+          },
+        );
+      };
+      const cold = await runShared(snapshot);
+      expect(cold.extractedJobs).toHaveLength(79);
+      expect(cold.reusedDetailUrls).toBe(0);
+      expect(cold.authoritativeDetailFingerprintsByDomain['jobs.fust.ch']).toHaveLength(79);
+      const sourced = applyFustDetailSnapshot(cold.extractedJobs, snapshot);
+      const stored = reconcileFustJobsWithDiscovery(sourced, snapshot.discovery);
+      expect(stored).toHaveLength(79);
+      expect(stored.every((row) => row._sourceRevision?.fetchedAt === initial.fetchedAt)).toBe(true);
+      expect(discovery.urls.every((url) => requests.get(url) === 1)).toBe(true);
+
+      const later = { ...initial, fetchedAt: '2026-12-28T01:00:00Z' };
+      const futureCrawledAt = '2026-12-28T02:00:00Z';
+      const prior = stored.map((row, index) => index === 0 ? { ...row, crawledAt: futureCrawledAt } : row);
+      const unchanged = await prepareFustDetailSnapshot(discovery, prior, later);
+      expect(unchanged.pageCache.size).toBe(0);
+      expect(unchanged.reusedJobs.size).toBe(79);
+      const warm = await runShared(unchanged);
+      expect(warm.extractedJobs).toEqual([]);
+      expect(warm.reusedDetailUrls).toBe(79);
+      expect(warm.authoritativeDetailFingerprintsByDomain).toEqual(cold.authoritativeDetailFingerprintsByDomain);
+      expect(applyFustDetailSnapshot([], unchanged)).toEqual(prior.map((row, index) => ({
+        ...row,
+        crawledAt: index === 0 ? futureCrawledAt : later.fetchedAt,
+      })));
+      expect(discovery.urls.every((url) => requests.get(url) === 1)).toBe(true);
+      expect(warm.authoritativeLifecycleDomains).toEqual(['jobs.fust.ch']);
+
+      const [changed, oldParser, unstamped] = discovery.urls;
+      const revisionByUrl = { ...discovery.revisionByUrl };
+      revisionByUrl[changed] = { ...revisionByUrl[changed], modifiedAt: '2026-12-28T00:00:00Z' };
+      const drifted = stored.map((row) => {
+        if (row.url === oldParser) return { ...row, _sourceRevision: { ...row._sourceRevision, codeRevision: 'old-code' } };
+        if (row.url === unstamped) return { ...row, _sourceRevision: undefined };
+        return row;
+      });
+      const rechecked = await prepareFustDetailSnapshot({ ...discovery, revisionByUrl }, drifted, later);
+      expect([...rechecked.pageCache.keys()].sort()).toEqual([changed, oldParser, unstamped].sort());
+      expect(rechecked.reusedJobs.size).toBe(76);
+      const mixed = await runShared(rechecked);
+      expect(mixed.extractedJobs).toHaveLength(3);
+      expect(mixed.reusedDetailUrls).toBe(76);
+      await expect(runShared(snapshot, new Map())).rejects.toThrow(/Incomplete verified detail cache/);
+      const conflictingCache = new Map([[changed, snapshot.pageCache.get(changed)]]);
+      const conflictingReuse = new Map(unchanged.reusedJobs);
+      conflictingReuse.delete(oldParser);
+      await expect(runShared({ ...unchanged, reusedJobs: conflictingReuse }, conflictingCache))
+        .rejects.toThrow(/Conflicting verified detail proof/);
+      const wrongResponse = new Map(rechecked.pageCache);
+      wrongResponse.set(changed, { ...wrongResponse.get(changed), responseUrl: oldParser });
+      await expect(runShared(rechecked, wrongResponse)).rejects.toThrow(/Missing exact verified detail/);
+      expect(sharedFetch).not.toHaveBeenCalled();
+    } finally {
+      sharedCrawlerTestables.setCompanyAdaptersForTests(new Map());
+      sharedFetch.mockRestore();
+    }
+  });
+
+  it('aborts before applying detail evidence on a provider 429', async () => {
+    const urls = fixture.details.slice(0, 3).map((item) => item.url);
+    const seedMetaByUrl = Object.fromEntries(urls.map((url) => [url, { canton: 'TI' }]));
+    const provider = vi.fn(async () => new Response('rate limited', { status: 429 }));
+    await expect(prepareFustDetailSnapshot({ urls, seedMetaByUrl, revisionByUrl: {} }, [], {
+      fetchImpl: createFustPacedFetch(provider), codeRevision: 'fixture-parser',
+    })).rejects.toThrow(/Fust HTTP 429/);
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(Object.values(seedMetaByUrl)).toEqual([{ canton: 'TI' }, { canton: 'TI' }, { canton: 'TI' }]);
+  });
+
+  it('does not accept a canonical that names a different vacancy', async () => {
+    const [expected, other] = fixture.details;
+    const html = `<link rel="canonical" href="${other.url}">${expected.html}`;
+    const fetchImpl = vi.fn(async () => responseWithFinalUrl(html, { finalUrl: expected.url }));
+    await expect(prepareFustDetailSnapshot({
+      urls: [expected.url], seedMetaByUrl: { [expected.url]: { canton: expected.canton } }, revisionByUrl: {},
+    }, [], { fetchImpl, codeRevision: 'fixture-parser' })).rejects.toThrow(/enriched 0\/1 canonical details/);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
   it('fails closed when a representative detail has only a thin JSON-LD description', () => {

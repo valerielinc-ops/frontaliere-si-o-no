@@ -360,7 +360,7 @@ it('allows a partial detail upsert only when exact prior rows survive with their
   const key = 'partial-detail-writer';
   const previous = [1, 2].map((id) => posting(id, { companyKey: key, referenceNumber: String(id) }));
   runWriter(previous, { key });
-  const file = path.join(tmpRoot, 'data', 'jobs', 'by-crawler', `${key}.json`);
+  const file = activeSlicePath(key);
   const before = fs.readFileSync(file, 'utf8');
   const stored = JSON.parse(before).jobs as Job[];
   const fresh = posting(3, { companyKey: key, referenceNumber: '3' });

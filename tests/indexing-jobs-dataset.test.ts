@@ -22,6 +22,7 @@ import {
 import { jobSitemapLastmodDay as sharedLastmodDay } from '../scripts/lib/job-sitemap-lastmod.mjs';
 import { jobSitemapLastmodDay as buildLastmodDay } from '../build-plugins/shared/jobSitemapLastmod';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { stableJobId } from '../build-plugins/shared/stableJobId.mjs';
 import { ALL_CANTON_CODES, AGGREGATE_KEY } from '../build-plugins/shared/cantonSection';
 import {
   NOT_JOB_RECHECK_DAYS,
@@ -72,7 +73,7 @@ describe('dataset record → job-detail URL', () => {
       job('/de/jobs-im-tessin/de-slug-a1/'),
       job('/fr/trouver-emploi-tessin/fr-slug-a1/'),
     ]);
-    expect(entries.every((e) => e.lastmod === day(0) && e.id === 'a1')).toBe(true);
+    expect(entries.every((e) => e.lastmod === day(0) && e.id === stableJobId(index[0]))).toBe(true);
     expect(entries.every((e) => !('sourceLang' in e))).toBe(true);
     const withSource = datasetJobEntries(index, [{ ...slugMap[0], sourceLang: 'de' }], { resolvers, now: NOW });
     expect(withSource).toEqual(entries.map((entry) => ({ ...entry, sourceLang: 'de' })));
@@ -88,14 +89,14 @@ describe('mergeJobSources', () => {
       { loc: job('/cerca-lavoro-ticino/sitemap-only/'), lastmod: day(9) },
     ];
     const dataset = [
-      { loc: job('/cerca-lavoro-ticino/both/'), lastmod: day(2), id: 'b' },
-      { loc: job('/cerca-lavoro-ticino/dataset-only/'), lastmod: day(0), id: 'd' },
+      { loc: job('/cerca-lavoro-ticino/both/'), lastmod: day(2), id: 'b', company: 'Careerplus' },
+      { loc: job('/cerca-lavoro-ticino/dataset-only/'), lastmod: day(0), id: 'd', company: 'Local SA' },
     ];
     const m = mergeJobSources(sitemap, dataset);
     expect(m.entries).toEqual([
-      { loc: job('/cerca-lavoro-ticino/both/'), lastmod: day(2) },
+      { loc: job('/cerca-lavoro-ticino/both/'), lastmod: day(2), id: 'b', company: 'Careerplus' },
       { loc: job('/cerca-lavoro-ticino/sitemap-only/'), lastmod: day(9) },
-      { loc: job('/cerca-lavoro-ticino/dataset-only/'), lastmod: day(0) },
+      { loc: job('/cerca-lavoro-ticino/dataset-only/'), lastmod: day(0), id: 'd', company: 'Local SA' },
     ]);
     expect([...m.datasetOnly]).toEqual([[job('/cerca-lavoro-ticino/dataset-only/'), 'd']]);
     expect(m.counts).toEqual({ sitemap: 2, dataset: 2, datasetOnly: 1, both: 1 });
