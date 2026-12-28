@@ -83,6 +83,7 @@ import {
   type BorderWaitLocale,
 } from './borderWaitData';
 import { generateRelatedLinksBlock, JOB_LISTING_ROOT, renderAboveFoldJobCta } from './shared/relatedLinks';
+import { generateGottardoTrafficPages } from './gottardoTrafficPages';
 import {
   BORDER_WAIT_HYDRATION_JS,
   BORDER_WAIT_HYDRATION_ASSET_PATH,
@@ -3423,6 +3424,8 @@ export function generateBorderWaitPages(opts: {
     }
   }
 
+  Object.assign(pages, generateGottardoTrafficPages({ distDir }));
+
   return pages;
 }
 
@@ -3487,6 +3490,10 @@ export function borderWaitPagesPlugin(rootDir: string): Plugin {
         'en/border-wait',
         'de/wartezeit-grenze',
         'fr/temps-attente-douane',
+        'traffico-gottardo',
+        'en/gotthard-traffic',
+        'de/gotthard-verkehr',
+        'fr/trafic-gothard',
       ]);
       cleanSitemapFiles(distDir, ['sitemap-border-wait.xml']);
 
