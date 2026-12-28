@@ -15,6 +15,7 @@ import {
   cleanEventText,
   pathForEventDetail,
   renderEventDetailPage,
+  relatedEvents,
   buildEventDetailTitleDisambiguators,
   renderHubPage,
   renderComunePage,
@@ -43,7 +44,8 @@ import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/consta
 import { stableTitleToken } from '../build-plugins/shared/titleSuffix';
 import { parsePath } from '../services/router';
 import { AD_SLOTS } from '../services/adsenseSlots';
-import { retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
+import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
+import { attachPlaceNames, retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
 
@@ -1764,10 +1766,8 @@ describe('renderHubPage / renderComunePage generalize to a non-TI canton (#3125 
       detailHref: (() => null) as never,
     });
     expect(page.urlPath).toBe(`/eventi/zurigo/zurich/${slugifyEvent(zhEvent)}/`);
-    // The event's own lede/about text is canton-substituted ("in Zurigo", not
-    // "in Ticino"); the sitewide crosslinks block is intentionally untouched
-    // (see comment on the hub-page assertion above).
-    expect(page.html).toContain(', in Zurigo.');
+    expect(page.html).toContain('a Zürich.');
+    expect(page.html).not.toContain('a Zürich, a Zurigo');
     expect(page.html).not.toMatch(/, in Ticino\./);
   });
 
@@ -2640,5 +2640,55 @@ describe('event Facebook OG previews', () => {
     });
 
     expect(metaContent(page.html, 'og:image')).toBe('https://frontaliereticino.ch/og-image.png');
+  });
+});
+
+describe('event detail links and locality presentation', () => {
+  it('walks forward, wraps once, and uses the first block for past pages', () => {
+    const events = Array.from({ length: 13 }, (_, index) => ({ ...EVENT, id: String(index) }));
+    const ids = (position: number) => relatedEvents(events, position).map((event) => event.id);
+    expect(ids(6)).toEqual(['7', '8', '9', '10', '11', '12', '0', '1', '2', '3']);
+    expect(ids(12)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+    expect(ids(-1)).toEqual(ids(12));
+    expect(relatedEvents(events.slice(0, 1), 0)).toEqual([]);
+  });
+
+  it('uses the postcode only when compatible and leaves the address and comune untouched', () => {
+    const address = { street: 'Rue de Lausanne', postalCode: '1950' };
+    const events = [{ canton: 'VS', address }, { canton: 'VD', address }, { address }];
+    attachPlaceNames(events, { 1950: ['VS', 'Sion'] });
+    expect(events).toEqual([{ canton: 'VS', address, placeName: 'Sion' }, { canton: 'VD', address }, { address, placeName: 'Sion' }]);
+  });
+
+  it('removes placeholder people while preserving real performers and address', () => {
+    const address = { locality: 'Urdorf', postalCode: '8902' };
+    const performer = { '@type': 'MusicGroup', name: 'Maroon 5' };
+    const result = withoutPlaceholderEventPeople({
+      address, comune: 'Urdorf',
+      organizer: { '@type': 'Organization', name: 'Ticketcorner' },
+      performer: [{ '@type': 'Person', name: 'Urdorf' }, performer],
+    }, { label: 'guidle' }, ['Zurich']);
+    expect(result).toEqual({ address, comune: 'Urdorf', performer: [performer] });
+  });
+
+  it('shows a recovered locality and year without changing the route or map query', () => {
+    const event = { ...EVENT, canton: 'VS', comune: undefined, geo: undefined, venue: 'Salle, Sion', category: 'Event',
+      address: { street: 'Rue de Lausanne', postalCode: '1950' } };
+    const render = (placeName?: string) => renderEventDetailPage({
+      locale: 'fr', event: { ...event, placeName }, comune: OTHER_EVENTS_COMUNE_KEY, eventSlug: slugifyEvent(event),
+      sameComuneEvents: [], dateStamp: '2026-06-30', distDir: os.tmpdir(), detailHref: () => null,
+    });
+    const before = render();
+    const after = render('Sion');
+    expect(after.urlPath).toBe(before.urlPath);
+    const query = /openstreetmap\.org\/search\?query=[^"]+/;
+    expect(after.html.match(query)?.[0]).toBe(before.html.match(query)?.[0]);
+    expect(after.html).toContain('Salle, Sion, Valais');
+    expect(after.html).not.toContain('Salle, Sion, Sion');
+    expect(after.html).toContain('à Sion, en Valais');
+    expect(after.html).not.toContain('à Valais');
+    expect(after.html).toContain('4 juillet 2026');
+    expect(after.html).not.toContain('de type Événements');
+    expect(after.html).toContain('Tous les événements en Valais');
   });
 });

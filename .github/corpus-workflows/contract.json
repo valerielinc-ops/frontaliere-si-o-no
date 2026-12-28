@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "265d48dd58922facb7966283a1aad93c16aef8aa",
+  "sourceCommit": "a2ddd6593cdd512b6a5d8ac4c8f8ce502bcdeb45",
   "sourceCommitVerified": true,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "265d48dd58922facb7966283a1aad93c16aef8aa"
+    "sourceCommit": "a2ddd6593cdd512b6a5d8ac4c8f8ce502bcdeb45"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 798,
+  "crawlerCount": 799,
   "crawlerRosterCardinality": {
-    "sourceCommit": "265d48dd58922facb7966283a1aad93c16aef8aa",
+    "sourceCommit": "a2ddd6593cdd512b6a5d8ac4c8f8ce502bcdeb45",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 798
+    "crawlerCount": 799
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:fd34375049b7fce1e493277f2eba95be4c68d45a8b432cd0cfb140b580d2e1aa",
+    "rosterDigest": "sha256:b81a2cb7b18ce7b8e779f967c75288314577d248dc62259ef40c5f0b6b980afb",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -87,6 +87,7 @@
     "scripts/lib/read-large-json.mjs",
     "scripts/lib/regenerate-slugs-helpers.mjs",
     "scripts/lib/repair-mojibake.mjs",
+    "scripts/lib/single-posting-identity.mjs",
     "scripts/lib/slug-history-journal.mjs",
     "scripts/lib/slug-preservation-guard.mjs",
     "scripts/lib/slug-truncate.mjs",
@@ -322,6 +323,7 @@
     "scripts/update-flexsis-ch-jobs.mjs",
     "scripts/update-flury-stiftung-jobs.mjs",
     "scripts/update-fmi-jobs.mjs",
+    "scripts/update-foglio-ufficiale-ti-jobs.mjs",
     "scripts/update-fondation-domus-jobs.mjs",
     "scripts/update-fondation-soins-lausanne-jobs.mjs",
     "scripts/update-fondazione-otaf-jobs.mjs",
@@ -801,7 +803,7 @@
     {
       "source": "observers/workflows/crawler-generation-observer-shadow.yml",
       "target": ".github/workflows/crawler-generation-observer-shadow.yml",
-      "sha256": "34ab2a4d2df2519ad76c826af06ba09eafc6f9a9cd388e0e44bb2d06570c7751"
+      "sha256": "dec1d4d6daf301d61fa64ebff496696213c7293f982e5bd70579c19de89cf7f3"
     },
     {
       "source": "observers/scripts/crawler-generation-observer-selector.mjs",
@@ -860,7 +862,7 @@
       "file": "crawler-group-01.yml",
       "sourceLogic": "crawler-group-01-logic.yml",
       "sourceSha256": "95d80765217a6d51b266eaf8f9258425f538cf4350d095ab77e419cb4eb3cf75",
-      "artifactSha256": "dac35c0d1dde65a3a440248d294aba27e8fdd1f4849b562589f44f9fd66bcfb6",
+      "artifactSha256": "694df6c04950af0f1a65816d71c243211c85e59a8a4914d3e0eb159980d66d1a",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "coop"
@@ -870,7 +872,7 @@
       "file": "crawler-group-02.yml",
       "sourceLogic": "crawler-group-02-logic.yml",
       "sourceSha256": "8946170bf4b239de75fcedf92debf40f984b19d1cc7621112c9dcaaa154f772d",
-      "artifactSha256": "050922e2c47231f86057beaf0f709a3e0fa61f6b9118ceab8b8694fd34c097f5",
+      "artifactSha256": "1bb3a798eae24b6d6146efa685e5b81a982109c4dcde9c3d67e439d291aed2fa",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "roche",
@@ -914,7 +916,7 @@
       "file": "crawler-group-03.yml",
       "sourceLogic": "crawler-group-03-logic.yml",
       "sourceSha256": "960ea7e0a3a7bf8d9339b2cb9b4533a172f6e733abea4f250457fc6728f7af56",
-      "artifactSha256": "18d654c77303bb2a58f25bf194b8ba525d2e6e103385789d57992314ece164fb",
+      "artifactSha256": "3b653776fb698d485af9f476c0e76becc60bbfc12095cc88cbc25976627eab3a",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "felfel",
@@ -958,7 +960,7 @@
       "file": "crawler-group-04.yml",
       "sourceLogic": "crawler-group-04-logic.yml",
       "sourceSha256": "66e6799570c5e35bda715360f4e16da3d347757bd1743c870592e9d60e82023b",
-      "artifactSha256": "1bfdadfbee61c218461b70bb3036c6c8435006e9c492ec50ff2b5559dc9420c4",
+      "artifactSha256": "f4af05e3e8b9ee255895808607c1ca53667b82b7f5ae5842398cef24ef2f869e",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spital-limmattal",
@@ -1003,7 +1005,7 @@
       "file": "crawler-group-05.yml",
       "sourceLogic": "crawler-group-05-logic.yml",
       "sourceSha256": "2386081f85d8bf572de03fca9fc36f0ec6c65cdb45e80a86121d0c25c78b1b98",
-      "artifactSha256": "6dfa70e864456139d32b519c060d2124c6e8606a03255106a27705509af9fba0",
+      "artifactSha256": "3bd3cd012f9884cb9f65a645c77c41e901825a6f7c7c724f2b431de5a69a8514",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-schuetzen",
@@ -1047,7 +1049,7 @@
       "file": "crawler-group-06.yml",
       "sourceLogic": "crawler-group-06-logic.yml",
       "sourceSha256": "349cf7af77c80e8609903ada70532fa17459bc9dee11185740e284d8a38fcf21",
-      "artifactSha256": "7736d0e88499be8d96c28f898e7bc917262c44905821df124ed88e5187913e3c",
+      "artifactSha256": "6477185efca07c3156a302789ef772c0477893e98c9f22333018e3a9eeb8fce8",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "merian-iselin",
@@ -1091,7 +1093,7 @@
       "file": "crawler-group-07.yml",
       "sourceLogic": "crawler-group-07-logic.yml",
       "sourceSha256": "4d1ddc26d737377c08f4d6cb892af8e5932ce8c7dfcf1ac6d077ed2b38c9b05e",
-      "artifactSha256": "ae96afe1ec4fb5762941e10f05b6c5ddfa8a114c048e3bfa1dbba65def8fff40",
+      "artifactSha256": "7ca6cd1f2a88d1bbe2a1d463aee65454350184ad4e190b5c59c52975a995750f",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spital-emmental",
@@ -1135,7 +1137,7 @@
       "file": "crawler-group-08.yml",
       "sourceLogic": "crawler-group-08-logic.yml",
       "sourceSha256": "7d8f6594817bda31cac3c20a342172e42fff926ef8a33c1de8867d07e6e1894f",
-      "artifactSha256": "8564caa3264afc2647fdc6bc76578352986167baadb45841388ed19348458031",
+      "artifactSha256": "8d11a693265253ad2ec6c80de01500b150cb77366e2a4872127db278e3695d6c",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "salina-reha",
@@ -1179,7 +1181,7 @@
       "file": "crawler-group-09.yml",
       "sourceLogic": "crawler-group-09-logic.yml",
       "sourceSha256": "b7c9c773723899d6368db4e5b192d59d299d00b4b8d11eb54ef776d2f823d55c",
-      "artifactSha256": "1696fc9d194fef88b0b93adfe8d242d837e427a6714d4bc3ec0163b630b7d251",
+      "artifactSha256": "7d1fa77158913a64331d47c081620277d6199ca089a70ead4c1322d051068a18",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "solina",
@@ -1223,7 +1225,7 @@
       "file": "crawler-group-10.yml",
       "sourceLogic": "crawler-group-10-logic.yml",
       "sourceSha256": "5743ba5be2a55eda33338377895a2150c0a1683d392b6a1ecf4c8e07253748fe",
-      "artifactSha256": "d9bc162eb94f4382b7c5fb6372d80b39a19671bdaec8840536db03902610fd09",
+      "artifactSha256": "32b24d104b5e9c8d75e6d275b28b21e838e7ff160f0aa5377b16dce856c5d237",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "jumbo",
@@ -1267,7 +1269,7 @@
       "file": "crawler-group-11.yml",
       "sourceLogic": "crawler-group-11-logic.yml",
       "sourceSha256": "9c048f67660ed9e78d28804f661eb25e692e754cbe94fceea74f1df3c7c8f32d",
-      "artifactSha256": "15e37e4358a8e3581f340ecfc937b78db4105a12dbe48f2dd53cb146867cccd7",
+      "artifactSha256": "52be2c30a65690b4c3dfbdd7dc78d5c5e4203f5c9891d201ac8de9eb8ca1ce00",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rehab-basel",
@@ -1311,7 +1313,7 @@
       "file": "crawler-group-12.yml",
       "sourceLogic": "crawler-group-12-logic.yml",
       "sourceSha256": "4524fb8ee756e51b94b5e6f35f3aa09ca0fa1256d3eebc1f62e69f14a891721e",
-      "artifactSha256": "df9c33e0121046b37b0ace5ea0d8b8bd3566ef68f1604f92653a4bf645c97a83",
+      "artifactSha256": "c986f00b8028cee0d8952812abef234ccabd8b4069d3c2e389e72a3d40d1b32a",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-sgm",
@@ -1355,7 +1357,7 @@
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
       "sourceSha256": "21931a04e70b097400e84ba8c69714bfa459efe8ee92701ff11b75cf041b24f1",
-      "artifactSha256": "b3051b3f6b94017bfb3f505270307789d15ba07a50c81353e9036287faaebe8c",
+      "artifactSha256": "f1e41dd2b1688ee8fef1133b2e58aae59e8a54e76a659a404c19782d18e573cc",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "pwc",
@@ -1399,7 +1401,7 @@
       "file": "crawler-group-14.yml",
       "sourceLogic": "crawler-group-14-logic.yml",
       "sourceSha256": "27b15dcdda57399201478b6f55698336f539ac83683b0aa1c290985d90c0e80d",
-      "artifactSha256": "aefd3838e60680153ae0315936b0c38d8a8a4a770f24096abe183233f35b9b80",
+      "artifactSha256": "9fe28de9a03d847fe1e22b6af8f1441764763ef553540d3546ea5948d3089298",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spruengli",
@@ -1443,7 +1445,7 @@
       "file": "crawler-group-15.yml",
       "sourceLogic": "crawler-group-15-logic.yml",
       "sourceSha256": "3344f8d96c5b1a6b1ce49ff33c99e13d71614cf26b24dac4ac3c64d5dabdba0e",
-      "artifactSha256": "32923f55d1ac95d0e3cd9905ee0ddb9fb68c60475811ebfc70c03392297cab20",
+      "artifactSha256": "5df34b88fe96808f3fe783d9fcac8b7eb8fa7be8208d8cc7d4ab786e33a33a34",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "kronenhof",
@@ -1482,7 +1484,7 @@
       "file": "crawler-group-16.yml",
       "sourceLogic": "crawler-group-16-logic.yml",
       "sourceSha256": "77b1d11022ecb71b016a2525b66cd06f7e0dccba5d34ae2e6c227bb85eac2cf5",
-      "artifactSha256": "1962a5189909a60760b50b3d9f8374449b793c448d8f0be7972840b50d50bcb6",
+      "artifactSha256": "99a09433cd797c175c7cd2938c6ee0379c54ebcea8d1a1d2c77d3ca1bc186f8b",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "ksgr",
@@ -1521,7 +1523,7 @@
       "file": "crawler-group-17.yml",
       "sourceLogic": "crawler-group-17-logic.yml",
       "sourceSha256": "da5a50f2de050c0bf58a82212740e11e44b5afb1b1ca922e668f1d6411055f55",
-      "artifactSha256": "e17ad46e19db1ea2e54a978225b5921043968a6f9e5bb2f6245d919b7ff76735",
+      "artifactSha256": "d8db3cd961f03983bba5e9b6f6459d2d20d222cfa3b8ea42c5f36a5e95e9d216",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "siemens-healthineers",
@@ -1565,7 +1567,7 @@
       "file": "crawler-group-18.yml",
       "sourceLogic": "crawler-group-18-logic.yml",
       "sourceSha256": "daffdfe2b9be27112c4c4168c6e3182ccb65e3c3ca7ec457bdb60b0df05f5c64",
-      "artifactSha256": "c93d1f47cfd305fe3700d6531fef8421a81c8fc7b88d256b4eee1a2250c364ae",
+      "artifactSha256": "fa8ba7592c1aad85fc91cfb6b09ebb62a240ae79bfcdc6f5a0a90e350134dc46",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "tertianum",
@@ -1608,8 +1610,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "20514dece0fbbd6091181d86711597f8f0dc3265301af04047fa135a54fec9b6",
-      "artifactSha256": "4c692be814f2dda3ae0e13996f304ec10802373199a09e8603acf4b63aec5056",
+      "sourceSha256": "3b812a54a4c6f7ed70cc5a6f90021a818a2f60568444669587f47d1ccd6968c6",
+      "artifactSha256": "c8581455117501a23dfb625e6c0d7cd88417926157989ddf2d9128e108e29aae",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "migros",
@@ -1646,14 +1648,15 @@
         "corealis-consulting-ag",
         "lifetech",
         "prospective-kanton-zug",
-        "averecura"
+        "averecura",
+        "foglio-ufficiale-ti"
       ]
     },
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
       "sourceSha256": "c6f55545a9f2ea5794bbe19102de6b7d40c20cdcb24ded8543cf92a758d755a2",
-      "artifactSha256": "ef00f96432f7d590acd3fe005e88845bdd25125226f5db8f49968ab529f5ee1c",
+      "artifactSha256": "35289872e08a48bd4aaab729df6dee78dc925803cc01ecb47f83e0367b384c71",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "ottos",
@@ -1698,7 +1701,7 @@
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
       "sourceSha256": "04b704d8ffefc37c0cc9d419c7d8939c4714d4f339dd1fb3a42215889e6fc222",
-      "artifactSha256": "31e5bf9049575bb73a8d48c989e6cfef3684caf3ca7aa8a4cffb9a49da974a31",
+      "artifactSha256": "03d21819665ffee0cf943ed61b03ff5bb928e0cefc924229225efd7fd72e880e",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "orell-fuessli-thalia",
@@ -1743,7 +1746,7 @@
       "file": "crawler-group-22.yml",
       "sourceLogic": "crawler-group-22-logic.yml",
       "sourceSha256": "d38caea9d8d7fa53c7c8177dbda7bfc33bd7bc9b37ce2a71054852b2960c454c",
-      "artifactSha256": "36263eac39c32d4897c3d307e4bb5b85f12ebaf6d3391887722871ee5de8fee1",
+      "artifactSha256": "4938712f94972bb3e1e8f97ae0ae25a4c730a41a98376741c001e0430ae69951",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rittmeyer",
@@ -1788,7 +1791,7 @@
       "file": "crawler-group-23.yml",
       "sourceLogic": "crawler-group-23-logic.yml",
       "sourceSha256": "a4d352362d66fa10977529fdf49aaff9d2f48171aa862414bc08f455f961204d",
-      "artifactSha256": "1e71d6d7e4ed88d41401d9f1da6dcaebc2b5c90439c85ccd5c2a28a731437cd6",
+      "artifactSha256": "18a13a6363b4ec8c6428ef8ebca7af3c03fea5e3a3884cec2ea49097d7e50cbe",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "albergo-gardenia",
@@ -1832,7 +1835,7 @@
       "file": "crawler-group-24.yml",
       "sourceLogic": "crawler-group-24-logic.yml",
       "sourceSha256": "51811f994e471bd7378b2a16155dff997f1f82d8f0138d77e9d0747970624ab4",
-      "artifactSha256": "064d86c8cced29299a1880240a9f8677d7c1e47527944eb6ac3911c42e0ea3b5",
+      "artifactSha256": "c9530181e8f48a94a9766423251bb09db25441fa0b4155e05cc7b8d805478916",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "seco-jobroom",
@@ -1873,7 +1876,7 @@
       "file": "crawler-group-25.yml",
       "sourceLogic": "crawler-group-25-logic.yml",
       "sourceSha256": "f2b539792e9e6bddfe37a4a80b9578052a663751e3305c057c5d49a8e818cc3f",
-      "artifactSha256": "ebc3ed95958e48a0a066f0e9e79ee39e4fd93cf624867060797c062e35869e6b",
+      "artifactSha256": "96d6564885369cf4960963f15a716495fae28dba2ae17d28a0690804a39429f5",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "locarno-film-festival"
