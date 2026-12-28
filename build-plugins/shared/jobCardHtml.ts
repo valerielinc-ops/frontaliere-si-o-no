@@ -447,6 +447,8 @@ export function renderJobCardHtml(
 export interface JobCardListItem {
   job: JobCardJob;
   href: string;
+  /** Source-stated open application deadline for this card only. */
+  applicationDeadline?: string;
 }
 
 export interface JobCardListOptions {
@@ -487,11 +489,12 @@ export function renderJobCardListHtml(
   const interleave = opts.interleaveInfeedAds ?? true;
   const positionOffset = opts.positionOffset ?? 0;
   const cards = items
-    .map(({ job, href }, i) => {
+    .map(({ job, href, applicationDeadline }, i) => {
       const card = `<li>${renderJobCardHtml(job, {
         href,
         locale: opts.locale,
         linkifyLocation: opts.linkifyLocation,
+        applicationDeadline,
       })}</li>`;
       // In-feed ad after every Nth card, never after the last one (the
       // end-of-list multiplex already sits there). A split logical list can

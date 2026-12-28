@@ -16,6 +16,7 @@ import {
   deriveCrawlerGroupIdsFromContract,
 } from '../lib/crawler-generation-group-ids.mjs';
 import { canonicalJson } from '../lib/canonical-json-digest.mjs';
+import { CORPUS_OBSERVER_FILES, readVerifiedCrawlerObservers } from '../lib/crawler-contract-observers.mjs';
 import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 import { WATCHDOG_RUNTIME_PATH, manifestDigest } from './translate-watchdog-pin.mjs';
 
@@ -33,40 +34,7 @@ export function crawlerWorkflowFilesFromContract(contract) {
 
 export const CORPUS_CONTRACT_PATH = 'generator/data/crawler-cross-repo-contract.json';
 export const CORPUS_MANIFEST_PATH = 'scripts/ci/loop-sync-manifest.json';
-export const CORPUS_OBSERVER_FILES = [
-  {
-    source: 'observers/generator/tests/crawler-cross-repo-artifacts.test.mjs',
-    target: 'generator/tests/crawler-cross-repo-artifacts.test.mjs',
-  },
-  {
-    source: 'observers/workflows/crawler-generation-observer-shadow.yml',
-    target: '.github/workflows/crawler-generation-observer-shadow.yml',
-  },
-  {
-    source: 'observers/scripts/crawler-generation-observer-selector.mjs',
-    target: 'scripts/ci/crawler-generation-observer-selector.mjs',
-  },
-  {
-    source: 'observers/scripts/lib/canonical-json-digest.mjs',
-    target: 'scripts/ci/lib/canonical-json-digest.mjs',
-  },
-  {
-    source: 'observers/scripts/lib/crawler-generation-observer-report.mjs',
-    target: 'scripts/ci/lib/crawler-generation-observer-report.mjs',
-  },
-  {
-    source: 'observers/scripts/lib/crawler-generation-group-ids.mjs',
-    target: 'scripts/ci/lib/crawler-generation-group-ids.mjs',
-  },
-  {
-    source: 'observers/scripts/lib/crawler-generation-token.mjs',
-    target: 'scripts/ci/lib/crawler-generation-token.mjs',
-  },
-  {
-    source: 'observers/scripts/lib/github-actions-read-client.mjs',
-    target: 'scripts/ci/lib/github-actions-read-client.mjs',
-  },
-];
+export { CORPUS_OBSERVER_FILES };
 
 const CANONICAL_TRANSPORT_MANIFEST_KEYS = 'baseline,mode,path,sitePath';
 const IDENTICAL_CONTRACT_WITH_REASON_KEYS = 'baseline,mode,path,reason,sitePath';
@@ -478,12 +446,6 @@ export function prepareCrawlerWorkflowCorpusSync({ sourceDir, corpusRoot, aligne
   if (JSON.stringify(contractFiles) !== JSON.stringify(expectedFiles)) {
     throw new Error('crawler transport contract must name exactly the generated executable artifacts');
   }
-  if (JSON.stringify(contract.observers ?? []) !== JSON.stringify(
-    CORPUS_OBSERVER_FILES.map(({ source, target }) => ({ source, target, sha256: contract.observers?.find((observer) => observer.source === source)?.sha256 })),
-  )) {
-    throw new Error('crawler transport contract must name exactly the dedicated observers');
-  }
-
   // Leggi e valida tutto PRIMA di scrivere. Un export troncato non puo'
   // cancellare o aggiornare parzialmente il checkout di destinazione.
   const payloads = new Map(crawlerWorkflowFiles.map((file) => [
@@ -497,17 +459,7 @@ export function prepareCrawlerWorkflowCorpusSync({ sourceDir, corpusRoot, aligne
       throw new Error(`${artifact.file}: content does not match transport contract`);
     }
   }
-  const observerPayloads = new Map(CORPUS_OBSERVER_FILES.map((observer) => [
-    observer.target,
-    readRequired(path.join(sourceDir, observer.source)),
-  ]));
-  for (const observer of contract.observers) {
-    const content = observerPayloads.get(observer.target);
-    const hash = crypto.createHash('sha256').update(content).digest('hex');
-    if (observer.sha256 !== hash) {
-      throw new Error(`${observer.source}: content does not match transport contract`);
-    }
-  }
+  const observerPayloads = readVerifiedCrawlerObservers(sourceDir, contract);
   // Un file dell'export che nessuna mappa registra non verrebbe ne' copiato ne'
   // baselineato: la consegna resterebbe verde lasciando la famiglia fuori dal
   // lockstep. Fallisci prima di scrivere nel checkout del corpus.
