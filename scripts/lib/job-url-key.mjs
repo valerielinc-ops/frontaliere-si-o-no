@@ -447,6 +447,13 @@ export function mergeUrlKey(url) {
   const ksmlId = ksmlDetailId(u);
   if (ksmlId) return `req:ksml:${ksmlId}`;
 
+  // Sigma's numeric leaf is a composite ID. Its first number alone is shared
+  // by distinct jobs, while the preceding title path can change on a rename.
+  if (/^https?:\/\/(?:[a-z0-9-]+\.)*sigma\.tech(?::\d+)?\//.test(u)
+      && /^\d+(?:-\d+){0,2}$/.test(leaf)) {
+    return `req:sigma.tech:${leaf}`;
+  }
+
   // Rule W — Workday requisition id (host-gated). The stable per-job token is the
   // leaf suffix after the first underscore (title text precedes it, freely renamed).
   // Prefix the tenant-scoped canonical host: all Workday tenants share the
