@@ -8,7 +8,7 @@ import {
   type TicinoEmployerAd,
 } from '../build-plugins/shared/ticinoEmployers';
 import { TICINO_EMPLOYERS_METADATA } from '../services/seo/ticinoEmployersMetadata.mjs';
-import { SEO_PAGES } from '../services/seo/seo-pages';
+import SEO_PAGES from '../services/seo/seo-pages';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
