@@ -34,7 +34,21 @@ import {
   EDUCATOR_TITLE_ADDITIONS,
   HEALTHCARE_ASSISTANT_TITLE_ADDITIONS,
 } from './shared/jobRoleTitleSignals';
+import {
+  APPRENTICESHIP_WORD,
+  FACTORY_WORKER_TITLE,
+  GARDENER_TITLE,
+  INTERNSHIP_WORD,
+  OFFICE_STAFF_TITLE,
+  PLUMBING_HEATING_TITLE,
+  SECTORS_WITHOUT_TRAINEES,
+  SECTOR_TITLE_VETO,
+  SHOP_STAFF_TITLE,
+  SOURCE_TITLE_SECTORS,
+  TRAINING_SECTOR_KIND,
+} from './shared/sectorRoleTitles';
 import { CULINARY_ROLE_TITLE, hospitalityRoleOr } from '../scripts/lib/culinary-role.mjs';
+import { classifyTrainingRole, isTrainingJob, originalJobTitle } from '../scripts/lib/training-role.mjs';
 
 export * from './shared/jobSectorPaths';
 
@@ -102,6 +116,10 @@ export const SECTOR_HUB_DISPLAY: Record<JobBoardLocale, Record<SectorHubKey, str
     energia: 'Energia e utility',
     media: 'Media e comunicazione',
     tecnici: 'Tecnici',
+    impiegati: 'Impiegati d’ufficio',
+    stage: 'Stage',
+    operai: 'Operai',
+    giardinieri: 'Giardinieri',
   },
   en: {
     infermieri: 'Nurses',
@@ -154,6 +172,10 @@ export const SECTOR_HUB_DISPLAY: Record<JobBoardLocale, Record<SectorHubKey, str
     energia: 'Energy & utilities',
     media: 'Media',
     tecnici: 'Technicians',
+    impiegati: 'Office Staff',
+    stage: 'Internships',
+    operai: 'Factory Workers',
+    giardinieri: 'Gardeners',
   },
   de: {
     infermieri: 'Pflegepersonal',
@@ -206,6 +228,10 @@ export const SECTOR_HUB_DISPLAY: Record<JobBoardLocale, Record<SectorHubKey, str
     energia: 'Energie',
     media: 'Medien',
     tecnici: 'Techniker',
+    impiegati: 'Büroangestellte',
+    stage: 'Praktika',
+    operai: 'Produktionsmitarbeiter',
+    giardinieri: 'Gärtner',
   },
   fr: {
     infermieri: 'Infirmiers',
@@ -258,6 +284,10 @@ export const SECTOR_HUB_DISPLAY: Record<JobBoardLocale, Record<SectorHubKey, str
     energia: 'Énergie',
     media: 'Médias',
     tecnici: 'Techniciens',
+    impiegati: 'Employés de bureau',
+    stage: 'Stages',
+    operai: 'Ouvriers de production',
+    giardinieri: 'Jardiniers',
   },
 };
 
@@ -484,8 +514,8 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
     HEALTH_SECTOR_TITLE_MATCHERS.oss,
   logistica:
     /logistic[ao]|logistico|logisticien|logistique|magazzin|magazziner|warehouse|warehouseman|lagerist|lagerlogistik|logistiker|carrellis|fork[ -]?lift|carrelli[ -]elevator|spediz|spedizionier|shipping[ -]clerk|customs[ -]broker|forwarder|spediteur|cargo[ -]handler/i,
-  apprendistato:
-    /apprendista|apprendistato|apprentice|apprenticeship|internship|intern\b|trainee|stagiaire|stagista|stage[ -]?curric|berufslehre|lehrstelle|lehrling|lehrbetrieb|lehrvertrag|formation[ -]duale|apprentissage|apprenti\b|alternance|tirocin/i,
+  // Only a word filter: `classifyTrainingRole` decides (TRAINING_SECTOR_KIND).
+  apprendistato: APPRENTICESHIP_WORD,
   medici: /\bmedic[oai]\b|\bdottor|\bmediziner|\barzt\b|\bärzt|\bphysician\b|\bdoctor\b|\bm[eé]decin\b|oberarzt|assistenzarzt|primario|chirurg/i,
   fisioterapisti: /fisioterapist|physiotherap|physioth[eé]rap|kinesith[eé]rap|\bphysio\b/i,
   farmacisti: /farmacist|pharmazeut|apotheker|pharmacist|pharmacien|\bfarmacia\b|\bpharmacy\b/i,
@@ -528,12 +558,13 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   'risorse-umane': /risorse[ -]umane|\bhr[ -]|\bhuman[ -]resources|personalwesen|personalberat|recruit|talent[ -]acquisition|ressources[ -]humaines|\brh\b/i,
   marketing: /\bmarketing\b|digital[ -]marketing|brand[ -]manager|seo[ -]|content[ -]manager|social[ -]media[ -]manager|growth[ -]/i,
   vendite: /\bvendit|\bsales\b|\bverkauf|\bventeur|\bventes\b|account[ -]executive|business[ -]development|commercial[ -]agent|key[ -]account|addetto[ -]vendit|verk[aä]ufer/i,
-  commercio: /commercio[ -]al[ -]dettagl|\bretail\b|negozio|\bshop[ -]assistant|store[ -]manager|einzelhandel|\bverkaufsber|commerce[ -]de[ -]d[eé]tail|commess|\bcassier/i,
+  // Bare "retail" and "commess-" are left out: they also name head-office and project roles.
+  commercio: /commercio[ -](?:al[ -])?dettagl|negozio|\bshop[ -]assistant|store[ -]manager|einzelhandel|\bverkaufsber|commerce[ -]de[ -]d[eé]tail/i,
   trasporti: /\btrasport|\btransport|\bspedizion|\blogistik[ -]transport|\bferrovi|\brailway|\bsped[ -]|\bcorriere\b/i,
   magazzino: /\bmagazzin|\bmagazziner|\bwarehouse\b|\blagerist|\blager[ -]?mitarbeiter|\bstock[ -]?(?:keeper|clerk)|\bmagasinier|\bimpiegat[oa][\w\s/]{0,20}logistic[ao]\b|\blogistic[ao][\w\s]{0,15}\bafc\b|\blogistiker\b|\blogistik(?:er)?\b|\blogisticien\b|\blogistique\b/i,
   meccanici: /\bmeccanic|\bmechanic\b|\bmechanik|\bm[eé]canicien|\bmonteur|\bmanutent|\bwartung|\bmaintenance[ -]technician|\bmechatronik|\bmeccatronic/i,
   elettricisti: /\belettricist|\belektriker|\belectrician|\b[eé]lectricien|\belettrotecnic|\belektroinstallat|\belektromonteur/i,
-  idraulici: /\bidraulic|\bsanit[aä]rinstallat|\bplumber\b|\bplombier\b|\bsanit[aä]r\b|\bheizung|\binstallatore[ -]idraulic|\bspengler/i,
+  idraulici: /\bidraulic|\bsanit[aä]rinstallat|\bplumber\b|\bplombier\b|\bsanit[aä]r\b|\bheizung|\bspengler/i,
   edilizia: /\bedilizia\b|\bcostruzion|\bcantiere\b|\bbaustelle|\bconstruction\b|\bbauarbeiter|\bb[aâ]timent\b|\bbauf[uü]hrer|\bcapocantiere/i,
   falegnami: /\bfalegnam|\bschreiner|\btischler|\bcarpenter\b|\bmenuisier\b|\bcharpentier\b|\bcarpentier|\bebanist/i,
   // `operaio`/`operai` alone is too broad: it matches construction
@@ -627,6 +658,10 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // technician role noun "Techniker" is already covered by `\btechniker\b`, so
   // drop the bare adjective to stop cross-classifying non-technician jobs.
   tecnici: /\btecnico\b|\btecnici\b|\btechniker\b|\btechnician\b|\btechnicien\b|\bservice[ -]technician|\bfachtechnik/i,
+  impiegati: OFFICE_STAFF_TITLE,
+  stage: INTERNSHIP_WORD,
+  operai: FACTORY_WORKER_TITLE,
+  giardinieri: GARDENER_TITLE,
 };
 
 // Apply the additional occupation vocabulary to titles only.
@@ -639,10 +674,10 @@ const SECTOR_TITLE_ADDITIONS: Partial<Record<SectorHubKey, RegExp>> = {
   'informatica': /\bdata\s*cent(?:er|re)\s+techni|\bbusiness\s+applications?\b|\bapplikations(?:entwickl|betreu|manag|verantw|spezial)|\bict\b|\binformatiker/i,
   'oss': HEALTHCARE_ASSISTANT_TITLE_ADDITIONS,
   'educatori': EDUCATOR_TITLE_ADDITIONS,
-  'commercio': /\bdetailhandel|\bverk[aä]ufer|\bfilialleit|\bvente\s+au\s+d[ée]tail|\bcommerce\s+de\s+d[ée]tail|\bsupermarkt/i,
+  'commercio': new RegExp(`${SHOP_STAFF_TITLE.source}|\\bverk[aä]ufer|\\bfilialleit|\\bvente\\s+au\\s+d[ée]tail|\\bsupermarkt`, 'iu'),
   'edilizia': /\bmaurer|\bmaler(?:in)?\b|\bgipser|\bdachdecker|\bger[uü]stbau|\bstrassenbau|\btiefbau|\bhochbau|\bpolier\b|\bbaumeister|\bschaler\b|plattenleger|bodenleger|\bma[çc]on\b|\bpeintre\s+en\s+b[âa]timent|\bpl[âa]tri|\bcouvreur|\bmurator|\bimbianchin/i,
   'meccanici': /mechaniker|m[ée]canicien|\bautomatiker|\binstandhalt/i,
-  'idraulici': /\bsanit(?:ä|ae)r|\bheizungs?(?:install|monteur|techn)|\bl[uü]ftungs(?:monteur|install|anlagen)|installateur\S*\s+sanitaire|\bchauffagiste/i,
+  'idraulici': PLUMBING_HEATING_TITLE,
   'farmacisti': new RegExp(
     String.raw`\bapotheke|\bpharmacie\b|\bpharma${PHARMA_ASSISTANT_SEP_SRC}assistent|\bdrogist`,
     'iu',
@@ -731,6 +766,10 @@ const SECTOR_DESCRIPTION_SCOPE: Record<SectorHubKey, boolean> = {
   energia: false,
   media: false,
   tecnici: false,
+  impiegati: false,
+  stage: false,
+  operai: false,
+  giardinieri: false,
 };
 
 // Complete source labels prevent incidental references in conglomerate labels
@@ -804,6 +843,15 @@ const CATEGORY_SECTOR_HUBS = new Map<string, SectorHubKey>([
  */
 function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey): boolean {
   const pattern = SECTOR_MATCHERS[sector];
+  if (SECTOR_TITLE_VETO[sector]?.test(job.title ?? '')) return false;
+  const trainingKind = TRAINING_SECTOR_KIND[sector];
+  if (trainingKind) {
+    const title = originalJobTitle(job);
+    return pattern.test(title) && classifyTrainingRole(title) === trainingKind;
+  }
+  if (SOURCE_TITLE_SECTORS.has(sector)) {
+    return pattern.test(job.title ?? '') && !(SECTORS_WITHOUT_TRAINEES.has(sector) && isTrainingJob(job));
+  }
   // A tag may describe the establishment or the tools used, rather than the role.
   if (sector === 'cuochi' || sector === 'architetti') return pattern.test(job.title ?? '');
   const titleAddition = SECTOR_TITLE_ADDITIONS[sector];
@@ -873,7 +921,8 @@ function jobMatchesSectorLocaleSignal(
   locale?: JobBoardLocale,
 ): boolean {
   // A translation cannot override a contradictory source title.
-  if (sector === 'cuochi') return false;
+  if (sector === 'cuochi' || SOURCE_TITLE_SECTORS.has(sector)) return false;
+  if (SECTOR_TITLE_VETO[sector]?.test(job.title ?? '')) return false;
   if ((sector === 'architetti' || sector === 'farmaceutica')
     && CONTRADICTING_SOURCE_TITLES[sector]?.test(job.title ?? '')) return false;
   const pattern = SECTOR_MATCHERS[sector];
@@ -930,7 +979,7 @@ const STRONG_TRANSLATED_TITLES: Partial<Record<SectorHubKey, RegExp>> = {
   'data-scientist': /\b(?:data scientist|data science engineer|machine learning engineer|wissenschaftler\w* data science|scientifique des donn[ée]es)\b/iu,  designer: /\b(?:graphic designer|ux designer|ui designer|product designer|grafiker\w*|graphiste|design grafico|uhrendesigner|polydesigner)\b/iu,
   falegnami: /\b(?:falegnam[ei]|schreiner\w*|tischler\w*|carpenter|menuisier\w*|[ée]b[ée]niste)\b/iu,
   farmaceutica: /\b(?:biotech\w*|gmp|pharmaceutical\w*|pharmazeutische produktion|produzione farmaceutica|production pharmaceutique)\b/iu,
-  idraulici: /\b(?:idraulic[oa]|plumber|plombier\w*|sanit[aä]rinstallateur\w*|chauffagiste|heizungsmonteur\w*)\b/iu,
+  idraulici: /\b(?:idraulic[oa]|plumber|plombier\w*|sanit[aä]rinstallateur\w*|chauffagiste|heizungsmonteur\w*|lattonier[ei]|ferblantier\w*|installator\w* (?:di )?(?:impianti )?(?:sanitari|di riscaldamento))\b/iu,
   media: /\b(?:giornalist\w*|journalist\w*|rédacteur de presse|redattore editoriale|content creator|broadcast journalist)\b/iu,
   orologeria: /\b(?:orologiaio|orologiaia|uhrmacher\w*|watchmak\w*|horloger\w*|horlogerie|watch industry)\b/iu,
   scuola: /\b(?:primarlehrperson|lehrperson (?:basisstufe|primar|sekundar)|primary school teacher|secondary school teacher|enseignant\w* (?:du primaire|du secondaire)|docente di scuola)\b/iu,
@@ -958,6 +1007,7 @@ export function jobMatchesSectorFallback(
   signal: 'title' | 'description',
 ): boolean {
   if (signal === 'title') {
+    if (SOURCE_TITLE_SECTORS.has(sector) || SECTOR_TITLE_VETO[sector]?.test(job.title ?? '')) return false;
     if (CONTRADICTING_SOURCE_TITLES[sector]?.test(job.title ?? '')) return false;
     return SECTOR_MATCH_MEMO_LOCALES.some((locale) => {
       const title = job.titleByLocale?.[locale];
@@ -1083,6 +1133,10 @@ export function countSectorJobsByLocale(
     energia: 0,
     media: 0,
     tecnici: 0,
+    impiegati: 0,
+    stage: 0,
+    operai: 0,
+    giardinieri: 0,
   });
   const counts: Record<JobBoardLocale, Record<SectorHubKey, number>> = {
     it: empty(),
