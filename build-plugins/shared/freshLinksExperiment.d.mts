@@ -1,5 +1,5 @@
 export type FreshLinksRolloutPercent = 0 | 80 | 100;
-export type RotationLinksRolloutPercent = 0 | 33 | 60 | 100;
+export type RotationLinksRolloutPercent = 0 | 33 | 60 | 80 | 100;
 type Environment = Record<string, string | undefined>;
 
 export const FRESH_LINKS_SALT: 's1-fresh-2026-12';
