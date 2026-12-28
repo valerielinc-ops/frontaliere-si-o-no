@@ -72,6 +72,18 @@ afterEach(() => {
 });
 
 describe('Foglio ufficiale AI-TI20 parser', () => {
+  it.each(['writing', 'electronically', 'electronicallyAndWriting'])(
+    'retains the official %s application delivery without inventing a URL',
+    (mode) => {
+      const publication = notice();
+      publication.content.deliveryOfApplication.selectType = mode;
+      publication.content.url = '';
+      const { job } = parseFoglioUfficialeTiPublication(publication, { now: NOW });
+      expect(job?.officialNoticeApplicationDelivery).toBe(mode);
+      expect(job?.applyUrl).toBeUndefined();
+    },
+  );
+
   it('uses the application deadline, never the portal publication expiry, and keeps the signed PDF URL', () => {
     const parsed = parseFoglioUfficialeTiPublication(notice(), { now: NOW });
 
@@ -94,6 +106,7 @@ describe('Foglio ufficiale AI-TI20 parser', () => {
     expect(parsed.job?.description).not.toContain('anna.rossi@example.invalid');
     expect(parsed.job?.description).not.toContain('+41 91 555 01 02');
     expect(parsed.job?.description).not.toContain('Anna Rossi');
+    expect(parsed.job?.officialNoticeApplicationDelivery).toBeUndefined();
     expect(isFoglioUfficialeTiJob(parsed.job)).toBe(true);
   });
 

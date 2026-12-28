@@ -71,6 +71,7 @@ import { PUBLIC_CONTACT_EMAIL } from '../services/publicContact';
 import { compareArticleSourceDates } from '../services/articleSourceDates';
 import { ticinoTariffRateForMonthly } from '../services/withholdingTariffTi';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
+import { fiscalTables2027Editorial, homepageTax2027Html, tables2027NoticeHtml } from './shared/tables2027Editorial';
 import {
  followsTariffYear,
  headlineFollowsTariffYear,
@@ -234,6 +235,9 @@ export function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocal
  const heading = year === 2026 ? copy.heading : annualCopy.yearLink[2027];
  const intro = year === 2026 ? copy.intro : annualCopy.intro;
  const yearLink = withholdingOtherYearLink(year, locale);
+ const otherYearHtml = year === 2026
+  ? tables2027NoticeHtml(locale)
+  : `<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(yearLink.href)}">${esc(yearLink.label)}</a></p>`;
  const guide = year === 2026
   ? withholdingCodeGuideLink(locale)
   : { href: WITHHOLDING_2027_DIAGRAM_URL, label: annualCopy.diagramLabel };
@@ -245,7 +249,7 @@ export function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocal
   return `<h3 id="${titleId}" class="mt-4 text-base font-semibold text-heading">${esc(group.label[locale])}</h3><ul aria-labelledby="${titleId}" class="s-2u1Hmp">${tableLinks}</ul>`;
  }).join('');
 
- return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(heading)}</h2><p class="s-F2hp6o">${esc(intro)}</p><p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(yearLink.href)}">${esc(yearLink.label)}</a></p><p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(guide.href)}">${esc(guide.label)}</a></p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
+ return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(heading)}</h2><p class="s-F2hp6o">${esc(intro)}</p>${otherYearHtml}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(guide.href)}">${esc(guide.label)}</a></p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
 }
 
 // FAQ-hub path builder — the ONE source of the four hub slugs (router-safe
@@ -272,6 +276,7 @@ import {
  LAMAL_PILLAR_HREF,
  NEW_FRONTIER_TAX_SIM_HREF,
  TAXATION_HUB_HREF,
+ WITHHOLDING_RATES_2027_HREF,
  WITHHOLDING_RATES_HREF,
 } from './shared/pillarGuideHrefs';
 import { renderHubChromeSplit, type HubKey, type HubLocale } from './shared/hubChrome';
@@ -1351,7 +1356,7 @@ export function injectHomepageSeoContent(html: string, locale: HpSeoLocale): str
  const breadcrumbScript = html.includes('id="hp-breadcrumb-ld"')
   ? ''
   : `<script type="application/ld+json" id="hp-breadcrumb-ld">${buildHomepageBreadcrumbJsonLd(locale)}</script>\n`;
- const readerContent = `${homepageCalculatorStepsHtml(locale)}\n${homepageFaqHtml(html, locale)}`;
+ const readerContent = `${homepageCalculatorStepsHtml(locale)}\n${homepageTax2027Html(locale)}\n${homepageFaqHtml(html, locale)}`;
  const discoveryNavigation = [langSwitch, relatedGuides, directoryHubs, cantonNav]
   .filter(Boolean)
   .join('\n');
@@ -1364,8 +1369,11 @@ function appendHomepageReaderContent(html: string, locale: HpSeoLocale): string 
   /<h2\b[^>]*>(?:Domande frequenti del frontaliere|Frequently asked questions|Häufige Fragen der Grenzgänger|Questions fréquentes des frontaliers)<\/h2>\s*<dl\b[^>]*>[\s\S]*?<\/dl>/gi,
   '',
  );
+ // Refresh a carried-over block because the transition copy depends on the tariff year.
+ output = output.replace(/<section\b[^>]*\bid="hp-tax-2027"[^>]*>[\s\S]*?<\/section>/i, () => homepageTax2027Html(locale));
  const additions = [
   output.includes('id="hp-calculator-steps"') ? '' : homepageCalculatorStepsHtml(locale),
+  output.includes('id="hp-tax-2027"') ? '' : homepageTax2027Html(locale),
   output.includes('id="hp-faq-visible"') ? '' : homepageFaqHtml(output, locale),
  ].filter(Boolean).join('\n');
  if (additions && output.includes('</body>')) output = output.replace('</body>', `${additions}\n</body>`);
@@ -1576,6 +1584,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: TAXATION_HUB_HREF.it, label: 'Guida tassazione frontalieri 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.it, label: 'Guida completa lavoro frontaliere Svizzera 2026' },
   { href: WITHHOLDING_RATES_HREF.it, label: 'Aliquote imposta alla fonte Ticino 2026' },
+  { href: WITHHOLDING_RATES_2027_HREF.it, label: WITHHOLDING_2027_COPY.it.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.it, label: 'LAMal frontalieri — guida pillar' },
   { href: NEW_FRONTIER_TAX_SIM_HREF.it, label: 'Simulazione tasse nuovi frontalieri' },
   { href: '/calcola-stipendio/', label: 'Simulatore stipendio frontaliere' },
@@ -1592,6 +1601,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: TAXATION_HUB_HREF.en, label: 'Cross-border taxation guide 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.en, label: 'Complete cross-border work guide Switzerland 2026' },
   { href: WITHHOLDING_RATES_HREF.en, label: 'Withholding-tax rates Ticino 2026' },
+  { href: WITHHOLDING_RATES_2027_HREF.en, label: WITHHOLDING_2027_COPY.en.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.en, label: 'LAMal for cross-border workers' },
   { href: NEW_FRONTIER_TAX_SIM_HREF.en, label: 'New cross-border tax simulation' },
   { href: '/en/calculate-salary/', label: 'Cross-border salary simulator' },
@@ -1606,6 +1616,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: TAXATION_HUB_HREF.de, label: 'Leitfaden Grenzgänger-Besteuerung 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.de, label: 'Vollständiger Grenzgänger-Leitfaden Schweiz 2026' },
   { href: WITHHOLDING_RATES_HREF.de, label: 'Quellensteuersätze Tessin 2026' },
+  { href: WITHHOLDING_RATES_2027_HREF.de, label: WITHHOLDING_2027_COPY.de.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.de, label: 'KVG für Grenzgänger' },
   { href: NEW_FRONTIER_TAX_SIM_HREF.de, label: 'Steuersimulation neue Grenzgänger' },
   { href: '/de/gehalt-berechnen/', label: 'Grenzgänger-Lohnsimulator' },
@@ -1620,6 +1631,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: TAXATION_HUB_HREF.fr, label: 'Guide imposition frontaliers 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.fr, label: 'Guide complet travail frontalier Suisse 2026' },
   { href: WITHHOLDING_RATES_HREF.fr, label: 'Taux d’impôt à la source Tessin 2026' },
+  { href: WITHHOLDING_RATES_2027_HREF.fr, label: WITHHOLDING_2027_COPY.fr.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.fr, label: 'LAMal pour frontaliers' },
   { href: NEW_FRONTIER_TAX_SIM_HREF.fr, label: 'Simulation impôt nouveaux frontaliers' },
   { href: '/fr/calculer-salaire/', label: 'Simulateur de salaire frontalier' },
@@ -2070,7 +2082,7 @@ export function renderLocaleRootShell(html: string, locale: 'en' | 'de' | 'fr'):
  out = out.replace(/<aside id="hp-seo-block"[\s\S]*?<\/aside>\s*/i, '');
  // The calculator steps and the FAQ are siblings of the SEO block: left in place
  // they keep the root's Italian text and links, and block the localized ones.
- out = out.replace(/<section\b[^>]*\bid="(?:hp-calculator-steps|hp-faq-visible)"[^>]*>[\s\S]*?<\/section>\s*/gi, '');
+ out = out.replace(/<section\b[^>]*\bid="(?:hp-calculator-steps|hp-faq-visible|hp-tax-2027)"[^>]*>[\s\S]*?<\/section>\s*/gi, '');
  out = out.replace(/<aside\b[^>]*\bid="hp-directory-hubs"[^>]*>[\s\S]*?<\/aside>\s*/i, '');
  out = out.replace(/<script[^>]*\bid="hp-breadcrumb-ld"[^>]*>[\s\S]*?<\/script>\s*/i, '');
   out = localizeHomepageStaticH1(out, locale);
@@ -2135,7 +2147,7 @@ export function visibleFaqLimit(italianPath: string): number {
 export function calculatorMainBlocks(locale: HpSeoLocale): string[] {
  const copy = calculatorEntryCopy[locale];
  return [
-  `<p>${esc(copy.intro)}</p><form method="get" action="${calculatorIndexPath(locale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[locale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
+  `<p>${esc(copy.intro)}</p>${tables2027NoticeHtml(locale, BUILD_TARIFF_YEAR)}<form method="get" action="${calculatorIndexPath(locale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[locale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
   // Inline, not a utility class: the en/de/fr pages load index.css after first
   // paint, and a reserve that appears late pushes everything below it down.
   '<div aria-hidden="true" data-calculator-reserve style="min-height:100vh"></div>',
@@ -6035,6 +6047,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // Partner links render after hydration here, so the note belongs in the static body too.
  if (italianPath.replace(/\/+$/, '') === '/compara-servizi/cambio-franco-euro') {
   editorialBlocks.unshift(renderRevenueNoteHtml(locale as 'it' | 'en' | 'de' | 'fr'));
+ }
+
+ if (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') {
+  editorialBlocks.unshift(...fiscalTables2027Editorial(italianPath, locale));
  }
 
  // Calculator index, all four locales: the start of the calculation and the

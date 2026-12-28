@@ -1351,10 +1351,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  pension: {
  title: 'Pensione Frontalieri AVS e LPP | Calcolo Previdenza CH-IT',
- description: 'Un frontaliere versa il 5,3% in AVS e 3,5–9% in LPP. Con 30 anni di contributi la rendita AVS è al massimo 1.718 CHF/mese. Calcola la pensione CH-IT.',
+ description: 'Un frontaliere versa il 5,3% in AVS e 3,5–9% in LPP. Con 30 anni di contributi la rendita AVS è al massimo {pension.avsMax30Years.dot} CHF/mese. Calcola la pensione CH-IT.',
  keywords: 'pensione frontalieri, calcolo lpp, avs svizzera, inps italia, secondo pilastro svizzera, contributi pensionistici, totalizzazione pensione, età pensionabile svizzera, previdenza frontalieri, cassa pensione ticino',
  ogTitle: 'Pensione Frontalieri AVS e LPP | Calcolo Previdenza CH-IT',
- ogDescription: 'Pensione frontalieri: AVS (5,3% del lordo) + LPP (3,5–9%) + INPS italiano. Con 30 anni di contributi la rendita AVS è al massimo 1.718 CHF/mese. Calcola la tua previdenza combinata CH-IT.',
+ ogDescription: 'Pensione frontalieri: AVS (5,3% del lordo) + LPP (3,5–9%) + INPS italiano. Con 30 anni di contributi la rendita AVS è al massimo {pension.avsMax30Years.dot} CHF/mese. Calcola la tua previdenza combinata CH-IT.',
  canonicalPath: '/tasse-e-pensione/calcola-previdenza/',
  structuredData: [
  {

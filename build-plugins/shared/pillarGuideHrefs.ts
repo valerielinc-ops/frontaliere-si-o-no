@@ -103,6 +103,11 @@ export const WITHHOLDING_RATES_HREF: Record<PillarGuideLocale, string> = byLocal
   (locale) => subPageHref(locale, 'fisco', 'withholdingRates'),
 );
 
+/** 2027 withholding-tax tables under the fisco section. */
+export const WITHHOLDING_RATES_2027_HREF: Record<PillarGuideLocale, string> = byLocale(
+  (locale) => subPageHref(locale, 'fisco', 'withholdingRates2027'),
+);
+
 /** New-cross-border-worker tax simulation under the fisco section. */
 export const NEW_FRONTIER_TAX_SIM_HREF: Record<PillarGuideLocale, string> = byLocale(
   (locale) => subPageHref(locale, 'fisco', 'newFrontierTaxSim'),
