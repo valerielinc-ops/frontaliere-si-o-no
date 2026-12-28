@@ -390,6 +390,24 @@ export function withoutAddressPeople(event, source = {}) {
   };
 }
 
+const CATALOG_ORGANIZERS = ['guidle', 'myswitzerland', 'my switzerland', 'ticketcorner', 'ticket corner'];
+
+/** Remove catalogue brands and place names from public event people. */
+export function withoutPlaceholderEventPeople(event, source, cantonNames = []) {
+  const cleaned = withoutAddressPeople(event, source);
+  const { organizer, performer, ...rest } = cleaned;
+  const publicOrganizer = cleanEntities(organizer, [], CATALOG_ORGANIZERS);
+  const publicPerformer = cleanEntities(performer, [], [
+    event?.comune, event?.placeName, event?.venue, event?.address?.locality, ...cantonNames,
+  ].map(foldName).filter(Boolean));
+  return {
+    ...rest,
+    ...(publicOrganizer ? { organizer: publicOrganizer } : {}),
+    ...(publicPerformer ? { performer: publicPerformer } : {}),
+  };
+}
+
+
 /** Return true only when every normalized named entity has a usable URL. */
 export function hasCompleteEventPeopleUrls(value) {
   if (value === undefined || value === null) return false;
