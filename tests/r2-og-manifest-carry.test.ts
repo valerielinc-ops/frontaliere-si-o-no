@@ -84,11 +84,13 @@ describe('deploy-publish.yml — R2 OG checkpoint persistence', () => {
     expect(publishSource).not.toContain('Promote successfully published R2 OG manifest');
   });
 
-  it('restores for R2 and dual-publish deployments', () => {
-    expect(buildSteps[buildRestore].if).toContain("vars.CDN_TARGET == 'r2' || vars.CDN_TARGET == 'both'");
+  it('restores in every R2 locale and in the Italian build for dual publishing', () => {
+    expect(buildSteps[buildRestore].if).toBe(
+      "${{ vars.CDN_TARGET == 'r2' || (matrix.locale == 'it' && vars.CDN_TARGET == 'both') }}",
+    );
     expect(buildSteps[buildRestore].with?.key).toBe('r2-og-published-${{ github.run_id }}');
     expect(String(buildSteps[buildRestore].with?.['restore-keys']).trim()).toBe('r2-og-published-');
-    expect(cdnSteps[restore].if).toContain("vars.CDN_TARGET == 'r2' || vars.CDN_TARGET == 'both'");
+    expect(cdnSteps[restore].if).toBe("${{ vars.CDN_TARGET == 'r2' || vars.CDN_TARGET == 'both' }}");
     expect(cdnSteps[restore].with?.key).toBe('r2-og-published-${{ github.run_id }}');
   });
 });
