@@ -1,8 +1,9 @@
-import { pathToFileURL } from 'node:url';
+import { SECTION_LEGACY_TI_PATH } from '../build-plugins/shared/cantonResolvers.mjs';
 import { fetchGooglebotPathCount, resolveZoneId, withCfRetry } from './lib/cf-analytics.mjs';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
-const PATH = '/cerca-lavoro-ticino/ultimi-3-giorni/';
+const PATH = `${SECTION_LEGACY_TI_PATH.it}ultimi-3-giorni/`;
 const HOUR_MS = 60 * 60 * 1000;
 const WORKFLOW = 'Googlebot Job Recency Monitor';
 const TITLE = 'Googlebot: letture sotto soglia sulla pagina ultimi 3 giorni';
@@ -55,7 +56,7 @@ export async function monitorGooglebotRecency({
   return status;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   await monitorGooglebotRecency({
     token: process.env.CF_API_TOKEN,
     dryRun: !process.argv.includes('--sync-issue'),
