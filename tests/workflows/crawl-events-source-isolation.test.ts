@@ -70,7 +70,9 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
   });
 
   // Each isolated crawl step must be surfaced after publication.
-  for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona']) {
+  // The private rewrite backlog follows the same rule (2026-12-28: one refused
+  // backlog write skipped assemble, gate and publish for every source).
+  for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona', 'merge-descriptions']) {
     describe(id, () => {
       it('is isolated with continue-on-error', () => {
         const index = indexOfId(id);
@@ -96,7 +98,7 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     const report = steps.findIndex((step) => step.name === 'Report failure to GitHub Issues');
     expect(report).toBeGreaterThanOrEqual(0);
     expect(String(steps[report].if)).toContain('failure()');
-    for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona']) {
+    for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona', 'merge-descriptions']) {
       for (const { index } of surfacingStepsFor(id)) expect(index).toBeLessThan(report);
     }
   });
@@ -108,7 +110,7 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     expect(encrypt).toBeGreaterThan(merge);
     expect(String(steps[merge].if)).toContain('always()');
     expect(String(steps[merge].if)).toContain('inputs.dry_run');
-    expect(steps[merge]['continue-on-error']).not.toBe(true);
+    expect(steps[merge].id).toBe('merge-descriptions');
     for (const [id, sourceKey] of [
       ['crawl-tio', 'tio-agenda'],
       ['crawl-guidle', 'guidle'],

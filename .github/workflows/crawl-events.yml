@@ -467,7 +467,12 @@ jobs:
         run: node scripts/crawl-classicascona-events.mjs
 
       - name: Merge private event-description source backlog
+        id: merge-descriptions
         if: always() && inputs.dry_run != true && inputs.dry_run != 'true'
+        # The backlog only feeds the rewrite queue: a refused write must not
+        # freeze the public dataset. The refusal stays loud through the
+        # "Surface private description backlog" step below.
+        continue-on-error: true
         env:
           CRAWL_TIO_OUTCOME: ${{ steps.crawl-tio.outcome }}
           CRAWL_GUIDLE_OUTCOME: ${{ steps.crawl-guidle.outcome }}
@@ -773,6 +778,17 @@ jobs:
           [ "${{ steps.crawl-lu.outcome }}" = "failure" ] && failed="$failed stadtluzern.ch"
           if [ -n "$failed" ]; then
             echo "::error::Cantonal agenda crawl failed this run:${failed} — previous slices kept, the other sources were published via continue-on-error; this needs investigation."
+            exit 1
+          fi
+
+      - name: Surface private description backlog merge failures (continue-on-error must not hide them)
+        # Twin of the crawl steps above for the private rewrite backlog: runs
+        # after publication either way and fails the job when the merge refused
+        # to write, so the rewrite queue cannot age silently.
+        if: always()
+        run: |
+          if [ "${{ steps.merge-descriptions.outcome }}" = "failure" ]; then
+            echo "::error::Private event-description backlog merge refused this run — previous backlog kept, dataset publication not blocked; the merge step prints the refusal code."
             exit 1
           fi
 

@@ -2,11 +2,12 @@
 
 import path from 'node:path';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
-import { mergePrivateEventDescriptionBacklog } from './merge-private-event-description-backlog.mjs';
 import {
-  EVENT_DESCRIPTION_BACKLOG_OBJECT,
-  privateEventDescriptionBucket,
-} from './lib/private-event-description-sources.mjs';
+  mergePrivateEventDescriptionBacklog,
+  mergeRefusalCode,
+  openPrivateBacklogBucket,
+} from './merge-private-event-description-backlog.mjs';
+import { EVENT_DESCRIPTION_BACKLOG_OBJECT } from './lib/private-event-description-sources.mjs';
 
 function option(name, fallback = undefined) {
   const index = process.argv.indexOf(name);
@@ -21,7 +22,7 @@ async function main() {
   if (!inputPath) throw new Error('private event-description input is not wired');
   return mergePrivateEventDescriptionBacklog({
     inputPath,
-    bucket: await privateEventDescriptionBucket(),
+    bucket: await openPrivateBacklogBucket(),
     sourceDir: path.resolve(option('--source-dir', path.resolve('data/events/by-source'))),
     cachePath: path.resolve(option('--cache', path.resolve('data/events-description-rewrites.json'))),
     backlogObject: option('--object', EVENT_DESCRIPTION_BACKLOG_OBJECT),
@@ -33,8 +34,8 @@ async function main() {
 if (isInvokedDirectly(import.meta.url)) {
   try {
     await main();
-  } catch {
-    console.error('[store-private-event-description-sources] merge refused; no source text logged');
+  } catch (error) {
+    console.error(`[store-private-event-description-sources] merge refused: ${mergeRefusalCode(error)}; no source text logged`);
     process.exitCode = 1;
   }
 }
