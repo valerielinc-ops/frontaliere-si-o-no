@@ -8,6 +8,7 @@ import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetai
 import { JOB_POSTING_DESCRIPTION_HTML_SALT } from '../../build-plugins/shared/jobPostingDescriptionHtml';
 import { SIMILAR_TOP_SALT, similarTopGroup, similarTopPercent } from '../../build-plugins/shared/similarTopExperiment.mjs';
 import { renderSimilarTop } from '../../build-plugins/shared/similarTopSection';
+import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 import deCopy from '../../services/locales/de-core';
 import enCopy from '../../services/locales/en-core';
 import frCopy from '../../services/locales/fr-core';
@@ -105,14 +106,14 @@ describe('the block', () => {
 describe('the served pages', () => {
   const now = new Date();
   const daysAgo = (days: number) => new Date(now.getTime() - days * 86_400_000).toISOString();
-  const text = 'La struttura cerca una persona per il turno diurno. Il lavoro comprende la preparazione dei materiali, il controllo delle consegne, la registrazione delle attività e il contatto con i reparti. Si lavora in un gruppo stabile, con affiancamento iniziale e formazione interna durante i primi mesi.';
+  const text = 'La struttura cerca una persona per il turno diurno. Il lavoro comprende la preparazione dei materiali, il controllo delle consegne, la registrazione delle attività e il contatto con i reparti. Si lavora in un gruppo stabile, con affiancamento iniziale e formazione interna durante i primi mesi. Servono precisione, puntualità e disponibilità a imparare le procedure della sede. Il contratto è a tempo pieno e i turni vengono comunicati con anticipo.';
   const roles = ['Custode', 'Giardiniere', 'Magazziniere', 'Cuoco', 'Falegname', 'Elettricista', 'Contabile', 'Autista'];
   const inEveryLocale = (value: (locale: Locale) => string) =>
     Object.fromEntries(locales.map((locale) => [locale, value(locale)])) as Record<Locale, string>;
   const job = (role: string, i: number) => {
     const slug = `${role.toLowerCase()}-prova-lugano`;
     return {
-      id: `similar-top-${i}`,
+      id: `offer-fixture-${i}`,
       slug,
       title: role,
       slugByLocale: inEveryLocale((locale) => (locale === 'it' ? slug : `${locale}-${slug}`)),
@@ -151,7 +152,7 @@ describe('the served pages', () => {
   }
 
   async function build(percent: string | undefined): Promise<Run> {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-similar-top-'));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-v11-trial-'));
     roots.push(root);
     fs.mkdirSync(path.join(root, 'data'));
     fs.mkdirSync(path.join(root, 'dist'));
@@ -161,6 +162,8 @@ describe('the served pages', () => {
       '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
     fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(jobs));
     fs.writeFileSync(path.join(root, 'data/expired-jobs.json'), JSON.stringify([closed]));
+    // A closed offer keeps the addresses the slug registry has published.
+    writeAllKnownJobSlugs({ [closed.slug]: inEveryLocale((locale) => pagePath(closed, locale)) }, root);
     vi.stubEnv(SWITCH, percent);
     vi.stubEnv('INCREMENTAL_MANIFEST', '1');
     vi.stubEnv('BUILD_LOCALE', '');
@@ -209,7 +212,10 @@ describe('the served pages', () => {
 
   it('the fixture has offers in both halves', () => {
     expect(new Set(jobs.map((offer) => similarTopGroup(offer.id, 50)))).toEqual(new Set(['test', 'control']));
-    expect(off.page(jobs[0], 'it')).toContain('static-job-page');
+    for (const offer of jobs) {
+      const related = new JSDOM(off.page(offer, 'it')).window.document.querySelectorAll('main.static-job-page section.related a.rja');
+      expect(related.length, offer.slug).toBeGreaterThan(3);
+    }
   });
 
   it('is off without the parameter and with a value it does not know: same files, byte for byte', () => {
