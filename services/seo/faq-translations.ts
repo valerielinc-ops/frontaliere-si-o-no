@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 // FAQ translations for structured data (FAQPage schema)
 // Maps Italian question text → { en, de, fr } translations of question + answer
 // Used by seoService.ts and staticPagesPlugin.ts to serve locale-appropriate FAQ structured data
@@ -356,15 +357,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione AVS per un frontaliere?": {
  en: {
  q: "How is the AVS pension calculated for a cross-border worker?",
- a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026; CHF 1,280 to 2,560 from 2027), plus a 13th monthly pension from December 2026. Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
+ a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF {pension.avsMin.comma} to CHF {pension.avsMax.comma}/month in {pension.year.plain}, plus a 13th monthly pension from December 2026. Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
  },
  de: {
  q: "Wie wird die AHV-Rente für einen Grenzgänger berechnet?",
- a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026; ab 2027 CHF 1.280 bis 2.560), dazu ab Dezember 2026 eine 13. Monatsrente. Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
+ a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF {pension.avsMin.dot} und CHF {pension.avsMax.dot}/Monat im Jahr {pension.year.plain}, dazu ab Dezember 2026 eine 13. Monatsrente. Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
  },
  fr: {
  q: "Comment la rente AVS est-elle calculée pour un frontalier ?",
- a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026 ; CHF 1 280 à 2 560 dès 2027), plus une 13e rente mensuelle dès décembre 2026. Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
+ a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF {pension.avsMin.space} à CHF {pension.avsMax.space}/mois en {pension.year.plain}, plus une 13e rente mensuelle dès décembre 2026. Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
  }
  },
 
@@ -592,19 +593,19 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- // ── Q25: Pillar 3a 2026 max ──
- "Qual è il limite massimo di versamento nel pilastro 3a nel 2026?": {
+ // ── Q25: Pillar 3a {pension.year.plain} max ──
+ "Qual è il limite massimo di versamento nel pilastro 3a nel {pension.year.plain}?": {
  en: {
- q: "What is the maximum pillar 3a contribution in 2026?",
- a: "The contribution cap depends on second-pillar affiliation: check the FOSI 2026 limits with your provider. A contribution limit does not guarantee a tax benefit. ESTV FAQ 5.3 excludes subsequent ordinary assessment (TOU) for fiscal frontier workers covered by the Italy–Switzerland agreement. Other categories must check eligibility and procedure with the tax authority. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "What is the maximum pillar 3a contribution in {pension.year.plain}?",
+ a: "In {pension.year.plain} the annual cap is CHF {pension.pillar3a.comma} with a second pillar. Without one, the cap is 20% of earned income up to CHF {pension.pillar3aWithoutLpp.comma}. A contribution limit does not guarantee a tax benefit. ESTV FAQ 5.3 excludes subsequent ordinary assessment (TOU) for fiscal frontier workers covered by the Italy–Switzerland agreement. Other categories must check eligibility and procedure with the tax authority. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Wie hoch ist der maximale Einzahlungsbetrag in die Säule 3a im Jahr 2026?",
- a: "Der Höchstbetrag hängt vom Anschluss an die zweite Säule ab: Die BSV-Grenzen für 2026 mit der Vorsorgeeinrichtung prüfen. Ein Einzahlungslimit garantiert keinen Steuervorteil. Laut ESTV-FAQ 5.3 ist die nachträgliche ordentliche Veranlagung für steuerliche Grenzgänger des Abkommens Italien–Schweiz ausgeschlossen. Andere Kategorien müssen Voraussetzungen und Verfahren bei der Steuerbehörde prüfen. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "Wie hoch ist der maximale Einzahlungsbetrag in die Säule 3a im Jahr {pension.year.plain}?",
+ a: "{pension.year.plain} beträgt der jährliche Höchstbetrag mit zweiter Säule CHF {pension.pillar3a.dot}. Ohne zweite Säule sind es 20% des Erwerbseinkommens bis höchstens CHF {pension.pillar3aWithoutLpp.dot}. Ein Einzahlungslimit garantiert keinen Steuervorteil. Laut ESTV-FAQ 5.3 ist die nachträgliche ordentliche Veranlagung für steuerliche Grenzgänger des Abkommens Italien–Schweiz ausgeschlossen. Andere Kategorien müssen Voraussetzungen und Verfahren bei der Steuerbehörde prüfen. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Quel est le montant maximal de versement au pilier 3a en 2026 ?",
- a: "Le plafond dépend de l’affiliation au deuxième pilier : vérifier les limites OFAS 2026 avec l’institution. Un plafond de versement ne garantit pas d’avantage fiscal. La FAQ 5.3 de l’AFC exclut la taxation ordinaire ultérieure pour les frontaliers fiscaux de l’accord Italie–Suisse. Les autres catégories doivent vérifier les conditions et la procédure auprès de l’autorité fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "Quel est le montant maximal de versement au pilier 3a en {pension.year.plain} ?",
+ a: "En {pension.year.plain}, le plafond annuel est de CHF {pension.pillar3a.space} avec un deuxième pilier. Sans deuxième pilier, il est de 20 % du revenu de l’activité lucrative, avec un maximum de CHF {pension.pillar3aWithoutLpp.space}. Un plafond de versement ne garantit pas d’avantage fiscal. La FAQ 5.3 de l’AFC exclut la taxation ordinaire ultérieure pour les frontaliers fiscaux de l’accord Italie–Suisse. Les autres catégories doivent vérifier les conditions et la procédure auprès de l’autorité fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
 
@@ -1797,15 +1798,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione di un frontaliere?": {
  en: {
  q: "How is a cross-border worker's pension calculated?",
- a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month in 2026 and 2,560 from 2027 with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
+ a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF {pension.avsMax.comma}/month in {pension.year.plain} with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
  },
  de: {
  q: "Wie wird die Rente eines Grenzgängers berechnet?",
- a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat 2026 und 2.560 ab 2027 bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
+ a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF {pension.avsMax.dot}/Monat im Jahr {pension.year.plain} bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
  },
  fr: {
  q: "Comment est calculée la retraite d'un frontalier ?",
- a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois en 2026 et 2 560 dès 2027 avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
+ a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF {pension.avsMax.space}/mois en {pension.year.plain} avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
  }
  },
 
@@ -4936,12 +4937,12 @@ const OVER20_FAQ_TRANSLATIONS: FaqLocaleMap = Object.fromEntries(
  ]),
 );
 
-export const FAQ_TRANSLATIONS: FaqLocaleMap = {
+export const FAQ_TRANSLATIONS: FaqLocaleMap = currentPensionContent({
  ...FAQ_TRANSLATION_BASE,
  ...HOMEPAGE_FAQ_TRANSLATIONS,
  ...SIMULATION_FAQ_TRANSLATIONS,
  ...OVER20_FAQ_TRANSLATIONS,
-};
+});
 
 /**
  * Look up a FAQ translation by Italian question text.

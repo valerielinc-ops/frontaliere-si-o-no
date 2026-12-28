@@ -2955,12 +2955,12 @@ Regeln:
  'tfr.faq4Q': 'Wie wird das italienische TFR berechnet?',
  'tfr.faq4A': 'Das italienische TFR wird berechnet, indem das Brutto-Jahresgehalt (RAL) durch 13,5 geteilt wird. Die jährliche Rücklage wird mit der Formel aufgewertet: 1,5% fest + 75% der ISTAT-Inflation. Das TFR wird bei Beendigung des Arbeitsverhältnisses ausgezahlt (Kündigung, Entlassung, Pensionierung).',
  'tfr.faq5Q': 'Wie funktioniert die BVG-Berechnung für Grenzgänger?',
- 'tfr.faq5A': 'BVG-Beiträge werden auf dem koordinierten Lohn berechnet (Bruttolohn minus Koordinationsabzug von CHF 26.460 (ab 2027 26.880), bis maximal CHF 90.720 (ab 2027 92.160)). Der Satz variiert mit dem Alter: 7% (25-34), 10% (35-44), 15% (45-54), 18% (55-65). Der Beitrag wird gleichmässig zwischen Arbeitgeber und Arbeitnehmer aufgeteilt.',
+ 'tfr.faq5A': 'BVG-Beiträge werden auf dem koordinierten Lohn berechnet (Bruttolohn minus Koordinationsabzug von CHF {coordinationDeduction}, bis maximal CHF {maxInsuredSalary}). Der Satz variiert mit dem Alter: 7% (25-34), 10% (35-44), 15% (45-54), 18% (55-65). Der Beitrag wird gleichmässig zwischen Arbeitgeber und Arbeitnehmer aufgeteilt.',
  'tfr.relatedTitle': 'Verwandte Werkzeuge',
  'tfr.linkPension': 'Rentenplaner',
  'tfr.linkPillar3': '3. Säule Simulator',
  'tfr.linkPayslip': 'Lohnabrechnung Simulator',
- 'tfr.disclaimer': 'Die Berechnungen sind indikativ und basieren auf den gesetzlichen Parametern {year} (BVG-Mindestzins {rate}%, Koordinationsabzug CHF 26.460). Der BVG-Projektionszins in der Voreinstellung beträgt {rate}% pro Jahr und wird für alle simulierten Jahre einheitlich verwendet. Für TFR gilt die gesetzliche Formel (Brutto/13,5 + Aufwertung). Die Ergebnisse sind keine Finanz- oder Vorsorgeberatung. Konsultiere Experten für deine Situation.',
+ 'tfr.disclaimer': 'Die Berechnungen sind indikativ und basieren auf den gesetzlichen Parametern {year} (BVG-Mindestzins {rate}%, Koordinationsabzug CHF {coordinationDeduction}). Der BVG-Projektionszins in der Voreinstellung beträgt {rate}% pro Jahr und wird für alle simulierten Jahre einheitlich verwendet. Für TFR gilt die gesetzliche Formel (Brutto/13,5 + Aufwertung). Die Ergebnisse sind keine Finanz- oder Vorsorgeberatung. Konsultiere Experten für deine Situation.',
 
  // ─── Newsletter CTA (improved) ──────────────────────────────────────
  'newsletter.cta.nextSend': 'Nächste Ausgabe in {days} Tagen',

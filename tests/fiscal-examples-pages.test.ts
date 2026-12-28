@@ -8,12 +8,23 @@
  * (4) i testi corretti dalla scheda (D7) non tornano.
  */
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Keep the consumer clock in 2027 while verifying the 2026 reference rows.
+vi.mock('../services/pensionYear.mjs', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../services/pensionYear.mjs')>();
+  return {
+    ...original,
+    pensionEditionForDate: (editions: Parameters<typeof original.pensionEditionForDate>[0]) =>
+      original.pensionEditionForDate(editions, new Date('2027-01-01T00:00:00Z')),
+  };
+});
 import examples from '../data/fiscal-examples-2026.json';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { translateFaqPage } from '../services/seo/faq-translations';
 import { buildSimulationFaq } from '../services/seo/simulationFaq';
 import { OVER20_FAQ } from '../services/seo/over20Faq';
+import { LPP_COORDINATION_DEDUCTION_CHF } from '../services/pensionParameters';
 import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
 import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
@@ -48,7 +59,8 @@ function tableNumbers(html: string): number[][] {
 }
 
 describe('tabella degli otto esempi', () => {
-  it('il file derivato coincide col motore (nessuna cifra scritta a mano)', () => {
+  it('il file 2026 coincide col motore dopo il rollover del dataset previdenziale', () => {
+    expect(LPP_COORDINATION_DEDUCTION_CHF).toBe(26_880);
     const rows = buildFiscalExamples2026();
     expect(examples.fx).toBe(FISCAL_EXAMPLES_FX);
     expect(examples.rows).toHaveLength(8);

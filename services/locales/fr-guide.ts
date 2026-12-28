@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const frGuide: Record<string, string> = {
  'permits.title': 'Guide des Permis de Travail Suisses',
  'permits.subtitle': 'G, B, C, L : lequel vous faut-il, comment le demander, délais et documents',
@@ -772,7 +773,7 @@ const frGuide: Record<string, string> = {
  'firstday.tax_sub1': 'Vérifiez le barème sur votre fiche de paie : A, B, C ou H si vous êtes ancien frontalier, R, S, T ou U si vous êtes nouveau',
  'firstday.tax_sub2': 'Délais en Italie : formulaire 730 jusqu\'au 30 septembre, formulaire Redditi en principe jusqu\'au 31 octobre',
  'firstday.tax_sub3': 'Abattement de 10 000 euros depuis 2024, si vous rentrez chaque jour et payez aussi l\'impôt en Italie',
- 'firstday.pillar3_sub1': 'Versement maximal : CHF 7\'258 par an en 2026 et CHF 7\'373 dès 2027 avec un deuxième pilier',
+ 'firstday.pillar3_sub1': 'Versement maximal : CHF {pension.pillar3a.apostrophe} par an en {pension.year.plain} avec un deuxième pilier',
  'firstday.pillar3_sub2': 'Au Tessin, vous pouvez demander un nouveau calcul de l\'impôt d\'ici le 31 mars, si au moins 90 % de vos revenus sont imposables en Suisse',
  'firstday.730_sub1': 'Déclarer le salaire suisse en euros, au cours du jour où vous l\'avez reçu ou du jour précédent le plus proche',
  'firstday.730_sub2': 'Crédit d\'impôt pour les impôts payés en Suisse',
@@ -1011,4 +1012,4 @@ const frGuide: Record<string, string> = {
  'permitCompare.healthSource': 'Permis B : pour l’assurance maladie, nous prenons la prime moyenne d’un adulte au Tessin en {year}, CHF {amount} par mois (OFSP).',
 };
 
-export default frGuide;
+export default currentPensionContent(frGuide);

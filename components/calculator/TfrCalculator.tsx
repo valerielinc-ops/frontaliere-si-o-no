@@ -137,6 +137,8 @@ const TfrCalculator: React.FC = () => {
  const lppRateCopyParams = {
   rate: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(LPP_PROJECTION_DEFAULT_RATE_PERCENT),
   year: PENSION_PARAMETERS_YEAR,
+  coordinationDeduction: new Intl.NumberFormat(locale).format(LPP_COORD_DEDUCTION),
+  maxInsuredSalary: new Intl.NumberFormat(locale).format(LPP_MAX_INSURED),
  };
 
  const [inputs, setInputs] = useState<TfrInputs>({
@@ -618,7 +620,7 @@ const TfrCalculator: React.FC = () => {
  <ChevronDown size={14} className="text-muted group-open:rotate-180 transition-transform" />
  </summary>
  <div className="px-4 pb-3 text-xs text-body leading-relaxed">
- {t(`tfr.faq${i}A`)}
+ {t(`tfr.faq${i}A`, lppRateCopyParams)}
  </div>
  </details>
  ))}

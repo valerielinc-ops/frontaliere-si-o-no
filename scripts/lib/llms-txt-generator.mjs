@@ -1,3 +1,4 @@
+import { pensionCopyForDate } from '../../services/pensionYearNode.mjs';
 /**
  * llms-txt-generator.mjs — shared llms.txt / llms-full.txt family generator.
  *
@@ -186,7 +187,7 @@ export function parseSeoEntries(rootDir, fs) {
   ];
   let seoSrc = '';
   for (const sf of seoFiles) {
-    try { seoSrc += fs.readFileSync(sf, 'utf-8') + '\n'; } catch { /* skip */ }
+    try { seoSrc += pensionCopyForDate(fs.readFileSync(sf, 'utf-8')) + '\n'; } catch { /* skip */ }
   }
 
   const map = new Map();

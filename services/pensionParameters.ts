@@ -1,20 +1,24 @@
-/**
- * Parametri previdenziali svizzeri in vigore, letti dal dataset ufficiale
- * `data/pension-parameters/latest.json` (prodotto da
- * scripts/fetch-pension-parameters.mjs, workflow mensile
- * update-pension-parameters.yml: promemoria AVS/AI, pagine UFAS, derivazioni
- * di legge LPP/3a incrociate).
- *
- * E' la fonte delle cifre AVS/LPP/3a usate dai simulatori (aliquote AVS/AD e
- * massimale AD stanno in constants.ts, che e' nel grafo dei build-plugin, e
- * un test le blocca a questo stesso dataset). Prima ogni componente aveva il
- * suo literal e la rendita AVS massima e' rimasta a 2'450 CHF (valore 2024)
- * anche dopo l'adeguamento del 2025 a 2'520.
- *
- * Import con nome: Vite fa tree-shaking delle chiavi JSON, quindi nel bundle
- * entra solo il blocco `federal` (non le schede cantonali).
- */
-import { federal, year } from '../data/pension-parameters/latest.json';
+import { federal as federal2026, year as year2026 } from '../data/pension-parameters/2026.json';
+import { federal as federal2027, year as year2027 } from '../data/pension-parameters/2027.json';
+import { federal as federalLatest, year as yearLatest } from '../data/pension-parameters/latest.json';
+import { formatPensionCopy, pensionEditionForDate, renderPensionContent } from './pensionYear.mjs';
+
+// Use named imports so the browser bundles only federal data.
+const editions = [
+  { year: yearLatest, federal: federalLatest },
+  { year: year2027, federal: federal2027 },
+  { year: year2026, federal: federal2026 },
+];
+
+export function pensionParametersForDate(now?: Date) {
+  return pensionEditionForDate(editions, now);
+}
+
+const edition = pensionParametersForDate();
+const { federal, year } = edition;
+
+export const currentPensionCopy = (copy: string) => formatPensionCopy(copy, edition);
+export const currentPensionContent = <T>(content: T): T => renderPensionContent(content, currentPensionCopy);
 
 /** Anno per cui le fonti dichiarano validi i parametri («Stand am 1. Januar»). */
 export const PENSION_PARAMETERS_YEAR: number = year;
@@ -46,10 +50,14 @@ export const PILLAR_3A_MAX_WITHOUT_LPP_CHF: number = federal.pillar3a.maxWithout
  * qui e' una stima prudente, non il valore della cassa del singolo lavoratore.
  * Fonte dei valori: UFAS (cifre 2026: 22'680 / 26'460 / 3'780 / 90'720).
  */
-export function lppCoordinatedSalaryCHF(grossAnnualCHF: number): number {
-  if (!(grossAnnualCHF > LPP_ENTRY_THRESHOLD_CHF)) return 0;
-  const insured = Math.min(grossAnnualCHF, LPP_MAX_INSURED_SALARY_CHF);
-  return Math.max(insured - LPP_COORDINATION_DEDUCTION_CHF, LPP_MIN_COORDINATED_SALARY_CHF);
+export type LppSalaryLimits = Pick<typeof federal.lpp,
+  'entryThresholdCHF' | 'maxInsuredSalaryCHF' | 'coordinationDeductionCHF' | 'minCoordinatedSalaryCHF'
+>;
+
+export function lppCoordinatedSalaryCHF(grossAnnualCHF: number, limits: LppSalaryLimits = federal.lpp): number {
+  if (!(grossAnnualCHF > limits.entryThresholdCHF)) return 0;
+  const insured = Math.min(grossAnnualCHF, limits.maxInsuredSalaryCHF);
+  return Math.max(insured - limits.coordinationDeductionCHF, limits.minCoordinatedSalaryCHF);
 }
 
 /** Aliquote del dipendente (quota al 50% della bonifica di vecchiaia) per fascia d'eta'. */
@@ -74,6 +82,6 @@ export function lppEmployeeRateForAge(age: number, rates: LppEmployeeAgeRates): 
  * UNICA funzione per motore (`calculateSimulation`, municipale, stagionale) e
  * `PayslipSimulator`: i due devono dare lo stesso valore.
  */
-export function lppEmployeeContributionCHF(grossAnnualCHF: number, age: number, rates: LppEmployeeAgeRates): number {
-  return lppCoordinatedSalaryCHF(grossAnnualCHF) * lppEmployeeRateForAge(age, rates);
+export function lppEmployeeContributionCHF(grossAnnualCHF: number, age: number, rates: LppEmployeeAgeRates, limits?: LppSalaryLimits): number {
+  return lppCoordinatedSalaryCHF(grossAnnualCHF, limits) * lppEmployeeRateForAge(age, rates);
 }
