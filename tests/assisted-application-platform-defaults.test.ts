@@ -840,4 +840,52 @@ describe('birth-year fallback from experience and category B driving licence ded
       countryName: 'Germania',
     });
   });
+
+  it('handles numeric salary inputs, date availability prompts, composite full addresses, salary remarks, Maritial typo, and secondary/Swiss-origin nationality cleanly', () => {
+    const facts = platformCandidateFacts({
+      order: { salaryMax: 92500 },
+      profile: {
+        location: '6963 Pregassona',
+        nationality: 'italiana',
+        dateOfBirth: '1985-04-12',
+        address: { street: 'Via Esempio 12', postalCode: '6963', city: 'Pregassona', country: 'Svizzera' },
+      },
+      nowMs: NOW,
+      locale: 'it',
+    });
+
+    // Numeric salary uses plain integer string; remarks field is excluded.
+    const numericSalary = { id: 'sal', kind: 'text', inputType: 'number', question: 'Salary expectations (gross, annual fixed salary) *' };
+    expect(platformQuestionTopic(numericSalary)).toBe('salary_expectation');
+    expect(platformDefaultAnswer(numericSalary, facts, { locale: 'it' })?.value).toBe('92500');
+    expect(platformQuestionTopic({ id: 'sal_rem', kind: 'text', inputType: 'text', question: 'Remarks about salary expetations and additional information about compensation' })).toBeNull();
+
+    // Native date input combining notice period and first available date resolves to start_date; text remains unresolved.
+    const dateAvailability = { id: 'avail_date', kind: 'text', inputType: 'date', question: 'Availabiltiy (notice period / first available date) *' };
+    expect(platformQuestionTopic(dateAvailability)).toBe('start_date');
+    expect(platformDefaultAnswer(dateAvailability, facts, { locale: 'it' })?.value).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(platformQuestionTopic({ id: 'avail_txt', kind: 'text', inputType: 'text', question: 'Notice period and start date' })).toBeNull();
+
+    // Composite full residential address formats street, postal code, city and country rather than stopping on postal code alone.
+    const fullAddr = { id: 'addr', kind: 'textarea', question: 'FULL RESIDENTIAL ADDRESS: Street Address, City / Town, Province / State / Canton, Postal Code (ZIP Code), Country *' };
+    expect(platformQuestionTopic(fullAddr)).toBe('address_full');
+    expect(platformDefaultAnswer(fullAddr, facts, { locale: 'it' })?.value).toBe('Via Esempio 12, 6963 Pregassona, Svizzera');
+
+    // Maritial typo recognized as civil_status.
+    expect(platformQuestionTopic({ id: 'mar', kind: 'text', question: 'Maritial status *' })).toBe('civil_status');
+
+    // Nationality 2 not duplicated for single-nationality candidate; Swiss Place of origin / Heimatort stays ignored.
+    expect(platformDefaultAnswer({ id: 'nat1', kind: 'text', question: 'Nationality *' }, facts, { locale: 'it' })?.value).toBe('italiana');
+    expect(platformQuestionTopic({ id: 'nat2', kind: 'text', question: 'Nationality 2' })).toBe('nationality_secondary');
+    expect(platformDefaultAnswer({ id: 'nat2', kind: 'text', question: 'Nationality 2' }, facts, { locale: 'it' })).toBeNull();
+    expect(platformQuestionTopic({ id: 'origin', kind: 'text', question: 'Only for Swiss citizens: Place of origin / Heimatort (D) / Origine (F) / Attinenza (I)' })).toBeNull();
+
+    const dualFacts = platformCandidateFacts({
+      order: { salaryMax: 92500 },
+      profile: { nationality: 'italiana e svizzera' },
+      nowMs: NOW,
+      locale: 'it',
+    });
+    expect(platformDefaultAnswer({ id: 'nat2', kind: 'text', question: 'Nationality 2' }, dualFacts, { locale: 'it' })?.value).toBe('italiana');
+  });
 });

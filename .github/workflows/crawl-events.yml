@@ -389,6 +389,10 @@ jobs:
         continue-on-error: true
         env:
           INPUT_MYSWITZERLAND_IDS: ${{ inputs.myswitzerland_ids || '' }}
+          MYSWITZERLAND_INDEX_BUDGET_MS: '600000'
+          MYSWITZERLAND_GEO_COMUNE_BUDGET_MS: '1200000'
+          # Remove after the first three successful index fallback runs.
+          MYSWITZERLAND_MAX_NEW_PER_RUN: '5000'
         run: |
           args=()
           if [ -n "$INPUT_MYSWITZERLAND_IDS" ]; then

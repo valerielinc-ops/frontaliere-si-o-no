@@ -446,6 +446,9 @@ export function citizenshipMentions(text) {
 export const WORK_AUTHORISATION_RE = new RegExp(String.raw`arbeitserlaubnis|aufenthaltserlaubnis|aufenthaltsstatus|aufenthaltstitel|ausl(?:ä|ae)nderausweis|ausweis(?:typ|art|kategorie)|\bausweis\b(?!\s*-?\s*(?:nr|nummer|no)\b)|grenzg(?:ä|ae)nger|frontali(?:e|è)r|autorizzazione (?:al|di|per il) lavoro|autorizzat[oa] a lavorare|diritto (?:al|di) lavor|titolo di soggiorno|stato di soggiorno|statuto di soggiorno|\bpermis suisse\b|permis de (?:travail|s(?:é|e)jour)|autorisation (?:de travail|de s(?:é|e)jour|frontali(?:è|e)re|d['’](?:é|e)tablissement|de courte dur(?:é|e)e)|titre de s(?:é|e)jour|statut de s(?:é|e)jour|autoris(?:é|e)e? (?:à|a) travailler|droit de travailler|\bpermiso\b(?!\s+(?:(?:de|para)\s+conducir|de\s+(?:la\s+)?conducci[oó]n|para\s+(?:la\s+)?conducci[oó]n))|permiso de trabajo|autorizaci(?:ó|o)n (?:de trabajo|para trabajar)|autorizad[oa] (?:a|para) trabajar|derecho (?:a|de) trabajar|elegible para trabajar|entitled to (?:work|be employed)|work authori[sz]ation|authori[sz]ed to work|right to work|eligib(?:le|ility) to work|legally (?:able|allowed|entitled|permitted) to work|sponsorship|residence status|immigration status`, 'i');
 export const PERMIT_FIELD_RE = new RegExp(String.raw`permit|bewilligung|permesso|\bvisa\b|\bvisum|${WORK_AUTHORISATION_RE.source}`, 'i');
 export const NATIONALITY_FIELD_RE = /nationalit|nazionalit|cittadinanz|citizen|staatsangeh|staatsb(?:ü|ue)rger|citoyennet/i;
+// Swiss-only place of origin / Heimatort / Attinenza / Origine applies strictly to Swiss citizens and must never receive a foreign nationality.
+const SWISS_PLACE_OF_ORIGIN_RE = /\b(?:only for swiss citizens|place of origin|heimatort|attinenza|lieu d['’]origine)\b/i;
+const SECONDARY_NATIONALITY_RE = /\b(?:nationality|nationalit[äa]t|nazionalit[àa]|cittadinanza|citizenship|nationalit[ée])\s*(?:2|second|2nd|deuxi[èe]me|seconda|zweite)\b|\b(?:second|2nd|weitere|seconda|altra|deuxi[èe]me|autre)\s+(?:nationality|nationalit[äa]t|nazionalit[àa]|cittadinanza|citizenship|nationalit[ée])\b/i;
 // The date of birth (JOIN: «Quando sei nato?»).
 export const BIRTH_FIELD_RE = /birth|geburt|nascita|\bnat[oa]\b|naissance/i;
 // A licence to practise or to drive is no residence permit.
@@ -461,7 +464,14 @@ export function isPermitField(label) {
 
 /** A field that asks the nationality or the citizenship. */
 export function isNationalityField(label) {
-  return NATIONALITY_FIELD_RE.test(String(label ?? ''));
+  const text = String(label ?? '');
+  return NATIONALITY_FIELD_RE.test(text) && !SWISS_PLACE_OF_ORIGIN_RE.test(text);
+}
+
+/** True when a form field explicitly asks for a second/additional nationality. */
+export function isSecondaryNationalityField(label) {
+  const text = String(label ?? '');
+  return isNationalityField(text) && SECONDARY_NATIONALITY_RE.test(text);
 }
 
 /** false when the field asks what the candidate needs or applies for (a permit, a visa, a sponsorship). */

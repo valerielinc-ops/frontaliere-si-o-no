@@ -58,7 +58,7 @@ export function civilStatusCode(label) {
   return codes.size === 1 ? [...codes][0] : '';
 }
 
-const CIVIL_LABEL = String.raw`[ée]tat[ -]civil|[ée]tat matrimonial|situation (?:de famille|familiale|matrimoniale)|stato civile|zivilstand|familienstand|personenstand|marital status|civil status|family status`;
+const CIVIL_LABEL = String.raw`[ée]tat[ -]civil|[ée]tat matrimonial|situation (?:de famille|familiale|matrimoniale)|stato civile|zivilstand|familienstand|personenstand|marit(?:ia|a)l status|civil status|family status`;
 const CIVIL_FIELD_RE = words(CIVIL_LABEL);
 
 /** A form field or a question that asks the civil status. */

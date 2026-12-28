@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { LIST_PROMPT_RE, extractFields, extractFieldsInPage, registerPortalChannelType, unresolvedTurnstileFrame } from '../scripts/assisted-application/lib/portal/fields.mjs';
 import { findButton } from '../scripts/assisted-application/lib/portal/fill.mjs';
-import { candidateAnswerForField, guardPlan, ownConsent, planUserText, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { applicationEntryControls, umantisBirthDateRejected, COOKIE_ACCEPT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, COOKIE_REJECT_RE, candidateForForm, dismissCookieBanner, openFormSections, portalRequirementsForCandidate, portalRequirementsFromMissingRequired, uploadButtonCandidatesFor, uploadButtonFor } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { candidateAnswerForField, guardPlan, holdsValue, ownConsent, planUserText, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
+import { applicationEntryControls, umantisBirthDateRejected, COOKIE_ACCEPT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, COOKIE_REJECT_RE, candidateForForm, dismissCookieBanner, openFormSections, portalRequirementsForCandidate, portalRequirementsFromMissingRequired, requiredEmptyFields, uploadButtonCandidatesFor, uploadButtonFor } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { operationalDefaultAnswer, operationalQuestionTopic } from '../functions/src/assistedApplicationOperationalAnswers.js';
 import { mergeLivePortalQuestions } from '../scripts/assisted-application/lib/portal/merge-live-requirements.mjs';
 
@@ -3023,5 +3023,63 @@ describe('Zoho Recruit checkboxes, Consent Preference, and CAPTCHA question guar
       { value: 'Candidatura concorso', label: 'Candidatura concorso' },
       { value: 'Candidatura spontanea / concorso permanente', label: 'Candidatura spontanea / concorso permanente' },
     ]);
+  });
+
+  it('extracts cookieContainerText for a banner OK control and dismisses it without matching non-banner generic OK buttons', async () => {
+    const url = 'https://jobs.example-bank.test/o/customer-advisor';
+    const extracted = extract(
+      '<div class="cookie-banner"><p>We use cookies to improve your browsing experience. See our Cookie Policy.</p><button id="cookie-ok">OK</button></div>'
+      + '<main><h1>Customer Advisor</h1><button type="button">Apply</button></main>',
+      url,
+    );
+    const okButton = extracted.buttons.find((button: any) => button.domId === 'cookie-ok');
+    expect(okButton).toMatchObject({ cookieSurface: 'banner', text: 'OK' });
+    expect(okButton.cookieContainerText).toContain('Cookie Policy');
+
+    let clickedId = '';
+    let dismissed = false;
+    const locator = {
+      first: () => locator,
+      click: vi.fn(async () => { clickedId = okButton.id; dismissed = true; }),
+    };
+    const frame = {
+      url: () => url,
+      locator: (sel: string) => sel.includes(okButton.id) ? locator : { first: () => ({ click: vi.fn(async () => {}) }) },
+      evaluate: vi.fn(async (fn: Function) => fn === extractFieldsInPage
+        ? { ...extracted, buttons: dismissed ? extracted.buttons.filter((b: any) => b.domId !== 'cookie-ok') : extracted.buttons }
+        : ''),
+    };
+    const page = { url: () => url, frames: () => [frame], waitForTimeout: vi.fn(async () => {}) };
+    const result = await dismissCookieBanner(page as any, extracted as any);
+    expect(result.status).toBe('dismissed');
+    expect(clickedId).toBe(okButton.id);
+  });
+
+  it('treats shared-name required checkbox groups as satisfied when at least one option is ticked or planned', async () => {
+    const fields = [
+      { id: 'c1', frame: 0, formId: 'f0', kind: 'checkbox', inputType: 'checkbox', name: 'candidate.openQuestionAnswers.7893973.multiContent', required: true, label: 'Country of residence · Switzerland', checked: false },
+      { id: 'c2', frame: 0, formId: 'f0', kind: 'checkbox', inputType: 'checkbox', name: 'candidate.openQuestionAnswers.7893973.multiContent', required: true, label: 'Country of residence · Abroad', checked: false },
+    ];
+    const guarded = guardPlan({
+      actions: [{ fieldId: 'c1', action: 'check', value: '', document: 'none', source: 'planner', evidence: '' }],
+      missingRequired: [],
+    }, fields, { identity: {}, profile: {}, answers: {} });
+    expect(guarded.missingRequired).toEqual([]);
+
+    const url = 'https://jobs.example-bank.test/o/role/c/new';
+    const checkedSnapshot = {
+      url,
+      fields: [{ ...fields[0], checked: true }, fields[1]],
+      buttons: [],
+      errors: [],
+    };
+    const frame = { url: () => url, evaluate: vi.fn(async () => checkedSnapshot) };
+    const empty = await requiredEmptyFields({ url: () => url, frames: () => [frame] } as any);
+    expect(empty).toEqual([]);
+  });
+
+  it('treats bare country dial-code phone prefills (e.g. +41) as unfilled', () => {
+    expect(holdsValue({ kind: 'text', inputType: 'tel', label: 'Phone number *', value: '+41' })).toBe(false);
+    expect(holdsValue({ kind: 'text', inputType: 'tel', label: 'Phone number *', value: '+41 79 000 00 00' })).toBe(true);
   });
 });
