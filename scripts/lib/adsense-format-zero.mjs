@@ -51,7 +51,7 @@ export function evaluateFormatZeros(report, window) {
       : days.every((day) => day.earnings === 0) ? 'alarm' : 'ok';
     return { code, days, status };
   });
-  const status = formats.some((format) => format.status === 'alarm') ? 'alarm'
-    : formats.some((format) => format.status === 'unknown') ? 'unknown' : 'ok';
+  const status = formats.some((format) => format.status === 'unknown') ? 'unknown'
+    : formats.some((format) => format.status === 'alarm') ? 'alarm' : 'ok';
   return { status, formats, currency: available ? currency : null, window };
 }

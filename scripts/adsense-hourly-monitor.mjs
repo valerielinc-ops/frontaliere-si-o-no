@@ -210,7 +210,7 @@ async function main() {
   const formatZeros = await fetchFormatZeros({ token, clock });
   if (args.formatDryRun) {
     if (args.out) writeFileSync(args.out, `${JSON.stringify(formatZeros, null, 2)}\n`, { mode: 0o600, flag: 'wx' });
-    if (formatZeros.formats.some((format) => format.status === 'unknown')) {
+    if (formatZeros.status === 'unknown') {
       console.error('[adsense-hourly] format dry run incomplete; measurements withheld');
       process.exitCode = 1;
     } else {
@@ -238,14 +238,17 @@ async function main() {
   const closed = evaluateClosedDay(rows, clock.date, clock.hour);
   const intraday = evaluateIntraday(snapshots, clock.date);
   const stale = detectStale(snapshots, clock.date) ? clock.date : null;
-  const formatKeys = formatZeros.formats.filter((format) => format.status === 'alarm')
-    .map((format) => `format-zero-${format.code}-${formatZeros.window.end}`);
+  const formatKeys = formatZeros.status === 'alarm'
+    ? formatZeros.formats.filter((format) => format.status === 'alarm')
+      .map((format) => `format-zero-${format.code}-${formatZeros.window.end}`)
+    : [];
   const candidateKeys = [closed.key, intraday.key, stale && `stale-${stale}`, ...formatKeys].filter(Boolean);
   const notified = await notifiedKeys(db, candidateKeys);
   const decision = monitorDecision({ closed, intraday, stale, alreadyNotified: (key) => notified.has(key) });
 
   const newFormatKeys = formatKeys.filter((key) => !notified.has(key));
-  const formatStatus = newFormatKeys.length ? 'alarm' : formatZeros.status === 'ok' ? 'recovered' : 'pending';
+  const formatStatus = formatZeros.status === 'unknown' ? 'unknown'
+    : newFormatKeys.length ? 'alarm' : formatZeros.status === 'ok' ? 'recovered' : 'pending';
   const result = {
     snapshot, closed, intraday, stale, decision, config: DEFAULT_CONFIG, hourly: hourlyDeltas(snapshots, clock.date),
     formatAlarmKeys: newFormatKeys,

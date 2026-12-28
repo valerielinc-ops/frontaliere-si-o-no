@@ -197,6 +197,14 @@ jobs:
             --label Bug \
             --workflow "${{ github.workflow }}"
 
+      # Keep format coverage failures distinct from aggregate monitor failures.
+      # This step follows the aggregate failure reporter so it cannot open an issue.
+      - name: Fail on unknown format coverage
+        if: always() && steps.monitor.outputs.format_status == 'unknown'
+        run: |
+          echo 'AdSense format monitor unknown; measurements withheld.' >&2
+          exit 1
+
   format-dry-run:
     if: github.event_name == 'workflow_dispatch' && inputs.dry_run
     name: Evaluate format report (read only)

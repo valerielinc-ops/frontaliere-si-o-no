@@ -208,6 +208,14 @@ describe('adsense-hourly-monitor.yml', () => {
   expect(dryRun).not.toMatch(/issues: write|github-issue-creator|--ack|--out|upload-artifact/);
  });
 
+ it('reports unknown format coverage after the aggregate failure reporter', () => {
+  const failureStep = workflow.indexOf('Fail on unknown format coverage');
+  expect(failureStep).toBeGreaterThan(workflow.indexOf('Report failure to GitHub Issues'));
+  expect(workflow).toContain("if: always() && steps.monitor.outputs.format_status == 'unknown'");
+  expect(workflow).toContain("if: steps.monitor.outputs.format_status == 'alarm'");
+  expect(workflow).toContain("if: steps.monitor.outputs.format_status == 'recovered'");
+ });
+
  it('acknowledges an alarm only after the issue exists', () => {
   expect(workflow.indexOf('github-issue-creator.mjs')).toBeLessThan(workflow.indexOf('--ack='));
  });
@@ -256,6 +264,16 @@ describe('closed days by AdSense format', () => {
   expect(verdict.status).toBe('unknown');
   expect(verdict.formats.map((format) => format.status)).toEqual(codes.map(() => 'unknown'));
   expect(verdict.formats[0].days.map((day) => day.earnings)).toEqual([null, 0, null]);
+ });
+
+ it('keeps a mixed window unknown even with three explicit zeros for another format', () => {
+  const input = report(codes, ['0', '0', '0']);
+  input.rows.pop();
+  input.totalMatchedRows = String(input.rows.length);
+  const verdict = evaluateFormatZeros(input, window);
+  expect(verdict.formats[0].status).toBe('alarm');
+  expect(verdict.formats[3].status).toBe('unknown');
+  expect(verdict.status).toBe('unknown');
  });
 
  it('cannot prove zero with incomplete coverage, warnings, or a different window', () => {
