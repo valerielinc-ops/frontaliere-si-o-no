@@ -1,0 +1,61 @@
+name: Job alert resources monitor
+
+on:
+  schedule:
+    # Compare the recorded status against noon UTC even if the runner is late.
+    - cron: '13 12 * * *'
+  workflow_run:
+    workflows: [Send Job Alert Emails]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: job-alert-resources-monitor
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  observe:
+    if: github.event_name == 'schedule' || github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Evaluate job alerts
+        id: alerts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/monitor-job-alert-resources.mjs
+
+      - name: Open or update the job alert resources issue
+        if: steps.alerts.outputs.alarms != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALARMS: ${{ steps.alerts.outputs.alarms }}
+          SOURCE_RUN_ID: ${{ steps.alerts.outputs.source_run_id }}
+        run: |
+          description="Controlli scattati: $ALARMS. Il primario deve finire entro le 12:00 UTC; la riserva ha 60 minuti dall'avvio effettivo e la soglia RSS campionata è 6,4 GB."
+          if [[ -n "$SOURCE_RUN_ID" ]]; then
+            description+=$'\n\n'"Giro osservato: https://github.com/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID"
+          fi
+          node scripts/lib/github-issue-creator.mjs \
+            --title "[Monitor] Job alert: durata o memoria oltre soglia" \
+            --description "$description" \
+            --label Bug \
+            --priority 2 \
+            --workflow "$GITHUB_WORKFLOW" \
+            --exact-title \
+            --require-persisted

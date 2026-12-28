@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs, { realpathSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { XMLValidator } from "fast-xml-parser";
 import {
   fetchFastPageGeneration,
   propagateFastShards,
@@ -59,6 +61,7 @@ import { SITEMAP_SHARD_CAP } from "./lib/sitemap-limits.mjs";
 import {
   NEW_JOBS_SITEMAP_EMPTY,
   NEW_JOBS_SITEMAP_PATH,
+  pruneNewJobsSitemapForServing,
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
@@ -244,30 +247,6 @@ async function fetchLiveText(url, { allowMissing = false, redirect = "follow" } 
       `[jobs-fast] GET ${new URL(url).pathname} returned HTTP ${response.status}`,
     );
   return response.text();
-}
-
-async function fetchLiveTextWithRetry(
-  url,
-  { attempts = 6, initialDelayMs = 1_500 } = {},
-) {
-  let lastError;
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
-    try {
-      return await fetchLiveText(url);
-    } catch (error) {
-      lastError = error;
-      if (attempt + 1 < attempts)
-        await new Promise((resolve) =>
-          setTimeout(resolve, initialDelayMs * 2 ** attempt),
-        );
-    }
-  }
-  throw (
-    lastError ||
-    new Error(
-      `[jobs-fast] live verification failed for ${new URL(url).pathname}`,
-    )
-  );
 }
 
 async function fetchLiveStatus(url) {
@@ -1632,27 +1611,68 @@ export async function verifyPublishedDetails(
   return { liveIndexablePaths };
 }
 
-export async function verifyPublishedSitemaps({ updates, removalsByPath }, fetchText = fetchLiveTextWithRetry) {
+export async function verifyPublishedSitemaps(
+  { updates, removalsByPath },
+  fetchText = fetchLiveText,
+  {
+    attempts = 6,
+    initialDelayMs = 1_500,
+    wait = (delay) => new Promise((resolve) => setTimeout(resolve, delay)),
+    assertWriterHealthy = () => {},
+    log = console,
+  } = {},
+) {
+  if (!Number.isInteger(attempts) || attempts < 1) throw new Error("[jobs-fast] invalid sitemap readback attempts");
+  const digest = (xml) => createHash("sha256").update(xml, "utf8").digest("hex");
+  let verifiedNewJobLocs = null;
   for (const [pathname, expectedXml] of updates) {
-    const liveXml = await fetchText(`${BASE_URL}${pathname}`);
-    const expectedLocs = extractXmlLocs(expectedXml);
-    const liveLocs = extractXmlLocs(liveXml);
-    for (const loc of expectedLocs) {
-      if (!liveLocs.has(loc))
-        throw new Error(
-          `[jobs-fast] live sitemap ${pathname} is missing ${loc}`,
-        );
-    }
-    for (const loc of removalsByPath.get(pathname) || []) {
-      if (liveLocs.has(loc))
-        throw new Error(
-          `[jobs-fast] live sitemap ${pathname} still contains removed ${loc}`,
-        );
+    const payloadDigest = digest(expectedXml);
+    const payloadLocs = extractXmlLocs(expectedXml);
+    const removedLocs = removalsByPath.get(pathname) || [];
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      assertWriterHealthy();
+      let liveXml;
+      let readError;
+      try {
+        liveXml = await fetchText(`${BASE_URL}${pathname}`);
+      } catch (error) {
+        readError = error;
+      }
+      assertWriterHealthy();
+      // The Worker legitimately drops URLs from the rolling 72-hour sitemap
+      // between upload and readback. Compare with that same cutoff at read time.
+      const expectedLocs = pathname === NEW_JOBS_SITEMAP_PATH
+        ? extractXmlLocs(pruneNewJobsSitemapForServing(expectedXml))
+        : payloadLocs;
+      const servedLocs = extractXmlLocs(liveXml ?? "");
+      const servedDigest = typeof liveXml === "string" ? digest(liveXml) : null;
+      const complete = typeof liveXml === "string"
+        && /^\s*(?:<\?xml[^>]*\?>\s*)?<urlset(?:\s|>)/u.test(liveXml)
+        && !/<!\s*(?:DOCTYPE|ENTITY)\b/iu.test(liveXml)
+        && XMLValidator.validate(liveXml) === true;
+      const missing = [...expectedLocs].filter((loc) => !servedLocs.has(loc));
+      const retained = [...removedLocs].filter((loc) => servedLocs.has(loc));
+      const evidence = JSON.stringify({
+        path: pathname, attempt, attempts, payloadDigest, servedDigest,
+        payloadLocs: payloadLocs.size, expectedLocs: expectedLocs.size, servedLocs: servedLocs.size,
+        missing: missing.length, missingSample: missing.slice(0, 3),
+        retained: retained.length, retainedSample: retained.slice(0, 3),
+        error: readError?.message ?? (!complete ? "incomplete sitemap response" : undefined),
+      });
+      if (complete && missing.length === 0 && retained.length === 0) {
+        log.log(`[jobs-fast] sitemap readback verified ${evidence}`);
+        if (pathname === NEW_JOBS_SITEMAP_PATH) verifiedNewJobLocs = servedLocs;
+        break;
+      }
+      if (attempt === attempts) {
+        throw new Error(`[jobs-fast] live sitemap ${pathname} readback failed: ${evidence}`);
+      }
+      log.warn(`[jobs-fast] sitemap readback pending ${evidence}`);
+      await wait(initialDelayMs * 2 ** (attempt - 1));
     }
   }
-  console.log(
-    `[jobs-fast] live sitemap verification=passed files=${updates.size}`,
-  );
+  log.log(`[jobs-fast] live sitemap verification=passed files=${updates.size}`);
+  return { verifiedNewJobLocs };
 }
 
 /**
@@ -1737,13 +1757,12 @@ async function publishNewJobsSitemap({
     if (result.error) throw result.error;
     if (result.code !== 0)
       throw new Error(`edge publish failed (exit ${result.code})`);
-    await verifyPublishedSitemaps({
+    const { verifiedNewJobLocs } = await verifyPublishedSitemaps({
       updates: new Map([[NEW_JOBS_SITEMAP_PATH, merged]]),
       removalsByPath: new Map([[NEW_JOBS_SITEMAP_PATH, removeLocs]]),
-    });
-    const liveLocs = extractXmlLocs(merged);
-    const added = newlyListedJobUrls(blocks, liveXml, liveLocs);
-    console.log(`[jobs-fast] new-jobs sitemap published urls=${liveLocs.size} added=${added.length}`);
+    }, undefined, { assertWriterHealthy: () => heartbeat.assertHealthy() });
+    const added = newlyListedJobUrls(blocks, liveXml, verifiedNewJobLocs);
+    console.log(`[jobs-fast] new-jobs sitemap published urls=${verifiedNewJobLocs.size} added=${added.length}`);
     await notifyFastNewJobs(added);
   } catch (error) {
     heartbeat.setChild(null);
@@ -3112,7 +3131,9 @@ export async function runJobsFastPublish({
                 `[jobs-fast] edge sitemap publish failed (exit ${result.code})`,
               );
           }
-          await verifyPublishedSitemaps(sitemapPayload);
+          await verifyPublishedSitemaps(sitemapPayload, undefined, {
+            assertWriterHealthy: () => heartbeat.assertHealthy(),
+          });
         },
         saveJobs: async () => {
           await markFastPublishJobsPublished(stateRecords);

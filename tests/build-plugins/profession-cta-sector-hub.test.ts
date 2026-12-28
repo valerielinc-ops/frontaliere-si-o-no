@@ -51,12 +51,9 @@ const EXPECTED: Array<[string, string]> = [
   ['elettricista', 'elettricisti'],
 ];
 
-const ctaHrefOf = (html: string): string | null => {
-  // The "see all" CTA is the only anchor styled with `margin-top:14px`
-  // (locale-agnostic — the visible label differs per language).
-  const matches = [...html.matchAll(/<a href="([^"]+)"[^>]*margin-top:14px/gi)];
-  return matches.length > 0 ? matches[matches.length - 1][1] : null;
-};
+// The offer CTAs share `margin-top:14px` across locales.
+const ctaHrefsOf = (html: string): string[] =>
+  [...html.matchAll(/<a href="([^"]+)"[^>]*margin-top:14px/gi)].map((match) => match[1]);
 
 const ROOT_RE = /\/(cerca-lavoro-ticino|find-jobs-ticino|jobs-im-tessin|trouver-emploi-tessin)$/;
 
@@ -69,7 +66,7 @@ describe('profession landing "see all offers" CTA links to the sector hub', () =
           ...SNAPSHOT_BASE,
           featured: [FIXTURE_JOB],
         });
-        const href = ctaHrefOf(html);
+        const href = ctaHrefsOf(html).at(-1);
         expect(href, `no CTA anchor rendered for ${profession}/${locale}`).toBeTruthy();
         expect(href).toBe(buildSectorHubPath(locale, sector as any));
         // Never the bare job-board root, never a robots-disallowed ?q= link.
@@ -80,33 +77,27 @@ describe('profession landing "see all offers" CTA links to the sector hub', () =
   }
 });
 
-// Nursing landings are profession landings too; same CTA, same fix
-// (reusing the pre-existing CTA_SECTOR map). `healthcare-ticino` is the
-// deliberate null/root case (its copy says "all openings").
-const NURSING_EXPECTED: Array<[string, string | null]> = [
-  ['nurses', 'infermieri'],
-  ['oss', 'case-anziani'],
-  ['healthcare-ticino', null],
-];
+// The healthcare hub has a CTA for each of its two dedicated sectors.
+const NURSING_EXPECTED = [
+  ['nurses', ['infermieri']],
+  ['oss', ['case-anziani']],
+  ['healthcare-ticino', ['infermieri', 'case-anziani']],
+] as const;
 
 describe('nursing landing "see all offers" CTA links to the sector hub', () => {
   for (const locale of ['it', 'en', 'de', 'fr'] as const) {
-    for (const [id, sector] of NURSING_EXPECTED) {
-      it(`${id} (${locale}) → ${sector ?? 'root'}`, async () => {
+    for (const [id, sectors] of NURSING_EXPECTED) {
+      it(`${id} (${locale}) → ${sectors.join(', ')}`, async () => {
         const mod: any = await import('../../build-plugins/nursingLandingsPlugin');
         const html = mod.renderNursingFeaturedJobsForTest(id, locale, {
           ...SNAPSHOT_BASE,
           featured: [FIXTURE_JOB],
         });
-        const href = ctaHrefOf(html);
-        expect(href, `no CTA anchor rendered for ${id}/${locale}`).toBeTruthy();
-        expect(href).not.toMatch(/\?q=/);
-        if (sector) {
-          expect(href).toBe(buildSectorHubPath(locale, sector as any));
-          expect(href!.replace(/\/+$/, '')).not.toMatch(ROOT_RE);
-        } else {
-          // null → unfiltered job-board root (deliberate).
-          expect(href!.replace(/\/+$/, '')).toMatch(ROOT_RE);
+        const hrefs = ctaHrefsOf(html);
+        expect(hrefs).toEqual(sectors.map((sector) => buildSectorHubPath(locale, sector)));
+        for (const href of hrefs) {
+          expect(href).not.toMatch(/\?q=/);
+          expect(href.replace(/\/+$/, '')).not.toMatch(ROOT_RE);
         }
       });
     }

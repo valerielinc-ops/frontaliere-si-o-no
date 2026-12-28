@@ -111,6 +111,58 @@ describe('the public events dataset (data/events.json + public/data/events.json,
   });
 });
 
+describe('performer cleanup in the public events dataset', () => {
+  it('keeps past events and reviewed performers while dropping future place and placeholder names', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'assemble-performers-'));
+    try {
+      const sliceDir = path.join(root, 'data', 'events', 'by-source');
+      fs.mkdirSync(sliceDir, { recursive: true });
+      const actual = { '@type': 'Person', name: 'Mario Bianchi', url: 'https://example.org/artist/' };
+      const sample = {
+        ...TIO,
+        venue: 'Sala Calendula',
+        performer: [
+          { name: 'Sala Calendula' },
+          { name: 'LuGANO' },
+          { name: 'Tessin' },
+          { name: 'Tio.ch Agenda' },
+          { name: 'Pfr.' },
+          { name: 'nome minuscolo' },
+          actual,
+        ],
+      };
+      const future = { ...sample, id: 'tio-agenda:future' };
+      const ongoing = {
+        ...sample, id: 'tio-agenda:ongoing', title: 'Luci sul cortile',
+        startDate: inDays(-2), endDate: inDays(2), performer: { name: 'Sala Calendula' },
+      };
+      const past = { ...sample, id: 'tio-agenda:past', title: 'Incontro in cortile', startDate: inDays(-20) };
+      const reviewed = { ...sample, id: 'tio-agenda:reviewed', title: 'Letture in terrazza' };
+      fs.writeFileSync(path.join(sliceDir, 'tio-agenda.json'), JSON.stringify({
+        schemaVersion: 1, sourceKey: 'tio-agenda', assembledAt: new Date().toISOString(), events: [future, ongoing, reviewed],
+      }));
+      const datasetPath = path.join(root, 'data', 'events.json');
+      const archivePath = path.join(root, 'data', 'events-recovery-archive.json');
+      fs.writeFileSync(archivePath, JSON.stringify({ events: [future, past] }));
+      const editorial = { '@type': 'PerformingGroup', name: 'Sala Calendula' };
+      fs.writeFileSync(path.join(root, 'data', 'event-editorial-overrides.json'), JSON.stringify({
+        overrides: { [reviewed.id]: { performer: editorial } },
+      }));
+
+      const { events, publicPath } = assemble({ sliceDir, datasetPath });
+      const byId = new Map(events.map((event) => [event.id, event]));
+      expect([...byId.keys()].sort()).toEqual([future.id, ongoing.id, past.id, reviewed.id].sort());
+      expect(byId.get(future.id)?.performer).toEqual([actual]);
+      expect(byId.get(ongoing.id)).not.toHaveProperty('performer');
+      expect(byId.get(past.id)?.performer).toEqual(past.performer);
+      expect(byId.get(reviewed.id)?.performer).toEqual(editorial);
+      expect(fs.readFileSync(publicPath, 'utf8')).toBe(fs.readFileSync(datasetPath, 'utf8'));
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('reuse outside the announcement page (§17(6))', () => {
   it('the Facebook poster never selects a private record, even if one reached data/events.json', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fb-private-'));

@@ -31874,14 +31874,14 @@
       "lastAttemptAt": "2026-10-04T17:11:28.447Z"
     },
     "gesundheitszentrum-fricktal-c250bb95783f|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-11T16:30:06.786Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-28T08:15:37.342Z",
       "source": "2663518e30be",
       "rung": "codex"
     },
     "gesundheitszentrum-fricktal-c250bb95783f|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-11T16:30:10.892Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-28T08:15:38.924Z",
       "source": "2663518e30be",
       "rung": "codex"
     },
@@ -98960,23 +98960,33 @@
     },
     "company-cg4cm|de|en": {
       "attempts": 1,
-      "lastAttemptAt": "2026-10-07T02:54:46.075Z"
+      "lastAttemptAt": "2026-12-28T08:15:37.343Z",
+      "source": "03d35b95d079",
+      "rung": "codex"
     },
     "company-cg4cm|de|fr": {
       "attempts": 1,
-      "lastAttemptAt": "2026-10-07T02:54:47.279Z"
+      "lastAttemptAt": "2026-12-28T08:15:38.924Z",
+      "source": "03d35b95d079",
+      "rung": "codex"
     },
     "company-ma6lbw|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-10-08T21:20:48.186Z"
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:37.343Z",
+      "source": "7183c756d847",
+      "rung": "codex"
     },
     "company-ma6lbw|de|fr": {
       "attempts": 1,
-      "lastAttemptAt": "2026-10-07T02:54:49.345Z"
+      "lastAttemptAt": "2026-12-28T08:15:46.486Z",
+      "source": "7183c756d847",
+      "rung": "codex"
     },
     "company-ma6lbw|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-10-08T21:21:09.915Z"
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:38.324Z",
+      "source": "7183c756d847",
+      "rung": "codex"
     },
     "company-uphrik|de|it": {
       "attempts": 3,
@@ -121956,8 +121966,8 @@
       "lastAttemptAt": "2026-10-08T00:31:52.614Z"
     },
     "groupe-e-dba8406967b5|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-11T00:44:45.304Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-28T08:15:47.110Z",
       "source": "35ed789a4015",
       "rung": "codex"
     },
@@ -220488,9 +220498,10 @@
       "source": "1376c88a6690"
     },
     "senevita-bd1e8addb172|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-10-20T22:13:14.591Z",
-      "source": "6c7f82bdfb2f"
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:38.924Z",
+      "source": "6c7f82bdfb2f",
+      "rung": "codex"
     },
     "denner-98ef087974b1|de|fr": {
       "attempts": 1,
@@ -220539,9 +220550,10 @@
       "source": "1376c88a6690"
     },
     "senevita-bd1e8addb172|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-10-20T22:13:16.051Z",
-      "source": "6c7f82bdfb2f"
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:37.342Z",
+      "source": "6c7f82bdfb2f",
+      "rung": "codex"
     },
     "denner-98ef087974b1|de|en": {
       "attempts": 1,
@@ -220574,9 +220586,10 @@
       "source": "ed705cbf67ea"
     },
     "senevita-bd1e8addb172|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-10-20T22:13:16.597Z",
-      "source": "6c7f82bdfb2f"
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:38.324Z",
+      "source": "6c7f82bdfb2f",
+      "rung": "codex"
     },
     "denner-98ef087974b1|de|it": {
       "attempts": 1,
@@ -226978,8 +226991,8 @@
       "rung": "codex"
     },
     "tertianum-b20459e0ca68|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-11T00:44:39.309Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-28T08:15:38.324Z",
       "source": "a20a9cb45736",
       "rung": "codex"
     },
@@ -353348,8 +353361,8 @@
       "rung": "codex"
     },
     "tertianum-da52f47da0f4|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-17T14:49:06.474Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:38.324Z",
       "source": "a20a9cb45736",
       "rung": "codex"
     },
@@ -357974,22 +357987,22 @@
       "rung": "mozhiDdg"
     },
     "fachkraft-74112e8ffb45|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:29:56.795Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:37.339Z",
       "source": "6f74a33ed14b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-74112e8ffb45|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:29:57.800Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:38.923Z",
       "source": "6f74a33ed14b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-74112e8ffb45|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:29:58.863Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:19.671Z",
       "source": "6f74a33ed14b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "brack-alltron-a32466ac4dcb|de|en": {
       "attempts": 1,
@@ -367898,8 +367911,8 @@
       "rung": "myMemory"
     },
     "ubs-511b13d5bb35|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-11-13T13:51:10.129Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:17:10.103Z",
       "source": "c08c6cbdddff",
       "rung": "myMemory"
     },
@@ -387800,10 +387813,10 @@
       "rung": "codex"
     },
     "fachkraft-31feda0b61b3|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:34.469Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:58.867Z",
       "source": "06f1029f9870",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-e7806d84ba34|de|it": {
       "attempts": 1,
@@ -387830,16 +387843,16 @@
       "rung": "codex"
     },
     "fachkraft-31feda0b61b3|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:35.451Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:55.390Z",
       "source": "06f1029f9870",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-31feda0b61b3|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:33.461Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:52.246Z",
       "source": "06f1029f9870",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-0b46d21fdecd|de|en": {
       "attempts": 1,
@@ -406244,10 +406257,10 @@
       "rung": "codex"
     },
     "sta-fa81945dbae4|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:43.470Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:52.246Z",
       "source": "06f1029f9870",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "sta-ca59e49aacef|de|en": {
       "attempts": 1,
@@ -406310,10 +406323,10 @@
       "rung": "codex"
     },
     "sta-fa81945dbae4|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:43.470Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:55.390Z",
       "source": "06f1029f9870",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "sta-ca59e49aacef|de|it": {
       "attempts": 1,
@@ -406328,10 +406341,10 @@
       "rung": "codex"
     },
     "sta-fa81945dbae4|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:43.470Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:58.867Z",
       "source": "06f1029f9870",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "sta-ca59e49aacef|de|fr": {
       "attempts": 1,
@@ -423962,8 +423975,8 @@
       "rung": "codex"
     },
     "company-62hhr8|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-21T07:51:05.069Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:18.593Z",
       "source": "e0b8da094f54",
       "rung": "codex"
     },
@@ -423974,8 +423987,8 @@
       "rung": "codex"
     },
     "company-62hhr8|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-21T07:51:03.771Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:14.577Z",
       "source": "e0b8da094f54",
       "rung": "codex"
     },
@@ -424076,8 +424089,8 @@
       "rung": "codex"
     },
     "company-62hhr8|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-21T07:51:09.601Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:11.628Z",
       "source": "e0b8da094f54",
       "rung": "codex"
     },
@@ -427178,8 +427191,8 @@
       "rung": "codex"
     },
     "fachkraft-9e868b3eb06f|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-20T07:26:11.390Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:55.390Z",
       "source": "c97c750fd49f",
       "rung": "codex"
     },
@@ -427214,8 +427227,8 @@
       "rung": "codex"
     },
     "fachkraft-9e868b3eb06f|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-20T07:26:01.294Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:59.597Z",
       "source": "c97c750fd49f",
       "rung": "codex"
     },
@@ -427262,8 +427275,8 @@
       "rung": "codex"
     },
     "fachkraft-9e868b3eb06f|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-20T07:26:08.058Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:58.867Z",
       "source": "c97c750fd49f",
       "rung": "codex"
     },
@@ -429014,8 +429027,8 @@
       "rung": "mozhiDdg"
     },
     "company-ohukew|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-21T07:51:10.446Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:14.577Z",
       "source": "de3ecea447f0",
       "rung": "codex"
     },
@@ -429032,8 +429045,8 @@
       "rung": "mozhiDdg"
     },
     "company-ohukew|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-21T07:51:11.156Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:18.593Z",
       "source": "de3ecea447f0",
       "rung": "codex"
     },
@@ -429068,8 +429081,8 @@
       "rung": "mozhiDdg"
     },
     "company-ohukew|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-21T07:51:15.151Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:11.628Z",
       "source": "de3ecea447f0",
       "rung": "codex"
     },
@@ -448526,14 +448539,14 @@
       "rung": "myMemory"
     },
     "fachkraft-b0ff6317b61f|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-20T07:25:52.930Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:46.753Z",
       "source": "3f22f9ae8138",
       "rung": "codex"
     },
     "fachkraft-b0ff6317b61f|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-20T07:25:53.253Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:46.486Z",
       "source": "3f22f9ae8138",
       "rung": "codex"
     },
@@ -448550,8 +448563,8 @@
       "rung": "myMemory"
     },
     "fachkraft-b0ff6317b61f|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-20T07:26:05.050Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T08:15:47.110Z",
       "source": "3f22f9ae8138",
       "rung": "codex"
     },
@@ -457250,8 +457263,8 @@
       "rung": "codex"
     },
     "srg-ssr-e1cba656b011|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-11T00:45:05.753Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-28T08:15:53.336Z",
       "source": "7e2280202984",
       "rung": "myMemory"
     },
@@ -473036,22 +473049,22 @@
       "rung": "codex"
     },
     "fachkraft-a6aeb9cba565|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T08:02:28.028Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:59.600Z",
       "source": "314eee2d503b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-a6aeb9cba565|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T08:02:28.983Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:04.748Z",
       "source": "314eee2d503b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-a6aeb9cba565|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T08:02:30.001Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:08.394Z",
       "source": "314eee2d503b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-557c2941936c|de|en": {
       "attempts": 1,
@@ -498392,22 +498405,22 @@
       "rung": "deepl"
     },
     "postauto-4a548801b477|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-02T23:55:04.107Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:59.600Z",
       "source": "614c7053226b",
-      "rung": "deepl"
+      "rung": "codex"
     },
     "postauto-4a548801b477|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-02T23:55:04.355Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:04.748Z",
       "source": "614c7053226b",
-      "rung": "deepl"
+      "rung": "codex"
     },
     "postauto-4a548801b477|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-02T23:55:04.560Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:08.394Z",
       "source": "614c7053226b",
-      "rung": "deepl"
+      "rung": "codex"
     },
     "confederazione-ticino-73a4739f5eb6|de|en": {
       "attempts": 1,
@@ -508766,20 +508779,20 @@
       "rung": "codex"
     },
     "fachkraft-494edb88f6a3|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T22:59:33.590Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:59.600Z",
       "source": "5a3eac352214",
       "rung": "codex"
     },
     "fachkraft-494edb88f6a3|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T22:59:44.674Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:04.748Z",
       "source": "5a3eac352214",
       "rung": "codex"
     },
     "fachkraft-494edb88f6a3|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T22:59:55.502Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:08.394Z",
       "source": "5a3eac352214",
       "rung": "codex"
     },
@@ -510068,16 +510081,16 @@
       "rung": "azure"
     },
     "fachkraft-cc855256c299|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-22T15:36:09.151Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:59.600Z",
       "source": "3a08f6b0776c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-cc855256c299|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-22T15:36:10.132Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:04.748Z",
       "source": "3a08f6b0776c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-0e3c2772a734|de|en": {
       "attempts": 1,
@@ -510086,10 +510099,10 @@
       "rung": "azure"
     },
     "fachkraft-cc855256c299|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-22T15:36:11.125Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:08.394Z",
       "source": "3a08f6b0776c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-0e3c2772a734|de|it": {
       "attempts": 1,
@@ -511028,8 +511041,8 @@
       "rung": "codex"
     },
     "mobiliar-d282adcf6d10|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-03T22:00:14.801Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:04.748Z",
       "source": "e9b2c8cac76b",
       "rung": "codex"
     },
@@ -511040,8 +511053,8 @@
       "rung": "codex"
     },
     "mobiliar-d282adcf6d10|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-03T22:00:21.251Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:08.060Z",
       "source": "e9b2c8cac76b",
       "rung": "codex"
     },
@@ -511082,8 +511095,8 @@
       "rung": "codex"
     },
     "mobiliar-d282adcf6d10|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-03T22:00:31.958Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:08.394Z",
       "source": "e9b2c8cac76b",
       "rung": "codex"
     },
@@ -511538,8 +511551,8 @@
       "rung": "codex"
     },
     "sta-d9ad3515f155|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-05T01:27:25.302Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:55.389Z",
       "source": "eb94c0c932ea",
       "rung": "codex"
     },
@@ -511574,8 +511587,8 @@
       "rung": "codex"
     },
     "sta-d9ad3515f155|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-05T01:27:17.196Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:52.245Z",
       "source": "eb94c0c932ea",
       "rung": "codex"
     },
@@ -511622,8 +511635,8 @@
       "rung": "codex"
     },
     "sta-d9ad3515f155|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-05T01:27:30.711Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:58.867Z",
       "source": "eb94c0c932ea",
       "rung": "codex"
     },
@@ -539486,8 +539499,8 @@
       "rung": "codex"
     },
     "company-a1v8wd|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-15T20:58:00.756Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:52.246Z",
       "source": "3da2f939cc93",
       "rung": "codex"
     },
@@ -539498,8 +539511,8 @@
       "rung": "codex"
     },
     "company-a1v8wd|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-15T20:58:09.491Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:58.867Z",
       "source": "3da2f939cc93",
       "rung": "codex"
     },
@@ -539534,8 +539547,8 @@
       "rung": "codex"
     },
     "company-7vit0x|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:48:04.292Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:37.342Z",
       "source": "52752be88776",
       "rung": "codex"
     },
@@ -539558,8 +539571,8 @@
       "rung": "codex"
     },
     "company-a1v8wd|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-15T20:58:11.080Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:55.390Z",
       "source": "3da2f939cc93",
       "rung": "codex"
     },
@@ -539600,8 +539613,8 @@
       "rung": "myMemory"
     },
     "company-7vit0x|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:48:09.158Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:38.324Z",
       "source": "52752be88776",
       "rung": "codex"
     },
@@ -539648,8 +539661,8 @@
       "rung": "codex"
     },
     "company-7vit0x|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:48:01.064Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:38.924Z",
       "source": "52752be88776",
       "rung": "codex"
     },
@@ -542780,8 +542793,8 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-593c771cc58c|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:48:37.284Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:46.487Z",
       "source": "ffff5bfe48c7",
       "rung": "codex"
     },
@@ -542852,8 +542865,8 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-593c771cc58c|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:48:40.948Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:46.753Z",
       "source": "ffff5bfe48c7",
       "rung": "codex"
     },
@@ -542924,8 +542937,8 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-593c771cc58c|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:48:42.905Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:15:47.110Z",
       "source": "ffff5bfe48c7",
       "rung": "codex"
     },
@@ -546368,10 +546381,10 @@
       "rung": "codex"
     },
     "fachkraft-5ea087a142e9|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T15:36:53.031Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:58.867Z",
       "source": "72096ceb7525",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-44f4aa2b5879|de|fr": {
       "attempts": 1,
@@ -546398,10 +546411,10 @@
       "rung": "codex"
     },
     "fachkraft-5ea087a142e9|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T15:36:51.905Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:46.754Z",
       "source": "72096ceb7525",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-44f4aa2b5879|de|en": {
       "attempts": 1,
@@ -546458,10 +546471,10 @@
       "rung": "codex"
     },
     "fachkraft-5ea087a142e9|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T15:36:53.922Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:47.110Z",
       "source": "72096ceb7525",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "company-ke7u75|de|it": {
       "attempts": 1,
@@ -554552,10 +554565,10 @@
       "rung": "myMemory"
     },
     "seco-jobroom-3238771d-a48b-4668-850b-5dadd7461e23|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-16T03:43:04.426Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:08.060Z",
       "source": "bbf3cfb55ab9",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "seco-jobroom-3b970283-00b2-4c01-9869-0e37ac3ce58c|de|en": {
       "attempts": 1,
@@ -554720,22 +554733,22 @@
       "rung": "myMemory"
     },
     "seco-jobroom-a26ae24e-53f0-4a4b-b6e0-d4380fb4ff49|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-16T03:43:34.219Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:08.060Z",
       "source": "a7f509af975d",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "seco-jobroom-a26ae24e-53f0-4a4b-b6e0-d4380fb4ff49|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-16T03:43:35.870Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:11.628Z",
       "source": "a7f509af975d",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "seco-jobroom-a26ae24e-53f0-4a4b-b6e0-d4380fb4ff49|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-16T03:43:36.526Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:18.593Z",
       "source": "a7f509af975d",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "seco-jobroom-4e49d37f-7594-4a4d-b293-4ee7a85b2e76|de|en": {
       "attempts": 1,
@@ -578492,8 +578505,8 @@
       "rung": "codex"
     },
     "postauto-6c4680ee5de9|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-18T07:02:57.702Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:46.754Z",
       "source": "480e9b0ac5b5",
       "rung": "codex"
     },
@@ -578510,8 +578523,8 @@
       "rung": "codex"
     },
     "postauto-6c4680ee5de9|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-18T07:03:06.439Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:47.110Z",
       "source": "480e9b0ac5b5",
       "rung": "codex"
     },
@@ -578564,8 +578577,8 @@
       "rung": "codex"
     },
     "postauto-6c4680ee5de9|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-18T07:03:09.507Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:46.487Z",
       "source": "480e9b0ac5b5",
       "rung": "codex"
     },
@@ -579740,8 +579753,8 @@
       "rung": "mozhiDdg"
     },
     "postauto-470735d94766|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-18T07:05:47.616Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:04.587Z",
       "source": "84f72d478814",
       "rung": "codex"
     },
@@ -579806,8 +579819,8 @@
       "rung": "mozhiDdg"
     },
     "postauto-470735d94766|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-18T07:05:48.688Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:59.571Z",
       "source": "84f72d478814",
       "rung": "codex"
     },
@@ -579854,8 +579867,8 @@
       "rung": "mozhiDdg"
     },
     "postauto-470735d94766|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-18T07:06:02.083Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:07.375Z",
       "source": "84f72d478814",
       "rung": "codex"
     },
@@ -582092,20 +582105,20 @@
       "rung": "mozhiDdg"
     },
     "company-b838yb|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:51:03.771Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:08.060Z",
       "source": "415c351ac4cf",
       "rung": "codex"
     },
     "company-b838yb|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:51:09.600Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:11.628Z",
       "source": "415c351ac4cf",
       "rung": "codex"
     },
     "company-b838yb|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-21T07:51:05.069Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:18.593Z",
       "source": "415c351ac4cf",
       "rung": "codex"
     },
@@ -622346,22 +622359,22 @@
       "rung": "myMemory"
     },
     "company-9cki28|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-19T14:11:35.138Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:08.060Z",
       "source": "48c03f34a891",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-9cki28|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-19T14:11:35.138Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:11.628Z",
       "source": "48c03f34a891",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-9cki28|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-19T14:11:35.139Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:18.593Z",
       "source": "48c03f34a891",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-pz62dm|fr|it": {
       "attempts": 3,
@@ -633428,14 +633441,14 @@
       "rung": "myMemory"
     },
     "seco-jobroom-d4924037-ce1a-4906-aa0a-e5ada900f876|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T20:06:26.061Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:17:06.113Z",
       "source": "42ffd69b4d53",
-      "rung": "mozhiDdg"
+      "rung": "myMemory"
     },
     "seco-jobroom-d4924037-ce1a-4906-aa0a-e5ada900f876|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-21T07:46:34.300Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:13.100Z",
       "source": "42ffd69b4d53",
       "rung": "codex"
     },
@@ -633500,8 +633513,8 @@
       "rung": "codex"
     },
     "seco-jobroom-d4924037-ce1a-4906-aa0a-e5ada900f876|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-21T07:46:41.177Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:59.571Z",
       "source": "42ffd69b4d53",
       "rung": "codex"
     },
@@ -633740,8 +633753,8 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-e3c498e15461|fr|de": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:29:47.769Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:28.624Z",
       "source": "5d285367ec5d",
       "rung": "mozhiDdg"
     },
@@ -633950,10 +633963,10 @@
       "rung": "codex"
     },
     "buehler-ed08937c2921|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:30:18.243Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:47.849Z",
       "source": "b4ff6c39a1a8",
-      "rung": "unserved"
+      "rung": "myMemory"
     },
     "volg-fenaco-7c66bf4c3f49|de|fr": {
       "attempts": 1,
@@ -633986,8 +633999,8 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-e3c498e15461|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:29:53.561Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:15:33.310Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -634256,10 +634269,10 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-38db781f1116|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:02.431Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:16.679Z",
       "source": "7e2ccab41bc6",
-      "rung": "unserved"
+      "rung": "myMemory"
     },
     "liebherr-46f10978ec2d|fr|en": {
       "attempts": 2,
@@ -634346,8 +634359,8 @@
       "rung": "codex"
     },
     "umantis-schaffhausen-schulen-2461|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-27T21:46:04.276Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:14.578Z",
       "source": "222c707b127e",
       "rung": "codex"
     },
@@ -634760,10 +634773,10 @@
       "rung": "codex"
     },
     "srg-ssr-4dadc158e37c|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:01.620Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:15.847Z",
       "source": "b8e76eca1cfc",
-      "rung": "google"
+      "rung": "myMemory"
     },
     "sta-03662a4538d3|de|it": {
       "attempts": 1,
@@ -634910,10 +634923,10 @@
       "rung": "codex"
     },
     "axpo-group-f8f237865aa6|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:04.227Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:28.217Z",
       "source": "6c8daff58fce",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "hoval-9fca098cf8c0|de|en": {
       "attempts": 1,
@@ -634922,10 +634935,10 @@
       "rung": "codex"
     },
     "axpo-group-f8f237865aa6|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:03.261Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:22.397Z",
       "source": "6c8daff58fce",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "ems-chemie-aaa43ee5989c|de|en": {
       "attempts": 2,
@@ -634982,10 +634995,10 @@
       "rung": "codex"
     },
     "axpo-group-f8f237865aa6|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:05.268Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:28.268Z",
       "source": "6c8daff58fce",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-7a993162db02|de|en": {
       "attempts": 1,
@@ -635210,8 +635223,8 @@
       "rung": "codex"
     },
     "nord-anglia-8af166a43eb0|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:07.253Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:23.397Z",
       "source": "197df22bf209",
       "rung": "unserved"
     },
@@ -635222,16 +635235,16 @@
       "rung": "codex"
     },
     "volksschule-luzern-17d44b4b29ba|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:06.252Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:22.397Z",
       "source": "7c872355cf9b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-0eb4441203dc|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:09.237Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:22.397Z",
       "source": "bd378e967a0d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-c09bcd675bd2|de|en": {
       "attempts": 1,
@@ -635252,16 +635265,16 @@
       "rung": "codex"
     },
     "volksschule-luzern-17d44b4b29ba|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:07.580Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:28.220Z",
       "source": "7c872355cf9b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-0eb4441203dc|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:10.213Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:28.220Z",
       "source": "bd378e967a0d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-c09bcd675bd2|de|fr": {
       "attempts": 1,
@@ -635282,16 +635295,16 @@
       "rung": "codex"
     },
     "volksschule-luzern-17d44b4b29ba|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:08.270Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:28.268Z",
       "source": "7c872355cf9b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-0eb4441203dc|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:11.272Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:28.268Z",
       "source": "bd378e967a0d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-c09bcd675bd2|de|it": {
       "attempts": 1,
@@ -635630,10 +635643,10 @@
       "rung": "codex"
     },
     "seco-jobroom-f2f4e836-b72a-46e4-8ebf-7e31173bea48|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:18.920Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:24.222Z",
       "source": "5cb01ec6aa2c",
-      "rung": "unserved"
+      "rung": "myMemory"
     },
     "seco-jobroom-f2f4e836-b72a-46e4-8ebf-7e31173bea48|de|fr": {
       "attempts": 1,
@@ -635684,16 +635697,16 @@
       "rung": "mozhiDdg"
     },
     "seco-jobroom-ac1bb02c-07b5-49a4-ad12-65dff19b68b7|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:17.326Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:23.966Z",
       "source": "896686ac41c7",
       "rung": "unserved"
     },
     "seco-jobroom-2f181814-22af-4ac7-b5c1-8e81d0e25bc8|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:19.584Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:29.985Z",
       "source": "41082b122df0",
-      "rung": "mozhiDdg"
+      "rung": "myMemory"
     },
     "seco-jobroom-6826d2fa-89d7-44bb-914f-586347ac3521|de|fr": {
       "attempts": 1,
@@ -635930,8 +635943,8 @@
       "rung": "codex"
     },
     "unibe-10d0b4527d30|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-23T23:31:27.949Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T08:16:30.301Z",
       "source": "c6cd178e72ef",
       "rung": "unserved"
     },
@@ -641073,8 +641086,8 @@
     },
     "zuercherconsulting-ch-2bfbea7926e7|de|en": {
       "attempts": 1,
-      "lastAttemptAt": "2026-12-22T02:25:32.368Z",
-      "source": "0cec105db59b",
+      "lastAttemptAt": "2026-12-28T08:16:22.398Z",
+      "source": "4a98de4c1e63",
       "rung": "codex"
     },
     "zuercherconsulting-ch-58beb30f15ba|de|it": {
@@ -641085,8 +641098,8 @@
     },
     "zuercherconsulting-ch-2bfbea7926e7|de|it": {
       "attempts": 1,
-      "lastAttemptAt": "2026-12-22T02:25:36.380Z",
-      "source": "0cec105db59b",
+      "lastAttemptAt": "2026-12-28T08:16:28.268Z",
+      "source": "4a98de4c1e63",
       "rung": "codex"
     },
     "zuercherconsulting-ch-7d4a96356a8e|de|it": {
@@ -641151,8 +641164,8 @@
     },
     "zuercherconsulting-ch-2bfbea7926e7|de|fr": {
       "attempts": 1,
-      "lastAttemptAt": "2026-12-22T02:25:45.375Z",
-      "source": "0cec105db59b",
+      "lastAttemptAt": "2026-12-28T08:16:28.221Z",
+      "source": "4a98de4c1e63",
       "rung": "codex"
     },
     "zuercherconsulting-ch-7d4a96356a8e|de|fr": {
@@ -642602,8 +642615,8 @@
       "rung": "codex"
     },
     "company-o3042b|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-22T07:49:56.153Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:33.845Z",
       "source": "a43157d72705",
       "rung": "codex"
     },
@@ -644978,10 +644991,10 @@
       "rung": "mozhiDdg"
     },
     "denner-b1658c12a43b|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T00:09:02.335Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:26.569Z",
       "source": "f006d26239e5",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "denner-88409b012784|de|fr": {
       "attempts": 1,
@@ -645038,10 +645051,10 @@
       "rung": "myMemory"
     },
     "denner-b1658c12a43b|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T00:09:09.824Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:19.671Z",
       "source": "f006d26239e5",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "denner-88409b012784|de|it": {
       "attempts": 1,
@@ -645080,10 +645093,10 @@
       "rung": "myMemory"
     },
     "denner-b1658c12a43b|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T00:09:14.769Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:10.317Z",
       "source": "f006d26239e5",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "denner-88409b012784|de|en": {
       "attempts": 1,
@@ -647150,10 +647163,10 @@
       "rung": "myMemory"
     },
     "gz-dielsdorf-4fcb60ce98c9|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T07:41:33.830Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:33.846Z",
       "source": "1c2920bc32ef",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "unibe-c75784cab63f|de|en": {
       "attempts": 1,
@@ -655502,22 +655515,22 @@
       "rung": "mozhiDdg"
     },
     "company-w9llud|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T23:26:52.785Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.604Z",
       "source": "3df0f9195402",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "company-w9llud|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T23:26:53.777Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.151Z",
       "source": "3df0f9195402",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "company-w9llud|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-23T23:26:54.792Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:33.846Z",
       "source": "3df0f9195402",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "stadt-winterthur-8693|de|en": {
       "attempts": 1,
@@ -657134,22 +657147,22 @@
       "rung": "myMemory"
     },
     "ksml-5bd0abab3980|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T06:48:52.745Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.604Z",
       "source": "60a6ae547652",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "ksml-5bd0abab3980|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T06:48:53.963Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.151Z",
       "source": "60a6ae547652",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "ksml-5bd0abab3980|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T06:48:55.039Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:33.846Z",
       "source": "60a6ae547652",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "ksml-e73fc1beeaac|de|it": {
       "attempts": 1,
@@ -657758,10 +657771,10 @@
       "rung": "myMemory"
     },
     "ruag-ag-b9416fb4297b|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:05:53.146Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:15:38.923Z",
       "source": "875050fe08a8",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "ruag-ag-a1862ffcdcd9|de|fr": {
       "attempts": 1,
@@ -658916,40 +658929,40 @@
       "rung": "mozhiDdg"
     },
     "coople-com-ebf445e3e94b|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:08:43.849Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "88f9995d822d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-ebf445e3e94b|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:08:44.954Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.151Z",
       "source": "88f9995d822d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-ebf445e3e94b|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:08:46.000Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:33.846Z",
       "source": "88f9995d822d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-a6c7ebf987c6|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:08:46.861Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "8a04e7fc6780",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-a6c7ebf987c6|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:08:47.963Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.151Z",
       "source": "8a04e7fc6780",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-a6c7ebf987c6|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:08:48.945Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.522Z",
       "source": "8a04e7fc6780",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-e88041c73881|de|en": {
       "attempts": 1,
@@ -660134,10 +660147,10 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-362d5fe1b6d1|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T15:22:35.926Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:22.402Z",
       "source": "efef679a4fe8",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-f774ce02382d|de|en": {
       "attempts": 1,
@@ -660398,20 +660411,20 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-792434051b3a|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:32.944Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:22.402Z",
       "source": "90dd14266071",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-792434051b3a|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:31.912Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:22.402Z",
       "source": "90dd14266071",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-792434051b3a|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:34.172Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:22.402Z",
       "source": "90dd14266071",
       "rung": "codex"
     },
@@ -660560,22 +660573,22 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-3ebf66923f82|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:10:47.064Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:22.402Z",
       "source": "0dc92aa4a22c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-3ebf66923f82|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:10:47.064Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:22.402Z",
       "source": "0dc92aa4a22c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-3ebf66923f82|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:10:47.064Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:22.403Z",
       "source": "0dc92aa4a22c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-7d885eb665c5|de|en": {
       "attempts": 1,
@@ -661604,22 +661617,22 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-a7a0c8ffa278|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:11:33.064Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.222Z",
       "source": "130e6a6e3ae5",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-a7a0c8ffa278|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:11:33.064Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.222Z",
       "source": "130e6a6e3ae5",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-a7a0c8ffa278|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:11:33.065Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.222Z",
       "source": "130e6a6e3ae5",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-73fcf04ae67e|de|en": {
       "attempts": 1,
@@ -661910,22 +661923,22 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-4b5f30742809|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:11:40.071Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.395Z",
       "source": "aa3e91e8b68c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-4b5f30742809|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:11:41.062Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.333Z",
       "source": "aa3e91e8b68c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-4b5f30742809|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:11:42.068Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.522Z",
       "source": "aa3e91e8b68c",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-64c4b09730ae|de|en": {
       "attempts": 1,
@@ -661958,14 +661971,14 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-b12d85f197e8|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:32.944Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:45.395Z",
       "source": "c3be10e8b842",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-b12d85f197e8|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:31.912Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:53.333Z",
       "source": "c3be10e8b842",
       "rung": "codex"
     },
@@ -661976,8 +661989,8 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-b12d85f197e8|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:34.172Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:45.522Z",
       "source": "c3be10e8b842",
       "rung": "codex"
     },
@@ -662858,22 +662871,22 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-4dd12e63493a|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:12:14.066Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.395Z",
       "source": "ff35066f5b7d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-4dd12e63493a|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:12:14.066Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.333Z",
       "source": "ff35066f5b7d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-4dd12e63493a|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:12:14.066Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:05.081Z",
       "source": "ff35066f5b7d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-67d72de80866|de|en": {
       "attempts": 1,
@@ -663224,22 +663237,22 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-a658ce42d6b1|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:12:24.089Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.518Z",
       "source": "716e8ebe4bf9",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-a658ce42d6b1|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:12:24.089Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.333Z",
       "source": "716e8ebe4bf9",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-a658ce42d6b1|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:12:24.089Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:05.081Z",
       "source": "716e8ebe4bf9",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-9ee418089fa0|de|en": {
       "attempts": 1,
@@ -663386,16 +663399,16 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-75e494e1ec5d|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T15:22:39.907Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "43b82b013642",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-75e494e1ec5d|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T15:22:40.920Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "43b82b013642",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-8be571695967|de|en": {
       "attempts": 1,
@@ -663410,10 +663423,10 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-75e494e1ec5d|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T15:22:41.923Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "43b82b013642",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-8be571695967|de|it": {
       "attempts": 1,
@@ -665168,22 +665181,22 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-d934f1b9de11|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:13:18.195Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "cfc5c401a8e2",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-d934f1b9de11|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:13:18.195Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "cfc5c401a8e2",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-d934f1b9de11|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:13:18.195Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.608Z",
       "source": "cfc5c401a8e2",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-807ccafaf36a|de|en": {
       "attempts": 1,
@@ -666434,16 +666447,16 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-f924c025a970|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:14:07.167Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "d85577a7752e",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-f924c025a970|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:14:07.167Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "d85577a7752e",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-e5f33fc4efb0|de|it": {
       "attempts": 1,
@@ -666452,10 +666465,10 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-f924c025a970|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:14:08.181Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "d85577a7752e",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-038fe4a30ffb|de|en": {
       "attempts": 2,
@@ -666644,14 +666657,14 @@
       "rung": "mozhiDdg"
     },
     "chrampfcheibe-ch-2-5a54fc83509b|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:21.135Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.611Z",
       "source": "31a64ce9a1a9",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-5a54fc83509b|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:21.135Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.611Z",
       "source": "31a64ce9a1a9",
       "rung": "codex"
     },
@@ -667526,16 +667539,16 @@
       "rung": "mozhiDdg"
     },
     "seco-jobroom-704bcdb6-650b-4f19-9356-f062a3d52353|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:16:05.415Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.519Z",
       "source": "458dccc08910",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "seco-jobroom-704bcdb6-650b-4f19-9356-f062a3d52353|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T16:16:05.416Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:05.081Z",
       "source": "458dccc08910",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "seco-jobroom-91d9822c-d23a-49ff-82f0-a500920d3023|de|en": {
       "attempts": 1,
@@ -668186,22 +668199,22 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-a4a4237f7976|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T23:24:14.872Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.605Z",
       "source": "17d93895d2d0",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-a4a4237f7976|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T23:24:15.758Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.152Z",
       "source": "17d93895d2d0",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-a4a4237f7976|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T23:24:16.533Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.522Z",
       "source": "17d93895d2d0",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-550993e0c0e6|de|en": {
       "attempts": 1,
@@ -668294,20 +668307,20 @@
       "rung": "myMemory"
     },
     "chrampfcheibe-ch-2-c13b58e298d7|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:36.334Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.608Z",
       "source": "04dc6b8e1c24",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-c13b58e298d7|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:37.724Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.608Z",
       "source": "04dc6b8e1c24",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-c13b58e298d7|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-25T23:00:34.173Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "04dc6b8e1c24",
       "rung": "codex"
     },
@@ -670412,22 +670425,22 @@
       "rung": "codex"
     },
     "coople-com-0c02b473575f|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T23:30:07.381Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.519Z",
       "source": "65fdd1db78f0",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-0c02b473575f|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T23:30:08.374Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:04.586Z",
       "source": "65fdd1db78f0",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "coople-com-0c02b473575f|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-24T23:30:09.393Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:05.081Z",
       "source": "65fdd1db78f0",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "sta-57dcd1167431|de|en": {
       "attempts": 1,
@@ -673376,22 +673389,22 @@
       "rung": "mozhiDdg"
     },
     "absolut-liv-ch-b3f95d6de771|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T07:59:43.104Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:59.571Z",
       "source": "c61f5161f837",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "absolut-liv-ch-b3f95d6de771|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T07:59:44.072Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:04.586Z",
       "source": "c61f5161f837",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "absolut-liv-ch-b3f95d6de771|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T07:59:45.075Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:07.375Z",
       "source": "c61f5161f837",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "fachkraft-8add8b8109aa|de|en": {
       "attempts": 1,
@@ -674102,22 +674115,22 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-d2a45396ea33|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:03.107Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.395Z",
       "source": "f64351d41a0f",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-d2a45396ea33|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:04.378Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.333Z",
       "source": "f64351d41a0f",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-d2a45396ea33|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:04.992Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:45.522Z",
       "source": "f64351d41a0f",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-0d80662d9922|de|en": {
       "attempts": 1,
@@ -674138,40 +674151,40 @@
       "rung": "myMemory"
     },
     "chrampfcheibe-ch-2-29955f31b232|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:09.199Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.519Z",
       "source": "4c408065fc04",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-29955f31b232|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:10.270Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:04.586Z",
       "source": "4c408065fc04",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-29955f31b232|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:11.142Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:05.081Z",
       "source": "4c408065fc04",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-52ea3eda3e70|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:12.046Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "fba6cfdefc06",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-52ea3eda3e70|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:13.245Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "fba6cfdefc06",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-52ea3eda3e70|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T15:19:13.941Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "fba6cfdefc06",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "chrampfcheibe-ch-2-f1ed0a54ae34|de|en": {
       "attempts": 2,
@@ -675026,14 +675039,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-1f5d69c878b9|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:06.104Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.269Z",
       "source": "ec000516c5ef",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-7eafbd3822b4|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:06.104Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.270Z",
       "source": "ec000516c5ef",
       "rung": "codex"
     },
@@ -675092,14 +675105,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-1f5d69c878b9|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:14.967Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.269Z",
       "source": "ec000516c5ef",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-7eafbd3822b4|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:14.967Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.270Z",
       "source": "ec000516c5ef",
       "rung": "codex"
     },
@@ -675140,14 +675153,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-1f5d69c878b9|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:16.285Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.269Z",
       "source": "ec000516c5ef",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-7eafbd3822b4|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:16.285Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:28.269Z",
       "source": "ec000516c5ef",
       "rung": "codex"
     },
@@ -675158,14 +675171,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-abf3358e22b4|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:16.285Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.608Z",
       "source": "cfc5c401a8e2",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-4857a4e67ee1|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:16.286Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.154Z",
       "source": "31a64ce9a1a9",
       "rung": "codex"
     },
@@ -675194,14 +675207,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-abf3358e22b4|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:23.200Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.608Z",
       "source": "cfc5c401a8e2",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-4857a4e67ee1|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:23.201Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:42.154Z",
       "source": "31a64ce9a1a9",
       "rung": "codex"
     },
@@ -675224,8 +675237,8 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-abf3358e22b4|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-25T22:58:25.557Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.608Z",
       "source": "cfc5c401a8e2",
       "rung": "codex"
     },
@@ -675710,8 +675723,8 @@
       "rung": "codex"
     },
     "pkb-private-bank-7b27f3102fe9|it|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T07:26:59.292Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:16.636Z",
       "source": "89fa7cedc971",
       "rung": "mozhiYandex"
     },
@@ -675758,14 +675771,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-72026ad6616f|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:30.673Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "b22a5a0b264e",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-8921f44b074f|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:30.673Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.610Z",
       "source": "d85577a7752e",
       "rung": "codex"
     },
@@ -675842,14 +675855,14 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-72026ad6616f|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:41.323Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "b22a5a0b264e",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-8921f44b074f|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:41.323Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.611Z",
       "source": "d85577a7752e",
       "rung": "codex"
     },
@@ -675866,20 +675879,20 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-72026ad6616f|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:47.332Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.609Z",
       "source": "b22a5a0b264e",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-8921f44b074f|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:47.332Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.610Z",
       "source": "d85577a7752e",
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-664908da4faa|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:47.332Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.611Z",
       "source": "31a64ce9a1a9",
       "rung": "codex"
     },
@@ -675890,8 +675903,8 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-664908da4faa|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-26T14:29:50.405Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:37.611Z",
       "source": "31a64ce9a1a9",
       "rung": "codex"
     },
@@ -676604,8 +676617,8 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-07aa440eafec|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-27T07:24:32.915Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.518Z",
       "source": "716e8ebe4bf9",
       "rung": "codex"
     },
@@ -676646,8 +676659,8 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-07aa440eafec|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-27T07:24:35.865Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:16:53.333Z",
       "source": "716e8ebe4bf9",
       "rung": "codex"
     },
@@ -676754,8 +676767,8 @@
       "rung": "codex"
     },
     "chrampfcheibe-ch-2-07aa440eafec|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-27T07:24:55.945Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T08:17:05.081Z",
       "source": "716e8ebe4bf9",
       "rung": "codex"
     },
@@ -677700,6 +677713,1680 @@
       "lastAttemptAt": "2026-12-27T18:46:46.703Z",
       "source": "89dad84c01b2",
       "rung": "unserved"
+    },
+    "company-ernuv4|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.062Z",
+      "source": "818243168c0f",
+      "rung": "codex"
+    },
+    "gz-dielsdorf-36fb3d673518|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.062Z",
+      "source": "abf5c25165ce",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ed9e4c610d7b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.062Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-028abc35c4db|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.062Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ffa085eea621|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f44523324968|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "90dd14266071",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ce6d05e0b60c|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-71f577cf5ac8|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-b9b761768db0|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-98dd3b3fb6d9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-489d284f575a|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-23b056bbb1f9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.063Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-829ece11ff45|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.064Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-43c4c6b704fb|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:35.064Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "company-ernuv4|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.852Z",
+      "source": "818243168c0f",
+      "rung": "codex"
+    },
+    "gz-dielsdorf-36fb3d673518|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.856Z",
+      "source": "abf5c25165ce",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ed9e4c610d7b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.856Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-028abc35c4db|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.857Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ffa085eea621|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.857Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f44523324968|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.857Z",
+      "source": "90dd14266071",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ce6d05e0b60c|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-71f577cf5ac8|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-b9b761768db0|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-98dd3b3fb6d9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-489d284f575a|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-23b056bbb1f9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-829ece11ff45|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-43c4c6b704fb|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.858Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-bf2ec2955a19|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-bf2ec2955a19|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ff6ae3c34f04|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ff6ae3c34f04|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f5f329a8064c|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f5f329a8064c|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7c904480db47|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7c904480db47|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-32530a5fe484|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.861Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-32530a5fe484|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.862Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c39d92b97116|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.862Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c39d92b97116|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:42.862Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "gz-dielsdorf-5a39157be471|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:44.623Z",
+      "source": "df468431dfcd",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ed9e4c610d7b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:44.624Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-028abc35c4db|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:44.624Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ffa085eea621|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:44.624Z",
+      "source": "a6b11f831cac",
+      "rung": "codex"
+    },
+    "company-ernuv4|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:45.242Z",
+      "source": "818243168c0f",
+      "rung": "codex"
+    },
+    "gz-dielsdorf-36fb3d673518|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:45.243Z",
+      "source": "abf5c25165ce",
+      "rung": "codex"
+    },
+    "gz-dielsdorf-e43795cfd20a|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:45.243Z",
+      "source": "eda3eb4aba46",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-678b39a1e68b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:49.894Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8c5a402b7dd3|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:49.894Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6cc12e367050|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:49.894Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-324ee55cf90c|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "efef679a4fe8",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f44523324968|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "90dd14266071",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ce6d05e0b60c|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-71f577cf5ac8|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-b9b761768db0|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-98dd3b3fb6d9|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-489d284f575a|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-23b056bbb1f9|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-829ece11ff45|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-43c4c6b704fb|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-bf2ec2955a19|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ff6ae3c34f04|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f5f329a8064c|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7c904480db47|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.755Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-32530a5fe484|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.756Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c39d92b97116|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:50.756Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-678b39a1e68b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.284Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8c5a402b7dd3|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.285Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6cc12e367050|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.285Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-169c6c45d216|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.285Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3291ca2b8b79|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.285Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-54578c70cd75|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.285Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8ba70ef13fc4|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:52.285Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-169c6c45d216|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:54.219Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3291ca2b8b79|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:54.219Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-54578c70cd75|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:54.219Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8ba70ef13fc4|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:54.219Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-bba821c23da3|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "4de5e177015b",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5bdcf340c4e7|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-1647f918bb9c|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-413e9a6c7868|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d2cf77ddd4d9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-797b808fdb41|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-91a2e6a169da|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4748b1732d1b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-634ca277d067|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4581191d6943|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5a82fef5bf6e|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:57.162Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-678b39a1e68b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.729Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8c5a402b7dd3|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.729Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6cc12e367050|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.729Z",
+      "source": "cfbb5b164df9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-169c6c45d216|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.729Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3291ca2b8b79|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.729Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-54578c70cd75|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.730Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8ba70ef13fc4|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:13:58.730Z",
+      "source": "130e6a6e3ae5",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-bba821c23da3|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "4de5e177015b",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5bdcf340c4e7|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-1647f918bb9c|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-413e9a6c7868|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d2cf77ddd4d9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-797b808fdb41|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-91a2e6a169da|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4748b1732d1b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-634ca277d067|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4581191d6943|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5a82fef5bf6e|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:01.200Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-bba821c23da3|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.874Z",
+      "source": "4de5e177015b",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5bdcf340c4e7|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.874Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-1647f918bb9c|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-413e9a6c7868|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d2cf77ddd4d9|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-797b808fdb41|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-91a2e6a169da|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4748b1732d1b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-634ca277d067|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4581191d6943|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5a82fef5bf6e|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:02.875Z",
+      "source": "ec000516c5ef",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5c5385dbd863|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:03.221Z",
+      "source": "43b82b013642",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-29e5bb30bf83|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:03.222Z",
+      "source": "43b82b013642",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5c5385dbd863|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.232Z",
+      "source": "43b82b013642",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-29e5bb30bf83|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.232Z",
+      "source": "43b82b013642",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9ce674f7f159|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.233Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7bcfad239414|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.233Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-adbc7e5aca78|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.233Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-45ccb145c304|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.233Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4f5020fb0f1b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.233Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5c5385dbd863|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "43b82b013642",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-29e5bb30bf83|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "43b82b013642",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9ce674f7f159|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7bcfad239414|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-adbc7e5aca78|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-45ccb145c304|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4f5020fb0f1b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:09.294Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9ce674f7f159|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7bcfad239414|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-adbc7e5aca78|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-45ccb145c304|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4f5020fb0f1b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "b62bdcad223f",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5779a7568ac4|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "a8ae0de8afd2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-b09e1e5111c6|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.389Z",
+      "source": "a8ae0de8afd2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6aff8df0bbc2|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9b520a34336a|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3a4eca23bd30|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c0de8b2c861b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5a6aafeabf45|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-fe1c45892a01|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ee9eeea8b34b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.392Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6ba1215e8d7f|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:10.393Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d092f8c0a75e|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.013Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f0da23ce5d4b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.014Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c4053ee30e2f|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.014Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9a2806525038|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.014Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7fb596c844b9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.014Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5779a7568ac4|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.075Z",
+      "source": "a8ae0de8afd2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-b09e1e5111c6|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "a8ae0de8afd2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6aff8df0bbc2|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9b520a34336a|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3a4eca23bd30|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c0de8b2c861b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5a6aafeabf45|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-fe1c45892a01|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ee9eeea8b34b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6ba1215e8d7f|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.076Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5779a7568ac4|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.167Z",
+      "source": "a8ae0de8afd2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-b09e1e5111c6|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "a8ae0de8afd2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6aff8df0bbc2|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9b520a34336a|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3a4eca23bd30|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c0de8b2c861b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-5a6aafeabf45|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-fe1c45892a01|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ee9eeea8b34b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6ba1215e8d7f|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:16.168Z",
+      "source": "d524f9be551a",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-768b22510879|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.552Z",
+      "source": "86f6a8acfaee",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-489d74700334|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.552Z",
+      "source": "04dc6b8e1c24",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4b8550b33b69|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.552Z",
+      "source": "fba6cfdefc06",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-90460618f907|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.552Z",
+      "source": "fba6cfdefc06",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d092f8c0a75e|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.792Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f0da23ce5d4b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.792Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c4053ee30e2f|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.792Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9a2806525038|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.792Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7fb596c844b9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:20.792Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d092f8c0a75e|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:22.088Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f0da23ce5d4b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:22.090Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c4053ee30e2f|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:22.090Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9a2806525038|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:22.090Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7fb596c844b9|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:22.090Z",
+      "source": "cfc5c401a8e2",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-768b22510879|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:27.112Z",
+      "source": "86f6a8acfaee",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-489d74700334|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:27.112Z",
+      "source": "04dc6b8e1c24",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-768b22510879|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:29.570Z",
+      "source": "86f6a8acfaee",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-489d74700334|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:29.571Z",
+      "source": "04dc6b8e1c24",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4b8550b33b69|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:29.571Z",
+      "source": "fba6cfdefc06",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-90460618f907|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:29.571Z",
+      "source": "fba6cfdefc06",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4b8550b33b69|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.596Z",
+      "source": "fba6cfdefc06",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-90460618f907|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.596Z",
+      "source": "fba6cfdefc06",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-00b91931bbcb|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4a790b5df508|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d954ca80df5b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c81d3cdc129e|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ee3652b85f7e|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c8ec90aff161|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8b2aca7ee7a2|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6a9b047c82d2|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:30.597Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-00b91931bbcb|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.810Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4a790b5df508|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.810Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d954ca80df5b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.811Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c81d3cdc129e|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.811Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ee3652b85f7e|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.811Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c8ec90aff161|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.811Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8b2aca7ee7a2|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.811Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6a9b047c82d2|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.813Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4a59256d8722|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "90dd14266071",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4a59256d8722|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "90dd14266071",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4a59256d8722|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "90dd14266071",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c5311a112f56|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c5311a112f56|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c5311a112f56|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-535d9fa89619|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-535d9fa89619|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-535d9fa89619|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.814Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f6a0b86b406a|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.815Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f6a0b86b406a|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.815Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-f6a0b86b406a|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:31.815Z",
+      "source": "0dc92aa4a22c",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-00b91931bbcb|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-4a790b5df508|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-d954ca80df5b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c81d3cdc129e|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-ee3652b85f7e|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-c8ec90aff161|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-8b2aca7ee7a2|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-6a9b047c82d2|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.447Z",
+      "source": "b22a5a0b264e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9a8b03f01e32|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.639Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-394494727bf5|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.639Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7fa4a668c3ed|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:34.639Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9a8b03f01e32|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.055Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-394494727bf5|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.055Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7fa4a668c3ed|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.055Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-9a8b03f01e32|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-394494727bf5|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-7fa4a668c3ed|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "d85577a7752e",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-894e420ac35a|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-df692503a4e6|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-14a57aa3c2c4|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-25028179edb9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-26949a4640ad|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3017aaeebfed|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:41.216Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-894e420ac35a|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-df692503a4e6|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-14a57aa3c2c4|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-25028179edb9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-26949a4640ad|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "chrampfcheibe-ch-2-3017aaeebfed|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "31a64ce9a1a9",
+      "rung": "codex"
+    },
+    "physioswiss-21933d4234d1|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "58856495c870",
+      "rung": "codex"
+    },
+    "coople-com-afddd582b94d|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.164Z",
+      "source": "b6486bfd4563",
+      "rung": "codex"
+    },
+    "coople-com-2f46dc603a27|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:46.165Z",
+      "source": "fd56f750cc4c",
+      "rung": "codex"
+    },
+    "company-6amf6z|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:14:54.019Z",
+      "source": "fd814d8534b1",
+      "rung": "codex"
+    },
+    "physioswiss-21933d4234d1|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:01.364Z",
+      "source": "58856495c870",
+      "rung": "codex"
+    },
+    "coople-com-afddd582b94d|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:01.364Z",
+      "source": "b6486bfd4563",
+      "rung": "codex"
+    },
+    "coople-com-2f46dc603a27|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:01.364Z",
+      "source": "fd56f750cc4c",
+      "rung": "codex"
+    },
+    "physioswiss-21933d4234d1|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:08.438Z",
+      "source": "58856495c870",
+      "rung": "codex"
+    },
+    "coople-com-afddd582b94d|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:08.438Z",
+      "source": "b6486bfd4563",
+      "rung": "codex"
+    },
+    "coople-com-2f46dc603a27|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:08.438Z",
+      "source": "fd56f750cc4c",
+      "rung": "codex"
+    },
+    "coople-com-21d9e879881f|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:10.316Z",
+      "source": "b5f291284f71",
+      "rung": "codex"
+    },
+    "coople-com-b28766f282fe|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:10.316Z",
+      "source": "164ed988e386",
+      "rung": "codex"
+    },
+    "coople-com-9cefe4b8cacd|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:10.316Z",
+      "source": "690592947f25",
+      "rung": "codex"
+    },
+    "coople-com-847749ed78f9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:10.317Z",
+      "source": "7508b90121f3",
+      "rung": "codex"
+    },
+    "coople-com-e8f071cbcdf9|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:10.317Z",
+      "source": "aee0d5fdc2e1",
+      "rung": "codex"
+    },
+    "lups-88980a6a7c42|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:19.670Z",
+      "source": "6c53068eba87",
+      "rung": "codex"
+    },
+    "ksml-273762257ffa|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:19.670Z",
+      "source": "af5e60a14718",
+      "rung": "codex"
+    },
+    "coople-com-21d9e879881f|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:26.568Z",
+      "source": "b5f291284f71",
+      "rung": "codex"
+    },
+    "coople-com-b28766f282fe|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:26.569Z",
+      "source": "164ed988e386",
+      "rung": "codex"
+    },
+    "coople-com-9cefe4b8cacd|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:26.569Z",
+      "source": "690592947f25",
+      "rung": "codex"
+    },
+    "coople-com-847749ed78f9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:26.569Z",
+      "source": "7508b90121f3",
+      "rung": "codex"
+    },
+    "coople-com-e8f071cbcdf9|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:26.569Z",
+      "source": "aee0d5fdc2e1",
+      "rung": "codex"
+    },
+    "coople-com-21d9e879881f|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:28.274Z",
+      "source": "b5f291284f71",
+      "rung": "codex"
+    },
+    "coople-com-b28766f282fe|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:28.274Z",
+      "source": "164ed988e386",
+      "rung": "codex"
+    },
+    "coople-com-9cefe4b8cacd|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:28.275Z",
+      "source": "690592947f25",
+      "rung": "codex"
+    },
+    "coople-com-847749ed78f9|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:28.275Z",
+      "source": "7508b90121f3",
+      "rung": "codex"
+    },
+    "coople-com-e8f071cbcdf9|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T08:15:28.275Z",
+      "source": "aee0d5fdc2e1",
+      "rung": "codex"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { getCantonLabel } from '../../services/cantonList.ts';
 import { cleanEventText, parsePriceText, withEventPriceSource } from './events-utils.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from './schema-org-values.mjs';
 import { scanMarkupStartTags } from './html-attr.mjs';
@@ -392,13 +393,43 @@ export function withoutAddressPeople(event, source = {}) {
 
 const CATALOG_ORGANIZERS = ['guidle', 'myswitzerland', 'my switzerland', 'ticketcorner', 'ticket corner'];
 
+function performerPlaceNames(event) {
+  return [event?.comune, event?.placeName, event?.venue, event?.address?.locality];
+}
+
+/** Keep source performer entries that do not match the event's own location or catalogue. */
+export function withoutFalseEventPerformers(event, source = {}) {
+  const { performer, ...rest } = event;
+  if (performer == null) return rest;
+  const canton = String(event.canton || event.address?.region || '').trim().toUpperCase();
+  const cantonNames = canton ? ['it', 'en', 'de', 'fr'].map((locale) => getCantonLabel(canton, locale)) : [];
+  const excludedNames = new Set([
+    ...performerPlaceNames(event),
+    event.address?.street,
+    canton,
+    ...cantonNames,
+    source.label,
+    event.sourceName,
+    event.sourceKey,
+  ].map(foldName).filter(Boolean));
+  const isArray = Array.isArray(performer);
+  const performers = (isArray ? performer : [performer]).filter((entry) => {
+    const name = typeof entry === 'string' ? entry : entry?.name;
+    return typeof name === 'string'
+      && (name.match(/\p{L}/gu)?.length ?? 0) >= 4
+      && name !== name.toLowerCase()
+      && !excludedNames.has(foldName(name));
+  });
+  return performers.length ? { ...rest, performer: isArray ? performers : performers[0] } : rest;
+}
+
 /** Remove catalogue brands and place names from public event people. */
 export function withoutPlaceholderEventPeople(event, source, cantonNames = []) {
   const cleaned = withoutAddressPeople(event, source);
   const { organizer, performer, ...rest } = cleaned;
   const publicOrganizer = cleanEntities(organizer, [], CATALOG_ORGANIZERS);
   const publicPerformer = cleanEntities(performer, [], [
-    event?.comune, event?.placeName, event?.venue, event?.address?.locality, ...cantonNames,
+    ...performerPlaceNames(event), ...cantonNames,
   ].map(foldName).filter(Boolean));
   return {
     ...rest,
@@ -554,7 +585,7 @@ const ORGANIZER_PATTERNS = [
 
 const PERFORMER_PATTERNS = [
   /\b(?:mit|con|avec|with|featuring|feat\.?)\s+[«“„"']([^.!?«„"']{1,120}?)(?:[»”"']|(?=[.!?](?:\s|$)|$))/iu,
-  /Mitwirkende(?:\s+und\s+Zusatzinformationen)?\s*:\s*([^.!?]+?)(?=$|[.!?](?:\s|$)|\b(?:Treffpunkt|Ort|Location|Lieu|Luogo)\s*:)/iu,
+  /(?:Mitwirkende(?:\s+und\s+Zusatzinformationen)?|\bInterpreti)\s*:\s*([^.!?]+?)(?=$|[.!?](?:\s|$)|\b(?:Treffpunkt|Ort|Location|Lieu|Luogo)\s*:)/iu,
   /\bGestaltet\s+wird\s+(?:der|die|das)\s+.+?\s+von\s+([^.!?]+?)(?=[.!?](?:\s|$)|$)/iu,
   /\bvon\s+und\s+mit\s+([^.!?]+?)(?=[.!?](?:\s|$)|$)/iu,
   /\b(?:di\s+e\s+con|de\s+et\s+avec)\s+([A-ZÀ-ÖØ-Þ][^.!?]{1,120}?)(?=[.!?](?:\s|$)|$)/iu,

@@ -22,6 +22,7 @@ import {
   filterAssetDeferredOffers,
   hasGoogleAnalyticsRuntime,
   normalizeJobHtmlForParity,
+  newlyListedJobUrls,
   patchLiveHubPage,
   prepareFastLaneHubUpdates,
   prepareFastJobAssets,
@@ -43,8 +44,16 @@ import {
   startLeaseHeartbeat,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
+  verifyPublishedSitemaps,
   writeDryRunParityDiff,
 } from "../scripts/publish-jobs-fast.mjs";
+import {
+  NEW_JOBS_SITEMAP_PATH,
+  NEW_JOBS_WINDOW_MS,
+  pruneNewJobsSitemapForServing,
+  renderNewJobsSitemap,
+  renderNewJobsSitemapEntry,
+} from "../scripts/lib/new-jobs-sitemap.mjs";
 import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
 import { createOfferDefects } from "../scripts/lib/jobs-fast-offer-defects.mjs";
 import { stripEdgeAdditions } from "../scripts/lib/strip-edge-additions.mjs";
@@ -1718,4 +1727,97 @@ it("leaves only the hub with an exact held card pending without blocking an unre
   expect(queueHubs).toHaveBeenCalledWith(updates);
   expect(saveJobs).toHaveBeenCalledWith(["unrelated-offer"]);
   expect(acknowledgeHubs).toHaveBeenCalledWith([unrelatedHub.path]);
+});
+
+describe("fast sitemap readback", () => {
+  const base = "https://frontaliereticino.ch";
+  const root = "/sitemap-jobs.xml";
+  const current = `${base}/board/current/`;
+  const removed = `${base}/board/removed/`;
+  const xml = (...locs: string[]) => `<urlset>${locs.map((loc) => `<url><loc>${loc}</loc></url>`).join("")}</urlset>`;
+  const payload = {
+    updates: new Map([[root, xml(current)]]),
+    removalsByPath: new Map([[root, new Set([removed])]]),
+  };
+  const options = (attempts = 3) => ({
+    wait: vi.fn(async () => {}), attempts, log: { log: vi.fn(), warn: vi.fn() },
+    assertWriterHealthy: vi.fn(),
+  });
+
+  it("retries a successful HTTP response with stale membership for the same file", async () => {
+    const read = vi.fn().mockResolvedValueOnce(xml(removed)).mockResolvedValueOnce(xml(current));
+    const policy = options();
+    await verifyPublishedSitemaps(payload, read, policy);
+    expect(read.mock.calls).toEqual([[`${base}${root}`], [`${base}${root}`]]);
+    expect(policy.wait).toHaveBeenCalledOnce();
+    expect(policy.log.warn).toHaveBeenCalledWith(expect.stringContaining('"missing":1'));
+    expect(policy.log.warn).toHaveBeenCalledWith(expect.stringContaining('"retained":1'));
+    expect(policy.log.log).toHaveBeenCalledWith(expect.stringMatching(/"payloadDigest":"[0-9a-f]{64}","servedDigest":"[0-9a-f]{64}"/u));
+    expect(policy.assertWriterHealthy).toHaveBeenCalledTimes(4);
+  });
+
+  it.each([
+    ["missing published location", xml()],
+    ["still serves attempted removal", xml(current, removed)],
+  ])("never acknowledges offers or hubs when readback %s", async (_, served) => {
+    const read = vi.fn().mockResolvedValue(served);
+    const policy = options();
+    const saveJobs = vi.fn();
+    const acknowledgeHubs = vi.fn();
+    const verifyHub = vi.fn();
+    await expect(publishPreparedFastBatch({
+      queueHubs: vi.fn(),
+      writeShards: vi.fn(),
+      purgeShards: vi.fn(),
+      verifyDetails: async () => ({ hubUpdates: [{ path: "/board/" }] }),
+      writeSitemaps: () => verifyPublishedSitemaps(payload, read, policy),
+      assertWriterHealthy: policy.assertWriterHealthy,
+      saveJobs, verifyHub, acknowledgeHubs,
+    })).rejects.toThrow(/live sitemap \/sitemap-jobs\.xml readback failed.*"attempt":3/u);
+    expect(read).toHaveBeenCalledTimes(3);
+    expect(policy.wait).toHaveBeenCalledTimes(2);
+    expect(saveJobs).not.toHaveBeenCalled();
+    expect(verifyHub).not.toHaveBeenCalled();
+    expect(acknowledgeHubs).not.toHaveBeenCalled();
+  });
+
+  it("does not accept a non-sitemap response for an expected empty sitemap", async () => {
+    const read = vi.fn().mockResolvedValue("<html>Maintenance</html>");
+    await expect(verifyPublishedSitemaps({
+      updates: new Map([[root, xml()]]), removalsByPath: new Map(),
+    }, read, options(1))).rejects.toThrow("incomplete sitemap response");
+  });
+
+  it("rejects malformed XML even when every location appears in the response", async () => {
+    const read = vi.fn().mockResolvedValue(`<urlset><url><loc>${current}</loc></urlset>`);
+    await expect(verifyPublishedSitemaps(payload, read, options(1)))
+      .rejects.toThrow(/"missing":0.*incomplete sitemap response/u);
+    expect(read).toHaveBeenCalledOnce();
+  });
+
+  it("notifies only verified new-job locations after the Worker prunes a just-expired entry", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const uploadedAt = Date.now();
+      const blocks = [
+        renderNewJobsSitemapEntry({ loc: current, lastmod: new Date(uploadedAt - 60_000).toISOString() }),
+        renderNewJobsSitemapEntry({ loc: removed, lastmod: new Date(uploadedAt - NEW_JOBS_WINDOW_MS + 1000).toISOString() }),
+      ];
+      const uploaded = renderNewJobsSitemap(blocks);
+      const read = vi.fn(async () => {
+        vi.setSystemTime(uploadedAt + 2_000);
+        return pruneNewJobsSitemapForServing(uploaded);
+      });
+      const policy = options();
+      const { verifiedNewJobLocs } = await verifyPublishedSitemaps({
+        updates: new Map([[NEW_JOBS_SITEMAP_PATH, uploaded]]), removalsByPath: new Map(),
+      }, read, policy);
+      expect(read).toHaveBeenCalledOnce();
+      expect(policy.log.log).toHaveBeenCalledWith(expect.stringContaining('"payloadLocs":2,"expectedLocs":1,"servedLocs":1'));
+      const announced = newlyListedJobUrls(blocks, xml(), verifiedNewJobLocs);
+      expect(announced).toEqual([current]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

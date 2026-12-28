@@ -1,5 +1,9 @@
 #!/usr/bin/env node
-/** CMS Vaud lists FSL vacancies and links to their original Jobup requisitions. */
+/**
+ * @outsourced-ats-needs-verification: CMS Vaud lists FSL vacancies and links
+ * to their original Jobup requisitions; the employer's direct career channel
+ * has not yet been checked.
+ */
 import { createHash } from 'node:crypto';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
