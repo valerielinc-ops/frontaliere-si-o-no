@@ -5657,12 +5657,12 @@
     {
       "id": "kanton-luzern-6631",
       "externalId": "6631",
-      "slug": "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6",
+      "slug": "tirocinante-nell-assistenza-in-ambito-penitenziario-a-kanton-luzern-kriens-7d2fffa6",
       "slugByLocale": {
         "de": "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6",
-        "it": "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6",
-        "en": "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6",
-        "fr": "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6"
+        "it": "tirocinante-nell-assistenza-in-ambito-penitenziario-a-kanton-luzern-kriens-7d2fffa6",
+        "en": "intern-in-correctional-services-a-kanton-luzern-kriens-7d2fffa6",
+        "fr": "stagiaire-en-accompagnement-dans-l-execution-des-peines-a-kanton-luzern-kriens-7d2fffa6"
       },
       "slugDisambiguator": "7d2fffa6",
       "company": "Kanton Luzern",
@@ -5728,17 +5728,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T10:26:20.971Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:26:20.971Z"
+      "firstSeenAt": "2026-12-28T10:26:20.971Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6"
+        ],
+        "en": [
+          "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6"
+        ],
+        "fr": [
+          "praktikant-in-betreuung-justizvollzug-a-kanton-luzern-kriens-7d2fffa6"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6577",
       "externalId": "6577",
-      "slug": "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d",
+      "slug": "addetto-a-all-amministrazione-scolastica-a-kanton-luzern-schupfheim-866e022d",
       "slugByLocale": {
         "de": "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d",
-        "it": "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d",
-        "en": "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d",
-        "fr": "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d"
+        "it": "addetto-a-all-amministrazione-scolastica-a-kanton-luzern-schupfheim-866e022d",
+        "en": "school-administration-clerk-a-kanton-luzern-schupfheim-866e022d",
+        "fr": "collaborateur-trice-administratif-ive-en-administration-scolaire-a-kanton-luzern-schupfheim-866e022d"
       },
       "slugDisambiguator": "866e022d",
       "company": "Kanton Luzern",
@@ -5804,7 +5815,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T10:26:19.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:26:19.592Z"
+      "firstSeenAt": "2026-12-28T10:26:19.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d"
+        ],
+        "en": [
+          "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d"
+        ],
+        "fr": [
+          "sachbearbeiter-in-schuladministration-a-kanton-luzern-schupfheim-866e022d"
+        ]
+      }
     }
   ]
 }

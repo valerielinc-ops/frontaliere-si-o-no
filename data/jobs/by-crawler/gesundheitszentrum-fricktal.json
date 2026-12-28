@@ -4182,12 +4182,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-27acaee35c09",
-      "slug": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "esperto-a-diplomato-a-in-assistenza-anestesiologica-nds-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "esperto-a-diplomato-a-in-assistenza-anestesiologica-nds-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "diploma-expert-in-anesthesia-nursing-nds-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "expert-e-diplome-e-en-soins-d-anesthesie-epd-es-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4260,7 +4260,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T10:43:09.197Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:43:09.197Z"
+      "firstSeenAt": "2026-12-28T10:43:09.197Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      }
     }
   ]
 }

@@ -274146,8 +274146,8 @@
       "slugByLocale": {
         "de": "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-fachkraft-ch",
         "it": "polymechaniker-in-montage-per-maschinenbaugruppen-fachkraft-ch-gmbh-zurich",
-        "en": "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-fachkraft-ch",
-        "fr": "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-fachkraft-ch"
+        "en": "polymechanic-assembly-of-mechanical-engineering-components-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "polymecanicien-ne-montage-de-sous-ensembles-de-machines-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -274214,7 +274214,8 @@
         "en": [
           "polymechanic-assembly-for-machine-assemblies-fachkraft-ch-gmbh-zurich-zurich",
           "polymechaniker-in-montage-per-maschinenbaugruppen-fachkraft-ch-gmbh-zurich",
-          "polymechanic-assembly-of-machine-components-fachkraft-ch-gmbh-zurich-zurich"
+          "polymechanic-assembly-of-machine-components-fachkraft-ch-gmbh-zurich-zurich",
+          "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-fachkraft-ch"
         ],
         "de": [
           "polymechaniker-in-montage-per-maschinenbaugruppen-fachkraft-ch-gmbh-zurich"
@@ -274222,7 +274223,8 @@
         "fr": [
           "polymecanique-assemblage-pour-assemblages-de-machines-fachkraft-ch-gmbh-zurich-zurich",
           "polymechaniker-in-montage-per-maschinenbaugruppen-fachkraft-ch-gmbh-zurich",
-          "polymecanicien-ne-montage-de-sous-ensembles-mecaniques-fachkraft-ch-gmbh-zurich-zurich"
+          "polymecanicien-ne-montage-de-sous-ensembles-mecaniques-fachkraft-ch-gmbh-zurich-zurich",
+          "polymechaniker-in-montage-fur-maschinenbaugruppen-zurich-zurich-fachkraft-ch"
         ]
       },
       "salaryMin": 76000,
@@ -274929,12 +274931,12 @@
     },
     {
       "id": "fachkraft-ef6876eef647",
-      "slug": "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee",
+      "slug": "vetraio-a-per-interventi-di-montaggio-fachkraft-ch-gmbh-sursee-luzern",
       "slugByLocale": {
         "de": "glaser-in-fur-montageeinsatze-fachkraft-ch-gmbh-sursee",
-        "it": "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee",
-        "en": "glaser-in-fur-montageeinsatze-fachkraft-ch-gmbh-sursee",
-        "fr": "glaser-in-fur-montageeinsatze-fachkraft-ch-gmbh-sursee"
+        "it": "vetraio-a-per-interventi-di-montaggio-fachkraft-ch-gmbh-sursee-luzern",
+        "en": "glazier-for-installation-work-fachkraft-ch-gmbh-sursee-luzern",
+        "fr": "vitrier-ere-pour-les-interventions-de-montage-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -274986,19 +274988,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch"
+          "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch",
+          "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee"
         ],
         "en": [
-          "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch"
+          "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee",
+          "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch",
+          "glaser-in-fur-montageeinsatze-fachkraft-ch-gmbh-sursee"
         ],
         "de": [
+          "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee",
           "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch"
         ],
         "fr": [
-          "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch"
+          "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee",
+          "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch",
+          "glaser-in-fur-montageeinsatze-fachkraft-ch-gmbh-sursee"
         ]
       },
       "previousSlugs": [
+        "glaser-in-per-montageeinsatze-fachkraft-ch-gmbh-sursee",
         "glaser-in-fur-montageeinsatze-sursee-luzern-fachkraft-ch"
       ],
       "salaryMin": 72000,
@@ -275020,7 +275029,7 @@
       "validThrough": "2027-03-28T10:42:50.582Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T10:42:50.582Z",
-      "translationHoldSince": "2026-12-28T10:44:03.930Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "fachkraft-f2cc9eebc855",
@@ -275139,12 +275148,12 @@
     },
     {
       "id": "fachkraft-298a1cbaa6b2",
-      "slug": "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern",
+      "slug": "elettricista-per-interventi-di-assistenza-e-nuove-installazioni-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft",
-        "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft"
+        "it": "elettricista-per-interventi-di-assistenza-e-nuove-installazioni-fachkraft-ch-gmbh-luzern-luzern",
+        "en": "electrical-installer-for-service-calls-and-new-installations-fachkraft-ch-gmbh-luzern-luzern",
+        "fr": "installateur-rice-electricien-ne-pour-les-interventions-de-service-et-les-nouvelles-installations-fachkraft-ch-gmbh"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -275196,10 +275205,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft",
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern",
           "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern",
+          "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-serviceeinsatze-e-neuinstallationen-fachkraft-ch-gmbh-luzern",
         "elektroinstallateur-in-fur-serviceeinsatze-und-neuinstallationen-luzern-luzern-fachkraft"
       ],
       "salaryMin": 75000,
@@ -275346,12 +275368,12 @@
     },
     {
       "id": "fachkraft-99eca743d925",
-      "slug": "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee",
+      "slug": "elettricista-per-assistenza-e-manutenzione-fachkraft-ch-gmbh-sursee-luzern",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-wartung-fachkraft-ch-gmbh-sursee",
-        "it": "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee",
-        "en": "elektroinstallateur-in-fur-service-und-wartung-fachkraft-ch-gmbh-sursee",
-        "fr": "elektroinstallateur-in-fur-service-und-wartung-fachkraft-ch-gmbh-sursee"
+        "it": "elettricista-per-assistenza-e-manutenzione-fachkraft-ch-gmbh-sursee-luzern",
+        "en": "electrical-installer-for-service-and-maintenance-fachkraft-ch-gmbh-sursee-luzern",
+        "fr": "installateur-rice-electricien-ne-pour-le-service-et-la-maintenance-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -275403,19 +275425,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch"
+          "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee"
         ],
         "en": [
-          "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch"
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee",
+          "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch",
+          "elektroinstallateur-in-fur-service-und-wartung-fachkraft-ch-gmbh-sursee"
         ],
         "de": [
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee",
           "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch"
         ],
         "fr": [
-          "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch"
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee",
+          "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch",
+          "elektroinstallateur-in-fur-service-und-wartung-fachkraft-ch-gmbh-sursee"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-sursee",
         "elektroinstallateur-in-fur-service-und-wartung-sursee-luzern-fachkraft-ch"
       ],
       "salaryMin": 75000,
@@ -275777,12 +275806,12 @@
     },
     {
       "id": "fachkraft-8867356472d7",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-willisau-luzern-f18d2c",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-willisau",
-        "it": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-willisau-luzern-f18d2c",
+        "en": "painter-for-interior-and-exterior-work-fachkraft-ch-gmbh-willisau-luzern-f18d2c",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-fachkraft-ch-gmbh-willisau-luzern-f18d2c"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -275834,13 +275863,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch",
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau",
+          "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau",
+          "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau",
           "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-willisau",
         "maler-in-fur-innen-und-aussenarbeiten-willisau-luzern-fachkraft-ch"
       ],
       "salaryMin": 72000,
@@ -276278,12 +276318,12 @@
     },
     {
       "id": "fachkraft-8c55b8a115bd",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
+      "slug": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden"
+        "it": "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
+        "en": "plumbing-installer-for-new-builds-and-renovations-fachkraft-ch-gmbh-baden-aargau",
+        "fr": "installateur-rice-sanitaire-pour-constructions-neuves-et-renovations-fachkraft-ch-gmbh-baden-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -276334,29 +276374,34 @@
         "fetchedAt": "2026-12-28T10:38:03.060Z"
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
         "idraulico-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
-        "plumbing-installer-for-new-builds-and-renovations-fachkraft-ch-gmbh-baden-aargau",
         "installateur-sanitaire-pour-constructions-neuves-et-transformations-fachkraft-ch-gmbh-baden-aargau",
         "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "idraulico-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
-          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch"
+          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden"
         ],
         "en": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
           "idraulico-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
-          "plumbing-installer-for-new-builds-and-renovations-fachkraft-ch-gmbh-baden-aargau",
-          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch"
+          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch",
+          "sanitarinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden"
         ],
         "de": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
           "idraulico-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
           "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch"
         ],
         "fr": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
           "idraulico-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-baden-aargau",
           "installateur-sanitaire-pour-constructions-neuves-et-transformations-fachkraft-ch-gmbh-baden-aargau",
-          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch"
+          "sanitarinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch",
+          "sanitarinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden"
         ]
       },
       "salaryMin": 62500,
@@ -276491,12 +276536,12 @@
     },
     {
       "id": "fachkraft-905cdd37da17",
-      "slug": "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern",
+      "slug": "carpentiere-a-metallico-a-per-il-montaggio-di-elementi-di-facciata-e-sottostrutture-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern",
-        "it": "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern",
-        "en": "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern",
-        "fr": "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern"
+        "it": "carpentiere-a-metallico-a-per-il-montaggio-di-elementi-di-facciata-e-sottostrutture-fachkraft-ch-gmbh-luzern-luzern",
+        "en": "metalworker-for-installation-of-facade-elements-and-substructures-fachkraft-ch-gmbh-luzern-luzern",
+        "fr": "constructeur-metallique-constructrice-metallique-pour-le-montage-d-elements-de-facade-et-de-sous-structures-fachkraft-ch"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -276548,10 +276593,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern",
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern"
+        ],
+        "en": [
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern",
           "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern"
+        ],
+        "fr": [
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern",
+          "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern"
+        ],
+        "de": [
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-fachkraft-ch-gmbh-luzern",
         "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern"
       ],
       "salaryMin": 72000,
@@ -276584,16 +276642,16 @@
       "validThrough": "2027-03-28T10:42:50.310Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T10:42:50.310Z",
-      "translationHoldSince": "2026-12-28T10:44:03.930Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "fachkraft-15a93613745b",
-      "slug": "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau",
+      "slug": "elettricista-per-interventi-di-assistenza-fachkraft-ch-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-fachkraft-ch-gmbh-aarau",
-        "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-fachkraft-ch-gmbh-aarau",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-fachkraft-ch-gmbh-aarau"
+        "it": "elettricista-per-interventi-di-assistenza-fachkraft-ch-gmbh-aarau-aargau",
+        "en": "electrical-installer-for-service-calls-fachkraft-ch-gmbh-aarau-aargau",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-interventions-de-service-fachkraft-ch-gmbh-aarau-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -276645,19 +276703,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch"
+          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau"
         ],
         "en": [
-          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch"
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau",
+          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch",
+          "elektroinstallateur-in-fur-serviceeinsatze-fachkraft-ch-gmbh-aarau"
         ],
         "de": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau",
           "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch"
         ],
         "fr": [
-          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch"
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau",
+          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch",
+          "elektroinstallateur-in-fur-serviceeinsatze-fachkraft-ch-gmbh-aarau"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-aarau",
         "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-fachkraft-ch"
       ],
       "salaryMin": 70000,
@@ -276682,12 +276747,12 @@
     },
     {
       "id": "fachkraft-366380e35447",
-      "slug": "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
+      "slug": "carpentiere-carpentiera-per-lavori-di-costruzione-in-legno-fachkraft-ch-gmbh-hochdorf-luzern",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
-        "it": "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
-        "en": "zimmermann-zimmerin-fur-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
-        "fr": "zimmermann-zimmerin-fur-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf"
+        "it": "carpentiere-carpentiera-per-lavori-di-costruzione-in-legno-fachkraft-ch-gmbh-hochdorf-luzern",
+        "en": "carpenter-for-timber-construction-work-fachkraft-ch-gmbh-hochdorf-luzern",
+        "fr": "charpentier-charpentiere-pour-travaux-de-construction-bois-fachkraft-ch-gmbh-hochdorf-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -276739,19 +276804,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch"
+          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch",
+          "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf"
         ],
         "en": [
-          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch"
+          "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
+          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch",
+          "zimmermann-zimmerin-fur-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf"
         ],
         "de": [
+          "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
           "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch"
         ],
         "fr": [
-          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch"
+          "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
+          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch",
+          "zimmermann-zimmerin-fur-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-holzbauarbeiten-fachkraft-ch-gmbh-hochdorf",
         "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-fachkraft-ch"
       ],
       "salaryMin": 72000,
@@ -276773,7 +276845,7 @@
       "validThrough": "2027-03-28T10:42:50.249Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T10:42:50.249Z",
-      "translationHoldSince": "2026-12-28T10:44:03.930Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     }
   ]
 }

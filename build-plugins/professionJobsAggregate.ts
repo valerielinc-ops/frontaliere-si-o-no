@@ -58,6 +58,7 @@ import {
 } from './shared/jobRoleTitleSignals';
 import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
+import { topEmployersByAds } from './shared/employerCounts';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -611,16 +612,7 @@ function buildSnapshotForProfession(
 
   const medianSalary = realSalaryMedianChf(matches);
 
-  const employerCounts = new Map<string, number>();
-  for (const job of matches) {
-    const name = (job.company ?? '').trim();
-    if (!name) continue;
-    employerCounts.set(name, (employerCounts.get(name) ?? 0) + 1);
-  }
-  const topEmployers = [...employerCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([name, count]) => ({ name, count }));
+  const topEmployers = topEmployersByAds(matches);
   const employerEvidence = summarizeEmployerListings(matches, 'active', (job) =>
     firstParsableMs(resolveReportedPostingDate(job, new Date(now))),
   );

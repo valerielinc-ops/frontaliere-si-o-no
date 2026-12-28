@@ -109,8 +109,8 @@
       "slugByLocale": {
         "en": "business-unit-controller-100-allschwil-skan-com-ch",
         "it": "business-unit-controller-100-allschwil-skan-com-ch",
-        "de": "business-unit-controller-100-allschwil-skan-com-ch",
-        "fr": "business-unit-controller-100-allschwil-skan-com-ch"
+        "de": "controller-in-fur-geschaftsbereiche-100-skan-ag-allschwil",
+        "fr": "controleur-d-unite-commerciale-100-skan-ag-allschwil"
       },
       "company": "SKAN AG",
       "companyKey": "skan-com",
@@ -186,7 +186,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T10:56:52.945Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:56:52.945Z"
+      "firstSeenAt": "2026-12-28T10:56:52.945Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "business-unit-controller-100-allschwil-skan-com-ch"
+        ],
+        "fr": [
+          "business-unit-controller-100-allschwil-skan-com-ch"
+        ]
+      }
     },
     {
       "id": "skan-com-70eaec3bb954",

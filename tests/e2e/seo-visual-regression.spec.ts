@@ -47,6 +47,9 @@ interface VisualCase {
   // CHF/EUR rate + last-update timestamp: real-world FX values that move
   // independently of code, same false-positive class as the global list.
   extraMaskSelectors?: string[];
+  // Notices whose height follows the calendar: a mask would keep the shift they
+  // cause, so they leave the layout before the capture.
+  hiddenSelectors?: string[];
   // Optional per-case override for `maxDiffPixelRatio` (default 0.02, applied
   // in the loop below for cases that don't set this). Masking a dynamic
   // region removes its *content* from the diff, but Playwright's mask box is
@@ -76,6 +79,8 @@ const CASES: VisualCase[] = [
     // The news ticker is source-dependent. It remains in the global mask list
     // whenever it is mounted, but an empty/late live payload is a valid state
     // and must not turn the visual gate into a false failure.
+    // Two lines until 31 December 2026, one from 1 January.
+    hiddenSelectors: ['[data-tables-2027-notice]'],
   },
   {
     name: 'salary-calculator',
@@ -229,6 +234,9 @@ for (const c of CASES) {
     // page, before we capture — prevents freezing a partial-hydration baseline
     // even if a future case's readySelector under-specifies readiness.
     await waitForNoAboveFoldSkeletons(page, page.viewportSize()?.height ?? 800);
+    if (c.hiddenSelectors) {
+      await page.addStyleTag({ content: `${c.hiddenSelectors.join(', ')} { display: none !important; }` });
+    }
     // Brief settle: wait for layout shift to stabilize after font load.
     await page.waitForTimeout(500);
     if (c.name === 'home') {

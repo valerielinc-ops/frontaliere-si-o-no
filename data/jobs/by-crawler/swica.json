@@ -1732,12 +1732,12 @@
     },
     {
       "id": "swica-de730ba0cf5c",
-      "slug": "sachbearbeiter-inkasso-alle-swica-winterthur",
+      "slug": "ritiro-del-debito-tutti-swica-gesundheitsorganisation-winterthur",
       "slugByLocale": {
         "de": "sachbearbeiter-inkasso-alle-swica-winterthur",
-        "it": "sachbearbeiter-inkasso-alle-swica-winterthur",
-        "en": "sachbearbeiter-inkasso-alle-swica-winterthur",
-        "fr": "sachbearbeiter-inkasso-alle-swica-winterthur"
+        "it": "ritiro-del-debito-tutti-swica-gesundheitsorganisation-winterthur",
+        "en": "person-handling-debt-collection-all-swica-gesundheitsorganisation-winterthur",
+        "fr": "personne-chargee-du-recouvrement-des-creances-tous-swica-gesundheitsorganisation-winterthur"
       },
       "company": "SWICA Gesundheitsorganisation",
       "companyKey": "swica",
@@ -1799,16 +1799,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T10:39:32.023Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:39:32.023Z"
+      "firstSeenAt": "2026-12-28T10:39:32.023Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-inkasso-alle-swica-winterthur"
+        ],
+        "en": [
+          "sachbearbeiter-inkasso-alle-swica-winterthur"
+        ],
+        "fr": [
+          "sachbearbeiter-inkasso-alle-swica-winterthur"
+        ]
+      }
     },
     {
       "id": "swica-e7762013a8d8",
-      "slug": "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel",
+      "slug": "i-dipendenti-beneficiano-di-un-imboscata-swica-gesundheitsorganisation-basel",
       "slugByLocale": {
         "de": "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel",
-        "it": "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel",
-        "en": "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel",
-        "fr": "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel"
+        "it": "i-dipendenti-beneficiano-di-un-imboscata-swica-gesundheitsorganisation-basel",
+        "en": "employee-benefit-billing-ambulant-swica-gesundheitsorganisation-basel",
+        "fr": "ambulant-de-facturation-des-avantages-sociaux-des-employes-swica-gesundheitsorganisation-basel"
       },
       "company": "SWICA Gesundheitsorganisation",
       "companyKey": "swica",
@@ -1870,16 +1881,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T10:39:31.715Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:39:31.715Z"
+      "firstSeenAt": "2026-12-28T10:39:31.715Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel"
+        ],
+        "en": [
+          "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel"
+        ],
+        "fr": [
+          "sachbearbeiter-leistungsabrechnung-ambulant-swica-basel"
+        ]
+      }
     },
     {
       "id": "swica-e9f28a1846ef",
-      "slug": "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten",
+      "slug": "consulente-assicurativo-a-sul-territorio-aperto-a-anche-a-chi-proviene-da-altri-settori-tutti-e-swica",
       "slugByLocale": {
         "de": "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten",
-        "it": "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten",
-        "en": "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten",
-        "fr": "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten"
+        "it": "consulente-assicurativo-a-sul-territorio-aperto-a-anche-a-chi-proviene-da-altri-settori-tutti-e-swica",
+        "en": "insurance-consultant-field-service-lateral-entrants-welcome-all-swica-gesundheitsorganisation-olten",
+        "fr": "consultant-en-assurance-service-sur-le-terrain-entrants-lateraux-bienvenus-tous-swica-gesundheitsorganisation-olten"
       },
       "company": "SWICA Gesundheitsorganisation",
       "companyKey": "swica",
@@ -1941,7 +1963,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T10:39:31.295Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:39:31.295Z"
+      "firstSeenAt": "2026-12-28T10:39:31.295Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten"
+        ],
+        "en": [
+          "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten"
+        ],
+        "fr": [
+          "versicherungsberater-aussendienst-quereinsteiger-willkommen-alle-swica-olten"
+        ]
+      }
     },
     {
       "id": "swica-57fb5d642d02",

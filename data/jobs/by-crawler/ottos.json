@@ -12343,12 +12343,12 @@
     },
     {
       "id": "ottos-106794021eb9",
-      "slug": "netzwerk-engineer-ottos-sursee",
+      "slug": "ingegnere-di-rete-otto-s-ag-sursee",
       "slugByLocale": {
         "de": "netzwerk-engineer-ottos-sursee",
-        "it": "netzwerk-engineer-ottos-sursee",
-        "en": "netzwerk-engineer-ottos-sursee",
-        "fr": "netzwerk-engineer-ottos-sursee"
+        "it": "ingegnere-di-rete-otto-s-ag-sursee",
+        "en": "network-engineer-otto-s-ag-sursee",
+        "fr": "ingenieur-reseau-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -12426,7 +12426,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T10:59:28.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:59:28.812Z"
+      "firstSeenAt": "2026-12-28T10:59:28.812Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzwerk-engineer-ottos-sursee"
+        ],
+        "en": [
+          "netzwerk-engineer-ottos-sursee"
+        ],
+        "fr": [
+          "netzwerk-engineer-ottos-sursee"
+        ]
+      }
     }
   ]
 }

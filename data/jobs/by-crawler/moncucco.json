@@ -8,9 +8,9 @@
       "slug": "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco",
       "slugByLocale": {
         "it": "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco",
-        "en": "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco",
-        "de": "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco",
-        "fr": "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco"
+        "en": "specialista-in-diagnostica-neurofisiologica-technician-di-neurofisiopatologia-gruppo-ospedaliero-moncucco-lugano",
+        "de": "specialista-in-diagnostica-neurofisiologica-techniker-di-neurofisiopatologia-gruppo-ospedaliero-moncucco-lugano",
+        "fr": "specialista-in-diagnostica-neurofisiologica-technicien-di-neurofisiopatologia-gruppo-ospedaliero-moncucco-lugano"
       },
       "company": "Gruppo Ospedaliero Moncucco",
       "companyKey": "moncucco",
@@ -79,7 +79,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T10:43:00.761Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:43:00.761Z"
+      "firstSeenAt": "2026-12-28T10:43:00.761Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco"
+        ],
+        "de": [
+          "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco"
+        ],
+        "fr": [
+          "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco"
+        ]
+      }
     },
     {
       "id": "moncucco-854bd9676f35",

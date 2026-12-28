@@ -3521,12 +3521,12 @@
     },
     {
       "id": "decathlon-4585d14e3944",
-      "slug": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
+      "slug": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdd-60-neuchatel-marin-decathlon-marin-epagnier",
       "slugByLocale": {
         "fr": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
-        "it": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
+        "it": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdd-60-neuchatel-marin-decathlon-marin-epagnier",
         "en": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
-        "de": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch"
+        "de": "mechaniker-techniker-rad-und-sport-m-w-cdd-60-neuchatel-marin-decathlon-marin-epagnier"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3587,7 +3587,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:40:48.416Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:40:48.416Z"
+      "firstSeenAt": "2026-12-28T10:40:48.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch"
+        ],
+        "de": [
+          "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch"
+        ]
+      }
     }
   ]
 }

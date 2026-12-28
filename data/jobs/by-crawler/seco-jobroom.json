@@ -122014,7 +122014,7 @@
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-24T11:07:58.565Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "seco-jobroom-516c3d8a-5d45-40f6-a638-ca19c61b83a2",
@@ -176402,12 +176402,12 @@
     },
     {
       "id": "seco-jobroom-00a1b820-8525-430a-8634-c2d67f193f0a",
-      "slug": "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820",
+      "slug": "specialista-del-commercio-al-dettaglio-persona-in-riconversione-professionale-persona-jolly-80-100-coop-chur-00a1b820",
       "slugByLocale": {
         "de": "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820",
-        "it": "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820",
-        "en": "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820",
-        "fr": "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820"
+        "it": "specialista-del-commercio-al-dettaglio-persona-in-riconversione-professionale-persona-jolly-80-100-coop-chur-00a1b820",
+        "en": "retail-specialist-career-changer-floater-80-100-coop-chur-quader-naturli-zurioberland-ag-chur-00a1b820",
+        "fr": "specialiste-du-commerce-de-detail-personne-en-reconversion-remplacant-e-80-100-coop-chur-quader-naturli-00a1b820"
       },
       "slugDisambiguator": "00a1b820",
       "company": "natürli zürioberland ag,",
@@ -176474,16 +176474,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820"
+        ],
+        "en": [
+          "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820"
+        ],
+        "fr": [
+          "detailhandelsfachperson-quereinsteiger-in-springer-in-80-100-coop-chur-quader-00a1b820"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-05cc6152-ffa2-48fc-9dfe-5dc1bb49d15f",
       "slug": "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152",
       "slugByLocale": {
         "it": "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152",
-        "en": "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152",
-        "de": "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152",
-        "fr": "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152"
+        "en": "physiotherapist-prime-international-jobs-by-von-arx-locarno-05cc6152",
+        "de": "physiotherapeut-prime-international-jobs-by-von-arx-locarno-05cc6152",
+        "fr": "physiotherapeute-prime-international-jobs-by-von-arx-locarno-05cc6152"
       },
       "slugDisambiguator": "05cc6152",
       "company": "Prime International Jobs by von Arx",
@@ -176550,16 +176561,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152"
+        ],
+        "de": [
+          "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152"
+        ],
+        "fr": [
+          "fisioterapista-prime-international-jobs-by-von-arx-locarno-05cc6152"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-06bd0e04-4c24-47d9-887e-348ba4fe0d6e",
-      "slug": "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04",
+      "slug": "dipl-infermieristica-professionale-pflegeleben-ag-chur-06bd0e04",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04",
-        "it": "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04",
-        "en": "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04",
-        "fr": "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04"
+        "it": "dipl-infermieristica-professionale-pflegeleben-ag-chur-06bd0e04",
+        "en": "dipl-nursing-professional-pflegeleben-ag-chur-06bd0e04",
+        "fr": "dipl-professionnels-des-soins-infirmiers-pflegeleben-ag-chur-06bd0e04"
       },
       "slugDisambiguator": "06bd0e04",
       "company": "PflegeLeben AG",
@@ -176626,16 +176648,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04"
+        ],
+        "en": [
+          "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-pflegeleben-ag-chur-06bd0e04"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4439260b-895f-4aad-b0cb-b04552cb409d",
       "slug": "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b",
       "slugByLocale": {
         "it": "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b",
-        "en": "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b",
-        "de": "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b",
-        "fr": "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b"
+        "en": "dental-hygienist-studio-dentistico-dotesio-sa-massagno-4439260b",
+        "de": "dentalhygieniker-studio-dentistico-dotesio-sa-massagno-4439260b",
+        "fr": "hygieniste-dentaire-studio-dentistico-dotesio-sa-massagno-4439260b"
       },
       "slugDisambiguator": "4439260b",
       "company": "Studio Dentistico Dotesio SA",
@@ -176702,16 +176735,27 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b"
+        ],
+        "de": [
+          "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b"
+        ],
+        "fr": [
+          "igienista-dentale-studio-dentistico-dotesio-sa-massagno-4439260b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-59ea748e-2e9e-4024-ad2e-4af42f20f8f9",
-      "slug": "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e",
+      "slug": "masoneria-clienti-bau-agro-personal-ag-domat-ems-59ea748e",
       "slugByLocale": {
         "de": "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e",
-        "it": "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e",
-        "en": "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e",
-        "fr": "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e"
+        "it": "masoneria-clienti-bau-agro-personal-ag-domat-ems-59ea748e",
+        "en": "customer-masonry-bau-agro-personal-ag-domat-ems-59ea748e",
+        "fr": "maconnerie-du-client-bau-agro-personal-ag-domat-ems-59ea748e"
       },
       "slugDisambiguator": "59ea748e",
       "company": "Bau + Agro Personal AG",
@@ -176778,16 +176822,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e"
+        ],
+        "en": [
+          "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e"
+        ],
+        "fr": [
+          "kundenmaurer-bau-agro-personal-ag-domat-ems-59ea748e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-966660a8-0005-4491-9ed0-704937045c8f",
-      "slug": "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8",
+      "slug": "direttore-trice-di-cantiere-m-f-d-prime-international-jobs-by-von-arx-thusis-966660a8",
       "slugByLocale": {
         "de": "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8",
-        "it": "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8",
-        "en": "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8",
-        "fr": "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8"
+        "it": "direttore-trice-di-cantiere-m-f-d-prime-international-jobs-by-von-arx-thusis-966660a8",
+        "en": "construction-manager-m-f-d-prime-international-jobs-by-von-arx-thusis-966660a8",
+        "fr": "conducteur-trice-de-travaux-h-f-d-prime-international-jobs-by-von-arx-thusis-966660a8"
       },
       "slugDisambiguator": "966660a8",
       "company": "Prime International Jobs by von Arx",
@@ -176854,16 +176909,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8"
+        ],
+        "en": [
+          "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8"
+        ],
+        "fr": [
+          "baufuhrer-in-m-w-d-prime-international-jobs-by-von-arx-thusis-966660a8"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9b2b1898-46e4-44d4-bba2-e18d5af17971",
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-ag-chur-9b2b1898",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur",
-        "en": "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898",
-        "fr": "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898"
+        "it": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-ag-chur-9b2b1898",
+        "en": "mail-and-parcel-delivery-worker-die-schweizerische-post-ag-chur-9b2b1898",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-ag-chur-9b2b1898"
       },
       "slugDisambiguator": "9b2b1898",
       "company": "Die Schweizerische Post AG",
@@ -176917,10 +176983,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur"
+        ],
+        "en": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur",
           "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898"
+        ],
+        "fr": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur",
+          "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898"
+        ],
+        "de": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ag-chur",
         "zusteller-in-briefe-und-pakete-die-schweizerische-post-ag-chur-9b2b1898"
       ],
       "salaryMin": 58000,
@@ -176940,16 +177019,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "seco-jobroom-aee00b36-90ad-4f96-baf0-2d211948ed18",
-      "slug": "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36",
+      "slug": "installatore-trice-sanitario-a-100-baumont-ag-davos-platz-aee00b36",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36",
-        "it": "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36",
-        "en": "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36",
-        "fr": "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36"
+        "it": "installatore-trice-sanitario-a-100-baumont-ag-davos-platz-aee00b36",
+        "en": "plumbing-installer-100-baumont-ag-davos-platz-aee00b36",
+        "fr": "installateur-trice-sanitaire-100-baumont-ag-davos-platz-aee00b36"
       },
       "slugDisambiguator": "aee00b36",
       "company": "Baumont AG",
@@ -177016,16 +177095,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36"
+        ],
+        "en": [
+          "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-100-baumont-ag-davos-platz-aee00b36"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b51b7f58-14e6-4bc3-bf0d-f577c0b2f62c",
-      "slug": "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58",
+      "slug": "installatore-trice-sanitario-a-con-funzioni-di-capocantiere-100-baumont-ag-davos-platz-b51b7f58",
       "slugByLocale": {
         "de": "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58",
-        "it": "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58",
-        "en": "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58",
-        "fr": "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58"
+        "it": "installatore-trice-sanitario-a-con-funzioni-di-capocantiere-100-baumont-ag-davos-platz-b51b7f58",
+        "en": "supervising-plumbing-installer-100-baumont-ag-davos-platz-b51b7f58",
+        "fr": "installateur-rice-sanitaire-responsable-de-chantier-100-baumont-ag-davos-platz-b51b7f58"
       },
       "slugDisambiguator": "b51b7f58",
       "company": "Baumont AG",
@@ -177092,16 +177182,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58"
+        ],
+        "en": [
+          "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58"
+        ],
+        "fr": [
+          "bauleitende-r-sanitarinstallateur-in-100-baumont-ag-davos-platz-b51b7f58"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-be8100b7-f9db-4885-a212-d13596749eca",
-      "slug": "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7",
+      "slug": "servizi-di-assistenza-pdl-pflegeleben-ag-chur-be8100b7",
       "slugByLocale": {
         "de": "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7",
-        "it": "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7",
-        "en": "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7",
-        "fr": "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7"
+        "it": "servizi-di-assistenza-pdl-pflegeleben-ag-chur-be8100b7",
+        "en": "care-services-pdl-pflegeleben-ag-chur-be8100b7",
+        "fr": "services-de-soins-pdl-pflegeleben-ag-chur-be8100b7"
       },
       "slugDisambiguator": "be8100b7",
       "company": "PflegeLeben AG",
@@ -177168,16 +177269,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7"
+        ],
+        "en": [
+          "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7"
+        ],
+        "fr": [
+          "pflegedienstleitung-pdl-pflegeleben-ag-chur-be8100b7"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-caeb2a66-7dba-408f-bc4c-8944f96fc927",
-      "slug": "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66",
+      "slug": "addetto-a-alle-pulizie-incarico-a-tempo-determinato-in-davos-livingmoments-ag-davos-dorf-caeb2a66",
       "slugByLocale": {
         "de": "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66",
-        "it": "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66",
-        "en": "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66",
-        "fr": "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66"
+        "it": "addetto-a-alle-pulizie-incarico-a-tempo-determinato-in-davos-livingmoments-ag-davos-dorf-caeb2a66",
+        "en": "cleaning-staff-member-temporary-assignment-in-davos-livingmoments-ag-davos-dorf-caeb2a66",
+        "fr": "agent-e-de-nettoyage-mission-temporaire-chez-davos-livingmoments-ag-davos-dorf-caeb2a66"
       },
       "slugDisambiguator": "caeb2a66",
       "company": "LivingMoments AG",
@@ -177244,16 +177356,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-befristeter-einsatz-in-davos-livingmoments-ag-davos-caeb2a66"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-d2410fbb-f360-4740-b3b2-0ca5e98f9ac8",
-      "slug": "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb",
+      "slug": "installatore-installatrice-di-impianti-di-riscaldamento-con-funzione-di-capo-cantiere-100-baumont-ag-davos-d2410fbb",
       "slugByLocale": {
         "de": "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb",
-        "it": "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb",
-        "en": "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb",
-        "fr": "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb"
+        "it": "installatore-installatrice-di-impianti-di-riscaldamento-con-funzione-di-capo-cantiere-100-baumont-ag-davos-d2410fbb",
+        "en": "supervising-heating-installer-100-baumont-ag-davos-platz-d2410fbb",
+        "fr": "installateur-rice-en-chauffage-responsable-de-chantier-100-baumont-ag-davos-platz-d2410fbb"
       },
       "slugDisambiguator": "d2410fbb",
       "company": "Baumont AG",
@@ -177320,16 +177443,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb"
+        ],
+        "en": [
+          "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb"
+        ],
+        "fr": [
+          "bauleitende-r-heizungsinstallateur-in-100-baumont-ag-davos-platz-d2410fbb"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-d5a6b743-beda-4f8e-a88a-87ba18cbbbba",
-      "slug": "maschinist-bau-agro-personal-ag-chur-d5a6b743",
+      "slug": "macchinista-bau-agro-personal-ag-chur-d5a6b743",
       "slugByLocale": {
         "de": "maschinist-bau-agro-personal-ag-chur-d5a6b743",
-        "it": "maschinist-bau-agro-personal-ag-chur-d5a6b743",
-        "en": "maschinist-bau-agro-personal-ag-chur-d5a6b743",
-        "fr": "maschinist-bau-agro-personal-ag-chur-d5a6b743"
+        "it": "macchinista-bau-agro-personal-ag-chur-d5a6b743",
+        "en": "machinist-bau-agro-personal-ag-chur-d5a6b743",
+        "fr": "machiniste-bau-agro-personal-ag-chur-d5a6b743"
       },
       "slugDisambiguator": "d5a6b743",
       "company": "Bau + Agro Personal AG",
@@ -177396,16 +177530,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maschinist-bau-agro-personal-ag-chur-d5a6b743"
+        ],
+        "en": [
+          "maschinist-bau-agro-personal-ag-chur-d5a6b743"
+        ],
+        "fr": [
+          "maschinist-bau-agro-personal-ag-chur-d5a6b743"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f1505e5a-e96c-4021-8ffd-44eec888d76b",
-      "slug": "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a",
+      "slug": "installatore-installatrice-di-impianti-di-riscaldamento-100-baumont-ag-davos-platz-f1505e5a",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a",
-        "it": "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a",
-        "en": "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a",
-        "fr": "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a"
+        "it": "installatore-installatrice-di-impianti-di-riscaldamento-100-baumont-ag-davos-platz-f1505e5a",
+        "en": "heating-installer-100-baumont-ag-davos-platz-f1505e5a",
+        "fr": "installateur-rice-en-chauffage-100-baumont-ag-davos-platz-f1505e5a"
       },
       "slugDisambiguator": "f1505e5a",
       "company": "Baumont AG",
@@ -177472,16 +177617,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a"
+        ],
+        "en": [
+          "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-100-baumont-ag-davos-platz-f1505e5a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f1d335a8-42a0-49a6-b1b7-72a0d4848e76",
-      "slug": "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8",
+      "slug": "installatori-installatrici-elettrici-elettriche-con-funzione-di-capo-cantiere-dall-80-al-100-baumont-ag-davos-f1d335a8",
       "slugByLocale": {
         "de": "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8",
-        "it": "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8",
-        "en": "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8",
-        "fr": "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8"
+        "it": "installatori-installatrici-elettrici-elettriche-con-funzione-di-capo-cantiere-dall-80-al-100-baumont-ag-davos-f1d335a8",
+        "en": "supervising-electrical-installers-80-to-100-baumont-ag-davos-platz-f1d335a8",
+        "fr": "installateurs-rices-electricien-nes-responsables-de-chantier-de-80-a-100-baumont-ag-davos-platz-f1d335a8"
       },
       "slugDisambiguator": "f1d335a8",
       "company": "Baumont AG",
@@ -177548,16 +177704,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8"
+        ],
+        "en": [
+          "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8"
+        ],
+        "fr": [
+          "bauleitende-elektroinstallateure-innen-80-bis-100-baumont-ag-davos-platz-f1d335a8"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-f39dd307-c6fd-4ef2-84a8-31db6be047a4",
-      "slug": "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-pflegeleben-ag-chur-f39dd307",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307",
-        "it": "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur",
-        "en": "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307",
-        "fr": "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307"
+        "it": "operatore-operatrice-sociosanitario-a-afc-pflegeleben-ag-chur-f39dd307",
+        "en": "healthcare-specialist-efz-pflegeleben-ag-chur-f39dd307",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-pflegeleben-ag-chur-f39dd307"
       },
       "slugDisambiguator": "f39dd307",
       "company": "PflegeLeben AG",
@@ -177609,10 +177776,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307",
+          "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur",
           "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur",
+          "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307"
+        ],
+        "de": [
+          "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur"
         ]
       },
       "previousSlugs": [
+        "fachfrau-mann-gesundheit-cfc-pflegeleben-ag-chur",
         "fachfrau-mann-gesundheit-efz-pflegeleben-ag-chur-f39dd307"
       ],
       "salaryMin": 81000,
@@ -177632,16 +177812,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "seco-jobroom-fef0278b-f51c-49d1-977e-d9f2551c55cc",
       "slug": "capo-cucina-ristorante-il-boccalino-locarno-fef0278b",
       "slugByLocale": {
         "it": "capo-cucina-ristorante-il-boccalino-locarno-fef0278b",
-        "en": "capo-cucina-ristorante-il-boccalino-locarno-fef0278b",
-        "de": "capo-cucina-ristorante-il-boccalino-locarno-fef0278b",
-        "fr": "capo-cucina-ristorante-il-boccalino-locarno-fef0278b"
+        "en": "head-of-kitchen-ristorante-il-boccalino-locarno-fef0278b",
+        "de": "kuchenleiter-ristorante-il-boccalino-locarno-fef0278b",
+        "fr": "chef-de-cuisine-ristorante-il-boccalino-locarno-fef0278b"
       },
       "slugDisambiguator": "fef0278b",
       "company": "Ristorante il Boccalino",
@@ -177708,16 +177888,27 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capo-cucina-ristorante-il-boccalino-locarno-fef0278b"
+        ],
+        "de": [
+          "capo-cucina-ristorante-il-boccalino-locarno-fef0278b"
+        ],
+        "fr": [
+          "capo-cucina-ristorante-il-boccalino-locarno-fef0278b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-69664fd1-c75b-473f-9171-6f2623866f41",
-      "slug": "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1",
+      "slug": "assistente-cuoco-assistente-cuoco-uso-nel-coople-ag-laax-69664fd1",
       "slugByLocale": {
         "de": "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1",
-        "it": "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1",
-        "en": "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1",
-        "fr": "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1"
+        "it": "assistente-cuoco-assistente-cuoco-uso-nel-coople-ag-laax-69664fd1",
+        "en": "assistant-cook-assistant-cook-use-in-the-coople-ag-laax-69664fd1",
+        "fr": "cuisiniere-assistante-cuisiniere-assistante-utilisation-dans-la-coople-ag-laax-69664fd1"
       },
       "slugDisambiguator": "69664fd1",
       "company": "Coople AG",
@@ -177784,16 +177975,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1"
+        ],
+        "en": [
+          "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1"
+        ],
+        "fr": [
+          "hilfskoch-hilfskochin-einsatz-beim-coople-ag-laax-69664fd1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-3d85f55b-f144-4de9-9ef9-6cc6a3bab511",
-      "slug": "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b",
+      "slug": "carpentiere-del-practitioner-afp-m-f-collardi-chur-3d85f55b",
       "slugByLocale": {
         "fr": "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b",
-        "it": "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b",
-        "en": "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b",
-        "de": "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b"
+        "it": "carpentiere-del-practitioner-afp-m-f-collardi-chur-3d85f55b",
+        "en": "practitioner-carpenter-afp-m-f-collardi-chur-3d85f55b",
+        "de": "zimmermann-afp-m-w-collardi-chur-3d85f55b"
       },
       "slugDisambiguator": "3d85f55b",
       "company": "Collardi",
@@ -177860,16 +178062,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b"
+        ],
+        "en": [
+          "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b"
+        ],
+        "de": [
+          "menuisier-praticien-afp-h-f-collardi-chur-3d85f55b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-3e32452b-56a9-45c8-bf97-543b712cc38b",
-      "slug": "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b",
+      "slug": "operazioni-dipendenti-m-f-d-80-100-servizio-giornaliero-adecco-tinizong-3e32452b",
       "slugByLocale": {
         "de": "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b",
-        "it": "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b",
-        "en": "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b",
-        "fr": "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b"
+        "it": "operazioni-dipendenti-m-f-d-80-100-servizio-giornaliero-adecco-tinizong-3e32452b",
+        "en": "operations-employees-m-f-d-80-100-day-service-adecco-tinizong-3e32452b",
+        "fr": "employes-d-exploitation-h-f-d-80-100-service-de-jour-adecco-tinizong-3e32452b"
       },
       "slugDisambiguator": "3e32452b",
       "company": "Adecco",
@@ -177936,7 +178149,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b"
+        ],
+        "en": [
+          "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b"
+        ],
+        "fr": [
+          "betriebsmitarbeiter-m-w-d-80-100-tagesdienst-adecco-tinizong-3e32452b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-54613d4f-f452-4f3d-bb4f-5355e1819043",
@@ -178012,16 +178236,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "seco-jobroom-b14d3322-982e-40bd-8290-db8b86637fc2",
-      "slug": "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine",
+      "slug": "responsabile-di-progetto-per-costruzioni-in-acciaio-e-metallo-m-f-d-80-100-mw-excellent-b14d3322",
       "slugByLocale": {
         "de": "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322",
-        "it": "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine",
-        "en": "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322",
-        "fr": "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322"
+        "it": "responsabile-di-progetto-per-costruzioni-in-acciaio-e-metallo-m-f-d-80-100-mw-excellent-b14d3322",
+        "en": "project-manager-steel-and-metal-construction-m-f-d-80-100-mw-excellent-personaldienstleistungen-ag-termine-b14d3322",
+        "fr": "responsable-de-projet-en-construction-acier-et-metallique-h-f-d-80-100-mw-excellent-personaldienstleistungen-ag-b14d3322"
       },
       "slugDisambiguator": "b14d3322",
       "company": "Excellent Personaldienstleistungen AG",
@@ -178073,10 +178297,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322",
+          "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine"
+        ],
+        "en": [
+          "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine",
           "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322"
+        ],
+        "fr": [
+          "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine",
+          "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322"
+        ],
+        "de": [
+          "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine"
         ]
       },
       "previousSlugs": [
+        "responsabile-di-progetto-stahl-e-metallbau-m-w-d-80-100-mw-excellent-personaldienstleistungen-ag-termine",
         "projektleiter-in-stahl-und-metallbau-m-w-d-80-100-mw-excellent-b14d3322"
       ],
       "salaryMin": 56000,
@@ -178176,12 +178413,12 @@
     },
     {
       "id": "seco-jobroom-7b4c691f-65b7-4c1d-981f-3015435ec192",
-      "slug": "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f",
+      "slug": "architetto-disegnatore-edile-100-m-f-d-adecco-brig-7b4c691f",
       "slugByLocale": {
         "de": "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f",
-        "it": "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f",
-        "en": "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f",
-        "fr": "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f"
+        "it": "architetto-disegnatore-edile-100-m-f-d-adecco-brig-7b4c691f",
+        "en": "architect-building-drawer-100-m-f-d-adecco-brig-7b4c691f",
+        "fr": "architecte-tiroir-de-batiment-100-h-f-d-adecco-brig-7b4c691f"
       },
       "slugDisambiguator": "7b4c691f",
       "company": "Adecco",
@@ -178248,7 +178485,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f"
+        ],
+        "en": [
+          "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f"
+        ],
+        "fr": [
+          "architekt-hochbauzeichner-100-h-f-d-adecco-brig-7b4c691f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b5766fb1-08f7-47de-8c0b-cdfd9c210c5c",
@@ -178256,8 +178504,8 @@
       "slugByLocale": {
         "fr": "contremaitre-menuisier-80-100-cdi-h-f-d-adecco-martigny-b5766fb1",
         "it": "contremaitre-menuisier-80-100-cdi-h-f-d-adecco-martigny-b5766fb1",
-        "en": "contremaitre-menuisier-80-100-cdi-h-f-d-adecco-martigny-b5766fb1",
-        "de": "contremaitre-menuisier-80-100-cdi-h-f-d-adecco-martigny-b5766fb1"
+        "en": "foreman-carpenter-80-100-cdi-m-f-d-adecco-martigny-b5766fb1",
+        "de": "vorarbeiter-schreiner-80-100-cdi-m-w-d-adecco-martigny-b5766fb1"
       },
       "slugDisambiguator": "b5766fb1",
       "company": "Adecco",
@@ -178324,7 +178572,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "contremaitre-menuisier-80-100-cdi-h-f-d-adecco-martigny-b5766fb1"
+        ],
+        "de": [
+          "contremaitre-menuisier-80-100-cdi-h-f-d-adecco-martigny-b5766fb1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-cf9c9fe6-bf02-45fc-b5ec-e8520a5e2e46",
@@ -178492,12 +178748,12 @@
     },
     {
       "id": "seco-jobroom-8a11b915-43f7-49e5-84dd-15959db13891",
-      "slug": "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915",
+      "slug": "addetto-a-alla-gestione-dei-parcheggi-coople-ag-fiesch-8a11b915",
       "slugByLocale": {
         "de": "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915",
-        "it": "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915",
-        "en": "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915",
-        "fr": "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915"
+        "it": "addetto-a-alla-gestione-dei-parcheggi-coople-ag-fiesch-8a11b915",
+        "en": "parking-attendant-coople-ag-fiesch-8a11b915",
+        "fr": "agent-e-de-parking-coople-ag-fiesch-8a11b915"
       },
       "slugDisambiguator": "8a11b915",
       "company": "Coople AG",
@@ -178564,7 +178820,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:54:25.376Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915"
+        ],
+        "en": [
+          "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915"
+        ],
+        "fr": [
+          "parkplatzeinweiser-in-coople-ag-fiesch-8a11b915"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-9d54ad0a-40dc-4562-b2d9-f441a7f78f0a",
@@ -178654,7 +178921,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     },
     {
       "id": "seco-jobroom-24d57a27-4dde-4240-b1aa-ecfbc2da6049",
@@ -178758,7 +179025,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-28T10:57:01.344Z"
+      "translationHoldReleasedAt": "2026-12-28T20:26:51.819Z"
     }
   ]
 }

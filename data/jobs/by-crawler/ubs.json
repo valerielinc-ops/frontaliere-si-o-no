@@ -10904,7 +10904,7 @@
         "en": "2027-internship-private-wealth-ticino-ubs-ticino",
         "it": "2027-internship-private-wealth-ticino-ubs-ticino",
         "de": "2027-internship-private-wealth-ticino-ubs-ticino",
-        "fr": "2027-internship-private-wealth-ticino-ubs-ticino"
+        "fr": "2027-stage-richesse-privee-tessin-ubs-ticino"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10975,7 +10975,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:40:30.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:40:30.560Z"
+      "firstSeenAt": "2026-12-28T10:40:30.560Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "2027-internship-private-wealth-ticino-ubs-ticino"
+        ]
+      }
     },
     {
       "id": "ubs-4a2045568d0b",
@@ -11074,12 +11079,12 @@
     },
     {
       "id": "ubs-1afb2fa39b1e",
-      "slug": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich",
+      "slug": "consulente-clienti-wm-apac-svizzera-team-cina-a-zurigo-ubs-zurich",
       "slugByLocale": {
         "en": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich",
-        "it": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich",
+        "it": "consulente-clienti-wm-apac-svizzera-team-cina-a-zurigo-ubs-zurich",
         "de": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich",
-        "fr": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich"
+        "fr": "conseiller-clientele-gestion-de-patrimoine-apac-suisse-equipe-chine-a-zurich-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11164,7 +11169,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-27T10:39:40.285Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-02T15:04:48.694Z"
+      "firstSeenAt": "2026-07-02T15:04:48.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich"
+        ],
+        "fr": [
+          "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich"
+        ]
+      }
     }
   ]
 }

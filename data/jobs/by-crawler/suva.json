@@ -667,12 +667,12 @@
     },
     {
       "id": "suva-2fdc6da2d900",
-      "slug": "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz",
+      "slug": "responsabile-della-formazione-80-100-suva-luzern-luzern-6004-schweiz",
       "slugByLocale": {
         "de": "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz",
-        "it": "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz",
-        "en": "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz",
-        "fr": "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz"
+        "it": "responsabile-della-formazione-80-100-suva-luzern-luzern-6004-schweiz",
+        "en": "training-manager-80-100-suva-luzern-luzern-6004-schweiz",
+        "fr": "responsable-de-formation-80-100-suva-luzern-luzern-6004-schweiz"
       },
       "company": "Suva",
       "companyKey": "suva",
@@ -732,7 +732,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:22:00.486Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:22:00.486Z"
+      "firstSeenAt": "2026-12-28T10:22:00.486Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz"
+        ],
+        "en": [
+          "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz"
+        ],
+        "fr": [
+          "ausbildungsleiter-in-80-100-suva-luzern-luzern-6004-schweiz"
+        ]
+      }
     },
     {
       "id": "suva-62536e815c88",
