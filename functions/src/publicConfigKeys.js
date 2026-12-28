@@ -8,6 +8,8 @@
  * `tests/public-config-allowlist.test.ts` fails if an obvious secret is.
  */
 export const PUBLIC_CONFIG_KEYS = [
+  // The Chiasso road-notices panel is hidden until its public feed is verified.
+  'CHIASSO_ROAD_EVENTS_ENABLED',
   'DIRECT_EMPLOYER_CHANNEL_ENABLED',
   'ADBLOCK_GATE_EXPERIMENT_ENABLED',
   'ADBLOCK_GATE_TEST_SHARE',

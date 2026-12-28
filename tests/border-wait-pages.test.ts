@@ -382,6 +382,30 @@ describe('borderWaitPagesPlugin — page generation', () => {
     }
   });
 
+  it('emits a hidden, zero-flow FEDRO panel slot after the reading only on Chiasso Brogeda leaves', () => {
+    const expectedHeading: Record<(typeof BORDER_WAIT_LOCALES)[number], string> = {
+      it: 'Avvisi stradali ufficiali',
+      en: 'Official road notices',
+      de: 'Offizielle Verkehrsmeldungen',
+      fr: 'Avis routiers officiels',
+    };
+
+    for (const locale of BORDER_WAIT_LOCALES) {
+      const html = pages[buildOggiPath(locale, 'chiasso-brogeda')];
+      const currentIndex = html.indexOf('data-bw-crossing="chiasso-brogeda"');
+      const panelIndex = html.indexOf('data-chiasso-road-events-panel');
+      const followingContentIndex = html.indexOf('<p class="mt-2 mb-4 text-sm text-body">', panelIndex);
+      expect(panelIndex).toBeGreaterThan(currentIndex);
+      expect(followingContentIndex).toBeGreaterThan(panelIndex);
+      expect(html).toMatch(/<section[^>]*data-chiasso-road-events-panel[^>]*\shidden(?:\s|>)/);
+      expect(html).toContain(expectedHeading[locale]);
+      expect(html).toContain('data-chiasso-road-events-content');
+      expect(html).not.toContain('Data source: Federal Roads Office');
+    }
+
+    expect(pages[buildOggiPath('it', 'chiasso-centro')]).not.toContain('data-chiasso-road-events-panel');
+  });
+
   it('emits one final title per localized crossing leaf', () => {
     for (const locale of BORDER_WAIT_LOCALES) {
       const titles = BORDER_WAIT_CROSSINGS.map((crossing) => {

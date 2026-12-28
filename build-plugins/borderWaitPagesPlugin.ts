@@ -1345,6 +1345,13 @@ const LOCALE_OG: Record<BorderWaitLocale, string> = {
 
 const WEBCAM_REFRESH_JS = `<script>(function(){var imgs=document.querySelectorAll('[data-webcam-refresh]');imgs.forEach(function(img){var base=img.getAttribute('data-webcam-base-url');var interval=parseInt(img.getAttribute('data-webcam-refresh'),10);if(!base||!interval||interval<10000)return;if(!img.getAttribute('src'))img.src=base;setInterval(function(){img.src=base+(base.indexOf('?')>-1?'&':'?')+'v='+Date.now();},interval);});})();</script>`;
 
+const CHIASSO_ROAD_EVENTS_HEADING: Record<BorderWaitLocale, string> = {
+  it: 'Avvisi stradali ufficiali',
+  en: 'Official road notices',
+  de: 'Offizielle Verkehrsmeldungen',
+  fr: 'Avis routiers officiels',
+};
+
 /**
  * Renders an extended commuter-context prose section that fattens the
  * text-to-HTML ratio so the per-crossing leaf pages stay above the 10 %
@@ -2106,6 +2113,16 @@ function renderLeafPage(inp: LeafInputs): string {
     </div>
   </section>`;
 
+  // An empty hidden slot keeps the opted-out page at exactly the current
+  // layout. The browser fills and reveals it only after Remote Config enables
+  // the public road-events feed.
+  const chiassoRoadEventsPanelHtml = crossing === 'chiasso-brogeda'
+    ? `<section class="s-ziawP1" data-chiasso-road-events-panel data-road-events-locale="${locale}" aria-live="polite" hidden>
+    <h2 style="${H2_STYLE}">${esc(CHIASSO_ROAD_EVENTS_HEADING[locale])}</h2>
+    <div data-chiasso-road-events-content></div>
+  </section>`
+    : '';
+
   const accruingCaptionHtml = `<p class="s-Wnl1Ux">${esc(copy.chartDataAccruing)}</p>`;
 
   // Hourly chart (needs ≥1 day with samples)
@@ -2394,6 +2411,7 @@ function renderLeafPage(inp: LeafInputs): string {
     <p style="${LEDE_STYLE}">${esc(description)}</p>
   </header>
   ${currentCardHtml}
+  ${chiassoRoadEventsPanelHtml}
   <p class="mt-2 mb-4 text-sm text-body">${esc(copy.scopeNote)}</p>
   <p style="${HERO_EYEBROW_STYLE}">${esc(freshnessCopy.generated)} · <time datetime="${today.toISOString()}">${esc(formatSourceDate(today.toISOString(), locale, today))}</time></p>
   ${adviceBannerHtml}
