@@ -198,6 +198,7 @@ export function generateGottardoTrafficPages(opts: { distDir?: string } = {}): R
       distDir: opts.distDir,
       seoContentOutsideRoot: true,
       skipMainWrap: true,
+      hubChrome: { hubKey: 'guida', activeSubTab: 'border' },
     });
   }
   return pages;
