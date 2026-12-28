@@ -1,0 +1,233 @@
+name: Prove landscape job OG cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful full deploy run providing the immutable jobs-master artifact
+        required: true
+        type: string
+      seed_run_id:
+        description: Earlier landscape proof run to use as an incremental seed
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: job-og-landscape-proof
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    outputs:
+      has_missing: ${{ steps.plan.outputs.has_missing }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          # Jobs come from the immutable artifact. Brand logo bytes remain render inputs.
+          sparse-checkout: |
+            /*
+            !/public/images/
+            /public/images/brands/
+            !/public/data/
+            !/data/jobs/
+            !/data/jobs-crawler-summaries/
+            !/data/url-first-seen/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/data/translation-cache/
+            !/packages/articles/content/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Validate immutable artifact origin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SEED_RUN_ID: ${{ inputs.seed_run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$REPO/actions/runs/$SOURCE_RUN_ID" |
+            jq -e '.path == ".github/workflows/deploy.yml" and .head_branch == "main" and .conclusion == "success"' >/dev/null
+          if [[ -n "$SEED_RUN_ID" ]]; then
+            [[ "$SEED_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+            gh api "repos/$REPO/actions/runs/$SEED_RUN_ID" |
+              jq -e '.path == ".github/workflows/job-og-landscape-proof.yml" and .head_branch == "main" and .conclusion == "success"' >/dev/null
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: jobs-master-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/job-og-source
+      - uses: actions/download-artifact@v8
+        if: inputs.seed_run_id != ''
+        with:
+          name: landscape-og-proof-${{ inputs.seed_run_id }}
+          run-id: ${{ inputs.seed_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/job-og-proof-cache/landscape
+      - name: Plan descriptor keys and missing cards
+        id: plan
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          snapshot="$RUNNER_TEMP/job-og-source/jobs.json"
+          if [[ ! -f "$snapshot" ]]; then snapshot="$RUNNER_TEMP/job-og-source/data/jobs.json"; fi
+          test -f "$snapshot"
+          ./node_modules/.bin/tsx scripts/ci/job-og-landscape-proof.ts plan \
+            "$snapshot" "$RUNNER_TEMP/job-og-plan" "$RUNNER_TEMP/job-og-proof-cache"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-descriptor-plan
+          path: ${{ runner.temp }}/job-og-plan
+          if-no-files-found: error
+          retention-days: 2
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.has_missing == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          # Jobs come from the immutable artifact. Brand logo bytes remain render inputs.
+          sparse-checkout: |
+            /*
+            !/public/images/
+            /public/images/brands/
+            !/public/data/
+            !/data/jobs/
+            !/data/jobs-crawler-summaries/
+            !/data/url-first-seen/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/data/translation-cache/
+            !/packages/articles/content/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: landscape-og-descriptor-plan
+          path: ${{ runner.temp }}/job-og-plan
+      - name: Download exact immutable jobs-master source
+        uses: actions/download-artifact@v8
+        with:
+          name: jobs-master-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/job-og-source
+      - name: Render only missing descriptors
+        env:
+          SHARD: ${{ matrix.shard }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          snapshot="$RUNNER_TEMP/job-og-source/jobs.json"
+          if [[ ! -f "$snapshot" ]]; then snapshot="$RUNNER_TEMP/job-og-source/data/jobs.json"; fi
+          test -f "$snapshot"
+          ./node_modules/.bin/tsx scripts/ci/job-og-landscape-proof.ts render \
+            "$RUNNER_TEMP/job-og-plan/shard-$SHARD.json" "$snapshot" "$RUNNER_TEMP/job-og-proof-cache"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/job-og-proof-cache/landscape/*.webp
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 1
+
+  certify:
+    needs: [prepare, render]
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' &&
+      (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          # Jobs come from the immutable artifact. Brand logo bytes remain render inputs.
+          sparse-checkout: |
+            /*
+            !/public/images/
+            /public/images/brands/
+            !/public/data/
+            !/data/jobs/
+            !/data/jobs-crawler-summaries/
+            !/data/url-first-seen/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/data/translation-cache/
+            !/packages/articles/content/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: landscape-og-descriptor-plan
+          path: ${{ runner.temp }}/job-og-plan
+      - name: Download exact immutable jobs-master source
+        uses: actions/download-artifact@v8
+        with:
+          name: jobs-master-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/job-og-source
+      - uses: actions/download-artifact@v8
+        if: inputs.seed_run_id != ''
+        with:
+          name: landscape-og-proof-${{ inputs.seed_run_id }}
+          run-id: ${{ inputs.seed_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/job-og-proof-cache/landscape
+      - uses: actions/download-artifact@v8
+        if: needs.prepare.outputs.has_missing == 'true'
+        with:
+          pattern: landscape-og-shard-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/job-og-proof-cache/landscape
+      - name: Certify exact source inventory
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          snapshot="$RUNNER_TEMP/job-og-source/jobs.json"
+          if [[ ! -f "$snapshot" ]]; then snapshot="$RUNNER_TEMP/job-og-source/data/jobs.json"; fi
+          test -f "$snapshot"
+          ./node_modules/.bin/tsx scripts/ci/job-og-landscape-proof.ts certify \
+            "$RUNNER_TEMP/job-og-plan/source.json" "$snapshot" "$RUNNER_TEMP/job-og-proof-cache"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/job-og-proof-cache/landscape
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 8
