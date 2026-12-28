@@ -123,6 +123,7 @@ import {
   firstEventImageUrl,
   firstEventImageUrlFromHtml,
   fillEventPeopleDefaults,
+  withoutFalseEventPerformers,
   hasCompleteEventPeopleUrls,
   mergeEventOfferMetadata,
   mergeEventPeopleUrls,
@@ -772,6 +773,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
     || `${SITE_ORIGIN}/${LOCALE_URL_PREFIX[primaryLocale]}${String(primary.url || '').startsWith('/') ? primary.url : `/${primary.url || ''}`}`;
   const indexedPeople = extractEventPeopleFromText(
     LOCALES.flatMap((locale) => [perLocaleHits[locale]?.content, perLocaleHits[locale]?.leadText]).filter(Boolean).join('. '),
+    { includePerformer: 'explicit' },
   );
   const indexedTitlePeople = LOCALES
     .map((locale) => extractEventPeopleFromTitle(perLocaleHits[locale]?.title, {
@@ -779,7 +781,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
         || (detailLd?.['@type'] === 'MusicEvent' ? 'MusicEvent' : humanizeCategory(detailLd?.['@type'])),
     }).performer)
     .find(Boolean);
-  const detailPeopleFromHtml = extractEventPeopleFromText(detailHtml);
+  const detailPeopleFromHtml = extractEventPeopleFromText(detailHtml, { includePerformer: 'explicit' });
   const sourcePeople = {
     organizer: detailPeople?.organizer || detailPeopleFromHtml.organizer || indexedPeople.organizer,
     performer: detailPeople?.performer || detailPeopleFromHtml.performer || indexedPeople.performer || indexedTitlePeople,
@@ -789,7 +791,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
     || (detailContactName
       ? normalizeEventPeople({ '@type': 'Organization', name: detailContactName }, detailUrl || SITE_ORIGIN)
       : undefined);
-  const performer = normalizeEventPeople(detailLd?.performer, detailUrl || SITE_ORIGIN)
+  const sourcePerformer = normalizeEventPeople(detailLd?.performer, detailUrl || SITE_ORIGIN)
     || normalizeEventPeople(sourcePeople.performer, SITE_ORIGIN);
   const ldAddress = extractAddress(detailLd);
   const htmlAddress = extractDetailAddress(detailHtml);
@@ -802,6 +804,11 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
         region: cleanSourceField(ldAddress?.region || htmlAddress?.region || detailAddress?.region),
       }
     : undefined;
+  const venue = extractVenue(detailLd, primary.place);
+  const { performer } = withoutFalseEventPerformers(
+    { performer: sourcePerformer, venue, address, placeName: primary.place },
+    SOURCE,
+  );
   const imageSourceUrl =
     LOCALES.map((locale) => firstEventImageUrl(perLocaleHits[locale]?.image, SITE_ORIGIN)).find(Boolean)
     || firstEventImageUrl(detailLd?.image, detailUrl || SITE_ORIGIN)
@@ -843,7 +850,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
       endDate: dateInfo.endDate,
       startTime: dateInfo.startTime,
       category: humanizeCategory(detailLd?.['@type']) || 'Event',
-      venue: extractVenue(detailLd, primary.place),
+      venue,
       comune: undefined,
       canton: '',
       url: rawUrl,
@@ -885,6 +892,7 @@ export async function fetchDetailEnrichment(perLocaleHits, {
   let requests = 0;
   const sourcePeople = extractEventPeopleFromText(
     LOCALES.flatMap((locale) => [perLocaleHits[locale]?.content, perLocaleHits[locale]?.leadText]).filter(Boolean).join('. '),
+    { includePerformer: 'explicit' },
   );
   const sourceTitlePeople = LOCALES
     .map((locale) => extractEventPeopleFromTitle(perLocaleHits[locale]?.title, {
@@ -909,7 +917,7 @@ export async function fetchDetailEnrichment(perLocaleHits, {
     const candidatePrice = extractPrice(ld, html, url);
     const candidateContactName = extractDetailContactName(html);
     const candidateImageSourceUrl = firstEventImageUrlFromHtml(html, url);
-    const candidatePeople = extractEventPeopleFromText(html);
+    const candidatePeople = extractEventPeopleFromText(html, { includePerformer: 'explicit' });
     const hasHtmlMetadata = Boolean(
       candidateAddress
       || candidatePrice

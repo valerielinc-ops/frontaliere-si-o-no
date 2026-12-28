@@ -153,6 +153,7 @@ import {
   extractEventPeopleFromTitle,
   firstEventImageUrl,
   fillEventPeopleDefaults,
+  withoutFalseEventPerformers,
   normalizeEventPeople,
 } from './lib/event-metadata.mjs';
 import { parseJsonLdText } from './lib/json-ld-text.mjs';
@@ -569,7 +570,10 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   const description = cleanText(first.description) || undefined;
   const category = extractCategory(doc, locale);
   const sourceDescription = cleanText(doc.querySelector('[itemprop="description"]')?.textContent) || undefined;
-  const textPeople = extractEventPeopleFromText([sourceDescription, description].filter(Boolean).join('. '));
+  const textPeople = extractEventPeopleFromText(
+    [sourceDescription, description].filter(Boolean).join('. '),
+    { includePerformer: 'explicit' },
+  );
   const titlePeople = extractEventPeopleFromTitle(title, { category });
   const venue = cleanText(first.location?.name) || undefined;
   const address = extractAddress(first.location?.address);
@@ -577,7 +581,7 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   const imageSourceUrl = occurrences.map((occurrence) => firstEventImageUrl(occurrence.image, SITE_ORIGIN)).find(Boolean);
   const organizer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.organizer, baseUrl || SITE_ORIGIN)).find(Boolean)
     || normalizeEventPeople(textPeople.organizer, baseUrl || SITE_ORIGIN);
-  const performer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.performer, SITE_ORIGIN)).find(Boolean)
+  const sourcePerformer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.performer, SITE_ORIGIN)).find(Boolean)
     || normalizeEventPeople(textPeople.performer, SITE_ORIGIN)
     || normalizeEventPeople(titlePeople.performer, SITE_ORIGIN);
 
@@ -593,6 +597,10 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   // A structured price already carries the metadata of the Offer it came from.
   const enrichedPrice = !structuredPrice && price && offerMetadata ? { ...price, ...offerMetadata } : price;
   const { geo, canton } = extractGeoAndCanton(doc);
+  const { performer } = withoutFalseEventPerformers(
+    { performer: sourcePerformer, venue, address, placeName: addressLocality, canton },
+    SOURCE,
+  );
 
   return {
     title,
