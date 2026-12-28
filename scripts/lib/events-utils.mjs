@@ -2199,3 +2199,5 @@ export function weekendEvents(events, todayIso) {
   const { start, end } = weekendWindow(todayIso);
   return upcomingEvents(events, todayIso).filter((e) => overlapsWindow(e, start, end));
 }
+
+export { serializeEventsDataset } from './event-data-json.mjs';
