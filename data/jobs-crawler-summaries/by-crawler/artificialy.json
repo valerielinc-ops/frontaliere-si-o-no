@@ -1,7 +1,7 @@
 {
   "key": "artificialy",
   "label": "Artificialy",
-  "generatedAt": "2026-12-28T10:11:48.938Z",
+  "generatedAt": "2026-12-28T22:48:07.335Z",
   "total": 7,
   "discovered": 4,
   "parsed": 4,
@@ -129,20 +129,21 @@
   "crossSourceQuarantined": 2,
   "jazzHrRetirementEvidence": [],
   "abortKind": null,
-  "newCount": 2,
-  "updatedCount": 5,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 54554,
-  "avgDurationMs": 54554,
+  "unchangedCount": 6,
+  "durationMs": 60805,
+  "avgDurationMs": 60805,
   "durationHistory": [
-    54554
+    60805
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "artificialy-jazzhr-6b1fd525a068ad73",
       "title": "Administrative & Accounting Specialist",
-      "slug": "administrative-accounting-specialist-artificialy-lugano",
+      "slug": "administrative-accounting-specialista-artificialy-lugano",
       "url": "https://artificialy.applytojob.com/apply/VFyjCbTnVJ/Administrative-Accounting-Specialist",
       "applyUrl": "https://artificialy.applytojob.com/apply/VFyjCbTnVJ/Administrative-Accounting-Specialist",
       "company": "Artificialy",
@@ -164,13 +165,12 @@
       "validThrough": "2027-02-08T23:59:59.999Z",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "needsRetranslation": true,
       "salaryMin": 49500,
       "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-28T10:11:47.768Z",
+      "crawledAt": "2026-12-28T22:48:06.136Z",
       "companyRegisteredAddress": {
         "status": "matched",
         "source": "zefix-lindas",
@@ -189,18 +189,21 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:11:47.768Z",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "artificialy-jazzhr-6cd7ee2f758dd03c",
       "title": "Chief Financial Officer",
-      "slug": "chief-financial-officer-artificialy-lugano",
+      "slug": "direttore-finanziario-artificialy-lugano",
       "url": "https://artificialy.applytojob.com/apply/KjLRxpPaSW/Chief-Financial-Officer",
       "applyUrl": "https://artificialy.applytojob.com/apply/KjLRxpPaSW/Chief-Financial-Officer",
       "company": "Artificialy",
@@ -222,13 +225,12 @@
       "validThrough": "2027-02-17T23:59:59.999Z",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 137000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-28T10:11:47.768Z",
+      "crawledAt": "2026-12-28T22:48:06.136Z",
       "companyRegisteredAddress": {
         "status": "matched",
         "source": "zefix-lindas",
@@ -247,16 +249,14 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T10:11:47.768Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "updatedJobs": [
+    },
     {
       "title": "Full Stack Software Engineer",
       "slug": "full-stack-software-engineer-artificialy-lugano",
@@ -551,7 +551,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

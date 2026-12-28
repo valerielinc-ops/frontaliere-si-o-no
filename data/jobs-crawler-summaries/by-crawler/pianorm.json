@@ -1,7 +1,7 @@
 {
   "key": "pianorm",
   "label": "pianorm",
-  "generatedAt": "2026-12-28T10:18:12.054Z",
+  "generatedAt": "2026-12-28T22:57:30.644Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -56,10 +56,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 16016,
-  "avgDurationMs": 16016,
+  "durationMs": 17819,
+  "avgDurationMs": 17819,
   "durationHistory": [
-    16016
+    17819
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -77,7 +77,7 @@
       "url": "https://www.pianorm.ch/job/projektleiter-avor-m-w-100-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:18:00.724Z",
+      "crawledAt": "2026-12-28T22:57:17.855Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:18:00.724Z",
+      "validThrough": "2027-01-27T22:57:17.855Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -122,7 +122,7 @@
       "url": "https://www.pianorm.ch/job/cnc-maschinist-m-w-100/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:18:00.723Z",
+      "crawledAt": "2026-12-28T22:57:17.854Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -145,7 +145,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:18:00.723Z",
+      "validThrough": "2027-01-27T22:57:17.854Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -167,7 +167,7 @@
       "url": "https://www.pianorm.ch/job/kalkulator-verkaeufer-m-w-100-2-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:18:00.722Z",
+      "crawledAt": "2026-12-28T22:57:17.853Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -190,7 +190,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T10:18:00.722Z",
+      "validThrough": "2027-02-02T22:57:17.853Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -201,5 +201,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }
