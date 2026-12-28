@@ -70,6 +70,7 @@ import {
   buildArchiveTopicsNavHtml,
   computeEligibleTopicKeys,
 } from '../packages/articles/engine/articleHubPagesPlugin';
+import { createFrontaliereArticleRouteResolver, readLatestFrontaliereArticles, renderFrontaliereLatestArticlesBlock } from '../packages/articles/engine/shared/frontaliereLatestArticles';
 import { articleArchivePageCount, readArticleArchiveUnionSlugs, readArticleSectionBodyIds } from './shared/articleArchiveUnion';
 import { isArticleLocaleEmitted } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { readArticleExcerpts, readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
@@ -1256,6 +1257,8 @@ interface BuildHtmlArgs {
    * this copy and the package's narrowed one emit identical bytes.
    */
   topicsNavHtml?: string;
+  /** Latest frontaliere article links on page 1 of the Swiss archive. */
+  latestFrontaliereHtml?: string;
 }
 
 /**
@@ -1286,7 +1289,7 @@ function renderHubProseAccordion(locale: HubLocale, hubKey: HubKeyName): string 
 }
 
 function buildHtml(args: BuildHtmlArgs): string {
-  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '' } = args;
+  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '', latestFrontaliereHtml = '' } = args;
   const escapeItemLabel = hubKey === 'articles' ? esc : escLabel;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
@@ -1517,6 +1520,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
       ${statTilesHtml}
       ${ctaHtmlGlobal}
       ${recencyChipsHtml}
+      ${latestFrontaliereHtml}
       <section>
         ${itemsHtml}
       </section>
@@ -2916,6 +2920,9 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   // A page exists only with its slug AND its body (`isArticleLocaleEmitted`).
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
   const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
+  const resolveFrontaliereRoute = isSvizzera
+    ? createFrontaliereArticleRouteResolver(fs, np, rootDir)
+    : undefined;
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -2999,6 +3006,12 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
           };
         })()
       : undefined;
+    const latestFrontaliereHtml = resolveFrontaliereRoute
+      ? renderFrontaliereLatestArticlesBlock(
+        locale,
+        readLatestFrontaliereArticles(fs, np, rootDir, locale, resolveFrontaliereRoute),
+      )
+      : '';
 
     // Every locale now emits every page-N as static HTML.
     //
@@ -3023,6 +3036,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
         locale, hubKey: 'articles', basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
         sectionOverride, topicsNavHtml,
+        latestFrontaliereHtml: page === 1 ? latestFrontaliereHtml : '',
       });
       const canonicalPath = paginatedPath(basePath, page);
       const relPath = np.join(canonicalPath.slice(1), 'index.html');

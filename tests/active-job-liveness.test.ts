@@ -9,6 +9,7 @@ import { crawlerJobActivity } from '../scripts/lib/crawler-job-activity.mjs';
 import {
   activeJobDetailInventoryExclusionReason,
   selectActiveJobDetailInventoryWithRouteOwners,
+  selectNormalizedActiveJobDetailRows,
 } from '../build-plugins/shared/activeJobDetailInventory.mjs';
 import { activeJobPathOwnerKey } from '../build-plugins/shared/activeJobPageSelection';
 
@@ -104,6 +105,24 @@ describe('shared active listing inventory', () => {
     expect(selectLiveListingInventoryInSourceOrder([first, second])).toEqual([first, second]);
   });
 
+  it('selects normalized active detail rows before deduplication and reserves admin routes', () => {
+    const older = { id: 'shared-id', slug: 'older-route', title: 'Role', company: 'Employer', datePosted: daysAgo(10) };
+    const newer = { ...older, slug: 'newer-route', datePosted: daysAgo(1) };
+    const result = selectNormalizedActiveJobDetailRows([
+      { ...newer, slug: 'expired-route', expired: true, datePosted: daysAgo(0) }, older, newer,
+      { id: 'fixture-row', slug: 'fixture-role', title: 'Role', company: 'Employer' },
+      { id: 'foreign', slug: 'foreign-role', title: 'Role', company: 'Employer', location: 'London' },
+      { id: 'reserved', slug: 'public-administration-jobs', title: 'Role', company: 'Employer' },
+      { id: 'localized-reserved', slug: 'ordinary-role', slugByLocale: { fr: 'emploi-administration' }, title: 'Role', company: 'Employer' },
+      { id: 'normalized', title: 'Software Engineer', company: 'Example SA' },
+    ]);
+
+    expect(result.fixtureCount).toBe(1);
+    expect(result.jobs.map((job: { id: string }) => job.id).sort()).toEqual(['normalized', 'shared-id']);
+    expect(result.jobs.find((job: { id: string }) => job.id === 'shared-id').slug).toBe('newer-route');
+    expect(result.jobs.find((job: { id: string }) => job.id === 'normalized').slug).toBe('software-engineer-example-sa-ticino');
+  });
+
   it('routes both downstream opportunity aggregators through the shared inventory selector', () => {
     const locationGapMiner = fs.readFileSync(
       new URL('../scripts/mine-search-location-gaps.mjs', import.meta.url),
@@ -140,6 +159,6 @@ describe('shared active listing inventory', () => {
     expect(sectorPagePlugin).toMatch(/selectActiveJobDetailInventoryWithRouteOwners\([\s\S]*?isActiveJobDetailLocaleRouteOwner\([\s\S]*?inventory\.routeOwners/);
     expect(weeklyEmployersPlugin).toMatch(/selectActiveJobDetailInventoryWithRouteOwners\([\s\S]*?partitionWeeklyEmployerJobs\(weeklyJobs, activeInventory\.routeOwners\)/);
     expect(relatedSearchPlugin).toMatch(/return selectLiveListingInventory\(Array\.isArray\(raw\) \? raw as RawJob\[\] : \[\]\)/);
-    expect(jobsSeoPlugin).toMatch(/const exclusionReason = activeJobDetailInventoryExclusionReason\(rawJob\);[\s\S]*?activeCandidates\.push\(normalized\);[\s\S]*?dedupeListingInventoryById\(\s*activeCandidates\.sort\(compareActiveJobsByStableOrder\)/);
+    expect(jobsSeoPlugin).toMatch(/selectNormalizedActiveJobDetailRows\(iterateJsonArrayFile\(jobsPath\)\)/);
   });
 });

@@ -5,6 +5,7 @@ import { activeJobLivenessExclusionReason } from '../../scripts/lib/active-job-l
 import { dedupeListingInventoryById, normalizeListingIdentityRecord } from '../../scripts/lib/listing-inventory-identity.mjs';
 import { ACTIVE_JOB_PAGE_LOCALES, activeJobPathOwnerKey, buildActiveJobPathOwners, localizedActiveJobSlug } from './activeJobPageSelection.ts';
 import { isListingInventoryRecord } from './listingInventoryRules.mjs';
+import { takesPublicAdminSlug } from './publicAdminPaths.ts';
 
 /**
  * Structural input gate shared with the active detail producer.
@@ -33,6 +34,21 @@ export function activeJobDetailInventoryExclusionReason(job) {
  */
 export function isActiveJobDetailInventoryCandidate(job) {
   return activeJobDetailInventoryExclusionReason(job) === null;
+}
+
+/** Select the normalized rows that the active detail renderer can publish. */
+export function selectNormalizedActiveJobDetailRows(rows) {
+  const candidates = [];
+  let fixtureCount = 0;
+  for (const row of rows) {
+    const exclusion = activeJobDetailInventoryExclusionReason(row);
+    if (exclusion === 'fixture') fixtureCount++;
+    if (exclusion !== null) continue;
+    const normalized = normalizeListingIdentityRecord(row);
+    if (normalized.slug && !takesPublicAdminSlug(normalized)) candidates.push(normalized);
+  }
+  const jobs = dedupeListingInventoryById(candidates.sort(compareActiveJobsByStableOrder));
+  return { jobs, fixtureCount };
 }
 
 /**

@@ -71,6 +71,7 @@ import {
   readArticleMetadata,
   readBlogUrlSlugs,
 } from './shared/articleReaders';
+import { createFrontaliereArticleRouteResolver, readLatestFrontaliereArticles, renderFrontaliereLatestArticlesBlock } from './shared/frontaliereLatestArticles';
 import { ARTICLE_ROBOTS_INDEX_ENHANCED } from './shared/robotsDirective';
 import { isPaginationNoindex, isPaginationSitemapEligible } from './shared/paginationIndexPolicy';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from './shared/paginationNoindexMarker.mjs';
@@ -774,6 +775,8 @@ interface BuildHtmlArgs {
    * the same field shape.
    */
   topicsNavHtml?: string;
+  /** Latest frontaliere article links on page 1 of the Swiss archive. */
+  latestFrontaliereHtml?: string;
 }
 
 /**
@@ -817,7 +820,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     hubLocales: HUB_LOCALES,
     articlesAllPaths,
   } = getSiteShell();
-  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, archiveProseHtml, topicsNavHtml = '' } = args;
+  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, archiveProseHtml, topicsNavHtml = '', latestFrontaliereHtml = '' } = args;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
   // last partial page still tracks its remainder, bounded to 1 page). The
@@ -1028,6 +1031,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
       ${statTilesHtml}
       ${ctaHtmlGlobal}
       ${recencyChipsHtml}
+      ${latestFrontaliereHtml}
       <section>
         ${itemsHtml}
       </section>
@@ -1394,6 +1398,9 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   // body, the same availability the page count and every other surface judge by.
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
   const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
+  const resolveFrontaliereRoute = section === 'svizzera'
+    ? createFrontaliereArticleRouteResolver(fs, np, rootDir)
+    : undefined;
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -1489,6 +1496,12 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
     // linked. Cost is build output — 30 extra pages per non-IT locale per
     // section.
     const archiveProseHtml = sectionOverride?.proseAccordionHtml ? undefined : renderArchiveProse?.(locale);
+    const latestFrontaliereHtml = resolveFrontaliereRoute
+      ? renderFrontaliereLatestArticlesBlock(
+        locale,
+        readLatestFrontaliereArticles(fs, np, rootDir, locale, resolveFrontaliereRoute),
+      )
+      : '';
     const emitNonItPageN = true;
     for (let page = 1; page <= totalPages; page++) {
       if (page > 1 && locale !== 'it' && !emitNonItPageN) continue;
@@ -1497,6 +1510,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
         locale, hubKey: 'articles', basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
         sectionOverride, archiveProseHtml, topicsNavHtml,
+        latestFrontaliereHtml: page === 1 ? latestFrontaliereHtml : '',
       });
       const canonicalPath = paginatedPath(basePath, page);
       const relPath = np.join(canonicalPath.slice(1), 'index.html');

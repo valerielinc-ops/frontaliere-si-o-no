@@ -83,7 +83,7 @@ export interface NursingLandingShell {
 }
 
 const IT_SHELL: NursingLandingShell = {
-  eyebrow: 'Sanità · Ticino · 2026',
+  eyebrow: 'Sanità · Ticino',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('it-CH')} posizioni sanitarie indicizzate in Ticino`;
     const freshPart = `${fresh30} nuove negli ultimi 30 giorni`;
@@ -116,7 +116,7 @@ const IT_SHELL: NursingLandingShell = {
 };
 
 const EN_SHELL: NursingLandingShell = {
-  eyebrow: 'Healthcare · Ticino · 2026',
+  eyebrow: 'Healthcare · Ticino',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('en-CH')} healthcare openings indexed in Ticino`;
     const freshPart = `${fresh30} new in the last 30 days`;
@@ -149,7 +149,7 @@ const EN_SHELL: NursingLandingShell = {
 };
 
 const DE_SHELL: NursingLandingShell = {
-  eyebrow: 'Gesundheit · Tessin · 2026',
+  eyebrow: 'Gesundheit · Tessin',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('de-CH')} Gesundheitsstellen im Tessin indexiert`;
     const freshPart = `${fresh30} neu in den letzten 30 Tagen`;
@@ -182,7 +182,7 @@ const DE_SHELL: NursingLandingShell = {
 };
 
 const FR_SHELL: NursingLandingShell = {
-  eyebrow: 'Santé · Tessin · 2026',
+  eyebrow: 'Santé · Tessin',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('fr-CH')} postes santé indexés au Tessin`;
     const freshPart = `${fresh30} nouveaux ces 30 derniers jours`;
@@ -276,10 +276,10 @@ export function buildNursingLandingCopy(
 // ─────────────────────────────────────────────────────────────────
 
 const IT_NURSES: NursingLandingCopy = {
-  title: 'Lavoro infermiere in Svizzera 2026: stipendi, CCL, concorsi | Frontaliere Ticino',
+  title: 'Lavoro infermiere in Svizzera: stipendi, CCL, concorsi | Frontaliere Ticino',
   description:
     'Lavoro da infermiere in Svizzera per frontalieri e residenti: contratti collettivi ticinesi, stipendi dalle scale ufficiali, riconoscimento CRS del titolo italiano, permesso G e B, concorsi EOC e cliniche private. Aggiornato 2026.',
-  h1: 'Lavoro infermiere in Svizzera: guida 2026 per frontalieri',
+  h1: 'Lavoro infermiere in Svizzera: guida per frontalieri',
   lede: 'In Ticino gli infermieri lavorano negli ospedali dell’EOC, nelle cliniche private, nelle case per anziani e nei servizi di cura a domicilio. Questa guida spiega quali contratti si applicano, quanto prevedono le scale salariali pubblicate, come far riconoscere il titolo italiano alla Croce Rossa Svizzera e che cosa cambia tra permesso G e permesso B.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
@@ -396,10 +396,10 @@ const IT_NURSES: NursingLandingCopy = {
 };
 
 const IT_OSS: NursingLandingCopy = {
-  title: 'Lavoro OSS in Svizzera 2026: stipendi, CCL, corsi e concorsi | Frontaliere Ticino',
+  title: 'Lavoro OSS in Svizzera: stipendi, CCL, corsi e concorsi | Frontaliere Ticino',
   description:
     'Lavoro da OSS (operatore sociosanitario) in Svizzera per frontalieri: stipendi dalle scale ufficiali ticinesi, riconoscimento CRS del titolo italiano, differenze tra OSS, OSA e ausiliario di cura, turni e dove candidarsi.',
-  h1: 'Lavoro OSS in Svizzera: guida 2026 per operatori socio sanitari',
+  h1: 'Lavoro OSS in Svizzera: guida per operatori socio sanitari',
   lede: 'In Ticino gli OSS e le figure vicine lavorano nelle case per anziani, negli ospedali, nelle cliniche e nei servizi di cura a domicilio. Questa guida spiega a quale profilo svizzero corrisponde la tua formazione, quanto prevedono le scale salariali pubblicate, quali regole valgono per turni e vacanze e come funziona il riconoscimento del titolo italiano.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
@@ -465,7 +465,7 @@ const IT_OSS: NursingLandingCopy = {
       title: 'Permesso G, fiscalità e netto per un OSS',
       paragraphs: [
         `A ${formatChf(NET_EXAMPLES.oss.gross, 'it')} CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa ${formatChf(NET_EXAMPLES.oss.within20km, 'it')} CHF per un nuovo frontaliere entro 20 km e circa ${formatChf(NET_EXAMPLES.oss.over20km, 'it')} per chi abita oltre 20 km dal confine, che è fuori dall’Accordo del 2020 e non è un «nuovo frontaliere». Un residente con permesso B che paga 350 CHF al mese di cassa malati arriva a circa ${formatChf(NET_EXAMPLES.oss.resident, 'it')} CHF, prima di affitto e costo della vita svizzero.`,
-        `Il secondo pilastro (LPP) non dipende dal permesso: è obbligatorio sopra ${formatChf(LPP_THRESHOLD, 'it')} CHF di salario annuo presso lo stesso datore nel ${PENSION_PARAMETERS_YEAR}, anche con permesso G. Con il permesso B la cassa malati LAMal è obbligatoria; in Ticino il premio medio di un adulto nel 2027 è di ${formatChf(TICINO_PREMIUM_2027, 'it')} CHF al mese secondo l’UFSP (media che già comprende franchigie opzionali e modelli alternativi). Il frontaliere residente in Italia sceglie invece tra LAMal e Servizio sanitario nazionale.`,
+        `Il secondo pilastro (LPP) non dipende dal permesso: è obbligatorio sopra ${formatChf(LPP_THRESHOLD, 'it')} CHF di salario annuo presso lo stesso datore nel ${PENSION_PARAMETERS_YEAR}, anche con permesso G. Con il permesso B la cassa malati LAMal è obbligatoria; in Ticino il premio medio di un adulto dal 1° gennaio 2027 è di ${formatChf(TICINO_PREMIUM_2027, 'it')} CHF al mese secondo l’UFSP (media che già comprende franchigie opzionali e modelli alternativi). Il frontaliere residente in Italia sceglie invece tra LAMal e Servizio sanitario nazionale.`,
       ],
     },
   ],
@@ -509,10 +509,10 @@ const IT_OSS: NursingLandingCopy = {
 };
 
 const IT_HEALTHCARE_TICINO: NursingLandingCopy = {
-  title: 'Lavoro sanitario in Ticino 2026: ospedali, cliniche, case anziani | Frontaliere Ticino',
+  title: 'Lavoro sanitario in Ticino: ospedali, cliniche, case anziani | Frontaliere Ticino',
   description:
     'Il lavoro sanitario in Ticino: EOC, cliniche private, case per anziani e cure a domicilio. Contratti collettivi, stipendi dalle scale pubblicate, riconoscimento dei titoli italiani e come candidarsi.',
-  h1: 'Lavoro sanitario in Ticino: hub 2026 degli ospedali e delle cliniche',
+  h1: 'Lavoro sanitario in Ticino: hub degli ospedali e delle cliniche',
   lede: 'Questa pagina raccoglie in un solo posto chi assume nella sanità ticinese, quali contratti si applicano, quanto prevedono le scale salariali pubblicate e quale autorità riconosce il titolo italiano di infermieri, OSS, terapisti, tecnici e medici.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
@@ -626,10 +626,10 @@ const IT_HEALTHCARE_TICINO: NursingLandingCopy = {
 // ─────────────────────────────────────────────────────────────────
 
 const EN_NURSES: NursingLandingCopy = {
-  title: 'Nursing Jobs in Switzerland 2026: Salary, CCL, Permits | Frontaliere Ticino',
+  title: 'Nursing Jobs in Switzerland: Salary, CCL, Permits | Frontaliere Ticino',
   description:
     'Cross-border guide to nursing jobs in Switzerland: Ticino collective agreements, salaries from the published scales, Swiss Red Cross recognition of the Italian diploma, G and B permits.',
-  h1: 'Nursing jobs in Switzerland: 2026 cross-border guide',
+  h1: 'Nursing jobs in Switzerland: cross-border guide',
   lede:
     'In Ticino nurses work in the public EOC hospitals, private clinics, nursing homes and home-care services. This guide covers the collective agreements, the published pay scales, recognition of an Italian diploma by the Swiss Red Cross and what changes between the G and B permit.',
   updatedLabel: 'Updated',
@@ -729,10 +729,10 @@ const EN_NURSES: NursingLandingCopy = {
 };
 
 const EN_OSS: NursingLandingCopy = {
-  title: 'Healthcare Assistant Jobs in Switzerland 2026: OSS-AFC Guide | Frontaliere Ticino',
+  title: 'Healthcare Assistant Jobs in Switzerland: OSS-AFC Guide | Frontaliere Ticino',
   description:
     'Cross-border guide to healthcare assistant (OSS) jobs in Switzerland: published Ticino pay scales, Swiss Red Cross recognition of the Italian certificate, shifts and employers.',
-  h1: 'Healthcare assistant jobs in Switzerland: 2026 cross-border guide',
+  h1: 'Healthcare assistant jobs in Switzerland: cross-border guide',
   lede:
     'In Ticino healthcare assistants work in nursing homes, hospitals, clinics and home-care services. This guide explains which Swiss profile matches your training, what the published pay scales say and how recognition of an Italian certificate works.',
   updatedLabel: 'Updated',
@@ -775,7 +775,7 @@ const EN_OSS: NursingLandingCopy = {
       title: 'Net salary, pension and health insurance',
       paragraphs: [
         `On CHF ${formatChf(NET_EXAMPLES.oss.gross, 'en')} gross the site calculator (age 35, single, no children, 2026 tariffs) estimates about CHF ${formatChf(NET_EXAMPLES.oss.within20km, 'en')} net a year for a new cross-border worker within 20 km, CHF ${formatChf(NET_EXAMPLES.oss.over20km, 'en')} beyond 20 km (outside the agreement, so not a “new cross-border worker”) and CHF ${formatChf(NET_EXAMPLES.oss.resident, 'en')} for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.`,
-        `LPP is compulsory above CHF ${formatChf(LPP_THRESHOLD, 'en')} a year from one employer in ${PENSION_PARAMETERS_YEAR} with either permit. LAMal is compulsory with a B permit: the FOPH average adult premium in Ticino for 2027 is CHF ${formatChf(TICINO_PREMIUM_2027, 'en')} a month (an average that already includes optional deductibles and models). Cross-border residents of Italy choose between LAMal and the Italian health service.`,
+        `LPP is compulsory above CHF ${formatChf(LPP_THRESHOLD, 'en')} a year from one employer in ${PENSION_PARAMETERS_YEAR} with either permit. LAMal is compulsory with a B permit: from 1 January 2027, the FOPH average adult premium in Ticino is CHF ${formatChf(TICINO_PREMIUM_2027, 'en')} a month (an average that already includes optional deductibles and models). Cross-border residents of Italy choose between LAMal and the Italian health service.`,
       ],
     },
     {
@@ -820,10 +820,10 @@ const EN_OSS: NursingLandingCopy = {
 };
 
 const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
-  title: 'Healthcare Jobs in Ticino 2026: Hospitals, Clinics, Nursing Homes | Frontaliere Ticino',
+  title: 'Healthcare Jobs in Ticino: Hospitals, Clinics, Nursing Homes | Frontaliere Ticino',
   description:
     'Healthcare jobs in Ticino: EOC hospitals, private clinics, nursing homes and home care. Collective agreements, published pay scales and recognition of Italian diplomas.',
-  h1: 'Healthcare jobs in Ticino: 2026 hospitals and clinics hub',
+  h1: 'Healthcare jobs in Ticino: hospitals and clinics hub',
   lede:
     'Who hires in Ticino healthcare, which collective agreements apply, what the published pay scales say and which authority recognises Italian diplomas.',
   updatedLabel: 'Updated',
@@ -919,10 +919,10 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
 // ─────────────────────────────────────────────────────────────────
 
 const DE_NURSES: NursingLandingCopy = {
-  title: 'Pflegejobs in der Schweiz 2026: Gehalt, GAV, Bewilligungen | Frontaliere Ticino',
+  title: 'Pflegejobs in der Schweiz: Gehalt, GAV, Bewilligungen | Frontaliere Ticino',
   description:
     'Leitfaden für Pflegekräfte aus dem Grenzgebiet: GAV im Tessin, Löhne nach den veröffentlichten Skalen, SRK-Anerkennung italienischer Diplome, G- und B-Bewilligung.',
-  h1: 'Pflegejobs in der Schweiz: Leitfaden 2026 für Grenzgänger',
+  h1: 'Pflegejobs in der Schweiz: Leitfaden für Grenzgänger',
   lede:
     'Im Tessin arbeiten Pflegefachpersonen in den öffentlichen EOC-Spitälern, in Privatkliniken, Pflegeheimen und bei der Spitex. Hier stehen die Gesamtarbeitsverträge, die veröffentlichten Lohnskalen, die SRK-Anerkennung und die Unterschiede zwischen G- und B-Bewilligung.',
   updatedLabel: 'Aktualisiert',
@@ -1021,10 +1021,10 @@ const DE_NURSES: NursingLandingCopy = {
 };
 
 const DE_OSS: NursingLandingCopy = {
-  title: 'Pflegehilfe-Jobs in der Schweiz 2026: FaGe-Leitfaden | Frontaliere Ticino',
+  title: 'Pflegehilfe-Jobs in der Schweiz: FaGe-Leitfaden | Frontaliere Ticino',
   description:
     'Leitfaden für OSS/FaGe-Stellen im Tessin: veröffentlichte Lohnskalen, SRK-Anerkennung italienischer Abschlüsse, Dienste und Arbeitgeber.',
-  h1: 'Pflegehilfe-Jobs in der Schweiz: Leitfaden 2026',
+  h1: 'Pflegehilfe-Jobs in der Schweiz: Leitfaden',
   lede:
     'Im Tessin arbeiten Pflege- und Betreuungspersonen in Pflegeheimen, Spitälern, Kliniken und bei der Spitex. Welches Schweizer Profil zur eigenen Ausbildung passt, was die Lohnskalen vorsehen und wie die Anerkennung abläuft.',
   updatedLabel: 'Aktualisiert',
@@ -1067,7 +1067,7 @@ const DE_OSS: NursingLandingCopy = {
       title: 'Nettolohn, Vorsorge und Krankenkasse',
       paragraphs: [
         `Bei ${formatChf(NET_EXAMPLES.oss.gross, 'de')} CHF brutto schätzt der Rechner (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund ${formatChf(NET_EXAMPLES.oss.within20km, 'de')} CHF für neue Grenzgänger innerhalb von 20 km, ${formatChf(NET_EXAMPLES.oss.over20km, 'de')} CHF ausserhalb (nicht vom Abkommen erfasst, also keine «neuen Grenzgänger») und ${formatChf(NET_EXAMPLES.oss.resident, 'de')} CHF mit B-Bewilligung bei 350 CHF Prämie pro Monat, ohne Miete und Lebenshaltung.`,
-        `Das BVG ist mit beiden Bewilligungen bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD, 'de')} CHF im Jahr ${PENSION_PARAMETERS_YEAR} obligatorisch. Mit B besteht KVG-Pflicht: Die mittlere Erwachsenenprämie im Tessin beträgt 2027 laut BAG ${formatChf(TICINO_PREMIUM_2027, 'de')} CHF pro Monat (Mittelwert inklusive Wahlfranchisen und Versicherungsmodelle). Grenzgänger mit Wohnsitz in Italien wählen zwischen KVG und italienischem Gesundheitsdienst.`,
+        `Das BVG ist mit beiden Bewilligungen bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD, 'de')} CHF im Jahr ${PENSION_PARAMETERS_YEAR} obligatorisch. Mit B besteht KVG-Pflicht: Ab dem 1. Januar 2027 beträgt die mittlere Erwachsenenprämie im Tessin laut BAG ${formatChf(TICINO_PREMIUM_2027, 'de')} CHF pro Monat (Mittelwert inklusive Wahlfranchisen und Versicherungsmodelle). Grenzgänger mit Wohnsitz in Italien wählen zwischen KVG und italienischem Gesundheitsdienst.`,
       ],
     },
     {
@@ -1112,10 +1112,10 @@ const DE_OSS: NursingLandingCopy = {
 };
 
 const DE_HEALTHCARE_TICINO: NursingLandingCopy = {
-  title: 'Gesundheitsjobs im Tessin 2026: Spitäler, Kliniken, Altersheime | Frontaliere Ticino',
+  title: 'Gesundheitsjobs im Tessin: Spitäler, Kliniken, Altersheime | Frontaliere Ticino',
   description:
     'Gesundheitsjobs im Tessin: EOC, Privatkliniken, Pflegeheime und Spitex. Gesamtarbeitsverträge, veröffentlichte Lohnskalen, Anerkennung italienischer Diplome.',
-  h1: 'Gesundheitsjobs im Tessin: Hub 2026 der Spitäler und Kliniken',
+  h1: 'Gesundheitsjobs im Tessin: Hub der Spitäler und Kliniken',
   lede:
     'Wer im Tessiner Gesundheitswesen einstellt, welche Verträge gelten, was die veröffentlichten Lohnskalen vorsehen und wer italienische Diplome anerkennt.',
   updatedLabel: 'Aktualisiert',
@@ -1211,10 +1211,10 @@ const DE_HEALTHCARE_TICINO: NursingLandingCopy = {
 // ─────────────────────────────────────────────────────────────────
 
 const FR_NURSES: NursingLandingCopy = {
-  title: 'Emplois infirmiers en Suisse 2026: salaire, CCT, permis | Frontaliere Ticino',
+  title: 'Emplois infirmiers en Suisse: salaire, CCT, permis | Frontaliere Ticino',
   description:
     'Guide pour infirmiers frontaliers: conventions collectives du Tessin, salaires des grilles publiées, reconnaissance CRS du diplôme italien, permis G et B.',
-  h1: 'Emplois infirmiers en Suisse: guide frontalier 2026',
+  h1: 'Emplois infirmiers en Suisse: guide frontalier',
   lede:
     'Au Tessin les infirmiers travaillent dans les hôpitaux publics de l’EOC, les cliniques privées, les EMS et les soins à domicile. Ce guide présente les conventions collectives, les grilles salariales publiées, la reconnaissance du diplôme italien par la Croix-Rouge suisse et les différences entre permis G et B.',
   updatedLabel: 'Mis à jour',
@@ -1313,10 +1313,10 @@ const FR_NURSES: NursingLandingCopy = {
 };
 
 const FR_OSS: NursingLandingCopy = {
-  title: 'Emplois aide-soignant en Suisse 2026: guide ASSC | Frontaliere Ticino',
+  title: 'Emplois aide-soignant en Suisse: guide ASSC | Frontaliere Ticino',
   description:
     'Guide frontalier pour les postes d’aide-soignant (ASSC / OSS) au Tessin: grilles salariales publiées, reconnaissance CRS du diplôme italien, horaires et employeurs.',
-  h1: 'Emplois aide-soignant en Suisse: guide 2026',
+  h1: 'Emplois aide-soignant en Suisse: guide',
   lede:
     'Au Tessin les aides-soignants travaillent en EMS, à l’hôpital, en clinique et dans les soins à domicile. Quel profil suisse correspond à votre formation, ce que prévoient les grilles salariales et comment se passe la reconnaissance.',
   updatedLabel: 'Mis à jour',
@@ -1359,7 +1359,7 @@ const FR_OSS: NursingLandingCopy = {
       title: 'Salaire net, prévoyance et assurance-maladie',
       paragraphs: [
         `Pour ${formatChf(NET_EXAMPLES.oss.gross, 'fr')} CHF bruts, le calculateur (35 ans, célibataire, sans enfant, barèmes 2026) estime environ ${formatChf(NET_EXAMPLES.oss.within20km, 'fr')} CHF nets par an pour un nouveau frontalier à moins de 20 km, ${formatChf(NET_EXAMPLES.oss.over20km, 'fr')} CHF au-delà (hors accord, donc pas un «nouveau frontalier») et ${formatChf(NET_EXAMPLES.oss.resident, 'fr')} CHF avec un permis B et 350 CHF de prime par mois, avant loyer et coût de la vie.`,
-        `La LPP est obligatoire avec les deux permis au-delà de ${formatChf(LPP_THRESHOLD, 'fr')} CHF de salaire annuel chez le même employeur en ${PENSION_PARAMETERS_YEAR}. Avec le permis B la LAMal est obligatoire: la prime moyenne adulte au Tessin est de ${formatChf(TICINO_PREMIUM_2027, 'fr')} CHF par mois en 2027 selon l’OFSP (moyenne qui comprend déjà les franchises à option et les modèles). Le frontalier domicilié en Italie choisit entre LAMal et service de santé italien.`,
+        `La LPP est obligatoire avec les deux permis au-delà de ${formatChf(LPP_THRESHOLD, 'fr')} CHF de salaire annuel chez le même employeur en ${PENSION_PARAMETERS_YEAR}. Avec le permis B la LAMal est obligatoire: dès le 1er janvier 2027, la prime moyenne adulte au Tessin est de ${formatChf(TICINO_PREMIUM_2027, 'fr')} CHF par mois en 2027 selon l’OFSP (moyenne qui comprend déjà les franchises à option et les modèles). Le frontalier domicilié en Italie choisit entre LAMal et service de santé italien.`,
       ],
     },
     {
@@ -1404,10 +1404,10 @@ const FR_OSS: NursingLandingCopy = {
 };
 
 const FR_HEALTHCARE_TICINO: NursingLandingCopy = {
-  title: 'Emplois santé au Tessin 2026: hôpitaux, cliniques, EMS | Frontaliere Ticino',
+  title: 'Emplois santé au Tessin: hôpitaux, cliniques, EMS | Frontaliere Ticino',
   description:
     'Emplois de santé au Tessin: EOC, cliniques privées, EMS et soins à domicile. Conventions collectives, grilles salariales publiées, reconnaissance des diplômes italiens.',
-  h1: 'Emplois santé au Tessin: hub 2026 des hôpitaux et cliniques',
+  h1: 'Emplois santé au Tessin: hub des hôpitaux et cliniques',
   lede:
     'Qui recrute dans la santé au Tessin, quelles conventions s’appliquent, ce que prévoient les grilles salariales publiées et qui reconnaît les diplômes italiens.',
   updatedLabel: 'Mis à jour',

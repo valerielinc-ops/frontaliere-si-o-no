@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import YAML from 'yaml';
 import {
   assertAdditiveKeys,
@@ -15,6 +15,7 @@ import {
   pickSnapshot,
   planRelease,
   PROTECTED_KEYS,
+  readSwapPreflight,
   uploadArgs,
   verifyRelease,
 } from '../../scripts/ci/publish-ui-release.mjs';
@@ -39,6 +40,76 @@ function assetsDir(files: Record<string, string>): string {
 }
 
 const loaderName = (content: string) => `gtag-init-${createHash('sha256').update(content).digest('hex').slice(0, 12)}.js`;
+
+describe('swap preflight reads', () => {
+  const key = 'assets/index-entry.js';
+  const timeout = () => new Error('rclone cat failed (ETIMEDOUT)', { cause: { code: 'ETIMEDOUT' } });
+
+  it('recovers one timeout and identifies the phase and object in the log', async () => {
+    const read = vi.fn().mockImplementationOnce(() => { throw timeout(); }).mockReturnValue('bootstrap');
+    const wait = vi.fn().mockResolvedValue(undefined);
+    const log = vi.fn();
+    await expect(readSwapPreflight({ read }, 'activate', key, wait, log)).resolves.toBe('bootstrap');
+    expect(read.mock.calls).toEqual([[key], [key]]);
+    expect(wait.mock.calls).toEqual([[1_000]]);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining(`activate preflight could not read ${key}`));
+  });
+
+  it('aborts the rollback command after two preflight timeouts without attempting writes', () => {
+    const dir = assetsDir({
+      'timeout-rclone.mjs': `import childProcess from 'node:child_process';
+import { appendFileSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+const spawn = childProcess.spawnSync;
+childProcess.spawnSync = (command, args, options) => {
+  if (command !== 'rclone') return spawn(command, args, options);
+  appendFileSync(process.env.RCLONE_CALLS, JSON.stringify(args) + '\\n');
+  return { error: Object.assign(new Error('timed out'), { code: 'ETIMEDOUT' }), status: null };
+};
+syncBuiltinESMExports();
+`,
+    });
+    const calls = path.join(dir, 'calls.jsonl');
+    const result = spawnSync(process.execPath, [
+      '--import', path.join(dir, 'timeout-rclone.mjs'),
+      path.join(ROOT, 'scripts/ci/publish-ui-release.mjs'), 'rollback',
+    ], {
+      cwd: ROOT, encoding: 'utf8', timeout: 10_000,
+      env: {
+        ...process.env,
+        GITHUB_REF: 'refs/heads/main',
+        ROLLBACK_RELEASE: ID,
+        CF_API_TOKEN: 'test',
+        R2_ACCESS_KEY_ID: 'test',
+        R2_SECRET_ACCESS_KEY: 'test',
+        R2_S3_ENDPOINT: 'https://example.invalid',
+        R2_BUCKET: 'test-bucket',
+        RCLONE_CALLS: calls,
+        TMPDIR: dir,
+        TEMP: dir,
+        TMP: dir,
+      },
+    });
+
+    expect(result.error).toBeUndefined();
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/rollback preflight could not read .*\(attempt 2\).*ETIMEDOUT/);
+    const attempts = readFileSync(calls, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+    expect(attempts).toEqual([
+      ['cat', expect.stringContaining(ID)],
+      ['cat', expect.stringContaining(ID)],
+    ]);
+    expect(attempts[0]).toEqual(attempts[1]);
+  });
+
+  it('rejects permanent failures immediately', async () => {
+    const read = vi.fn(() => { throw new Error('permission denied'); });
+    const wait = vi.fn();
+    await expect(readSwapPreflight({ read }, 'activate', key, wait)).rejects.toThrow('permission denied');
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(wait).not.toHaveBeenCalled();
+  });
+});
 
 describe('additive keys', () => {
   it('accepts only this release and content-addressed names', () => {
