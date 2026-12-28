@@ -1,3 +1,4 @@
+import { SECTION_LEGACY_TI_PATH } from '../../build-plugins/shared/cantonResolvers.mjs';
 import {
   jobDetailOwnershipRouteClaimsFor,
   jobDetailPathsFor,
@@ -7,7 +8,7 @@ const providerUrl = /^https:\/\/seiro\.ch\/jobs\/[a-z0-9-]+$/u;
 // The old Italian mirror is the only authorized cross-canton source.
 const legacyMirror = {
   ownerId: 'seiro-6d72227d37c4',
-  source: '/cerca-lavoro-ticino/specialista-specialista-heimarztpraxis-zurich-seiro-seiro-gmbh-zurich-zurich',
+  source: `${SECTION_LEGACY_TI_PATH.it}specialista-specialista-heimarztpraxis-zurich-seiro-seiro-gmbh-zurich-zurich`,
 };
 const withSlash = (pathname) => pathname.replace(/\/+$/u, '') + '/';
 
