@@ -192,4 +192,14 @@ describe('value-shape invariant: read-back and the public stop report', () => {
     expect(issue.description).toContain('- `E-Mail-Adresse wiederholen: *` — text, obbligatorio, contiene: email');
     expect(`${JSON.stringify(clean)}\n${issue.description}`).not.toContain('alias.example');
   });
+
+  it('enforces numeric value shape for inputType=number and recognizes Full name * with required marker', () => {
+    const salaryNum = { id: 'sal', kind: 'text', inputType: 'number', label: 'Salary expectations (gross, annual fixed salary) *', required: true };
+    const fullNameReq = { id: 'fn', kind: 'text', inputType: 'text', label: 'Full name *', required: true };
+    expect(expectedValueShape(salaryNum)).toBe('number');
+    expect(valueFitsField(salaryNum, "CHF 92'500 lordi annui", candidate)).toBe(false);
+    expect(valueFitsField(salaryNum, '92500', candidate)).toBe(true);
+    expect(expectedValueShape(fullNameReq)).toBe('name');
+    expect(candidateAnswerForField(candidate, fullNameReq)).toEqual({ value: 'Testa Prova', source: 'identity' });
+  });
 });

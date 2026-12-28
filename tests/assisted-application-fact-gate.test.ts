@@ -1696,3 +1696,21 @@ describe('employer citations are attributed in rendered text', () => {
     expect(canonicalizeEmployerAgeCitations(text, text, company)).toBe(text);
   });
 });
+
+describe('tailored CV feedback and posting applicationInstructions prompt guidance', () => {
+  it('forwards candidateFeedbackOnPreviousVersions to tailoredCvUserText and documents both feedback and applicationInstructions', async () => {
+    const { tailoredCvSystemPrompt, tailoredCvUserText } = await import('../functions/src/assistedApplicationTailoredCv.js');
+    const { documentsSystemPrompt } = await import('../functions/src/assistedApplicationAiPrompts.js');
+    expect(tailoredCvSystemPrompt('it')).toContain('candidateFeedbackOnPreviousVersions');
+    const userJson = JSON.parse(tailoredCvUserText({
+      profile: { summary: 'Esperienza 95%' },
+      requirements: [],
+      roleTitle: 'Customer Advisor',
+      postingExcerpt: 'Test',
+      answers: {},
+      feedback: [{ round: 1, text: 'togli la parte sul 95%' }],
+    }));
+    expect(userJson.candidateFeedbackOnPreviousVersions).toEqual(['togli la parte sul 95%']);
+    expect(documentsSystemPrompt('it')).toContain('posting.applicationInstructions');
+  });
+});

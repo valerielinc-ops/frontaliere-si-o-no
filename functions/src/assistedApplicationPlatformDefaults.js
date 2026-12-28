@@ -69,7 +69,7 @@ import { isWorkHistoryContext } from './lib/workHistoryContext.js';
 import { isOngoingPeriod, isoDateOf, parseEndpoint } from './lib/cvPeriod.js';
 import { languageCodesIn } from './lib/languageFacts.js';
 import { civilStatusCode, civilStatusOption, civilStatusOptions, isCivilStatusField, salutationFor, salutationGenderFromName } from './lib/personalFacts.js';
-import { asksHeldStatus, isNationalityField, isPermitField, nationalityCodes, nationalityLabelOf, nationalityOf, permitLabel, permitOptionCode, permitStatusOf, isCompoundResidenceDisjunction, isResidenceOrPermitCaption } from './lib/permitStatus.js';
+import { asksHeldStatus, isNationalityField, isPermitField, isSecondaryNationalityField, nationalityCodes, nationalityLabelOf, nationalityOf, permitLabel, permitOptionCode, permitStatusOf, isCompoundResidenceDisjunction, isResidenceOrPermitCaption } from './lib/permitStatus.js';
 import { phoneCountryCode } from './lib/phoneNormalization.js';
 import { isUnknownAnswer } from './lib/unknownAnswer.js';
 import { defaultStartDate, zurichToday } from './lib/assistedApplicationQuestionConstraints.js';
@@ -1438,7 +1438,13 @@ function optionsOf(question) {
     .map((option) => String(option ?? '').trim())
     .filter((option) => option && !/^(?:-+|seleziona\w*|select\w*|please select|bitte (?:wahlen|waehlen|auswahlen)|choisir|choose|aucune selection|selezionare)\b/i.test(fold(option) || '-'));
 }
-const typeOf = (question) => String(question?.type || question?.kind || question?.inputType || '').toLowerCase();
+const typeOf = (question) => {
+  const explicit = String(question?.type || '').trim().toLowerCase();
+  if (explicit && explicit !== 'text') return explicit;
+  const inputType = String(question?.inputType || '').trim().toLowerCase();
+  if (inputType && ['number', 'date', 'checkbox', 'radio', 'boolean'].includes(inputType)) return inputType;
+  return explicit || String(question?.kind || inputType || '').trim().toLowerCase();
+};
 // A yes/no field: its type says so, or every option is a bare yes or no («Sì, ho un permesso…» is a choice).
 const isBinary = (question) => ['yes_no', 'checkbox', 'boolean'].includes(typeOf(question))
   || (optionsOf(question).length >= 2 && optionsOf(question).length <= 3
@@ -1468,7 +1474,7 @@ const CITIZENSHIP = /\b(?:nazionalita|nationalit\w*|staatsangeh\w*|citizenship|c
 const SALUTATION = /\b(?:appellativo|anrede|civilite|salutation|form of address|forma di cortesia|titolo|title)\b/;
 const SALARY = /\b(?:salar\w*|stipendi\w*|retribuz\w*|remunera\w*|lohn\w*|gehalt\w*|lohnvorstellung|pretention\w* salariale\w*|compensation|pay expectation\w*|tariffa|rate)\b/;
 // A start date asked as such. «Available» alone is not one: «Available from Monday to Friday» is a schedule.
-const START = /\b(?:start(?:ing)? date|date of (?:start|entry)|earliest (?:possible )?start\w*|when can you start|available from|availability date|data di (?:inizio|entrata|assunzione)|prima data|da quale data|a partire da quale data|quando potresti iniziare|quando puoi iniziare|disponibilita a iniziare|disponibile a iniziare|entrata in servizio|ab wann|eintritts?datum|fruhest\w* eintritt\w*|stellenantritt|arbeitsbeginn|date de debut|date d entree|a partir de quand|prise de poste|disponible a partir)\b/;
+const START = /\b(?:start(?:ing)? date|date of (?:start|entry)|earliest (?:possible )?start\w*|when can you start|available from|(?:first|earliest) available date|availabil(?:it|ti)y date|availability date|data di (?:inizio|entrata|assunzione)|prima data|da quale data|a partire da quale data|quando potresti iniziare|quando puoi iniziare|disponibilita a iniziare|disponibile a iniziare|entrata in servizio|ab wann|eintritts?datum|fruhest\w* eintritt\w*|stellenantritt|arbeitsbeginn|date de debut|date d entree|a partir de quand|prise de poste|disponible a partir)\b/;
 const SCHEDULE = /\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekdays?|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|orari\w*|hours?|ore|stunden|heures|uhr|shift\w*|turn\w*|schicht\w*)\b/;
 const RELOCATION = /\b(?:trasferir\w*|trasferiment\w*|relocat\w*|umzug\w*|umzieh\w*|demenag\w*|willing to move)\b/;
 const HYBRID = /\b(?:ibrid\w*|hybrid\w*|hybride|homeoffice|home office|telelavoro|smart working|presenza (?:presso|in) (?:la )?sede)\b/;
@@ -1632,12 +1638,16 @@ export function platformQuestionTopic(question, { ownedAddressFields = null } = 
   const subjects = Object.entries(SUBJECT_FAMILIES).filter(([name, re]) => name !== family && re.test(text)).map(([name]) => name);
   // An address, a birth date, a permit, a language level … carry no second subject of the list. A marketing
   // request names its channel («newsletter by e-mail»); declining it declines both.
-  const compatible = { marketing_opt_in: ['contact'], profile_visibility: ['contact'] }[topic] || [];
+  const compatible = {
+    marketing_opt_in: ['contact'],
+    profile_visibility: ['contact'],
+    ...(typeOf(question) === 'date' ? { start_date: ['notice'] } : {}),
+  }[topic] || [];
   if (subjects.some((name) => !compatible.includes(name))) return null;
   const identifiers = nativeIdentifiers(question);
   if (identifiers && NATIVE_FACT_ID.test(identifiers)) {
     const expected = { residence_country: /country/i, work_permit: /permit/i, nationality: /nation/i, birth_date: /birth|dob/i,
-      birth_day: /birth|dob/i, birth_month: /birth|dob/i, birth_year: /birth|dob/i, address_street: /address|street/i,
+      birth_day: /birth|dob/i, birth_month: /birth|dob/i, birth_year: /birth|dob/i, address_full: /address|street/i, address_street: /address|street/i,
       address_street_name: /address|street/i, address_house_number: /address|street/i, residence_postal_code: /postal|zip|address/i,
       residence_city: /city|address/i, residence_region: /state|province|region|canton|kanton|county|address/i, salary_expectation: /salary/i, education_level: /qualification|education|degree/i, held_title: /qualification|education|degree/i }[topic];
     if (!expected || !expected.test(identifiers)) return null;
@@ -1645,7 +1655,7 @@ export function platformQuestionTopic(question, { ownedAddressFields = null } = 
   return topic;
 }
 
-const ADDRESS_TOPICS = new Set(['residence_postal_code', 'residence_country', 'residence_city', 'residence_region', 'address_street', 'address_street_name', 'address_house_number']);
+const ADDRESS_TOPICS = new Set(['address_full', 'residence_postal_code', 'residence_country', 'residence_city', 'residence_region', 'address_street', 'address_street_name', 'address_house_number']);
 const OTHER_PARTY = /\b(?:datore|employer\w*|arbeitgeber\w*|azienda|aziendale|company|firma|firmen\w*|entreprise|employeur|referenz\w*|reference\w*|referee|contatto di emergenza|emergency|notfall\w*|urgence|genitor\w*|parent\w*|eltern|tutore|guardian|fatturazione|billing|rechnung\w*|facturation|consegna|delivery|lieferung|livraison|lavoro precedente|previous job|ultimo impiego|kontaktperson\w*|ansprechperson\w*|ansprechpartner\w*|contact person|persona di contatto|personne de contact|geschaftsadresse|business address|work address|adresse professionnelle|vorgesetzt\w*)\b/;
 // A heading that names an address of the candidate's own, without saying whose («Postadresse»,
 // «Korrespondenzadresse», «Adresse», «Indirizzo postale», «Mailing address»): in the candidate's application
@@ -1886,7 +1896,9 @@ function classifyPlatformSubject(question) {
   const permitOptions = optionsOf(question).filter((option) => permitCodeOf(option)).length;
   if ((isPermitField(raw) && asksHeldStatus(raw)) || permitOptions >= 2) return 'work_permit';
   if (/\bdocumento d identita\b|\bidentity document\b|\bausweis\w*\b|\bpiece d identite\b/.test(text) && permitOptions) return 'work_permit';
-  if (isNationalityField(raw) && !/\b(?:passaport\w*|passport|passeport|reisepass)\b/.test(text)) return 'nationality';
+  if (isNationalityField(raw) && !/\b(?:passaport\w*|passport|passeport|reisepass)\b/.test(text)) {
+    return isSecondaryNationalityField(raw) ? 'nationality_secondary' : 'nationality';
+  }
   if (/\b(?:passaport\w*|passport\w*|passeport\w*|reisepass\w*)\b/.test(text) && !/\b(?:numero|number|nummer|scadenza|expir\w*|ablauf)\b/.test(text)) {
     if (!isBinary(question)) return 'passport_type';
     const swiss = /\b(?:svizzer\w*|swiss|schweiz\w*|suisse)\b/.test(text);
@@ -1898,6 +1910,8 @@ function classifyPlatformSubject(question) {
     // fall through to the non-address topics below
   } else {
     const otherParty = /\b(?:datore|employer|arbeitgeber|azienda|company|referenz\w*|reference\w*|contatto di emergenza|emergency)\b/.test(text);
+    if (!otherParty && STREET.test(text) && (POSTAL.test(text) || CITY.test(text))
+      && (COUNTRY.test(text) || REGION.test(text) || (POSTAL.test(text) && CITY.test(text)))) return 'address_full';
     if (POSTAL.test(text) && !otherParty) return 'residence_postal_code';
     if (COUNTRY.test(text) && !CITIZENSHIP.test(text) && !otherParty && (RESIDENCE.test(text) || text.split(' ').length <= 4)) return 'residence_country';
     if (STREET_STRICT.test(text) && HOUSE_NUMBER.test(text) && !otherParty) return 'address_street';
@@ -1930,7 +1944,7 @@ function classifyPlatformSubject(question) {
   if (isCorrespondenceLanguageQuestion(question)) return 'correspondence_language';
   if (isLanguageRowName(question)) return 'language_row_name';
   if (isLanguageRowLevel(question)) return 'language_row_level';
-  if (SALARY.test(text) && !/\b(?:attuale|current|aktuell\w*|actuel\w*)\b/.test(text)) return 'salary_expectation';
+  if (SALARY.test(text) && !/\b(?:attuale|current|aktuell\w*|actuel\w*|remarks?|comment(?:s|i)?|note[sd]?|anmerkung\w*|bemerkung\w*|remarque\w*|additional info(?:rmation)?)\b/.test(text)) return 'salary_expectation';
   if (AGE_LIMIT.test(text) && isBinary(question)) return 'age_limit';
   if (START.test(text) && !SCHEDULE.test(text) && (type === 'date' || ['text', 'textarea', ''].includes(type))
     && !/\b(?:weekend|sera|night|notte|abend|viagg\w*|travel\w*|trasfert\w*|reisen)\b/.test(text)) return 'start_date';
@@ -2501,6 +2515,9 @@ export function platformDefaultAnswer(question, facts = null, { locale } = {}) {
     case 'residence_city': value = address.city ? choose(question, address.city.replace(/\b\p{L}/gu, (letter) => letter.toUpperCase())) : ''; break;
     case 'residence_region': value = address.city ? regionValue(question, address) : ''; break;
     case 'residence_country': value = countryValue(question, withLocale); break;
+    case 'address_full': value = address.city && /\p{L}/u.test(address.street || '')
+      ? [address.street, [address.postalCode, address.city.replace(/\b\p{L}/gu, (letter) => letter.toUpperCase())].filter(Boolean).join(' '), address.country ? countryName(address.country, lang) : ''].filter(Boolean).join(', ')
+      : ''; break;
     case 'address_street': value = address.city ? address.street : ''; break;
     case 'address_street_name': value = address.city ? address.streetName : ''; break;
     case 'address_house_number': value = address.city ? address.houseNumber : ''; break;
@@ -2565,6 +2582,18 @@ export function platformDefaultAnswer(question, facts = null, { locale } = {}) {
       } else if (source === 'candidate' && !nationalityOf(known.nationality)) value = known.nationality;
       else value = code ? nationalityLabelOf(code, lang) || countryName(code, lang) : known.nationality;
       if (value && platformCode && code === platformCode) basis = source;
+      break;
+    }
+    case 'nationality_secondary': {
+      const codes = Array.isArray(known.nationalityCodes) ? known.nationalityCodes.filter(Boolean) : [];
+      if (codes.length < 2) break;
+      const primaryCode = known.nationalityCode || codes[0];
+      const secondCode = codes.find((code) => code !== primaryCode) || '';
+      if (!secondCode) break;
+      value = options.length
+        ? pickOption(question, (option) => nationalityOf(option)?.code === secondCode || countryCodeOf(option) === secondCode)
+        : nationalityLabelOf(secondCode, lang) || countryName(secondCode, lang);
+      if (value && ['deduced', 'cv'].includes(known.nationalitySource)) basis = known.nationalitySource;
       break;
     }
     case 'passport_type': {

@@ -390,6 +390,7 @@ Writing rules:
 - German: no Konjunktiv in the closing sentence ("Ich freue mich auf …", never "Ich würde mich freuen"). Italian: the first paragraph of the letter and of the e-mail follows "Gentile …," and starts with a lowercase letter, except a courtesy pronoun, which keeps its capital ("Le scrivo", "La ringrazio", "Vi invio").
 - Never claim the candidate built or authored a product unless the profile says so.
 - Mirror the posting's vocabulary only for skills the candidate really has.
+- When posting.applicationInstructions specifies an explicit application reference, tag or instruction (for example «CANDIDATURA URC» or a reference code to mention), include it faithfully in emailSubject / emailBody / coverLetter.
 - Follow the candidate's feedback on previous versions when it is given, within these rules.
 - Active voice, concrete sentences. No filler openers ("I am writing to…", "Mi pregio di…", "Hiermit bewerbe ich mich…"), no clichés ("team player", "perfect fit", "passionate"), no em dashes.
 - Do not mention salary, age, nationality, marital status or health.
