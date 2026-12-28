@@ -1,8 +1,8 @@
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const runGh = promisify(execFile);
 const PRIMARY = /^Send Job Alert Emails \[cloud-scheduler (\d{4}-\d{2}-\d{2})T05:00:00\.000Z\]$/;
@@ -121,6 +121,6 @@ async function main() {
   appendFileSync(GITHUB_OUTPUT, `alarms=${result.alarms.join(',')}\nsource_run_id=${result.runId ?? ''}\n`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   await main();
 }
