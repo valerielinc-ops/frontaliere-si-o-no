@@ -91,7 +91,7 @@ import { intFromEnv } from './int-from-env.mjs';
 import { isSystemicRejection } from './source-record-quarantine.mjs';
 import { sourceChangedSinceSuppression } from './source-changed-since-suppression.mjs';
 import { normalizeCompanyKey, normalizeKey } from './company-key.mjs';
-import { buildStableJobIdentity } from './job-identity.mjs';
+import { buildStableJobIdentity, mcdoExactPostingIdentity } from './job-identity.mjs';
 import { MINTED_SUFFIX_TAIL } from './job-slug-dedup.mjs';
 import { createAwaitingAdmissionCheck } from './translation-publication-hold.mjs';
 import { inferCantonFromJobEvidence } from './canton-evidence.mjs';
@@ -6685,6 +6685,9 @@ function arca24PostingKey(rawUrl) {
 }
 
 export function dedupHeuristicKey(job) {
+  const mcdoIdentity = mcdoExactPostingIdentity(job);
+  if (mcdoIdentity === null) return `mcdo-conflict|${job.url}|${job.sourceIdentity}`;
+  if (mcdoIdentity) return mcdoIdentity;
   // The publisher lists separate vacancy numbers for openings that can share
   // a title, place and date. Key only this dedup pass on the source number:
   // the existing URL fingerprints still own their registered slugs.
