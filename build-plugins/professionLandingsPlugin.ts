@@ -1063,5 +1063,6 @@ export function renderProfessionLandingForJourneyTest(
   locale: ProfessionLocale,
   snapshot: ProfessionJobsSnapshot,
 ): string {
-  return renderPage({ id, locale, dateStamp: '2026-10-20', snapshot }).html;
+  const employerEvidence = selectProfessionEmployerEvidence(snapshot.employerEvidence ?? [], []);
+  return renderPage({ id, locale, dateStamp: '2026-10-20', snapshot, employerEvidence }).html;
 }

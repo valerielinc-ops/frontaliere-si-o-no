@@ -41,7 +41,7 @@ import {
   isCityOnlyProfessionId,
   type ProfessionCityId,
 } from './professionCityRoles';
-import { resolveJobCanton } from './shared/cantonSection';
+import { resolveJobCanton, resolveKnownJobCanton } from './shared/cantonSection';
 import { realSalaryMedianChf, reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { resolveJobMunicipality } from './shared/municipalityResolver';
@@ -524,6 +524,9 @@ function summarizeEmployerListings(
 
     const name = job.company?.trim() ?? '';
     if (!name) continue;
+    // `resolveJobCanton` files a listing without geography under Ticino. That
+    // default is no evidence that the employer hires there.
+    if (!resolveKnownJobCanton(job)) continue;
     const companyKey = job.companyKey?.trim() || null;
     const key = (companyKey ?? name).normalize('NFC').toLowerCase();
     const timestamp = timestampFor(job);

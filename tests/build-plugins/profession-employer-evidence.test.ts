@@ -115,6 +115,20 @@ describe('profession employer listing evidence', () => {
     expect(selected.some((row) => ['Old SA', 'Future SA', 'Zurich AG'].includes(row.name))).toBe(false);
   });
 
+  it('names no employer, active or archived, whose listing has no known canton', () => {
+    const now = Date.now();
+    const unknown = (id: string, company: string) => ({
+      ...job(now, { id, title: 'Autista C', company }), canton: undefined, location: '', addressLocality: undefined,
+    });
+    const root = makeRoot([
+      job(now, { id: 'known', title: 'Autista C', company: 'Alpha SA', city: 'Lugano' }),
+      unknown('active-unknown', 'Unknown Active SA'),
+    ], [{ ...unknown('expired-unknown', 'Unknown Expired SA'), expiredAt: daysAgo(now, 2) }]);
+
+    expect(aggregateProfessionJobs(root, now).autista.employerEvidence?.map((row) => row.name)).toEqual(['Alpha SA']);
+    expect(aggregateRecentTicinoProfessionEmployerEvidence(root, ['autista'], 30, now).autista).toEqual([]);
+  });
+
   it('puts adjacent but distinct driver titles last without changing inventory count or order across input order', () => {
     const now = Date.now();
     const listings = [
