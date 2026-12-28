@@ -4,6 +4,7 @@
  */
 import { activeJobLivenessExclusionReason, selectLiveListingInventory } from '../../scripts/lib/active-job-liveness.mjs';
 import { isKnownSwissMunicipalityInCanton, swissCityFromLocationField } from '../../scripts/lib/target-swiss-locations.mjs';
+import { SECTION_LEGACY_TI_PATH } from './cantonSection';
 import { buildEmployerProfilePath } from './companyProfileSlug.mjs';
 import { cityLabel, groupJobsByEmployerSlug, topBy } from './employerProfileRecords.mjs';
 import { escHtml } from './htmlEscape';
@@ -64,9 +65,6 @@ const BUSINESSES = {
 } as const;
 export const TICINO_BUSINESSES = BUSINESSES.districts.reduce((sum, [, count]) => sum + count, 0);
 
-const JOB_BOARD: Record<LseLocale, string> = {
-  it: '/cerca-lavoro-ticino/', en: '/en/find-jobs-ticino/', de: '/de/jobs-im-tessin/', fr: '/fr/trouver-emploi-tessin/',
-};
 const PERMIT_G: Record<LseLocale, string> = {
   it: 'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri',
   en: 'https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters',
@@ -199,7 +197,7 @@ export function renderTicinoEmployers(
         number(employer.ads),
         escHtml(employer.cities.join(', ')),
       ])),
-      `<p>${t.method} ${link(JOB_BOARD[locale], t.jobBoard)}.</p>`,
+      `<p>${t.method} ${link(SECTION_LEGACY_TI_PATH[locale], t.jobBoard)}.</p>`,
     ] : []),
     h2(t.businesses),
     `<p>${t.businessesText(number(TICINO_BUSINESSES))} ${t.source}${colon}${outside(BUSINESSES.url, 'USTAT, Annuario statistico ticinese 2026')}.</p>`,
