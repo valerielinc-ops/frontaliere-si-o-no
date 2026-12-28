@@ -1028,7 +1028,6 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.card.registerCta': 'Ordina con obbligo di pagare',
  'jobBoard.assisted.card.checkPaymentStatus': 'Controlla lo stato del pagamento',
  'jobBoard.assisted.card.processing': 'Attendo la conferma…',
- 'jobBoard.assisted.card.checkPaymentStatus': 'Controlla lo stato del pagamento',
  'jobBoard.assisted.card.preparing': 'Sto preparando il modulo…',
  'jobBoard.assisted.card.payNote': 'Dopo il pagamento ti chiederemo il CV e i dati necessari.',
  'jobBoard.assisted.card.registerNote': 'Autorizzi un solo addebito di {amount} su questa carta, quando la candidatura risulta inviata. Se non parte o ti ritiri prima, non paghi nulla.',
