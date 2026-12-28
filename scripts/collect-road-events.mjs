@@ -31,6 +31,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { collectLegacyAstraPublication } from './lib/astra-road-events-legacy.mjs';
 import {
   DATEX_SITUATIONS_URL,
   DATEX_SOAP_ACTION,
@@ -51,7 +52,6 @@ import { parseAstraSituations } from './lib/astra-situations.mjs';
 import {
   ASTRA_ROAD_EVENTS_MAX_AGE_MS,
   readAstraFullSnapshot,
-  storeAstraFullSnapshot,
 } from '../functions/src/astraRoadEvents.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -108,6 +108,7 @@ async function collectDatex({ now, gazetteer, toGroup }) {
   let xml;
   let requestedAt;
   let fetchedAt;
+  let publication;
 
   if (functionEnabled) {
     const read = await readAstraFullSnapshot(await getAstraSnapshotDb(), {
@@ -158,18 +159,18 @@ async function collectDatex({ now, gazetteer, toGroup }) {
       DATEX_TIMEOUT_MS,
     );
     fetchedAt = Date.now();
-    try {
-      const stored = await storeAstraFullSnapshot(await getAstraSnapshotDb(), xml, { requestedAt, fetchedAt });
-      if (!['stored', 'refreshed'].includes(stored.status)) {
-        throw new Error(`snapshot ${stored.status}`);
-      }
-    } catch (error) {
-      if (/^snapshot (?:stale|conflicting|invalid)/u.test(error?.message ?? '')) throw error;
-      log('astra-datex2: private snapshot seed unavailable');
-    }
+    const legacy = await collectLegacyAstraPublication({
+      getDb: getAstraSnapshotDb,
+      xml,
+      requestedAt,
+      fetchedAt,
+    });
+    publication = legacy.publication;
+    if (legacy.seedStatus === 'limit') log('astra-datex2: private snapshot seed skipped by capacity limit');
+    else if (legacy.seedStatus === 'unavailable') log('astra-datex2: private snapshot seed unavailable');
   }
 
-  const publication = parseAstraSituations(xml);
+  if (functionEnabled) publication = parseAstraSituations(xml);
   const { events: parsedEvents, stats } = parseDatexSituations(xml, {
     gazetteer,
     toGroup,
