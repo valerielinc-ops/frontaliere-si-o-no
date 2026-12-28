@@ -54,10 +54,34 @@ describe('SEO localization', () => {
     window.history.replaceState({}, '', '/en/cross-border-guide/unemployment-benefits/');
     await updateMetaTags('unemployment');
 
-    expect(document.title).toBe('Unemployment: Switzerland and Italy | Frontaliere Ticino');
+    expect(document.title).toBe('Unemployment: Switzerland and Italy 2027 | Frontaliere Ticino');
     const description = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
     expect(description).toContain('PD U1');
     expect(description).not.toContain('free tools and expert guides');
+    expect(description).not.toContain('2027');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))
+      .toBe('https://frontaliereticino.ch/en/cross-border-guide/unemployment-benefits/');
+  });
+
+  it.each([
+    ['2026-12-31T22:59:59.000Z', 2026],
+    ['2026-12-31T23:00:00.000Z', 2027],
+  ] as const)('keeps offer-comparator React metadata at %s on tariff year %i', async (instant, tariffYear) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(instant));
+    const route: AppRoute = { activeTab: 'confronti', confrontiSubTab: 'jobs' };
+    const path = buildPath(route, 'it');
+
+    await loadAllLocaleChunks('it');
+    setLocale('it');
+    window.history.replaceState({}, '', path);
+    await updateMetaTags(getSeoSection(route));
+
+    const expectedHeadline = 'Confronta Offerte Lavoro Svizzera ' + tariffYear + ' | Netto Reale';
+    expect(document.title).toBe(expectedHeadline);
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(expectedHeadline);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))
+      .toBe(`https://frontaliereticino.ch${path}`);
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('usa il titolo SEO del confronto banche in %s dopo l’idratazione', async locale => {

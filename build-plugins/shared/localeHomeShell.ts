@@ -14,10 +14,12 @@
 import { buildCareerLandingPath, CAREER_LANDING_IDS, schoolCompetitionsLink, type CareerLandingId } from '../careerLandingsData';
 import { buildComparisonsHubPath } from '../comparisonsHubData';
 import { SECTION_LEGACY_TI_PATH } from './cantonSection';
+import { headlineYear, withYear } from '../../services/seo/tariffYearTitle';
 
 export type ShellLocale = 'en' | 'de' | 'fr';
 
 type Localized = Record<ShellLocale, string>;
+const HEADLINE_YEAR = headlineYear();
 
 /** Italian path linked by the shell → the same page in each other language. */
 export const SHELL_LINK_EQUIVALENTS: Readonly<Record<string, Localized>> = {
@@ -56,7 +58,11 @@ export const SHELL_LINK_EQUIVALENTS: Readonly<Record<string, Localized>> = {
 /** Italian shell string (whitespace collapsed) → translation, as HTML text. */
 export const SHELL_TEXT: Readonly<Record<string, Localized>> = {
   'Vai al contenuto principale': { en: 'Skip to main content', de: 'Zum Hauptinhalt springen', fr: 'Aller au contenu principal' },
-  'Analisi Fiscale 2026': { en: 'Tax Analysis 2026', de: 'Steueranalyse 2026', fr: 'Analyse fiscale 2026' },
+  'Analisi Fiscale 2026': {
+    en: withYear('Tax Analysis 2026', HEADLINE_YEAR),
+    de: withYear('Steueranalyse 2026', HEADLINE_YEAR),
+    fr: withYear('Analyse fiscale 2026', HEADLINE_YEAR),
+  },
   // Menu: same words as the React header (`nav.*`).
   'Lavoro': { en: 'Jobs', de: 'Jobs', fr: 'Emploi' },
   'Calcolatore stipendio': { en: 'Calculator', de: 'Rechner', fr: 'Calculateur' },
@@ -115,9 +121,9 @@ export const SHELL_TEXT: Readonly<Record<string, Localized>> = {
   'Panoramica frontalieri': { en: 'Cross-border overview', de: 'Überblick für Grenzgänger', fr: 'Aperçu pour les frontaliers' },
   'Frontaliere Ticino: calcolo netto, tasse e lavoro': { en: 'Frontaliere Ticino: net salary, taxes and jobs', de: 'Frontaliere Ticino: Nettolohn, Steuern und Stellen', fr: 'Frontaliere Ticino : salaire net, impôts et emploi' },
   'Frontaliere Ticino raccoglie strumenti pratici per lavoratori transfrontalieri: simulazione stipendio netto in CHF ed EUR, confronto tra permesso G e B, verifica contributi AVS/LPP e impatto IRPEF in Italia con aggiornamenti 2026.': {
-    en: 'Frontaliere Ticino brings together practical tools for cross-border workers: net salary simulation in CHF and EUR, G versus B permit comparison, a check of AHV/LPP contributions and the effect of Italian income tax (IRPEF), updated for 2026.',
-    de: 'Frontaliere Ticino bündelt praktische Werkzeuge für Grenzgänger: Nettolohn-Berechnung in CHF und EUR, Vergleich der Bewilligungen G und B, Prüfung der AHV-/BVG-Beiträge und der Wirkung der italienischen Einkommenssteuer (IRPEF), Stand 2026.',
-    fr: 'Frontaliere Ticino réunit des outils pratiques pour les travailleurs frontaliers : simulation du salaire net en CHF et en EUR, comparaison des permis G et B, vérification des cotisations AVS/LPP et de l’effet de l’impôt italien sur le revenu (IRPEF), à jour pour 2026.',
+    en: withYear('Frontaliere Ticino brings together practical tools for cross-border workers: net salary simulation in CHF and EUR, G versus B permit comparison, a check of AHV/LPP contributions and the effect of Italian income tax (IRPEF), updated for 2026.', HEADLINE_YEAR),
+    de: withYear('Frontaliere Ticino bündelt praktische Werkzeuge für Grenzgänger: Nettolohn-Berechnung in CHF und EUR, Vergleich der Bewilligungen G und B, Prüfung der AHV-/BVG-Beiträge und der Wirkung der italienischen Einkommenssteuer (IRPEF), Stand 2026.', HEADLINE_YEAR),
+    fr: withYear('Frontaliere Ticino réunit des outils pratiques pour les travailleurs frontaliers : simulation du salaire net en CHF et en EUR, comparaison des permis G et B, vérification des cotisations AVS/LPP et de l’effet de l’impôt italien sur le revenu (IRPEF), à jour pour 2026.', HEADLINE_YEAR),
   },
   'La piattaforma include anche comparatori su cambio CHF-EUR, banche, assicurazioni malattia, costo della vita e trasporti pendolari, oltre a guide operative su dogana, documenti, scadenze fiscali e previdenza.': {
     en: 'The site also compares CHF–EUR exchange, banks, health insurance, cost of living and commuting, with practical guides on customs, documents, tax deadlines and pensions.',

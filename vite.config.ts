@@ -37,6 +37,7 @@ import { orphanQueryLandingPlugin } from './build-plugins/orphanQueryLandingPlug
 import { hubDemandLinksPlugin } from './build-plugins/hubDemandLinksPlugin';
 import { relatedSearchClustersPlugin } from './build-plugins/relatedSearchClustersPlugin';
 import { staticPagesPlugin } from './build-plugins/staticPagesPlugin';
+import { homeTariffHeadlinePlugin } from './build-plugins/homeTariffHeadlinePlugin';
 import { sitemapAliasPlugin } from './build-plugins/sitemapAliasPlugin';
 import { newsletterPreferencesPagesPlugin } from './build-plugins/newsletterPreferencesPagesPlugin';
 import { legacyRedirectsPlugin } from './build-plugins/legacyRedirectsPlugin';
@@ -637,6 +638,7 @@ export default defineConfig(({ mode, command }) => {
  ];
 
  const finalOutputPlugins: Plugin[] = [
+ homeTariffHeadlinePlugin(__dirname),
  // Blog-image CDN offload: rewrites full /images/blog refs in emitted
  // HTML/XML to jsDelivr (SHA-pinned), guards against any survivor, then
  // deletes the full images from dist (keeps 480w thumbnails). It runs after
