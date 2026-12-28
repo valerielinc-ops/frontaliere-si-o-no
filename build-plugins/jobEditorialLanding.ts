@@ -280,6 +280,8 @@ export type LandingJobLink = {
   * the renderer falls back to the deterministic initials placeholder). */
  companyDomain?: string;
  url?: string;
+ /** Source-stated application deadline; only the official gazette renderer opts in. */
+ applicationDeadline?: string;
 };
 
 type LandingSection = {
@@ -1367,8 +1369,15 @@ function isTicinoScoped(job: JobLike): boolean {
 }
 
 function isOfficialGazetteJob(job: JobLike): boolean {
+ if (job.companyKey === 'foglio-ufficiale-ti') return true;
  const source = normalizeSpace(`${job.companyDomain || ''} ${job.url || ''} ${job.company || ''}`).toLowerCase();
- return source.includes('concorsi.ti.ch') || source.includes('ti.ch/concorsi');
+ return source.includes('concorsi.ti.ch') || source.includes('ti.ch/concorsi') || source.includes('amtsblattportal.ch');
+}
+
+function officialGazetteSourceKey(job: JobLike): string {
+ if (job.companyKey === 'foglio-ufficiale-ti') return 'foglio-ufficiale-ti';
+ const source = normalizeSpace(`${job.companyDomain || ''} ${job.url || ''}`).toLowerCase();
+ return source.includes('amtsblattportal.ch') ? 'foglio-ufficiale-ti' : 'concorsi-ti';
 }
 
 /**
@@ -1380,10 +1389,11 @@ function openGazetteCompetitions(jobs: readonly JobLike[], now: Date): JobLike[]
  const official = jobs.filter((job) => isOfficialGazetteJob(job));
  const today = swissDay(now);
  const seenRecently = (job: JobLike): boolean => now.getTime() - Date.parse(String(job.crawledAt ?? '')) <= PUBLIC_LISTING_MAX_AGE_DAYS * 86_400_000;
- const sourceRead = official.some(seenRecently);
+ const sourcesRead = new Set(official.filter(seenRecently).map(officialGazetteSourceKey));
  return official.filter((job) => {
   const deadline = publicListingDeadline(job as Parameters<typeof publicListingDeadline>[0]);
   if (deadline && deadline < today) return false;
+  const sourceRead = sourcesRead.has(officialGazetteSourceKey(job));
   return !sourceRead || !job.crawledAt || seenRecently(job);
  });
 }
@@ -1443,7 +1453,7 @@ function dedupeAgainst(latest: LandingJobLink[], primary: LandingJobLink[]): Lan
   return latest.filter((j) => !seen.has(j.href));
 }
 
-function toLinkedJobs(jobs: JobLike[], now: Date, locale: JobLandingLocale, options: { baseUrl: string; localePrefix: string; sectionSlug: string; localizedSlug: (job: JobLike, locale: JobLandingLocale) => string }, max = 12): LandingJobLink[] {
+function toLinkedJobs(jobs: JobLike[], now: Date, locale: JobLandingLocale, options: { baseUrl: string; localePrefix: string; sectionSlug: string; localizedSlug: (job: JobLike, locale: JobLandingLocale) => string }, max = 12, includeApplicationDeadline = false): LandingJobLink[] {
  return sortByFreshness(jobs, now).slice(0, max).map((job) => {
   const j = job as Record<string, unknown>;
   const rawTitleByLocale =
@@ -1482,6 +1492,9 @@ function toLinkedJobs(jobs: JobLike[], now: Date, locale: JobLandingLocale, opti
     typeof j.addressLocality === 'string' ? j.addressLocality : undefined,
    companyDomain: typeof j.companyDomain === 'string' ? j.companyDomain : undefined,
    url: typeof j.url === 'string' ? j.url : undefined,
+   ...(includeApplicationDeadline ? {
+    applicationDeadline: publicListingDeadline(job as Parameters<typeof publicListingDeadline>[0]),
+   } : {}),
    id: typeof j.id === 'string' ? j.id : undefined,
    slug: typeof j.slug === 'string' ? j.slug : undefined,
    category: typeof j.category === 'string' ? j.category : undefined,
@@ -1854,8 +1867,8 @@ export function buildJobOfficialGazetteLandingModel(options: {
  const schoolCompetitions = schoolCompetitionsLink(locale);
  const latestJobs = officialJobs.filter((job) => isInLast3Days(getJobFreshnessDate(job, now), now));
  const allJobsHref = ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}`.replace(/\/+/g, '/')}`);
- const feedJobs = toLinkedJobs(officialJobs, now, locale, { ...options, baseUrl }, 18);
- const latestJobsLinked = dedupeAgainst(toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12), feedJobs);
+ const feedJobs = toLinkedJobs(officialJobs, now, locale, { ...options, baseUrl }, 100, true);
+ const latestJobsLinked = dedupeAgainst(toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12, true), feedJobs);
  return {
  kind: 'official-gazette',
  slug: JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale],
