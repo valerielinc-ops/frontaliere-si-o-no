@@ -1,7 +1,7 @@
 {
   "crawlerKey": "villa-castagnola",
-  "assembledAt": "2026-12-28T09:12:46.144Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-28T10:11:03.673Z",
+  "runId": "179845258346589783",
   "jobs": [
     {
       "id": "villa-castagnola-0146f927e7f8633f",
@@ -38,12 +38,11 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=b2eebba30d42eb7b#:~:text=Estetista%20%2F%20Massaggiatrice",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T09:12:35.191Z",
+      "crawledAt": "2026-12-28T10:10:50.515Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-28T09:12:35.191Z",
-      "firstSeenAt": "2026-12-27T21:12:42.062Z",
+      "validThrough": "2027-03-28T10:10:50.515Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -64,7 +63,8 @@
       "addressLocality": "Lugano",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-27T21:12:42.062Z"
     },
     {
       "id": "villa-castagnola-9c099a1ceac5602e",
@@ -138,7 +138,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-28T09:12:35.195Z"
+      "crawlerMissAt": "2026-12-28T10:10:50.521Z"
     }
   ]
 }
