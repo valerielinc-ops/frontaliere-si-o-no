@@ -330,19 +330,137 @@ function readReloadBudget(): Record<string, number> {
  * MAX_RELOADS allowance and the session-wide MAX_TOTAL_RELOADS ceiling has not
  * been reached; false if the caller should give up and show the error UI.
  */
-export function consumeReloadBudget(signature: string): boolean {
+export function hasReloadBudget(signature: string): boolean {
   const budget = readReloadBudget();
   const key = (signature || 'unknown').slice(0, 150);
   const total = Object.values(budget).reduce((a, b) => a + b, 0);
   const count = budget[key] || 0;
-  if (count >= MAX_RELOADS || total >= MAX_TOTAL_RELOADS) return false;
-  budget[key] = count + 1;
+  return count < MAX_RELOADS && total < MAX_TOTAL_RELOADS;
+}
+
+export function consumeReloadBudget(signature: string): boolean {
+  if (!hasReloadBudget(signature)) return false;
+  const budget = readReloadBudget();
+  const key = (signature || 'unknown').slice(0, 150);
+  budget[key] = (budget[key] || 0) + 1;
   try {
     sessionStorage.setItem(BOOTSTRAP_RELOAD_KEY, JSON.stringify(budget));
   } catch {
     /* private mode — proceed without persisting the guard */
   }
   return true;
+}
+
+export const PAGE_RELOAD_NAVIGATION_DELAY_MS = 3_000;
+
+export type PageReloadCancelReason = 'pagehide' | 'popstate' | 'hashchange' | 'url-changed';
+
+export interface PageReloadGuard {
+  reloadIfCurrent(allowReload?: () => boolean): Promise<'reloaded' | 'cancelled' | 'blocked'>;
+  cancel(): void;
+}
+
+/**
+ * Keep a stale-chunk recovery from replacing a page while the visitor is
+ * leaving it. Listeners are installed before cache busting starts, then the
+ * caller starts the three-second settle window after cache work ends. History
+ * API pushes have no event, so the final exact-URL check covers them.
+ */
+export function createPageReloadGuard(
+  expectedHref?: string,
+  onNavigation?: (reason: PageReloadCancelReason) => void,
+): PageReloadGuard {
+  if (typeof window === 'undefined') {
+    return { reloadIfCurrent: async () => 'blocked', cancel: () => undefined };
+  }
+
+  const hrefAtStart = expectedHref ?? window.location.href;
+  let cancelled = false;
+  let finished = false;
+  let timer: ReturnType<typeof window.setTimeout> | undefined;
+  let resolvePending: ((result: 'cancelled') => void) | undefined;
+
+  const removeListeners = () => {
+    window.removeEventListener('pagehide', onPageHide);
+    window.removeEventListener('popstate', onHistoryNavigation);
+    window.removeEventListener('hashchange', onHashNavigation);
+  };
+  const cancelForNavigation = (reason: PageReloadCancelReason) => {
+    if (cancelled || finished) return;
+    cancelled = true;
+    removeListeners();
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      timer = undefined;
+    }
+    onNavigation?.(reason);
+    resolvePending?.('cancelled');
+    resolvePending = undefined;
+  };
+  const onPageHide = () => cancelForNavigation('pagehide');
+  const onHistoryNavigation = () => cancelForNavigation('popstate');
+  const onHashNavigation = () => cancelForNavigation('hashchange');
+
+  window.addEventListener('pagehide', onPageHide);
+  window.addEventListener('popstate', onHistoryNavigation);
+  window.addEventListener('hashchange', onHashNavigation);
+
+  return {
+    reloadIfCurrent: (allowReload = () => true) => {
+      if (cancelled || finished) return Promise.resolve('cancelled');
+      if (window.location.href !== hrefAtStart) {
+        cancelForNavigation('url-changed');
+        return Promise.resolve('cancelled');
+      }
+
+      return new Promise((resolve) => {
+        resolvePending = resolve;
+        timer = window.setTimeout(() => {
+          timer = undefined;
+          resolvePending = undefined;
+          if (cancelled || finished) {
+            resolve('cancelled');
+            return;
+          }
+          if (window.location.href !== hrefAtStart) {
+            cancelForNavigation('url-changed');
+            resolve('cancelled');
+            return;
+          }
+
+          removeListeners();
+          let allowed = false;
+          try {
+            allowed = allowReload();
+          } catch {
+            allowed = false;
+          }
+          finished = true;
+          if (!allowed) {
+            resolve('blocked');
+            return;
+          }
+          try {
+            window.location.reload();
+            resolve('reloaded');
+          } catch {
+            resolve('blocked');
+          }
+        }, PAGE_RELOAD_NAVIGATION_DELAY_MS);
+      });
+    },
+    cancel: () => {
+      if (cancelled || finished) return;
+      cancelled = true;
+      removeListeners();
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+        timer = undefined;
+      }
+      resolvePending?.('cancelled');
+      resolvePending = undefined;
+    },
+  };
 }
 
 // Upper bound on how long the HTTP-cache bust may run before we reload anyway.
@@ -525,33 +643,44 @@ export async function clearAssetCaches(reason?: unknown): Promise<void> {
  * per-signature budget (see consumeReloadBudget) with the index.html bootstrap
  * recovery so every skew surface (React-caught + global window error) draws from
  * one pool, capped at MAX_RELOADS attempts per distinct stale chunk/message and
- * MAX_TOTAL_RELOADS overall. No-op outside the browser. Returns true if a reload
- * was scheduled, false if the guard blocked it.
+ * MAX_TOTAL_RELOADS overall. No-op outside the browser. Returns true only when
+ * the guarded reload actually starts, false when navigation or the budget
+ * prevents it.
  */
-export async function recoverFromStaleChunk(reason: string): Promise<boolean> {
+export async function recoverFromStaleChunk(reason: string, expectedHref?: string): Promise<boolean> {
   if (typeof window === 'undefined') return false;
   // Dev (Vite HMR) produces transient skew that resolves itself — never reload.
   if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
     return false;
   }
-  if (!consumeReloadBudget(reason)) return false;
-  // Best-effort breadcrumb for Analytics.initGlobalErrorTracking() post-reload.
+  if (expectedHref && expectedHref !== window.location.href) return false;
+  if (!hasReloadBudget(reason)) return false;
+  const navigation = createPageReloadGuard(expectedHref);
   try {
-    sessionStorage.setItem(
-      '_forceReloadInfo',
-      JSON.stringify({
-        source: 'resilient_import',
-        reason,
-        pagePath: window.location.pathname + window.location.search,
-        timestamp: new Date().toISOString(),
-      }),
-    );
-  } catch {
-    /* storage unavailable */
+    await clearAssetCaches(reason);
+  } catch (error) {
+    navigation.cancel();
+    throw error;
   }
-  await clearAssetCaches(reason);
-  window.location.reload();
-  return true;
+  return (await navigation.reloadIfCurrent(() => {
+    if (!consumeReloadBudget(reason)) return false;
+    // Best-effort breadcrumb for Analytics.initGlobalErrorTracking() after the
+    // reload actually starts. A cancelled navigation must not report a reload.
+    try {
+      sessionStorage.setItem(
+        '_forceReloadInfo',
+        JSON.stringify({
+          source: 'resilient_import',
+          reason,
+          pagePath: window.location.pathname + window.location.search,
+          timestamp: new Date().toISOString(),
+        }),
+      );
+    } catch {
+      /* storage unavailable */
+    }
+    return true;
+  })) === 'reloaded';
 }
 
 /**
@@ -587,6 +716,7 @@ export async function resilientImport<T>(
   factory: () => Promise<T>,
   validate?: (mod: T) => boolean,
 ): Promise<T> {
+  const navigation = typeof window !== 'undefined' ? createPageReloadGuard() : undefined;
   const attempt = async (): Promise<T> => {
     const mod = await factory();
     // A resolved-but-nullish module is always a broken chunk: Rollup rewrites
@@ -620,34 +750,49 @@ export async function resilientImport<T>(
   };
 
   try {
-    return await attempt();
+    const mod = await attempt();
+    navigation?.cancel();
+    return mod;
   } catch (err) {
     // PARSE-time SyntaxError folded in too (issue #5531, isModuleParseError
     // doc comment above): the chunk URL answered with non-JS bytes (HTML
     // 404/SPA-fallback) that `factory()` itself throws on before `validate`
     // ever runs, so the mode-2 nullish/shape guard in `attempt()` above never
     // sees it. Same recovery as a fetch-failure — cache-bust then retry.
-    if (!isChunkLoadError(err) && !isModuleParseError(err)) throw err;
+    if (!isChunkLoadError(err) && !isModuleParseError(err)) {
+      navigation?.cancel();
+      throw err;
+    }
     // Clear both cache layers before retrying. Stable asset URLs can otherwise
     // serve the same stale bytes from the browser HTTP cache even when
     // CacheStorage is empty.
-    await clearAssetCaches(err);
+    try {
+      await clearAssetCaches(err);
+    } catch (cacheError) {
+      navigation?.cancel();
+      throw cacheError;
+    }
     // Retry once after cache clear.
     try {
-      return await attempt();
+      const mod = await attempt();
+      navigation?.cancel();
+      return mod;
     } catch (err2) {
       // Chunk truly gone — reload to get fresh HTML with current chunk URLs.
       if (typeof window !== 'undefined') {
         const signature = (err2 as Error)?.message || 'chunk_load';
-        const shouldReload = consumeReloadBudget(signature);
-        if (shouldReload) {
-          // Clear both asset cache layers before reloading: a stale-but-200
-          // chunk (HTML served for a purged name, or a skewed dependency)
-          // would otherwise be re-served from the disk cache and the reload
-          // wasted.
+        // Clear both asset cache layers before the guarded reload: a stale-but-200
+        // chunk (HTML served for a purged name, or a skewed dependency) would
+        // otherwise be re-served from the disk cache and the reload wasted.
+        try {
           await clearAssetCaches(err2);
-          window.location.reload();
+        } catch (cacheError) {
+          navigation?.cancel();
+          throw cacheError;
         }
+        await navigation?.reloadIfCurrent(() => consumeReloadBudget(signature));
+      } else {
+        navigation?.cancel();
       }
       throw err2;
     }

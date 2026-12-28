@@ -9,6 +9,8 @@ import {
   recoverFromBootFailure,
   bustAssetHttpCache,
   extractAssetChunkUrl,
+  createPageReloadGuard,
+  PAGE_RELOAD_NAVIGATION_DELAY_MS,
   MAX_RELOADS,
   MAX_TOTAL_RELOADS,
 } from '@/services/resilientImport';
@@ -27,6 +29,79 @@ function reloadBudgetTotal(): number {
   const budget: Record<string, number> = JSON.parse(sessionStorage.getItem('_swReloadCount') || '{}');
   return Object.values(budget).reduce((a, b) => a + Number(b), 0);
 }
+
+async function finishGuardedReload<T>(pending: Promise<T>): Promise<T> {
+  await vi.advanceTimersByTimeAsync(0);
+  await vi.advanceTimersByTimeAsync(PAGE_RELOAD_NAVIGATION_DELAY_MS);
+  return pending;
+}
+
+describe('createPageReloadGuard', () => {
+  const originalLocation = window.location;
+  let reload: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    reload = vi.fn();
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { ...originalLocation, href: 'https://frontaliereticino.ch/it/', reload },
+      writable: true,
+    });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: originalLocation,
+      writable: true,
+    });
+  });
+
+  it('waits three seconds and runs the reload guard only at the final reload', async () => {
+    const allowReload = vi.fn(() => true);
+    const pending = createPageReloadGuard().reloadIfCurrent(allowReload);
+
+    await vi.advanceTimersByTimeAsync(PAGE_RELOAD_NAVIGATION_DELAY_MS - 1);
+    expect(allowReload).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+
+    await expect(pending).resolves.toBe('reloaded');
+    expect(allowReload).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancels on pagehide without spending the reload budget callback', async () => {
+    const allowReload = vi.fn(() => true);
+    const pending = createPageReloadGuard().reloadIfCurrent(allowReload);
+
+    window.dispatchEvent(new Event('pagehide'));
+    await expect(pending).resolves.toBe('cancelled');
+    await vi.advanceTimersByTimeAsync(PAGE_RELOAD_NAVIGATION_DELAY_MS);
+
+    expect(allowReload).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('cancels if a pushState-style URL change is still current at the deadline', async () => {
+    const allowReload = vi.fn(() => true);
+    const pending = createPageReloadGuard().reloadIfCurrent(allowReload);
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { ...window.location, href: 'https://frontaliereticino.ch/it/annunci/', reload },
+      writable: true,
+    });
+
+    await vi.advanceTimersByTimeAsync(PAGE_RELOAD_NAVIGATION_DELAY_MS);
+
+    await expect(pending).resolves.toBe('cancelled');
+    expect(allowReload).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+});
+
 describe('resilientImport', () => {
   beforeEach(() => {
     sessionStorage.clear();
@@ -36,6 +111,7 @@ describe('resilientImport', () => {
       delete: vi.fn().mockResolvedValue(true),
     };
   });
+  afterEach(() => vi.useRealTimers());
 
   it('returns the module on first success', async () => {
     const mod = { getApp: () => 'app' };
@@ -125,6 +201,7 @@ describe('resilientImport', () => {
   });
 
   it('reloads up to MAX_RELOADS times per session when the chunk is truly gone', async () => {
+    vi.useFakeTimers();
     const reload = vi.fn();
     Object.defineProperty(window, 'location', {
       configurable: true,
@@ -136,7 +213,7 @@ describe('resilientImport', () => {
     });
     const factory = vi.fn().mockRejectedValue(chunkErr);
 
-    await expect(resilientImport(factory)).rejects.toThrow();
+    await finishGuardedReload(expect(resilientImport(factory)).rejects.toThrow());
     expect(factory).toHaveBeenCalledTimes(2); // initial + one retry
     expect(reload).toHaveBeenCalledTimes(1);
     // Uses the shared _swReloadCount budget — same signature (identical message)
@@ -146,7 +223,7 @@ describe('resilientImport', () => {
     // The SAME chunk failing again still has budget left, up to MAX_RELOADS.
     for (let n = 2; n <= MAX_RELOADS; n++) {
       reload.mockClear();
-      await expect(resilientImport(factory)).rejects.toThrow();
+      await finishGuardedReload(expect(resilientImport(factory)).rejects.toThrow());
       expect(reload).toHaveBeenCalledTimes(1);
       expect(reloadBudgetTotal()).toBe(n);
     }
@@ -154,11 +231,12 @@ describe('resilientImport', () => {
     // Once this signature's ceiling is reached, a further failure with the SAME
     // message must NOT reload again.
     reload.mockClear();
-    await expect(resilientImport(factory)).rejects.toThrow();
+    await finishGuardedReload(expect(resilientImport(factory)).rejects.toThrow());
     expect(reload).not.toHaveBeenCalled();
   });
 
   it('recovers from a DIFFERENT chunk failure after the first chunk already exhausted its own budget', async () => {
+    vi.useFakeTimers();
     const reload = vi.fn();
     Object.defineProperty(window, 'location', {
       configurable: true,
@@ -170,10 +248,10 @@ describe('resilientImport', () => {
     });
     const factoryA = vi.fn().mockRejectedValue(staleErr);
     for (let n = 1; n <= MAX_RELOADS; n++) {
-      await expect(resilientImport(factoryA)).rejects.toThrow();
+      await finishGuardedReload(expect(resilientImport(factoryA)).rejects.toThrow());
     }
     reload.mockClear();
-    await expect(resilientImport(factoryA)).rejects.toThrow();
+    await finishGuardedReload(expect(resilientImport(factoryA)).rejects.toThrow());
     expect(reload).not.toHaveBeenCalled(); // chunk A's budget is spent
 
     // A genuinely different, unrelated chunk going stale must still recover —
@@ -185,7 +263,7 @@ describe('resilientImport', () => {
     });
     const factoryB = vi.fn().mockRejectedValue(otherErr);
     reload.mockClear();
-    await expect(resilientImport(factoryB)).rejects.toThrow();
+    await finishGuardedReload(expect(resilientImport(factoryB)).rejects.toThrow());
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
@@ -333,16 +411,18 @@ describe('recoverFromStaleChunk', () => {
   };
 
   beforeEach(() => {
+    vi.useFakeTimers();
     sessionStorage.clear();
     (globalThis as any).caches = {
       keys: vi.fn().mockResolvedValue(['c1', 'c2']),
       delete: vi.fn().mockResolvedValue(true),
     };
   });
+  afterEach(() => vi.useRealTimers());
 
   it('clears caches and reloads once on a production host', async () => {
     const reload = setHostname('frontaliereticino.ch');
-    const scheduled = await recoverFromStaleChunk('version_skew:test');
+    const scheduled = await finishGuardedReload(recoverFromStaleChunk('version_skew:test'));
     expect(scheduled).toBe(true);
     expect((globalThis as any).caches.delete).toHaveBeenCalledTimes(2);
     expect(reload).toHaveBeenCalledTimes(1);
@@ -373,7 +453,7 @@ describe('recoverFromStaleChunk', () => {
       '_swReloadCount',
       JSON.stringify({ 'some-other-page-skew': MAX_RELOADS }),
     );
-    const scheduled = await recoverFromStaleChunk('a-fresh-distinct-skew');
+    const scheduled = await finishGuardedReload(recoverFromStaleChunk('a-fresh-distinct-skew'));
     expect(scheduled).toBe(true);
     expect(reload).toHaveBeenCalledTimes(1);
   });
@@ -383,7 +463,7 @@ describe('recoverFromStaleChunk', () => {
 
     for (let n = 1; n <= MAX_RELOADS; n++) {
       reload.mockClear();
-      const scheduled = await recoverFromStaleChunk('repeating-signature');
+      const scheduled = await finishGuardedReload(recoverFromStaleChunk('repeating-signature'));
       expect(scheduled).toBe(true);
       expect(reload).toHaveBeenCalledTimes(1);
     }
@@ -400,7 +480,7 @@ describe('recoverFromStaleChunk', () => {
 
     for (let n = 1; n <= MAX_TOTAL_RELOADS; n++) {
       reload.mockClear();
-      const scheduled = await recoverFromStaleChunk(`attempt-${n}`);
+      const scheduled = await finishGuardedReload(recoverFromStaleChunk(`attempt-${n}`));
       expect(scheduled).toBe(true);
       expect(reload).toHaveBeenCalledTimes(1);
     }
@@ -419,9 +499,22 @@ describe('recoverFromStaleChunk', () => {
     expect(scheduled).toBe(false);
     expect(reload).not.toHaveBeenCalled();
   });
+
+  it('does not spend the budget when pagehide cancels a pending recovery', async () => {
+    const reload = setHostname('frontaliereticino.ch');
+    const pending = recoverFromStaleChunk('navigation-cancelled-signature');
+
+    await vi.advanceTimersByTimeAsync(0);
+    window.dispatchEvent(new Event('pagehide'));
+
+    await expect(pending).resolves.toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+    expect(reloadBudgetTotal()).toBe(0);
+  });
 });
 
 describe('recoverFromBootFailure (index.tsx bootstrap rejection handling)', () => {
+  const originalFetch = (globalThis as any).fetch;
   const chunkError = () =>
     new TypeError('error loading dynamically imported module: https://cdn.frontaliereticino.ch/assets/runtimeArticleSections.js');
   const setHostname = (hostname: string) => {
@@ -433,17 +526,23 @@ describe('recoverFromBootFailure (index.tsx bootstrap rejection handling)', () =
   };
 
   beforeEach(() => {
+    vi.useFakeTimers();
     sessionStorage.clear();
+    (globalThis as any).fetch = vi.fn().mockResolvedValue({ ok: true });
     (globalThis as any).caches = {
       keys: vi.fn().mockResolvedValue([]),
       delete: vi.fn().mockResolvedValue(true),
     };
   });
+  afterEach(() => {
+    (globalThis as any).fetch = originalFetch;
+    vi.useRealTimers();
+  });
 
   it('handles a chunk-load failure with one budgeted reload keyed on the error message', async () => {
     const reload = setHostname('frontaliereticino.ch');
     const err = chunkError();
-    await expect(recoverFromBootFailure(err)).resolves.toBeUndefined();
+    await expect(finishGuardedReload(recoverFromBootFailure(err))).resolves.toBeUndefined();
     expect(reload).toHaveBeenCalledTimes(1);
     expect(JSON.parse(sessionStorage.getItem('_swReloadCount') || '{}')).toEqual({ [err.message]: 1 });
   });
@@ -649,6 +748,7 @@ describe('bustAssetHttpCache', () => {
   });
 
   it('recoverFromStaleChunk busts the HTTP cache before reloading', async () => {
+    vi.useFakeTimers();
     Object.defineProperty(window, 'location', {
       configurable: true,
       value: { ...window.location, hostname: 'frontaliereticino.ch', reload: vi.fn() },
@@ -659,7 +759,7 @@ describe('bustAssetHttpCache', () => {
     };
     mockResources(['https://cdn.frontaliereticino.ch/assets/vendor-icons.js']);
 
-    const scheduled = await recoverFromStaleChunk('version_skew:link');
+    const scheduled = await finishGuardedReload(recoverFromStaleChunk('version_skew:link'));
 
     expect(scheduled).toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(

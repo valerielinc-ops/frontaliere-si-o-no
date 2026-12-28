@@ -37,6 +37,7 @@ const originalLocation = window.location;
 let reloadSpy: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
+  vi.useFakeTimers();
   reloadSpy = vi.fn();
   Object.defineProperty(window, 'location', {
     configurable: true,
@@ -64,14 +65,10 @@ function ChunkThrower({ message }: { message: string }) {
   throw new Error(message);
 }
 
-// The boundary now reloads ASYNCHRONOUSLY (#3097): getDerivedStateFromError kicks
-// off clearAssetCaches() — which clears CacheStorage and refetches stale
-// /assets chunks with
-// cache:'reload' so a plain reload doesn't re-serve them — and reloads in the
-// .finally(). With no /assets resources in the test DOM the bust resolves on a
-// microtask, so flush microtasks before asserting reload() ran. Works under fake
-// timers too (the bust early-returns before scheduling any timer).
-const flushReload = () => act(async () => { await Promise.resolve(); await Promise.resolve(); });
+// Cache busting runs first; then the shared navigation guard waits three seconds
+// before it can spend the cooldown and reload.
+const flushReload = () => act(async () => { await Promise.resolve(); await Promise.resolve(); await vi.advanceTimersByTimeAsync(0); });
+const finishReload = () => act(async () => { await vi.advanceTimersByTimeAsync(3_000); });
 
 describe('ChunkLoadErrorBoundary', () => {
   it('renders children when no error occurs', () => {
@@ -93,6 +90,10 @@ describe('ChunkLoadErrorBoundary', () => {
       </CatchAll>,
     );
     await flushReload();
+    expect(reloadSpy).not.toHaveBeenCalled();
+    await act(async () => { await vi.advanceTimersByTimeAsync(2_999); });
+    expect(reloadSpy).not.toHaveBeenCalled();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
     expect(reloadSpy).toHaveBeenCalledTimes(1);
   });
 
@@ -107,7 +108,24 @@ describe('ChunkLoadErrorBoundary', () => {
       </CatchAll>,
     );
     await flushReload();
+    await finishReload();
     expect(reloadSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not spend the cooldown when pagehide cancels the recovery', async () => {
+    render(
+      <CatchAll>
+        <ChunkLoadErrorBoundary>
+          <ChunkThrower message="Failed to fetch dynamically imported module: /assets/Tab-cancel.js" />
+        </ChunkLoadErrorBoundary>
+      </CatchAll>,
+    );
+    await flushReload();
+    window.dispatchEvent(new Event('pagehide'));
+    await finishReload();
+
+    expect(reloadSpy).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('fr_chunk_reload_attempted_at')).toBeNull();
   });
 
   it('renders the Italian "in corso" fallback after triggering a reload', () => {
@@ -130,7 +148,6 @@ describe('ChunkLoadErrorBoundary', () => {
   });
 
   it('does NOT reload twice within the 60s cooldown', async () => {
-    vi.useFakeTimers();
     const start = 1_700_000_000_000;
     vi.setSystemTime(start);
 
@@ -142,6 +159,7 @@ describe('ChunkLoadErrorBoundary', () => {
       </CatchAll>,
     );
     await flushReload();
+    await finishReload();
     expect(reloadSpy).toHaveBeenCalledTimes(1);
     first.unmount();
 
@@ -156,6 +174,7 @@ describe('ChunkLoadErrorBoundary', () => {
       </CatchAll>,
     );
     await flushReload();
+    await finishReload();
     // Still 1 — second render inside the cooldown must NOT trigger reload.
     expect(reloadSpy).toHaveBeenCalledTimes(1);
     // CatchAll caught the rethrown error.
@@ -163,7 +182,6 @@ describe('ChunkLoadErrorBoundary', () => {
   });
 
   it('reloads again once the 60s cooldown has elapsed', async () => {
-    vi.useFakeTimers();
     const start = 1_700_000_000_000;
     vi.setSystemTime(start);
 
@@ -175,11 +193,12 @@ describe('ChunkLoadErrorBoundary', () => {
       </CatchAll>,
     );
     await flushReload();
+    await finishReload();
     expect(reloadSpy).toHaveBeenCalledTimes(1);
     first.unmount();
 
     // Jump past the cooldown.
-    vi.setSystemTime(start + 61_000);
+    vi.setSystemTime(start + 64_000);
 
     render(
       <CatchAll>
@@ -189,6 +208,7 @@ describe('ChunkLoadErrorBoundary', () => {
       </CatchAll>,
     );
     await flushReload();
+    await finishReload();
     expect(reloadSpy).toHaveBeenCalledTimes(2);
   });
 

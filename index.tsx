@@ -198,8 +198,15 @@ const bootstrapApp = async () => {
    const key = '_deployReload';
    const last = sessionStorage.getItem(key);
    if (!last || Date.now() - Number(last) > 5 * 60 * 1000) {
-     sessionStorage.setItem(key, String(Date.now()));
-     void resilientImport.clearAssetCaches(event).finally(() => window.location.reload());
+     const navigation = resilientImport.createPageReloadGuard();
+     void resilientImport.clearAssetCaches(event)
+       .then(() => navigation.reloadIfCurrent(() => {
+         const latest = sessionStorage.getItem(key);
+         if (latest && Date.now() - Number(latest) <= 5 * 60 * 1000) return false;
+         sessionStorage.setItem(key, String(Date.now()));
+         return true;
+       }))
+       .catch(() => navigation.cancel());
    }
  });
 

@@ -2,6 +2,9 @@ import React, { Component, type ReactNode } from 'react';
 import {
   isModuleLinkSkewMessage,
   clearAssetCaches,
+  createPageReloadGuard,
+  type PageReloadCancelReason,
+  type PageReloadGuard,
   CHUNK_LOAD_ERROR_PATTERN_SOURCE,
 } from '@/services/resilientImport';
 
@@ -45,6 +48,7 @@ const RELOAD_COOLDOWN_MS = 60_000;
 
 interface State {
   hasError: boolean;
+  reloadHref?: string;
 }
 
 interface Props {
@@ -53,14 +57,46 @@ interface Props {
 
 export class ChunkLoadErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
+  private mounted = false;
+  private reloadGuard?: PageReloadGuard;
 
-  // Defining componentDidCatch (even as a no-op) signals to React that this
-  // class is a real error boundary that fully handles caught errors. Without
-  // it, React 19 in development re-throws errors whose getDerivedStateFromError
-  // returns a truthy state, which breaks our reload-and-fallback flow.
-  componentDidCatch(_error: Error) {
-    // Reporting handled by the regular ErrorBoundary downstream + Analytics
-    // (which is already invoked via the lazyRetry → trackForceReload path).
+  componentDidMount() {
+    this.mounted = true;
+  }
+
+  componentWillUnmount() {
+    this.mounted = false;
+    this.reloadGuard?.cancel();
+  }
+
+  // A real componentDidCatch keeps React 19 development from re-throwing a
+  // matched error after getDerivedStateFromError chooses the recovery fallback.
+  componentDidCatch(error: Error) {
+    if (!this.state.reloadHref) return;
+    const navigation = createPageReloadGuard(this.state.reloadHref, (reason: PageReloadCancelReason) => {
+      if (reason !== 'pagehide' && this.mounted) this.setState({ hasError: false, reloadHref: undefined });
+    });
+    this.reloadGuard = navigation;
+    void clearAssetCaches(error)
+      .then(() => navigation.reloadIfCurrent(() => {
+        try {
+          const last = Number(sessionStorage.getItem(RELOAD_FLAG) ?? '0');
+          if (Date.now() - last <= RELOAD_COOLDOWN_MS) return false;
+          // Spend the cooldown only when navigation is still on this page and
+          // the actual reload is about to run.
+          sessionStorage.setItem(RELOAD_FLAG, String(Date.now()));
+          return true;
+        } catch {
+          return false;
+        }
+      }))
+      .then((outcome) => {
+        if (outcome === 'blocked' && this.mounted) this.setState({ hasError: false, reloadHref: undefined });
+      })
+      .catch(() => {
+        navigation.cancel();
+        if (this.mounted) this.setState({ hasError: false, reloadHref: undefined });
+      });
   }
 
   static getDerivedStateFromError(error: Error): State | null {
@@ -72,13 +108,9 @@ export class ChunkLoadErrorBoundary extends Component<Props, State> {
     try {
       const last = Number(sessionStorage.getItem(RELOAD_FLAG) ?? '0');
       if (Date.now() - last > RELOAD_COOLDOWN_MS) {
-        sessionStorage.setItem(RELOAD_FLAG, String(Date.now()));
-        // Clear both asset cache layers before reloading: a link-time
-        // version-skew (#3097) re-serves the same stale cross-origin chunk on
-        // a plain reload, so this boundary's one reload would be wasted.
-        // Show the "Aggiornamento…" fallback while the async bust + reload run.
-        void clearAssetCaches(error).finally(() => window.location.reload());
-        return { hasError: true };
+        // Capture the URL before cache busting starts. A route may change while
+        // those requests are being cleared, in which case this reload is stale.
+        return { hasError: true, reloadHref: window.location.href };
       }
     } catch {
       // Private mode / disabled storage — fall through to non-error state
