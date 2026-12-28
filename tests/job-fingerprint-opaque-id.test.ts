@@ -16,6 +16,11 @@ import {
   stableSlugHash,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 
+import {
+  buildRecoveryEvidenceIndex,
+  loadRestoreDenylist,
+  planSliceSlugRecovery,
+} from '../scripts/backfill-prev-slugs-from-loss-events.mjs';
 import { SLUG_REGISTRY_CORRECTIONS } from '../scripts/lib/slug-registry-corrections.mjs';
 import { buildSlug } from '../scripts/lib/regenerate-slugs-helpers.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
@@ -240,6 +245,18 @@ it('restores the attested MPA posting and all eight historic paths without claim
   expect(resurrected.previousSlugs).toEqual(oldRoutes);
   expect(resurrected.previousSlugsByLocale.en).toEqual(oldRoutes);
   expect(unrelated).toEqual(unrelatedSnapshot);
+
+  // The loss scanner saw these as canonicals on the same ID and URL.
+  const recovery = {
+    file: 'vitrea-gesundheit.json',
+    entries: [{ jobId: row.id, slugs: Object.values(contaminated) }],
+    currentJobs: [row],
+    evidenceBySlug: buildRecoveryEvidenceIndex([{ commit: '1300582579a8033264a2cf8f48ce4b2bc511b365', jobs: [original] }]),
+  };
+  const unguarded = planSliceSlugRecovery({ ...recovery, denylist: new Set() });
+  expect(unguarded.map(({ decision }) => decision)).toEqual(Array(4).fill('restore'));
+  const guarded = planSliceSlugRecovery({ ...recovery, denylist: loadRestoreDenylist() });
+  expect(guarded.map(({ decision, reason }) => [decision, reason])).toEqual(Array(4).fill(['reject', 'denylisted']));
 
   const plan = buildActiveJobBridgePathPlan([row], { winners: {}, reservedHubSlugs: new Set() });
   const aliases = planActiveJobCanonAliases(plan, () => undefined).aliases;

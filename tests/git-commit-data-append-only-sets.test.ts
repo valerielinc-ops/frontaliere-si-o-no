@@ -36,6 +36,7 @@ import { delimiter, join, resolve, dirname, relative } from 'node:path';
 import { digestDocument } from '../scripts/lib/crawler-generation-contract.mjs';
 import { writeCompatPaths, readCompatPathsStrict, COMPAT_SHARD_COUNT, compatShardFile } from '../scripts/lib/compat-paths-store.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { SLUG_REGISTRY_CORRECTIONS } from '../scripts/lib/slug-registry-corrections.mjs';
 import { getPreviousSlugsForLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -827,6 +828,52 @@ exec "$GIT_REAL" "$@"
       cleanup(h);
     }
   });
+});
+
+it('keeps the attested Vitrea hospitality removals through an overlapping three-way publish', () => {
+  const h = initHarness();
+  const slice = 'data/jobs/by-crawler/vitrea-gesundheit.json';
+  try {
+    const correction = SLUG_REGISTRY_CORRECTIONS.find(({ key }) => key === 'id|onlyfy.jobs|7fucdjp7605ic6xi6wk5yn527vbbrr9')!;
+    const historical = Object.fromEntries(Object.entries(correction.locales).map(([locale, route]) => [locale, String(route!.from)]));
+    const canonical = Object.fromEntries(Object.entries(correction.locales).map(([locale, route]) => [locale, route!.to]));
+    const mpa = {
+      ...job({
+        url: 'https://vamed-ag-ch.onlyfy.jobs/de/job/7fucdjp7605ic6xi6wk5yn527vbbrr9',
+        slug: canonical.it,
+        previousSlugsByLocale: { it: ['assistente-medico-vitrea-dussnang'] },
+        previousSlugs: ['assistente-medico-vitrea-dussnang'],
+      }),
+      id: 'vitrea-gesundheit-0496669fb737',
+      canton: 'TG',
+      slugByLocale: canonical,
+    };
+    const contaminated = { ...mpa, slug: historical.it, slugByLocale: historical };
+    const denylistPath = 'data/prev-slug-restore-denylist.json';
+    writeJson(h.repoDir, slice, { jobs: [contaminated] });
+    writeFileSync(join(h.repoDir, denylistPath), readFileSync(join(ROOT, denylistPath)));
+    commitAndPush(h.repoDir, 'seed contaminated canonicals');
+    pushFromConcurrentWriter(h, (dir) => writeJson(dir, slice, {
+      jobs: [{
+        ...contaminated,
+        previousSlugs: [...mpa.previousSlugs, ...Object.values(historical)],
+      }],
+    }), 'stale writer brings back foreign history');
+
+    writeJson(h.repoDir, slice, { jobs: [mpa] });
+    runScript(h, [], slice);
+    const published = readFromOrigin<{ jobs: JobRecord[] }>(h, slice).jobs;
+    expect(published).toHaveLength(1);
+    expect(published[0]).toMatchObject({
+      id: mpa.id,
+      slug: mpa.slug,
+      slugByLocale: canonical,
+      previousSlugs: mpa.previousSlugs,
+      previousSlugsByLocale: mpa.previousSlugsByLocale,
+    });
+  } finally {
+    cleanup(h);
+  }
 });
 
 describe('git-commit-data.sh preserved slugs never narrow a flat-only route', () => {

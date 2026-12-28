@@ -285,7 +285,17 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
   {
     key: 'id|onlyfy.jobs|7fucdjp7605ic6xi6wk5yn527vbbrr9',
     reason: 'Vitrea: lo slug dell’Hotellerie è stato copiato sul posto MPA di Dussnang',
-    sourcePosting: { url: 'https://vamed-ag-ch.onlyfy.jobs/job/7fucdjp7605ic6xi6wk5yn527vbbrr9', canton: 'TG' },
+    sourcePosting: {
+      url: 'https://vamed-ag-ch.onlyfy.jobs/job/7fucdjp7605ic6xi6wk5yn527vbbrr9',
+      canton: 'TG',
+      // No other active Vitrea posting claims these four exact slugs.
+      // The historic Hotellerie archive is outside this active slice.
+      restoreDenylist: {
+        file: 'vitrea-gesundheit.json',
+        jobId: 'vitrea-gesundheit-0496669fb737',
+        reason: 'foreign:vitrea-hotellerie',
+      },
+    },
     locales: {
       it: {
         from: 'dipendenti-a-industria-alberghiera-40-50-vitrea-gesundheit-zihlschlacht-sitterdorf',
