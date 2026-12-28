@@ -270,14 +270,16 @@ query($zone:String!,$limit:Int!,$filter:ZoneHttpRequestsAdaptiveGroupsFilter_Inp
   }}
 }`;
 
-const GOOGLEBOT_PATHS_QUERY = `
+const googlebotPathsQuery = (coverage = false) => `
 query($zone:String!,$limit:Int!,$filter:ZoneHttpRequestsAdaptiveGroupsFilter_InputObject){
   viewer{ zones(filter:{zoneTag:$zone}){
     httpRequestsAdaptiveGroups(limit:$limit,filter:$filter,orderBy:[count_DESC]){
-      count dimensions{ clientRequestPath }
+      count ${coverage ? 'avg{ sampleInterval } ' : ''}dimensions{ clientRequestPath }
     }
   }}
 }`;
+const GOOGLEBOT_PATHS_QUERY = googlebotPathsQuery();
+const GOOGLEBOT_COVERAGE_QUERY = googlebotPathsQuery(true);
 const GOOGLEBOT_WINDOW_MS = 60 * 60 * 1000;
 const GOOGLEBOT_MAX_SPLIT_DEPTH = 1;
 
@@ -419,7 +421,31 @@ export async function fetchErrorPaths(token, zoneId, opts = {}) {
  * @param {(message:string)=>void} [opts.log] retry logger override
  * @returns {Promise<Array<{path:string,readAt:string}>>}
  */
-export async function fetchGooglebotPaths(token, zoneId, opts = {}) {
+export function fetchGooglebotPaths(token, zoneId, opts = {}) {
+  return sweepGooglebotPaths(token, zoneId, opts);
+}
+
+/**
+ * Read a path's count only when each slice has positive coverage from the
+ * same Googlebot query. Empty slices have no sampling metadata. A capped,
+ * malformed or failed response throws, as for the notification ledger.
+ */
+export async function fetchGooglebotPathCount(token, zoneId, path, opts) {
+  let complete = true;
+  let count = 0;
+  await sweepGooglebotPaths(token, zoneId, opts, (rows) => {
+    if (rows.length === 0 || rows.some((row) => row.avg?.sampleInterval !== 1)) {
+      complete = false;
+      return;
+    }
+    for (const row of rows) {
+      if (row.dimensions.clientRequestPath === path) count += Number(row.count);
+    }
+  });
+  return complete ? count : null;
+}
+
+async function sweepGooglebotPaths(token, zoneId, opts, onWindow) {
   const fetchImpl = opts.fetchImpl ?? fetch;
   const since = new Date(opts.since).getTime();
   const until = new Date(opts.until).getTime();
@@ -437,7 +463,7 @@ export async function fetchGooglebotPaths(token, zoneId, opts = {}) {
       edgeResponseStatus: 200,
     };
     const data = await withCfRetry(
-      () => cfGraphQL(token, GOOGLEBOT_PATHS_QUERY, {
+      () => cfGraphQL(token, onWindow ? GOOGLEBOT_COVERAGE_QUERY : GOOGLEBOT_PATHS_QUERY, {
         zone: zoneId,
         limit: CF_ANALYTICS_MAX_ROWS,
         filter,
@@ -467,7 +493,7 @@ export async function fetchGooglebotPaths(token, zoneId, opts = {}) {
       ];
     }
     const readAt = new Date(to - 1).toISOString();
-    return rows.map((row) => {
+    const observations = rows.map((row) => {
       const path = row?.dimensions?.clientRequestPath;
       if (typeof path !== 'string' || !path.startsWith('/')
         || !Number.isFinite(Number(row?.count)) || Number(row.count) <= 0) {
@@ -475,6 +501,8 @@ export async function fetchGooglebotPaths(token, zoneId, opts = {}) {
       }
       return { path, readAt };
     });
+    onWindow?.(rows);
+    return onWindow ? [] : observations;
   };
 
   const observations = [];
