@@ -85,6 +85,9 @@ syncBuiltinESMExports();
         R2_S3_ENDPOINT: 'https://example.invalid',
         R2_BUCKET: 'test-bucket',
         RCLONE_CALLS: calls,
+        TMPDIR: dir,
+        TEMP: dir,
+        TMP: dir,
       },
     });
 
