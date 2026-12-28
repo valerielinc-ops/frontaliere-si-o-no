@@ -35,7 +35,7 @@ import { MUNICIPALITIES } from '../../data/municipalities';
 import { buildReferenceNetScenario } from '../../services/referenceNetScenario';
 import { HEALTH_HREF, JOBS_HREF } from './comparatorHref';
 import { OVER20_FAQ } from '../../services/seo/over20Faq';
-import { permitBreakEvenCopy } from './permitBreakEven';
+import { PERMIT_YEAR, permitBreakEvenCopy } from './permitBreakEven';
 import { BUILD_TARIFF_YEAR } from './buildTariffYear';
 import { ticinoTariffRateForMonthly } from '../../services/withholdingTariffTi';
 
@@ -1178,7 +1178,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'Conviene davvero il permesso B? Quanto guadagni in più (o in meno) trasferendoti dall\'Italia, su 12 mesi.',
       tiles: [
         { label: 'Pareggio G e B, single', value: permitBreakEvenCopy('it', 'WITHIN_20KM').singleTile, tone: 'neutral' },
-        { label: 'LAMal in Ticino da 26 anni, franchigia 300 (UFSP 2026)', value: '512-769 CHF/mese', tone: 'warning' },
+        { label: `LAMal in Ticino da 26 anni, franchigia 300 (UFSP ${PERMIT_YEAR})`, value: `${permitBreakEvenCopy('it', 'WITHIN_20KM').premiumTile} CHF/mese`, tone: 'warning' },
         { label: 'Soggiorno richiesto', value: '>183 gg/anno CH', tone: 'accent' },
         { label: 'Cassa malati', value: 'LAMal obbligatoria', tone: 'danger' },
       ],
