@@ -59,6 +59,7 @@ import {
   BORDER_REGION_DISPLAY,
   BORDER_WAIT_LOCALES,
   BORDER_WAIT_LOCALE_PREFIX,
+  BORDER_WAIT_MAP_SECTION,
   BORDER_WAIT_SECTION,
   BORDER_WAIT_TODAY_SLUG,
   type BorderWaitLocale,
@@ -67,14 +68,17 @@ import {
 } from './borderWaitData';
 import { BORDER_WAIT_CADENCE, WEEKDAY_COLLECTIONS, WEEKEND_COLLECTIONS } from '../scripts/lib/border-wait-cadence.mjs';
 import { borderReadingState, formatSourceDate, sourceDateIso } from '../services/dataFreshness';
+import { borderCrossings } from '../data/borderCrossings';
+import {
+  VERIFIED_NON_TICINO_BORDER_PAGE_LABELS,
+  VERIFIED_TICINO_BORDER_MAP_FACTS,
+} from '../data/borderCrossingMapFacts';
+import { slugifyCrossingName } from '../services/borderCrossingSlug';
 
 // ── URL slugs for the map hub page ────────────────────────────────
 
 export const MAP_PATH: Record<BorderWaitLocale, string> = {
-  it: 'guida-frontaliere/mappa-live-valichi',
-  en: 'cross-border-guide/live-border-crossings-map',
-  de: 'grenzgaenger-ratgeber/live-grenzuebergaenge-karte',
-  fr: 'guide-frontalier/carte-live-passages-frontaliers',
+  ...BORDER_WAIT_MAP_SECTION,
 };
 
 const OG_LOCALE: Record<BorderWaitLocale, string> = {
@@ -145,10 +149,12 @@ interface Copy {
   statusLabel: string;
   sourceLabel: string;
   unavailableLabel: string;
+  customsOfficeLabel: string;
+  customsOfficeListed: string;
+  customsOfficeSource: string;
+  otherCrossingsHeading: string;
   snapshotLabel: string;
   // ── Playful UI copy (Workstream UX: "più giocosa e fun") ──────────
-  /** Animated "real-time" pill next to the updated date. */
-  liveNow: string;
   /** Stat-tile labels (values are locale-neutral numerals/units). */
   statCrossingsLabel: string;
   statRegionsLabel: string;
@@ -171,14 +177,14 @@ interface Copy {
 
 const COPY: Record<BorderWaitLocale, Copy> = {
   it: {
-    title: 'Mappa dei valichi di frontiera — Ultima attesa rilevata | Frontaliere Ticino',
-    description: 'Mappa dei 26 valichi di frontiera Italia-Svizzera in Ticino: ultima attesa misurata con fonte e ora, storico di 30 giorni e codice embed.',
-    h1: 'Mappa dei valichi di frontiera',
-    quickLede: 'Confronta i tempi di attesa live di 26 valichi e apri la scheda del passaggio che ti conviene.',
-    ledeP1: `Questa pagina raccoglie la mappa live dei 26 valichi di frontiera tra il Ticino e l’Italia. ${BORDER_WAIT_CADENCE.it} I dati arrivano dai servizi di navigazione: TomTom e, quando serve, altri fornitori. Accanto a ogni valore trovi la fonte e l’ora della misura. Se per un valico manca una lettura recente lo scriviamo, invece di mettere una stima al suo posto.`,
+    title: 'Valichi Italia-Svizzera in Ticino: mappa ed elenco',
+    description: 'Mappa ed elenco dei valichi Italia-Svizzera in Ticino con ultima misura disponibile, fonte e ora; segnaliamo i dati assenti o scaduti.',
+    h1: 'Valichi di frontiera Italia-Svizzera in Ticino: mappa ed elenco',
+    quickLede: 'Consulta l’ultima misura disponibile per 26 valichi e apri la scheda del passaggio che ti interessa.',
+    ledeP1: `Questa pagina raccoglie mappa ed elenco dei 26 valichi tra il Ticino e l’Italia. ${BORDER_WAIT_CADENCE.it} I dati arrivano dai servizi di navigazione: TomTom e, quando serve, altri fornitori. Accanto a ogni valore trovi la fonte e l’ora della misura. Se per un valico manca una lettura recente lo scriviamo, invece di mettere una stima al suo posto.`,
     ledeP2: 'I valichi sono divisi nei tre bacini del lavoro frontaliero ticinese: l’asse Como-Ticino (12 valichi, dall’autostrada di Chiasso-Brogeda ai passaggi minori del Mendrisiotto e della Val d’Intelvi), l’asse Varese-Ticino (12 valichi, da Gaggiolo e Ponte Tresa fino a Zenna-Dirinella sul Lago Maggiore) e l’asse Verbano-Ticino (2 valichi: Camedo nelle Centovalli e Piaggio Valmara sul lago). Ogni valico ha una pagina con l’andamento di oggi e degli ultimi 30 giorni, utile per capire quando il tuo passaggio è di solito più carico.',
     crossingsH2: 'I 26 valichi coperti',
-    crossingsP: 'Qui sotto trovi i valichi monitorati, divisi per zona. Apri quello che ti interessa per vedere l’ultima misura, l’andamento di oggi e la webcam, dove disponibile.',
+    crossingsP: 'Qui sotto trovi i valichi monitorati, divisi per zona. Apri quello che ti interessa per vedere l’ultima misura, l’andamento di oggi e la webcam, dove disponibile. Un ufficio doganale è indicato solo con il relativo link BAZG.',
     comoRegionLabel: 'Area Como (Mendrisiotto)',
     vareseRegionLabel: 'Area Varese (Malcantone, Luganese)',
     verbanoRegionLabel: 'Area Verbano (Centovalli, Lago Maggiore)',
@@ -189,7 +195,7 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTime3: 'Sotto il grafico degli ultimi 30 giorni leggi l’ora più scorrevole e quella più carica: se puoi scegliere quando partire, comincia da lì.',
     bestTime4: 'Se il tuo valico è carico, guarda gli altri della stessa zona e aggiungi la strada in più per raggiungerli.',
     embedH2: 'Embed: integra la mappa nel tuo sito',
-    embedP: "Vuoi offrire ai tuoi lettori i tempi di attesa live dei valichi di frontiera? Usa lo snippet iframe qui sotto. È responsive, non serve API key e non richiede installazioni. La pagina embeddata mantiene tutti i link interni verso i singoli valichi. Chiediamo solo un link di ritorno in fondo alla tua pagina (oppure una menzione del tipo “Dati: Frontaliere Ticino”).",
+    embedP: "Vuoi offrire ai tuoi lettori le misure di attesa disponibili ai valichi di frontiera? Usa lo snippet iframe qui sotto. È responsive, non serve API key e non richiede installazioni. La pagina embeddata mantiene tutti i link interni verso i singoli valichi. Chiediamo solo un link di ritorno in fondo alla tua pagina (oppure una menzione del tipo “Dati: Frontaliere Ticino”).",
     embedSnippetLabel: 'Copia questo snippet iframe',
     embedCodeLabel: 'Esempio di link di ritorno (consigliato):',
     linkBackH3: 'Link wanted back: cosa chiediamo',
@@ -209,20 +215,23 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     staleLabel: 'Dato scaduto: non descrive il traffico attuale',
     crossingColumn: 'Valico',
     regionColumn: 'Area',
-    liveColumn: 'Live',
-    liveLink: 'Vedi tempi →',
+    liveColumn: 'Misura',
+    liveLink: 'Apri scheda →',
     breadcrumbHome: 'Home',
     breadcrumbGuide: 'Guida frontaliere',
     ctaAll: 'Tutti i valichi (hub)',
     ctaCalculator: 'Calcola il netto',
-    mapCta: 'Apri la mappa interattiva',
+    mapCta: 'Apri l’elenco completo',
     editorialH2: 'Come leggere i dati',
     waitLabel: 'Tempo stimato',
     statusLabel: 'Stato',
     sourceLabel: 'Fonte',
     unavailableLabel: 'Non disponibile',
+    customsOfficeLabel: 'Ufficio doganale',
+    customsOfficeListed: 'elencato dal BAZG',
+    customsOfficeSource: 'Fonte BAZG',
+    otherCrossingsHeading: 'Altri valichi con ufficio BAZG in Grigioni',
     snapshotLabel: 'Snapshot',
-    liveNow: 'In tempo reale',
     statCrossingsLabel: 'Valichi monitorati',
     statRegionsLabel: 'Aree di confine',
     statRefreshLabel: 'Misure al giorno (lun–ven)',
@@ -239,14 +248,14 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTimeWhen4: 'stessa zona',
   },
   en: {
-    title: 'Border crossings map — Latest recorded wait times | Frontaliere Ticino',
-    description: 'Map of the 26 Italy–Switzerland border crossings in Ticino: latest measured wait with source and time, 30-day history and embed code.',
-    h1: 'Border crossings map',
-    quickLede: 'Compare live waits across 26 crossings and open the crossing page before you leave.',
-    ledeP1: `This page gathers the live map of the 26 border crossings between Ticino and Italy. ${BORDER_WAIT_CADENCE.en} The data comes from navigation services: TomTom and, when needed, other providers. Next to every value you find its source and the time of the reading. If a crossing has no recent reading we say so, instead of putting an estimate in its place.`,
+    title: 'Ticino border crossings: Italy–Switzerland map and list',
+    description: 'Map and list of 26 Italy–Switzerland crossings in Ticino, with the latest available wait reading, source and time.',
+    h1: 'Italy–Switzerland border crossings in Ticino: map and list',
+    quickLede: 'See the latest available reading for 26 crossings and open the page for the crossing you need.',
+    ledeP1: `This page maps and lists the 26 border crossings between Ticino and Italy. ${BORDER_WAIT_CADENCE.en} The data comes from navigation services: TomTom and, when needed, other providers. Next to every value you find its source and the time of the reading. If a crossing has no recent reading we say so, instead of putting an estimate in its place.`,
     ledeP2: 'The crossings fall into the three areas of cross-border work in Ticino: the Como–Ticino axis (12 crossings, from the Chiasso-Brogeda motorway to the minor ones of the Mendrisiotto and Val d’Intelvi), the Varese–Ticino axis (12 crossings, from Gaggiolo and Ponte Tresa to Zenna-Dirinella on Lake Maggiore) and the Verbano–Ticino axis (2 crossings: Camedo in the Centovalli and Piaggio Valmara on the lake). Each crossing has a page with today’s trend and the last 30 days, handy for seeing when yours is usually busiest.',
     crossingsH2: 'The 26 monitored crossings',
-    crossingsP: 'Below are the monitored crossings, grouped by area. Open the one you need to see the latest reading, today’s trend and the webcam, where available.',
+    crossingsP: 'Below are the monitored crossings, grouped by area. Open the one you need to see the latest reading, today’s trend and the webcam, where available. Customs offices are shown only with a link to the BAZG source.',
     comoRegionLabel: 'Como area (Mendrisiotto)',
     vareseRegionLabel: 'Varese area (Malcantone, Luganese)',
     verbanoRegionLabel: 'Verbano area (Centovalli, Lago Maggiore)',
@@ -257,7 +266,7 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTime3: 'Below the 30-day chart you can read the quietest and the busiest hour: if you can choose when to leave, start there.',
     bestTime4: 'If your crossing is busy, look at the others in the same area and add the extra drive to reach them.',
     embedH2: 'Embed: drop the map on your site',
-    embedP: "Want to offer your readers live wait times at the border crossings? Use the iframe snippet below. It's responsive, no API key needed, no install. The embedded page keeps all its internal links to the individual crossings. We only ask for a back-link at the bottom of your page (or a mention like “Data: Frontaliere Ticino”).",
+    embedP: "Want to offer your readers the available wait readings at the border crossings? Use the iframe snippet below. It's responsive, no API key needed, no install. The embedded page keeps all its internal links to the individual crossings. We only ask for a back-link at the bottom of your page (or a mention like “Data: Frontaliere Ticino”).",
     embedSnippetLabel: 'Copy this iframe snippet',
     embedCodeLabel: 'Example back-link (recommended):',
     linkBackH3: 'Link wanted back: what we ask',
@@ -277,20 +286,23 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     staleLabel: 'Outdated reading: not current traffic',
     crossingColumn: 'Crossing',
     regionColumn: 'Area',
-    liveColumn: 'Live',
-    liveLink: 'Open →',
+    liveColumn: 'Reading',
+    liveLink: 'Open details →',
     breadcrumbHome: 'Home',
     breadcrumbGuide: 'Cross-border guide',
     ctaAll: 'All crossings (hub)',
     ctaCalculator: 'Calculate net',
-    mapCta: 'Open the interactive map',
+    mapCta: 'Open the full crossings list',
     editorialH2: 'How to read the data',
     waitLabel: 'Estimated time',
     statusLabel: 'Status',
     sourceLabel: 'Source',
     unavailableLabel: 'Unavailable',
+    customsOfficeLabel: 'Customs office',
+    customsOfficeListed: 'listed by BAZG',
+    customsOfficeSource: 'BAZG source',
+    otherCrossingsHeading: 'Other crossings with a BAZG office in Graubünden',
     snapshotLabel: 'Snapshot',
-    liveNow: 'Real-time',
     statCrossingsLabel: 'Monitored crossings',
     statRegionsLabel: 'Border areas',
     statRefreshLabel: 'Readings per day (Mon–Fri)',
@@ -307,14 +319,14 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTimeWhen4: 'same area',
   },
   de: {
-    title: 'Karte Grenzübergänge — Letzte gemessene Wartezeiten | Frontaliere Ticino',
-    description: 'Karte der 26 Grenzübergänge Italien–Schweiz im Tessin: letzte gemessene Wartezeit mit Quelle und Uhrzeit, 30-Tage-Verlauf und Embed-Code.',
-    h1: 'Karte der Grenzübergänge',
-    quickLede: 'Vergleichen Sie die Live-Wartezeiten an 26 Übergängen, bevor Sie losfahren.',
-    ledeP1: `Diese Seite bündelt die Live-Karte der 26 Grenzübergänge zwischen dem Tessin und Italien. ${BORDER_WAIT_CADENCE.de} Die Daten stammen von Navigationsdiensten: TomTom und bei Bedarf weitere Anbieter. Neben jedem Wert stehen die Quelle und die Uhrzeit der Messung. Fehlt für einen Übergang ein aktueller Wert, schreiben wir das hin, statt eine Schätzung einzusetzen.`,
+    title: 'Grenzübergänge Tessin–Italien: Karte und Liste',
+    description: 'Karte und Liste der 26 Grenzübergänge zwischen Tessin und Italien mit letzter verfügbarer Messung, Quelle und Uhrzeit.',
+    h1: 'Grenzübergänge Schweiz-Italien im Tessin: Karte und Liste',
+    quickLede: 'Sehen Sie die letzte verfügbare Messung für 26 Übergänge und öffnen Sie die gewünschte Seite.',
+    ledeP1: `Diese Seite zeigt Karte und Liste der 26 Grenzübergänge zwischen Tessin und Italien. ${BORDER_WAIT_CADENCE.de} Die Daten stammen von Navigationsdiensten: TomTom und bei Bedarf weitere Anbieter. Neben jedem Wert stehen die Quelle und die Uhrzeit der Messung. Fehlt für einen Übergang ein aktueller Wert, schreiben wir das hin, statt eine Schätzung einzusetzen.`,
     ledeP2: 'Die Übergänge verteilen sich auf die drei Einzugsgebiete der Tessiner Grenzgänger: die Achse Como–Tessin (12 Übergänge, von der Autobahn bei Chiasso-Brogeda bis zu den kleineren im Mendrisiotto und im Val d’Intelvi), die Achse Varese–Tessin (12 Übergänge, von Gaggiolo und Ponte Tresa bis Zenna-Dirinella am Lago Maggiore) und die Achse Verbano–Tessin (2 Übergänge: Camedo im Centovalli und Piaggio Valmara am See). Jeder Übergang hat eine eigene Seite mit dem heutigen Verlauf und den letzten 30 Tagen. So sehen Sie, wann an Ihrem Übergang meist am meisten los ist.',
     crossingsH2: 'Die 26 überwachten Übergänge',
-    crossingsP: 'Unten finden Sie die überwachten Übergänge nach Zone. Öffnen Sie den gewünschten Übergang für die letzte Messung, den heutigen Verlauf und die Webcam, sofern verfügbar.',
+    crossingsP: 'Unten finden Sie die überwachten Übergänge nach Zone. Öffnen Sie den gewünschten Übergang für die letzte Messung, den heutigen Verlauf und die Webcam, sofern verfügbar. Zollstellen werden nur mit einem Link zur BAZG-Quelle angezeigt.',
     comoRegionLabel: 'Raum Como (Mendrisiotto)',
     vareseRegionLabel: 'Raum Varese (Malcantone, Luganese)',
     verbanoRegionLabel: 'Raum Verbano (Centovalli, Lago Maggiore)',
@@ -325,7 +337,7 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTime3: 'Unter der Grafik der letzten 30 Tage stehen die ruhigste und die stärkste Stunde: Wenn Sie die Abfahrt wählen können, beginnen Sie dort.',
     bestTime4: 'Ist Ihr Übergang stark belastet, sehen Sie sich die anderen in derselben Zone an und rechnen Sie die zusätzliche Fahrt dorthin dazu.',
     embedH2: 'Einbetten: Karte auf Ihre Seite',
-    embedP: "Möchten Sie Ihren Lesern Live-Wartezeiten an den Grenzübergängen anbieten? Verwenden Sie den iframe-Snippet unten. Er ist responsive, benötigt keinen API-Key und keine Installation. Die eingebettete Seite behält alle internen Links zu den einzelnen Übergängen. Wir bitten nur um einen Backlink am Ende Ihrer Seite (oder eine Erwähnung wie „Daten: Frontaliere Ticino“).",
+    embedP: "Möchten Sie Ihren Lesern verfügbare Wartezeitmessungen an den Grenzübergängen anbieten? Verwenden Sie den iframe-Snippet unten. Er ist responsive, benötigt keinen API-Key und keine Installation. Die eingebettete Seite behält alle internen Links zu den einzelnen Übergängen. Wir bitten nur um einen Backlink am Ende Ihrer Seite (oder eine Erwähnung wie „Daten: Frontaliere Ticino“).",
     embedSnippetLabel: 'Diesen iframe-Snippet kopieren',
     embedCodeLabel: 'Empfohlener Backlink:',
     linkBackH3: 'Link wanted back: was wir bitten',
@@ -345,20 +357,23 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     staleLabel: 'Veraltete Messung: kein aktueller Verkehr',
     crossingColumn: 'Übergang',
     regionColumn: 'Raum',
-    liveColumn: 'Live',
-    liveLink: 'Öffnen →',
+    liveColumn: 'Messung',
+    liveLink: 'Details öffnen →',
     breadcrumbHome: 'Startseite',
     breadcrumbGuide: 'Grenzgänger-Leitfaden',
     ctaAll: 'Alle Übergänge (Hub)',
     ctaCalculator: 'Netto berechnen',
-    mapCta: 'Interaktive Karte öffnen',
+    mapCta: 'Vollständige Liste öffnen',
     editorialH2: 'So lesen Sie die Daten',
     waitLabel: 'Geschätzte Zeit',
     statusLabel: 'Status',
     sourceLabel: 'Quelle',
     unavailableLabel: 'Nicht verfügbar',
+    customsOfficeLabel: 'Zollstelle',
+    customsOfficeListed: 'im BAZG-Verzeichnis aufgeführt',
+    customsOfficeSource: 'BAZG-Quelle',
+    otherCrossingsHeading: 'Weitere Übergänge mit BAZG-Dienststelle in Graubünden',
     snapshotLabel: 'Snapshot',
-    liveNow: 'In Echtzeit',
     statCrossingsLabel: 'Überwachte Übergänge',
     statRegionsLabel: 'Grenzregionen',
     statRefreshLabel: 'Messungen pro Tag (Mo–Fr)',
@@ -375,14 +390,14 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTimeWhen4: 'gleiche Zone',
   },
   fr: {
-    title: "Carte des passages frontaliers — Dernières attentes relevées | Frontaliere Ticino",
-    description: 'Carte des 26 passages frontaliers Italie-Suisse au Tessin : dernière attente mesurée avec source et heure, historique de 30 jours et code embed.',
-    h1: 'Carte des passages frontaliers',
-    quickLede: 'Comparez les temps d’attente de 26 passages avant de prendre la route.',
-    ledeP1: `Cette page rassemble la carte live des 26 passages frontaliers entre le Tessin et l’Italie. ${BORDER_WAIT_CADENCE.fr} Les données proviennent de services de navigation : TomTom et, si nécessaire, d’autres fournisseurs. À côté de chaque valeur figurent la source et l’heure de la mesure. Si un passage n’a pas de mesure récente, nous l’écrivons, au lieu de mettre une estimation à la place.`,
+    title: 'Passages Italie-Suisse au Tessin : carte et liste',
+    description: 'Carte et liste des 26 passages Italie-Suisse au Tessin, avec la dernière mesure disponible, sa source et son heure.',
+    h1: 'Passages frontaliers Italie-Suisse au Tessin : carte et liste',
+    quickLede: 'Consultez la dernière mesure disponible pour 26 passages et ouvrez la fiche qui vous intéresse.',
+    ledeP1: `Cette page rassemble la carte et la liste des 26 passages frontaliers entre le Tessin et l’Italie. ${BORDER_WAIT_CADENCE.fr} Les données proviennent de services de navigation : TomTom et, si nécessaire, d’autres fournisseurs. À côté de chaque valeur figurent la source et l’heure de la mesure. Si un passage n’a pas de mesure récente, nous l’écrivons, au lieu de mettre une estimation à la place.`,
     ledeP2: 'Les passages se répartissent entre les trois bassins du travail frontalier tessinois : l’axe Côme–Tessin (12 passages, de l’autoroute de Chiasso-Brogeda aux petits postes du Mendrisiotto et du Val d’Intelvi), l’axe Varèse–Tessin (12 passages, de Gaggiolo et Ponte Tresa jusqu’à Zenna-Dirinella sur le lac Majeur) et l’axe Verbano–Tessin (2 passages : Camedo dans les Centovalli et Piaggio Valmara au bord du lac). Chaque passage a sa page avec la tendance du jour et celle des 30 derniers jours, utile pour voir quand le vôtre est d’habitude le plus chargé.',
     crossingsH2: 'Les 26 passages surveillés',
-    crossingsP: 'Voici les passages surveillés, classés par secteur. Ouvrez celui qui vous intéresse pour voir la dernière mesure, la tendance du jour et la webcam, lorsqu’elle est disponible.',
+    crossingsP: 'Voici les passages surveillés, classés par secteur. Ouvrez celui qui vous intéresse pour voir la dernière mesure, la tendance du jour et la webcam, lorsqu’elle est disponible. Les bureaux de douane sont indiqués avec un lien vers la source OFDF.',
     comoRegionLabel: 'Zone Côme (Mendrisiotto)',
     vareseRegionLabel: 'Zone Varèse (Malcantone, Luganese)',
     verbanoRegionLabel: 'Zone Verbano (Centovalli, Lac Majeur)',
@@ -393,7 +408,7 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTime3: 'Sous le graphique des 30 derniers jours figurent l’heure la plus calme et la plus chargée : si vous pouvez choisir votre départ, commencez par là.',
     bestTime4: 'Si votre passage est chargé, regardez les autres du même secteur et ajoutez la route en plus pour les rejoindre.',
     embedH2: 'Embed : intégrez la carte sur votre site',
-    embedP: "Vous voulez offrir à vos lecteurs des temps d'attente en direct aux passages frontaliers ? Utilisez le snippet iframe ci-dessous. Responsive, sans clé API, sans installation. La page intégrée conserve tous ses liens internes vers les passages individuels. On demande seulement un lien retour au bas de la page (ou une mention type « Données : Frontaliere Ticino »).",
+    embedP: "Vous voulez offrir à vos lecteurs les mesures d'attente disponibles aux passages frontaliers ? Utilisez le snippet iframe ci-dessous. Responsive, sans clé API, sans installation. La page intégrée conserve tous ses liens internes vers les passages individuels. On demande seulement un lien retour au bas de la page (ou une mention type « Données : Frontaliere Ticino »).",
     embedSnippetLabel: 'Copier ce snippet iframe',
     embedCodeLabel: 'Lien retour recommandé :',
     linkBackH3: 'Link wanted back : ce qu\'on demande',
@@ -413,20 +428,23 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     staleLabel: 'Mesure périmée : trafic actuel inconnu',
     crossingColumn: 'Passage',
     regionColumn: 'Zone',
-    liveColumn: 'Live',
-    liveLink: 'Ouvrir →',
+    liveColumn: 'Mesure',
+    liveLink: 'Ouvrir la fiche →',
     breadcrumbHome: 'Accueil',
     breadcrumbGuide: 'Guide frontaliers',
     ctaAll: 'Tous les passages (hub)',
     ctaCalculator: 'Calculer le net',
-    mapCta: 'Ouvrir la carte interactive',
+    mapCta: 'Ouvrir la liste complète',
     editorialH2: 'Comment lire les données',
     waitLabel: 'Temps estimé',
     statusLabel: 'État',
     sourceLabel: 'Source',
     unavailableLabel: 'Indisponible',
+    customsOfficeLabel: 'Bureau de douane',
+    customsOfficeListed: 'répertorié par l’OFDF',
+    customsOfficeSource: 'Source OFDF',
+    otherCrossingsHeading: 'Autres passages avec un bureau OFDF dans les Grisons',
     snapshotLabel: 'Instantané',
-    liveNow: 'En temps réel',
     statCrossingsLabel: 'Passages surveillés',
     statRegionsLabel: 'Zones frontalières',
     statRefreshLabel: 'Mesures par jour (lun–ven)',
@@ -636,6 +654,10 @@ function renderCrossingsList(
     const source = snapshot?.source ? sourceLabels[snapshot.source] ?? snapshot.source : '—';
     const updated = formatSourceDate(snapshot?.lastUpdate, locale, today) ?? copy.missingDateLabel;
     const state = borderWaitSample(snapshot) ? borderReadingState(snapshot?.lastUpdate, today) : 'unavailable';
+    const customsOffice = VERIFIED_TICINO_BORDER_MAP_FACTS[slug]?.customsOfficeListed;
+    const customsMeta = customsOffice?.value === true
+      ? `<span>${esc(copy.customsOfficeLabel)}: ${esc(copy.customsOfficeListed)} <a href="${esc(customsOffice.source.url)}" title="${esc(customsOffice.source.label)}" rel="noopener">${esc(copy.customsOfficeSource)}</a></span>`
+      : '';
     return `<li class="bw-crossing" data-bw-crossing="${esc(slug)}" data-bw-data-state="${state}" data-bw-observed-at="${observedAt ? Date.parse(observedAt) : ''}">
       <div class="bw-crossing-main">
         <div class="bw-crossing-title">
@@ -651,12 +673,43 @@ function renderCrossingsList(
       <div class="bw-crossing-meta">
         <span>${esc(copy.updatedLabel)} <time data-bw-field="lastUpdate"${observedAt ? ` datetime="${observedAt}"` : ''}>${esc(updated)}${state === 'stale' ? ` · ${esc(copy.staleLabel)}` : ''}</time></span>
         <span>${esc(copy.sourceLabel)} <span data-bw-field="source">${esc(source)}</span></span>
+        ${customsMeta}
       </div>
       <a class="bw-crossing-cta" href="${esc(liveUrl)}" style="${LINK_ACCENT_STYLE}">${esc(copy.liveLink)}</a>
     </li>`;
   }).join('');
 
   return `<ul class="bw-crossings" data-bw-source-labels="${esc(JSON.stringify(sourceLabels))}" aria-label="${esc(copy.crossingsH2)}">${rows}</ul>`;
+}
+
+function renderOtherOfficialCrossings(locale: BorderWaitLocale, copy: Copy): string {
+  const links = Object.entries(VERIFIED_NON_TICINO_BORDER_PAGE_LABELS).flatMap(([rawSlug, fact]) => {
+    const record = borderCrossings.find((crossing) => slugifyCrossingName(crossing.name) === rawSlug);
+    if (
+      !record
+      || record.country !== 'IT'
+      || record.canton !== 'GR'
+      || record.province !== 'SO'
+      || !record.sources?.some((source) => source.url === fact.source.url)
+      || !Object.prototype.hasOwnProperty.call(BORDER_CROSSING_DISPLAY, rawSlug)
+    ) {
+      return [];
+    }
+
+    const slug = rawSlug as BorderCrossingSlug;
+    return [{ slug, label: fact.label, source: fact.source }];
+  });
+  if (links.length === 0) return '';
+
+  const items = links.map(({ slug, label, source }) => `<li>
+    <a href="${esc(buildCrossingLiveUrl(slug, locale))}" style="${LINK_ACCENT_STYLE}">${esc(label)}</a>
+    <a href="${esc(source.url)}" title="${esc(source.label)}" rel="noopener">${esc(copy.customsOfficeSource)}</a>
+  </li>`).join('');
+
+  return `<section class="bw-other-crossings" aria-labelledby="bw-other-crossings-heading">
+    <h3 id="bw-other-crossings-heading">${esc(copy.otherCrossingsHeading)}</h3>
+    <ul>${items}</ul>
+  </section>`;
 }
 
 // ── Render ────────────────────────────────────────────────────────
@@ -708,6 +761,7 @@ export function renderPage(opts: {
     : `${BASE_URL}/${locale}/${locale === 'en' ? 'cross-border-guide' : locale === 'de' ? 'grenzgaenger-ratgeber' : 'guide-frontalier'}/`;
 
   const crossingsList = renderCrossingsList(locale, copy, current, today);
+  const otherOfficialCrossings = renderOtherOfficialCrossings(locale, copy);
   const crossingHeading = copy.crossingsH2.replace(/\b26\b/g, String(TICINO_MAP_CROSSINGS.length));
   const snapshotAt = sourceDateIso(current.updatedAt, today);
   const snapshotStamp = formatSourceDate(current.updatedAt, locale, today) ?? copy.missingDateLabel;
@@ -842,6 +896,7 @@ export function renderPage(opts: {
       </div>
       ${legend}
       ${crossingsList}
+      ${otherOfficialCrossings}
     </section>
     <section class="s-KZc0LQ">
       <h2 class="s-ZQhDLv">${esc(copy.bestTimesH2)}</h2>
