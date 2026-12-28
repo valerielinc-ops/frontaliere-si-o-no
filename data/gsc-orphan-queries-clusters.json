@@ -5,6 +5,18 @@
   "gates": {
     "minClusterImpressions": 5
   },
+  "retiredRoutes": [
+    {
+      "locale": "fr",
+      "canonicalSlug": "emploi-logisticien-valais",
+      "signature": "[\"fr\",[\"emplo\",\"logisticien\"],[\"vallese\"]]"
+    },
+    {
+      "locale": "fr",
+      "canonicalSlug": "opticien-suisse-emploi",
+      "signature": "[\"fr\",[\"emplo\",\"opticien\"],[\"svizzera\"]]"
+    }
+  ],
   "clusters": [
     {
       "clusterId": "it-offerte-di-lavoro-ticino",
@@ -46995,10 +47007,10 @@
       ]
     },
     {
-      "clusterId": "fr-emploi-opticien-suisse",
+      "clusterId": "fr-opticien-suisse-emploi",
       "locale": "fr",
-      "canonicalQuery": "emploi opticien suisse",
-      "canonicalSlug": "emploi-opticien-suisse",
+      "canonicalQuery": "opticien suisse emploi",
+      "canonicalSlug": "opticien-suisse-emploi",
       "roleTokens": [
         "emplo",
         "opticien"
@@ -49565,10 +49577,10 @@
       ]
     },
     {
-      "clusterId": "fr-logisticien-emploi-valais",
+      "clusterId": "fr-emploi-logisticien-valais",
       "locale": "fr",
-      "canonicalQuery": "logisticien emploi valais",
-      "canonicalSlug": "logisticien-emploi-valais",
+      "canonicalQuery": "emploi logisticien valais",
+      "canonicalSlug": "emploi-logisticien-valais",
       "roleTokens": [
         "emplo",
         "logisticien"
@@ -70711,10 +70723,10 @@
       ]
     },
     {
-      "clusterId": "de-coiffeur-stellen",
+      "clusterId": "de-stellen-coiffeur",
       "locale": "de",
-      "canonicalQuery": "coiffeur stellen",
-      "canonicalSlug": "coiffeur-stellen",
+      "canonicalQuery": "stellen coiffeur",
+      "canonicalSlug": "stellen-coiffeur",
       "roleTokens": [
         "coiff",
         "stellen"

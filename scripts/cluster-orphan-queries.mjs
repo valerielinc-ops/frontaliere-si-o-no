@@ -13,6 +13,8 @@
  *   - Detect locale heuristically from diagnostic tokens (IT/DE/EN/FR).
  *   - Signature = `${locale}|<sorted role tokens>|<region tokens>`.
  *   - Merge queries sharing a signature into a cluster.
+ *   - A cluster already in the output file keeps its canonical query and slug;
+ *     only a new one takes its most-seen query (lib/orphan-cluster-canonical.mjs).
  *
  * Gates (applied here):
  *   - Cluster must reach ≥5 cumulative impressions (thin-content
@@ -36,6 +38,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { iterateAllKnownJobSlugParts } from './lib/all-known-job-slugs-store.mjs';
+import { retainOrphanLandingHistory } from './lib/orphan-landing-path.mjs';
 import { resolveOutputPath, describePath } from './lib/resolve-output-path.mjs';
 import {
   normalize,
@@ -44,8 +47,8 @@ import {
   splitRoleRegion,
   canonicalizeRegion,
   canonicalizeRole,
-  slugify,
 } from './lib/query-tokenizer.mjs';
+import { clusterCanonical, clusterSignature, publishedCanonicals } from './lib/orphan-cluster-canonical.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -125,8 +128,10 @@ function main() {
     root: ROOT,
   });
 
+  const previous = fs.existsSync(outputPath) ? JSON.parse(fs.readFileSync(outputPath, 'utf8')) : null;
   const input = readJsonSafe(inputPath);
   if (!input || typeof input !== 'object') {
+    if (previous) throw new Error('[cluster-orphan-queries] cannot replace existing routes from a missing or invalid source');
     console.warn(`[cluster-orphan-queries] missing or invalid ${inputPath} — writing empty clusters file`);
     const empty = { generatedAt: new Date().toISOString(), clusters: [] };
     if (!DRY_RUN) {
@@ -172,7 +177,7 @@ function main() {
     if (role.length === 0) continue; // need at least one role token
     const roleCanon = canonicalizeRole(role);
     const regionCanon = canonicalizeRegion(region);
-    const sig = `${locale}|${roleCanon.join(',')}|${regionCanon.join(',')}`;
+    const sig = clusterSignature({ locale, roleTokens: roleCanon, regionTokens: regionCanon });
 
     if (!sigToCluster.has(sig)) {
       sigToCluster.set(sig, {
@@ -195,15 +200,15 @@ function main() {
     c.totalClicks += q.clicks;
   }
 
-  // Pick canonical query (highest impressions) + derive slug
+  // Keep the published canonical; a new cluster takes its most-seen query.
+  const published = publishedCanonicals(readJsonSafe(outputPath)?.clusters);
   const candidateClusters = [];
   for (const c of sigToCluster.values()) {
     // Sort queries within cluster by impressions desc
     c.queries.sort((a, b) => b.impressions - a.impressions);
     if (c.queries.length === 0) continue;
 
-    const canonicalQuery = c.queries[0].query;
-    const canonicalSlug = slugify(canonicalQuery);
+    const { canonicalQuery, canonicalSlug } = clusterCanonical(c, published);
 
     // Gate 1: impressions
     if (c.totalImpressions < MIN_CLUSTER_IMPRESSIONS) continue;
@@ -233,6 +238,7 @@ function main() {
     totalClusters: clusters.length,
     gates: { minClusterImpressions: MIN_CLUSTER_IMPRESSIONS },
     clusters,
+    retiredRoutes: retainOrphanLandingHistory(previous, clusters),
   };
 
   if (DRY_RUN) {

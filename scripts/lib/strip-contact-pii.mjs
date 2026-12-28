@@ -340,15 +340,42 @@ export function stripPersonalJobContacts(text, lang = 'de') {
 
 /** A prepareExistingJobs step for crawlers opting in to contact redaction. */
 export function stripStoredPersonalJobContacts(jobs) {
-  for (const job of jobs) {
-    if (typeof job.description === 'string') {
-      job.description = stripPersonalJobContacts(job.description, job.sourceLang);
-    }
-    for (const [locale, text] of Object.entries(job.descriptionByLocale || {})) {
-      if (typeof text === 'string') job.descriptionByLocale[locale] = stripPersonalJobContacts(text, locale);
+  for (const job of jobs) repairStoredPersonalJobContacts(job);
+  return jobs;
+}
+
+function repairStoredPersonalJobContacts(job) {
+  if (!job || typeof job !== 'object' || Array.isArray(job)) return false;
+  let changed = false;
+  if (typeof job.description === 'string') {
+    const description = stripPersonalJobContacts(job.description, job.sourceLang);
+    changed = description !== job.description;
+    job.description = description;
+  }
+  const descriptions = job.descriptionByLocale;
+  if (!descriptions || typeof descriptions !== 'object') return changed;
+  for (const [locale, text] of Object.entries(descriptions)) {
+    if (typeof text !== 'string') continue;
+    const description = stripPersonalJobContacts(text, locale);
+    if (description !== text) {
+      job.descriptionByLocale[locale] = description;
+      changed = true;
     }
   }
-  return jobs;
+  return changed;
+}
+
+export function hasExpiredPersonalJobContactPolicy(crawlerKey) {
+  return crawlerKey === 'spitex-ch' || crawlerKey === 'spitex-zuerich';
+}
+
+export function repairExpiredPersonalJobContacts(crawlerKey, rows) {
+  if (!hasExpiredPersonalJobContactPolicy(crawlerKey)) return 0;
+  let changed = 0;
+  for (const row of rows) {
+    if (repairStoredPersonalJobContacts(row)) changed++;
+  }
+  return changed;
 }
 
 export default stripContactPII;
