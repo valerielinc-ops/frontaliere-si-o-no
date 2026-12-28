@@ -53,6 +53,8 @@ import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
 import { shouldEmitLocale, EMIT_ALL_LOCALES } from './shared/localeEmitFilter';
 import { BASE_URL, BUILD_DATE_STAMP, buildCanonicalBridgePage, countHtmlBodyWords, MIN_INDEXABLE_WORDS } from './constants';
+import { TICINO_FESTIVAL_LANDINGS, type TicinoFestivalLanding } from './ticinoFestivalLandingsData';
+import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { CDN_ASSET_ORIGIN } from './shared/cdnAssetOffloadRx.mjs';
 import { adSlotHtml, endOfContentMultiplexHtml, eventsInfeedAdGridBlockHtml } from './lib/adSlotHtml';
@@ -2746,6 +2748,88 @@ function renderHubLadderIndex(locale: Locale, canton: string, ladders: LadderBuc
     </section>`;
 }
 
+const FESTIVAL_COPY = {
+  it: {
+    heading: 'Feste e tradizioni del Ticino',
+    datePending: 'Le date per il 2027 non sono ancora note.',
+    officialSource: 'Informazioni ufficiali',
+    breadcrumb: 'Percorso di navigazione',
+  },
+  de: {
+    heading: 'Feste und Traditionen im Tessin',
+    datePending: 'Die Termine für 2027 stehen noch aus.',
+    officialSource: 'Offizielle Informationen',
+    breadcrumb: 'Brotkrümelnavigation',
+  },
+  fr: {
+    heading: 'Fêtes et traditions du Tessin',
+    datePending: 'Les dates de 2027 restent à annoncer.',
+    officialSource: 'Informations officielles',
+    breadcrumb: 'Fil d’Ariane',
+  },
+  en: {
+    heading: 'Festivals and traditions in Ticino',
+    datePending: 'The 2027 dates are still to be announced.',
+    officialSource: 'Official information',
+    breadcrumb: 'Breadcrumb',
+  },
+} satisfies Record<Locale, { heading: string; datePending: string; officialSource: string; breadcrumb: string }>;
+
+export function ticinoFestivalPath(locale: Locale, festival: TicinoFestivalLanding): string {
+  return `${pathFor(locale, 'TI')}${festival.copy[locale].slug}/`;
+}
+
+function renderTicinoFestivalLinks(locale: Locale): string {
+  const items = TICINO_FESTIVAL_LANDINGS.map((festival) =>
+    `<li><a class="block rounded-md border border-edge bg-surface px-4 py-3 text-link hover:text-link-hover" href="${ticinoFestivalPath(locale, festival)}">${esc(festival.copy[locale].title)}</a></li>`,
+  );
+  return `<section class="mt-8">
+    <h2 class="font-display text-2xl font-bold text-heading">${FESTIVAL_COPY[locale].heading}</h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">${items.join('')}</ul>
+  </section>`;
+}
+
+export function renderTicinoFestivalPage(locale: Locale, festival: TicinoFestivalLanding, distDir: string) {
+  const { title, description, paragraphs } = festival.copy[locale];
+  const { datePending, officialSource, breadcrumb } = FESTIVAL_COPY[locale];
+  const urlPath = ticinoFestivalPath(locale, festival);
+  const canonicalUrl = BASE_URL + urlPath;
+  const cantonPath = pathFor(locale, 'TI');
+  const cantonLabel = copyFor('TI', locale).hubLabel;
+  const date = festival.confirmedDates?.[locale] ?? datePending;
+  const editorialHtml = paragraphs.map((paragraph) => `<p class="mt-4">${esc(paragraph)}</p>`).join('');
+  const wordCount = countHtmlBodyWords(editorialHtml);
+  if (wordCount < MIN_INDEXABLE_WORDS) throw new Error(`Festival landing lacks editorial content: ${urlPath}`);
+
+  const bodyHtml = `<div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+    <nav class="mb-4 text-sm text-muted" aria-label="${breadcrumb}">
+      <a class="text-link hover:text-link-hover" href="${cantonPath}">${esc(cantonLabel)}</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span aria-current="page">${esc(title)}</span>
+    </nav>
+    <header class="rounded-lg border border-edge bg-surface p-5 sm:p-8">
+      <h1 class="font-display text-3xl font-bold text-heading sm:text-4xl">${esc(title)}</h1>
+      <p class="mt-3 text-body">${esc(description)}</p>
+      <p class="mt-4 font-semibold text-heading">${esc(date)}</p>
+      <a class="mt-2 inline-flex items-center py-2 text-link underline hover:text-link-hover" href="${esc(festival.source)}">${officialSource}</a>
+    </header>
+    <div class="mt-6 max-w-3xl leading-7 text-body">${editorialHtml}</div>
+  </div>`;
+
+  const html = buildSeoPageHtml({
+    locale, title, description, canonicalUrl, bodyHtml, distDir,
+    robots: 'index,follow',
+    ogLocale: LOCALE_OG[locale],
+    includeTwitterCard: true,
+    hreflangHtml: buildLocaleAlternateBlock({
+      eligibleLocales: LOCALES,
+      hrefFor: (alternate) => BASE_URL + ticinoFestivalPath(alternate, festival),
+    }),
+    hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
+  });
+  return { urlPath, html, wordCount };
+}
+
 export function renderHubPage(params: {
   locale: Locale;
   canton: string;
@@ -2851,6 +2935,8 @@ export function renderHubPage(params: {
     </dl>
 
     ${renderDigestNav(locale, canton)}
+
+    ${canton === 'TI' ? renderTicinoFestivalLinks(locale) : ''}
 
     <section class="mt-8 ev-featured">
       <h2 class="font-display text-2xl font-bold text-heading">${esc(copy.upcoming)}</h2>
@@ -5099,6 +5185,11 @@ function eventSitemapHubGroups(perCanton: readonly EventSitemapCanton[]): string
   // Swiss-wide index page is always emitted too (see the `renderEventsIndexPage`
   // loop there), so it always belongs in the sitemap.
   const entries: string[] = [nationalIndexSitemapUrl()];
+  if (perCanton.some(({ canton }) => canton === 'TI')) {
+    for (const festival of TICINO_FESTIVAL_LANDINGS) {
+      entries.push(localeUrlBlocks((locale) => ticinoFestivalPath(locale, festival), '    <changefreq>monthly</changefreq>'));
+    }
+  }
   for (const { canton, comuni, digests, hasOtherEvents, ladders } of perCanton) {
     // Hub
     entries.push(sitemapUrl(canton, undefined, '0.7'));
@@ -6046,6 +6137,11 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           const ladders = laddersByLocale.get(locale)!;
           const ladderPages = new Map(ladders.map((l) => [l.comune, l.pageCount]));
           await emit(() => renderHubPage({ locale, canton, events, byComune, dateStamp, weekendDays, distDir, detailHref, otherCantons, otherEvents, ladders }));
+          if (canton === 'TI') {
+            for (const festival of TICINO_FESTIVAL_LANDINGS) {
+              await emit(() => renderTicinoFestivalPage(locale, festival, distDir));
+            }
+          }
           for (const comune of comuni) {
             const list = byComune.get(comune)!;
             const archivePath = pastComuniByCanton.get(canton)?.has(comune)
