@@ -12,6 +12,7 @@ import {
   SCHOOL_COMPETITIONS_COPY, SCHOOL_COMPETITIONS_DEADLINE, SCHOOL_COMPETITIONS_PDF,
 } from '../build-plugins/schoolCompetitionsCopy';
 import { careerDiscoveryLinks } from '../build-plugins/shared/localeHomeShell';
+import { publicCompetitionsLink } from '../build-plugins/shared/publicCompetitionsLink';
 
 const COMPETITION_REF = /\b\d{1,3}\/\d{2}\b/g;
 // Quoted by the copy as an example of the reference format, not as a live notice.
@@ -74,6 +75,8 @@ describe('2027/28 Ticino school competitions', () => {
     expect(rebuilt.window.document.getElementById('school-competitions-closed')).toBeNull();
     const gazettePath = `${buildCareerJobBoardUrl(locale)}${JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale]}/`;
     expect(rebuilt.window.document.querySelector(`a[href="${gazettePath}"]`)).not.toBeNull();
+    const guide = publicCompetitionsLink(locale);
+    expect(rebuilt.window.document.querySelector(`a[href="${guide.href}"]`)?.textContent).toBe(guide.label);
     rebuilt.window.close();
   });
 });

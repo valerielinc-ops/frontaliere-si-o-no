@@ -8,6 +8,7 @@
 
 import { extractDeadline } from '../../scripts/lib/ticino-comuni-notice.mjs';
 import { resolveKnownJobCanton } from './cantonSection';
+import { withoutRepeatedBoardAds } from './employerProfileRecords.mjs';
 import { postingCalendarDay } from './jobPostedDate';
 import { publicEmployerOf } from './publicEmployers';
 
@@ -30,6 +31,7 @@ const DAY_MS = 86_400_000;
 export interface PublicListingInput {
   readonly company?: string;
   readonly companyKey?: string;
+  readonly applyUrl?: string;
   readonly canton?: string;
   readonly location?: string;
   readonly addressLocality?: string;
@@ -108,7 +110,8 @@ function mayListApart(job: PublicListingInput, deadline: string, now: number): b
  * crawler has not read it — kept so an outage does not empty the list, and to be
  * shown with their date, never as current, and not for longer than the limit
  * above. An old listing of a source that *was* read is one the source dropped,
- * and is left out.
+ * and is left out. A vacancy a job board repeats under another name of the same
+ * body is listed once.
  */
 export function selectPublicSectorListings<T extends PublicListingInput>(
   jobs: readonly T[],
@@ -133,5 +136,9 @@ export function selectPublicSectorListings<T extends PublicListingInput>(
   }
   const byDeadline = (a: PublicListing<T>, b: PublicListing<T>) =>
     (a.deadline || '9999').localeCompare(b.deadline || '9999');
-  return { current: current.sort(byDeadline), unverified: unverified.sort(byDeadline) };
+  const listedOnce = (listings: PublicListing<T>[]) => {
+    const once = new Set(withoutRepeatedBoardAds(listings.map((listing) => listing.job)));
+    return listings.filter((listing) => once.has(listing.job)).sort(byDeadline);
+  };
+  return { current: listedOnce(current), unverified: listedOnce(unverified) };
 }
