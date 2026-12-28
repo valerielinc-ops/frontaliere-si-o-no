@@ -462,6 +462,13 @@ function formatCompetitionDate(date: string, locale: CareerLocale): string {
   return locale === 'en' ? `${month}/${day}/${year}` : `${day}.${month}.${year}`;
 }
 
+const LONG_DATE_LOCALE: Record<CareerLocale, string> = { it: 'it-CH', en: 'en-GB', de: 'de-CH', fr: 'fr-CH' };
+
+function formatLongDate(isoDay: string, locale: CareerLocale): string {
+  return new Intl.DateTimeFormat(LONG_DATE_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${isoDay}T00:00:00Z`));
+}
+
 function renderCompetitionTable(
   locale: CareerLocale,
   notices: readonly CompetitionNotice[],
@@ -488,23 +495,23 @@ function renderCompetitionTable(
 export function buildCompetitionSummary(locale: CareerLocale, snapshot: CareerJobsSnapshot) {
   const labels = COMPETITION_LABELS[locale];
   const n = snapshot.liveCount;
+  const bodies = snapshot.employerCount ?? 0;
   const copy = {
-    it: n ? { title: `Concorsi pubblici Ticino e Lugano: ${n} bandi e scadenze`, lede: `${n} annunci di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.`, count: `${n} annunci pubblici a Lugano e in Ticino.` } : { title: 'Concorsi pubblici Ticino e Lugano: bandi e scadenze', lede: 'Bandi di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.', count: 'Concorsi pubblici a Lugano e in Ticino.' },
-    en: n ? { title: `Lugano and Ticino: ${n} public-sector jobs`, lede: `${n} public-sector listings in Lugano and Ticino; requirements and deadlines in official notices.`, count: `${n} public-sector jobs in Lugano and Ticino.` } : { title: 'Lugano and Ticino public-sector jobs', lede: 'Public-sector notices in Lugano and Ticino; requirements and deadlines in official notices.', count: 'Public-sector jobs in Lugano and Ticino.' },
-    de: n ? { title: `Lugano und Tessin: ${n} öffentliche Stellen`, lede: `${n} öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.`, count: `${n} öffentliche Stellen in Lugano und im Tessin.` } : { title: 'Öffentliche Stellen in Lugano und im Tessin', lede: 'Öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.', count: 'Öffentliche Stellen in Lugano und im Tessin.' },
-    fr: n ? { title: `Lugano et Tessin : ${n} emplois publics`, lede: `${n} annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.`, count: `${n} emplois publics à Lugano et au Tessin.` } : { title: 'Emplois publics à Lugano et au Tessin', lede: 'Annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.', count: 'Emplois publics à Lugano et au Tessin.' },
+    it: n ? { title: `Concorsi pubblici Ticino e Lugano: ${n} bandi e scadenze`, lede: `${n} annunci di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.`, count: `${n} annunci ${bodies > 1 ? `di ${bodies} enti ` : ''}pubblici a Lugano e in Ticino.` } : { title: 'Concorsi pubblici Ticino e Lugano: bandi e scadenze', lede: 'Bandi di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.', count: 'Concorsi pubblici a Lugano e in Ticino.' },
+    en: n ? { title: `Lugano and Ticino: ${n} public-sector jobs`, lede: `${n} public-sector listings in Lugano and Ticino; requirements and deadlines in official notices.`, count: `${n} public-sector jobs ${bodies > 1 ? `at ${bodies} employers ` : ''}in Lugano and Ticino.` } : { title: 'Lugano and Ticino public-sector jobs', lede: 'Public-sector notices in Lugano and Ticino; requirements and deadlines in official notices.', count: 'Public-sector jobs in Lugano and Ticino.' },
+    de: n ? { title: `Lugano und Tessin: ${n} öffentliche Stellen`, lede: `${n} öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.`, count: `${n} öffentliche Stellen ${bodies > 1 ? `bei ${bodies} Arbeitgebern ` : ''}in Lugano und im Tessin.` } : { title: 'Öffentliche Stellen in Lugano und im Tessin', lede: 'Öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.', count: 'Öffentliche Stellen in Lugano und im Tessin.' },
+    fr: n ? { title: `Lugano et Tessin : ${n} emplois publics`, lede: `${n} annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.`, count: `${n} emplois publics ${bodies > 1 ? `chez ${bodies} employeurs ` : ''}à Lugano et au Tessin.` } : { title: 'Emplois publics à Lugano et au Tessin', lede: 'Annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.', count: 'Emplois publics à Lugano et au Tessin.' },
   }[locale];
   const notices = snapshot.competitionNotices ?? [];
   const unverified = snapshot.unverifiedNotices ?? [];
   const nextDeadline = notices.map((notice) => notice.deadline)
     .filter((date): date is string => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)).sort()[0];
-  const shortEmployer = snapshot.topEmployers.find((employer) => employer.name.length <= 35)?.name;
-  const employerSnippet = shortEmployer ? `${shortEmployer}. ` : '';
+  const deadlineText = nextDeadline && formatLongDate(nextDeadline, locale);
   const deadlineSnippet = ({
-    it: nextDeadline ? `Scadenza riportata: ${nextDeadline}; verifica il bando ufficiale.` : 'Scadenze e requisiti nei bandi ufficiali.',
-    en: nextDeadline ? `Reported deadline: ${nextDeadline}; check the official notice.` : 'Deadlines and requirements in official notices.',
-    de: nextDeadline ? `Gemeldete Frist: ${nextDeadline}; offizielle Ausschreibung prüfen.` : 'Fristen und Anforderungen in offiziellen Ausschreibungen.',
-    fr: nextDeadline ? `Échéance indiquée : ${nextDeadline} ; vérifiez l’avis officiel.` : 'Échéances et conditions dans les avis officiels.',
+    it: deadlineText ? `Prossima scadenza: ${deadlineText}; verifica il bando ufficiale.` : 'Scadenze e requisiti nei bandi ufficiali.',
+    en: deadlineText ? `Next deadline: ${deadlineText}; check the official notice.` : 'Deadlines and requirements in official notices.',
+    de: deadlineText ? `Nächste Frist: ${deadlineText}; offizielle Ausschreibung prüfen.` : 'Fristen und Anforderungen in offiziellen Ausschreibungen.',
+    fr: deadlineText ? `Prochaine échéance : ${deadlineText} ; vérifiez l’avis officiel.` : 'Échéances et conditions dans les avis officiels.',
   })[locale];
   const entities = snapshot.topEmployers.slice(0, 2).map((employer) => employer.name).join(', ');
   const stamp = snapshot.dataCollectedAt ? formatCompetitionDate(snapshot.dataCollectedAt, locale) : labels.unknown;
@@ -515,7 +522,7 @@ export function buildCompetitionSummary(locale: CareerLocale, snapshot: CareerJo
       ? section(labels.notice, labels.verify, renderCompetitionTable(locale, notices))
       : `<p class="s-card">${esc(labels.none)}</p>`}
     ${unverified.length ? section(labels.unverified, labels.unverifiedIntro, renderCompetitionTable(locale, unverified, { showSeen: true })) : ''}`;
-  return { title: copy.title, description: `${copy.count} ${employerSnippet}${deadlineSnippet}`, lede: copy.lede, html };
+  return { title: copy.title, description: `${copy.count} ${deadlineSnippet}`, lede: copy.lede, html };
 }
 
 // ── Page assembly ────────────────────────────────────────────────────────────

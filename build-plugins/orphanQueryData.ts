@@ -511,6 +511,23 @@ export function filterMatchingJobs<T extends OrphanCountableJob>(
 
 const TICINO_REGION_TOKENS = new Set<string>(['ticino', 'tessin']);
 
+const GENERIC_COMPETITION_ROLES = new Set(['concors', 'pubbl', 'lavor', 'canton']);
+
+/** A search for public competitions («concorsi …»), whatever the role or the place. */
+export function isCompetitionQuery(cluster: Pick<OrphanQueryCluster, 'locale' | 'roleTokens'>): boolean {
+  return cluster.locale === 'it' && cluster.roleTokens.includes('concors');
+}
+
+/** A search for all the open competitions of Ticino: no role, body or town narrows it. */
+export function isTicinoCompetitionsQuery(
+  cluster: Pick<OrphanQueryCluster, 'locale' | 'roleTokens' | 'regionTokens'>,
+): boolean {
+  return isCompetitionQuery(cluster)
+    && cluster.roleTokens.every((token) => GENERIC_COMPETITION_ROLES.has(token))
+    && cluster.regionTokens.length > 0
+    && cluster.regionTokens.every((token) => TICINO_REGION_TOKENS.has(token));
+}
+
 export interface OrphanLandingRegionCoverage {
   readonly region: 'ticino';
   readonly regionMatchCount: number;

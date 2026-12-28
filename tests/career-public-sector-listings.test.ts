@@ -7,8 +7,10 @@ import {
   aggregateCareerLandings,
   _resetCareerJobsAggregateCache,
 } from '../build-plugins/careerJobsAggregate';
-import { renderCareerPageForTest } from '../build-plugins/careerLandingsPlugin';
+import { buildCompetitionSummary, renderCareerPageForTest } from '../build-plugins/careerLandingsPlugin';
 import { CAREER_LOCALES } from '../build-plugins/careerLandingsData';
+import { buildOrphanLandingPath, type OrphanQueryCluster } from '../build-plugins/orphanQueryData';
+import { orphanQueryLandingPlugin } from '../build-plugins/orphanQueryLandingPlugin';
 
 const DAY_MS = 86_400_000;
 const at = (days: number) => new Date(Date.now() + days * DAY_MS).toISOString();
@@ -66,6 +68,7 @@ const tableRows = (html: string) => (html.match(/<tbody>[\s\S]*?<\/tbody>/g) ?? 
 
 afterEach(() => {
   _resetCareerJobsAggregateCache();
+  vi.unstubAllEnvs();
   for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
 });
 
@@ -168,5 +171,90 @@ describe('public-body listings on the competitions landing', () => {
       ['Bando text', at(20).slice(0, 10)],
       ['Bando none', ''],
     ]);
+  });
+});
+
+describe('every list of competitions counts the same listings', () => {
+  const eoc = (id: string, over: Record<string, unknown> = {}) => job(id, {
+    company: 'EOC – Ente Ospedaliero Cantonale',
+    companyKey: 'eoc-ente-ospedaliero-cantonale',
+    applyUrl: `https://recruitingapp-2761.umantis.com/Vacancies/${id}/Description/4`,
+    ...over,
+  });
+  const jobs = () => [
+    job('1', { description: `## Scadenza\n\n${written(3)}` }),
+    job('2'),
+    eoc('3001'),
+    eoc('3002'),
+    // The same vacancy again, as a job board publishes it.
+    eoc('9001', {
+      company: 'Ente ospedaliero cantonale EOC',
+      companyKey: 'seco-jobroom',
+      applyUrl: 'https://recruitingapp-2761.umantis.com/Vacancies/3001/Description/4?utm_source=jobroom',
+    }),
+    job('5', { canton: 'BE', addressLocality: 'Bern', company: 'Kanton Bern', companyKey: 'kanton-bern', title: 'Concorso pubblico' }),
+  ];
+  const cluster = (slug: string, roleTokens: string[], regionTokens: string[]): OrphanQueryCluster => {
+    const query = slug.replace(/-/g, ' ');
+    return {
+      clusterId: `it-${slug}`, locale: 'it', canonicalQuery: query, canonicalSlug: slug, roleTokens, regionTokens,
+      totalImpressions: 9, totalClicks: 0, queries: [{ query, clicks: 0, impressions: 9 }],
+    };
+  };
+
+  it('counts a repeated vacancy once and one body once, whatever name its ads carry', () => {
+    const snapshot = snapshotFor(jobs());
+    expect(snapshot.liveCount).toBe(4);
+    expect(snapshot.employerCount).toBe(2);
+    expect(snapshot.topEmployers).toEqual([
+      { name: 'Amministrazione Cantonale Ticino', count: 2 },
+      { name: 'EOC – Ente Ospedaliero Cantonale', count: 2 },
+    ]);
+  });
+
+  it.each([
+    ['it', '4 annunci di 2 enti pubblici'],
+    ['en', '4 public-sector jobs at 2 employers'],
+    ['de', '4 öffentliche Stellen bei 2 Arbeitgebern'],
+    ['fr', '4 emplois publics chez 2 employeurs'],
+  ] as const)('says how many bodies are hiring and spells out the next deadline (%s)', (locale, opening) => {
+    const { description } = buildCompetitionSummary(locale, snapshotFor(jobs()));
+    expect(description).toContain(opening);
+    expect(description).toContain(new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : `${locale}-CH`, {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    }).format(Date.parse(at(3))));
+    expect(description).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    expect(description.length).toBeLessThanOrEqual(155);
+  });
+
+  it('gives the search landings the listings of the guide, and links them to it', async () => {
+    const snapshot = snapshotFor(jobs());
+    const root = roots.at(-1)!;
+    const clusters = [
+      cluster('concorsi-pubblici-ticino', ['concors', 'pubbl'], ['ticino']),
+      cluster('concorso-educatore-ticino', ['concors', 'educat'], ['ticino']),
+      cluster('lavoro-cuoco-ticino', ['cuoc', 'lavor'], ['ticino']),
+    ];
+    fs.writeFileSync(path.join(root, 'data', 'gsc-orphan-queries-clusters.json'), JSON.stringify({ clusters }));
+    fs.mkdirSync(path.join(root, 'dist'));
+    vi.stubEnv('SKIP_ORPHAN_LANDINGS', '0');
+    vi.stubEnv('MAX_ORPHAN_LANDINGS', '0');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const { closeBundle } = orphanQueryLandingPlugin(root);
+    if (typeof closeBundle !== 'function') throw new Error('Expected a closeBundle hook');
+    await closeBundle.call({} as never);
+    const [all, oneRole, other] = clusters.map(({ canonicalSlug }) =>
+      fs.readFileSync(path.join(root, 'dist', buildOrphanLandingPath('it', canonicalSlug), 'index.html'), 'utf8'));
+
+    const figures = `${snapshot.liveCount} annunci aperti di ${snapshot.employerCount} enti pubblici in Ticino`;
+    expect(all).toContain(`${figures}, in ordine di scadenza.</p>`);
+    expect(all).toMatch(new RegExp(`<meta name="?description"? content="[^"]*${figures}`));
+    for (const notice of snapshot.competitionNotices!) expect(all).toContain(`/${notice.slug}/`);
+    expect(all).not.toContain('bando-5');
+    expect(all).not.toContain('bando-9001');
+    expect(all).not.toContain('fuori dal Ticino');
+    expect(oneRole).not.toContain('annunci aperti di');
+    for (const html of [all, oneRole]) expect(html).toContain('href="/concorsi-pubblici-lugano/"');
+    expect(other).not.toContain('la tabella con ente');
   });
 });

@@ -35,6 +35,8 @@ import { normalizeCitySlug } from './shared/cantonResolvers.mjs';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import {
+  countEmployers,
+  employerKey,
   isPublicSectorEmployerJob,
   selectPublicSectorListings,
   type PublicListing,
@@ -123,6 +125,8 @@ export interface CareerJobsSnapshot {
   readonly reportedSalary?: ReportedSalarySummary;
   /** Top 3 freshest jobs (featured first), max 3. Empty when the topic isn't crawled. */
   readonly featured: readonly CareerFeaturedJob[];
+  /** Distinct employers behind `liveCount`, each counted once whatever name its ads carry. */
+  readonly employerCount?: number;
   /** Top 6 employers — sourced live or from a curated registry. */
   readonly topEmployers: readonly CareerEmployer[];
   /** Number of top cities (used by the contracts landing). */
@@ -332,16 +336,20 @@ function fresh30Count(matches: readonly JobRecord[], now: number): number {
 }
 
 function topEmployersFromJobs(matches: readonly JobRecord[], limit = 6): CareerEmployer[] {
-  const counts = new Map<string, number>();
+  const names = new Map<string, Map<string, number>>();
   for (const job of matches) {
     const name = (job.company ?? '').trim();
     if (!name) continue;
-    counts.set(name, (counts.get(name) ?? 0) + 1);
+    const counts = names.get(employerKey(job)) ?? new Map<string, number>();
+    names.set(employerKey(job), counts.set(name, (counts.get(name) ?? 0) + 1));
   }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, limit)
-    .map(([name, count]) => ({ name, count }));
+  return [...names.values()]
+    .map((counts) => {
+      const [name] = [...counts].reduce((top, entry) => (entry[1] > top[1] ? entry : top));
+      return { name, count: [...counts.values()].reduce((sum, count) => sum + count, 0) };
+    })
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
 }
 
 function topCitiesFromJobs(matches: readonly JobRecord[], limit = 5): string[] {
@@ -467,6 +475,7 @@ function buildPublicSectorSnapshot(
     // Public-sector tiles display vacancy counts, not a salary statistic.
     medianSalaryChf: null,
     featured: pickFeatured(matches, now, 3),
+    employerCount: countEmployers(matches),
     topEmployers: topEmployersFromJobs(matches, 6),
     topCities: topCitiesFromJobs(matches, 5),
   };
