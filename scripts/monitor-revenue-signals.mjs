@@ -35,6 +35,9 @@ import { buildTargetMarketCountryFilter, TARGET_MARKET_COUNTRIES } from './lib/g
 import { DEFAULT_CONFIG, buildIssueBody, dateHourInZone, formatDateHour, monitorDecision, parseDateHour, shiftDateHour } from './lib/revenue-signals.mjs';
 
 const AD_EVENTS = ['ad_filled', 'ad_consent_granted', 'ad_consent_denied'];
+const CHECKOUT_FAILED_EVENT = 'checkout_failed';
+const CHECKOUT_FAILED_REASON_DIMENSION = 'customEvent:reason';
+const CHECKOUT_FAILED_SPECIAL_REASONS = new Set(['', '(not set)', '(other)', '(data not available)']);
 const ROW_LIMIT = 10_000;
 
 function parseArgs(argv) {
@@ -109,6 +112,53 @@ export async function fetchHourlyCounts({ token, currentHour, config = DEFAULT_C
   return hours;
 }
 
+/**
+ * Read yesterday's `checkout_failed` breakdown as one count per registered
+ * reason. Reason labels stay in the GA4 response only; callers receive counts
+ * without the labels, so neither logs nor public issue bodies can reveal them.
+ * An empty report is a valid zero-failure day. No other event is a fallback.
+ * @param {{ token: string, currentHour: string, fetchImpl?: typeof fetch }} opts
+ * @returns {Promise<number[]>}
+ */
+export async function fetchCheckoutFailureReasonCounts({ token, currentHour, fetchImpl = fetch }) {
+  const settledDate = isoDate(shiftDateHour(currentHour, -24));
+  const targetMarket = buildTargetMarketCountryFilter();
+  const report = await runGa4Report({
+    token,
+    fetchImpl,
+    body: {
+      dateRanges: [{ startDate: settledDate, endDate: settledDate }],
+      dimensions: [{ name: 'eventName' }, { name: CHECKOUT_FAILED_REASON_DIMENSION }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: {
+        andGroup: {
+          expressions: [
+            targetMarket,
+            { filter: { fieldName: 'eventName', stringFilter: { value: CHECKOUT_FAILED_EVENT, matchType: 'EXACT' } } },
+          ],
+        },
+      },
+      limit: ROW_LIMIT,
+    },
+  });
+  const rows = report.rows || [];
+  if ((report.rowCount ?? rows.length) > rows.length) throw new Error(`GA4 checkout-failure report truncated: ${rows.length} of ${report.rowCount} rows`);
+  if (report.metadata?.dataLossFromOtherRow || report.metadata?.subjectToThresholding) {
+    throw new Error('GA4 checkout-failure report is incomplete');
+  }
+
+  const counts = [];
+  for (const row of rows) {
+    const [eventName, reason] = row.dimensionValues.map((v) => v.value);
+    if (eventName !== CHECKOUT_FAILED_EVENT) throw new Error('GA4 checkout-failure report returned an unexpected event');
+    if (CHECKOUT_FAILED_SPECIAL_REASONS.has(reason.trim())) continue;
+    const count = Number(row.metricValues[0]?.value);
+    if (!Number.isSafeInteger(count) || count < 0) throw new Error('GA4 checkout-failure report returned an invalid count');
+    counts.push(count);
+  }
+  return counts;
+}
+
 const defaultGetToken = () => getServiceAccountToken([GA4_READONLY_SCOPE], { logInfo: () => {}, logError: () => {} });
 
 /**
@@ -122,11 +172,19 @@ export async function runMonitor({ argv = [], env = process.env, now = new Date(
     const currentHour = replayHour || dateHourInZone(now);
     const token = await getToken();
     if (!token) throw new Error('no GA4 credentials: set GOOGLE_APPLICATION_CREDENTIALS or FIREBASE_SERVICE_ACCOUNT_JSON');
-    const hours = await fetchHourlyCounts({ token, currentHour, fetchImpl });
+    const [hours, checkoutFailureReasonReportStatus] = await Promise.all([
+      fetchHourlyCounts({ token, currentHour, fetchImpl }),
+      // Keep checkout failures dimensioned separately. The counts remain
+      // private until a reason-specific alert threshold is ratified. Its
+      // failure cannot suppress an otherwise valid hourly decision.
+      fetchCheckoutFailureReasonCounts({ token, currentHour, fetchImpl })
+        .then(() => 'available', () => 'unavailable'),
+    ]);
     const decision = monitorDecision({ hours, currentHour });
     const result = {
       currentHour,
       status: decision.status,
+      checkoutFailureReasonReportStatus,
       latestAvailableHour: decision.evaluation.latestAvailableHour,
       alarms: decision.evaluation.alarms.map((a) => a.signal),
       lastAlarmHour: decision.lastAlarmHour ?? null,
@@ -136,7 +194,7 @@ export async function runMonitor({ argv = [], env = process.env, now = new Date(
     if (out) writeFileSync(out, `${json}\n`);
     else log.log(json);
     if (bodyOut && decision.status === 'alarm') writeFileSync(bodyOut, `${buildIssueBody({ decision, runUrl: env.RUN_URL || '' })}\n`);
-    if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `status=${result.status}\nalarms=${result.alarms.join(',')}\n`);
+    if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `status=${result.status}\nalarms=${result.alarms.join(',')}\ncheckout_report_status=${result.checkoutFailureReasonReportStatus}\n`);
     log.error(`[revenue-signals] status=${result.status}; measurements withheld`);
     return 0;
   } catch (error) {
