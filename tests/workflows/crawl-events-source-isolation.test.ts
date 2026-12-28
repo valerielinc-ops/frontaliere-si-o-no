@@ -70,7 +70,9 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
   });
 
   // Each isolated crawl step must be surfaced after publication.
-  for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona']) {
+  // The private rewrite backlog follows the same rule (2026-12-28: one refused
+  // backlog write skipped assemble, gate and publish for every source).
+  for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona', 'merge-descriptions']) {
     describe(id, () => {
       it('is isolated with continue-on-error', () => {
         const index = indexOfId(id);
@@ -96,9 +98,30 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     const report = steps.findIndex((step) => step.name === 'Report failure to GitHub Issues');
     expect(report).toBeGreaterThanOrEqual(0);
     expect(String(steps[report].if)).toContain('failure()');
-    for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona']) {
+    for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona', 'merge-descriptions']) {
       for (const { index } of surfacingStepsFor(id)) expect(index).toBeLessThan(report);
     }
+  });
+
+  it('renews the one-hour App token between the last crawl and the publishers', () => {
+    const renew = indexOfId('renew-app-token');
+    expect(renew).toBeGreaterThanOrEqual(0);
+    expect(steps[renew].run).toBe('node scripts/ci/mint-app-token.mjs');
+    expect(String(steps[renew].if)).toContain('always()');
+    expect(steps[renew]['continue-on-error']).toBe(true);
+    expect(steps[renew].env).toMatchObject({
+      APP_ID: '${{ secrets.APP_ID }}',
+      APP_PRIVATE_KEY: '${{ secrets.APP_PRIVATE_KEY }}',
+    });
+
+    const crawls = steps.flatMap((step, index) => (/^crawl-/.test(step.id ?? '') ? [index] : []));
+    expect(crawls.length).toBeGreaterThanOrEqual(10);
+    expect(renew).toBeGreaterThan(Math.max(...crawls));
+    const publishers = steps.flatMap((step, index) => (
+      index > Math.max(...crawls) && /open-data-refresh-pr\.sh/.test(step.run ?? '') ? [index] : []
+    ));
+    expect(publishers).toEqual([indexOfId('persist-nationwide'), indexOfId('commit')]);
+    for (const publisher of publishers) expect(publisher).toBeGreaterThan(renew);
   });
 
   it('persists private source deltas with only successful sources before artifact encryption', () => {
@@ -108,7 +131,7 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     expect(encrypt).toBeGreaterThan(merge);
     expect(String(steps[merge].if)).toContain('always()');
     expect(String(steps[merge].if)).toContain('inputs.dry_run');
-    expect(steps[merge]['continue-on-error']).not.toBe(true);
+    expect(steps[merge].id).toBe('merge-descriptions');
     for (const [id, sourceKey] of [
       ['crawl-tio', 'tio-agenda'],
       ['crawl-guidle', 'guidle'],
