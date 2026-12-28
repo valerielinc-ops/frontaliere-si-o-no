@@ -26,8 +26,9 @@ type Member = {
   jobs: number;
   /** conteggio letto dall'ultimo giro accettato; assente = uguale agli annunci pubblicati */
   before?: number;
+  priorAbortKind?: string;
   /** riepilogo riscritto in questo giro; `null` = il membro non lo ha scritto */
-  after: { parsed?: number; total?: number; outcome?: string } | null;
+  after: { parsed?: number; total?: number; outcome?: string; abortKind?: string } | null;
 };
 
 const run = (members: Record<string, Member>) => {
@@ -40,13 +41,13 @@ const run = (members: Record<string, Member>) => {
   for (const [slug, m] of Object.entries(members)) {
     // slice e riepilogo portano il crawlerId, stato e log lo slug
     fs.writeFileSync(path.join(workDir, `data/jobs/by-crawler/${slug}-id.json`), JSON.stringify({ jobs: Array.from({ length: m.jobs }, () => ({})) }));
-    fs.writeFileSync(summaryFile(slug), JSON.stringify({ generatedAt: 'prima', parsed: m.before ?? m.jobs }));
+    fs.writeFileSync(summaryFile(slug), JSON.stringify({ generatedAt: 'prima', parsed: m.before ?? m.jobs, abortKind: m.priorAbortKind }));
   }
   const baselines = snapshotBaselines(list, workDir);
   for (const [slug, m] of Object.entries(members)) {
     fs.writeFileSync(path.join(memberStateDir, `${slug}.status`), `${m.status}\n`);
     fs.writeFileSync(path.join(memberStateDir, `${slug}.log`), m.log ?? '');
-    if (m.after) fs.writeFileSync(summaryFile(slug), JSON.stringify({ generatedAt: 'dopo', parsed: m.after.parsed, total: m.after.total, lastFetchOutcome: m.after.outcome ?? null }));
+    if (m.after) fs.writeFileSync(summaryFile(slug), JSON.stringify({ generatedAt: 'dopo', parsed: m.after.parsed, total: m.after.total, lastFetchOutcome: m.after.outcome ?? null, abortKind: m.after.abortKind }));
   }
   return { members: list, memberStateDir, workDir, baselines };
 };
@@ -76,7 +77,34 @@ describe('membri da rilanciare', () => {
       'srg-ssr': { status: '0', jobs: 50, before: 46, after: { parsed: 16 } },
       // il giro precedente non aveva letto niente: vale quello che e' pubblicato
       'gia-a-zero': { status: '0', jobs: 5, before: 0, after: { parsed: 0, outcome: 'selector_miss' } },
-    })).toEqual(['equans', 'brack-alltron', 'clinique-generale-ste-anne', 'kanton-aargau', 'giorgio-armani', 'srg-ssr', 'gia-a-zero']);
+    })).toEqual(['equans', 'brack-alltron', 'clinique-generale-ste-anne', 'giorgio-armani', 'srg-ssr', 'gia-a-zero']);
+  });
+
+  it('suppresses alternate egress only for the current member that received HTTP 429', () => {
+    const suspects = flagged({
+      fust: {
+        status: '1', jobs: 79, after: null,
+        log: '❌ Fust crawler failed: Fust HTTP 429: requests to jobs.fust.ch stopped for this run',
+      },
+      'mixed-errors': {
+        status: '1', jobs: 79, after: null,
+        log: 'fetch failed\nHTTP 429',
+      },
+      'count-drop': { status: '0', jobs: 79, after: { parsed: 0 }, log: '0 jobs after 4290 ms' },
+      sibling: { status: '1', jobs: 79, after: null, log: 'ECONNREFUSED' },
+    });
+    expect(suspects).toEqual([
+      { slug: 'count-drop', count: 0, refused: false },
+      { slug: 'sibling', count: 0, refused: true },
+    ]);
+  });
+
+  it('honors a current provider cooldown without relying on stale summary data', () => {
+    const abortKind = 'workday-rate-limit-cooldown';
+    expect(slugs({
+      'current-cooldown': { status: '1', jobs: 79, after: { parsed: 0, abortKind } },
+      'stale-summary': { status: '1', jobs: 79, after: null, priorAbortKind: abortKind },
+    })).toEqual(['stale-summary']);
   });
 
   it('calo del conteggio: non scatta sopra la meta, senza riepilogo nuovo o senza storia', () => {
@@ -191,7 +219,8 @@ describe('sosta di 7 giorni', () => {
     const step = (script: string) => ({ run: script });
     const member = `mkdir -p "$RUNNER_TEMP/crawler-generation/group-07"
 echo '{"generatedAt":"dopo","parsed":1}' > ${summary}
-echo 0 > "$RUNNER_TEMP/crawler-generation/group-07/uno.status"`;
+echo 0 > "$RUNNER_TEMP/crawler-generation/group-07/uno.status"
+printf '%s\n' "$EGRESS_FIXTURE_MEMBER_LOG" > "$RUNNER_TEMP/crawler-generation/group-07/uno.log"`;
     const plan = {
       group: '07', jobEnv: {},
       members: [{ slug: 'uno', crawlerId: 'uno', minutes: 5, relayInYaml: false, command: 'true', launch: step(member), result: step('true') }],
@@ -210,6 +239,8 @@ echo 0 > "$RUNNER_TEMP/crawler-generation/group-07/uno.status"`;
       return { line: lines.find((l) => l.startsWith('EGRESS_SOSPETTI')), written };
     };
     expect(await launch({ CRAWLER_EGRESS_FALLBACK: '1' })).toEqual({ line: 'EGRESS_SOSPETTI gruppo=07 membri=uno:1:calo', written: [] });
+    expect(await launch({ CRAWLER_EGRESS_FALLBACK: '1', EGRESS_FIXTURE_MEMBER_LOG: 'HTTP 429' }))
+      .toEqual({ line: undefined, written: [] });
     const swiss = await launch({ CRAWLER_EGRESS_MILAN_COUNTS: 'uno:1' });
     expect(swiss.line).toBeUndefined();
     expect(swiss.written).toMatchObject([{ slug: 'uno', milan: 1, swiss: 1 }]);

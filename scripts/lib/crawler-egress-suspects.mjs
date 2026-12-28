@@ -11,6 +11,9 @@
  *    dell'ultimo giro accettato. Vale qualunque sia l'uscita: un rifiuto puo' presentarsi come pagina
  *    vuota, filtro a zero o elenco monco, con uscita 0 e senza errori di rete nel log.
  *
+ * Un HTTP 429 nel log del membro corrente o una sosta Workday appena attestata
+ * impedisce entrambi gli inneschi. Gli altri membri conservano i propri esiti.
+ *
  * Sosta: il lancio svizzero confronta quanto ha letto con quanto aveva letto Milano. Se termina pulito e non
  * legge di piu', il membro non si rilancia per il solo calo per 7 giorni (un oggetto per membro in
  * `vm/egress/`, cosi' lanci contemporanei non si sovrascrivono). Un lancio svizzero guasto (uscita diversa
@@ -22,10 +25,11 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { CRAWLER_FETCH_FAILURE_OUTCOMES } from './crawler-fetch-outcome.mjs';
+import { CRAWLER_FETCH_FAILURE_OUTCOMES, WORKDAY_COOLDOWN_ABORT_KIND } from './crawler-fetch-outcome.mjs';
 
 /** 429 e 401 restano fuori dal primo innesco: sono limiti di ritmo e di accesso, non un rifiuto dell'IP. */
 export const NETWORK_REFUSAL_RE = /HTTP (?:403|451)\b|\bfetch failed\b|ETIMEDOUT|ECONNRESET|ECONNREFUSED|UND_ERR_CONNECT_TIMEOUT|ERR_CONNECTION_[A-Z_]+|ERR_TIMED_OUT|page\.goto: Timeout|aborted due to timeout/u;
+const HTTP_RATE_LIMIT_RE = /\bHTTP 429\b/u;
 
 const readText = (file) => {
   try { return fs.readFileSync(file, 'utf8'); } catch { return ''; }
@@ -82,10 +86,14 @@ export function egressSuspects({ members, memberStateDir, workDir, baselines }) 
     const status = memberStatus(member, memberStateDir);
     const summary = readJson(files.summary);
     const before = baselines.get(member.slug);
-    const observed = observedThisRun(member, { memberStateDir, workDir, before });
+    const log = readText(path.join(memberStateDir, `${member.slug}.log`));
+    const currentCooldown = summary?.generatedAt && summary.generatedAt !== before?.generatedAt
+      && summary.abortKind === WORKDAY_COOLDOWN_ABORT_KIND;
+    if (HTTP_RATE_LIMIT_RE.test(log) || currentCooldown) return [];
 
+    const observed = observedThisRun(member, { memberStateDir, workDir, before });
     const failed = (status !== '' && status !== '0') || CRAWLER_FETCH_FAILURE_OUTCOMES.has(summary?.lastFetchOutcome);
-    const refused = failed && NETWORK_REFUSAL_RE.test(readText(path.join(memberStateDir, `${member.slug}.log`))) && jobCount(readJson(files.slice)) > 0;
+    const refused = failed && NETWORK_REFUSAL_RE.test(log) && jobCount(readJson(files.slice)) > 0;
 
     // L'ultimo giro accettato: il suo conteggio, o gli annunci pubblicati se quel giro non ne aveva letti.
     const accepted = before?.observed > 0 ? before.observed : before?.published ?? 0;
