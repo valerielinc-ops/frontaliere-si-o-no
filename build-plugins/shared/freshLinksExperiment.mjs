@@ -2,6 +2,7 @@
 // keeps its fresh-links cohort throughout the experiment.
 export const FRESH_LINKS_SALT = 's1-fresh-2026-12';
 export const ROTATION_LINKS_SALT = 's1-rotation-2026-12';
+export const NOTIFY_SALT = 's1-notify-2026-12';
 
 // Callers pass stableJobId(job). This hash only assigns experiment buckets.
 export function linkBucket(id, salt) {
