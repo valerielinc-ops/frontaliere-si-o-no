@@ -3,8 +3,9 @@
  * Precompute the per-comune evergreen topics and publish them as data.
  *
  * The article generator needs a few hundred long-tail keywords of the shape
- * "vivere a X e lavorare in Y da frontaliere" (466 with the 35 km reserve; it was 85
- * until the per-canton count cap became a commute-distance cap). Deriving them takes four site datasets —
+ * "vivere a X e lavorare in Y da frontaliere" (a few hundred with the 35 km
+ * reserve; it was 85 until the per-canton count cap became a commute-distance cap).
+ * Deriving them takes four site datasets —
  * municipalities, border crossings, the crossing slugs and the wait averages —
  * because the canton is assigned by geographic proximity. Those datasets have
  * 20+ and 25+ consumers in the site respectively; they are site core and cannot
@@ -68,7 +69,7 @@ function main() {
   //
   // Keep the writer's floor in lockstep with the reader's reserve guard in
   // scripts/lib/evergreen-topic-generator.mjs. It rejects the old 437-topic
-  // asset while allowing small source-data drift below the current 466.
+  // asset while allowing modest source-data drift above the shared floor.
   if (!Array.isArray(topics) || !Number.isInteger(minPublishedComuneTopics) || topics.length < minPublishedComuneTopics) {
     console.error(`::error::expected at least ${minPublishedComuneTopics ?? 'the configured floor'} comune topics, got ${topics?.length ?? 0} — refusing to write`);
     process.exit(1);
