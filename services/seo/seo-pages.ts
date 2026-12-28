@@ -15,7 +15,6 @@ import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
 import { withCurrentCopyrightNotice } from './copyright';
-import { MOBILE_OPERATORS } from '../../data/mobileOperators';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -1242,11 +1241,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  mobile: {
- title: `${MOBILE_OPERATORS.length} piani mobili Svizzera e Italia | Frontaliere Ticino`,
- description: `Confronta ${MOBILE_OPERATORS.length} piani mobili italiani e svizzeri: giga nazionali e utilizzabili oltreconfine, data del controllo e fonte ufficiale.`,
+ title: '17 piani mobili Svizzera e Italia | Frontaliere Ticino',
+ description: 'Confronta 17 piani mobili italiani e svizzeri: giga nazionali e utilizzabili oltreconfine, data del controllo e fonte ufficiale.',
  keywords: 'operatori mobili svizzera italia frontalieri, roaming svizzera, vodafone roam like home svizzera, fastweb mobile svizzera, spusu oltreconfine, ho mobile svizzera, swisscom salt sunrise yallo wingo, m-budget digitec connect, opzione svizzera tim windtre',
  ogTitle: 'Operatori Mobili IT+CH per Frontalieri | Confronto 2026',
- ogDescription: `📱 Confronta ${MOBILE_OPERATORS.length} piani mobili italiani e svizzeri, con giga in Italia e in Svizzera, data del controllo e fonte ufficiale.`,
+ ogDescription: '📱 Confronta 17 piani mobili italiani e svizzeri, con giga in Italia e in Svizzera, data del controllo e fonte ufficiale.',
  canonicalPath: '/compara-servizi/confronta-operatori-mobili/',
  structuredData: [
  {
@@ -1254,7 +1253,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Operatori Mobili per Frontalieri",
  "url": `${BASE_URL}/compara-servizi/confronta-operatori-mobili/`,
- "description": `Confronto costi mensili di ${MOBILE_OPERATORS.length} piani mobili italiani e svizzeri con giga in Italia e Svizzera per frontalieri`,
+ "description": "Confronto costi mensili di 17 piani mobili italiani e svizzeri con giga in Italia e Svizzera per frontalieri",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },

@@ -2271,8 +2271,7 @@ export function renderStaticSeoStructuredData(
  buildDateIso: string,
  derivedItemCount?: number,
 ): string {
- const resolvedSource = source.replace(/\$\{MOBILE_OPERATORS\.length\}/g, String(MOBILE_OPERATORS.length));
- let parsed = JSON.parse(sharedJsToJson(resolvedSource, { baseUrl: BASE_URL, buildDateIso }));
+ let parsed = JSON.parse(sharedJsToJson(source, { baseUrl: BASE_URL, buildDateIso }));
  // Filter out redundant WebPage schemas when more specific types exist
  // in the same array. Bing flags "conflicting markups" when WebPage
  // coexists with FAQPage, WebApplication, Dataset, etc. on the same page.
@@ -3470,11 +3469,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
     // → tollera virgolette interne dell'altro tipo ed escape.
     const rxSingle = new RegExp(`${key}:\\s*'((?:[^'\\\\]|\\\\.)*)'`);
     const rxDouble = new RegExp(`${key}:\\s*"((?:[^"\\\\]|\\\\.)*)"`);
-    const rxTemplate = new RegExp(key + ':\\s*`((?:[^`\\\\]|\\\\.)*)`');
-    const m = block.match(rxSingle) || block.match(rxDouble) || block.match(rxTemplate);
-    return (m?.[1] ?? '')
-      .replace(/\\(.)/g, (_: string, c: string) => c === 'n' ? ' ' : c === 'r' ? '' : c === 't' ? ' ' : c)
-      .replace(/\$\{MOBILE_OPERATORS\.length\}/g, String(MOBILE_OPERATORS.length));
+    const m = block.match(rxSingle) || block.match(rxDouble);
+    return m?.[1]?.replace(/\\(.)/g, (_: string, c: string) => c === 'n' ? ' ' : c === 'r' ? '' : c === 't' ? ' ' : c) ?? '';
  };
 
  const exchangeMeta = cp === EXCHANGE_COMPARATOR_PATH ? EXCHANGE_METADATA.it : null;
