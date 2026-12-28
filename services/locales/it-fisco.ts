@@ -670,8 +670,8 @@ const translations: Record<string, string> = {
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Fisco e Previdenza per Frontalieri',
- 'fisco.landing.subtitle': 'Gestisci tasse, pensione e previdenza con i nostri calcolatori e guide aggiornate al 2026. Scegli lo strumento che ti serve.',
- 'fisco.landing.trust.updated': 'Aggiornato 2026',
+ 'fisco.landing.subtitle': 'Gestisci tasse, pensione e previdenza con i nostri calcolatori e guide. Scegli lo strumento che ti serve.',
+ 'fisco.landing.trust.updated': 'Strumenti e guide fiscali',
  'fisco.landing.trust.free': 'Gratuito',
  'fisco.landing.trust.tools': '8 strumenti',
  'fisco.landing.intro.p1': 'Il portale fiscale raccoglie 9 strumenti gratuiti per calcolare imposte, pianificare la pensione e gestire le scadenze fiscali del frontaliero in Svizzera e Italia. Circa 79.000 frontalieri attraversano ogni giorno il confine (USTAT — I trimestre 2026).',

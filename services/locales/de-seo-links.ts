@@ -44,7 +44,7 @@ const deSeoLinks: Record<string, string> = {
   // Stats subtab banners
   'seoLinks.stats.fuelBanner': 'Willst du den Dieselpreis immer aktuell mit Details pro Stadt?',
   'seoLinks.stats.fuelBannerCta': 'Heutige Seite öffnen',
-  'seoLinks.stats.healthBanner': 'Vergleiche die Krankenkassenprämien 2026 nach Kanton und Altersgruppe.',
+  'seoLinks.stats.healthBanner': 'Vergleiche die Krankenkassenprämien nach Kanton und Altersgruppe.',
   'seoLinks.stats.healthBannerCta': 'Seiten pro Kanton öffnen',
   'seoLinks.stats.jobsBanner': 'Der Tessiner Arbeitsmarkt Woche für Woche — neue Stellen, aktivste Arbeitgeber, gefragteste Rollen.',
   'seoLinks.stats.jobsBannerCta': 'Wochenbericht öffnen',

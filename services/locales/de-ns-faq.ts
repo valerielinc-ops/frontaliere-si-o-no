@@ -49,7 +49,7 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.health.a4': 'In Italien wohnhafte Kinder können mit separater KVG (reduzierte Kinderprämie) oder kostenloser italienischer SSN versichert werden.',
  'faq.questions.health.q5': 'Wie funktionieren HMO- oder Telmed-Modelle?',
  'faq.questions.health.a5': 'Beim HMO-Modell wenden Sie sich zuerst an ein medizinisches Zentrum, bei Telmed rufen Sie zuerst einen Telefondienst an; dafür ist die Prämie tiefer. Diese Modelle sind Personen mit Wohnsitz in der Schweiz vorbehalten: Wer in Italien wohnt, hat nur das Standardmodell.',
- 'faq.questions.health.q6': 'Wie viel kostet die KVG für einen Grenzgänger 2026?',
+ 'faq.questions.health.q6': 'Wie viel kostet die KVG für Grenzgänger 2026 und 2027?',
  'faq.questions.health.a6': 'Wer in Italien wohnt, zahlt nicht die Tessiner Prämie: Jede Krankenkasse legt eine Prämie für Versicherte mit Wohnsitz in Italien fest. Erwachsene zahlen 2026 ohne Unfalldeckung zwischen 279.00 und 487.20 Franken pro Monat, 2027 zwischen 306.90 und 509.40 Franken.',
  'faq.questions.health.q7': 'Kann ich nach der Erstauswahl von SSN zu KVG wechseln?',
  'faq.questions.health.a7': "Ein Wechsel ist weder frei noch automatisch alle drei Jahre möglich. Bei KVG-Versicherten kann die Geburt eines Kindes das Optionsrecht innerhalb von drei Monaten neu eröffnen. Die familiäre Situation ist entscheidend: Klären Sie Ihren Fall beim Arbeitskanton und der italienischen ASL.",

@@ -215,7 +215,7 @@ const SeoContentBlock: React.FC<SeoContentBlockProps> = ({ context, titleOverrid
  <div className="hidden sm:flex items-center gap-2 mr-2">
  <span className="flex items-center gap-1 text-xs text-muted">
  <Star className="w-3 h-3 text-warning" aria-hidden="true" />
- 2026
+ {t('seoContent.trust.accuracy')}
  </span>
  <span className="flex items-center gap-1 text-xs text-muted">
  <Shield className="w-3 h-3 text-success" aria-hidden="true" />

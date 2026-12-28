@@ -648,8 +648,8 @@ const enFisco: Record<string, string> = {
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Taxes & Pension for Cross-Border Workers',
- 'fisco.landing.subtitle': 'Manage taxes, pension, and social security with our calculators and guides updated for 2026. Choose the tool you need.',
- 'fisco.landing.trust.updated': 'Updated 2026',
+ 'fisco.landing.subtitle': 'Manage taxes, pension, and social security with our calculators and guides. Choose the tool you need.',
+ 'fisco.landing.trust.updated': 'Tax tools and guides',
  'fisco.landing.trust.free': 'Free',
  'fisco.landing.trust.tools': '8 tools',
  'fisco.landing.intro.p1': 'The tax portal brings together 9 free tools to calculate taxes, plan your pension, and manage fiscal deadlines for cross-border workers in Switzerland and Italy. About 79,000 cross-border workers cross the border every day (USTAT — Q1 2026).',

@@ -44,7 +44,7 @@ const enSeoLinks: Record<string, string> = {
   // Stats subtab banners
   'seoLinks.stats.fuelBanner': 'Want the diesel price always up to date with per-city detail?',
   'seoLinks.stats.fuelBannerCta': 'Open today\'s page',
-  'seoLinks.stats.healthBanner': 'Compare 2026 health-insurance premiums by canton and age bracket.',
+  'seoLinks.stats.healthBanner': 'Compare health-insurance premiums by canton and age bracket.',
   'seoLinks.stats.healthBannerCta': 'Open per-canton pages',
   'seoLinks.stats.jobsBanner': 'A weekly look at the Ticino job market — new openings, most active employers, most in-demand roles.',
   'seoLinks.stats.jobsBannerCta': 'Open the weekly report',
