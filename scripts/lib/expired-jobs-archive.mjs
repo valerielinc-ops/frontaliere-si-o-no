@@ -1452,6 +1452,12 @@ export function releasePublishedFromArchive(publishedJobs, crawlerKey, opts = {}
   };
 }
 
+export function medimeoRetirementArchiveInput(job, crawlerKey) {
+  if (crawlerKey !== 'medimeo' || !hasExactMedimeoHeldPublicationRoutes(job)
+    || isHeldFromPublication({ ...job, workplaceVerificationHold: null })) return null;
+  return { ...job, location: '', addressLocality: '', postalCode: '', streetAddress: '' };
+}
+
 export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   if (!crawlerKey) return 0;
   if (!Array.isArray(removedJobs)) return 0;
@@ -1501,19 +1507,16 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
     // Translation and attribution holds can precede first publication.
     // A verified Medimeo workplace hold records this posting's exact prior
     // public paths, which are still owed an archive when the source retires it.
-    const wasPublicBeforeWorkplaceHold = crawlerKey === 'medimeo' && hasExactMedimeoHeldPublicationRoutes(job)
-      && !isHeldFromPublication({ ...job, workplaceVerificationHold: null });
-    if (isHeldFromPublication(job) && !wasPublicBeforeWorkplaceHold) continue;
-    const archiveJob = wasPublicBeforeWorkplaceHold
-      ? { ...job, location: '', addressLocality: '', postalCode: '', streetAddress: '' }
-      : job;
+    const archivedWorkplaceHold = medimeoRetirementArchiveInput(job, crawlerKey);
+    if (isHeldFromPublication(job) && !archivedWorkplaceHold) continue;
+    const archiveJob = archivedWorkplaceHold || job;
     // The posting is still published under another active record: it did not
     // expire. Its routes move onto that record instead of a soft landing that
     // contradicts a live page (findLiveIdentityTwins).
     const liveTwin = liveTwins?.get(job);
     if (
       liveTwin
-      && !wasPublicBeforeWorkplaceHold
+      && !archivedWorkplaceHold
       && carryRemovedRoutesOntoLiveTwin(liveTwin, job, `archive-removed-jobs-to-slice/${crawlerKey}/live-identity`)
     ) {
       opts.retainedLive.push({ removed: job, active: liveTwin });
