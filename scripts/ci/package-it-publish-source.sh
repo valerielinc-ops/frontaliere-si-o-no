@@ -57,6 +57,9 @@ for section in "${live_sections[@]}"; do
 done
 
 root_members=(public/images data/dist-size-history.jsonl)
+if [ -f .cache/job-og-landscape-publish.json ]; then
+  root_members+=(.cache/job-og-landscape-publish.json)
+fi
 vacancy_scope="${RUNNER_TEMP:-}/job-canon-vacancy-source.json"
 if [ -n "${RUNNER_TEMP:-}" ] && [ -f "$vacancy_scope" ]; then
   mkdir -p "$repo_root/.cache"

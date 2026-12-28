@@ -336,6 +336,8 @@ jobs:
       job_canon_active_owner_sha256: ${{ steps.job_canon_active_owners.outputs.sha256 }}
       article_mirror_mode: ${{ steps.article_mirror_mode.outputs.mode }}
       article_mirror_artifact_id: ${{ steps.retry_upload_article_mirror.outputs.artifact-id || steps.upload_article_mirror.outputs.artifact-id }}
+      landscape_og_mode: ${{ steps.landscape-og-mode.outputs.mode || 'portrait' }}
+      landscape_og_inventory_key: ${{ steps.landscape-og-produce.outputs.inventory_key }}
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -613,6 +615,140 @@ jobs:
           # Already gzip: a second deflate pass only costs upload time.
           compression-level: 0
           overwrite: true
+
+      - name: Restore certified landscape OG cache as a seed
+        if: vars.JOB_OG_LANDSCAPE_ENABLED == '1'
+        id: landscape-og-seed-cache
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          path: ${{ runner.temp }}/same-run-job-og/cache/landscape
+          key: landscape-og-production-${{ runner.os }}-lookup-${{ github.run_id }}
+          restore-keys: landscape-og-production-${{ runner.os }}-
+
+      - name: Restore optional certified landscape OG bootstrap seed
+        if: vars.JOB_OG_LANDSCAPE_ENABLED == '1' && vars.JOB_OG_LANDSCAPE_SEED_RUN_ID != '' && steps.landscape-og-seed-cache.outputs.cache-matched-key == ''
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          name: landscape-og-proof-${{ vars.JOB_OG_LANDSCAPE_SEED_RUN_ID }}
+          run-id: ${{ vars.JOB_OG_LANDSCAPE_SEED_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/same-run-job-og/cache/landscape
+
+      # One scheduled prep runner owns the deadline. A queued render matrix
+      # could hold every locale even after the release cutoff elapsed.
+      - name: Produce and certify landscape OG for this snapshot
+        id: landscape-og-produce
+        if: vars.JOB_OG_LANDSCAPE_ENABLED == '1'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          JOB_OG_LANDSCAPE_SAME_RUN: '1'
+          SOURCE_RUN_ID: ${{ github.run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "deadline=$(( $(date +%s) + 1200 ))" >> "$GITHUB_OUTPUT"
+          timeout --kill-after=15s 14m bash -euo pipefail <<'LANDSCAPE'
+          root="$RUNNER_TEMP/same-run-job-og"
+          snapshot=data/jobs.json
+          cli=scripts/ci/job-og-landscape-proof.ts
+          tsx=./node_modules/.bin/tsx
+          mkdir -p "$root/cache/landscape"
+          "$tsx" "$cli" plan "$snapshot" "$root/plan" "$root/cache"
+          for pair in '0 1' '2 3'; do
+            pids=()
+            read -r -a shards <<< "$pair"
+            for shard in "${shards[@]}"; do
+              mkdir -p "$root/shard-$shard/landscape"
+              if ! jq -e '.descriptors | length > 0' "$root/plan/shard-$shard.json" > /dev/null; then continue; fi
+              "$tsx" "$cli" render "$root/plan/shard-$shard.json" "$snapshot" "$root/shard-$shard" &
+              pids+=("$!")
+            done
+            failed=0
+            for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+            test "$failed" = 0
+          done
+          for shard in 0 1 2 3; do
+            find "$root/shard-$shard/landscape" -maxdepth 1 -type f -name '*.webp' \
+              -exec cp -t "$root/cache/landscape" -- {} +
+          done
+          "$tsx" "$cli" certify "$root/plan/source.json" "$snapshot" "$root/cache" "$root/admission.json"
+          LANDSCAPE
+
+      - name: Upload same-run landscape OG proof and bytes
+        id: upload-landscape-og-cache
+        if: always() && steps.landscape-og-produce.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/same-run-job-og/cache/landscape/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+
+      - name: Retry upload same-run landscape OG proof and bytes
+        id: upload-landscape-og-cache-retry
+        if: ( always() && steps.landscape-og-produce.outcome == 'success' ) && steps.upload-landscape-og-cache.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/same-run-job-og/cache/landscape/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Upload same-run landscape OG admission
+        id: upload-landscape-og-admission
+        if: always() && (steps.upload-landscape-og-cache.outcome == 'success' || steps.upload-landscape-og-cache-retry.outcome == 'success')
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/same-run-job-og/admission.json
+          retention-days: 2
+          if-no-files-found: error
+
+      - name: Retry upload same-run landscape OG admission
+        id: upload-landscape-og-admission-retry
+        if: (always() && (steps.upload-landscape-og-cache.outcome == 'success' || steps.upload-landscape-og-cache-retry.outcome == 'success')) && steps.upload-landscape-og-admission.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/upload-artifact@v7
+        with:
+          name: landscape-og-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/same-run-job-og/admission.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Select one OG format for all locales
+        id: landscape-og-mode
+        if: always() && !cancelled()
+        env:
+          DEADLINE: ${{ steps.landscape-og-produce.outputs.deadline }}
+          ADMISSION_UPLOADED: ${{ steps.upload-landscape-og-admission-retry.outcome == 'success' || steps.upload-landscape-og-admission.outcome == 'success' }}
+        shell: bash
+        run: |
+          mode=portrait
+          if [[ "$ADMISSION_UPLOADED" == true && "$DEADLINE" =~ ^[0-9]+$ && "$(date +%s)" -le "$DEADLINE" ]]; then
+            mode=landscape
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Job OG format for every locale: $mode" >> "$GITHUB_STEP_SUMMARY"
 
   # ── Matrix build: one runner per locale. IT serves Pages + uploads the same
   # artifacts as the monolith; en/de/fr push to their frontaliere-<loc> shards.
@@ -979,6 +1115,59 @@ jobs:
           rm -f -- /tmp/snapshot/prepared-snapshot.tgz
           echo "[prepared-snapshot] removed extracted archive bytes=${snapshot_bytes}"
           df -h /
+
+      - name: Download exact landscape OG admission for this locale
+        if: needs.prep.outputs.landscape_og_mode == 'landscape'
+        uses: actions/download-artifact@v8
+        with:
+          name: landscape-og-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/same-run-job-og
+
+      - name: Download landscape OG bytes on the root owner
+        if: needs.prep.outputs.landscape_og_mode == 'landscape' && matrix.locale == 'it'
+        uses: actions/download-artifact@v8
+        with:
+          name: landscape-og-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/same-run-job-og/cache/landscape
+
+      - name: Bind locale build to same-run OG admission
+        env:
+          LANDSCAPE_OG_MODE: ${{ needs.prep.outputs.landscape_og_mode }}
+        shell: bash
+        run: |
+          if [[ "$LANDSCAPE_OG_MODE" == landscape ]]; then
+            admission="$RUNNER_TEMP/same-run-job-og/admission.json"
+            test -s "$admission"
+            {
+              echo "JOB_OG_LANDSCAPE_ENABLED=1"
+              echo "JOB_OG_LANDSCAPE_ADMISSION_FILE=$admission"
+              echo "JOB_OG_LANDSCAPE_CACHE_ROOT=$RUNNER_TEMP/same-run-job-og/cache"
+            } >> "$GITHUB_ENV"
+          else
+            echo "JOB_OG_LANDSCAPE_ENABLED=0" >> "$GITHUB_ENV"
+          fi
+
+      - name: Save landscape descriptor cache for the next full build
+        if: needs.prep.outputs.landscape_og_mode == 'landscape' && matrix.locale == 'it'
+        id: save-landscape-descriptor-cache
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          path: ${{ runner.temp }}/same-run-job-og/cache/landscape
+          key: landscape-og-production-${{ runner.os }}-${{ needs.prep.outputs.landscape_og_inventory_key }}
+
+      - name: Prune superseded landscape descriptor caches
+        if: steps.save-landscape-descriptor-cache.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRUNE_REF: ${{ github.ref }}
+          PRUNE_PREFIX: landscape-og-production-${{ runner.os }}-
+          PRUNE_KEEP: landscape-og-production-${{ runner.os }}-${{ needs.prep.outputs.landscape_og_inventory_key }}
+        run: bash scripts/ci/prune-actions-cache.sh
 
       - name: Resolve job OG image cache version
         if: matrix.locale == 'it'
