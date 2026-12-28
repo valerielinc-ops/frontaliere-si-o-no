@@ -31,7 +31,7 @@ import {
   corridorMunicipalities,
   slugifyMunicipalityName,
 } from './borderMunicipalityData';
-import { borderCrossings, type BorderCrossing } from '../data/borderCrossings';
+import { borderCrossings, isAcrossLakeMaggiore, type BorderCrossing } from '../data/borderCrossings';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { getCantonDisplayName, type CantonDisplayLocale } from './shared/cantonDisplay';
 import { renderNearestComparison } from './shared/nearestMunicipalityComparison';
@@ -751,13 +751,6 @@ function eligibleMunicipalities(): Municipality[] {
   const all = corridorMunicipalities();
   return Number.isFinite(limit) && limit > 0 ? all.slice(0, limit) : all;
 }
-
-/**
- * Lake Maggiore lies between the provinces of Varese and Verbania: a crossing on
- * the other shore is close in a straight line (Verbania-Luino) and hours away.
- */
-const isAcrossLakeMaggiore = (from: string, to: string): boolean =>
-  (from === 'VA' && to === 'VB') || (from === 'VB' && to === 'VA');
 
 function nearestCrossings(municipality: Municipality): Array<{ crossing: BorderCrossing; slug: string; distanceKm: number }> {
   return borderCrossings

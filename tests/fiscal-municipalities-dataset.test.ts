@@ -28,6 +28,8 @@ import {
   RENT_MAX_VALUE_COHORT,
   RENT_MIN_DISTINCT_VALUES,
 } from '../scripts/build-fiscal-municipalities.mjs';
+import { buildMunicipality } from '../scripts/geocode-municipalities.mjs';
+import { distanceToSwissBorderKm } from '../scripts/lib/swiss-canton-geo.mjs';
 import {
   assertPlausibleDistribution,
   assertDistinctValueFloor,
@@ -45,6 +47,36 @@ const all = parseMunicipalities(tsSource);
 const dataset = buildDataset(all);
 const corridorRecords = [...dataset.aboveFloor, ...dataset.belowFloor];
 const PLACEHOLDER_POPULATION = 2000;
+
+describe('municipality border distances (#23915)', () => {
+  it('recomputes a stored distance while retaining curated data', () => {
+    const coords = { lat: 45.9257, lng: 8.5528 };
+    const existing = {
+      ...coords, distanceKm: 999, irpefAddizionale: 0.7,
+      avgRentMonthly: 500, population: 30000, fascia: '1A',
+    };
+    const entry = { name: 'Verbania', province: 'VB', hasFascia1: true, hasFascia1A: true };
+    expect(buildMunicipality(entry, coords, existing)).toMatchObject({
+      ...existing, distanceKm: 19,
+    });
+  });
+
+  it('matches the swisstopo geometry for every published municipality', () => {
+    expect(all).toHaveLength(518);
+    for (const m of all) {
+      const distance = distanceToSwissBorderKm(m);
+      expect(distance).not.toBeNull();
+      expect(m.distanceKm, m.name).toBe(Math.round(distance as number));
+    }
+  });
+
+  it('keeps Stresa at its original slug in the below-floor dataset', () => {
+    expect(dataset.aboveFloor.some((m) => m.slug === 'stresa')).toBe(false);
+    expect(dataset.belowFloor.find((m) => m.slug === 'stresa')).toMatchObject({
+      name: 'Stresa', population: 5000, distanceKm: 23,
+    });
+  });
+});
 
 describe('data/municipalities.ts — no unreplaced population placeholder (issue #4922)', () => {
   it('parses the full 518-comune dataset (no silent drop)', () => {

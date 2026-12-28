@@ -11,15 +11,17 @@ const GUIDE_SOURCE = readFileSync(resolve(__dirname, '../components/guide/Fronti
 const NEAREST_SOURCE = readFileSync(resolve(__dirname, '../services/nearestBorderCrossing.ts'), 'utf8');
 
 describe('FrontierGuide nearest crossing performance (#8902)', () => {
-  it('preserves the previous nearest-open choice and distance for every municipality', () => {
+  it('chooses the nearest open crossing reachable from the municipality shore', () => {
     for (const municipality of MUNICIPALITIES) {
       const expected = OPEN_BORDER_CROSSINGS
+        .filter((crossing) => !(municipality.province === 'VA' && crossing.province === 'VB')
+          && !(municipality.province === 'VB' && crossing.province === 'VA'))
         .map((crossing) => ({
           crossing,
           distanceKm: haversineKm(municipality.lat, municipality.lng, crossing.lat, crossing.lng),
         }))
         .sort((a, b) => a.distanceKm - b.distanceKm)[0];
-      const actual = nearestOpenCrossing(municipality.lat, municipality.lng);
+      const actual = nearestOpenCrossing(municipality.lat, municipality.lng, municipality.province);
 
       expect(actual.crossing).toBe(expected.crossing);
       expect(actual.distanceKm).toBeCloseTo(expected.distanceKm, 10);
