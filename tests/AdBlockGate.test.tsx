@@ -3,7 +3,7 @@
 import React from 'react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen, act, fireEvent } from '@testing-library/react';
+import { render, screen, act, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 import AdBlockGate from '@/components/community/AdBlockGate';
@@ -262,6 +262,8 @@ describe('AdBlockGate native application offer', () => {
     detectAdBlockMock.mockResolvedValue(BLOCKED);
     render(<AdBlockGate />);
     await screen.findByRole('dialog');
+    // The effect that listens for the key focuses the close button first.
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Chiudi promozione' })));
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();

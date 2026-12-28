@@ -109,6 +109,7 @@ describe('served hub bar = bar of the app', () => {
     ['fuelDailyPagesPlugin', '/prezzi-benzina/chiasso/oggi/'],
     ['fuelStationIndexPages', '/prezzi-diesel/stazioni-svizzere/'],
     ['germanBorderMunicipalityPagesPlugin', '/vivere-in-germania-lavorare-in-svizzera/'],
+    ['gottardoTrafficPages', '/traffico-gottardo/'],
     ['healthPremiumsLandingPlugin', '/premi-cassa-malati/'],
     ['holidaysLandingsPlugin', '/giorni-festivi-ticino/'],
     ['jobMarketSnapshotChCantonPages', '/cerca-lavoro-zurigo/snapshot/'],
