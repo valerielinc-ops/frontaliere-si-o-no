@@ -43,6 +43,7 @@ const KEY = 'comune-ritirato';
 type Job = Record<string, any>;
 
 let tmpRoot = '';
+let activeSlicePath: (key: string) => string;
 
 function description(n: number) {
   return [
@@ -158,7 +159,9 @@ function runWriter(fresh: Job[], {
 }
 
 beforeAll(() => {
-  tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-writer-retired-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-writer-retired-'));
+  tmpRoot = root;
+  activeSlicePath = (key) => path.join(root, 'data', 'jobs', 'by-crawler', `${key}.json`);
   const runner = path.join(REPO_ROOT, 'scripts', 'update-artificialy-jobs.mjs');
   fs.mkdirSync(path.join(tmpRoot, 'bin'));
   fs.writeFileSync(path.join(tmpRoot, 'bin', 'gh'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
@@ -324,7 +327,7 @@ it('rejects an incomplete Artificialy shrink atomically, then archives only the 
     }),
   ];
   runWriter(previous, { key });
-  const slice = path.join(tmpRoot, 'data', 'jobs', 'by-crawler', `${key}.json`);
+  const slice = activeSlicePath(key);
   const stored = JSON.parse(fs.readFileSync(slice, 'utf8')).jobs as Job[];
   const proof = await confirmArtificialyJazzHrRetirements(stored, {
     fetchReceipt: { listingCompletion: 'complete' }, listedPostingIds: ['ListedRole1'],
