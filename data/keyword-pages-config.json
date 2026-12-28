@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T11:06:34.227Z",
-  "totalQueriesAnalyzed": 16487,
-  "qualifyingQueries": 1057,
-  "clustersFound": 483,
+  "generatedAt": "2026-12-28T10:40:19.618Z",
+  "totalQueriesAnalyzed": 16594,
+  "qualifyingQueries": 1058,
+  "clustersFound": 482,
   "pages": [
     {
       "slug": "offerte-di-lavoro-casa-di-riposo-svizzera",
@@ -12,7 +12,7 @@
         "riposo"
       ],
       "totalClicks": 251,
-      "totalImpressions": 3020,
+      "totalImpressions": 3037,
       "queryCount": 3,
       "allQueries": [
         "offerte di lavoro casa di riposo svizzera",
@@ -35,8 +35,8 @@
         "ultimi",
         "giorni"
       ],
-      "totalClicks": 210,
-      "totalImpressions": 9245,
+      "totalClicks": 211,
+      "totalImpressions": 9283,
       "queryCount": 20,
       "allQueries": [
         "lavoro ticino negli ultimi 3 giorni",
@@ -75,8 +75,8 @@
         "case",
         "anziani"
       ],
-      "totalClicks": 190,
-      "totalImpressions": 2806,
+      "totalClicks": 194,
+      "totalImpressions": 2832,
       "queryCount": 2,
       "allQueries": [
         "case anziani ticino offerte di lavoro",
@@ -127,16 +127,16 @@
         "casa",
         "anziani"
       ],
-      "totalClicks": 170,
-      "totalImpressions": 1979,
+      "totalClicks": 173,
+      "totalImpressions": 2007,
       "queryCount": 10,
       "allQueries": [
         "offerte di lavoro casa anziani ticino",
         "offerte lavoro casa anziani ticino",
         "casa anziani chiasso lavoro",
         "casa anziani comunale bellinzona offerte di lavoro",
-        "casa anziani offerte di lavoro",
         "casa anziani mendrisio lavoro",
+        "casa anziani offerte di lavoro",
         "offerte di lavoro presso casa anziani comunale",
         "concorso casa anziani bellinzona",
         "casa anziani giornico lavoro",
@@ -190,7 +190,7 @@
         "noi"
       ],
       "totalClicks": 78,
-      "totalImpressions": 4477,
+      "totalImpressions": 4485,
       "queryCount": 33,
       "allQueries": [
         "ail lavora con noi",
@@ -214,8 +214,8 @@
         "jumbo lavora con noi",
         "lonza svizzera lavora con noi",
         "coop svizzera lavora con noi",
-        "coop lavora con noi",
         "lidl svizzera lavora con noi",
+        "coop lavora con noi",
         "swisscom lavora con noi",
         "ibsa lavora con noi",
         "ail lugano lavora con noi",
@@ -320,7 +320,7 @@
         "ieri"
       ],
       "totalClicks": 41,
-      "totalImpressions": 3716,
+      "totalImpressions": 3717,
       "queryCount": 5,
       "allQueries": [
         "offerte di lavoro ticino da ieri",
@@ -334,6 +334,31 @@
           "title": "Offerte di Lavoro Ticino da Ieri | Frontaliere Ticino",
           "description": "Offerte di lavoro per \"offerte di lavoro ticino da ieri\". Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
           "heading": "Offerte di Lavoro Ticino da Ieri"
+        }
+      }
+    },
+    {
+      "slug": "case-di-riposo-ticino-lavora-con-noi",
+      "query": "case di riposo ticino lavora con noi",
+      "filterKeywords": [
+        "case",
+        "riposo",
+        "lavora",
+        "noi"
+      ],
+      "totalClicks": 41,
+      "totalImpressions": 574,
+      "queryCount": 3,
+      "allQueries": [
+        "case di riposo ticino lavora con noi",
+        "lavora con noi ticino",
+        "lavora con noi"
+      ],
+      "copy": {
+        "it": {
+          "title": "Case di Riposo Ticino Lavora con Noi | Frontaliere Ticino",
+          "description": "Offerte di lavoro per \"case di riposo ticino lavora con noi\". Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
+          "heading": "Case di Riposo Ticino Lavora con Noi"
         }
       }
     },
@@ -364,38 +389,13 @@
       }
     },
     {
-      "slug": "case-di-riposo-ticino-lavora-con-noi",
-      "query": "case di riposo ticino lavora con noi",
-      "filterKeywords": [
-        "case",
-        "riposo",
-        "lavora",
-        "noi"
-      ],
-      "totalClicks": 40,
-      "totalImpressions": 569,
-      "queryCount": 3,
-      "allQueries": [
-        "case di riposo ticino lavora con noi",
-        "lavora con noi ticino",
-        "lavora con noi"
-      ],
-      "copy": {
-        "it": {
-          "title": "Case di Riposo Ticino Lavora con Noi | Frontaliere Ticino",
-          "description": "Offerte di lavoro per \"case di riposo ticino lavora con noi\". Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
-          "heading": "Case di Riposo Ticino Lavora con Noi"
-        }
-      }
-    },
-    {
       "slug": "cuoco-ticino",
       "query": "cuoco ticino",
       "filterKeywords": [
         "cuoco"
       ],
       "totalClicks": 37,
-      "totalImpressions": 305,
+      "totalImpressions": 306,
       "queryCount": 7,
       "allQueries": [
         "cuoco ticino",
@@ -445,7 +445,7 @@
         "italiani"
       ],
       "totalClicks": 31,
-      "totalImpressions": 1641,
+      "totalImpressions": 1642,
       "queryCount": 11,
       "allQueries": [
         "offerte lavoro svizzera per italiani",
@@ -475,7 +475,7 @@
         "frontaliere"
       ],
       "totalClicks": 31,
-      "totalImpressions": 1243,
+      "totalImpressions": 1248,
       "queryCount": 6,
       "allQueries": [
         "frontaliere ticino offerte di lavoro",
@@ -527,7 +527,7 @@
         "fisioterapista"
       ],
       "totalClicks": 28,
-      "totalImpressions": 222,
+      "totalImpressions": 224,
       "queryCount": 4,
       "allQueries": [
         "offerte di lavoro fisioterapista svizzera canton ticino",
@@ -624,7 +624,7 @@
         "frontalieri"
       ],
       "totalClicks": 25,
-      "totalImpressions": 860,
+      "totalImpressions": 870,
       "queryCount": 5,
       "allQueries": [
         "offerte di lavoro canton ticino per frontalieri",
@@ -697,7 +697,7 @@
         "logistica"
       ],
       "totalClicks": 24,
-      "totalImpressions": 333,
+      "totalImpressions": 345,
       "queryCount": 7,
       "allQueries": [
         "lavoro logistica ticino",
