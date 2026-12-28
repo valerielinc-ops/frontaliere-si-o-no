@@ -18,6 +18,17 @@ vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
   return { ...actual, ALL_CANTON_CODES: ['TI', 'ZH'] };
 });
 
+// The temporary checkout has no source code to fingerprint; the switch in the fingerprint is
+// covered by jobsSeoReuse.test.ts, here the input key of each page is what counts.
+vi.mock('../../build-plugins/shared/incrementalHtmlReuse.mjs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../build-plugins/shared/incrementalHtmlReuse.mjs')>();
+  return {
+    ...actual,
+    computeJobsSeoEmitterFingerprints: () => Object.fromEntries(actual.JOBS_SEO_EMITTER_KINDS.map((kind) => [kind, `code-${kind}`])),
+    computeJobsSeoRenderDataDigest: () => 'render-data',
+  };
+});
+
 const locales = ['it', 'en', 'de', 'fr'] as const;
 type Locale = typeof locales[number];
 const SWITCH = 'JOB_SIMILAR_TOP_PERCENT';
