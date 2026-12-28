@@ -234,10 +234,12 @@ describe('seo source files parse contract (real files)', () => {
   // The compensation page kept a branch under an address it no longer had: its
   // text never went out and the page showed the generic one of its section.
   it('selects every dedicated text by an address that still exists', () => {
-    const addresses = [...parseEntries(readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8')).keys()];
+    const addresses = ['seo-pages.ts', 'seo-landing.ts'].flatMap((file) => (
+      [...readFileSync(path.resolve(ROOT, 'services', 'seo', file), 'utf-8').matchAll(/canonicalPath: ['"`]([^'"`]+)/g)].map((match) => match[1])
+    ));
     const branches = [...pluginSource.matchAll(/else if \(canonicalPath\.startsWith\('(\/[^']+\/[^']+[^/'])'\)\)/g)].map((match) => match[1]);
     expect(branches.length).toBeGreaterThan(20);
-    // Built without an entry in seo-pages.ts: the quiz tab and the crossings index.
+    // Built without an entry of their own: the quiz tab and the crossings index.
     const elsewhere = ['/calcola-stipendio/quiz-stipendio', '/guida-frontaliere/tempi-attesa-dogana'];
     expect(branches.filter((branch) => !addresses.some((address) => address.startsWith(branch)))).toEqual(elsewhere);
   });
