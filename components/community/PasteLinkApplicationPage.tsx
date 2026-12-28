@@ -1,3 +1,4 @@
+import { AssistedApplicationExitQuestion } from '@/components/community/AssistedApplicationExitQuestion';
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Ban, Check, Loader2, Play } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
@@ -78,6 +79,9 @@ export default function PasteLinkApplicationPage({
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const checkoutRunRef = useRef(0);
+  const [exitQuestionRequested, setExitQuestionRequested] = useState(false);
+  const paymentSubmittedRef = useRef(false);
+  const paymentUncertainRef = useRef(false);
   // Each check has a number and remembers its link: an answer for another link, or for a check that is over, is dropped.
   const previewRunRef = useRef(0);
   const linkRef = useRef(link);
@@ -109,6 +113,10 @@ export default function PasteLinkApplicationPage({
     setRedirectUrl(null);
   }, []);
 
+  const offerExitQuestion = () => {
+    if (posting && !paymentSubmittedRef.current && !paymentUncertainRef.current) setExitQuestionRequested(true);
+  };
+
   /** Forget the preview, the order under way, the checkout and the card form: whatever was payable is no longer. */
   const dropPreview = useCallback(() => {
     previewRunRef.current += 1;
@@ -121,6 +129,7 @@ export default function PasteLinkApplicationPage({
 
   // «Not this one?»: the field comes back with the old link selected, the focus in it, and nothing payable left.
   const changeLink = () => {
+    offerExitQuestion();
     focusInputRef.current = true;
     dropPreview();
   };
@@ -147,6 +156,7 @@ export default function PasteLinkApplicationPage({
   const startCheckout = useCallback(async (found: ExternalPostingPreview) => {
     if (!authUser?.getIdToken) return;
     const run = ++checkoutRunRef.current;
+    setExitQuestionRequested(false);
     setPayError(null);
     void preloadSumUpPaymentWidget('sumup');
     try {
@@ -168,6 +178,7 @@ export default function PasteLinkApplicationPage({
       const amountCents = result.amountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS;
       trackAssistedApplicationEvent('checkout_started', eventContext(found.jobId, { price_eur_cents: amountCents, details: 'tap' }));
       if ('resumePaidOrder' in result && result.resumePaidOrder === true) {
+        paymentUncertainRef.current = true;
         window.location.assign(result.url);
         return;
       }
@@ -280,6 +291,10 @@ export default function PasteLinkApplicationPage({
 
   const handlePaymentResponse = useCallback((type: string) => {
     if (!payment) return;
+    if (type === 'invalid' && !paymentUncertainRef.current) paymentSubmittedRef.current = false;
+    if (type === 'success' || isAssistedPaymentStartedResponse(type) || type === 'fail' || type === 'error' || type === 'timeout') {
+      paymentUncertainRef.current = true;
+    }
     if (type === 'success') {
       setPaying(true);
       trackAssistedApplicationEvent('assisted_application_order_confirmed', eventContext(payment.jobId, {
@@ -330,6 +345,7 @@ export default function PasteLinkApplicationPage({
 
   return (
     <div className={`mx-auto w-full px-4 ${posting ? 'paste-link-payment-clearance max-w-xl pt-3' : 'max-w-[1120px] pt-6 sm:pt-10'}`} data-bottom-overlay={showPayment ? 'paste-link-payment' : undefined} data-testid="paste-link-page">
+      {exitQuestionRequested && <AssistedApplicationExitQuestion />}
       <div className={!posting && video ? 'grid items-start gap-8 lg:grid-cols-2 lg:gap-12' : undefined}>
         <div className={posting ? 'min-w-0' : 'min-w-0 max-w-2xl'}>
           <header>
@@ -544,6 +560,7 @@ export default function PasteLinkApplicationPage({
             {redirectUrl ? (
               <a
                 href={redirectUrl}
+                onClick={() => { paymentUncertainRef.current = true; }}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-3 text-center text-sm font-semibold text-on-accent shadow-stripe-sm hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 data-testid="paste-link-continue"
               >
@@ -559,8 +576,15 @@ export default function PasteLinkApplicationPage({
                     locale={locale}
                     onResponse={handlePaymentResponse}
                     onError={() => setPayError(t('jobBoard.assisted.checkoutError'))}
-                    onSubmitStart={() => setPayError(null)}
-                    onClose={resetPayment}
+                    onSubmitStart={() => {
+                      paymentSubmittedRef.current = true;
+                      setExitQuestionRequested(false);
+                      setPayError(null);
+                    }}
+                    onClose={() => {
+                      offerExitQuestion();
+                      resetPayment();
+                    }}
                     onRetry={() => { if (posting) void startCheckout(posting); }}
                     error={payError}
                     busy={paying}

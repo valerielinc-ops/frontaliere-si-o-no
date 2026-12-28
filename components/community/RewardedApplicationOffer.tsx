@@ -269,7 +269,7 @@ export interface RewardedApplicationOfferProps {
    * (no-reward copy), whose click calls `onContinue`.
    */
   onUnavailable: (reason: string, info?: RewardedOfferUnavailableInfo) => void | Promise<RewardedDirectHandoffOutcome>;
-  onDismiss?: () => void;
+  onDismiss?: (unpaidChoice?: boolean) => void;
   /** Hide the surface while retaining its parent payment order for recovery. */
   dismissed?: boolean;
   /**
@@ -467,7 +467,7 @@ export default function RewardedApplicationOffer({
         ...(choice?.unifiedCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {}),
       });
     }
-    onDismiss?.();
+    onDismiss?.(phaseRef.current === 'choice' && !paidOfferSeen);
   };
   const dismissFromBackdrop = useApplicationOfferBackdropDismiss(dismiss);
 
@@ -1288,7 +1288,7 @@ export default function RewardedApplicationOffer({
           />
           <button
             type="button"
-            onClick={onDismiss}
+            onClick={() => onDismiss?.()}
             className={secondaryButtonClass}
             data-testid="rewarded-application-offer-close"
           >
@@ -1321,7 +1321,7 @@ export default function RewardedApplicationOffer({
           </button>
           <button
             type="button"
-            onClick={onDismiss}
+            onClick={() => onDismiss?.()}
             className={secondaryButtonClass}
             data-testid="rewarded-application-offer-close"
           >
@@ -1362,7 +1362,7 @@ export default function RewardedApplicationOffer({
           </button>
           <button
             type="button"
-            onClick={onDismiss}
+            onClick={() => onDismiss?.()}
             className={secondaryButtonClass}
             data-testid="rewarded-application-offer-close"
           >

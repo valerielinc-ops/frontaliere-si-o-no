@@ -209,6 +209,8 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'assisted_application_choose_paid',
   // The paid choice shown at "Candidati" closed with neither path taken.
   'assisted_application_choice_dismissed',
+  'assisted_application_exit_question_view',
+  'assisted_application_exit_reason',
   'rewarded_application_offer_viewed',
   'rewarded_ad_opt_in',
   'rewarded_ad_granted',
@@ -703,6 +705,19 @@ export function shouldSuppressAssistedApplicationEvent(): boolean {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
   const userAgent = navigator.userAgent || '';
   return isCrawlerVisitorAgent(userAgent) || isLikelyBot();
+}
+
+/** The exit question sends only its fixed response, with origin-only page context. */
+export function trackAssistedApplicationExitQuestion(reason?: 'price' | 'trust' | 'self' | 'unclear' | 'skip'): void {
+  if (shouldSuppressAssistedApplicationEvent()) return;
+  Analytics.trackExperimentEvent(
+    reason ? 'assisted_application_exit_reason' : 'assisted_application_exit_question_view',
+    {
+      ...(reason ? { reason } : {}),
+      page_location: window.location.origin + '/',
+      page_referrer: '',
+    },
+  );
 }
 
 /** Emit the shared funnel shape without sending PII or free-form job text. */

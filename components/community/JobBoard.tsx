@@ -1,3 +1,4 @@
+import { AssistedApplicationExitQuestion } from '@/components/community/AssistedApplicationExitQuestion';
 import { JOB_META_LABELS, jobMetaLocale } from '@/services/jobMetaLabels';
 import { renderJobDescriptionContent } from '@/build-plugins/shared/jobDescriptionContent';
 import { useConciergeProposalAction } from '@/hooks/useConciergeProposalAction';
@@ -3385,12 +3386,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const assistedPromotedOrdersRef = useRef(new Set<string>());
  const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string; amountCents: number } | null>(null);
  const [sumUpPaymentBusy, setSumUpPaymentBusy] = useState(false);
+ const [exitQuestionRequested, setExitQuestionRequested] = useState(false);
+ const checkoutNavigationStartedRef = useRef(false);
  const [sumUpPaymentDismissed, setSumUpPaymentDismissed] = useState(false);
  const [sumUpPaymentRecoveryStatus, setSumUpPaymentRecoveryStatus] = useState<'idle' | 'checking' | 'pending'>('idle');
  const [sumUpPaymentExpiredCheckoutId, setSumUpPaymentExpiredCheckoutId] = useState<string | null>(null);
  const [sumUpPaymentWidgetResetKey, setSumUpPaymentWidgetResetKey] = useState(0);
  const sumUpPaymentRecoveryStatusRef = useRef<'idle' | 'checking' | 'pending'>('idle');
  const sumUpPaymentSubmissionLockRef = useRef(false);
+ const hasUnresolvedPayment = useCallback(() => sumUpPaymentSubmissionLockRef.current
+  || sumUpPaymentRecoveryStatusRef.current !== 'idle'
+  || checkoutNavigationStartedRef.current, []);
  const sumUpPaymentWidgetResetKeyRef = useRef(0);
  const sumUpPaymentResponseTimeoutRef = useRef<number | null>(null);
  const clearSumUpPaymentResponseTimeout = useCallback(() => {
@@ -3456,6 +3462,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   sumUpPaymentRecoveryRequestRef.current += 1;
   assistedCheckoutInFlightRef.current = false;
   assistedPaymentStartedRef.current = false;
+  checkoutNavigationStartedRef.current = false;
   // Whatever closes or replaces an offer also drops the sign-in it was waiting for.
   clearAssistedCheckoutAuthResume();
   assistedResumeJobRef.current = null;
@@ -8962,6 +8969,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (assistedCheckoutBusy || assistedCheckoutInFlightRef.current
    || (sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current !== 'idle')) return;
   setSumUpPaymentDismissed(false);
+  setExitQuestionRequested(false);
   setSumUpPaymentExpiredCheckoutId(null);
   setCardSetupExpiredCheckoutId(null);
   clearSumUpPaymentResponseTimeout();
@@ -9064,6 +9072,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     assistedCheckoutTimingRef.current.functionMs = Math.round(performance.now() - functionStartedAt);
    }
    if ('resumePaidOrder' in result && result.resumePaidOrder === true) {
+    checkoutNavigationStartedRef.current = true;
     assistedCheckoutInFlightRef.current = false;
     setAssistedCheckoutBusy(false);
     setSumUpPaymentBusy(false);
@@ -9101,6 +9110,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    }
    assistedCheckoutInFlightRef.current = false;
    setAssistedCheckoutBusy(false);
+   checkoutNavigationStartedRef.current = true;
    window.location.assign(result.url);
   } catch (error) {
    if (!isCurrentRequest()) return;
@@ -9334,8 +9344,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    return;
   }
   if (sumUpPaymentBusy) return;
-  invalidateAssistedCheckout();
- }, [invalidateAssistedCheckout, sumUpPaymentBusy]);
+  const eligible = !hasUnresolvedPayment() && !rewardedApplicationFreeChosen;
+  if (invalidateAssistedCheckout() && eligible) setExitQuestionRequested(true);
+ }, [hasUnresolvedPayment, invalidateAssistedCheckout, sumUpPaymentBusy, rewardedApplicationFreeChosen]);
 
  // The payment of the order is under way or done: back to the order page, which waits for the server to
  // record it (the webhook), not for this callback.
@@ -10628,6 +10639,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      const payment = activeSumUpPayment;
      if (!payment || !widgetContext || !isCurrentAssistedCardWidget(widgetContext) || sumUpPaymentSubmissionLockRef.current
       || sumUpPaymentRecoveryStatusRef.current !== 'idle') return false;
+     setExitQuestionRequested(false);
      sumUpPaymentSubmissionLockRef.current = true;
      updateSumUpPaymentRecoveryStatus('checking');
 
@@ -10679,6 +10691,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     href={activeCheckoutRedirect.url}
     onClick={() => {
      assistedPaidChosenRef.current = true;
+     checkoutNavigationStartedRef.current = true;
      if (checkoutContinueEventContext) {
       trackAssistedApplicationEvent('assisted_application_choose_paid', checkoutContinueEventContext);
      }
@@ -10764,9 +10777,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
     onChooseExternal={handleAssistedExternal}
     onChoosePaid={boardFallbackSingleScreen ? retryUnifiedCheckout : handleAssistedPaid}
     onClose={() => {
+     const eligible = !hasUnresolvedPayment() && !rewardedApplicationFreeChosen;
      if (!invalidateAssistedCheckout()) return;
      setAssistedApplicationJob(null);
      setAssistedOfferSource('experiment');
+     if (eligible) setExitQuestionRequested(true);
     }}
     paidLoading={sumUpPaymentBusy || (!boardFallbackSingleScreen && assistedCheckoutBusy)
      || (sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatus !== 'idle')}
@@ -10812,9 +10827,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
     jobDetails={assistedApplicationJobDetails(rewardedApplicationJob)}
     onContinue={handleRewardedApplicationContinue}
     onUnavailable={handleRewardedApplicationUnavailable}
-    onDismiss={() => {
+    onDismiss={(unpaidChoice) => {
+     const eligible = unpaidChoice && !hasUnresolvedPayment() && !rewardedApplicationFreeChosen;
      if (!invalidateAssistedCheckout()) return;
      setRewardedApplicationJob(null);
+     if (eligible) setExitQuestionRequested(true);
     }}
     dismissed={sumUpPaymentDismissed}
     resumed={rewardedApplicationResumed}
@@ -13007,6 +13024,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {authPendingNoticeJsx}
 
  {sumUpPaymentRecoveryBannerJsx}
+ {exitQuestionRequested && <AssistedApplicationExitQuestion />}
  {assistedApplicationOfferJsx}
  {rewardedApplicationOfferJsx}
 
@@ -13165,6 +13183,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {authPendingNoticeJsx}
 
  {sumUpPaymentRecoveryBannerJsx}
+ {exitQuestionRequested && <AssistedApplicationExitQuestion />}
  {assistedApplicationOfferJsx}
  {rewardedApplicationOfferJsx}
 
@@ -14149,6 +14168,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </Suspense>
  )}
  {sumUpPaymentRecoveryBannerJsx}
+ {exitQuestionRequested && <AssistedApplicationExitQuestion />}
  {spontaneousOfferJsx}
 
  {/* Expandable filter panel — uses max-h transition to prevent CLS */}

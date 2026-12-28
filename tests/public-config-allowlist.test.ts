@@ -52,4 +52,8 @@ describe('public config allowlist', () => {
   it('exposes the nonsecret assisted-application payment provider hint', () => {
     expect(PUBLIC_CONFIG_KEYS).toContain('ASSISTED_APPLICATION_PAYMENT_PROVIDER');
   });
+
+  it('exposes the exit question switch', () => {
+    expect(PUBLIC_CONFIG_KEYS).toContain('ASSISTED_APPLICATION_EXIT_QUESTION');
+  });
 });

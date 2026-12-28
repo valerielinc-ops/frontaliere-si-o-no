@@ -298,9 +298,8 @@ describe('assisted application JobBoard handoff', () => {
     expect(offer).toContain("|| sumUpPaymentRecoveryStatus !== 'idle'");
     expect(offer).toContain('paidOfferSeen={rewardedApplicationFreeChosen}');
     // Closing the choice invalidates the pending checkout and clears its state.
-    expect(offer).toMatch(
-      /onDismiss=\{\(\) => \{\s*if \(!invalidateAssistedCheckout\(\)\) return;\s*setRewardedApplicationJob\(null\);\s*\}\}/,
-    );
+    const dismiss = offer.slice(offer.indexOf('onDismiss='), offer.indexOf('dismissed='));
+    expect(dismiss).toMatch(/if \(!invalidateAssistedCheckout\(\)\) return;\s*setRewardedApplicationJob\(null\);/);
   });
 
   it('resumes a free choice straight to the Offerwall, and loads the offers ahead of the click', () => {
