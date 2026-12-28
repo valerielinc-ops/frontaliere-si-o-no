@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 803,
+  "crawlerCount": 804,
   "groups": {
     "10": [
       "atec-personal",
@@ -107,6 +107,7 @@
       "sanatorium-kilchberg",
       "servicekuhn-ch",
       "shieldtec",
+      "sig-geneve",
       "sika",
       "stadt-luzern",
       "suchthilfe-region-basel",
@@ -1492,6 +1493,7 @@
     "siegfried": "data/jobs/by-crawler/siegfried.json",
     "siemens": "data/jobs/by-crawler/siemens.json",
     "siemens-healthineers": "data/jobs/by-crawler/siemens-healthineers.json",
+    "sig-geneve": "data/jobs/by-crawler/sig-geneve.json",
     "sigma-tech": "data/jobs/by-crawler/sigma-tech.json",
     "sika": "data/jobs/by-crawler/sika.json",
     "sintetica": "data/jobs/by-crawler/sintetica.json",
@@ -1662,5 +1664,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:2cf387d07db3164c2a6e66fa4f44ce731b5658d472bd030dbb3c452b83f9f607"
+  "digest": "sha256:23761e3b25123c7f42a17f52860271366f0c517206bb4a124544e94de190c086"
 }

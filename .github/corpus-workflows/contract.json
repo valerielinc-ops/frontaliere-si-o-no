@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "505f8118e4b046633f96403411c2051a3a71f388",
-  "sourceCommitVerified": true,
+  "sourceCommit": "b80da746b45f641e90d046e5e68f5756b6e8e560",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "505f8118e4b046633f96403411c2051a3a71f388"
+    "sourceCommit": "b80da746b45f641e90d046e5e68f5756b6e8e560"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 803,
+  "crawlerCount": 804,
   "crawlerRosterCardinality": {
-    "sourceCommit": "505f8118e4b046633f96403411c2051a3a71f388",
+    "sourceCommit": "b80da746b45f641e90d046e5e68f5756b6e8e560",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 803
+    "crawlerCount": 804
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:2cf387d07db3164c2a6e66fa4f44ce731b5658d472bd030dbb3c452b83f9f607",
+    "rosterDigest": "sha256:23761e3b25123c7f42a17f52860271366f0c517206bb4a124544e94de190c086",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -647,6 +647,7 @@
     "scripts/update-siegfried-jobs.mjs",
     "scripts/update-siemens-healthineers-jobs.mjs",
     "scripts/update-siemens-jobs.mjs",
+    "scripts/update-sig-geneve-jobs.mjs",
     "scripts/update-sigma-tech-jobs.mjs",
     "scripts/update-sika-jobs.mjs",
     "scripts/update-sintio-ch-jobs.mjs",
@@ -1316,8 +1317,8 @@
     {
       "file": "crawler-group-12.yml",
       "sourceLogic": "crawler-group-12-logic.yml",
-      "sourceSha256": "4524fb8ee756e51b94b5e6f35f3aa09ca0fa1256d3eebc1f62e69f14a891721e",
-      "artifactSha256": "c986f00b8028cee0d8952812abef234ccabd8b4069d3c2e389e72a3d40d1b32a",
+      "sourceSha256": "42e45bd197596c923944a7c22a7265b30ee500d5b4f0f8db1e03ab307a74a94a",
+      "artifactSha256": "a82467d2e0baea8c10e9e24d1c345612d946224ebe7e81d0001377a46672bd1c",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-sgm",
@@ -1354,7 +1355,8 @@
         "hausmanager-ch",
         "dionea",
         "p4b-ch",
-        "shieldtec"
+        "shieldtec",
+        "sig-geneve"
       ]
     },
     {
