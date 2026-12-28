@@ -5,7 +5,11 @@
  * heating and sheet-metal fitters, and office staff, internships, factory
  * workers and gardeners had no hub at all.
  */
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { _resetCareerJobsAggregateCache, aggregateCareerLandings } from '../build-plugins/careerJobsAggregate';
 import {
   SECTOR_HUB_KEYS,
   jobMatchesSector,
@@ -89,6 +93,33 @@ describe('apprenticeships and internships are two hubs', () => {
       const word = kind === 'internship' ? roleTitles.INTERNSHIP_WORD : roleTitles.APPRENTICESHIP_WORD;
       expect(kind, title).not.toBeNull();
       expect(word.test(title), `${title}: the word filter drops it`).toBe(true);
+    }
+  });
+});
+
+describe('the internship guide of Lugano', () => {
+  it('leaves out apprentices, even when the source marks them as interns', () => {
+    const root = mkdtempSync(join(tmpdir(), 'stage-lugano-'));
+    const seen = new Date(Date.now() - 2 * 86_400_000).toISOString();
+    const jobs = [
+      ['Stagista marketing', 'FULL_TIME'],
+      ['Assistente comunicazione', 'INTERN'],
+      ['Apprendista cuoco AFC', 'INTERN'],
+      ['Lernende Kauffrau EFZ', 'INTERN'],
+    ].map(([title, employmentType], index) => ({
+      ...ad(title), id: `guide-${index}`, slug: `guide-${index}`, employmentType,
+      url: `https://example.com/${index}`, addressLocality: 'Lugano', datePosted: seen, postedDate: seen, crawledAt: seen,
+    }));
+    try {
+      mkdirSync(join(root, 'data'));
+      writeFileSync(join(root, 'data/jobs.json'), JSON.stringify(jobs));
+      _resetCareerJobsAggregateCache();
+      const { liveCount, featured } = aggregateCareerLandings(root, Date.now())['stage-lugano'];
+      expect(featured.map((job) => job.title).sort()).toEqual(['Assistente comunicazione', 'Stagista marketing']);
+      expect(liveCount).toBe(2);
+    } finally {
+      _resetCareerJobsAggregateCache();
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });

@@ -23,6 +23,7 @@ import { readJobsArrayStrict } from './shared/readJobsDatasetStrict';
 
 import * as fs from 'node:fs';
 import * as np from 'node:path';
+import { classifyTrainingRole } from '../scripts/lib/training-role.mjs';
 import {
   CAREER_LOCALES,
   type CareerLocale,
@@ -467,13 +468,17 @@ function buildPublicSectorSnapshot(
  * Stage / internships — Lugano area.
  *
  * Matches on `employmentType === 'INTERN'` (case-insensitive) OR title regex
- * across the 4 locale variants. Scopes to Lugano locality.
+ * across the 4 locale variants. Scopes to Lugano locality. Many sources mark
+ * their apprentices as INTERN: a title that names an apprenticeship wins, as in
+ * the `stage` and `apprendistato` hubs.
  */
 function buildInternshipSnapshot(jobs: readonly JobRecord[], now: number): CareerJobsSnapshot {
   const matches: JobRecord[] = [];
   for (const job of jobs) {
     const et = (job.employmentType ?? '').toUpperCase();
-    const isIntern = et === 'INTERN' || INTERN_TITLE_REGEX.test(jobTitleHaystack(job));
+    const title = jobTitleHaystack(job);
+    const training = classifyTrainingRole(title);
+    const isIntern = training ? training === 'internship' : et === 'INTERN' || INTERN_TITLE_REGEX.test(title);
     if (!isIntern) continue;
     const city = jobCityString(job);
     if (!LUGANO_AREA_REGEX.test(city)) continue;
