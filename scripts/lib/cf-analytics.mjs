@@ -116,6 +116,9 @@ export async function cfGraphQL(
     fetchImpl,
     timeoutMs,
   );
+  if (Number.isInteger(res?.status) && res.status >= 400) {
+    throw cfHttpError(`Cloudflare GraphQL returned HTTP ${res.status}.`, res.status);
+  }
   if (!json) throw new Error(`Cloudflare GraphQL returned non-JSON (HTTP ${res.status}).`);
   if (json.errors && json.errors.length) {
     throw new Error(`Cloudflare GraphQL error: ${json.errors.map((e) => e.message).join('; ')}`);
@@ -267,6 +270,17 @@ query($zone:String!,$limit:Int!,$filter:ZoneHttpRequestsAdaptiveGroupsFilter_Inp
   }}
 }`;
 
+const GOOGLEBOT_PATHS_QUERY = `
+query($zone:String!,$limit:Int!,$filter:ZoneHttpRequestsAdaptiveGroupsFilter_InputObject){
+  viewer{ zones(filter:{zoneTag:$zone}){
+    httpRequestsAdaptiveGroups(limit:$limit,filter:$filter,orderBy:[count_DESC]){
+      count dimensions{ clientRequestPath }
+    }
+  }}
+}`;
+const GOOGLEBOT_WINDOW_MS = 60 * 60 * 1000;
+const GOOGLEBOT_MAX_SPLIT_DEPTH = 1;
+
 // See fetchErrorDiagnostics(). The three extra dimensions (hour, origin status, cache
 // outcome) were verified against the live zone before any code was written on top of them:
 // the adaptive dataset exposes all three, returning e.g.
@@ -380,6 +394,95 @@ export async function fetchErrorPaths(token, zoneId, opts = {}) {
     path: r.dimensions.clientRequestPath,
     count: r.count,
   }));
+}
+
+/**
+ * Fetch Googlebot's successful page paths over contiguous windows no wider
+ * than one hour. A saturated hour is split once into two half-hour windows;
+ * if either half is still capped, or any response is incomplete, the entire
+ * call throws so callers can keep the previous readThrough and send using the
+ * ordinary ordering. Returned observations carry the end of their complete
+ * window (exclusive, rounded back one millisecond) as `readAt`.
+ *
+ * Cloudflare documents that HTTP 200 may still include GraphQL errors and that
+ * each dataset has a per-query record cap. `cfGraphQL` rejects those errors;
+ * this function treats a full 10k row result as saturated rather than as a
+ * complete inventory.
+ *
+ * @param {string} token CF API token (Analytics:Read)
+ * @param {string} zoneId resolved zone tag
+ * @param {object} opts
+ * @param {Date|string} opts.since inclusive start
+ * @param {Date|string} opts.until exclusive end
+ * @param {typeof fetch} [opts.fetchImpl=fetch]
+ * @param {(ms:number)=>Promise<void>} [opts.sleepImpl] retry delay override
+ * @param {(message:string)=>void} [opts.log] retry logger override
+ * @returns {Promise<Array<{path:string,readAt:string}>>}
+ */
+export async function fetchGooglebotPaths(token, zoneId, opts = {}) {
+  const fetchImpl = opts.fetchImpl ?? fetch;
+  const since = new Date(opts.since).getTime();
+  const until = new Date(opts.until).getTime();
+  const maxRange = MAX_SWEEP_LOOKBACK_HOURS * GOOGLEBOT_WINDOW_MS;
+  if (!Number.isFinite(since) || !Number.isFinite(until) || since >= until || until - since > maxRange) {
+    throw new Error('Invalid Cloudflare Googlebot observation window.');
+  }
+
+  const readWindow = async (from, to, depth = 0) => {
+    const filter = {
+      datetime_geq: new Date(from).toISOString(),
+      datetime_lt: new Date(to).toISOString(),
+      clientRequestHTTPHost: DEFAULT_ZONE_NAME,
+      userAgent_like: '%Googlebot/2.1%',
+      edgeResponseStatus: 200,
+    };
+    const data = await withCfRetry(
+      () => cfGraphQL(token, GOOGLEBOT_PATHS_QUERY, {
+        zone: zoneId,
+        limit: CF_ANALYTICS_MAX_ROWS,
+        filter,
+      }, fetchImpl),
+      {
+        label: 'Cloudflare Googlebot paths',
+        token,
+        sleepImpl: opts.sleepImpl,
+        log: opts.log,
+      },
+    );
+    const zones = data?.viewer?.zones;
+    if (!Array.isArray(zones) || zones.length !== 1) {
+      throw new Error('Cloudflare Googlebot query returned no unique matching zone.');
+    }
+    const rows = zones[0]?.httpRequestsAdaptiveGroups;
+    if (!Array.isArray(rows)) throw new Error('Cloudflare Googlebot query returned an incomplete path result.');
+    if (rows.length >= CF_ANALYTICS_MAX_ROWS) {
+      if (depth >= GOOGLEBOT_MAX_SPLIT_DEPTH || to - from <= 60_000) {
+        throw new Error('Cloudflare Googlebot query remained saturated after splitting.');
+      }
+      const middle = Math.floor((from + to) / 2);
+      if (middle <= from || middle >= to) throw new Error('Cloudflare Googlebot window cannot be split further.');
+      return [
+        ...(await readWindow(from, middle, depth + 1)),
+        ...(await readWindow(middle, to, depth + 1)),
+      ];
+    }
+    const readAt = new Date(to - 1).toISOString();
+    return rows.map((row) => {
+      const path = row?.dimensions?.clientRequestPath;
+      if (typeof path !== 'string' || !path.startsWith('/')
+        || !Number.isFinite(Number(row?.count)) || Number(row.count) <= 0) {
+        throw new Error('Cloudflare Googlebot query returned a malformed path row.');
+      }
+      return { path, readAt };
+    });
+  };
+
+  const observations = [];
+  for (let from = since; from < until; from += GOOGLEBOT_WINDOW_MS) {
+    const to = Math.min(until, from + GOOGLEBOT_WINDOW_MS);
+    observations.push(...await readWindow(from, to));
+  }
+  return observations;
 }
 
 /**

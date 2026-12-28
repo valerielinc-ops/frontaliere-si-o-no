@@ -4,6 +4,7 @@ import {
   cfGraphQL,
   fetchErrorDiagnostics,
   fetchErrorPaths,
+  fetchGooglebotPaths,
   resolveZoneId,
   sweepErrorPathsWindowed,
 } from '../scripts/lib/cf-analytics.mjs';
@@ -85,6 +86,109 @@ describe('Cloudflare analytics fetch injection', () => {
       },
     ]);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('queries complete one-hour Googlebot windows with the documented host, agent and status filters', async () => {
+    const fetchImpl = vi.fn(async () => response(graphqlBody([
+      { count: 2, dimensions: { clientRequestPath: '/cerca-lavoro-zurigo/a/' } },
+    ])));
+
+    await expect(fetchGooglebotPaths('token', 'zone-1', {
+      since: '2026-12-26T10:00:00.000Z',
+      until: '2026-12-26T11:00:00.000Z',
+      fetchImpl: asFetch(fetchImpl),
+    })).resolves.toEqual([{
+      path: '/cerca-lavoro-zurigo/a/', readAt: '2026-12-26T10:59:59.999Z',
+    }]);
+
+    const request = JSON.parse(fetchImpl.mock.calls[0][1]?.body as string);
+    expect(request.variables).toMatchObject({
+      zone: 'zone-1',
+      limit: 10_000,
+      filter: {
+        datetime_geq: '2026-12-26T10:00:00.000Z',
+        datetime_lt: '2026-12-26T11:00:00.000Z',
+        clientRequestHTTPHost: 'frontaliereticino.ch',
+        userAgent_like: '%Googlebot/2.1%',
+        edgeResponseStatus: 200,
+      },
+    });
+  });
+
+  it('splits a saturated hour into two halves and uses only the complete responses', async () => {
+    const saturated = Array.from({ length: 10_000 }, (_, i) => ({
+      count: 1,
+      dimensions: { clientRequestPath: `/saturated/${i}/` },
+    }));
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(response(graphqlBody(saturated)))
+      .mockResolvedValueOnce(response(graphqlBody([
+        { count: 2, dimensions: { clientRequestPath: '/first-half/' } },
+      ])))
+      .mockResolvedValueOnce(response(graphqlBody([
+        { count: 3, dimensions: { clientRequestPath: '/second-half/' } },
+      ])));
+
+    await expect(fetchGooglebotPaths('token', 'zone-1', {
+      since: '2026-12-26T10:00:00.000Z',
+      until: '2026-12-26T11:00:00.000Z',
+      fetchImpl: asFetch(fetchImpl),
+    })).resolves.toEqual([
+      { path: '/first-half/', readAt: '2026-12-26T10:29:59.999Z' },
+      { path: '/second-half/', readAt: '2026-12-26T10:59:59.999Z' },
+    ]);
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    const filters = fetchImpl.mock.calls.map((call) => JSON.parse(call[1]?.body as string).variables.filter);
+    expect(filters.map((filter) => [filter.datetime_geq, filter.datetime_lt])).toEqual([
+      ['2026-12-26T10:00:00.000Z', '2026-12-26T11:00:00.000Z'],
+      ['2026-12-26T10:00:00.000Z', '2026-12-26T10:30:00.000Z'],
+      ['2026-12-26T10:30:00.000Z', '2026-12-26T11:00:00.000Z'],
+    ]);
+  });
+
+  it('rejects HTTP 200 GraphQL errors, incomplete path rows and a still-saturated half-window', async () => {
+    const errors = vi.fn(async () => response({
+      data: graphqlBody([]).data,
+      errors: [{ message: 'query failed' }],
+    }));
+    await expect(fetchGooglebotPaths('token', 'zone-1', {
+      since: '2026-12-26T10:00:00.000Z', until: '2026-12-26T11:00:00.000Z', fetchImpl: asFetch(errors),
+    })).rejects.toThrow(/GraphQL error/);
+
+    const malformed = vi.fn(async () => response(graphqlBody([
+      { count: 1, dimensions: { clientRequestPath: null } },
+    ])));
+    await expect(fetchGooglebotPaths('token', 'zone-1', {
+      since: '2026-12-26T10:00:00.000Z', until: '2026-12-26T11:00:00.000Z', fetchImpl: asFetch(malformed),
+    })).rejects.toThrow(/malformed path row/);
+
+    const saturatedRows = Array.from({ length: 10_000 }, () => ({
+      count: 1, dimensions: { clientRequestPath: '/cap/' },
+    }));
+    const saturatedHalfRows = Array.from({ length: 10_000 }, () => ({
+      count: 1, dimensions: { clientRequestPath: '/cap-half/' },
+    }));
+    const stillSaturated = vi.fn()
+      .mockResolvedValueOnce(response(graphqlBody(saturatedRows)))
+      .mockResolvedValueOnce(response(graphqlBody(saturatedHalfRows)));
+    await expect(fetchGooglebotPaths('token', 'zone-1', {
+      since: '2026-12-26T10:00:00.000Z', until: '2026-12-26T11:00:00.000Z', fetchImpl: asFetch(stillSaturated),
+    })).rejects.toThrow(/remained saturated/);
+    expect(stillSaturated).toHaveBeenCalledTimes(2);
+  });
+
+  it('retries transient Cloudflare HTTP errors without accepting any response rows', async () => {
+    const unavailable = vi.fn(async () => response(graphqlBody([
+      { count: 1, dimensions: { clientRequestPath: '/must-not-be-accepted/' } },
+    ]), 503));
+    await expect(fetchGooglebotPaths('token', 'zone-1', {
+      since: '2026-12-26T10:00:00.000Z',
+      until: '2026-12-26T11:00:00.000Z',
+      fetchImpl: asFetch(unavailable),
+      sleepImpl: async () => {},
+      log: () => {},
+    })).rejects.toMatchObject({ status: 503 });
+    expect(unavailable).toHaveBeenCalledTimes(3);
   });
 
   it('caps the row limit and the single-query lookback at Cloudflare limits', async () => {
