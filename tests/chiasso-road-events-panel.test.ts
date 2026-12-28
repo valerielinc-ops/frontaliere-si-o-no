@@ -180,6 +180,23 @@ describe('Chiasso public road-events panel', () => {
     expect(html).not.toContain('<li');
   });
 
+  it('never claims "no queues" from a notice whose validity cannot be read', () => {
+    const works = a2('A2 Lugano -> Chiasso tra Balerna e Coldrerio Situazione: problemi di traffico cantiere');
+    expect(render([works], 'it')).toContain('L’USTRA non segnala code');
+
+    for (const boundary of [{ validTo: 'not-a-date' }, { validFrom: 'not-a-date' }, { validTo: '' }]) {
+      const output = render([{ ...works, ...boundary }], 'it');
+      expect(output).toContain('Stato del traffico non verificabile al momento.');
+      expect(output).not.toContain('L’USTRA non segnala code');
+      // A readable queue beside it is still reported.
+      expect(render([{ ...works, ...boundary }, QUEUE], 'it')).toContain('coda (1.5 km, ');
+    }
+
+    // A boundary that already excludes the notice, or another road, settles it.
+    expect(render([{ ...works, validFrom: 'not-a-date', validTo: NOW }], 'it')).toContain('L’USTRA non segnala code');
+    expect(render([{ ...works, road: 'A13', validTo: 'not-a-date' }], 'it')).toContain('L’USTRA non segnala code');
+  });
+
   it('tolerates a slow visitor clock but not a date in the future', () => {
     expect(render([], 'it', -3)).toContain('non segnala code');
     expect(render([], 'it', -6)).toContain('non verificabile');

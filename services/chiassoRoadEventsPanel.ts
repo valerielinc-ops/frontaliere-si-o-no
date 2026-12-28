@@ -160,16 +160,17 @@ function isRevokedOrUnavailable(event: Record<string, unknown>): boolean {
   return ['revoked', 'cancelled', 'canceled', 'suspended'].includes(status);
 }
 
-function isValidNow(event: Record<string, unknown>, now: number): boolean {
+/** 'unknown': a boundary is present but unreadable, and no other one excludes the notice. */
+function validityNow(event: Record<string, unknown>, now: number): 'valid' | 'invalid' | 'unknown' {
+  let unreadable = false;
   for (const [field, boundary] of [['validFrom', 'start'], ['validTo', 'end']] as const) {
     const raw = event[field];
     if (raw === null || raw === undefined) continue;
     const timestamp = readTimestamp(raw);
-    if (timestamp === null) continue;
-    if (boundary === 'start' && timestamp > now) return false;
-    if (boundary === 'end' && timestamp <= now) return false;
+    if (timestamp === null) unreadable = true;
+    else if (boundary === 'start' ? timestamp > now : timestamp <= now) return 'invalid';
   }
-  return true;
+  return unreadable ? 'unknown' : 'valid';
 }
 
 /** compactTitle() in functions/src/astraDatex.js cuts every notice here. */
@@ -322,10 +323,12 @@ export function renderChiassoRoadEventsBody(
   let unreadable = 0;
   for (const entry of value.events) {
     const event = asRecord(entry);
-    if (event && (isRevokedOrUnavailable(event) || !isValidNow(event, now))) continue;
+    const validity = event ? validityNow(event, now) : 'unknown';
+    if (event && (isRevokedOrUnavailable(event) || validity === 'invalid')) continue;
     const notice = event ? readNotice(event, locale) : 'unreadable';
-    if (notice === 'unreadable') unreadable += 1;
-    else if (notice) notices.push(notice);
+    if (!notice) continue;
+    if (notice === 'unreadable' || validity === 'unknown') unreadable += 1;
+    else notices.push(notice);
   }
 
   // "No queues" needs every notice understood; otherwise say only what is known.
