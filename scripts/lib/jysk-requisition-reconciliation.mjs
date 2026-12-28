@@ -1,6 +1,6 @@
 import { transferSlugHistory } from './expired-jobs-archive.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
-import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import { jobDetailOwnershipRouteClaimsFor, jobDetailPathsFor } from './published-slug-stability.mjs';
 import { planJobCantonRelocations } from './job-canton-relocation-plan.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
 import { jobPostingDescriptionText } from './jsonld-jobposting.mjs';
@@ -25,6 +25,31 @@ function publicRoutePaths(job) {
   return claims.length && claims.every(({ resolved, path }) => resolved && path)
     ? new Set(claims.map(({ path }) => `${path.replace(/\/+$/, '')}/`))
     : null;
+}
+
+// A participant must prove every route, while a competing row must contribute
+// even its partial census. An unresolved canton can overlap any root for the
+// same locale/slug, but cannot occupy a different locale or slug.
+function hasCompetingHandoffRoute(rows, owner, activeRelocations) {
+  const routeIdentity = (locale, path) => {
+    const relative = path.replace(/\/+$/, '').split('/').slice(locale === 'it' ? 2 : 3).join('/');
+    return `${locale}:${relative}`;
+  };
+  const ownerClaims = jobDetailOwnershipRouteClaimsFor(owner, { expired: false });
+  const affected = [
+    ...ownerClaims.filter(({ resolved, path }) => resolved && path),
+    ...activeRelocations.map(({ locale, source }) => ({ locale, path: source })),
+  ];
+  const affectedPaths = new Set(affected.map(({ path }) => path.replace(/\/+$/, '')));
+  const affectedIdentities = new Set(affected.map(({ locale, path }) => routeIdentity(locale, path)));
+  return rows.some((row) => row !== owner && jobDetailOwnershipRouteClaimsFor(row, { expired: false })
+    .some(({ locale, slug, resolved, path }) => {
+      if (resolved && path) return affectedPaths.has(path.replace(/\/+$/, ''));
+      // The known root is used only to normalize the slug. It is not evidence
+      // that the competing row belongs to this canton.
+      const [shapedPath] = jobDetailPathsFor(locale, slug, { canton: 'AG' });
+      return Boolean(shapedPath && affectedIdentities.has(routeIdentity(locale, shapedPath)));
+    }));
 }
 
 function exactRow(rows, id, url) {
@@ -106,8 +131,7 @@ export async function reconcileJyskRequisitions({
     if (relocation.rejected.length || relocation.active.length < move.sources.length) continue;
     const directPaths = publicRoutePaths(candidate);
     if (!directPaths) continue;
-    const occupied = new Set(next.filter((row) => row !== candidate).flatMap((row) => [...(publicRoutePaths(row) || [])]));
-    if ([...directPaths].some((path) => occupied.has(path))) continue;
+    if (hasCompetingHandoffRoute(next, candidate, relocation.active)) continue;
     const servedPaths = new Set([...directPaths, ...relocation.active.map(({ source }) => source)]);
     if (routeCensus.some((paths) => [...paths].some((path) => !servedPaths.has(path)))) continue;
     kept = next;
@@ -133,12 +157,11 @@ export function validateJyskRequisitionHandoffs({ coalesced, priorJobs, finalJob
     }
     const relocation = planJobCantonRelocations({ moves: [move], activeJobs: finalJobs, archivedJobs });
     const directPaths = publicRoutePaths(owner);
-    const competingPaths = new Set(finalJobs.filter((row) => row !== owner)
-      .flatMap((row) => [...(publicRoutePaths(row) || [])]));
     const served = new Set([...(directPaths || []), ...relocation.active.map(({ source }) => source)]);
     const priorPaths = previous ? publicRoutePaths(previous) : [];
     if (relocation.rejected.length || !relocation.active.length || !directPaths || !priorPaths
-      || [...routes, ...priorPaths].some((path) => !served.has(path) || competingPaths.has(path))) {
+      || hasCompetingHandoffRoute(finalJobs, owner, relocation.active)
+      || [...routes, ...priorPaths].some((path) => !served.has(path))) {
       throw new Error(`JYSK exact requisition handoff refused for ${ownerId}: missing or competing route`);
     }
     if (previous) exemptions.push(previous);

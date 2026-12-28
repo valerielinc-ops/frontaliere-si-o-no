@@ -85,6 +85,30 @@ describe('JYSK exact requisition', () => {
     })).toThrow('missing or competing route');
   });
 
+  it('keeps resolved collisions from an incomplete competitor and scopes unresolved ownership to its locale and slug', async () => {
+    const incomplete = { ...apprentice, previousSlugsByLocale: { fr: ['///'] } };
+    // Use a historical AG alias, not the canonical target the relocation
+    // planner already checks, to exercise the independent transfer census.
+    const mixedCompetitor = { ...incomplete, previousSlugsByLocale: { ...incomplete.previousSlugsByLocale, de: ['prior-ag'] } };
+    const claims = jobDetailOwnershipRouteClaimsFor(mixedCompetitor, { expired: false });
+    expect(claims.some(({ resolved }) => !resolved)).toBe(true);
+    expect(claims.some(({ path }) => path === '/de/jobs-im-aargau/prior-ag')).toBe(true);
+    const unknownMatching = { ...apprentice, canton: '', previousSlugsByLocale: { de: ['prior-ag'] } };
+    const input = { jobs, priorJobs: jobs, observedJobs: [{ url: duplicate.url }], moves, archivedJobs: [],
+      fetchRequisition: async () => pair.requisitionId };
+    const unrelated = await reconcileJyskRequisitions({ ...input, jobs: [owner, duplicate, incomplete] });
+    expect(unrelated.coalesced).toHaveLength(1);
+    const proof = { coalesced: unrelated.coalesced, priorJobs: jobs, finalJobs: unrelated.jobs, archivedJobs: [] };
+    expect(validateJyskRequisitionHandoffs(proof)).toEqual([duplicate]);
+    for (const competitor of [mixedCompetitor, unknownMatching]) {
+      const working = [owner, duplicate, competitor];
+      expect((await reconcileJyskRequisitions({ ...input, jobs: working })).jobs).toBe(working);
+      expect(() => validateJyskRequisitionHandoffs({
+        ...proof, finalJobs: unrelated.jobs.map((row) => row.id === apprentice.id ? competitor : row),
+      })).toThrow('missing or competing route');
+    }
+  });
+
   it('keeps both records when the fresh observation or exact pair evidence is missing', async () => {
     const fetchRequisition = vi.fn(async (url) => url === owner.url ? null : pair.requisitionId);
     const input = { jobs, priorJobs: jobs, observedJobs: [{ url: duplicate.url }], moves, archivedJobs: [], fetchRequisition };
