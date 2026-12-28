@@ -647,10 +647,18 @@ describe('renderEventDetailPage', () => {
     }
   });
 
-  it.each(['TEST - Synthetic probe', 'Test Event', 'Test Veranstaltung', 'Sera privata (intern)'])(
+  it.each([
+    'TEST - Synthetic probe',
+    'test - prova',
+    'Test - Mixed case probe',
+    'Test Event',
+    'Test Veranstaltung',
+    'Sera privata (intern)',
+  ])(
     'keeps the page but omits Event JSON-LD for non-public title %s',
     (title) => {
-      const event = { ...EVENT, id: `e7:non-public:${title}`, title, startDate: '2027-01-15' };
+      const startDate = '2027-01-15';
+      const event = { ...EVENT, id: `e7:non-public:${title}`, title, startDate, endDate: startDate };
       const rendered = renderEventDetailPage({
         locale: 'it',
         event: event as never,

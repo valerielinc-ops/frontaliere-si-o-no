@@ -5631,7 +5631,8 @@ function isSourceTestRecord(title: string): boolean {
 }
 
 function isNonPublicEventTitle(title: string): boolean {
-  return isSourceTestRecord(title) || /\(intern\)/iu.test(title);
+  // Recognize mixed-case test markers for Event schema without expanding the source indexing gate.
+  return isSourceTestRecord(title) || /^test\s*-|\(intern\)/iu.test(title);
 }
 
 /**
