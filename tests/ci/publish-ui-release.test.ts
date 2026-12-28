@@ -55,14 +55,48 @@ describe('swap preflight reads', () => {
     expect(log).toHaveBeenCalledWith(expect.stringContaining(`activate preflight could not read ${key}`));
   });
 
-  it('rejects a second timeout without writing to the bucket', async () => {
-    const read = vi.fn(() => { throw timeout(); });
-    const write = vi.fn();
-    const store = { read, write };
-    await expect(readSwapPreflight(store, 'rollback', key, async () => {}, () => {}))
-      .rejects.toThrow(`rollback preflight could not read ${key} (attempt 2)`);
-    expect(read).toHaveBeenCalledTimes(2);
-    expect(write).not.toHaveBeenCalled();
+  it('aborts the rollback command after two preflight timeouts without attempting writes', () => {
+    const dir = assetsDir({
+      'timeout-rclone.mjs': `import childProcess from 'node:child_process';
+import { appendFileSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+const spawn = childProcess.spawnSync;
+childProcess.spawnSync = (command, args, options) => {
+  if (command !== 'rclone') return spawn(command, args, options);
+  appendFileSync(process.env.RCLONE_CALLS, JSON.stringify(args) + '\\n');
+  return { error: Object.assign(new Error('timed out'), { code: 'ETIMEDOUT' }), status: null };
+};
+syncBuiltinESMExports();
+`,
+    });
+    const calls = path.join(dir, 'calls.jsonl');
+    const result = spawnSync(process.execPath, [
+      '--import', path.join(dir, 'timeout-rclone.mjs'),
+      path.join(ROOT, 'scripts/ci/publish-ui-release.mjs'), 'rollback',
+    ], {
+      cwd: ROOT, encoding: 'utf8', timeout: 10_000,
+      env: {
+        ...process.env,
+        GITHUB_REF: 'refs/heads/main',
+        ROLLBACK_RELEASE: ID,
+        CF_API_TOKEN: 'test',
+        R2_ACCESS_KEY_ID: 'test',
+        R2_SECRET_ACCESS_KEY: 'test',
+        R2_S3_ENDPOINT: 'https://example.invalid',
+        R2_BUCKET: 'test-bucket',
+        RCLONE_CALLS: calls,
+      },
+    });
+
+    expect(result.error).toBeUndefined();
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/rollback preflight could not read .*\(attempt 2\).*ETIMEDOUT/);
+    const attempts = readFileSync(calls, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+    expect(attempts).toEqual([
+      ['cat', expect.stringContaining(ID)],
+      ['cat', expect.stringContaining(ID)],
+    ]);
+    expect(attempts[0]).toEqual(attempts[1]);
   });
 
   it('rejects permanent failures immediately', async () => {
