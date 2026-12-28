@@ -135,7 +135,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  calculator: {
     title: 'Frontalieri Svizzera 2026: calcolo netto',
  description: 'Frontalieri in Svizzera 2026: calcola il netto, confronta permessi G/B, guida fiscale Nuovo Accordo, LAMal, dogana. Simulatore ufficiale per nuovi e vecchi frontalieri.',
- keywords: 'frontalieri svizzera, frontalieri ticino, simulazione tasse nuovi frontalieri, vecchi frontalieri calcolo, calcolo tasse frontalieri, simulazione netto frontalieri, imposta alla fonte ticino, stipendio frontaliere svizzera, calcolo tasse frontalieri oltre 20 km, nuovo accordo frontalieri 2026',
+ keywords: 'frontalieri svizzera, frontalieri ticino, simulazione tasse nuovi frontalieri, vecchi frontalieri calcolo, calcolo tasse frontalieri, simulazione netto frontalieri, imposta alla fonte ticino, stipendio frontaliere svizzera, calcolo tasse frontalieri oltre 20 km, nuovo accordo frontalieri',
     ogTitle: 'Frontalieri Svizzera 2026: calcolo netto',
  ogDescription: 'La risorsa di riferimento per frontalieri in Svizzera: calcolo stipendio netto 2026, Nuovo Accordo fiscale, confronto permesso G/B, LAMal, dogana, oltre 700 articoli.',
  canonicalPath: '/',
@@ -406,7 +406,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'glossario-franchigia': {
  title: 'Franchigia | Glossario Frontalieri',
  description: 'Definizione di franchigia (es. 10.000€ per nuovi frontalieri): come influisce su imponibile, IRPEF e tasse complessive.',
- keywords: 'franchigia 10000 nuovi frontalieri, imponibile irpef, accordo frontalieri 2026',
+ keywords: 'franchigia 10000 nuovi frontalieri, imponibile irpef, accordo frontalieri 2020',
  ogTitle: 'Franchigia — Glossario Frontalieri',
  ogDescription: 'Cos\'è la franchigia e come influisce sulle tasse dei frontalieri.',
  canonicalPath: '/glossario-frontaliere/franchigia/',
@@ -760,7 +760,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Guida frontaliere Svizzera 2027: permesso G, tasse e dogana',
  h1: 'Frontalieri Svizzera — guida completa 2027 a permesso G, tasse, dogana e primo giorno',
  description: 'Guida frontalieri Svizzera 2027: permesso G, tasse, LAMal, dogana, auto e primo giorno. Requisiti, costi e strumenti pratici.',
- keywords: 'frontalieri svizzera, guida frontaliere svizzera, permesso g come ottenerlo, nuovo accordo frontalieri 2026, primo giorno frontaliere, dogana svizzera tempi, trasferire auto svizzera, disoccupazione frontaliere, comuni di frontiera svizzera, lamal frontalieri',
+ keywords: 'frontalieri svizzera, guida frontaliere svizzera, permesso g come ottenerlo, nuovo accordo frontalieri, primo giorno frontaliere, dogana svizzera tempi, trasferire auto svizzera, disoccupazione frontaliere, comuni di frontiera svizzera, lamal frontalieri',
  ogTitle: 'Guida frontaliere Svizzera 2027 — permesso G, tasse e dogana',
  ogDescription: 'Guida frontalieri Svizzera 2027: permesso G, tasse, LAMal, dogana e auto. Requisiti, costi e checklist pratiche per iniziare.',
  canonicalPath: '/guida-frontaliere/',
@@ -903,7 +903,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Come funziona la tassazione dei frontalieri nel 2026?",
+ "name": "Come funziona la tassazione dei frontalieri secondo il loro status fiscale?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -1119,7 +1119,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Come si calcolano le tasse per i nuovi frontalieri 2026?",
+ "name": "Quali sono i passaggi per calcolare le tasse dei nuovi frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Il calcolo segue tre fasi: prima si sottraggono i contributi sociali svizzeri (AVS 5,3%, AC 1,1%, LPP in base all'età), poi si legge l'imposta alla fonte nella tariffa ufficiale del Ticino in vigore (R, S, T o U per i nuovi frontalieri, che include già il tetto dell'80% dell'aliquota ordinaria), infine si calcola l'IRPEF italiana sul reddito convertito in EUR meno la franchigia di €10.000, detraendo il credito d'imposta per le tasse già versate in Svizzera."
@@ -2789,7 +2789,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  payslip: {
  title: 'Calcolo Imposta alla Fonte 2026 | Busta Paga Frontaliere',
  description: 'Calcolatore imposta alla fonte 2026: busta paga frontaliere Svizzera con lordo, deduzioni AVS, AC, LPP e netto. Simulazione cedolino eTax per permesso G Ticino.',
- keywords: 'simulazione tasse nuovi frontalieri, busta paga svizzera, cedolino svizzera frontaliere, calcolo stipendio netto svizzera, deduzioni AVS AC LPP, imposta alla fonte calcolo, stipendio frontaliere dettaglio, calcolatore imposte alla fonte 2026, etax ticino, calcolo imposta fonte ticino, nuovo accordo frontalieri 2026, calcolo tasse frontalieri oltre 20 km',
+ keywords: 'simulazione tasse nuovi frontalieri, busta paga svizzera, cedolino svizzera frontaliere, calcolo stipendio netto svizzera, deduzioni AVS AC LPP, imposta alla fonte calcolo, stipendio frontaliere dettaglio, calcolatore imposte alla fonte 2026, etax ticino, calcolo imposta fonte ticino, nuovo accordo frontalieri, calcolo tasse frontalieri oltre 20 km',
  ogTitle: 'Calcolatore Imposta alla Fonte 2026 | Busta Paga Frontaliere',
  ogDescription: '📄 Calcolo imposta alla fonte 2026: busta paga frontaliere Svizzera con deduzioni AVS, LPP e netto in dettaglio.',
  canonicalPath: '/calcola-stipendio/simula-busta-paga/',
@@ -2865,10 +2865,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Che cos'è il nuovo accordo frontalieri in vigore nel 2026?",
+ "name": "Che cos'è l’accordo Italia-Svizzera del 2020 sui frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "È l’accordo fiscale Italia-Svizzera entrato in vigore il 17 luglio 2023 e applicabile dal 1° gennaio 2024, non un nuovo accordo stipulato nel 2026. Distingue i vecchi frontalieri qualificati dall’articolo 9, tassati solo in Svizzera sul salario interessato, dai nuovi frontalieri fiscali: per questi ultimi imposta svizzera all’80% dell’ordinaria e imposizione italiana con credito. La sola data di assunzione non determina lo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ "text": "È l’accordo fiscale Italia-Svizzera firmato nel 2020, entrato in vigore il 17 luglio 2023 e applicabile dal 1° gennaio 2024. Distingue i vecchi frontalieri qualificati dall’articolo 9, tassati solo in Svizzera sul salario interessato, dai nuovi frontalieri fiscali: per questi ultimi imposta svizzera all’80% dell’ordinaria e imposizione italiana con credito. La sola data di assunzione non determina lo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
  {
@@ -3559,7 +3559,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Come funziona nel 2026 il nuovo accordo fiscale frontalieri?",
+ "name": "Come funziona l’accordo fiscale Italia-Svizzera per i frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -6262,7 +6262,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Quali sono i requisiti per lavorare come frontaliere in Svizzera nel 2026?",
+ "name": "Quali sono i requisiti del permesso G per i frontalieri UE/AELS?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per lavorare come frontaliere in Svizzera serve: cittadinanza UE/AELS, residenza in uno Stato UE/AELS, un contratto di lavoro con datore svizzero e il permesso G rilasciato dal Cantone. Il permesso G vale 5 anni con contratto a tempo indeterminato o superiore a un anno."
@@ -6410,7 +6410,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Qual è la differenza fiscale tra vecchi e nuovi frontalieri nel 2026?",
+ "name": "Qual è la differenza fiscale tra vecchi e nuovi frontalieri secondo l’accordo del 2020?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -6490,7 +6490,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Cosa cambia con il Nuovo Accordo del 17 luglio 2023?",
+ "name": "Quali regole fiscali si applicano dal 2024 con l’accordo del 2020?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -7275,13 +7275,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quanto pagano di tasse i frontalieri in Svizzera nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "L’imposta dipende dalla tariffa cantonale, dal reddito e dalla situazione familiare. Per i nuovi frontalieri fiscali si applica l’80% dell’ordinaria imposta alla fonte svizzera, a cui si affianca l’imposta italiana con credito. I vecchi qualificati dall’articolo 9 restano tassati solo in Svizzera sul salario interessato. Usa il tariffario dell’anno e il tuo status documentato, non una percentuale media generalizzata. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
+ { "@type": "Question", "name": "Da cosa dipendono le tasse dei frontalieri in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "L’imposta dipende dalla tariffa cantonale, dal reddito e dalla situazione familiare. Per i nuovi frontalieri fiscali si applica l’80% dell’ordinaria imposta alla fonte svizzera, a cui si affianca l’imposta italiana con credito. I vecchi qualificati dall’articolo 9 restano tassati solo in Svizzera sul salario interessato. Usa il tariffario dell’anno e il tuo status documentato, non una percentuale media generalizzata. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Qual è la differenza fra nuovi e vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Cos'è il credito d'imposta per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il credito d'imposta evita che un nuovo frontaliere paghi due volte sullo stesso stipendio: dall'IRPEF si scala l'imposta alla fonte già pagata in Svizzera. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Conserva il certificato di salario svizzero: prova l'imposta trattenuta." } },
  { "@type": "Question", "name": "Le tasse svizzere sono più basse di quelle italiane?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto dipende da reddito, situazione personale, contributi, regime fiscale e deduzioni riconosciute nei due Paesi. Per un nuovo frontaliere qualificato va considerata anche l'imposta italiana e il credito per quella svizzera; confronta il netto del tuo caso." } },
  { "@type": "Question", "name": "Come si calcola l'imposta alla fonte in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta alla fonte è una ritenuta mensile applicata dal datore di lavoro svizzero con le tabelle del Canton Ticino. Per i vecchi frontalieri: A (celibe o nubile), B (sposato, un solo reddito), C (sposato, due redditi) e H (genitore solo). Per i nuovi: R, S, T e U, pari all'80%. L'aliquota è progressiva e dipende dal reddito lordo mensile e dal numero di figli a carico." } },
  { "@type": "Question", "name": "Devo presentare la dichiarazione dei redditi in Italia da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Cosa succede se cambio datore di lavoro in Svizzera nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Il cambio di datore non comporta automaticamente la perdita del regime dei vecchi frontalieri. Contano la precedente attività come frontaliere fiscale nel periodo 31 dicembre 2018–17 luglio 2023 e il rispetto delle condizioni applicabili. Verifica con il nuovo datore la documentazione per la tariffa corretta. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
+ { "@type": "Question", "name": "Cosa succede al regime fiscale se cambio datore di lavoro in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il cambio di datore non comporta automaticamente la perdita del regime dei vecchi frontalieri. Contano la precedente attività come frontaliere fiscale nel periodo 31 dicembre 2018–17 luglio 2023 e il rispetto delle condizioni applicabili. Verifica con il nuovo datore la documentazione per la tariffa corretta. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Come si recupera l'imposta alla fonte pagata in eccesso in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Occorre distinguere un errore nella trattenuta dalla tassazione ordinaria ulteriore (TOU). Per i frontalieri fiscali dell’accordo Italia–Svizzera, la FAQ 5.3 dell’AFC esclude la TOU: superare CHF 120.000 non dà automaticamente accesso a questa procedura. Per una trattenuta errata verifica il conteggio con il datore e la procedura e i termini con l’autorità fiscale cantonale; non esiste un rimborso fisso garantito. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } }
  ]
  }
@@ -7329,7 +7329,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  pillarNuovaLegge2026: {
  title: 'Regime fiscale frontalieri 2026: cosa cambia e impatti',
  description: "Regime fiscale frontalieri nel 2026 secondo l'accordo Italia-Svizzera del 2020, requisiti dei regimi nuovo e transitorio, imposizione e credito d'imposta.",
- keywords: 'regime fiscale frontalieri nel 2026, nuovo accordo frontalieri, accordo italia svizzera 2026, tasse frontalieri 2026, nuovi frontalieri 2023, vecchi frontalieri, franchigia 10000',
+ keywords: 'regime fiscale frontalieri nel 2026, nuovo accordo frontalieri, accordo italia svizzera 2020, tasse frontalieri 2026, nuovi frontalieri 2023, vecchi frontalieri, franchigia 10000',
  ogTitle: "Regime fiscale frontalieri nel 2026 — Guida all'accordo Italia-Svizzera",
  ogDescription: 'Accordo fiscale Italia-Svizzera del 2020: regole applicate nel 2026, chi è nuovo e chi è vecchio frontaliere, tabelle IRPEF, impatto sul netto mensile.',
  canonicalPath: '/tasse-e-pensione/nuova-legge-frontalieri-2026/',

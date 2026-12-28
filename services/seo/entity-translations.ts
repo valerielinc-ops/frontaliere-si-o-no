@@ -37,15 +37,15 @@ export const WEB_APPLICATION_TRANSLATIONS: Record<string, LocaleBundle<Localized
  "Simulatore Fiscale Frontalieri": {
  en: {
  name: "Cross-Border Worker Tax Simulator",
- description: "Accurate tax calculation for cross-border workers between Switzerland and Italy under the 2026 New Agreement"
+ description: "Accurate tax calculation for cross-border workers between Switzerland and Italy under the 2020 Italy–Switzerland tax agreement"
  },
  de: {
  name: "Steuersimulator fuer Grenzgaenger",
- description: "Praezise Steuerberechnung fuer Grenzgaenger zwischen Schweiz und Italien gemaess dem Neuen Abkommen 2026"
+ description: "Steuerberechnung für Grenzgänger zwischen der Schweiz und Italien nach dem Steuerabkommen von 2020"
  },
  fr: {
  name: "Simulateur fiscal pour frontaliers",
- description: "Calcul precis des impots pour frontaliers entre Suisse et Italie selon le Nouvel Accord 2026"
+ description: "Calcul des impôts des frontaliers entre la Suisse et l’Italie selon l’accord fiscal de 2020"
  }
  },
  "Simulatore Stipendio Frontaliere": {
@@ -402,7 +402,7 @@ export const ORGANIZATION_TRANSLATIONS: Record<string, LocaleBundle<Organization
  description: "The most comprehensive resource for cross-border workers between Italy and Switzerland: tax simulator, pension, health insurance, currency exchange and practical guides.",
  knowsAbout: [
  "Cross-border worker taxation Switzerland-Italy",
- "New 2026 tax agreement",
+ "2020 Italy–Switzerland tax agreement",
  "Social security AVS/LPP",
  "Health insurance LAMal/CMB",
  "G permit and B permit",
@@ -413,7 +413,7 @@ export const ORGANIZATION_TRANSLATIONS: Record<string, LocaleBundle<Organization
  description: "Die umfassendste Ressource fuer Grenzgaenger zwischen Italien und der Schweiz: Steuersimulator, Rente, Krankenversicherung, Waehrungsumtausch und praktische Leitfaeden.",
  knowsAbout: [
  "Besteuerung Grenzgaenger Schweiz-Italien",
- "Neues Steuerabkommen 2026",
+ "Steuerabkommen von 2020 zwischen Italien und der Schweiz",
  "Sozialversicherung AHV/BVG",
  "Krankenversicherung KVG",
  "G-Bewilligung und B-Bewilligung",
@@ -424,7 +424,7 @@ export const ORGANIZATION_TRANSLATIONS: Record<string, LocaleBundle<Organization
  description: "La ressource la plus complete pour les frontaliers entre Italie et Suisse : simulateur fiscal, retraite, assurance maladie, change de devises et guides pratiques.",
  knowsAbout: [
  "Fiscalite frontaliers Suisse-Italie",
- "Nouvel accord fiscal 2026",
+ "Accord fiscal de 2020 entre l’Italie et la Suisse",
  "Prevoyance sociale AVS/LPP",
  "Assurance maladie LAMal",
  "Permis G et permis B",
