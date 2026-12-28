@@ -36,6 +36,7 @@ import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-cant
 import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
 import { htmlToText } from './hospital-custom-html-helpers.mjs';
 import { readClosedElement } from './html-balanced-element.mjs';
+import { stripPersonalJobContacts } from './strip-contact-pii.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -54,10 +55,9 @@ const USER_AGENT = 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino
 const REQUEST_DELAY_MS = 1000;
 const CHUV_ACCESS_BLOCKED = 'CHUV_ACCESS_BLOCKED';
 const ACCESS_CHALLENGE_RX = /(?:cf-chl-|challenge-platform|cf-turnstile|checking your browser|verify you are (?:a )?human|robot check|unusual traffic|access denied)/i;
-const CONTACT_HEADING_RX = /\b(?:contact|renseignements?|personne\s+de\s+contact|kontakt|ansprechperson)\b/i;
-const CONTACT_LINE_RX = /^\s*(?:personnes?\s+(?:de\s+)?contact\b|contact\b|(?:pour\s+(?:tout|plus de)\s+)?(?:renseignements?|informations?)\b|(?:t[eé]l(?:ephone)?|courriel|e[- ]?mail|fax|kontakt|ansprechperson|phone|email)\b)/i;
-const EMAIL_RX = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
-const PHONE_RX = /(?:\+41|0041)(?:[\s()./-]*0)?(?:[\s()./-]*\d){9}\b|(?<!\d)0\d{2}(?:[\s()./-]*\d){7}(?!\d)/;
+const DIRECT_CONTACT_LINE_RX = /^\s*(?:personnes?\s+(?:de\s+)?contact|contact(?:\s+(?:person|personne))?|votre\s+contact|kontakt(?:person)?|ansprechperson|t[eé]l(?:[eé]phone)?|courriel|e[- ]?mail|fax|phone|email)\s*[:：]\s*\S.*$/i;
+const FUNCTION_CONTACT_LINE_RX = /^\s*informations?\s+sur\s+la\s+fonction\b(?=.*\b(?:monsieur|madame|m\.|mme)\b)(?=.*(?:\bt[eé]l(?:[eé]phone)?\b|\bcourriel\b|\be[- ]?mail\b|@)).*$/i;
+const NAMED_CONTACT_WITH_DETAILS_RX = /^\s*(?:Pour\s+(?:tout|plus de)\s+renseignements?\s*,?\s*)?(?:contacter|Contacter|contactez|Contactez|appeler|Appeler|t[eé]léphoner|T[eé]léphoner)(?:\s+à)?\s+(?:(?:Monsieur|Madame|M\.|Mme)\s+)?[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]+(?:\s+[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]+){1,2}\b(?=.*(?:\bt[eé]l(?:[eé]phone)?\b|\bcourriel\b|\be[- ]?mail\b|@|\+41|\b0\d{2}\b)).*$/u;
 
 /* ── Postal code map for CHUV locations (mostly VD) ────────── */
 
@@ -252,40 +252,20 @@ export function extractChuvDetailDescription(html = '') {
     .replace(/<h1\b[\s\S]*?<\/h1>/gi, ' ')
     .replace(/<div[^>]*\bclass="job_classifications"[\s\S]*?(?=<h2\b)/i, ' ')
     .replace(/<div[^>]*\bclass="[^"]*\bbottomlinks\b[\s\S]*$/i, ' ');
-  const withoutContactSections = stripChuvContactSections(body);
-  const publicText = htmlToText(withoutContactSections)
-    .split(/\r?\n/)
-    .filter((line) => !CONTACT_LINE_RX.test(line) && !EMAIL_RX.test(line) && !PHONE_RX.test(line))
-    .join(' ');
-  return normalizeSpace(publicText);
+  const contactSafeBody = stripChuvDirectContactBlocks(body);
+  return normalizeSpace(stripPersonalJobContacts(htmlToText(contactSafeBody), 'fr'));
 }
 
-/** Remove contact sections and direct contact lines before the public body is saved. */
-function stripChuvContactSections(html = '') {
-  const headingRx = /<h([2-6])\b[^>]*>[\s\S]*?<\/h\1\s*>/gi;
-  const ranges = [];
-  let active = null;
-  let match;
-  while ((match = headingRx.exec(html)) !== null) {
-    const level = Number(match[1]);
-    if (active && level <= active.level) {
-      ranges.push([active.start, match.index]);
-      active = null;
-    }
-    if (!active && CONTACT_HEADING_RX.test(htmlToText(match[0]))) {
-      active = { start: match.index, level };
-    }
-  }
-  if (active) ranges.push([active.start, html.length]);
-  if (!ranges.length) return html;
-
-  let result = '';
-  let cursor = 0;
-  for (const [start, end] of ranges) {
-    result += html.slice(cursor, start);
-    cursor = end;
-  }
-  return result + html.slice(cursor);
+/** Remove explicit personal-contact paragraphs while retaining generic application copy. */
+function stripChuvDirectContactBlocks(html = '') {
+  return html.replace(/<p\b[^>]*>[\s\S]*?<\/p\s*>/gi, (paragraph) => {
+    const text = normalizeSpace(htmlToText(paragraph));
+    return DIRECT_CONTACT_LINE_RX.test(text)
+      || FUNCTION_CONTACT_LINE_RX.test(text)
+      || NAMED_CONTACT_WITH_DETAILS_RX.test(text)
+      ? ' '
+      : paragraph;
+  });
 }
 
 /**

@@ -84,23 +84,29 @@ describe('fetchAllChuvJobs — only a source body above the floor is published',
     expect(job.validThrough).toBeUndefined();
   });
 
-  it('removes contact sections, names, phone numbers, and email addresses', async () => {
+  it('removes personal contact details and keeps generic application instructions', async () => {
     const html = `<html><body><div class="job_description"><h1>Infirmier-ère en médecine interne</h1>
       <p>${text(SOURCE_WORDS.length)}</p>
-      <h2>Contact</h2><p>Personne de contact : Exemple Fictif</p>
+      <h2>Contact et envoi de candidature</h2>
+      <p>Pour postuler, utilisez le bouton de candidature en ligne.</p>
+      <p>La procédure comment postuler en ligne explique les étapes.</p>
+      <p>Personne de contact : Exemple Fictif</p>
       <p>Téléphone : +41 00 000 00 00</p><p>Courriel : contact@example.invalid</p>
+      <p>Pour une difficulté technique, contactez l'Unité recrutement à recrutement@example.invalid.</p>
     </div></body></html>`;
     const [job] = await stubChuv(html);
 
     expect(job.description).toContain('unité de soins aigus');
-    expect(job.description).not.toMatch(/Exemple Fictif|\+41|example\.invalid/i);
+    expect(job.description).toContain('Contact et envoi de candidature');
+    expect(job.description).toContain('comment postuler en ligne');
+    expect(job.description).toContain('recrutement@example.invalid');
+    expect(job.description).not.toMatch(/Exemple Fictif|\+41|contact@example\.invalid/i);
   });
 
   it('removes contact lines even when the source has no contact heading', () => {
     const description = extractChuvDetailDescription(`<div class="job_description">
       <p>${text(SOURCE_WORDS.length)}</p>
-      <p>Pour tout renseignement, contacter Exemple Fictif</p>
-      <p>+41 00 000 00 00</p>
+      <p>Pour tout renseignement, contacter Exemple Fictif, téléphone : +41 00 000 00 00.</p>
     </div>`);
 
     expect(description).toContain('unité de soins aigus');
