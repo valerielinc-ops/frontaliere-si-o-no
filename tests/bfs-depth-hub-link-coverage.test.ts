@@ -112,23 +112,23 @@ describe('border-comuni hub links every comune the plugin emits (#5434)', () => 
 
   it('groups the full index by province', () => {
     expect(html).toContain('data-border-municipality-index="1"');
-    expect(html).toContain('>CO ');
-    expect(html).toContain('>VA ');
+    expect(html).toContain('>Como (4)</th>');
+    expect(html).toContain('>Varese (3)</th>');
   });
 
   it('keeps the compact list form instead of rendering a card for every comune', () => {
     // MARGINAL cost, not average: the section's fixed chrome (headings, intro
     // copy, the 16 shortlist cards) dwarfs a 7-comune fixture and would make an
     // average-based assertion meaningless. What matters at 320 comuni is what
-    // ONE more comune costs, and that number separates a row (~90 B) from a
-    // card (~240 B) unambiguously.
+    // ONE more comune costs, and that number separates a table row (~150 B, with
+    // province, distance and crossing) from a card (~240 B) unambiguously.
     const bigger = buildHubPatch([
       ...MUNICIPALITIES,
       { name: 'Appiano Gentile', province: 'CO', lat: 45.735, lng: 8.978, distanceKm: 15.6, fascia: 3 },
     ] as never);
     const marginal = Buffer.byteLength(bigger) - Buffer.byteLength(html);
     expect(marginal).toBeGreaterThan(0);
-    expect(marginal).toBeLessThan(150);
+    expect(marginal).toBeLessThan(200);
   });
 });
 

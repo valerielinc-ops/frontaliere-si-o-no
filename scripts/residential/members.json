@@ -321,5 +321,13 @@
     "hosts": ["stadt-zuerich.ch"],
     "crawl": { "module": "scripts/lib/stadtspital-zuerich-job-parser.mjs", "export": "crawlStadtspitalZuerichForResidentialStore" },
     "maxRequests": 300
+  },
+  {
+    "member": "ville-de-geneve",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["geneve.ch"],
+    "crawl": { "module": "scripts/lib/ville-de-geneve-job-parser.mjs", "export": "fetchAllVilleDeGeneveJobs" },
+    "maxRequests": 200
   }
 ]

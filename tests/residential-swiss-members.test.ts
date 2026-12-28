@@ -16,6 +16,7 @@ import {
   crawlStadtspitalZuerichForResidentialStore,
   fetchAllStadtspitalZuerichJobs,
 } from '../scripts/lib/stadtspital-zuerich-job-parser.mjs';
+import { fetchAllVilleDeGeneveJobs, villeDeGeneveListingUrl } from '../scripts/lib/ville-de-geneve-job-parser.mjs';
 import { loadResidentialMembers } from '../scripts/residential/members.mjs';
 import { recordMember, replayCrawl } from '../scripts/residential/page-store.mjs';
 
@@ -59,10 +60,19 @@ const serveCity = (refs: string[]) => (url: string) => {
   return ref ? html(AD.replace(/51726/g, ref)) : new Response('', { status: 404 });
 };
 
+// ---- Ville de Genève: job table + one page per ad ---------------------------------------------------------------
+const GENEVA_LISTING = read('./fixtures/ville-de-geneve/listing.html');
+const GENEVA_AD = read('./fixtures/ville-de-geneve/detail.html');
+const serveGeneva = (url: string) => {
+  if (url === villeDeGeneveListingUrl(0)) return html(GENEVA_LISTING);
+  return url.startsWith('https://www.geneve.ch/administration-municipale/offres-emploi/') ? html(GENEVA_AD) : new Response('', { status: 404 });
+};
+
 const MEMBERS: Array<[string, Crawl, Crawl, (url: string) => Response, number]> = [
   // member, crawl on the Mac, crawl on the VM, source, requests of a full run
   ['ksml', fetchAllKsmlJobs as Crawl, fetchAllKsmlJobs as Crawl, serveKsml, 3],
   ['stadtspital-zuerich', crawlStadtspitalZuerichForResidentialStore as Crawl, fetchAllStadtspitalZuerichJobs as Crawl, serveCity(['49951', '17521', '49867']), 4],
+  ['ville-de-geneve', fetchAllVilleDeGeneveJobs as Crawl, fetchAllVilleDeGeneveJobs as Crawl, serveGeneva, 4], // robots.txt, the table and two ads
 ];
 
 let dir: string;
@@ -107,7 +117,7 @@ describe('recording on the Mac, reading on the VM', () => {
 
     expect(await replayCrawl({ entry: entry as never, stageDir: dir, crawl: recordCrawl as never }))
       .toMatchObject({ hits: total, misses: 0, networkAttempts: 0, jobs: 2, error: null });
-  });
+  }, 30_000);
 
   it.each(MEMBERS)('%s: the VM crawl reads the store and sends nothing; the member is not an egress suspect', async (name, recordCrawl, vmCrawl, serve, total) => {
     await recordMember({ entry: entryOf(name) as never, crawl: recordCrawl as never, stageDir: dir, realFetch: recorderFetch(serve), ...noWait });
@@ -137,6 +147,8 @@ describe('recording on the Mac, reading on the VM', () => {
     };
 
     requests.length = 0;
+    // The VM is another process: it has read no robots.txt yet.
+    clearPoliteFetchStateForTests();
     const gate = vmGate(name);
     setResidentialStoreGate(gate);
     expect(await suspectsAfter()).toEqual([]);
