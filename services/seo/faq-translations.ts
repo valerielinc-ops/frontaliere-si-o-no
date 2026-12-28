@@ -4832,8 +4832,36 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
       "q": "Qu’est-ce que l’IRPEF et pourquoi concerne-t-il aussi les frontaliers ?",
       "a": "L’IRPEF est l’impôt italien sur le revenu des personnes physiques. Il concerne le salaire suisse des nouveaux frontaliers fiscaux, car l’accord prévoit une imposition italienne avec crédit pour l’impôt suisse. Le salaire des anciens admissibles selon l’article 9 reste imposé seulement en Suisse. Une date d’embauche ne suffit pas à déterminer le régime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
     }
-  }
+  },
 
+ "Quanto ha versato il Ticino nel 2026?": {
+ en: {
+ q: "How much did Ticino pay in 2026?",
+ a: "On 18 December 2026, the Region of Lombardy reported that Canton Ticino would pay CHF 50,221,177 for tax year 2025, previously withheld as a precaution. This figure relates to tax year 2025, not the overall 2026 compensation total. Source checked 28 December 2026: https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/"
+ },
+ de: {
+ q: "Wie viel hat das Tessin 2026 überwiesen?",
+ a: "Am 18. Dezember 2026 meldete die Region Lombardei, dass der Kanton Tessin CHF 50.221.177 für das Steuerjahr 2025 überweisen werde; dieser Betrag war vorsorglich zurückbehalten worden. Die Zahl betrifft das Steuerjahr 2025, nicht die Gesamtsumme des Ausgleichs 2026. Quelle, geprüft am 28. Dezember 2026: https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/"
+ },
+ fr: {
+ q: "Quel montant le Tessin a-t-il versé en 2026 ?",
+ a: "Le 18 décembre 2026, la Région Lombardie a indiqué que le Canton du Tessin verserait CHF 50 221 177 pour l’année fiscale 2025, somme auparavant retenue par précaution. Ce montant concerne l’année fiscale 2025, et non le total des compensations de 2026. Source vérifiée le 28 décembre 2026 : https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/"
+ }
+ },
+ "Quante aziende del Ticino stanno assumendo?": {
+ en: {
+ q: "How many companies in Ticino are hiring?",
+ a: "The number changes with active listings. This page lists employers with the most current ads, filtered to listings with a known location in Ticino and deduplicated by employer identity."
+ },
+ de: {
+ q: "Wie viele Unternehmen im Tessin stellen derzeit ein?",
+ a: "Die Zahl ändert sich mit den aktiven Stellenanzeigen. Diese Seite listet Arbeitgeber mit den meisten aktuellen Anzeigen, beschränkt auf Anzeigen mit bekanntem Ort im Tessin und nach Arbeitgeberidentität zusammengefasst."
+ },
+ fr: {
+ q: "Combien d’entreprises recrutent au Tessin ?",
+ a: "Le nombre varie selon les offres actives. Cette page présente les employeurs qui ont le plus d’annonces en cours, filtrées aux annonces dont le lieu au Tessin est connu et dédupliquées selon l’identité de l’employeur."
+ }
+ },
 };
 
 /** Verified, locale-specific homepage FAQ copy. The Italian keys must exactly

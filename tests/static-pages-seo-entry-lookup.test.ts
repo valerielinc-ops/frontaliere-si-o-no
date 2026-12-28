@@ -231,6 +231,26 @@ describe('seo source files parse contract (real files)', () => {
     }
   });
 
+  it('keeps dedicated editorial startsWith routes backed by canonical SEO entries', () => {
+    const src = readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8');
+    const entries = parseEntries(src);
+    const required = [
+      '/tasse-e-pensione/ristorni-fiscali',
+      '/vivere-in-ticino/aziende-svizzera-italiana',
+    ];
+    for (const routePrefix of required) {
+      expect(
+        [...entries.keys()].some((canonicalPath) => canonicalPath === `${routePrefix}/`),
+        `dedicated editorial route ${routePrefix} must exist as a canonicalPath`,
+      ).toBe(true);
+      expect(
+        pluginSource.includes(`sourcePathForContent.startsWith('${routePrefix}')`)
+          || pluginSource.includes(`canonicalPath.startsWith('${routePrefix}')`),
+        `dedicated editorial route ${routePrefix} must be selected by the static page plugin`,
+      ).toBe(true);
+    }
+  });
+
   it('describes civil holidays as dated schedules with no unsupported ticket or performer metadata', () => {
     for (const key of ['holidays', 'holidaysDe']) {
       const metadata = SEO_PAGES_METADATA[key] as { structuredData?: Record<string, any>[] };

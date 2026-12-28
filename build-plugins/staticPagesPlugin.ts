@@ -4671,10 +4671,42 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Completare il quiz dà punti esperienza nel profilo; con tutte le risposte corrette si sblocca l'obiettivo del punteggio pieno.`,
  `<p class="s-tTvoK-">Fonti normative: <a class="s-OsohZU" href="${estvHomeUrl}" rel="noopener">Amministrazione federale delle contribuzioni (AFC)</a> · <a class="s-OsohZU" href="https://www.agenziaentrate.gov.it/portale/" rel="noopener">Agenzia delle Entrate</a> · Accordo CH-IT 23.12.2020 (RS 0.642.045.43)</p>`,
  );
- } else if (canonicalPath.startsWith('/tasse-e-pensione/calcola-ristorni')) {
+ } else if (canonicalPath.startsWith('/tasse-e-pensione/ristorni-fiscali')) {
+ const ristorniCopy = {
+  it: {
+   heading: 'Ristorni: chi versa e chi riceve', year: 'Anno fiscale', amount: 'Importo annunciato', source: 'Fonte e data',
+   related: 'Altri approfondimenti:', article1: 'guida ai ristorni fiscali', article2: 'lo scontro tra Ticino e Lombardia sui ristorni',
+   rules: 'I Cantoni Ticino, Grigioni e Vallese versano all’Italia una compensazione pari al 40% del gettito fiscale riferito ai vecchi frontalieri dell’articolo 9 dell’Accordo del 23 dicembre 2020. L’aliquota resta al 40% fino all’anno fiscale 2033. I beneficiari sono i Comuni italiani di confine, non i lavoratori. Per i nuovi frontalieri assunti dal 17 luglio 2023 l’imposta svizzera alla fonte è l’80% di quella ordinaria: una regola distinta dai ristorni.',
+   news: 'Il 18 dicembre 2026 Regione Lombardia e Cantone Ticino hanno firmato una lettera d’intenti e istituito un tavolo tecnico, con l’obiettivo di raggiungere un’intesa entro aprile 2027. La Regione ha indicato che il Ticino procederà al versamento dell’importo 2025, sospeso in via cautelativa.', checked: 'verificato il 28 dicembre 2026',
+  },
+  en: {
+   heading: 'Tax compensation: who pays and who receives it', year: 'Tax year', amount: 'Announced amount', source: 'Source and date',
+   related: 'Related articles:', article1: 'guide to tax compensation', article2: 'the Ticino-Lombardy dispute over compensation',
+   rules: 'The Cantons of Ticino, Graubünden and Valais pay Italy compensation equal to 40% of tax revenue from former frontier workers covered by Article 9 of the Agreement of 23 December 2020. The rate remains 40% through tax year 2033. Italian border municipalities receive the funds, not workers. For people hired as new frontier workers from 17 July 2023, Swiss withholding tax is 80% of the ordinary rate; this is separate from the compensation.',
+   news: 'On 18 December 2026, Lombardy and Canton Ticino signed a letter of intent and set up a technical panel, aiming for an agreement by April 2027. Lombardy reported that Ticino would pay the announced 2025 amount, which had been withheld as a precaution.', checked: 'checked 28 December 2026',
+  },
+  de: {
+   heading: 'Grenzgänger-Ausgleich: Wer zahlt und wer erhält ihn?', year: 'Steuerjahr', amount: 'Angekündigter Betrag', source: 'Quelle und Datum',
+   related: 'Weitere Beiträge:', article1: 'Erklärung zum Grenzgänger-Ausgleich', article2: 'der Streit zwischen Tessin und Lombardei um den Ausgleich',
+   rules: 'Die Kantone Tessin, Graubünden und Wallis zahlen Italien einen Ausgleich von 40 % der Steuererträge aus ehemaligen Grenzgängern nach Artikel 9 des Abkommens vom 23. Dezember 2020. Der Satz bleibt bis zum Steuerjahr 2033 bei 40 %. Empfänger sind italienische Grenzgemeinden, nicht die Arbeitnehmenden. Für ab dem 17. Juli 2023 neu eingestellte Grenzgänger beträgt die Schweizer Quellensteuer 80 % des ordentlichen Satzes; diese Regel ist vom Ausgleich getrennt.',
+   news: 'Am 18. Dezember 2026 unterzeichneten die Lombardei und der Kanton Tessin eine Absichtserklärung und setzten eine technische Arbeitsgruppe ein; eine Einigung ist bis April 2027 angestrebt. Die Lombardei meldete, dass das Tessin den angekündigten Betrag für 2025 überweisen werde, der vorsorglich zurückbehalten worden war.', checked: 'geprüft am 28. Dezember 2026',
+  },
+  fr: {
+   heading: 'Compensation fiscale : qui paie et qui en bénéficie ?', year: 'Année fiscale', amount: 'Montant annoncé', source: 'Source et date',
+   related: 'À lire aussi :', article1: 'guide sur la compensation des frontaliers', article2: 'le différend Tessin-Lombardie sur la compensation',
+   rules: 'Les cantons du Tessin, des Grisons et du Valais versent à l’Italie une compensation égale à 40 % des recettes fiscales provenant des anciens frontaliers visés par l’article 9 de l’Accord du 23 décembre 2020. Le taux reste à 40 % jusqu’à l’année fiscale 2033. Les bénéficiaires sont les communes italiennes frontalières, pas les travailleurs. Pour les nouveaux frontaliers engagés à partir du 17 juillet 2023, l’impôt suisse à la source correspond à 80 % du taux ordinaire ; cette règle est distincte de la compensation.',
+   news: 'Le 18 décembre 2026, la Lombardie et le Canton du Tessin ont signé une lettre d’intention et créé une table technique, avec l’objectif d’un accord d’ici avril 2027. La Lombardie a indiqué que le Tessin verserait le montant annoncé pour 2025, retenu auparavant par précaution.', checked: 'vérifié le 28 décembre 2026',
+  },
+ }[locale as 'it' | 'en' | 'de' | 'fr'];
  editorialBlocks.push(
- `Il tracker dei ristorni monitora i compensi finanziari che il Canton Ticino versa ai comuni italiani di confine per compensare i costi sostenuti a favore dei frontalieri residenti: circa il 40 % dell'imposta alla fonte è restituito ai comuni entro 20 km dal confine.`,
- `Con l'Accordo del 2020, la quota dei ristorni è destinata a diminuire progressivamente man mano che l'Italia assume la tassazione concorrente. I comuni più interessati sono quelli della fascia dei 20 km dalla frontiera.`,
+ `<h2 class="s-o3IET6">${ristorniCopy.heading}</h2>`,
+ `<p>${ristorniCopy.rules}</p>`,
+ `<p>${locale === 'en' ? 'Tax rules source' : locale === 'de' ? 'Quelle zu den Steuerregeln' : locale === 'fr' ? 'Source des règles fiscales' : 'Fonte normativa'}: <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">${locale === 'en' ? 'Swiss Federal Tax Administration, Italy-Switzerland agreement factsheet' : locale === 'de' ? 'Eidgenössische Steuerverwaltung, Merkblatt zum Abkommen Schweiz-Italien' : locale === 'fr' ? 'Administration fédérale des contributions, fiche sur l’accord Suisse-Italie' : 'AFC, scheda informativa sull’Accordo Italia-Svizzera'}</a>; ${ristorniCopy.checked}.</p>`,
+ `<h2 class="s-o3IET6">${locale === 'en' ? 'Latest announced amount' : locale === 'de' ? 'Letzter angekündigter Betrag' : locale === 'fr' ? 'Dernier montant annoncé' : 'Ultimo importo comunicato'}</h2>`,
+ `<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="text-left">${ristorniCopy.year}</th><th class="text-left">${ristorniCopy.amount}</th><th class="text-left">${ristorniCopy.source}</th></tr></thead><tbody><tr><th class="text-left" scope="row">2025</th><td>CHF 50.221.177</td><td><a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">${locale === 'en' ? 'Region of Lombardy, 18 December 2026' : locale === 'de' ? 'Region Lombardei, 18. Dezember 2026' : locale === 'fr' ? 'Région Lombardie, 18 décembre 2026' : 'Regione Lombardia, 18 dicembre 2026'}</a>; ${ristorniCopy.checked}</td></tr></tbody></table></div>`,
+ `<h2 class="s-o3IET6">${locale === 'en' ? 'What happened in 2026' : locale === 'de' ? 'Was 2026 geschah' : locale === 'fr' ? 'Ce qui s’est passé en 2026' : 'Che cosa è successo nel 2026'}</h2>`,
+ `<p>${ristorniCopy.news} <a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">${locale === 'en' ? 'Region of Lombardy, 18 December 2026' : locale === 'de' ? 'Region Lombardei, 18. Dezember 2026' : locale === 'fr' ? 'Région Lombardie, 18 décembre 2026' : 'Regione Lombardia, 18 dicembre 2026'}</a>; ${ristorniCopy.checked}.</p>`,
+ `<p>${ristorniCopy.related} <a href="/articoli-frontaliere/ristorni-fiscali-frontaliere/">${ristorniCopy.article1}</a> · <a href="/articoli-frontaliere/ristorni-frontalieri-scontro-ticino-lombardia-tassa-salute/">${ristorniCopy.article2}</a>.</p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/festivita-ticino')) {
  editorialBlocks.push(

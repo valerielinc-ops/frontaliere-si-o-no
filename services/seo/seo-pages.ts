@@ -4471,28 +4471,24 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  ristorni: {
- title: 'Ristorni Fiscali Frontalieri 2026: Come Funziona il 40%',
- description: 'Ristorni fiscali frontalieri: come funziona la compensazione del 40% prevista dall\'Accordo fino all\'anno fiscale 2033, chi la versa e per quali lavoratori.',
+ title: 'Ristorni fiscali: importo 2025 e regole',
+ description: 'Ristorni fiscali: CHF 50.221.177 per l’anno fiscale 2025, comunicati il 18 dicembre 2026. Chi versa il 40%, chi lo riceve e cosa è successo nel 2026.',
  keywords: 'ristorni fiscali frontalieri, compensi fiscali svizzera italia, ristorni comuni italiani, ristorni como varese, ristorni frontalieri importo',
  ogTitle: 'Ristorni Fiscali Frontalieri | Come Funzionano',
- ogDescription: 'Come funziona la compensazione del 40% ai sensi dell\'Accordo, fino all\'anno fiscale 2033.',
+ ogDescription: 'CHF 50.221.177 per l’anno fiscale 2025: importo comunicato il 18 dicembre 2026 e regole dei ristorni fiscali.',
  canonicalPath: '/tasse-e-pensione/ristorni-fiscali/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Dataset",
- "name": "Ristorni Fiscali Frontalieri per Comune",
+ "name": "Ristorni fiscali del Ticino, anno fiscale 2025",
  "url": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/`,
- "description": "Statistiche sui ristorni fiscali versati ai comuni italiani di frontiera",
- "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
- "isBasedOn": [{ "@type": "CreativeWork", "name": "Legge n. 83/2023 - Nuovo Accordo Fiscale Italia-Svizzera", "url": "https://www.gazzettaufficiale.it/eli/id/2023/07/10/23G00098/sg" }],
- "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "temporalCoverage": "2020/2026",
+ "description": "Importo dei ristorni del Cantone Ticino relativo all’anno fiscale 2025, annunciato dalla Regione Lombardia il 18 dicembre 2026 e verificato il 28 dicembre 2026.",
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Regione Lombardia: lettera d’intenti e ristorni frontalieri", "url": "https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" }],
+ "temporalCoverage": "2025/2025",
+ "creator": { "@type": "Organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "variableMeasured": [
- { "@type": "PropertyValue", "name": "Importo ristorni", "value": "EUR per comune italiano di frontiera" },
- { "@type": "PropertyValue", "name": "Andamento storico", "value": "Trend annuale importi versati" },
- { "@type": "PropertyValue", "name": "Confronto provinciale", "value": "Distribuzione per provincia (Como, Varese, VCO)" },
- { "@type": "PropertyValue", "name": "Totale annuo", "value": "Somma complessiva ristorni versati" }
+ { "@type": "PropertyValue", "name": "Importo annunciato", "value": "CHF 50,221,177" }
  ],
  "distribution": [{ "@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/` }]
  },
