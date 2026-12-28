@@ -255,6 +255,56 @@ export async function orderWithSalaryEstimate({ order, write, fetchImpl = fetch,
   return { order: { ...(order || {}), ...written }, salary };
 }
 
+const SITE_ORIGIN = 'https://frontaliereticino.ch';
+const JOB_BOARD_ROOT_BY_LOCALE = {
+  it: '/cerca-lavoro-ticino/',
+  en: '/en/find-jobs-ticino/',
+  de: '/de/jobs-tessin/',
+  fr: '/fr/trouver-emploi-tessin/',
+};
+const siteJobUrlCache = new Map();
+
+/**
+ * Resolve our own site's published job URL (`https://frontaliereticino.ch/...`) for an indexed `jobId`.
+ * Returns `''` when the job has no published detail JSON or no site path. Cached per `(jobId, locale)`.
+ */
+export async function readAssistedSiteJobUrl({ jobId, locale = 'it', fetchImpl = fetch } = {}) {
+  const cleanId = String(jobId || '').trim();
+  const cleanLocale = Object.hasOwn(JOB_BOARD_ROOT_BY_LOCALE, locale) ? locale : 'it';
+  if (!JOB_ID_RE.test(cleanId) || isExternalPostingId(cleanId)) return '';
+  const cacheKey = `${cleanId}:${cleanLocale}`;
+  if (fetchImpl === fetch && siteJobUrlCache.has(cacheKey)) {
+    return siteJobUrlCache.get(cacheKey);
+  }
+  const resolveUrl = async () => {
+    try {
+      const { detail } = await readJobDetail({ jobId: cleanId }, fetchImpl);
+      if (!detail) return '';
+      const paths = detail.publicListing?.paths;
+      const rawPath = (paths && typeof paths === 'object'
+        && (paths[cleanLocale] || paths.it || Object.values(paths).find((p) => typeof p === 'string' && p.startsWith('/')))) || '';
+      if (typeof rawPath === 'string' && rawPath.startsWith('/')) {
+        return `${SITE_ORIGIN}${rawPath}`;
+      }
+      const slug = detail.slugByLocale?.[cleanLocale] || detail.slugByLocale?.it || detail.slug;
+      if (typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,200}$/i.test(slug.trim())) {
+        return `${SITE_ORIGIN}${JOB_BOARD_ROOT_BY_LOCALE[cleanLocale]}${slug.trim()}/`;
+      }
+      return '';
+    } catch {
+      return '';
+    }
+  };
+  if (fetchImpl !== fetch) return resolveUrl();
+  const pending = resolveUrl().then((url) => {
+    if (!url) siteJobUrlCache.delete(cacheKey);
+    return url;
+  });
+  if (siteJobUrlCache.size >= 500) siteJobUrlCache.clear();
+  siteJobUrlCache.set(cacheKey, pending);
+  return pending;
+}
+
 export async function enrichAssistedApplicationOrders(orders, options = {}) {
   const list = Array.isArray(orders) ? orders : [];
   return Promise.all(list.map((order) => enrichAssistedApplicationOrder(order, options)));

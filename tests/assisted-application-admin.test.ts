@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { directRules, matchBlock } from './helpers/firestoreRulesBlock';
 import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
 
@@ -777,5 +778,50 @@ describe('handleAssistedApplicationAdmin', () => {
       submissionStatus: 'refunded',
       sumupRefundId: 'sumup_transaction_1',
     });
+  });
+
+  it('exposes both the public posting URL and the site published URL on listed orders', async () => {
+    const memory = createMemoryFirestore({
+      'assisted_applications/siteOriginOrder': {
+        jobId: 'ext-1',
+        jobUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/tecnico-schindler/',
+        orderPageUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/tecnico-schindler/?assisted_application_order_id=siteOriginOrder',
+        companyName: 'Schindler',
+        jobTitle: 'Tecnico',
+        paymentStatus: 'paid',
+        submissionStatus: 'in_progress',
+        createdAt: '2026-12-20T10:00:00.000Z',
+      },
+      'assisted_applications/externalOriginOrder': {
+        jobId: 'ext-2',
+        jobUrl: 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/4',
+        orderPageUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/impiegato-eoc/?assisted_application_order_id=externalOriginOrder',
+        companyName: 'EOC',
+        jobTitle: 'Impiegato',
+        paymentStatus: 'paid',
+        submissionStatus: 'in_progress',
+        createdAt: '2026-12-19T10:00:00.000Z',
+      },
+      'assisted_applications/siteOriginOrder/ai_drafts/current': {
+        job: { postingUrl: 'https://careers.schindler.com/job/123', applyUrl: 'https://careers.schindler.com/apply/123' },
+        channel: { type: 'successfactors', applyUrl: 'https://careers.schindler.com/apply/123' },
+      },
+    });
+    mocks.getAdminDb.mockReturnValue(memory.db);
+
+    const result = await handleAssistedApplicationAdmin(request());
+    expect(result.status).toBe(200);
+    expect(result.body.orders).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        orderId: 'siteOriginOrder',
+        publicJobUrl: 'https://careers.schindler.com/job/123',
+        publishedJobUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/tecnico-schindler/',
+      }),
+      expect.objectContaining({
+        orderId: 'externalOriginOrder',
+        publicJobUrl: 'https://recruitingapp-2761.umantis.com/Vacancies/2806/Description/4',
+        publishedJobUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/impiegato-eoc/',
+      }),
+    ]));
   });
 });
