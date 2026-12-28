@@ -4,7 +4,6 @@ import { newJobFirstSeenIso } from '../../scripts/lib/new-jobs-sitemap.mjs';
 import type { RecencyCompactJobLink } from '../jobRecencyLanding';
 import type { JobCardJob, JobCardLocale } from './jobCardHtml';
 import { renderCompactJobRows } from './compactJobRows';
-import { inlineScriptJson } from './inlineJsonScript';
 import {
   inFreshLinksGroup,
   inRotationLinksGroup,

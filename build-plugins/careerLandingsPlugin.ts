@@ -35,6 +35,7 @@
  * (`npm run build:ci`) always exercises this plugin — exit 0 required.
  */
 
+import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
 import { employerProfileHref, loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import {
@@ -747,6 +748,7 @@ export function renderSchoolCompetitions(
   const homeUrl = locale === 'it' ? '/' : `/${locale}/`;
   const jobBoardUrl = buildCareerJobBoardUrl(locale);
   const gazetteUrl = `${jobBoardUrl}${JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale]}/`;
+  const guide = publicCompetitionsLink(locale);
   const navigationCopy = CAREER_LANDING_COPY[locale]['concorsi-pubblici-lugano'];
   const breadcrumbs = [
     { label: navigationCopy.breadcrumbHome, href: homeUrl },
@@ -805,6 +807,7 @@ export function renderSchoolCompetitions(
     <div class="s-KZc0LQ">
       <a class="s-cta" href="${SCHOOL_COMPETITIONS_OFFICIAL}">${esc(copy.official)}</a>
       <p class="mt-3"><a class="underline" href="${gazetteUrl}">${esc(copy.gazette)}</a></p>
+      <p class="mt-3"><a class="underline" href="${guide.href}">${esc(guide.label)}</a></p>
     </div>
     <div class="s-KZc0LQ space-y-4">
       <p>${esc(copy.categories)}</p>
