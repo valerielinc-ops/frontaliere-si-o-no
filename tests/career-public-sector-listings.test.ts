@@ -9,7 +9,7 @@ import {
 } from '../build-plugins/careerJobsAggregate';
 import { buildCompetitionSummary, renderCareerPageForTest } from '../build-plugins/careerLandingsPlugin';
 import { CAREER_LOCALES } from '../build-plugins/careerLandingsData';
-import { buildOrphanLandingPath, type OrphanQueryCluster } from '../build-plugins/orphanQueryData';
+import { buildOrphanLandingPath, isTicinoCompetitionsQuery, type OrphanQueryCluster } from '../build-plugins/orphanQueryData';
 import { orphanQueryLandingPlugin } from '../build-plugins/orphanQueryLandingPlugin';
 
 const DAY_MS = 86_400_000;
@@ -201,6 +201,21 @@ describe('every list of competitions counts the same listings', () => {
       totalImpressions: 9, totalClicks: 0, queries: [{ query, clicks: 0, impressions: 9 }],
     };
   };
+
+  it('gives the whole list only to a search that no town or subject narrows', () => {
+    expect(isTicinoCompetitionsQuery(cluster('concorsi-pubblici-ticino', ['concors', 'pubbl'], ['ticino']))).toBe(true);
+    expect(isTicinoCompetitionsQuery(cluster('concorsi-pubblici-lugano', ['concors', 'pubbl'], ['lugano']))).toBe(false);
+    // A town or a subject in the search that the tokens left out.
+    expect(isTicinoCompetitionsQuery(cluster('concorsi-pubblici-ticino-lugano', ['concors', 'pubbl'], ['ticino']))).toBe(false);
+    expect(isTicinoCompetitionsQuery(cluster('concorsi-pubblici-ticino-infermieri', ['concors', 'pubbl'], ['ticino']))).toBe(false);
+  });
+
+  it('lists a repeated vacancy once also among those of sources not read lately', () => {
+    const old = { crawledAt: at(-10) };
+    const snapshot = snapshotFor(jobs().map((ad) => ({ ...ad, ...old })));
+    expect(snapshot.liveCount).toBe(0);
+    expect(snapshot.unverifiedNotices).toHaveLength(4);
+  });
 
   it('counts a repeated vacancy once and one body once, whatever name its ads carry', () => {
     const snapshot = snapshotFor(jobs());

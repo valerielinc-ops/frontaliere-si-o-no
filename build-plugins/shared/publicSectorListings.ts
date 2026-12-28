@@ -136,9 +136,9 @@ export function selectPublicSectorListings<T extends PublicListingInput>(
   }
   const byDeadline = (a: PublicListing<T>, b: PublicListing<T>) =>
     (a.deadline || '9999').localeCompare(b.deadline || '9999');
-  const once = new Set(withoutRepeatedBoardAds(current.map((listing) => listing.job)));
-  return {
-    current: current.filter((listing) => once.has(listing.job)).sort(byDeadline),
-    unverified: unverified.sort(byDeadline),
+  const listedOnce = (listings: PublicListing<T>[]) => {
+    const once = new Set(withoutRepeatedBoardAds(listings.map((listing) => listing.job)));
+    return listings.filter((listing) => once.has(listing.job)).sort(byDeadline);
   };
+  return { current: listedOnce(current), unverified: listedOnce(unverified) };
 }
