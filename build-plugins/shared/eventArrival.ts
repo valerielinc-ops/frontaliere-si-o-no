@@ -7,7 +7,7 @@
  * author, title and link, so the stop sentence always carries all three.
  */
 import { slugifyCrossingName } from '../../services/borderCrossingSlug';
-import { nearestOpenCrossing } from '../../services/nearestBorderCrossing';
+import { OPEN_BORDER_CROSSINGS } from '../../services/nearestBorderCrossing';
 import { haversineKm } from '../../scripts/lib/haversine.mjs';
 import { BORDER_WAIT_CROSSINGS, buildOggiPath, type BorderCrossingSlug } from '../borderWaitData';
 import { CITY_EXONYMS } from './cityExonyms';
@@ -87,18 +87,52 @@ function hasExactPoint(event: EventArrivalEvent): boolean {
   return !!event.canton && !!event.venue?.trim() && !namesATown(event.venue, event);
 }
 
+type Point = readonly [lng: number, lat: number];
+
+/**
+ * Middle line, end to end, of the two lakes with border crossings on both
+ * shores. Straight across the water Lausanne would get Saint-Gingolph and
+ * Locarno would get Zenna, both farther by land than a crossing on this side.
+ */
+const LAKE_AXES: readonly (readonly Point[])[] = [
+  // Lake Geneva, from the Mont-Blanc bridge to the mouth of the Rhone.
+  [[6.155, 46.208], [6.19, 46.28], [6.27, 46.373], [6.4, 46.42], [6.61, 46.45], [6.82, 46.425], [6.89, 46.405]],
+  // Lake Maggiore, from Sesto Calende to the mouth of the Ticino.
+  [[8.63, 45.73], [8.56, 45.9], [8.72, 46.06], [8.735, 46.105], [8.8, 46.14], [8.857, 46.157]],
+];
+
+const kmBetween = (a: Point, b: Point): number => haversineKm(a[1], a[0], b[1], b[0]);
+const side = (a: Point, b: Point, c: Point): boolean =>
+  (b[0] - a[0]) * (c[1] - a[1]) > (b[1] - a[1]) * (c[0] - a[0]);
+const segmentsCross = (a: Point, b: Point, c: Point, d: Point): boolean =>
+  side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b);
+
+/** Straight distance, or the way round the nearer end when a lake lies in between. */
+function kmAroundLakes(from: Point, to: Point): number {
+  // Crossing the middle line twice, in a bend of the lake, leads back to the same shore.
+  const lake = LAKE_AXES.find((axis) => axis.filter((point, i) => i > 0 && segmentsCross(from, to, axis[i - 1], point)).length % 2 === 1);
+  if (!lake) return kmBetween(from, to);
+  return Math.min(...[lake[0], lake[lake.length - 1]].map((end) => kmBetween(from, end) + kmBetween(end, to)));
+}
+
+function nearestCrossing(from: Point): { name: string; km: number } {
+  const ranked = OPEN_BORDER_CROSSINGS.map(({ name, lat, lng }) => ({ name, point: [lng, lat] as Point, km: kmAroundLakes(from, [lng, lat]) }));
+  const best = ranked.reduce((nearest, next) => (next.km < nearest.km ? next : nearest));
+  return { name: best.name, km: kmBetween(from, best.point) };
+}
+
 export function eventArrival(event: EventArrivalEvent, stops: SwissStopIndex): EventArrival {
   const { lat, lng } = event.geo ?? {};
   if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng)) return {};
   const arrival: EventArrival = {};
   const stop = hasExactPoint(event) ? nearestStop(lat, lng, stops) : undefined;
   if (stop) arrival.stop = stop;
-  const { crossing, distanceKm } = nearestOpenCrossing(lat, lng);
-  if (distanceKm <= MAX_CROSSING_KM) {
-    const slug = slugifyCrossingName(crossing.name);
+  const { name, km } = nearestCrossing([lng, lat]);
+  if (km <= MAX_CROSSING_KM) {
+    const slug = slugifyCrossingName(name);
     arrival.crossing = {
-      name: crossing.name,
-      km: Math.round(distanceKm),
+      name,
+      km: Math.round(km),
       ...(CROSSINGS_WITH_PAGE.has(slug) ? { slug: slug as BorderCrossingSlug } : {}),
     };
   }

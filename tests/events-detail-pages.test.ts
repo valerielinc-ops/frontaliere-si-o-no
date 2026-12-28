@@ -44,7 +44,6 @@ import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/consta
 import { stableTitleToken } from '../build-plugins/shared/titleSuffix';
 import { buildEventFactIndex, eventFacts } from '../build-plugins/shared/eventFacts';
 import { buildSwissStopIndex } from '../build-plugins/shared/eventArrival';
-import { buildMinimalRewriteDescriptions } from '../scripts/lib/event-description-fallback.mjs';
 import { parsePath } from '../services/router';
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';

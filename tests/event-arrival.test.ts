@@ -37,6 +37,15 @@ describe('event arrival facts', () => {
     expect(eventArrival({ address: street }, stops)).toEqual({});
   });
 
+  it('does not send people to a crossing on the other shore of a lake', () => {
+    const crossing = (lat: number, lng: number) => eventArrival({ geo: { lat, lng } }, buildSwissStopIndex([])).crossing?.name;
+    expect(crossing(46.169, 8.795)).toBe('Piaggio Valmara (Cannobio-Brissago)'); // Locarno
+    expect(crossing(46.143, 8.843)).toMatch(/Indemini|Dirinella/); // Vira Gambarogno, already on that shore
+    expect(crossing(46.5197, 6.6323)).toMatch(/^Vallorbe/); // Lausanne
+    expect(crossing(46.46, 6.843)).toBe('Saint-Gingolph'); // Vevey: round the end of the lake it is still the nearest
+    expect(crossing(46.213, 6.15)).toMatch(/Vallard|Ferney|Moillesulaz/); // Geneva, by the bridge
+  });
+
   it('finds the nearest stop across the edge of a grid cell', () => {
     const stops = buildSwissStopIndex([['Stessa cella', 46.9505, 7.4401], ['Oltre il bordo', 46.9399, 7.4399]]);
     expect(eventArrival({ geo: { lat: 46.9401, lng: 7.4401 }, address: { street: 'Via Prova 1' } }, stops).stop?.name).toBe('Oltre il bordo');
