@@ -231,7 +231,7 @@ function run(command, args, { input, timeoutMs = 120_000, inherit = false, okSta
     stdio: [input === undefined ? 'ignore' : 'pipe', inherit ? 'inherit' : 'pipe', inherit ? 'inherit' : 'pipe'],
   });
   if (result.error || !okStatus.includes(result.status)) {
-    throw new Error(`${command} ${args[0]} failed (${result.error?.code || result.signal || result.status}): ${String(result.stderr || '').slice(-600)}`);
+    throw new Error(`${command} ${args[0]} failed (${result.error?.code || result.signal || result.status}): ${String(result.stderr || '').slice(-600)}`, { cause: result.error });
   }
   return result.stdout ?? '';
 }
@@ -321,6 +321,22 @@ async function queueReleaseCommand() {
 
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 const logLine = (line) => console.log(`${LOG} ${line}`);
+
+/** Preflight runs before the swap clock starts and can retry an idempotent read. */
+export async function readSwapPreflight(store, phase, key, wait = sleep, log = logLine) {
+  const message = `${phase} preflight could not read ${key}`;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return store.read(key);
+    } catch (error) {
+      if (error.cause?.code !== 'ETIMEDOUT' || attempt === 2) {
+        throw new Error(`${message} (attempt ${attempt}): ${error.message}`, { cause: error });
+      }
+      log(`${message} (attempt ${attempt} timed out), retrying`);
+      await wait(1_000);
+    }
+  }
+}
 
 /** The bucket, as ui-release-swap.mjs sees it. An absent key reads as ''. */
 function bucketStore(bucket) {
@@ -438,7 +454,10 @@ async function activateCommand() {
   }
 
   // Everything slow happens before the swap window opens.
-  const live = { bootstrap: store.read(BOOTSTRAP_KEY), stylesheet: store.read(STYLESHEET_KEY) };
+  const live = {
+    bootstrap: await readSwapPreflight(store, 'activate', BOOTSTRAP_KEY),
+    stylesheet: await readSwapPreflight(store, 'activate', STYLESHEET_KEY),
+  };
   const current = parseBootstrap(live.bootstrap);
   if (!current || current.releaseId !== requireEnv('UI_BASE_RELEASE_ID')) {
     throw new Error('the live release changed while this one was being built: run the workflow again');
@@ -476,10 +495,13 @@ async function rollbackCommand() {
   const releaseId = requireEnv('ROLLBACK_RELEASE');
   if (!BUILD_ID_RX.test(releaseId)) throw new Error('ROLLBACK_RELEASE is not a release id');
   const keys = previousKeys(releaseId);
-  const next = { bootstrap: store.read(keys.bootstrap), stylesheet: store.read(keys.stylesheet) };
+  const next = {
+    bootstrap: await readSwapPreflight(store, 'rollback', keys.bootstrap),
+    stylesheet: await readSwapPreflight(store, 'rollback', keys.stylesheet),
+  };
   const target = parseBootstrap(next.bootstrap);
   if (!target || !next.stylesheet) throw new Error(`no rollback copy for release ${releaseId}`);
-  if (!store.read(`assets/releases/${target.releaseId}/index-entry.js`)) {
+  if (!await readSwapPreflight(store, 'rollback', `assets/releases/${target.releaseId}/index-entry.js`)) {
     throw new Error(`release ${target.releaseId} is no longer in the bucket`);
   }
   await swapUi({
