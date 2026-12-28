@@ -109,7 +109,7 @@ describe('shared active listing inventory', () => {
     const older = { id: 'shared-id', slug: 'older-route', title: 'Role', company: 'Employer', datePosted: daysAgo(10) };
     const newer = { ...older, slug: 'newer-route', datePosted: daysAgo(1) };
     const result = selectNormalizedActiveJobDetailRows([
-      { ...newer, expired: true, datePosted: daysAgo(0) }, older, newer,
+      { ...newer, slug: 'expired-route', expired: true, datePosted: daysAgo(0) }, older, newer,
       { id: 'fixture-row', slug: 'fixture-role', title: 'Role', company: 'Employer' },
       { id: 'foreign', slug: 'foreign-role', title: 'Role', company: 'Employer', location: 'London' },
       { id: 'reserved', slug: 'public-administration-jobs', title: 'Role', company: 'Employer' },
