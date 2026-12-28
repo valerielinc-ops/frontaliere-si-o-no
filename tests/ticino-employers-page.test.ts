@@ -58,8 +58,10 @@ describe('classifica dei datori ticinesi', () => {
     expect(ad('Officina Prova')).not.toHaveProperty('description');
   });
 
-  it('ricava il nome dalla chiave quando l’annuncio non lo scrive', () => {
-    expect(rankTicinoEmployers([ad('', { companyKey: 'officina-prova' })])).toMatchObject([{ name: 'Officina Prova', ads: 1 }]);
+  it('lascia fuori un annuncio senza nome dell’azienda, come le pagine dei datori', () => {
+    const nameless = [{ id: '1', companyKey: 'employer-without-name', url: 'https://lavoro.example/1' }, ad('  ', { companyKey: 'spazi' })];
+    expect(rankTicinoEmployers(nameless)).toEqual([]);
+    expect(rankTicinoEmployers([...nameless, ad('Officina Prova')]).map(({ name }) => name)).toEqual(['Officina Prova']);
   });
 
   it('si ferma a trenta datori', () => {
