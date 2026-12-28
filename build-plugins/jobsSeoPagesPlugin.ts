@@ -5621,26 +5621,28 @@ ${staticAnalyticsHtml}
  de: `<a href="/de/krankenkassenpraemien/">KVG-Vergleich</a>`,
  fr: `<a href="/fr/primes-assurance-maladie/">comparateur LAMal</a>`,
  };
+ // Three months to insure or to ask the canton of work for the exemption, for
+ // every cross-border worker: bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera
  const faqA2Templates: Record<string, string[]> = {
  it: [
- `I nuovi frontalieri dal 2024 devono iscriversi alla LAMal svizzera entro 3 mesi dall'inizio del lavoro. I premi variano per cantone, modello e franchigia. Confronta con il nostro ${lamalLink.it}.`,
- `Prima di firmare${co ? ` con ${co}` : ''}, sappi che dal 2024 la LAMal è obbligatoria entro 3 mesi. Il premio medio ${esc(cantonPlacePhrase(dc, 'it'))} dipende dal modello. Vedi il nostro ${lamalLink.it}.`,
- `Il ruolo <strong>${safeTitle}</strong> a ${loc} richiede la scelta tra LAMal (obbligatoria per nuovi frontalieri dal 2024) e diritto di opzione. Confronta i premi con il ${lamalLink.it}.`,
+ `Chi lavora in Svizzera come frontaliere ha tre mesi dall'inizio del lavoro per assicurarsi con la LAMal o per chiedere l'esenzione al Cantone e restare assicurato nel Paese dove abita. I premi cambiano con assicuratore, modello e franchigia. Confronta con il nostro ${lamalLink.it}.`,
+ `Prima di firmare${co ? ` con ${co}` : ''}, tieni conto di questa scadenza: entro tre mesi dall'inizio del lavoro scegli la LAMal oppure chiedi l'esenzione al Cantone dove lavori. Di regola la scelta vale finché lavori in Svizzera. Vedi il nostro ${lamalLink.it}.`,
+ `Per il ruolo <strong>${safeTitle}</strong> a ${loc} scegli entro tre mesi dall'inizio del lavoro: la LAMal, oppure l'esenzione per restare con l'assicurazione del Paese dove abiti. Confronta i premi con il ${lamalLink.it}.`,
  ],
  en: [
- `New cross-border workers since 2024 must enrol in Swiss LAMal within 3 months of starting. Premiums vary by canton, model and deductible. Compare with our ${lamalLink.en}.`,
- `Before signing${co ? ` with ${co}` : ''}, note that LAMal is mandatory within 3 months since 2024. The average premium in ${esc(dc)} depends on the model. See our ${lamalLink.en}.`,
- `The <strong>${safeTitle}</strong> role in ${loc} requires choosing between LAMal (mandatory for new cross-border workers since 2024) and the right of option. Compare premiums with our ${lamalLink.en}.`,
+ `Cross-border workers in Switzerland have three months from the start of the job to take out LAMal insurance or to ask the canton for an exemption and stay insured where they live. Premiums vary by insurer, model and deductible. Compare with our ${lamalLink.en}.`,
+ `Before signing${co ? ` with ${co}` : ''}, keep this deadline in mind: within three months of starting you choose LAMal or ask the canton where you work for an exemption. As a rule the choice holds for as long as you work in Switzerland. See our ${lamalLink.en}.`,
+ `For the <strong>${safeTitle}</strong> role in ${loc} you choose within three months of starting: LAMal, or an exemption to stay with the insurance of the country where you live. Compare premiums with our ${lamalLink.en}.`,
  ],
  de: [
- `Neue Grenzgänger seit 2024 müssen sich innerhalb von 3 Monaten nach Arbeitsbeginn bei der KVG anmelden. Die Prämien variieren nach Kanton, Modell und Franchise. Vergleichen Sie mit unserem ${lamalLink.de}.`,
- `Bevor Sie${co ? ` bei ${co}` : ''} unterschreiben: die KVG ist seit 2024 innerhalb von 3 Monaten Pflicht. Die durchschnittliche Prämie ${esc(deCantonPrep)} hängt vom Modell ab. Siehe ${lamalLink.de}.`,
- `Die Rolle <strong>${safeTitle}</strong> in ${loc} erfordert die Wahl zwischen KVG (seit 2024 Pflicht) und Optionsrecht. Vergleichen Sie die Prämien mit unserem ${lamalLink.de}.`,
+ `Wer als Grenzgänger in der Schweiz arbeitet, hat ab Arbeitsbeginn drei Monate Zeit, sich nach KVG zu versichern oder beim Kanton die Befreiung zu beantragen und im Wohnland versichert zu bleiben. Die Prämien hängen von Versicherer, Modell und Franchise ab. Vergleichen Sie mit unserem ${lamalLink.de}.`,
+ `Bevor Sie${co ? ` bei ${co}` : ''} unterschreiben, beachten Sie die Frist: Innert drei Monaten nach Arbeitsbeginn wählen Sie die KVG oder beantragen beim Arbeitskanton die Befreiung. In der Regel gilt die Wahl, solange Sie in der Schweiz arbeiten. Siehe ${lamalLink.de}.`,
+ `Für die Stelle <strong>${safeTitle}</strong> in ${loc} wählen Sie innert drei Monaten nach Arbeitsbeginn: die KVG oder die Befreiung, um im Wohnland versichert zu bleiben. Vergleichen Sie die Prämien mit unserem ${lamalLink.de}.`,
  ],
  fr: [
- `Les nouveaux frontaliers depuis 2024 doivent s'inscrire à la LAMal dans les 3 mois. Les primes varient selon canton, modèle et franchise. Comparez avec notre ${lamalLink.fr}.`,
- `Avant de signer${co ? ` chez ${co}` : ''}, notez que la LAMal est obligatoire sous 3 mois depuis 2024. La prime moyenne ${esc(frCantonPrep)} dépend du modèle. Voir notre ${lamalLink.fr}.`,
- `Le poste <strong>${safeTitle}</strong> à ${loc} impose de choisir entre LAMal (obligatoire pour les nouveaux frontaliers depuis 2024) et droit d'option. Comparez les primes via notre ${lamalLink.fr}.`,
+ `Les frontaliers qui travaillent en Suisse ont trois mois dès le début du travail pour s'assurer à la LAMal ou demander l'exemption au canton et rester assurés dans leur pays de résidence. Les primes varient selon l'assureur, le modèle et la franchise. Comparez avec notre ${lamalLink.fr}.`,
+ `Avant de signer${co ? ` chez ${co}` : ''}, notez ce délai : dans les trois mois suivant le début du travail, vous choisissez la LAMal ou demandez l'exemption au canton où vous travaillez. En règle générale, ce choix vaut tant que vous travaillez en Suisse. Voir notre ${lamalLink.fr}.`,
+ `Pour le poste <strong>${safeTitle}</strong> à ${loc}, vous choisissez dans les trois mois suivant le début du travail : la LAMal, ou l'exemption pour garder l'assurance de votre pays de résidence. Comparez les primes via notre ${lamalLink.fr}.`,
  ],
  };
  const faqHeading: Record<string, string> = { it: 'Domande frequenti', en: 'Frequently asked questions', de: 'Häufig gestellte Fragen', fr: 'Questions fréquentes' };
