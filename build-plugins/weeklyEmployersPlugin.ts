@@ -91,6 +91,7 @@ import { generateRelatedLinksBlock } from './shared/relatedLinks';
 // reached by visitors browsing employers, not one ad, which is exactly when
 // following is the natural action.
 import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceholder';
+import { employersBySector, renderEmployersBySector } from './shared/weeklyEmployersBySector';
 import { adSlotHtml, infeedAdListItemHtml } from './lib/adSlotHtml';
 import { shouldPlaceInfeedAd } from '../services/adsenseSlots';
 import {
@@ -365,6 +366,8 @@ export interface JobsSnapshot {
 export interface CityWeeklyStats {
   city: WeeklyEmployersCity;
   activeJobsCount: number;
+  /** Every employer with an active vacancy, not only the ranked ones. */
+  employersCount: number;
   topCompanies: Array<{
     employer: string;
     employerKey?: string;
@@ -384,6 +387,36 @@ function esc(s: unknown): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/** The place with its preposition: «a Lugano», but «in Ticino», «im Tessin», «au Tessin». */
+export function weeklyPlace(locale: WeeklyEmployersLocale, cityDisplay: string, isRegional: boolean): string {
+  if (isRegional) return { it: 'in Ticino', en: 'in Ticino', de: 'im Tessin', fr: 'au Tessin' }[locale];
+  return `${{ it: 'a', en: 'in', de: 'in', fr: 'à' }[locale]} ${cityDisplay}`;
+}
+
+/** The title without the brand: who hires, where, and how many employers this week. */
+export function weeklyEmployersHeadline(
+  locale: WeeklyEmployersLocale,
+  place: string,
+  employersCount: number,
+  archiveWeek?: string,
+): string {
+  const who = {
+    it: `Aziende che assumono ${place}`,
+    en: `Companies hiring ${place}`,
+    de: `Firmen, die ${place} einstellen`,
+    fr: `Entreprises qui recrutent ${place}`,
+  }[locale];
+  if (archiveWeek) return `${who} — ${archiveWeek}`;
+  if (employersCount === 0) return who;
+  const count = formatLocalisedInteger(employersCount, locale);
+  return {
+    it: `${who}: ${count} datori questa settimana`,
+    en: `${who}: ${count} employers this week`,
+    de: `${who}: ${count} diese Woche`,
+    fr: `${who} : ${count} cette semaine`,
+  }[locale];
 }
 
 function wordCount(s: string | undefined | null): number {
@@ -987,6 +1020,7 @@ export function buildCityWeeklyStats(opts: {
   return {
     city,
     activeJobsCount: cityJobs.length,
+    employersCount: activeCounts.size,
     topCompanies,
     newcomers,
     topRoles,
@@ -1577,9 +1611,10 @@ export interface WeeklyCopy {
   h1Archive: (cityDisplay: string, week: number, year: number, isRegional: boolean) => string;
   kickerCurrent: string;
   kickerArchive: string;
-  heroSummary: (city: string, companiesCount: number, jobsCount: number) => string;
-  heroSummaryNoDelta: (city: string, companiesCount: number, jobsCount: number) => string;
-  intro: (city: string) => string;
+  /** `place` carries its preposition, see `weeklyPlace`. */
+  heroSummary: (place: string, companiesCount: number, jobsCount: number) => string;
+  heroSummaryNoDelta: (place: string, companiesCount: number, jobsCount: number) => string;
+  intro: (place: string) => string;
   topCompaniesTitle: string;
   topCompaniesEmpty: string;
   newcomersTitle: string;
@@ -1701,12 +1736,12 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       reg ? `Aziende che assumevano in Ticino — Settimana ${w} ${y}` : `Aziende che assumevano a ${c} — Settimana ${w} ${y}`,
     kickerCurrent: 'Classifica settimanale',
     kickerArchive: 'Archivio settimanale',
-    heroSummary: (city, c, j) =>
-      `Questa settimana a ${city} ${c} aziende hanno pubblicato ${j} offerte attive.`,
-    heroSummaryNoDelta: (city, c, j) =>
-      `A ${city} risultano ${c} aziende con ${j} offerte attive. Dati iniziali — il delta settimanale sarà disponibile dalla settimana prossima.`,
+    heroSummary: (place, c, j) =>
+      `Questa settimana ${place} ${c} aziende hanno pubblicato ${j} offerte attive.`,
+    heroSummaryNoDelta: (place, c, j) =>
+      `Risultano ${place} ${c} aziende con ${j} offerte attive. Dati iniziali — il delta settimanale sarà disponibile dalla settimana prossima.`,
     intro: (city) =>
-      `Classifica aggiornata ogni lunedì mattina delle aziende con il maggior numero di nuove offerte pubblicate a ${city} nell'ultima settimana. Utile per capire chi sta assumendo davvero oggi, quali ruoli stanno crescendo e dove concentrare la candidatura spontanea prima della concorrenza. I dati vengono dai siti di annunci che controlliamo: portali aziendali, piattaforme ATS e API pubbliche.`,
+      `Classifica aggiornata ogni lunedì mattina delle aziende con il maggior numero di nuove offerte pubblicate ${place} nell'ultima settimana. Utile per capire chi sta assumendo davvero oggi, quali ruoli stanno crescendo e dove concentrare la candidatura spontanea prima della concorrenza. I dati vengono dai siti di annunci che controlliamo: portali aziendali, piattaforme ATS e API pubbliche.`,
     topCompaniesTitle: 'Top aziende che stanno assumendo',
     topCompaniesEmpty: 'Nessuna nuova offerta rilevata in questa zona negli ultimi 7 giorni.',
     newcomersTitle: 'Aziende nuove — prima apparizione',
@@ -1718,7 +1753,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     rolesEmpty:
       'Non abbiamo ancora abbastanza offerte attive per costruire il breakdown dei ruoli.',
     relatedLinksTitle: 'Approfondimenti correlati',
-    relatedLinksCityHub: (c) => `Tutte le offerte a ${c}`,
+    relatedLinksCityHub: (place) => `Tutte le offerte ${place}`,
     relatedLinksEmployerBrand: (e) => `Pagina azienda: ${e}`,
     jobsCountLabel: (n) => (n === 1 ? `${n} offerta` : `${n} offerte`),
     deltaPositive: (n) => `+${n} questa settimana`,
@@ -1738,7 +1773,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     archiveNoindexNote: 'Archivio storico — mantenuto per continuità, non più aggiornato.',
     updatedLabel: 'Aggiornamento',
     editorialBlock: (city) =>
-      `La fotografia settimanale delle aziende che assumono a ${city} è utile a più profili: frontalieri italiani che cercano il primo ingaggio, lavoratori già in Ticino che vogliono cambiare ruolo, residenti svizzeri che valutano offerte più competitive. Monitorare i picchi di pubblicazione aiuta a individuare i datori di lavoro che stanno espandendo l\'organico — e quindi quelli più aperti a candidature spontanee anche se al momento non c\'è una posizione esattamente in linea con il profilo.`,
+      `La fotografia settimanale delle aziende che assumono ${place} è utile a più profili: frontalieri italiani che cercano il primo ingaggio, lavoratori già in Ticino che vogliono cambiare ruolo, residenti svizzeri che valutano offerte più competitive. Monitorare i picchi di pubblicazione aiuta a individuare i datori di lavoro che stanno espandendo l\'organico — e quindi quelli più aperti a candidature spontanee anche se al momento non c\'è una posizione esattamente in linea con il profilo.`,
     methodologyBlock:
       'Metodologia: ogni lunedì mattina alle 06:00 UTC confrontiamo in automatico l’elenco delle offerte attive con quello della settimana precedente e calcoliamo un delta per azienda. Aziende con delta positivo salgono in classifica. Le aziende "nuove" sono quelle mai viste nelle rilevazioni delle ultime 12 settimane. Il breakdown dei ruoli è costruito raggruppando le prime 3 parole del titolo offerta, con piccola tolleranza per varianti di formattazione.',
     companyCityH1Current: (e, c) =>
@@ -1832,12 +1867,12 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       reg ? `Companies hiring in Ticino — Week ${w} ${y}` : `Companies hiring in ${c} — Week ${w} ${y}`,
     kickerCurrent: 'Weekly leaderboard',
     kickerArchive: 'Weekly archive',
-    heroSummary: (city, c, j) =>
-      `This week in ${city} ${c} companies have ${j} active openings.`,
-    heroSummaryNoDelta: (city, c, j) =>
-      `${c} companies in ${city} currently have ${j} active openings. Baseline data — weekly delta available starting next week.`,
+    heroSummary: (place, c, j) =>
+      `This week ${place} ${c} companies have ${j} active openings.`,
+    heroSummaryNoDelta: (place, c, j) =>
+      `${c} companies ${place} currently have ${j} active openings. Baseline data — weekly delta available starting next week.`,
     intro: (city) =>
-      `Leaderboard refreshed every Monday morning ranking the companies with the most new openings posted in ${city} over the last 7 days. Useful to see who is actually hiring right now, which roles are trending, and where to focus outreach before the competition. Data comes from the job sites we check: company career pages, ATS platforms, and public APIs.`,
+      `Leaderboard refreshed every Monday morning ranking the companies with the most new openings posted ${place} over the last 7 days. Useful to see who is actually hiring right now, which roles are trending, and where to focus outreach before the competition. Data comes from the job sites we check: company career pages, ATS platforms, and public APIs.`,
     topCompaniesTitle: 'Top companies hiring',
     topCompaniesEmpty: 'No new openings detected in this area over the past 7 days.',
     newcomersTitle: 'New companies — first appearance',
@@ -1848,7 +1883,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     rolesTitle: 'Roles most in demand this week',
     rolesEmpty: 'Not enough active openings yet to build the role breakdown.',
     relatedLinksTitle: 'Related pages',
-    relatedLinksCityHub: (c) => `All jobs in ${c}`,
+    relatedLinksCityHub: (place) => `All jobs ${place}`,
     relatedLinksEmployerBrand: (e) => `Employer page: ${e}`,
     jobsCountLabel: (n) => (n === 1 ? `${n} opening` : `${n} openings`),
     deltaPositive: (n) => `+${n} this week`,
@@ -1868,7 +1903,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     archiveNoindexNote: 'Historical archive — kept for continuity, no longer updated.',
     updatedLabel: 'Updated',
     editorialBlock: (city) =>
-      `The weekly list of companies hiring in ${city} is useful for multiple profiles: Italian cross-border workers looking for their first role, workers already in Ticino aiming to switch positions, and Swiss residents evaluating more competitive offers. Tracking publication spikes helps spot employers actively growing their workforce — and therefore those most open to spontaneous applications even when there is no posting that perfectly matches the profile.`,
+      `The weekly list of companies hiring ${place} is useful for multiple profiles: Italian cross-border workers looking for their first role, workers already in Ticino aiming to switch positions, and Swiss residents evaluating more competitive offers. Tracking publication spikes helps spot employers actively growing their workforce — and therefore those most open to spontaneous applications even when there is no posting that perfectly matches the profile.`,
     methodologyBlock:
       'Methodology: every Monday morning at 06:00 UTC we automatically compare the list of active openings with the previous week\'s and compute a per-company delta. Companies with a positive delta move up the leaderboard. "New" companies are those never seen in the last 12 weekly lists. The role breakdown groups the first 3 words of the job title, with small tolerance for formatting variants.',
     companyCityH1Current: (e, c) => `Companies hiring — ${e} in ${c}, current week`,
@@ -1959,12 +1994,12 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       reg ? `Unternehmen, die im Tessin eingestellt haben — Woche ${w} ${y}` : `Unternehmen, die in ${c} eingestellt haben — Woche ${w} ${y}`,
     kickerCurrent: 'Wöchentliche Rangliste',
     kickerArchive: 'Wöchentliches Archiv',
-    heroSummary: (city, c, j) =>
-      `Diese Woche haben in ${city} ${c} Unternehmen ${j} aktive offene Stellen.`,
-    heroSummaryNoDelta: (city, c, j) =>
-      `In ${city} haben aktuell ${c} Unternehmen ${j} aktive Stellen. Basisdaten — die Wochenveränderung ist ab nächster Woche verfügbar.`,
+    heroSummary: (place, c, j) =>
+      `Diese Woche haben ${place} ${c} Unternehmen ${j} aktive offene Stellen.`,
+    heroSummaryNoDelta: (place, c, j) =>
+      `Aktuell haben ${place} ${c} Unternehmen ${j} aktive Stellen. Basisdaten — die Wochenveränderung ist ab nächster Woche verfügbar.`,
     intro: (city) =>
-      `Rangliste, jeden Montagmorgen aktualisiert, der Unternehmen mit den meisten neuen Stellen in ${city} in den letzten 7 Tagen. Hilfreich, um zu sehen, wer jetzt wirklich einstellt, welche Rollen im Trend liegen und wo sich eine Initiativbewerbung vor der Konkurrenz lohnt. Die Daten stammen aus den Stellenportalen, die wir prüfen: Karriereseiten, ATS-Plattformen und öffentliche APIs.`,
+      `Rangliste, jeden Montagmorgen aktualisiert, der Unternehmen mit den meisten neuen Stellen ${place} in den letzten 7 Tagen. Hilfreich, um zu sehen, wer jetzt wirklich einstellt, welche Rollen im Trend liegen und wo sich eine Initiativbewerbung vor der Konkurrenz lohnt. Die Daten stammen aus den Stellenportalen, die wir prüfen: Karriereseiten, ATS-Plattformen und öffentliche APIs.`,
     topCompaniesTitle: 'Top-Unternehmen mit offenen Stellen',
     topCompaniesEmpty:
       'In den letzten 7 Tagen wurden in diesem Gebiet keine neuen Stellen entdeckt.',
@@ -1976,7 +2011,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     rolesTitle: 'Gefragteste Rollen diese Woche',
     rolesEmpty: 'Noch nicht genügend aktive Stellen, um die Rollenaufteilung zu erstellen.',
     relatedLinksTitle: 'Verwandte Seiten',
-    relatedLinksCityHub: (c) => `Alle Stellen in ${c}`,
+    relatedLinksCityHub: (place) => `Alle Stellen ${place}`,
     relatedLinksEmployerBrand: (e) => `Arbeitgeberseite: ${e}`,
     jobsCountLabel: (n) => (n === 1 ? `${n} Stelle` : `${n} Stellen`),
     deltaPositive: (n) => `+${n} diese Woche`,
@@ -1996,7 +2031,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     archiveNoindexNote: 'Historisches Archiv — zur Kontinuität aufbewahrt, nicht mehr aktualisiert.',
     updatedLabel: 'Aktualisiert',
     editorialBlock: (city) =>
-      `Die wöchentliche Aufnahme der Unternehmen, die in ${city} einstellen, ist für mehrere Zielgruppen nützlich: italienische Grenzgänger auf Jobsuche, Personen mit Arbeitsplatz im Tessin, die wechseln möchten, und Schweizer Einheimische, die attraktivere Angebote prüfen. Publikationsspitzen helfen dabei, Arbeitgeber zu erkennen, die gerade ihre Belegschaft ausbauen — und daher offener für Initiativbewerbungen sind, auch wenn aktuell keine exakt passende Stelle ausgeschrieben ist.`,
+      `Die wöchentliche Aufnahme der Unternehmen, die ${place} einstellen, ist für mehrere Zielgruppen nützlich: italienische Grenzgänger auf Jobsuche, Personen mit Arbeitsplatz im Tessin, die wechseln möchten, und Schweizer Einheimische, die attraktivere Angebote prüfen. Publikationsspitzen helfen dabei, Arbeitgeber zu erkennen, die gerade ihre Belegschaft ausbauen — und daher offener für Initiativbewerbungen sind, auch wenn aktuell keine exakt passende Stelle ausgeschrieben ist.`,
     methodologyBlock:
       'Methodik: Jeden Montagmorgen um 06:00 UTC vergleichen wir automatisch die Liste der aktiven Stellen mit jener der Vorwoche und berechnen eine firmenspezifische Veränderung. Unternehmen mit positiver Veränderung steigen in der Rangliste. "Neue" Unternehmen sind solche, die in den letzten 12 Wochenlisten nie vorkamen. Die Rollenaufteilung gruppiert die ersten drei Wörter des Stellentitels mit geringer Toleranz für Formatvarianten.',
     companyCityH1Current: (e, c) =>
@@ -2090,12 +2125,12 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       reg ? `Entreprises qui recrutaient au Tessin — Semaine ${w} ${y}` : `Entreprises qui recrutaient à ${c} — Semaine ${w} ${y}`,
     kickerCurrent: 'Classement hebdomadaire',
     kickerArchive: 'Archive hebdomadaire',
-    heroSummary: (city, c, j) =>
-      `Cette semaine à ${city}, ${c} entreprises ont ${j} offres actives.`,
-    heroSummaryNoDelta: (city, c, j) =>
-      `À ${city}, ${c} entreprises ont actuellement ${j} offres actives. Données initiales — la variation hebdomadaire sera disponible dès la semaine prochaine.`,
+    heroSummary: (place, c, j) =>
+      `Cette semaine ${place}, ${c} entreprises ont ${j} offres actives.`,
+    heroSummaryNoDelta: (place, c, j) =>
+      `Actuellement ${place}, ${c} entreprises ont ${j} offres actives. Données initiales — la variation hebdomadaire sera disponible dès la semaine prochaine.`,
     intro: (city) =>
-      `Classement mis à jour chaque lundi matin des entreprises ayant publié le plus de nouvelles offres à ${city} ces 7 derniers jours. Utile pour identifier qui recrute vraiment maintenant, quels rôles sont en hausse et où concentrer ses candidatures spontanées avant la concurrence. Les données sont tirées des sites d\'offres d\'emploi que nous consultons : pages carrière, plateformes ATS et API publiques.`,
+      `Classement mis à jour chaque lundi matin des entreprises ayant publié le plus de nouvelles offres ${place} ces 7 derniers jours. Utile pour identifier qui recrute vraiment maintenant, quels rôles sont en hausse et où concentrer ses candidatures spontanées avant la concurrence. Les données sont tirées des sites d\'offres d\'emploi que nous consultons : pages carrière, plateformes ATS et API publiques.`,
     topCompaniesTitle: 'Meilleures entreprises qui recrutent',
     topCompaniesEmpty: 'Aucune nouvelle offre détectée dans cette zone ces 7 derniers jours.',
     newcomersTitle: 'Nouvelles entreprises — première apparition',
@@ -2106,7 +2141,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     rolesTitle: 'Rôles les plus demandés cette semaine',
     rolesEmpty: 'Pas encore assez d\'offres actives pour construire la répartition par rôle.',
     relatedLinksTitle: 'Pages liées',
-    relatedLinksCityHub: (c) => `Toutes les offres à ${c}`,
+    relatedLinksCityHub: (place) => `Toutes les offres ${place}`,
     relatedLinksEmployerBrand: (e) => `Page employeur : ${e}`,
     jobsCountLabel: (n) => (n === 1 ? `${n} offre` : `${n} offres`),
     deltaPositive: (n) => `+${n} cette semaine`,
@@ -2126,7 +2161,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     archiveNoindexNote: 'Archive historique — conservée pour continuité, non mise à jour.',
     updatedLabel: 'Mis à jour',
     editorialBlock: (city) =>
-      `L\'image hebdomadaire des entreprises qui recrutent à ${city} est utile à plusieurs profils : frontaliers italiens en recherche de premier poste, personnes déjà installées au Tessin souhaitant changer de poste, et résidents suisses évaluant des offres plus compétitives. Surveiller les pics de publication aide à repérer les employeurs qui étoffent leurs équipes — et donc ceux qui sont les plus ouverts aux candidatures spontanées même lorsqu\'aucun poste ne correspond exactement au profil.`,
+      `L\'image hebdomadaire des entreprises qui recrutent ${place} est utile à plusieurs profils : frontaliers italiens en recherche de premier poste, personnes déjà installées au Tessin souhaitant changer de poste, et résidents suisses évaluant des offres plus compétitives. Surveiller les pics de publication aide à repérer les employeurs qui étoffent leurs équipes — et donc ceux qui sont les plus ouverts aux candidatures spontanées même lorsqu\'aucun poste ne correspond exactement au profil.`,
     methodologyBlock:
       'Méthodologie : chaque lundi matin à 06:00 UTC, nous comparons automatiquement la liste des offres actives avec celle de la semaine précédente et calculons une variation par entreprise. Les entreprises avec une variation positive montent dans le classement. Les "nouvelles" entreprises sont celles jamais observées dans les 12 derniers relevés hebdomadaires. La répartition par rôle regroupe les trois premiers mots du titre de l\'offre, avec une petite tolérance aux variantes de formatage.',
     companyCityH1Current: (e, c) =>
@@ -2248,6 +2283,8 @@ export interface WeeklyEmployersPageInputs {
    * the city hub it belongs to. Empty array (or omit) disables the section.
    */
   cityLeaves?: ReadonlyArray<{ companySlug: string; employer: string }>;
+  /** The active Ticino vacancies: with them the regional page also ranks employers by sector. */
+  regionalJobs?: readonly WeeklyCountableJob[];
   /**
    * All past-week archive entries available across snapshots, sorted newest
    * first. When supplied, the page emits a flat `<a>` list reaching every
@@ -2299,7 +2336,8 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     deltaPositive: string;
     deltaStable: string;
     jobBoardCta: string;
-    cityCta: (city: string) => string;
+    /** `place` carries its preposition, see `weeklyPlace`. */
+    cityCta: (place: string) => string;
     adviceEyebrow: string;
     adviceTopEmployer: (company: string, count: number) => string;
     /**
@@ -2322,7 +2360,7 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     deltaPositive: 'In crescita',
     deltaStable: 'Stabile',
     jobBoardCta: 'Apri il job-board completo',
-    cityCta: (c) => `Apri tutte le offerte a ${c}`,
+    cityCta: (place) => `Apri tutte le offerte ${place}`,
     adviceEyebrow: 'Consiglio',
     adviceTopEmployer: (company, n) =>
       `Top datore di lavoro questa settimana: ${company} con ${n} ${n === 1 ? 'nuova offerta' : 'nuove offerte'}. Concentra qui la candidatura prima che il flusso si chiuda.`,
@@ -2343,7 +2381,7 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     deltaPositive: 'Growing',
     deltaStable: 'Stable',
     jobBoardCta: 'Open the full job-board',
-    cityCta: (c) => `Open all openings in ${c}`,
+    cityCta: (place) => `Open all openings ${place}`,
     adviceEyebrow: 'Recommendation',
     adviceTopEmployer: (company, n) =>
       `Top employer this week: ${company} with ${n} new opening${n === 1 ? '' : 's'}. Focus your application here before the window closes.`,
@@ -2364,7 +2402,7 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     deltaPositive: 'Wachsend',
     deltaStable: 'Stabil',
     jobBoardCta: 'Vollständiges Job-Board öffnen',
-    cityCta: (c) => `Alle Stellen in ${c} öffnen`,
+    cityCta: (place) => `Alle Stellen ${place} öffnen`,
     adviceEyebrow: 'Empfehlung',
     adviceTopEmployer: (company, n) =>
       `Top-Arbeitgeber dieser Woche: ${company} mit ${n} neuen Stelle${n === 1 ? '' : 'n'}. Konzentrieren Sie Ihre Bewerbung hier, bevor das Fenster schliesst.`,
@@ -2385,7 +2423,7 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     deltaPositive: 'En hausse',
     deltaStable: 'Stable',
     jobBoardCta: 'Ouvrir le job-board complet',
-    cityCta: (c) => `Ouvrir toutes les offres à ${c}`,
+    cityCta: (place) => `Ouvrir toutes les offres ${place}`,
     adviceEyebrow: 'Conseil',
     adviceTopEmployer: (company, n) =>
       `Top employeur cette semaine : ${company} avec ${n} nouvelle${n === 1 ? '' : 's'} offre${n === 1 ? '' : 's'}. Concentrez votre candidature ici avant que la fenêtre ne se ferme.`,
@@ -3139,6 +3177,7 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
     knownEmployerProfileSlugs,
     rootDir,
     cityLeaves,
+    regionalJobs = [],
   } = inp;
 
   const copy = COPY[locale];
@@ -3153,13 +3192,14 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
       : copy.h1Archive(cityDisplay, weekNum, year, isRegional);
   const kicker = variant === 'current' ? copy.kickerCurrent : copy.kickerArchive;
 
-  const companiesCount = stats.topCompanies.length;
+  const companiesCount = stats.employersCount;
+  const place = weeklyPlace(locale, cityDisplay, isRegional);
   const jobsCount = stats.activeJobsCount;
   const heroSummary = hasHistoricalDelta
-    ? copy.heroSummary(cityDisplay, companiesCount, jobsCount)
-    : copy.heroSummaryNoDelta(cityDisplay, companiesCount, jobsCount);
-  const intro = copy.intro(cityDisplay);
-  const editorial = copy.editorialBlock(cityDisplay);
+    ? copy.heroSummary(place, companiesCount, jobsCount)
+    : copy.heroSummaryNoDelta(place, companiesCount, jobsCount);
+  const intro = copy.intro(place);
+  const editorial = copy.editorialBlock(place);
   const methodology = copy.methodologyBlock;
 
   // Alternates to other locales for the same (city, variant). Shared helper
@@ -3354,7 +3394,7 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
   // so the CTA + role-search URLs point at the correct per-canton job
   // board (still TI for TI cities → byte-identical).
   const cityJobBoardPath = weeklyEmployersJobBoardPath(locale, cityCanton);
-  const cityCtaHtml = `<p class="s-ziawP1"><a href="${esc(cityJobBoardPath)}?city=${esc(city)}" class="s-cta" style="font-size:15px">${esc(tileLabels.cityCta(cityDisplay))} →</a></p>`;
+  const cityCtaHtml = `<p class="s-ziawP1"><a href="${esc(cityJobBoardPath)}?city=${esc(city)}" class="s-cta" style="font-size:15px">${esc(tileLabels.cityCta(place))} →</a></p>`;
 
   const jobBoardSearchBase: Record<WeeklyEmployersLocale, string> = {
     it: cityJobBoardPath,
@@ -3397,10 +3437,17 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
           .join('')}</ul>`
       : `<p class="s-R4vH2z">${esc(copy.rolesEmpty)}</p>`;
 
+  const sectorsHtml = renderEmployersBySector(
+    employersBySector(regionalJobs, locale, (job) => (
+      normEmployerKey(String(job.company), job.companyKey, job.companyLogoKey)
+    )),
+    { locale, headingStyle: H2_STYLE, employerHref, jobsCountLabel: copy.jobsCountLabel },
+  );
+
   // Related links: city hub + first employer brand (if present)
   const relatedLinks: string[] = [];
   relatedLinks.push(
-    `<a href="${esc(cityJobsHubPath(locale, city))}" style="${LINK_ACCENT_STYLE}">${esc(copy.relatedLinksCityHub(cityDisplay))}</a>`,
+    `<a href="${esc(cityJobsHubPath(locale, city))}" style="${LINK_ACCENT_STYLE}">${esc(copy.relatedLinksCityHub(place))}</a>`,
   );
   const firstEmployerWithBrand = stats.topCompanies.find(
     (c) => !!employerBrandPath(c.employerKey, c.employer, knownSlugs),
@@ -3481,21 +3528,9 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
   const robots = indexable ? 'index,follow' : 'noindex,follow';
   // Phase 3A — Semrush W2 (≤60 char). Build a compact keyword-first title
   // and only append the brand suffix when it still fits the budget.
-  const titleKeywordIt =
-    locale === 'it' ? 'Aziende che assumono'
-    : locale === 'en' ? 'Companies hiring'
-    : locale === 'de' ? 'Firmen, die einstellen'
-    : 'Entreprises qui recrutent';
-  const titleQualifier =
-    variant === 'current'
-      ? (companiesCount > 0
-          ? (locale === 'it' ? `${companiesCount} datori` : locale === 'en' ? `${companiesCount} employers` : locale === 'de' ? `${companiesCount} Firmen` : `${companiesCount} employeurs`)
-          : undefined)
-      : `W${weekNum} ${year}`;
-  const titleBase = (() => {
-    const parts = [titleKeywordIt, cityDisplay].join(locale === 'it' ? ' a ' : locale === 'en' ? ' in ' : locale === 'de' ? ' in ' : ' à ');
-    return titleQualifier ? `${parts} — ${titleQualifier}` : parts;
-  })();
+  const titleBase = weeklyEmployersHeadline(
+    locale, place, companiesCount, variant === 'archive' ? `W${weekNum} ${year}` : undefined,
+  );
   const cityTitleClamped = titleBase.length <= 60 ? titleBase : titleBase.slice(0, 60).replace(/[\s,—-]+$/u, '');
   const title = buildTitleWithBrand(cityTitleClamped);
   // H1 narrative differs from title (Semrush W3): keep the locale-specific
@@ -3545,6 +3580,7 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
     <h2 id="roles" style="${H2_STYLE}"><span aria-hidden="true">💼</span> ${esc(copy.rolesTitle)}</h2>
     ${rolesHtml}
   </section>
+  ${sectorsHtml}
   ${renderWeeklyPeerComparison(inp)}
   ${renderWeeklyEmployersFrontalierContext({ locale, cityDisplay, isRegional, jobsCount, companiesCount })}
   <section class="s-GCEyQg" aria-labelledby="editorial">
@@ -4081,7 +4117,7 @@ export function renderCompanyCityPage(inp: CompanyCityPageInputs): string {
   // Phase 6 (Cathedral): per-company×city CTA points at the city's canton-
   // resolved job board (TI cities → legacy slug, byte-identical).
   const ccJobBoardPath = weeklyEmployersJobBoardPath(locale, cityWeeklyEmployerCanton(city));
-  const ccCtaHtml = `<p class="s-ziawP1"><a href="${esc(ccJobBoardPath)}" class="s-cta" style="font-size:15px">${esc(ccTileLabels.cityCta(`${employer} · ${cityDisplay}`))} →</a></p>`;
+  const ccCtaHtml = `<p class="s-ziawP1"><a href="${esc(ccJobBoardPath)}" class="s-cta" style="font-size:15px">${esc(ccTileLabels.cityCta(weeklyPlace(locale, `${employer} · ${cityDisplay}`, false)))} →</a></p>`;
 
   const bodyHtml = `<article class="s-xzWvwM">
   <nav class="s-bcr" aria-label="breadcrumb">
@@ -4488,6 +4524,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
         knownEmployerProfileSlugs,
         rootDir: opts.rootDir,
         cityLeaves,
+        regionalJobs: city === 'ticino' ? jobPartition.byLocaleCity.get(locale)?.get(city) : undefined,
         availableArchives,
         peerCities,
       });
