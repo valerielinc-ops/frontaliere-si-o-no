@@ -9,7 +9,7 @@ import {
   serveAstraRoadEvents,
   storeAstraFullSnapshot,
 } from '../functions/src/astraRoadEvents.js';
-import { collectLegacyAstraPublication } from '../scripts/lib/astra-road-events-legacy.mjs';
+import { collectLegacyAstraPublication, describeSnapshotCapacity } from '../scripts/lib/astra-road-events-legacy.mjs';
 
 const baseTime = Date.now();
 const iso = (offset = 0) => new Date(baseTime + offset).toISOString();
@@ -245,12 +245,33 @@ describe('ASTRA private full snapshot and public projection', () => {
     });
 
     expect(legacy.seedStatus).toBe('limit');
+    expect(legacy.capacity).toEqual({ xml: 'up to 4 MB', document: 'up to 350 kB' });
     expect(legacy.publication.situations.map(({ id }) => id)).toEqual(['legacy-one', 'legacy-two']);
     expect(db.read()).toBeNull();
     await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
       .resolves.toEqual({ status: 'missing', snapshot: null });
     await expect(buildAstraRoadEventsResponse(db, { now: baseTime + 2 }))
       .resolves.toMatchObject({ status: 'unknown', events: null, fetchedAt: null });
+  });
+
+  it('reports only size bands of a refused publication', () => {
+    const body = situation('private-id', record('private-record'));
+    const bandsAt = (bytes: number) => describeSnapshotCapacity(largeCompressibleSoap(bytes, body), { requestedAt: baseTime });
+    expect(bandsAt(4_000_000).xml).toBe('up to 4 MB');
+    expect(bandsAt(4_000_001).xml).toBe('up to 6 MB');
+    expect(bandsAt(24_000_001).xml).toBe('over 24 MB');
+    expect(JSON.stringify(bandsAt(4_000_001))).not.toMatch(/private|\d{4,}/);
+  });
+
+  it('keeps the legacy feed when the size cannot be described', async () => {
+    const parsePublication = vi.fn(() => ({ publicationTime: baseTime, situations: [] }));
+    await expect(collectLegacyAstraPublication({
+      xml: 'not a publication',
+      requestedAt: baseTime,
+      fetchedAt: baseTime + 1,
+      storeSnapshot: vi.fn().mockResolvedValue({ status: 'input-too-large' }),
+      parsePublication,
+    })).resolves.toMatchObject({ seedStatus: 'limit', capacity: null });
   });
 
   it.each(['stale-request', 'conflicting-publication', 'invalid-input'])

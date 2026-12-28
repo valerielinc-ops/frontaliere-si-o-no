@@ -166,8 +166,10 @@ async function collectDatex({ now, gazetteer, toGroup }) {
       fetchedAt,
     });
     publication = legacy.publication;
-    if (legacy.seedStatus === 'limit') log('astra-datex2: private snapshot seed skipped by capacity limit');
-    else if (legacy.seedStatus === 'unavailable') log('astra-datex2: private snapshot seed unavailable');
+    if (legacy.seedStatus === 'limit') {
+      const size = legacy.capacity ? ` (XML ${legacy.capacity.xml}, document ${legacy.capacity.document})` : '';
+      log(`astra-datex2: private snapshot seed skipped by capacity limit${size}`);
+    } else if (legacy.seedStatus === 'unavailable') log('astra-datex2: private snapshot seed unavailable');
   }
 
   if (functionEnabled) publication = parseAstraSituations(xml);
