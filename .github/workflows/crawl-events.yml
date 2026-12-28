@@ -541,6 +541,20 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      # An installation token lives one hour and the crawls alone can take longer
+      # (run 52318698149: minted 14:51, `gh pr list` got HTTP 401 at 16:22, so
+      # the pushed progress never got its PR). Renew it before both publishers;
+      # if minting fails the helper clears the capability flag and they use the PAT.
+      - name: Renew App token after the crawls
+        id: renew-app-token
+        if: always() && inputs.dry_run != true && inputs.dry_run != 'true'
+        continue-on-error: true
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/ci/mint-app-token.mjs
+
       - name: Persist nationwide checkpoints + slices (survives downstream failures)
         id: persist-nationwide
         # The "Persist geo/translation caches" step above runs BEFORE guidle and

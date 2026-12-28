@@ -103,6 +103,27 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     }
   });
 
+  it('renews the one-hour App token between the last crawl and the publishers', () => {
+    const renew = indexOfId('renew-app-token');
+    expect(renew).toBeGreaterThanOrEqual(0);
+    expect(steps[renew].run).toBe('node scripts/ci/mint-app-token.mjs');
+    expect(String(steps[renew].if)).toContain('always()');
+    expect(steps[renew]['continue-on-error']).toBe(true);
+    expect(steps[renew].env).toMatchObject({
+      APP_ID: '${{ secrets.APP_ID }}',
+      APP_PRIVATE_KEY: '${{ secrets.APP_PRIVATE_KEY }}',
+    });
+
+    const crawls = steps.flatMap((step, index) => (/^crawl-/.test(step.id ?? '') ? [index] : []));
+    expect(crawls.length).toBeGreaterThanOrEqual(10);
+    expect(renew).toBeGreaterThan(Math.max(...crawls));
+    const publishers = steps.flatMap((step, index) => (
+      index > Math.max(...crawls) && /open-data-refresh-pr\.sh/.test(step.run ?? '') ? [index] : []
+    ));
+    expect(publishers).toEqual([indexOfId('persist-nationwide'), indexOfId('commit')]);
+    for (const publisher of publishers) expect(publisher).toBeGreaterThan(renew);
+  });
+
   it('persists private source deltas with only successful sources before artifact encryption', () => {
     const merge = steps.findIndex((step) => step.name === 'Merge private event-description source backlog');
     const encrypt = steps.findIndex((step) => step.name === 'Encrypt private event-description rewrite input');
