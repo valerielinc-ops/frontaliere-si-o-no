@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   fetchAllAbadJobs,
   parseAbadListing,
@@ -55,5 +56,38 @@ describe('ABAD job parser', () => {
     expect(parseAbadPdf(`${PDF_BODY}\nScadenza: 01.01.2000`, {
       id: 'scaduto', title: 'Infermiera/e', url: 'https://www.abad.ch/wp-content/uploads/annuncio.pdf',
     })).toBeNull();
+  });
+
+  it('removes a contact named with a courtesy title, the letterhead and symbol-font bullets', () => {
+    const job = parseAbadPdf([
+      'Associazione bellinzonese Salita Mariotti 2 – Casella postale 236 – 6500 Bellinzona 5 Tel. +41 91 000 00 00 Fax +41 91 000 00 01 www.abad.ch info@abad.ch',
+      'La vostra persona di contatto Direttore, sig. Nome Inventato +41 91 000 00 00 info@abad.ch',
+      PDF_BODY,
+      'Requisiti: \uF0B7 diploma riconosciuto \uF0B7 patente di guida',
+    ].join(' '), { id: 'bando', title: 'Infermiera/e', url: 'https://www.abad.ch/wp-content/uploads/annuncio.pdf' });
+    expect(job.description).not.toMatch(/Nome|Inventato|persona di contatto|Direttore|\+41|Fax/i);
+    expect(job.description).toContain('\n• diploma riconosciuto\n• patente di guida');
+  });
+
+  it('takes the workload from the list only: a percentage in the notice can be a minimum', () => {
+    const job = parseAbadPdf(`${PDF_BODY}\nGrado di occupazione minimo: 50%. Grado massimo 80%.`, {
+      id: 'generale', title: 'Concorso generale', workload: '', url: 'https://www.abad.ch/wp-content/uploads/generale.pdf',
+    });
+    expect(job.pensumMin ?? null).toBeNull();
+  });
+
+  it('proves an empty board when every notice is past its deadline', async () => {
+    const jobs = await fetchAllAbadJobs({
+      read: async () => ({ body: listing(['Infermiera/e, 70-80%']) }),
+      extractPdfImpl: async () => ({ rawText: `${PDF_BODY}\nLe candidature devono pervenire entro il 31.01.2000.` }),
+    } as never);
+    expect(jobs).toHaveLength(0);
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+  });
+
+  it('does not read notices in another format as an empty board', () => {
+    const page = (items: string) => `<main><strong>Posizioni vacanti</strong><ul>${items}</ul><strong>Candidature spontanee</strong></main>`;
+    expect(() => parseAbadListing(page('<li><a href="https://www.abad.ch/annuncio/infermiera/">Infermiera/e</a></li>'))).toThrow(/not PDF notices/);
+    expect(() => parseAbadListing(page('<li>Infermiera/e, scrivere in sede</li>'))).toThrow(/no readable notice/);
   });
 });

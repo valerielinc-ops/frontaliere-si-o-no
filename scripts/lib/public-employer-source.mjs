@@ -288,6 +288,18 @@ export function removeContactPersons(description = '') {
   }).filter((line) => line !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
+const ITALIAN_PERSON_RE = /(?:(?<!\p{L})(?:la\s+)?(?:vostra\s+|nostra\s+)?persona\s+di\s+(?:contatto|riferimento)\s*:?\s*(?:\p{L}+,\s*)?)?(?<!\p{L})(?:sig\.(?:\s?ra|\s?na)?|signor[ae]?|dott\.(?:\s?ssa)?|dr\.)\s+\p{Lu}[\p{L}'’-]+(?:\s+(?:de|del|della|di|da|von|van))?(?:\s+\p{Lu}[\p{Ll}'’-]+)?/giu;
+
+/**
+ * An Italian notice names whom to ask with a courtesy title («persona di
+ * contatto Direttore, sig. Nome Cognome»): name, title and label go. Run it
+ * before {@link removeContactPersons}, while the number still ends the name.
+ */
+export function removeItalianContactNames(text = '') {
+  return String(text).replace(ITALIAN_PERSON_RE, (match) => (/\s\p{Lu}[\p{L}'’-]+\s*$/u.test(match) ? ' ' : match))
+    .replace(/[^\S\n]{2,}/g, ' ');
+}
+
 /* ── Workplace ─────────────────────────────────────────────── */
 
 // Labels that name no place: the administration's seat is then the answer.

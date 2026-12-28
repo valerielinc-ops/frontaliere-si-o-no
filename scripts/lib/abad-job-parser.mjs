@@ -1,8 +1,8 @@
 import { JSDOM } from 'jsdom';
 import {
   buildPublicVacancy,
-  assertListingComplete,
   removeContactPersons,
+  removeItalianContactNames,
   publicEmployerMatchers,
 } from './public-employer-source.mjs';
 import { extractPdfJobContentFromUrl } from './pdf-job-content.mjs';
@@ -28,6 +28,7 @@ export const ABAD_USER_AGENT = 'FrontaliereTicino-JobCrawler/2.0 (+https://front
 export const { isCompanyJob: isAbadJob, isTrustedDomain: isAbadTrustedDomain } = publicEmployerMatchers(ABAD_EMPLOYER);
 
 const PDF_DELAY_MS = 1100;
+const MAX_REQUESTS = 25;
 const BLOCKED_RX = /(?:cf-chl-|challenge-platform|cf-turnstile|captcha(?:\s|[-_])|checking your browser|verify you are (?:a )?human|robot check|unusual traffic|access denied)/i;
 let lastPdfRequest = 0;
 let pdfQueue = Promise.resolve();
@@ -55,10 +56,15 @@ export function parseAbadListing(html = '', pageUrl = ABAD_LISTING_URL) {
       list = [...root.querySelectorAll('ul, ol')].find((node) => heading.compareDocumentPosition(node) & 4);
     }
     if (!list) throw failure('vacancies list is not structurally readable');
+    // Forms for the applicant share the list format; anything else must be a readable notice.
+    let unread = 0;
     for (const link of list.querySelectorAll('a[href]')) {
       const href = new URL(link.getAttribute('href'), pageUrl);
-      if (href.origin !== 'https://www.abad.ch' || !/\.pdf(?:$|[?#])/i.test(href.href)) continue;
       if (/formulario|questionario|autocertificazione|casellario|privacy/i.test(href.href)) continue;
+      if (href.origin !== 'https://www.abad.ch' || !/\.pdf(?:$|[?#])/i.test(href.href)) {
+        unread += 1;
+        continue;
+      }
       const sourceTitle = String(link.textContent || '').replace(/\s+/g, ' ').trim();
       const workload = /\b\d{1,3}\s*%?\s*(?:-|–|—)\s*\d{1,3}\s*%|\b\d{1,3}\s*%/.exec(sourceTitle)?.[0] || '';
       const title = sourceTitle
@@ -71,25 +77,42 @@ export function parseAbadListing(html = '', pageUrl = ABAD_LISTING_URL) {
       seen.add(url);
       entries.push({ id: slugify(new URL(url).pathname.split('/').pop().replace(/\.pdf$/i, '')), title, workload, url });
     }
+    // Notices published in another format are not an empty board.
+    if (unread > 0) throw failure(`${unread} listed vacancies are not PDF notices of the employer`);
+    if (entries.length === 0 && String(list.textContent || '').trim()) {
+      throw failure('the vacancies list has text but no readable notice');
+    }
     return { entries, recognized: true };
   } finally {
     dom.window.close();
   }
 }
 
+// The letterhead the PDF repeats on every page.
+const LETTERHEAD_RE = /Salita Mariotti 2[^•\n]{0,90}?Bellinzona 5?[^•\n]{0,40}?\bFax\b[^•\n]{0,40}?www\.abad\.ch\s+info@abad\.ch/gi;
+
+/** The notice as text: one bullet per line, no letterhead, no contact person. */
 function sourceText(raw) {
-  return String(raw || '').replace(/\r/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  const text = String(raw || '').replace(/\r/g, '\n').replace(/[^\S\n]+/g, ' ');
+  return removeContactPersons(removeItalianContactNames(text))
+    .replace(LETTERHEAD_RE, '\n')
+    // Word's symbol fonts reach the text as private-use characters.
+    .replace(/\s*[•\uF000-\uF0FF]\s*/g, '\n• ')
+    .replace(/[^\S\n]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 export function parseAbadPdf(rawText, entry) {
-  const body = removeContactPersons(sourceText(rawText));
+  const body = sourceText(rawText);
   if (body.split(/\s+/).filter(Boolean).length < 10) throw failure(`PDF text is not readable (${entry.id})`);
   const publicationDate = extractNoticeDate(body);
   const validThrough = extractDeadline(body, { publishedIso: publicationDate });
   if (validThrough && validThrough < new Date().toISOString().slice(0, 10)) return null;
-  const locationMatch = /(?:sede|luogo|località|luogo di lavoro|sede di lavoro)\s*:?\s*(?:[^\n]{0,80}?\b(\d{4})\s+([A-ZÀ-Ü][\p{L}'’ -]{1,45}))/iu.exec(body);
-  const place = locationMatch
-    ? { postalCode: locationMatch[1], locality: locationMatch[2].trim(), addressRegion: 'TI', addressCountry: 'CH' }
+  // Only a stated workplace with a Ticino postcode replaces the seat: a bare «sede» or a year is not a place.
+  const stated = /(?:[Ll]uogo|[Ss]ede) di lavoro\s*:?\s*[^\n]{0,80}?\b(6[5-9]\d{2})\s+(\p{Lu}[\p{L}'’-]+(?:\s\p{Lu}[\p{L}'’-]+)*)/u.exec(body);
+  const place = stated
+    ? { postalCode: stated[1], locality: stated[2], addressRegion: 'TI', addressCountry: 'CH' }
     : { postalCode: ABAD_EMPLOYER.postalCode, locality: ABAD_EMPLOYER.city, streetAddress: ABAD_EMPLOYER.streetAddress, addressRegion: 'TI', addressCountry: 'CH' };
   const job = buildPublicVacancy(ABAD_EMPLOYER, {
     id: entry.id,
@@ -100,7 +123,8 @@ export function parseAbadPdf(rawText, entry) {
     sourceLang: 'it',
     datePosted: publicationDate,
     validThrough,
-    workload: entry.workload || /\b\d{1,3}\s*(?:-|–|%)\s*\d{0,3}\s*%|\b\d{1,3}\s*%/.exec(body)?.[0] || '',
+    // A percentage in the text may be a minimum among several roles: only the list states the workload.
+    workload: entry.workload,
   });
   if (!job) throw failure(`PDF has no usable Swiss work location (${entry.id})`);
   return job;
@@ -155,31 +179,24 @@ export async function fetchAllAbadJobs(options = {}) {
   const listing = options?.read
     ? await options.read(ABAD_LISTING_URL)
     : await pacedAbadListingRead(ABAD_LISTING_URL, options.fetchImpl || globalThis.fetch);
-  {
-    if (BLOCKED_RX.test(listing.body)) throw failure('access or anti-robot challenge', 'ABAD_ACCESS_BLOCKED');
-    const parsed = parseAbadListing(listing.body);
-    assertListingComplete(ABAD_EMPLOYER, parsed.entries, parsed.entries.length);
-    if (parsed.entries.length + 1 > 25) throw failure('source exceeds the 25-request run limit');
-    const jobs = [];
-    let expiredCount = 0;
-    for (const entry of parsed.entries) {
-      const pdf = await (options.extractPdfImpl || extractPdfJobContentFromUrl)(entry.url, {
-        fetchImpl: options.fetchImpl || pacedPdfFetch,
-        headers: { 'User-Agent': ABAD_USER_AGENT },
-        proxyRescue: false,
-        ...(options.extractPdfImpl ? {} : {}),
-      });
-      if (pdf?.error || pdf?.extractionFailed) throw failure(`listed PDF is unreadable (${entry.id})`);
-      const job = parseAbadPdf(pdf?.rawText || pdf?.text || '', entry);
-      if (job) jobs.push(job);
-      else expiredCount += 1;
-    }
-    if (jobs.length === 0) {
-      return Object.assign(markAuthoritativeEmptySnapshot([], `ABAD: sezione Posizioni vacanti riconosciuta; ${parsed.entries.length} PDF letti, ${expiredCount} bandi scaduti`), {
-        discoveredCount: parsed.entries.length,
-        expiredCount,
-      });
-    }
-    return Object.assign(jobs, { discoveredCount: parsed.entries.length, expiredCount });
+  const { entries } = parseAbadListing(listing.body);
+  if (entries.length + 1 > MAX_REQUESTS) throw failure(`source exceeds the ${MAX_REQUESTS}-request run limit`);
+
+  const jobs = [];
+  for (const entry of entries) {
+    const pdf = await (options.extractPdfImpl || extractPdfJobContentFromUrl)(entry.url, {
+      fetchImpl: options.fetchImpl || pacedPdfFetch,
+      headers: { 'User-Agent': ABAD_USER_AGENT },
+      proxyRescue: false,
+    });
+    if (pdf?.error || pdf?.extractionFailed) throw failure(`listed PDF is unreadable (${entry.id})`);
+    const job = parseAbadPdf(pdf?.rawText || pdf?.text || '', entry);
+    if (job) jobs.push(job);
   }
+  const expired = entries.length - jobs.length;
+  console.log(`📋 ${ABAD_EMPLOYER.name}: ${jobs.length} open vacancies, ${expired} past their deadline`);
+  if (jobs.length === 0) {
+    return markAuthoritativeEmptySnapshot([], `ABAD: sezione «Posizioni vacanti» letta, ${entries.length} bandi, tutti scaduti`);
+  }
+  return Object.assign(jobs, { discoveredCount: jobs.length });
 }
