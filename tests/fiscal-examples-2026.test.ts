@@ -17,9 +17,19 @@
  */
 import { describe, expect, it } from 'vitest';
 import { calculateSimulation } from '@/services/calculationService';
-import { DEFAULT_INPUTS } from '@/constants';
+import { DEFAULT_INPUTS as CURRENT_INPUTS } from '@/constants';
+import { federal as federal2026 } from '../data/pension-parameters/2026.json';
 
 const FX = 1.0841;
+
+/** The report is about 2026: without this the engine moves to the edition in force on the day of the run. */
+const DEFAULT_INPUTS = {
+  ...CURRENT_INPUTS,
+  avsRate: federal2026.contributions.employeePct / 100,
+  acRate: federal2026.unemployment.employeePct / 100,
+  unemploymentSalaryCapCHF: federal2026.unemployment.salaryCapCHF,
+  lppSalaryLimits: federal2026.lpp,
+};
 
 interface Example {
   name: string;
