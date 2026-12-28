@@ -17,6 +17,10 @@ on:
     # Giorno 3 del mese, 04:45 UTC: sfasato da health-premiums (dom 04:15) e
     # canton-tax (lun 04:35).
     - cron: '45 4 3 * *'
+    # Annual rollover after midnight UTC, with retries before the January audit.
+    - cron: '20 0 1 1 *'
+    - cron: '20 9 1 1 *'
+    - cron: '20 6 2 1 *'
   workflow_dispatch:
     inputs:
       dry_run:
