@@ -2,6 +2,7 @@
 // the site's lists without a redeploy (issue #4974 item 3). Its contract is
 // entirely about failure: it must ADD what the bundle lacks and must never
 // change or lose what the bundle has, whatever the network returns.
+import { createHash } from 'node:crypto';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { articleFromOverlay, mergeOverlay, fetchArticleOverlay } from '../services/articlesOverlay';
 import { t } from '../services/i18n';
@@ -393,12 +394,19 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
 
   const stub = (
     manifestCount: number,
-    opts: { window?: unknown; rotated?: FullReply; bare?: FullReply } = {},
+    opts: { window?: unknown; rotated?: FullReply; bare?: FullReply; publishedIds?: string[] } = {},
   ) => {
+    const membership = opts.publishedIds && {
+      count: opts.publishedIds.length,
+      sha256: createHash('sha256').update(JSON.stringify([...opts.publishedIds].sort())).digest('hex'),
+    };
     const fn = vi.fn((u: string, init?: RequestInit) => {
       const url = String(u);
       const reply: FullReply = url.includes('/manifest.json')
-        ? { body: { counts: { swissArticles: manifestCount } } }
+        ? { body: {
+          counts: { swissArticles: manifestCount },
+          blogIndexMembership: { 'data/blog-index-svizzera-it.json': membership },
+        } }
         : url.includes('-full')
           ? (url.includes('?v=') ? opts.rotated : opts.bare) ?? { body: full }
           : { body: opts.window ?? recent };
@@ -420,6 +428,21 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
     fn.mock.calls.map(([url]) => String(url)).filter((url) => url.includes('-full'));
   const overlay = (bundledCount = 15, ids: ReadonlySet<string> = bundledIds) =>
     fetchArticleOverlay('svizzera', 'it', bundledCount, undefined, ids);
+
+  it('skips both full reads when the manifest proves coverage by the bundle and recent window', async () => {
+    const fn = stub(16, { publishedIds: [...bundledIds, 'nuovo'] });
+    expect((await overlay()).map(({ id }) => id)).toEqual(['nuovo', 'b0']);
+    expect(fullReads(fn)).toEqual([]);
+  });
+
+  it('recovers a missing older ID even if the bundle and publisher have equal counts', async () => {
+    const fn = stub(15, {
+      window: { total: 15, articles: [row('b0')] },
+      publishedIds: [...bundledIds].filter((id) => id !== 'b14').concat('fuori-finestra'),
+    });
+    expect((await overlay()).map(({ id }) => id)).toContain('fuori-finestra');
+    expect(fullReads(fn)).toHaveLength(2);
+  });
 
   it('reads the full index when recent rows can replace deleted bundle ids at an unchanged manifest count', async () => {
     const complete = { total: 15, articles: [row('nuovo'), row('fuori-finestra')] };
