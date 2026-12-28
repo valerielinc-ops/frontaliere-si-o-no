@@ -87,6 +87,13 @@ describe('OpenAgenda: mappatura sul record evento', () => {
     expect(exhibition.category).toBe('Exposition');
   });
 
+  it('senza un comune riconosciuto il cantone è vuoto, mai assente', () => {
+    const source = raw(70000001);
+    const abroad = mapOpenAgendaEvent({ ...source, location: { ...source.location, name: 'Salle inventée', city: 'Localité inventée', adminLevel4: undefined } }, ACG)!;
+    expect(abroad.comune).toBeUndefined();
+    expect(abroad.canton).toBe('');
+  });
+
   it('data l\'evento dalla prima fascia e dall\'ultima fine, nel fuso dell\'evento', () => {
     // Fasce fuori ordine nella risposta: l'inizio è la prima in assoluto.
     expect(exhibition.startDate).toBe('2026-11-05');

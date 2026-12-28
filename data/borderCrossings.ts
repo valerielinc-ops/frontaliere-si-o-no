@@ -146,6 +146,10 @@ const KANTON_GR_MUESTAIR_SOURCE: BorderCrossingSource = {
  url: 'https://www.gr.ch/DE/institutionen/verwaltung/djsg/kapo/aktuelles/medien/2017/Seiten/201707211.aspx',
 };
 
+// A crossing across Lake Maggiore can be nearby in a straight line.
+export const isAcrossLakeMaggiore = (from: string, to: string): boolean =>
+  (from === 'VA' && to === 'VB') || (from === 'VB' && to === 'VA');
+
 export const borderCrossings: BorderCrossing[] = [
  // COMO - TICINO
  {

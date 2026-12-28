@@ -256,7 +256,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
    { "@type": "Question", "name": "Come si evita la doppia imposizione per i nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "L’Italia riconosce un credito per le imposte pagate in Svizzera sul reddito interessato. Il credito si determina secondo le regole fiscali italiane applicabili al caso concreto; non va confuso con un rimborso automatico dell’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "Il 2033 è la scadenza del regime dei vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "No. Il 2033 è l’ultimo anno fiscale per la compensazione finanziaria del 40% che i Cantoni svizzeri interessati versano all’Italia. Il documento ESTV non indica quella data come scadenza automatica dello status fiscale individuale. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "La fascia dei 20 km si misura dalla mia abitazione?", "acceptedAnswer": { "@type": "Answer", "text": "Ai fini dell’accordo conta la residenza fiscale in un comune incluso nell’elenco bilaterale ufficiale dei comuni della zona di 20 km, non una misura dal singolo indirizzo. La presenza nell’elenco, da sola, non basta: devono essere soddisfatte anche le altre condizioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
-   { "@type": "Question", "name": "Il permesso G e lo status fiscale di frontaliere sono la stessa cosa?", "acceptedAnswer": { "@type": "Answer", "text": "No. Per i cittadini UE/AELS il permesso G riguarda residenza all’estero, lavoro in Svizzera e rientro almeno settimanale; non prevede una zona di frontiera. La definizione fiscale dell’accordo Italia–Svizzera ha requisiti distinti, tra cui comune nell’elenco dei 20 km e rientro in linea di principio quotidiano. Fonti: https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
+   { "@type": "Question", "name": "Il permesso G e lo status fiscale di frontaliere sono la stessa cosa?", "acceptedAnswer": { "@type": "Answer", "text": "No. Per i cittadini UE/AELS il permesso G riguarda residenza all’estero, lavoro in Svizzera e rientro almeno settimanale; non prevede una zona di frontiera. La definizione fiscale dell’accordo Italia–Svizzera ha requisiti distinti, tra cui comune nell’elenco dei 20 km e rientro in linea di principio quotidiano. Fonti: https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "Quanti giorni posso non rientrare in Italia per lavoro?", "acceptedAnswer": { "@type": "Answer", "text": "Per la definizione fiscale dell’accordo è ammesso non rientrare ogni giorno per motivi professionali fino a 45 giorni per anno civile. Se il limite è superato, secondo l’ESTV si perde lo status di frontaliere ai sensi dell’accordo per quell’anno. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "Come si esercita il diritto di opzione tra LAMal e copertura italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Il diritto di opzione dipende da cittadinanza, residenza e situazione assicurativa. I frontalieri UE/AELS/UK con permesso G sono soggetti all’obbligo assicurativo svizzero dall’inizio del contratto; chi può assicurarsi nel Paese di residenza deve presentare una domanda formale di esenzione all’autorità del Cantone di lavoro entro tre mesi. L’esercizio tacito non è valido. Fonte UFSP/BAG: https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" } },
    { "@type": "Question", "name": "Dove verifico l’imposta alla fonte applicabile al mio caso?", "acceptedAnswer": { "@type": "Answer", "text": "Consulta le tabelle ufficiali dell’anno fiscale e del Cantone di lavoro. In Ticino le tariffe dipendono dalla categoria applicabile e dai dati personali; per lo status previsto dall’accordo verifica anche i requisiti fiscali. Il simulatore offre una stima e non sostituisce la decisione dell’autorità. Fonte Canton Ticino: https://www4.ti.ch/index.php?id=64917" } }
@@ -1680,7 +1680,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono i requisiti per ottenere il permesso G frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il permesso G UE/AELS riguarda chi risiede nell’UE/AELS, lavora in Svizzera e torna al domicilio estero almeno ogni settimana. Le zone di frontiera per questa autorizzazione sono abolite: il requisito fiscale dei 20 km è distinto. https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"
+ "text": "Il permesso G UE/AELS riguarda chi risiede nell’UE/AELS, lavora in Svizzera e torna al domicilio estero almeno ogni settimana. Le zone di frontiera per questa autorizzazione sono abolite: il requisito fiscale dei 20 km è distinto. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri"
  }
  },
  {
@@ -1688,7 +1688,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto dura il permesso G e come si rinnova?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per cittadini UE/AELS, il G vale cinque anni con contratto indeterminato o superiore a un anno; per contratti inferiori a un anno la validità segue il contratto. Le attività fino a tre mesi per anno civile seguono la procedura di notifica. Il rinnovo richiede la procedura cantonale e la verifica delle condizioni. https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"
+ "text": "Per cittadini UE/AELS, il G vale cinque anni con contratto indeterminato o superiore a un anno; per contratti inferiori a un anno la validità segue il contratto. Le attività fino a tre mesi per anno civile seguono la procedura di notifica. Il rinnovo richiede la procedura cantonale e la verifica delle condizioni. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri"
  }
  },
  {
@@ -3216,7 +3216,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Ogni quanto va rinnovato il permesso G per frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per cittadini UE/AELS con contratto indeterminato o superiore a un anno il permesso G dura normalmente cinque anni; per contratti più brevi la validità segue la durata. Verifica la scadenza e segui la procedura cantonale di rinnovo: il rapporto di lavoro in corso non elimina gli adempimenti richiesti. https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"
+ "text": "Per cittadini UE/AELS con contratto indeterminato o superiore a un anno il permesso G dura normalmente cinque anni; per contratti più brevi la validità segue la durata. Verifica la scadenza e segui la procedura cantonale di rinnovo: il rapporto di lavoro in corso non elimina gli adempimenti richiesti. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri"
  }
  }
  ]
@@ -4471,28 +4471,25 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  ristorni: {
- title: 'Ristorni Fiscali Frontalieri 2026: Come Funziona il 40%',
- description: 'Ristorni fiscali frontalieri: come funziona la compensazione del 40% prevista dall\'Accordo fino all\'anno fiscale 2033, chi la versa e per quali lavoratori.',
+ title: 'Ristorni Fiscali Frontalieri 2026: Importo e Novità',
+ description: 'Ristorni dei frontalieri: il Ticino versa 50’221’177 franchi per l’anno fiscale 2025. Chi paga il 40%, chi lo riceve e l’intesa del 18 dicembre 2026.',
  keywords: 'ristorni fiscali frontalieri, compensi fiscali svizzera italia, ristorni comuni italiani, ristorni como varese, ristorni frontalieri importo',
- ogTitle: 'Ristorni Fiscali Frontalieri | Come Funzionano',
- ogDescription: 'Come funziona la compensazione del 40% ai sensi dell\'Accordo, fino all\'anno fiscale 2033.',
+ ogTitle: 'Ristorni Fiscali Frontalieri 2026: Importo e Novità',
+ ogDescription: 'Il Ticino versa 50’221’177 franchi per l’anno fiscale 2025. Chi paga il 40%, chi lo riceve e l’intesa del 18 dicembre 2026.',
  canonicalPath: '/tasse-e-pensione/ristorni-fiscali/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Dataset",
- "name": "Ristorni Fiscali Frontalieri per Comune",
+ "name": "Ristorni fiscali del Cantone Ticino, anno fiscale 2025",
  "url": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/`,
- "description": "Statistiche sui ristorni fiscali versati ai comuni italiani di frontiera",
+ "description": "Importo dei ristorni che il Cantone Ticino versa per l'anno fiscale 2025, comunicato dalla Regione Lombardia il 18 dicembre 2026.",
  "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
- "isBasedOn": [{ "@type": "CreativeWork", "name": "Legge n. 83/2023 - Nuovo Accordo Fiscale Italia-Svizzera", "url": "https://www.gazzettaufficiale.it/eli/id/2023/07/10/23G00098/sg" }],
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Regione Lombardia: intesa con il Ticino sui ristorni dei frontalieri", "url": "https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "temporalCoverage": "2020/2026",
+ "temporalCoverage": "2025/2025",
  "variableMeasured": [
- { "@type": "PropertyValue", "name": "Importo ristorni", "value": "EUR per comune italiano di frontiera" },
- { "@type": "PropertyValue", "name": "Andamento storico", "value": "Trend annuale importi versati" },
- { "@type": "PropertyValue", "name": "Confronto provinciale", "value": "Distribuzione per provincia (Como, Varese, VCO)" },
- { "@type": "PropertyValue", "name": "Totale annuo", "value": "Somma complessiva ristorni versati" }
+ { "@type": "PropertyValue", "name": "Importo dei ristorni", "value": 50221177, "unitText": "CHF" }
  ],
  "distribution": [{ "@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/` }]
  },
@@ -4500,6 +4497,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "Quanto versa il Ticino di ristorni?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "50'221'177 franchi per l'anno fiscale 2025. Il Cantone li aveva sospesi in via cautelativa e li versa dopo la lettera d'intenti firmata con la Regione Lombardia il 18 dicembre 2026."
+ }
+ },
  {
  "@type": "Question",
  "name": "Cosa sono i ristorni fiscali per frontalieri?",

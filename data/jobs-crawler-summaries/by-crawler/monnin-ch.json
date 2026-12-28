@@ -1,7 +1,7 @@
 {
   "key": "monnin-ch",
   "label": "MONNIN SA",
-  "generatedAt": "2026-12-28T10:54:20.642Z",
+  "generatedAt": "2026-12-28T23:10:32.634Z",
   "total": 1,
   "discovered": 8,
   "parsed": 8,
@@ -74,19 +74,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 19029,
-  "avgDurationMs": 19029,
+  "durationMs": 28695,
+  "avgDurationMs": 28695,
   "durationHistory": [
-    19029
+    28695
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "monnin-ch-07eeef1ae798",
-      "slug": "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch",
+      "slug": "vedi-post-monnin-sa-2605-sonceboz-sombeval",
       "company": "MONNIN SA",
       "companyKey": "monnin-ch",
       "companyDomain": "monnin.ch",
@@ -96,7 +97,7 @@
       "url": "https://www.monnin.ch/carrieres/charge-de-projets-industrialisation-produits",
       "source": "MONNIN SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:54:16.154Z",
+      "crawledAt": "2026-12-28T23:10:18.176Z",
       "addressLocality": "Sonceboz-Sombeval",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -114,25 +115,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.monnin.ch/carrieres/charge-de-projets-industrialisation-produits",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-28T10:54:16.154Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T10:54:16.154Z",
+      "validThrough": "2027-03-28T23:10:18.176Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:54:16.154Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

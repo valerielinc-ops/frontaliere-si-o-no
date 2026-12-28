@@ -10215,7 +10215,7 @@
     },
     "slugByLocale": {
       "it": "controller-di-qualita-m-f-rolex-geneve",
-      "en": "quality-controller-m-f-rolex-geneve",
+      "en": "quality-controller-m-f-rolex-geneve-4972a23f",
       "de": "qualitatskontrolleur-m-w-rolex-geneve",
       "fr": "controleur-qualite-h-f-rolex-ch-3f98b845"
     },
@@ -10224,7 +10224,6 @@
     "previousSlugs": [
       "controleur-qualite-h-f-rolex-ch-3f98b845",
       "controleur-qualite-h-f-rolex-geneve",
-      "qualitatskontroller-m-w-d-rolex-geneve",
       "controleur-qualite-m-w-d-rolex-geneve",
       "controleur-qualite-h-f-rolex-ch-c8ab6578",
       "controleur-qualite-h-f-rolex-ch-504fcd84",
@@ -10328,7 +10327,10 @@
       "controleur-qualite-h-f-rolex-ch-7d9e88d7",
       "controleur-qualite-h-f-rolex-ch-88f6c627",
       "controleur-qualite-h-f-rolex-ch-16a29cd2",
-      "controleur-qualite-h-f-rolex-ch-17831efc"
+      "controleur-qualite-h-f-rolex-ch-17831efc",
+      "qualitatskontroller-m-w-d-rolex-geneve",
+      "qualitatskontroller-m-w-d-rolex-geneve-8f0bbe03",
+      "quality-controller-m-f-rolex-geneve"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -10441,7 +10443,7 @@
       ],
       "de": [
         "controleur-qualite-m-w-d-rolex-geneve",
-        "qualitatskontroller-m-w-d-rolex-geneve",
+        "qualitatskontroller-m-w-d-rolex-geneve-8f0bbe03",
         "controleur-qualite-h-f-rolex-ch-3f98b845",
         "controleur-qualite-h-f-rolex-ch-c8ab6578",
         "controleur-qualite-h-f-rolex-ch-504fcd84",
@@ -10449,7 +10451,8 @@
         "controleur-qualite-h-f-rolex-ch-db6874ea",
         "controleur-qualite-h-f-rolex-ch-5ab961bd",
         "controleur-qualite-h-f-rolex-ch-c74fda23",
-        "controleur-qualite-h-f-rolex-ch-c0405e44"
+        "controleur-qualite-h-f-rolex-ch-c0405e44",
+        "qualitatskontroller-m-w-d-rolex-geneve"
       ],
       "en": [
         "controleur-qualite-h-f-rolex-ch-3f98b845",
@@ -10459,7 +10462,9 @@
         "controleur-qualite-h-f-rolex-ch-db6874ea",
         "controleur-qualite-h-f-rolex-ch-5ab961bd",
         "controleur-qualite-h-f-rolex-ch-c74fda23",
-        "controleur-qualite-h-f-rolex-ch-c0405e44"
+        "controleur-qualite-h-f-rolex-ch-c0405e44",
+        "qualitatskontroller-m-w-d-rolex-geneve",
+        "quality-controller-m-f-rolex-geneve"
       ],
       "fr": [
         "controleur-qualite-h-f-rolex-ch-c8ab6578",
@@ -10469,7 +10474,8 @@
         "controleur-qualite-h-f-rolex-ch-5ab961bd",
         "controleur-qualite-h-f-rolex-ch-c74fda23",
         "controleur-qualite-h-f-rolex-ch-c0405e44",
-        "controleur-qualite-h-f-rolex-ch-cd9ac3c5"
+        "controleur-qualite-h-f-rolex-ch-cd9ac3c5",
+        "qualitatskontroller-m-w-d-rolex-geneve"
       ]
     },
     "postalCode": "1201",
@@ -10488,10 +10494,13 @@
       },
       "de": {
         "controleur-qualite-m-w-d-rolex-geneve": "GE",
-        "qualitatskontroller-m-w-d-rolex-geneve": "GE"
+        "qualitatskontroller-m-w-d-rolex-geneve-8f0bbe03": "GE"
       },
       "fr": {
         "controleur-qualite-h-f-rolex-ch-3f98b845": "GE"
+      },
+      "en": {
+        "quality-controller-m-f-rolex-geneve-4972a23f": "GE"
       }
     }
   },

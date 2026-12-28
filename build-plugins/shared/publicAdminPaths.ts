@@ -6,7 +6,7 @@
  * `/concorsi-pubblici-lugano/`.
  */
 
-import { ALL_CANTON_CODES, resolveCantonSection, type CantonLocale } from './cantonSection';
+import { ALL_CANTON_CODES, resolveCantonSection, type CantonLocale } from './cantonSection.ts';
 
 export const PUBLIC_ADMIN_SEGMENT: Readonly<Record<CantonLocale, string>> = {
   it: 'amministrazione-pubblica',

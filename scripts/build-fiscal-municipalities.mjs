@@ -92,6 +92,7 @@ import {
   assertPlausibleDistribution,
   assertDistinctValueFloor,
 } from './lib/municipality-plausibility-guard.mjs';
+import { distanceToSwissBorderKm } from './lib/swiss-canton-geo.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -296,7 +297,13 @@ export function buildDataset(all) {
       m.population !== PLACEHOLDER_POPULATION &&
       Number.isFinite(m.irpefAddizionale) &&
       Number.isFinite(m.distanceKm),
-  );
+  ).map((m) => {
+    const unroundedDistanceKm = distanceToSwissBorderKm(m);
+    if (unroundedDistanceKm === null || !Number.isFinite(unroundedDistanceKm)) {
+      throw new Error(`Invalid border distance for ${m.name} (${m.province})`);
+    }
+    return { ...m, unroundedDistanceKm };
+  });
   for (const m of corridor) {
     assertPlausibleMunicipality(m, { sourceLabel: 'fiscal-municipalities' });
   }
@@ -313,7 +320,10 @@ export function buildDataset(all) {
     lng: m.lng,
   });
 
-  const isAboveFloor = (m) => m.population >= MIN_POPULATION && m.distanceKm <= MAX_DISTANCE_KM;
+  // `distanceKm` is rounded for display; page eligibility must use the
+  // underlying border geometry or a 20.x km comune can be admitted as 20 km.
+  const isAboveFloor = (m) =>
+    m.population >= MIN_POPULATION && m.unroundedDistanceKm <= MAX_DISTANCE_KM;
 
   const byPopThenName = (a, b) => b.population - a.population || a.name.localeCompare(b.name);
   const aboveFloor = corridor.filter(isAboveFloor).map(toRecord).sort(byPopThenName);

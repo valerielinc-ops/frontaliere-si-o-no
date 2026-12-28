@@ -20,7 +20,7 @@ import {
   parseIcmsEventDetail,
   addIcmsEventDetails,
 } from '../scripts/lib/icms-agenda.mjs';
-import { ICMS_AGENDAS, parserFor } from '../scripts/crawl-icms-agenda.mjs';
+import { ICMS_AGENDAS, parserFor, readIdsOfSlice } from '../scripts/crawl-icms-agenda.mjs';
 import { EVENT_SOURCES } from '../scripts/lib/events-utils.mjs';
 
 const fixture = (name: string) => fs.readFileSync(path.join(__dirname, 'fixtures', 'events-agendas', name), 'utf8');
@@ -238,6 +238,15 @@ describe('iCMS event pages', () => {
     const fetchHtml = vi.fn(async () => schwyz);
     const { events: out } = await addIcmsEventDetails([event('a', '2027-01-02')], { ...options, readIds: ['a'], fetchHtml });
     expect(out[0].address?.postalCode).toBe('6432');
+  });
+
+  it('trusts the list of read pages only with the slice it was written with', () => {
+    const slice = { assembledAt: '2027-01-02T06:00:00.000Z', events: [] };
+    expect(readIdsOfSlice({ sliceAssembledAt: slice.assembledAt, readIds: ['a'] }, slice)).toEqual(['a']);
+    expect(readIdsOfSlice({ sliceAssembledAt: '2027-01-01T06:00:00.000Z', readIds: ['a'] }, slice)).toEqual([]);
+    // Lists saved before this rule carry no slice: every page is read again.
+    expect(readIdsOfSlice({ readIds: ['a'] }, slice)).toEqual([]);
+    expect(readIdsOfSlice({ readIds: ['a'] }, {})).toEqual([]);
   });
 });
 

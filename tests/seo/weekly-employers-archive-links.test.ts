@@ -25,6 +25,7 @@ function buildStats(): CityWeeklyStats {
   return {
     city: 'lugano',
     activeJobsCount: 5,
+    employersCount: 3,
     topCompanies: [
       { employer: 'Acme Corp', employerKey: 'acme-corp', active: 3, delta: 1 },
     ],

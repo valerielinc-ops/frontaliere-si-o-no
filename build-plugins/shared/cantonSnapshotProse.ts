@@ -104,7 +104,13 @@ function buildParagraphs(opts: SnapshotProseOpts): ProseParagraphs {
     fuel: `<a class="s-6L_4jt" href="${esc(FUEL_HREF[locale])}">${{ it: 'Carburante', en: 'Fuel', de: 'Treibstoff', fr: 'Carburant' }[locale]}</a>`,
     jobs: `<a class="s-nF5mos" href="${esc(opts.ctaHref)}">${esc(opts.ctaLabel)}</a>`,
   };
-  const sem = '<a href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html">SEM</a>';
+  const semHref = {
+    it: 'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri',
+    en: 'https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters',
+    de: 'https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung',
+    fr: 'https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere',
+  }[locale];
+  const sem = `<a href="${semHref}">SEM</a>`;
   const tax = '<a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">ESTV</a>';
   const health = '<a href="https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera">UFSP / BAG</a>';
   const copy: Record<SnapshotLocale, ProseParagraphs> = {

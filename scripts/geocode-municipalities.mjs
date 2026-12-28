@@ -19,7 +19,9 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import { haversineKm } from './lib/haversine.mjs';
+import { parseMunicipalities } from './build-fiscal-municipalities.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { distanceToSwissBorderKm } from './lib/swiss-canton-geo.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -219,47 +221,6 @@ function parseCSV() {
   return entries;
 }
 
-// ── Estimate distance from Swiss border ──────────────────────
-// Approximate Swiss border points for distance estimation
-const SWISS_BORDER_POINTS = [
-  // Chiasso area
-  { lat: 45.8350, lng: 9.0300 },
-  // Ponte Tresa
-  { lat: 45.9680, lng: 8.8600 },
-  // Luino/Zenna
-  { lat: 46.0100, lng: 8.7500 },
-  // Gandria
-  { lat: 46.0050, lng: 9.0000 },
-  // Sempione
-  { lat: 46.2500, lng: 8.0000 },
-  // Splügen
-  { lat: 46.4800, lng: 9.3200 },
-  // Campocologno
-  { lat: 46.2500, lng: 10.0800 },
-  // Brissago
-  { lat: 46.0800, lng: 8.7100 },
-  // Livigno
-  { lat: 46.5400, lng: 10.1400 },
-  // Gran San Bernardo (for AO)
-  { lat: 45.8700, lng: 7.1700 },
-  // Piccolo San Bernardo
-  { lat: 45.6800, lng: 6.8800 },
-  // Stelvio (for BZ/TN)
-  { lat: 46.5300, lng: 10.4500 },
-];
-
-// haversineKm: ora dal modulo condiviso scripts/lib/haversine.mjs
-// (era una delle sei copie byte-equivalenti della stessa formula, #5002).
-
-function estimateDistanceFromBorder(lat, lng) {
-  let min = Infinity;
-  for (const bp of SWISS_BORDER_POINTS) {
-    const d = haversineKm(lat, lng, bp.lat, bp.lng);
-    if (d < min) min = d;
-  }
-  return Math.round(min);
-}
-
 // ── Estimate population (rough, by province capital size) ────
 function estimatePopulation(name, province) {
   // Known large cities
@@ -279,6 +240,41 @@ function estimatePopulation(name, province) {
   return 2000;
 }
 
+export function buildMunicipality(entry, coords, existing) {
+  const distance = distanceToSwissBorderKm(coords);
+  if (distance === null || !Number.isFinite(distance)) {
+    throw new Error(`Invalid border distance for ${entry.name} (${entry.province})`);
+  }
+  const distanceKm = Math.round(distance);
+  const population = existing?.population ?? estimatePopulation(entry.name, entry.province);
+  const irpefAddizionale = existing?.irpefAddizionale ?? (DEFAULT_IRPEF_BY_PROVINCE[entry.province] ?? 0.55);
+  const avgRentMonthly = existing?.avgRentMonthly ?? (DEFAULT_RENT_BY_PROVINCE[entry.province] ?? 500);
+
+  // Determine fascia: use existing if available, otherwise from CSV + distance
+  let fascia = existing?.fascia;
+  if (!fascia) {
+    if (entry.hasFascia1A) {
+      fascia = distanceKm > 20 ? '1A' : '1';
+    } else {
+      fascia = '1';
+    }
+  }
+
+  return {
+    name: entry.name,
+    province: entry.province,
+    lat: coords.lat,
+    lng: coords.lng,
+    irpefAddizionale,
+    distanceKm,
+    avgRentMonthly,
+    population,
+    fascia,
+    hasFascia1: entry.hasFascia1,
+    hasFascia1A: entry.hasFascia1A,
+  };
+}
+
 // ── Main ─────────────────────────────────────────────────────
 async function main() {
   console.log('📋 Parsing comuni-frontiera.csv...');
@@ -294,24 +290,13 @@ async function main() {
 
   // Also load existing municipalities.ts data for known values
   const existingTS = path.join(ROOT, 'data', 'municipalities.ts');
-  const existingData = {};
+  const existingData = new Map();
   if (fs.existsSync(existingTS)) {
     const tsContent = fs.readFileSync(existingTS, 'utf-8');
-    // Extract entries with regex
-    const re = /\{\s*name:\s*'([^']+)',\s*province:\s*'([^']+)',\s*lat:\s*([\d.]+),\s*lng:\s*([\d.]+),\s*irpefAddizionale:\s*([\d.]+),\s*distanceKm:\s*(\d+),\s*avgRentMonthly:\s*(\d+),\s*population:\s*(\d+),\s*fascia:\s*'([^']+)'/g;
-    let m;
-    while ((m = re.exec(tsContent)) !== null) {
-      existingData[m[1]] = {
-        lat: parseFloat(m[3]),
-        lng: parseFloat(m[4]),
-        irpefAddizionale: parseFloat(m[5]),
-        distanceKm: parseInt(m[6]),
-        avgRentMonthly: parseInt(m[7]),
-        population: parseInt(m[8]),
-        fascia: m[9],
-      };
+    for (const row of parseMunicipalities(tsContent)) {
+      existingData.set(`${row.name}|${row.province}`, row);
     }
-    console.log(`📝 Found ${Object.keys(existingData).length} entries in existing municipalities.ts`);
+    console.log(`📝 Found ${existingData.size} entries in existing municipalities.ts`);
   }
 
   // Geocode missing entries
@@ -323,11 +308,11 @@ async function main() {
   for (const entry of entries) {
     const cacheKey = `${entry.name}|${entry.province}`;
 
-    // Check if we have coordinates from cache or existing TS
-    let coords = cache[cacheKey];
-    if (!coords && existingData[entry.name]) {
-      coords = { lat: existingData[entry.name].lat, lng: existingData[entry.name].lng };
-    }
+    // Retain curated coordinates before consulting the geocoding cache.
+    const existing = existingData.get(cacheKey);
+    let coords = existing && Number.isFinite(existing.lat) && Number.isFinite(existing.lng)
+      ? existing
+      : cache[cacheKey];
 
     if (coords) {
       skipped++;
@@ -354,36 +339,7 @@ async function main() {
       }
     }
 
-    // Use existing data for populated fields if available
-    const existing = existingData[entry.name];
-    const distanceKm = existing?.distanceKm ?? estimateDistanceFromBorder(coords.lat, coords.lng);
-    const population = existing?.population ?? estimatePopulation(entry.name, entry.province);
-    const irpefAddizionale = existing?.irpefAddizionale ?? (DEFAULT_IRPEF_BY_PROVINCE[entry.province] ?? 0.55);
-    const avgRentMonthly = existing?.avgRentMonthly ?? (DEFAULT_RENT_BY_PROVINCE[entry.province] ?? 500);
-
-    // Determine fascia: use existing if available, otherwise from CSV + distance
-    let fascia = existing?.fascia;
-    if (!fascia) {
-      if (entry.hasFascia1A) {
-        fascia = distanceKm > 20 ? '1A' : '1';
-      } else {
-        fascia = '1';
-      }
-    }
-
-    results.push({
-      name: entry.name,
-      province: entry.province,
-      lat: coords.lat,
-      lng: coords.lng,
-      irpefAddizionale,
-      distanceKm,
-      avgRentMonthly,
-      population,
-      fascia,
-      hasFascia1: entry.hasFascia1,
-      hasFascia1A: entry.hasFascia1A,
-    });
+    results.push(buildMunicipality(entry, coords, existing));
   }
 
   // Save final cache
@@ -424,6 +380,7 @@ async function main() {
  *
  * Source: comuni-frontiera.csv — official list from ti.ch/fonte (2024)
  * Coordinates: Google Maps Geocoding API
+ * Distance: straight-line kilometres to the Swiss border (swisstopo).
  *
  * Total: ${results.length} municipalities across ${Object.keys(byProvince).length} provinces
  * Generated: ${new Date().toISOString().slice(0, 10)}
@@ -469,7 +426,9 @@ export function findMunicipality(name: string): Municipality | undefined {
   }
 }
 
-main().catch(err => {
-  console.error('❌ Fatal error:', err);
-  process.exit(1);
-});
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch(err => {
+    console.error('❌ Fatal error:', err);
+    process.exitCode = 1;
+  });
+}

@@ -872,7 +872,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  // Static fields: nearestOpenCrossing is expensive and doesn't depend on liveWait;
  // computed once at mount so the live-fetch update doesn't re-run them 518×.
  const lombardyMunicipalitiesBase = useMemo(() => BORDER_MUNICIPALITIES.map(m => {
- const nearest = nearestOpenCrossing(m.lat, m.lng);
+ const nearest = nearestOpenCrossing(m.lat, m.lng, m.province);
  const crossing = nearest.crossing;
  const slug = crossingSlug(crossing);
  return {

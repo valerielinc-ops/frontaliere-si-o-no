@@ -18,22 +18,13 @@ export const ASTRA_ROAD_EVENTS_CACHE_SECONDS = 300;
 
 const SCHEMA_VERSION = 1;
 const MAX_SERIALIZED_DOCUMENT_BYTES = 700_000;
-const MAX_RESPONSE_BYTES = 3_000_000;
-const REVOCATION_RETENTION_MS = 60 * 60_000;
-const POLL_DEDUPE_INTERVAL_MS = 10 * 60_000;
-const MAX_RETAINED_FEED_WINDOWS = Math.ceil(REVOCATION_RETENTION_MS / POLL_DEDUPE_INTERVAL_MS);
-const MAX_NORMALIZED_STATE_BYTES_PER_WINDOW = MAX_RESPONSE_BYTES * 3;
-const DECODED_PAYLOAD_BUDGET_BYTES = MAX_RESPONSE_BYTES
-  + MAX_NORMALIZED_STATE_BYTES_PER_WINDOW * MAX_RETAINED_FEED_WINDOWS;
-const DECODED_PAYLOAD_ROUNDING_BYTES = 8_000_000;
-// Current normalized state and each retained revocation window can contain
-// three times the accepted XML bytes (four locale titles, with the preferred
-// title duplicated by the v1 state shape, plus JSON escaping). Six retained
-// state windows at 9 MB each, plus the current 3 MB XML, total 57 MB. Round
-// that budget up to 64 MB. The serialized Firestore document stays capped at
-// 700 kB; maxOutputLength independently bounds gzip expansion.
-const MAX_DECODED_PAYLOAD_BYTES = Math.ceil(DECODED_PAYLOAD_BUDGET_BYTES / DECODED_PAYLOAD_ROUNDING_BYTES)
-  * DECODED_PAYLOAD_ROUNDING_BYTES;
+// The federal full publication measured between 3 and 4 MB on 28 December 2026.
+const MAX_RESPONSE_BYTES = 6_000_000;
+// Bounds gzip expansion on read, and nothing larger is ever written. The state
+// can take three times the XML bytes (four locale titles, the preferred one
+// duplicated, plus JSON escaping): 6 MB of XML, its 18 MB state and two more
+// complete windows revoked within the hour stay under it.
+const MAX_DECODED_PAYLOAD_BYTES = 64_000_000;
 const SNAPSHOT_PATH = ['meta', ASTRA_ROAD_EVENTS_DOCUMENT_ID];
 const SNAPSHOT_DIAGNOSTICS = Object.freeze({
   MISSING: 'missing',

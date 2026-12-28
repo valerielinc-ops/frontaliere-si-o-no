@@ -80,6 +80,8 @@ import {
 } from './section-tree-layout-schema.js';
 export { SECTION_TREE_FANOUT_SECTIONS };
 const STATIC_SECTION_TREE_FANOUT = new Set(SECTION_TREE_FANOUT_SECTIONS);
+import { BORDER_WAIT_TODAY_BY_CURRENT_SECTION_BASE } from '../../scripts/lib/borderWaitSections.mjs';
+import { BORDER_READING_MAX_AGE_MS } from '../../functions/src/borderWaitQuality.js';
 import { WEATHER_BORDER_LEGACY_REDIRECTS } from '../../scripts/lib/weather-border-links.mjs';
 import { resolveFuelStation } from '../../scripts/lib/fuel-station-aliases.mjs';
 import { EDGE_LEGACY_STUB_REDIRECTS } from './legacy-stub-redirects.generated.mjs';
@@ -3671,6 +3673,70 @@ export async function serveCorpusSection(request, url, ctx) {
   return corpusResponse(request, body, { status: 200, headers });
 }
 
+// The collection workflow is the sole writer of this prefix. The manifest is
+// committed after the content-addressed HTML, so a failed run leaves the last
+// complete version available. Pages rebuilt by the full deploy stay as fallback.
+export const BORDER_WAIT_EDGE_PREFIX = '/edge/border-wait';
+export const BORDER_WAIT_EDGE_MANIFEST = `${BORDER_WAIT_EDGE_PREFIX}/current.json`;
+const BORDER_WAIT_MANIFEST_CACHE_SECONDS = 30;
+const BORDER_WAIT_EDGE_SECTION_ROOTS = Object.entries(BORDER_WAIT_TODAY_BY_CURRENT_SECTION_BASE);
+const BORDER_WAIT_EDGE_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const BORDER_WAIT_SHA256 = /^[a-f0-9]{64}$/;
+
+/** The manifest subsequently limits this grammar to the exact emitted canonicals. */
+export function isBorderWaitEdgeCandidate(pathname) {
+  if (!pathname.endsWith('/')) return false;
+  for (const [base, today] of BORDER_WAIT_EDGE_SECTION_ROOTS) {
+    const root = `/${base}/`;
+    if (!pathname.startsWith(root)) continue;
+    const rest = pathname.slice(root.length, -1);
+    if (!rest) return true;
+    const [segment, suffix, ...extra] = rest.split('/');
+    return BORDER_WAIT_EDGE_SEGMENT.test(segment) && !extra.length && (suffix === undefined || suffix === today);
+  }
+  return false;
+}
+
+export function borderWaitEdgeObjectPath(sha256) {
+  if (!BORDER_WAIT_SHA256.test(sha256)) throw new Error('Invalid border-wait HTML checksum');
+  return `${BORDER_WAIT_EDGE_PREFIX}/objects/${sha256}.html`;
+}
+
+export async function serveBorderWaitEdge(request, url, { fetchImpl = fetch, now = Date.now() } = {}) {
+  if (!['GET', 'HEAD'].includes(request.method) || !isBorderWaitEdgeCandidate(url.pathname)) return null;
+  const signal = AbortSignal.timeout(EDGE_PUSHED_FETCH_TIMEOUT_MS);
+  try {
+    const manifestResponse = await fetchImpl(new URL(BORDER_WAIT_EDGE_MANIFEST, CDN_BASE).href, {
+      signal,
+      cf: publicOriginCacheOptions(BORDER_WAIT_MANIFEST_CACHE_SECONDS),
+    });
+    if (!manifestResponse.ok) return null;
+    const manifest = await manifestResponse.json();
+    const observedAt = Date.parse(manifest?.snapshotAt);
+    if (manifest?.schemaVersion !== 1 || !/^[a-f0-9]{40}$/.test(manifest.commit)
+      || !Number.isFinite(observedAt) || observedAt > now || now - observedAt >= BORDER_READING_MAX_AGE_MS
+      || !manifest.pages || !Object.hasOwn(manifest.pages, url.pathname)) return null;
+    const sha256 = manifest.pages[url.pathname];
+    const html = await fetchImpl(new URL(borderWaitEdgeObjectPath(sha256), CDN_BASE).href, {
+      method: request.method,
+      signal,
+      cf: publicOriginCacheOptions(86_400),
+    });
+    if (!html.ok || !/^text\/html(?:\s*;|$)/i.test(html.headers.get('content-type') ?? '')) return null;
+    const secondsLeft = Math.floor((observedAt + BORDER_READING_MAX_AGE_MS - now) / 1000);
+    return new Response(html.body, {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': `public, max-age=${Math.min(secondsLeft, BORDER_WAIT_MANIFEST_CACHE_SECONDS)}`,
+        'X-Frontaliere-Traffic-Commit': manifest.commit,
+        'X-Frontaliere-Traffic-Snapshot': manifest.snapshotAt,
+      },
+    });
+  } catch {
+    return null;
+  }
+}
+
 // ── VIDEO SECTION (/video/, /video/<slug>/) ─────────────────────────────────
 // Watch pages and index rendered by scripts/publish-video-pages.mjs and PUT to
 // R2 under `edge/video/`. The whole prefix belongs to this branch: there is no
@@ -6030,6 +6096,9 @@ export const router = {
     // those paths fall through to exactly the handling they had before.
     const corpusSection = await serveCorpusSection(request, url, ctx);
     if (corpusSection) return corpusSection;
+
+    const borderWait = await serveBorderWaitEdge(request, url);
+    if (borderWait) return borderWait;
 
     // The /video/ pages, R2 only (see the VIDEO SECTION block).
     const videoSection = await serveVideoSection(request, url, ctx);

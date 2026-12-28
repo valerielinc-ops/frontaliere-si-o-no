@@ -34,6 +34,8 @@ const roots: string[] = [];
 const temporary = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'events-past-thin-'));
   roots.push(root);
+  fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'data', 'swiss-stops.json'), '{"stops":[]}');
   return root;
 };
 

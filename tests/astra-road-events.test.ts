@@ -134,10 +134,10 @@ describe('ASTRA private full snapshot and public projection', () => {
     expect(JSON.stringify(db.read()).length).toBeLessThan(700_000);
   });
 
-  it('round-trips a complete compressed v1 snapshot whose decoded JSON exceeds the old 3 MB reader cap', async () => {
+  it('round-trips a complete compressed v1 snapshot as large as the federal publication', async () => {
     const db = memoryDb();
-    const xml = largeCompressibleSoap(2_999_900);
-    expect(Buffer.byteLength(xml, 'utf8')).toBe(2_999_900);
+    const xml = largeCompressibleSoap(5_999_900);
+    expect(Buffer.byteLength(xml, 'utf8')).toBe(5_999_900);
 
     await expect(storeAstraFullSnapshot(db, xml, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
       .resolves.toMatchObject({ status: 'stored', situations: 0 });
@@ -145,7 +145,7 @@ describe('ASTRA private full snapshot and public projection', () => {
     const stored = db.read();
     expect(stored).toMatchObject({ schemaVersion: 1 });
     const decodedBytes = gunzipSync(Buffer.from(String(stored?.payloadGzipBase64), 'base64')).byteLength;
-    expect(decodedBytes).toBeGreaterThan(3_000_000);
+    expect(decodedBytes).toBeGreaterThan(5_999_900);
     expect(Buffer.byteLength(JSON.stringify(stored), 'utf8')).toBeLessThan(700_000);
 
     await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
@@ -227,13 +227,13 @@ describe('ASTRA private full snapshot and public projection', () => {
     expect(db.read()).toEqual(before);
   });
 
-  it('keeps every valid legacy situation when only the private 3 MB seed limit is exceeded', async () => {
+  it('keeps every valid legacy situation when only the private 6 MB seed limit is exceeded', async () => {
     const db = memoryDb();
-    const xml = largeCompressibleSoap(3_000_001, [
+    const xml = largeCompressibleSoap(6_000_001, [
       situation('legacy-one', record('legacy-record-one')),
       situation('legacy-two', record('legacy-record-two')),
     ].join(''));
-    expect(Buffer.byteLength(xml, 'utf8')).toBe(3_000_001);
+    expect(Buffer.byteLength(xml, 'utf8')).toBe(6_000_001);
 
     await expect(storeAstraFullSnapshot(db, xml, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
       .resolves.toEqual({ status: 'input-too-large' });
@@ -245,7 +245,7 @@ describe('ASTRA private full snapshot and public projection', () => {
     });
 
     expect(legacy.seedStatus).toBe('limit');
-    expect(legacy.capacity).toEqual({ xml: 'up to 4 MB', document: 'up to 350 kB' });
+    expect(legacy.capacity).toEqual({ xml: 'up to 8 MB', document: 'up to 350 kB' });
     expect(legacy.publication.situations.map(({ id }) => id)).toEqual(['legacy-one', 'legacy-two']);
     expect(db.read()).toBeNull();
     await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
@@ -292,7 +292,7 @@ describe('ASTRA private full snapshot and public projection', () => {
     const prior = soap(situation('prior', record('prior-record')));
     await expect(storeAstraFullSnapshot(db, prior, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
       .resolves.toMatchObject({ status: 'stored' });
-    const oversized = largeCompressibleSoap(3_000_001, situation('next', record('next-record')));
+    const oversized = largeCompressibleSoap(6_000_001, situation('next', record('next-record')));
 
     await expect(storeAstraFullSnapshot(db, oversized, { requestedAt: baseTime, fetchedAt: baseTime + 2 }))
       .resolves.toEqual({ status: 'stale-request' });
@@ -304,7 +304,7 @@ describe('ASTRA private full snapshot and public projection', () => {
     })).rejects.toThrow('snapshot conflicting-publication');
     await expect(storeAstraFullSnapshot(db, oversized, { requestedAt: baseTime + 2, fetchedAt: baseTime + 3 }))
       .resolves.toEqual({ status: 'conflicting-publication' });
-    await expect(storeAstraFullSnapshot(db, `<${'x'.repeat(3_000_000)}`, {
+    await expect(storeAstraFullSnapshot(db, `<${'x'.repeat(6_000_000)}`, {
       requestedAt: baseTime + 2,
       fetchedAt: baseTime + 3,
     })).rejects.toThrow('Invalid or unsupported ASTRA XML');
@@ -355,7 +355,7 @@ describe('ASTRA private full snapshot and public projection', () => {
 
   it('bounds the scheduled poll response before parsing or writing', async () => {
     const db = memoryDb();
-    const xml = largeCompressibleSoap(3_000_001);
+    const xml = largeCompressibleSoap(6_000_001);
     const fetchImpl = vi.fn().mockResolvedValue(new Response(xml, { status: 200 }));
     const result = await runAstraRoadEventsPoll({
       enabled: true,
@@ -391,7 +391,7 @@ describe('ASTRA private full snapshot and public projection', () => {
 
   it('logs only fixed diagnostics for missing, stale, malformed, and oversized v1 snapshots', async () => {
     const overResponseLimitDb = memoryDb();
-    await expect(storeAstraFullSnapshot(overResponseLimitDb, largeCompressibleSoap(3_000_001), {
+    await expect(storeAstraFullSnapshot(overResponseLimitDb, largeCompressibleSoap(6_000_001), {
       requestedAt: baseTime,
       fetchedAt: baseTime + 1,
     })).resolves.toEqual({ status: 'input-too-large' });
@@ -438,7 +438,7 @@ describe('ASTRA private full snapshot and public projection', () => {
     await expect(readAstraFullSnapshot(db, { now: baseTime + 1 }))
       .resolves.toEqual({ status: 'invalid', snapshot: null });
 
-    const oversizedXml = 'x'.repeat(3_000_001);
+    const oversizedXml = 'x'.repeat(6_000_001);
     const oversizedXmlPayload = JSON.stringify({ schemaVersion: 1, xml: oversizedXml, state: {} });
     const oversizedXmlGzipBase64 = gzipSync(Buffer.from(oversizedXmlPayload, 'utf8')).toString('base64');
     db.write({

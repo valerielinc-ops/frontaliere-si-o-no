@@ -433,6 +433,7 @@ describe('renderWeeklyEmployersPage', () => {
     const stats = {
       city: 'lugano' as WeeklyEmployersCity,
       activeJobsCount: 12,
+      employersCount: 3,
       topCompanies: [
         { employer: 'Acme SA', employerKey: 'acme', active: 6, delta: 3 },
         { employer: 'Beta AG', employerKey: 'beta', active: 3, delta: 1 },
@@ -480,6 +481,7 @@ describe('renderWeeklyEmployersPage', () => {
     const stats = {
       city: 'lugano' as WeeklyEmployersCity,
       activeJobsCount: 5,
+      employersCount: 3,
       topCompanies: [
         { employer: 'Acme SA', employerKey: 'acme', active: 5, delta: 2 },
       ],
@@ -556,6 +558,7 @@ describe('renderWeeklyEmployersPage', () => {
       stats: {
         city: 'lugano',
         activeJobsCount: 7,
+        employersCount: 3,
         topCompanies: [unknown, knownBrand],
         newcomers: [],
         topRoles: [],
@@ -606,6 +609,7 @@ describe('renderWeeklyEmployersPage', () => {
       stats: {
         city: 'lugano',
         activeJobsCount: 7,
+        employersCount: 3,
         topCompanies: [nearMatch, recognized],
         newcomers: [],
         topRoles: [],
@@ -632,6 +636,7 @@ describe('renderWeeklyEmployersPage', () => {
     const stats = {
       city: 'stabio' as WeeklyEmployersCity,
       activeJobsCount: 4,
+      employersCount: 3,
       topCompanies: [{ employer: 'Foo SA', employerKey: 'foo', active: 4, delta: 0 }],
       newcomers: [],
       topRoles: [],
@@ -657,6 +662,7 @@ describe('renderWeeklyEmployersPage', () => {
     const stats = {
       city: 'chiasso' as WeeklyEmployersCity,
       activeJobsCount: 3,
+      employersCount: 3,
       topCompanies: [{ employer: 'Acme SA', employerKey: 'acme', active: 3, delta: 2 }],
       newcomers: [],
       topRoles: [],
@@ -681,6 +687,7 @@ describe('renderWeeklyEmployersPage', () => {
     const stats = {
       city: 'lugano' as WeeklyEmployersCity,
       activeJobsCount: 2,
+      employersCount: 3,
       topCompanies: [{ employer: 'Acme SA', employerKey: 'acme', active: 2, delta: 1 }],
       newcomers: [],
       topRoles: [],
@@ -706,6 +713,7 @@ describe('renderWeeklyEmployersPage', () => {
     const stats = {
       city: 'lugano' as WeeklyEmployersCity,
       activeJobsCount: 2,
+      employersCount: 3,
       topCompanies: [{ employer: 'Acme SA', employerKey: 'acme', active: 2, delta: 1 }],
       newcomers: [],
       topRoles: [],
