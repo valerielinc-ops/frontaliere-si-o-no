@@ -14,6 +14,7 @@ import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
+import { withCurrentCopyrightNotice } from './copyright';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -7467,4 +7468,4 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
 };
 
-export default currentPensionContent(SEO_PAGES_METADATA);
+export default currentPensionContent(withCurrentCopyrightNotice(SEO_PAGES_METADATA));

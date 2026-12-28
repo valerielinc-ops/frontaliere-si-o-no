@@ -12,6 +12,7 @@ import { ErrorBoundary, SilentErrorBoundary } from '@/components/shared/ErrorBou
 import { isLikelyBot, isLikelySearchCrawler } from '@/services/botPatterns';
 
 import { reportCaughtError } from '@/services/errorReporter';
+import { getGottardoTrafficLocale } from '@/services/gottardoTrafficPaths';
 import { fetchCommitHash } from '@/services/buildInfo';
 import { getContextualConversionContext } from '@/services/conversionContext';
 import { canShowGamificationPopups } from '@/services/gamificationVisibility';
@@ -466,25 +467,29 @@ const App: React.FC = () => {
   : null;
  const contextualPath = typeof window !== 'undefined' ? window.location.pathname : '/';
 
- // The static slot is hidden and has no layout effect. Load its controller
- // only on the four Chiasso leaf routes; it reads Remote Config first and
- // requests the public feed only when the coordinator's switch is on.
+ // Each static panel has its own default-off flag. A single route-scoped effect
+ // loads exactly one controller and one copy of the public feed.
  useEffect(() => {
-  if (!CHIASSO_ROAD_EVENTS_PAGE_PATHS.has(contextualPath)) return;
-  const panel = document.querySelector<HTMLElement>('[data-chiasso-road-events-panel]');
+  const chiassoPage = CHIASSO_ROAD_EVENTS_PAGE_PATHS.has(contextualPath);
+  const gottardoPage = getGottardoTrafficLocale(contextualPath) !== null;
+  if (!chiassoPage && !gottardoPage) return;
+  const selector = chiassoPage ? '[data-chiasso-road-events-panel]' : '[data-gottardo-road-events-panel]';
+  const panel = document.querySelector<HTMLElement>(selector);
   if (!panel) return;
   const locale = panel.dataset.roadEventsLocale;
   if (locale !== 'it' && locale !== 'en' && locale !== 'de' && locale !== 'fr') return;
   let cancelled = false;
   let stop: (() => void) | undefined;
-  void import('@/services/chiassoRoadEventsPanel').then(({ loadChiassoRoadEventsPanel }) => {
-   if (cancelled) return;
-   void loadChiassoRoadEventsPanel(panel, locale, { isActive: () => !cancelled }).then((cleanup) => {
-    if (cancelled) cleanup();
-    else stop = cleanup;
-   });
+  const loadPanel = chiassoPage
+   ? import('@/services/chiassoRoadEventsPanel').then(({ loadChiassoRoadEventsPanel }) =>
+      cancelled ? () => {} : loadChiassoRoadEventsPanel(panel, locale, { isActive: () => !cancelled }))
+   : import('@/services/gottardoRoadEventsPanel').then(({ loadGottardoRoadEventsPanel }) =>
+      cancelled ? () => {} : loadGottardoRoadEventsPanel(panel, locale, { isActive: () => !cancelled }));
+  void loadPanel.then((cleanup) => {
+   if (cancelled) cleanup();
+   else stop = cleanup;
   }).catch(() => {
-   // The optional panel must never affect the existing static page.
+   // The optional panel must never affect the static page.
   });
   return () => {
    cancelled = true;

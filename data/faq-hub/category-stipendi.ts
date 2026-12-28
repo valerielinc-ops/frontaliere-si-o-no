@@ -49,20 +49,20 @@ export const FAQ_stipendi: ReadonlyArray<FaqHubEntry> = [
     id: 'stipendi-ccl-minimi-ticino',
     category: 'stipendi',
     question: {
-      it: 'Quali sono i salari minimi nei CCL ticinesi 2026?',
-      en: 'What are the 2026 minimum wages in Ticino CLAs?',
-      de: 'Wie hoch sind die Mindestlöhne 2026 in Tessiner GAV?',
-      fr: 'Quels sont les salaires minimaux 2026 dans les CCT tessinoises ?',
+      it: 'Quali sono i salari minimi cantonali in Ticino nel 2026?',
+      en: 'What is the cantonal minimum wage in Ticino in 2026?',
+      de: 'Wie hoch ist der kantonale Mindestlohn im Tessin 2026?',
+      fr: 'Quel est le salaire minimum cantonal au Tessin en 2026 ?',
     },
     answer: {
       it:
-        "Il Ticino applica un salario minimo cantonale dal 1° dicembre 2021 (Legge cantonale sul salario minimo 11.12.2019, LSM) [fonte: Ti.ch, LSM]. Nel 2026 l'importo è CHF 20,45/ora (rivalutazione annuale ISTAT). Sui CCL di settore i minimi sono spesso più alti: CCL metallurgia CHF 4.400/mese per operai qualificati, CCL vendita CHF 4.100, CCL sanità CHF 4.500 [fonte: SECO, sito contrattazione]. Il CCL dell'edilizia principale (obbligatorio in tutta la Svizzera) fissa CHF 6.060/mese per capisquadra e CHF 5.940 per muratori qualificati. I frontalieri hanno diritto ai minimi svizzeri identici ai residenti (ALC Allegato I art. 9). La verifica si fa sul sito della Segretariato di Stato dell'economia (SECO) tramite motore di ricerca CCL.",
+        "Nel 2026 il salario minimo cantonale ticinese è lordo, orario e differenziato per ramo secondo il codice NOGA dell'azienda. Il decreto valido dal 1° gennaio 2026 fissa le fasce settoriali tra CHF 20,00 e CHF 20,50 all'ora; fa fede il valore della divisione NOGA dell'azienda. Consulta il [decreto cantonale sul salario minimo valido dal 1° gennaio 2026](https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/11921) e la [classificazione NOGA](https://www.kubb-tool.bfs.admin.ch/). Restano applicabili eventuali minimi più favorevoli previsti da CCL o contratti normali di lavoro.",
       en:
-        "Ticino applies a cantonal minimum wage since 1 December 2021 (Cantonal minimum wage law 11.12.2019, LSM) [source: Ti.ch, LSM]. In 2026 it is CHF 20.45/hour (annual CPI adjustment). Sector CLAs often set higher minimums: metalworking CHF 4,400/month for skilled workers, retail CHF 4,100, healthcare CHF 4,500 [source: SECO contractual database]. The nationwide construction CLA sets CHF 6,060/month for foremen and CHF 5,940 for skilled masons. Cross-border workers are entitled to the same Swiss minimums as residents (AFMP Annex I art. 9). Check on SECO website via the CLA search engine.",
+        "In 2026 Ticino's cantonal minimum wage is a gross hourly rate, differentiated by economic branch according to the company's NOGA code. The decree in force from 1 January 2026 sets sector rates between CHF 20.00 and CHF 20.50 per hour; the rate for the company's NOGA division applies. See the [cantonal decree effective from 1 January 2026](https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/11921) and the [NOGA classification](https://www.kubb-tool.bfs.admin.ch/). More favourable rates in collective or standard employment contracts still apply.",
       de:
-        "Tessin wendet seit 01.12.2021 einen kantonalen Mindestlohn an (Gesetz über den Mindestlohn 11.12.2019, LSM) [Quelle: Ti.ch, LSM]. 2026: CHF 20,45/Std. (Teuerungsanpassung). Branchen-GAV setzen häufig höhere Mindestlöhne: Metall CHF 4'400/Mt. für qualifizierte Arbeitnehmer, Verkauf CHF 4'100, Gesundheit CHF 4'500 [Quelle: SECO Vertragsdatenbank]. Landesmantelvertrag Bau: CHF 6'060/Mt. für Poliere, CHF 5'940 für qualifizierte Maurer. Grenzgänger haben Anspruch auf dieselben Mindestlöhne wie Einheimische (FZA Anhang I Art. 9). Prüfung auf der SECO-Website über GAV-Suche.",
+        "Der kantonale Mindestlohn im Tessin ist 2026 ein Bruttostundenlohn, der je nach Branche anhand des NOGA-Codes des Unternehmens festgelegt wird. Das Dekret, gültig ab 1. Januar 2026, setzt die Branchenwerte zwischen CHF 20,00 und CHF 20,50 pro Stunde fest; massgebend ist die NOGA-Abteilung des Unternehmens. Siehe das [kantonale Dekret, gültig ab 1. Januar 2026](https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/11921) und die [NOGA-Klassifikation](https://www.kubb-tool.bfs.admin.ch/). Günstigere Mindestlöhne in GAV oder Normalarbeitsverträgen bleiben anwendbar.",
       fr:
-        "Le Tessin applique un salaire minimum cantonal depuis le 01.12.2021 (loi cantonale 11.12.2019, LSM) [source : Ti.ch, LSM]. En 2026 : CHF 20,45/h (indexation annuelle). Les CCT sectorielles fixent souvent davantage : métallurgie CHF 4 400/mois qualifiés, vente CHF 4 100, santé CHF 4 500 [source : SECO base des conventions]. La CCT nationale de la construction : CHF 6 060/mois contremaîtres, CHF 5 940 maçons qualifiés. Les frontaliers ont droit aux mêmes minimums (ALCP Annexe I art. 9). Vérification sur le site du SECO.",
+        "En 2026, le salaire minimum cantonal au Tessin est un montant horaire brut différencié par branche selon le code NOGA de l'entreprise. Le décret en vigueur depuis le 1er janvier 2026 fixe les taux sectoriels entre CHF 20,00 et CHF 20,50 par heure ; le taux de la division NOGA de l'entreprise s'applique. Consultez le [décret cantonal valable dès le 1er janvier 2026](https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/11921) et la [classification NOGA](https://www.kubb-tool.bfs.admin.ch/). Les minima plus favorables d'une CCT ou d'un contrat-type restent applicables.",
     },
     relatedLinks: [
       {

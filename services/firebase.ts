@@ -52,6 +52,9 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // Chiasso FEDRO road notices stay hidden until the coordinator verifies the
  // public feed and explicitly enables this browser-only panel.
  CHIASSO_ROAD_EVENTS_ENABLED: 'false',
+ // The Gotthard and San Bernardino page has its own rollout; the Chiasso
+ // switch does not activate traffic notices for this separate route.
+ GOTTARDO_ROAD_EVENTS_ENABLED: 'false',
  // Direct employer submissions remain fail-closed until the owner activates
  // the allowlisted Remote Config parameter. The page explicitly calls
  // fetchAndActivate() before rendering any submission controls.
