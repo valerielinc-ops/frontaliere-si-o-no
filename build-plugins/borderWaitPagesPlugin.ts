@@ -2125,10 +2125,10 @@ function renderLeafPage(inp: LeafInputs): string {
   </section>`
     : '';
 
+  const accruingCaptionHtml = `<p class="s-Wnl1Ux">${esc(copy.chartDataAccruing)}</p>`;
+
   // The A9 ends at this crossing: its closures decide how to reach it from Italy.
   const a9ClosuresHtml = crossing === 'chiasso-brogeda' ? renderA9Closures(inp.a9Closures, locale, today) : '';
-
-  const accruingCaptionHtml = `<p class="s-Wnl1Ux">${esc(copy.chartDataAccruing)}</p>`;
 
   // Hourly chart (needs ≥1 day with samples)
   const hourlyHtml = hasToday
@@ -2417,9 +2417,9 @@ function renderLeafPage(inp: LeafInputs): string {
   </header>
   ${currentCardHtml}
   ${chiassoRoadEventsPanelHtml}
-  ${a9ClosuresHtml}
   <p class="mt-2 mb-4 text-sm text-body">${esc(copy.scopeNote)}</p>
   <p style="${HERO_EYEBROW_STYLE}">${esc(freshnessCopy.generated)} · <time datetime="${today.toISOString()}">${esc(formatSourceDate(today.toISOString(), locale, today))}</time></p>
+  ${a9ClosuresHtml}
   ${adviceBannerHtml}
   ${renderAboveFoldJobCta(locale)}
   ${webcamHtml}
