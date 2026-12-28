@@ -10,9 +10,11 @@ import path from 'node:path';
 import {
   DETAIL_DELAY_MS,
   fetchDetailEnrichment,
+  buildMySwitzerlandIndexFallbackEvents,
   commitMySwitzerlandBatch,
 } from '../scripts/crawl-myswitzerland-events.mjs';
 import { loadCursor, saveCursor } from '../scripts/lib/crawl-checkpoint.mjs';
+import { createDetailTransportStats } from '../scripts/lib/myswitzerland-detail-transport.mjs';
 
 const perLocaleHits = Object.fromEntries(
   ['it', 'en', 'de', 'fr'].map((locale) => [locale, { url: '/experiences/event/sample-event/', title: 'Sample event' }]),
@@ -66,6 +68,65 @@ describe('MySwitzerland detail courtesy (robots.txt Crawl-delay: 1)', () => {
     expect(pause).toHaveBeenCalledTimes(locales - 1);
     for (const [ms] of pause.mock.calls) expect(ms).toBeGreaterThanOrEqual(1000);
   });
+});
+
+it('after 20 HTTP 406 detail requests, publishes every future index row without another detail request', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'myswitzerland-index-fallback-'));
+  const fallbackSlicePath = path.join(dir, 'by-source', 'myswitzerland.json');
+  const fallbackCheckpointDir = path.join(dir, 'checkpoints');
+  fs.mkdirSync(path.dirname(fallbackSlicePath), { recursive: true });
+  const records = Array.from({ length: 25 }, (_, index) => {
+    const objectID = `index-${index}`;
+    return {
+      objectID,
+      perLocaleHits: {
+        it: {
+          title: `Future event ${index}`,
+          url: `/it-ch/events/${objectID}`,
+          applicableDates: {
+            rules: [{ conditions: { from: '20990101T120000Z', to: '20990101T140000Z' } }],
+          },
+        },
+      },
+    };
+  });
+  const stats = createDetailTransportStats();
+  const fetchPage = vi.fn().mockResolvedValue({ status: 406, html: null });
+  for (const record of records) {
+    if (stats.stopped) break;
+    await fetchDetailEnrichment(record.perLocaleHits, {
+      fetchPage,
+      pause: vi.fn().mockResolvedValue(undefined),
+      stats,
+    });
+  }
+  expect(fetchPage).toHaveBeenCalledTimes(20);
+  expect(stats.stopped?.fallbackMode).toBe('index-only');
+
+  const fallback = await buildMySwitzerlandIndexFallbackEvents(
+    records,
+    [],
+    async (record) => ({ id: `myswitzerland:${record.objectID}`, title: record.perLocaleHits.it.title }),
+    { today: '2098-01-01' },
+  );
+  expect(fallback.events).toHaveLength(records.length);
+  expect(fetchPage).toHaveBeenCalledTimes(20);
+
+  commitMySwitzerlandBatch({
+    slicePath: fallbackSlicePath,
+    freshEvents: fallback.events,
+    crawledAt: '2026-10-04T05:40:00.000Z',
+    detailFailureIds: fallback.events.map((event) => event.id),
+    detailAttemptCount: fallback.events.length,
+    detailFailureStrategy: 'source-backed-index',
+    nextIndex: 1351,
+    checkpointDir: fallbackCheckpointDir,
+  });
+  const written = JSON.parse(fs.readFileSync(fallbackSlicePath, 'utf8'));
+  for (const event of fallback.events) {
+    expect(written.events.some((row: { id: string }) => row.id === event.id)).toBe(true);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 describe('commitMySwitzerlandBatch: a rejected batch writes nothing', () => {
