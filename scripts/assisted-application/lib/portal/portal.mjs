@@ -2748,17 +2748,19 @@ function comparablePortalRoute(value, base = '') {
 }
 
 const GENERIC_FIELDLESS_JOB_DETAIL_PATH_RE = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+(?:\/[^/]+)?\/?$/i;
+const RECRUITEE_OFFER_DETAIL_PATH_RE = /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/o\/[^/]+\/?$/i;
 const MIGROS_JOB_DETAIL_PATH_RE = /^\/(?:de|fr|it|en)\/unsere-unternehmen\/job\/[^/]+\/[^/]+\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/?$/iu;
 
 /**
  * A fieldless job detail can expose only a script Apply CTA. Keep the generic
- * route contract narrow, with the Migros employer-site route as an explicit
- * host-owned exception rather than accepting arbitrary nested `/job/` paths.
+ * route contract narrow, with explicit host/ATS-owned patterns rather than
+ * accepting arbitrary nested paths.
  */
 function isFieldlessJobDetailRoute(value) {
   const route = comparablePortalRoute(value);
   if (!route) return false;
-  if (GENERIC_FIELDLESS_JOB_DETAIL_PATH_RE.test(route.pathname)) return true;
+  if (GENERIC_FIELDLESS_JOB_DETAIL_PATH_RE.test(route.pathname)
+    || RECRUITEE_OFFER_DETAIL_PATH_RE.test(route.pathname)) return true;
   try {
     const url = new URL(String(value || ''));
     return url.protocol === 'https:'
@@ -3023,6 +3025,11 @@ function fieldlessApplicationEntryContextMatchesPosting(control, context = {}) {
     : job;
   const hostBrands = postingHostBrandWords({ pageUrl: context.postingUrl, job: jobForContext });
   if (namesAnotherEmployer(localContext, jobForContext, { allowPostingLocation: true, hostBrandWords: hostBrands })) return false;
+  const postingRoute = comparablePortalRoute(context.postingUrl);
+  if (!control?.vacancyContext && !control?.href && !control?.formId
+    && postingRoute && RECRUITEE_OFFER_DETAIL_PATH_RE.test(postingRoute.pathname || '')) {
+    return true;
+  }
   const selectedPostingRoute = context.selectedPostingIsApplicationUrl === true
     && samePostingAddress(context.applyUrl, context.postingUrl);
   if (!titleMatchesJob(localContext, jobForContext)
@@ -4092,11 +4099,12 @@ async function waitForStableQuestionSurface(page, snapshot, expectedUrl, { regis
 
 /** The page's visible text, frames included (Greenhouse embeds its form). */
 async function pageText(page, mainOnly = false) {
+  if (typeof page?.frames !== 'function') return '';
   const texts = await Promise.all(page.frames().slice(0, 5).map((frame) => frame.evaluate((main) => {
     const root = (main && document.querySelector('main, [role="main"]')) || document.body;
     return root?.innerText || '';
   }, mainOnly).catch(() => '')));
-  return texts.join('\n').slice(0, 60_000);
+  return texts.filter((value) => typeof value === 'string').join('\n').slice(0, 60_000);
 }
 
 const HISTORY_EXCLUDED_SELECTOR = 'footer, [role="contentinfo"], [id*="onetrust" i], [id*="cookie" i], [class*="cookie" i], [aria-label*="cookie" i]';
@@ -5009,9 +5017,15 @@ const escapeRegex = value => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'
 const cookieSupportingContext = (button) => {
   const ownLabels = [button.text, button.label, button.title, button.ariaLabel]
     .filter(Boolean).map(value => String(value).trim()).filter(Boolean);
-  return [button.context, button.section, button.title]
+  const stripOwn = (context, label) => {
+    const escaped = escapeRegex(label);
+    const left = /^[\p{L}\p{N}]/u.test(label) ? '(?<![\\p{L}\\p{N}])' : '';
+    const right = /[\p{L}\p{N}]$/u.test(label) ? '(?![\\p{L}\\p{N}])' : '';
+    return context.replace(new RegExp(`${left}${escaped}${right}`, 'igu'), ' ');
+  };
+  return [button.cookieContainerText, button.context, button.section, button.title]
     .filter(Boolean)
-    .map(value => ownLabels.reduce((context, label) => context.replace(new RegExp(escapeRegex(label), 'ig'), ' '), String(value)))
+    .map(value => ownLabels.reduce(stripOwn, String(value)))
     .join(' ');
 };
 const cookieContextIdentity = (button) => {
@@ -7133,6 +7147,7 @@ const CORPORATE_DESCRIPTOR_WORDS = new Set(['consulting', 'advisory', 'services'
 // and "partners"/"immobilien" out so brand names like "Uber" or "Acme Partners"
 // remain distinguishable.
 const EMPLOYER_COPY_WORDS = new Set([
+  'home', 'homepage', 'startseite', 'accueil', 'sitemap',
   'join', 'joining', 'why', 'discover', 'meet', 'visit', 'explore', 'learn', 'today', 'now', 'here', 'working', 'work', 'life', 'about', 'choose', 'careers', 'career',
   'what', 'who', 'how', 'inside', 'people', 'clients', 'customers', 'benefits', 'culture', 'values', 'mission', 'vision', 'history', 'sustainability', 'diversity',
   'academy', 'training', 'campus', 'school', 'college', 'institute', 'alumni', 'magazine', 'journal', 'blog', 'news', 'newsroom', 'stories', 'story',
@@ -14477,9 +14492,23 @@ export async function requiredEmptyFields(page, uploaded = new Set(), uploadedKe
   const url = page.url();
   const snapshot = await extractFields(page, NAVIGATION);
   const fields = snapshot.fields || [];
+  const checkboxGroupKey = (field) => ((field?.kind === 'checkbox' || field?.inputType === 'checkbox' || field?.type === 'checkbox')
+    && String(field?.name || '').trim()
+    ? `${field.frame || 0}::${field.formId || ''}::${String(field.name).trim()}`
+    : '');
+  const checkboxGroupCounts = new Map();
+  const satisfiedCheckboxGroups = new Set();
+  for (const field of fields) {
+    const groupKey = checkboxGroupKey(field);
+    if (!groupKey) continue;
+    checkboxGroupCounts.set(groupKey, (checkboxGroupCounts.get(groupKey) || 0) + 1);
+    if (holdsValue(field)) satisfiedCheckboxGroups.add(groupKey);
+  }
   const empty = [];
   for (const field of fields) {
     if (!field.required) continue;
+    const groupKey = checkboxGroupKey(field);
+    if (groupKey && (checkboxGroupCounts.get(groupKey) || 0) > 1 && satisfiedCheckboxGroups.has(groupKey)) continue;
     const uploadedKey = uploadedKeyForField ? uploadedKeyForField(field, fields, url) : uploadedPortalFieldKey(url, field);
     const filled = field.kind === 'file' || field.inputType === 'file'
       ? uploaded.has(uploadedKey)
@@ -15454,6 +15483,8 @@ export async function readPortalRequirements(ctx) {
       return await finish({ questions: [], documents: [], handoff: 'captcha_present' });
     }
     let snapshot = await extractFields(page, NAVIGATION);
+    const initialCookieState = await resolveCookieConsent(page, snapshot);
+    snapshot = initialCookieState.snapshot || snapshot;
     let jobRoomExternalAdFollowed = false;
     const jobRoomExternalAd = await followJobRoomExternalAd(page, snapshot, {
       jobRoomAdvertisementId: ctx.job?.jobRoomAdvertisementId,
@@ -15465,49 +15496,76 @@ export async function readPortalRequirements(ctx) {
       jobRoomExternalAdFollowed = true;
     }
     contractSnapshot = snapshot;
+    const landedUrl = page.url();
+    const sameOriginUrls = (left, right) => {
+      try { return Boolean(left && right && new URL(String(left)).origin === new URL(String(right)).origin); } catch { return false; }
+    };
     const hasJobContract = Boolean(ctx.job?.company || jobTitleCandidates(ctx.job).length);
     const sourceTitle = typeof page.title === 'function' ? await page.title().catch(() => '') : '';
     const sourcePostingHeading = await postingMainHeading(page);
-    const sourceTitleBound = jobRoomExternalAdFollowed || samePostingAddress(page.url(), ctx.postingUrl);
+    const sourceTitleBound = jobRoomExternalAdFollowed || samePostingAddress(landedUrl, ctx.postingUrl);
     const portalJob = sourceTitleBound && sourcePostingHeading
       ? { ...ctx.job, observedPostingTitle: sourcePostingHeading }
       : ctx.job;
-    const sourcePostingText = `${sourceTitle}\n${snapshot.text || ''}\n${page.url()}`;
+    const sourcePostingText = `${sourceTitle}\n${(await pageText(page).catch(() => '')) || snapshot.text || ''}\n${landedUrl}`;
+    const sourceCompanyNamed = hasJobContract && postingMatch(sourcePostingText, portalJob, landedUrl) === 'match';
+    const openedExternalEntry = Boolean(entryUrl && stageApplyUrl
+      && samePostingAddress(entryUrl, stageApplyUrl)
+      && !sameOriginUrls(formPostingUrl, landedUrl)
+      && sourceCompanyNamed);
+    const sameOriginEntryRedirect = Boolean(entryUrl && stageApplyUrl
+      && samePostingAddress(entryUrl, stageApplyUrl)
+      && sameOriginUrls(entryUrl, landedUrl)
+      && !samePostingAddress(entryUrl, landedUrl)
+      && sourceCompanyNamed);
+    const effectiveStageApplyUrl = sameOriginEntryRedirect ? landedUrl : stageApplyUrl;
+    const entryPostingUrl = (!formPostingUrl || openedExternalEntry
+      || (sameOriginEntryRedirect && samePostingAddress(ctx.postingUrl, ctx.applyUrl)))
+      ? landedUrl
+      : formPostingUrl;
+    const sourceSelectedPostingIsApplicationUrl = resolvedSelectedPostingApplicationUrl({
+      applyUrl: effectiveStageApplyUrl,
+      postingUrl: entryPostingUrl,
+      currentUrl: landedUrl,
+      resolvedExternalUrl: (jobRoomExternalAdFollowed || openedExternalEntry || sameOriginEntryRedirect) ? landedUrl : '',
+    });
     const sourceApplicationEntryProven = applicationEntryControls(snapshot, {
-      applyUrl: stageApplyUrl,
-      postingUrl: ctx.postingUrl || page.url(),
+      applyUrl: effectiveStageApplyUrl,
+      postingUrl: entryPostingUrl,
       pageTitle: sourceTitle,
       sourceProtocol: snapshot.protocol || ctx.sourceProtocol || null,
       postingRouteProof: ctx.postingRouteProof,
       job: portalJob,
       allowSingleExternalApplicationEntry: true,
+      selectedPostingIsApplicationUrl: sourceSelectedPostingIsApplicationUrl,
+      postingMatch: sourceCompanyNamed ? 'match' : '',
     }).length === 1;
     const sourceJobRoomEntryProven = jobRoomExternalApplicationEntryProven(snapshot, {
-      applyUrl: stageApplyUrl,
-      postingUrl: ctx.postingUrl || page.url(),
+      applyUrl: effectiveStageApplyUrl,
+      postingUrl: ctx.postingUrl || landedUrl,
       job: portalJob,
       jobRoomAdvertisementId: ctx.job?.jobRoomAdvertisementId,
       allowSingleExternalApplicationEntry: true,
     });
     // A posting published as a document: its host page stands for it once the document is the order's.
-    const sourceDocument = hasJobContract ? await postingDocumentHostMatch(snapshot, ctx, page.url()) : null;
+    const sourceDocument = hasJobContract ? await postingDocumentHostMatch(snapshot, ctx, landedUrl) : null;
     const sourceDocumentHost = sourceDocument?.identity === true;
     let sourcePostingMatched = hasJobContract && (sourceTitleBound || jobRoomSourceProven
       || sourceDocumentHost || sourceJobRoomEntryProven
       || hasVacancySpecificPostingEvidence(sourcePostingText, portalJob, {
-        pageUrl: page.url(),
+        pageUrl: landedUrl,
         pageTitle: sourceTitle,
         pageHeading: sourcePostingHeading,
-        postingUrl: resolvedPostingUrlForIdentity(ctx.postingUrl, page.url()),
+        postingUrl: resolvedPostingUrlForIdentity(ctx.postingUrl, landedUrl),
         paidPostingUrl: ctx.postingUrl,
         postingRouteProof: ctx.postingRouteProof,
         vacancyIdentityContexts: currentVacancyIdentityContexts(snapshot),
         uniqueApplicationEntryProven: sourceApplicationEntryProven,
       }));
-    const sourcePageUrl = page.url();
+    const sourcePageUrl = landedUrl;
     const opened = await openApplicationForm(context, page, snapshot, {
-      applyUrl: stageApplyUrl,
-      postingUrl: formPostingUrl || page.url(),
+      applyUrl: effectiveStageApplyUrl,
+      postingUrl: entryPostingUrl,
       selectedEntryUrl: entryUrl,
       pageTitle: sourceTitle,
       sourceProtocol: snapshot.protocol || ctx.sourceProtocol || null,
@@ -15515,6 +15573,8 @@ export async function readPortalRequirements(ctx) {
       postingEntry: verifiedPostingEntry,
       postingRouteProof: ctx.postingRouteProof,
       allowSingleExternalApplicationEntry: sourcePostingMatched,
+      selectedPostingIsApplicationUrl: sourceSelectedPostingIsApplicationUrl,
+      postingMatch: sourceCompanyNamed ? 'match' : '',
       ...(sourceDocumentHost ? { postingDocumentHost: true, postingDocumentHostUrl: sourcePageUrl } : {}),
       onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, ctx.log || (() => {})),
     });
@@ -15603,7 +15663,8 @@ export async function readPortalRequirements(ctx) {
       const pageTitle = typeof page.title === 'function' ? await page.title().catch(() => '') : '';
       const pageHeadings = await postingMainHeadings(page);
       const pageHeading = Array.isArray(pageHeadings) && pageHeadings.length === 1 ? pageHeadings[0] : '';
-      const formText = `${pageTitle}\n${snapshot.text || ''}\n${page.url()}`;
+      const liveFormText = await pageText(page).catch(() => '');
+      const formText = `${pageTitle}\n${liveFormText || snapshot.text || ''}\n${page.url()}`;
       const applicationEntry = sourcePostingMatched && opened.enteredThroughApplicationEntry === true;
       const pemsaMatch = await pemsaFormPostingMatch(page, snapshot, ctx.job, {
         selectedPostingUrl: ctx.postingUrl, applyUrl: ctx.applyUrl,
@@ -16543,19 +16604,37 @@ export async function submitViaPortal(ctx) {
       : ctx.job;
     const postingSeen = `${postingTitle} ${initialPageText} ${postingUrl}`;
     const companyNamed = postingMatch(postingSeen, portalJob, postingUrl) === 'match';
+    const sameOriginUrlPair = (left, right) => {
+      try { return Boolean(left && right && new URL(String(left)).origin === new URL(String(right)).origin); } catch { return false; }
+    };
+    const sameOriginEntryRedirect = !jobRoomExternalAdFollowed
+      && Boolean(ctx.applyUrl && entryUrl)
+      && samePostingAddress(entryUrl, ctx.applyUrl)
+      && sameOriginUrlPair(ctx.applyUrl, postingUrl)
+      && !samePostingAddress(postingUrl, ctx.applyUrl)
+      && companyNamed
+      && (titleMatchesJob(postingSeen, portalJob) || hasVacancySpecificPostingEvidence(initialPageText, portalJob, {
+        pageUrl: postingUrl,
+        pageTitle: postingTitle,
+        pageHeading: postingHeading,
+        postingUrl: postingUrl,
+        paidPostingUrl: ctx.postingUrl,
+        postingRouteProof: ctx.postingRouteProof,
+      }));
+    const effectiveApplyUrl = sameOriginEntryRedirect ? postingUrl : ctx.applyUrl;
     const resolvedExternalPostingUrl = (jobRoomExternalAdFollowed
-      || (isJobRoomPublicPostingRoute(ctx.postingUrl) && ctx.applyUrl
-        && samePostingAddress(postingUrl, ctx.applyUrl) && companyNamed))
+      || (isJobRoomPublicPostingRoute(ctx.postingUrl) && effectiveApplyUrl
+        && (samePostingAddress(postingUrl, effectiveApplyUrl) || sameOriginEntryRedirect) && companyNamed))
       ? postingUrl
       : '';
     const selectedPostingIsApplicationUrl = resolvedSelectedPostingApplicationUrl({
-      applyUrl: ctx.applyUrl,
-      postingUrl: ctx.postingUrl,
+      applyUrl: effectiveApplyUrl,
+      postingUrl: sameOriginEntryRedirect && samePostingAddress(ctx.postingUrl, ctx.applyUrl) ? postingUrl : ctx.postingUrl,
       currentUrl: postingUrl,
       resolvedExternalUrl: resolvedExternalPostingUrl,
     });
     const initialApplicationEntryProven = applicationEntryControls(snapshot, {
-      applyUrl: ctx.applyUrl,
+      applyUrl: effectiveApplyUrl,
       postingUrl,
       pageTitle: postingTitle,
       sourceProtocol,
@@ -16647,13 +16726,13 @@ export async function submitViaPortal(ctx) {
     }
     await observeShadowPage({ ...snapshot, text: initialPageText }, { kind: 'unknown' });
     const opened = await openApplicationForm(context, page, snapshot, {
-      applyUrl: ctx.applyUrl, postingUrl, sourceProtocol,
+      applyUrl: effectiveApplyUrl, postingUrl, sourceProtocol,
       selectedEntryUrl: entryUrl,
       pageTitle: postingTitle,
       postingEntry: enteredFromMatchingPosting, postingRouteProof: ctx.postingRouteProof, job: portalJob,
       workdayApplicationEntryProven,
       brassRingApplicationEntryProven: initialApplicationEntryProven
-        && sameBrassRingPostingAddress(ctx.applyUrl, postingUrl)
+        && sameBrassRingPostingAddress(effectiveApplyUrl, postingUrl)
         && sameBrassRingPostingAddress(ctx.postingUrl, postingUrl),
       allowSingleExternalApplicationEntry: postingVacancyMatched || selectedPostingIsApplicationUrl,
       selectedPostingIsApplicationUrl,

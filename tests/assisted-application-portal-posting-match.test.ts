@@ -813,4 +813,25 @@ describe('PinpointHQ New Application title and route binding', () => {
       formControlLabels: overlappingControlLabels,
     })).toBe('mismatch');
   });
+
+  it('ignores generic Homepage navigation text adjacent to own employer on Recruitee-style application page', () => {
+    const formUrl = 'https://jobs.example-bank.test/o/customer-advisor-100-team-lugano-ref-1159/c/new';
+    const job = { title: 'Customer Advisor', company: 'Example Bank AG', location: 'Lugano' };
+    const formText = [
+      'Example Bank AG - Customer Advisor 100% Team Lugano - Application',
+      'Skip to content\nHomepage\nExample Group\nExample\nCustomer Advisor 100% Team Lugano',
+      formUrl,
+    ].join('\n');
+    expect(formPostingMatch(formText, job, {
+      pageUrl: formUrl,
+      postingUrl: 'https://jobs.example-bank.test/o/customer-advisor-100-team-lugano-ref-1159',
+      paidPostingUrl: 'https://www.job-room.ch/job-search/11111111-2222-4333-8444-555555555555',
+      applyUrl: 'https://jobs.example-bank.test/o/customer-advisor-100-team-lugano-1',
+      postingMatched: true,
+      applicationEntry: true,
+      applicationEntryUrl: formUrl,
+      pageHeading: 'Customer Advisor 100% Team Lugano',
+      pageHeadings: ['Customer Advisor 100% Team Lugano'],
+    })).toBe('match');
+  });
 });

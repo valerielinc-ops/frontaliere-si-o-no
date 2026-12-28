@@ -229,7 +229,7 @@ function nativeQuestionText(value, counter = null) {
     const dialogId = dialogIdFor(element);
     return { dialog: Boolean(dialogId), dialogId };
   };
-  const cookieSurfaceFor = (element) => {
+  const cookieSurfaceContainer = (element) => {
     const manageConsent = [
       element.innerText, element.textContent, element.getAttribute('aria-label'), element.getAttribute('title'),
     ].some(value => COOKIE_MANAGE_CONSENT_RE.test(String(value || '').replace(/\s+/g, ' ').trim()));
@@ -247,16 +247,24 @@ function nativeQuestionText(value, counter = null) {
       const marker = [node.id, node.className, persistentHeaderLandmark ? '' : role, node.getAttribute('aria-label')]
         .filter(Boolean).join(' ');
       if (manageConsent && COOKIE_MANAGER_SURFACE_RE.test(marker)) {
-        return node.matches(DIALOG_SELECTOR) ? 'dialog' : 'banner';
+        return { surface: node.matches(DIALOG_SELECTOR) ? 'dialog' : 'banner', node };
       }
       if (node.matches(DIALOG_SELECTOR)) {
-        if (!manageConsent) return 'dialog';
+        if (!manageConsent) return { surface: 'dialog', node };
         continue;
       }
       if (manageConsent) continue;
-      if (COOKIE_ACTIVE_SURFACE_RE.test(marker)) return 'banner';
+      if (COOKIE_ACTIVE_SURFACE_RE.test(marker)) return { surface: 'banner', node };
     }
-    return '';
+    return { surface: '', node: null };
+  };
+  const cookieSurfaceFor = (element) => cookieSurfaceContainer(element).surface;
+  const cookieContainerTextFor = (element) => {
+    const { surface, node } = cookieSurfaceContainer(element);
+    if (!surface || !node || node === document.body || node === document.documentElement
+      || node.matches('main, [role="main"]') || node.querySelector('form, main, [role="main"]')) return '';
+    const text = clean(node.innerText || node.textContent || '');
+    return text && text.length <= 2400 ? text.slice(0, 600) : '';
   };
   // The site's own header, navigation and footer, around the page: a «Sign In» up there is the site's (on
   // Workday it opens a dialog over the page), not the link of the form below. A <footer> or a <header>
@@ -2014,7 +2022,9 @@ function nativeQuestionText(value, counter = null) {
     .map((element) => ({
       ...(() => {
         const cookieSurface = cookieSurfaceFor(element);
-        return cookieSurface ? { cookieSurface } : {};
+        if (!cookieSurface) return {};
+        const cookieContainerText = cookieContainerTextFor(element);
+        return { cookieSurface, ...(cookieContainerText ? { cookieContainerText } : {}) };
       })(),
       ...visibilityMetadata(element),
       // Consent confirmation compares this action with a later snapshot.

@@ -820,7 +820,7 @@ async function buildTailoredCv({ kind = { type: 'qualified', sector: 'other' }, 
     const write = async (findings = [], timeoutMs = CODEX_TIMEOUT_MS) => {
       const raw = await codex({
         prompt: codexPrompt(tailoredCvSystemPrompt(language), tailoredCvUserText({
-          profile, requirements: requirements.requirements, roleTitle: title, postingExcerpt, answers, candidateType: kind.type, factCheckFindings: findings, candidateEvidenceAtoms,
+          profile, requirements: requirements.requirements, roleTitle: title, postingExcerpt, answers, candidateType: kind.type, factCheckFindings: findings, candidateEvidenceAtoms, feedback: flow?.feedback || [],
         })),
         schema: TAILORED_CV_SCHEMA,
         timeoutMs,

@@ -84,6 +84,8 @@ const cityOf = (candidate) => tidy(candidate?.identity?.address?.city || candida
  * @param {{actions: object[], missingRequired: object[]}} raw the model's plan
  * @param {{snapshot: object, candidate: object, answerFor: (candidate: object, field: object) => ({value: string, source: string}|null)}} context
  */
+const BARE_PHONE_DIAL_PREFIX_RE = /^\s*(?:\+|00)\d{1,3}\s*$/;
+
 export function withStandardFields(raw, { snapshot, candidate, answerFor }) {
   const provider = formProviderOf(snapshot?.url);
   if (!provider || !raw || !Array.isArray(snapshot?.fields)) return raw;
@@ -91,9 +93,11 @@ export function withStandardFields(raw, { snapshot, candidate, answerFor }) {
   const acted = new Set(actions.filter((item) => item?.action !== 'skip').map((item) => item?.fieldId));
   const added = [];
   for (const field of snapshot.fields) {
-    if (acted.has(field.id) || field.value || field.disabled || field.invalid) continue;
+    if (acted.has(field.id) || field.disabled || field.invalid) continue;
     const role = standardFieldRole(provider, field);
     if (!role) continue;
+    const prefilled = tidy(field.value);
+    if (prefilled && !(role === 'phone' && BARE_PHONE_DIAL_PREFIX_RE.test(prefilled))) continue;
     if (role === 'resume' || role === 'cover_letter') {
       const slot = role === 'resume' ? 'cv' : 'cover_letter';
       if (candidate?.documents && candidate.documents[slot] === false) continue;

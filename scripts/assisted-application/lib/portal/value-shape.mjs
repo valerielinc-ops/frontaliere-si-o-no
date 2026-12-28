@@ -16,12 +16,13 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DIGIT_RE = /\p{Nd}/u;
 const DIGITS_ONLY_RE = /^[\p{Nd}\s]+$/u;
+const NUMERIC_VALUE_RE = /^[+-]?(?:\d[\d'’ ,.]*|\.\d+)$/;
 const PHONE_RE = /^\+?[\p{Nd}\s()./-]{6,}$/u;
 const NUMERIC_DATE_RE = /^(?:\p{Nd}{4}-\p{Nd}{1,2}-\p{Nd}{1,2}|\p{Nd}{1,2}[./-]\p{Nd}{1,2}[./-]\p{Nd}{2,4}|\p{Nd}{1,2}[./-]\p{Nd}{4})$/u;
 const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}' .’-]*$/u;
 
 /** The shapes a field can expect (plan.mjs `expectedValueShape`). */
-export const EXPECTED_VALUE_SHAPES = Object.freeze(['name', 'email', 'phone', 'date', 'postal_code']);
+export const EXPECTED_VALUE_SHAPES = Object.freeze(['name', 'email', 'phone', 'date', 'postal_code', 'number']);
 
 const text = (value) => (value === undefined || value === null ? '' : String(value)).trim();
 
@@ -59,6 +60,8 @@ export function shapeFits(expected, value, { identityEmail = '' } = {}) {
       return DIGIT_RE.test(shown) && !shown.includes('@');
     case 'postal_code':
       return DIGIT_RE.test(shown) && !shown.includes('@') && shown.length <= 12;
+    case 'number':
+      return DIGIT_RE.test(shown) && !/[a-zA-Z]/.test(shown) && NUMERIC_VALUE_RE.test(shown);
     default:
       return true;
   }
@@ -95,7 +98,7 @@ export function reportedValueShape({ expected = '', value = '', identityEmail = 
 
 // `truncated` and `changed` come from a read-back (portal.mjs
 // registrationReadbackFindings); `mismatch:<shape>` from reportedValueShape.
-const PUBLIC_SHAPE_RE = /^(?:empty|email|digits|phone|date|name|text|truncated|changed|mismatch:(?:name|email|phone|date|postal_code))$/;
+const PUBLIC_SHAPE_RE = /^(?:empty|email|digits|phone|date|name|text|truncated|changed|mismatch:(?:name|email|phone|date|postal_code|number))$/;
 
 /** A shape safe to publish: one of the closed vocabulary above, else ''. */
 export function publicValueShape(shape) {
