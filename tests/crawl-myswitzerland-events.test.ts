@@ -1012,6 +1012,21 @@ describe('mapEventRecord', () => {
     expect(mapEventRecord('abc123', { it: { ...hitIt, title: '' } })).toBeNull();
   });
 
+  it.each([
+    ['Ein Abend mit Humor.', undefined],
+    ['Ein Abend mit Pfr. Rossi.', undefined],
+    ['Interpreti: Sala Calendula.', undefined],
+    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi' }],
+  ])('requires an explicit performer attribution in indexed and detail copy (%s)', (copy, performer) => {
+    const hit = { ...hitIt, title: 'Serata delle lanterne', place: 'Sala Calendula', leadText: undefined };
+    const indexed = mapEventRecord('performer-fixture', { it: { ...hit, content: copy } });
+    const detail = mapEventRecord('performer-fixture', { it: hit }, { detailHtml: `<p>${copy}</p>` });
+    expect(indexed?.event).toBeDefined();
+    expect(detail?.event).toBeDefined();
+    expect(indexed?.event.performer).toEqual(performer);
+    expect(detail?.event.performer).toEqual(performer);
+  });
+
   it('maps a single-locale hit to a SiteEvent-shaped record with index-only fields', () => {
     const mapped = mapEventRecord('abc123', { it: hitIt });
     expect(mapped).not.toBeNull();

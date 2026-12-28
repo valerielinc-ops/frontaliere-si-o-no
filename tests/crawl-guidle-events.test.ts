@@ -656,6 +656,25 @@ describe('mapDetailPageToLocaleData', () => {
     });
   });
 
+  it.each([
+    ['Ein Abend mit Humor.', undefined],
+    ['Ein Abend mit Pfr. Rossi.', undefined],
+    ['Interpreti: Sala Calendula.', undefined],
+    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi' }],
+  ])('requires an explicit performer attribution apart from the venue (%s)', (description, performer) => {
+    const mapped = mapDetailPageToLocaleData(buildDetailHtml({
+      jsonLd: JSON.stringify({
+        '@type': 'Event',
+        name: 'Serata delle lanterne',
+        description,
+        startDate: '2027-01-14T19:00:00+01:00',
+        location: { name: 'Sala Calendula' },
+      }),
+    }), 'it');
+    expect(mapped).not.toBeNull();
+    expect(mapped?.performer).toEqual(performer);
+  });
+
   it('keeps named organizer/performer entities and image arrays from source JSON-LD', () => {
     const mapped = mapDetailPageToLocaleData(
       buildDetailHtml({
