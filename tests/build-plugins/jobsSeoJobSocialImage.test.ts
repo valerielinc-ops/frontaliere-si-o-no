@@ -47,7 +47,7 @@ describe('active job social image metadata', () => {
   it('emits a landscape URL only after copying its exact certified bytes, and falls back to portrait without proof', async () => {
     const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'job-og-social-layout-'));
     const previousFlag = process.env.JOB_OG_LANDSCAPE_ENABLED;
-    const slug = 'synthetic-proof-layout-job';
+    const slug = `synthetic-proof-layout-${'long-job-title-'.repeat(9)}job`;
     const job = {
       id: 'synthetic-proof-layout-job-id',
       slug,
@@ -61,6 +61,7 @@ describe('active job social image metadata', () => {
     try {
       const cacheRoot = path.join(scratch, 'landscape-cache');
       const plan = prepareLandscapeOgInventory(ROOT, [job], cacheRoot);
+      expect(plan.files.get(slug)).toMatch(/^[a-f0-9]{64}\.v\d+-landscape\.webp$/u);
       await renderJobOgImages(ROOT, [job], {
         format: 'landscape', cacheRoot, outDir: null, cacheOnly: true, strict: true,
       });

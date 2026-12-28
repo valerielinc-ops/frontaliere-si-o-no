@@ -31,6 +31,12 @@ import {
   renderHomeExpiredArchiveLink,
   type HomeNewJobsOutcome,
 } from './shared/homeNewJobs';
+import {
+  applyHomeLatestArticlesBlock,
+  renderHomeLatestArticlesBlock,
+  selectHomeLatestArticles,
+} from './shared/homeLatestArticles';
+import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
@@ -40,10 +46,25 @@ export function homeIndexPath(distDir: string, locale: (typeof LOCALES)[number])
 }
 
 /** Patch one homepage root. Exported for tests. */
-export function patchHomeFile(indexPath: string, block: string): HomeNewJobsOutcome | 'missing-file' {
+export function patchHomeFile(
+  indexPath: string,
+  block: string | undefined,
+  latestArticlesBlock?: string,
+): HomeNewJobsOutcome | 'missing-file' {
   if (!fs.existsSync(indexPath)) return 'missing-file';
   const html = fs.readFileSync(indexPath, 'utf-8');
-  const { html: next, outcome } = applyHomeNewJobsBlock(html, block);
+  let next = html;
+  let outcome: HomeNewJobsOutcome = 'unchanged';
+  if (block !== undefined) {
+    const jobs = applyHomeNewJobsBlock(next, block);
+    next = jobs.html;
+    outcome = jobs.outcome;
+  }
+  if (latestArticlesBlock !== undefined) {
+    const latestArticles = applyHomeLatestArticlesBlock(next, latestArticlesBlock);
+    next = latestArticles.html;
+    outcome = latestArticles.outcome === 'unchanged' ? outcome : latestArticles.outcome;
+  }
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf-8');
   return outcome;
 }
@@ -72,13 +93,27 @@ export function homeNewJobsPlugin(rootDir: string): Plugin {
         : staticPagesFlushed);
       if (!fs.existsSync(distDir)) return;
       const blocks = getHomeNewJobsBlocks();
-      if (!blocks) {
-        console.log('\x1b[36m[home-new-jobs]\x1b[0m no producer block: homepage left without job links');
+      const articleIndex = await loadArticleLinkIndex();
+      const latestArticleBlocks = articleIndex
+        ? Object.fromEntries(LOCALES.map((locale) => [
+          locale,
+          renderHomeLatestArticlesBlock({
+            locale,
+            articles: selectHomeLatestArticles(articleIndex.byLocale[locale]),
+          }),
+        ]))
+        : null;
+      if (!blocks && !latestArticleBlocks) {
+        console.log('\x1b[36m[home-new-jobs]\x1b[0m no producer blocks: homepage left unchanged');
         return;
       }
       const results = LOCALES.filter((locale) => shouldEmitLocale(locale)).map((locale) => ({
         locale,
-        outcome: patchHomeFile(homeIndexPath(distDir, locale), blocks[locale] ?? ''),
+        outcome: patchHomeFile(
+          homeIndexPath(distDir, locale),
+          blocks?.[locale],
+          latestArticleBlocks?.[locale],
+        ),
       }));
       console.log(`\x1b[36m[home-new-jobs]\x1b[0m ${results.map((r) => `${r.locale}=${r.outcome}`).join(' ')}`);
       // BFS-1: the language homes (EN/DE/FR) link the expired-jobs archive index

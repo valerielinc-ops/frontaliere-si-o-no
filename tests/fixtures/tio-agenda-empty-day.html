@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <title>Agenda day fixture</title>
+    <link rel="canonical" href="https://www.tio.ch/agenda/day/{{CURRENT}}" />
+    <meta property="og:url" content="https://www.tio.ch/agenda/day/{{CURRENT}}" />
+  </head>
+  <body>
+    <input id="agendaCalendar" class="visually-hidden" type="date" />
+    <select id="agendaCategory" class="form-select"></select>
+    <select id="agendaLocation" class="form-select"></select>
+    <div class="col-12 agenda-day gx-3 row">
+      <div class="agenda-event"><a href="/agenda/day/{{PREVIOUS}}">Previous day</a></div>
+      <div class="agenda-event"><a href="/agenda/day/{{CURRENT}}">Requested day</a></div>
+      <div class="agenda-event"><a href="/agenda/day/{{NEXT}}">Next day</a></div>
+    </div>
+  </body>
+</html>

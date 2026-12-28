@@ -769,7 +769,7 @@ function createRenderContext(
   };
 }
 
-function landscapeDescriptorKey(context: RenderContext, model: CardModel, logoKey: string): string {
+function landscapeDescriptorKey(context: RenderContext, model: CardModel, logoKey: string, slug: string): string {
   const photoKey = model.photoKey;
   let photoHash = context.landscapePhotoHashes.get(photoKey);
   if (!photoHash) {
@@ -781,7 +781,7 @@ function landscapeDescriptorKey(context: RenderContext, model: CardModel, logoKe
   }
   const { companyLogoDataUrl, ...textModel } = model;
   return createHash('sha256')
-    .update(JSON.stringify([textModel, logoKey, context.landscapeFontHash, photoHash]))
+    .update(JSON.stringify([slug, textModel, logoKey, context.landscapeFontHash, photoHash]))
     .digest('hex');
 }
 
@@ -817,11 +817,15 @@ function describeJobForRender(
       : null,
     photoKey,
   };
-  const renderKey = landscape ? `.${landscapeDescriptorKey(context, model, companyLogo.cacheKey)}` : '';
+  // The cache component must also leave room for the atomic-write suffix.
+  // Keep the full slug in the descriptor and in the public output path.
+  const cacheName = landscape
+    ? `${landscapeDescriptorKey(context, model, companyLogo.cacheKey, slug)}.${version}.webp`
+    : `${slug}.${photoKey}.${companyLogo.cacheKey}.${version}.webp`;
   return {
     jobId: slug,
     slug,
-    cachePath: path.join(context.cacheRoot, `${slug}.${photoKey}.${companyLogo.cacheKey}${renderKey}.${version}.webp`),
+    cachePath: path.join(context.cacheRoot, cacheName),
     outPath: outDir ? path.join(outDir, jobOgOutputPath(slug, context.format)) : null,
     model,
   };
@@ -844,11 +848,13 @@ function describeArchiveCard(
     photoKey: 'archive-neutral',
     ctaLabel: 'CERCA OFFERTE ATTIVE',
   };
-  const renderKey = landscape ? `.${landscapeDescriptorKey(context, model, 'no-logo')}` : '';
+  const cacheName = landscape
+    ? `${landscapeDescriptorKey(context, model, 'no-logo', 'archive-landing-card')}.${version}.webp`
+    : `archive-landing-card.archive-neutral.${version}.webp`;
   return {
     jobId: 'archive-landing-card',
     slug: 'archive-landing-card',
-    cachePath: path.join(context.cacheRoot, `archive-landing-card.archive-neutral${renderKey}.${version}.webp`),
+    cachePath: path.join(context.cacheRoot, cacheName),
     outPath: outDir ? path.join(outDir, jobOgOutputPath('archive-landing-card', context.format)) : null,
     model,
   };

@@ -74,7 +74,13 @@ const USER_AGENT = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://
 const FETCH_TIMEOUT_MS = 20000;
 const POLITE_DELAY_MS = 1000;
 const DAY_MS = 86400000;
-const DEFAULT_DAYS = 180;
+const MAX_SCAN_DAYS = 180;
+const DEFAULT_DAYS = MAX_SCAN_DAYS;
+// For requested horizons of at least 60 days, keep the first 60 pages
+// unconditional; only confirmed empty pages after that minimum can satisfy
+// the cutoff, so an earlier gap cannot hide day 61.
+const MIN_SCAN_DAYS_BEFORE_EMPTY_STOP = 60;
+const EMPTY_DAYS_TO_STOP = 30;
 // Politeness delay between per-event flyer-image mirror fetches (a distinct
 // host, biglietteria.ch, from the tio.ch day pages above) — short since
 // mirrorEventImage is idempotent (skips the network call for any id already
@@ -235,6 +241,54 @@ export function parseDayHtml(html, compact) {
     });
   }
   return events;
+}
+
+function hasConfirmedEmptyTioDay(html, compact) {
+  const doc = new JSDOM(html).window.document;
+  const agendaDay = doc.querySelector('.agenda-day');
+  const expectedUrl = DAY_URL(compact);
+  const canonicalUrls = [...doc.querySelectorAll('link[rel~="canonical"][href]')]
+    .map((link) => link.getAttribute('href'));
+  const openGraphUrls = [...doc.querySelectorAll('meta[property="og:url"][content]')]
+    .map((meta) => meta.getAttribute('content'));
+  if (
+    !doc.querySelector('#agendaCalendar')
+    || !doc.querySelector('#agendaCategory')
+    || !doc.querySelector('#agendaLocation')
+    || !agendaDay
+    || canonicalUrls.length !== 1
+    || canonicalUrls[0] !== expectedUrl
+    || openGraphUrls.length !== 1
+    || openGraphUrls[0] !== expectedUrl
+  ) return false;
+
+  const cards = [...doc.querySelectorAll('.agenda-event')];
+  if (cards.some((card) => !agendaDay.contains(card))) return false;
+  if (cards.length === 0) return true;
+
+  const datePickerHref = /^\/agenda\/day\/\d{8}$/;
+  const hrefs = cards.map((card) => ({
+    href: card.querySelector('a[href]')?.getAttribute('href') || '',
+    hasTitle: Boolean(text(card.querySelector('.card-title'))),
+  }));
+  return hrefs.some(({ href }) => href === `/agenda/day/${compact}`)
+    && hrefs.every(({ href, hasTitle }) => datePickerHref.test(href) && !hasTitle);
+}
+
+function hasRecognizedTioEventCards(html, compact) {
+  const doc = new JSDOM(html).window.document;
+  const agendaDay = doc.querySelector('.agenda-day');
+  if (!agendaDay) return false;
+
+  const cards = [...doc.querySelectorAll('.agenda-event')];
+  if (cards.length === 0 || cards.some((card) => !agendaDay.contains(card))) return false;
+  const datePickerHref = /^\/agenda\/day\/\d{8}$/;
+  const eventDetailHref = new RegExp(`^/agenda/day/${compact}/\\d+$`);
+  return cards.every((card) => {
+    const href = card.querySelector('a[href]')?.getAttribute('href') || '';
+    if (datePickerHref.test(href)) return !text(card.querySelector('.card-title'));
+    return eventDetailHref.test(href) && Boolean(text(card.querySelector('.card-title')));
+  });
 }
 
 // Thresholds for the low-confidence comune-attribution warning below.
@@ -625,23 +679,42 @@ export async function scanTioDays(today, days = DEFAULT_DAYS, fetchFn = fetchHtm
   const byId = new Map();
   let pagesOk = 0;
   let pagesFail = 0;
-  for (let i = 0; i < days; i += 1) {
+  let pagesUnknown = 0;
+  let consecutiveEmptyDaysAfterMinimum = 0;
+  const scanDays = Math.min(days, MAX_SCAN_DAYS);
+  for (let i = 0; i < scanDays; i += 1) {
     if (i > 0 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
+    const dayNumber = i + 1;
     const compact = compactDay(new Date(today.getTime() + i * DAY_MS));
     const html = await fetchFn(DAY_URL(compact));
     if (!html) {
       pagesFail += 1;
+      consecutiveEmptyDaysAfterMinimum = 0;
       continue;
     }
     pagesOk += 1;
     const events = parseDayHtml(html, compact);
+    const confirmedEmpty = events.length === 0 && hasConfirmedEmptyTioDay(html, compact);
+    const hasParseableEvents = events.length > 0 && hasRecognizedTioEventCards(html, compact);
+    if (!confirmedEmpty && !hasParseableEvents) {
+      pagesUnknown += 1;
+      consecutiveEmptyDaysAfterMinimum = 0;
+      continue;
+    }
+    if (dayNumber > MIN_SCAN_DAYS_BEFORE_EMPTY_STOP) {
+      consecutiveEmptyDaysAfterMinimum = confirmedEmpty ? consecutiveEmptyDaysAfterMinimum + 1 : 0;
+    }
     for (const event of events) {
       const existing = byId.get(event.id);
       if (existing) existing.endDate = event.startDate;
       else byId.set(event.id, event);
     }
+    if (
+      dayNumber > MIN_SCAN_DAYS_BEFORE_EMPTY_STOP
+      && consecutiveEmptyDaysAfterMinimum >= EMPTY_DAYS_TO_STOP
+    ) break;
   }
-  return { events: [...byId.values()], pagesOk, pagesFail };
+  return { events: [...byId.values()], pagesOk, pagesFail, pagesUnknown };
 }
 
 async function main() {
@@ -649,7 +722,9 @@ async function main() {
   const dryRun = args.includes('--dry-run');
   const daysIdx = args.indexOf('--days');
   const days = daysIdx >= 0 ? Number.parseInt(args[daysIdx + 1], 10) : DEFAULT_DAYS;
-  if (!Number.isInteger(days) || days < 1) throw new Error('--days must be a positive number');
+  if (!Number.isInteger(days) || days < 1 || days > MAX_SCAN_DAYS) {
+    throw new Error(`--days must be an integer between 1 and ${MAX_SCAN_DAYS}`);
+  }
   const requestedIds = parseTioEventIds(args);
   const crawledAt = new Date().toISOString();
   const today = new Date(`${isoDay(new Date())}T00:00:00Z`);
@@ -659,11 +734,12 @@ async function main() {
   let events;
   let pagesOk = 0;
   let pagesFail = 0;
+  let pagesUnknown = 0;
   if (requestedIds.length) {
     events = selectTioEventsByIds(existingTioEvents, requestedIds);
     console.log(`[tio-agenda] targeted refresh of ${events.length} existing event(s)`);
   } else {
-    ({ events, pagesOk, pagesFail } = await scanTioDays(today, days));
+    ({ events, pagesOk, pagesFail, pagesUnknown } = await scanTioDays(today, days));
   }
   events = events.map((event) => ({ ...event, crawledAt }));
 
@@ -675,24 +751,28 @@ async function main() {
   }, {});
 
   console.log(
-    `[tio-agenda] ${events.length} event(s)${requestedIds.length ? ' targeted' : ` over ${days} days`} ` +
-      `(${pagesOk} pages ok, ${pagesFail} failed) — comune resolved ${resolved}/${events.length} ` +
+    `[tio-agenda] ${events.length} event(s)${requestedIds.length
+      ? ' targeted'
+      : ` (up to ${days} days requested, ${pagesOk + pagesFail} day page(s) attempted)`} ` +
+      `(${pagesOk} HTTP 200, ${pagesFail} failed, ${pagesUnknown} unrecognized) — ` +
+      `comune resolved ${resolved}/${events.length} ` +
       `(exact ${byMethod.exact || 0}, region ${byMethod.region || 0}, none ${byMethod.none || 0})`,
   );
 
   warnIfLowConfidenceComuneShare(byMethod, resolved);
 
+  if (pagesUnknown > 0) {
+    console.error(
+      `[tio-agenda] ${pagesUnknown} HTTP 200 page(s) lacked recognized agenda-day markup — leaving existing slice untouched`,
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   if (events.length === 0) {
-    // Never overwrite a good slice with an empty one. Distinguish two causes:
-    //  - all pages failed to load (network/WAF) → transient, soft-exit 0.
-    //  - pages loaded (HTTP 200) but nothing parsed → likely tio.ch DOM drift
-    //    (our selectors went stale); exit non-zero so crawl-events.yml opens a
-    //    failure issue instead of letting the dataset go silently stale.
-    console.log('[tio-agenda] 0 events parsed — leaving existing slice untouched');
-    if (pagesOk > 0) {
-      console.error(`[tio-agenda] DOM drift? ${pagesOk} page(s) returned HTTP 200 but yielded 0 events — check the .agenda-event selectors`);
-      process.exitCode = 1;
-    }
+    // No event cards on a recognized calendar page is a real empty result;
+    // transport failures remain a soft no-op. Unknown 200 markup fails above.
+    console.log('[tio-agenda] 0 events found — leaving existing slice untouched');
     return;
   }
 
