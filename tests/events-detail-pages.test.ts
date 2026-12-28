@@ -42,6 +42,8 @@ import {
 import { sanitizeSitemapHreflangReciprocity } from '../build-plugins/sitemapAliasPlugin';
 import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
 import { stableTitleToken } from '../build-plugins/shared/titleSuffix';
+import { buildEventFactIndex, eventFacts } from '../build-plugins/shared/eventFacts';
+import { buildMinimalRewriteDescriptions } from '../scripts/lib/event-description-fallback.mjs';
 import { parsePath } from '../services/router';
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
@@ -598,7 +600,7 @@ describe('renderEventDetailPage', () => {
     }
   });
 
-  it('keeps the E5 source-free filler in human copy and uses factual JSON-LD instead', () => {
+  it('removes the E5 source-free filler from human copy and uses factual JSON-LD instead', () => {
     const fallback = buildMinimalRewriteDescriptions({ facts: { venue: 'Synthetic Hall', comune: 'Lugano' } });
     expect(fallback).toBeTruthy();
     const titles = {
@@ -638,7 +640,7 @@ describe('renderEventDetailPage', () => {
         .map((match) => JSON.parse(match[1]!) as Record<string, any>)
         .find((schema) => schema['@type'] === 'Event');
 
-      expect(rendered.html).toContain(fallback![locale]);
+      expect(rendered.html).not.toContain(fallback![locale]);
       expect(eventSchema).toBeDefined();
       expect(isMinimalRewriteDescription(String(eventSchema?.description))).toBe(false);
       expect(eventSchema?.description).not.toBe(fallback![locale]);
@@ -1740,9 +1742,9 @@ describe('renderEventDetailPage nationwide fields (#3125 Task C)', () => {
     expect(page.html).toContain('Evento ricorrente');
   });
 
-  it('renders the validated rewrite as visible prose, alongside the factual paragraph', () => {
+  it('renders the validated rewrite once in the hero, alongside the factual paragraph', () => {
     expect(page.html).toContain('L’evento propone un programma musicale. La serata si svolge al LAC.');
-    expect(page.html).toContain('Descrizione'); // descriptionTitle
+    expect(page.html.match(/L’evento propone un programma musicale\. La serata si svolge al LAC\./gu)).toHaveLength(1);
     // The factual dc.about(...) paragraph is still present (never removed).
     expect(page.html).toContain('è un evento di tipo');
   });
@@ -2836,5 +2838,81 @@ describe('event detail links and locality presentation', () => {
     expect(after.html).toContain('4 juillet 2026');
     expect(after.html).not.toContain('de type Événements');
     expect(after.html).toContain('Tous les événements en Valais');
+  });
+});
+
+describe('E5 event detail facts', () => {
+  const distDir = mkdtempSync(path.join(os.tmpdir(), 'events-e5-facts-'));
+
+  it('hides the source-free filler and renders factual detail once', () => {
+    const fallback = buildMinimalRewriteDescriptions({ facts: { venue: 'Synthetic Hall', comune: 'Lugano' } });
+    expect(fallback).toBeTruthy();
+    const event = {
+      ...EVENT,
+      id: 'e5:filler-detail',
+      title: 'Synthetic Community Fair',
+      startDate: '2027-04-01',
+      endDate: '2027-04-02',
+      canton: 'TI',
+      comune: 'Lugano',
+      venue: 'Synthetic Hall',
+      address: { street: 'Via Example 3', postalCode: '6900', locality: 'Lugano' },
+      description: fallback!.it,
+      descriptionByLocale: fallback!,
+      descriptionRewriteValidated: true,
+      descriptionNamesVerified: true,
+      organizer: { name: 'Local Association' },
+    };
+    const index = buildEventFactIndex([event as never], []);
+    const page = renderEventDetailPage({
+      locale: 'it',
+      event: event as never,
+      eventFactIndex: index,
+      comune: 'Lugano',
+      eventSlug: 'synthetic-community-fair',
+      sameComuneEvents: [event as never],
+      dateStamp: '2026-12-28',
+      distDir,
+      detailHref: (() => null) as never,
+    });
+    const schema = eventLd(event as never, 'it');
+
+    expect(page.html).not.toContain('La registrazione descrive un evento');
+    expect(page.html).toContain('data-event-facts');
+    expect(page.html).toContain('Synthetic Hall, Via Example 3, 6900 Lugano');
+    expect(JSON.stringify(schema)).not.toContain('La registrazione descrive un evento');
+  });
+
+  it('keeps a page indexable when its fact section has only two supported facts', () => {
+    const event = {
+      ...EVENT,
+      id: 'e5:two-facts',
+      title: 'Synthetic Community Fair',
+      startDate: '2027-04-01',
+      endDate: '2027-04-02',
+      canton: 'FR',
+      comune: 'Unrecognized Synthetic Locality',
+      venue: 'Synthetic Hall',
+      organizer: { name: 'Local Association' },
+      recurring: false,
+      description: undefined,
+      descriptionByLocale: undefined,
+      descriptionRewriteValidated: false,
+    };
+    const index = buildEventFactIndex([event as never], []);
+    const page = renderEventDetailPage({
+      locale: 'it',
+      event: event as never,
+      eventFactIndex: index,
+      comune: 'Unrecognized Synthetic Locality',
+      eventSlug: 'synthetic-community-fair',
+      sameComuneEvents: [event as never],
+      dateStamp: '2026-12-28',
+      distDir,
+      detailHref: (() => null) as never,
+    });
+
+    expect(eventFacts(event as never, index)).toHaveLength(2);
+    expect(page.html).toContain('index, follow');
   });
 });
