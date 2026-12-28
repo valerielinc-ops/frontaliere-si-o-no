@@ -86,8 +86,11 @@ export function isTrustedDomain(rawUrl = '') {
  * completeness denominator while retaining the fail-closed behavior for
  * missing or broken detail pages.
  */
-export function isMedimeoExpectedDetailFilter({ reason, decision } = {}) {
-  return reason === 'geography' && decision?.explicitlyForeign === true;
+export function isMedimeoExpectedDetailFilter({ reason, decision, detail, descriptionSufficient } = {}) {
+  return reason === 'geography' && (
+    decision?.explicitlyForeign === true
+    || (detail?.unresolvedDeclaredWorkplace === true && descriptionSufficient === true)
+  );
 }
 
 /**
@@ -98,6 +101,7 @@ export function isMedimeoExpectedDetailFilter({ reason, decision } = {}) {
  * locality/region pair so it cannot veto the already source-backed location.
  */
 export function resolveMedimeoGeography(listing = {}) {
+  if (listing.unresolvedDeclaredWorkplace === true) return null;
   const evidence = {
     location: listing.location || listing.addressLocality,
     addressLocality: listing.addressLocality,
@@ -162,6 +166,7 @@ const LOCATION_LINE_RE = /class="ion-ios-pin"><\/i><\/div>\s*<div class="content
 
 /** Canton named by the location line under the title; '' for none, or for two. */
 export function cantonOfMedimeoLocationLine(line = '') {
+  if (isMedimeoRegionMenu(line) || PROXIMITY_LINE_RE.test(line)) return '';
   const resolved = resolveSourceBackedSwissGeography({ location: line, addressCountry: 'CH' })?.canton || '';
   const named = inferSwissTargetCanton(line) || '';
   if (resolved && named && resolved !== named) return '';
@@ -174,21 +179,38 @@ const WORKPLACE_PHRASE_RE = /\b[Ii]m (Kanton (?:St\. Gallen|[A-ZÄÖÜ][\p{L}-]*
 
 /** The one workplace the ad's own text states, or null for none or two cantons. */
 function statedMedimeoWorkplace(text = '') {
-  const found = [...String(text).matchAll(WORKPLACE_PHRASE_RE)].map(([, place]) => ({
-    // The Rhine valley of St. Gallen is no place the geography check knows: show the canton.
-    ...(place === 'St. Galler Rheintal'
+  const found = [...String(text).matchAll(WORKPLACE_PHRASE_RE)].flatMap((match) => {
+    const [, place] = match;
+    const before = text.slice(0, match.index).split(/[.!?]/u).at(-1);
+    const after = text.slice(match.index + match[0].length).split(/[.!?]/u)[0];
+    const statement = `${before} ${match[0]} ${after}`;
+    if (!WORKPLACE_CONTEXT_RE.test(statement) || PROXIMITY_LINE_RE.test(statement)) return [];
+    // Show the canton for a workplace name the geography resolver lacks.
+    const candidate = place === 'St. Galler Rheintal'
       ? { location: 'Kanton St. Gallen', canton: 'SG' }
-      : { location: place, canton: inferSwissTargetCanton(place) }),
-  })).filter((entry) => entry.canton);
+      : { location: place, canton: inferSwissTargetCanton(place) };
+    return candidate.canton ? [candidate] : [];
+  });
   return new Set(found.map((entry) => entry.canton)).size === 1 ? found[0] : null;
 }
 
 // The structured data is a region menu: «Olten / Aargau», «Winterthur /
 // Schaffhausen», «Region Basel». Its first town gave the canton, so an ad for
 // Schaffhausen was published in Zurich and one for Aarau in Solothurn.
-const REGION_LABEL_RE = /\s\/\s|^Region\s/u;
+const REGION_LABEL_RE = /^(?:Region|Raum|Grossraum|Großraum)\s/iu;
+function isMedimeoRegionMenu(location = '') {
+  if (REGION_LABEL_RE.test(location)) return true;
+  const parts = location.split('/').map((part) => part.trim());
+  if (parts.length < 2) return false;
+  // Bilingual names such as Biel/Bienne still name one canton.
+  const cantons = parts.map((part) => resolveSourceBackedSwissGeography({
+    location: part, addressCountry: 'CH',
+  })?.canton);
+  return cantons.some((canton) => !canton) || new Set(cantons).size !== 1;
+}
 // «20min von Zürich», «Zwischen Aarau und Luzern» name no workplace.
-const PROXIMITY_LINE_RE = /\bzwischen\b|\bvon\b|\d+\s*min|minuten/iu;
+const PROXIMITY_LINE_RE = /\b(?:zwischen|von|Minuten|entfernt|erreichbar)\b|\d+\s*min|in der Nähe/iu;
+const WORKPLACE_CONTEXT_RE = /\b(?:Praxis|Klinik|Spital|Gesundheitszentrum|Arbeitsort|Standort|arbeiten|tätig)\b/iu;
 // The half-canton of Basel by its everyday name, only where the text says the
 // work is there («Wohnen in Basel oder im Baselbiet» does not).
 const WORKS_IN_BASELLAND_RE = /\bGearbeitet wird im Baselbiet\b/u;
@@ -198,37 +220,42 @@ const WORKS_IN_BASELLAND_RE = /\bGearbeitet wird im Baselbiet\b/u;
  * ("Zentralschweiz"), while the line under the title names the place
  * ("Kanton Schwyz am Zürichsee") or the text does ("im Kanton Thurgau").
  * Employers are anonymous, so there is no company address to fall back on: an
- * ad that states no single canton stays out. Where the structured region does
- * resolve but is a menu entry (REGION_LABEL_RE), the ad's own line wins.
+ * ad that states no single canton remains listed without a new canton. A
+ * regional menu alone cannot place a vacancy.
  */
 export function extractMedimeoDetailFields(html, url, opts) {
   const fields = extractDetailFields(html, url, opts);
-  const structured = resolveMedimeoGeography(fields);
-  // Only for a vacancy the structured data does not place, or places by a
-  // region menu: a town there is never overruled.
-  if (structured && !REGION_LABEL_RE.test(fields.location || fields.addressLocality || '')) return fields;
+  if (fields.authoritativeLocationConflict || hasConflictingCountryEvidence(fields)) return fields;
+  const menu = isMedimeoRegionMenu(fields.location || fields.addressLocality || '');
+  const structured = menu ? null : resolveMedimeoGeography(fields);
   const line = normalizeSpace(stripHtml(LOCATION_LINE_RE.exec(String(html))?.[1] || ''));
-  const named = line && !PROXIMITY_LINE_RE.test(line) && cantonOfMedimeoLocationLine(line);
+  const named = cantonOfMedimeoLocationLine(line);
   const text = stripHtml(`${fields.title || ''} ${fields.description || ''}`);
-  for (const place of [
-    WORKS_IN_BASELLAND_RE.test(text) && { location: 'Baselbiet', canton: 'BL' },
-    named && { location: line, canton: named },
-    !structured && statedMedimeoWorkplace(text),
-  ]) {
-    if (!place) continue;
+  const prose = WORKS_IN_BASELLAND_RE.test(text)
+    ? { location: 'Baselbiet', canton: 'BL' }
+    : statedMedimeoWorkplace(text);
+  if (named && prose && named !== prose.canton) {
+    const fullAddress = structured && (fields.locationCandidates || []).some((candidate) => (
+      candidate.postalCode && candidate.addressLocality
+      && resolveSourceBackedSwissGeography(candidate)?.canton === structured.canton
+    ));
+    if (!fullAddress) return { ...fields, unresolvedDeclaredWorkplace: true };
+  }
+  if (structured) return fields;
+
+  const place = prose || (named ? { location: line, canton: named } : null);
+  if (place) {
     const { canton } = place;
     // The geography check places «Baselbiet», not the bare official name: the
     // row was read and then dropped.
     const location = /^(?:Kanton )?Basel-Landschaft$/u.test(place.location) ? 'Baselbiet' : place.location;
-    // Same canton: the structured fields already say it.
-    if (structured?.canton === canton) return fields;
     // ISO 3166-2 in the candidate: the runtime reads a bare «SH» or «BE» with no
     // municipality beside it as a foreign subdivision and drops the ad.
     const address = { location, addressCountry: 'CH', addressLocality: '', addressRegion: `CH-${canton}`, postalCode: '', streetAddress: '' };
     const placed = { ...fields, location, addressLocality: '', addressRegion: canton, locationCandidates: [address] };
     if (resolveMedimeoGeography(placed)) return placed;
   }
-  return fields;
+  return menu ? { ...fields, unresolvedDeclaredWorkplace: true } : fields;
 }
 
 /* ── Category Detection ────────────────────────────────────── */

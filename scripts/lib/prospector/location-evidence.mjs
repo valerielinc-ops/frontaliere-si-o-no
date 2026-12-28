@@ -996,6 +996,11 @@ export function resolveDetailOrListingSwissGeography(detail = {}, listing = {}, 
   if (detail?.authoritativeLocationConflict || detail?.locationGateRejected) {
     return { geography: null, explicitlyForeign: true, hasDeclaredLocation: true, candidate: EMPTY_LOCATION_EVIDENCE };
   }
+  // A tenant extractor can identify a regional menu without a single
+  // workplace. It remains listed, with no fallback to a narrower canton.
+  if (detail?.unresolvedDeclaredWorkplace === true) {
+    return { ...noGeography(), hasDeclaredLocation: true };
+  }
   const detailDecision = evaluateSourceBackedSwissGeography(locationEvidenceCandidates(detail));
   if (detailDecision.geography || detailDecision.explicitlyForeign) return detailDecision;
   const listingDecision = evaluateSourceBackedSwissGeography(locationEvidenceCandidates(listing));
