@@ -3978,7 +3978,7 @@
       "slug": "client-advisor-wm-apac-svizzera-team-cina-a-zurigo-ubs-zurich",
       "slugByLocale": {
         "it": "client-advisor-wm-apac-svizzera-team-cina-a-zurigo-ubs-zurich",
-        "en": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich",
+        "en": "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich-ugbkaq",
         "de": "kundenberater-wm-apac-schweiz-china-team-in-zurich-ubs-zurich",
         "fr": "conseiller-client-wm-apac-suisse-equipe-chine-a-zurich-ubs-zurich"
       },
@@ -4048,7 +4048,8 @@
           "client-consulente-japan-wm-apac-switzerland-ubs-zurich"
         ],
         "en": [
-          "client-advisor-japan-wm-apac-switzerland-ubs-zurich-ugupa6"
+          "client-advisor-japan-wm-apac-switzerland-ubs-zurich-ugupa6",
+          "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich"
         ],
         "de": [
           "client-advisor-wm-apac-switzerland-china-team-in-zurich-ubs-zurich"
@@ -11131,7 +11132,6 @@
         "categoryRaw": "Client advisory / Relationship management",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",

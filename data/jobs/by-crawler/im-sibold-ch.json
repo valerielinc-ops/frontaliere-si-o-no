@@ -220,7 +220,7 @@
       "id": "im-sibold-ch-c549efcee8be",
       "slug": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2",
       "slugByLocale": {
-        "de": "mehr-info-region-baden-brugg-im-sibold-ch-ch",
+        "de": "mehr-info-region-baden-brugg-im-sibold-ch-ch-9tb46d",
         "it": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2",
         "en": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2",
         "fr": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
@@ -285,7 +285,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:13:02.495Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:13:02.495Z"
+      "firstSeenAt": "2026-12-28T09:13:02.495Z",
+      "previousSlugs": [
+        "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+        ]
+      }
     },
     {
       "id": "im-sibold-ch-52511f11b540",
