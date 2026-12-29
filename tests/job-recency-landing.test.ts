@@ -348,3 +348,65 @@ describe('jobRecencyLanding — listRecencyLandingPaths', () => {
     expect(frSinceYesterday?.path).toBe('/fr/trouver-emploi-tessin/depuis-hier/');
   });
 });
+
+describe('last-3-days staffing order with the original experiment allocation', () => {
+  it.each(['it', 'en', 'de', 'fr'] as const)('preserves the links across the card boundary in %s', (locale) => {
+    const now = new Date();
+    now.setUTCHours(23, 59, 59, 999);
+    const firstDay = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    const jobs = Array.from({ length: 34 }, (_, index) => ({
+      title: 'Stesso titolo',
+      titleByLocale: { [locale]: 'Titolo localizzato' },
+      company: [29, 31].includes(index) ? 'Agenzia' : 'Datore',
+      location: 'Lugano',
+      slug: `job-${index}`,
+      postingDateSource: 'reported',
+      datePosted: new Date((index === 32 ? firstDay : now).getTime() - index * 1000).toISOString(),
+    }));
+    const options = {
+      jobs,
+      now,
+      locale,
+      variant: 'last-3-days' as const,
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: locale === 'it' ? '' : `/${locale}`,
+      localizedSlug: (job: Record<string, unknown>) => String(job.slug),
+      maxJobs: 30,
+      maxLinkedJobs: 33,
+      maxLanguageLinks: 1,
+      altHrefsFor: locale === 'it' ? (job: Record<string, unknown>) => [
+        { locale: 'de' as const, href: `/de/${String(job.slug)}/` },
+        { locale: 'fr' as const, href: `/fr/${String(job.slug)}/` },
+      ] : undefined,
+      isNofollow: locale === 'it' ? undefined : (job: Record<string, unknown>) =>
+        ['job-29', 'job-30', 'job-31'].includes(String(job.slug)),
+    };
+    const old = buildJobRecencyLandingModel(options);
+    const sorted = buildJobRecencyLandingModel({
+      ...options,
+      isStaffingAgency: (company) => company === 'Agenzia',
+    });
+    const links = (model: typeof sorted) => [...model.jobs, ...model.moreJobs];
+    const attributes = (model: typeof sorted) => Object.fromEntries(
+      links(model).map(({ href, alt, nofollow }) => [href, { alt, nofollow }]),
+    );
+    expect(sorted.totalJobs).toBe(old.totalJobs);
+    expect(attributes(sorted)).toEqual(attributes(old));
+    expect(sorted.jobs[29].href).toContain('/job-30/');
+    expect(sorted.jobs[29].title).toBe('Titolo localizzato');
+    expect(sorted.moreJobs.map(({ href }) => href.match(/job-\d+/)?.[0])).toEqual([
+      'job-33', 'job-29', 'job-31',
+    ]);
+    expect(sorted.jobs[29].alt).toEqual(locale === 'it'
+      ? [{ locale: 'de', href: '/de/job-30/' }]
+      : undefined);
+    expect(sorted.jobs[29].nofollow).toBe(locale === 'it' ? undefined : true);
+    const uncapped = buildJobRecencyLandingModel({
+      ...options,
+      maxLinkedJobs: jobs.length,
+      isStaffingAgency: (company) => company === 'Agenzia',
+    });
+    expect(uncapped.moreJobs.at(-1)?.href).toContain('/job-32/');
+  });
+});

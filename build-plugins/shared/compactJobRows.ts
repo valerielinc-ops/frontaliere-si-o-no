@@ -25,6 +25,19 @@ function siteRelativePath(href: string, origin: string): string {
   return relative.endsWith('/') ? relative : `${relative}/`;
 }
 
+export function renderJobRowLanguageLinks(
+  row: Pick<RecencyCompactJobLink, 'title' | 'alt'>,
+  origin: string,
+): string {
+  return row.alt?.length
+      ? `<p class="fjr-language-links" data-recency-row-language-links>${row.alt.map((link) => {
+          const altPath = siteRelativePath(link.href, origin);
+          const language = LANGUAGE_NAMES[link.locale];
+          return `<a href="${escHtml(altPath)}" hreflang="${escHtml(link.locale)}" aria-label="${escHtml(`${language}: ${row.title}`)}">${escHtml(link.locale.toUpperCase())}</a>`;
+        }).join('')}</p>`
+      : '';
+}
+
 export function renderCompactJobRows(
   rows: readonly RecencyCompactJobLink[],
   baseUrl: string,
@@ -36,13 +49,7 @@ export function renderCompactJobRows(
     const path = siteRelativePath(row.href, origin);
     const meta = [row.company, row.location].filter(Boolean).join(' · ');
     const rel = row.nofollow ? ' rel="nofollow"' : '';
-    const altLinks = row.alt?.length
-      ? `<p class="fjr-language-links" data-recency-row-language-links>${row.alt.map((link) => {
-          const altPath = siteRelativePath(link.href, origin);
-          const language = LANGUAGE_NAMES[link.locale];
-          return `<a href="${escHtml(altPath)}" hreflang="${escHtml(link.locale)}" aria-label="${escHtml(`${language}: ${row.title}`)}">${escHtml(link.locale.toUpperCase())}</a>`;
-        }).join('')}</p>`
-      : '';
+    const altLinks = renderJobRowLanguageLinks(row, origin);
     const languageMarker = row.alt?.length ? ' data-has-language-links' : '';
     return `<li${languageMarker}><a href="${escHtml(path)}"${rel}>${escHtml(row.title)}<span>${escHtml(meta)}</span></a>${altLinks}</li>`;
   }).join('');

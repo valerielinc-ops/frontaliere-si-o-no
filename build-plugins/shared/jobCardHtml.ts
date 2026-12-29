@@ -80,6 +80,7 @@ export interface JobCardJob {
 export interface JobCardOptions {
   /** Pre-built absolute href to the job detail page (locale-aware). */
   href: string;
+  nofollow?: boolean;
   /** Locale for contract/posted/badge labels. */
   locale: JobCardLocale;
   /**
@@ -439,12 +440,15 @@ export function renderJobCardHtml(
  // landings. Use h2 so a card title never skips from the page h1 to h3 when
  // the listing has no separate section heading; the class keeps the visual
  // treatment unchanged wherever the card is reused.
- return `<article class="${articleClasses}"><a href="${escHtml(relativeHref)}" class="jc-link"><div class="jc-row">${renderLogoSlot(job, logoSrc)}<div class="jc-meta"><h2 class="jc-title">${escHtml(title)}${featuredBadge}${newBadge}</h2><p class="jc-sub">${companyAndLocation}</p>${salaryHtml}</div></div><div class="jc-chips">${locChip}${contractChip}${pensumChip}${postedChip}${deadlineChip}</div></a>${renderSaveIsland(job, company)}</article>`;
+ return `<article class="${articleClasses}"><a href="${escHtml(relativeHref)}" class="jc-link"${opts.nofollow ? ' rel="nofollow"' : ''}><div class="jc-row">${renderLogoSlot(job, logoSrc)}<div class="jc-meta"><h2 class="jc-title">${escHtml(title)}${featuredBadge}${newBadge}</h2><p class="jc-sub">${companyAndLocation}</p>${salaryHtml}</div></div><div class="jc-chips">${locChip}${contractChip}${pensumChip}${postedChip}${deadlineChip}</div></a>${renderSaveIsland(job, company)}</article>`;
 }
 
 // ── List renderer ────────────────────────────────────────────────────
 
 export interface JobCardListItem {
+  nofollow?: boolean;
+  /** Safe HTML for sibling links, outside the primary card anchor. */
+  afterCardHtml?: string;
   job: JobCardJob;
   href: string;
   /** Source-stated open application deadline for this card only. */
@@ -489,13 +493,14 @@ export function renderJobCardListHtml(
   const interleave = opts.interleaveInfeedAds ?? true;
   const positionOffset = opts.positionOffset ?? 0;
   const cards = items
-    .map(({ job, href, applicationDeadline }, i) => {
+    .map(({ job, href, applicationDeadline, nofollow, afterCardHtml }, i) => {
       const card = `<li>${renderJobCardHtml(job, {
         href,
         locale: opts.locale,
         linkifyLocation: opts.linkifyLocation,
         applicationDeadline,
-      })}</li>`;
+        nofollow,
+      })}${afterCardHtml ?? ''}</li>`;
       // In-feed ad after every Nth card, never after the last one (the
       // end-of-list multiplex already sits there). A split logical list can
       // declare that more cards follow in a later block and retain the same
