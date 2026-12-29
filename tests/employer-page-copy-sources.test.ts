@@ -3,6 +3,7 @@ import { COMPANY_CITY_COPY } from '@/build-plugins/shared/companyCityCopy';
 import { renderCompanyHubAbout, renderCompanyHubFrontalierFacts } from '@/build-plugins/shared/companyHubFacts';
 import { renderCompanyProfile } from '@/build-plugins/shared/companyProfileFacts';
 import { renderExpiredJobFaq, renderExpiredJobFrontalierInfo } from '@/build-plugins/shared/expiredJobFaq';
+import { buildHubFaqHtml } from '@/build-plugins/seoHubsPlugin';
 import { WEEKLY_EMPLOYERS_PROSE } from '@/build-plugins/shared/weeklyEmployersCopy';
 import { socialShareRange } from '@/build-plugins/shared/salaryLandingShell';
 
@@ -103,5 +104,15 @@ describe('renderCompanyProfile', () => {
   it('does not show a description written in another language', () => {
     expect(renderCompanyProfile(profile, 'de', esc)).not.toContain('Testo.');
     expect(renderCompanyProfile({}, 'it', esc)).toBe('');
+  });
+
+  it('the index pages promise no hiring times and describe the authors as the about page does', () => {
+    const hubs = ['jobs', 'sectors', 'companies', 'articles'] as const;
+    for (const locale of LOCALES) {
+      const text = hubs.map((hub) => buildHubFaqHtml(locale, hub)).join('\n');
+      expect(text, locale).not.toMatch(/\d+ ?(?:-|–|a|to|bis|à) ?\d+ (?:settimane|weeks|Wochen|semaines|giorni lavorativi|business days|(?:Arbeits|Werk)tage|jours ouvr)/);
+      expect(text, locale).not.toMatch(/Varese|Varèse|48 (?:ore|hours|Stunden|heures)/);
+      expect(text, locale).toMatch(/IA generativa|generative AI|generative KI|IA générative/);
+    }
   });
 });
