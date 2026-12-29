@@ -146,7 +146,7 @@ import {
  jobsSeoHtmlCacheKey,
 } from './shared/jobsSeoHtmlCache';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
-import { HUB_DEMAND_LINKS_SLOT } from './shared/hubDemandLinks';
+import { HUB_DEMAND_LINKS_SLOT, SWISS_CANTON_DETAIL_NAV_SLOT } from './shared/hubDemandLinks';
 import { hasClusterStopwordLead } from './shared/searchSlugStopwords';
 import { isExpiredJobDemandIndexable } from './shared/expiredJobIndexPolicy';
 import {
@@ -13663,6 +13663,7 @@ ${staticAnalyticsHtml}
        `<p class="s-ziawP1"><a class="s-yy370N" data-primary-cta href="${legacyJobBoardHref}">${esc(labels.ctaLabel)}</a></p>`,
        subPageNav,
        cantonListSection,
+       entry.key === AGGREGATE_KEY ? SWISS_CANTON_DETAIL_NAV_SLOT : '',
        listingGrid,
        freshJobsHtml,
        // The hub's pages people search for, filled by hubDemandLinksPlugin.

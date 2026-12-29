@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "1ae65bca84ebad6286381e4b23a4fce12b6e6a48",
-  "sourceCommitVerified": true,
+  "sourceCommit": "24b93dbbd171167cbfaf5009b908ed05fee15430",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "1ae65bca84ebad6286381e4b23a4fce12b6e6a48"
+    "sourceCommit": "24b93dbbd171167cbfaf5009b908ed05fee15430"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 808,
+  "crawlerCount": 812,
   "crawlerRosterCardinality": {
-    "sourceCommit": "1ae65bca84ebad6286381e4b23a4fce12b6e6a48",
+    "sourceCommit": "24b93dbbd171167cbfaf5009b908ed05fee15430",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 808
+    "crawlerCount": 812
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:93808d9c1ecdda8d24c0ccd183166e786649e709f1123214725eda966b62a9fa",
+    "rosterDigest": "sha256:fdf45983ebd25aa478e0fbdefc44bf50dd23cef01ac4ab39f32f30f9d634d673",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -174,6 +174,7 @@
     "scripts/update-baronie-jobs.mjs",
     "scripts/update-barry-callebaut-jobs.mjs",
     "scripts/update-bb-trading-werbeartikel-ag-jobs.mjs",
+    "scripts/update-bcge-jobs.mjs",
     "scripts/update-bcv-jobs.mjs",
     "scripts/update-bcvs-jobs.mjs",
     "scripts/update-beekeeper-jobs.mjs",
@@ -286,6 +287,7 @@
     "scripts/update-edmond-de-rothschild-jobs.mjs",
     "scripts/update-ehc-vd-jobs.mjs",
     "scripts/update-ehnv-jobs.mjs",
+    "scripts/update-eldora-jobs.mjs",
     "scripts/update-elektriker-elektromonteur-jobs-ch-jobs.mjs",
     "scripts/update-elettra-1938-jobs.mjs",
     "scripts/update-elite-interim-jobs.mjs",
@@ -508,6 +510,7 @@
     "scripts/update-medimeo-jobs.mjs",
     "scripts/update-medtronic-jobs.mjs",
     "scripts/update-mein-wab-kurs-ch-jobs.mjs",
+    "scripts/update-merck-jobs.mjs",
     "scripts/update-merian-iselin-jobs.mjs",
     "scripts/update-michaelpage-jobs.mjs",
     "scripts/update-michel-gruppe-jobs.mjs",
@@ -568,6 +571,7 @@
     "scripts/update-pdgr-jobs.mjs",
     "scripts/update-pfister-jobs.mjs",
     "scripts/update-pflegeleben-ch-jobs.mjs",
+    "scripts/update-philip-morris-jobs.mjs",
     "scripts/update-physioswiss-jobs.mjs",
     "scripts/update-pianorm-jobs.mjs",
     "scripts/update-pictet-jobs.mjs",
@@ -1013,8 +1017,8 @@
     {
       "file": "crawler-group-05.yml",
       "sourceLogic": "crawler-group-05-logic.yml",
-      "sourceSha256": "2386081f85d8bf572de03fca9fc36f0ec6c65cdb45e80a86121d0c25c78b1b98",
-      "artifactSha256": "3bd3cd012f9884cb9f65a645c77c41e901825a6f7c7c724f2b431de5a69a8514",
+      "sourceSha256": "04ef48e9c3331cd7eb420353b02614068e686c3f7c9d602c9ffd36947fddfe6d",
+      "artifactSha256": "165fac0d080d3d5c6284e70cebd01ad9bf6f5ba8a22e67369425154f8d36cc6c",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-schuetzen",
@@ -1051,14 +1055,15 @@
         "formacomm-ch",
         "nefrocure",
         "canton-du-jura",
-        "monnin-ch"
+        "monnin-ch",
+        "merck"
       ]
     },
     {
       "file": "crawler-group-06.yml",
       "sourceLogic": "crawler-group-06-logic.yml",
-      "sourceSha256": "349cf7af77c80e8609903ada70532fa17459bc9dee11185740e284d8a38fcf21",
-      "artifactSha256": "6477185efca07c3156a302789ef772c0477893e98c9f22333018e3a9eeb8fce8",
+      "sourceSha256": "a70ee6a90caba01e8f230c7730c081c8084ffc4c87970ab783f061847bbc7351",
+      "artifactSha256": "831574bc86be67265e99fbbb5de6bbe7bd0472ab5d950a074194888125da2a0e",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "merian-iselin",
@@ -1095,14 +1100,15 @@
         "vicollective-ag",
         "ingene",
         "stadt-winterthur",
-        "mein-wab-kurs-ch"
+        "mein-wab-kurs-ch",
+        "eldora"
       ]
     },
     {
       "file": "crawler-group-07.yml",
       "sourceLogic": "crawler-group-07-logic.yml",
-      "sourceSha256": "4d1ddc26d737377c08f4d6cb892af8e5932ce8c7dfcf1ac6d077ed2b38c9b05e",
-      "artifactSha256": "7ca6cd1f2a88d1bbe2a1d463aee65454350184ad4e190b5c59c52975a995750f",
+      "sourceSha256": "365fb06dc54ebf318ac7b0e9bf01dc36e9f001735a39e44b95dde9593e7cab3e",
+      "artifactSha256": "f5a661ce7cc484c6b917b51cc0e897e0c86f53f904a862910d890a8c33e72564",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spital-emmental",
@@ -1139,7 +1145,8 @@
         "provia-jobs",
         "asutto",
         "stadt-schaffhausen",
-        "imt-ch"
+        "imt-ch",
+        "bcge"
       ]
     },
     {
@@ -1808,8 +1815,8 @@
     {
       "file": "crawler-group-23.yml",
       "sourceLogic": "crawler-group-23-logic.yml",
-      "sourceSha256": "a4d352362d66fa10977529fdf49aaff9d2f48171aa862414bc08f455f961204d",
-      "artifactSha256": "18a13a6363b4ec8c6428ef8ebca7af3c03fea5e3a3884cec2ea49097d7e50cbe",
+      "sourceSha256": "f5164db8ee4a88531569c5d495e73ed9db493a9817c16f67196a2f93e53b461b",
+      "artifactSha256": "acfb3c434670b5ad170515a0d03d1a74f99eeb227ddd8ee13de43bbbb90fad15",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "albergo-gardenia",
@@ -1846,7 +1853,8 @@
         "delea-angelo",
         "ofible",
         "etat-de-geneve",
-        "pflegeleben-ch"
+        "pflegeleben-ch",
+        "philip-morris"
       ]
     },
     {

@@ -221,6 +221,18 @@ describe('truncateToClauseNonEmpty — never returns an empty <title> (#5515 rev
     }
   });
 
+  it('ends before a bracket the cut left open', () => {
+    const title = 'Software Engineer (Python, Go, Kubernetes and distributed systems) in Zürich';
+    expect(truncateToClauseNonEmpty(title, 46)).toBe('Software Engineer');
+    expect(truncateToClauseNonEmpty(title, 70)).toBe(
+      'Software Engineer (Python, Go, Kubernetes and distributed systems)',
+    );
+    expect(truncateToClauseNonEmpty('Ingénieur procédés [CDI, site industriel] Genève', 30)).toBe('Ingénieur procédés');
+    // Within the budget nothing is cut, and a leading bracket is kept.
+    expect(truncateToClauseNonEmpty('Senior physician (80%', 60)).toBe('Senior physician (80%');
+    expect(truncateToClauseNonEmpty('(Junior data analyst and reporting', 20)).toBe('(Junior data analyst');
+  });
+
   it('keeps a within-budget hard cut where truncateToClause refuses (first token overflows)', () => {
     const text = 'Krankenversicherungspflichtbefreiungsantragsformularvorlage fuer Grenzgaenger';
     // The refusal this helper exists to absorb.
