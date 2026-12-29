@@ -114,3 +114,111 @@ it.each([
     fs.rmSync(root, { recursive: true, force: true });
   }
 }, 120_000);
+
+it('hands the IT Worker-map owner all four canonical targets from the real renderer', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-relocation-it-matrix-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  const buildId = '1770000000001';
+  const job = {
+    id: 'company-matrix-relocation',
+    url: 'https://ats.example/jobs/matrix-spreitenbach/',
+    slug: 'addetto-vendita-spreitenbach',
+    slugByLocale: {
+      it: 'addetto-vendita-spreitenbach', en: 'sales-associate-spreitenbach',
+      de: 'verkauf-spreitenbach', fr: 'collaborateur-vente-spreitenbach',
+    },
+    title: 'Verkauf in Spreitenbach',
+    titleByLocale: {
+      it: 'Addetto vendite', en: 'Sales Associate',
+      de: 'Verkauf in Spreitenbach', fr: 'Collaborateur de vente',
+    },
+    company: 'Matrix Retail AG',
+    companyKey: 'matrix-retail',
+    canton: 'AG',
+    location: 'Spreitenbach',
+    addressLocality: 'Spreitenbach',
+    postalCode: '8957',
+    streetAddress: 'Shopping Center',
+    streetAddressSource: 'listing-source',
+    description,
+    descriptionByLocale: { it: description, en: description, de: description, fr: description },
+    sourceLang: 'de',
+    datePosted: daysAgo(3),
+    crawledAt: daysAgo(1),
+    postingDateSource: 'reported',
+    employmentType: 'FULL_TIME',
+    salaryMin: 50000,
+    salaryMax: 70000,
+  };
+
+  try {
+    fs.mkdirSync(data);
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([job]));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    const routes = locales.map(locale => ({
+      locale,
+      path: buildCanonicalJobDetailPath(locale, 'JU', job.slugByLocale[locale]),
+      ownerId: job.id,
+      sourcePostingUrlHref: job.url,
+    }));
+    fs.writeFileSync(path.join(data, 'job-historical-routes.json'), JSON.stringify({ routes }));
+    writeAllKnownJobSlugs({}, root);
+
+    // localeEmitFilter reads BUILD_LOCALE at module load, as each CI leg does.
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    vi.stubEnv('BUILD_STAGE', 'single');
+    vi.stubEnv('DEPLOY_BUILD_ID', buildId);
+    vi.stubEnv('FAST_BUILD', '');
+    vi.stubEnv('JOBS_SEO_FALLBACK_WORKERS', '0');
+    vi.resetModules();
+    const { employerProfilePagesPlugin } = await import('../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
+    const { jobCanonRedirectMapPlugin } = await import('../build-plugins/jobCanonRedirectMapPlugin');
+    const { createJobPagesManifestLookup, JOB_PAGES_MANIFEST_FILE } =
+      await import('../build-plugins/shared/jobPagesManifest.mjs');
+    const { jobCanonV2ShardKey } = await import('../services/jobSlugShards');
+
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    await (localeJobsSplitPlugin(root).closeBundle as () => Promise<void>)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+
+    const inventory = createJobPagesManifestLookup(
+      JSON.parse(fs.readFileSync(path.join(dist, JOB_PAGES_MANIFEST_FILE), 'utf8')),
+    );
+    expect(inventory).not.toBeNull();
+    const targets = locales.map(locale => buildCanonicalJobDetailPath(locale, 'AG', job.slugByLocale[locale]));
+    for (const [index, target] of targets.entries()) {
+      expect(inventory!.has(target), target).toBe(true);
+      const html = path.join(dist, target, 'index.html');
+      expect(fs.existsSync(html), target).toBe(locales[index] === 'it');
+      if (locales[index] === 'it') expect(fs.readFileSync(html, 'utf8')).toContain(buildId);
+    }
+
+    await (jobCanonRedirectMapPlugin(root).closeBundle as () => Promise<void>)();
+    const release = path.join(dist, 'job-canon');
+    const manifest = JSON.parse(fs.readFileSync(path.join(release, 'manifest.json'), 'utf8'));
+    const expectedFiles = new Set<string>();
+    for (const [index, source] of routes.entries()) {
+      const { locale } = source;
+      const slug = job.slugByLocale[locale];
+      const file = jobCanonV2ShardKey(slug) + '.json';
+      expectedFiles.add(file);
+      const shard = JSON.parse(fs.readFileSync(path.join(release, 'v2', file), 'utf8'));
+      expect(shard[slug].exactRoutes[source.path]).toEqual({
+        target: targets[index], locale, ownerId: job.id, sourcePostingUrlHref: job.url, buildId,
+      });
+    }
+    expect(manifest.exactRoutes).toEqual({ buildId, files: [...expectedFiles].sort() });
+  } finally {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 120_000);
