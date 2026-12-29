@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   EVENT_DESCRIPTION_PROMPT_VERSION,
@@ -8,6 +10,7 @@ import {
 } from '../scripts/lib/event-description-policy.mjs';
 import { buildMinimalRewriteDescriptions } from '../scripts/lib/event-description-fallback.mjs';
 import { pickSourceText } from '../scripts/lib/event-source-text.mjs';
+import { EVENTS_DATASET_PATH, EVENT_DESCRIPTION_REWRITE_CACHE_PATH } from '../scripts/lib/events-utils.mjs';
 
 const short = {
   description: 'The listing gives a short account of a local indoor workshop with a guided format.',
@@ -140,4 +143,17 @@ describe('event source text selection', () => {
     expect(sanitized).not.toHaveProperty('descriptionByLocale');
     expect(sanitized.sourceDescriptionHash).toBe(sourceDescriptionHash({ id, ...selected }));
   });
+
+  // An absent cache reads as an empty one, so a wrong path drops every rewrite
+  // on the next page read without failing anything.
+  it.each(['crawl-guidle-events.mjs', 'crawl-myswitzerland-events.mjs'])(
+    'lets %s look up rewrites in the cache the assembler publishes from',
+    (script) => {
+      expect(EVENT_DESCRIPTION_REWRITE_CACHE_PATH)
+        .toBe(path.join(path.dirname(EVENTS_DATASET_PATH), 'events-description-rewrites.json'));
+      const source = readFileSync(path.join(__dirname, '..', 'scripts', script), 'utf8');
+      const loads = [...source.matchAll(/loadEventDescriptionRewriteCache\(\s*([^)]*)\)/gu)].map((match) => match[1].trim());
+      expect(loads).toEqual(['EVENT_DESCRIPTION_REWRITE_CACHE_PATH']);
+    },
+  );
 });

@@ -75,6 +75,7 @@ import { pathToFileURL } from 'node:url';
 import {
   EVENT_SOURCES,
   EVENTS_SLICE_DIR,
+  EVENT_DESCRIPTION_REWRITE_CACHE_PATH,
   eventStableId,
   resolveComuneNationwide,
   resolveItalianFrontierComuni,
@@ -1235,9 +1236,9 @@ export function commitMySwitzerlandBatch({
 
 async function main() {
   const { dryRun, limit, ids } = parseMySwitzerlandArgs(process.argv.slice(2));
-  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
-    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
-  );
+  const descriptionRewriteCache = loadEventDescriptionRewriteCache(EVENT_DESCRIPTION_REWRITE_CACHE_PATH);
+  const cachedRewrites = Object.keys(descriptionRewriteCache.entries || {}).length;
+  console.log(`[myswitzerland] ${cachedRewrites} rewritten description(s) available to keep`);
   const crawledAt = new Date().toISOString();
   const deadline = Date.now() + RUN_BUDGET_MS;
   const slicePath = path.join(EVENTS_SLICE_DIR, `${SOURCE.key}.json`);
