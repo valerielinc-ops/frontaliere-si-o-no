@@ -1,7 +1,7 @@
 {
   "crawlerKey": "grand-resort-bad-ragaz",
-  "assembledAt": "2026-12-29T10:24:27.529Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-29T22:22:52.911Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "grand-resort-bad-ragaz-51304393e54f",
@@ -34,7 +34,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/floor-supervisor-housekeeping-w-m-i/96c772e0-ef92-47cb-98bf-89b2819ee807",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.062Z",
+      "crawledAt": "2026-12-29T22:22:42.163Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -68,7 +68,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T10:24:17.062Z",
+      "validThrough": "2027-03-29T22:22:42.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -102,7 +102,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/ernaehrungsberatung-w-m-i/73d453b5-8c9b-46f9-b067-913204c5cbf7",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.062Z",
+      "crawledAt": "2026-12-29T22:22:42.164Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.062Z",
+      "validThrough": "2027-01-28T22:22:42.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -186,7 +186,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/fachfrau-fachmann-gesundheit/42a90669-cb8d-4293-9572-b150b08deffb",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.061Z",
+      "crawledAt": "2026-12-29T22:22:42.163Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -235,7 +235,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.061Z",
+      "validThrough": "2027-01-28T22:22:42.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -270,7 +270,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/fachaerztinnen-und-fachaertze-tamina-health-center/2582ca4b-460f-4b41-8cc5-7cafbcb93cc2",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.060Z",
+      "crawledAt": "2026-12-29T22:22:42.162Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -321,7 +321,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.060Z",
+      "validThrough": "2027-01-28T22:22:42.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +355,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/chef-de-rang-restaurants-grand-resort-bad-ragaz/7ad7276f-d953-4a2a-bfa8-c4f9560d75ab",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.059Z",
+      "crawledAt": "2026-12-29T22:22:42.154Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -390,7 +390,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:24:17.059Z",
+      "validThrough": "2027-02-21T22:22:42.154Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -471,7 +471,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T10:24:17.058Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T22:22:42.180Z"
     },
     {
       "id": "grand-resort-bad-ragaz-33830f23c806",
@@ -504,7 +506,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/teamleitung-hr-services/9806ecf4-94f3-4a40-9b55-e2489227312a",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.058Z",
+      "crawledAt": "2026-12-29T22:22:42.116Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -560,7 +562,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.058Z",
+      "validThrough": "2027-01-28T22:22:42.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -594,7 +596,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/front-office-agent-w-m-i/7e5a53b2-5e80-48d3-8549-a37e161bd4c5",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.057Z",
+      "crawledAt": "2026-12-29T22:22:42.153Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -629,7 +631,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T10:24:17.057Z",
+      "validThrough": "2027-02-12T22:22:42.153Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -663,7 +665,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/hairstylist-m-w-i/80a018c9-e217-4765-be00-2fbffd7fb517",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.056Z",
+      "crawledAt": "2026-12-29T22:22:42.153Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -725,7 +727,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.056Z",
+      "validThrough": "2027-01-28T22:22:42.153Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -759,7 +761,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/spa-receptionist-w-m-i/abb49617-b55e-4545-9d8e-4b2dc5b8572f",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.055Z",
+      "crawledAt": "2026-12-29T22:22:42.148Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -805,7 +807,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:24:17.055Z",
+      "validThrough": "2027-03-22T22:22:42.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -839,7 +841,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/medizinische-praxisassistentin-medizinischer-praxisassistent/58e42d33-3212-45d9-b349-ac166374d7ab",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.055Z",
+      "crawledAt": "2026-12-29T22:22:42.148Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -888,7 +890,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.055Z",
+      "validThrough": "2027-01-28T22:22:42.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -923,7 +925,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/diaetkoechin-diaetkoch-fuer-gesundheitskulinarik-in-den-grand-hotels/2dfd5096-1c5d-4545-9b12-a2a2450e968b",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.054Z",
+      "crawledAt": "2026-12-29T22:22:42.147Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -974,7 +976,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.054Z",
+      "validThrough": "2027-01-28T22:22:42.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1008,7 +1010,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/bar-supervisor-senior-barkeeper-w-m-i/6dec494b-33ed-4a53-bedd-1d990471ef33",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.053Z",
+      "crawledAt": "2026-12-29T22:22:42.146Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1065,7 +1067,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:24:17.053Z",
+      "validThrough": "2027-03-02T22:22:42.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1102,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/ict-system-administrator-m-w-d/ead27b01-1718-4205-b090-7d361076c60b",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.052Z",
+      "crawledAt": "2026-12-29T22:22:42.145Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1153,7 +1155,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:24:17.052Z",
+      "validThrough": "2027-03-03T22:22:42.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1187,7 +1189,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/f-b-management-trainee-pop-up-restaurant-w-m-i/b5c36ba8-6f79-4aca-b010-52afef4139e9",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.051Z",
+      "crawledAt": "2026-12-29T22:22:42.144Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1250,7 +1252,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.051Z",
+      "validThrough": "2027-01-28T22:22:42.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1287,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/payroll-spezialist-w-m-i/32525b36-06de-459a-97b7-bddc9fbc4c98",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.050Z",
+      "crawledAt": "2026-12-29T22:22:42.141Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1341,7 +1343,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:24:17.050Z",
+      "validThrough": "2027-03-02T22:22:42.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1375,7 +1377,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/sommelier-w-m-i/0d9d3d8d-4686-40f3-88bd-655c221bfd89",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.049Z",
+      "crawledAt": "2026-12-29T22:22:42.140Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1418,7 +1420,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:24:17.049Z",
+      "validThrough": "2027-03-02T22:22:42.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1453,7 +1455,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/vip-guest-services-management-trainee-m-w-i/1d07166f-579f-4806-bb25-bed11b5be37d",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.048Z",
+      "crawledAt": "2026-12-29T22:22:42.139Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1527,7 +1529,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T10:24:17.048Z",
+      "validThrough": "2027-02-11T22:22:42.139Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -1563,7 +1565,7 @@
       "url": "https://jobs.resortragaz.ch/offene-stellen/stv-leiter-golf-shop-m-w-i/25377f61-3def-480e-8284-5b40e181899b",
       "source": "Grand Resort Bad Ragaz Dedicated Parser (Prospective medium 1004484)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:24:17.045Z",
+      "crawledAt": "2026-12-29T22:22:42.137Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1614,7 +1616,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:24:17.045Z",
+      "validThrough": "2027-01-28T22:22:42.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
