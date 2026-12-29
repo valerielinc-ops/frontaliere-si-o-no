@@ -385,7 +385,7 @@ const LOCAL_OFFICE_CUE_RX = /\b(?:centrale|centralino|reception|r√©ception|secr√
 function localContactClause(prefix) {
   const clause = prefix.split(/[!?;\n]/u).at(-1);
   let start = 0;
-  for (const stop of clause.matchAll(/\.(?=[ \t]+\p{Lu})/gu)) {
+  for (const stop of clause.matchAll(/\.(?=[ \t]+\p{L})/gu)) {
     if (/(?:^|[^\p{L}])(?:\p{Lu}|tel|dr|mr|mrs|ms|mme|prof|ext)$/iu.test(clause.slice(0, stop.index))) continue;
     start = stop.index + 1;
   }

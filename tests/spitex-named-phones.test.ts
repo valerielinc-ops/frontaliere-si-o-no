@@ -85,7 +85,7 @@ it('redacts the same private number in translations and preserves office and amb
     description: `${jobBody} Für Fragen steht dir Mira Beispiel, Betriebsleitung, gerne zur Verfügung. Tel.: ${personal}.`,
     sourceLang: 'de',
     descriptionByLocale: {
-      en: `${jobBody} Mira Example can help. Phone: ${international}. Switchboard: ${office}.`,
+      en: `${jobBody} for enquiries, phone: ${international}. Switchboard: ${office}.`,
       fr: officeCopy,
       it: repeatedCopy,
     },
@@ -103,9 +103,9 @@ it('preserves an earlier office sentence and counts duplicate numbers before red
   const [stored] = stripStoredPersonalJobContacts([{
     description: `${jobBody} Mira Beispiel, Leitung Pflege: Tel. ${personal}.`,
     descriptionByLocale: {
-      en: `${jobBody} Reception: ${office}. Mira Example can help. Phone: ${international}.`,
+      en: `${jobBody} Reception: ${office}. for enquiries, phone: ${international}.`,
       fr: `${jobBody} Ms. Mira Example, Phone: ${personal}; Other enquiries: ${international}.`,
-      it: `${jobBody} Reception: Tel. ${international}.`,
+      it: `${jobBody} Reception: tel. phone: ${international}.`,
     },
   }]);
   expect(stored.descriptionByLocale.en).toContain(`Reception: ${office}.`);
