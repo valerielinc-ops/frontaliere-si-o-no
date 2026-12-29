@@ -98,6 +98,7 @@ import { readJobsData, cantonArchivePageCount, type CantonJobEntry } from './sha
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localeOfDistPath, shouldEmitLocale } from './shared/localeEmitFilter';
 import { cantonCompanyHubs } from './shared/cantonCompanyHubRegistry';
+import { topEmployersByAds, type RankedEmployer } from './shared/employerCounts';
 import { hasCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { renderCantonSeoProse, teleworkFacts, type CantonSeoLocale, type CantonSeoSlot } from './shared/cantonSeoProse';
 import { G_PERMIT_APPLICATION_TICINO } from '../services/crossBorderEmploymentFacts';
@@ -2138,7 +2139,7 @@ interface ThinCantonHubArgs {
   dateStamp: string;
   cantonJobCounts: Map<string, number>;
   cantonJobs: Map<string, CantonJobEntry[]>;
-  cantonEmployerCounts: Map<string, Map<string, number>>;
+  cantonEmployers: Map<string, RankedEmployer[]>;
   /** Reverse map: company URL slug → short employer key (for logo lookup). */
   companyUrlToKey: Map<string, string>;
   /** Crawled logos keyed by short employer key (used as fallback after manifest). */
@@ -2549,7 +2550,7 @@ function cantonHubAdvice(
 }
 
 function emitThinCantonHubs(args: ThinCantonHubArgs): void {
-  const { np, rootDir, distDir, qw, sitemapEntries, dateStamp, cantonJobCounts, cantonJobs, cantonEmployerCounts,
+  const { np, rootDir, distDir, qw, sitemapEntries, dateStamp, cantonJobCounts, cantonJobs, cantonEmployers,
           companyUrlToKey, crawledLogos,
           jobPerLocale, entryJs, entryCss, hasSpaBundle, onPageEmitted } = args;
 
@@ -2565,7 +2566,7 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
     // snapshot still gets one complete page rather than a noindex bridge.
     const archivePages = cantonArchivePageCount(total, jobs, true);
 
-    const empCounts = cantonEmployerCounts.get(canton) ?? new Map<string, number>();
+    const employers = cantonEmployers.get(canton) ?? [];
 
     for (const locale of HUB_LOCALES) {
       const cantonLabel = cantonDisplayLabel(canton, locale);
@@ -2626,14 +2627,14 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
             page: pageNum, totalPages: tuttiTotalPages,
             statTiles: [
               { label: ({ it: 'Offerte attive', en: 'Active openings', de: 'Aktive Stellen', fr: 'Offres actives' }[locale]), value: total.toLocaleString(locale), tone: 'accent' },
-              { label: ({ it: 'Datori attivi', en: 'Active employers', de: 'Aktive Arbeitgeber', fr: 'Employeurs actifs' }[locale]), value: empCounts.size.toLocaleString(locale), tone: 'success' },
+              { label: ({ it: 'Datori attivi', en: 'Active employers', de: 'Aktive Arbeitgeber', fr: 'Employeurs actifs' }[locale]), value: employers.length.toLocaleString(locale), tone: 'success' },
               { label: ({ it: 'Pagina', en: 'Page', de: 'Seite', fr: 'Page' }[locale]), value: `${pageNum} / ${tuttiTotalPages}`, tone: 'base' },
             ],
             cta: {
               href: { it: '/calcola-stipendio/', en: '/en/calculate-salary/', de: '/de/gehalt-berechnen/', fr: '/fr/calculer-salaire/' }[locale],
               label: { it: 'Calcola lo stipendio netto frontaliere →', en: 'Calculate your cross-border net salary →', de: 'Grenzgänger-Nettolohn berechnen →', fr: 'Calculer le salaire net frontalier →' }[locale],
             },
-            advice: cantonHubAdvice(locale, 'tutti', cantonLabel, total, empCounts.size, null, 0),
+            advice: cantonHubAdvice(locale, 'tutti', cantonLabel, total, employers.length, null, 0),
           });
           const pageCanonical = pageNum === 1 ? basePath : paginatedPath(basePath, pageNum);
           qw(np.join(distDir, pageCanonical.slice(1), 'index.html'), html);
@@ -2677,12 +2678,9 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
 
       // Shared tile copy + top-employer derivations for both `settori` and
       // `aziende` hubs (page-1 stat-tile grid above the data area).
-      const empArraySorted = Array.from(empCounts.entries())
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 100);
-      const topEmployer = empArraySorted[0];
+      const topEmployer = employers[0];
       const topEmployerLabel = topEmployer
-        ? `${humanizeSlug(topEmployer[0])} · ${topEmployer[1]}`
+        ? `${topEmployer.name} · ${topEmployer.count}`
         : '—';
       const tileLabels = {
         it: { datori: 'Datori attivi', offerte: 'Offerte aperte', topDatore: 'Top datore', settori: 'Settori esplorabili' },
@@ -2728,7 +2726,7 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
             href: sectionRoot + '/',
             label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen →`, fr: `Voir toutes les offres ${cantonPlacePhrase(cantonLabel, 'fr')} →` }[locale],
           },
-          advice: cantonHubAdvice(locale, 'settori', cantonLabel, total, empCounts.size, null, 0),
+          advice: cantonHubAdvice(locale, 'settori', cantonLabel, total, employers.length, null, 0),
         });
         qw(np.join(distDir, basePath.slice(1), 'index.html'), html);
         onPageEmitted();
@@ -2745,7 +2743,7 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
         const basePath = hubSlugFor(canton, locale, 'aziende');
         // Link the per-canton company hubs jobsSeoPagesPlugin actually emitted
         // (build-plugins/shared/cantonCompanyHubRegistry.ts), under their own
-        // slug and this locale's route prefix. The snapshot employerKey list
+        // slug and this locale's route prefix. The snapshot employer list
         // below is only the fallback for a build that skipped that phase: on
         // build f3659686 it pointed 28 of Zurich's 100 links at noindex
         // bridges and 26 at pages that do not exist.
@@ -2757,29 +2755,26 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
           logo: logoUrlForRenderedOutput(resolveBrandLogoUrl(rootDir, hub.logoKey) ?? crawledLogos[hub.logoKey] ?? null) ?? null,
           metric: hub.jobs.toString(),
           metricTone: 'accent' as const,
-        })) : empArraySorted.map(([empKey, n]) => {
-          // Resolve a logo: try the (manifest|crawled) keyed lookup. Keys are
-          // short employer keys (e.g. "unispital-basel"); the same key is used
-          // for the URL slug here, so no separate lookup is needed.
-          const logoUrl = logoUrlForRenderedOutput(resolveBrandLogoUrl(rootDir, empKey)
-            ?? crawledLogos[empKey]
+        })) : employers.slice(0, 100).map(({ key, name, count }) => {
+          // Logos are keyed by the short employer key (e.g. "unispital-basel").
+          const logoKey = companyUrlToKey.get(key) ?? key;
+          const logoUrl = logoUrlForRenderedOutput(resolveBrandLogoUrl(rootDir, logoKey)
+            ?? crawledLogos[logoKey]
             ?? null) ?? null;
           return {
-            href: `${sectionRoot}/azienda-${empKey}/`,
-            label: humanizeSlug(empKey),
-            sub: jobsActiveLabel(locale, n),
+            href: `${sectionRoot}/${COMPANY_ROUTE_PREFIX[locale]}-${key}/`,
+            label: name,
+            sub: jobsActiveLabel(locale, count),
             logo: logoUrl,
-            metric: n.toString(),
+            metric: count.toString(),
             metricTone: 'accent' as const,
           };
         });
-        // Suppress unused warning when the caller doesn't need urlToKey.
-        void companyUrlToKey;
         const html = buildThinCantonHubHtml({
           locale, hub: 'aziende', canton, cantonLabel, basePath,
-          totalItems: empCounts.size, items, hasSpaBundle, entryJs, entryCss, dateStamp,
+          totalItems: employers.length, items, hasSpaBundle, entryJs, entryCss, dateStamp,
           statTiles: [
-            { label: tileLabels.datori, value: empCounts.size.toLocaleString(locale), tone: 'accent' },
+            { label: tileLabels.datori, value: employers.length.toLocaleString(locale), tone: 'accent' },
             { label: tileLabels.offerte, value: total.toLocaleString(locale), tone: 'success' },
             { label: tileLabels.topDatore, value: topEmployerLabel, tone: 'base' },
           ],
@@ -2787,7 +2782,7 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
             href: sectionRoot + '/',
             label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen →`, fr: `Voir toutes les offres ${cantonPlacePhrase(cantonLabel, 'fr')} →` }[locale],
           },
-          advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, empCounts.size, topEmployer ? humanizeSlug(topEmployer[0]) : null, topEmployer ? topEmployer[1] : 0),
+          advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, employers.length, topEmployer?.name ?? null, topEmployer?.count ?? 0),
         });
         qw(np.join(distDir, basePath.slice(1), 'index.html'), html);
         onPageEmitted();
@@ -3121,7 +3116,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
     urlToKey: companyUrlToKey,
     cantonJobCounts,
     cantonJobs,
-    cantonEmployerCounts,
+    cantonEmployers,
   } = readJobsData(fs, np, rootDir);
   const currentJobCantons = buildCurrentJobCantonIndex(cantonJobs);
   // The archive spans cantons; use the same nationwide active inventory as the job board.
@@ -3373,7 +3368,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
     dateStamp,
     cantonJobCounts,
     cantonJobs,
-    cantonEmployerCounts,
+    cantonEmployers,
     companyUrlToKey,
     crawledLogos,
     jobPerLocale,
@@ -3393,8 +3388,6 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
   // postedAt window. If they earn clicks, generalize to all cantons + locales.
   {
     const tiJobs = cantonJobs.get('TI') ?? [];
-    const totalTi = cantonJobCounts.get('TI') ?? 0;
-    const empCountsTi = cantonEmployerCounts.get('TI') ?? new Map<string, number>();
     const now = Date.now();
     const DAY = 86400e3;
     const RECENCY_PAGES: Array<{ slug: string; windowDays: number; label: string; descLabel: string }> = [
@@ -3423,14 +3416,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
           sub: j.city ? `${j.city} · ${j.postedAt ?? ''}` : (j.postedAt ?? undefined),
         }));
 
-      const top3Employers = Array.from(
-        recentJobs.reduce((m, j) => {
-          if (j.employerKey) m.set(j.employerKey, (m.get(j.employerKey) ?? 0) + 1);
-          return m;
-        }, new Map<string, number>()).entries(),
-      ).sort((a, b) => b[1] - a[1]).slice(0, 1);
-      const topEmp = top3Employers[0];
-      const topEmpLabel = topEmp ? `${humanizeSlug(topEmp[0])} · ${topEmp[1]}` : '—';
+      const [topEmp] = topEmployersByAds(recentJobs.map((j) => ({ company: j.employer, companyKey: j.employerKey })), 1);
+      const topEmpLabel = topEmp ? `${topEmp.name} · ${topEmp.count}` : '—';
 
       const html = buildThinCantonHubHtml({
         locale: 'it',

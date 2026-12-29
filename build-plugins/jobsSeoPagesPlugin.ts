@@ -328,6 +328,7 @@ import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
 import { cantonLocative } from './shared/cantonLocative';
 import { localizedCityName } from './shared/cityDisplayName';
 import { cityAtPhrase, cityNamesItsCanton, townAtPhrase } from './shared/cityPhrases';
+import { jobNoun } from '../services/seo/singleJobCopy';
 import { type HubJobFacts, hubListHeading, renderHubJobAnswer, renderSisterHubLinks, summarizeHubJobs } from './shared/hubJobAnswer';
 import { cityHubLinkText, cityHubPath, renderJobExploreLinks, resolveJobCityHub, type JobCityHub } from './shared/jobExploreLinks';
 import { resolveJobLinkCanton } from './shared/jobLinkCanton';
@@ -10111,7 +10112,8 @@ ${staticAnalyticsHtml}
  /** Per-company FAQ items — real job count/roles/salary data; the frontalieri answer reuses the same factual statement already used verbatim in `marketSection` elsewhere in this file, not a per-employer claim. */
  const buildCompanyHubFaqItems = (
  companyName: string,
- scopeLabel: string,
+ /** The place with its preposition: «in Ticino», «a Lugano», «im Tessin». */
+ atScope: string,
  jobs: ReadonlyArray<any>,
  locale: 'it' | 'en' | 'de' | 'fr',
  ): CompanyHubFaqItem[] => {
@@ -10123,10 +10125,10 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? `What roles is ${companyName} currently hiring for?`
  : locale === 'de' ? `Welche Stellen bietet ${companyName} aktuell an?`
  : `Quels postes ${companyName} propose-t-il actuellement ?`;
- const a = locale === 'it' ? `${companyName} ha attualmente ${count} posizioni aperte in ${scopeLabel}, tra cui: ${roleTitles.join(', ')}.`
- : locale === 'en' ? `${companyName} currently has ${count} open positions in ${scopeLabel}, including: ${roleTitles.join(', ')}.`
- : locale === 'de' ? `${companyName} hat derzeit ${count} offene Stellen in ${scopeLabel}, darunter: ${roleTitles.join(', ')}.`
- : `${companyName} compte actuellement ${count} postes ouverts à ${scopeLabel}, dont : ${roleTitles.join(', ')}.`;
+ const a = locale === 'it' ? `${companyName} ha attualmente ${count} ${jobNoun('posizioni aperte', count, 'it')} ${atScope}${count === 1 ? '' : ', tra cui'}: ${roleTitles.join(', ')}.`
+ : locale === 'en' ? `${companyName} currently has ${count} ${jobNoun('open positions', count, 'en')} ${atScope}${count === 1 ? '' : ', including'}: ${roleTitles.join(', ')}.`
+ : locale === 'de' ? `${companyName} hat derzeit ${count} ${jobNoun('offene Stellen', count, 'de')} ${atScope}${count === 1 ? '' : ', darunter'}: ${roleTitles.join(', ')}.`
+ : `${companyName} compte actuellement ${count} ${jobNoun('postes ouverts', count, 'fr')} ${atScope}${count === 1 ? ' :' : ', dont :'} ${roleTitles.join(', ')}.`;
  items.push({ q, a });
  }
  // The FAQ answer below hardcodes a "CHF" label per locale — unlike
@@ -10288,10 +10290,10 @@ ${staticAnalyticsHtml}
  count: companyJobs.length,
  year: new Date().getFullYear(),
  });
- const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`);
+ const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} ${jobNoun('offerte di lavoro', companyJobs.length, 'it')} presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
+ : locale === 'en' ? `${companyJobs.length} ${jobNoun('job openings', companyJobs.length, 'en')} at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily.`
+ : locale === 'de' ? `${companyJobs.length} ${jobNoun('Stellenangebote', companyJobs.length, 'de')} bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert.`
+ : `${companyJobs.length} ${jobNoun("offres d'emploi", companyJobs.length, 'fr')} chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`);
  const pageHeading = publicCopy?.headline ?? (locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
@@ -10400,10 +10402,10 @@ ${staticAnalyticsHtml}
  count: companyJobs.length,
  year,
  });
- const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Updated daily. Apply as cross-border worker or resident.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`);
+ const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} ${jobNoun('offerte di lavoro', companyJobs.length, 'it')} presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
+ : locale === 'en' ? `${companyJobs.length} ${jobNoun('job openings', companyJobs.length, 'en')} at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Updated daily. Apply as cross-border worker or resident.`
+ : locale === 'de' ? `${companyJobs.length} ${jobNoun('Stellenangebote', companyJobs.length, 'de')} bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
+ : `${companyJobs.length} ${jobNoun("offres d'emploi", companyJobs.length, 'fr')} chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`);
  const pageHeading = publicCopy?.headline ?? (locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
@@ -10497,7 +10499,7 @@ ${staticAnalyticsHtml}
  // "prose lunga").
  const salaryBlockHtml = renderCompanyHubSalaryRangeHtml(cappedJobs, locale);
  const alsoHiringHtml = renderCompanyHubAlsoHiringHtml(cSlug, canton, locale, companyName);
- const faqItems = buildCompanyHubFaqItems(companyName, cDisplay, cappedJobs, locale);
+ const faqItems = buildCompanyHubFaqItems(companyName, cantonAtPhrase(cDisplay, locale), cappedJobs, locale);
  const { html: faqHtml, ld: faqLd } = renderCompanyHubFaqHtml(faqItems, locale);
  const companyHubLogoKey = String(cappedJobs.find((job: any) => job?.companyKey)?.companyKey || cSlug);
  const companyKey = resolveHubCompanyKey(cSlug, emittedEmployerProfilesBySlug.get(cSlug));
@@ -10527,8 +10529,8 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? 'Open a listing for requirements, location, contract details and the official application link.'
  : locale === 'de' ? 'Öffnen Sie eine Anzeige für Anforderungen, Arbeitsort, Vertrag und den offiziellen Bewerbungslink.'
  : "Ouvrez une annonce pour consulter les exigences, le lieu, le contrat et le lien officiel de candidature.";
- const activeLabel = locale === 'it' ? 'posizioni aperte' : locale === 'en' ? 'open roles' : locale === 'de' ? 'offene Stellen' : 'postes ouverts';
- const locationsLabel = locale === 'it' ? 'località' : locale === 'en' ? 'locations' : locale === 'de' ? 'Standorte' : 'localités';
+ const activeLabel = jobNoun({ it: 'posizioni aperte', en: 'open roles', de: 'offene Stellen', fr: 'postes ouverts' }[locale], companyJobs.length, locale);
+ const locationsLabel = locale === 'it' ? 'località' : locale === 'en' ? (companyLocations.length === 1 ? 'location' : 'locations') : locale === 'de' ? (companyLocations.length === 1 ? 'Standort' : 'Standorte') : (companyLocations.length === 1 ? 'localité' : 'localités');
  const refreshedLabel = locale === 'it' ? 'Aggiornate ogni giorno' : locale === 'en' ? 'Updated daily' : locale === 'de' ? 'Täglich aktualisiert' : 'Mises à jour quotidiennes';
  const heroCtaLabel = locale === 'it' ? 'Vedi le offerte' : locale === 'en' ? 'View open roles' : locale === 'de' ? 'Offene Stellen ansehen' : 'Voir les postes ouverts';
  const breadcrumbHtml = `<nav class="company-hub-breadcrumb" aria-label="breadcrumb"><a href="${homeHref}">${escHtml(homeLabel[locale])}</a><span aria-hidden="true">/</span><a href="${sectionRootUrl}">${escHtml(sectionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(publicCopy?.name ?? companyName)}</span></nav>`;
@@ -10811,7 +10813,7 @@ ${staticAnalyticsHtml}
  // Phase 3.3, scoped to this canton×city bucket's job set.
  const salaryBlockHtmlCC = renderCompanyHubSalaryRangeHtml(cappedJobs, locale);
  const alsoHiringHtmlCC = renderCompanyHubAlsoHiringHtml(cSlug, canton, locale, companyName);
- const faqItemsCC = buildCompanyHubFaqItems(companyName, cityDisplay, cappedJobs, locale);
+ const faqItemsCC = buildCompanyHubFaqItems(companyName, cityAtPhrase(cityDisplay, locale), cappedJobs, locale);
  const { html: faqHtmlCC, ld: faqLdCC } = renderCompanyHubFaqHtml(faqItemsCC, locale);
  const bodyHtml = `<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n${intro}\n<ul class="s-0WjlyL">${listHtml}</ul>\n<p><a href="${companyHubUrl}">${esc(openAllLabel)}</a></p>\n${salaryBlockHtmlCC}\n${alsoHiringHtmlCC}\n${faqHtmlCC}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cityDisplay, cantonDisplay: cDisplay, cantonSlot: 'company-landing', cantonEntityName: `${companyName} — ${cityDisplay}` }))}`;
  // buildSeoPageHtml (hydration-safe shell). See city-hub fix at line ~5420.

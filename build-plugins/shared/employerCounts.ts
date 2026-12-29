@@ -18,8 +18,15 @@ export function countEmployers(jobs: readonly EmployerAd[]): number {
   return new Set(jobs.map(employerKey).filter(Boolean)).size;
 }
 
-/** The employers with the most ads, most ads first. */
-export function topEmployersByAds(jobs: readonly EmployerAd[], limit = 6): Array<{ name: string; count: number }> {
+export interface RankedEmployer {
+  /** Canonical slug of the employer, or its name when it has none. */
+  readonly key: string;
+  readonly name: string;
+  readonly count: number;
+}
+
+/** Every employer with at least one named ad, most ads first. */
+export function rankEmployers(jobs: readonly EmployerAd[]): RankedEmployer[] {
   const employers = new Map<string, Map<string, number>>();
   for (const job of jobs) {
     const name = String(job.company ?? '').trim();
@@ -28,11 +35,16 @@ export function topEmployersByAds(jobs: readonly EmployerAd[], limit = 6): Array
     const names = employers.get(key) ?? new Map<string, number>();
     employers.set(key, names.set(name, (names.get(name) ?? 0) + 1));
   }
-  return [...employers.values()]
-    .map((names) => ({
+  return [...employers]
+    .map(([key, names]) => ({
+      key,
       name: [...names].reduce((top, entry) => (entry[1] > top[1] ? entry : top))[0],
       count: [...names.values()].reduce((sum, count) => sum + count, 0),
     }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, limit);
+    .sort((a, b) => b.count - a.count);
+}
+
+/** The employers with the most ads, most ads first. */
+export function topEmployersByAds(jobs: readonly EmployerAd[], limit = 6): Array<{ name: string; count: number }> {
+  return rankEmployers(jobs).slice(0, limit).map(({ name, count }) => ({ name, count }));
 }

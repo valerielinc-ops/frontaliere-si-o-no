@@ -214,7 +214,7 @@ export function buildPeerProse(params: {
   const total = ranked.length;
   const sentences: string[] = [];
 
-  const ordinal = locale === 'it' ? `${current.rank}ª` : locale === 'fr' ? `${current.rank}ᵉ` : `${current.rank}.`;
+  const ordinal = locale === 'it' ? `${current.rank}ª` : locale === 'fr' ? `${current.rank}${current.rank === 1 ? 'ʳᵉ' : 'ᵉ'}` : `${current.rank}.`;
   const position: Record<PeerLocale, string> = {
     it: `Su ${total} ${peerNoun} confrontabili, questa pagina è ${ordinal} per ${metricLabel}, con ${fmt(current.value)}.`,
     en: `Of ${total} comparable ${peerNoun}, this page ranks ${current.rank} on ${metricLabel}, at ${fmt(current.value)}.`,

@@ -450,7 +450,7 @@ const COPY = {
     titleShort: (m: Municipality) => `${m.name} für Tessin-Pendler`,
     desc: (m: Municipality, c: BorderCrossing) => `${m.name} (${m.province}) für Grenzgänger: Distanz zur Grenze, kommunaler IRPEF-Zuschlag, geschätzte Mieten und nächster Übergang (${c.name}).`,
     badgeFrontier: (m: Municipality) => `Zone ${m.fascia}`,
-    distance: 'Grenzdistance',
+    distance: 'Grenzdistanz',
     irpef: 'IRPEF-Zuschlag',
     rent: 'Mietschätzung',
     population: 'Einwohner',
