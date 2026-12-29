@@ -99,7 +99,7 @@ const RELATED_LINKS: Record<ComparisonsLocale, Array<{ href: string; label: stri
     { href: '/statistiche/confronta-stipendi/', label: 'Confronto stipendi Svizzera vs Italia' },
     { href: '/compara-servizi/confronta-casse-malati/', label: 'Confronto casse malati LAMal' },
     { href: '/compara-servizi/costo-della-vita/', label: 'Costo della vita Svizzera vs Italia' },
-    { href: '/guida-frontaliere/', label: 'Guida nuova legge frontalieri 2026' },
+    { href: '/guida-frontaliere/', label: 'Guida per frontalieri' },
     { href: '/tasse-e-pensione/', label: 'Guida tasse svizzere per frontalieri' },
     { href: '/frontaliere/', label: 'Frontaliere in Svizzera: la guida completa' },
   ],
@@ -116,7 +116,7 @@ const RELATED_LINKS: Record<ComparisonsLocale, Array<{ href: string; label: stri
     { href: '/de/statistiken/gehaelter-vergleichen/', label: 'Lohnvergleich Schweiz vs Italien' },
     { href: '/de/service-vergleich/krankenkassen-vergleichen/', label: 'KVG-Krankenkassen-Vergleich' },
     { href: '/de/service-vergleich/lebenshaltungskosten/', label: 'Lebenshaltungskosten CH vs IT' },
-    { href: '/de/grenzgaenger-ratgeber/', label: 'Neues Grenzgängergesetz 2026' },
+    { href: '/de/grenzgaenger-ratgeber/', label: 'Ratgeber für Grenzgänger' },
     { href: '/de/grenzgaenger/', label: 'Grenzgänger in der Schweiz: der komplette Leitfaden' },
   ],
   fr: [
@@ -124,7 +124,7 @@ const RELATED_LINKS: Record<ComparisonsLocale, Array<{ href: string; label: stri
     { href: '/fr/statistiques/comparer-salaires/', label: 'Comparaison salaires Suisse vs Italie' },
     { href: '/fr/comparaison-services/comparer-caisses-maladie/', label: 'Comparaison caisses-maladie LAMal' },
     { href: '/fr/comparaison-services/cout-de-la-vie/', label: 'Coût de la vie Suisse vs Italie' },
-    { href: '/fr/guide-frontalier/', label: 'Nouvelle loi frontaliers 2026' },
+    { href: '/fr/guide-frontalier/', label: 'Guide pour les frontaliers' },
     { href: '/fr/frontalier/', label: 'Frontalier en Suisse : le guide complet' },
   ],
 };
@@ -427,9 +427,7 @@ function renderPage(opts: {
       <p class="s-GMBtq0">${esc({ it: 'Pagina generata', en: 'Page generated', de: 'Seite erstellt', fr: 'Page générée' }[locale])}: ${esc(formatUpdatedDate(dateStamp, locale))}</p>
       <!-- Demoted from <h1> to <h2> in Phase 4C: hubChrome's hero already emits
            the page's primary <h1>, and Semrush W6 / Issue 104 flagged the
-           comparisons + FAQ hubs for shipping two H1 tags. The longer
-           "Confronti Svizzera vs Italia per frontalieri (2026)" string remains
-           the most descriptive heading in the body content. -->
+           comparisons + FAQ hubs for shipping two H1 tags. -->
       <h2 class="s-YhHKey">${esc(copy.h1)}</h2>
     </header>
     <section class="s-KZc0LQ" data-speakable aria-label="TL;DR">

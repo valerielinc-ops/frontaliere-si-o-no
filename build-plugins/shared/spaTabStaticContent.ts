@@ -163,19 +163,19 @@ const LOCALE_SEO: Record<SpaTabStaticId, Record<SpaTabForeignLocale, SpaTabLocal
   },
   consulting: {
     en: {
-      title: 'Tax Consulting for Cross-Border Workers 2026',
+      title: 'Tax Consulting for Cross-Border Workers',
       h1: 'Tax consulting for Switzerland–Italy cross-border workers',
-      desc: 'Tax consulting for cross-border workers: Switzerland–Italy tax optimisation, Italian tax return and choosing the tax regime under the new 2026 agreement.',
+      desc: 'Tax consulting for Switzerland–Italy cross-border workers: Italian tax returns, tax planning and the tax regime under the bilateral agreement.',
     },
     de: {
-      title: 'Steuerberatung für Grenzgänger 2026',
+      title: 'Steuerberatung für Grenzgänger',
       h1: 'Steuerberatung für Grenzgänger Schweiz–Italien',
-      desc: 'Steuerberatung für Grenzgänger: Steueroptimierung Schweiz–Italien, italienische Steuererklärung und Wahl des Steuerregimes nach dem neuen Abkommen 2026.',
+      desc: 'Steuerberatung für Grenzgänger Schweiz–Italien: Steuerplanung, italienische Steuererklärung und Wahl des Steuerregimes nach dem Steuerabkommen.',
     },
     fr: {
-      title: 'Conseil fiscal pour frontaliers 2026',
+      title: 'Conseil fiscal pour frontaliers',
       h1: 'Conseil fiscal pour frontaliers Suisse–Italie',
-      desc: 'Conseil fiscal pour frontaliers : optimisation fiscale Suisse–Italie, déclaration de revenus italienne et choix du régime fiscal selon le nouvel accord 2026.',
+      desc: 'Conseil fiscal pour frontaliers Suisse–Italie : optimisation fiscale, déclaration de revenus en Italie et choix du régime selon l’accord bilatéral.',
     },
   },
 };
