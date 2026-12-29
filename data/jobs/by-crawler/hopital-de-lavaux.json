@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-de-lavaux",
-  "assembledAt": "2026-12-28T22:25:21.948Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:20:02.415Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "hopital-de-lavaux-ad04818d8654",
@@ -34,7 +34,7 @@
       "url": "https://app.beehire.com/invite/A7b1Yo_iU",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.497Z",
+      "crawledAt": "2026-12-29T10:19:52.141Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:25:10.497Z",
+      "validThrough": "2027-02-03T10:19:52.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://app.beehire.com/invite/6fUTqfx6X",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.497Z",
+      "crawledAt": "2026-12-29T10:19:52.142Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -187,7 +187,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:25:10.497Z",
+      "validThrough": "2027-02-19T10:19:52.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "url": "https://app.beehire.com/invite/GFUnCnSo4",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.497Z",
+      "crawledAt": "2026-12-29T10:19:52.142Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -277,7 +277,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:25:10.497Z",
+      "validThrough": "2027-01-28T10:19:52.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://app.beehire.com/invite/rHUWKYdON",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.496Z",
+      "crawledAt": "2026-12-29T10:19:52.141Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -371,7 +371,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:25:10.496Z",
+      "validThrough": "2027-02-23T10:19:52.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +464,9 @@
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:25:10.496Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:19:52.149Z"
     },
     {
       "id": "hopital-de-lavaux-ae409e3fc146",
@@ -497,7 +499,7 @@
       "url": "https://app.beehire.com/invite/OBdmFGA_H",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.495Z",
+      "crawledAt": "2026-12-29T10:19:52.141Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -554,7 +556,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:25:10.495Z",
+      "validThrough": "2027-03-03T10:19:52.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -589,7 +591,7 @@
       "url": "https://app.beehire.com/invite/XokeHuuqc",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.494Z",
+      "crawledAt": "2026-12-29T10:19:52.140Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -639,7 +641,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:25:10.494Z",
+      "validThrough": "2027-02-01T10:19:52.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +676,7 @@
       "url": "https://app.beehire.com/invite/3YdmOI_Mh",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.494Z",
+      "crawledAt": "2026-12-29T10:19:52.140Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -731,7 +733,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:25:10.494Z",
+      "validThrough": "2027-03-08T10:19:52.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -765,7 +767,7 @@
       "url": "https://app.beehire.com/invite/CQMfIE0Fx",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.493Z",
+      "crawledAt": "2026-12-29T10:19:52.139Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -821,7 +823,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:10.493Z",
+      "validThrough": "2027-03-18T10:19:52.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +858,7 @@
       "url": "https://app.beehire.com/invite/Q8F5V_vDr",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.493Z",
+      "crawledAt": "2026-12-29T10:19:52.139Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -906,7 +908,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:10.493Z",
+      "validThrough": "2027-03-18T10:19:52.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +942,7 @@
       "url": "https://app.beehire.com/invite/QouTKi_wl",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.492Z",
+      "crawledAt": "2026-12-29T10:19:52.138Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -997,7 +999,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:10.492Z",
+      "validThrough": "2027-03-18T10:19:52.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1032,7 +1034,7 @@
       "url": "https://app.beehire.com/invite/FA-m8RlDF",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.491Z",
+      "crawledAt": "2026-12-29T10:19:52.137Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1082,7 +1084,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:25:10.491Z",
+      "validThrough": "2027-02-02T10:19:52.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1117,7 +1119,7 @@
       "url": "https://app.beehire.com/invite/y_v-HVCp9",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.491Z",
+      "crawledAt": "2026-12-29T10:19:52.137Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1173,7 +1175,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:25:10.491Z",
+      "validThrough": "2027-03-19T10:19:52.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1208,7 +1210,7 @@
       "url": "https://app.beehire.com/invite/8R2oY6Cj0",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.490Z",
+      "crawledAt": "2026-12-29T10:19:52.135Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1258,7 +1260,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.490Z",
+      "validThrough": "2027-03-23T10:19:52.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1293,7 +1295,7 @@
       "url": "https://app.beehire.com/invite/FiiTO5CUb",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.490Z",
+      "crawledAt": "2026-12-29T10:19:52.136Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1340,7 +1342,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.490Z",
+      "validThrough": "2027-03-22T10:19:52.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1374,7 +1376,7 @@
       "url": "https://app.beehire.com/invite/f45pR6p7a",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.489Z",
+      "crawledAt": "2026-12-29T10:19:52.135Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1424,7 +1426,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.489Z",
+      "validThrough": "2027-03-23T10:19:52.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1459,7 +1461,7 @@
       "url": "https://app.beehire.com/invite/gLVpPJK-7",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.488Z",
+      "crawledAt": "2026-12-29T10:19:52.134Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1503,7 +1505,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.488Z",
+      "validThrough": "2027-03-23T10:19:52.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1538,7 +1540,7 @@
       "url": "https://app.beehire.com/invite/dQlWrIK1S",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.486Z",
+      "crawledAt": "2026-12-29T10:19:52.133Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1588,7 +1590,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.486Z",
+      "validThrough": "2027-03-23T10:19:52.133Z",
       "validThroughSource": "last-observed-window"
     }
   ]

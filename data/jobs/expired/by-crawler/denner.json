@@ -891,7 +891,6 @@
       "verkaufer-in-denner-090ef393",
       "salesperson-denner-basel",
       "salesperson-denner-weinfelden",
-      "shop-assistant-denner-winterthur",
       "salesperson-denner-dubendorf",
       "salesperson-denner-wetzikon-816d35",
       "salesperson-denner-kreuzlingen",
@@ -906,7 +905,6 @@
       "vendeur-denner-interlaken-88b7ecce",
       "vendeur-euse-denner-weinfelden",
       "vendeur-denner-st-gallen-5d4619",
-      "vendeur-denner-winterthur",
       "vendeur-euse-denner-dubendorf",
       "vendeur-euse-denner-wetzikon-816d35",
       "vendeur-euse-denner-kreuzlingen",
@@ -1248,7 +1246,14 @@
         "verkaufer-in-denner-unterageri",
         "verkaufer-in-denner-k5mgo5",
         "venditore-venditrice-denner-worb-675a07",
-        "verkaufer-in-denner-worb-6645324129"
+        "verkaufer-in-denner-worb-6645324129",
+        "salesperson-denner-st-gallen",
+        "addetto-a-alle-vendite-denner-dubendorf",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7",
+        "verkaufer-in-denner-kreuzlingen-804d07b631",
+        "verkaufer-in-denner-kreuzlingen-08690c340d",
+        "shop-assistant-denner-winterthur",
+        "vendeur-denner-winterthur"
       ],
       "it": [
         "seller-denner-bern",
@@ -1488,7 +1493,14 @@
         "verkaufer-in-denner-unterageri",
         "venditore-trice-denner-worb",
         "venditore-venditrice-denner-worb-675a07",
-        "verkaufer-in-denner-worb-6645324129"
+        "verkaufer-in-denner-worb-6645324129",
+        "salesperson-denner-st-gallen",
+        "addetto-a-alle-vendite-denner-dubendorf",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7",
+        "verkaufer-in-denner-kreuzlingen-804d07b631",
+        "verkaufer-in-denner-kreuzlingen-08690c340d",
+        "shop-assistant-denner-winterthur",
+        "vendeur-denner-winterthur"
       ],
       "en": [
         "verkaufer-in-denner-5ef873bd",
@@ -1619,7 +1631,7 @@
         "shop-assistant-denner-sursee-57d44f14",
         "shop-assistant-denner-weinfelden-15652557",
         "salesperson-denner-weinfelden",
-        "shop-assistant-denner-winterthur",
+        "shop-assistant-denner-winterthur-5960ee0c",
         "salesperson-denner-dubendorf",
         "salesperson-denner-wetzikon-c386f8ed",
         "salesperson-denner-wetzikon-816d35",
@@ -1720,7 +1732,14 @@
         "verkaufer-in-denner-unterageri",
         "salesperson-denner-worb-675a07",
         "venditore-venditrice-denner-worb-675a07",
-        "verkaufer-in-denner-worb-6645324129"
+        "verkaufer-in-denner-worb-6645324129",
+        "verkaufer-in-denner",
+        "salesperson-denner-st-gallen",
+        "addetto-a-alle-vendite-denner-dubendorf",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7",
+        "verkaufer-in-denner-kreuzlingen-804d07b631",
+        "verkaufer-in-denner-kreuzlingen-08690c340d",
+        "vendeur-denner-winterthur"
       ],
       "fr": [
         "verkaufer-in-denner-5ef873bd",
@@ -1853,7 +1872,7 @@
         "vendeur-denner-weinfelden-69d9b1e5",
         "vendeur-euse-denner-weinfelden",
         "vendeur-denner-st-gallen-5d4619",
-        "vendeur-denner-winterthur",
+        "vendeur-denner-winterthur-02a09629",
         "vendeur-euse-denner-dubendorf",
         "vendeur-euse-denner-wetzikon-83733cf7",
         "vendeur-euse-denner-wetzikon-816d35",
@@ -1951,7 +1970,14 @@
         "verkaufer-in-denner-unterageri",
         "vendeur-euse-denner-worb-675a07",
         "venditore-venditrice-denner-worb-675a07",
-        "verkaufer-in-denner-worb-6645324129"
+        "verkaufer-in-denner-worb-6645324129",
+        "verkaufer-in-denner",
+        "salesperson-denner-st-gallen",
+        "addetto-a-alle-vendite-denner-dubendorf",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7",
+        "verkaufer-in-denner-kreuzlingen-804d07b631",
+        "verkaufer-in-denner-kreuzlingen-08690c340d",
+        "shop-assistant-denner-winterthur"
       ]
     },
     "postalCode": "3004",
@@ -3056,7 +3082,8 @@
         "addetto-a-alle-vendite-denner-zug-de1ccefb": "ZG",
         "addetto-a-alle-vendite-denner-richterswil-28ec9a72": "ZH",
         "venditore-venditrice-denner-worb-675a07": "BE",
-        "verkaufer-in-denner-worb-6645324129": "BE"
+        "verkaufer-in-denner-worb-6645324129": "BE",
+        "salesperson-denner-st-gallen": "SG"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3108,7 +3135,6 @@
         "verkaufer-in-denner-zug-c716e140": "BS",
         "salesperson-denner-weinfelden": "TG",
         "salesperson-denner-st-gallen": "SG",
-        "shop-assistant-denner-winterthur": "ZH",
         "salesperson-denner-dubendorf": "ZH",
         "salesperson-denner-wetzikon-816d35": "ZH",
         "salesperson-denner-kreuzlingen": "TG",
@@ -3287,7 +3313,13 @@
         "sales-assistant-denner-richterswil-6aea1830": "ZH",
         "salesperson-denner-worb-675a07": "BE",
         "venditore-venditrice-denner-worb-675a07": "BE",
-        "verkaufer-in-denner-worb-6645324129": "BE"
+        "verkaufer-in-denner-worb-6645324129": "BE",
+        "verkaufer-in-denner": "SG",
+        "addetto-a-alle-vendite-denner-dubendorf": "ZH",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7": "ZH",
+        "verkaufer-in-denner-kreuzlingen-804d07b631": "TG",
+        "verkaufer-in-denner-kreuzlingen-08690c340d": "TG",
+        "shop-assistant-denner-winterthur-5960ee0c": "ZH"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3476,7 +3508,12 @@
         "verkaufer-in-denner-unterageri-37959e61": "ZG",
         "verkaufer-in-denner-k5mgo5": "BE",
         "venditore-venditrice-denner-worb-675a07": "BE",
-        "verkaufer-in-denner-worb-6645324129": "BE"
+        "verkaufer-in-denner-worb-6645324129": "BE",
+        "salesperson-denner-st-gallen": "SG",
+        "addetto-a-alle-vendite-denner-dubendorf": "ZH",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7": "ZH",
+        "verkaufer-in-denner-kreuzlingen-804d07b631": "TG",
+        "verkaufer-in-denner-kreuzlingen-08690c340d": "TG"
       },
       "fr": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3527,7 +3564,6 @@
         "verkaufer-in-denner-zug-c716e140": "BS",
         "vendeur-euse-denner-weinfelden": "TG",
         "vendeur-denner-st-gallen-5d4619": "SG",
-        "vendeur-denner-winterthur": "ZH",
         "vendeur-euse-denner-dubendorf": "ZH",
         "vendeur-euse-denner-wetzikon-816d35": "ZH",
         "vendeur-euse-denner-kreuzlingen": "TG",
@@ -3705,7 +3741,14 @@
         "vendeur-euse-denner-richterswil-ce8eb0a9": "ZH",
         "vendeur-euse-denner-worb-675a07": "BE",
         "venditore-venditrice-denner-worb-675a07": "BE",
-        "verkaufer-in-denner-worb-6645324129": "BE"
+        "verkaufer-in-denner-worb-6645324129": "BE",
+        "verkaufer-in-denner": "SG",
+        "salesperson-denner-st-gallen": "SG",
+        "addetto-a-alle-vendite-denner-dubendorf": "ZH",
+        "verkaufer-in-denner-wetzikon-341f2f0cf7": "ZH",
+        "verkaufer-in-denner-kreuzlingen-804d07b631": "TG",
+        "verkaufer-in-denner-kreuzlingen-08690c340d": "TG",
+        "vendeur-denner-winterthur-02a09629": "ZH"
       }
     },
     "canton": "BE",
@@ -3805,6 +3848,210 @@
         "slug": "venditore-trice-denner-worb",
         "path": "/fr/trouver-emploi-berne/venditore-trice-denner-worb",
         "canton": "BE"
+      },
+      {
+        "locale": "it",
+        "slug": "verkaufer-in-denner",
+        "path": "/cerca-lavoro-san-gallo/verkaufer-in-denner",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "verkaufer-in-denner",
+        "path": "/de/jobs-in-st-gallen/verkaufer-in-denner",
+        "canton": "SG"
+      },
+      {
+        "locale": "it",
+        "slug": "venditore-denner-st-gallen-5d4619",
+        "path": "/cerca-lavoro-ticino/venditore-denner-st-gallen-5d4619",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "venditore-denner-st-gallen-5d4619",
+        "path": "/en/find-jobs-st-gallen/venditore-denner-st-gallen-5d4619",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "venditore-denner-st-gallen-5d4619",
+        "path": "/de/jobs-in-st-gallen/venditore-denner-st-gallen-5d4619",
+        "canton": "SG"
+      },
+      {
+        "locale": "fr",
+        "slug": "venditore-denner-st-gallen-5d4619",
+        "path": "/fr/trouver-emploi-saint-gall/venditore-denner-st-gallen-5d4619",
+        "canton": "SG"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "path": "/en/find-jobs-zurich/addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "path": "/de/jobs-in-zurich/addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "path": "/fr/trouver-emploi-zurich/addetto-a-alle-vendite-denner-dubendorf-eae33fd166",
+        "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "venditore-venditrice-denner-wetzikon-816d35",
+        "path": "/cerca-lavoro-ticino/venditore-venditrice-denner-wetzikon-816d35",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "venditore-venditrice-denner-wetzikon-816d35",
+        "path": "/en/find-jobs-zurich/venditore-venditrice-denner-wetzikon-816d35",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "venditore-venditrice-denner-wetzikon-816d35",
+        "path": "/de/jobs-in-zurich/venditore-venditrice-denner-wetzikon-816d35",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "venditore-venditrice-denner-wetzikon-816d35",
+        "path": "/fr/trouver-emploi-zurich/venditore-venditrice-denner-wetzikon-816d35",
+        "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-amriswil",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-amriswil",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-amriswil",
+        "path": "/en/find-jobs-thurgau/addetto-a-alle-vendite-denner-amriswil",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-amriswil",
+        "path": "/de/jobs-im-thurgau/addetto-a-alle-vendite-denner-amriswil",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-amriswil",
+        "path": "/fr/trouver-emploi-thurgovie/addetto-a-alle-vendite-denner-amriswil",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "path": "/en/find-jobs-thurgau/addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "path": "/de/jobs-im-thurgau/addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "path": "/fr/trouver-emploi-thurgovie/addetto-a-alle-vendite-denner-kreuzlingen-9f747b",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "path": "/en/find-jobs-zurich/addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "path": "/de/jobs-in-zurich/addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "path": "/fr/trouver-emploi-zurich/addetto-a-alle-vendite-denner-dubendorf-bd691f8220",
+        "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-kreuzlingen",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen",
+        "path": "/en/find-jobs-thurgau/addetto-a-alle-vendite-denner-kreuzlingen",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen",
+        "path": "/de/jobs-im-thurgau/addetto-a-alle-vendite-denner-kreuzlingen",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-kreuzlingen",
+        "path": "/fr/trouver-emploi-thurgovie/addetto-a-alle-vendite-denner-kreuzlingen",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-weinfelden",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-weinfelden",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-weinfelden",
+        "path": "/en/find-jobs-thurgau/addetto-a-alle-vendite-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-weinfelden",
+        "path": "/de/jobs-im-thurgau/addetto-a-alle-vendite-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-weinfelden",
+        "path": "/fr/trouver-emploi-thurgovie/addetto-a-alle-vendite-denner-weinfelden",
+        "canton": "TG"
       }
     ],
     "id": "denner-45ac6dff57db"
@@ -3976,7 +4223,6 @@
       "assistant-e-de-direction-de-succursale-denner-widnau",
       "responsable-adjoint-e-de-succursale-denner-greifensee",
       "responsable-adjoint-e-de-filiale-denner-uster",
-      "responsable-adjoint-e-de-filiale-denner-amriswil",
       "responsable-adjoint-e-de-filiale-denner-embrach",
       "vice-responsabile-di-filiale-denner-cham-e95ffcd0ef",
       "stv-filialleiter-in-denner-cham-b334ddb645",
@@ -4151,7 +4397,10 @@
         "vice-direttore-di-filiale-in-formazione-denner-ag-oensingen",
         "stv-branch-manager-in-denner-einsiedeln",
         "gestore-ramo-denner-einsiedeln",
-        "stv-filialleiter-in-denner-21eff75c"
+        "stv-filialleiter-in-denner-21eff75c",
+        "deputy-branch-manager-denner-scuol",
+        "stv-filialleiter-in-denner-embrach",
+        "responsable-adjoint-e-de-filiale-denner-amriswil"
       ],
       "en": [
         "deputy-branch-manager-denner-hochdorf",
@@ -4259,7 +4508,11 @@
         "deputy-branch-manager-denner-emmenbrucke",
         "stv-filialleiter-in-denner-bremgarten-ag",
         "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
-        "stv-filialleiter-in-denner"
+        "stv-filialleiter-in-denner",
+        "stv-filialleiter-in-denner-scuol",
+        "deputy-branch-manager-denner-scuol",
+        "stv-filialleiter-in-denner-embrach",
+        "responsable-adjoint-e-de-filiale-denner-amriswil"
       ],
       "de": [
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4-d63633c6",
@@ -4357,7 +4610,11 @@
         "stv-filialleiter-in-denner-55b96d43",
         "stv-filialleiter-in-denner-e1abb2c2",
         "stv-filialleiter-in-denner-c446b0bb",
-        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n"
+        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "deputy-branch-manager-denner-scuol",
+        "assistent-in-filialleitung-denner-a2cbyx",
+        "stv-filialleiter-in-denner-embrach",
+        "responsable-adjoint-e-de-filiale-denner-amriswil"
       ],
       "fr": [
         "directeur-de-succursale-stv-in-denner-ag-schaffhausen-4ad27778",
@@ -4453,7 +4710,7 @@
         "responsable-adjoint-e-de-succursale-denner-greifensee",
         "stv-filialleiter-in-denner-greifensee",
         "responsable-adjoint-e-de-filiale-denner-uster",
-        "responsable-adjoint-e-de-filiale-denner-amriswil",
+        "responsable-adjoint-e-de-filiale-denner-amriswil-2465e51f",
         "responsable-adjoint-e-de-filiale-denner-embrach",
         "stv-filialleiter-in-denner-hochdorf",
         "stv-filialleiter-in-denner-ag-rorschach-cmf05t",
@@ -4467,7 +4724,9 @@
         "stv-filialleiter-in-denner-bremgarten-ag",
         "directeur-de-succursale-stv-denner-ag-einsiedeln",
         "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
-        "stv-filialleiter-in-denner"
+        "stv-filialleiter-in-denner",
+        "deputy-branch-manager-denner-scuol",
+        "stv-filialleiter-in-denner-embrach"
       ]
     },
     "postalCode": "6280",
@@ -4998,7 +5257,8 @@
         "vice-responsabile-di-filiale-denner-weinfelden": "TG",
         "stv-filialleiter-in-denner-weinfelden": "TG",
         "stv-filialleiter-in-denner-bremgarten-ag": "AG",
-        "stv-filialleiter-in-denner-21eff75c": "LU"
+        "stv-filialleiter-in-denner-21eff75c": "LU",
+        "deputy-branch-manager-denner-scuol": "GR"
       },
       "en": {
         "stv-branch-manager-in-denner-kreuzlingen": "TG",
@@ -5108,7 +5368,8 @@
         "directeur-de-succursale-stv-in-denner-ag-basel": "GR",
         "deputy-branch-manager-denner-weinfelden": "TG",
         "stv-filialleiter-in-denner-weinfelden": "TG",
-        "stv-filialleiter-in-denner-bremgarten-ag": "AG"
+        "stv-filialleiter-in-denner-bremgarten-ag": "AG",
+        "stv-filialleiter-in-denner-scuol": "GR"
       },
       "de": {
         "stv-filialleiter-in-denner-ag-kreuzlingen-ixnppb": "TG",
@@ -5200,7 +5461,9 @@
         "stv-filialleiter-in-denner-obz0cb": "BE",
         "stv-filialleiter-in-denner-ag-davos-qgw97z": "GR",
         "stv-branch-manager-in-denner-ag-basel": "GR",
-        "directeur-de-succursale-stv-in-denner-ag-basel": "GR"
+        "directeur-de-succursale-stv-in-denner-ag-basel": "GR",
+        "deputy-branch-manager-denner-scuol": "GR",
+        "assistent-in-filialleitung-denner-a2cbyx": "SG"
       },
       "fr": {
         "directeur-de-succursale-stv-in-denner-kreuzlingen": "TG",
@@ -5215,7 +5478,6 @@
         "responsable-adjoint-e-de-succursale-denner-greifensee": "ZH",
         "stv-filialleiter-in-denner-greifensee": "ZH",
         "responsable-adjoint-e-de-filiale-denner-uster": "ZH",
-        "responsable-adjoint-e-de-filiale-denner-amriswil": "TG",
         "responsable-adjoint-e-de-filiale-denner-embrach": "ZH",
         "stv-filialleiter-in-denner-embrach": "ZH",
         "stv-filialleiter-in-denner-hochdorf": "LU",
@@ -5309,10 +5571,159 @@
         "directeur-adjoint-de-succursale-denner-ag-meilen": "GR",
         "responsable-adjoint-e-de-succursale-denner-weinfelden": "TG",
         "stv-filialleiter-in-denner-weinfelden": "TG",
-        "stv-filialleiter-in-denner-bremgarten-ag": "AG"
+        "stv-filialleiter-in-denner-bremgarten-ag": "AG",
+        "deputy-branch-manager-denner-scuol": "GR",
+        "responsable-adjoint-e-de-filiale-denner-amriswil-2465e51f": "TG"
       }
     },
-    "canton": "LU"
+    "canton": "LU",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "vice-direttoredifiliale-denner-scuol",
+        "path": "/cerca-lavoro-ticino/vice-direttoredifiliale-denner-scuol",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "vice-direttoredifiliale-denner-scuol",
+        "path": "/en/find-jobs-graubunden/vice-direttoredifiliale-denner-scuol",
+        "canton": "GR"
+      },
+      {
+        "locale": "de",
+        "slug": "vice-direttoredifiliale-denner-scuol",
+        "path": "/de/jobs-in-graubunden/vice-direttoredifiliale-denner-scuol",
+        "canton": "GR"
+      },
+      {
+        "locale": "fr",
+        "slug": "vice-direttoredifiliale-denner-scuol",
+        "path": "/fr/trouver-emploi-grisons/vice-direttoredifiliale-denner-scuol",
+        "canton": "GR"
+      },
+      {
+        "locale": "it",
+        "slug": "gestore-ramo-denner-kreuzlingen",
+        "path": "/cerca-lavoro-ticino/gestore-ramo-denner-kreuzlingen",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "gestore-ramo-denner-kreuzlingen",
+        "path": "/en/find-jobs-thurgau/gestore-ramo-denner-kreuzlingen",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "gestore-ramo-denner-kreuzlingen",
+        "path": "/de/jobs-im-thurgau/gestore-ramo-denner-kreuzlingen",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "gestore-ramo-denner-kreuzlingen",
+        "path": "/fr/trouver-emploi-thurgovie/gestore-ramo-denner-kreuzlingen",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "gestore-ramo-denner-wetzikon",
+        "path": "/cerca-lavoro-ticino/gestore-ramo-denner-wetzikon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "gestore-ramo-denner-wetzikon",
+        "path": "/en/find-jobs-zurich/gestore-ramo-denner-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "gestore-ramo-denner-wetzikon",
+        "path": "/de/jobs-in-zurich/gestore-ramo-denner-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "gestore-ramo-denner-wetzikon",
+        "path": "/fr/trouver-emploi-zurich/gestore-ramo-denner-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "vice-responsabile-di-filiale-denner-widnau",
+        "path": "/cerca-lavoro-ticino/vice-responsabile-di-filiale-denner-widnau",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "vice-responsabile-di-filiale-denner-widnau",
+        "path": "/en/find-jobs-st-gallen/vice-responsabile-di-filiale-denner-widnau",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "vice-responsabile-di-filiale-denner-widnau",
+        "path": "/de/jobs-in-st-gallen/vice-responsabile-di-filiale-denner-widnau",
+        "canton": "SG"
+      },
+      {
+        "locale": "fr",
+        "slug": "vice-responsabile-di-filiale-denner-widnau",
+        "path": "/fr/trouver-emploi-saint-gall/vice-responsabile-di-filiale-denner-widnau",
+        "canton": "SG"
+      },
+      {
+        "locale": "it",
+        "slug": "vice-responsabile-di-filiale-denner-uster",
+        "path": "/cerca-lavoro-ticino/vice-responsabile-di-filiale-denner-uster",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "vice-responsabile-di-filiale-denner-uster",
+        "path": "/en/find-jobs-zurich/vice-responsabile-di-filiale-denner-uster",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "vice-responsabile-di-filiale-denner-uster",
+        "path": "/de/jobs-in-zurich/vice-responsabile-di-filiale-denner-uster",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "vice-responsabile-di-filiale-denner-uster",
+        "path": "/fr/trouver-emploi-zurich/vice-responsabile-di-filiale-denner-uster",
+        "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "vice-responsabile-di-filiale-denner-embrach",
+        "path": "/cerca-lavoro-ticino/vice-responsabile-di-filiale-denner-embrach",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "vice-responsabile-di-filiale-denner-embrach",
+        "path": "/en/find-jobs-zurich/vice-responsabile-di-filiale-denner-embrach",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "vice-responsabile-di-filiale-denner-embrach",
+        "path": "/de/jobs-in-zurich/vice-responsabile-di-filiale-denner-embrach",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "vice-responsabile-di-filiale-denner-embrach",
+        "path": "/fr/trouver-emploi-zurich/vice-responsabile-di-filiale-denner-embrach",
+        "canton": "ZH"
+      }
+    ],
+    "id": "denner-0f03ab50cb94"
   },
   {
     "slug": "addetto-a-alle-vendite-con-paga-oraria-denner-emmenbrucke",
@@ -7479,7 +7890,8 @@
         "assistente-alla-direzione-di-filiale-denner-weinfelden-0b1e7f",
         "assistente-responsabile-di-filiale-denner-buchs-ag",
         "assistente-alla-direzione-della-filiale-denner-zurich-a76a7a",
-        "assistant-e-de-direction-de-succursale-denner-baar"
+        "assistant-e-de-direction-de-succursale-denner-baar",
+        "assistent-in-filialleitung-denner-weinfelden"
       ],
       "en": [
         "assistent-in-filialleitung-denner-11",
@@ -7584,7 +7996,9 @@
         "assistant-to-the-branch-manager-denner-weinfelden",
         "branch-manager-s-assistant-denner-buchs-ag",
         "assistant-branch-manager-denner-zurich-a76a7a",
-        "assistant-e-de-direction-de-succursale-denner-baar"
+        "assistant-e-de-direction-de-succursale-denner-baar",
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-weinfelden"
       ],
       "de": [
         "assistent-in-filialleitung-denner-langenthal",
@@ -7675,7 +8089,9 @@
         "assistant-dans-la-gestion-des-succursales-denner-ag-biberist",
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3",
         "assistent-in-filialleitung-denner-ykzvq4",
-        "assistant-e-de-direction-de-succursale-denner-baar"
+        "assistant-e-de-direction-de-succursale-denner-baar",
+        "assistent-in-filialleitung-denner-pao8ac",
+        "assistent-in-filialleitung-denner-weinfelden"
       ],
       "fr": [
         "assistent-in-filialleitung-denner-11",
@@ -7781,7 +8197,9 @@
         "assistant-e-a-la-direction-de-la-succursale-denner-weinfelden",
         "assistant-e-de-la-direction-de-filiale-denner-buchs-ag",
         "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a",
-        "assistant-e-de-direction-de-succursale-denner-baar"
+        "assistant-e-de-direction-de-succursale-denner-baar",
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-weinfelden"
       ]
     },
     "postalCode": "4900",
@@ -8377,7 +8795,8 @@
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3": "TG",
         "assistente-alla-direzione-di-filiale-denner-weinfelden-0b1e7f": "TG",
         "assistente-responsabile-di-filiale-denner-buchs-ag": "AG",
-        "assistente-alla-direzione-della-filiale-denner-zurich-a76a7a": "ZH"
+        "assistente-alla-direzione-della-filiale-denner-zurich-a76a7a": "ZH",
+        "assistent-in-filialleitung-denner-weinfelden": "TG"
       },
       "en": {
         "assistant-branch-manager-denner-walenstadt": "SG",
@@ -8481,7 +8900,9 @@
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3": "TG",
         "assistant-to-the-branch-manager-denner-weinfelden": "TG",
         "branch-manager-s-assistant-denner-buchs-ag": "AG",
-        "assistant-branch-manager-denner-zurich-a76a7a": "ZH"
+        "assistant-branch-manager-denner-zurich-a76a7a": "ZH",
+        "assistent-in-filialleitung-denner": "TG",
+        "assistent-in-filialleitung-denner-weinfelden": "TG"
       },
       "fr": {
         "assistant-e-de-direction-de-succursale-denner-walenstadt": "SG",
@@ -8586,7 +9007,9 @@
         "assistant-e-a-la-direction-de-la-succursale-denner-weinfelden": "TG",
         "assistant-e-de-la-direction-de-filiale-denner-buchs-ag": "AG",
         "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a": "ZH",
-        "assistant-e-de-direction-de-succursale-denner-baar-c4545339": "ZG"
+        "assistant-e-de-direction-de-succursale-denner-baar-c4545339": "ZG",
+        "assistent-in-filialleitung-denner": "TG",
+        "assistent-in-filialleitung-denner-weinfelden": "TG"
       },
       "de": {
         "assistent-in-filialleitung-denner-rorschach": "SG",
@@ -8677,10 +9100,98 @@
         "vice-direttore-di-filiale-denner-ag-bremgarten-ag": "TG",
         "assistant-dans-la-gestion-des-succursales-denner-ag-biberist": "TG",
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3": "TG",
-        "assistent-in-filialleitung-denner-ykzvq4": "AG"
+        "assistent-in-filialleitung-denner-ykzvq4": "AG",
+        "assistent-in-filialleitung-denner-pao8ac": "SG"
       }
     },
-    "canton": "BE"
+    "canton": "BE",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "path": "/cerca-lavoro-ticino/assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "path": "/en/find-jobs-st-gallen/assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "path": "/de/jobs-in-st-gallen/assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "canton": "SG"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "path": "/fr/trouver-emploi-saint-gall/assistente-nella-direzione-della-filiale-denner-walenstadt",
+        "canton": "SG"
+      },
+      {
+        "locale": "it",
+        "slug": "assistent-in-filialleitung-denner",
+        "path": "/cerca-lavoro-turgovia/assistent-in-filialleitung-denner",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "assistent-in-filialleitung-denner",
+        "path": "/de/jobs-im-thurgau/assistent-in-filialleitung-denner",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "assistente-nella-direzione-della-filiale-denner-amriswil",
+        "path": "/cerca-lavoro-ticino/assistente-nella-direzione-della-filiale-denner-amriswil",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-nella-direzione-della-filiale-denner-amriswil",
+        "path": "/en/find-jobs-thurgau/assistente-nella-direzione-della-filiale-denner-amriswil",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-nella-direzione-della-filiale-denner-amriswil",
+        "path": "/de/jobs-im-thurgau/assistente-nella-direzione-della-filiale-denner-amriswil",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-nella-direzione-della-filiale-denner-amriswil",
+        "path": "/fr/trouver-emploi-thurgovie/assistente-nella-direzione-della-filiale-denner-amriswil",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "path": "/cerca-lavoro-ticino/assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "path": "/en/find-jobs-thurgau/assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "path": "/de/jobs-im-thurgau/assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "path": "/fr/trouver-emploi-thurgovie/assistente-alla-direzione-di-filiale-denner-weinfelden",
+        "canton": "TG"
+      }
+    ],
+    "id": "denner-96f81b147528"
   },
   {
     "slug": "venditore-denner-ag-frauenfeld-483d8d",
@@ -8829,7 +9340,11 @@
         "seller-denner-ag-allschwil-5b4844",
         "vendeur-denner-ag-allschwil-5b4844",
         "salesperson-denner-ag-langenthal-450cef",
-        "venditore-denner-ag-ruti-zh-9426ef26"
+        "venditore-denner-ag-ruti-zh-9426ef26",
+        "addetto-a-alle-vendite-denner-frauenfeld",
+        "verkaufer-in-denner-13",
+        "verkaufer-in-denner-frauenfeld",
+        "verkaufer-in-denner-12"
       ],
       "en": [
         "verkaufer-in-denner-frauenfeld-46005a99",
@@ -8842,7 +9357,8 @@
         "seller-denner-ag-frauenfeld",
         "verkaufer-in-denner-ag-frauenfeld-xxj3e2",
         "seller-denner-ag-wetzikon-e6382f",
-        "venditore-denner-ag-ruti-zh"
+        "venditore-denner-ag-ruti-zh",
+        "salesperson-denner-frauenfeld"
       ],
       "fr": [
         "verkaufer-in-denner-frauenfeld-46005a99",
@@ -8855,7 +9371,8 @@
         "verkaufer-in-denner-frauenfeld",
         "verkaufer-in-denner-ag-frauenfeld-xxj3e2",
         "vendeur-denner-ag-wetzikon-e6382f",
-        "venditore-denner-ag-ruti-zh"
+        "venditore-denner-ag-ruti-zh",
+        "vendeur-euse-denner-frauenfeld"
       ]
     },
     "postalCode": "8500",
@@ -9037,7 +9554,10 @@
         "verkaufer-in-denner-frauenfeld-46005a99": "TG",
         "shop-assistant-denner-frauenfeld": "TG",
         "seller-denner-ag-frauenfeld-33340040": "TG",
-        "verkaufer-in-denner-ag-frauenfeld-32ac93de": "TG"
+        "verkaufer-in-denner-ag-frauenfeld-32ac93de": "TG",
+        "verkaufer-in-denner-13": "TG",
+        "verkaufer-in-denner-frauenfeld": "TG",
+        "verkaufer-in-denner-12": "TG"
       },
       "en": {
         "seller-denner-ag-frauenfeld": "TG",
@@ -9097,7 +9617,8 @@
         "vendeur-denner-ag-langenthal": "TG",
         "verkaufer-in-denner-frauenfeld-46005a99": "TG",
         "shop-assistant-denner-frauenfeld-972cbf7c": "TG",
-        "verkaufer-in-denner-d1c70fc7": "TG"
+        "verkaufer-in-denner-d1c70fc7": "TG",
+        "salesperson-denner-frauenfeld": "TG"
       },
       "de": {
         "verkaufer-in-denner-ag-frauenfeld": "TG",
@@ -9215,9 +9736,37 @@
         "verkaufer-in-denner-frauenfeld-46005a99": "TG",
         "verkaufer-in-denner-d1c70fc7": "TG",
         "shop-assistant-denner-frauenfeld": "TG",
-        "seller-denner-ag-frauenfeld-33340040": "TG"
+        "seller-denner-ag-frauenfeld-33340040": "TG",
+        "vendeur-euse-denner-frauenfeld": "TG"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-frauenfeld",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-frauenfeld",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-frauenfeld",
+        "path": "/en/find-jobs-thurgau/addetto-a-alle-vendite-denner-frauenfeld",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-frauenfeld",
+        "path": "/de/jobs-im-thurgau/addetto-a-alle-vendite-denner-frauenfeld",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-frauenfeld",
+        "path": "/fr/trouver-emploi-thurgovie/addetto-a-alle-vendite-denner-frauenfeld",
+        "canton": "TG"
+      }
+    ],
+    "id": "denner-ce4f2d462483"
   },
   {
     "slug": "tecnico-a-d-esercizio-schmitten-denner-schmitten",
@@ -9605,8 +10154,7 @@
       "assistent-in-filialleitung-denner-cd4318ce",
       "assistent-in-filialleitung-denner-c7f5db34",
       "assistent-in-filialleitung-denner-cf8a46cf",
-      "assistent-in-filialleitung-denner-d9ad27ef",
-      "assistent-in-filialleitung-denner"
+      "assistent-in-filialleitung-denner-d9ad27ef"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9630,12 +10178,17 @@
         "assistent-in-filialleitung-denner-319b6a69",
         "assistent-in-filialleitung-denner-cd4318ce",
         "assistent-in-filialleitung-denner-cf8a46cf",
-        "assistant-branch-manager-denner-schiers"
+        "assistant-branch-manager-denner-schiers",
+        "assistente-nella-direzione-della-filiale-denner-landquart",
+        "assistent-in-filialleitung-denner-3",
+        "assistent-in-filialleitung-denner-e966176e"
       ],
       "en": [
         "assistent-in-filialleitung-denner-10",
         "assistent-in-filialleitung-denner-5c703029",
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner-e966176e",
+        "assistant-branch-manager-denner-landquart",
+        "assistent-in-filialleitung-denner-3"
       ],
       "de": [
         "assistent-in-filialleitung-denner-schiers",
@@ -9657,13 +10210,16 @@
         "assistent-in-filialleitung-denner-319b6a69",
         "assistent-in-filialleitung-denner-c7f5db34",
         "assistent-in-filialleitung-denner-d9ad27ef",
-        "assistant-branch-manager-denner-schiers"
+        "assistant-branch-manager-denner-schiers",
+        "assistent-in-filialleitung-denner-e966176e"
       ],
       "fr": [
         "assistent-in-filialleitung-denner-10",
         "assistent-in-filialleitung-denner-5c703029",
-        "assistent-in-filialleitung-denner",
-        "assistant-branch-manager-denner-schiers"
+        "assistent-in-filialleitung-denner-e966176e",
+        "assistant-branch-manager-denner-schiers",
+        "assistant-e-de-direction-de-succursale-denner-landquart",
+        "assistent-in-filialleitung-denner-3"
       ]
     },
     "postalCode": "7220",
@@ -10068,13 +10624,17 @@
         "assistent-in-filialleitung-denner-3cf6eeb7": "GR",
         "assistent-in-filialleitung-denner-745e09cf": "GR",
         "assistent-in-filialleitung-denner-9ae71978": "GR",
-        "assistent-in-filialleitung-denner-319b6a69": "GR"
+        "assistent-in-filialleitung-denner-319b6a69": "GR",
+        "assistent-in-filialleitung-denner-3": "GR",
+        "assistent-in-filialleitung-denner-e966176e": "GR"
       },
       "en": {
         "assistent-in-filialleitung-denner-10": "GR",
         "assistent-in-filialleitung-denner-5c703029": "GR",
-        "assistent-in-filialleitung-denner": "GR",
-        "assistant-branch-manager-denner-schiers-4771ecac": "GR"
+        "assistant-branch-manager-denner-schiers-4771ecac": "GR",
+        "assistant-branch-manager-denner-landquart": "GR",
+        "assistent-in-filialleitung-denner-3": "GR",
+        "assistent-in-filialleitung-denner-e966176e": "GR"
       },
       "de": {
         "assistent-in-filialleitung-denner-schiers": "GR",
@@ -10095,14 +10655,44 @@
         "assistent-in-filialleitung-denner-3cf6eeb7": "GR",
         "assistent-in-filialleitung-denner-745e09cf": "GR",
         "assistent-in-filialleitung-denner-9ae71978": "GR",
-        "assistent-in-filialleitung-denner-319b6a69": "GR"
+        "assistent-in-filialleitung-denner-319b6a69": "GR",
+        "assistent-in-filialleitung-denner-e966176e": "GR"
       },
       "fr": {
         "assistent-in-filialleitung-denner-10": "GR",
         "assistent-in-filialleitung-denner-5c703029": "GR",
-        "assistent-in-filialleitung-denner": "GR"
+        "assistant-e-de-direction-de-succursale-denner-landquart": "GR",
+        "assistent-in-filialleitung-denner-3": "GR",
+        "assistent-in-filialleitung-denner-e966176e": "GR"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "assistente-nella-direzione-della-filiale-denner-landquart",
+        "path": "/cerca-lavoro-ticino/assistente-nella-direzione-della-filiale-denner-landquart",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-nella-direzione-della-filiale-denner-landquart",
+        "path": "/en/find-jobs-graubunden/assistente-nella-direzione-della-filiale-denner-landquart",
+        "canton": "GR"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-nella-direzione-della-filiale-denner-landquart",
+        "path": "/de/jobs-in-graubunden/assistente-nella-direzione-della-filiale-denner-landquart",
+        "canton": "GR"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-nella-direzione-della-filiale-denner-landquart",
+        "path": "/fr/trouver-emploi-grisons/assistente-nella-direzione-della-filiale-denner-landquart",
+        "canton": "GR"
+      }
+    ],
+    "id": "denner-33193aa9e1bd"
   },
   {
     "slug": "venditore-denner-ag-oftringen-79429a",
@@ -74894,7 +75484,6 @@
       "deputy-branch-manager-denner-amriswil-25611b78",
       "deputy-branch-manager-denner-amriswil-2e603859",
       "deputy-branch-manager-denner-amriswil-a16bd59c",
-      "deputy-branch-manager-denner-amriswil",
       "stv-filialleiter-in-denner-dd2ywz-76767846",
       "stv-filialleiter-in-denner-4-36ff0662",
       "stv-filialleiter-in-denner-sga7us-aa2a845c",
@@ -75097,7 +75686,7 @@
         "deputy-branch-manager-denner-amriswil-25611b78",
         "deputy-branch-manager-denner-amriswil-2e603859",
         "deputy-branch-manager-denner-amriswil-a16bd59c",
-        "deputy-branch-manager-denner-amriswil",
+        "deputy-branch-manager-denner-amriswil-c76394db",
         "stv-filialleiter-in-denner-dd2ywz-63aa95b7",
         "stv-filialleiter-in-denner-4",
         "stv-filialleiter-in-denner-sga7us",
@@ -75793,7 +76382,6 @@
       },
       "en": {
         "stv-filialleiter-in-denner-amriswil-3nkluz": "TG",
-        "deputy-branch-manager-denner-amriswil": "TG",
         "stv-filialleiter-in-denner-rotkreuz-798ba32a": "TG",
         "stv-filialleiter-in-denner-scuol-6d9e0bc8": "TG",
         "stv-filialleiter-in-denner-ag-richterswil-1cd43f56": "TG",
@@ -75929,7 +76517,8 @@
         "stv-filialleiter-in-denner-ag-fislisbach": "TG",
         "stv-branch-manager-in-denner-ag-davos": "TG",
         "directeur-de-succursale-stv-denner-ag-davos": "TG",
-        "stv-filialleiter-in-denner-ag-davos": "TG"
+        "stv-filialleiter-in-denner-ag-davos": "TG",
+        "deputy-branch-manager-denner-amriswil-c76394db": "TG"
       },
       "de": {
         "stv-filialleiter-in-denner-amriswil-3nkluz": "TG",
