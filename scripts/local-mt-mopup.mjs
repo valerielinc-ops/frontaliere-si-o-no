@@ -60,7 +60,7 @@ import { fileURLToPath } from 'node:url';
 
 import { descriptionSlotDefect, getRetranslationLocales } from './lib/translation-incomplete.mjs';
 import { functionWordLanguage } from './lib/function-word-language.mjs';
-import { languageRefreshSlots } from './lib/translation-language-refresh.mjs';
+import { languageRefreshSlots, trackLanguageRefreshCohort } from './lib/translation-language-refresh.mjs';
 import {
   REFRESH_TEXT_REJECTIONS,
   clearRefreshAttempt,
@@ -279,11 +279,12 @@ function readNegativeCache(cachePath) {
   const fallback = { version: NEGATIVE_CACHE_VERSION, entries: {} };
   const value = readJson(cachePath);
   if (!value || typeof value !== 'object' || Array.isArray(value)) return fallback;
-  // The key schema includes the version, but discard an old file wholesale so
-  // a future format change cannot retain stale decisions accidentally.
+  // Candidate cache keys and cohort membership have independent versions.
+  // A change to translation cache keys must not drop a measurement baseline.
+  if (value.refreshCohort) fallback.refreshCohort = value.refreshCohort;
   if (value.version !== NEGATIVE_CACHE_VERSION) return fallback;
   return {
-    version: NEGATIVE_CACHE_VERSION,
+    ...fallback,
     entries: value.entries && typeof value.entries === 'object' ? value.entries : {},
     ...storedRefreshAttempts(value),
   };
@@ -1715,6 +1716,7 @@ export async function runMopup({
   let scannedJobs = 0;
   let unsupportedSourceFallbacks = 0;
   const refreshCandidates = []; // published bodies in the wrong language
+  const cohort = trackLanguageRefreshCohort(negativeCache.refreshCohort);
   let unreadSlices = 0;
   // Misura la copertura della coorte <24h nella scansione che stiamo gia'
   // facendo — la corsia freschezza ordina `candidates`, non la coda pending
@@ -1748,6 +1750,7 @@ export async function runMopup({
     for (let jobIdx = 0; jobIdx < data.jobs.length; jobIdx++) {
       scannedJobs++;
       const job = data.jobs[jobIdx];
+      cohort.observe(job);
       const refresh = languageRefreshSlots(job);
       if (refresh.length > 0) refreshCandidates.push({ file, jobIdx, job, slots: refresh });
       if (!needsWork(job)) {
@@ -1883,6 +1886,18 @@ export async function runMopup({
   // Published bodies in the wrong language: after every new or incomplete ad,
   // on their own small budget. Each write replaces a served text, so they
   // follow the overwrite switch, the run rollback and the semantic cap.
+  if (!dryRun && unreadSlices === 0) {
+    cohort.start(refreshCandidates, new Date(negativeCacheNow).toISOString(), process.env.GITHUB_RUN_ID);
+  }
+  function checkpointRefreshCohort(phase) {
+    if (dryRun || !cohort.state) return;
+    negativeCache.refreshCohort = cohort.state;
+    if (cohort.consumeChanges()) writeJson(cachePath, negativeCache);
+    console.log(`[language-refresh-cohort] ${JSON.stringify({
+      phase, ...cohort.report(unreadSlices === 0),
+    })}`);
+  }
+  checkpointRefreshCohort('scan');
   const refresh = queueLanguageRefresh({
     candidates: refreshCandidates,
     popularity,
@@ -2009,6 +2024,12 @@ export async function runMopup({
   // run would stay green. Record the verdict inputs for the job's final step.
   recordOutcome({ requests: requests.length, ok: okCount, failed: errCount, reason: timedOut ? 'timeout' : 'completed' });
 
+  for (const id of answered) {
+    const target = targets.get(id);
+    if (target?.languageRefresh) cohort.mark(target, 'attempted');
+  }
+  checkpointRefreshCohort('worker');
+
   // A refresh slot that failed on its own text costs it one of its attempts.
   // Output cut by the buffer limit says nothing about any single text.
   if (!bufOverflow) {
@@ -2087,6 +2108,7 @@ export async function runMopup({
     let fileChanged = false;
     const touchedJobs = new Set();
     const semanticCandidates = [];
+    const acceptedRefresh = [];
 
     for (const { id, jobIdx, locale, field, text, protectedTokens, negativeCacheKey, languageRefresh, refreshSourceLang } of edits) {
       const stored = data.jobs[jobIdx];
@@ -2252,6 +2274,7 @@ export async function runMopup({
           negativeCacheChanged = true;
         }
         if (!committed.written) continue;
+        if (refreshKey) acceptedRefresh.push({ job, locale, field });
         if (refreshKey && clearRefreshAttempt(negativeCache, refreshKey)) negativeCacheChanged = true;
 
         fileChanged = true;
@@ -2274,11 +2297,13 @@ export async function runMopup({
       // Use the shared slice boundary so localization updates cannot bypass
       // the previous-slug preservation guard.
       writeMopupSlice(filePath, data);
+      for (const target of acceptedRefresh) cohort.mark(target, 'accepted');
       filesWritten++;
     }
   }
 
   if (!dryRun && negativeCacheChanged) writeJson(cachePath, negativeCache);
+  checkpointRefreshCohort('writes');
 
   console.log(`\n📈 [local-mt] Mop-up results:`);
   console.log(`   ${fieldsFilled} locale fields filled across ${filesWritten} slice files`);
