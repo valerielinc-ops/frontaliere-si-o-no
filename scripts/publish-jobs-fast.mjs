@@ -1517,11 +1517,11 @@ function hasHeldWorkplaceHubCard(html, workplaceHeldPaths) {
   });
 }
 
-export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, fetchLive, write }) {
+export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, readHub, write }) {
   const written = [];
   const deferred = [];
   for (const update of updates) {
-    const live = await fetchLive(update.path);
+    const live = await readHub(update.path);
     if (workplaceHeldPaths.size && hasHeldWorkplaceHubCard(live, workplaceHeldPaths)) {
       console.log(`[jobs-fast] Held job card stays in the live hub until full publish: ${update.path}`);
       deferred.push(update);
@@ -1534,7 +1534,7 @@ export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, f
 }
 
 /**
- * The served hub with the list of this run. The clean-up does not depend on the
+ * The published hub with the list of this run. The clean-up does not depend on the
  * list: a hub that stored edge additions is rewritten even if its list is the same.
  */
 export async function patchLiveHubPage(update, live) {
@@ -2179,19 +2179,36 @@ export async function holdUnpublishedRouteChanges(receipt, candidates, {
   return selectFastLaneWritableBatch(receipt, new Set(), scopeForRoute, waiting.keys());
 }
 
-async function readFastShardHistory({ section, locale }, request = fetch) {
+function shardRepoReader({ section, locale }, what, request, accept = "application/vnd.github+json") {
   // Job sections all use the owner verified by assertPublishPrerequisites.
   const base = `https://api.github.com/repos/valerielinc-ops/frontaliere-${section}-${locale}`;
-  const headers = { Accept: "application/vnd.github+json" };
+  const headers = { Accept: accept };
   if (process.env.GITHUB_PAT) headers.Authorization = `Bearer ${process.env.GITHUB_PAT}`;
-  const read = async (endpoint) => {
+  return async (endpoint) => {
     const response = await request(base + endpoint, {
       headers, redirect: "error", signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok)
-      throw new Error(`[jobs-fast] shard history unavailable for ${section}-${locale}: HTTP ${response.status}`);
+      throw new Error(`[jobs-fast] ${what} unavailable for ${section}-${locale}: HTTP ${response.status}`);
     return response;
   };
+}
+
+/**
+ * A hub as its shard holds it, not as the edge serves it. After a full publish
+ * the edge keeps the previous copy until its purge: patching that copy would
+ * put the old page back over the one just pushed. The caller owns the shard
+ * writer lease, so nobody moves `main` between this read and our push.
+ */
+export async function readShardHubPage(route, scope, request = fetch) {
+  const read = shardRepoReader(scope, `hub ${route}`, request, "application/vnd.github.raw+json");
+  // A hub is the index of its section: the hash layout never moves it.
+  const response = await read(`/contents${route}index.html?ref=main`);
+  return response.text();
+}
+
+async function readFastShardHistory({ section, locale }, request = fetch) {
+  const read = shardRepoReader({ section, locale }, "shard history", request);
   const commits = await read("/commits?sha=main&per_page=1");
   const links = commits.headers.get("link") || "";
   const last = links.match(/<([^>]+)>; rel="last"/u);
@@ -3067,9 +3084,9 @@ export async function runJobsFastPublish({
     const prepareHubUpdates = async (heartbeat = null) => {
       const { written, deferred } = await prepareFastLaneHubUpdates(receipt.hubUpdates || [], {
         workplaceHeldPaths,
-        fetchLive: (route) => {
+        readHub: (route) => {
           heartbeat?.assertHealthy();
-          return fetchLiveText(`${BASE_URL}${route}`);
+          return readShardHubPage(route, scopeForRoute(route));
         },
         write: async (update, live) => {
           heartbeat?.assertHealthy();
