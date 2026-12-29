@@ -7,6 +7,10 @@ const jobBoardSource = readFileSync(
   resolve(process.cwd(), 'components/community/JobBoard.tsx'),
   'utf8',
 );
+const jobActionDestinationSource = readFileSync(
+  resolve(process.cwd(), 'services/jobApplicationDestination.ts'),
+  'utf8',
+);
 
 describe('assisted application JobBoard handoff', () => {
   it('ships with the GPT rewarded video switched off and its paid fallback reachable', () => {
@@ -282,9 +286,21 @@ describe('assisted application JobBoard handoff', () => {
     expect(warm).toContain('requestIdleCallback');
     // An official notice has no paid checkout to warm (#23859): the main apply
     // buttons drop the handlers, and isExternalApplicationJob stops the warm-up.
-    const unlessNotice = String.raw`\{selectedJobActionIsNotice \? undefined : warmAssistedCheckout\}`;
+    expect(warm).toContain('!isExternalApplicationJob(selectedJob)');
+    const noticeGuard = /const selectedJobActionIsNotice = selectedJobAction\?\.kind === 'official-notice';/.test(jobBoardSource);
+    const nonApplicationGuard = /const selectedJobActionIsNonApplication = Boolean\(\s*selectedJobAction && selectedJobAction\.kind !== 'application',?\s*\);/.test(jobBoardSource);
+    expect(noticeGuard || nonApplicationGuard).toBe(true);
+    const actionKinds = Array.from(jobActionDestinationSource.matchAll(/\|\s*\{\s*kind: '([^']+)'/g), ([, kind]) => kind);
+    expect(actionKinds).toContain('application');
+    expect(actionKinds).toContain('official-notice');
+    if (nonApplicationGuard) {
+      expect(actionKinds).toContain('official-portal');
+    } else {
+      expect(actionKinds.filter((kind) => kind !== 'application').every((kind) => kind === 'official-notice')).toBe(true);
+    }
+    const actionGuard = nonApplicationGuard ? 'selectedJobActionIsNonApplication' : 'selectedJobActionIsNotice';
+    const unlessNotice = String.raw`\{${actionGuard} \? undefined : warmAssistedCheckout\}`;
     expect(jobBoardSource.match(new RegExp(`onPointerDown=${unlessNotice} onFocus=${unlessNotice}`, 'g'))?.length).toBeGreaterThanOrEqual(3);
-    expect(jobBoardSource).toMatch(/const selectedJobActionIsNotice = selectedJobAction\?\.kind === 'official-notice';/);
   });
 
   it('offers the paid application before the Offerwall under the paid-fallback flag', () => {

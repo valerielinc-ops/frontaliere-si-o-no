@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { JPEG_2X2 } from './helpers/pdfImages';
 import { candidateAnswerHistoryState, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from '../functions/src/assistedApplicationCandidateEdits.js';
@@ -75,6 +75,11 @@ const currentAnswerSnapshots = async () => {
 const postAnswers = async (answers: Record<string, string>, extra: Record<string, any> = {}, snapshots?: Record<string, string>) =>
   handleAssistedApplicationReview({ method: 'POST', body: { t: token(), action: 'answers', answers,
     answerQuestionSnapshots: snapshots || await currentAnswerSnapshots() } }, { ...deps(), ...extra });
+
+// The commit guard reads the wall clock (`retentionWriteAllowed(…, Date.now())`): an order past its 90 days takes no
+// write. The orders here are dated T0, so the clock stands at T0 too, or the suite expires 90 days after it.
+beforeEach(() => { vi.useFakeTimers({ now: T0, toFake: ['Date'] }); });
+afterEach(() => { vi.useRealTimers(); });
 
 beforeEach(() => {
   effects.length = 0;
@@ -536,6 +541,17 @@ describe('candidate review API', () => {
     expect(old.body).toMatchObject({ stale: true, can: { approve: false, reject: false } });
     const post = await handleAssistedApplicationReview({ method: 'POST', body: { t: token(1), action: 'approve' } }, deps());
     expect(post).toMatchObject({ status: 409, body: { error: 'stale_link' } });
+  });
+
+  it('takes an answer until the 90 days end, and refuses the write from that moment on', async () => {
+    const day = 24 * 3600_000;
+    vi.setSystemTime(T0 + 90 * day);
+    expect(await postAnswers({ work_permit: 'G' })).toMatchObject({ status: 409, body: { error: 'changed_meanwhile' } });
+    expect(store.read(`${BASE}/automation/flow`).answers).toEqual({});
+
+    vi.setSystemTime(T0 + 90 * day - 1);
+    expect(await postAnswers({ work_permit: 'G' })).toMatchObject({ status: 200 });
+    expect(store.read(`${BASE}/automation/flow`).answers).toEqual({ work_permit: 'G' });
   });
 
   it('keeps the application until the required answer arrives, then starts the 12 h clock', async () => {

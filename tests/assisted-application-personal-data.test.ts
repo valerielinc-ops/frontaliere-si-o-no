@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 
 vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
@@ -128,6 +128,11 @@ const printed = (key = draftNow().tailoredCv.pdfKey) => JSON.parse(bucket.files.
 const renders = () => vi.mocked(renderCvPdf).mock.calls.length;
 const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const swissDay = (iso: string) => iso.split('-').reverse().join('.');
+
+// The commit guard reads the wall clock (`retentionWriteAllowed(…, Date.now())`): an order past its 90 days takes no
+// write. The orders here are dated T0, so the clock stands at T0 too, or the suite expires 90 days after it.
+beforeEach(() => { vi.useFakeTimers({ now: T0, toFake: ['Date'] }); });
+afterEach(() => { vi.useRealTimers(); });
 
 beforeEach(() => {
   bucket = fakeBucket();
