@@ -1207,8 +1207,8 @@ describe('search window measured at run time', () => {
 });
 
 describe('crawler configuration', () => {
-  it('starts on the cantons bordering Italy and widens through the environment', () => {
-    expect(cantonsFromEnv({})).toEqual(['TI', 'GR', 'VS']);
+  it('covers the border cantons and the first French-speaking group, and widens through the environment', () => {
+    expect(cantonsFromEnv({})).toEqual(['TI', 'GR', 'VS', 'NE', 'JU', 'FR']);
     expect(cantonsFromEnv({ SECO_JOBROOM_CANTONS: 'ti, ge, TI' })).toEqual(['TI', 'GE']);
   });
 

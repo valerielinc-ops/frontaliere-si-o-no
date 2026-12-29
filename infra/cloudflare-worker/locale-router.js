@@ -81,7 +81,6 @@ import {
 export { SECTION_TREE_FANOUT_SECTIONS };
 const STATIC_SECTION_TREE_FANOUT = new Set(SECTION_TREE_FANOUT_SECTIONS);
 import { BORDER_WAIT_TODAY_BY_CURRENT_SECTION_BASE } from '../../scripts/lib/borderWaitSections.mjs';
-import { BORDER_READING_MAX_AGE_MS } from '../../functions/src/borderWaitQuality.js';
 import { WEATHER_BORDER_LEGACY_REDIRECTS } from '../../scripts/lib/weather-border-links.mjs';
 import { resolveFuelStation } from '../../scripts/lib/fuel-station-aliases.mjs';
 import { EDGE_LEGACY_STUB_REDIRECTS } from './legacy-stub-redirects.generated.mjs';
@@ -3679,6 +3678,10 @@ export async function serveCorpusSection(request, url, ctx) {
 export const BORDER_WAIT_EDGE_PREFIX = '/edge/border-wait';
 export const BORDER_WAIT_EDGE_MANIFEST = `${BORDER_WAIT_EDGE_PREFIX}/current.json`;
 const BORDER_WAIT_MANIFEST_CACHE_SECONDS = 30;
+// Same value as functions/src/borderWaitQuality.js, kept equal by a test. This
+// file must not import from functions/: the publish, purge and validation jobs
+// load it from partial checkouts without that directory.
+const BORDER_READING_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 const BORDER_WAIT_EDGE_SECTION_ROOTS = Object.entries(BORDER_WAIT_TODAY_BY_CURRENT_SECTION_BASE);
 const BORDER_WAIT_EDGE_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BORDER_WAIT_SHA256 = /^[a-f0-9]{64}$/;

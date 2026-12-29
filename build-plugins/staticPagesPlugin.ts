@@ -122,12 +122,15 @@ import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { loadKnownEmployerProfileSlugs } from './shared/employerLinks';
+import { TICINO_EMPLOYERS_PATH, rankTicinoEmployers, renderTicinoEmployers, ticinoEmployerAd, type TicinoEmployerAd } from './shared/ticinoEmployers';
 import { renderPermitComparison } from './comparisons/permitComparison';
 import { renderTransportComparison } from './comparisons/transportCarFuel';
 import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { permitGAnswerHtml } from './shared/permitGGuideLink';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
+import { TICINO_EMPLOYERS_METADATA } from '../services/seo/ticinoEmployersMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
 import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
@@ -394,7 +397,6 @@ import {
 } from './shared/glossaryTermDetail';
 import { renderBorderCrossingGuideDetail, type CrossingGuideLocale } from './shared/borderCrossingGuideDetail';
 import { AI_USE_STATEMENT, DISCLOSURE_ROUTE_CONTRACT } from '../packages/articles/engine/shared/aiDisclosure';
-import { LSE_WAGES } from './shared/lseWages.generated';
 const SUFFIX_STRIP_RE = /\s*[|·]\s*Frontaliere Ticino\s*$/i;
 
 const GLOSSARY_SECTION_SLUGS = new Set([
@@ -2663,6 +2665,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const tiCities = /^(lugano|bellinzona|locarno|mendrisio|chiasso|biasca|airolo|stabio|massagno|paradiso|caslano|breganzona|viganello|cadenazzo|tesserete|gordola|losone|minusio|bedano|agno|manno)\b/i;
  const tiCompanyCounts = new Map<string, { name: string; count: number }>();
  const cantonJobs = new Map<string, Array<Record<string, unknown>>>();
+ const ticinoEmployerAds: TicinoEmployerAd[] = [];
  let tiCount = 0;
  try {
    const jobsPath = np.resolve(rootDir, 'data/jobs.json');
@@ -2674,6 +2677,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
        const isTi = canton === 'TI' || (!canton && tiCities.test(location));
        if (isTi) {
          tiCount++;
+         const employerAd = ticinoEmployerAd(j);
+         if (employerAd) ticinoEmployerAds.push(employerAd);
          const company = String(j.company || '').trim();
          const companyKey = String(j.companyKey || '').trim();
          const slug = companyKey
@@ -2702,6 +2707,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    // Fail closed: a silently empty TI/non-TI navigation would ship with every page.
    throw new DatasetReadError('static-pages', np.resolve(rootDir, 'data/jobs.json'), e);
  }
+ const ticinoEmployers = rankTicinoEmployers(ticinoEmployerAds);
+ const employerProfileSlugs = loadKnownEmployerProfileSlugs(rootDir);
  let tiPaginationPages = 0;
  if (tiCount >= 2 * TI_JOBS_PER_LISTING) {
    tiPaginationPages = Math.min(TI_MAX_LISTING_PAGES, Math.ceil(tiCount / TI_JOBS_PER_LISTING));
@@ -3803,6 +3810,12 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   if (localized) return { ...localized, sd: italianSeo.sd };
  }
 
+ if (sourceCanonicalPath === `${TICINO_EMPLOYERS_PATH}/` && (locale === 'en' || locale === 'de' || locale === 'fr')) {
+  const { title: headline, description, h1 } = TICINO_EMPLOYERS_METADATA[locale];
+  const title = buildTitleWithBrand(headline);
+  return { title, desc: description, ogT: title, ogD: description, h1, sd: italianSeo.sd };
+ }
+
  // The article landings have translated routes but no SEO-map entry: the slug
  // fallback named them «Cross Border Articles» with a generic description. Their
  // copy is shared with the refresh of the landings published by the corpus.
@@ -4435,6 +4448,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(`<p>${copy.option} <a class="underline" href="${HEALTH_OPTION_SOURCE}">${copy.optionLink}</a></p>`);
  } else if (bankComparisonEditorial) {
  editorialBlocks.push(...bankComparisonEditorial);
+ } else if (italianPath.replace(/\/+$/, '') === TICINO_EMPLOYERS_PATH) {
+ editorialBlocks.push(...renderTicinoEmployers(ticinoEmployers, locale as 'it' | 'en' | 'de' | 'fr', employerProfileSlugs));
  } else if (sectionKey && SECTION_EDITORIAL[sectionKey]?.[locale]) {
  editorialBlocks.push(...SECTION_EDITORIAL[sectionKey][locale]);
  // SECTION_EDITORIAL short-circuits the `else if` chain that would
@@ -5129,20 +5144,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Le FAQ rispondono alle domande più frequenti dei frontalieri Svizzera-Italia: "Devo fare la dichiarazione dei redditi in Italia?", "Quanto pago di cassa malati?", "La franchigia di 10.000 EUR si applica al mio caso?".`,
  `Ogni risposta include riferimenti normativi aggiornati e link diretti ai simulatori del sito per calcolare l'impatto sulla propria situazione specifica.`,
  `Le domande sono organizzate per tema — fiscale, previdenziale, sanitario, amministrativo — e vengono aggiornate periodicamente in base alle novità legislative e ai quesiti più ricorrenti della community.`,
- );
- } else if (canonicalPath.startsWith('/vivere-in-ticino/aziende-svizzera-italiana')) {
- // H.5: settori, dimensioni, salari medi
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Aziende che assumono frontalieri in Ticino 2026 — panorama occupazionale</h2>`,
- `Nel Canton Ticino lavorano circa <strong>79.000 frontalieri</strong> (dato USTAT — I trimestre 2026), distribuiti su un tessuto produttivo che conta oltre 40.000 aziende attive. Le aziende più rilevanti per volume di assunzioni di frontalieri appartengono a <strong>sei macro-settori</strong>: manifattura (23% dei frontalieri), costruzioni (12%), finanza e assicurazioni (11%), sanità (10%), ospitalità e ristorazione (9%), informatica (8%). Il restante 27% è ripartito tra commercio, logistica, servizi alle imprese, istruzione, pubblica amministrazione, agricoltura e settore energetico.`,
- `<h2 class="s-o3IET6">Dimensioni aziendali e stipendi medi per settore</h2>`,
- `Le multinazionali con sede o filiale in Ticino rappresentano i datori di lavoro più visibili ma non i più numerosi. Per dimensione: circa <strong>150 aziende con oltre 250 dipendenti</strong> (grandi; tipicamente finanza, pharma, manifattura evoluta), <strong>1.200 aziende tra 50 e 249 dipendenti</strong> (medie), e oltre <strong>38.000 PMI sotto i 50 dipendenti</strong>. Le PMI assumono circa il 68% dei frontalieri totali, mentre le 150 grandi aziende concentrano il 22% dei posti più remunerati.`,
- `Stipendi <strong>lordi mediani al mese</strong> in Ticino per settore (UST, LSE ${LSE_WAGES.year}, 13a inclusa pro quota): banche e servizi finanziari CHF ${LSE_WAGES.regions.ticino.sectors['64'].chf.toLocaleString('de-CH')}; assicurazioni CHF ${LSE_WAGES.regions.ticino.sectors['65'].chf.toLocaleString('de-CH')}; informatica CHF ${LSE_WAGES.regions.ticino.sectors['62'].chf.toLocaleString('de-CH')}; industria farmaceutica CHF ${LSE_WAGES.regions.ticino.sectors['21'].chf.toLocaleString('de-CH')}; macchinari CHF ${LSE_WAGES.regions.ticino.sectors['28'].chf.toLocaleString('de-CH')}; sanità CHF ${LSE_WAGES.regions.ticino.sectors['86'].chf.toLocaleString('de-CH')}; costruzione di edifici CHF ${LSE_WAGES.regions.ticino.sectors['41'].chf.toLocaleString('de-CH')}; ristorazione CHF ${LSE_WAGES.regions.ticino.sectors['56'].chf.toLocaleString('de-CH')}. La mediana di tutti i settori è CHF ${LSE_WAGES.regions.ticino.total.toLocaleString('de-CH')}: metà dei posti paga di più, metà di meno.`,
- `<h2 class="s-o3IET6">Principali datori di lavoro per area</h2>`,
- `<strong>Lugano e Sud Ticino</strong>: UBS, EFG, Vontobel, Banca dello Stato Ticino (finanza); Helsinn, IBSA, Mepha (pharma); Armasuisse, Swisscom, Softway (IT); VF International, Hugo Boss (fashion/retail); USI, SUPSI (università). <strong>Mendrisiotto</strong>: Schindler, Agie Charmilles, Husky Injection Molding (manifattura); FoxTown (retail); Regent (illuminazione). <strong>Bellinzonese e Tre Valli</strong>: Officine FFS, AET (azienda elettrica), Repower, Autopostale (trasporti e utilities). <strong>Locarnese</strong>: ospedale La Carità, Dadò Editore, turismo alberghiero. Per un elenco aggiornato e offerte attive consulta la <a href="/cerca-lavoro-ticino/">bacheca lavoro Ticino</a>.`,
- `<h2 class="s-o3IET6">Come candidarsi: canali e CV svizzero</h2>`,
- `I canali principali sono i portali aziendali ufficiali (sezione "Carriere" / "Jobs" sui siti corporate), LinkedIn, Jobup.ch, JobScout24 e agenzie di collocamento specializzate (Adecco, Manpower, Kelly Services). Il CV svizzero è strutturalmente diverso da quello italiano: include foto professionale, data di nascita (diversamente da UE/GDPR), referenze esplicite con contatti, certificati di lavoro dettagliati (Arbeitszeugnis) invece di semplici attestazioni. Per preparare una candidatura efficace consulta la <a href="/guida-frontaliere/primo-giorno-lavoro/">guida primo giorno di lavoro frontaliere</a> e il <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulatore tasse nuovi frontalieri</a> per confrontare il netto reale di ogni offerta.`,
- `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="${bfsHomeUrl}" rel="noopener">Ufficio federale di statistica (UST)</a> · <a class="s-OsohZU" href="${secoHomeUrl}" rel="noopener">SECO</a> · <a class="s-OsohZU" href="https://www4.ti.ch/dfe/dr/ustat/ufficio/" rel="noopener">Ufficio di statistica Canton Ticino (USTAT)</a></p>`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/attrazioni-svizzera-italiana')) {
  // H.5: contenuto editoriale 500w + mappa

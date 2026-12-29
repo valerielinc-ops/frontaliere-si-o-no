@@ -97,8 +97,8 @@ describe('TicinoCompanies con una voce senza sede', () => {
     expect(organization(name).address).toEqual({ '@type': 'PostalAddress', ...address });
   });
 
-  it('conta gli annunci di ogni azienda, anche se cambiano nome scritto e indirizzo', async () => {
-    const job = (company: string, url: string) => ({ company, companyKey: '', companyDomain: '', url });
+  it('conta gli annunci ticinesi di ogni azienda, anche se cambiano nome scritto e indirizzo', async () => {
+    const job = (company: string, url: string, canton = 'TI') => ({ company, companyKey: '', companyDomain: '', canton, url });
     const eoc = 'Ente Ospedaliero Cantonale (EOC)';
     // The board's loader: the CDN copy every visitor shares, no cache-buster.
     const fetchMock = vi.fn(async (url: unknown) => (String(url).endsWith('/data/jobs-it-index.json')
@@ -106,6 +106,7 @@ describe('TicinoCompanies con una voce senza sede', () => {
         job('Prova Bernese', 'https://lavoro.example.ch/1'),
         job('Prova Bernese', 'https://lavoro.example.ch/2'),
         job('PROVA  BERNESE', 'https://altro.example.ch/3'),
+        job('Prova Bernese', 'https://lavoro.example.ch/7', 'BE'),
         job('Prova Estera', 'https://lavoro.example.ch/4'),
         job(eoc, 'https://lavoro.example.ch/6'),
         job('Azienda mai censita', 'https://sconosciuta.example.ch/5'),

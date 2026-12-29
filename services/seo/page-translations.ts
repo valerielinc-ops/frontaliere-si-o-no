@@ -63,10 +63,10 @@ export const COLLECTION_PAGE_TRANSLATIONS: BasicLocaleMap = {
  de: { name: "Leben im Tessin fuer Grenzgaenger", description: "Leitfaeden und Tools zum Alltag im Tessin fuer Grenzgaenger" },
  fr: { name: "Vivre au Tessin pour les frontaliers", description: "Guides et outils sur la vie quotidienne au Tessin pour les frontaliers" }
  },
- "Aziende che Assumono in Ticino": {
- en: { name: "Companies Hiring in Ticino", description: "Main companies hiring cross-border workers in Canton Ticino: technology, finance, pharmaceutical, industry and services" },
- de: { name: "Unternehmen, die im Tessin einstellen", description: "Wichtigste Unternehmen, die Grenzgaenger im Kanton Tessin einstellen: Technologie, Finanzen, Pharmazie, Industrie und Dienstleistungen" },
- fr: { name: "Entreprises qui recrutent au Tessin", description: "Principales entreprises qui recrutent des frontaliers au Canton Tessin: technologie, finance, pharmaceutique, industrie et services" }
+ "Aziende che assumono in Ticino": {
+ en: { name: "Companies hiring in Ticino", description: "The employers with the most open job ads in Ticino, the number of companies by district and pay by sector" },
+ de: { name: "Firmen im Tessin, die einstellen", description: "Die Arbeitgeber mit den meisten offenen Stellen im Tessin, die Zahl der Firmen je Bezirk und die Löhne nach Branche" },
+ fr: { name: "Entreprises qui recrutent au Tessin", description: "Les employeurs avec le plus d’offres ouvertes au Tessin, le nombre d’entreprises par district et les salaires par secteur" }
  },
  "Offerte di Lavoro in Ticino": {
  en: { name: "Job Offers in Ticino", description: "Job board with up-to-date offers for cross-border workers in Ticino. Positions in various sectors: technology, finance, pharmaceutical, healthcare, industry." },
@@ -201,11 +201,6 @@ export const ITEM_LIST_TRANSLATIONS: ItemListLocaleMap = {
  },
  de: { name: "Leitfaeden zum Leben im Tessin", children: {} },
  fr: { name: "Guides sur la vie au Tessin", children: {} }
- },
- "Aziende principali in Ticino": {
- en: { name: "Main companies in Ticino" },
- de: { name: "Hauptunternehmen im Tessin" },
- fr: { name: "Principales entreprises du Tessin" }
  },
  "Comuni Italiani di Frontiera": {
  en: { name: "Italian Border Municipalities", description: "List of Italian municipalities in the border zone with Switzerland" },

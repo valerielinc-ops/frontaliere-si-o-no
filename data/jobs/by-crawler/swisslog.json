@@ -740,7 +740,6 @@
       "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4825,
-      "retranslationAttempts": 1,
       "firstSeenAt": "2026-12-15T05:36:33.612Z",
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -757,7 +756,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:54:10.878Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 2
     },
     {
       "id": "swisslog-2179ac2fd5f7",

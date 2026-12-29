@@ -17,6 +17,7 @@ import ProviderLogo from '@/components/shared/ProviderLogo';
 import { WhenNear } from '@/components/shared/WhenNear';
 import { useGrowingList } from '@/hooks/useGrowingList';
 import { resolveBrandCanonical } from '@/build-plugins/shared/brandCanonicalMap.mjs';
+import { resolveKnownJobCanton } from '@/build-plugins/shared/cantonSection';
 import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
@@ -42,6 +43,8 @@ interface JobListingLite {
  company?: string;
  companyKey?: string;
  companyDomain?: string;
+ canton?: string;
+ location?: string;
  url?: string;
 }
 
@@ -603,7 +606,7 @@ const createCompanyIcon = (sector: string, size: number, isHovered: boolean) => 
  });
 };
 
-type SortKey = 'employees' | 'name' | 'city';
+type SortKey = 'jobs' | 'employees' | 'name' | 'city';
 
 /**
  * Memoised: a new step of the list, or the pointer on another card, draws only
@@ -713,7 +716,7 @@ const TicinoCompanies: React.FC = () => {
  const [locale] = useLocale();
  const [searchQuery, setSearchQuery] = useState('');
  const [selectedSector, setSelectedSector] = useState('Tutti');
- const [sortBy, setSortBy] = useState<SortKey>('employees');
+ const [sortBy, setSortBy] = useState<SortKey>('jobs');
  const [sortDesc, setSortDesc] = useState(true);
  const [minEmployees, setMinEmployees] = useState(0);
  const [onlyWithPublishedJobs, setOnlyWithPublishedJobs] = useState(false);
@@ -736,6 +739,8 @@ const TicinoCompanies: React.FC = () => {
  // reads only the host.
  const employers = new Map<string, { key: string; slug: string }>();
  for (const job of data) {
+ // The page is about Ticino: an employer's ads elsewhere would inflate its figure.
+ if (resolveKnownJobCanton(job) !== 'TI') continue;
  const id = JSON.stringify([job.company, job.companyKey, job.companyDomain, String(job.url || '').split('/', 3)]);
  let employer = employers.get(id);
  if (!employer) {
@@ -850,7 +855,8 @@ const TicinoCompanies: React.FC = () => {
 
  result.sort((a, b) => {
  let cmp = 0;
- if (sortBy === 'employees') cmp = a.employees - b.employees;
+ if (sortBy === 'jobs') cmp = companyJobsCount(a.name) - companyJobsCount(b.name) || a.employees - b.employees;
+ else if (sortBy === 'employees') cmp = a.employees - b.employees;
  else if (sortBy === 'name') cmp = a.name.localeCompare(b.name);
  else if (sortBy === 'city') cmp = (a.city || '').localeCompare(b.city || '');
  return sortDesc ? -cmp : cmp;
@@ -960,6 +966,7 @@ const TicinoCompanies: React.FC = () => {
  <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)}
  aria-label={t('companies.sortBy') || 'Ordina per'}
  className="appearance-none px-3 py-1.5 bg-surface-alt border border-edge rounded-lg text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+ <option value="jobs">{t('companies.sortJobs')}</option>
  <option value="employees">{t('companies.totalEmployees')}</option>
  <option value="name">{t('companies.sortName')}</option>
  <option value="city">{t('companies.sortCity')}</option>

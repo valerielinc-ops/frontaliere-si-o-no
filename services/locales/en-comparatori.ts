@@ -5,6 +5,7 @@ const enComparatori: Record<string, string> = {
  'companies.totalEmployees': 'Employees',
  'companies.search': 'Search company, city, sector...',
  'companies.minEmployees': 'Min. employees',
+ 'companies.sortJobs': 'Ads in Ticino',
  'companies.sortName': 'Name',
  'companies.sortCity': 'City',
  'companies.visitWebsite': 'Visit website',
