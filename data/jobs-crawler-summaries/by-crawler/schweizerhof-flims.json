@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-28T22:11:47.211Z",
+  "generatedAt": "2026-12-29T09:57:08.939Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -150,10 +150,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 41067,
-  "avgDurationMs": 41067,
+  "durationMs": 40983,
+  "avgDurationMs": 40983,
   "durationHistory": [
-    41067
+    40983
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -171,7 +171,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:11:37.774Z",
+      "crawledAt": "2026-12-29T09:56:59.573Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -194,7 +194,7 @@
       "salaryMax": 79000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:11:37.774Z",
+      "validThrough": "2027-01-28T09:56:59.573Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -205,5 +205,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }
