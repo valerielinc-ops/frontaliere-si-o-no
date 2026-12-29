@@ -161,6 +161,25 @@ export function truncateToClause(text, maxLen) {
 }
 
 /**
+ * A cut that lands inside a bracket leaves "Software Engineer (Python, Go" as
+ * a title: end before the bracket instead. A string that opens with the
+ * bracket is kept, since nothing would be left.
+ *
+ * @param {string} clause
+ * @returns {string}
+ */
+function dropUnclosedBracket(clause) {
+  for (const [open, close] of [['(', ')'], ['[', ']']]) {
+    const at = clause.lastIndexOf(open);
+    if (at > 0 && !clause.includes(close, at)) {
+      const before = peelDanglingClauseTail(clause.slice(0, at));
+      if (before) return dropUnclosedBracket(before);
+    }
+  }
+  return clause;
+}
+
+/**
  * {@link truncateToClause} for the callers that MUST return something.
  *
  * `truncateToClause` resolves the "never mid-word, never over budget" dilemma
@@ -178,7 +197,8 @@ export function truncateToClause(text, maxLen) {
  * is not a rare edge case at all.
  *
  * So for those callers the ladder gets one more rung, in order:
- *   1. the clean clause cut, whenever one is reachable;
+ *   1. the clean clause cut, whenever one is reachable, ending before a
+ *      bracket the cut left open;
  *   2. the word-boundary cut, when a clause survives nothing (a budget holding
  *      only function words peels to `''` — "per il di" is poor, but a blank
  *      title tag is worse);
@@ -205,7 +225,7 @@ export function truncateToClauseNonEmpty(text, maxLen) {
   const s = String(text || '').replace(/\s+/g, ' ').trim();
   if (!s) return '';
   const clause = truncateToClause(s, maxLen);
-  if (clause) return clause;
+  if (clause) return clause === s ? s : dropUnclosedBracket(clause);
   const cut = s.slice(0, maxLen + 1);
   const lastSpace = cut.lastIndexOf(' ');
   return (lastSpace > 0 ? cut.slice(0, lastSpace) : s.slice(0, maxLen)).trim();

@@ -272,8 +272,13 @@ describe('SEO builder noindex guards', () => {
       // checks for offensive-alias targets; the writer returns before queuing
       // anything when `checkOnly` is set.
       const calls = [...block.matchAll(/writeSoftLandingPage\(relPath\.slice\(1\), ([^,]*), [^,]*, locale(?:, (true))?\)/g)];
-      // Every call targets the canonical relPath, none a legacy path.
-      expect(calls).toHaveLength(block.match(/writeSoftLandingPage\(/g)!.length);
+      // Every call targets the canonical relPath, none a legacy path. The two
+      // other targets are registry routes, not expired slugs: `route` is a
+      // held vacancy's noindex page, `source` a proven historical bridge.
+      const targets = [...block.matchAll(/writeSoftLandingPage\(([^,]+),/g)].map((call) => call[1]);
+      expect(targets).toHaveLength(block.match(/writeSoftLandingPage\(/g)!.length);
+      expect(new Set(targets)).toEqual(new Set(['relPath.slice(1)', 'route.slice(1)', 'source.slice(1)']));
+      expect(calls).toHaveLength(targets.filter((target) => target === 'relPath.slice(1)').length);
       expect(calls.filter((call) => !call[2])).toHaveLength(1);
       expect(calls.filter((call) => call[2]).every((call) => call[1] === "''")).toBe(true);
       const writerStart = block.indexOf('const writeSoftLandingPage = ');

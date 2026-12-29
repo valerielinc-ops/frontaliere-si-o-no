@@ -140,9 +140,19 @@ describe('without the trial and in the half that stays as it is', () => {
     const shown: string[] = [];
     for (const group of [null, 'control'] as const) {
       await open(group, signedIn);
+      // The first mount of the file also loads the parts that come after the job:
+      // the page is compared only when it no longer changes.
+      let html = '';
+      await waitFor(async () => {
+        const before = html;
+        html = document.body.innerHTML;
+        // Shown to a reader who has signed in, once the whole ad has arrived.
+        if (signedIn) expect(document.body.textContent).toContain('CAP: 6850');
+        expect(html).toBe(before);
+      }, { ...LATE, interval: 100 });
       expect(document.querySelector('.similar-top')).toBeNull();
       expect(box()).toBeNull();
-      shown.push(document.body.innerHTML);
+      shown.push(html);
       cleanup();
     }
     // React numbers the ids of each mount. The profile has no server here, and the

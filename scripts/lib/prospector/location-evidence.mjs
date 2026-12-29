@@ -125,7 +125,12 @@ function hasOnlyExplicitForeignCountry(value) {
   // segment/value. This keeps prose and names that merely mention a country
   // from overriding a structured Swiss locality, while accepting all ISO/CLDR
   // names rather than a hand-maintained shortlist.
-  const hasForeign = [...FOREIGN_COUNTRY_NAME_LABELS].some(isExplicitSegment);
+  // Saint-Maurice (VS), Saint-Martin (FR, VS) and Saint-Barthélemy (VD) are Swiss
+  // places whose name is, or ends with, the French name of a country.
+  const hasForeign = [...FOREIGN_COUNTRY_NAME_LABELS].some((label) => segments.some(
+    (segment) => (segment === label || segment.endsWith(` ${label}`))
+      && !swissMunicipalityCantons(segment.replace(/^\d{4} /, ''), { includeOfficialLocalities: true }).length,
+  ));
   return hasForeign && !hasSwiss;
 }
 
