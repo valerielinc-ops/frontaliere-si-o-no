@@ -23,21 +23,45 @@ const MIN_HITS = 12;
 const MIN_SHARE = 0.08;
 const MIN_LEAD = 3;
 
-/**
- * @param {unknown} text
- * @returns {'it'|'en'|'de'|'fr'|''} '' when no language clearly leads
- */
-export function functionWordLanguage(text) {
-  const value = String(text || '');
-  if (value.length < MIN_FUNCTION_WORD_CHARS) return '';
-  const words = value.normalize('NFC').toLowerCase().match(/\p{L}+/gu) || [];
+function countFunctionWords(text) {
+  const words = String(text || '').normalize('NFC').toLowerCase().match(/\p{L}+/gu) || [];
   const hits = WORD_SETS.map(([language]) => [language, 0]);
   for (const word of words) {
     for (let i = 0; i < WORD_SETS.length; i += 1) {
       if (WORD_SETS[i][1].has(word)) hits[i][1] += 1;
     }
   }
+  return { hits, total: words.length };
+}
+
+/**
+ * @param {unknown} text
+ * @returns {'it'|'en'|'de'|'fr'|''} '' when no language clearly leads
+ */
+export function functionWordLanguage(text) {
+  if (String(text || '').length < MIN_FUNCTION_WORD_CHARS) return '';
+  const { hits, total } = countFunctionWords(text);
   hits.sort((a, b) => b[1] - a[1]);
   const [[language, top], [, second]] = hits;
-  return top >= MIN_HITS && top / words.length >= MIN_SHARE && top >= MIN_LEAD * second ? language : '';
+  return top >= MIN_HITS && top / total >= MIN_SHARE && top >= MIN_LEAD * second ? language : '';
+}
+
+/** A short text needs at least this many function words before it can contradict a label. */
+const MIN_CONTRADICTION_HITS = 2;
+
+/**
+ * Whether a text too short for `functionWordLanguage` still contradicts the
+ * language it was filed under: none of the function words of `declared`, and
+ * more of `candidate` than of any other language. A bilingual ad has words of
+ * both and keeps its label.
+ *
+ * @param {unknown} text
+ * @param {string} declared
+ * @param {string} candidate
+ */
+export function functionWordsContradict(text, declared, candidate) {
+  const { hits } = countFunctionWords(text);
+  const count = Object.fromEntries(hits);
+  return count[declared] === 0 && count[candidate] >= MIN_CONTRADICTION_HITS
+    && hits.every(([language, n]) => language === candidate || n < count[candidate]);
 }

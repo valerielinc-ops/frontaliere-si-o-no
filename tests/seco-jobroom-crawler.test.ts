@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildJobPostingSchema } from '../build-plugins/shared/jobPostingSchema';
 import { evaluateAuthoritativeSnapshot } from '../scripts/lib/crawler-template.mjs';
+import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 import { fetchSecoAdSnapshot, fetchSecoEmployers, probeSecoOnlineSinceCeiling, probeSecoSearchWindow, readSecoSearchPage, SECO_WIDE_READ_SIZE } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
 import {
@@ -18,7 +19,9 @@ import {
   fetchAllSecoJobroomJobs,
   formatRunCounters,
   isTrustedDomain,
+  resolveSecoAdLanguage,
   restoreSecoRecoveryRoutes,
+  resyncStoredSecoLanguages,
   SECO_JOBROOM_KEY,
   scrubContactData,
   selectPublishableJobs,
@@ -168,6 +171,79 @@ describe('classifyAdvertisement — what may be published', () => {
     expect(job.descriptionByLocale).toEqual({ [language]: description });
     expect(job.slugByLocale).toEqual({ [language]: job.slug });
     expect(job.requirementsByLocale).toEqual({ [language]: [] });
+  });
+
+  // French with Italian a close second: the trigram lead stays under 0.45 on a
+  // whole page of French, and Job-Room labels the ad `de`.
+  const FRENCH_BODY = 'Pour notre client, une menuiserie de la région, nous cherchons une personne soigneuse et ponctuelle. '
+    + 'Vos tâches : pose de portes et de cloisons, montage de meubles, contrôle des finitions et entretien des outils. '
+    + 'Votre profil : certificat professionnel, expérience sur les chantiers et permis de conduire. '
+    + 'Nous offrons un poste stable dans une équipe agréable avec des horaires réguliers.';
+
+  it('reads a French body filed under German from its function words', () => {
+    const { job } = classify(ad('joinery', {
+      jobContent: { jobDescriptions: [{ languageIsoCode: 'de', title: 'Menuisier CFC', description: FRENCH_BODY }] },
+    })).candidate;
+    expect(job.sourceLang).toBe('fr');
+    expect(job.titleByLocale).toEqual({ fr: 'Menuisier CFC' });
+    expect(job.descriptionByLocale).toEqual({ fr: FRENCH_BODY });
+  });
+
+  it.each([
+    ['a short text without one German function word', 'Pose de cloisons et montage de meubles dans la région.', 'de', 'fr'],
+    ['a French text under English headings', 'Responsibilities and tasks. Pose de cloisons pour nos clients et montage de meubles avec les outils.', 'de', 'fr'],
+    ['a list with no function words at all', 'Pose, montage, finitions.', 'de', 'de'],
+    ['an unknown label', 'Pose de cloisons et montage de meubles dans la région.', 'rm', 'fr'],
+    ['a German body labelled German', BODY, 'de', 'de'],
+  ])('resolves %s', (_case, description, label, expected) => {
+    expect(resolveSecoAdLanguage('Menuisier', description, label)).toBe(expected);
+  });
+
+  describe('stored ads filed under the wrong language', () => {
+    const ITALIAN = 'Per il nostro cliente, una falegnameria della regione, cerchiamo una persona precisa e puntuale. I tuoi compiti sono la posa di porte, il montaggio dei mobili, il controllo delle finiture e la cura degli attrezzi. È richiesta esperienza di lavoro presso il cantiere. Il nostro cliente offre un posto stabile nella sua squadra, con orari regolari, oltre alla formazione.';
+    const stored = () => ({
+      id: 'company-1', companyKey: 'seco-jobroom', url: 'https://www.job-room.ch/job-search/abc',
+      title: 'Menuisier CFC', description: FRENCH_BODY, sourceLang: 'de',
+      titleByLocale: { de: 'Menuisier CFC', fr: 'CFC usés', it: 'Falegname CFC', en: 'Carver CFC' },
+      descriptionByLocale: { de: FRENCH_BODY, fr: `${FRENCH_BODY} usés`, it: ITALIAN, en: FRENCH_BODY.replace('Pour', 'For') },
+      slugByLocale: { de: 'menuisier-cfc-sion', fr: 'cfc-uses-sion', it: 'falegname-cfc-sion' },
+      slug: 'menuisier-cfc-sion',
+    });
+
+    it('moves the text to its language and keeps only the translations in their own', () => {
+      const [job] = resyncStoredSecoLanguages([stored()]) as any[];
+      expect(job.sourceLang).toBe('fr');
+      expect(job.titleByLocale).toEqual({ fr: 'Menuisier CFC', it: 'Falegname CFC' });
+      expect(job.descriptionByLocale).toEqual({ fr: FRENCH_BODY, it: ITALIAN });
+      expect(job.slugByLocale).toEqual(stored().slugByLocale);
+      expect(job.needsRetranslation).toBe(true);
+    });
+
+    it('leaves an ad already in its language untouched, so a second run changes nothing', () => {
+      const once = resyncStoredSecoLanguages([stored()]);
+      const again = structuredClone(once);
+      delete (again[0] as any).needsRetranslation;
+      expect(resyncStoredSecoLanguages(structuredClone(again))).toEqual(again);
+    });
+
+    it('does not let the merge bring the French text back to the German page', () => {
+      const fresh = {
+        ...stored(), sourceLang: 'fr', slug: 'menuisier-cfc-sion',
+        titleByLocale: { fr: 'Menuisier CFC' }, descriptionByLocale: { fr: FRENCH_BODY }, slugByLocale: { fr: 'menuisier-cfc-sion' },
+      };
+      const [job] = mergePreserveLocaleData(resyncStoredSecoLanguages([stored()]), [fresh]) as any[];
+      expect(job.descriptionByLocale).toEqual({ fr: FRENCH_BODY, it: ITALIAN });
+      expect(job.titleByLocale).toEqual({ fr: 'Menuisier CFC', it: 'Falegname CFC' });
+      expect(job.needsRetranslation).toBe(true);
+      // Published URLs stay reachable: kept in their slot or as a redirect.
+      expect([...Object.values(job.slugByLocale), ...(job.previousSlugs || [])])
+        .toEqual(expect.arrayContaining(['menuisier-cfc-sion', 'cfc-uses-sion', 'falegname-cfc-sion']));
+    });
+
+    it('is wired into the runner before the merge', () => {
+      const runner = fs.readFileSync(new URL('../scripts/update-seco-jobroom-jobs.mjs', import.meta.url), 'utf8');
+      expect(runner).toMatch(/prepareExistingJobs:\s*resyncStoredSecoLanguages/);
+    });
   });
 
   it('detects the source language when the API leaves it out', () => {

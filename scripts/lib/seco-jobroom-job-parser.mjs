@@ -47,6 +47,7 @@ import {
 } from './crawler-template.mjs';
 import { normalizeJobUrl } from './crawler-source-hosts.mjs';
 import { detectLanguageWithConfidence } from './detect-language.mjs';
+import { functionWordLanguage, functionWordsContradict } from './function-word-language.mjs';
 import { PART_TIME_MAX_WORKLOAD } from './employment-workload.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
 import {
@@ -309,6 +310,72 @@ function pickDescription(jobContent) {
 }
 
 /**
+ * The language an ad is written in. Job-Room files most ads of the French- and
+ * Italian-speaking cantons under `de`, so its label is only the last resort.
+ *
+ * The body decides through its function words. The trigram confidence cannot:
+ * it is the lead over the second language, and French with Italian a close
+ * second scores 0.30-0.45 on a page-long French body. On 2026-12-29 that kept
+ * `de` on 549 of 1,631 ads, whose French text was published on the German page
+ * and "translated" into French.
+ *
+ * A short or bilingual body falls back to the trigrams, which override the
+ * label with a clear lead or when the text has no function word of the
+ * labelled language.
+ *
+ * @param {string} title
+ * @param {string} description
+ * @param {string} [label] `languageIsoCode` of the ad
+ * @returns {'it'|'en'|'de'|'fr'}
+ */
+export function resolveSecoAdLanguage(title, description, label = '') {
+  const fromBody = functionWordLanguage(description);
+  if (fromBody) return fromBody;
+  const declared = LANGUAGES.includes(label) ? label : '';
+  const text = normalizeSpace(`${title} ${description}`);
+  const { lang, confidence } = detectLanguageWithConfidence(text.slice(0, 1_500), declared || 'de');
+  if (!declared || confidence >= 0.45) return lang;
+  return functionWordsContradict(text, declared, lang) ? lang : declared;
+}
+
+/**
+ * Repair the stored ads filed under a language they are not written in, before
+ * the merge: it lets fresh text into the source slot only and would keep the
+ * mis-keyed copy as a translation forever.
+ *
+ * The other slots were machine-translated from the wrong language, so a slot
+ * survives only when its description really is in its own language; its title
+ * follows it. The emptied slots go back to the translation queue. Slugs are
+ * published URLs and stay.
+ *
+ * @param {object[]} jobs stored jobs (mutated)
+ * @returns {object[]} the same array
+ */
+export function resyncStoredSecoLanguages(jobs) {
+  let moved = 0;
+  for (const job of jobs) {
+    const title = String(job?.title || '').trim();
+    const description = String(job?.description || '').trim();
+    if (!title || !description || !job.sourceLang) continue;
+    const language = resolveSecoAdLanguage(title, description, job.sourceLang);
+    if (language === job.sourceLang) continue;
+    const kept = LANGUAGES.filter((locale) => locale !== language
+      && functionWordLanguage(job.descriptionByLocale?.[locale]) === locale);
+    const keep = (byLocale, source) => Object.fromEntries([
+      [language, source],
+      ...kept.filter((locale) => byLocale?.[locale]).map((locale) => [locale, byLocale[locale]]),
+    ]);
+    job.titleByLocale = keep(job.titleByLocale, title);
+    job.descriptionByLocale = keep(job.descriptionByLocale, description);
+    job.sourceLang = language;
+    job.needsRetranslation = true;
+    moved += 1;
+  }
+  if (moved) console.log(`  🔁 ${SECO_JOBROOM_KEY}: ${moved} stored ad(s) moved to the language they are written in`);
+  return jobs;
+}
+
+/**
  * Judge one row. Pure: `now` is the only outside input.
  *
  * @param {any} row  one result of the job-room search
@@ -352,12 +419,7 @@ export function classifyAdvertisement(row, now) {
   );
   if (!meetsSourceBodyFloor(description)) return { reason: 'thin-description' };
 
-  // Job-Room can label a body written in another language as German.
-  // Keep the API label when the text does not give a clear alternative.
-  const declaredLanguage = LANGUAGES.includes(picked?.languageIsoCode) ? picked.languageIsoCode : null;
-  const sample = normalizeSpace(`${title} ${description}`).slice(0, 1_500);
-  const detected = detectLanguageWithConfidence(sample, declaredLanguage || 'de');
-  const language = declaredLanguage && detected.confidence < 0.45 ? declaredLanguage : detected.lang;
+  const language = resolveSecoAdLanguage(title, description, picked?.languageIsoCode);
   const id = String(advertisement.id);
   const postalCode = normalizeSpace(location.postalCode || '');
   const url = `${JOB_ROOM_SEARCH_URL}${id}`;
