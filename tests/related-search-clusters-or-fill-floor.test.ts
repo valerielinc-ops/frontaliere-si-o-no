@@ -271,25 +271,43 @@ describe('related-search same-sector floor fill', () => {
 
   it('builds the missing care-assistant route and still requires jobs and own demand', () => {
     const slug = 'ricerca-assistente-di-cura-offerte-di-lavoro';
-    const candidate = filterAndDedupeCandidates([]).find((entry) => entry.slug === slug)!;
+    const harvested = { ...makeCandidate('Assistente di cura'), slug };
+    const candidate = filterAndDedupeCandidates([{ ...harvested, jobCount: 0 }]).find((entry) => entry.slug === slug)!;
+    expect(candidate).toEqual(filterAndDedupeCandidates([]).find((entry) => entry.slug === slug));
+    expect(filterAndDedupeCandidates([harvested]).find((entry) => entry.slug === slug)).toBe(harvested);
+    expect(filterAndDedupeCandidates([{ ...harvested, editorialCollision: 'existing-editorial-page' }])
+      .some((entry) => entry.slug === slug)).toBe(false);
     const jobs: RawJob[] = Array.from({ length: 5 }, (_, n) => ({
       id: `care-${n}`, title: 'Assistente di cura', canton: 'TI', slug: `care-${n}`,
     }));
     const legacyPath = `/cerca-lavoro-ticino/${slug}/`;
-    const decide = (rows: RawJob[], hasImpressions: (paths: readonly string[]) => boolean) => (
+    const decide = (ctx: NonNullable<ReturnType<typeof buildClusterContext>>, hasImpressions: (paths: readonly string[]) => boolean) => (
       decideClusterEmission({
-        ctx: buildClusterContext(candidate, new TokenIndex(rows), rows)!,
+        ctx,
         locale: 'it', enriched: undefined, indexedClusterUrlsByKey: new Map(),
         trafficFilter: { decideMulti: () => ({ action: 'full', reason: 'has-traffic' }) },
         demand: { active: true, hasImpressions },
       })
     );
 
-    expect(decide(jobs, (paths) => paths.includes(legacyPath))).toMatchObject({
-      urlPath: `/cerca-lavoro-svizzera/${slug}/`, noindex: false, sitemapEligible: true,
-    });
-    expect(decide([], () => true)).toMatchObject({ belowFloor: true, noindex: true, sitemapEligible: false });
-    expect(decide(jobs, () => false)).toMatchObject({
+    const index = new TokenIndex(jobs);
+    const owner = buildClusterContext(candidate, index, jobs)!;
+    const prep = buildClusterContext(candidate, index, jobs, {
+      captureFloorFillMatches: true,
+      retainMatchingJobs: false,
+    })!;
+    const foreign = buildClusterContextFromSummary(candidate, { ...prep, key: `it::${slug}` }, {
+      jobs,
+      activeJobSitemapLocs: new Set(),
+    })!;
+    for (const ctx of [owner, foreign]) {
+      expect(decide(ctx, (paths) => paths.includes(legacyPath))).toMatchObject({
+        urlPath: `/cerca-lavoro-svizzera/${slug}/`, noindex: false, sitemapEligible: true,
+      });
+    }
+    const empty = buildClusterContext(candidate, new TokenIndex([]), [])!;
+    expect(decide(empty, () => true)).toMatchObject({ belowFloor: true, noindex: true, sitemapEligible: false });
+    expect(decide(owner, () => false)).toMatchObject({
       belowFloor: false, demandReason: 'no-gsc-impressions-90d', noindex: true, sitemapEligible: false,
     });
   });

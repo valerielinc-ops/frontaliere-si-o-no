@@ -633,7 +633,8 @@ const CACHE_KEY_INPUTS = [
 // v15: floor-fill jobs must have an active localized detail URL before they
 // can affect rendered output or the cluster indexability floor.
 // v16: admit the curated care-assistant route and recompute floor fill from the job allowlist.
-const CACHE_VERSION = 'v16';
+// v17: restore curated routes when their harvested candidate failed admission.
+const CACHE_VERSION = 'v17';
 
 // `SITEMAP_SHARD_CAP` and `padShardIndex` are imported from
 // scripts/lib/sitemap-limits.mjs — see that module for why 39,000 and not
@@ -2192,9 +2193,12 @@ export function filterAndDedupeCandidates(all: CandidateEntry[]): CandidateEntry
   }
   for (const seed of RELATED_SEARCH_CLUSTER_FLOOR_FILL_SEEDS) {
     const key = `${seed.locale}::${seed.slug}`;
-    if (!all.some(({ locale, slug }) => locale === seed.locale && slug === seed.slug)) {
-      bySlug.set(key, seed);
-    }
+    if (bySlug.has(key)) continue;
+    // An explicit editorial collision still takes precedence over a seed.
+    const hasEditorialCollision = all.some((candidate) =>
+      candidate.locale === seed.locale && candidate.slug === seed.slug && candidate.editorialCollision != null,
+    );
+    if (!hasEditorialCollision) bySlug.set(key, seed);
   }
   return Array.from(bySlug.values());
 }
