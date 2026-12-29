@@ -1701,7 +1701,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
   'confronto-netto-2025-2026-entro-20km': {
     it: {
       eyebrow: 'Confronto regime · Entro 20 km',
-      tagline: 'Vecchio regime (pre-2024) vs Nuovo Accordo 2026 a parità di lordo, residenza entro 20 km.',
+      tagline: 'Vecchio regime (pre-2024) vs accordo del 2020 a parità di lordo, residenza entro 20 km.',
       tiles: [
         { label: 'Vecchio regime', value: 'Solo imposta CH', tone: 'success' },
         { label: 'Nuovo regime', value: '80% CH + IRPEF − credito', tone: 'accent' },
@@ -1728,7 +1728,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
     },
     en: {
       eyebrow: 'Regime comparison · Within 20 km',
-      tagline: 'Old regime (pre-2024) vs New Agreement 2026 at the same gross, residence within 20 km.',
+      tagline: 'Old regime (pre-2024) vs the 2020 agreement at the same gross, residence within 20 km.',
       tiles: [
         { label: 'Old regime', value: 'Swiss tax only', tone: 'success' },
         { label: 'New regime', value: '80% CH + IRPEF − credit', tone: 'accent' },
@@ -1755,7 +1755,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
     },
     de: {
       eyebrow: 'Regime-Vergleich · Bis 20 km',
-      tagline: 'Altes Regime (vor 2024) vs. Neues Abkommen 2026 bei gleichem Brutto, Wohnsitz bis 20 km.',
+      tagline: 'Altes Regime (vor 2024) vs. Abkommen von 2020 bei gleichem Brutto, Wohnsitz bis 20 km.',
       tiles: [
         { label: 'Altes Regime', value: 'Nur Schweizer Steuer', tone: 'success' },
         { label: 'Neues Regime', value: '80% CH + IRPEF − Anrechnung', tone: 'accent' },
@@ -1782,7 +1782,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
     },
     fr: {
       eyebrow: 'Comparaison régimes · Moins 20 km',
-      tagline: 'Ancien régime (pré-2024) vs Nouvel Accord 2026 à brut égal, résidence à moins de 20 km.',
+      tagline: 'Ancien régime (pré-2024) vs accord de 2020 à brut égal, résidence à moins de 20 km.',
       tiles: [
         { label: 'Ancien régime', value: 'Impôt suisse uniquement', tone: 'success' },
         { label: 'Nouveau régime', value: '80% CH + IRPEF − crédit', tone: 'accent' },
