@@ -57,7 +57,8 @@ export const URL_FIRST_SEEN_LEGACY_FILE = 'data/url-first-seen.json';
 /**
  * Pages of the previous build that the ledger lacks: `{ "<path>": "YYYY-MM-DD" }`,
  * written by `scripts/ci/list-previous-build-pages.mjs` in the prep job of a
- * deploy and read by the build filter only. Untracked, and not part of the
+ * deploy. Read by the build filter and by the served-slug ledger (so by the
+ * dataset assembly, whose cache key hashes it). Untracked, and not part of the
  * ledger: the publish that rewrites the shards never reads it.
  */
 export const URL_FIRST_SEEN_PREVIOUS_BUILD_FILE = 'data/url-first-seen-previous-build.json';

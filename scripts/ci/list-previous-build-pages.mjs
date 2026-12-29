@@ -123,7 +123,8 @@ function main() {
     }
     const missing = pathsMissingFromLedger(dir, paths);
     const today = new Date().toISOString().slice(0, 10);
-    fs.writeFileSync(previousBuildFile, `${JSON.stringify(Object.fromEntries(missing.map((key) => [key, today])))}\n`);
+    // No file when nothing is missing: the dataset assembly hashes it in its cache key.
+    if (missing.length) fs.writeFileSync(previousBuildFile, `${JSON.stringify(Object.fromEntries(missing.map((key) => [key, today])))}\n`);
     console.log(`[previous-build-pages] build ${previous.databaseId} (${String(previous.headSha).slice(0, 10)}): ${paths.size} pages, ${missing.length} not in the ledger yet`);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
