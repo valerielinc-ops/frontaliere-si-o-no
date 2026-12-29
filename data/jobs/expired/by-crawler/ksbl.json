@@ -3650,7 +3650,6 @@
     "previousSlugs": [
       "dipl-infermieristica-professionale-imc-a-kantonsspital-baselland-ksbl-liestal",
       "dipl-care-specialist-imc-a-kantonsspital-baselland-ksbl-liestal",
-      "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal",
       "dipl-specialiste-des-soins-imc-a-kantonsspital-baselland-ksbl-liestal",
       "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-97d079",
       "dipl-nursing-professional-endoscopy-a-kantonsspital-baselland-ksbl-liestal-97d079",
@@ -3664,14 +3663,16 @@
       "dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-ksbl-liestal-e8b6e7f9",
       "c-est-quoi-la-permanence-des-professionnels-de-la-sante-kantonsspital-baselland-ksbl-liestal-bd86477b",
       "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-0ac4f377b1",
-      "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal"
+      "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal",
+      "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal",
+      "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11"
     ],
     "previousSlugsByLocale": {
       "it": [
         "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b",
         "dipl-infermieristica-professionale-imc-a-kantonsspital-baselland-ksbl-liestal",
         "dipl-care-specialist-imc-a-kantonsspital-baselland-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11",
         "dipl-specialiste-des-soins-imc-a-kantonsspital-baselland-ksbl-liestal",
         "dipl-infermieristica-professionale-walk-in-permanence-kantonsspital-baselland-ksbl-liestal-5ad72020",
         "dipl-nursing-professional-walk-in-permanence-kantonsspital-baselland-ksbl-liestal",
@@ -3679,7 +3680,8 @@
         "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-97d079",
         "dipl-nursing-professional-endoscopy-a-kantonsspital-baselland-ksbl-liestal-97d079",
         "dipl-endoscopie-professionnelle-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal",
-        "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-0ac4f377b1"
+        "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-0ac4f377b1",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal"
       ],
       "en": [
         "dipl-care-specialist-imc-a-kantonsspital-baselland-ksbl-liestal",
@@ -3687,15 +3689,17 @@
         "dipl-nursing-professional-endoscopy-a-kantonsspital-baselland-ksbl-liestal-97d079",
         "dipl-infermieristica-professionale-walk-in-permanence-kantonsspital-baselland-ksbl-liestal",
         "c-est-quoi-la-permanence-des-professionnels-de-la-sante-kantonsspital-baselland-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11",
         "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal"
       ],
       "de": [
-        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11",
         "dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-ksbl-liestal-e8b6e7f9",
         "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b",
         "dipl-infermieristica-professionale-walk-in-permanence-kantonsspital-baselland-ksbl-liestal",
         "dipl-nursing-professional-walk-in-permanence-kantonsspital-baselland-ksbl-liestal",
-        "c-est-quoi-la-permanence-des-professionnels-de-la-sante-kantonsspital-baselland-ksbl-liestal"
+        "c-est-quoi-la-permanence-des-professionnels-de-la-sante-kantonsspital-baselland-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal"
       ],
       "fr": [
         "dipl-specialiste-des-soins-imc-a-kantonsspital-baselland-ksbl-liestal",
@@ -3703,6 +3707,7 @@
         "dipl-endoscopie-professionnelle-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal",
         "dipl-infermieristica-professionale-walk-in-permanence-kantonsspital-baselland-ksbl-liestal",
         "dipl-nursing-professional-walk-in-permanence-kantonsspital-baselland-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11",
         "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal"
       ]
     },
@@ -3713,25 +3718,29 @@
         "dipl-infermieristica-professionale-walk-in-permanence-kantonsspital-baselland-ksbl-liestal-5ad72020": "BL",
         "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-97d079": "BL",
         "dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-ksbl-liestal-e8b6e7f9": "BL",
-        "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-0ac4f377b1": "BL"
+        "dipl-infermieristica-professionale-endoscopia-a-kantonsspital-baselland-ksbl-liestal-0ac4f377b1": "BL",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11": "BL"
       },
       "en": {
         "dipl-nursing-professional-endoscopy-a-kantonsspital-baselland-ksbl-liestal-d7667013": "BL",
         "dipl-nursing-professional-walk-in-permanence-kantonsspital-baselland-ksbl-liestal-27f2ae09": "BL",
         "dipl-nursing-professional-endoscopy-a-kantonsspital-baselland-ksbl-liestal-97d079": "BL",
         "dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-ksbl-liestal-e8b6e7f9": "BL",
-        "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b": "BL"
+        "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b": "BL",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11": "BL"
       },
       "de": {
         "dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-ksbl-liestal-e8b6e7f9": "BL",
-        "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b": "BL"
+        "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b": "BL",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11": "BL"
       },
       "fr": {
         "endoscopie-professionnelle-des-infirmieres-a-kantonsspital-baselland-ksbl-liestal-4fa8b286": "BL",
         "c-est-quoi-la-permanence-des-professionnels-de-la-sante-kantonsspital-baselland-ksbl-liestal-bd86477b": "BL",
         "dipl-endoscopie-professionnelle-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal": "BL",
         "dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-ksbl-liestal-e8b6e7f9": "BL",
-        "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b": "BL"
+        "dipl-pflegefachfrau-pflegefachmann-endoskopie-a-ksbl-liestal-bec7174b": "BL",
+        "dipl-pflegefachfrau-pflegefachmann-imc-a-ksbl-liestal-d8cb5d11": "BL"
       }
     },
     "postalCode": "4410",

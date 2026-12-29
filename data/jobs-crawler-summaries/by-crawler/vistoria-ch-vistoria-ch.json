@@ -1,7 +1,7 @@
 {
   "key": "vistoria-ch-vistoria-ch",
   "label": "Vistoria Group",
-  "generatedAt": "2026-12-29T10:12:35.174Z",
+  "generatedAt": "2026-12-29T22:14:29.823Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10472,
-  "avgDurationMs": 10472,
+  "durationMs": 10760,
+  "avgDurationMs": 10760,
   "durationHistory": [
-    10472
+    10760
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://vistoria.ch/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html",
       "source": "Vistoria Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:12:25.469Z",
+      "crawledAt": "2026-12-29T22:14:19.812Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 225000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T10:12:25.469Z",
+      "validThrough": "2027-03-05T22:14:19.812Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
