@@ -41,7 +41,10 @@ describe('salary section of the profession pages', () => {
 
 describe('minimum wages of the electrical trade', () => {
   it('covers the four years of the decree in every row and never goes down', () => {
-    for (const row of Object.values(ELECTRICAL_TRADE_MINIMUMS)) {
+    const { teamLeader, ...steppedRows } = ELECTRICAL_TRADE_MINIMUMS;
+    // The decree gives the team leader one amount, with no step for experience.
+    expect(teamLeader.start).toEqual([5600, 5700, 5700, 5800]);
+    for (const row of Object.values(steppedRows)) {
       for (const step of [row.start, row.experienced]) {
         expect(step).toHaveLength(ELECTRICAL_TRADE_YEARS.length);
         expect([...step].sort((a, b) => a - b)).toEqual([...step]);
@@ -50,13 +53,21 @@ describe('minimum wages of the electrical trade', () => {
     }
   });
 
+  it.each([
+    ['it', 'Responsabile di team'], ['en', 'Team leader'], ['de', 'Teamleiter'], ['fr', 'Chef de chantier'],
+  ] as const)('includes the team leader of the decree (%s)', (locale, category) => {
+    const line = (year: number) => professionPayScaleParagraphs(locale, 'elettricista', 'x', year).find((p) => p.startsWith(`**${category}`));
+    expect(amounts(line(2026) ?? '')).toEqual([5600, 5700]);
+    expect(amounts(line(2027) ?? '')).toEqual([5700]);
+  });
+
   it.each(PROFESSION_LOCALES)('states the amounts of the year with the decree (%s)', (locale) => {
     const text = (year: number) => professionPayScaleParagraphs(locale, 'elettricista', 'x', year).join('\n');
     // A page built in December is read in January: the next year is there when it changes.
-    expect(amounts(text(2026))).toEqual([4500, 4600, 5000, 5100, 4300, 4400, 4700, 4800, 4300, 4400, 4600, 4700, 4200, 4300, 4500, 4600]);
-    expect(amounts(text(2027))).toEqual([4600, 5100, 4400, 4800, 4400, 4700, 4300, 4600]);
+    expect(amounts(text(2026))).toEqual([5600, 5700, 4500, 4600, 5000, 5100, 4300, 4400, 4700, 4800, 4300, 4400, 4600, 4700, 4200, 4300, 4500, 4600]);
+    expect(amounts(text(2027))).toEqual([5700, 4600, 5100, 4400, 4800, 4400, 4700, 4300, 4600]);
     expect(text(2027)).not.toContain('2028');
-    expect(amounts(text(2029))).toEqual([4700, 5200, 4500, 4900, 4500, 4800, 4400, 4700]);
+    expect(amounts(text(2029))).toEqual([5800, 4700, 5200, 4500, 4900, 4500, 4800, 4400, 4700]);
     expect(text(2026)).toContain(`](${ELECTRICAL_TRADE_DECREE_URL[locale]})`);
     expect(professionPayScaleParagraphs(locale, 'elettricista', 'x', 2030)).toEqual([]);
   });

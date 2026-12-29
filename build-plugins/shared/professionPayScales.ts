@@ -21,6 +21,8 @@ const chf = (locale: ProfessionLocale, amount: number): string => `CHF ${amount.
  */
 export const ELECTRICAL_TRADE_YEARS = [2026, 2027, 2028, 2029] as const;
 export const ELECTRICAL_TRADE_MINIMUMS = {
+  /** One amount only: the table has no step for years of experience. */
+  teamLeader: { start: [5600, 5700, 5700, 5800] },
   installer: { start: [4500, 4600, 4600, 4700], experienced: [5000, 5100, 5100, 5200] },
   assembler: { start: [4300, 4400, 4400, 4500], experienced: [4700, 4800, 4800, 4900] },
   otherTraining: { start: [4300, 4400, 4400, 4500], experienced: [4600, 4700, 4700, 4800] },
@@ -54,11 +56,13 @@ function electricianParagraphs(locale: ProfessionLocale, year: number): string[]
   const index = ELECTRICAL_TRADE_YEARS.findIndex((candidate) => candidate === year);
   // Outside the years of the decree there is no minimum to state.
   if (index < 0) return [];
-  const at = (row: keyof typeof ELECTRICAL_TRADE_MINIMUMS, step: 'start' | 'experienced') =>
+  const at = (row: Exclude<keyof typeof ELECTRICAL_TRADE_MINIMUMS, 'teamLeader'>, step: 'start' | 'experienced') =>
     amountsByYear(locale, ELECTRICAL_TRADE_MINIMUMS[row][step], index);
+  const teamLeader = amountsByYear(locale, ELECTRICAL_TRADE_MINIMUMS.teamLeader.start, index);
   const url = ELECTRICAL_TRADE_DECREE_URL[locale];
   if (locale === 'it') return [
     'Per gli elettricisti esistono anche i minimi di contratto. Il CCL del ramo svizzero elettrico è obbligatorio per le aziende che rientrano nel suo campo di applicazione, in tutta la Svizzera tranne Ginevra e Vallese: vale quindi anche in Ticino. Gli importi sono lordi al mese per il tempo pieno. La tredicesima, una mensilità intera, è in più.',
+    `**Responsabile di team con certificato d’esame EIT.Swiss, o con equivalenza riconosciuta nel contratto dal datore di lavoro:** ${teamLeader}.`,
     `**Installatore elettricista AFC, o titolo estero con equivalenza ESTI/SEFRI:** ${at('installer', 'start')}. Dal 1° gennaio dopo un anno intero di esperienza nel ramo in Svizzera: ${at('installer', 'experienced')}.`,
     `**Elettricista di montaggio AFC, o titolo estero con equivalenza ESTI/SEFRI:** ${at('assembler', 'start')}. Dopo l’anno di esperienza: ${at('assembler', 'experienced')}.`,
     `**Titolo scolastico professionale o formazione tecnica estera nel settore elettrico:** ${at('otherTraining', 'start')}. Dopo l’anno di esperienza: ${at('otherTraining', 'experienced')}.`,
@@ -66,6 +70,7 @@ function electricianParagraphs(locale: ProfessionLocale, year: number): string[]
   ];
   if (locale === 'en') return [
     'Electricians also have minimum wages set by agreement. The collective agreement for the Swiss electrical trade is binding on every company within its scope, across Switzerland except Geneva and Valais, so it applies in Ticino too. The amounts are gross per month for a full-time job. The 13th salary, one full month, comes on top.',
+    `**Team leader with the EIT.Swiss examination certificate, or with an equivalence recognised by the employer in the contract:** ${teamLeader}.`,
     `**Electrical installer with the Swiss AFC certificate, or a foreign qualification recognised as equivalent by ESTI/SERI:** ${at('installer', 'start')}. From 1 January after one full year of experience in the trade in Switzerland: ${at('installer', 'experienced')}.`,
     `**Assembly electrician with the AFC certificate, or a foreign qualification recognised as equivalent by ESTI/SERI:** ${at('assembler', 'start')}. After the year of experience: ${at('assembler', 'experienced')}.`,
     `**Vocational school qualification or foreign technical training in the electrical field:** ${at('otherTraining', 'start')}. After the year of experience: ${at('otherTraining', 'experienced')}.`,
@@ -73,6 +78,7 @@ function electricianParagraphs(locale: ProfessionLocale, year: number): string[]
   ];
   if (locale === 'de') return [
     'Für Elektriker gibt es zusätzlich vertragliche Mindestlöhne. Der GAV der Schweizerischen Elektrobranche ist für alle Betriebe in seinem Geltungsbereich verbindlich, in der ganzen Schweiz ausser Genf und Wallis, also auch im Tessin. Die Beträge sind Bruttolöhne pro Monat bei Vollzeit. Der 13. Monatslohn, ein ganzer Monatslohn, kommt dazu.',
+    `**Teamleiter mit Prüfungszertifikat EIT.Swiss oder mit einer vom Arbeitgeber vertraglich anerkannten Gleichwertigkeit:** ${teamLeader}.`,
     `**Elektroinstallateur EFZ oder ausländischer Abschluss mit Gleichwertigkeitsbestätigung ESTI/SBFI:** ${at('installer', 'start')}. Ab dem 1. Januar nach einem vollen Jahr Branchenerfahrung in der Schweiz: ${at('installer', 'experienced')}.`,
     `**Montage-Elektriker EFZ oder ausländischer Abschluss mit Gleichwertigkeitsbestätigung ESTI/SBFI:** ${at('assembler', 'start')}. Nach dem Jahr Erfahrung: ${at('assembler', 'experienced')}.`,
     `**Schulischer Berufsabschluss oder ausländische technische Ausbildung im Elektrobereich:** ${at('otherTraining', 'start')}. Nach dem Jahr Erfahrung: ${at('otherTraining', 'experienced')}.`,
@@ -80,6 +86,7 @@ function electricianParagraphs(locale: ProfessionLocale, year: number): string[]
   ];
   return [
     'Pour les électriciens, il existe aussi des salaires minimaux conventionnels. La CCT de la branche suisse de l’électricité s’impose à toutes les entreprises de son champ d’application, dans toute la Suisse sauf Genève et le Valais : elle vaut donc aussi au Tessin. Les montants sont bruts, par mois, à plein temps. Le 13e salaire, un mois entier, s’y ajoute.',
+    `**Chef de chantier avec certificat d’examen EIT.Swiss, ou avec une équivalence reconnue par contrat par l’employeur :** ${teamLeader}.`,
     `**Installateur-électricien CFC, ou titre étranger avec équivalence ESTI/SEFRI :** ${at('installer', 'start')}. Dès le 1er janvier après une année entière d’expérience dans la branche en Suisse : ${at('installer', 'experienced')}.`,
     `**Électricien de montage CFC, ou titre étranger avec équivalence ESTI/SEFRI :** ${at('assembler', 'start')}. Après l’année d’expérience : ${at('assembler', 'experienced')}.`,
     `**Diplôme professionnel scolaire ou formation technique étrangère dans l’électricité :** ${at('otherTraining', 'start')}. Après l’année d’expérience : ${at('otherTraining', 'experienced')}.`,
