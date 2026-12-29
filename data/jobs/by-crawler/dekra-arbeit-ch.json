@@ -1,7 +1,7 @@
 {
   "crawlerKey": "dekra-arbeit-ch",
-  "assembledAt": "2026-12-28T22:33:14.176Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T22:32:47.159Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "dekra-arbeit-ch-0d6d3f25e0b2",
@@ -34,7 +34,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-automatiker-job-in-landquart/1b5ecbda-cc68-4ba4-880f-75618d005a78?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.174Z",
+      "crawledAt": "2026-12-29T22:32:36.376Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -67,11 +67,11 @@
           "elektroinstallateur-automatiker-m-w-d-landquart-graubunden-dekra-arbeit-ch-ch",
           "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart"
         ],
-        "fr": [
-          "elektroinstallateur-automatiker-m-w-d-landquart-graubunden-dekra-arbeit-ch-ch",
+        "de": [
           "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart"
         ],
-        "de": [
+        "fr": [
+          "elektroinstallateur-automatiker-m-w-d-landquart-graubunden-dekra-arbeit-ch-ch",
           "installatore-trice-elettrico-a-automatiker-m-w-d-dekra-arbeit-schweiz-ag-landquart"
         ]
       },
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:33:02.174Z",
+      "validThrough": "2027-03-21T22:32:36.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.173Z",
+      "crawledAt": "2026-12-29T22:32:36.375Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:33:02.173Z",
+      "validThrough": "2027-03-22T22:32:36.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.173Z",
+      "crawledAt": "2026-12-29T22:32:36.375Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:33:02.173Z",
+      "validThrough": "2027-03-18T22:32:36.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.172Z",
+      "crawledAt": "2026-12-29T22:32:36.374Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -355,7 +355,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:33:02.172Z",
+      "validThrough": "2027-03-07T22:32:36.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.171Z",
+      "crawledAt": "2026-12-29T22:32:36.373Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -445,7 +445,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T22:33:02.171Z",
+      "validThrough": "2027-03-20T22:32:36.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -479,7 +479,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.171Z",
+      "crawledAt": "2026-12-29T22:32:36.373Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -536,7 +536,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:33:02.171Z",
+      "validThrough": "2027-03-07T22:32:36.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -570,7 +570,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.170Z",
+      "crawledAt": "2026-12-29T22:32:36.372Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -622,7 +622,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T22:33:02.170Z",
+      "validThrough": "2027-03-13T22:32:36.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -656,7 +656,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:02.167Z",
+      "crawledAt": "2026-12-29T22:32:36.369Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -714,7 +714,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:33:02.167Z",
+      "validThrough": "2027-03-11T22:32:36.369Z",
       "validThroughSource": "last-observed-window"
     }
   ]
