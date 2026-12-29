@@ -25,6 +25,7 @@
 
 import { CALC_HREF as SHARED_CALC_HREF } from './calcHref';
 import { FX_HREF, HEALTH_HREF } from './comparatorHref';
+import { SALARY_ESTIMATE_SUFFIX } from './salaryEstimateSuffix';
 
 export type ListingProseLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -37,7 +38,7 @@ interface ListingProseVariant {
   crossLinks: string;
   /** 3-FAQ block; rendered as <details><summary>. */
   faq: ReadonlyArray<{ question: string; answer: string }>;
-  /** Optional "scenario walk-through" tied to a numeric reference (page number). */
+  /** Practical example using inputs the reader can verify. */
   scenario: string;
 }
 
@@ -95,259 +96,255 @@ const HEALTH_LABEL: Record<ListingProseLocale, string> = {
 };
 
 // ── Variant table ───────────────────────────────────────────────────
-// Three variants per locale; rotated by `(pageNum - 1) % 3` so each
-// paginated page receives different prose. The recency hubs receive
-// variant 0 (last-3-days) and variant 1 (since-yesterday). Each variant
-// covers a distinct angle so even the most-thorough crawler does not
-// see template duplication.
+// Three angles per locale: compare pay, plan the commute, prepare an application.
 
 const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> = {
   it: [
     {
-      methodology: 'Le offerte di lavoro qui elencate sono ordinate dalla più recente alla meno recente, sulla base della data di pubblicazione (o dell\'ultima rotazione del crawler quando l\'azienda non espone una data esplicita). I nostri pipeline interrogano ogni giorno i principali portali ticinesi: il Job Center cantonale, JobUp, JobScout24, gli ATS di banche, ospedali e fiduciarie, oltre alle pagine carriere dei datori di lavoro storici della piazza luganese e mendrisiotta. Ogni offerta passa un controllo di deduplicazione su titolo+azienda+luogo prima di apparire in pagina.',
-      context: 'Per chi vive in Italia con permesso G, ogni annuncio in Ticino va valutato al netto dell’imposta alla fonte trattenuta dal datore di lavoro svizzero, dei contributi AVS/AI/IPG (5,3 %) e della LPP, che varia con l’età. I nuovi frontalieri fiscali dichiarano lo stipendio anche in Italia, con un credito per l’imposta svizzera; i vecchi frontalieri dell’articolo 9 pagano le imposte su quello stipendio solo in Svizzera. Il netto reale dipende anche dal tasso di cambio del giorno e dalle spese di pendolarismo (carburante, autostrada, pedaggi).',
-      crossLinks: `Prima di candidarti consigliamo due passaggi rapidi: simula lo stipendio netto con il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> per capire se l\'offerta ha senso rispetto al tuo lavoro attuale, e verifica il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a> per impostare il bonifico CHF→EUR al cambio più conveniente. Se l\'azienda offre opzioni LAMal, confronta i premi nel <a class="s-IjpSYt" href="${HEALTH_HREF.it}">${HEALTH_LABEL.it}</a>.`,
+      methodology: 'Raccogliamo offerte dai siti e dalle pagine carriera dei datori di lavoro, da Job-Room della SECO e dal portale dei concorsi del Cantone Ticino. Per leggere un annuncio insieme alla sua fonte, cerca il titolo e il nome del datore. Controlla che la sede citata nella descrizione corrisponda al luogo in cui lavoreresti.',
+      context: 'Per confrontare due retribuzioni, parti dal lordo annuo e dalla percentuale di impiego. Chiedi quante mensilità sono previste e quali importi dipendono da turni o premi. Se vivi in Italia e rientri nel regime dei nuovi frontalieri, si applica la tassazione concorrente. La Svizzera trattiene l’imposta alla fonte e l’Italia tassa lo stipendio, riconoscendo un credito per l’imposta pagata in Svizzera secondo le regole applicabili. Tieni separate le spese del tragitto quando confronti il budget con quello del tuo lavoro attuale.',
+      crossLinks: `Se hai un lordo indicato nell’offerta, prova il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a>. Con il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a> puoi valutare quanto cambia il budget in euro quando converti il salario.`,
       faq: [
         {
-          question: 'Ogni quanto vengono aggiornate le offerte?',
-          answer: 'Ogni giorno: il crawler legge i principali portali svizzeri e le pagine carriera delle aziende. La data visibile è quella di pubblicazione originale, non quella della scansione, così sai quanto è "fresca" l\'offerta.',
+          question: 'Come confronto un lordo mensile con uno annuo?',
+          answer: 'Chiedi quante mensilità sono comprese e quali componenti sono fisse. Riporta entrambi gli importi allo stesso periodo e confronta il carico orario.',
         },
         {
-          question: 'Posso filtrare solo le offerte con permesso G ammesso?',
-          answer: 'La maggioranza dei datori di lavoro ticinesi accetta candidati frontalieri di default — fanno eccezione alcuni ruoli sensibili in banche cantonali e amministrazione pubblica. Quando l\'annuncio specifica "solo residenti CH" lo segnaliamo nel testo della scheda; in assenza di vincolo esplicito, candidati senza esitare.',
+          question: 'Che cosa significa la dicitura accanto allo stipendio?',
+          answer: `Se la scheda mostra ${SALARY_ESTIMATE_SUFFIX.it}, il compenso è stimato. Chiedi al datore quale fascia è prevista per il ruolo e se include le indennità.`,
         },
         {
-          question: 'Le offerte includono lo stipendio?',
-          answer: 'Quando il datore di lavoro pubblica una forchetta CHF, la mostriamo in tutte le schede e nelle pagine dettaglio. Quando non è pubblicata, il nostro modello stima un range basato su qualifica, settore e cantone usando i dati ufficiali UST (Ufficio federale di statistica).',
+          question: 'Quali dati mi servono per una stima del netto?',
+          answer: 'Tieni a portata di mano il lordo, il luogo di lavoro e il comune di residenza. Verifica il regime fiscale applicabile e chiedi quali trattenute compariranno in busta paga.',
         },
       ],
-      scenario: 'Esempio pratico: un quadro IT con offerta CHF 8\'500 lordi/mese a Lugano. Imposta alla fonte ~13 % (~CHF 1\'105), AVS/AI/IPG 5,3 % (~CHF 450), LPP ~7 % (~CHF 595). Netto svizzero ~CHF 6\'350, prima delle altre trattenute previste dal contratto. Un nuovo frontaliere mette in conto anche l’imposta italiana, ridotta dal credito per quella svizzera; per un vecchio frontaliere dell’articolo 9 l’imposizione resta solo svizzera.',
+      scenario: 'Se un’offerta indica il lordo mensile e l’altra quello annuo, chiedi il totale annuo fisso per entrambe. Confronta poi il netto stimato e tieni a parte le spese che cambierebbero con il nuovo lavoro.',
     },
     {
-      methodology: 'Questa pagina è una vetrina paginata: ogni 50 annunci vengono raccolti in una pagina separata per non saturare la prima vista, mantenendo i tempi di caricamento sotto i 2 secondi anche su connessione 4G dal valico di Chiasso o Stabio. La numerazione progressiva riflette la profondità temporale: pagine basse = offerte più recenti, pagine alte = offerte ancora valide ma pubblicate qualche settimana fa. Un\'offerta resta in elenco finché la troviamo aperta sul sito del datore; quando sparisce dalla fonte la togliamo, per evitare candidature su posizioni già chiuse.',
-      context: 'Lavorare in Ticino come frontaliere significa anche pianificare il pendolarismo: i carichi di traffico ai valichi di Brogeda, Stabio-Gaggiolo e Ponte Tresa variano molto tra picco mattutino (06:30-08:00) e fascia di rientro (16:30-19:00). Una scelta consapevole dell\'azienda — Lugano vs Mendrisio vs Bellinzona — può cambiare il tempo di percorrenza giornaliero di 30-45 minuti, equivalenti a 5-8 ore alla settimana di vita riavute. Le offerte qui elencate riportano sempre il comune di lavoro per facilitare questa valutazione.',
-      crossLinks: `Per pianificare il budget mensile reale combina il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> con il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a>: la differenza tra cambio interbancario e cambio retail di una banca italiana può costare fino a 2 % all\'anno sullo stipendio. Per la scelta cassa malati, il nostro <a class="s-IjpSYt" href="${HEALTH_HREF.it}">${HEALTH_LABEL.it}</a> mostra i premi LAMal per comune ticinese.`,
+      methodology: 'Per tornare a un’offerta che ti interessa, annota titolo, sede e nome del datore di lavoro. Su una pagina dedicata alle offerte recenti, usa il periodo come primo filtro e controlla la scadenza o le istruzioni nella fonte quando prepari la candidatura. Sulle pagine successive puoi proseguire il confronto con altri annunci.',
+      context: 'Quando scegli fra due sedi in Ticino, prova a ricostruire il percorso da casa al posto di lavoro. Il comune è un punto di partenza. L’indirizzo esatto, gli orari dei turni e l’ultimo tratto a piedi possono cambiare la scelta fra auto e mezzi pubblici. Chiedi anche in quali giorni devi essere in sede.',
+      crossLinks: `Confronta lo stipendio stimato nel <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> e valuta a parte il costo del tragitto. Se il tuo budget è in euro, controlla anche il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a>.`,
       faq: [
         {
-          question: 'Qual è la differenza tra le pagine "ultimi 3 giorni" e "da ieri"?',
-          answer: 'La pagina "ultimi 3 giorni" raccoglie tutte le offerte pubblicate nelle ultime 72 ore — utile per chi monitora settimanalmente. La pagina "da ieri" mostra solo le offerte delle ultime 24 ore, pensata per chi vuole essere tra i primi a candidarsi prima che la concorrenza saturi la posizione.',
+          question: 'Come verifico se il tragitto è compatibile con i turni?',
+          answer: 'Controlla il percorso negli orari in cui viaggeresti. Con i mezzi pubblici verifica coincidenze e ultima corsa. In auto considera anche parcheggio e attesa al valico.',
         },
         {
-          question: 'Come gestite gli annunci duplicati pubblicati da più portali?',
-          answer: 'Ogni offerta riceve una chiave di deduplicazione composta da titolo normalizzato + azienda + comune. Quando lo stesso ruolo appare su JobScout24 e sul sito carriere aziendali, prevale la fonte ufficiale del datore di lavoro (link diretto, dati più freschi). I duplicati vengono accorpati prima della pubblicazione.',
+          question: 'Quali costi inserisco nel confronto mensile?',
+          answer: 'Conta i giorni in sede e i viaggi di andata e ritorno. Considera carburante, pedaggi, parcheggio e manutenzione oppure abbonamento e biglietti per le tratte aggiuntive.',
         },
         {
-          question: 'Posso ricevere una notifica quando esce un\'offerta nuova?',
-          answer: 'Sì — la sezione Avvisi Lavoro permette di salvare filtri (parola chiave, comune, settore) e ricevere un\'email quando arriva un match. È gratuita e si attiva con il proprio indirizzo email, senza creare un account.',
+          question: 'Che cosa chiedo se il luogo di lavoro è generico?',
+          answer: 'Chiedi l’indirizzo operativo, la frequenza degli spostamenti fra sedi e gli orari di presenza. Se è previsto il telelavoro, chiarisci da dove potrai svolgerlo.',
         },
       ],
-      scenario: 'Scenario di confronto: un\'offerta a Bellinzona vs una equivalente a Lugano per un infermiere. A Bellinzona lo stipendio CHF tende a essere 5-8 % più alto per compensare la distanza dai valichi italiani; a Lugano il pendolarismo è più breve (~25 km dal valico di Brogeda) ma la concorrenza tra candidati è maggiore. Il nostro calcolatore stipendio mostra entrambi gli scenari in tempo reale.',
+      scenario: 'Per confrontare due offerte, prova a pianificare per ciascuna un giorno con ingresso presto e uno con uscita tardi. Usa gli stessi criteri per i due tragitti e verifica anche il rientro in caso di ritardo.',
     },
     {
-      methodology: 'Le aziende monitorate in Ticino si dividono in quattro grandi famiglie: (1) datori di lavoro pubblici — ospedali EOC, USI, amministrazione cantonale, comuni della Città di Lugano; (2) banche e fiduciarie — BancaStato, Raiffeisen, BSI, Cornèr Banca; (3) aziende industriali — La Filanda, Ferrari, Stabio Tech Cluster, manifatturiere del Mendrisiotto; (4) servizi — alberghi del Luganese, ristoranti, retail, ATS specializzati. Ogni famiglia ha cadenze di pubblicazione e ATS diversi (Smartrecruiters, Workday, ATS proprietari) e il nostro pipeline è specializzato per ognuno.',
-      context: 'L\'accordo fiscale Italia-Svizzera in vigore dal 17 luglio 2023 e applicato dal 2024 distingue due regimi. I "vecchi frontalieri" dell\'articolo 9 (attività frontaliera in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un comune entro 20 km dal confine) restano tassati esclusivamente in Svizzera. I "nuovi frontalieri" sono in tassazione concorrente: la Svizzera trattiene fino all\'80% dell\'imposta alla fonte e l\'Italia tassa il reddito con credito d\'imposta e franchigia di 10\'000 EUR. Per questo il comune di residenza e lo status incidono sul netto reale annuale.',
-      crossLinks: `Il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> implementa entrambi i regimi (vecchio + nuovo accordo) e mostra la parte trattenuta in Svizzera e quella dovuta in Italia. Per chi pendola da zona Como/Varese, il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a> confronta i tassi di cambio applicati da banche italiane vs cambia-valute svizzeri vs Wise/Revolut. Il <a class="s-IjpSYt" href="${HEALTH_HREF.it}">${HEALTH_LABEL.it}</a> spiega quando conviene optare per LAMal vs SSN italiano.`,
+      methodology: 'La descrizione dell’offerta aiuta a capire che cosa il datore cerca prima di aprire il modulo di candidatura. Leggi le mansioni e distingui i requisiti obbligatori da quelli preferenziali. Tieni una nota con il titolo esatto, il riferimento dell’annuncio quando c’è e i documenti richiesti.',
+      context: 'Se vivi in Italia e stai valutando un impiego in Ticino, chiedi al datore con chi chiarire la richiesta del permesso e gli adempimenti prima dell’inizio. Controlla la lingua richiesta, gli eventuali documenti per una qualifica professionale e il luogo effettivo di lavoro. Questi dettagli aiutano a capire se puoi iniziare alla data proposta.',
+      crossLinks: `Per organizzare il budget puoi usare il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> e confrontare i premi svizzeri con il <a class="s-IjpSYt" href="${HEALTH_HREF.it}">${HEALTH_LABEL.it}</a>.`,
       faq: [
         {
-          question: 'Sono coperto dal sistema sanitario italiano se lavoro in Ticino?',
-          answer: 'Per default no: come frontaliere sei iscritto alla LAMal svizzera e i tuoi famigliari residenti in Italia possono usare il modello S1 per accedere al SSN. Esiste però il diritto di opzione: se eserciti la "rinuncia LAMal" entro 3 mesi dall\'assunzione, vieni iscritto al SSN italiano pagando un contributo proporzionale al reddito (~7,5 %).',
+          question: 'Come adatto il CV all’offerta?',
+          answer: 'Metti in evidenza le esperienze che corrispondono alle mansioni descritte. Per ciascuna, indica il tuo contributo e un risultato concreto che puoi spiegare durante il colloquio.',
         },
         {
-          question: 'Quanto incide il pendolarismo sul netto reale?',
-          answer: 'Per un\'auto media a benzina che fa 50 km al giorno (es. Como-Lugano andata-ritorno), il costo annuale è circa CHF 2\'400-3\'000 tra carburante, autostrada e usura. Il transit per l\'autostrada svizzera richiede la vignetta annuale (CHF 40). Sommato al rinnovo permesso G (gratuito) e all\'assicurazione frontaliero, sono ~CHF 3\'000/anno da sottrarre al lordo per ottenere il netto reale.',
+          question: 'Che cosa preparo se l’annuncio chiede una qualifica?',
+          answer: 'Prendi nota del titolo richiesto e chiedi quali attestati o traduzioni servono. Se la professione è regolamentata, verifica la procedura presso l’autorità competente.',
         },
         {
-          question: 'L\'offerta scade in pagina o resta online?',
-          answer: 'Le offerte restano online finché l\'azienda non le rimuove dal proprio ATS. Quando rileviamo che il link è 404 o reindirizza a una pagina "posizione chiusa", marchiamo l\'annuncio come `expired` e lo nascondiamo dalla pagina, ma manteniamo l\'URL stabile per i bookmark.',
+          question: 'Che cosa verifico prima di inviare i documenti?',
+          answer: 'Apri la fonte indicata nell’annuncio, cerca il riferimento della posizione e segui le istruzioni del datore. Conserva il titolo, la sede e una copia dei documenti inviati.',
         },
       ],
-      scenario: 'Scenario fiscale: un nuovo frontaliere residente a Como con lordo CHF 90\'000/anno. Imposta alla fonte CH ~14 % = CHF 12\'600. IRPEF italiana sul lordo (al netto franchigia 10\'000 EUR e credito d\'imposta) ≈ EUR 4\'500-6\'000 a saldo, dipendente dagli scaglioni. Confrontalo con un vecchio frontaliere stesso lordo: solo CH 14 %, nessuna IRPEF. Il delta annuo è significativo e va modellato nel calcolatore.',
+      scenario: 'Se l’annuncio distingue tra conoscenze richieste e preferenziali, rileggi il CV in quell’ordine. Collega prima le esperienze ai requisiti obbligatori e annota le domande da fare sulle mansioni e sulla sede.',
     },
   ],
   en: [
     {
-      methodology: 'The job listings on this page are sorted from most recent to oldest, based on the original publication date (or the last crawler refresh when the employer does not expose a date). Our pipeline polls the main Ticino portals daily — the cantonal Job Center, JobUp, JobScout24, the ATS of banks, hospitals and trust companies, plus the careers pages of long-standing Lugano and Mendrisiotto employers. Every listing passes a deduplication check on title+company+location before being published.',
-      context: 'For Italian-resident G-permit holders, every Ticino vacancy must be evaluated after the source tax withheld by the Swiss employer, AVS/AI/IPG contributions (5.3 %) and LPP, which depends on age. New fiscal cross-border workers also declare the salary in Italy, with a credit for the Swiss tax; old cross-border workers under article 9 are taxed on that salary in Switzerland only. True take-home also depends on the day’s exchange rate and on commuting costs (fuel, motorway, tolls).',
-      crossLinks: `Two quick steps before applying: simulate net pay with the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> to see whether the listing improves your current package, and check the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a> to time CHF→EUR transfers at the best rate. If the employer offers LAMal coverage, compare premiums in the <a class="s-IjpSYt" href="${HEALTH_HREF.en}">${HEALTH_LABEL.en}</a>.`,
+      methodology: 'We collect vacancies from employer websites and careers pages, SECO’s Job-Room and the Canton of Ticino’s public vacancies portal. To check a listing against its source, look for the role title and employer name. Confirm that the workplace in the description is where you would actually be based.',
+      context: 'Start a salary comparison with annual gross pay and working hours. Ask how many payments are made each year and whether any amounts depend on shifts or bonuses. If you live in Italy and qualify as a new frontier worker under the agreement, both countries tax your pay. Switzerland withholds tax and Italy taxes the salary, giving credit for the Swiss tax paid under the applicable rules. Keep commuting costs separate when comparing the offer with your current budget.',
+      crossLinks: `If the offer gives gross pay, try the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a>. Use the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a> to see how converting your salary affects your budget in euros.`,
       faq: [
         {
-          question: 'How often are listings updated?',
-          answer: 'Every day: our crawler reads the main Swiss job boards and the employers\' career pages. The visible date is the original publication date — not the crawl timestamp — so you can judge how fresh the role is.',
+          question: 'How do I compare monthly and annual gross pay?',
+          answer: 'Ask how many payments are included and which amounts are fixed. Compare both offers over the same period and check the working hours.',
         },
         {
-          question: 'Can I filter to only G-permit-friendly roles?',
-          answer: 'Most Ticino employers accept cross-border candidates by default. Exceptions are sensitive roles at the cantonal bank and in public administration. When the listing explicitly says "Swiss residents only" we flag it in the card; otherwise apply with confidence.',
+          question: 'What does the label next to the salary mean?',
+          answer: `If the listing shows ${SALARY_ESTIMATE_SUFFIX.en}, the pay figure is an estimate. Ask the employer for the range for the role and whether it includes allowances.`,
         },
         {
-          question: 'Are salaries shown?',
-          answer: 'When the employer publishes a CHF range we display it on the card and detail page. When no salary is listed, our model estimates a range from grade, sector and canton using official Swiss Federal Statistical Office (FSO/UST) data.',
+          question: 'What do I need to estimate take-home pay?',
+          answer: 'Have the gross pay, workplace and municipality of residence ready. Confirm the applicable tax treatment and ask what deductions will appear on your payslip.',
         },
       ],
-      scenario: 'Worked example: an IT manager with a CHF 8,500 monthly gross offer in Lugano. Source tax ~13 % (~CHF 1,105), AVS/AI/IPG 5.3 % (~CHF 450), LPP ~7 % (~CHF 595). Swiss net ~CHF 6,350, before any other deduction in the contract. A new cross-border worker also has to allow for Italian tax, reduced by the credit for the Swiss one; an old cross-border worker under article 9 is taxed in Switzerland only.',
+      scenario: 'If one offer gives monthly gross pay and the other gives annual pay, ask for the fixed annual amount for both. Then compare estimated take-home pay and keep the expenses that would change with the new job separate.',
     },
     {
-      methodology: 'This page is a paginated index: every 50 listings collect into a separate page so the first view stays fast — under 2 seconds on a 4G connection from the Chiasso or Stabio crossings. Page numbers reflect temporal depth: low pages = freshest roles, high pages = still-valid roles posted a few weeks ago. A listing stays here for as long as we find it open on the employer\'s site; once it disappears from the source we delist it, so you are not sent to closed positions.',
-      context: 'Working in Ticino as a cross-border worker also means planning your commute: traffic at the Brogeda, Stabio-Gaggiolo and Ponte Tresa crossings varies sharply between morning peak (06:30-08:00) and evening return (16:30-19:00). Choosing a Lugano vs Mendrisio vs Bellinzona role can change daily commute by 30-45 minutes — equivalent to 5-8 hours per week of life regained. Each listing on this page shows the work municipality so you can factor that in.',
-      crossLinks: `To plan a real monthly budget combine the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> with the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a>: the spread between interbank and Italian-bank retail FX can cost up to 2 % per year on your salary. For health insurance, our <a class="s-IjpSYt" href="${HEALTH_HREF.en}">${HEALTH_LABEL.en}</a> shows LAMal premiums by Ticino municipality.`,
+      methodology: 'To return to a vacancy, note the title, workplace and employer name. On a page of recent listings, use the time window as a first filter and check the deadline or instructions at the source when preparing your application. Continue to the following pages to compare more vacancies.',
+      context: 'When choosing between two workplaces in Ticino, map the journey from home to each site. The municipality is a starting point. The exact address, shift times and final walk may affect whether driving or public transport suits you. Ask which days you would need to be on site.',
+      crossLinks: `Compare estimated pay in the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> and work out travel costs separately. If you budget in euros, also check the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a>.`,
       faq: [
         {
-          question: 'What is the difference between the "last 3 days" and "since yesterday" pages?',
-          answer: 'The "last 3 days" hub aggregates every listing from the past 72 hours — useful for weekly monitoring. The "since yesterday" page shows only the last 24 hours, designed for candidates who want to apply before the role gets saturated.',
+          question: 'How can I tell whether the commute fits my shifts?',
+          answer: 'Check the route at the times you would actually travel. For public transport, check connections and the last service. For driving, allow for parking and the border crossing.',
         },
         {
-          question: 'How are duplicate listings handled across portals?',
-          answer: 'Each listing gets a deduplication key built from a normalised title + company + municipality. When the same role appears on JobScout24 and on the company\'s own careers page, the official employer source wins (direct link, fresher data). Duplicates are merged before publication.',
+          question: 'Which costs belong in the monthly comparison?',
+          answer: 'Count days on site and return journeys. Include fuel, tolls, parking and maintenance, or a travel pass and tickets for additional legs.',
         },
         {
-          question: 'Can I get notified when a new listing matches my filters?',
-          answer: 'Yes — the Job Alerts section lets you save filters (keyword, municipality, sector) and receive an email when a match arrives. It is free and uses your email address only — no account creation required.',
+          question: 'What if the workplace is only given in general terms?',
+          answer: 'Ask for the worksite address, how often you would travel between sites and when you need to be there. If remote work is offered, clarify where you can do it from.',
         },
       ],
-      scenario: 'Comparison scenario: a nurse role in Bellinzona vs an equivalent in Lugano. Bellinzona salaries tend to be 5-8 % higher to compensate for the distance from Italian crossings; Lugano cuts the daily commute (~25 km from Brogeda) but candidate competition is denser. Our salary calculator models both scenarios in real time.',
+      scenario: 'For each offer, plan a day with an early start and a day with a late finish. Use the same criteria for each journey and check how you would get home if delayed.',
     },
     {
-      methodology: 'Ticino employers cluster into four families: (1) public-sector — EOC hospitals, USI university, cantonal administration, City of Lugano; (2) banks and trust companies — BancaStato, Raiffeisen, BSI, Cornèr Banca; (3) industrial — La Filanda, Ferrari, the Stabio Tech Cluster, Mendrisiotto manufacturers; (4) services — Lugano-area hotels, restaurants, retail, specialist staffing agencies. Each family has its own publication cadence and ATS (Smartrecruiters, Workday, proprietary), and our pipeline is tuned per source.',
-      context: 'The Italy-Switzerland tax agreement, in force since 17 July 2023 and applied from 2024, sets two regimes. "Old" cross-border workers under Article 9 (cross-border work in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality within 20 km of the border) stay taxed exclusively in Switzerland. "New" cross-border workers are under concurrent taxation: Switzerland withholds up to 80% of the source tax and Italy taxes the income with a tax credit and a 10,000 EUR allowance. So municipality of residence and status both affect effective annual net.',
-      crossLinks: `The <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> implements both regimes (old + new agreement) and shows what is withheld in Switzerland and what is due in Italy. For commuters from Como or Varese, the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a> compares rates from Italian banks vs Swiss bureaus de change vs Wise/Revolut. The <a class="s-IjpSYt" href="${HEALTH_HREF.en}">${HEALTH_LABEL.en}</a> covers when LAMal beats the Italian SSN.`,
+      methodology: 'A vacancy description can show what the employer is looking for before you open the application form. Read the duties and distinguish required qualifications from preferred ones. Note the exact title, any vacancy reference and the documents requested.',
+      context: 'If you live in Italy and are considering a job in Ticino, ask the employer whom to contact about the permit and the steps before starting. Check the language requirement, any documents needed for a professional qualification and where you would work. These details help you judge whether the proposed start date is realistic.',
+      crossLinks: `To plan your budget, use the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> and compare Swiss insurance premiums with the <a class="s-IjpSYt" href="${HEALTH_HREF.en}">${HEALTH_LABEL.en}</a>.`,
       faq: [
         {
-          question: 'Am I covered by the Italian health system if I work in Ticino?',
-          answer: 'By default no: as a cross-border worker you join LAMal in Switzerland, and your Italian-resident family members can use the S1 form to access the Italian SSN. There is a right of option: by exercising "LAMal opt-out" within 3 months of hiring, you stay on the Italian SSN paying an income-proportional contribution (~7.5 %).',
+          question: 'How can I tailor my CV to the vacancy?',
+          answer: 'Highlight experience relevant to the duties. Describe your contribution and a concrete result you can discuss in the interview.',
         },
         {
-          question: 'How much does the commute eat into net pay?',
-          answer: 'For a mid-size petrol car covering 50 km/day (e.g. Como-Lugano return), annual cost is roughly CHF 2,400-3,000 across fuel, motorway and wear. The Swiss motorway vignette costs CHF 40/year. Plus G-permit renewal (free) and the cross-border driver insurance, you subtract ~CHF 3,000/year from gross to get true net.',
+          question: 'What should I prepare if a qualification is required?',
+          answer: 'Note the qualification and ask what certificates or translations are needed. For a regulated profession, check the procedure with the responsible authority.',
         },
         {
-          question: 'Do listings expire or stay online?',
-          answer: 'Listings stay online while the employer keeps them on its ATS. When we detect a 404 or a "position closed" redirect, we mark the listing `expired` and hide it from the page — but the URL stays stable for bookmarks.',
+          question: 'What should I check before sending documents?',
+          answer: 'Open the listed source, find the vacancy reference and follow the employer’s instructions. Keep the title, workplace and a copy of the documents you sent.',
         },
       ],
-      scenario: 'Tax scenario: a new cross-border worker resident in Como, gross CHF 90,000/year. CH source tax ~14 % = CHF 12,600. Italian IRPEF on gross (after 10,000 EUR allowance and tax credit) ≈ EUR 4,500-6,000 settlement, depending on bracket. Compare with an "old" cross-border worker on the same gross: only CH 14 %, no IRPEF. The annual delta is material and should be modelled in the calculator.',
+      scenario: 'If the listing separates essential and preferred skills, review your CV in that order. Match your experience to the essential requirements first, then note questions about the role and workplace.',
     },
   ],
   de: [
     {
-      methodology: 'Die hier aufgeführten Stellen sind chronologisch sortiert — vom neuesten zum ältesten Eintrag — basierend auf dem ursprünglichen Veröffentlichungsdatum (oder dem letzten Crawler-Lauf, wenn der Arbeitgeber kein Datum nennt). Unsere Pipeline fragt täglich die wichtigsten Tessiner Portale ab: das kantonale Job Center, JobUp, JobScout24, die ATS von Banken, Spitälern und Treuhandbüros sowie die Karriereseiten der traditionellen Arbeitgeber im Raum Lugano und Mendrisio. Jeder Eintrag durchläuft vor der Veröffentlichung eine Deduplizierung über Titel + Unternehmen + Ort.',
-      context: 'Für in Italien wohnhafte Grenzgänger mit G-Bewilligung zählt bei jeder Tessiner Stelle der Lohn nach der vom Schweizer Arbeitgeber einbehaltenen Quellensteuer, den AHV/IV/EO-Beiträgen (5,3 %) und der BVG, die vom Alter abhängt. Neue steuerliche Grenzgänger deklarieren den Lohn auch in Italien und erhalten eine Anrechnung der Schweizer Steuer; alte Grenzgänger nach Artikel 9 versteuern diesen Lohn nur in der Schweiz. Der reale Nettobetrag hängt auch vom Tageskurs CHF/EUR und von den Pendelkosten (Treibstoff, Autobahn, Mautgebühren) ab.',
-      crossLinks: `Zwei schnelle Schritte vor der Bewerbung: Netto-Lohn mit dem <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> simulieren, um zu sehen, ob das Angebot Ihren aktuellen Gehalt übertrifft, und den <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a> prüfen, um CHF→EUR-Überweisungen zum besten Tarif zu planen. Wenn der Arbeitgeber LAMal anbietet, die Prämien im <a class="s-IjpSYt" href="${HEALTH_HREF.de}">${HEALTH_LABEL.de}</a> vergleichen.`,
+      methodology: 'Wir sammeln Stellen von Websites und Karriereseiten der Arbeitgeber, von Job-Room des SECO und vom Stellenportal des Kantons Tessin. Wenn Sie ein Inserat mit der Quelle abgleichen möchten, suchen Sie nach Stellenbezeichnung und Arbeitgeber. Prüfen Sie, ob der genannte Standort Ihr tatsächlicher Arbeitsort wäre.',
+      context: 'Vergleichen Sie zuerst den Jahresbruttolohn und das Arbeitspensum. Fragen Sie nach der Anzahl der Lohnzahlungen und danach, welche Beträge von Schichten oder Boni abhängen. Wenn Sie in Italien wohnen und nach dem Abkommen als neuer Grenzgänger gelten, besteuern beide Länder Ihren Lohn. Die Schweiz erhebt Quellensteuer. Italien besteuert den Lohn und rechnet die in der Schweiz gezahlte Steuer nach den geltenden Regeln an. Rechnen Sie die Kosten für den Arbeitsweg separat, wenn Sie Ihr Budget mit dem heutigen vergleichen.',
+      crossLinks: `Wenn ein Angebot den Bruttolohn nennt, nutzen Sie den <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a>. Der <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a> hilft Ihnen zu prüfen, wie sich der Umtausch auf Ihr Budget in Euro auswirkt.`,
       faq: [
         {
-          question: 'Wie oft werden die Stellenangebote aktualisiert?',
-          answer: 'Täglich: Unser Crawler liest die wichtigsten Schweizer Stellenportale und die Karriereseiten der Arbeitgeber. Das angezeigte Datum ist das Original-Veröffentlichungsdatum, nicht der Zeitpunkt des Crawls — so erkennen Sie, wie aktuell die Stelle ist.',
+          question: 'Wie vergleiche ich Monats- und Jahresbruttolohn?',
+          answer: 'Fragen Sie nach der Anzahl der Zahlungen und den festen Lohnbestandteilen. Rechnen Sie beide Angebote auf denselben Zeitraum um und prüfen Sie die Arbeitszeit.',
         },
         {
-          question: 'Kann ich nur G-Bewilligungs-freundliche Stellen filtern?',
-          answer: 'Die meisten Tessiner Arbeitgeber akzeptieren Grenzgänger standardmäßig. Ausnahmen bilden sensitive Funktionen bei der Kantonalbank und in der öffentlichen Verwaltung. Wenn das Inserat ausdrücklich "nur CH-Wohnsitz" verlangt, markieren wir das in der Karte; ansonsten bewerben Sie sich unbesorgt.',
+          question: 'Was bedeutet der Hinweis neben dem Lohn?',
+          answer: `Steht beim Lohn ${SALARY_ESTIMATE_SUFFIX.de}, handelt es sich um einen Schätzwert. Fragen Sie den Arbeitgeber nach der Lohnspanne und ob Zulagen darin enthalten sind.`,
         },
         {
-          question: 'Werden Gehälter angezeigt?',
-          answer: 'Wenn der Arbeitgeber eine CHF-Spanne veröffentlicht, zeigen wir sie auf der Karte und Detailseite. Fehlt die Angabe, schätzt unser Modell eine Spanne aus Position, Branche und Kanton anhand offizieller BFS-Daten (Bundesamt für Statistik).',
+          question: 'Welche Angaben brauche ich für eine Schätzung des Nettolohns?',
+          answer: 'Halten Sie Bruttolohn, Arbeitsort und Wohngemeinde bereit. Prüfen Sie die anwendbare Besteuerung und fragen Sie nach den Abzügen auf der Lohnabrechnung.',
         },
       ],
-      scenario: 'Rechenbeispiel: ein IT-Kaderangestellter mit Bruttoangebot CHF 8\'500/Monat in Lugano. Quellensteuer ~13 % (~CHF 1\'105), AHV/IV/EO 5,3 % (~CHF 450), BVG ~7 % (~CHF 595). Schweizer Netto ~CHF 6\'350, vor weiteren Abzügen gemäss Vertrag. Neue Grenzgänger müssen zusätzlich die italienische Steuer einrechnen, vermindert um die Anrechnung der Schweizer Steuer; alte Grenzgänger nach Artikel 9 werden nur in der Schweiz besteuert.',
+      scenario: 'Nennt ein Angebot den Monatslohn und das andere den Jahreslohn, fragen Sie in beiden Fällen nach dem festen Jahresbetrag. Vergleichen Sie danach die Netto-Schätzungen und berechnen Sie getrennt, welche Ausgaben sich mit der neuen Stelle ändern würden.',
     },
     {
-      methodology: 'Diese Seite ist ein paginierter Index: alle 50 Stellen werden auf einer eigenen Seite gesammelt, damit die erste Ansicht schnell bleibt — unter 2 Sekunden auch über eine 4G-Verbindung an den Übergängen Chiasso oder Stabio. Die Seitenzahl spiegelt die zeitliche Tiefe wider: niedrige Seiten = neueste Stellen, hohe Seiten = noch gültige Stellen vor einigen Wochen. Eine Stelle bleibt in der Liste, solange wir sie auf der Seite des Arbeitgebers offen finden; verschwindet sie dort, entfernen wir sie, um Bewerbungen auf bereits geschlossene Positionen zu vermeiden.',
-      context: 'Als Grenzgänger im Tessin müssen Sie auch das Pendeln planen: das Verkehrsaufkommen an den Übergängen Brogeda, Stabio-Gaggiolo und Ponte Tresa schwankt stark zwischen morgendlicher Spitze (06:30-08:00) und Heimfahrt (16:30-19:00). Die Wahl Lugano vs Mendrisio vs Bellinzona kann den täglichen Pendelweg um 30-45 Minuten verändern — entspricht 5-8 zurückgewonnenen Stunden Lebenszeit pro Woche. Jede Stelle auf dieser Seite zeigt die Arbeitsgemeinde, damit Sie diesen Faktor berücksichtigen können.',
-      crossLinks: `Für ein realistisches Monatsbudget kombinieren Sie den <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> mit dem <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a>: die Differenz zwischen Interbankenkurs und italienischem Bankenkurs kostet bis zu 2 % pro Jahr auf das Gehalt. Zur Krankenkassenwahl zeigt unser <a class="s-IjpSYt" href="${HEALTH_HREF.de}">${HEALTH_LABEL.de}</a> die LAMal-Prämien nach Tessiner Gemeinde.`,
+      methodology: 'Um ein Inserat wiederzufinden, notieren Sie Titel, Arbeitsort und Arbeitgeber. Nutzen Sie bei aktuellen Inseraten den Zeitraum als ersten Filter. Prüfen Sie bei der Vorbereitung der Bewerbung die Frist oder die Hinweise in der Quelle. Auf den folgenden Seiten können Sie weitere Angebote vergleichen.',
+      context: 'Wenn Sie zwischen zwei Arbeitsorten im Tessin wählen, planen Sie den Weg von zu Hause zu jedem Standort. Die Gemeinde ist ein erster Anhaltspunkt. Adresse, Schichtzeiten und der letzte Fussweg können beeinflussen, ob Auto oder ÖV besser passen. Fragen Sie auch, an welchen Tagen Sie vor Ort sein müssen.',
+      crossLinks: `Vergleichen Sie den geschätzten Lohn im <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> und berechnen Sie die Fahrtkosten separat. Wenn Ihr Budget in Euro ist, prüfen Sie auch den <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a>.`,
       faq: [
         {
-          question: 'Was ist der Unterschied zwischen "letzte 3 Tage" und "seit gestern"?',
-          answer: 'Die Seite "letzte 3 Tage" sammelt alle Stellen der letzten 72 Stunden — gut zum wöchentlichen Monitoring. Die Seite "seit gestern" zeigt nur die letzten 24 Stunden — gedacht für schnelle Bewerber, die unter den ersten sein wollen.',
+          question: 'Wie prüfe ich, ob der Arbeitsweg zu meinen Schichten passt?',
+          answer: 'Prüfen Sie die Strecke zu Ihren tatsächlichen Reisezeiten. Achten Sie beim ÖV auf Anschlüsse und die letzte Verbindung, beim Auto auf Parkmöglichkeiten und Grenzübergang.',
         },
         {
-          question: 'Wie werden Duplikate über mehrere Portale hinweg behandelt?',
-          answer: 'Jede Stelle erhält einen Deduplikations-Schlüssel aus normalisiertem Titel + Unternehmen + Gemeinde. Erscheint dieselbe Rolle auf JobScout24 und der Karriereseite des Arbeitgebers, gewinnt die offizielle Quelle (direkter Link, frischere Daten). Duplikate werden vor der Publikation zusammengeführt.',
+          question: 'Welche Kosten gehören in den Monatsvergleich?',
+          answer: 'Zählen Sie die Tage vor Ort und die Hin- und Rückfahrten. Berücksichtigen Sie Treibstoff, Maut, Parken und Unterhalt oder das Abo und Fahrkarten für zusätzliche Strecken.',
         },
         {
-          question: 'Kann ich Benachrichtigungen erhalten, wenn neue Stellen meinen Filtern entsprechen?',
-          answer: 'Ja — der Job-Alert-Bereich erlaubt das Speichern von Filtern (Stichwort, Gemeinde, Branche) und sendet eine E-Mail bei Treffern. Kostenlos, nur per E-Mail-Adresse — kein Konto erforderlich.',
+          question: 'Was frage ich, wenn der Arbeitsort ungenau ist?',
+          answer: 'Fragen Sie nach der Adresse, nach Fahrten zwischen Standorten und nach den Präsenzzeiten. Falls Homeoffice angeboten wird, klären Sie, von wo Sie arbeiten dürfen.',
         },
       ],
-      scenario: 'Vergleichsszenario: eine Pflegestelle in Bellinzona vs eine vergleichbare in Lugano. Bellinzonaer Löhne liegen 5-8 % höher zur Kompensation der Distanz zu den italienischen Übergängen; Lugano verkürzt den täglichen Pendelweg (~25 km von Brogeda), die Bewerberkonkurrenz ist aber höher. Unser Lohnrechner modelliert beide Szenarien in Echtzeit.',
+      scenario: 'Planen Sie für jedes Angebot einen Tag mit frühem Beginn und einen mit spätem Feierabend. Vergleichen Sie die Wege mit denselben Kriterien und prüfen Sie auch die Heimfahrt bei Verspätungen.',
     },
     {
-      methodology: 'Tessiner Arbeitgeber lassen sich in vier Familien gliedern: (1) öffentliche Hand — EOC-Spitäler, Universität USI, Kantonsverwaltung, Stadt Lugano; (2) Banken und Treuhand — BancaStato, Raiffeisen, BSI, Cornèr Banca; (3) Industrie — La Filanda, Ferrari, Stabio Tech Cluster, Mendrisiotto-Industrie; (4) Dienstleistungen — Hotels im Raum Lugano, Restaurants, Retail, spezialisierte Personalvermittler. Jede Familie hat eigene Publikationsrhythmen und ATS (Smartrecruiters, Workday, proprietär) — unsere Pipeline ist pro Quelle abgestimmt.',
-      context: 'Das seit dem 17. Juli 2023 geltende und ab 2024 angewendete Steuerabkommen Italien-Schweiz kennt zwei Regime. "Alte" Grenzgänger nach Artikel 9 (Grenzgängertätigkeit im Tessin, in Graubünden oder im Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde innerhalb von 20 km) bleiben ausschliesslich in der Schweiz besteuert. "Neue" Grenzgänger unterliegen der konkurrierenden Besteuerung: Die Schweiz erhebt bis zu 80% der Quellensteuer, Italien besteuert das Einkommen mit Steueranrechnung und 10\'000-EUR-Freibetrag. Wohnsitzgemeinde und Status beeinflussen daher das jährliche Nettoeinkommen.',
-      crossLinks: `Der <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> implementiert beide Regime (altes + neues Abkommen) und zeigt, was in der Schweiz einbehalten wird und was in Italien geschuldet ist. Für Pendler aus dem Raum Como/Varese vergleicht der <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a> die Kurse italienischer Banken vs Schweizer Wechselstuben vs Wise/Revolut. Der <a class="s-IjpSYt" href="${HEALTH_HREF.de}">${HEALTH_LABEL.de}</a> beschreibt, wann sich LAMal gegenüber dem italienischen SSN lohnt.`,
+      methodology: 'Die Stellenbeschreibung zeigt, was der Arbeitgeber sucht, bevor Sie das Bewerbungsformular öffnen. Lesen Sie die Aufgaben und unterscheiden Sie Muss-Kriterien von erwünschten Qualifikationen. Notieren Sie den genauen Titel, eine allfällige Inseratenummer und die verlangten Unterlagen.',
+      context: 'Wenn Sie in Italien wohnen und eine Stelle im Tessin prüfen, fragen Sie den Arbeitgeber nach der zuständigen Person für Bewilligung und Formalitäten vor Arbeitsbeginn. Klären Sie die verlangte Sprache, Unterlagen zum Berufsabschluss und den tatsächlichen Arbeitsort. Damit können Sie den vorgeschlagenen Eintrittstermin besser einschätzen.',
+      crossLinks: `Für die Budgetplanung können Sie den <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> verwenden und Schweizer Prämien im <a class="s-IjpSYt" href="${HEALTH_HREF.de}">${HEALTH_LABEL.de}</a> vergleichen.`,
       faq: [
         {
-          question: 'Bin ich vom italienischen Gesundheitssystem abgedeckt, wenn ich im Tessin arbeite?',
-          answer: 'Standardmäßig nein: als Grenzgänger sind Sie LAMal-pflichtig in der Schweiz, und Ihre italienisch-residenten Familienmitglieder können über das Formular S1 den italienischen SSN nutzen. Es gibt ein Optionsrecht: durch "LAMal-Verzicht" innerhalb von 3 Monaten nach Anstellung bleiben Sie im italienischen SSN und zahlen einen einkommensproportionalen Beitrag (~7,5 %).',
+          question: 'Wie passe ich meinen Lebenslauf an die Stelle an?',
+          answer: 'Heben Sie Erfahrungen hervor, die zu den Aufgaben passen. Beschreiben Sie Ihren Beitrag und ein konkretes Ergebnis, das Sie im Gespräch erläutern können.',
         },
         {
-          question: 'Wie stark frisst das Pendeln am Netto-Lohn?',
-          answer: 'Für ein mittelgroßes Benzin-Auto mit 50 km/Tag (z.B. Como-Lugano hin/zurück) beträgt der Jahresaufwand rund CHF 2\'400-3\'000 für Treibstoff, Autobahn und Verschleiß. Die Schweizer Autobahnvignette kostet CHF 40/Jahr. Plus G-Bewilligungs-Erneuerung (kostenlos) und Grenzgänger-Versicherung — insgesamt ziehen Sie ~CHF 3\'000/Jahr vom Brutto ab, um das echte Netto zu erhalten.',
+          question: 'Was bereite ich vor, wenn ein Abschluss verlangt wird?',
+          answer: 'Notieren Sie den verlangten Abschluss und fragen Sie nach Zeugnissen oder Übersetzungen. Prüfen Sie bei einem reglementierten Beruf das Verfahren bei der zuständigen Stelle.',
         },
         {
-          question: 'Verfallen die Stellenangebote oder bleiben sie online?',
-          answer: 'Die Stellen bleiben online, solange der Arbeitgeber sie auf seinem ATS hält. Wenn wir einen 404 oder "Position geschlossen"-Redirect erkennen, markieren wir den Eintrag `expired` und blenden ihn aus — der URL bleibt aber stabil für Lesezeichen.',
+          question: 'Was prüfe ich vor dem Versand der Unterlagen?',
+          answer: 'Öffnen Sie die angegebene Quelle, suchen Sie die Referenz der Stelle und folgen Sie den Hinweisen des Arbeitgebers. Bewahren Sie Titel, Arbeitsort und eine Kopie der versandten Unterlagen auf.',
         },
       ],
-      scenario: 'Steuerszenario: ein neuer Grenzgänger mit Wohnsitz Como, Brutto CHF 90\'000/Jahr. CH-Quellensteuer ~14 % = CHF 12\'600. Italienische IRPEF auf Brutto (nach 10\'000-EUR-Freibetrag und Steuerguthaben) ≈ EUR 4\'500-6\'000 Saldo, je nach Stufe. Vergleich mit altem Grenzgänger gleiches Brutto: nur CH 14 %, keine IRPEF. Der Jahresunterschied ist erheblich und sollte im Rechner modelliert werden.',
+      scenario: 'Wenn das Inserat Muss-Kriterien und erwünschte Kenntnisse trennt, prüfen Sie Ihren Lebenslauf in dieser Reihenfolge. Ordnen Sie zuerst Ihre Erfahrung den Muss-Kriterien zu und notieren Sie dann Fragen zu Aufgaben und Arbeitsort.',
     },
   ],
   fr: [
     {
-      methodology: 'Les offres d\'emploi listées sont triées de la plus récente à la plus ancienne, selon la date de publication d\'origine (ou la dernière rotation du crawler quand l\'employeur n\'expose pas de date). Notre pipeline interroge chaque jour les principaux portails tessinois : le Job Center cantonal, JobUp, JobScout24, les ATS des banques, hôpitaux et fiduciaires, ainsi que les pages carrières des employeurs historiques de Lugano et du Mendrisiotto. Chaque offre passe un contrôle de déduplication titre + entreprise + commune avant publication.',
-      context: 'Pour les frontaliers résidant en Italie avec un permis G, chaque poste tessinois doit être évalué après l’impôt à la source retenu par l’employeur suisse, les cotisations AVS/AI/APG (5,3 %) et la LPP, variable selon l’âge. Les nouveaux frontaliers fiscaux déclarent aussi ce salaire en Italie, avec un crédit pour l’impôt suisse ; les anciens frontaliers de l’article 9 ne paient l’impôt sur ce salaire qu’en Suisse. Le net réel dépend aussi du taux de change du jour et des frais de trajet (carburant, autoroute, péages).',
-      crossLinks: `Deux étapes rapides avant de postuler : simuler le net avec le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> pour vérifier si le poste améliore votre situation, et consulter le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> pour planifier les transferts CHF→EUR au meilleur taux. Si l\'employeur propose une couverture LAMal, comparez les primes dans le <a class="s-IjpSYt" href="${HEALTH_HREF.fr}">${HEALTH_LABEL.fr}</a>.`,
+      methodology: 'Nous recueillons les offres sur les sites et les pages carrières des employeurs, sur Job-Room du SECO et sur le portail des postes mis au concours par le canton du Tessin. Pour vérifier une annonce à la source, recherchez l’intitulé et le nom de l’employeur. Confirmez que le lieu indiqué correspond à votre futur site de travail.',
+      context: 'Pour comparer deux rémunérations, partez du brut annuel et du taux d’activité. Demandez combien de versements sont prévus dans l’année et quels montants dépendent des horaires ou des primes. Si vous résidez en Italie et relevez du régime des nouveaux frontaliers, les deux pays imposent votre salaire. La Suisse prélève l’impôt à la source. L’Italie impose le salaire et impute l’impôt payé en Suisse selon les règles applicables. Comptez séparément les frais de trajet dans votre comparaison avec votre budget actuel.',
+      crossLinks: `Si l’offre indique un salaire brut, utilisez le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a>. Le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> aide à déterminer l’effet de la conversion du salaire sur votre budget en euros.`,
       faq: [
         {
-          question: 'À quelle fréquence les offres sont-elles mises à jour ?',
-          answer: 'Chaque jour : notre crawler lit les principaux portails suisses et les pages carrières des employeurs. La date affichée est la date de publication d\'origine — pas l\'horodatage du crawl — ce qui permet de juger la fraîcheur du poste.',
+          question: 'Comment comparer un brut mensuel et un brut annuel ?',
+          answer: 'Demandez combien de versements sont compris et quels montants sont fixes. Ramenez les deux offres à la même période et comparez le temps de travail.',
         },
         {
-          question: 'Puis-je filtrer uniquement les postes ouverts aux permis G ?',
-          answer: 'La majorité des employeurs tessinois acceptent les frontaliers par défaut. Les exceptions concernent des fonctions sensibles à la banque cantonale et dans l\'administration publique. Quand l\'annonce précise "résidents CH uniquement", nous le signalons sur la fiche ; sinon postulez sans hésiter.',
+          question: 'Que signifie la mention à côté du salaire ?',
+          answer: `Si le salaire porte la mention ${SALARY_ESTIMATE_SUFFIX.fr}, le montant est une estimation. Demandez à l’employeur la fourchette prévue pour le poste et si les indemnités sont incluses.`,
         },
         {
-          question: 'Les salaires sont-ils affichés ?',
-          answer: 'Quand l\'employeur publie une fourchette CHF, nous l\'affichons sur la fiche et la page détail. À défaut, notre modèle estime une fourchette à partir du grade, du secteur et du canton sur la base des données officielles OFS (Office fédéral de la statistique).',
+          question: 'Que faut-il pour estimer le salaire net ?',
+          answer: 'Préparez le brut, le lieu de travail et la commune de résidence. Vérifiez le régime fiscal applicable et demandez quelles retenues apparaîtront sur la fiche de paie.',
         },
       ],
-      scenario: 'Cas concret : un cadre IT avec offre brute CHF 8\'500/mois à Lugano. Impôt à la source ~13 % (~CHF 1\'105), AVS/AI/APG 5,3 % (~CHF 450), LPP ~7 % (~CHF 595). Net suisse ~CHF 6\'350, avant les autres retenues prévues par le contrat. Un nouveau frontalier doit aussi compter l’impôt italien, réduit du crédit pour l’impôt suisse ; pour un ancien frontalier de l’article 9, l’imposition reste uniquement suisse.',
+      scenario: 'Si une offre indique un brut mensuel et l’autre un brut annuel, demandez le montant annuel fixe pour chacune. Comparez ensuite le net estimé et calculez séparément les dépenses qui changeraient avec le nouvel emploi.',
     },
     {
-      methodology: 'Cette page est un index paginé : toutes les 50 offres sont regroupées sur une page distincte pour garder la première vue rapide — moins de 2 secondes même sur une connexion 4G aux passages de Chiasso ou Stabio. Le numéro de page reflète la profondeur temporelle : pages basses = postes les plus frais, pages hautes = postes encore valides publiés il y a quelques semaines. Une offre reste dans la liste tant que nous la trouvons ouverte sur le site de l\'employeur ; dès qu\'elle disparaît de la source, nous la retirons, pour éviter les candidatures sur des positions fermées.',
-      context: 'Travailler au Tessin comme frontalier signifie aussi planifier les trajets : la circulation aux passages de Brogeda, Stabio-Gaggiolo et Ponte Tresa varie fortement entre la pointe matinale (06:30-08:00) et le retour (16:30-19:00). Choisir un poste à Lugano vs Mendrisio vs Bellinzona peut changer le trajet quotidien de 30-45 minutes — soit 5-8 heures par semaine de vie récupérées. Chaque offre sur cette page indique la commune de travail pour faciliter ce calcul.',
-      crossLinks: `Pour planifier un budget mensuel réaliste, combinez le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> avec le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> : l\'écart entre taux interbancaire et taux retail des banques italiennes peut coûter jusqu\'à 2 % par an sur le salaire. Pour le choix de la caisse maladie, notre <a class="s-IjpSYt" href="${HEALTH_HREF.fr}">${HEALTH_LABEL.fr}</a> affiche les primes LAMal par commune tessinoise.`,
+      methodology: 'Pour retrouver une offre, notez son intitulé, son lieu de travail et son employeur. Sur une page d’annonces récentes, utilisez la période comme premier filtre, puis vérifiez le délai ou les consignes à la source quand vous préparez votre candidature. Parcourez les pages suivantes pour comparer d’autres offres.',
+      context: 'Si vous hésitez entre deux sites au Tessin, tracez le trajet depuis votre domicile. La commune donne un premier repère. L’adresse exacte, les horaires de travail et le trajet final à pied peuvent changer le choix entre voiture et transports publics. Demandez aussi quels jours vous devrez être sur place.',
+      crossLinks: `Comparez le salaire estimé dans le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> et calculez les frais de trajet séparément. Si votre budget est en euros, consultez aussi le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a>.`,
       faq: [
         {
-          question: 'Quelle est la différence entre les pages "3 derniers jours" et "depuis hier" ?',
-          answer: 'La page "3 derniers jours" rassemble toutes les offres des 72 dernières heures — utile pour un suivi hebdomadaire. La page "depuis hier" ne montre que les 24 dernières heures — pensée pour les candidats rapides qui veulent figurer parmi les premiers à postuler.',
+          question: 'Comment vérifier si le trajet correspond à mes horaires ?',
+          answer: 'Vérifiez l’itinéraire aux heures où vous voyagerez. En transports publics, regardez les correspondances et le dernier départ. En voiture, tenez compte du stationnement et du passage à la frontière.',
         },
         {
-          question: 'Comment gérez-vous les annonces dupliquées sur plusieurs portails ?',
-          answer: 'Chaque offre reçoit une clé de déduplication composée de titre normalisé + entreprise + commune. Quand le même poste apparaît sur JobScout24 et la page carrière de l\'employeur, la source officielle prime (lien direct, données plus fraîches). Les doublons sont fusionnés avant publication.',
+          question: 'Quels frais inclure dans la comparaison mensuelle ?',
+          answer: 'Comptez les jours sur place et les allers-retours. Prévoyez carburant, péages, stationnement et entretien, ou l’abonnement et les billets pour les trajets supplémentaires.',
         },
         {
-          question: 'Puis-je recevoir une notification quand une nouvelle offre correspond à mes filtres ?',
-          answer: 'Oui — la section Alertes Emploi permet d\'enregistrer des filtres (mot-clé, commune, secteur) et reçoit un e-mail dès qu\'une offre correspond. Service gratuit, simple e-mail — pas besoin de créer un compte.',
+          question: 'Que demander si le lieu de travail reste vague ?',
+          answer: 'Demandez l’adresse du site, la fréquence des déplacements entre sites et les horaires de présence. Si le télétravail est prévu, demandez d’où vous pourrez travailler.',
         },
       ],
-      scenario: 'Scénario de comparaison : un poste d\'infirmier à Bellinzone vs équivalent à Lugano. Les salaires de Bellinzone tendent à être 5-8 % plus élevés pour compenser la distance des passages italiens ; Lugano réduit le trajet (~25 km de Brogeda) mais la concurrence est plus dense. Notre calculateur de salaire modélise les deux scénarios en temps réel.',
+      scenario: 'Pour chaque offre, planifiez une journée où vous commencez tôt et une autre où vous terminez tard. Utilisez les mêmes critères pour les deux trajets et vérifiez le retour en cas de retard.',
     },
     {
-      methodology: 'Les employeurs tessinois se regroupent en quatre familles : (1) secteur public — hôpitaux EOC, université USI, administration cantonale, Ville de Lugano ; (2) banques et fiduciaires — BancaStato, Raiffeisen, BSI, Cornèr Banca ; (3) industrie — La Filanda, Ferrari, Stabio Tech Cluster, manufacturiers du Mendrisiotto ; (4) services — hôtels luganais, restaurants, retail, agences de placement spécialisées. Chaque famille a son rythme de publication et son ATS (Smartrecruiters, Workday, propriétaire) — notre pipeline est calibré par source.',
-      context: 'L\'accord fiscal Italie-Suisse, en vigueur depuis le 17 juillet 2023 et appliqué dès 2024, prévoit deux régimes. Les "anciens" frontaliers de l\'article 9 (activité frontalière au Tessin, aux Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, résidence dans une commune à moins de 20 km) restent imposés exclusivement en Suisse. Les "nouveaux" frontaliers relèvent de l\'imposition concurrente : la Suisse prélève jusqu\'à 80% de l\'impôt à la source et l\'Italie impose le revenu avec crédit d\'impôt et franchise de 10\'000 EUR. La commune de résidence et le statut influent donc sur le net annuel réel.',
-      crossLinks: `Le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> implémente les deux régimes (ancien + nouvel accord) et affiche la part retenue en Suisse et celle due en Italie. Pour les frontaliers de Côme/Varèse, le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> compare les taux des banques italiennes vs bureaux de change suisses vs Wise/Revolut. Le <a class="s-IjpSYt" href="${HEALTH_HREF.fr}">${HEALTH_LABEL.fr}</a> explique quand LAMal bat le SSN italien.`,
+      methodology: 'La description d’un poste aide à comprendre les attentes de l’employeur avant d’ouvrir le formulaire de candidature. Lisez les missions et distinguez les exigences des qualifications souhaitées. Notez l’intitulé exact, la référence éventuelle et les pièces demandées.',
+      context: 'Si vous habitez en Italie et envisagez un emploi au Tessin, demandez à l’employeur qui contacter pour le permis et les démarches avant l’entrée en poste. Vérifiez la langue demandée, les pièces liées à une qualification professionnelle et le lieu effectif de travail. Ces éléments aident à évaluer la date de début proposée.',
+      crossLinks: `Pour préparer votre budget, utilisez le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> et comparez les primes suisses dans le <a class="s-IjpSYt" href="${HEALTH_HREF.fr}">${HEALTH_LABEL.fr}</a>.`,
       faq: [
         {
-          question: 'Suis-je couvert par le système de santé italien si je travaille au Tessin ?',
-          answer: 'Par défaut non : en tant que frontalier, vous êtes affilié à la LAMal en Suisse, et vos proches résidents en Italie peuvent utiliser le formulaire S1 pour accéder au SSN italien. Il existe un droit d\'option : par "renonciation LAMal" dans les 3 mois suivant l\'embauche, vous restez au SSN italien en payant une contribution proportionnelle aux revenus (~7,5 %).',
+          question: 'Comment adapter mon CV à l’offre ?',
+          answer: 'Mettez en avant les expériences qui correspondent aux missions. Décrivez votre contribution et un résultat concret dont vous pourrez parler pendant l’entretien.',
         },
         {
-          question: 'Quel est l\'impact du trajet sur le net réel ?',
-          answer: 'Pour une voiture moyenne essence parcourant 50 km/jour (ex. Côme-Lugano aller-retour), le coût annuel est d\'environ CHF 2\'400-3\'000 entre carburant, autoroute et usure. La vignette autoroutière suisse coûte CHF 40/an. Plus le renouvellement du permis G (gratuit) et l\'assurance frontalier — soit ~CHF 3\'000/an à soustraire au brut pour obtenir le net réel.',
+          question: 'Que préparer si une qualification est demandée ?',
+          answer: 'Notez le titre exigé et demandez quels certificats ou traductions fournir. Pour une profession réglementée, vérifiez la procédure auprès de l’autorité compétente.',
         },
         {
-          question: 'Les offres expirent-elles ou restent-elles en ligne ?',
-          answer: 'Les offres restent en ligne tant que l\'employeur les conserve sur son ATS. Quand nous détectons un 404 ou une redirection "poste fermé", nous marquons l\'annonce `expired` et la masquons — mais l\'URL reste stable pour les favoris.',
+          question: 'Que vérifier avant d’envoyer mes documents ?',
+          answer: 'Ouvrez la source indiquée, retrouvez la référence du poste et suivez les consignes de l’employeur. Conservez l’intitulé, le lieu de travail et une copie des documents envoyés.',
         },
       ],
-      scenario: 'Scénario fiscal : un nouveau frontalier résident à Côme avec brut CHF 90\'000/an. Impôt à la source CH ~14 % = CHF 12\'600. IRPEF italienne sur le brut (après abattement 10\'000 EUR et crédit d\'impôt) ≈ EUR 4\'500-6\'000 de solde, selon la tranche. Comparaison avec un ancien frontalier même brut : seulement CH 14 %, pas d\'IRPEF. L\'écart annuel est significatif et doit être modélisé dans le calculateur.',
+      scenario: 'Si l’annonce distingue les compétences requises des compétences souhaitées, relisez votre CV dans cet ordre. Reliez d’abord votre expérience aux exigences et notez ensuite vos questions sur les missions et le lieu de travail.',
     },
   ],
 };
@@ -427,7 +424,7 @@ export function renderJobBoardListingDensityProse(
   <p class="s-clIDbe">Questa selezione raccoglie ${resultCount} annunci collegati a ${subject} in ${location}, distribuiti su ${companyCount} aziende e ${locationCount} località operative. Prima di inviare il CV, confronta sempre tre segnali: stabilità del datore, distanza reale dal valico e coerenza fra mansione, livello richiesto e salario lordo indicato. Una posizione apparentemente più alta può perdere convenienza se richiede un tragitto quotidiano lungo o se il cambio CHF/EUR del tuo istituto applica uno spread elevato.</p>
   <p class="s-clIDbe">Per i frontalieri con Permesso G la lettura dell'annuncio non finisce alla retribuzione lorda. Nel netto entrano imposta alla fonte svizzera, AVS/AI/IPG, LPP, assicurazione infortuni, eventuale LAMal e conguaglio italiano secondo vecchio o nuovo accordo. Per questo le offerte vanno ordinate anche per qualità delle informazioni: sede precisa, percentuale di impiego, tipo di contratto, turni, reperibilità e modalità di candidatura diretta.</p>
   <p class="s-clIDbe">Quando una pagina contiene molti annunci simili, usa il titolo come primo filtro ma leggi anche azienda e luogo: la stessa mansione può cambiare molto tra Lugano, Mendrisio, Bellinzona, Locarno o un cantone oltre il Ticino. Le schede con sede chiara aiutano a stimare carburante, parcheggio, autostrada e tempo al confine; quelle con descrizione tecnica dettagliata sono di solito più affidabili per preparare una candidatura mirata.</p>
-  <p class="s-clIDbe">Il metodo consigliato è semplice: salva 5-8 annunci compatibili, calcola il netto su due scenari di cambio, verifica il tragitto nelle fasce 06:30-08:00 e 17:00-19:00, poi candidati prima sulle aziende che pubblicano requisiti concreti e link ufficiale. Così la lista non resta una raccolta generica di offerte, ma diventa una short-list misurabile per decidere se il passaggio in Svizzera migliora davvero reddito, tempo e qualità di vita.</p>
+  <p class="s-clIDbe">Il metodo consigliato è semplice: salva gli annunci compatibili, confronta il netto stimato, verifica il tragitto agli orari dei turni, poi candidati prima sulle aziende che pubblicano requisiti concreti e link ufficiale. Se devi scegliere tra turni diversi, chiedi come viene comunicato l’orario e con quanto anticipo. Così la lista non resta una raccolta generica di offerte, ma diventa una short-list misurabile per decidere se il passaggio in Svizzera migliora davvero reddito, tempo e qualità di vita.</p>
 </section>`;
   }
 
@@ -437,7 +434,7 @@ export function renderJobBoardListingDensityProse(
   <p class="s-clIDbe">This selection contains ${resultCount} listings related to ${subject} in ${location}, spread across ${companyCount} employers and ${locationCount} work locations. Before applying, compare three signals: employer stability, real commute from the border, and whether the role level matches the gross salary and responsibilities described. A higher salary can lose value if the daily route is long or if your CHF/EUR conversion carries a costly spread.</p>
   <p class="s-clIDbe">For cross-border workers on a G permit, the gross figure is only the starting point. Swiss withholding tax, AVS/AI/IPG, LPP pension contributions, accident insurance, possible LAMal coverage and the Italian tax adjustment all shape the real take-home amount. Strong listings make these checks easier because they state the workplace, workload percentage, contract type, shifts, on-call duties and the official application channel.</p>
   <p class="s-clIDbe">When a page includes many similar roles, use the job title as the first filter but read the company and location with the same care. The same occupation can mean very different routines in Lugano, Mendrisio, Bellinzona, Locarno or a canton beyond Ticino. Clear location data helps estimate fuel, parking, motorway fees and border time; detailed technical requirements usually signal a more serious hiring process.</p>
-  <p class="s-clIDbe">A practical workflow is to shortlist 5-8 compatible roles, calculate the net salary under two exchange-rate scenarios, check the commute during 06:30-08:00 and 17:00-19:00, then apply first to employers that publish concrete requirements and a direct official link. The listing page then becomes a measurable shortlist, not just a long feed of vacancies.</p>
+  <p class="s-clIDbe">A practical workflow is to shortlist suitable roles, compare estimated take-home pay, check the commute at shift times, then apply first to employers that publish concrete requirements and a direct official link. If an offer mentions shifts, ask how far in advance the employer shares the schedule. The listing page then becomes a measurable shortlist, not just a long feed of vacancies.</p>
 </section>`;
   }
 
@@ -447,7 +444,7 @@ export function renderJobBoardListingDensityProse(
   <p class="s-clIDbe">Diese Auswahl umfasst ${resultCount} Stellen rund um ${subject} in ${location}, verteilt auf ${companyCount} Arbeitgeber und ${locationCount} Arbeitsorte. Vor einer Bewerbung sollten drei Punkte geprüft werden: Stabilität des Arbeitgebers, tatsächlicher Weg ab Grenze und Verhältnis zwischen Aufgaben, Erfahrungsniveau und Bruttolohn. Ein höherer Lohn kann an Wert verlieren, wenn der tägliche Arbeitsweg lang ist oder der CHF/EUR-Wechselkurs hohe Spesen enthält.</p>
   <p class="s-clIDbe">Für Grenzgänger mit G-Bewilligung ist der Bruttolohn nur der Anfang. Quellensteuer, AHV/IV/EO, BVG, Unfallversicherung, mögliche LAMal-Prämien und der italienische Steuerausgleich bestimmen den realen Nettobetrag. Gute Inserate nennen deshalb Arbeitsort, Pensum, Vertragsform, Schichten, Pikettdienst und den direkten offiziellen Bewerbungsweg.</p>
   <p class="s-clIDbe">Wenn viele ähnliche Stellen auf einer Seite stehen, reicht der Titel als Filter nicht aus. Das gleiche Berufsbild kann in Lugano, Mendrisio, Bellinzona, Locarno oder in einem anderen Kanton einen sehr anderen Alltag bedeuten. Ein klarer Standort hilft bei der Schätzung von Treibstoff, Parkplatz, Autobahnkosten und Wartezeiten; konkrete technische Anforderungen sprechen meist für einen seriösen Recruiting-Prozess.</p>
-  <p class="s-clIDbe">Sinnvoll ist eine kurze Arbeitsroutine: 5-8 passende Inserate vormerken, den Nettolohn mit zwei Wechselkurs-Szenarien berechnen, die Pendelzeit zwischen 06:30-08:00 und 17:00-19:00 prüfen und zuerst bei Arbeitgebern mit klaren Anforderungen und direktem Link bewerben. So wird aus der Liste eine belastbare Shortlist für die Entscheidung Schweiz oder Italien.</p>
+  <p class="s-clIDbe">Sinnvoll ist eine kurze Arbeitsroutine: passende Inserate vormerken, den geschätzten Nettolohn vergleichen, den Arbeitsweg zu den Schichtzeiten prüfen und zuerst bei Arbeitgebern mit klaren Anforderungen und direktem Link bewerben. Sind Schichten vorgesehen, fragen Sie, wie früh der Einsatzplan bekannt gegeben wird. So wird aus der Liste eine belastbare Shortlist für die Entscheidung Schweiz oder Italien.</p>
 </section>`;
   }
 
@@ -456,7 +453,7 @@ export function renderJobBoardListingDensityProse(
   <p class="s-clIDbe">Cette sélection regroupe ${resultCount} annonces liées à ${subject} à ${location}, réparties entre ${companyCount} employeurs et ${locationCount} lieux de travail. Avant de postuler, comparez trois signaux : solidité de l'employeur, trajet réel depuis la frontière et cohérence entre responsabilités, niveau demandé et salaire brut. Une rémunération plus élevée peut perdre de son intérêt si le trajet quotidien est long ou si le change CHF/EUR applique une marge importante.</p>
   <p class="s-clIDbe">Pour les frontaliers avec permis G, le brut suisse n'est qu'un point de départ. Impôt à la source, AVS/AI/APG, LPP, assurance accident, éventuelle LAMal et ajustement fiscal italien déterminent le revenu réellement disponible. Les annonces les plus utiles précisent donc le lieu, le taux d'activité, le type de contrat, les horaires, les astreintes et le canal officiel de candidature.</p>
   <p class="s-clIDbe">Lorsqu'une page contient de nombreux postes proches, utilisez le titre comme premier filtre mais lisez aussi l'entreprise et la localisation. Le même métier peut impliquer un quotidien très différent à Lugano, Mendrisio, Bellinzone, Locarno ou dans un autre canton. Une adresse claire aide à estimer carburant, stationnement, autoroute et attente à la frontière; des exigences techniques précises signalent souvent un recrutement plus fiable.</p>
-  <p class="s-clIDbe">La méthode la plus efficace consiste à retenir 5-8 offres compatibles, calculer le net avec deux scénarios de change, vérifier le trajet entre 06:30-08:00 et 17:00-19:00, puis postuler d'abord auprès des employeurs qui publient des critères concrets et un lien officiel direct. La page devient ainsi une short-list mesurable, pas seulement un long flux d'annonces.</p>
+  <p class="s-clIDbe">Pour préparer vos candidatures, retenez les offres compatibles, comparez le net estimé, vérifiez le trajet aux horaires de travail, puis postulez d'abord auprès des employeurs qui publient des critères concrets et un lien officiel direct. Si l’offre mentionne des équipes, demandez quand les horaires sont communiqués. La page devient ainsi une short-list mesurable, pas seulement un long flux d'annonces.</p>
 </section>`;
 }
 
