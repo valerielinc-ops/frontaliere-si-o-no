@@ -84,6 +84,35 @@ export const BRAND_CANONICAL_MAP = {
     aliases: ['ente-ospedaliero-cantonale-eoc'],
   },
   'corner-banca': { canonical: 'corner-banca', aliases: ['corner-banca-sa'] },
+  // The same case, for every employer whose Job-Room ads open the vacancy site
+  // its own crawler reads, or name the same company with its legal form
+  // (compared on the job slices of 2026-12-29).
+  'yellowshark-ag': { canonical: 'yellowshark-ag', aliases: ['yellowshark'] },
+  pemsa: { canonical: 'pemsa', aliases: ['pemsa-sa'] },
+  lonza: { canonical: 'lonza', aliases: ['lonza-group', 'lonza-ag'] },
+  denner: { canonical: 'denner', aliases: ['denner-ag', 'denner-sa'] },
+  'ipersonal-ag': { canonical: 'ipersonal-ag', aliases: ['ipersonal'] },
+  'die-schweizerische-post': { canonical: 'die-schweizerische-post', aliases: ['die-schweizerische-post-ag', 'post-ch-ag'] },
+  raiffeisen: { canonical: 'raiffeisen', aliases: ['raiffeisen-schweiz'] },
+  'equans-switzerland': { canonical: 'equans-switzerland', aliases: ['equans-switzerland-ag'] },
+  'pwc-switzerland': { canonical: 'pwc-switzerland', aliases: ['pwc-schweiz'] },
+  nestle: { canonical: 'nestle', aliases: ['nestle-sa'] },
+  'emil-frey': { canonical: 'emil-frey', aliases: ['emil-frey-schweiz'] },
+  implenia: { canonical: 'implenia', aliases: ['implenia-schweiz-ag'] },
+  emmi: { canonical: 'emmi', aliases: ['emmi-group'] },
+  siegfried: { canonical: 'siegfried', aliases: ['siegfried-ag'] },
+  'amag-group': { canonical: 'amag-group', aliases: ['amag-group-ag'] },
+  'hirslanden-klinik': { canonical: 'hirslanden-klinik', aliases: ['hirslanden-ag'] },
+  'swica-gesundheitsorganisation': { canonical: 'swica-gesundheitsorganisation', aliases: ['swica'] },
+  'helvetia-versicherungen': { canonical: 'helvetia-versicherungen', aliases: ['helvetia'] },
+  'sunrise-communications-ag': { canonical: 'sunrise-communications-ag', aliases: ['sunrise'] },
+  'hopital-du-jura-h-ju': { canonical: 'hopital-du-jura-h-ju', aliases: ['hopital-du-jura'] },
+  'hopital-riviera-chablais-hrc': { canonical: 'hopital-riviera-chablais-hrc', aliases: ['hopital-riviera-chablais'] },
+  'reseau-hospitalier-neuchatelois-rhne': { canonical: 'reseau-hospitalier-neuchatelois-rhne', aliases: ['reseau-hospitalier-neuchatelois'] },
+  'etavis-ag': { canonical: 'etavis-ag', aliases: ['etavis'] },
+  'tschuggen-collection': { canonical: 'tschuggen-collection', aliases: ['tschuggen-collection-ag'] },
+  bucherer: { canonical: 'bucherer', aliases: ['bucherer-sa'] },
+  'honegger-ag': { canonical: 'honegger-ag', aliases: ['honegger-sa'] },
 };
 
 /** aliasSlug → canonical slug, built once with the same fail-fast validation. */

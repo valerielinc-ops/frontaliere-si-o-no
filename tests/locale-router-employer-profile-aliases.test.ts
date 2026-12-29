@@ -13,6 +13,9 @@ const aliases = {
   'migros-genossenschafts-bund': 'migros-hq-zurich',
   'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
   'corner-banca-sa': 'corner-banca',
+  'post-ch-ag': 'die-schweizerische-post',
+  'raiffeisen-schweiz': 'raiffeisen',
+  helvetia: 'helvetia-versicherungen',
 };
 const paths = Object.entries(aliases).flatMap(([from, to]) => ['', '/en', '/de', '/fr'].map(prefix => ({
   from: `${prefix}/aziende/${from}/`, to: `${prefix}/aziende/${to}/`,
@@ -30,6 +33,39 @@ function mockOrigin(from: string, to: string, sourceStatus = 200, targetStatus: 
     return new Response('existing origin content', { status: url.pathname === from ? sourceStatus : 404 });
   });
 }
+
+/** The same employer's page in a canton, on the shard of that canton. */
+const cantonHubs = [
+  ['/cerca-lavoro-basilea/azienda-', '/de/jobs-in-basel/unternehmen-'],
+  ['/en/find-jobs-geneva/company-', '/fr/trouver-emploi-geneve/entreprise-'],
+].flat().map((base) => ({ from: `${base}raiffeisen-schweiz/`, to: `${base}raiffeisen/` }));
+
+describe.each(['GET', 'HEAD'])('employer pages of a canton under a declared alias (%s)', (method) => {
+  it.each(cantonHubs.flatMap((hub) => [200, 404].map((status) => ({ ...hub, status }))))(
+    'moves $from to the page that stays, over an origin $status', async ({ from, to, status }) => {
+      mockOrigin(from, to, status);
+      const response = await worker.fetch(new Request(`${APEX}${from}`, { method }), {}, ctx);
+      expect(response.status).toBe(301);
+      expect(response.headers.get('Location')).toBe(to);
+    });
+
+  it('leaves the page alone when the canton has no page under the name that stays', async () => {
+    const { from, to } = cantonHubs[0]; mockOrigin(from, to, 200, 404);
+    const response = await worker.fetch(new Request(`${APEX}${from}`, { method }), {}, ctx);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Location')).toBeNull();
+  });
+
+  it('does not touch an employer without a declared alias, nor a job', async () => {
+    for (const from of ['/cerca-lavoro-basilea/azienda-coop-genossenschaft/', '/cerca-lavoro-basilea/helvetia/']) {
+      const fetchMock = mockOrigin(from, '/unused/');
+      const response = await worker.fetch(new Request(`${APEX}${from}`, { method }), {}, ctx);
+      expect(response.status).toBe(200);
+      expect(fetchMock.mock.calls).toHaveLength(1);
+      fetchMock.mockRestore();
+    }
+  });
+});
 
 describe.each(['GET', 'HEAD'])('exact employer profile display-name migrations (%s)', (method) => {
   for (const sourceStatus of [200, 404]) {

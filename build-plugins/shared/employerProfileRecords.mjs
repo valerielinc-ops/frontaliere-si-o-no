@@ -19,7 +19,7 @@
  * .ts module (realSalaryMedian.ts) that both consumers already import their
  * own way.
  */
-import { isBrandAlias, resolveBrandCanonical } from './brandCanonicalMap.mjs';
+import { BRAND_CANONICAL_MAP, isBrandAlias, resolveBrandCanonical } from './brandCanonicalMap.mjs';
 import { baseCompanySlug, canonicalCompanyProfileSlug } from './companyProfileSlug.mjs';
 import { BRIDGE_FLOOR, MIN_ACTIVE_JOBS } from './employerProfileConfig.mjs';
 
@@ -76,7 +76,23 @@ export function hasMixedEmployerKeys(jobs) {
   return false;
 }
 
-/** Where a candidate applies, without language prefix, campaign tags or final slash. */
+/**
+ * The name to show for a group of ads: the one most of them use, but the name of
+ * a declared alias only when no ad carries the employer's own.
+ *
+ * @param {readonly { company?: string, companyKey?: string | null }[]} jobs
+ * @returns {string | null}
+ */
+export function employerDisplayName(jobs) {
+  const own = jobs.filter((job) => !isBrandAlias(baseCompanySlug(job.company, job.companyKey)));
+  return dominant(own, 'company') || dominant(jobs, 'company');
+}
+
+/**
+ * Where a candidate applies, without language prefix, campaign tags or final slash.
+ * Every other parameter stays: on some vacancy sites it is the vacancy number, and
+ * a repeated ad costs less than a missing one.
+ */
 function vacancyAddress(job) {
   let url;
   try {
@@ -131,6 +147,23 @@ export function foldDeclaredAliases(companies, umbrellas) {
       jobs: withoutRepeatedBoardAds([...(own?.jobs ?? []), ...copy.jobs]),
       rawSlugs: new Set([...(own?.rawSlugs ?? []), ...copy.rawSlugs]),
     });
+  }
+}
+
+/**
+ * The same employers in one canton, already grouped by canonical slug. The jobs of
+ * a declared alias sit in the group in reading order, so the first one may carry
+ * the name of the copy: the group takes the employer's own name, and each vacancy
+ * stays once.
+ *
+ * @template {{ company?: string, companyKey?: string | null, applyUrl?: string | null }} T
+ * @param {Map<string, { name: string, jobs: T[] }>} companies by canonical slug
+ */
+export function settleDeclaredEmployers(companies) {
+  for (const [slug, entry] of companies) {
+    if (!Object.hasOwn(BRAND_CANONICAL_MAP, slug)) continue;
+    const jobs = withoutRepeatedBoardAds(entry.jobs);
+    companies.set(slug, { ...entry, name: employerDisplayName(jobs) || entry.name, jobs });
   }
 }
 
@@ -225,7 +258,7 @@ export function deriveEmployerProfileFacts(slug, group, { salarySummary, trend =
     : { medianChf: null, sampleCount: 0 };
   return {
     slug,
-    name: dominant(jobs, 'company') || fallbackEmployerName(slug),
+    name: employerDisplayName(jobs) || fallbackEmployerName(slug),
     companyKey: dominant(jobs, 'companyKey'),
     sector: dominant(jobs, 'sector'),
     activeJobs: jobs.length,
