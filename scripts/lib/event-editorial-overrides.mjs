@@ -23,17 +23,28 @@ export function applyEditorialOverride(event, registry = {}) {
   if (typeof override.musicStyle === 'string' && override.musicStyle.trim()) {
     next.musicStyle = override.musicStyle.trim();
   }
-  if (typeof override.description === 'string' && override.description.trim()) {
-    next.description = override.description.trim();
-  }
-  if (override.descriptionByLocale && typeof override.descriptionByLocale === 'object') {
-    const descriptions = Object.fromEntries(
-      Object.entries(override.descriptionByLocale)
+  // Reviewed copy corrects a text that is already published. An event still
+  // waiting for its rewrite stays factual-only: a localized text without a
+  // default description would fail the publication gate for every event.
+  const hasPublishedCopy = Boolean(event.description)
+    || Object.keys(event.descriptionByLocale || {}).length > 0;
+  if (hasPublishedCopy) {
+    const reviewedDefault = typeof override.description === 'string' ? override.description.trim() : '';
+    const reviewedByLocale = Object.fromEntries(
+      Object.entries(override.descriptionByLocale || {})
         .filter(([, value]) => typeof value === 'string' && value.trim())
         .map(([locale, value]) => [locale, value.trim()]),
     );
-    if (Object.keys(descriptions).length) {
-      next.descriptionByLocale = { ...(event.descriptionByLocale || {}), ...descriptions };
+    if (Object.keys(reviewedByLocale).length) {
+      next.descriptionByLocale = { ...(event.descriptionByLocale || {}), ...reviewedByLocale };
+    }
+    // `description` is the Italian text: correcting only the localized one
+    // would leave the withdrawn wording in the default field.
+    const description = reviewedDefault || reviewedByLocale.it;
+    if (description) next.description = description;
+    if (description || Object.keys(reviewedByLocale).length) {
+      // The marker certifies the exact cached rewrite, which this copy replaces.
+      delete next.descriptionNamesVerified;
     }
   }
   // A programme read from the organiser: shown in the page header, where a

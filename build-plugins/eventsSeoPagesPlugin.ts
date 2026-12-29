@@ -577,6 +577,16 @@ function localizedDescription(event: SiteEvent, locale: Locale): string | undefi
   return undefined;
 }
 
+/** `credited` records how the name was read; schema.org has no such property. */
+function withoutCreditMarker(people: unknown): unknown {
+  const strip = (entry: Record<string, unknown>) => {
+    const { credited: _credited, ...entity } = entry;
+    return entity;
+  };
+  if (Array.isArray(people)) return people.map(strip);
+  return people && typeof people === 'object' ? strip(people as Record<string, unknown>) : people;
+}
+
 function publicEventPeople(event: SiteEvent, title: string, venue: string): {
   sourceUrl: string;
   organizer: unknown;
@@ -590,7 +600,7 @@ function publicEventPeople(event: SiteEvent, title: string, venue: string): {
   return {
     sourceUrl,
     organizer: normalizeEventPeople(eventWithPeople.organizer, sourceUrl, event.url),
-    performer: normalizeEventPeople(eventWithPeople.performer, sourceUrl, event.url),
+    performer: withoutCreditMarker(normalizeEventPeople(eventWithPeople.performer, sourceUrl, event.url)),
   };
 }
 

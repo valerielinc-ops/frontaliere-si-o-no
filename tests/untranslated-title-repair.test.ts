@@ -634,3 +634,109 @@ describe('fix-untranslated-titles.mjs retry backoff', () => {
     });
   });
 });
+
+describe('fix-untranslated-titles.mjs review of machine-translated Job-Room titles', () => {
+  const codexUp = () => ({ lanePresent: true, calls: 0, maxCalls: 20, spentMs: 0, maxMs: 100_000 });
+  const scaffolder = () => ({
+    id: 'seco-jobroom-1',
+    companyKey: 'seco-jobroom',
+    title: 'Echafaudeur CFC (H/F) à 100%',
+    sourceLang: 'fr',
+    titleByLocale: {
+      fr: 'Echafaudeur CFC (H/F) à 100%',
+      it: '100% CFC (M/F) truffatore',
+      de: '100% CFC (M/W) Gerüst',
+      en: '100% CFC (M/F) scaffolder',
+    } as Record<string, string>,
+  });
+  const review = async (job: ReturnType<typeof scaffolder>, translate: any, getCodexTierStats: any = codexUp, prior = {}) => {
+    const fixer = await loadTitleFixer();
+    const state = { version: 1, attempts: { ...prior } as Record<string, any> };
+    const candidate = { file: 'seco-jobroom.json', jobIdx: 0, locale: 'it', key: 'k|fr|it', reason: fixer.TITLE_REVIEW_REASON, attempts: 0, firstSeenAt: '' };
+    const result = await fixer.runTitleFixCandidatePool({
+      candidates: [candidate],
+      sliceCache: new Map([[candidate.file, { jobs: [job] }]]),
+      attemptState: state,
+      getCodexTierStats,
+      translate,
+    });
+    return { fixer, result, entry: state.attempts['k|fr|it'] };
+  };
+  const answer = (text: string, rung = 'codex') => async ({ _outcome }: any) => {
+    _outcome.onAttribution({ rung });
+    return text;
+  };
+
+  it('selects the filled target slots no detector can fault, and only for Job-Room', async () => {
+    const fixer = await loadTitleFixer();
+    const { titleRepairQueueLocales } = await import('../scripts/lib/untranslated-title-repair.mjs');
+    const never = () => false;
+    // The defect: a wrong word in the right language passes every detector.
+    expect(titleRepairQueueLocales(scaffolder(), ['it'])).toEqual([]);
+    expect(fixer.titleReviewLocales(scaffolder(), never)).toEqual(['it', 'de', 'en']);
+    expect(fixer.titleReviewLocales({ ...scaffolder(), companyKey: 'migros' }, never)).toEqual([]);
+    const missing = scaffolder();
+    missing.titleByLocale.it = '';
+    expect(fixer.titleReviewLocales(missing, never)).toEqual(['de', 'en']);
+    // The vocabulary rewrites its own titles on every pass: a second opinion
+    // would make the slot alternate between the two wordings.
+    expect(fixer.titleReviewLocales({ ...scaffolder(), title: 'Maçon CFC', titleByLocale: { fr: 'Maçon CFC', it: 'Muratore AFC' } }, never)).toEqual([]);
+  });
+
+  it('writes the Codex title once and does not ask again for the same text', async () => {
+    const job = scaffolder();
+    const title = 'Montatore di ponteggi AFC (M/F) al 100%';
+    const { fixer, result, entry } = await review(job, answer(title));
+    expect(job.titleByLocale.it).toBe(title);
+    expect(result).toMatchObject({ totalFixed: 1, totalReviewed: 1 });
+
+    const reviewed = (locale: string, source: string, text: string) => locale === 'it' && fixer.isTitleReviewed(entry, source, text);
+    expect(fixer.titleReviewLocales(job, reviewed)).toEqual(['de', 'en']);
+    // A later crawl that brings the machine title back reopens the slot.
+    job.titleByLocale.it = '100% CFC (M/F) truffatore';
+    expect(fixer.titleReviewLocales(job, reviewed)).toEqual(['it', 'de', 'en']);
+    // So does a new source title.
+    job.titleByLocale.it = title;
+    job.title = 'Echafaudeur CFC, chef d’équipe';
+    job.titleByLocale.fr = job.title;
+    expect(fixer.titleReviewLocales(job, reviewed)).toEqual(['it', 'de', 'en']);
+  });
+
+  it('accepts a title Codex confirms, and keeps the stored one when another provider answers', async () => {
+    const confirmed = scaffolder();
+    confirmed.titleByLocale.it = 'Montatore di ponteggi AFC (M/F) al 100%';
+    const same = await review(confirmed, answer('Montatore di ponteggi AFC (M/F) al 100%'));
+    expect(same.result).toMatchObject({ totalNoop: 1, totalReviewed: 0 });
+    expect(same.fixer.isTitleReviewed(same.entry, confirmed.title, confirmed.titleByLocale.it)).toBe(true);
+
+    const other = scaffolder();
+    const fallback = await review(other, answer('Ponteggiatore CFC (M/F) 100%', 'myMemory'));
+    expect(other.titleByLocale.it).toBe('100% CFC (M/F) truffatore');
+    expect(fallback.result).toMatchObject({ totalFixed: 0, totalFailed: 1 });
+    // The failure is counted, so the retry backoff applies.
+    expect(fallback.entry).toMatchObject({ attempts: 1, rung: 'myMemory' });
+    expect(fallback.entry.result).toBeUndefined();
+  });
+
+  it('leaves the reviews for the next run when Codex has no budget left', async () => {
+    const calls: string[] = [];
+    const { result, entry } = await review(
+      scaffolder(),
+      async ({ text }: any) => { calls.push(text); return 'x'; },
+      () => ({ lanePresent: true, calls: 20, maxCalls: 20, spentMs: 0, maxMs: 100_000 }),
+    );
+    expect(calls).toEqual([]);
+    expect(entry).toBeUndefined();
+    expect(result).toMatchObject({ totalFixed: 0, totalFailed: 0, deadlineReached: false });
+  });
+
+  it('keeps every repair ahead of the reviews and caps only the reviews', async () => {
+    const fixer = await loadTitleFixer();
+    const slot = (reason: string, locale: string, attempts: number, jobIdx: number) =>
+      ({ file: 'seco-jobroom.json', jobIdx, locale, key: `${jobIdx}|${locale}`, reason, attempts, firstSeenAt: '2026-12-28T00:00:00Z' });
+    const R = fixer.TITLE_REVIEW_REASON;
+    const candidates = [slot(R, 'en', 0, 1), slot(R, 'it', 1, 2), slot(R, 'it', 0, 3), slot(R, 'de', 0, 4), slot('source-copy', 'en', 3, 5), slot('source-copy', 'it', 0, 6)];
+    expect(fixer.orderTitleFixCandidates(candidates, 3).map(({ key }: any) => key)).toEqual(['6|it', '5|en', '3|it', '4|de', '1|en']);
+    expect(fixer.orderTitleFixCandidates(candidates, 0).map(({ key }: any) => key)).toEqual(['6|it', '5|en']);
+  });
+});

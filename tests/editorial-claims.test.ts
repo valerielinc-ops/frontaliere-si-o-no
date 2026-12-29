@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain .mjs module, no type declarations.
 import {
+  HEALTH_TAX_SUMMARY,
   assertNoEditorialClaims,
   findEditorialClaims,
   repairEditorialClaims,
@@ -211,6 +212,52 @@ describe('tassa salute', () => {
       'La LAMal non è una tassa sulla salute: la franchigia va da CHF 300 a CHF 2.500.',
     ]) {
       expect(classes(sentence, 'it')).toEqual([]);
+    }
+  });
+
+  it('ogni totale annuo si controlla con il proprio anno, non con un altro della frase', () => {
+    for (const [locale, sentence] of [
+      ['it', "Nel 2026 la tassa salute è 1.800 euro l'anno; dal 2027 è 360 euro l'anno."],
+      ['it', "La tassa salute è 1.800 euro l'anno nel 2026 e 360 euro l'anno dal 2027."],
+      ['en', 'In 2026 the health tax is 1,800 euros a year; from 2027 it is 360 euros a year.'],
+      ['de', '2026 beträgt die Gesundheitssteuer 1.800 Euro pro Jahr, ab 2027 sind es 360 Euro pro Jahr.'],
+      ['fr', 'En 2026, la taxe santé est de 1 800 euros par an ; dès 2027, elle est de 360 euros par an.'],
+    ] as const) {
+      expect(repairHealthTaxSentence(sentence, locale), sentence).toBe('');
+    }
+    for (const [locale, sentence] of [
+      ['it', "Approvata il 29 dicembre 2026, la tassa salute costa almeno 360 euro l'anno dal 2027."],
+      ['it', "Fino al 2026 la tassa salute è una percentuale; dal 2027 va da 360 euro all'anno a 1.800 euro all'anno."],
+      ['fr', 'Fixée en 2026, la taxe santé est, dès 2027, de 360 euros par an au minimum.'],
+    ] as const) {
+      expect(repairHealthTaxSentence(sentence, locale), sentence).toBeNull();
+    }
+  });
+
+  it('dal 2027 il totale annuo resta se sta fra 360 e 1.800 euro e la frase dice l’anno', () => {
+    for (const [locale, sentence] of [
+      ['it', "Dal 2027 la tassa sulla salute va da 360 euro all'anno a 1.800 euro all'anno."],
+      ['en', 'From 2027 the health tax is at most 1,800 euros a year.'],
+      ['de', 'Ab 2027 beträgt die Gesundheitssteuer höchstens 1.800 Euro pro Jahr.'],
+      ['fr', 'Dès 2027, la taxe santé est au maximum de 1 800 euros par an.'],
+      ['it', "Nel 2028 la tassa salute è 360 EUR l'anno."],
+      ['de', 'Im Jahr 2030 beträgt die Gesundheitssteuer 600 Euro pro Jahr.'],
+    ] as const) {
+      expect(classes(sentence, locale), sentence).toEqual([]);
+    }
+    expect(classes("Dal 2027 la tassa sulla salute costa 2.400 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    expect(classes("Nel 2028 la tassa sulla salute costa 2.400 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    expect(classes("Nel 2026 la tassa sulla salute costa 1.800 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    expect(classes("La tassa sulla salute costa 1.800 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    const valid = "Nel 2028 la tassa salute è 360 EUR l'anno.";
+    expect(repairEditorialClaims(valid, { locale: 'it' })).toEqual({ value: valid, changes: [] });
+  });
+
+  it('la sintesi dice le due regole e supera il proprio filtro', () => {
+    for (const [locale, summary] of Object.entries(HEALTH_TAX_SUMMARY)) {
+      expect(summary).toMatch(/2027.*30.*150.*2026.*3.*6/);
+      expect(summary.length, locale).toBeLessThanOrEqual(155);
+      expect(classes(summary, locale), locale).toEqual([]);
     }
   });
 

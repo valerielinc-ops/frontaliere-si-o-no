@@ -1,9 +1,10 @@
-import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './frontierHealthContribution';
+import { estimateAnnualFrontierSsnEUR, isFrontierSsnFixed, normalizeFrontierSsnMonthlyEUR, normalizeFrontierSsnRate } from './frontierHealthContribution';
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
 import { NASPI_AMOUNTS_BY_YEAR } from './naspiParameters';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge, type LppSalaryLimits } from './pensionParameters';
 import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, TI_WITHHOLDING_TARIFF_YEAR, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
+import { irpefSecondBracketLimitEUR } from './ticinoTariffYear';
 export { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
 import { effectiveOtherParentWork } from './calculatorHousehold';
 import { TICINO_CHILD_AVERAGE_PREMIUM_CHF } from './ticinoAveragePremium';
@@ -286,7 +287,7 @@ export function calculateTransitionalFrontierNet(
 }
 
 function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWithholdingCHF?: number): SimulationResult {
- const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR } = inputs;
+ const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, ssnHealthTaxMonthlyEUR, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
@@ -388,10 +389,11 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  const netBeforeSsnEUR = (frontierGrossCHF - totalSocialDeductions - taxWithheldInCH_CHF) * EXCHANGE_RATE;
  
  if (enableOldFrontierHealthTax) {
- // SSN Tax: configurable % of net income, min 30€/month (360€/year), max 200€/month (2400€/year)
- ssnHealthTaxEUR = estimateAnnualFrontierSsnEUR(netBeforeSsnEUR, taxPercentage);
+ // Fino al 2026: percentuale del netto, 30-200 EUR al mese. Dal 2027: importo fisso, 30-150 EUR al mese.
+ const fixedSsn = isFrontierSsnFixed(ticinoWithholdingTaxYear);
+ ssnHealthTaxEUR = fixedSsn ? normalizeFrontierSsnMonthlyEUR(ssnHealthTaxMonthlyEUR) * 12 : estimateAnnualFrontierSsnEUR(netBeforeSsnEUR, taxPercentage);
  ssnHealthTaxCHF = ssnHealthTaxEUR / EXCHANGE_RATE;
- notesIT.push(`calc.ssnHealthTaxNote|${Math.round(ssnHealthTaxEUR/12)}|${taxPercentage}`);
+ notesIT.push(`calc.ssnHealthTaxNote|${Math.round(ssnHealthTaxEUR/12)}${fixedSsn ? '' : `|${taxPercentage}`}`);
  }
  
  itBreakdown = [
@@ -477,6 +479,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
   spouseWorks,
   spouseAnnualIncomeEUR,
   childrenAges: normalizeChildrenAges(children, childrenAges),
+  taxYear: ticinoWithholdingTaxYear,
  });
  const irpefGross = italianTax.irpefGrossEUR;
  const progressiveWorkDeduction = italianTax.workDeductionEUR;
@@ -563,23 +566,33 @@ export const IRPEF_BRACKETS_2026: ReadonlyArray<{ readonly upTo: number; readonl
  { upTo: Infinity, rate: 0.43 },
 ];
 
-/** Marginal IRPEF rate (2026 brackets) for a given taxable base. */
-export function irpefMarginalRate(taxableBase: number): number {
- for (const bracket of IRPEF_BRACKETS_2026) {
+/**
+ * Scaglioni del solo 2027: il 33% arriva a 55.000 EUR. La detrazione da lavoro
+ * dipendente non cambia: si azzera sempre a 50.000 EUR.
+ */
+export const IRPEF_BRACKETS_2027: typeof IRPEF_BRACKETS_2026 = IRPEF_BRACKETS_2026
+ .map((bracket) => bracket.rate === 0.33 ? { ...bracket, upTo: irpefSecondBracketLimitEUR(2027) } : bracket);
+
+const irpefBrackets = (year: TicinoWithholdingTaxYear) => year === 2027 ? IRPEF_BRACKETS_2027 : IRPEF_BRACKETS_2026;
+
+/** Marginal IRPEF rate for a given taxable base and tax year. */
+export function irpefMarginalRate(taxableBase: number, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): number {
+ const brackets = irpefBrackets(year);
+ for (const bracket of brackets) {
  if (taxableBase <= bracket.upTo) return bracket.rate;
  }
- return IRPEF_BRACKETS_2026[IRPEF_BRACKETS_2026.length - 1].rate;
+ return brackets[brackets.length - 1].rate;
 }
 
 /**
- * Calculate gross IRPEF from a taxable base using 2026 Italian brackets.
- * Exported for reuse in RenovationCalculator (OLD frontaliere mini-calc).
+ * Calculate gross IRPEF from a taxable base using the brackets of the given tax
+ * year. Chi non passa l'anno dichiara il 2026, come per la tariffa ticinese.
  */
-export function calculateIrpefGross(taxableBase: number): number {
+export function calculateIrpefGross(taxableBase: number, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): number {
  if (taxableBase <= 0) return 0;
  let tax = 0;
  let lower = 0;
- for (const { upTo, rate } of IRPEF_BRACKETS_2026) {
+ for (const { upTo, rate } of irpefBrackets(year)) {
  if (taxableBase <= lower) break;
  tax += (Math.min(taxableBase, upTo) - lower) * rate;
  lower = upTo;
@@ -696,6 +709,8 @@ export interface ItalianFrontierTaxInput {
  extraDeductionsEUR?: number;
  /** Quota di reddito estero sul reddito complessivo: il credito non supera l'IRPEF netta x questa quota (art. 185 c.1 TU). Se omessa nessun tetto oltre l'IRPEF netta. */
  creditCapShare?: number;
+ /** Anno d'imposta degli scaglioni IRPEF. Se omesso, 2026. */
+ taxYear?: TicinoWithholdingTaxYear;
 }
 
 export interface ItalianFrontierTax {
@@ -727,7 +742,7 @@ export interface ItalianFrontierTax {
  */
 export function calculateItalianFrontierTax(input: ItalianFrontierTaxInput): ItalianFrontierTax {
  const base = Math.max(0, input.taxableBaseEUR);
- const irpefGrossEUR = calculateIrpefGross(base);
+ const irpefGrossEUR = calculateIrpefGross(base, input.taxYear);
  const workDeductionEUR = calculateEmployeeDeduction(base);
  // Art. 12 c. 2 TUIR: coniuge a carico se il suo reddito annuo non supera 2.840,51 EUR.
  // Reddito fornito: decide lui. Non fornito: spouseWorks false => assunto 0 (a carico);
@@ -1004,6 +1019,7 @@ export function calculateMunicipalityTaxImpact(
   addizionaleEUR: addizionaleRegionale + addizionaleComunale,
   maritalStatus: 'SINGLE',
   spouseWorks: false,
+  taxYear: ticinoWithholdingTaxYear,
  });
 
  // Total tax burden in EUR (Swiss portion paid + Italian portion)
@@ -1181,6 +1197,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
     spouseAnnualIncomeEUR: input.spouseAnnualIncomeEUR,
     childrenAges: normalizeChildrenAges(children, input.childrenAges),
     extraDeductionsEUR: pensionDeductionEUR,
+    taxYear: ticinoWithholdingTaxYear,
   });
   const irpefGrossEUR = it.irpefGrossEUR;
   const workDeductionEUR = it.workDeductionEUR;

@@ -1,0 +1,26 @@
+{
+  "companyKey": "focacceria",
+  "companyName": "Focacceria",
+  "companyHost": "focacceria.teamtailor.com",
+  "verifiedEmployerDomain": "focacceria.ch",
+  "platform": "teamtailor.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://focacceria.teamtailor.com/"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Restaurantfachangestellte/r EFZ 90-100%",
+    "Praktikum Service (m/w/d) ab Januar 2027",
+    "Allrounder / Logistiker / Cateringmitarbeiter (m/w/d) 100%",
+    "Küchenchef Produktion (m/w/d)"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-29T14:48:36.531Z",
+  "candidateKey": "focacceria.ch"
+}

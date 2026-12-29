@@ -107,7 +107,7 @@ function buildLamalSsnBodyHtml(locale, summary) {
         <p style="font-size:15px;line-height:1.6;">Grazie! In allegato trovi il PDF con il confronto personalizzato tra LAMal svizzera e SSN italiano.</p>
         <ul style="font-size:14px;line-height:1.8;padding-left:20px;">
           <li>Costo LAMal stimato: <strong>CHF ${Math.round(Math.abs(lamalAnnual)).toLocaleString('it-IT')}/anno</strong></li>
-          <li>Contributo SSN stimato (3–6%): <strong>CHF ${Math.round(Math.abs(ssnMin)).toLocaleString('it-IT')} – ${Math.round(Math.abs(ssnMax)).toLocaleString('it-IT')}/anno</strong></li>
+          <li>Contributo SSN stimato: <strong>CHF ${Math.round(Math.abs(ssnMin)).toLocaleString('it-IT')} – ${Math.round(Math.abs(ssnMax)).toLocaleString('it-IT')}/anno</strong></li>
         </ul>
         <p style="font-size:13px;color:#6b7280;margin-top:24px;">
           Ricevi questa email perch\u00e9 hai richiesto il report PDF su ${escapeHtml(BASE_URL)}.

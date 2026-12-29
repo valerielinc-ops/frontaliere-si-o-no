@@ -280,7 +280,7 @@ const translations: Record<string, string> = {
  'salaryCompare.totalProfessions': 'professioni analizzate',
  'salaryCompare.methodology': 'Metodologia e Fonti Dati',
  'salaryCompare.methodologyText1': 'I dati salariali presentati sono basati sulla Rilevazione svizzera della struttura dei salari (LSE) dell\'Ufficio federale di statistica (UST), integrati con dati SECO, portali di lavoro (jobs.ch, Michael Page) e stime di mercato 2024-2025. I salari svizzeri sono specificamente adattati per il Canton Ticino, che presenta mediamente retribuzioni del 10-15% inferiori alla media nazionale.',
- 'salaryCompare.methodologyText2': 'Per l\'Italia, i dati sono tratti da ISTAT, Glassdoor e Indeed, con focus sulle regioni di frontiera (Lombardia, Piemonte, Liguria). I calcoli netti includono le deduzioni sociali svizzere (AVS/AI/IPG 5.3%, AD 1.1%, AINF 0.7%, IJM 0.8%, LPP media), l\'imposta alla fonte ticinese e per l\'Italia IRPEF 2026, addizionali regionali e contributi INPS.',
+ 'salaryCompare.methodologyText2': 'Per l\'Italia, i dati sono tratti da ISTAT, Glassdoor e Indeed, con focus sulle regioni di frontiera (Lombardia, Piemonte, Liguria). I calcoli netti includono le deduzioni sociali svizzere (AVS/AI/IPG 5.3%, AD 1.1%, AINF 0.7%, IJM 0.8%, LPP media), l\'imposta alla fonte ticinese e per l\'Italia IRPEF {year}, addizionali regionali e contributi INPS.',
  'salaryCompare.methodologyText3': 'I range salariali (minimo-mediano-massimo) riflettono la variabilità legata a dimensione dell\'azienda, esperienza specifica, certificazioni e capacità negoziali. La parità di potere d\'acquisto (PPP) è calcolata con fattore 0.65, considerando il costo della vita significativamente più alto in Svizzera rispetto all\'Italia.',
  'salaryCompare.faqTitle': 'Domande Frequenti sugli Stipendi',
  'salaryCompare.faq1Q': 'Qual è lo stipendio mediano in Ticino?',
@@ -2386,7 +2386,7 @@ const translations: Record<string, string> = {
  'ral.swissDetails': 'Dettaglio Svizzera',
  'ral.taxableIncome': 'Reddito imponibile',
  'ral.deductions': 'Deduzioni sociali',
- 'ral.disclaimer': 'Calcolo indicativo: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}, IRPEF 2026. Non sostituisce la consulenza fiscale professionale.',
+ 'ral.disclaimer': 'Calcolo indicativo: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}, IRPEF {year}. Non sostituisce la consulenza fiscale professionale.',
 
  // ── Parental Leave ──
  'comparators.parentalLeave': 'Congedo Genitoriale',
@@ -3327,7 +3327,7 @@ Regole:
  'jobBoard.salaryRangeFilter.active': 'Filtrato per fascia salariale: CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Rimuovi filtro',
  'results.methodology.title': 'Metodologia di calcolo:',
- 'results.methodology.description': 'Imposta alla fonte: tariffa ufficiale {year} del Canton Ticino (AFC), già all\'80% per i nuovi frontalieri entro 20 km. Contributi sociali {parametersYear}: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% (fonte: UFAS). IRPEF: scaglioni 2026 (Agenzia delle Entrate), con franchigia di 10.000 euro per i nuovi frontalieri.',
+ 'results.methodology.description': 'Imposta alla fonte: tariffa ufficiale {year} del Canton Ticino (AFC), già all\'80% per i nuovi frontalieri entro 20 km. Contributi sociali {parametersYear}: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% (fonte: UFAS). IRPEF: scaglioni {year} (Agenzia delle Entrate), con franchigia di 10.000 euro per i nuovi frontalieri.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Crea card condivisibile',

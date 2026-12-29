@@ -8,7 +8,7 @@
  * (4) i testi corretti dalla scheda (D7) non tornano.
  */
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // Keep the consumer clock in 2027 while verifying the 2026 reference rows.
 vi.mock('../services/pensionYear.mjs', async (importOriginal) => {
@@ -98,10 +98,45 @@ describe('tabella degli otto esempi', () => {
     expect(main.join('')).not.toMatch(/<(?:aside|details)\b/);
     const out = injectCalculatorSeoContent('<html><body><main></main></body></html>', locale);
     expect(out).toContain('id="calc-seo-block"');
+    // Il limite dello scaglione cambia a Capodanno: il testo dà i due anni e non dipende dalla data della build.
+    const number = new Intl.NumberFormat(locale);
+    const limits = out.slice(out.indexOf('id="calc-seo-block"'));
+    expect(limits).toMatch(new RegExp(`${number.format(50_000)}[^)]{0,40}2026[^)]*${number.format(55_000)}[^)]{0,40}2027`));
     expect(out).not.toContain(renderFiscalExamplesTable(locale, { bare: true }));
     expect(out).not.toMatch(/A\/B\/C\/F/);
     expect(out).not.toMatch(/\bF \((?:frontaliere italiano|Italian cross-border|italienischer Grenzgänger|frontalier italien)/);
     expect(out).not.toMatch(/(?:tabella ridotta|reduced table|reduzierten Tabelle|barème réduit)/);
+  });
+});
+
+describe('blocco del simulatore a cavallo di Capodanno', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.resetModules();
+  });
+
+  const blocksBuiltAt = async (instant: string) => {
+    vi.useFakeTimers({ now: new Date(instant), toFake: ['Date'] });
+    vi.resetModules();
+    const { BUILD_TARIFF_YEAR } = await import('../build-plugins/shared/buildTariffYear');
+    const plugin = await import('../build-plugins/staticPagesPlugin');
+    const blocks = LOCALES.map((locale) => {
+      const out = plugin.injectCalculatorSeoContent('<html><body><main></main></body></html>', locale);
+      return out.slice(out.indexOf('<aside id="calc-seo-block"'));
+    });
+    return { year: BUILD_TARIFF_YEAR, blocks };
+  };
+
+  it('una build del 2026 e una del 2027 danno lo stesso testo, con 50.000 EUR nel 2026 e 55.000 EUR nel 2027', async () => {
+    const before = await blocksBuiltAt('2026-12-31T23:59:00+01:00');
+    const after = await blocksBuiltAt('2027-01-01T00:00:00+01:00');
+    expect([before.year, after.year]).toEqual([2026, 2027]);
+    // Il calcolatore passa al 2027 da solo: se la pagina generata nel 2026 e' ancora online, dice gia' il limite giusto.
+    expect(after.blocks).toEqual(before.blocks);
+    LOCALES.forEach((locale, index) => {
+      const number = new Intl.NumberFormat(locale);
+      expect(after.blocks[index]).toMatch(new RegExp(`${number.format(50_000)}[^)]{0,40}2026[^)]*${number.format(55_000)}[^)]{0,40}2027`));
+    });
   });
 });
 

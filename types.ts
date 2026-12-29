@@ -43,6 +43,8 @@ export interface SimulationInputs {
  // Experimental Features
  enableOldFrontierHealthTax: boolean;
  ssnHealthTaxPercentage: number;
+ /** Dal 2027 il contributo e' un importo fisso, EUR al mese (30-150). Se omesso vale il minimo. */
+ ssnHealthTaxMonthlyEUR?: number;
  // Wealth Tax (CH only)
  netWealthCHF: number;
  /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */

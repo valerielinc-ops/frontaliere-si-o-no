@@ -313,9 +313,11 @@ function hasFrenchRoleContext(job, role) {
     || HAS_FOOD_SERVICE_CONTEXT.test(context);
 }
 
-function repairFrenchRoleTitlesInPlace(job) {
+// The vocabulary's reading of a French title: one entry per target locale, or
+// null when the complete title is not covered.
+function frenchRoleTranslations(job) {
   const original = getOriginalRoleTitle(job);
-  if (typeof original !== 'string') return 0;
+  if (typeof original !== 'string') return null;
 
   // Trim only boundary punctuation. Keep internal punctuation (including
   // compound-role separators) as part of the title's exact-match key.
@@ -349,18 +351,38 @@ function repairFrenchRoleTitlesInPlace(job) {
   role = role.replace(/\s*\/\s*/g, '/');
   const pairedTitles = FRENCH_GENDER_PAIRS.get(role);
   const titles = pairedTitles ?? FRENCH_ROLES.get(role);
-  if (!titles || !hasFrenchRoleContext(job, role)) return 0;
+  if (!titles || !hasFrenchRoleContext(job, role)) return null;
   if (prefix) qualifiers.unshift(formatFrenchRoleGender((prefix[1] || prefix[2]).replace(/\s/g, '')));
   if (pairedTitles && !sourceGender) qualifiers.push(formatFrenchRoleGender('h/f'));
+
+  return Object.entries(titles).map(([locale, title]) => ({
+    locale,
+    title,
+    suffix: qualifiers.map((qualifier) => qualifier[locale]),
+  }));
+}
+
+/**
+ * Whether the vocabularies in this file own the title. Their translation is
+ * rewritten on every pass, so no other lane may choose a different wording.
+ */
+export function hasVocabularyJobTitle(job) {
+  if (!job || typeof job !== 'object') return false;
+  return (job.companyKey === SECO_JOBROOM_KEY && Boolean(originalSecoRoleTitles(getOriginalRoleTitle(job))))
+    || frenchRoleTranslations(job) !== null;
+}
+
+function repairFrenchRoleTitlesInPlace(job) {
+  const translations = frenchRoleTranslations(job);
+  if (!translations) return 0;
 
   const slots = job.titleByLocale ??= {};
   if (typeof slots !== 'object' || Array.isArray(slots)) return 0;
 
   let changed = 0;
-  for (const [locale, title] of Object.entries(titles)) {
+  for (const { locale, title, suffix } of translations) {
     const current = slots[locale];
     if (current != null && typeof current !== 'string') continue;
-    const suffix = qualifiers.map((qualifier) => qualifier[locale]);
     const translation = [title, ...suffix].join(' ');
     const currentKey = normalizeFrenchRoleTranslation(current);
     if (currentKey === normalizeFrenchRoleTranslation(translation)) continue;

@@ -4,7 +4,8 @@ import { requestSlot, releaseSlot, isActive, subscribe, POPUP_PRIORITY } from '@
 import { Wand2, Castle, Bandage, PiggyBank, CalendarClock, Joystick, Plus, Minus, ChevronDown, ChevronUp, Check, TrainFront, Coins, Receipt, Car, Home, User, Heart, Briefcase, Ruler, Baby, Users, Sliders, Calculator, RotateCcw, Settings2, RefreshCw, X, Zap, Wifi, ShoppingBasket, Bus, Fuel, Info, Smartphone, Droplet, Tv, Shield, Landmark, AlertTriangle, ChevronRight } from 'lucide-react';
 import { SimulationInputs, ExpenseItem } from '../../types';
 import { DEFAULT_INPUTS, DEFAULT_TECH_PARAMS, PRESET_EXPENSES_CH, PRESET_EXPENSES_IT, calculateDynamicExpenses } from '../../constants';
-import { FRONTIER_SSN_MAX_RATE, FRONTIER_SSN_MIN_RATE, normalizeFrontierSsnRate } from '@/services/frontierHealthContribution';
+import { FRONTIER_SSN_FIXED_MAX_EUR, FRONTIER_SSN_FIXED_MIN_EUR, FRONTIER_SSN_MAX_RATE, FRONTIER_SSN_MIN_RATE, isFrontierSsnFixed, normalizeFrontierSsnMonthlyEUR, normalizeFrontierSsnRate } from '@/services/frontierHealthContribution';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { Analytics } from '../../services/analytics';
 import { useTranslation } from '../../services/i18n';
 import { useNavigationOptional } from '@/services/NavigationContext';
@@ -217,8 +218,11 @@ const SALARY_MAX = 1_000_000;
 
 const DESKTOP_EXPANDED_KEY = 'calc_desktop_expanded';
 
+const SSN_INPUT_CLASS = 'w-14 text-right bg-surface-alt text-strong border border-edge rounded px-2 py-1 text-xs font-bold focus:outline-none focus-visible:ring-1 focus-visible:ring-warning';
+
 const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchangeRate, focusField = null, focusRequestId = 0, result = null }) => {
  const { t, locale } = useTranslation();
+ const fixedSsn = isFrontierSsnFixed(defaultTicinoCalculatorTaxYear());
  const nav = useNavigationOptional();
  const isFocusMode = nav?.isFocusMode;
  const isDesktop = useMediaQuery('(min-width: 1024px)');
@@ -1009,7 +1013,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <InfoTooltip text={t('input.ssnHealthTaxTooltip')} />
  </div>
  <p className="text-sm text-subtle leading-relaxed">
- {t('input.ssnHealthTaxDesc')}
+ {t(fixedSsn ? 'input.ssnHealthTaxDescFixed' : 'input.ssnHealthTaxDesc')}
  </p>
  </div>
  
@@ -1028,7 +1032,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </button>
  </div>
  
- {/* Percentage Input - Only shown when enabled */}
+ {/* Percentuale fino al 2026, importo fisso al mese dal 2027 */}
  {inputs.enableOldFrontierHealthTax && (
  <div className="mt-3 space-y-2">
  <div className="flex items-center gap-2 bg-warning-subtle p-2 rounded-lg">
@@ -1037,10 +1041,29 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </div>
  
  <div className="flex items-center gap-2 bg-surface p-3 rounded-lg border border-warning-border">
- <label className="text-sm font-semibold text-body flex-1">{t('input.netIncomePercentage')}</label>
+ <label className="text-sm font-semibold text-body flex-1">{t(fixedSsn ? 'input.ssnMonthlyAmount' : 'input.netIncomePercentage')}</label>
  <div className="flex items-center gap-1">
- <input 
- type="number" 
+ {fixedSsn ? (
+ // Il valore si corregge all'uscita dal campo: scrivendo «100» si passa da 1 e 10.
+ <input
+ key={inputs.ssnHealthTaxMonthlyEUR}
+ type="number"
+ inputMode="decimal"
+ defaultValue={normalizeFrontierSsnMonthlyEUR(inputs.ssnHealthTaxMonthlyEUR)}
+ onBlur={(e) => {
+ const amount = normalizeFrontierSsnMonthlyEUR(e.target.valueAsNumber);
+ e.target.value = String(amount);
+ handleChange('ssnHealthTaxMonthlyEUR', amount);
+ }}
+ step="1"
+ min={FRONTIER_SSN_FIXED_MIN_EUR}
+ max={FRONTIER_SSN_FIXED_MAX_EUR}
+ aria-label={t('input.ssnMonthlyAmount')}
+ className={SSN_INPUT_CLASS}
+ />
+ ) : (
+ <input
+ type="number"
  inputMode="decimal"
  value={normalizeFrontierSsnRate(inputs.ssnHealthTaxPercentage)}
  onChange={(e) => handleChange('ssnHealthTaxPercentage', normalizeFrontierSsnRate(e.target.valueAsNumber))}
@@ -1048,14 +1071,15 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  min={FRONTIER_SSN_MIN_RATE}
  max={FRONTIER_SSN_MAX_RATE}
  aria-label={t('input.netIncomePercentage') || 'Percentuale reddito netto per contributo SSN'}
- className="w-14 text-right bg-surface-alt text-strong border border-edge rounded px-2 py-1 text-xs font-bold focus:outline-none focus-visible:ring-1 focus-visible:ring-warning" 
+ className={SSN_INPUT_CLASS}
  />
- <span className="text-xs font-bold text-subtle">%</span>
+ )}
+ <span className="text-xs font-bold text-subtle">{fixedSsn ? '€' : '%'}</span>
  </div>
  </div>
  
  <p className="text-sm text-warning italic px-2">
- ℹ️ {t('input.ssnCapsNote')}
+ ℹ️ {t(fixedSsn ? 'input.ssnFixedNote' : 'input.ssnCapsNote')}
  </p>
  </div>
  )}
