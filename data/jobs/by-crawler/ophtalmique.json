@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ophtalmique",
-  "assembledAt": "2026-12-28T11:02:49.238Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-29T23:10:22.581Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "ophtalmique-bed96ef0af5c",
@@ -34,7 +34,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1945",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:02:36.867Z",
+      "crawledAt": "2026-12-29T23:10:12.325Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:02:36.867Z",
+      "validThrough": "2027-03-08T23:10:12.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1942",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:02:36.586Z",
+      "crawledAt": "2026-12-29T23:10:12.046Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -170,7 +170,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:02:36.586Z",
+      "validThrough": "2027-03-08T23:10:12.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1923",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:02:36.287Z",
+      "crawledAt": "2026-12-29T23:10:11.729Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -255,7 +255,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T11:02:36.287Z",
+      "validThrough": "2027-02-11T23:10:11.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1888",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:02:35.992Z",
+      "crawledAt": "2026-12-29T23:10:11.449Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -343,7 +343,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T11:02:35.992Z",
+      "validThrough": "2027-01-28T23:10:11.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +377,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1746",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:02:35.700Z",
+      "crawledAt": "2026-12-29T23:10:11.163Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T11:02:35.700Z",
+      "validThrough": "2027-01-28T23:10:11.163Z",
       "validThroughSource": "last-observed-window"
     }
   ]

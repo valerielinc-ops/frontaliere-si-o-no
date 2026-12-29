@@ -1,7 +1,7 @@
 {
   "key": "imerys",
   "label": "Imerys",
-  "generatedAt": "2026-12-29T10:50:09.389Z",
+  "generatedAt": "2026-12-29T23:10:08.723Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 16677,
-  "avgDurationMs": 16677,
+  "durationMs": 12775,
+  "avgDurationMs": 12775,
   "durationHistory": [
-    16677
+    12775
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/MECHANICAL-MAINTENANCE-SUPERVISOR_REQ-11824",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:49:54.615Z",
+      "crawledAt": "2026-12-29T23:09:58.129Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:49:54.615Z",
+      "validThrough": "2027-01-28T23:09:58.129Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/Manutentore-trice-Elettrico_REQ-11020",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:49:54.262Z",
+      "crawledAt": "2026-12-29T23:09:57.777Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:49:54.262Z",
+      "validThrough": "2027-01-28T23:09:57.777Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -133,7 +133,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Events---Communication-Specialist--Fixed-Term---Maternity-Leave-Replacement-_REQ-12291",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T10:49:53.909Z",
+      "crawledAt": "2026-12-29T23:09:57.424Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -157,7 +157,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:49:53.909Z",
+      "validThrough": "2027-02-22T23:09:57.424Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -180,7 +180,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Management-Assistant_REQ-12292",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T10:49:53.539Z",
+      "crawledAt": "2026-12-29T23:09:57.071Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -204,7 +204,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:49:53.539Z",
+      "validThrough": "2027-02-22T23:09:57.071Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -227,7 +227,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/R-D-Applications-Development-Assistant_REQ-12373",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T10:49:53.179Z",
+      "crawledAt": "2026-12-29T23:09:56.718Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -251,7 +251,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T10:49:53.179Z",
+      "validThrough": "2027-03-14T23:09:56.718Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -273,7 +273,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Junior-Business-Analyst_REQ-12374",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T10:49:52.821Z",
+      "crawledAt": "2026-12-29T23:09:56.364Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -297,7 +297,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T10:49:52.821Z",
+      "validThrough": "2027-03-14T23:09:56.364Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -308,5 +308,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
