@@ -36,14 +36,15 @@ describe('health contribution factual consistency', () => {
   });
 
   it.each([
-    ['it', '22 dicembre', 'una proposta'],
-    ['en', '22 December', 'a proposal'],
-    ['de', '22. Dezember', 'des Haushaltsentwurfs 2027'],
-    ['fr', '22 décembre', 'une proposition'],
-  ] as const)('keeps %s budget proposal separate from the published decree', (locale, date, proposal) => {
+    ['it', '29 dicembre 2026', 'in via definitiva', /non (?:è )?ancora legge|cosa cambierebbe/],
+    ['en', '29 December 2026', 'finally approved', /not yet law|what would change/],
+    ['de', '29. Dezember 2026', 'endgültig verabschiedet', /noch nicht in Kraft|was sich ändern würde/],
+    ['fr', '29 décembre 2026', 'adoptée définitivement', /pas encore en vigueur|ce qui changerait/],
+  ] as const)('%s states that the 2027 budget law was finally approved, next to the published decree', (locale, date, approved, stale) => {
     const visible = editorial[locale].join('\n');
     expect(visible).toContain(date);
-    expect(visible).toContain(proposal);
+    expect(visible).toContain(approved);
+    expect(visible).not.toMatch(stale);
     expect(visible).toContain('documenti.camera.it/leg19/dossier/testi/ID0016d.htm');
     expect(visible).toContain('gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg');
   });
@@ -64,10 +65,12 @@ it('calculator static FAQ does not promise a flat SSN premium', () => {
   expect(block).not.toContain('EUR 8-15');
   expect(block.match(/3–6%/g)).toHaveLength(4);
   expect(block.match(/30–200 EUR|EUR 30–200/g)).toHaveLength(4);
+  // Fixed regional amount from 1 January 2027 (2027 budget law, art. 1(386)).
+  expect(block.match(/30–150 EUR|EUR 30–150/g)).toHaveLength(4);
 });
 
 // Who pays, per art. 1(237) of Law 213/2023, art. 6 of D.L. 113/2024 and the
-// Chamber dossier on the 2027 bill (A.C. 3174-bis-A/R, vol. II, pp. 156-161).
+// Chamber dossier on the 2027 budget law (vol. II, pp. 156-161), approved on 29 December 2026.
 describe('tassa salute: chi paga e chi no', () => {
   const excluded = {
     it: ['Non pagano i nuovi frontalieri', '17 luglio 2023', 'comuni elencati dalla legge', 'retroattiva', '100%', 'non è prevista', 'aprile 2027', '50,2 milioni', 'rsi.ch/s/4327111'],
@@ -94,18 +97,18 @@ describe('tassa salute: revisione del 24 dicembre', () => {
     expect(visibleFaqLimit('/guida-frontaliere/tassa-salute-frontalieri/')).toBeGreaterThanOrEqual(questions.length);
   });
 
-  // Art. 221(1)(b) and (7) of D.Lgs. 117/2026, then A.C. 3174-bis (S. 2132).
+  // Art. 221(1)(b) and (7) of D.Lgs. 117/2026, then art. 1(385)-(387) of the 2027 budget law.
   it.each([
-    ['it', 'Grigioni, Ticino o Vallese', 'la legge in vigore', 'cosa cambierebbe', 'passato al Senato'],
-    ['en', 'Graubünden, Ticino or Valais', 'the law in force', 'what would change', 'gone to the Senate'],
-    ['de', 'Graubünden, Tessin oder Wallis', 'das geltende Recht', 'was sich ändern würde', 'beim Senat'],
-    ['fr', 'des Grisons, du Tessin ou du Valais', 'la loi en vigueur', 'ce qui changerait', 'transmis au Sénat'],
+    ['it', 'Grigioni, Ticino o Vallese', 'la legge in vigore', 'cosa cambia</h2>', 'Il Senato ha approvato'],
+    ['en', 'Graubünden, Ticino or Valais', 'the law in force', 'what changes</h2>', 'The Senate finally approved'],
+    ['de', 'Graubünden, Tessin oder Wallis', 'das geltende Recht', 'was sich ändert</h2>', 'Der Senat hat das Haushaltsgesetz'],
+    ['fr', 'des Grisons, du Tessin ou du Valais', 'la loi en vigueur', 'ce qui change</h2>', 'Le Sénat a adopté définitivement'],
   ] as const)('%s keeps the 20%% deduction with the law in force, not with the bill', (locale, cantons, law, bill, senate) => {
     const visible = editorial[locale].join('\n');
     for (const phrase of [cantons, law, bill, senate]) expect(visible).toContain(phrase);
     const lawSection = visible.slice(visible.indexOf(law), visible.indexOf(bill));
     expect(lawSection).toMatch(/20 ?%/);
-    expect(visible.slice(visible.indexOf(bill), visible.indexOf('S. 2132') + 1200)).not.toMatch(/(?<![\d.])20 ?%/);
+    expect(visible.slice(visible.indexOf(bill), visible.indexOf(bill) + 1200)).not.toMatch(/(?<![\d.])20 ?%/);
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('%s reports the conflicting press account about Lombardy', (locale) => {
