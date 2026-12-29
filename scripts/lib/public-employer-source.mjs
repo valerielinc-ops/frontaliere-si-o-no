@@ -401,13 +401,22 @@ function resolvePart(part, { region, employerCanton, postalCode }) {
 }
 
 /**
+ * «St-Prex», as French-speaking employers write it, is Saint-Prex; «St. Moritz»
+ * stays as it is. «St-Aubin» can be Saint-Aubin (FR) or St-Aubin-Sauges (NE).
+ */
+function spelledOutSaint(place) {
+  return place.replace(/(?<![\p{L}-])St(?:-|\.\s?)(?!Aubin(?![\p{L}-]))(\p{Lu}[\p{L}'’-]+)/gu, (written, name) => (
+    !cantonsOf(written).length && cantonsOf(`Saint-${name}`).length ? `Saint-${name}` : written));
+}
+
+/**
  * One place as the ad writes it. `none`: it names no place. `unresolved`: it
  * names one we cannot put in a canton, which is never replaced by the seat.
  * Among several names, the one in the employer's canton, else the first.
  */
 export function resolvePublicWorkplace(place = {}, { canton: employerCanton } = {}) {
   // «Oberdorf (SO)» is a canton sign, which the foreign check would read as a country code.
-  const raw = cleanText(place.locality ?? place.addressLocality ?? '')
+  const raw = spelledOutSaint(cleanText(place.locality ?? place.addressLocality ?? ''))
     .replace(/\s*\(([A-Z]{2})\)/g, (match, code) => (normalizeSwissCantonCode(code) ? ` ${code}` : match));
   if (!raw || NOT_A_PLACE_RE.test(raw)) return { kind: 'none' };
   const { explicitlyForeign } = evaluateSourceBackedSwissGeography([
