@@ -1554,7 +1554,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q85: Average salaries in Ticino ──
- "Quali sono gli stipendi medi in Ticino nel 2026?": {
+ "Qual è lo stipendio mediano in Ticino?": {
  en: {
  q: "What is the median salary in Ticino?",
  a: "According to the Federal Statistical Office’s 2024 Swiss Earnings Structure Survey, Ticino’s full-time gross median is CHF 5,708 a month, including one twelfth of the 13th salary (private and public sector). By position it ranges from CHF 5,254 without a management function to CHF 9,132 for upper and middle management; by industry, among those we track, from CHF 4,020 in electronics, optics and watches to CHF 8,565 in banking and financial services."
@@ -3378,7 +3378,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Quali sono le offerte di lavoro più richieste in Ticino nel 2026?": {
+ "Dove vedere quali professioni compaiono più spesso negli annunci in Ticino?": {
  en: {
  q: "Where can I see which roles appear most often in Ticino job listings?",
  a: "The Ticino job market dashboard shows the most frequent roles in the listings for periods with available data. Open a report and check its dates and whether the count covers new listings in that period or listings active on the snapshot date. https://frontaliereticino.ch/en/ticino-job-market/"
@@ -4906,18 +4906,19 @@ const OVER20_FAQ_TRANSLATIONS: FaqLocaleMap = Object.fromEntries(
  ]),
 );
 
+// Preserve old question keys for existing callers while storing each translation once.
+const LEGACY_FAQ_TRANSLATIONS = Object.fromEntries([
+ ["Quali sono gli stipendi medi in Ticino nel 2026?", FAQ_TRANSLATION_BASE["Qual è lo stipendio mediano in Ticino?"]],
+ ["Quali sono le offerte di lavoro più richieste in Ticino nel 2026?", FAQ_TRANSLATION_BASE["Dove vedere quali professioni compaiono più spesso negli annunci in Ticino?"]],
+]);
+
 export const FAQ_TRANSLATIONS: FaqLocaleMap = currentPensionContent({
  ...FAQ_TRANSLATION_BASE,
+ ...LEGACY_FAQ_TRANSLATIONS,
  ...HOMEPAGE_FAQ_TRANSLATIONS,
  ...SIMULATION_FAQ_TRANSLATIONS,
  ...OVER20_FAQ_TRANSLATIONS,
 });
-
-// Keep the original Italian lookup keys valid for existing FAQPage producers.
-const FAQ_QUESTION_ALIASES: Readonly<Record<string, string>> = {
- "Qual è lo stipendio mediano in Ticino?": "Quali sono gli stipendi medi in Ticino nel 2026?",
- "Dove vedere quali professioni compaiono più spesso negli annunci in Ticino?": "Quali sono le offerte di lavoro più richieste in Ticino nel 2026?",
-};
 
 /**
  * Look up a FAQ translation by Italian question text.
@@ -4927,7 +4928,7 @@ export function getFaqTranslation(
  italianQuestion: string,
  locale: 'en' | 'de' | 'fr'
 ): FaqTranslation | undefined {
- const entry = HOMEPAGE_FAQ_TRANSLATIONS[italianQuestion] ?? FAQ_TRANSLATIONS[FAQ_QUESTION_ALIASES[italianQuestion] ?? italianQuestion];
+ const entry = HOMEPAGE_FAQ_TRANSLATIONS[italianQuestion] ?? FAQ_TRANSLATIONS[italianQuestion];
  return entry?.[locale];
 }
 

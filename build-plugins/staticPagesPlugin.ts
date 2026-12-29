@@ -2145,7 +2145,7 @@ const FULL_VISIBLE_FAQ_PATHS: ReadonlySet<string> = new Set([
 export function visibleFaqLimit(italianPath: string): number {
  const path = italianPath.replace(/\/+$/, '');
  if (FULL_VISIBLE_FAQ_PATHS.has(path)) return Number.POSITIVE_INFINITY;
- return path === '/cerca-lavoro-ticino' ? 6 : 5;
+ return jobboardLocaleForPath(path) ? 6 : 5;
 }
 
 /**

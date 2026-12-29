@@ -65,6 +65,10 @@ it('renders the sixth job FAQ with its local market report and keeps the salary 
           }
         } else {
           expect(entry.acceptedAnswer.text).toMatch(/2024[\s\S]+5[., ]708/);
+          if (locale !== 'it') {
+            expect(getFaqTranslation('Quali sono gli stipendi medi in Ticino nel 2026?', locale)?.q)
+              .toBe(entry.name);
+          }
         }
       }
     }
