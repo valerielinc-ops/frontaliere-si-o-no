@@ -28,7 +28,7 @@
  *   UNTRANSLATED_TITLE_FIX_FALLBACK_CONCURRENCY — cap used after Codex is
  *     absent or its per-run budget is spent (default 2).
  *   UNTRANSLATED_TITLE_FIX_REVIEW_MAX — Job-Room titles reviewed per process
- *     after the repair queue (default 600, 0 switches the review off).
+ *     after the repair queue (default 1200, 0 switches the review off).
  */
 
 import { createHash } from 'node:crypto';
@@ -122,7 +122,9 @@ export function isTitleFixBackedOff(entry, sourceTitle, nowMs = Date.now()) {
  * or its text changes, and a failed review follows the retry backoff above.
  */
 export const TITLE_REVIEW_REASON = 'machine-title-review';
-const TITLE_REVIEW_MAX_DEFAULT = 600;
+// Sized on the 900 s of Codex the workflow gives this lane: the first run read
+// 600 titles in 426 s. Reviews that do not fit stay queued for the next run.
+const TITLE_REVIEW_MAX_DEFAULT = 1200;
 const TITLE_REVIEW_MAX_LIMIT = 3000;
 // Italian first: it is the language most visitors read.
 const TITLE_REVIEW_LOCALES = ['it', 'de', 'en', 'fr'];
