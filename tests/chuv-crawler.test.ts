@@ -9,8 +9,10 @@
  * Fixtures are minimised feed and page shapes (the Hireserve `job_description`
  * block the parser reads); no `data/**` is read.
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { extractChuvDetailDescription, fetchAllChuvJobs, FEED_URL } from '../scripts/lib/chuv-job-parser.mjs';
+import { extractChuvDetailDescription, fetchAllChuvJobs, FEED_URL, stripStoredChuvContacts } from '../scripts/lib/chuv-job-parser.mjs';
 
 const SOURCE_WORDS = ('Le Service de médecine interne du CHUV recherche un-e infirmier-ère diplômé-e pour son unité de soins aigus. '
   + 'Vous assurez la prise en soins globale des patient-e-s hospitalisé-e-s, collaborez étroitement avec l équipe médicale et '
@@ -111,6 +113,45 @@ describe('fetchAllChuvJobs — only a source body above the floor is published',
 
     expect(description).toContain('unité de soins aigus');
     expect(description).not.toMatch(/Exemple Fictif|\+41/i);
+  });
+
+  it('removes the named contacts of the closing block and keeps the recruitment unit', () => {
+    const description = extractChuvDetailDescription(`<div class="job_description">
+      <p>${text(SOURCE_WORDS.length)}</p>
+      <h9 class="item9">Contact et envoi de candidature</h9>
+      <p class="item9"><p><span>Contact pour informations sur la fonction</span>&nbsp;: Prof. A. Esempio, chef de service, au 000 000 00 00 ou Mme Prova Finta, ICS, au 000 000 00 00. Une journée d’immersion est prévue.</p>
+      <p>Contact pour informations sur le pré-stage : Finta Prova, infirmière responsable, tél. : 000 000 00 00.</p>
+      <p>Renseignements sur la procédure : Prova Esempio, assistante de direction, au +41 00 000 00 00</p>
+      <p>Contact pour informations sur la fonction : Mme Esempio Finta, ICUS</p>
+      <p>Finta Esempio, Ergothérapeute cheffe de service, au 000 000 00 00</p>
+      <p>De plus amples informations peuvent être obtenues auprès de la Dre Prova Finta ( prova.finta@example.invalid ), Responsable.</p>
+      <p>Contact person in case of questions about this role : Finta Esempio, finta.esempio@example.invalid</p>
+      <p>Si pour des raisons techniques vous ne pouvez pas postuler en ligne, contactez notre Unité recrutement, soit par mail à e.recrutement@example.invalid , soit par téléphone au 000 000 11 11.</p>
+    </div>`);
+
+    expect(description).not.toMatch(/Esempio|Prova|Finta|000 00 00/);
+    expect(description).toContain('Contact et envoi de candidature Une journée d’immersion est prévue.');
+    expect(description).toContain('e.recrutement@example.invalid , soit par téléphone au 000 000 11 11.');
+  });
+
+  it('cleans stored vacancies in every language', () => {
+    const body = text(SOURCE_WORDS.length);
+    const contact = 'Contact et envoi de candidature Contact pour informations sur la fonction : M. Esempio Finto, ICS, au 000 000 00 00 Dans la mesure où toutes nos candidatures sont traitées en ligne, postulez par internet.';
+    const clean = `${body} Contact et envoi de candidature Dans la mesure où toutes nos candidatures sont traitées en ligne, postulez par internet.`;
+    const dirty = `${body} ${contact}`;
+    const [copied, untouched] = stripStoredChuvContacts([
+      { sourceLang: 'fr', description: dirty, descriptionByLocale: { fr: dirty, it: dirty, de: 'Übersetzung mit M. Esempio Finto, 000 000 00 00.' } },
+      { sourceLang: 'fr', description: clean, descriptionByLocale: { fr: clean, it: 'Traduzione pulita.' } },
+    ]);
+
+    // The German text was made from the names: it is translated again.
+    expect(copied).toEqual({ sourceLang: 'fr', description: clean, descriptionByLocale: { fr: clean, it: clean } });
+    expect(untouched.descriptionByLocale).toEqual({ fr: clean, it: 'Traduzione pulita.' });
+  });
+
+  it('cleans the stored vacancies on every run', () => {
+    const runner = readFileSync(resolve(__dirname, '../scripts/update-chuv-jobs.mjs'), 'utf8');
+    expect(runner).toContain('prepareExistingJobs: stripStoredChuvContacts');
   });
 
   it.each([403, 429])('stops on HTTP %s from a vacancy detail', async (status) => {
