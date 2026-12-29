@@ -108,10 +108,10 @@ const STRINGS: Record<Locale, PageStrings> = {
     loadError: 'Non sono riuscito a caricare le aziende seguite. Ricarica la pagina.',
     saveError: 'Non sono riuscito a salvare la frequenza. Riprova.',
     unfollowAll: 'Smetti di seguire tutte',
-    unfollowAllConfirm: 'Vuoi smettere di seguire tutte le aziende? Non riceverai piu\' queste email.',
+    unfollowAllConfirm: 'Vuoi smettere di seguire tutte le aziende? Non riceverai più queste email.',
     suggestTitle: 'Altre aziende da seguire',
-    suggestIntro: 'Tra quelle che stanno assumendo di piu\' adesso, con la precedenza a chi somiglia alle aziende che gia\' segui.',
-    suggestIntroCold: 'Le aziende che stanno assumendo di piu\' adesso. Seguine una e ti avvisiamo al suo prossimo annuncio.',
+    suggestIntro: 'Tra quelle che stanno assumendo di più adesso, con la precedenza a chi somiglia alle aziende che già segui.',
+    suggestIntroCold: 'Le aziende che stanno assumendo di più adesso. Seguine una e ti avvisiamo al suo prossimo annuncio.',
   },
   en: {
     title: 'Companies I follow',

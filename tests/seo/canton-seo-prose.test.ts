@@ -260,6 +260,49 @@ describe('canton-seo-prose helper', () => {
     });
   });
 
+  describe('claims', () => {
+    const text = (locale: CantonSeoLocale, slot: CantonSeoSlot, cantonDisplay: string, countHint: number, entityName: string | null = null) =>
+      extractVisibleText(renderCantonSeoProse({ locale, cantonDisplay, slot, entityName, countHint, ctaHref: '/', ctaLabel: null }));
+
+    // 294 is the number of employers on `/cerca-lavoro-zurigo/aziende/`; the page called them «offerte».
+    it.each([
+      ['it', 'i datori con annunci aperti erano 294', 'gli annunci aperti erano 294'],
+      ['en', 'employers with open listings', '294 open listings'],
+      ['de', 'Arbeitgeber mit offenen Inseraten', '294 offene Inserate'],
+      ['fr', 'employeurs avec des annonces ouvertes', '294 annonces ouvertes'],
+    ] as const)('counts employers, not listings, on the companies page (%s)', (locale, unit, wrongUnit) => {
+      const copy = text(locale, 'companies-hub', 'Zurigo', 294);
+      expect(copy).toContain('294');
+      expect(copy).toContain(unit);
+      expect(copy).not.toContain(wrongUnit);
+    });
+
+    it('names the EOC hospitals only in Ticino', () => {
+      for (const locale of LOCALES) {
+        for (const slot of SLOTS) {
+          expect(text(locale, slot, 'Zurigo', 3), `${locale}/${slot}`).not.toContain('EOC');
+        }
+      }
+      expect(text('it', 'editorial-nursing', 'Ticino', 3)).toContain('EOC');
+    });
+
+    it('does not describe our machinery or promise what the page does not show', () => {
+      for (const locale of LOCALES) {
+        for (const slot of SLOTS) {
+          expect(text(locale, slot, 'Vaud', 3, slot === 'company-landing' ? 'Migros' : null), `${locale}/${slot}`)
+            .not.toMatch(/crawler|\bATS\b|playbook|cluster|delta|salari mediani|median salar|Medianl|salaires médians|@@/i);
+        }
+      }
+    });
+
+    it('links the Swiss Red Cross page in the language of the reader', () => {
+      for (const locale of LOCALES) {
+        const html = renderCantonSeoProse({ locale, cantonDisplay: 'Ticino', slot: 'editorial-nursing', entityName: null, countHint: 3, ctaHref: '/', ctaLabel: null });
+        expect(html).toContain(`href="https://www.redcross.ch/${locale}/`);
+      }
+    });
+  });
+
   describe('no dark: prefixes, no hex colours', () => {
     it('uses only --color-* semantic tokens', () => {
       const html = renderCantonSeoProse({

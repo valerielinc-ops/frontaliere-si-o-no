@@ -122,7 +122,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Checklist complète pour le premier jour en tant que frontalier : permis G, inscription AIRE, banque, assurance, transports",
  steps: [
  { name: "Demander le permis G", text: "Demandez le permis de travail G auprès du Canton du Tessin. Vous avez besoin d'un contrat de travail et d'une pièce d'identité valide ; au Tessin, la copie doit être certifiée par la Gendarmerie. Les zones frontalières ne s'appliquent plus aux citoyens UE/AELE." },
- { name: "S'inscrire a l'AIRE", text: "Si vous vous installez en Suisse, inscrivez-vous à l'AIRE (Registre des Italiens résidant à l'étranger) auprès du consulat italien compétent dans les 90 jours." },
+ { name: "S'inscrire à l'AIRE", text: "Si vous vous installez en Suisse, inscrivez-vous à l'AIRE (Registre des Italiens résidant à l'étranger) auprès du consulat italien compétent dans les 90 jours." },
  { name: "Ouvrir un compte bancaire suisse", text: "Ouvrez un compte courant en Suisse (par exemple chez PostFinance, Raiffeisen ou UBS) pour recevoir votre salaire en CHF." },
  { name: "Choisir l'assurance maladie", text: "Vous avez trois mois dès le début de votre emploi pour demander au canton où vous travaillez l'exemption de la LAMal et rester dans le service de santé italien. Si vous choisissez la LAMal, comparez les primes pour les personnes domiciliées en Italie." },
  { name: "Organiser le transport quotidien", text: "Planifiez votre trajet domicile-travail : voiture, train TILO, bus ou combinaison. Vérifiez les temps d'attente aux postes-frontières et calculez les coûts de pendulaire." },

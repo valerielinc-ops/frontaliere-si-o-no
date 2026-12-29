@@ -592,7 +592,7 @@ const translations: Record<string, string> = {
  'stats.tabMortgage': 'Mutui',
  'stats.tabFuelPrices': 'Carburanti',
  'stats.tabHealthPremiums': 'Premi Malattia',
- 'healthPremiums.subtitle': 'Confronta i premi dell\'assicurazione malattia per comune in Svizzera: scopri le variazioni cantonali e trova il comune piu conveniente per la tua fascia d\'eta.',
+ 'healthPremiums.subtitle': 'Confronta i premi dell\'assicurazione malattia per comune in Svizzera: scopri le variazioni cantonali e trova il comune più conveniente per la tua fascia d\'età.',
  'stats.jobsObservatory.subtitle': 'Offerte attive in Ticino, stipendi dichiarati negli annunci e stime del portale.',
  'fuelPrices.subtitle': 'Confronta i prezzi campione della benzina nei comuni italiani e nelle stazioni svizzere vicine. Il confronto manuale considera i costi del percorso che inserisci.',
  'fuelPrices.dieselSubtitle': 'Confronta i prezzi campione del diesel nei comuni italiani e nelle stazioni svizzere vicine. Il confronto manuale considera i costi del percorso che inserisci.',

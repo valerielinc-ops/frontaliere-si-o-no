@@ -649,8 +649,8 @@ function buildLegacyRedirectsPlugin(rootDir: string): Plugin {
  canonicalUrl: `${BASE_URL}${to}`,
  pathLabel: to,
  title: 'Pagina archiviata | Frontaliere Ticino',
- description: `URL legacy o non piu disponibile collegata a ${to}.`,
- body: `Questa URL ${kind === 'company' ? 'azienda' : kind === 'search' ? 'di ricerca' : 'dell annuncio'} non e piu la versione corretta. Ti stiamo portando alla pagina corretta; se non vieni reindirizzato, aprila qui sotto.`,
+ description: `Pagina spostata o non più disponibile, collegata a ${to}.`,
+ body: `Questa pagina ${kind === 'company' ? "dell'azienda" : kind === 'search' ? 'di ricerca' : "dell'annuncio"} ha cambiato indirizzo. Ti stiamo portando alla pagina corretta; se non vieni reindirizzato, aprila qui sotto.`,
  ctaLabel: 'Apri la pagina corretta',
  noindex: true,
  // Stand-alone noindex,follow bridge: no canonical, no hreflang (see

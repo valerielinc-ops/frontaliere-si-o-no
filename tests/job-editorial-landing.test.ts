@@ -813,10 +813,31 @@ describe('jobEditorialLanding', () => {
     expect(model.feed.label).toBe('Offerte educatori in Ticino');
     expect(model.latestLabel).toBe('Nuove offerte educatori in Ticino negli ultimi 3 giorni');
     expect(model.heading).toBe('Educatori in Ticino');
-    // Intro carries the accent fixes (sanità / così) and the cased canton.
-    expect(model.intro).toContain('cluster sanità');
-    expect(model.intro).toContain('così puoi leggere');
-    expect(model.intro).toContain('educatori in Ticino');
+    expect(model.intro).toBe('Questa pagina mostra solo gli annunci della voce «Educatori in Ticino», scelti tra tutte le offerte di lavoro nella sanità.');
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('writes the healthcare, gazette and today pages for readers, not for us (%s)', (locale) => {
+    const base = {
+      jobs: [job({ slug: 'infermiere-reparto', title: 'Infermiere di reparto', company: 'Clinica Esempio', location: 'Lugano', category: 'health', postedDate: '2026-03-07' })],
+      locale,
+      now: '2026-03-09T10:00:00.000+01:00',
+      localizedSlug: (item: { slug?: unknown }) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    };
+    // Property names such as `clusterKey` are ours; only what a reader sees counts.
+    const strings = (value: unknown): string[] => (typeof value === 'string'
+      ? (/\s/.test(value) ? [value] : [])
+      : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
+    const copy = strings([
+      buildJobNursesHubLandingModel(base),
+      buildJobOfficialGazetteLandingModel(base),
+      buildJobCareVariantLandingModel({ ...base, clusterKey: 'educators' }),
+      buildJobTodayLandingModel(base),
+    ]).join('\n');
+    expect(copy.length).toBeGreaterThan(1000);
+    expect(copy).not.toMatch(/cluster|convert|high-intent|forte intention|job board|index(?:ed|iert|és|ees|izzati)|\bhub\b|\bfeed (?:include|can)|landing/i);
   });
 
   it('resolves location and location+type editorial descriptors from route slugs', () => {

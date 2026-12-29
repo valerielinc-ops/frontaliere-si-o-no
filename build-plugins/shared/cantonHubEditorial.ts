@@ -299,7 +299,7 @@ export function buildCantonHubEditorial(opts: CantonHubEditorialOpts): string[] 
     // reference (those are Phase 9 follow-up).
     out.push(
       `<h2 class="s-o3IET6">${esc(`Offerte di Lavoro ${display === 'Svizzera' ? 'in Svizzera' : `nel Canton ${display}`} — Bacheca Lavoro per Frontalieri`)}</h2>`,
-      `<p class="s-6g7z41">${esc(`Cerchi lavoro ${display === 'Svizzera' ? 'in Svizzera' : `nel Canton ${display}`}?`)} Questa bacheca raccoglie <strong>${jobsCount.toLocaleString('de-CH')}</strong> <strong>offerte di lavoro</strong> ${display === 'Svizzera' ? 'attive in tutta la Svizzera' : `attive nel Canton ${esc(display)}`}, aggiornate ogni 12 ore. Le posizioni coprono tutti i principali settori — banca, pharma, IT, edilizia, sanità, logistica — e sono disponibili in italiano, inglese, tedesco e francese. Ogni annuncio è collegato direttamente al sito ufficiale dell’azienda per la candidatura.</p>`,
+      `<p class="s-6g7z41">${esc(`Cerchi lavoro ${display === 'Svizzera' ? 'in Svizzera' : `nel Canton ${display}`}?`)} Questa bacheca raccoglie <strong>${jobsCount.toLocaleString('de-CH')}</strong> <strong>offerte di lavoro</strong> ${display === 'Svizzera' ? 'attive in tutta la Svizzera' : `attive nel Canton ${esc(display)}`}, raccolte dai siti dei datori di lavoro e dai portali di candidatura. Non è un censimento di tutti i posti liberi. Prima di candidarti apri l’annuncio originale e controlla che sia ancora aperto.</p>`,
     );
   }
 
@@ -329,10 +329,10 @@ export function buildCantonHubEditorial(opts: CantonHubEditorialOpts): string[] 
     const cantonOrCh = display === 'Svizzera' ? 'in Svizzera' : `nel Canton ${display}`;
     const cantonOrSwiss = display === 'Svizzera' ? 'svizzera' : `del Canton ${display}`;
     out.push(
-      `La sezione <strong>offerte lavoro ${esc(cantonOrSwiss)}</strong> raccoglie annunci pubblicati su fonti aziendali ufficiali, con normalizzazione dei dati principali per facilitare il confronto tra ruolo, sede, contratto e coerenza con il proprio profilo professionale. Gli annunci provengono da aziende ${esc(cantonOrSwiss)} monitorate quotidianamente da crawler dedicati.`,
-      `Per ogni posizione vengono mantenuti metadati utili alla valutazione: data di pubblicazione, azienda, località, requisiti richiesti e collegamento diretto alla candidatura sul sito originale del datore di lavoro. Le offerte sono filtrate ${esc(cantonOrCh)} e vengono aggiornate ogni giorno.`,
-      `I frontalieri con permesso G hanno diritto a candidarsi a posizioni in tutta la Svizzera; la guida inclusa nella sezione lavoro spiega la procedura per richiedere un permesso di lavoro, i settori con maggiore domanda e i salari mediani per categoria professionale nel mercato del lavoro ${esc(cantonOrSwiss)}.`,
-      `Il motore di ricerca integrato permette di filtrare per settore, tipo di contratto (tempo indeterminato, determinato, part-time), località e data di pubblicazione. La funzione di allerta e-mail notifica automaticamente le nuove offerte che corrispondono ai criteri salvati, così non si perde nessuna opportunità.`,
+      `La sezione <strong>offerte lavoro ${esc(cantonOrSwiss)}</strong> mostra gli annunci con sede ${esc(cantonOrCh)}. Per ognuno trovi datore, luogo di lavoro, data di pubblicazione e requisiti, quando la fonte li indica, e il collegamento alla pagina dove candidarti.`,
+      `I cittadini UE/AELS con il permesso G possono lavorare in tutta la Svizzera, se abitano in uno Stato UE/AELS e tornano a casa almeno una volta alla settimana. Requisiti e procedura sono sul sito della <a class="s-676LjN" href="https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri" rel="noopener noreferrer">Segreteria di Stato della migrazione (SEM)</a>.`,
+      `Puoi filtrare gli annunci per settore, tipo di contratto, località e data. Con l’avviso via email ricevi i nuovi annunci che corrispondono alla tua ricerca.`,
+      `La lingua della pagina non dice quale lingua serve per il posto: nei testi tradotti controlla i requisiti nell’annuncio originale, oppure chiedi al datore.`,
       `<p class="s-M4r-xq">Fonte: <a class="s-676LjN" href="${secoHomepageUrl}" rel="noopener">SECO - Segretariato di Stato dell'economia</a></p>`,
     );
   }

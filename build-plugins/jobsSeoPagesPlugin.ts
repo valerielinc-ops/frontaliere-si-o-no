@@ -6825,8 +6825,8 @@ ${companyFollowHtml}
  // the raw <title> HTML source, so entity-escaping (e.g. "&" -> "&amp;")
  // after the length check could push an already-budgeted headline over cap.
  title: buildTitleWithBrand(esc(companyName)),
- description: `Pagina alternativa per ${companyName}. Apri la pagina canonica per gli annunci aggiornati.`,
- body: `Questa URL azienda non e la variante canonica. Apri la pagina principale dell'azienda per gli annunci aggiornati.`,
+ description: `Pagina alternativa per ${companyName}. Apri la pagina principale per gli annunci aggiornati.`,
+ body: `Questo non è l'indirizzo principale dell'azienda. Apri la pagina principale per gli annunci aggiornati.`,
  ctaLabel: String(companyName || 'Apri azienda'),
  lang: locale,
  noindex: true,
