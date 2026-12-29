@@ -25,6 +25,7 @@ import {
   newlyListedJobUrls,
   patchLiveHubPage,
   prepareFastLaneHubUpdates,
+  readShardHubPage,
   prepareFastJobAssets,
   prepareOffloadedPages,
   MAX_SITEMAP_REMOVALS_PER_RUN,
@@ -1713,13 +1714,13 @@ it("leaves only the hub with an exact held card pending without blocking an unre
   const protectedHub = { path: "/en/find-jobs-basel/", kind: "canton-list" };
   const unrelatedHub = { path: "/en/find-jobs-berne/", kind: "canton-list" };
   const updates = [protectedHub, unrelatedHub];
-  const fetchLive = vi.fn(async (route: string) => route === protectedHub.path
+  const readHub = vi.fn(async (route: string) => route === protectedHub.path
     ? `<a class="jc-link" href="${protectedPath}?ref=feed">Held</a>`
     : `<a class="jc-link" href="https://other.example${protectedPath}">Unrelated URL</a>`);
   const write = vi.fn();
   const { written, deferred } = await prepareFastLaneHubUpdates(updates, {
     workplaceHeldPaths: new Set([protectedPath]),
-    fetchLive,
+    readHub,
     write,
   });
   expect(written).toEqual([unrelatedHub]);
@@ -1744,6 +1745,49 @@ it("leaves only the hub with an exact held card pending without blocking an unre
   expect(queueHubs).toHaveBeenCalledWith(updates);
   expect(saveJobs).toHaveBeenCalledWith(["unrelated-offer"]);
   expect(acknowledgeHubs).toHaveBeenCalledWith([unrelatedHub.path]);
+});
+
+describe("the hub a fast batch rewrites", () => {
+  const grid = (job: string) =>
+    `${CANTON_LISTING_GRID_START}<a class="jc-link" href="/en/find-jobs-switzerland/${job}/">${job}</a>${CANTON_LISTING_GRID_END}`;
+  const hub = (offers: string, body: string) => `<html><body><h1>${offers} open vacancies</h1>${grid("cook")}${body}</body></html>`;
+  const scope = { section: "svizzera", locale: "en" };
+  const route = "/en/find-jobs-switzerland/";
+
+  it("comes from the head of its shard, so a full publish the edge has not picked up yet survives", async () => {
+    const pushed = hub("36,987", "<details>Explore cantons in detail</details>");
+    const served = hub("35,581", "");
+    const request = vi.fn(async (url: string) => new Response(url.startsWith("https://api.github.com/") ? pushed : served));
+    const written: string[] = [];
+    await prepareFastLaneHubUpdates([{ path: route, kind: "canton-list", grid: grid("welder") }], {
+      workplaceHeldPaths: new Set(),
+      readHub: (path: string) => readShardHubPage(path, scope, request),
+      write: async (update: { path: string; kind: string; grid: string }, page: string) => { written.push(await patchLiveHubPage(update, page)); },
+    });
+    expect(written).toEqual([pushed.replace(grid("cook"), grid("welder"))]);
+    expect(request).toHaveBeenCalledOnce();
+    expect(request).toHaveBeenCalledWith(
+      "https://api.github.com/repos/valerielinc-ops/frontaliere-svizzera-en/contents/en/find-jobs-switzerland/index.html?ref=main",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/vnd.github.raw+json" }) }),
+    );
+  });
+
+  it("stops the batch before any write when the shard cannot be read", async () => {
+    const write = vi.fn();
+    await expect(prepareFastLaneHubUpdates([{ path: route, kind: "canton-list", grid: grid("welder") }], {
+      workplaceHeldPaths: new Set(),
+      readHub: (path: string) => readShardHubPage(path, scope, async () => new Response("", { status: 502 })),
+      write,
+    })).rejects.toThrow(`hub ${route} unavailable for svizzera-en: HTTP 502`);
+    expect(write).not.toHaveBeenCalled();
+  });
+
+  it("is never read from the public site by the production run", () => {
+    const source = readFileSync("scripts/publish-jobs-fast.mjs", "utf8");
+    const wiring = source.slice(source.indexOf("const prepareHubUpdates = async"), source.indexOf("const stampScopePages = "));
+    expect(wiring).toContain("readShardHubPage(route, scopeForRoute(route))");
+    expect(wiring).not.toContain("fetchLiveText");
+  });
 });
 
 describe("fast sitemap readback", () => {
