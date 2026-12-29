@@ -1,7 +1,7 @@
 {
   "key": "elite-interim",
   "label": "Elite Interim SA",
-  "generatedAt": "2026-12-29T09:22:03.857Z",
+  "generatedAt": "2026-12-29T21:23:27.074Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 9358,
-  "avgDurationMs": 9358,
+  "unchangedCount": 2,
+  "durationMs": 9670,
+  "avgDurationMs": 9670,
   "durationHistory": [
-    9358
+    9670
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "elite-interim-3587",
       "slug": "installatore-cfc-m-f-elite-interim-sa-neuchatel",
@@ -31,13 +33,14 @@
       "companyKey": "elite-interim",
       "companyDomain": "eliteinterim.ch",
       "title": "Installateur-électricien CFC (H/F)",
+      "needsRetranslation": false,
       "location": "Neuchâtel",
       "canton": "NE",
       "url": "https://eliteinterim.ch/installateur-electricien-cfc-h-f/",
       "applyUrl": "https://eliteinterim.ch/installateur-electricien-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:21:54.609Z",
+      "crawledAt": "2026-12-29T21:23:17.572Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -60,7 +63,7 @@
       "salaryMax": 107000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:21:54.609Z",
+      "validThrough": "2027-02-15T21:23:17.572Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -69,10 +72,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "elite-interim-3586",
       "slug": "installazione-elettrica-cfc-m-f-elite-interim-sa-neuchatel",
@@ -87,7 +87,7 @@
       "applyUrl": "https://eliteinterim.ch/electricien-de-montage-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:21:54.609Z",
+      "crawledAt": "2026-12-29T21:23:17.572Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "salaryMax": 107000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:21:54.609Z",
+      "validThrough": "2027-02-15T21:23:17.572Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -121,5 +121,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }

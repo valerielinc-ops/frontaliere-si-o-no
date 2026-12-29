@@ -1,7 +1,7 @@
 {
   "key": "rennbahnklinik",
   "label": "Rennbahnklinik",
-  "generatedAt": "2026-12-29T09:04:32.131Z",
+  "generatedAt": "2026-12-29T21:04:32.045Z",
   "total": 11,
   "discovered": null,
   "parsed": 11,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 11,
-  "durationMs": 20820,
-  "avgDurationMs": 20820,
+  "durationMs": 19879,
+  "avgDurationMs": 19879,
   "durationHistory": [
-    20820
+    19879
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/assistenzarzt-aerztin-sport-orthopaedie",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:20.089Z",
+      "crawledAt": "2026-12-29T21:04:19.081Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:20.089Z",
+      "validThrough": "2027-01-28T21:04:19.081Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/pflegefachperson-hf",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:19.276Z",
+      "crawledAt": "2026-12-29T21:04:18.435Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T09:04:19.276Z",
+      "validThrough": "2027-02-01T21:04:18.435Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/technische-operationsfachkraft-toa",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:18.442Z",
+      "crawledAt": "2026-12-29T21:04:17.767Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -153,7 +153,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:18.442Z",
+      "validThrough": "2027-01-28T21:04:17.767Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -175,7 +175,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/unterassistenz",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:17.628Z",
+      "crawledAt": "2026-12-29T21:04:17.091Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -198,7 +198,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:17.628Z",
+      "validThrough": "2027-01-28T21:04:17.091Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -220,7 +220,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/physiotherapeut-in",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:16.841Z",
+      "crawledAt": "2026-12-29T21:04:16.412Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -243,7 +243,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:16.841Z",
+      "validThrough": "2027-01-28T21:04:16.412Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -266,7 +266,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/pflegepraktikum-fuer-medizinstudierende",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:16.081Z",
+      "crawledAt": "2026-12-29T21:04:15.732Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -289,7 +289,7 @@
       "salaryMax": 30100,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:16.081Z",
+      "validThrough": "2027-01-28T21:04:15.732Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -312,7 +312,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/medizinische-praxisassistent-in-efz-im-labor",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:15.297Z",
+      "crawledAt": "2026-12-29T21:04:15.027Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -335,7 +335,7 @@
       "salaryMax": 74400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:15.297Z",
+      "validThrough": "2027-01-28T21:04:15.027Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -358,7 +358,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/fachperson-gesundheit-fage",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:14.495Z",
+      "crawledAt": "2026-12-29T21:04:14.388Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -381,7 +381,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:04:14.495Z",
+      "validThrough": "2027-01-28T21:04:14.388Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -404,7 +404,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/dipl-pflegefachperson",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:13.715Z",
+      "crawledAt": "2026-12-29T21:04:13.751Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
       "salaryMax": 111600,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T09:04:13.715Z",
+      "validThrough": "2027-03-15T21:04:13.751Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -450,7 +450,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/anästhesiepflege",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:12.887Z",
+      "crawledAt": "2026-12-29T21:04:13.091Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -473,7 +473,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T09:04:12.887Z",
+      "validThrough": "2027-03-15T21:04:13.091Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -495,7 +495,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/mitarbeiter-in-medizintechnik-technische-infrastruktur",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:04:12.023Z",
+      "crawledAt": "2026-12-29T21:04:12.417Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -518,7 +518,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T09:04:12.023Z",
+      "validThrough": "2027-03-23T21:04:12.417Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -529,5 +529,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
