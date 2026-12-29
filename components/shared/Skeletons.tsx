@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from '@/services/i18n';
+import { headlineYear, withYear } from '@/services/seo/tariffYearTitle';
 import { isNewsletterCtaEligible } from '@/services/newsletterCtaState';
 import {
   JOB_DETAIL_HEADER_CONTENT_RESERVE_CLASS,
@@ -244,7 +245,7 @@ export const SkeletonInputCard: React.FC = () => {
  <div className="bg-surface rounded-2xl border border-edge p-4 sm:p-6 space-y-4">
  {/* Real text to serve as LCP before the lazy InputCard chunk loads. Not a
      heading: the page already has its H1, and in its own language. */}
- <p className="text-[30px] font-extrabold font-display text-heading leading-tight">{t('seoContent.calculator.title')}</p>
+ <p className="text-[30px] font-extrabold font-display text-heading leading-tight">{withYear(t('seoContent.calculator.title'), headlineYear())}</p>
  <p className="text-[13px] text-muted leading-relaxed">{t('seoContent.calculator.subtitle')}</p>
  <div className="flex items-center gap-3">
  <SkeletonCircle size="w-8 h-8" />
