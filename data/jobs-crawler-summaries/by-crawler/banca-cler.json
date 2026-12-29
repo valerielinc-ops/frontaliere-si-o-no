@@ -1,16 +1,16 @@
 {
   "key": "banca-cler",
   "label": "Cler",
-  "generatedAt": "2026-12-29T10:33:38.902Z",
+  "generatedAt": "2026-12-29T22:28:48.464Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 71326,
-  "avgDurationMs": 71326,
+  "durationMs": 60073,
+  "avgDurationMs": 60073,
   "durationHistory": [
-    71326
+    60073
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,10 +40,10 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-16T10:33:25.405Z",
+      "validThrough": "2027-03-16T22:28:32.824Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-29T10:33:25.405Z",
+      "crawledAt": "2026-12-29T22:28:32.824Z",
       "id": "company-uxeser",
       "contract": "part-time",
       "currency": "CHF",
@@ -91,10 +91,10 @@
       "datePosted": "2026-11-09",
       "postedDate": "2026-11-09",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-07T10:33:25.405Z",
+      "validThrough": "2027-02-07T22:28:32.824Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-29T10:33:25.405Z",
+      "crawledAt": "2026-12-29T22:28:32.824Z",
       "id": "company-4w98tr",
       "contract": "part-time",
       "currency": "CHF",
@@ -139,10 +139,10 @@
       "datePosted": "2026-10-19",
       "postedDate": "2026-10-19",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-28T10:33:25.405Z",
+      "validThrough": "2027-01-28T22:28:32.824Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-29T10:33:25.405Z",
+      "crawledAt": "2026-12-29T22:28:32.824Z",
       "id": "company-bjh1s",
       "contract": "full-time",
       "currency": "CHF",
@@ -164,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
