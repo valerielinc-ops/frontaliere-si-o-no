@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain .mjs module, no type declarations.
 import {
+  HEALTH_TAX_SUMMARY,
   assertNoEditorialClaims,
   findEditorialClaims,
   repairEditorialClaims,
@@ -211,6 +212,27 @@ describe('tassa salute', () => {
       'La LAMal non è una tassa sulla salute: la franchigia va da CHF 300 a CHF 2.500.',
     ]) {
       expect(classes(sentence, 'it')).toEqual([]);
+    }
+  });
+
+  it('dal 2027 il totale annuo resta se sta fra 360 e 1.800 euro e la frase dice l’anno', () => {
+    for (const [locale, sentence] of [
+      ['it', "Dal 2027 la tassa sulla salute va da 360 euro all'anno a 1.800 euro all'anno."],
+      ['en', 'From 2027 the health tax is at most 1,800 euros a year.'],
+      ['de', 'Ab 2027 beträgt die Gesundheitssteuer höchstens 1.800 Euro pro Jahr.'],
+      ['fr', 'Dès 2027, la taxe santé est au maximum de 1 800 euros par an.'],
+    ] as const) {
+      expect(classes(sentence, locale), sentence).toEqual([]);
+    }
+    expect(classes("Dal 2027 la tassa sulla salute costa 2.400 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    expect(classes("La tassa sulla salute costa 1.800 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+  });
+
+  it('la sintesi dice le due regole e supera il proprio filtro', () => {
+    for (const [locale, summary] of Object.entries(HEALTH_TAX_SUMMARY)) {
+      expect(summary).toMatch(/2027.*30.*150.*2026.*3.*6/);
+      expect(summary.length, locale).toBeLessThanOrEqual(155);
+      expect(classes(summary, locale), locale).toEqual([]);
     }
   });
 
