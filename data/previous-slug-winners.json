@@ -818,6 +818,15 @@
     "candidatesCount": 5,
     "canton": "AG"
   },
+  "AG::en::berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation": {
+    "winnerJobIdentifier": "klinik-barmelweid-3c8761dc87fb",
+    "winnerCanonical": "professional-health-efz-vocational-trainer-in-a-interdisciplinary-rehabilitation-internal-medicine-klinik-barmelweid",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.2105,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::en::carrosserielackierer-in-emil-frey-safenwil": {
     "winnerJobIdentifier": "emil-frey-1c9d2605b8b9",
     "winnerCanonical": "vehicle-bodywork-painter-emil-frey-safenwil",
@@ -1032,6 +1041,15 @@
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.1111,
     "candidatesCount": 7,
+    "canton": "AG"
+  },
+  "AG::en::fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
+    "winnerJobIdentifier": "gesundheitszentrum-fricktal-a6cac9cb757a",
+    "winnerCanonical": "health-professional-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::en::fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch": {
@@ -1925,6 +1943,15 @@
     "candidatesCount": 5,
     "canton": "AG"
   },
+  "AG::fr::berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation": {
+    "winnerJobIdentifier": "klinik-barmelweid-3c8761dc87fb",
+    "winnerCanonical": "sante-professionnelle-efz-formateur-professionnel-en-a-readaptation-interdisciplinaire-medecine-interne-klinik",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.1,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::fr::carrosserielackierer-in-emil-frey-safenwil": {
     "winnerJobIdentifier": "emil-frey-1c9d2605b8b9",
     "winnerCanonical": "carrossier-peintre-emil-frey-safenwil",
@@ -2121,6 +2148,15 @@
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.1111,
     "candidatesCount": 7,
+    "canton": "AG"
+  },
+  "AG::fr::fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
+    "winnerJobIdentifier": "gesundheitszentrum-fricktal-a6cac9cb757a",
+    "winnerCanonical": "professionnels-de-la-sante-efz-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.3333,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::fr::fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch": {
@@ -3186,11 +3222,11 @@
     "canton": "AG"
   },
   "AG::it::berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation": {
-    "winnerJobIdentifier": "klinik-barmelweid-a2be92462e91",
-    "winnerCanonical": "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid",
+    "winnerJobIdentifier": "klinik-barmelweid-3c8761dc87fb",
+    "winnerCanonical": "salute-professionale-efz-formatore-professionale-in-a-riabilitazione-interdisciplinare-medicina-interna-klinik",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.5714,
+    "score": 0.1667,
     "candidatesCount": 2,
     "canton": "AG"
   },
@@ -3777,6 +3813,15 @@
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.5833,
     "candidatesCount": 1,
+    "canton": "AG"
+  },
+  "AG::it::fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
+    "winnerJobIdentifier": "gesundheitszentrum-fricktal-a6cac9cb757a",
+    "winnerCanonical": "specialista-sanitario-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::it::fachpsychologin-fachpsychologe-o-assistenzpsychologin-assistenzpsychologe-psychiatrische-dienste-aargau-pdag-windisch": {
@@ -5418,11 +5463,11 @@
     "canton": "AG"
   },
   "AG::it::verkaufsmitarbeiter-in-migrolino-brugg": {
-    "winnerJobIdentifier": "migrolino-77dac9efc4b8",
-    "winnerCanonical": "addetto-a-alle-vendite-migrolino-wilderswil-t9g9uz",
-    "decidedAt": "2026-09-19T00:00:00.000Z",
-    "lastSeenAt": "2026-12-15T00:00:00.000Z",
-    "score": 0.1,
+    "winnerJobIdentifier": "migrolino-984b28e87d14",
+    "winnerCanonical": "addetto-a-alle-vendite-migrolino-brugg",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.25,
     "candidatesCount": 1,
     "canton": "AG"
   },
@@ -11150,6 +11195,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::de::verkaufer-in-food-coop-thun-2": {
+    "winnerJobIdentifier": "company-rw6gbb",
+    "winnerCanonical": "verkaufer-in-food-coop-thun-rw6gbb",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.7143,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::de::verkaufer-in-food-coop-thun-3": {
     "winnerJobIdentifier": "company-rw6gbb",
     "winnerCanonical": "verkaufer-in-food-coop-thun-rw6gbb",
@@ -11822,6 +11876,15 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.6,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::en::geratemechanikerin-geratemechaniker-w-m-d-landi-schweiz-ag-dotzigen": {
+    "winnerJobIdentifier": "volg-fenaco-10a20a1d02f0",
+    "winnerCanonical": "equipment-mechanic-equipment-mechanic-m-f-d-landi-schweiz-ag-dotzigen",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.5,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -13616,6 +13679,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::en::verkaufer-in-food-coop-thun-2": {
+    "winnerJobIdentifier": "company-rw6gbb",
+    "winnerCanonical": "verkaufer-in-food-coop-thun-rw6gbb",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.7143,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::en::verkaufer-in-food-coop-thun-3": {
     "winnerJobIdentifier": "company-rw6gbb",
     "winnerCanonical": "verkaufer-in-food-coop-thun-rw6gbb",
@@ -13778,6 +13850,15 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
+  "BE::en::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow": {
+    "winnerJobIdentifier": "company-vsdow",
+    "winnerCanonical": "research-associate-armed-forces-relations-cooperation-swiss-armed-forces-vtg-bern",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.3125,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::en::zusteller-in-briefe-und-pakete-post": {
     "winnerJobIdentifier": "posta-svizzera-centro-regionale-e2d687fe8c41",
     "winnerCanonical": "zusteller-in-briefe-und-pakete-post-5",
@@ -13811,6 +13892,15 @@
     "decidedAt": "2026-07-10T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::fr::administrateur-charge-de-la-gestion-des-projets-confederazione-svizzera-bern": {
+    "winnerJobIdentifier": "confederazione-ticino-7c102f680dd0",
+    "winnerCanonical": "administrateur-charge-de-la-gestion-des-projets-confederazione-svizzera-bern-078be2",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.9091,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -14387,6 +14477,15 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.6,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::fr::geratemechanikerin-geratemechaniker-w-m-d-landi-schweiz-ag-dotzigen": {
+    "winnerJobIdentifier": "volg-fenaco-10a20a1d02f0",
+    "winnerCanonical": "mecanicienne-mecanicien-d-appareils-h-f-d-landi-schweiz-ag-dotzigen",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.3571,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -16118,6 +16217,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::fr::verkaufer-in-food-coop-thun-2": {
+    "winnerJobIdentifier": "company-rw6gbb",
+    "winnerCanonical": "verkaufer-in-food-coop-thun-rw6gbb",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.7143,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::fr::verkaufer-in-food-coop-thun-3": {
     "winnerJobIdentifier": "company-rw6gbb",
     "winnerCanonical": "verkaufer-in-food-coop-thun-rw6gbb",
@@ -16278,6 +16386,15 @@
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.1818,
     "candidatesCount": 1,
+    "canton": "BE"
+  },
+  "BE::fr::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow": {
+    "winnerJobIdentifier": "company-vsdow",
+    "winnerCanonical": "collaborateur-rice-scientifique-en-relations-avec-les-forces-armees-cooperation-swiss-armed-forces-vtg-bern",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.2381,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::fr::zusteller-in-briefe-und-pakete-post": {
@@ -18032,6 +18149,15 @@
     "decidedAt": "2026-11-20T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.6667,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::it::geratemechanikerin-geratemechaniker-w-m-d-landi-schweiz-ag-dotzigen": {
+    "winnerJobIdentifier": "volg-fenaco-6589ba111c8d",
+    "winnerCanonical": "meccanico-dell-attrezzatura-meccanico-dell-attrezzatura-m-f-d-landi-schweiz-ag-dotzigen",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.4615,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -25442,6 +25568,15 @@
     "candidatesCount": 2,
     "canton": "GR"
   },
+  "GR::de::rayonleiter-in-nonfood-coop-klosters-serneus": {
+    "winnerJobIdentifier": "company-3zy03a",
+    "winnerCanonical": "rayonleiter-in-nonfood-coop-klosters-serneus-3zy03a",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.8571,
+    "candidatesCount": 2,
+    "canton": "GR"
+  },
   "GR::de::reservation-supervisor-be-the-master-in-filling-the-house-at-the-best-price": {
     "winnerJobIdentifier": "grace-la-margna-ba221949eef3",
     "winnerCanonical": "reservation-vorgesetzter-be-the-master-in-filling-the-house-at-the-best-price-grace-la-margna-st-moritz-st-moritz",
@@ -26123,6 +26258,15 @@
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "GR"
+  },
+  "GR::en::rayonleiter-in-nonfood-coop-klosters-serneus": {
+    "winnerJobIdentifier": "company-3zy03a",
+    "winnerCanonical": "rayon-conductor-non-food-coop-klosters-serneus",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.3,
     "candidatesCount": 2,
     "canton": "GR"
   },
@@ -26843,6 +26987,15 @@
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "GR"
+  },
+  "GR::fr::rayonleiter-in-nonfood-coop-klosters-serneus": {
+    "winnerJobIdentifier": "company-3zy03a",
+    "winnerCanonical": "rayon-conducteur-non-alimentaire-coop-klosters-serneus",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.3,
     "candidatesCount": 2,
     "canton": "GR"
   },
@@ -28072,10 +28225,10 @@
   },
   "GR::it::rayonleiter-in-nonfood-coop-klosters-serneus": {
     "winnerJobIdentifier": "company-3zy03a",
-    "winnerCanonical": "rayonleiter-in-nonfood-coop-klosters-serneus-3zy03a",
+    "winnerCanonical": "rayon-conduttore-non-alimentare-coop-klosters-serneus",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8571,
+    "score": 0.3,
     "candidatesCount": 2,
     "canton": "GR"
   },
@@ -29214,12 +29367,12 @@
     "canton": "LU"
   },
   "LU::de::kranfuhrer-sursee-chrampfcheibe-ch-2-ch": {
-    "winnerJobIdentifier": "chrampfcheibe-ch-2-0a69f4cc6f9d",
-    "winnerCanonical": "kranfuhrer-chrampfcheibe-dommen-nadig-ag-sursee",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "chrampfcheibe-ch-2-babf5f283432",
+    "winnerCanonical": "kranfuhrer-chrampfcheibe-dommen-nadig-ag-sursee-7jz9i7",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.375,
-    "candidatesCount": 2,
+    "score": 0.3333,
+    "candidatesCount": 1,
     "canton": "LU"
   },
   "LU::de::landmaschinenmechaniker-in-als-chefmonteur-maschinen-und-anlagebau-hochdorf-luzern": {
@@ -30182,6 +30335,15 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.3333,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::en::chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy": {
+    "winnerJobIdentifier": "company-yozwdy",
+    "winnerCanonical": "head-of-laundry-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.4615,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -32154,6 +32316,15 @@
     "lastSeenAt": "2026-12-01T00:00:00.000Z",
     "score": 0.5,
     "candidatesCount": 1,
+    "canton": "LU"
+  },
+  "LU::fr::chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy": {
+    "winnerJobIdentifier": "company-yozwdy",
+    "winnerCanonical": "responsable-de-blanchisserie-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.4615,
+    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::fr::collaboratore-trice-m-w-d-produktion-chrampfcheibe-dommen-nadig-ag-wikon": {
@@ -34368,6 +34539,15 @@
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 1,
+    "canton": "LU"
+  },
+  "LU::it::chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy": {
+    "winnerJobIdentifier": "company-yozwdy",
+    "winnerCanonical": "responsabile-della-lavanderia-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.4615,
+    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::it::civil-service-provider-as-a-chef-duty-number-101150-luzerner-kantonsspital-luks-luzern": {
@@ -39960,12 +40140,12 @@
     "canton": "SG"
   },
   "SG::de::oberarztin-oberarzt-psgn-pfafers": {
-    "winnerJobIdentifier": "psgn-5afa840089b9",
+    "winnerJobIdentifier": "psgn-0551b3da8087",
     "winnerCanonical": "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-15T00:00:00.000Z",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.4286,
-    "candidatesCount": 1,
+    "candidatesCount": 4,
     "canton": "SG"
   },
   "SG::de::pflegehelfer-in-40-100-hoch-health-st-gallen": {
@@ -41734,10 +41914,10 @@
   },
   "SG::fr::kochin-koch-m-w-d-coop-ristorante-mels": {
     "winnerJobIdentifier": "company-4nivv5",
-    "winnerCanonical": "kochin-koch-m-w-d-coop-ristorante-mels-4nivv5",
+    "winnerCanonical": "chef-chef-h-f-d-coop-ristorante-mels",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8889,
+    "score": 0.3636,
     "candidatesCount": 2,
     "canton": "SG"
   },
@@ -43543,10 +43723,10 @@
   },
   "SG::it::kochin-koch-m-w-d-coop-ristorante-mels": {
     "winnerJobIdentifier": "company-4nivv5",
-    "winnerCanonical": "kochin-koch-m-w-d-coop-ristorante-mels-4nivv5",
+    "winnerCanonical": "chef-chef-m-f-d-coop-ristorante-mels",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8889,
+    "score": 0.5,
     "candidatesCount": 2,
     "canton": "SG"
   },
@@ -45081,12 +45261,12 @@
     "canton": "SH"
   },
   "SH::en::gartner-in-garten-und-landschaftsbau-mit-selbstandiger-kundenbetreuung-schaffhausen": {
-    "winnerJobIdentifier": "fachkraft-0cfa819062eb",
-    "winnerCanonical": "gardener-gardening-and-landscaping-with-independent-customer-care-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
-    "decidedAt": "2026-10-30T00:00:00.000Z",
+    "winnerJobIdentifier": "sta-444f7f6db626",
+    "winnerCanonical": "gardener-gardening-and-landscaping-with-independent-customer-care-sta-personal-ag-schaffhausen-schaffhausen",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.05,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "SH"
   },
   "SH::en::gartner-in-garten-und-landschaftsbau-mit-vielseitigen-arbeiten-schaffhausen-schaffhausen": {
@@ -46053,12 +46233,12 @@
     "canton": "SH"
   },
   "SH::it::gartner-in-garten-und-landschaftsbau-mit-selbstandiger-kundenbetreuung-schaffhausen": {
-    "winnerJobIdentifier": "fachkraft-0cfa819062eb",
-    "winnerCanonical": "giardiniere-a-giardinaggio-e-paesaggistica-con-assistenza-clienti-autonoma-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
-    "decidedAt": "2026-10-30T00:00:00.000Z",
+    "winnerJobIdentifier": "sta-444f7f6db626",
+    "winnerCanonical": "giardiniere-a-giardinaggio-e-paesaggistica-con-assistenza-clienti-autonoma-sta-personal-ag-schaffhausen-schaffhausen",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.0476,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "SH"
   },
   "SH::it::gartner-in-garten-und-landschaftsbau-mit-vielseitigen-arbeiten-schaffhausen-schaffhausen": {
@@ -49717,10 +49897,10 @@
   },
   "SZ::de::ausiliario-a-di-cura-coople-ag-altendorf": {
     "winnerJobIdentifier": "coople-com-f9ed45975fe4",
-    "winnerCanonical": "pflegehelfer-in-coople-ag-altendorf",
+    "winnerCanonical": "pflegehelfer-in-altendorf-coople-com-ch",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.3333,
+    "score": 0.1818,
     "candidatesCount": 2,
     "canton": "SZ"
   },
@@ -50021,6 +50201,15 @@
     "candidatesCount": 2,
     "canton": "SZ"
   },
+  "SZ::en::pflegehelfer-in-altendorf-coople-com-ch": {
+    "winnerJobIdentifier": "coople-com-f9ed45975fe4",
+    "winnerCanonical": "care-assistant-coople-ag-altendorf",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.2222,
+    "candidatesCount": 2,
+    "canton": "SZ"
+  },
   "SZ::en::produktionsmechaniker-in-cnc-fertigung-mit-programmierung-und-qualitatssicherung": {
     "winnerJobIdentifier": "stellenpartner-66c7bd383bb6",
     "winnerCanonical": "production-mechanic-cnc-production-with-programming-and-quality-assurance-stellenpartner-ag-freienbach-schwyz",
@@ -50243,6 +50432,15 @@
     "decidedAt": "2026-11-16T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.2609,
+    "candidatesCount": 2,
+    "canton": "SZ"
+  },
+  "SZ::fr::pflegehelfer-in-altendorf-coople-com-ch": {
+    "winnerJobIdentifier": "coople-com-f9ed45975fe4",
+    "winnerCanonical": "aide-soignant-e-coople-ag-altendorf",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.2,
     "candidatesCount": 2,
     "canton": "SZ"
   },
@@ -50567,6 +50765,15 @@
     "decidedAt": "2026-11-16T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.1818,
+    "candidatesCount": 2,
+    "canton": "SZ"
+  },
+  "SZ::it::pflegehelfer-in-altendorf-coople-com-ch": {
+    "winnerJobIdentifier": "coople-com-eb3c58be238a",
+    "winnerCanonical": "ausiliario-a-di-cura-coople-ag-altendorf-8f5da126dc",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "score": 0.1667,
     "candidatesCount": 2,
     "canton": "SZ"
   },
@@ -59005,10 +59212,10 @@
   },
   "VD::it::cheffe-chef-de-rayon-aliments-de-base-m-w-d-coop-epalinges": {
     "winnerJobIdentifier": "company-5gktra",
-    "winnerCanonical": "cheffe-chef-de-rayon-aliments-de-base-m-w-d-coop-epalinges-5gktra",
+    "winnerCanonical": "responsabile-responsabile-del-reparto-alimenti-di-base-m-f-d-coop-genossenschaft-epalinges",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.9167,
+    "score": 0.2778,
     "candidatesCount": 1,
     "canton": "VD"
   },
@@ -65160,11 +65367,11 @@
     "canton": "ZH"
   },
   "ZH::de::verkaufer-in-food-coop-winterthur-2": {
-    "winnerJobIdentifier": "company-o3hozj",
-    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-winterthur",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "company-9xahc",
+    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-winterthur-09xahc",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.7143,
+    "score": 0.625,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -67356,12 +67563,12 @@
     "canton": "ZH"
   },
   "ZH::en::gartner-in-garten-und-landschaftsbau-fur-abwechslungsreiche-gartenprojekte-bulach-zurich": {
-    "winnerJobIdentifier": "fachkraft-443413fb9665",
-    "winnerCanonical": "gardener-gardening-and-landscaping-for-diverse-garden-projects-fachkraft-ch-gmbh-bulach-zurich",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "winnerJobIdentifier": "sta-d72df8ad40a4",
+    "winnerCanonical": "gardener-gardening-and-landscaping-for-diverse-garden-projects-sta-personal-ag-bulach-zurich",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.0952,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::en::gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-privatgarten-affoltern-am-albis": {
@@ -68752,10 +68959,10 @@
   },
   "ZH::en::rayonleiter-in-grundnahrungsmittel-coop-kleinandelfingen": {
     "winnerJobIdentifier": "company-hxbeuv",
-    "winnerCanonical": "rayonleiter-in-grundnahrungsmittel-coop-kleinandelfingen-hxbeuv",
+    "winnerCanonical": "rayon-conductor-staple-food-coop-kleinandelfingen",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.2222,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -69589,10 +69796,10 @@
   },
   "ZH::en::verkaufer-in-frischprodukte-coop-stafa": {
     "winnerJobIdentifier": "company-tp3lr3",
-    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-stafa",
+    "winnerCanonical": "seller-fresh-products-coop-genossenschaft-stafa",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.2222,
     "candidatesCount": 1,
     "canton": "ZH"
   },
@@ -71685,12 +71892,12 @@
     "canton": "ZH"
   },
   "ZH::fr::gartner-in-garten-und-landschaftsbau-fur-abwechslungsreiche-gartenprojekte-bulach-zurich": {
-    "winnerJobIdentifier": "fachkraft-443413fb9665",
-    "winnerCanonical": "jardinier-ere-horticulture-et-amenagement-paysager-pour-des-projets-de-jardin-varies-fachkraft-ch-gmbh-bulach-zurich",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "winnerJobIdentifier": "sta-d72df8ad40a4",
+    "winnerCanonical": "jardinier-ere-horticulture-et-amenagement-paysager-pour-des-projets-de-jardin-varies-sta-personal-ag-bulach-zurich",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.08,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::fr::gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-privatgarten-affoltern-am-albis": {
@@ -73081,10 +73288,10 @@
   },
   "ZH::fr::rayonleiter-in-grundnahrungsmittel-coop-kleinandelfingen": {
     "winnerJobIdentifier": "company-hxbeuv",
-    "winnerCanonical": "rayonleiter-in-grundnahrungsmittel-coop-kleinandelfingen-hxbeuv",
+    "winnerCanonical": "produits-de-base-du-conducteur-de-rayonne-coop-kleinandelfingen",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.1818,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -73927,10 +74134,10 @@
   },
   "ZH::fr::verkaufer-in-frischprodukte-coop-stafa": {
     "winnerJobIdentifier": "company-tp3lr3",
-    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-stafa",
+    "winnerCanonical": "vendeur-de-produits-frais-coop-genossenschaft-stafa",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.2,
     "candidatesCount": 1,
     "canton": "ZH"
   },
@@ -78201,12 +78408,12 @@
     "canton": "ZH"
   },
   "ZH::it::gartner-in-garten-und-landschaftsbau-fur-abwechslungsreiche-gartenprojekte-bulach-zurich": {
-    "winnerJobIdentifier": "fachkraft-443413fb9665",
-    "winnerCanonical": "giardiniere-giardiniera-costruzione-di-giardini-e-paesaggistica-per-progetti-di-giardinaggio-variegati-fachkraft-ch-gmbh",
-    "decidedAt": "2026-10-30T00:00:00.000Z",
+    "winnerJobIdentifier": "sta-d72df8ad40a4",
+    "winnerCanonical": "giardiniere-giardiniera-costruzione-di-giardini-e-paesaggistica-per-progetti-di-giardinaggio-variegati-sta-personal-ag",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::gartner-in-garten-und-landschaftsbau-fur-anspruchsvolle-privatgarten-affoltern-am-albis": {
@@ -81541,10 +81748,10 @@
   },
   "ZH::it::rayonleiter-in-grundnahrungsmittel-coop-kleinandelfingen": {
     "winnerJobIdentifier": "company-hxbeuv",
-    "winnerCanonical": "rayonleiter-in-grundnahrungsmittel-coop-kleinandelfingen-hxbeuv",
+    "winnerCanonical": "rayon-conduttore-cibo-di-base-coop-kleinandelfingen",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.2,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -83358,12 +83565,12 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-denner-winterthur": {
-    "winnerJobIdentifier": "denner-4efcc06758fd",
-    "winnerCanonical": "venditore-denner-winterthur",
-    "decidedAt": "2026-12-21T00:00:00.000Z",
+    "winnerJobIdentifier": "denner-8e756c4db95e",
+    "winnerCanonical": "addetto-a-alle-vendite-denner-winterthur-8daf6eee7c",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.4,
-    "candidatesCount": 2,
+    "score": 0.2222,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-denner-zurich": {
@@ -83458,10 +83665,10 @@
   },
   "ZH::it::verkaufer-in-food-coop-winterthur": {
     "winnerJobIdentifier": "company-z08n95",
-    "winnerCanonical": "verkaufer-in-food-coop-winterthur-z08n95",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-winterthur",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.25,
     "candidatesCount": 3,
     "canton": "ZH"
   },
@@ -83475,9 +83682,9 @@
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-food-coop-winterthur-3": {
-    "winnerJobIdentifier": "company-o3hozj",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-winterthur-20246e",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "company-bp4i1",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-winterthur-806415cc5a",
+    "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
     "score": 0.1818,
     "candidatesCount": 1,
@@ -83782,10 +83989,10 @@
   },
   "ZH::it::verkaufer-in-frischprodukte-coop-stafa": {
     "winnerJobIdentifier": "company-tp3lr3",
-    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-stafa",
+    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-stafa",
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-29T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.2222,
     "candidatesCount": 1,
     "canton": "ZH"
   },
