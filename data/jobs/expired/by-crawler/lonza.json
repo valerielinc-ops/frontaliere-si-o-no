@@ -9685,7 +9685,7 @@
     },
     "slugByLocale": {
       "it": "qc-associate-analista-lonza-visp",
-      "en": "qc-associate-analyst-lonza-ch",
+      "en": "qc-associate-analyst-lonza-ch-ca0782e0",
       "de": "qc-mitarbeiter-analyst-lonza-visp",
       "fr": "qc-associate-analyste-lonza-visp"
     },
@@ -9700,13 +9700,16 @@
       "it": [
         "qc-associate-analyste-lonza-ch",
         "qc-associate-analista-lonza-ch",
+        "qc-associate-analyst-lonza-ch-ca0782e0",
         "qc-associate-analyst-lonza-ch"
       ],
       "de": [
+        "qc-associate-analyst-lonza-ch-ca0782e0",
         "qc-associate-analyst-lonza-ch"
       ],
       "fr": [
         "qc-associate-analyste-lonza-ch",
+        "qc-associate-analyst-lonza-ch-ca0782e0",
         "qc-associate-analyst-lonza-ch"
       ]
     },
@@ -9722,14 +9725,17 @@
       "it": {
         "qc-associate-analyste-lonza-ch": "VS",
         "qc-associate-analista-lonza-ch": "VS",
-        "qc-associate-analyst-lonza-ch": "VS"
+        "qc-associate-analyst-lonza-ch-ca0782e0": "VS"
       },
       "de": {
-        "qc-associate-analyst-lonza-ch": "VS"
+        "qc-associate-analyst-lonza-ch-ca0782e0": "VS"
       },
       "fr": {
         "qc-associate-analyste-lonza-ch": "VS",
-        "qc-associate-analyst-lonza-ch": "VS"
+        "qc-associate-analyst-lonza-ch-ca0782e0": "VS"
+      },
+      "en": {
+        "qc-associate-analyst-lonza-ch-ca0782e0": "VS"
       }
     }
   },
