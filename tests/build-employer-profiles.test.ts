@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { foldDeclaredAliases, groupJobsByEmployerSlug, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
+import { foldDeclaredAliases, groupJobsByEmployerSlug, settleDeclaredEmployers, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { buildTrendMap } from '../scripts/build-employer-profiles.mjs';
 
 it('loads the deploy prep entry point in native Node ESM', () => {
@@ -105,6 +105,20 @@ describe('an employer read again on a job board', () => {
     expect(companies.get('corner-banca')).toEqual(group('Cornèr Banca', [own('a'), onlyOnBoard], ['corner-banca-svizzera']));
     expect(companies.get('usi-universita-della-svizzera-italiana')).toEqual(group('USI', [usi]));
     expect(companies.get('migros')?.jobs).toEqual([migros]);
+  });
+
+  it('names an employer in a canton after most of its ads, each vacancy once', () => {
+    const board = (address: string) => ({ company: 'Raiffeisen Schweiz', companyKey: 'seco-jobroom', applyUrl: address });
+    const direct = (address: string) => ({ company: 'Raiffeisen', companyKey: 'raiffeisen', applyUrl: address });
+    const [a, b, c] = ['a', 'b', 'c'].map((id) => `https://jobs.example.ch/${id}`);
+    const other = { name: 'Esempio SA', jobs: [direct(a), direct(a)] };
+    const companies = new Map([
+      ['raiffeisen', { name: 'Raiffeisen Schweiz', jobs: [board(a), board(c), direct(a), direct(b)] }],
+      ['esempio-sa', other],
+    ]);
+    settleDeclaredEmployers(companies);
+    expect(companies.get('raiffeisen')).toEqual({ name: 'Raiffeisen', jobs: [board(c), direct(a), direct(b)] });
+    expect(companies.get('esempio-sa')).toBe(other);
   });
 
   it('never drops an ad of an employer without a declared alias', () => {

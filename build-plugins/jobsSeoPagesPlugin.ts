@@ -578,7 +578,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
-import { dominant, foldDeclaredAliases, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
+import { dominant, foldDeclaredAliases, hasMixedEmployerKeys, settleDeclaredEmployers } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -10522,6 +10522,7 @@ ${staticAnalyticsHtml}
  if (!byCompany.has(canonical)) byCompany.set(canonical, { name: job.company, jobs: [] });
  byCompany.get(canonical)!.jobs.push(job);
  }
+ for (const byCompany of cantonCompanyBuckets.values()) settleDeclaredEmployers(byCompany);
  const cantonDisplayLocalComp = (canton: string, locale: typeof localeList[number]): string => {
  return getCantonDisplayLabel(canton, locale);
  };

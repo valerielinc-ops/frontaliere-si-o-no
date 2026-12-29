@@ -1473,8 +1473,8 @@ async function recoverOrphanQueryAlias(url, origin, originIsLive = false) {
 // Declared employer display-name migrations, not a generic legal-suffix or
 // brand matcher: Denner profile history, the KSSG → HOCH brand map, and soH's
 // official organization name, and the entity-scoped Migros HQ crawler attest
-// these exact same-entity replacements. EOC and Cornèr were read a second time
-// on Job-Room under the legal name, with the employer's own vacancy links.
+// these exact same-entity replacements. EOC, Cornèr and the employers after them
+// were read a second time on Job-Room under the legal name.
 const EMPLOYER_PROFILE_ALIAS_SLUGS = {
   'denner-sa': 'denner',
   'denner-ag': 'denner',
@@ -1483,12 +1483,47 @@ const EMPLOYER_PROFILE_ALIAS_SLUGS = {
   'migros-genossenschafts-bund': 'migros-hq-zurich',
   'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
   'corner-banca-sa': 'corner-banca',
+  yellowshark: 'yellowshark-ag',
+  'pemsa-sa': 'pemsa',
+  'lonza-group': 'lonza',
+  'lonza-ag': 'lonza',
+  ipersonal: 'ipersonal-ag',
+  'die-schweizerische-post-ag': 'die-schweizerische-post',
+  'post-ch-ag': 'die-schweizerische-post',
+  'raiffeisen-schweiz': 'raiffeisen',
+  'equans-switzerland-ag': 'equans-switzerland',
+  'pwc-schweiz': 'pwc-switzerland',
+  'nestle-sa': 'nestle',
+  'emil-frey-schweiz': 'emil-frey',
+  'implenia-schweiz-ag': 'implenia',
+  'emmi-group': 'emmi',
+  'siegfried-ag': 'siegfried',
+  'amag-group-ag': 'amag-group',
+  'hirslanden-ag': 'hirslanden-klinik',
+  swica: 'swica-gesundheitsorganisation',
+  helvetia: 'helvetia-versicherungen',
+  sunrise: 'sunrise-communications-ag',
+  'hopital-du-jura': 'hopital-du-jura-h-ju',
+  'hopital-riviera-chablais': 'hopital-riviera-chablais-hrc',
+  'reseau-hospitalier-neuchatelois': 'reseau-hospitalier-neuchatelois-rhne',
+  etavis: 'etavis-ag',
+  'tschuggen-collection-ag': 'tschuggen-collection',
+  'bucherer-sa': 'bucherer',
+  'honegger-sa': 'honegger-ag',
 };
+
+// The employer's page in a canton, with the prefix of its own locale. The slug is
+// the one of the profile, so the same aliases apply. The Ticino pages have a
+// marked bridge at the origin and stay with EDGE_LEGACY_STUB_REDIRECTS.
+const EMPLOYER_CANTON_HUB_RE =
+  /^(\/cerca-lavoro-[a-z-]+\/azienda-|\/en\/find-jobs-[a-z-]+\/company-|\/de\/jobs-i[mn]-[a-z-]+\/unternehmen-|\/fr\/trouver-emploi-[a-z-]+\/entreprise-)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
 
 async function recoverEmployerProfileAlias(url, origin) {
   const from = url.pathname.replace(/\/+$/, '') + '/';
-  const match = from.match(/^((?:\/(?:en|de|fr))?\/aziende\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/);
+  const match = from.match(/^((?:\/(?:en|de|fr))?\/aziende\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/)
+    || from.match(EMPLOYER_CANTON_HUB_RE);
   if (!match || !Object.prototype.hasOwnProperty.call(EMPLOYER_PROFILE_ALIAS_SLUGS, match[2])) return null;
+  if (Object.prototype.hasOwnProperty.call(EDGE_LEGACY_STUB_REDIRECTS, from)) return null;
   const target = `${match[1]}${EMPLOYER_PROFILE_ALIAS_SLUGS[match[2]]}/`;
   if (lookupRetired(target) !== undefined) return null;
   const probe = {};

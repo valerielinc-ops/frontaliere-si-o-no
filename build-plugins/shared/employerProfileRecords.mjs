@@ -19,7 +19,7 @@
  * .ts module (realSalaryMedian.ts) that both consumers already import their
  * own way.
  */
-import { isBrandAlias, resolveBrandCanonical } from './brandCanonicalMap.mjs';
+import { BRAND_CANONICAL_MAP, isBrandAlias, resolveBrandCanonical } from './brandCanonicalMap.mjs';
 import { baseCompanySlug, canonicalCompanyProfileSlug } from './companyProfileSlug.mjs';
 import { BRIDGE_FLOOR, MIN_ACTIVE_JOBS } from './employerProfileConfig.mjs';
 
@@ -131,6 +131,23 @@ export function foldDeclaredAliases(companies, umbrellas) {
       jobs: withoutRepeatedBoardAds([...(own?.jobs ?? []), ...copy.jobs]),
       rawSlugs: new Set([...(own?.rawSlugs ?? []), ...copy.rawSlugs]),
     });
+  }
+}
+
+/**
+ * The same employers in one canton, already grouped by canonical slug. The jobs of
+ * a declared alias sit in the group in reading order, so the first one may carry
+ * the name of the copy: the group takes the name most of its ads use, and each
+ * vacancy stays once.
+ *
+ * @template {{ company?: string, companyKey?: string | null, applyUrl?: string | null }} T
+ * @param {Map<string, { name: string, jobs: T[] }>} companies by canonical slug
+ */
+export function settleDeclaredEmployers(companies) {
+  for (const [slug, entry] of companies) {
+    if (!Object.hasOwn(BRAND_CANONICAL_MAP, slug)) continue;
+    const jobs = withoutRepeatedBoardAds(entry.jobs);
+    companies.set(slug, { ...entry, name: dominant(jobs, 'company') || entry.name, jobs });
   }
 }
 
