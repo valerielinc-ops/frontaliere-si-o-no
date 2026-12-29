@@ -842,7 +842,7 @@ describe('renderCompanyCityPage', () => {
 
   it('uses cold-start copy when no historical delta is available', () => {
     const html = renderCompanyCityPage({ ...fixture, hasHistoricalDelta: false });
-    expect(html).toMatch(/Dati iniziali/);
+    expect(html).toMatch(/È la prima rilevazione/);
   });
 
   it('keeps a locale-specific title lead when a long employer name is clamped', () => {

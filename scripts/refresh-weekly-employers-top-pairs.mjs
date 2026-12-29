@@ -158,8 +158,10 @@ const canonicalCompanySlug = baseCompanySlug;
  */
 function enumerateQualifyingPairs(jobs) {
   const pairs = [];
-  const employers = canonicalEmployerInventory({ jobs, routeOwners: new Map() }).jobs;
-  const activeJobs = uniqueActiveJobs(employers, 'it');
+  const activeJobs = canonicalEmployerInventory({
+    jobs: uniqueActiveJobs(jobs, 'it'),
+    routeOwners: new Map(),
+  }).jobs;
   for (const city of COMPANY_CITY_LIST) {
     const counts = new Map();
     for (const job of activeJobs) {
