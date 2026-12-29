@@ -22,7 +22,7 @@ describe('seoHubsPlugin complete canton sub-hubs', () => {
 
   it('always runs the complete archive template for every non-TI canton', () => {
     const startIdx = source.indexOf('for (const canton of ALL_CANTON_CODES) {');
-    const endIdx = source.indexOf('const empCounts = cantonEmployerCounts.get(canton)', startIdx);
+    const endIdx = source.indexOf('const employers = cantonEmployers.get(canton)', startIdx);
     expect(startIdx).toBeGreaterThan(-1);
     expect(endIdx).toBeGreaterThan(startIdx);
     const body = source.slice(startIdx, endIdx);
