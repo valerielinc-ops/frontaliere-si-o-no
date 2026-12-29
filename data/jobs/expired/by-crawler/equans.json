@@ -2191,9 +2191,9 @@
     },
     "slugByLocale": {
       "it": "collaboratore-trice-security-control-center-zug-equans-switzerland-zug-ca202b6a",
-      "en": "associate-security-control-center-zug-equans-switzerland-zug",
+      "en": "associate-security-control-center-zug-equans-switzerland-zug-8e3d548d",
       "de": "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
-      "fr": "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
+      "fr": "collaborateur-trice-security-control-center-zug-equans-switzerland-zug-c6e7ed56"
     },
     "sector": "Facility Management / Impiantistica",
     "expiredAt": "2026-12-18T01:07:25.825Z",
@@ -2202,10 +2202,12 @@
         "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb"
       ],
       "en": [
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
+        "associate-security-control-center-zug-equans-switzerland-zug"
       ],
       "fr": [
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2214,10 +2216,12 @@
         "collaboratore-trice-security-control-center-zug-equans-switzerland-zug-ca202b6a": "ZG"
       },
       "en": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG",
+        "associate-security-control-center-zug-equans-switzerland-zug-8e3d548d": "ZG"
       },
       "fr": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug-c6e7ed56": "ZG"
       },
       "de": {
         "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
@@ -2230,7 +2234,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://ohws.prospective.ch/public/v1/jobs/8f67d46b-2c23-4bf0-95e2-9fc2bd61d34b",
-    "firstSeenAt": "2026-11-09T21:14:43.043Z"
+    "firstSeenAt": "2026-11-09T21:14:43.043Z",
+    "previousSlugs": [
+      "associate-security-control-center-zug-equans-switzerland-zug",
+      "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
+    ]
   },
   {
     "id": "equans-d6780c51e2d7",
@@ -47562,14 +47570,13 @@
     "slugByLocale": {
       "it": "personale-di-sicurezza-equans-switzerland-ebikon",
       "en": "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
-      "de": "sicherheitsmitarbeiter-in-equans-ebikon",
+      "de": "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108",
       "fr": "personnel-de-securite-equans-switzerland-ebikon"
     },
     "sector": "Facility Management / Impiantistica",
     "expiredAt": "2026-10-14T21:16:50.799Z",
     "previousSlugs": [
       "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
-      "sicherheitsmitarbeiter-in-equans-ebikon",
       "security-officer-equans-switzerland-ebikon",
       "agente-di-sicurezza-in-equans-switzerland-ebikon-4d6fcd",
       "agente-di-sicurezza-in-equans-switzerland-ebikon",
@@ -47580,31 +47587,35 @@
       "agent-de-securite-equans-switzerland-ebikon",
       "security-officer-in-equans-switzerland-ebikon-4d6fcd",
       "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-auonh9",
-      "agent-de-securite-equans-switzerland-ebikon-4d6fcd"
+      "agent-de-securite-equans-switzerland-ebikon-4d6fcd",
+      "sicherheitsmitarbeiter-in-equans-ebikon"
     ],
     "previousSlugsByLocale": {
       "it": [
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
-        "sicherheitsmitarbeiter-in-equans-ebikon",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108",
         "agente-di-sicurezza-in-equans-switzerland-ebikon-4d6fcd",
         "agente-di-sicurezza-in-equans-switzerland-ebikon",
         "security-officer-in-equans-switzerland-ebikon-3a0f8e",
         "agent-de-securite-equans-switzerland-ebikon-3a0f8e",
         "dipendente-della-sicurezza-equans-switzerland-ebikon",
         "security-officer-in-equans-switzerland-ebikon",
-        "agent-de-securite-equans-switzerland-ebikon"
+        "agent-de-securite-equans-switzerland-ebikon",
+        "sicherheitsmitarbeiter-in-equans-ebikon"
       ],
       "en": [
         "security-officer-equans-switzerland-ebikon",
         "security-officer-in-equans-switzerland-ebikon-4d6fcd",
         "security-officer-in-equans-switzerland-ebikon",
-        "security-officer-in-equans-switzerland-ebikon-3a0f8e"
+        "security-officer-in-equans-switzerland-ebikon-3a0f8e",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108"
       ],
       "fr": [
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
         "agent-de-securite-equans-switzerland-ebikon-4d6fcd",
         "agent-de-securite-equans-switzerland-ebikon",
-        "agent-de-securite-equans-switzerland-ebikon-3a0f8e"
+        "agent-de-securite-equans-switzerland-ebikon-3a0f8e",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108"
       ],
       "de": [
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
@@ -47650,30 +47661,33 @@
     "previousSlugCantonByLocale": {
       "it": {
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon": "LU",
-        "sicherheitsmitarbeiter-in-equans-ebikon": "LU",
         "agente-di-sicurezza-in-equans-switzerland-ebikon-4d6fcd": "LU",
         "agente-di-sicurezza-in-equans-switzerland-ebikon": "LU",
         "security-officer-in-equans-switzerland-ebikon-3a0f8e": "LU",
         "agent-de-securite-equans-switzerland-ebikon-3a0f8e": "LU",
         "dipendente-della-sicurezza-equans-switzerland-ebikon": "LU",
         "security-officer-in-equans-switzerland-ebikon": "LU",
-        "agent-de-securite-equans-switzerland-ebikon": "LU"
+        "agent-de-securite-equans-switzerland-ebikon": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU"
       },
       "en": {
         "security-officer-equans-switzerland-ebikon": "LU",
         "security-officer-in-equans-switzerland-ebikon-4d6fcd": "LU",
         "security-officer-in-equans-switzerland-ebikon": "LU",
-        "security-officer-in-equans-switzerland-ebikon-3a0f8e": "LU"
+        "security-officer-in-equans-switzerland-ebikon-3a0f8e": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU"
       },
       "fr": {
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon": "LU",
         "agent-de-securite-equans-switzerland-ebikon-4d6fcd": "LU",
         "agent-de-securite-equans-switzerland-ebikon": "LU",
-        "agent-de-securite-equans-switzerland-ebikon-3a0f8e": "LU"
+        "agent-de-securite-equans-switzerland-ebikon-3a0f8e": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU"
       },
       "de": {
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon": "LU",
-        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-auonh9": "LU"
+        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-auonh9": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU"
       }
     }
   },
