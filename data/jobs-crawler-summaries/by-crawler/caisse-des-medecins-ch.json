@@ -1,7 +1,7 @@
 {
   "key": "caisse-des-medecins-ch",
   "label": "Caisse des médecins",
-  "generatedAt": "2026-12-28T23:06:16.952Z",
+  "generatedAt": "2026-12-29T10:56:56.407Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -66,10 +66,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 23145,
-  "avgDurationMs": 23145,
+  "durationMs": 23187,
+  "avgDurationMs": 23187,
   "durationHistory": [
-    23145
+    23187
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -87,7 +87,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:06:05.211Z",
+      "crawledAt": "2026-12-29T10:56:43.694Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:06:05.211Z",
+      "validThrough": "2027-02-03T10:56:43.694Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:06:05.210Z",
+      "crawledAt": "2026-12-29T10:56:43.692Z",
       "addressLocality": "Thônex (GE)",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -155,7 +155,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex (GE)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T23:06:05.210Z",
+      "validThrough": "2027-03-25T10:56:43.692Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -166,5 +166,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

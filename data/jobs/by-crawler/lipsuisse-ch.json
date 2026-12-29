@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lipsuisse-ch",
-  "assembledAt": "2026-12-28T23:05:50.432Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:56:40.035Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "lipsuisse-ch-d3ec106f55b9",
@@ -34,7 +34,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/monteur-de-cloisons-amovibles-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.107Z",
+      "crawledAt": "2026-12-29T10:56:22.688Z",
       "addressLocality": "avenue industrielle",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -54,10 +54,14 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/monteur-de-cloisons-amovibles-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
+        "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12",
+        "removable-bulkhead-mounting-lip-suisse-avenue-industrielle-12",
+        "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle-12",
+        "monteur-de-cloisons-amovibles-lip-suisse-avenue-industrielle"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "monteur-de-cloisons-amovibles-lip-suisse-avenue-industrielle"
-        ],
         "it": [
           "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
           "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12"
@@ -69,15 +73,11 @@
         "de": [
           "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
           "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle-12"
+        ],
+        "fr": [
+          "monteur-de-cloisons-amovibles-lip-suisse-avenue-industrielle"
         ]
       },
-      "previousSlugs": [
-        "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
-        "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12",
-        "removable-bulkhead-mounting-lip-suisse-avenue-industrielle-12",
-        "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle-12",
-        "monteur-de-cloisons-amovibles-lip-suisse-avenue-industrielle"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.730Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -93,7 +93,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.107Z",
+      "validThrough": "2027-03-18T10:56:22.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.107Z",
+      "crawledAt": "2026-12-29T10:56:22.688Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -179,7 +179,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.107Z",
+      "validThrough": "2027-03-18T10:56:22.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -213,7 +213,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/charpentier-bois-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.107Z",
+      "crawledAt": "2026-12-29T10:56:22.689Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -282,7 +282,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.107Z",
+      "validThrough": "2027-03-18T10:56:22.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-specialise-en-charpente-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.107Z",
+      "crawledAt": "2026-12-29T10:56:22.689Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -336,10 +336,11 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-specialise-en-charpente-h-f",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch",
+        "constructeur-metallique-specialise-en-charpente-h-f-lip-suisse-1227"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "constructeur-metallique-specialise-en-charpente-h-f-lip-suisse-1227"
-        ],
         "it": [
           "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch"
         ],
@@ -348,12 +349,11 @@
         ],
         "de": [
           "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "constructeur-metallique-specialise-en-charpente-h-f-lip-suisse-1227"
         ]
       },
-      "previousSlugs": [
-        "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch",
-        "constructeur-metallique-specialise-en-charpente-h-f-lip-suisse-1227"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.731Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -369,7 +369,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:05:38.107Z",
+      "validThrough": "2027-03-04T10:56:22.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +403,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/monteur-depanneur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.686Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -457,7 +457,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -491,7 +491,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/macon-paysagiste-macon-carouge-ge-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.687Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -511,10 +511,11 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/macon-paysagiste-macon-carouge-ge-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch",
+        "macon-paysagiste-macon-carouge-ge-lip-suisse-1227"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "macon-paysagiste-macon-carouge-ge-lip-suisse-1227"
-        ],
         "it": [
           "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch"
         ],
@@ -523,12 +524,11 @@
         ],
         "de": [
           "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "macon-paysagiste-macon-carouge-ge-lip-suisse-1227"
         ]
       },
-      "previousSlugs": [
-        "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch",
-        "macon-paysagiste-macon-carouge-ge-lip-suisse-1227"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.725Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -544,7 +544,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -578,7 +578,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.687Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -630,7 +630,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -664,7 +664,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-atelier-et-pose-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.687Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -716,7 +716,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -750,7 +750,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/plaquiste-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.687Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -770,10 +770,11 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/plaquiste-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "plaquiste-h-f-1227-lipsuisse-ch-ch",
+        "plaquiste-h-f-lip-suisse-1227"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "plaquiste-h-f-lip-suisse-1227"
-        ],
         "it": [
           "plaquiste-h-f-1227-lipsuisse-ch-ch"
         ],
@@ -782,12 +783,11 @@
         ],
         "de": [
           "plaquiste-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "plaquiste-h-f-lip-suisse-1227"
         ]
       },
-      "previousSlugs": [
-        "plaquiste-h-f-1227-lipsuisse-ch-ch",
-        "plaquiste-h-f-lip-suisse-1227"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.729Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -803,7 +803,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -837,7 +837,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.688Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -891,7 +891,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -925,7 +925,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-poseur-dagencement-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.106Z",
+      "crawledAt": "2026-12-29T10:56:22.688Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -977,7 +977,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.106Z",
+      "validThrough": "2027-03-18T10:56:22.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1011,7 +1011,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/parqueteur-h-f-lausanne-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.105Z",
+      "crawledAt": "2026-12-29T10:56:22.685Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1063,7 +1063,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.105Z",
+      "validThrough": "2027-03-18T10:56:22.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1097,7 +1097,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chauffagiste",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.105Z",
+      "crawledAt": "2026-12-29T10:56:22.685Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1149,7 +1149,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.105Z",
+      "validThrough": "2027-03-18T10:56:22.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1183,7 +1183,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/tailleur-de-pierres",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.105Z",
+      "crawledAt": "2026-12-29T10:56:22.686Z",
       "addressLocality": "avenue industrielle",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1203,10 +1203,14 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/tailleur-de-pierres",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
+        "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12",
+        "stone-cutter-lip-suisse-avenue-industrielle-12",
+        "steinmetz-lip-suisse-avenue-industrielle-12",
+        "tailleur-de-pierres-lip-suisse-avenue-industrielle"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "tailleur-de-pierres-lip-suisse-avenue-industrielle"
-        ],
         "it": [
           "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
           "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12"
@@ -1218,15 +1222,11 @@
         "de": [
           "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
           "steinmetz-lip-suisse-avenue-industrielle-12"
+        ],
+        "fr": [
+          "tailleur-de-pierres-lip-suisse-avenue-industrielle"
         ]
       },
-      "previousSlugs": [
-        "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
-        "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12",
-        "stone-cutter-lip-suisse-avenue-industrielle-12",
-        "steinmetz-lip-suisse-avenue-industrielle-12",
-        "tailleur-de-pierres-lip-suisse-avenue-industrielle"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.723Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -1242,7 +1242,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.105Z",
+      "validThrough": "2027-03-18T10:56:22.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1276,7 +1276,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.105Z",
+      "crawledAt": "2026-12-29T10:56:22.686Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1328,7 +1328,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.105Z",
+      "validThrough": "2027-03-18T10:56:22.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1362,7 +1362,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/etancheur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.105Z",
+      "crawledAt": "2026-12-29T10:56:22.686Z",
       "addressLocality": "Avenue Industrielle",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1382,10 +1382,14 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/etancheur-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
+        "impermeabilita-lip-suisse-avenue-industrielle-1227",
+        "watertightness-lip-suisse-avenue-industrielle-1227",
+        "wasserdichtigkeit-lip-suisse-avenue-industrielle-1227",
+        "etancheur-lip-suisse-avenue-industrielle"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "etancheur-lip-suisse-avenue-industrielle"
-        ],
         "it": [
           "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
           "impermeabilita-lip-suisse-avenue-industrielle-1227"
@@ -1397,15 +1401,11 @@
         "de": [
           "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
           "wasserdichtigkeit-lip-suisse-avenue-industrielle-1227"
+        ],
+        "fr": [
+          "etancheur-lip-suisse-avenue-industrielle"
         ]
       },
-      "previousSlugs": [
-        "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
-        "impermeabilita-lip-suisse-avenue-industrielle-1227",
-        "watertightness-lip-suisse-avenue-industrielle-1227",
-        "wasserdichtigkeit-lip-suisse-avenue-industrielle-1227",
-        "etancheur-lip-suisse-avenue-industrielle"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.724Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -1421,109 +1421,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.105Z",
+      "validThrough": "2027-03-18T10:56:22.686Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-5108a3d9fb08",
-      "slug": "planner-elettrico-m-f-lip-suisse-geneve",
-      "slugByLocale": {
-        "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
-        "it": "planner-elettrico-m-f-lip-suisse-geneve",
-        "en": "electric-planner-m-f-lip-suisse-geneve",
-        "de": "elektrischer-planer-m-w-lip-suisse-geneve"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Planificateur électricien H/F",
-      "titleByLocale": {
-        "fr": "Planificateur électricien H/F",
-        "it": "Pianificatore elettricista (M/F)",
-        "en": "Electrical planner (M/F)",
-        "de": "Elektroplaner (m/w)"
-      },
-      "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-      "descriptionByLocale": {
-        "fr": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-        "it": "Descrizione del post\nLa vostra agenzia LIP SUISSE SA sta cercando uno dei suoi clienti, una società riconosciuta nel settore degli impianti elettrici con sede a Ginevra, stiamo cercando un progettista elettrico in posizione fissa da riempire già a settembre.\nLe vostre missioni:\nPreparazione del progetto\n- Recensione piani di costruzione da costruire o convertire\n- Discutere i piani con la persona autorizzata, spiegare le possibili soluzioni, consigliarla nella scelta di sistemi e dispositivi\n- Definire le caratteristiche degli impianti e il loro design preciso secondo le regole di sicurezza\nPianificazione del progetto\n- Stabilire piani di distribuzione per sistemi diversi, ad esempio illuminazione, telefono, sicurezza e dispositivi di allarme\n- Determinare la lunghezza del tubo e del cavo, la posizione e il numero di prese e interruttori\n- Piani dettagliati completi di installazione elettrica, cablaggio e connessione utilizzando il software di progettazione e progettazione\n- Vedere cataloghi o siti web di fornitori di attrezzature\n- Scrivere offerte con descrizione dei servizi\n- Verifica fatture e dichiarazioni\nSupervisione del progetto\n- Monitorare e monitorare il progresso e l'installazione delle strutture durante le varie fasi\n- Assicurarsi che il progetto sia realizzato in conformità con i piani, le specifiche e le regole esistenti\n- Partecipare a sessioni con rappresentanti di diversi mestieri e lavoro coordinato\n- Impianti di test e commissioni\n- Educare gli utenti al funzionamento degli impianti\n- Preparare i documenti finali con tutte le informazioni importanti, come le istruzioni per l'uso e le istruzioni di sicurezza\n- Discutere i piani con la persona autorizzata, spiegare le possibili soluzioni, consigliarla nella scelta di sistemi e dispositivi\n- Definire le caratteristiche degli impianti e il loro design preciso secondo le regole di sicurezza\nIl tuo profilo\n- Electrician Planner CFC o formazione equivalente.\n- Esperienza confermata di almeno 2 anni in una posizione simile in Svizzera.\n- Buona conoscenza degli standard elettrici svizzeri (NIBT).\n- Mastery del software di disegno tecnico (AutoCAD, Revit o equivalente).\n- Spirito di squadra, rigore e senso organizzativo.\n- Capacità di gestire più progetti contemporaneamente.\n- Tecnico di manutenzione industriale/elettromeccanico\n- @ LIP Svizzera\n- Ginevra\nTemporaneo",
-        "en": "Description of post\nYour LIP SUISSE SA agency is looking for one of its customers, a recognized company in the field of electrical installations based in Geneva, we are looking for an electrician planner in a fixed position to be filled as early as September.\nYour missions:\nProject preparation\n- Review building plans to be built or converted\n- Discuss plans with the authorized person, explain possible solutions, advise her in the choice of systems and devices\n- Define the characteristics of the installations and their exact design according to safety rules\nProject planning\n- Establish distribution plans for different systems, e.g. lighting, telephone, security and alarm devices\n- Determine pipe and cable length, location and number of sockets and switches\n- Complete detailed plans of electrical installation, wiring and connection using design and design software\n- See catalogues or websites of equipment suppliers\n- Write offers with description of services\n- Check invoices and statements\nProject supervision\n- Monitor and monitor progress and installation of facilities during the various stages\n- Ensure that the project is carried out in accordance with existing plans, specifications and rules\n- Participate in sessions with representatives of different trades and coordinate work\n- Test and commission facilities\n- Educate users on the operation of installations\n- Prepare final documents with all important information, such as instructions for use and safety instructions\n- Discuss plans with the authorized person, explain possible solutions, advise her in the choice of systems and devices\n- Define the characteristics of the installations and their exact design according to safety rules\nYour profile\n- Electrician Planner CFC or equivalent training.\n- Confirmed experience of at least 2 years in a similar position in Switzerland.\n- Good knowledge of Swiss electrical standards (NIBT).\n- Mastery of technical drawing software (AutoCAD, Revit or equivalent).\n- Team spirit, rigour and organizational sense.\n- Ability to manage multiple projects simultaneously.\n- Industrial/electromechanical maintenance technician\n- @ LIP Switzerland\n- Geneva\nTemporary",
-        "de": "Beschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen ihrer Kunden, ein anerkanntes Unternehmen im Bereich der Elektroinstallationen mit Sitz in Genf, wir suchen einen Elektriker Planer in einer festen Position bereits im September besetzt werden.\nIhre Missionen:\nProjektvorbereitung\n- Überprüfung von Bauplänen, die gebaut oder umgebaut werden sollen\n- Besprechen Sie Pläne mit der autorisierten Person, erklären Sie mögliche Lösungen, beraten Sie sie bei der Auswahl von Systemen und Geräten\n- Definieren Sie die Eigenschaften der Anlagen und ihre genaue Konstruktion nach Sicherheitsregeln\nProjektplanung\n- Erstellung von Verteilungsplänen für verschiedene Systeme, z. B. Beleuchtung, Telefon, Sicherheits- und Alarmgeräte\n- Bestimmen Sie Rohr- und Kabellänge, Lage und Anzahl der Steckdosen und Schalter\n- Vollständige detaillierte Pläne der elektrischen Installation, Verdrahtung und Verbindung mit Design und Design-Software\n- Siehe Kataloge oder Websites von Ausrüstungslieferanten\n- Schreiben Sie Angebote mit Beschreibung der Dienstleistungen\n- Rechnungen und Abrechnungen prüfen\nProjektaufsicht\n- Überwachung und Überwachung des Fortschritts und der Installation von Anlagen während der verschiedenen Phasen\n- Gewährleistung, dass das Projekt in Übereinstimmung mit bestehenden Plänen, Spezifikationen und Regeln durchgeführt wird\n- Nehmen Sie an Sitzungen mit Vertretern verschiedener Berufe teil und koordinieren Sie die Arbeit\n- Prüf- und Kommissionseinrichtungen\n- Benutzer über den Betrieb von Anlagen informieren\n- Bereiten Sie die Abschlussdokumente mit allen wichtigen Informationen wie Gebrauchsanweisungen und Sicherheitsanweisungen vor\n- Besprechen Sie Pläne mit der autorisierten Person, erklären Sie mögliche Lösungen, beraten Sie sie bei der Auswahl von Systemen und Geräten\n- Definieren Sie die Eigenschaften der Anlagen und ihre genaue Konstruktion nach Sicherheitsregeln\nDein Profil\n- Elektriker Planner CFC oder gleichwertige Ausbildung.\n- Bestätigte Erfahrung von mindestens 2 Jahren in einer ähnlichen Position in der Schweiz.\n- Gute Kenntnisse der Schweizer Elektronormen (NIBT).\n- Beherrschung der technischen Zeichensoftware (AutoCAD, Revit oder gleichwertig).\n- Teamgeist, Strenge und Organisationssinn.\n- Fähigkeit, mehrere Projekte gleichzeitig zu verwalten.\n- Techniker für industrielle/elektromechanische Instandhaltung\n- @ LIP Schweiz\n- Genf\nVorübergehend"
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-2",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.104Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "streetAddress": "Genève",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-2",
-      "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "previousSlugs": [
-        "pianificatore-elettrico-m-f-lip-suisse-geneve",
-        "electrical-planner-m-f-lip-suisse-geneve",
-        "elektroplaner-m-w-lip-suisse-geneve",
-        "planner-elettrico-m-f-lip-suisse-geneve",
-        "planificateur-electricien-h-f-lip-suisse-geneve"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pianificatore-elettrico-m-f-lip-suisse-geneve",
-          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "en": [
-          "pianificatore-elettrico-m-f-lip-suisse-geneve",
-          "electrical-planner-m-f-lip-suisse-geneve",
-          "planner-elettrico-m-f-lip-suisse-geneve",
-          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "pianificatore-elettrico-m-f-lip-suisse-geneve",
-          "elektroplaner-m-w-lip-suisse-geneve",
-          "planner-elettrico-m-f-lip-suisse-geneve",
-          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "pianificatore-elettrico-m-f-lip-suisse-geneve",
-          "planner-elettrico-m-f-lip-suisse-geneve",
-          "planificateur-electricien-h-f-lip-suisse-geneve"
-        ]
-      },
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.104Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-14T16:44:54.931Z"
     },
     {
       "id": "lipsuisse-ch-308c1aeda163",
@@ -1556,7 +1455,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-electricite-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.104Z",
+      "crawledAt": "2026-12-29T10:56:22.684Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1608,7 +1507,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.104Z",
+      "validThrough": "2027-03-18T10:56:22.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1642,7 +1541,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.104Z",
+      "crawledAt": "2026-12-29T10:56:22.684Z",
       "addressLocality": "Lonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1694,7 +1593,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.104Z",
+      "validThrough": "2027-03-18T10:56:22.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1728,7 +1627,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/marbrier-reparateur-en-pierre-naturelle-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.104Z",
+      "crawledAt": "2026-12-29T10:56:22.684Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1748,10 +1647,11 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/marbrier-reparateur-en-pierre-naturelle-h-f",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch",
+        "marbrier-reparateur-en-pierre-naturelle-h-f-lip-suisse-1227"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "marbrier-reparateur-en-pierre-naturelle-h-f-lip-suisse-1227"
-        ],
         "it": [
           "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch"
         ],
@@ -1760,12 +1660,11 @@
         ],
         "de": [
           "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "marbrier-reparateur-en-pierre-naturelle-h-f-lip-suisse-1227"
         ]
       },
-      "previousSlugs": [
-        "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch",
-        "marbrier-reparateur-en-pierre-naturelle-h-f-lip-suisse-1227"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.719Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -1781,7 +1680,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.104Z",
+      "validThrough": "2027-03-18T10:56:22.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1815,7 +1714,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.104Z",
+      "crawledAt": "2026-12-29T10:56:22.684Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1867,7 +1766,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.104Z",
+      "validThrough": "2027-03-18T10:56:22.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1901,7 +1800,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/poseur-en-construction-metallique-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.103Z",
+      "crawledAt": "2026-12-29T10:56:22.682Z",
       "addressLocality": "Avenue industrielle 12",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1921,10 +1820,14 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/poseur-en-construction-metallique-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
+        "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227",
+        "installation-in-metal-construction-m-f-lip-suisse-avenue-industrielle-12-1227",
+        "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12-1227",
+        "poseur-en-construction-metallique-h-f-lip-suisse-avenue-industrielle-12"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "poseur-en-construction-metallique-h-f-lip-suisse-avenue-industrielle-12"
-        ],
         "it": [
           "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
           "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227"
@@ -1936,15 +1839,11 @@
         "de": [
           "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
           "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12-1227"
+        ],
+        "fr": [
+          "poseur-en-construction-metallique-h-f-lip-suisse-avenue-industrielle-12"
         ]
       },
-      "previousSlugs": [
-        "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
-        "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227",
-        "installation-in-metal-construction-m-f-lip-suisse-avenue-industrielle-12-1227",
-        "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12-1227",
-        "poseur-en-construction-metallique-h-f-lip-suisse-avenue-industrielle-12"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.715Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -1960,7 +1859,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.103Z",
+      "validThrough": "2027-03-18T10:56:22.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1994,7 +1893,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-aluminium-experimente-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.103Z",
+      "crawledAt": "2026-12-29T10:56:22.682Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2046,7 +1945,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.103Z",
+      "validThrough": "2027-03-18T10:56:22.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2080,7 +1979,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/depanneur-serrurier-polyvalent-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.103Z",
+      "crawledAt": "2026-12-29T10:56:22.682Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2132,7 +2031,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.103Z",
+      "validThrough": "2027-03-18T10:56:22.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2166,7 +2065,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.102Z",
+      "crawledAt": "2026-12-29T10:56:22.680Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2220,7 +2119,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.102Z",
+      "validThrough": "2027-03-18T10:56:22.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2254,7 +2153,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/paysagiste-qualifie-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.102Z",
+      "crawledAt": "2026-12-29T10:56:22.681Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2274,10 +2173,11 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/paysagiste-qualifie-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch",
+        "paysagiste-qualifie-h-f-lip-suisse-1227"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "paysagiste-qualifie-h-f-lip-suisse-1227"
-        ],
         "it": [
           "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch"
         ],
@@ -2286,12 +2186,11 @@
         ],
         "de": [
           "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "paysagiste-qualifie-h-f-lip-suisse-1227"
         ]
       },
-      "previousSlugs": [
-        "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch",
-        "paysagiste-qualifie-h-f-lip-suisse-1227"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.714Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -2307,7 +2206,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.102Z",
+      "validThrough": "2027-03-18T10:56:22.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2341,7 +2240,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-experimente-ouverture-de-portes-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.101Z",
+      "crawledAt": "2026-12-29T10:56:22.680Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2395,7 +2294,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.101Z",
+      "validThrough": "2027-03-18T10:56:22.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2429,7 +2328,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.101Z",
+      "crawledAt": "2026-12-29T10:56:22.680Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2483,7 +2382,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.101Z",
+      "validThrough": "2027-03-18T10:56:22.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2517,7 +2416,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/assistant-de-direction-batiment-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.100Z",
+      "crawledAt": "2026-12-29T10:56:22.679Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2571,7 +2470,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.100Z",
+      "validThrough": "2027-03-18T10:56:22.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2605,7 +2504,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/elagueur-grimpeur-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.100Z",
+      "crawledAt": "2026-12-29T10:56:22.679Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2625,10 +2524,11 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/elagueur-grimpeur-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch",
+        "elagueur-grimpeur-h-f-lip-suisse-1227"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "elagueur-grimpeur-h-f-lip-suisse-1227"
-        ],
         "it": [
           "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
         ],
@@ -2637,12 +2537,11 @@
         ],
         "de": [
           "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "elagueur-grimpeur-h-f-lip-suisse-1227"
         ]
       },
-      "previousSlugs": [
-        "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch",
-        "elagueur-grimpeur-h-f-lip-suisse-1227"
-      ],
       "firstSeenAt": "2026-12-24T22:39:22.709Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -2658,7 +2557,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.100Z",
+      "validThrough": "2027-03-18T10:56:22.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2692,7 +2591,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-cvc-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.099Z",
+      "crawledAt": "2026-12-29T10:56:22.676Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2744,7 +2643,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.099Z",
+      "validThrough": "2027-03-18T10:56:22.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2778,7 +2677,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.099Z",
+      "crawledAt": "2026-12-29T10:56:22.678Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2832,7 +2731,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.099Z",
+      "validThrough": "2027-03-18T10:56:22.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2866,7 +2765,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/ferblantier-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.098Z",
+      "crawledAt": "2026-12-29T10:56:22.675Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2919,7 +2818,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:05:38.098Z",
+      "validThrough": "2027-03-18T10:56:22.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2953,7 +2852,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/technicien-de-maintenance-industrielle-electromecanique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:05:38.097Z",
+      "crawledAt": "2026-12-29T10:56:22.674Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3009,8 +2908,112 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:05:38.097Z",
+      "validThrough": "2027-03-22T10:56:22.674Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-e2a41b46168b",
+      "slug": "pianificatore-elettricista-m-f-lip-suisse-geneve",
+      "slugByLocale": {
+        "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
+        "it": "pianificatore-elettricista-m-f-lip-suisse-geneve",
+        "en": "electrical-planner-m-f-lip-suisse-geneve",
+        "de": "elektroplaner-m-w-lip-suisse-geneve"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Planificateur électricien H/F",
+      "titleByLocale": {
+        "fr": "Planificateur électricien H/F",
+        "it": "Pianificatore elettricista (M/F)",
+        "en": "Electrical planner (M/F)",
+        "de": "Elektroplaner (m/w)"
+      },
+      "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "descriptionByLocale": {
+        "fr": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+        "it": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+        "en": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+        "de": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients, une entreprise reconnue dans le domaine des installations électriques basée à Genève, nous recherchons un(e) Planificateur(trice) électricien(ne) dans le cadre d’un poste fixe à pourvoir dès septembre .\nVos missions :\nPréparation des projets\n- Examiner les plans du bâtiment à construire ou à transformer\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nPlanification des projets\n- Établir les plans de distribution de différents systèmes, par exemple l’éclairage, le téléphone, les appareils de sécurité et d’alarme\n- Déterminer la longueur des conduites et des câbles, l’emplacement et le nombre de prises et d’interrupteurs\n- Réaliser, à l’aide de logiciels de dessin et de conception, des plans détaillés de montage, de câblage et de raccordement des installations électriques\n- Consulter les catalogues ou les sites Internet des fournisseurs d’équipements\n- Rédiger des offres avec description des prestations\n- Contrôler les factures et les décomptes\nSupervision des projets\n- Surveiller et contrôler l’avancement des travaux et la mise en place des installations durant les différentes étapes\n- Veiller à ce que le projet soit réalisé dans le respect des plans, des devis établis et des règles en vigueur\n- Participer aux séances avec les représentants des différents corps de métiers et coordonner les travaux\n- Procéder aux essais et à la mise en service des installations\n- Instruire les utilisateurs sur le fonctionnement des installations\n- Établir les documents finaux avec toutes les informations importantes, comme le mode d’emploi et les consignes de sécurité\n- Discuter des plans avec la personne mandatée, lui exposer les solutions possibles, la conseiller dans le choix des systèmes et appareils\n- Définir les caractéristiques des installations et leur dimensionnement exact en respectant les règles de sécurité\nVotre profil\n- CFC de planificateur électricien ou formation jugée équivalente.\n- Expérience confirmée d’au moins 2 ans sur un poste similaire en Suisse.\n- Bonne connaissance des normes électriques suisses (NIBT).\n- Maîtrise des logiciels de dessin technique (AutoCAD, Revit ou équivalent).\n- Esprit d’équipe, rigueur et sens de l’organisation.\n- Capacité à gérer plusieurs projets simultanément.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-3",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T10:56:22.683Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-3",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "pianificatore-elettrico-m-f-lip-suisse-geneve",
+        "planner-elettrico-m-f-lip-suisse-geneve",
+        "planificateur-electricien-h-f-lip-suisse-geneve",
+        "electric-planner-m-f-lip-suisse-geneve",
+        "elektrischer-planer-m-w-lip-suisse-geneve",
+        "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pianificatore-elettrico-m-f-lip-suisse-geneve",
+          "planner-elettrico-m-f-lip-suisse-geneve",
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "pianificatore-elettrico-m-f-lip-suisse-geneve",
+          "planner-elettrico-m-f-lip-suisse-geneve",
+          "electric-planner-m-f-lip-suisse-geneve",
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "pianificatore-elettrico-m-f-lip-suisse-geneve",
+          "planner-elettrico-m-f-lip-suisse-geneve",
+          "elektrischer-planer-m-w-lip-suisse-geneve",
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "pianificatore-elettrico-m-f-lip-suisse-geneve",
+          "planner-elettrico-m-f-lip-suisse-geneve",
+          "planificateur-electricien-h-f-lip-suisse-geneve"
+        ]
+      },
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T10:56:22.683Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-14T16:44:54.931Z"
     }
   ]
 }
