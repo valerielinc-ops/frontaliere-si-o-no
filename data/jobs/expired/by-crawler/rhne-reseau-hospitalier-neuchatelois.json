@@ -186,7 +186,8 @@
     "expiredAt": "2026-12-20T21:32:47.351Z",
     "previousSlugsByLocale": {
       "it": [
-        "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
+        "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds"
       ],
       "en": [
         "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
@@ -213,7 +214,36 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobid=02f14705-195b-47d5-b0ab-2e1eb9eab416&cat=all",
-    "firstSeenAt": "2026-12-19T01:59:59.163Z"
+    "firstSeenAt": "2026-12-19T01:59:59.163Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "path": "/cerca-lavoro-ticino/80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "path": "/en/find-jobs-neuchatel/80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "canton": "NE"
+      },
+      {
+        "locale": "de",
+        "slug": "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "path": "/de/jobs-in-neuenburg/80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "canton": "NE"
+      },
+      {
+        "locale": "fr",
+        "slug": "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "path": "/fr/trouver-emploi-neuchatel/80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "canton": "NE"
+      }
+    ],
+    "previousSlugs": [
+      "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds"
+    ]
   },
   {
     "id": "rhne-reseau-hospitalier-neuchatelois-f23aa33da384",
