@@ -367,3 +367,25 @@ export function writeFirstSeenShards(dir, entries) {
   }
   return { written, unchanged, bytes };
 }
+
+/**
+ * The pages of the previous build that the ledger lacks (see
+ * `URL_FIRST_SEEN_PREVIOUS_BUILD_FILE`), path → date. The file is an addition,
+ * never a condition: absent (every checkout but a running deploy) or unreadable
+ * it adds nothing.
+ *
+ * @param {string | null | undefined} file
+ * @returns {Map<string, string>}
+ */
+export function readPreviousBuildPages(file) {
+  if (!file || !fs.existsSync(file)) return new Map();
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    console.warn(`[url-first-seen-store] ${path.basename(file)} ignored: ${error.message}`);
+    return new Map();
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return new Map();
+  return new Map(Object.entries(parsed).filter(([, date]) => Number.isFinite(Date.parse(date))));
+}

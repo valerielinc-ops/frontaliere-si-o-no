@@ -61,6 +61,7 @@ import {
   describeFirstSeenLoad,
   loadFirstSeen,
   urlFirstSeenStorePaths,
+  readPreviousBuildPages,
 } from '../../scripts/lib/url-first-seen-store.mjs';
 
 export type UrlClass =
@@ -459,11 +460,10 @@ export class TrafficEvidenceFilter {
     // only after this build has started. Read after the defect is known: this
     // file never makes a broken ledger look whole.
     let fromPreviousBuild = 0;
-    for (const [k, v] of Object.entries(tryRead<Record<string, string>>(firstSeenStore.previousBuildFile) ?? {})) {
-      const ts = Date.parse(v);
+    for (const [k, v] of readPreviousBuildPages(firstSeenStore.previousBuildFile)) {
       const key = normalizePath(k);
-      if (!Number.isFinite(ts) || !key || firstSeen.has(key)) continue;
-      firstSeen.set(key, ts);
+      if (!key || firstSeen.has(key)) continue;
+      firstSeen.set(key, Date.parse(v));
       fromPreviousBuild++;
     }
     if (fromPreviousBuild > 0) {
