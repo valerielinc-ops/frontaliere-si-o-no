@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "2268816b26e8b3b78db0bbd11d21d0d97bdea289",
-  "sourceCommitVerified": true,
+  "sourceCommit": "f921642eca91ffd8a3c9e5ea39657d601c2c1999",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "2268816b26e8b3b78db0bbd11d21d0d97bdea289"
+    "sourceCommit": "f921642eca91ffd8a3c9e5ea39657d601c2c1999"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 806,
+  "crawlerCount": 808,
   "crawlerRosterCardinality": {
-    "sourceCommit": "2268816b26e8b3b78db0bbd11d21d0d97bdea289",
+    "sourceCommit": "f921642eca91ffd8a3c9e5ea39657d601c2c1999",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 806
+    "crawlerCount": 808
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:651040361c9cf7cb82b25fce9ee48459899aed9e9b029643213020409e278c58",
+    "rosterDigest": "sha256:93808d9c1ecdda8d24c0ccd183166e786649e709f1123214725eda966b62a9fa",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -133,6 +133,7 @@
     "scripts/update-alcon-jobs.mjs",
     "scripts/update-alfa-personal-ch-jobs.mjs",
     "scripts/update-alvad-jobs.mjs",
+    "scripts/update-amb-bellinzona-jobs.mjs",
     "scripts/update-ameos-ch-jobs.mjs",
     "scripts/update-amina-bank-jobs.mjs",
     "scripts/update-amstein-walthert-jobs.mjs",
@@ -635,6 +636,7 @@
     "scripts/update-schindler-jobs.mjs",
     "scripts/update-schulthess-klinik-jobs.mjs",
     "scripts/update-schweizerhof-flims-jobs.mjs",
+    "scripts/update-scudo-jobs.mjs",
     "scripts/update-seco-jobroom-jobs.mjs",
     "scripts/update-see-spital-jobs.mjs",
     "scripts/update-seiro-jobs.mjs",
@@ -1143,8 +1145,8 @@
     {
       "file": "crawler-group-08.yml",
       "sourceLogic": "crawler-group-08-logic.yml",
-      "sourceSha256": "7d8f6594817bda31cac3c20a342172e42fff926ef8a33c1de8867d07e6e1894f",
-      "artifactSha256": "8d11a693265253ad2ec6c80de01500b150cb77366e2a4872127db278e3695d6c",
+      "sourceSha256": "783673110d7f8ab5cf0bb98e06c9aa5a3693dfa1c5f355029508c721ff51a531",
+      "artifactSha256": "1bd139104a635428ed00bbde676f8ac55059180efbf2ed708aa778564e8ff175",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "salina-reha",
@@ -1181,14 +1183,15 @@
         "visilabgroup-ch",
         "villa-castagnola",
         "kanton-nidwalden",
-        "im-sibold-ch"
+        "im-sibold-ch",
+        "scudo"
       ]
     },
     {
       "file": "crawler-group-09.yml",
       "sourceLogic": "crawler-group-09-logic.yml",
-      "sourceSha256": "b7c9c773723899d6368db4e5b192d59d299d00b4b8d11eb54ef776d2f823d55c",
-      "artifactSha256": "7d1fa77158913a64331d47c081620277d6199ca089a70ead4c1322d051068a18",
+      "sourceSha256": "7a4e37424e43d7bacf7dace38258b40e07fa7464ab464db8d7eaca5ca61725de",
+      "artifactSha256": "bed6b4ac139497c8be6a82b12363b80778308bb43548ed07cd9a75544d3526ce",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "solina",
@@ -1225,7 +1228,8 @@
         "swenex-swiss-energy-exchange-ltd",
         "spinelli",
         "kanton-luzern",
-        "haeny-com"
+        "haeny-com",
+        "amb-bellinzona"
       ]
     },
     {
