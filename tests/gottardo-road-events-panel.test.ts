@@ -70,10 +70,52 @@ describe('Gotthard and San Bernardino public road-events panel', () => {
 
     expect(html).toContain('Feed aggiornato:');
     expect(html).toContain('USTRA / FEDRO');
-    expect(html).toContain('<strong>Direzione : Nord</strong>');
-    expect(html).toContain('A2 Chiasso -&gt; S. Gottardo');
-    expect(html).toContain('A13 Bellinzona -&gt; San Bernardino');
+    expect(html).toContain('<strong>Direzione nord</strong>, tra svincolo Airolo e svincolo Göschenen: coda</li>');
+    expect(html).toContain('<strong>Direzione nord</strong>, tra Roveredo E Lostallo: traffico fortemente rallentato</li>');
     expect(html).not.toContain('non conferma che la strada sia aperta');
+  });
+
+  it('reads the direction from both ends of the route, not from the destination alone', () => {
+    const direction = (road: 'A2' | 'A13', ends: string) => /<strong>([^<]+)<\/strong>, /u.exec(
+      renderGottardoRoadEventsBody(payload([event(road, `${road} ${ends} Svincolo autostradale Prova Situazione: colonna`)]), 'it', NOW),
+    )?.[1];
+
+    expect(direction('A2', 'Chiasso -> S. Gottardo')).toBe('Direzione nord');
+    expect(direction('A2', 'Luzern -> S. Gottardo')).toBe('Direzione sud');
+    expect(direction('A2', 'S. Gottardo -> Luzern')).toBe('Direzione nord');
+    expect(direction('A2', 'S. Gottardo -> Chiasso')).toBe('Direzione sud');
+    expect(direction('A2', 'Chiasso <-> S. Gottardo')).toBe('Nelle due direzioni');
+    expect(direction('A13', 'Coira -> S. Bernardino')).toBe('Direzione sud');
+    expect(direction('A13', 'S. Bernardino -> Chur')).toBe('Direzione nord');
+    // An unknown origin leaves both directions possible.
+    expect(direction('A2', 'Paese Nuovo -> S. Gottardo')).toBeUndefined();
+  });
+
+  it('writes readable lines, queues first, and one line for the phases of the same works', () => {
+    const works = event('A2', 'A2 Chiasso -> S. Gottardo tra Svincolo autostradale Lugano Nord E Svincolo autostradale Rivera Situazione: problemi di traffico cantiere, lunghezza [km] 1.45 Limitazione del traffico: corsie strette ridotta su una corsia');
+    const tunnel = event('A2', 'A2 Chiasso <-> S. Gottardo Galleria Galleria del S. Gottardo Situazione: problemi di traffico cantiere, lunghezza [km] 0.3 Durata: probabile 25.06.2026 05:00');
+    const queue = event('A2', 'A2 S. Gottardo -> Chiasso tra Parcheggio Area di dosaggio Airolo E Svincolo autostradale Airolo Situazione: colonna lunghezza [km] 2.0');
+    const it_ = renderGottardoRoadEventsBody(payload([works, { ...works }, tunnel, queue]), 'it', NOW);
+
+    expect(it_.match(/svincolo Rivera/gu)).toHaveLength(1);
+    expect(it_).toContain('tra svincolo Lugano Nord e svincolo Rivera: cantiere, possibili disagi (1.5 km)');
+    expect(it_).toContain('galleria del S. Gottardo: cantiere, possibili disagi (0.3 km)');
+    expect(it_.indexOf('coda (2 km)')).toBeLessThan(it_.indexOf('cantiere, possibili'));
+    expect(it_).not.toMatch(/\[km\]|Durata|Situazione/u);
+
+    const en = renderGottardoRoadEventsBody(payload([tunnel, queue]), 'en', NOW);
+    expect(en).toContain('<strong>Both directions</strong>, S. Gottardo tunnel: roadworks, possible delays (0.3 km)');
+    expect(en).toContain('<strong>Southbound</strong>, between metering area Airolo and junction Airolo: queue (2 km)');
+  });
+
+  it('keeps the readable notices and says that another one could not be read', () => {
+    const html = renderGottardoRoadEventsBody(payload([
+      event('A2', 'A2 Chiasso -> S. Gottardo tra Airolo E Göschenen Situazione: colonna'),
+      event('A2', 'A2: avviso con un formato nuovo'),
+    ]), 'it', NOW);
+
+    expect(html).toContain('coda</li>');
+    expect(html).toContain('un dato non leggibile per questa tratta');
   });
 
   it('does not infer an open road from a fresh feed with no matching events', () => {
@@ -93,11 +135,11 @@ describe('Gotthard and San Bernardino public road-events panel', () => {
       payload([notice], GOTTARDO_ROAD_EVENTS_MAX_AGE_MS + 1), 'en', NOW,
     );
 
-    expect(exactlyAtThreshold).toContain('FEDRO notice');
-    expect(exactlyAtThreshold).toContain('Northbound');
+    expect(exactlyAtThreshold).toContain('<strong>Northbound</strong>');
+    expect(exactlyAtThreshold).toContain('queue</li>');
     expect(justPastThreshold).toContain('Status cannot be verified.');
     expect(justPastThreshold).toContain('Last feed data:');
-    expect(justPastThreshold).not.toContain('Situazione: colonna');
+    expect(justPastThreshold).not.toContain('queue');
   });
 
   it('leaves the static unknown panel untouched when the separate rollout is off', async () => {
@@ -129,10 +171,10 @@ describe('Gotthard and San Bernardino public road-events panel', () => {
       now: () => Date.now(),
     });
 
-    expect(content.innerHTML).toContain('FEDRO notice');
+    expect(content.innerHTML).toContain('queue</li>');
     await vi.advanceTimersByTimeAsync(60_002);
     expect(content.innerHTML).toContain('Status cannot be verified.');
-    expect(content.innerHTML).not.toContain('FEDRO notice');
+    expect(content.innerHTML).not.toContain('queue');
     cleanup();
     expect(vi.getTimerCount()).toBe(0);
   });
