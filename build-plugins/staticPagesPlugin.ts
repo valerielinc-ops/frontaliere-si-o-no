@@ -1589,8 +1589,8 @@ function buildHomepageCantonNavHtml(locale: HpSeoLocale): string {
 export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; label: string }>> = {
  it: [
   { href: FRONTALIERE_PILLAR_HREF.it, label: 'Frontaliere in Svizzera: la guida completa' },
-  { href: TAXATION_HUB_HREF.it, label: 'Guida tassazione frontalieri 2026' },
-  { href: COMPLETE_WORK_GUIDE_HREF.it, label: 'Guida completa lavoro frontaliere Svizzera 2026' },
+  { href: TAXATION_HUB_HREF.it, label: 'Guida tassazione frontalieri' },
+  { href: COMPLETE_WORK_GUIDE_HREF.it, label: 'Guida completa lavoro frontaliere Svizzera' },
   { href: WITHHOLDING_RATES_HREF.it, label: 'Aliquote imposta alla fonte Ticino 2026' },
   { href: WITHHOLDING_RATES_2027_HREF.it, label: WITHHOLDING_2027_COPY.it.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.it, label: 'LAMal frontalieri — guida pillar' },
@@ -1606,8 +1606,8 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
  ],
  en: [
   { href: FRONTALIERE_PILLAR_HREF.en, label: 'Cross-border worker in Switzerland: the complete guide' },
-  { href: TAXATION_HUB_HREF.en, label: 'Cross-border taxation guide 2026' },
-  { href: COMPLETE_WORK_GUIDE_HREF.en, label: 'Complete cross-border work guide Switzerland 2026' },
+  { href: TAXATION_HUB_HREF.en, label: 'Cross-border taxation guide' },
+  { href: COMPLETE_WORK_GUIDE_HREF.en, label: 'Complete cross-border work guide Switzerland' },
   { href: WITHHOLDING_RATES_HREF.en, label: 'Withholding-tax rates Ticino 2026' },
   { href: WITHHOLDING_RATES_2027_HREF.en, label: WITHHOLDING_2027_COPY.en.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.en, label: 'LAMal for cross-border workers' },
@@ -1621,8 +1621,8 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
  ],
  de: [
   { href: FRONTALIERE_PILLAR_HREF.de, label: 'Grenzgänger in der Schweiz: der komplette Ratgeber' },
-  { href: TAXATION_HUB_HREF.de, label: 'Leitfaden Grenzgänger-Besteuerung 2026' },
-  { href: COMPLETE_WORK_GUIDE_HREF.de, label: 'Vollständiger Grenzgänger-Leitfaden Schweiz 2026' },
+  { href: TAXATION_HUB_HREF.de, label: 'Leitfaden Grenzgänger-Besteuerung' },
+  { href: COMPLETE_WORK_GUIDE_HREF.de, label: 'Vollständiger Grenzgänger-Leitfaden Schweiz' },
   { href: WITHHOLDING_RATES_HREF.de, label: 'Quellensteuersätze Tessin 2026' },
   { href: WITHHOLDING_RATES_2027_HREF.de, label: WITHHOLDING_2027_COPY.de.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.de, label: 'KVG für Grenzgänger' },
@@ -1636,8 +1636,8 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
  ],
  fr: [
   { href: FRONTALIERE_PILLAR_HREF.fr, label: 'Frontalier en Suisse : le guide complet' },
-  { href: TAXATION_HUB_HREF.fr, label: 'Guide imposition frontaliers 2026' },
-  { href: COMPLETE_WORK_GUIDE_HREF.fr, label: 'Guide complet travail frontalier Suisse 2026' },
+  { href: TAXATION_HUB_HREF.fr, label: 'Guide imposition frontaliers' },
+  { href: COMPLETE_WORK_GUIDE_HREF.fr, label: 'Guide complet travail frontalier Suisse' },
   { href: WITHHOLDING_RATES_HREF.fr, label: 'Taux d’impôt à la source Tessin 2026' },
   { href: WITHHOLDING_RATES_2027_HREF.fr, label: WITHHOLDING_2027_COPY.fr.yearLink[2027] },
   { href: LAMAL_PILLAR_HREF.fr, label: 'LAMal pour frontaliers' },
@@ -4288,6 +4288,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  'petition-geschwindigkeitsrampe-stabio': 'Petition Verkehrsschwelle Stabio',
  'petition-dos-d-ane-stabio': 'Pétition dos-d’âne Stabio',
  };
+ const isItalianTaxGuide = canonicalPath === TAXATION_HUB_HREF.it;
  const segments = canonicalPath.split('/').filter(Boolean);
  const HOME_LABEL: Record<string, string> = { it: 'Home', en: 'Home', de: 'Startseite', fr: 'Accueil' };
  const breadcrumbs = [{ name: HOME_LABEL[locale] || 'Home', url: localeHomeUrl(locale, BASE_URL) }];
@@ -4297,7 +4298,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // The locale prefix is the home crumb above, not a level of its own.
  if (segmentIndex === 0 && seg === locale) continue;
  const readableName = BREADCRUMB_NAMES[seg] || LOCALE_SECTION_TITLES[locale]?.[seg] || seg.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
- breadcrumbs.push({ name: readableName, url: BASE_URL + withTrailingSlash(accumPath) });
+ breadcrumbs.push({
+ name: isItalianTaxGuide ? staticHeadline(canonicalPath, readableName) : readableName,
+ url: BASE_URL + withTrailingSlash(accumPath),
+ });
  }
  const breadcrumbJsonLd = inlineScriptJson({
  '@context': 'https://schema.org',
@@ -5195,7 +5199,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">A cosa serve un glossario per frontalieri Svizzera-Italia</h2>`,
  `Il glossario frontaliere raccoglie 52 definizioni essenziali per chi lavora in Svizzera (Canton Ticino) e vive in Italia. Ogni voce affronta un termine tecnico che un frontaliere incontra in busta paga, contratto di lavoro, dichiarazione dei redditi o pratica amministrativa — dalle sigle fiscali (AVS, LPP, LAMal, IRPEF, TUIR) ai documenti ufficiali (Lohnausweis, Modello 730, CU, Quellensteuerausweis), fino ai concetti giuridici chiave dell'Accordo bilaterale 2020 (residenza fiscale, franchigia 10.000 EUR, tassazione concorrente).`,
  currentPensionCopy(`Le definizioni sono verificate contro fonti ufficiali: Amministrazione federale delle contribuzioni (AFC), Ufficio federale delle assicurazioni sociali (UFAS), Segreteria di Stato della migrazione (SEM) per la parte svizzera; Agenzia delle Entrate, INPS e testo dell'Accordo italo-svizzero del 23 dicembre 2020 (L. 83/2023) per la parte italiana. Ogni voce specifica l'anno di validità delle cifre riportate (aliquote, soglie, tetti) perché molti parametri cambiano annualmente — ad esempio il salario coordinato LPP (CHF {pension.lppDeduction.dot}-{pension.lppMax.dot} nel {pension.year.plain}), il massimale del pilastro 3a per dipendenti affiliati alla previdenza professionale (CHF {pension.pillar3a.dot} nel {pension.year.plain}), o la franchigia IRPEF per nuovi frontalieri (EUR 10.000 dal 2024).`),
- `Il glossario è uno strumento trasversale, collegato a tutti gli strumenti del sito: il <a href="/calcola-stipendio/">simulatore stipendio frontaliere</a> usa le voci AVS, AC, LPP e imposta alla fonte per spiegare ogni trattenuta; la <a href="/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/">guida completa 2026</a> rimanda al glossario per ogni sigla introdotta; il <a href="/domande-frequenti-frontalieri/">FAQ frontalieri</a> usa lo stesso vocabolario. Passare da definizione ad applicazione pratica richiede un solo clic. Per una panoramica d'insieme su chi è il frontaliere, permessi e fiscalità, consulta la <a href="/frontaliere/">guida completa frontaliere</a>.`,
+ `Il glossario è uno strumento trasversale, collegato a tutti gli strumenti del sito: il <a href="/calcola-stipendio/">simulatore stipendio frontaliere</a> usa le voci AVS, AC, LPP e imposta alla fonte per spiegare ogni trattenuta; la <a href="/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/">guida completa sul lavoro frontaliero</a> rimanda al glossario per ogni sigla introdotta; il <a href="/domande-frequenti-frontalieri/">FAQ frontalieri</a> usa lo stesso vocabolario. Passare da definizione ad applicazione pratica richiede un solo clic. Per una panoramica d'insieme su chi è il frontaliere, permessi e fiscalità, consulta la <a href="/frontaliere/">guida completa frontaliere</a>.`,
  `<h2 class="s-o3IET6">FAQ sul glossario frontaliere</h2>`,
  `<p><strong>Perché alcune sigle hanno nomi diversi in italiano, tedesco e francese?</strong> La Svizzera ha quattro lingue ufficiali e ogni sigla ha una versione per lingua: AVS (it) = AHV (de) = AVS (fr), LPP (it) = BVG (de) = LPP (fr), LAMal (it/fr) = KVG (de). Sul certificato di salario (Lohnausweis) tedesco trovi AHV, NBU, KTG, BVG. Il glossario riporta tutte le varianti perché molti datori di lavoro ticinesi usano la terminologia tedesca anche nelle buste paga italiane.</p>`,
  `<p><strong>Il glossario include anche i termini italiani non presenti in Svizzera?</strong> Sì: IRPEF, addizionale regionale, addizionale comunale, quadro CE, quadro RW, CU (Certificazione Unica), 730 e Modello Redditi PF sono termini italiani fondamentali per il frontaliere, perché la dichiarazione in Italia resta obbligatoria per i frontalieri il cui reddito svizzero è imponibile anche in Italia. Vedi la <a href="/tasse-e-pensione/dichiarazione-redditi/">guida dichiarazione dei redditi frontaliere</a>.</p>`,
@@ -6239,18 +6243,31 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // Keep the JSON-LD image aligned with the measured page hero. Work on a local
  // copy because seoMap data is shared by translated pages.
  const measuredHero = { url: ogImageUrl, width: ogImageW, height: ogImageH };
+ const isItalianGuideArticle = isItalianTaxGuide || canonicalPath === COMPLETE_WORK_GUIDE_HREF.it;
+ const alignsHero = blogDetailHeroSrc || guideDossierVisual;
  const sdForPage = ((): string | undefined => {
- if (!seoData.sd || (!blogDetailHeroSrc && !guideDossierVisual)) return seoData.sd;
+ if (!seoData.sd || (!alignsHero && !isItalianGuideArticle)) return seoData.sd;
  const sdSeparator = '</script>\n <script type="application/ld+json">';
  try {
- return seoData.sd.split(sdSeparator).map((part) => {
+ return seoData.sd.split(sdSeparator).flatMap((part) => {
  const obj = JSON.parse(part) as Record<string, unknown>;
+ // Discard the authored breadcrumb only when the computed trail has all the same levels.
+ const items = obj.itemListElement;
+ if (isItalianTaxGuide && obj['@type'] === 'BreadcrumbList' && Array.isArray(items)
+  && items.length === breadcrumbs.length
+  && breadcrumbs.every((crumb, index) => {
+    const item = items[index];
+    return item?.['@type'] === 'ListItem' && item.position === index + 1 && item.item === crumb.url;
+  })) return [];
+ const alignsGuideHeadline = isItalianGuideArticle && obj['@type'] === 'Article'
+  && obj.url === BASE_URL + canonicalPath && typeof obj.headline === 'string';
+ if (alignsGuideHeadline) obj.headline = staticHeadline(canonicalPath, String(obj.headline));
  const img = obj.image;
  const imageRecord = typeof img === 'object' && img !== null && !Array.isArray(img)
  ? img as Record<string, unknown>
  : null;
  const isGuideDossierSchema = guideDossierVisual && ['CollectionPage', 'WebPage', 'Article', 'BlogPosting'].includes(String(obj['@type']));
- if (imageRecord?.['@type'] === 'ImageObject' && !isGuideDossierSchema) {
+ if (alignsHero && imageRecord?.['@type'] === 'ImageObject' && !isGuideDossierSchema) {
  obj.image = blogDetailHeroImageObject(imageRecord, measuredHero, blogDetailCredit);
  return inlineScriptJson(obj);
  }
@@ -6260,7 +6277,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  : ogImageUrl;
  return inlineScriptJson(obj);
  }
- return part;
+ return alignsGuideHeadline ? inlineScriptJson(obj) : part;
  }).join(sdSeparator);
  } catch {
  // Un blocco non parsabile non deve far perdere il JSON-LD alla pagina.
