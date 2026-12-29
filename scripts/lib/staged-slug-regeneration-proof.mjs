@@ -44,9 +44,10 @@ function attestedForeignRoutes(previous) {
     const key = resolveJobDiffKey(job);
     if (!key) continue;
     const attestation = sourcePostingSlugCorrection(job);
-    const wrongSlugs = new Set(Object.values(attestation?.locales ?? {}).flatMap(({ from }) => [from].flat()));
+    const wrongSlugsByLocale = new Map(Object.entries(attestation?.locales ?? {})
+      .map(([locale, { from }]) => [locale, new Set([from].flat())]));
     // An ambiguous record key is not sufficient authority to drop a route.
-    foreign.set(key, foreign.has(key) ? new Set() : wrongSlugs);
+    foreign.set(key, foreign.has(key) ? new Map() : wrongSlugsByLocale);
   }
   return foreign;
 }
@@ -117,7 +118,7 @@ export function proveStagedSlugRegeneration({ repo, parent, candidateTree, gener
     }
     const foreign = attestedForeignRoutes(previous);
     const lost = missingRouteReferences(before, after, declaredEvictions, indexSlugTransfers(transfers))
-      .filter(({ jobId, slug }) => !foreign.get(jobId)?.has(slug));
+      .filter(({ jobId, locale, slug }) => !foreign.get(jobId)?.get(locale)?.has(slug));
     missingCount += lost.length;
     missing.push(...lost.slice(0, Math.max(0, 10 - missing.length)));
     files.push({ path: file, beforeBlob: oldBlob, candidateBlob: newBlob, candidateDigest });

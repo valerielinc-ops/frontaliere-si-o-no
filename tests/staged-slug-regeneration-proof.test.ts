@@ -107,6 +107,30 @@ describe('slug regeneration proof at the Git write boundary', () => {
     expect(() => prove(stage(), writerReceipt)).toThrow(/writer digest mismatch/);
   });
 
+  it.each(['de', 'it'])('does not extend an English registry attestation to %s', (locale) => {
+    const foreignEn = 'employee-a-hotel-industry-40-50-vitrea-gesundheit-zihlschlacht-sitterdorf';
+    const correctedOwner = {
+      id: 'vitrea-gesundheit-0496669fb737',
+      url: 'https://vamed-ag-ch.onlyfy.jobs/job/7fucdjp7605ic6xi6wk5yn527vbbrr9',
+      canton: 'TG',
+      slug: 'current-master',
+    };
+    write(claimantFile, {
+      ...correctedOwner,
+      previousSlugsByLocale: { en: [foreignEn], [locale]: [foreignEn] },
+    });
+    parent = commit(stage());
+    before = snapshot();
+
+    write(claimantFile, { ...correctedOwner, previousSlugsByLocale: { [locale]: [foreignEn] } });
+    expect(prove(stage()).missingRouteCount).toBe(0);
+
+    write(claimantFile, correctedOwner);
+    expect(() => prove(stage())).toThrow(
+      `claimant.json ${correctedOwner.id} ${locale} ${foreignEn}`,
+    );
+  });
+
   it('requires an attested transfer to reach the exact job and locale in the staged tree', () => {
     write(claimantFile, withoutOldSlug);
     write(targetFile, keeper);
