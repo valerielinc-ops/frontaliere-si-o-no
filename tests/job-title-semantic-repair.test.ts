@@ -58,6 +58,7 @@ describe('source-backed French occupational titles', () => {
     ['Installateur sanitaire / Installatrice sanitaire CFC', 'Facilità sanitaria', 'Sanitary facility', 'Sanitäreinrichtung', 'Installatore di impianti sanitari AFC (M/F)', 'Plumber CFC (M/F)', 'Sanitärinstallateur EFZ (m/w)'],
     ['Planificateur/trice-électricien(ne) CFC', 'Power planner', 'Power planner', 'Leistungsplaner', 'Pianificatore elettricista AFC (M/F)', 'Electrical planner CFC (M/F)', 'Elektroplaner EFZ (m/w)'],
     ['Cuisinière — AFP, CDD', 'Cuoco', 'Cooker', 'Koch', 'Cuoca CFP a tempo determinato', 'Cook AFP fixed-term contract', 'Köchin EBA befristet'],
+    ['Agent·e de nettoyage', 'Agente di manutenzione', 'Maintenance worker', 'Instandhaltung', 'Addetto alle pulizie (M/F)', 'Cleaner (M/F)', 'Reinigungskraft (m/w)'],
     ['Maçon·ne', 'Muratura', 'Masonry', 'Mauerwerk', 'Muratore (M/F)', 'Bricklayer (M/F)', 'Maurer (m/w)'],
     ['Planificateur/-trice-électricien', 'Power planner', 'Power planner', 'Leistungsplaner', 'Pianificatore elettricista (M/F)', 'Electrical planner (M/F)', 'Elektroplaner (m/w)'],
   ])('repairs %s independently of the body language and crawler', (title, it, en, de, expectedIt, expectedEn, expectedDe) => {

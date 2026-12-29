@@ -162,6 +162,7 @@ for (const [male, female, it, de, compact = [], en] of [
   }
 }
 for (const [alias, role] of [
+  ['agent·e de nettoyage', 'agent de nettoyage'],
   ['installateur/-trice sanitaire', 'installateur sanitaire'],
   ['installateur/trice sanitaire', 'installateur sanitaire'],
   ['installateur/-trice-électricien', 'installateur-électricien'],
