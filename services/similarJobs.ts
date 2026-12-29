@@ -2,6 +2,7 @@ import { AGGREGATE_KEY } from '@/build-plugins/shared/cantonSection';
 import { normalizeCitySlug } from '@/build-plugins/shared/cantonCities';
 import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
 import { matchProfessionTitle } from '../scripts/lib/profession-taxonomy.mjs';
+import { sanitizeJobTitle } from './relatedSearchClusters';
 import { normalizeSearchText } from './textUtils';
 
 /** The fields the existing JobBoard related-job scorer reads. */
@@ -17,6 +18,7 @@ export interface SimilarJobCandidate {
   crawledAt?: string;
   displayPostingDate?: string;
   url?: string;
+  source?: string;
 }
 
 export type SimilarJobComputer<T extends SimilarJobCandidate> = (
@@ -46,7 +48,52 @@ export function toSimilarJobCandidate(value: unknown): SimilarJobCandidate | nul
     ...(typeof record.crawledAt === 'string' ? { crawledAt: record.crawledAt } : {}),
     ...(typeof record.displayPostingDate === 'string' ? { displayPostingDate: record.displayPostingDate } : {}),
     ...(typeof record.url === 'string' ? { url: record.url } : {}),
+    ...(typeof record.source === 'string' ? { source: record.source } : {}),
   };
+}
+
+function normalizeUrlForDedup(raw: string): string {
+  const value = String(raw || '').trim();
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    url.hash = '';
+    return `${url.origin}${url.pathname}${url.search}`.toLowerCase();
+  } catch {
+    return value.toLowerCase();
+  }
+}
+
+/** Shared stable identity for the JobBoard and post-send related-job surfaces. */
+export function buildListingDedupKey(job: SimilarJobCandidate): string {
+  const id = String(job.id ?? '').trim();
+  if (id) return `id|${id}`;
+  const company = normalizeSearchText(job.company || '');
+  const title = normalizeSearchText(sanitizeJobTitle(job.title));
+  const location = normalizeSearchText(job.location);
+  const url = normalizeUrlForDedup(job.url || '');
+  const source = normalizeSearchText(job.source || '');
+  if (url) return `url|${url}`;
+  return `meta|${company}|${title}|${location}|${source}`;
+}
+
+const professionByJob = new WeakMap<object, string | null>();
+
+function jobProfession(job: SimilarJobCandidate): string | null {
+  let profession = professionByJob.get(job);
+  if (profession === undefined) {
+    profession = matchProfessionTitle(job.title) ?? null;
+    professionByJob.set(job, profession);
+  }
+  return profession;
+}
+
+/** 2 = same profession, 1 = same specific category, 0 = another trade. */
+function similarTradeRank(source: SimilarJobCandidate, target: SimilarJobCandidate): 0 | 1 | 2 {
+  const profession = jobProfession(source);
+  if (profession && jobProfession(target) === profession) return 2;
+  // `other` is the bucket of the unclassified, not a shared trade.
+  return target.category === source.category && source.category !== 'other' ? 1 : 0;
 }
 
 function sameTrade(source: SimilarJobCandidate, candidate: SimilarJobCandidate): boolean {
@@ -59,40 +106,48 @@ function samePlace(source: SimilarJobCandidate, candidate: SimilarJobCandidate):
   return Boolean(sourcePlace) && normalizeCitySlug(String(candidate.location || '').split(',')[0]) === sourcePlace;
 }
 
+function sameEmployer(source: SimilarJobCandidate, candidate: SimilarJobCandidate): boolean {
+  const company = normalizeSearchText(source.company || '');
+  return Boolean(company) && normalizeSearchText(candidate.company || '') === company;
+}
+
 function notExpired(candidate: SimilarJobCandidate, nowMs: number): boolean {
   const expiresAt = Date.parse(candidate.validThrough || '');
   return Number.isNaN(expiresAt) || expiresAt >= nowMs;
 }
 
-/** Exact existing JobBoard ranking for a caller's already-filtered job pool. */
-export function computeSimilarJobs<T extends SimilarJobCandidate>(source: T, pool: T[], limit = 6, nowMs = Date.now()): T[] {
-  const sourceId = String(source.id || '').trim();
-  const sourceSlug = String(source.slug || '').trim();
-  const sourceCanton = resolveJobLinkCanton(source);
-  const sourceProfession = matchProfessionTitle(source.title) ?? null;
-  if (!sourceProfession || !sourceCanton || sourceCanton === AGGREGATE_KEY) return [];
+export type SimilarJobMatchReason = 'category' | 'location' | 'company' | 'other';
 
+/** Why a job was surfaced, in the same priority order as the shared scorer. */
+export function describeSimilarJobMatchReason(source: SimilarJobCandidate, target: SimilarJobCandidate): SimilarJobMatchReason {
+  if (similarTradeRank(source, target) > 0) return 'category';
+  if (samePlace(source, target)) return 'location';
+  if (sameEmployer(source, target)) return 'company';
+  return 'other';
+}
+
+/** Existing JobBoard ranking, shared by the detail page and after-send offers. */
+export function computeSimilarJobs<T extends SimilarJobCandidate>(source: T, pool: T[], limit = 6, nowMs = Date.now()): T[] {
+  const sourceKey = buildListingDedupKey(source);
+  const sourceCanton = resolveJobLinkCanton(source);
   const withScore = pool
-    .filter((candidate) => Boolean(String(candidate.id || '').trim())
-      && (!sourceId || String(candidate.id || '').trim() !== sourceId)
-      && !(sourceSlug && candidate.slug === sourceSlug)
-      && !(Date.parse(candidate.validThrough || '') < nowMs))
-    .map((candidate) => {
-      const sameProfession = (matchProfessionTitle(candidate.title) ?? null) === sourceProfession;
-      const inSamePlace = samePlace(source, candidate);
-      const sameEmployer = Boolean(normalizeSearchText(source.company || '')
-        && normalizeSearchText(candidate.company || '') === normalizeSearchText(source.company || ''));
-      const match = (sameProfession ? 8 : 0) + (inSamePlace ? 2 : 0) + (sameEmployer ? 1 : 0);
-      const sameCanton = match > 0 && resolveJobLinkCanton(candidate) === sourceCanton;
+    .filter((job) => job.slug && job.slug !== source.slug
+      && buildListingDedupKey(job) !== sourceKey
+      && !(Date.parse(job.validThrough || '') < nowMs))
+    .map((job) => {
+      const match = similarTradeRank(source, job) * 4
+        + (samePlace(source, job) ? 2 : 0)
+        + (sameEmployer(source, job) ? 1 : 0);
+      const sameCanton = match > 0 && sourceCanton !== AGGREGATE_KEY && resolveJobLinkCanton(job) === sourceCanton;
       const score = sameCanton ? match + 16 : match;
-      const freshness = new Date(candidate.crawledAt || candidate.displayPostingDate || '').getTime();
-      return { candidate, score, freshness };
+      const freshness = new Date(job.crawledAt || job.displayPostingDate || '').getTime();
+      return { job, score, freshness };
     })
     .filter((item) => item.score > 0);
   return withScore
     .sort((a, b) => (b.score !== a.score ? b.score - a.score : b.freshness - a.freshness))
     .slice(0, limit)
-    .map(({ candidate }) => candidate);
+    .map(({ job }) => job);
 }
 
 /**

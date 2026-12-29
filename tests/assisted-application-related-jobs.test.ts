@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildReviewPayload } from '../functions/src/assistedApplicationReview.js';
+import { buildReviewPayload, relatedPublicMetadataFor } from '../functions/src/assistedApplicationReview.js';
+import { readAssistedPublicJob } from '../functions/src/assistedApplicationJobCard.js';
+import { resolveAssistedCantonCode } from '../functions/src/applicationConciergeGeography.js';
 import { applicationConciergeOfferAvailable, assistedApplicationAfterSendIsEnabled } from '../functions/src/assistedApplicationAfterSend.js';
 import { findAfterSendRelatedJobs, type SimilarJobCandidate } from '../services/similarJobs';
 
@@ -68,6 +70,101 @@ describe('assisted application related-job contract', () => {
     const emptyOrder = { locale: 'it', jobTitle: ORDER.jobTitle, companyName: ORDER.companyName };
     expect(reviewPayload('submitted', emptyOrder, true).job.relatedMatch).toBeNull();
     expect(reviewPayload('candidate_review', emptyOrder, true).job).not.toHaveProperty('relatedMatch');
+  });
+
+  it('fills missing match metadata from the identity-verified public listing and preserves saved values', () => {
+    const order = { ...ORDER, canton: '' };
+    const publicJob = { addressLocality: 'Locarno', location: 'Bellinzona', addressRegion: 'Canton of Zug', canton: 'ZH' };
+    const payload = buildReviewPayload({
+      order,
+      flow: { state: 'submitted', round: 1 },
+      draft: DRAFT,
+      round: 1,
+      coverLetterUrl: null,
+      afterSendEnabled: true,
+      relatedPublicJob: publicJob,
+    });
+
+    expect(payload.job.relatedMatch).toEqual({
+      listingId: ORDER.jobId,
+      location: 'lugano',
+      canton: 'ZG',
+    });
+
+    const missingLocation = buildReviewPayload({
+      order: { ...ORDER, location: '', canton: '' },
+      flow: { state: 'submitted', round: 1 },
+      draft: DRAFT,
+      round: 1,
+      coverLetterUrl: null,
+      afterSendEnabled: true,
+      relatedPublicJob: publicJob,
+    });
+    expect(missingLocation.job.relatedMatch).toEqual({
+      listingId: ORDER.jobId,
+      location: 'locarno',
+      canton: 'ZG',
+    });
+
+    const unknownRegion = buildReviewPayload({
+      order: { ...ORDER, canton: '' },
+      flow: { state: 'submitted', round: 1 },
+      draft: DRAFT,
+      round: 1,
+      coverLetterUrl: null,
+      afterSendEnabled: true,
+      relatedPublicJob: { addressRegion: 'Unknown district' },
+    });
+    expect(unknownRegion.job.relatedMatch).toEqual({ listingId: ORDER.jobId, location: 'lugano' });
+  });
+
+  it('only requests public metadata when the enabled after-send page lacks saved locality or canton', async () => {
+    const readPublicJob = vi.fn(async () => ({ addressLocality: 'Locarno', addressRegion: 'TI' }));
+    const sparseOrder = { ...ORDER, canton: '' };
+    await expect(relatedPublicMetadataFor(sparseOrder, { enabled: true, channelType: 'portal', readPublicJob }))
+      .resolves.toEqual({ addressLocality: 'Locarno', addressRegion: 'TI' });
+    expect(readPublicJob).toHaveBeenCalledWith({ jobId: ORDER.jobId, jobUrl: ORDER.jobUrl, allowPublicListingUrlMatch: true });
+
+    readPublicJob.mockClear();
+    await expect(relatedPublicMetadataFor(sparseOrder, { enabled: false, channelType: 'portal', readPublicJob })).resolves.toBeNull();
+    await expect(relatedPublicMetadataFor(ORDER, { enabled: true, channelType: 'portal', readPublicJob })).resolves.toBeNull();
+    await expect(relatedPublicMetadataFor(sparseOrder, { enabled: true, channelType: 'whatsapp', readPublicJob })).resolves.toBeNull();
+    await expect(relatedPublicMetadataFor({ ...sparseOrder, submissionChannel: 'whatsapp' }, { enabled: true, channelType: 'portal', readPublicJob })).resolves.toBeNull();
+    expect(readPublicJob).not.toHaveBeenCalled();
+  });
+
+  it('fails closed when public metadata cannot be read', async () => {
+    await expect(relatedPublicMetadataFor({ ...ORDER, location: '' }, {
+      enabled: true,
+      channelType: 'portal',
+      readPublicJob: async () => { throw new Error('unavailable'); },
+    })).resolves.toBeNull();
+  });
+
+  it('normalizes real public canton labels and rejects unknown regions', () => {
+    expect(resolveAssistedCantonCode('Zürich')).toBe('ZH');
+    expect(resolveAssistedCantonCode('Canton of Zug')).toBe('ZG');
+    expect(resolveAssistedCantonCode('unknown region')).toBeNull();
+  });
+
+  it('opts into exact matching against either public URL while preserving default apply-first behavior', async () => {
+    const detail = {
+      publicListing: { jobId: ORDER.jobId },
+      applyUrl: 'https://jobs.example.test/listing-17/apply/',
+      url: ORDER.jobUrl,
+      addressLocality: 'Locarno',
+    };
+    const fetchImpl = async () => ({ ok: true, json: async () => detail });
+    const lookup = { jobId: ORDER.jobId, jobUrl: ORDER.jobUrl, fetchImpl };
+
+    await expect(readAssistedPublicJob(lookup)).resolves.toBeNull();
+    await expect(readAssistedPublicJob({ ...lookup, allowPublicListingUrlMatch: true })).resolves.toEqual(detail);
+    await expect(readAssistedPublicJob({ ...lookup, jobId: 'different-listing', allowPublicListingUrlMatch: true })).resolves.toBeNull();
+    await expect(readAssistedPublicJob({ ...lookup, jobUrl: 'https://jobs.example.test/other/', allowPublicListingUrlMatch: true })).resolves.toBeNull();
+
+    const applyUrlDetail = { ...detail, applyUrl: ORDER.jobUrl };
+    await expect(readAssistedPublicJob({ ...lookup, fetchImpl: async () => ({ ok: true, json: async () => applyUrlDetail }) }))
+      .resolves.toEqual(applyUrlDetail);
   });
 
   it('uses the existing scorer after submission, capped at three same-trade jobs in the same normalized place and canton', () => {

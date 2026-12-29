@@ -23,8 +23,10 @@ import { resolve } from 'node:path';
 import {
   computeSimilarJobs,
   describeSimilarJobMatchReason,
+} from '@/services/similarJobs';
+import {
+  type JobListing,
 } from '@/components/community/JobBoard.tsx';
-import type { JobListing } from '@/components/community/JobBoard.tsx';
 
 function makeJob(overrides: Partial<JobListing>): JobListing {
   return {

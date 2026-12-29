@@ -34,6 +34,12 @@
 const BASE_URL = 'https://frontaliereticino.ch';
 export const JOB_BOARD_PATH = '/cerca-lavoro-ticino';
 export const APPLICATION_CONCIERGE_PATH = '/automatizza-ricerca-lavoro-svizzera';
+export const APPLICATION_CONCIERGE_PATHS = Object.freeze({
+  it: APPLICATION_CONCIERGE_PATH,
+  en: '/en/automate-job-search-switzerland',
+  de: '/de/arbeitssuche-schweiz-automatisieren',
+  fr: '/fr/automatiser-recherche-emploi-suisse',
+});
 
 export function nlNormLocale(raw) {
   if (!raw) return 'it';
@@ -55,12 +61,7 @@ export const LOCALE_PATH_MAP = {
     de: '/de/jobs-im-tessin',
     fr: '/fr/trouver-emploi-tessin',
   },
-  [APPLICATION_CONCIERGE_PATH]: {
-    it: '/automatizza-ricerca-lavoro-svizzera',
-    en: '/en/automate-job-search-switzerland',
-    de: '/de/arbeitssuche-schweiz-automatisieren',
-    fr: '/fr/automatiser-recherche-emploi-suisse',
-  },
+  [APPLICATION_CONCIERGE_PATH]: APPLICATION_CONCIERGE_PATHS,
   // Paid 1:1 consulting. Slugs mirror services/routeSlugs.data.ts `consulting`
   // (router.ts:3366 builds `${prefix}/${table.consulting}`); the drift test in
   // tests/route-slugs-no-drift.test.ts asserts the two stay equal, since a

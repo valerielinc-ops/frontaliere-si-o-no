@@ -60,6 +60,8 @@ import { ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCan
 import { followupRefFor } from './assistedApplicationFollowup.js';
 import { fitNoticeOf } from './assistedApplicationFitNotice.js';
 import { companyContactsFor } from './applicationContactsStore.js';
+import { readAssistedPublicJob } from './assistedApplicationJobCard.js';
+import { resolveAssistedCantonCode } from './applicationConciergeGeography.js';
 import { answerMessage, validateAnswer } from './lib/answerRules.js';
 import { permitOmitted, permitStatusOf } from './lib/permitStatus.js';
 import { portalQuestionText, readablePortalQuestionText } from './lib/portalQuestionText.js';
@@ -134,11 +136,36 @@ function normalizedPublicPlace(value) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120);
 }
 
-/** Minimal public listing fields used for related jobs; never expose them before submission. */
-function relatedJobMatchSourceOf(order) {
+/**
+ * Read a verified public listing only when the sent order lacks match metadata.
+ * `readAssistedPublicJob` checks that the listing id and canonical apply URL
+ * agree, so metadata from a different public posting is never used here.
+ */
+export async function relatedPublicMetadataFor(order, {
+  enabled = false,
+  channelType = '',
+  readPublicJob = readAssistedPublicJob,
+} = {}) {
+  if (enabled !== true || channelType === 'whatsapp' || order?.submissionChannel === 'whatsapp') return null;
+  if ((order?.addressLocality || order?.location) && order?.canton) return null;
   const listingId = clean(order?.jobId, 200);
-  const location = normalizedPublicPlace(order?.addressLocality || order?.location);
-  const canton = clean(order?.canton, 80);
+  const jobUrl = safeHttpsUrl(order?.jobUrl);
+  if (!listingId || !jobUrl) return null;
+  try {
+    return await readPublicJob({ jobId: listingId, jobUrl, allowPublicListingUrlMatch: true });
+  } catch {
+    return null;
+  }
+}
+
+/** Minimal public listing fields used for related jobs; never expose them before submission. */
+function relatedJobMatchSourceOf(order, publicJob = null) {
+  const listingId = clean(order?.jobId, 200);
+  const location = normalizedPublicPlace(order?.addressLocality || order?.location
+    || publicJob?.addressLocality || publicJob?.location);
+  const savedCanton = String(order?.canton || '').trim();
+  const canton = resolveAssistedCantonCode(savedCanton
+    ? order.canton : publicJob?.addressRegion || publicJob?.canton);
   if (!listingId) return null;
   return {
     listingId,
@@ -432,7 +459,7 @@ export function sendReviewResponse(res, { status, body, file, noStore }) {
 
 export function buildReviewPayload({ order, orderId = '', flow, draft, round, coverLetterUrl, tailoredCvUrl = null, inPlaceCvUrl = null, originalCvUrl = null, documentUrls = {}, keptDocuments = null, submission = {}, answerEvidence = [],
   communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null, answerMemory = null,
-  afterSendEnabled = false, conciergeOfferAvailable = false }) {
+  afterSendEnabled = false, conciergeOfferAvailable = false, relatedPublicJob = null }) {
   const locale = normalizeAnswerCommunicationLocale(communicationLocale)
     || normalizeAnswerCommunicationLocale(order?.locale) || 'it';
   const current = Number(flow?.round) || 1;
@@ -541,7 +568,7 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
       channel: channel.type || null,
       channelLabel: channel.label || null,
       ...(state === 'submitted' && afterSendEnabled && channel.type !== 'whatsapp' && order?.submissionChannel !== 'whatsapp'
-        ? { relatedMatch: relatedJobMatchSourceOf(order) } : {}),
+        ? { relatedMatch: relatedJobMatchSourceOf(order, relatedPublicJob) } : {}),
     },
     ...(state === 'submitted' && afterSendEnabled && channel.type !== 'whatsapp' && order?.submissionChannel !== 'whatsapp'
       ? { conciergeOfferAvailable: conciergeOfferAvailable === true } : {}),
@@ -1064,6 +1091,11 @@ export async function handleAssistedApplicationReview(req, deps) {
       ]);
       const afterSendEnabled = flow?.state === 'submitted'
         && await assistedApplicationAfterSendIsEnabled(deps.readConfig || getRemoteConfigValue);
+      const relatedPublicJob = await relatedPublicMetadataFor(order, {
+        enabled: afterSendEnabled,
+        channelType: draft?.channel?.type || '',
+        ...(deps.readAssistedPublicJob ? { readPublicJob: deps.readAssistedPublicJob } : {}),
+      });
       const conciergeOfferCanShow = Boolean(afterSendEnabled
         && order?.submissionChannel !== 'whatsapp'
         && await applicationConciergeOfferAvailable({ db: deps.db, order, nowMs }));
@@ -1075,7 +1107,7 @@ export async function handleAssistedApplicationReview(req, deps) {
         answerEvidence: runnerContext.answerEvidence,
         communicationLocale: normalizeAnswerCommunicationLocale(runnerContext.communicationLocale)
           || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers, answerMemory,
-        afterSendEnabled, conciergeOfferAvailable: conciergeOfferCanShow });
+        afterSendEnabled, conciergeOfferAvailable: conciergeOfferCanShow, relatedPublicJob });
       return { status: 200, body: { ...payload,
         // What each shown answer is stored as now: the save tells a newer answer from another tab
         // apart from a technical write, which never touches these values.

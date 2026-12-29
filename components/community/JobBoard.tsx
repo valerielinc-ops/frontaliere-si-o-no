@@ -107,6 +107,13 @@ import {
  AGGREGATE_CANTON_CODE,
 } from '@/services/jobsService';
 import { normalizeSearchText, buildStemmedHaystack, stemSearchToken } from '@/services/textUtils';
+import {
+ buildListingDedupKey,
+ computeSimilarJobs,
+ describeSimilarJobMatchReason,
+} from '@/services/similarJobs';
+export { buildListingDedupKey, computeSimilarJobs, describeSimilarJobMatchReason } from '@/services/similarJobs';
+export type { SimilarJobMatchReason } from '@/services/similarJobs';
 import { professionSynonymText } from '@/services/professionSynonyms';
 import { findJobSearchCorrection } from '@/services/jobSearchTypo';
 import JobListingHints from '@/components/community/JobListingHints';
@@ -268,8 +275,7 @@ import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt }
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
 import type { BlogArticleId } from '@/services/router';
-import { AGGREGATE_KEY, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
-import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
+import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
 import { isKnownCityHub } from '@/build-plugins/cityJobsHub';
 import { normalizeCitySlug } from '@/build-plugins/shared/cantonCities';
 import { firstPageIndexFileName } from '@/build-plugins/shared/slimJobIndex';
@@ -294,7 +300,6 @@ import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
 import JobExpiredView from '@/components/community/JobExpiredView';
 import JobNetWidgetImpression from '@/components/community/JobNetWidgetImpression';
-import { matchProfessionTitle } from '../../scripts/lib/profession-taxonomy.mjs';
 import { expiredJobMatchesSlug } from '@/services/seededExpiredJob';
 import JobOrphanView from '@/components/community/JobOrphanView';
 import {
@@ -2318,37 +2323,6 @@ function syncQueryParamsToUrl(
  } catch { /* non-critical */ }
 }
 
-// normalizeSearchText extracted to services/textUtils.ts for reuse by personalizationScoring
-
-function normalizeUrlForDedup(raw: string): string {
- const value = String(raw || '').trim();
- if (!value) return '';
- try {
- const u = new URL(value);
- u.hash = '';
- return `${u.origin}${u.pathname}${u.search}`.toLowerCase();
- } catch {
- return value.toLowerCase();
- }
-}
-
-export function buildListingDedupKey(job: JobListing): string {
- // Stable crawler-assigned id is the strongest dedup signal — preserves
- // distinct vacancies that share an ATS landing URL (e.g. Galenica's
- // `jobs.galenica.com/it/jobs/#job.id=NNNN`, where the job-id lives in
- // the hash and `normalizeUrlForDedup` strips it). Aligns with the
- // build-side dedup heuristic in `jobsSeoPagesPlugin.ts:dedupKey`.
- const id = String(job.id ?? '').trim();
- if (id) return `id|${id}`;
- const company = normalizeSearchText(job.company);
- const title = normalizeSearchText(sanitizeJobTitle(job.title));
- const location = normalizeSearchText(job.location);
- const url = normalizeUrlForDedup(job.url || '');
- const source = normalizeSearchText(job.source || '');
- if (url) return `url|${url}`;
- return `meta|${company}|${title}|${location}|${source}`;
-}
-
 function scoreListingJob(job: JobListing): number {
  let score = 0;
  const description = String(job.description || '').trim();
@@ -2381,93 +2355,6 @@ export function dedupeJobsForListing(jobs: JobListing[]): JobListing[] {
  if (scoreListingJob(job) > scoreListingJob(existing.job)) existing.job = job;
  }
  return candidates.sort((a, b) => a.firstIndex - b.firstIndex).map(({ job }) => job);
-}
-
-const professionByJob = new WeakMap<object, string | null>();
-
-/** Taxonomy match of the title, cached: the pool is re-scored on every job open. */
-function jobProfession(job: JobListing): string | null {
- let profession = professionByJob.get(job);
- if (profession === undefined) {
-  profession = matchProfessionTitle(job.title) ?? null;
-  professionByJob.set(job, profession);
- }
- return profession;
-}
-
-/** 2 = same profession, 1 = same specific category, 0 = another trade. */
-function similarTradeRank(source: JobListing, target: JobListing): 0 | 1 | 2 {
- const profession = jobProfession(source);
- if (profession && jobProfession(target) === profession) return 2;
- // `other` is the bucket of the unclassified, not a shared trade.
- return target.category === source.category && source.category !== 'other' ? 1 : 0;
-}
-
-function similarPlaceKey(job: JobListing): string {
- return normalizeCitySlug(String(job.location || '').split(',')[0]);
-}
-
-function isSamePlace(source: JobListing, target: JobListing): boolean {
- const place = similarPlaceKey(source);
- return !!place && similarPlaceKey(target) === place;
-}
-
-function isSameEmployer(source: JobListing, target: JobListing): boolean {
- const company = normalizeSearchText(source.company);
- return !!company && normalizeSearchText(target.company) === company;
-}
-
-/** Why a job was surfaced as "similar" to the currently-viewed job, in priority order. */
-export type SimilarJobMatchReason = 'category' | 'location' | 'company' | 'other';
-
-/**
- * Explains *why* a related job matched, mirroring the same trade/location/
- * company priority used by the scoring pass in computeSimilarJobs below
- * (`category` stands for both profession and category match). Used
- * for analytics attribution (job_match_similar_click).
- */
-export function describeSimilarJobMatchReason(source: JobListing, target: JobListing): SimilarJobMatchReason {
- if (similarTradeRank(source, target) > 0) return 'category';
- if (isSamePlace(source, target)) return 'location';
- if (isSameEmployer(source, target)) return 'company';
- return 'other';
-}
-
-/**
- * "Similar jobs" cluster for one ad: the ad's own canton before any other;
- * inside it same trade first, then place, then employer. A job sharing none of
- * the three, or already past its `validThrough`, is left out: a shorter list
- * beats an arbitrary one. An unknown canton is no shared canton.
- *
- * Self-exclusion compares `buildListingDedupKey`, NOT raw `.id`: several
- * crawlers ship jobs with `id: undefined` (see scripts/lib/job-match-key.mjs,
- * #3411), and `dedupeJobsForListing` only guarantees uniqueness on the full
- * dedup key — not on `.id` alone. Comparing raw ids meant every other id-less
- * job in the pool got wrongly treated as "the same job" as an id-less selected
- * job, and silently excluded from that job's own similar-jobs list.
- */
-export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit = 6): JobListing[] {
- const sourceKey = buildListingDedupKey(source);
- const sourceCanton = resolveJobLinkCanton(source);
- const now = Date.now();
- const withScore = pool
- .filter((j) => j.slug && j.slug !== source.slug && buildListingDedupKey(j) !== sourceKey
-  && !(Date.parse(j.validThrough || '') < now))
- .map((j) => {
- // Weights keep the order lexicographic: canton > trade > place > employer.
- const match = similarTradeRank(source, j) * 4
-  + (isSamePlace(source, j) ? 2 : 0)
-  + (isSameEmployer(source, j) ? 1 : 0);
- const sameCanton = match > 0 && sourceCanton !== AGGREGATE_KEY && resolveJobLinkCanton(j) === sourceCanton;
- const score = sameCanton ? match + 16 : match;
- const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
- return { job: j, score, freshness };
- })
- .filter((x) => x.score > 0);
- return withScore
- .sort((a, b) => (b.score !== a.score ? b.score - a.score : b.freshness - a.freshness))
- .slice(0, limit)
- .map((x) => x.job);
 }
 
 /**
