@@ -1686,10 +1686,10 @@ function detectLocale(canonicalPath: string): SalaryLocale {
 
 // ── Net-comparison scenarios (4 paths × 4 locales) ──────────────────────────
 //
-// These pages compare two regimes side-by-side: 2025 (old / grandfathered)
-// vs 2026 (new agreement) for both 20km distance bands, OR Permit G vs
-// Permit B for both bands. Table layout is "voce | A | B | Δ" rather than
-// the salary-tier decomposition.
+// Historical scenarios compare 2025 and 2026 across both 20 km bands.
+// Where applicable, the new-worker rules come from the 2020 agreement.
+// The other pages compare Permit G and Permit B for both bands.
+// Table layout is "voce | A | B | Δ" rather than the salary-tier decomposition.
 
 type NetComparisonKey =
   | 'confronto-netto-2025-2026-entro-20km'
@@ -1708,7 +1708,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Compensazione tra Stati', value: '40% fino al 2033', tone: 'neutral' },
       ],
       advice: 'Il netto dipende da reddito, contributi, famiglia e imposte applicabili; lo status non cambia automaticamente tra 2025 e 2026. Usa il simulatore con gli stessi dati.',
-      ctaPrimary: { label: 'Calcola il tuo netto 2026', href: '/calcola-stipendio/' },
+      ctaPrimary: { label: 'Calcola il tuo netto', href: '/calcola-stipendio/' },
       ctaSecondary: { label: 'Vedi scenari what-if', href: '/calcola-stipendio/cosa-cambia-se/' },
       table: {
         caption: 'Regimi fiscali entro la fascia dei 20 km',
@@ -1735,7 +1735,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Compensation between states', value: '40% until 2033', tone: 'neutral' },
       ],
       advice: 'Net pay depends on income, contributions, family and applicable taxes; status does not automatically change between 2025 and 2026. Use identical inputs in the simulator.',
-      ctaPrimary: { label: 'Calculate your 2026 net', href: '/en/calculate-salary/' },
+      ctaPrimary: { label: 'Calculate your net pay', href: '/en/calculate-salary/' },
       ctaSecondary: { label: 'See what-if scenarios', href: '/en/calculate-salary/what-if-scenarios/' },
       table: {
         caption: 'Tax regimes within the 20 km zone',
@@ -1762,7 +1762,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Ausgleich zwischen Staaten', value: '40% bis 2033', tone: 'neutral' },
       ],
       advice: 'Das Netto hängt von Einkommen, Beiträgen, Familie und anwendbaren Steuern ab; der Status ändert sich nicht automatisch zwischen 2025 und 2026. Im Rechner gleiche Eingaben verwenden.',
-      ctaPrimary: { label: 'Netto 2026 berechnen', href: '/de/gehalt-berechnen/' },
+      ctaPrimary: { label: 'Netto berechnen', href: '/de/gehalt-berechnen/' },
       ctaSecondary: { label: 'Was-wäre-wenn-Szenarien', href: '/de/gehalt-berechnen/was-waere-wenn/' },
       table: {
         caption: 'Steuerregime innerhalb der 20-km-Zone',
@@ -1789,7 +1789,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Compensation entre États', value: '40% jusqu’en 2033', tone: 'neutral' },
       ],
       advice: 'Le net dépend du revenu, des cotisations, de la famille et des impôts applicables ; le statut ne change pas automatiquement entre 2025 et 2026. Utilisez les mêmes données dans le simulateur.',
-      ctaPrimary: { label: 'Calculer votre net 2026', href: '/fr/calculer-salaire/' },
+      ctaPrimary: { label: 'Calculer votre net', href: '/fr/calculer-salaire/' },
       ctaSecondary: { label: 'Voir scénarios et-si', href: '/fr/calculer-salaire/' },
       table: {
         caption: 'Régimes fiscaux dans la zone des 20 km',
@@ -1819,7 +1819,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Nuovo regime', value: '100% CH + IRPEF IT', tone: 'danger' },
       ],
       advice: 'Fuori dalla fascia dei Comuni ammessi non si applica automaticamente il regime fiscale dei frontalieri dell’accordo. Il permesso G non prova da solo il diritto al regime fiscale.',
-      ctaPrimary: { label: 'Calcola il tuo netto 2026', href: '/calcola-stipendio/' },
+      ctaPrimary: { label: 'Calcola il tuo netto', href: '/calcola-stipendio/' },
       ctaSecondary: { label: 'Confronta entro vs oltre 20 km', href: '/calcola-stipendio/nuovi-frontalieri-oltre-20-km/' },
       table: {
         caption: 'Regole fiscali per residenza oltre 20 km',
@@ -1846,7 +1846,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'New regime', value: '100% CH + Italian IRPEF', tone: 'danger' },
       ],
       advice: 'Outside qualifying municipalities the agreement’s tax regime does not automatically apply. A G permit alone does not establish tax cross-border status.',
-      ctaPrimary: { label: 'Calculate your 2026 net', href: '/en/calculate-salary/' },
+      ctaPrimary: { label: 'Calculate your net pay', href: '/en/calculate-salary/' },
       ctaSecondary: { label: 'Compare within vs over 20 km', href: '/en/calculate-salary/new-cross-border-workers-over-20km/' },
       table: {
         caption: 'Tax rules for residence beyond 20 km',
@@ -1873,7 +1873,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Neues Regime', value: '100% CH + IT-IRPEF', tone: 'danger' },
       ],
       advice: 'Ausserhalb zugelassener Gemeinden gilt das Grenzgänger-Steuerregime nicht automatisch. Die G-Bewilligung allein belegt den steuerlichen Grenzgängerstatus nicht.',
-      ctaPrimary: { label: 'Netto 2026 berechnen', href: '/de/gehalt-berechnen/' },
+      ctaPrimary: { label: 'Netto berechnen', href: '/de/gehalt-berechnen/' },
       ctaSecondary: { label: 'Bis vs. über 20 km vergleichen', href: '/de/gehalt-berechnen/neue-grenzgaenger-ueber-20-km/' },
       table: {
         caption: 'Steuerregeln bei Wohnsitz über 20 km',
@@ -1900,7 +1900,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
         { label: 'Nouveau régime', value: '100% CH + IRPEF IT', tone: 'danger' },
       ],
       advice: 'Hors des communes admises, le régime fiscal de l’accord ne s’applique pas automatiquement. Le permis G ne prouve pas à lui seul le statut fiscal de frontalier.',
-      ctaPrimary: { label: 'Calculer votre net 2026', href: '/fr/calculer-salaire/' },
+      ctaPrimary: { label: 'Calculer votre net', href: '/fr/calculer-salaire/' },
       ctaSecondary: { label: 'Comparer moins/plus 20 km', href: '/fr/calculer-salaire/nouveaux-frontaliers-plus-20-km/' },
       table: {
         caption: 'Règles fiscales pour une résidence au-delà de 20 km',
