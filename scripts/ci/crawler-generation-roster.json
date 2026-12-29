@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 806,
+  "crawlerCount": 808,
   "groups": {
     "10": [
       "atec-personal",
@@ -810,6 +810,7 @@
       "ritterschumacher-com",
       "ruag-ag",
       "salina-reha",
+      "scudo",
       "skyguide-sa",
       "smg-swiss-marketplace-group",
       "soh-solothurner-spitaeler",
@@ -824,6 +825,7 @@
     ],
     "09": [
       "air-zermatt",
+      "amb-bellinzona",
       "apple-retail-switzerland",
       "bcv",
       "benu",
@@ -888,6 +890,7 @@
     "alten-switzerland": "data/jobs/by-crawler/alten-switzerland.json",
     "alvad": "data/jobs/by-crawler/alvad.json",
     "amag-group": "data/jobs/by-crawler/amag-group.json",
+    "amb-bellinzona": "data/jobs/by-crawler/amb-bellinzona.json",
     "ameos-ch": "data/jobs/by-crawler/ameos-ch.json",
     "amina-bank": "data/jobs/by-crawler/amina-bank.json",
     "amministrazione-cantonale-ti": "data/jobs/by-crawler/amministrazione-cantonale-ti.json",
@@ -1483,6 +1486,7 @@
     "schindler": "data/jobs/by-crawler/schindler.json",
     "schulthess-klinik": "data/jobs/by-crawler/schulthess-klinik.json",
     "schweizerhof-flims": "data/jobs/by-crawler/schweizerhof-flims.json",
+    "scudo": "data/jobs/by-crawler/scudo.json",
     "seco-jobroom": "data/jobs/by-crawler/seco-jobroom.json",
     "see-spital": "data/jobs/by-crawler/see-spital.json",
     "seiro": "data/jobs/by-crawler/seiro.json",
@@ -1668,5 +1672,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:651040361c9cf7cb82b25fce9ee48459899aed9e9b029643213020409e278c58"
+  "digest": "sha256:93808d9c1ecdda8d24c0ccd183166e786649e709f1123214725eda966b62a9fa"
 }
