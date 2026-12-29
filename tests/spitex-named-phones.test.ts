@@ -33,6 +33,21 @@ it('preserves a phone in an adjacent switchboard block', () => {
   expect(stripPersonPhones(input)).toBe(input);
 });
 
+it.each([
+  'Fragen beantwortet Ihnen gerne Mira Beispiel, Teamleitung Pflege Spitex, Telefon',
+  'Für Fragen steht dir Mira Beispiel, Betriebsleitung, gerne zur Verfügung.\nTel.:',
+  'Für Fragen steht dir Frau Mira Beispiel, Leitung Pflege, unter der Nummer',
+  'Mira Beispiel, beantwortet gerne deine Fragen unter',
+])('redacts a phone attributed to a named contact in %s', (prefix) => {
+  const input = `${prefix} ${personal}. Empfang: ${office}.`;
+  expect(stripPersonPhones(input)).toBe(`${prefix} ${deReference}. Empfang: ${office}.`);
+});
+
+it('preserves a separately labelled office contact after the invitation', () => {
+  const input = `Für Fragen steht dir Mira Beispiel gerne zur Verfügung.\nZentrale: Tel. ${office}.`;
+  expect(stripPersonPhones(input)).toBe(input);
+});
+
 it('filters freshly parsed Spitex text without thinning its source body', () => {
   const description = buildSpitexChDescription(
     `<p>${jobBody}</p>`,
@@ -60,6 +75,27 @@ it('sanitizes stored source and foreign-locale fields before they can be inherit
     fr: french.replace(personal, frReference),
     en: `Reception: ${office}.`,
   });
+});
+
+it('redacts the same private number in translations and preserves office and ambiguous copies', () => {
+  const international = '+41 79 000 00 01';
+  const officeCopy = `${jobBody} Réception : ${international}.`;
+  const repeatedCopy = `${jobBody} Ufficio: ${personal}. Contatto: ${personal}.`;
+  const [stored] = stripStoredPersonalJobContacts([{
+    description: `${jobBody} Für Fragen steht dir Mira Beispiel, Betriebsleitung, gerne zur Verfügung. Tel.: ${personal}.`,
+    sourceLang: 'de',
+    descriptionByLocale: {
+      en: `${jobBody} Mira Example can help. Phone: ${international}. Switchboard: ${office}.`,
+      fr: officeCopy,
+      it: repeatedCopy,
+    },
+  }]);
+
+  expect(stored.description).toContain(deReference);
+  expect(stored.descriptionByLocale.en).not.toContain(international);
+  expect(stored.descriptionByLocale.en).toContain(office);
+  expect(stored.descriptionByLocale.fr).toBe(officeCopy);
+  expect(stored.descriptionByLocale.it).toBe(repeatedCopy);
 });
 
 it('redacts an under-floor contact without making its stored source publishable', () => {
