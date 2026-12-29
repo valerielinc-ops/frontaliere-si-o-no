@@ -15,7 +15,13 @@ const locales = ['it', 'en', 'de', 'fr'] as const;
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 const description = 'Unsere Filiale sucht eine erfahrene Fachperson für den Verkauf. Sie beraten die Kundschaft und unterstützen das Team bei der Warenpräsentation, der Lagerverwaltung und der Planung. Wir bieten eine gründliche Einführung und die Möglichkeit, sich im Betrieb weiterzuentwickeln.';
 
-it('renders exact JU and Italian compatibility bridges to the same localized AG posting while retaining the unrelated archive', async () => {
+// Deploy run 52424251670: the Italian mirror was also a previous slug of the
+// vacancy, so the bridge plan already owned its path and the build stopped.
+it.each([
+  { name: 'relocation page', previousItalian: [], inWorkerMap: true },
+  { name: 'Worker redirect', previousItalian: ['vecchio-addetto-vendita-limmattal'], inWorkerMap: true },
+  { name: 'previous-slug page', previousItalian: ['vecchio-addetto-vendita-limmattal'], inWorkerMap: false },
+])('renders exact JU and Italian compatibility bridges to the same localized AG posting while retaining the unrelated archive: mirror served by the $name', async ({ previousItalian, inWorkerMap }) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-relocation-render-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -23,7 +29,7 @@ it('renders exact JU and Italian compatibility bridges to the same localized AG 
     id: 'company-test-relocation', url: 'https://ats.example/jobs/sales-spreitenbach/',
     slug: 'addetto-vendita-limmattal', title: 'Verkauf in Spreitenbach',
     slugByLocale: { it: 'addetto-vendita-limmattal', en: 'sales-limmattal', de: 'verkauf-limmattal', fr: 'vente-limmattal' },
-    previousSlugsByLocale: { fr: ['ancienne-vente-limmattal'] },
+    previousSlugsByLocale: { it: previousItalian, fr: ['ancienne-vente-limmattal'] },
     titleByLocale: { it: 'Addetto vendite', en: 'Sales Associate', de: 'Verkauf in Spreitenbach', fr: 'Collaborateur de vente' },
     company: 'Test Retail AG', companyKey: 'test-retail',
     location: 'Spreitenbach', addressLocality: 'Spreitenbach', postalCode: '8957',
@@ -74,6 +80,9 @@ it('renders exact JU and Italian compatibility bridges to the same localized AG 
     const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
     await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    const workerMap = path.join(dist, 'data', 'jobs-slug-map.json');
+    expect(JSON.stringify(JSON.parse(fs.readFileSync(workerMap, 'utf8')))).toContain(job.slug);
+    if (!inWorkerMap) fs.writeFileSync(workerMap, '[]');
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
 
     const read = (route: string) => fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
@@ -82,9 +91,17 @@ it('renders exact JU and Italian compatibility bridges to the same localized AG 
       const language = locale as (typeof locales)[number];
       const target = buildCanonicalJobDetailPath(language, 'AG', job.slugByLocale[language]);
       const canonical = 'https://frontaliereticino.ch' + target;
-      const bridge = read(source);
-      expect(bridge).toContain(`location.replace("${canonical}"`);
-      expect(bridge).toContain(`rel=canonical href="${canonical}"`);
+      if (source === compatibilitySource && previousItalian.length && inWorkerMap) {
+        // No page: the Worker answers from the slug map with a redirect.
+        expect(fs.existsSync(path.join(dist, source, 'index.html'))).toBe(false);
+        const row = JSON.parse(fs.readFileSync(workerMap, 'utf8')).find((entry: { id: string }) => entry.id === job.id);
+        expect(row.previousSlugsByLocale.it).toContain(historical.slug);
+      } else {
+        const bridge = read(source);
+        expect(bridge).toMatch(new RegExp(`rel="?canonical"? href="${canonical}"`));
+        if (source === compatibilitySource && previousItalian.length) expect(bridge).toContain('"value":"' + job.id + '"');
+        else expect(bridge).toContain(`location.replace("${canonical}"`);
+      }
       const terminal = read(target);
       expect(terminal).toContain('"value":"' + job.id + '"');
       expect(terminal).toContain('"url":"' + canonical + '"');
