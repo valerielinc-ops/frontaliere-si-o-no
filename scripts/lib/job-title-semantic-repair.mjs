@@ -109,7 +109,7 @@ for (const [male, female, it, de, compact = [], en] of [
   ['polisseur', 'polisseuse', 'Lucidatrice', 'Poliererin', ['euse', 'se']],
   ['cuisinier', 'cuisinière', 'Cuoca', 'Köchin', ['ère', 'ière']],
   ['plongeur', 'plongeuse', 'Lavapiatti', 'Tellerwäscherin', ['euse']],
-  ['serveur', 'serveuse', 'Cameriera', 'Servicemitarbeiterin', ['euse'], 'Waitress'],
+  ['serveur', 'serveuse', 'Cameriera', 'Servicemitarbeiterin', ['euse', 'se'], 'Waitress'],
   ['ferblantier', 'ferblantière', 'Lattoniera', 'Spenglerin', ['ère']],
   ['couvreur', 'couvreuse', 'Copritetto', 'Dachdeckerin', ['euse']],
   ['étancheur', 'étancheuse', 'Impermeabilizzatrice', 'Abdichterin', ['euse']],
@@ -163,6 +163,8 @@ for (const [male, female, it, de, compact = [], en] of [
 }
 for (const [alias, role] of [
   ['agent·e de nettoyage', 'agent de nettoyage'],
+  ['électricien·ne de réseau', 'électricien de réseau'],
+  ['installateur·trice sanitaire', 'installateur sanitaire'],
   ['installateur/-trice sanitaire', 'installateur sanitaire'],
   ['installateur/trice sanitaire', 'installateur sanitaire'],
   ['installateur/-trice-électricien', 'installateur-électricien'],
@@ -182,9 +184,15 @@ export function originalSecoRoleTitles(title) {
   return SECO_ITALIAN_ROLES.get(normalizeTitleForMatch(title))?.titles;
 }
 
+function getOriginalRoleTitle(job) {
+  return typeof job.originalTitle === 'string' && job.originalTitle.trim()
+    ? job.originalTitle
+    : job.title;
+}
+
 function repairSecoRoleTitlesInPlace(job) {
   if (job.companyKey !== SECO_JOBROOM_KEY) return 0;
-  const roleKey = normalizeTitleForMatch(job.title);
+  const roleKey = normalizeTitleForMatch(getOriginalRoleTitle(job));
   const role = SECO_ITALIAN_ROLES.get(roleKey);
   if (!role) return 0;
   const slots = job.titleByLocale ??= {};
@@ -207,12 +215,9 @@ function repairSecoRoleTitlesInPlace(job) {
 const FRENCH_WORKLOAD = '(\\d{1,3}(?:\\s*%?\\s*[-–—]\\s*\\d{1,3})?\\s*%)';
 const FRENCH_GENDER_CODE = '((?:h\\s*/\\s*f|f\\s*/\\s*h)(?:\\s*/\\s*[dx])?)';
 const FRENCH_QUALIFICATION = '(cfc|afp|cdi|cdd)';
-const FRENCH_ROLE_SUFFIX = new RegExp(
-  '[\\s,;:–—-](?:à\\s+)?(?:\\(\\s*' + FRENCH_WORKLOAD + '\\s*\\)|' + FRENCH_WORKLOAD + ')$'
-  + '|[\\s,;:–—-](?:\\(\\s*' + FRENCH_QUALIFICATION + '\\s*\\)|' + FRENCH_QUALIFICATION + ')$'
-  + '|[\\s,;:–—-](?:\\(\\s*' + FRENCH_GENDER_CODE + '\\s*\\)|' + FRENCH_GENDER_CODE + ')$',
-  'u',
-);
+const FRENCH_ROLE_QUALIFIER = '(?:à\\s+)?' + FRENCH_WORKLOAD + '|' + FRENCH_QUALIFICATION + '|' + FRENCH_GENDER_CODE;
+const FRENCH_BARE_SUFFIX = new RegExp('[\\s,;:–—-](?:' + FRENCH_ROLE_QUALIFIER + ')$', 'u');
+const FRENCH_GROUP_QUALIFIER = new RegExp('^(?:' + FRENCH_ROLE_QUALIFIER + ')$', 'u');
 const FRENCH_GENDER_PREFIX = new RegExp(
   '^(?:\\(\\s*' + FRENCH_GENDER_CODE + '\\s*\\)|' + FRENCH_GENDER_CODE + ')[\\s,;:–—-]+',
   'u',
@@ -229,6 +234,9 @@ const FRENCH_QUALIFIERS = {
 const FRENCH_ROLE_EQUIVALENTS = {
   'Carpentiere in legno': ['Carpentiere'],
   'Joiner': ['Carpenter'],
+  'Cook': ['Chef'],
+  'Koch': ['Küchenkoch'],
+  'Köchin': ['Küchenköchin'],
   'Joinery fitter': ['Installation carpenter'],
   'Schreiner': ['Tischler'],
   'Bricklayer': ['Mason'],
@@ -255,16 +263,43 @@ function formatFrenchRoleGender(gender) {
 }
 
 function normalizeFrenchRoleTranslation(title) {
-  return normalizeTitleForMatch(title)
-    .replace(/[()]/g, '')
+  const genders = [];
+  const normalized = normalizeTitleForMatch(title)
+    .replace(/\(([^()]*)\)/gu, ' $1 ')
+    .replace(/\b(m\s*\/\s*f|f\s*\/\s*m|m\s*\/\s*w|w\s*\/\s*m)(\s*\/\s*[dx])?\b/gu,
+      (_, gender, extra = '') => {
+        genders.push((gender.includes('w') ? 'm/w' : 'm/f') + extra.replace(/\s/g, ''));
+        return ' ';
+      })
     .replace(/\s*%?\s*[-–—]\s*(?=\d)/g, '-')
     .replace(/\s*%/g, '%')
     .replace(/\s+/g, ' ')
     .trim();
+  return [normalized, ...genders].join(' ');
+}
+
+// These French names can also refer to divers and computer servers. Use the
+// source description and classification because a translated slot may be wrong.
+const HAS_FOOD_SERVICE_CONTEXT = /\b(?:restaurants?|restauration collective|cucina|cuisine|küche|kitchen|vaisselle|dishwashing|service\s+(?:en|de)\s+salle)\b/iu;
+const HAS_DIVING_CONTEXT = /\b(?:plongées?|subaquatiqu\w*|sous[- ]marin\w*|scaphandri\w*|diving|tauch\w*|subacque\w*)(?!\p{L})/iu;
+const HAS_COMPUTING_CONTEXT = /\b(?:informatique|informati[ck][ao]|computer|linux|windows server|devops|datacent(?:er|re)s?|data cent(?:er|re)s?|virtualisation|virtualization|serverraum|salle de serveurs)\b/iu;
+
+function hasFrenchRoleContext(job, role) {
+  // Called after the full role has matched the vocabulary.
+  const diving = /^(?:plongeur|plongeuse)/u.test(role);
+  const computing = /^(?:serveur|serveuse)/u.test(role);
+  if (!diving && !computing) return true;
+  const description = String(job.description ?? '').replace(/<[^>]+>/g, ' ');
+  const classification = [job.category, job.sector].map(normalizeTitleForMatch);
+  const context = normalizeTitleForMatch([...classification, description].join(' '));
+  if (computing && classification.includes('it')) return false;
+  if ((diving ? HAS_DIVING_CONTEXT : HAS_COMPUTING_CONTEXT).test(context)) return false;
+  return classification.some((value) => /^(?:hospitality|restauration|gastronomie)$/u.test(value))
+    || HAS_FOOD_SERVICE_CONTEXT.test(context);
 }
 
 function repairFrenchRoleTitlesInPlace(job) {
-  const original = job.originalTitle ?? job.title;
+  const original = getOriginalRoleTitle(job);
   if (typeof original !== 'string') return 0;
 
   // Trim only boundary punctuation. Keep internal punctuation (including
@@ -274,26 +309,32 @@ function repairFrenchRoleTitlesInPlace(job) {
   const prefix = role.match(FRENCH_GENDER_PREFIX);
   if (prefix) role = role.slice(prefix[0].length);
   let sourceGender = Boolean(prefix);
-  let match;
-  while ((match = role.match(FRENCH_ROLE_SUFFIX))) {
-    const [, parenthesizedWorkload, bareWorkload, parenthesizedQualification, qualification, parenthesizedGender, gender] = match;
-    const workload = parenthesizedWorkload || bareWorkload;
-    if (workload) {
-      const normalized = workload.replace(/\s/g, '').replace(/%?[-–—]/g, '-').replace('%', ' %');
-      qualifiers.unshift({ it: normalized, en: normalized, de: normalized });
-    } else if (parenthesizedQualification || qualification) {
-      qualifiers.unshift(FRENCH_QUALIFIERS[parenthesizedQualification || qualification]);
-    } else {
-      qualifiers.unshift(formatFrenchRoleGender((parenthesizedGender || gender).replace(/\s/g, '')));
+  for (;;) {
+    const group = role.match(/\(([^()]*)\)$/u);
+    const bare = role.match(FRENCH_BARE_SUFFIX);
+    const suffix = group || bare;
+    if (!suffix) break;
+    const parts = group
+      ? group[1].split(/\s*[,;]\s*/u).map((part) => part.trim().match(FRENCH_GROUP_QUALIFIER))
+      : [bare];
+    if (parts.some((part) => !part)) break;
+    const translated = parts.map(([, workload, qualification, gender]) => {
+      if (workload) {
+        const normalized = workload.replace(/\s/g, '').replace(/%?[-–—]/g, '-').replace('%', ' %');
+        return { it: normalized, en: normalized, de: normalized };
+      }
+      if (qualification) return FRENCH_QUALIFIERS[qualification];
       sourceGender = true;
-    }
-    role = role.slice(0, match.index).replace(/[\s,;:–—-]+$/u, '');
+      return formatFrenchRoleGender(gender.replace(/\s/g, ''));
+    });
+    qualifiers.unshift(...translated);
+    role = role.slice(0, suffix.index).replace(/[\s,;:–—-]+$/u, '');
   }
 
   role = role.replace(/\s*\/\s*/g, '/');
   const pairedTitles = FRENCH_GENDER_PAIRS.get(role);
   const titles = pairedTitles ?? FRENCH_ROLES.get(role);
-  if (!titles) return 0;
+  if (!titles || !hasFrenchRoleContext(job, role)) return 0;
   if (prefix) qualifiers.unshift(formatFrenchRoleGender((prefix[1] || prefix[2]).replace(/\s/g, '')));
   if (pairedTitles && !sourceGender) qualifiers.push(formatFrenchRoleGender('h/f'));
 
