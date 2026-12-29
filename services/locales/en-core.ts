@@ -3539,7 +3539,7 @@ Rules:
  'seo.whatif.description': 'What-if simulator for cross-border workers: see how withholding tax and net pay change with salary, children, marital status and municipality of residence.',
  'seo.ral.description': 'Compare gross-to-net pay between Switzerland and Italy for cross-border workers: withholding tax, IRPEF, AVS and INPS contributions in a 2026 simulation.',
  'seo.bonus.description': 'How cross-border workers\' bonuses are taxed between Switzerland and Italy: withholding tax calculation, Italian declaration and impact on yearly net pay.',
- 'seo.parentalLeave.description': 'Maternity and paternity leave for cross-border workers: Swiss income compensation (14 weeks, 80%) versus Italian INPS allowance, with amounts and paperwork.',
+ 'seo.parentalLeave.description': 'Maternity and paternity leave for cross-border workers: work out the Swiss allowance (80%, at most 220 francs a day) and see when INPS comes in.',
  'seo.salaryQuiz.description': 'Interactive quiz for cross-border workers: find out how much you\'d earn in Switzerland with a net-pay estimate based on job, experience and sector. Free.',
  'seo.jobs.description': 'Compare up to 4 job offers in Switzerland for cross-border workers: real net pay after tax, commute cost, travel time, home office and company benefits.',
  'seo.taxReturnItalia.description': 'Italian tax return for cross-border workers: Form 730 and Redditi PF, the 10,000-euro exemption, foreign tax credit and 2026 filing deadlines explained.',

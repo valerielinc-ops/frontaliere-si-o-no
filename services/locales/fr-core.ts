@@ -3516,7 +3516,7 @@ Règles :
  'seo.whatif.description': 'Simulateur what-if pour frontaliers : découvrez comment l\'impôt à la source et le net évoluent selon le salaire, les enfants, l\'état civil et la commune.',
  'seo.ral.description': 'Comparez le salaire net entre la Suisse et l\'Italie pour frontaliers : impôt à la source, IRPEF, cotisations AVS et INPS dans une simulation 2026 détaillée.',
  'seo.bonus.description': 'Comment le bonus des frontaliers est imposé entre la Suisse et l\'Italie : calcul de l\'impôt à la source, déclaration en Italie et effet sur le net annuel.',
- 'seo.parentalLeave.description': 'Congé maternité et paternité pour frontaliers : allocations suisses APG (14 semaines, 80%) et indemnité INPS italienne comparées, montants et documents.',
+ 'seo.parentalLeave.description': 'Congé maternité et paternité des frontaliers : calculez l’allocation suisse (80 %, au plus 220 francs par jour) et voyez quand l’INPS intervient.',
  'seo.salaryQuiz.description': 'Quiz interactif pour frontaliers : découvrez combien vous gagneriez en Suisse avec une estimation du net selon le métier, l\'expérience et le secteur. Gratuit.',
  'seo.jobs.description': 'Comparez jusqu\'à 4 offres d\'emploi en Suisse pour frontaliers : net réel après impôts, coût du trajet, temps de transport, télétravail et avantages.',
  'seo.taxReturnItalia.description': 'Déclaration de revenus en Italie pour frontaliers : modèle 730 et Redditi PF, franchise de 10 000 euros, crédit d\'impôt et échéances fiscales 2026.',
