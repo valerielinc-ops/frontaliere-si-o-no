@@ -15426,6 +15426,28 @@ ${staticAnalyticsHtml}
  _qwFlat(safeTargets.flatPath!, html);
  return true;
  };
+ // Written before the expired sweep: a held vacancy leaves the active corpus but
+ // its published routes stay in the slug registry, so the sweep also has a page
+ // for each of them. The writer keeps the first page at a path; with the sweep
+ // first, its generic page took the route and the build stopped (run 52405789201).
+ const workplaceContinuityCopy = {
+  it: ['Sede di lavoro da verificare', 'Consulta l’annuncio ufficiale'],
+  en: ['Workplace awaiting verification', 'View the official vacancy'],
+  de: ['Arbeitsort wird geprüft', 'Offizielles Stelleninserat ansehen'],
+  fr: ['Lieu de travail à vérifier', 'Consulter l’annonce officielle'],
+ } as const;
+ for (const { ownerId, sourceUrl, path: route, locale: routeLocale } of workplaceRoutes) {
+  const locale = routeLocale as JobSeoLocale;
+  if (!shouldEmitLocale(locale)) continue;
+  if (archiveCantonCollisions.has(route) || skippedExpiredFiles.length) {
+   throw new Error(`[jobs-seo-pages] Cannot prove workplace hold route: ${route}`);
+  }
+  const [title, link] = workplaceContinuityCopy[locale];
+  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title></head><body><main data-workplace-hold-owner="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
+  if (!writeSoftLandingPage(route.slice(1), html, false, locale)) {
+   throw new Error(`[jobs-seo-pages] Cannot emit workplace hold route: ${route}`);
+  }
+ }
  const seiroPlans = skippedExpiredFiles.length === 0 ? seiroContinuity?.plans() ?? [] : [];
  for (const seiroPlan of seiroPlans) {
   const newBridges: { source: string; target: string; locale: JobSeoLocale }[] = [];
@@ -19141,24 +19163,6 @@ ${staticAnalyticsHtml}
  }
  if (exactCantonRelocations) {
   console.log(`[jobs-seo-pages] canton relocations: emitted=${exactCantonRelocations}`);
- }
- const workplaceContinuityCopy = {
-  it: ['Sede di lavoro da verificare', 'Consulta l’annuncio ufficiale'],
-  en: ['Workplace awaiting verification', 'View the official vacancy'],
-  de: ['Arbeitsort wird geprüft', 'Offizielles Stelleninserat ansehen'],
-  fr: ['Lieu de travail à vérifier', 'Consulter l’annonce officielle'],
- } as const;
- for (const { ownerId, sourceUrl, path: route, locale: routeLocale } of workplaceRoutes) {
-  const locale = routeLocale as JobSeoLocale;
-  if (!shouldEmitLocale(locale)) continue;
-  if (archiveCantonCollisions.has(route) || skippedExpiredFiles.length) {
-   throw new Error(`[jobs-seo-pages] Cannot prove workplace hold route: ${route}`);
-  }
-  const [title, link] = workplaceContinuityCopy[locale];
-  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title></head><body><main data-workplace-hold-owner="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
-  if (!writeSoftLandingPage(route.slice(1), html, false, locale)) {
-   throw new Error(`[jobs-seo-pages] Cannot emit workplace hold route: ${route}`);
-  }
  }
  // Iterate the large registry directly instead of materializing one tuple
  // array per slug. The registry is close to 900k entries on production builds;
