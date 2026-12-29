@@ -145,8 +145,10 @@ import { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { EDITORIAL_TEAM_ID, ORGANIZATION_LD } from './seo/organizationLd';
 import { withoutShardArticleNodes } from './seo/blogArticleRuntimeLd';
 import { BORDER_MUNICIPALITY_COUNT } from './borderMunicipalityCount';
+import { isServedStaticPage } from './servedStaticPage';
 import {
  headlineYear,
+ isItalianEvergreenArticlePath,
  serpYearForTitle,
  seoEntryForTariffYear,
  usesFullHeadlineMetadata,
@@ -1866,7 +1868,10 @@ export async function updateMetaTags(section: string): Promise<void> {
  // hydration. Preserve the server-rendered head while its SEO content is in
  // the document; this also covers direct visits to static landings whose
  // route-specific slug is not represented in AppRoute.
- if (route.staticOverlay && document.querySelector('main.seo-static-content')) {
+ const servedEvergreenArticle = isItalianEvergreenArticlePath(pathnameSnapshot)
+  && isServedStaticPage(pathnameSnapshot)
+  && document.querySelector('link[rel="canonical"]')?.getAttribute('href') === BASE_URL + pathnameSnapshot;
+ if (servedEvergreenArticle || (route.staticOverlay && document.querySelector('main.seo-static-content'))) {
   if (document.documentElement.lang !== pathLocale) {
    document.documentElement.lang = pathLocale;
   }

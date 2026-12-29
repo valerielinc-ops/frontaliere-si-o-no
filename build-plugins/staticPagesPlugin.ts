@@ -81,6 +81,7 @@ import {
  headlineFollowsTariffYear,
  tariffYearForPath,
  headlineYear,
+ isItalianEvergreenArticlePath,
  usesFullHeadlineMetadata,
  usesHeadlineYear,
  withHeadlineYear,
@@ -6244,9 +6245,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // copy because seoMap data is shared by translated pages.
  const measuredHero = { url: ogImageUrl, width: ogImageW, height: ogImageH };
  const isItalianGuideArticle = isItalianTaxGuide || canonicalPath === COMPLETE_WORK_GUIDE_HREF.it;
+ const isItalianEvergreenArticle = isItalianEvergreenArticlePath(canonicalPath);
  const alignsHero = blogDetailHeroSrc || guideDossierVisual;
  const sdForPage = ((): string | undefined => {
- if (!seoData.sd || (!alignsHero && !isItalianGuideArticle)) return seoData.sd;
+ if (!seoData.sd || (!alignsHero && !isItalianGuideArticle && !isItalianEvergreenArticle)) return seoData.sd;
  const sdSeparator = '</script>\n <script type="application/ld+json">';
  try {
  return seoData.sd.split(sdSeparator).flatMap((part) => {
@@ -6259,9 +6261,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
     const item = items[index];
     return item?.['@type'] === 'ListItem' && item.position === index + 1 && item.item === crumb.url;
   })) return [];
- const alignsGuideHeadline = isItalianGuideArticle && obj['@type'] === 'Article'
-  && obj.url === BASE_URL + canonicalPath && typeof obj.headline === 'string';
- if (alignsGuideHeadline) obj.headline = staticHeadline(canonicalPath, String(obj.headline));
+ const alignsArticleHeadline = obj['@type'] === 'Article' && typeof obj.headline === 'string'
+  && ((isItalianGuideArticle && obj.url === fullUrl)
+   || (isItalianEvergreenArticle && obj.mainEntityOfPage === fullUrl));
+ if (alignsArticleHeadline) obj.headline = staticHeadline(canonicalPath, String(obj.headline));
  const img = obj.image;
  const imageRecord = typeof img === 'object' && img !== null && !Array.isArray(img)
  ? img as Record<string, unknown>
@@ -6277,7 +6280,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  : ogImageUrl;
  return inlineScriptJson(obj);
  }
- return alignsGuideHeadline ? inlineScriptJson(obj) : part;
+ return alignsArticleHeadline ? inlineScriptJson(obj) : part;
  }).join(sdSeparator);
  } catch {
  // Un blocco non parsabile non deve far perdere il JSON-LD alla pagina.
