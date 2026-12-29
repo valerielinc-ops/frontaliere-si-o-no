@@ -47,7 +47,9 @@
       "qualified-plumbing-fitter-brefis-personal-ag-zh",
       "trained-as-a-sanitary-technician-brefis-personal-ag-zh",
       "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh",
-      "forme-comme-technicien-sanitaire-brefis-personal-ag-zh"
+      "forme-comme-technicien-sanitaire-brefis-personal-ag-zh",
+      "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
+      "trained-plumber-brefis-personal-ag-zh"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -79,7 +81,10 @@
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
         "qualified-plumber-brefis-personal-ag-zh",
         "qualified-plumbing-fitter-brefis-personal-ag-zh",
-        "trained-as-a-sanitary-technician-brefis-personal-ag-zh"
+        "trained-as-a-sanitary-technician-brefis-personal-ag-zh",
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
+        "trained-plumber-brefis-personal-ag-zh"
       ],
       "de": [
         "sanitarmonteur-in-gelernt-brefis-personal-ag-zh-5ddbbfe1",
@@ -90,7 +95,9 @@
         "trained-as-a-sanitary-technician-brefis-personal-ag-zh",
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh",
         "forme-comme-technicien-sanitaire-brefis-personal-ag-zh",
-        "sanitarmonteur-in-gelernt-brefis-personal-ag-zh"
+        "sanitarmonteur-in-gelernt-brefis-personal-ag-zh",
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh"
       ],
       "fr": [
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh-b9be9490",
@@ -104,7 +111,9 @@
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh",
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh",
-        "forme-comme-technicien-sanitaire-brefis-personal-ag-zh"
+        "forme-comme-technicien-sanitaire-brefis-personal-ag-zh",
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh"
       ]
     },
     "postalCode": "8902",
@@ -169,6 +178,18 @@
         "slug": "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-b0f82414",
         "path": "/fr/trouver-emploi-zurich/installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-b0f82414",
         "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
+        "path": "/cerca-lavoro-zurigo/montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
+        "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
+        "path": "/cerca-lavoro-zurigo/installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
+        "canton": "ZH"
       }
     ],
     "previousSlugCantonByLocale": {
@@ -185,19 +206,26 @@
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch-97980cbc": "ZH",
         "trained-as-a-sanitary-technician-brefis-personal-ag-zh-c6235b08": "ZH",
         "formato-come-tecnico-sanitario-brefis-personal-ag-zh-24600578": "ZH",
-        "trained-plumber-brefis-personal-ag-zh-94ad3251": "ZH"
+        "trained-plumber-brefis-personal-ag-zh-94ad3251": "ZH",
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh": "ZH",
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH",
+        "trained-plumber-brefis-personal-ag-zh": "ZH"
       },
       "de": {
         "sanitarmonteur-in-gelernt-brefis-personal-ag-zh-5ddbbfe1": "ZH",
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch-97980cbc": "ZH",
-        "formato-come-tecnico-sanitario-brefis-personal-ag-zh-24600578": "ZH"
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh-24600578": "ZH",
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh": "ZH",
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH"
       },
       "fr": {
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh-f0063ed9": "ZH",
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh-b9be9490": "ZH",
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch-97980cbc": "ZH",
         "forme-comme-technicien-sanitaire-brefis-personal-ag-zh-67f37747": "ZH",
-        "formato-come-tecnico-sanitario-brefis-personal-ag-zh-24600578": "ZH"
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh-24600578": "ZH",
+        "formato-come-tecnico-sanitario-brefis-personal-ag-zh": "ZH",
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH"
       }
     }
   },
@@ -237,9 +265,8 @@
         "qualified-plumbing-fitter-brefis-personal-ag-zh-56fdfca5",
         "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh-5ae73a53",
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh-321d71f4",
-        "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
-        "trained-plumber-brefis-personal-ag-zh"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341",
+        "trained-plumber-brefis-personal-ag-zh-9df60bb5"
       ],
       "de": [
         "sanitarmonteur-in-gelernt-brefis-personal-ag-zh-23d7f06b",
@@ -247,8 +274,8 @@
         "qualified-plumber-brefis-personal-ag-zh-ae949637",
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh-321d71f4",
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
-        "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341",
+        "trained-plumber-brefis-personal-ag-zh"
       ],
       "fr": [
         "sanitarmonteur-in-gelernt-zh-brefispersonal-ch-7086db08",
@@ -256,16 +283,16 @@
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh-5f16ecf6",
         "installatore-trice-di-impianti-sanitari-qualificato-a-brefis-personal-ag-zh-5ae73a53",
         "qualified-plumber-brefis-personal-ag-zh-ae949637",
-        "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341",
+        "trained-plumber-brefis-personal-ag-zh"
       ],
       "it": [
         "formato-come-tecnico-sanitario-brefis-personal-ag-zh-4c6ddc3a",
         "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh-cc44b1bb",
         "qualified-plumber-brefis-personal-ag-zh-ae949637",
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh-321d71f4",
-        "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341",
+        "trained-plumber-brefis-personal-ag-zh"
       ]
     },
     "postalCode": "8902",
@@ -289,8 +316,7 @@
         "trained-as-a-sanitary-technician-brefis-personal-ag-zh-8405b7f3": "ZH",
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh-5f16ecf6": "ZH",
         "forme-comme-technicien-sanitaire-brefis-personal-ag-zh-ce070ae6": "ZH",
-        "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh": "ZH",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341": "ZH"
       },
       "en": {
         "qualified-plumber-brefis-personal-ag-zh-ae949637": "ZH",
@@ -304,8 +330,8 @@
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh-5f16ecf6": "ZH",
         "forme-comme-technicien-sanitaire-brefis-personal-ag-zh-ce070ae6": "ZH",
         "formato-come-tecnico-sanitario-brefis-personal-ag-zh": "ZH",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH",
-        "trained-plumber-brefis-personal-ag-zh": "ZH"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341": "ZH",
+        "trained-plumber-brefis-personal-ag-zh-9df60bb5": "ZH"
       },
       "de": {
         "sanitarmonteur-in-gelernt-brefis-personal-ag-zh-23d7f06b": "ZH",
@@ -319,7 +345,7 @@
         "monteur-monteuse-sanitaire-qualifie-e-brefis-personal-ag-zh-5f16ecf6": "ZH",
         "forme-comme-technicien-sanitaire-brefis-personal-ag-zh-ce070ae6": "ZH",
         "formato-come-tecnico-sanitario-brefis-personal-ag-zh": "ZH",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341": "ZH"
       },
       "fr": {
         "monteur-euse-sanitaire-qualifie-e-brefis-personal-ag-zh-321d71f4": "ZH",
@@ -333,7 +359,7 @@
         "qualified-plumbing-fitter-brefis-personal-ag-zh-56fdfca5": "ZH",
         "trained-as-a-sanitary-technician-brefis-personal-ag-zh-8405b7f3": "ZH",
         "formato-come-tecnico-sanitario-brefis-personal-ag-zh": "ZH",
-        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh": "ZH"
+        "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341": "ZH"
       }
     },
     "previousSlugs": [
@@ -346,10 +372,8 @@
       "formato-come-tecnico-sanitario-brefis-personal-ag-zh-4c6ddc3a",
       "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh-cc44b1bb",
       "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
-      "formato-come-tecnico-sanitario-brefis-personal-ag-zh",
-      "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
-      "trained-plumber-brefis-personal-ag-zh",
-      "montatore-montatrice-sanitario-a-qualificato-a-brefis-personal-ag-zh"
+      "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh-c022d341",
+      "trained-plumber-brefis-personal-ag-zh-9df60bb5"
     ],
     "routeOwners": [
       {

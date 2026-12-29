@@ -1900,16 +1900,15 @@
       ],
       "en": [
         "facilities-maintenance-employee-nestle-ch",
-        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch-1ae41e3e",
-        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch"
+        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch-1ae41e3e"
       ],
       "de": [
         "facilities-maintenance-employee-nestle-ch",
-        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch-1ae41e3e",
-        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch"
+        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch-1ae41e3e"
       ],
       "fr": [
-        "facilities-maintenance-employee-nestle-ch"
+        "facilities-maintenance-employee-nestle-ch",
+        "technicien-ne-facilities-maintenance-sanitaire-nestle-ch-1ae41e3e"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1939,8 +1938,7 @@
     "sourceIdentity": "url:https://jobdetails.nestle.com/job/vevey-technicien%c2%b7ne-facilities-&-maintenance-sanitaire/1453854133",
     "firstSeenAt": "2026-11-03T22:01:26.560Z",
     "previousSlugs": [
-      "facilities-maintenance-employee-nestle-ch",
-      "technicien-ne-facilities-maintenance-sanitaire-nestle-ch"
+      "facilities-maintenance-employee-nestle-ch"
     ]
   },
   {
@@ -2476,8 +2474,7 @@
     "sector": "Food / Beverage",
     "expiredAt": "2026-12-03T21:45:15.202Z",
     "previousSlugs": [
-      "strutture-tecniche-e-infrastrutture-di-manutenzione-nestle-vevey-eeb347d4e5",
-      "technicien-ne-facilities-maintenance-infrastructures-nestle-ch"
+      "strutture-tecniche-e-infrastrutture-di-manutenzione-nestle-vevey-eeb347d4e5"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2485,12 +2482,13 @@
         "strutture-tecniche-e-infrastrutture-di-manutenzione-nestle-vevey-eeb347d4e5"
       ],
       "en": [
-        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch-40575971",
-        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch"
+        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch-40575971"
       ],
       "de": [
-        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch-40575971",
-        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch"
+        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch-40575971"
+      ],
+      "fr": [
+        "technicien-ne-facilities-maintenance-infrastructures-nestle-ch-40575971"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -7592,7 +7590,8 @@
         "key-account-manager-nestle-ch",
         "key-account-manager-nestle-ch-2",
         "key-account-manager-horeca-premium-vending-nestle-ch",
-        "senior-key-account-manager-nestle-ch-9a50519f"
+        "senior-key-account-manager-nestle-ch-9a50519f",
+        "key-account-manager-nestle-la-tour-de-peilz"
       ],
       "fr": [
         "gestionnaire-de-compte-cle-nestle-la-tour-de-peilz",
@@ -7601,7 +7600,8 @@
         "gestionnaire-de-comptes-cles-nestle-la-tour-de-peilz-ch",
         "gestionnaire-de-comptes-cles-horeca-premium-vending-nestle-la-tour-de-peilz-ch",
         "gestionnaire-principal-de-comptes-cles-nestle-la-tour-de-peilz-ch",
-        "senior-key-account-manager-nestle-ch-9a50519f"
+        "senior-key-account-manager-nestle-ch-9a50519f",
+        "key-account-manager-nestle-la-tour-de-peilz"
       ]
     },
     "previousSlugs": [
@@ -7618,7 +7618,58 @@
       "gestionnaire-de-compte-cle-nestle-la-tour-de-peilz",
       "gestionnaire-de-comptes-cles-nestle-la-tour-de-peilz-ch",
       "senior-key-account-manager-nestle-ch-9a50519f"
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "en": {
+        "key-account-manager-nestle-ch": "VD"
+      },
+      "de": {
+        "schlusselkontoverwaltung-nestle-la-tour-de-peilz": "VD",
+        "key-account-manager-nestle-la-tour-de-peilz": "VD",
+        "key-account-manager-nestle-ch": "VD"
+      },
+      "fr": {
+        "gestionnaire-de-compte-cle-nestle-la-tour-de-peilz": "VD",
+        "key-account-manager-nestle-la-tour-de-peilz": "VD",
+        "key-account-manager-nestle-ch": "VD"
+      },
+      "it": {
+        "key-account-manager-nestle-ch": "VD"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "gestione-account-chiave-nestle-la-tour-de-peilz",
+        "path": "/cerca-lavoro-ticino/gestione-account-chiave-nestle-la-tour-de-peilz",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "gestione-account-chiave-nestle-la-tour-de-peilz",
+        "path": "/en/find-jobs-vaud/gestione-account-chiave-nestle-la-tour-de-peilz",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "gestione-account-chiave-nestle-la-tour-de-peilz",
+        "path": "/de/jobs-in-der-waadt/gestione-account-chiave-nestle-la-tour-de-peilz",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "gestione-account-chiave-nestle-la-tour-de-peilz",
+        "path": "/fr/trouver-emploi-vaud/gestione-account-chiave-nestle-la-tour-de-peilz",
+        "canton": "VD"
+      },
+      {
+        "locale": "it",
+        "slug": "gestione-account-chiave-nestle-la-tour-de-peilz",
+        "path": "/cerca-lavoro-vaud/gestione-account-chiave-nestle-la-tour-de-peilz",
+        "canton": "VD"
+      }
+    ],
+    "id": "nestle-1441924233"
   },
   {
     "slug": "prodotti-speciali-anlagenfuhrer-in-nestle-konolfingen-ch",
@@ -11514,12 +11565,13 @@
         "operations-strategy-consultant-nestle-ch-3ea94724"
       ],
       "de": [
-        "operations-strategy-consultant-nestle-ch-3ea94724",
-        "operations-strategy-consultant-nestle-ch"
+        "operations-strategy-consultant-nestle-ch-3ea94724"
       ],
       "fr": [
-        "operations-strategy-consultant-nestle-ch-3ea94724",
-        "operations-strategy-consultant-nestle-ch"
+        "operations-strategy-consultant-nestle-ch-3ea94724"
+      ],
+      "en": [
+        "operations-strategy-consultant-nestle-ch-3ea94724"
       ]
     },
     "salaryMin": 68000,
@@ -11542,10 +11594,7 @@
       "fr": {
         "operations-strategy-consultant-nestle-ch-3ea94724": "VD"
       }
-    },
-    "previousSlugs": [
-      "operations-strategy-consultant-nestle-ch"
-    ]
+    }
   },
   {
     "slug": "senior-quality-specialista-nestle-orbe-ch",
