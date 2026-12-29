@@ -839,6 +839,14 @@ const CATEGORY_SECTOR_HUBS = new Map<string, SectorHubKey>([
 // suppliers, next to "we also run" or "you will visit".
 const CARE_HOME_RESIDENTS = /bewohn(?:er|end)|(?<!\p{L})(?:r[ée]sident[·.-]?e?[·.-]?s|residenti)(?!\p{L})/iu;
 const HOSPITAL_EMPLOYER = /spit[aä]l(?!ity)|hospital(?!ity)|h[ôo]pita|ospedal|klinik|clini(?:que|c)|psychiatr|\bchuv\b|\bswiss medical network\b/i;
+// The employer's own home needs no residents: "notre maison de retraite", "in
+// unserem modernen Pflegeheim". Case-sensitive, so that a German noun between
+// the two ("unseren Kunden im Altersheim") does not count as an adjective.
+const OWN_CARE_HOME = new RegExp([
+  /(?<!\p{L})[Nn]otre\s+(?:\p{Ll}+\s+)?(?:maison[ -]de[ -]retraite|EHPAD)(?!\p{L})/u,
+  /(?<!\p{L})[Oo]ur\s+(?:\p{Ll}+\s+)?(?:nursing|care)[ -]home(?!\p{L}|\s+(?:clients?|customers?|partners?))/u,
+  /(?<!\p{L})[Uu]nser(?:e[mrs])?\s+(?:\p{Ll}+\s+){0,2}(?:Alters-?\s*und\s+Pflege(?:heim|zentrum)|Altersheim|Alterszentrum|Altersresidenz|Pflegeheim|Pflegezentrum)/u,
+].map(({ source }) => source).join('|'), 'u');
 // "EMS" is a care home in French only: elsewhere it is an electronics
 // manufacturer, an energy management system, a chemical company or a village.
 // So the French text must name the residents, either in the sentence of the
@@ -853,13 +861,16 @@ const EMS_NOT_A_WORKPLACE = /(?<![-\p{L}\p{N}_])(?<!(?<!\p{L})(?:(?:notre|nos|ce
  *
  * The word alone is not enough: hospitals list their nursing ward among the
  * sites, home-care services name the foundation behind them, agencies mention
- * a client. The text must also speak of the residents, and the employer must
- * not be a hospital, whose residents live at another site. An ad for such a
- * home says so in its title or in the employer name, which are read first.
+ * a client, physiotherapists and family doctors visit one. The text must also
+ * speak of the residents, or of "our" home, and the employer must not be a
+ * hospital, whose residents live at another site. An ad for such a home says
+ * so in its title or in the employer name, which are read first.
  */
 function describesCareHome(text: string, company: string): boolean {
   if (NAMED_CARE_HOME.test(text)) return true;
-  if (!CARE_HOME_RESIDENTS.test(text) || HOSPITAL_EMPLOYER.test(company)) return false;
+  if (HOSPITAL_EMPLOYER.test(company)) return false;
+  if (OWN_CARE_HOME.test(text)) return true;
+  if (!CARE_HOME_RESIDENTS.test(text)) return false;
   const words = FRENCH_RESIDENTS.test(text)
     ? text.replace(SENTENCE, (sentence) => (FRENCH_RESIDENTS.test(sentence) ? sentence : sentence.replace(EMS_NOT_A_WORKPLACE, ' ')))
     : text.replace(EMS_ACRONYM, ' ');
