@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ikea",
-  "assembledAt": "2026-12-28T22:29:55.478Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:31:25.286Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "ikea-12062979310a",
@@ -34,7 +34,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/haustechniker-in-unit-facility-management-techniker-in-100/24107/102501903680",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.320Z",
+      "crawledAt": "2026-12-29T10:31:12.748Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T22:29:42.320Z",
+      "validThrough": "2027-02-23T10:31:12.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitarbeiter-in-ikea-restaurant-and-kuche-ikea-bistro-and-schwedenshop-40/24107/103392146096",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.319Z",
+      "crawledAt": "2026-12-29T10:31:12.748Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -179,7 +179,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:29:42.319Z",
+      "validThrough": "2027-02-14T10:31:12.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -213,7 +213,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-kundenservice-40-60/24107/104177911504",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.318Z",
+      "crawledAt": "2026-12-29T10:31:12.745Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -273,7 +273,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T22:29:42.318Z",
+      "validThrough": "2027-03-04T10:31:12.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +307,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitabeiter-in-logistik-80/24107/103754280400",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.318Z",
+      "crawledAt": "2026-12-29T10:31:12.746Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -356,7 +356,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:29:42.318Z",
+      "validThrough": "2027-02-23T10:31:12.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -390,7 +390,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-zweite-chance-markt-50-100/24107/104177911552",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.317Z",
+      "crawledAt": "2026-12-29T10:31:12.744Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -450,7 +450,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T22:29:42.317Z",
+      "validThrough": "2027-03-04T10:31:12.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -484,7 +484,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/haustechniker-in-betriebselektriker-in-unit-facility-management-spezialist-in-100/24107/101074405664",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.317Z",
+      "crawledAt": "2026-12-29T10:31:12.744Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -544,7 +544,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T22:29:42.317Z",
+      "validThrough": "2027-02-22T10:31:12.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,9 @@
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-09T22:29:42.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:31:12.759Z"
     },
     {
       "id": "ikea-aaa26cd1b7c5",
@@ -672,7 +674,7 @@
       "url": "https://jobs.ikea.com/en/job/vernier/cariste-h-f-70/24107/104619156512",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.315Z",
+      "crawledAt": "2026-12-29T10:31:12.743Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "addressRegion": "GE",
@@ -740,7 +742,7 @@
       },
       "streetAddress": "route de Vernier 156",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:29:42.315Z",
+      "validThrough": "2027-03-15T10:31:12.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -774,7 +776,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-verkauf-selbstbedienungshalle-100/24107/104433180576",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.315Z",
+      "crawledAt": "2026-12-29T10:31:12.743Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -834,7 +836,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T22:29:42.315Z",
+      "validThrough": "2027-03-10T10:31:12.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -918,7 +920,9 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T22:29:42.314Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:31:12.759Z"
     },
     {
       "id": "ikea-c04af115a3d6",
@@ -951,7 +955,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-bereich-kasse-30/24107/103251716352",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.314Z",
+      "crawledAt": "2026-12-29T10:31:12.741Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1011,7 +1015,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:29:42.314Z",
+      "validThrough": "2027-03-15T10:31:12.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1045,7 +1049,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-kuchenplanung-and-verkauf-80/24107/103212481456",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.314Z",
+      "crawledAt": "2026-12-29T10:31:12.742Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1107,7 +1111,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T22:29:42.314Z",
+      "validThrough": "2027-02-10T10:31:12.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1141,7 +1145,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitabeiter-in-logistik-auffullteam-50/24107/103932700448",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.313Z",
+      "crawledAt": "2026-12-29T10:31:12.740Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -1190,7 +1194,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:29:42.313Z",
+      "validThrough": "2027-03-16T10:31:12.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1224,7 +1228,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-verkauf-wohnzimmerabteilung-20-60/24107/103251714704",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.312Z",
+      "crawledAt": "2026-12-29T10:31:12.740Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1284,7 +1288,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T22:29:42.312Z",
+      "validThrough": "2027-03-16T10:31:12.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1318,7 +1322,7 @@
       "url": "https://jobs.ikea.com/en/job/pratteln/fachperson-in-betriebsunterhalt-workplace-operations-generalist/24107/104761316736",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.311Z",
+      "crawledAt": "2026-12-29T10:31:12.738Z",
       "addressLocality": "Basel-Pratteln",
       "postalCode": "4133",
       "addressRegion": "BL",
@@ -1367,7 +1371,7 @@
       },
       "streetAddress": "Basel-Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:29:42.311Z",
+      "validThrough": "2027-03-18T10:31:12.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1401,7 +1405,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/country-business-analyst/24107/104735486544",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:29:42.311Z",
+      "crawledAt": "2026-12-29T10:31:12.739Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1461,7 +1465,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T22:29:42.311Z",
+      "validThrough": "2027-01-31T10:31:12.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1495,7 +1499,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-logistik-auffullteam-50/24107/103754272752",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.310Z",
+      "crawledAt": "2026-12-29T10:31:12.737Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -1555,7 +1559,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T22:29:42.310Z",
+      "validThrough": "2027-02-23T10:31:12.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1589,7 +1593,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitarbeiter-in-kundenservice-mit-handwerklichem-geschick-80-90/24107/104778171968",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.309Z",
+      "crawledAt": "2026-12-29T10:31:12.736Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -1651,7 +1655,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:29:42.309Z",
+      "validThrough": "2027-03-18T10:31:12.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1685,7 +1689,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/remote-kitchen-planning-senior-sales-generalist-fr-en-100/24107/103258399360",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.308Z",
+      "crawledAt": "2026-12-29T10:31:12.735Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1739,7 +1743,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T22:29:42.308Z",
+      "validThrough": "2027-03-21T10:31:12.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1773,7 +1777,7 @@
       "url": "https://jobs.ikea.com/en/job/aubonne/collaborateur-trice-restaurant-and-cuisine-ikea-30/24107/104914369776",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.307Z",
+      "crawledAt": "2026-12-29T10:31:12.734Z",
       "addressLocality": "Aubonne",
       "postalCode": "1170",
       "addressRegion": "VD",
@@ -1822,7 +1826,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:29:42.307Z",
+      "validThrough": "2027-03-22T10:31:12.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1856,7 +1860,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/remote-kitchen-planning-senior-sales-generalist-de-it-en-fr-100/24107/104896043904",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.307Z",
+      "crawledAt": "2026-12-29T10:31:12.734Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1923,7 +1927,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T22:29:42.307Z",
+      "validThrough": "2027-03-21T10:31:12.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1957,7 +1961,7 @@
       "url": "https://jobs.ikea.com/en/job/pratteln/people-and-culture-specialist/24107/104920694656",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.305Z",
+      "crawledAt": "2026-12-29T10:31:12.732Z",
       "addressLocality": "Basel-Pratteln",
       "postalCode": "4133",
       "addressRegion": "BL",
@@ -2004,7 +2008,7 @@
       },
       "streetAddress": "Basel-Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:29:42.305Z",
+      "validThrough": "2027-03-22T10:31:12.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2038,7 +2042,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00/24107/104202981008",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.305Z",
+      "crawledAt": "2026-12-29T10:31:12.733Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -2098,7 +2102,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T22:29:42.305Z",
+      "validThrough": "2027-03-05T10:31:12.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2132,7 +2136,7 @@
       "url": "https://jobs.ikea.com/en/job/grancia/apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030/24107/104937287552",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:29:42.301Z",
+      "crawledAt": "2026-12-29T10:31:12.729Z",
       "addressLocality": "Grancia",
       "postalCode": "6916",
       "addressRegion": "TI",
@@ -2181,7 +2185,7 @@
       },
       "streetAddress": "Grancia",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:29:42.301Z",
+      "validThrough": "2027-03-22T10:31:12.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2215,7 +2219,7 @@
       "url": "https://jobs.ikea.com/en/job/grancia/apprendista-in-logistica-01-08-2027-31-07-2030/24107/104937287568",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:29:42.299Z",
+      "crawledAt": "2026-12-29T10:31:12.728Z",
       "addressLocality": "Grancia",
       "postalCode": "6916",
       "addressRegion": "TI",
@@ -2264,7 +2268,7 @@
       },
       "streetAddress": "Grancia",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:29:42.299Z",
+      "validThrough": "2027-03-22T10:31:12.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2298,7 +2302,7 @@
       "url": "https://jobs.ikea.com/en/job/pratteln/mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100/24107/103479725824",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.298Z",
+      "crawledAt": "2026-12-29T10:31:12.727Z",
       "addressLocality": "Basel-Pratteln",
       "postalCode": "4133",
       "addressRegion": "BL",
@@ -2354,7 +2358,7 @@
       },
       "streetAddress": "Basel-Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:29:42.298Z",
+      "validThrough": "2027-03-22T10:31:12.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2388,7 +2392,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100/24107/104937300720",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.294Z",
+      "crawledAt": "2026-12-29T10:31:12.723Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2455,7 +2459,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T22:29:42.294Z",
+      "validThrough": "2027-03-22T10:31:12.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2489,7 +2493,7 @@
       "url": "https://jobs.ikea.com/en/job/aubonne/collaborateur-trice-de-vente-50/24107/104961366160",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.293Z",
+      "crawledAt": "2026-12-29T10:31:12.722Z",
       "addressLocality": "Aubonne",
       "postalCode": "1170",
       "addressRegion": "VD",
@@ -2538,7 +2542,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:29:42.293Z",
+      "validThrough": "2027-03-23T10:31:12.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2572,7 +2576,7 @@
       "url": "https://jobs.ikea.com/en/job/lyssach/mitarbeiter-in-verkauf-im-ikea-plan-and-order-point-bern-40/24107/104992364016",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.292Z",
+      "crawledAt": "2026-12-29T10:31:12.721Z",
       "addressLocality": "Lyssach",
       "postalCode": "3421",
       "addressRegion": "BE",
@@ -2639,7 +2643,7 @@
       },
       "streetAddress": "Bernstrasse 25",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.292Z",
+      "validThrough": "2027-03-24T10:31:12.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2673,7 +2677,7 @@
       "url": "https://jobs.ikea.com/en/job/riddes/apprentissage-dans-la-vente-commerce-de-detail-01-08-2027-31-07-2030/24107/104992364624",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.291Z",
+      "crawledAt": "2026-12-29T10:31:12.720Z",
       "addressLocality": "Riddes",
       "postalCode": "1908",
       "addressRegion": "VS",
@@ -2733,7 +2737,7 @@
       },
       "streetAddress": "Zone commerciale des Babioux 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.291Z",
+      "validThrough": "2027-03-24T10:31:12.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2767,7 +2771,7 @@
       "url": "https://jobs.ikea.com/en/job/lucerne/mitabeiter-in-logistik-fruhschicht-05-00-09-00-uhr-50/24107/100965598256",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.290Z",
+      "crawledAt": "2026-12-29T10:31:12.719Z",
       "addressLocality": "Rothenburg",
       "postalCode": "6023",
       "addressRegion": "LU",
@@ -2827,7 +2831,7 @@
       },
       "streetAddress": "Wahligenstrasse 6",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.290Z",
+      "validThrough": "2027-03-24T10:31:12.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2861,7 +2865,7 @@
       "url": "https://jobs.ikea.com/en/job/lyssach/mitarbeiter-in-verkauf-wohnzimmer-und-buroabteilung-60/24107/101745775344",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.289Z",
+      "crawledAt": "2026-12-29T10:31:12.718Z",
       "addressLocality": "Lyssach",
       "postalCode": "3421",
       "addressRegion": "BE",
@@ -2921,7 +2925,7 @@
       },
       "streetAddress": "Bernstrasse 25",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.289Z",
+      "validThrough": "2027-03-24T10:31:12.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2955,7 +2959,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitabeiter-in-logistik-befristet-bis-30-06-2027-100/24107/104992376112",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.288Z",
+      "crawledAt": "2026-12-29T10:31:12.717Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -3022,7 +3026,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.288Z",
+      "validThrough": "2027-03-24T10:31:12.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3056,7 +3060,7 @@
       "url": "https://jobs.ikea.com/en/job/vernier/collaborateur-trice-logistique-60/24107/102876325680",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.287Z",
+      "crawledAt": "2026-12-29T10:31:12.717Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "addressRegion": "GE",
@@ -3116,7 +3120,7 @@
       },
       "streetAddress": "route de Vernier 156",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.287Z",
+      "validThrough": "2027-03-24T10:31:12.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3150,7 +3154,7 @@
       "url": "https://jobs.ikea.com/en/job/spreitenbach/mitarbeiter-in-ikea-restaurant-kuche-and-bistro-30/24107/104113527552",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.286Z",
+      "crawledAt": "2026-12-29T10:31:12.716Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -3210,7 +3214,7 @@
       },
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:29:42.286Z",
+      "validThrough": "2027-03-24T10:31:12.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3244,7 +3248,7 @@
       "url": "https://jobs.ikea.com/en/job/aubonne/collaborateur-trice-de-vente-60/24107/102920187120",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.285Z",
+      "crawledAt": "2026-12-29T10:31:12.714Z",
       "addressLocality": "Aubonne",
       "postalCode": "1170",
       "addressRegion": "VD",
@@ -3293,7 +3297,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:29:42.285Z",
+      "validThrough": "2027-03-24T10:31:12.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3327,7 +3331,7 @@
       "url": "https://jobs.ikea.com/en/job/riddes/unit-people-planning-specialist-60/24107/102032359248",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:29:42.284Z",
+      "crawledAt": "2026-12-29T10:31:12.712Z",
       "addressLocality": "Riddes",
       "postalCode": "1908",
       "addressRegion": "VS",
@@ -3387,7 +3391,7 @@
       },
       "streetAddress": "Zone commerciale des Babioux 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T22:29:42.284Z",
+      "validThrough": "2027-02-11T10:31:12.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3421,7 +3425,7 @@
       "url": "https://jobs.ikea.com/en/job/dietlikon-dietlikon-dorf/mitarbeiter-in-ikea-food-logistik-and-schwedenshop-80/24107/105073493312",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:29:42.279Z",
+      "crawledAt": "2026-12-29T10:31:12.710Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -3486,41 +3490,41 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:29:42.279Z",
+      "validThrough": "2027-03-26T10:31:12.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ikea-f10e6337a5f1",
       "slug": "cooperazione-commerciale-80-ikea-aubonne-vaud-switzerland",
       "slugByLocale": {
-        "fr": "collaborateur-trice-de-vente-80-ikea-ch",
         "it": "cooperazione-commerciale-80-ikea-aubonne-vaud-switzerland",
         "en": "sales-co-operative-80-ikea-aubonne-vaud-switzerland",
-        "de": "vertriebsgenossenschaft-80-ikea-aubonne-vaud-switzerland"
+        "de": "vertriebsgenossenschaft-80-ikea-aubonne-vaud-switzerland",
+        "fr": "collaborateur-trice-de-vente-80-ikea-ch"
       },
       "company": "IKEA",
       "companyKey": "ikea",
       "companyDomain": "ikea.ch",
       "title": "Collaborateur:trice de Vente-80%",
       "titleByLocale": {
-        "fr": "Collaborateur:trice de Vente-80%",
         "it": "Collaboratore: Venditrice-80%",
         "en": "Collaborator: Saleswoman-80%",
-        "de": "Mitarbeiterin: Verkäuferin-80%"
+        "de": "Mitarbeiterin: Verkäuferin-80%",
+        "fr": "Collaborateur:trice de Vente-80%"
       },
       "description": "Qui tu es\n\nTu crées des expériences d’achat positives et trouves la solution adaptée à nos clients. Ça te parle ? Alors lis la suite.\n\nChez IKEA, nous sommes convaincus que l’on travaille mieux lorsqu’on se sent bien. Nous pensons que les défis sont plus motivants lorsqu’on prend du plaisir à travailler ensemble et à atteindre des objectifs communs.\nNous souhaitons que tu te sentes à l’aise chez nous et que tu puisses te développer, tant sur le plan personnel que professionnel.\n\n• Tu te reconnais dans cette description ? Voici ce qui t’attend :\n• Tu crées une expérience d’achat positive et personnalisée pour nos clients.\n• Grâce à ta curiosité et à ton intérêt pour les autres, tu identifies leurs véritables besoins et les accompagnes dans la recherche de la solution la plus adaptée à leur intérieur.\n• Tu vas spontanément à la rencontre des clients, poses les bonnes questions, en écoutant attentivement et concluant les ventes avec succès, afin qu’ils quittent IKEA satisfaits et avec le sourire.\n• Tu t’intéresses à l’ameublement et à l’aménagement intérieur\n• Tu as de l’expérience dans la vente ou le service clientèle.\n• Tu aimes le contact quotidien avec de nombreuses personnes différentes.\n• Tu parles français couramment, de bonne connaissance en anglais sont un plus, tout comme des connaissances en informatique.\n• Tu travailles de manière autonome et tu maîtrises la gestion du temps.\n\nTes responsabilités\n\n• Prendre part activement à l’élaboration de l’expérience d’achat IKEA.\n• Conseiller les client-e-s lors de leurs achats et assurer leur satisfaction.\n• Connaître l’ensemble des prestations de service et les proposer aux visiteuses et visiteurs.\n• Assumer la responsabilité de ton secteur d’achat.\n• Collaborer avec d’autres départements pour assurer une expérience d’achat globale positive.\n• Travailler avec l’équipe logistique pour garantir la disponibilité des produits.\n\nTu penses que ça pourrait marcher pour toi ?\n\nComme nous l’avons déjà indiqué, nous tenons au bien-être de nos collaborateur-trice-s.\n\nAussi nous tenons à leur dire «merci»!\n\nNous offrons à ce titre:\n\n• 28 jours de vacances (sur la base d’un poste à 100 %)\n• 8 semaines de congé parental rémunéré pour les pères ; 20 semaines de congé parental rémunéré pour les mères\n• Des prestations sociales très attractives\n• Remise de 15 % sur vos achats - dans chaque magasin IKEA en Suisse.\n• Tu préfères venir au travail en transports publics? Nous prenons en charge entre 85 % et 100 % du prix d’un abonnement à l’année.\n• Des possibilités de stationnement gratuit\n• Accès illimité à la plateforme d'apprentissage LinkedIn\n• Des repas à prix avantageux et équilibrés dans notre cantine (4,50 CHF pour les plats à base de viande et 3,50 CHF pour les plats végétariens).\n• Des primes versées à l'ensemble des collaborateurs\n\nIl existe de nombreuses possibilités d'évolution chez IKEA. Nous encourageons et soutenons nos employés à essayer différents rôles, à passer d'une fonction à l'autre ou même de partir à l'étranger. Merci de soumettre le dossier de candidature complet en ligne, via notre site. A noter toutefois que nous ne pouvons pas prendre en compte les candidatures et les documents envoyés par e-mail ou par la poste.\n\nEt voilà, c'est tout de notre côté !\n\nC'était pas mal d'infos, non? On aimerait en savoir plus sur toi. Il suffit de cliquer sur 'Postuler maintenant' et c'est parti!\n\nOn examine les candidatures au fur et à mesure et on peut mettre fin au processus dès qu'on trouve la bonne personne. Alors, n'hésite pas à postuler au plus vite.",
       "descriptionByLocale": {
-        "fr": "Qui tu es\n\nTu crées des expériences d’achat positives et trouves la solution adaptée à nos clients. Ça te parle ? Alors lis la suite.\n\nChez IKEA, nous sommes convaincus que l’on travaille mieux lorsqu’on se sent bien. Nous pensons que les défis sont plus motivants lorsqu’on prend du plaisir à travailler ensemble et à atteindre des objectifs communs.\nNous souhaitons que tu te sentes à l’aise chez nous et que tu puisses te développer, tant sur le plan personnel que professionnel.\n\n• Tu te reconnais dans cette description ? Voici ce qui t’attend :\n• Tu crées une expérience d’achat positive et personnalisée pour nos clients.\n• Grâce à ta curiosité et à ton intérêt pour les autres, tu identifies leurs véritables besoins et les accompagnes dans la recherche de la solution la plus adaptée à leur intérieur.\n• Tu vas spontanément à la rencontre des clients, poses les bonnes questions, en écoutant attentivement et concluant les ventes avec succès, afin qu’ils quittent IKEA satisfaits et avec le sourire.\n• Tu t’intéresses à l’ameublement et à l’aménagement intérieur\n• Tu as de l’expérience dans la vente ou le service clientèle.\n• Tu aimes le contact quotidien avec de nombreuses personnes différentes.\n• Tu parles français couramment, de bonne connaissance en anglais sont un plus, tout comme des connaissances en informatique.\n• Tu travailles de manière autonome et tu maîtrises la gestion du temps.\n\nTes responsabilités\n\n• Prendre part activement à l’élaboration de l’expérience d’achat IKEA.\n• Conseiller les client-e-s lors de leurs achats et assurer leur satisfaction.\n• Connaître l’ensemble des prestations de service et les proposer aux visiteuses et visiteurs.\n• Assumer la responsabilité de ton secteur d’achat.\n• Collaborer avec d’autres départements pour assurer une expérience d’achat globale positive.\n• Travailler avec l’équipe logistique pour garantir la disponibilité des produits.\n\nTu penses que ça pourrait marcher pour toi ?\n\nComme nous l’avons déjà indiqué, nous tenons au bien-être de nos collaborateur-trice-s.\n\nAussi nous tenons à leur dire «merci»!\n\nNous offrons à ce titre:\n\n• 28 jours de vacances (sur la base d’un poste à 100 %)\n• 8 semaines de congé parental rémunéré pour les pères ; 20 semaines de congé parental rémunéré pour les mères\n• Des prestations sociales très attractives\n• Remise de 15 % sur vos achats - dans chaque magasin IKEA en Suisse.\n• Tu préfères venir au travail en transports publics? Nous prenons en charge entre 85 % et 100 % du prix d’un abonnement à l’année.\n• Des possibilités de stationnement gratuit\n• Accès illimité à la plateforme d'apprentissage LinkedIn\n• Des repas à prix avantageux et équilibrés dans notre cantine (4,50 CHF pour les plats à base de viande et 3,50 CHF pour les plats végétariens).\n• Des primes versées à l'ensemble des collaborateurs\n\nIl existe de nombreuses possibilités d'évolution chez IKEA. Nous encourageons et soutenons nos employés à essayer différents rôles, à passer d'une fonction à l'autre ou même de partir à l'étranger. Merci de soumettre le dossier de candidature complet en ligne, via notre site. A noter toutefois que nous ne pouvons pas prendre en compte les candidatures et les documents envoyés par e-mail ou par la poste.\n\nEt voilà, c'est tout de notre côté !\n\nC'était pas mal d'infos, non? On aimerait en savoir plus sur toi. Il suffit de cliquer sur 'Postuler maintenant' et c'est parti!\n\nOn examine les candidatures au fur et à mesure et on peut mettre fin au processus dès qu'on trouve la bonne personne. Alors, n'hésite pas à postuler au plus vite.",
         "it": "Chi sei\n\nCrea esperienze di shopping positive e trova la soluzione giusta per i nostri clienti. Significa qualcosa per te? Allora continua a leggere.\n\nA IKEA, siamo convinti che lavoriamo meglio quando ci sentiamo bene. Crediamo che le sfide siano più motivanti quando ci piace lavorare insieme e raggiungere obiettivi comuni.\nVogliamo che ti senta a tuo agio a casa e ti sviluppi, sia personalmente che professionalmente.\n\n• Ti riconosci in questa descrizione? Ecco cosa succede:\n• Crea un'esperienza di shopping positiva e personalizzata per i nostri clienti.\n• Grazie alla vostra curiosità e al vostro interesse per gli altri, identificate le loro reali esigenze e li accompagnate nella ricerca della soluzione più adatta al loro interno.\n• Si va spontaneamente a incontrare i clienti, fare le domande giuste, ascoltare con attenzione e concludere le vendite con successo, in modo che lasciano IKEA soddisfatto e con un sorriso.\n• Sei interessato a arredamento e interior design\n• Hai esperienza nelle vendite o nel servizio clienti.\n• Ti piace il contatto quotidiano con molte persone diverse.\n• Si parla francese fluentemente, di buona conoscenza in inglese sono un plus, proprio come la conoscenza del computer.\n• Lavori in modo autonomo e controlli la gestione del tempo.\n\nLe tue responsabilità\n\n• Partecipa attivamente allo sviluppo dell'esperienza di shopping IKEA.\n• Consigliare i clienti ai loro acquisti e garantire la loro soddisfazione.\n• Conosci tutti i servizi e li offri ai visitatori.\n• Prendere la responsabilità per il vostro settore di acquisto.\n• Lavora con altri dipartimenti per garantire un'esperienza di acquisto globale positiva.\n• Lavora con il team logistico per garantire la disponibilità dei prodotti.\n\nPensi che possa funzionare per te?\n\nCome abbiamo già indicato, apprezziamo il benessere dei nostri collaboratori.\n\nQuindi vogliamo dire \"grazie\"!\n\nOffriamo come tali:\n\n• 28 giorni di vacanza (basato sul 100% turno)\n• 8 settimane di congedo parentale pagato per i padri; 20 settimane di congedo parentale pagato per le madri\n• Prestazioni sociali molto interessanti\n• 15% di sconto sugli acquisti - in ogni negozio IKEA in Svizzera.\n• Preferiresti venire a lavorare sui trasporti pubblici? Copriamo tra l'85% e il 100% del prezzo di un abbonamento annuale.\n• Parcheggio gratuito\n• Accesso illimitato alla piattaforma di apprendimento LinkedIn\n• Pasti gustosi ed equilibrati nella nostra mensa (4,50 CHF per piatti di carne e 3,50 CHF per piatti vegetariani).\n• Premium pagati a tutti i dipendenti\n\nCi sono molte possibilità di evoluzione in IKEA. Incoraggiamo e sosteniamo i nostri dipendenti per provare ruoli diversi, passare da un lavoro all'altro o anche andare all'estero. Si prega di inviare l'applicazione completa online tramite il nostro sito web. Tuttavia, non possiamo prendere in considerazione le domande e i documenti inviati per e-mail o per posta.\n\nE' tutto dalla nostra parte!\n\nSono state un sacco di informazioni, vero? Vorremmo saperne di più su di te. Basta cliccare su 'Post Now' E ci siamo!\n\nLe domande vengono esaminate come e quando la persona giusta viene trovata, il processo può essere terminato. Quindi non esitate ad applicare il prima possibile.",
         "en": "Who you are\n\nYou create positive shopping experiences and find the right solution for our customers. Does that mean anything to you? Then read on.\n\nAt IKEA, we are convinced that we work better when we feel good. We believe that challenges are more motivating when we enjoy working together and achieving common goals.\nWe want you to feel comfortable at home and develop yourself, both personally and professionally.\n\n• Do you recognize yourself in this description? Here's what's ahead:\n• You create a positive and personalized shopping experience for our customers.\n• Thanks to your curiosity and interest in others, you identify their real needs and accompany them in the search for the solution most suited to their interior.\n• You spontaneously go to meet customers, ask the right questions, listening carefully and concluding the sales successfully, so that they leave IKEA satisfied and with a smile.\n• You are interested in furnishing and interior design\n• You have experience in sales or customer service.\n• You like daily contact with many different people.\n• You speak French fluently, of good knowledge in English are a plus, just like computer knowledge.\n• You work autonomously and control time management.\n\nYour responsibilities\n\n• Participate actively in the development of the IKEA shopping experience.\n• Advise clients on their purchases and ensure their satisfaction.\n• Know all the services and offer them to visitors.\n• Take responsibility for your purchasing sector.\n• Work with other departments to ensure a positive overall purchase experience.\n• Work with the logistics team to ensure product availability.\n\nYou think this could work for you?\n\nAs we have already indicated, we value the well-being of our collaborators.\n\nSo we want to say 'thank you'!\n\nWe offer as such:\n\n• 28 days of vacation (based on 100 % shift)\n• 8 weeks paid parental leave for fathers; 20 weeks paid parental leave for mothers\n• Very attractive social benefits\n• 15% discount on your purchases - in each IKEA store in Switzerland.\n• Would you rather come to work on public transport? We cover between 85% and 100% of the price of an annual subscription.\n• Free parking\n• Unlimited access to the LinkedIn learning platform\n• Favourable and balanced meals in our canteen (4.50 CHF for meat dishes and 3.50 CHF for vegetarian dishes).\n• Premiums paid to all employees\n\nThere are many possibilities of evolution in IKEA. We encourage and support our employees to try different roles, move from one job to another or even go abroad. Please submit the complete application online via our website. However, we cannot take into account applications and documents sent by e-mail or mail.\n\nThat's all on our side!\n\nThat was a lot of information, wasn't it? We'd like to know more about you. Just click on 'Post Now' And here we go!\n\nApplications are reviewed as and when the right person is found, the process can be terminated. So don't hesitate to apply as soon as possible.",
-        "de": "Wer du bist\n\nSie schaffen positive Einkaufserlebnisse und finden die richtige Lösung für unsere Kunden. Bedeutet Ihnen das etwas? Dann lesen Sie weiter.\n\nBei IKEA sind wir überzeugt, dass wir besser arbeiten, wenn wir uns gut fühlen. Wir glauben, dass Herausforderungen motivierender sind, wenn wir gerne zusammenarbeiten und gemeinsame Ziele erreichen.\nWir möchten, dass Sie sich zu Hause wohlfühlen und sich persönlich und beruflich weiterentwickeln.\n\n• Erkennst du dich selbst in dieser Beschreibung? Hier ist, was vor uns liegt:\n• Sie schaffen ein positives und personalisiertes Einkaufserlebnis für unsere Kunden.\n• Dank Ihrer Neugier und Ihrem Interesse an anderen identifizieren Sie ihre wirklichen Bedürfnisse und begleiten sie bei der Suche nach der für ihr Interieur am besten geeigneten Lösung.\n• Sie gehen spontan zu Kunden, stellen die richtigen Fragen, hören aufmerksam zu und schließen den Verkauf erfolgreich ab, damit sie IKEA zufrieden und mit einem Lächeln verlassen.\n• Sie interessieren sich für Einrichtung und Innenarchitektur\n• Sie haben Erfahrung im Verkauf oder Kundenservice.\n• Sie mögen den täglichen Kontakt mit vielen verschiedenen Menschen.\n• Sie sprechen fließend Französisch, gute Englischkenntnisse sind ein Plus, genau wie Computerkenntnisse.\n• Sie arbeiten autonom und kontrollieren das Zeitmanagement.\n\nIhre Verantwortung\n\n• Beteiligen Sie sich aktiv an der Entwicklung des IKEA Shopping-Erlebnisses.\n• Beraten Sie Kunden bei ihren Einkäufen und stellen Sie ihre Zufriedenheit sicher.\n• Kennen Sie alle Dienstleistungen und bieten sie den Besuchern an.\n• Übernehmen Sie Verantwortung für Ihren Einkaufssektor.\n• Arbeiten Sie mit anderen Abteilungen zusammen, um eine positive Gesamtkauferfahrung zu gewährleisten.\n• Arbeiten Sie mit dem Logistikteam zusammen, um die Produktverfügbarkeit sicherzustellen.\n\nDenkst du, das könnte für dich funktionieren?\n\nWie wir bereits angedeutet haben, schätzen wir das Wohlergehen unserer Mitarbeiter.\n\nAlso wollen wir \"Danke\" sagen!\n\nWir bieten als solche an:\n\n• 28 Urlaubstage (basierend auf 100 % Schicht)\n• 8 Wochen bezahlter Elternurlaub für Väter; 20 Wochen bezahlter Elternurlaub für Mütter\n• Sehr attraktive Sozialleistungen\n• 15% Rabatt auf Ihre Einkäufe - in jedem IKEA-Shop in der Schweiz.\n• Möchten Sie lieber im öffentlichen Verkehr arbeiten? Wir decken zwischen 85% und 100% des Preises eines jährlichen Abonnements ab.\n• Freie Parkplätze\n• Unbegrenzter Zugang zur LinkedIn Lernplattform\n• Günstige und ausgewogene Mahlzeiten in unserer Kantine (4,50 CHF für Fleischgerichte und 3,50 CHF für vegetarische Gerichte).\n• Prämien für alle Arbeitnehmer\n\nEs gibt viele Möglichkeiten der Evolution in IKEA. Wir ermutigen und unterstützen unsere Mitarbeiter, verschiedene Rollen auszuprobieren, von einem Job zum anderen zu wechseln oder sogar ins Ausland zu gehen. Bitte reichen Sie den vollständigen Antrag online über unsere Website ein. Wir können jedoch Anträge und Dokumente, die per E-Mail oder Post verschickt werden, nicht berücksichtigen.\n\nDas ist alles auf unserer Seite!\n\nDas war eine Menge Informationen, nicht wahr? Wir würden gerne mehr über Sie erfahren. Klicken Sie einfach auf \"Post Now\" Und los geht's!\n\nAnwendungen werden überprüft, sobald die richtige Person gefunden wird, kann der Prozess beendet werden. Zögern Sie also nicht, sich so schnell wie möglich zu bewerben."
+        "de": "Wer du bist\n\nSie schaffen positive Einkaufserlebnisse und finden die richtige Lösung für unsere Kunden. Bedeutet Ihnen das etwas? Dann lesen Sie weiter.\n\nBei IKEA sind wir überzeugt, dass wir besser arbeiten, wenn wir uns gut fühlen. Wir glauben, dass Herausforderungen motivierender sind, wenn wir gerne zusammenarbeiten und gemeinsame Ziele erreichen.\nWir möchten, dass Sie sich zu Hause wohlfühlen und sich persönlich und beruflich weiterentwickeln.\n\n• Erkennst du dich selbst in dieser Beschreibung? Hier ist, was vor uns liegt:\n• Sie schaffen ein positives und personalisiertes Einkaufserlebnis für unsere Kunden.\n• Dank Ihrer Neugier und Ihrem Interesse an anderen identifizieren Sie ihre wirklichen Bedürfnisse und begleiten sie bei der Suche nach der für ihr Interieur am besten geeigneten Lösung.\n• Sie gehen spontan zu Kunden, stellen die richtigen Fragen, hören aufmerksam zu und schließen den Verkauf erfolgreich ab, damit sie IKEA zufrieden und mit einem Lächeln verlassen.\n• Sie interessieren sich für Einrichtung und Innenarchitektur\n• Sie haben Erfahrung im Verkauf oder Kundenservice.\n• Sie mögen den täglichen Kontakt mit vielen verschiedenen Menschen.\n• Sie sprechen fließend Französisch, gute Englischkenntnisse sind ein Plus, genau wie Computerkenntnisse.\n• Sie arbeiten autonom und kontrollieren das Zeitmanagement.\n\nIhre Verantwortung\n\n• Beteiligen Sie sich aktiv an der Entwicklung des IKEA Shopping-Erlebnisses.\n• Beraten Sie Kunden bei ihren Einkäufen und stellen Sie ihre Zufriedenheit sicher.\n• Kennen Sie alle Dienstleistungen und bieten sie den Besuchern an.\n• Übernehmen Sie Verantwortung für Ihren Einkaufssektor.\n• Arbeiten Sie mit anderen Abteilungen zusammen, um eine positive Gesamtkauferfahrung zu gewährleisten.\n• Arbeiten Sie mit dem Logistikteam zusammen, um die Produktverfügbarkeit sicherzustellen.\n\nDenkst du, das könnte für dich funktionieren?\n\nWie wir bereits angedeutet haben, schätzen wir das Wohlergehen unserer Mitarbeiter.\n\nAlso wollen wir \"Danke\" sagen!\n\nWir bieten als solche an:\n\n• 28 Urlaubstage (basierend auf 100 % Schicht)\n• 8 Wochen bezahlter Elternurlaub für Väter; 20 Wochen bezahlter Elternurlaub für Mütter\n• Sehr attraktive Sozialleistungen\n• 15% Rabatt auf Ihre Einkäufe - in jedem IKEA-Shop in der Schweiz.\n• Möchten Sie lieber im öffentlichen Verkehr arbeiten? Wir decken zwischen 85% und 100% des Preises eines jährlichen Abonnements ab.\n• Freie Parkplätze\n• Unbegrenzter Zugang zur LinkedIn Lernplattform\n• Günstige und ausgewogene Mahlzeiten in unserer Kantine (4,50 CHF für Fleischgerichte und 3,50 CHF für vegetarische Gerichte).\n• Prämien für alle Arbeitnehmer\n\nEs gibt viele Möglichkeiten der Evolution in IKEA. Wir ermutigen und unterstützen unsere Mitarbeiter, verschiedene Rollen auszuprobieren, von einem Job zum anderen zu wechseln oder sogar ins Ausland zu gehen. Bitte reichen Sie den vollständigen Antrag online über unsere Website ein. Wir können jedoch Anträge und Dokumente, die per E-Mail oder Post verschickt werden, nicht berücksichtigen.\n\nDas ist alles auf unserer Seite!\n\nDas war eine Menge Informationen, nicht wahr? Wir würden gerne mehr über Sie erfahren. Klicken Sie einfach auf \"Post Now\" Und los geht's!\n\nAnwendungen werden überprüft, sobald die richtige Person gefunden wird, kann der Prozess beendet werden. Zögern Sie also nicht, sich so schnell wie möglich zu bewerben.",
+        "fr": "Qui tu es\n\nTu crées des expériences d’achat positives et trouves la solution adaptée à nos clients. Ça te parle ? Alors lis la suite.\n\nChez IKEA, nous sommes convaincus que l’on travaille mieux lorsqu’on se sent bien. Nous pensons que les défis sont plus motivants lorsqu’on prend du plaisir à travailler ensemble et à atteindre des objectifs communs.\nNous souhaitons que tu te sentes à l’aise chez nous et que tu puisses te développer, tant sur le plan personnel que professionnel.\n\n• Tu te reconnais dans cette description ? Voici ce qui t’attend :\n• Tu crées une expérience d’achat positive et personnalisée pour nos clients.\n• Grâce à ta curiosité et à ton intérêt pour les autres, tu identifies leurs véritables besoins et les accompagnes dans la recherche de la solution la plus adaptée à leur intérieur.\n• Tu vas spontanément à la rencontre des clients, poses les bonnes questions, en écoutant attentivement et concluant les ventes avec succès, afin qu’ils quittent IKEA satisfaits et avec le sourire.\n• Tu t’intéresses à l’ameublement et à l’aménagement intérieur\n• Tu as de l’expérience dans la vente ou le service clientèle.\n• Tu aimes le contact quotidien avec de nombreuses personnes différentes.\n• Tu parles français couramment, de bonne connaissance en anglais sont un plus, tout comme des connaissances en informatique.\n• Tu travailles de manière autonome et tu maîtrises la gestion du temps.\n\nTes responsabilités\n\n• Prendre part activement à l’élaboration de l’expérience d’achat IKEA.\n• Conseiller les client-e-s lors de leurs achats et assurer leur satisfaction.\n• Connaître l’ensemble des prestations de service et les proposer aux visiteuses et visiteurs.\n• Assumer la responsabilité de ton secteur d’achat.\n• Collaborer avec d’autres départements pour assurer une expérience d’achat globale positive.\n• Travailler avec l’équipe logistique pour garantir la disponibilité des produits.\n\nTu penses que ça pourrait marcher pour toi ?\n\nComme nous l’avons déjà indiqué, nous tenons au bien-être de nos collaborateur-trice-s.\n\nAussi nous tenons à leur dire «merci»!\n\nNous offrons à ce titre:\n\n• 28 jours de vacances (sur la base d’un poste à 100 %)\n• 8 semaines de congé parental rémunéré pour les pères ; 20 semaines de congé parental rémunéré pour les mères\n• Des prestations sociales très attractives\n• Remise de 15 % sur vos achats - dans chaque magasin IKEA en Suisse.\n• Tu préfères venir au travail en transports publics? Nous prenons en charge entre 85 % et 100 % du prix d’un abonnement à l’année.\n• Des possibilités de stationnement gratuit\n• Accès illimité à la plateforme d'apprentissage LinkedIn\n• Des repas à prix avantageux et équilibrés dans notre cantine (4,50 CHF pour les plats à base de viande et 3,50 CHF pour les plats végétariens).\n• Des primes versées à l'ensemble des collaborateurs\n\nIl existe de nombreuses possibilités d'évolution chez IKEA. Nous encourageons et soutenons nos employés à essayer différents rôles, à passer d'une fonction à l'autre ou même de partir à l'étranger. Merci de soumettre le dossier de candidature complet en ligne, via notre site. A noter toutefois que nous ne pouvons pas prendre en compte les candidatures et les documents envoyés par e-mail ou par la poste.\n\nEt voilà, c'est tout de notre côté !\n\nC'était pas mal d'infos, non? On aimerait en savoir plus sur toi. Il suffit de cliquer sur 'Postuler maintenant' et c'est parti!\n\nOn examine les candidatures au fur et à mesure et on peut mettre fin au processus dès qu'on trouve la bonne personne. Alors, n'hésite pas à postuler au plus vite."
       },
       "location": "Aubonne, Vaud",
       "canton": "VD",
       "url": "https://jobs.ikea.com/en/job/aubonne/collaborateur-trice-de-vente-80/24107/104414925408",
       "source": "IKEA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:29:42.276Z",
+      "crawledAt": "2026-12-29T10:31:12.706Z",
       "addressLocality": "Aubonne",
       "postalCode": "1170",
       "addressRegion": "VD",
@@ -3538,9 +3542,10 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.ikea.com/en/job/aubonne/collaborateur-trice-de-vente-80/24107/104414925408",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "collaborateur-trice-de-vente-80-ikea-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "collaborateur-trice-de-vente-80-ikea-ch"
@@ -3552,9 +3557,7 @@
           "collaborateur-trice-de-vente-80-ikea-ch"
         ]
       },
-      "previousSlugs": [
-        "collaborateur-trice-de-vente-80-ikea-ch"
-      ],
+      "firstSeenAt": "2026-10-07T21:12:32.723Z",
       "salaryMin": 58000,
       "salaryMax": 90800,
       "salarySource": "estimated",
@@ -3570,9 +3573,8 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T22:29:42.276Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-07T21:12:32.723Z"
+      "validThrough": "2027-03-28T10:31:12.706Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
