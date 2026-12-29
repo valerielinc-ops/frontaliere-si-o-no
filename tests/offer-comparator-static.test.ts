@@ -39,7 +39,7 @@ async function expectOfferComparator(instant: string, tariffYear: 2026 | 2027) {
     expect(html).toContain(`Confronta offerte di lavoro in Svizzera per frontalieri ${tariffYear} — netto reale CHF/EUR</h1>`);
     expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
     expect(html).toContain(`tariffe ${tariffYear}`);
-    expect(html).toContain('gli scaglioni IRPEF 2026');
+    expect(html).toContain(`gli scaglioni IRPEF ${tariffYear}`);
 
     const today: ComparedJob = { country: 'IT', canton: '', company: '', salary: 35_000, distanceKm: 10,
       travelMinutes: 20, remoteDays: 0, tollsEUR: 0, parking: 0, dailyMeal: 0, monthlyBenefits: 0 };

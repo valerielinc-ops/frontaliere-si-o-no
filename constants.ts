@@ -152,6 +152,7 @@ export const DEFAULT_INPUTS = {
  // Experimental Features
  enableOldFrontierHealthTax: false,
  ssnHealthTaxPercentage: 3,
+ ssnHealthTaxMonthlyEUR: 30,
  // Wealth Tax
  netWealthCHF: 0,
 };

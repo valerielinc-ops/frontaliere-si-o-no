@@ -163,6 +163,7 @@ const TaxCreditCalculator: React.FC = () => {
   spouseWorks,
   childrenAges: normalizeChildrenAges(children),
   creditCapShare: foreignIncomeRatio,
+  taxYear: defaultTicinoCalculatorTaxYear(),
  });
  const irpef = italian.irpefGrossEUR;
  const itDeductions = italian.deductionsEUR;

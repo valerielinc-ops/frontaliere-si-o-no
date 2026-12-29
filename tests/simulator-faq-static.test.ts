@@ -21,13 +21,13 @@ const routes = [
 
 const copy = [
   ['it', 'Quale tariffa usa il calcolatore?', 'Cosa cambia nel 2027 per la tassazione dei nuovi frontalieri?',
-    'scaglioni 2026', 'contributi dipendono dai dati inseriti', 'limiti del salario coordinato LPP seguono l\'edizione applicabile'],
+    'scaglioni 2027', 'scaglioni dello stesso anno', 'contributi dipendono dai dati inseriti', 'limiti del salario coordinato LPP seguono l\'edizione applicabile'],
   ['en', 'Which tariff does the calculator use?', 'What changes in 2027 for the taxation of new cross-border workers?',
-    '2026 IRPEF brackets', 'depend on the inputs', 'LPP coordinated salary limits follow the applicable edition'],
+    '2027 brackets', 'IRPEF brackets of that same year', 'depend on the inputs', 'LPP coordinated salary limits follow the applicable edition'],
   ['de', 'Welchen Tarif verwendet der Rechner?', 'Was ändert sich 2027 bei der Besteuerung neuer Grenzgänger?',
-    'IRPEF-Tarifstufen von 2026', 'Beiträge hängen von den Eingaben ab', 'Grenzen des koordinierten BVG-Lohns gelten die Vorsorgeparameter der jeweils anwendbaren Ausgabe'],
+    'Tarifstufen 2027', 'IRPEF-Tarifstufen desselben Jahres', 'Beiträge hängen von den Eingaben ab', 'Grenzen des koordinierten BVG-Lohns gelten die Vorsorgeparameter der jeweils anwendbaren Ausgabe'],
   ['fr', 'Quel barème utilise le calculateur ?', 'Que change 2027 pour l\'imposition des nouveaux frontaliers ?',
-    'tranches de l’IRPEF de 2026', 'cotisations dépendent des données saisies', 'limites du salaire coordonné LPP suivent l’édition applicable'],
+    'tranches 2027', 'tranches de l’IRPEF de cette même année', 'cotisations dépendent des données saisies', 'limites du salaire coordonné LPP suivent l’édition applicable'],
 ] as const;
 
 interface Question {
@@ -57,8 +57,8 @@ it.each([
     const closeBundle = staticPagesPlugin(destination).closeBundle as () => Promise<void>;
     await closeBundle();
 
-    for (const [i, [locale, calculatorQuestion, taxQuestion, ...fragments]] of copy.entries()) {
-      for (const [paths, question] of [[routes[0], calculatorQuestion], [routes[1], taxQuestion]] as const) {
+    for (const [i, [locale, calculatorQuestion, taxQuestion, calculatorBrackets, taxBrackets, ...fragments]] of copy.entries()) {
+      for (const [paths, question, brackets] of [[routes[0], calculatorQuestion, calculatorBrackets], [routes[1], taxQuestion, taxBrackets]] as const) {
         const html = readFileSync(join(destination, 'dist', paths[i], 'index.html'), 'utf8');
         const document: Document = new JSDOM(html).window.document;
         const faq = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
@@ -69,7 +69,7 @@ it.each([
         const term = Array.from(document.querySelectorAll('dt')).find(item => item.textContent === question);
         const visible = term?.nextElementSibling?.textContent;
         expect(visible, paths[i]).toBe(answer);
-        for (const fragment of fragments) expect(answer, paths[i]).toContain(fragment);
+        for (const fragment of [brackets, ...fragments]) expect(answer, paths[i]).toContain(fragment);
         if (question === taxQuestion) {
           expect(answer).toBe(buildSimulationFaq(locale).find(item => item.q === question)?.a);
           expect(document.querySelectorAll('#fiscal-examples-2026 tbody tr')).toHaveLength(8);

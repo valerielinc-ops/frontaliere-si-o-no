@@ -1,0 +1,1210 @@
+{
+  "schemaVersion": 1,
+  "sourceKey": "schwyz-agenda",
+  "sourceName": "Gemeinde Schwyz — Anlässe",
+  "canton": "SZ",
+  "assembledAt": "2026-12-29T15:46:21.917Z",
+  "events": [
+    {
+      "id": "schwyz-agenda:7422076",
+      "title": "Die Schweiz zwischen Geschichte und Mythos",
+      "startDate": "2014-09-20",
+      "endDate": "2037-12-31",
+      "venue": "Bundesbriefmuseum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7422076",
+      "address": {
+        "street": "Bahnhofstrasse 20",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "10:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Bundesbriefmuseum"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7791946",
+      "title": "Entstehung Schweiz",
+      "startDate": "2019-05-12",
+      "endDate": "2029-07-26",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7791946",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "10:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7422073",
+      "title": "menscheln: Werkpräsentation mit Bruno Steiner und Daniel Steiner",
+      "startDate": "2025-08-10",
+      "endDate": "2026-12-31",
+      "venue": "Verkehrsamt Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7422073",
+      "address": {
+        "street": "Schlagstrasse 82",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "07:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Bruno Steiner"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7933789",
+      "title": "Tourismus. Reiseziel Schweiz",
+      "startDate": "2026-06-20",
+      "endDate": "2027-05-02",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7933789",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "10:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7641016",
+      "title": "Meet the Winemaker: Bodegas Balbas",
+      "startDate": "2026-11-04",
+      "endDate": "2027-11-04",
+      "venue": "SCHULER Vinothek Seewen, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7641016",
+      "address": {
+        "street": "Franzosenstrasse 10",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Schuler St. Jakobskellerei"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7784605",
+      "title": "Nachtschlitteln Handgruobi",
+      "startDate": "2026-12-26",
+      "endDate": "2027-03-06",
+      "venue": "Handgruobi, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7784605",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "18:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Erlebnisregion Mythen"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7936882",
+      "title": "Silvester in Schwyz - Jahreswechsel mit Genuss im Wysse Rössli",
+      "startDate": "2026-12-31",
+      "venue": "Hotel & Restaurant Wysses Rössli, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7936882",
+      "address": {
+        "street": "Hauptplatz 3",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "18:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Hotel Wysses Rössli"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7933792",
+      "title": "Waschächte Volksmusik zum Jahresauftakt!",
+      "startDate": "2027-01-02",
+      "venue": "Hotel & Restaurant Wysses Rössli, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7933792",
+      "address": {
+        "street": "Hauptplatz 3",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Hotel Wysses Rössli"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7936888",
+      "title": "Neujahrskonzert \"Nussbaumer Family Meets SOKS - Barock!\" - Raphael/Seraina/Donat",
+      "startDate": "2027-01-02",
+      "venue": "Kantonsschule Schwyz (Kollegi), Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7936888",
+      "address": {
+        "street": "Kollegiumstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Urs Bamert / Sinfonieorchester Kanton Schwyz / Kammermusik-Vereinigung Accento musicale/Ensemble 4 Clarinets/Bläserensemble DiVent"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7784611",
+      "title": "59. Priis-Chlepfä Schwyz",
+      "startDate": "2027-01-06",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7784611",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "10:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Erlebnisregion Mythen"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7902013",
+      "title": "Rachel Carmen Show",
+      "startDate": "2027-01-08",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7902013",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Rachel Carmen Music"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7919734",
+      "title": "Aateigätä",
+      "startDate": "2027-01-08",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7919734",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Guggenmusiken Schwyz (Rampassä, Urmi-Schlegel, Muota Gnomä, Mythechroser)"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7933795",
+      "title": "Erlebnistheater «À la carte»",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-30",
+      "venue": "Hirschen Pub, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7933795",
+      "address": {
+        "street": "Hinterdorfstrasse 14",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Bote der Urschweiz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7933798",
+      "title": "Erlebnistheater «À la carte»",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-17",
+      "venue": "Hirschen Pub, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7933798",
+      "address": {
+        "street": "Hinterdorfstrasse 14",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Bote der Urschweiz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7742662",
+      "title": "1. Rickenbächler Nüsslerkurs",
+      "startDate": "2027-01-14",
+      "venue": "Schulhaus Mythen, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7742662",
+      "address": {
+        "street": "Bergstrasse 7",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Fasnachtsgesellschaft Rickenbach"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7933804",
+      "title": "Vortrag: Der unsichtbare Feind",
+      "startDate": "2027-01-15",
+      "venue": "Bundesbriefmuseum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7933804",
+      "address": {
+        "street": "Bahnhofstrasse 20",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "17:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Erlebnisregion Mythen"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7856599",
+      "title": "Jubiläumskonzert Familienkapelle Suter",
+      "startDate": "2027-01-16",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7856599",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "17:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Marion Suter"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7933807",
+      "title": "Vortrag: Der unsichtbare Feind",
+      "startDate": "2027-01-16",
+      "venue": "Bundesbriefmuseum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7933807",
+      "address": {
+        "street": "Bahnhofstrasse 20",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "10:15",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Erlebnisregion Mythen"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7530049",
+      "title": "Miss Jemima: Eine Reise durch die Schweiz im Jahr 1863",
+      "startDate": "2027-01-17",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7530049",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7705411",
+      "title": "Der Modeberg Europas: Die Rigi in der Belle Époque",
+      "startDate": "2027-01-24",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7705411",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7655707",
+      "title": "Oldies but Goldies",
+      "startDate": "2027-01-30",
+      "venue": "Pistenrestaurant Grossenboden, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7655707",
+      "address": {
+        "street": "Ibergereggstrasse 37",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "13:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Pistenrestaurant Grossenboden"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7941274",
+      "title": "\"Romeo & Julia - A Story of Love\" - Prokofiews Ballett - SOKS & Luminus Dance T",
+      "startDate": "2027-01-30",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7941274",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Urs Bamert / Sinfonieorchester Kanton Schwyz / Kammermusik-Vereinigung Accento musicale/Ensemble 4 Clarinets/Bläserensemble DiVent"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7655710",
+      "title": "6. Oldschool Skiday",
+      "startDate": "2027-02-06",
+      "venue": "Pistenrestaurant Grossenboden, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7655710",
+      "address": {
+        "street": "Ibergereggstrasse 37",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "09:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Pistenrestaurant Grossenboden"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7815751",
+      "title": "Häxächessel: Fasnachtsparty mit DJ / Kaffeestube mit Ländlerformation",
+      "startDate": "2027-02-06",
+      "venue": "Mehrzweckhalle Seerüti, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7815751",
+      "address": {
+        "street": "Engibergweg 4",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Janine Maria Reichlin"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7919740",
+      "title": "Zeitreise ins Mittelalter mit Äbtissin Mechthild",
+      "startDate": "2027-02-07",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7919740",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7815757",
+      "title": "Häxächessel: Festwirtschaft mit Ländlerformation",
+      "startDate": "2027-02-09",
+      "venue": "Mehrzweckhalle Seerüti, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7815757",
+      "address": {
+        "street": "Engibergweg 4",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "14:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Janine Maria Reichlin"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7655713",
+      "title": "Country-Rock am Berg mit Dusty Lex mit Michi&Pädi",
+      "startDate": "2027-02-13",
+      "venue": "Pistenrestaurant Grossenboden, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7655713",
+      "address": {
+        "street": "Ibergereggstrasse 37",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "13:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Pistenrestaurant Grossenboden"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7705417",
+      "title": "Die Alpen im Kopf: Eine philosophische Reise durch die Tourismusgeschichte",
+      "startDate": "2027-02-14",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7705417",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7530070",
+      "title": "Ferienabenteuer damals und heute",
+      "startDate": "2027-02-21",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7530070",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7655716",
+      "title": "Snow&Rock mit Moretti Crew",
+      "startDate": "2027-02-27",
+      "venue": "Pistenrestaurant Grossenboden, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7655716",
+      "address": {
+        "street": "Ibergereggstrasse 37",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "13:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Pistenrestaurant Grossenboden"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7678363",
+      "title": "Troubadours Tour-zwöierlei singen Matter",
+      "startDate": "2027-03-06",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7678363",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Sutter Product. ions."
+      }
+    },
+    {
+      "id": "schwyz-agenda:7919743",
+      "title": "Zeitreise ins Mittelalter mit Gertrud der Stauffacherin",
+      "startDate": "2027-03-07",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7919743",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7655719",
+      "title": "Frühlings Aprés-Ski mit DJ Mörtel",
+      "startDate": "2027-03-13",
+      "venue": "Pistenrestaurant Grossenboden, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7655719",
+      "address": {
+        "street": "Ibergereggstrasse 37",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "13:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Pistenrestaurant Grossenboden"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7705420",
+      "title": "Tourismus in Krisenzeiten: Von den Weltkriegen bis zur Corona-Pandemie",
+      "startDate": "2027-03-14",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7705420",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7911154",
+      "title": "Gemeinsam Ferien entdecken am Grosselterntag",
+      "startDate": "2027-03-14",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7911154",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7784620",
+      "title": "64. Priis-Chlefele",
+      "startDate": "2027-03-18",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7784620",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "18:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Erlebnisregion Mythen"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7923886",
+      "title": "Ferienabenteuer damals und heute",
+      "startDate": "2027-03-28",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7923886",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7873918",
+      "title": "flowinyou Festival 2027",
+      "startDate": "2027-04-03",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7873918",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "13:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "flowinyou festival"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7705426",
+      "title": "Von der Einsiedler Wallfahrt zum Gratwanderweg Stoos. Fokus: Belle Époque.",
+      "startDate": "2027-04-11",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7705426",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7864171",
+      "title": "Orchester Schwyz-Brunnen: Beethoven-Violinkonzert und Romanze mit Andreas Janke",
+      "startDate": "2027-04-11",
+      "venue": "Pfarrkirche Seewen-Schwyz, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7864171",
+      "address": {
+        "street": "Alte Gasse 19",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "17:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Engadiner Kantorei"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7678366",
+      "title": "Na Bumms mit Barbara Balldini",
+      "startDate": "2027-04-16",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7678366",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "antonia management gmbh"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7539001",
+      "title": "Ferienabenteuer damals und heute",
+      "startDate": "2027-04-18",
+      "venue": "Forum Schweizer Geschichte Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7539001",
+      "address": {
+        "street": "Zeughausstrasse 5",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7902022",
+      "title": "Lauter süss - Musik für Chor und Klavier",
+      "startDate": "2027-04-18",
+      "venue": "Kantonsschule Schwyz (Kollegi), Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7902022",
+      "address": {
+        "street": "Kollegiumstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "17:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "COR der Kammerchor"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7929034",
+      "title": "Gemischter Chor Schwyz - Konzert «Happy Meal»",
+      "startDate": "2027-04-24",
+      "venue": "Kantonsschule Schwyz (Kollegi), Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7929034",
+      "address": {
+        "street": "Kollegiumstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gemischter Chor Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7929037",
+      "title": "Gemischter Chor Schwyz - Konzert «Happy Meal»",
+      "startDate": "2027-04-25",
+      "venue": "Kantonsschule Schwyz (Kollegi), Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7929037",
+      "address": {
+        "street": "Kollegiumstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "17:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gemischter Chor Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7530037",
+      "title": "«Der Flecken Schwyz ist gastlich sauber».",
+      "startDate": "2027-04-29",
+      "venue": "Ital Reding-Haus, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7530037",
+      "address": {
+        "street": "Rickenbachstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Forum Schweizer Geschichte Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7633597",
+      "title": "Urschweizer Abendtrail Schwyz",
+      "startDate": "2027-05-13",
+      "venue": "Schulhaus Mythen, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7633597",
+      "address": {
+        "street": "Bergstrasse 7",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "16:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Verein Klewenalp-Trail"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7873921",
+      "title": "Live-Podcast \"Leadership\" mit Patrick Fischer & Bernhard Heusler",
+      "startDate": "2027-06-02",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7873921",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "20:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "flowinyou festival"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7836319",
+      "title": "Gmeindsfäscht Schwyz 2027",
+      "startDate": "2027-08-27",
+      "endDate": "2027-08-28",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7836319",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "17:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gmeindsfäscht 2027"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7836322",
+      "title": "Gmeindsfäscht Schwyz 2027",
+      "startDate": "2027-08-28",
+      "endDate": "2027-08-29",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7836322",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "11:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gmeindsfäscht 2027"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7836325",
+      "title": "Gmeindsfäscht Schwyz 2027",
+      "startDate": "2027-08-29",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7836325",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "10:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gmeindsfäscht 2027"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7773751",
+      "title": "Fabio Landert - softe Zerstörung",
+      "startDate": "2027-11-20",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7773751",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2026-12-29T15:46:21.917Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "rhc event&management gmbh"
+      }
+    }
+  ]
+}

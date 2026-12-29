@@ -38,6 +38,7 @@ const PARAM_MAP: Record<string, ParamEntry> = {
  // Experimental features
  enableOldFrontierHealthTax: { param: 'tassa-ssn', type: 'boolean' },
  ssnHealthTaxPercentage: { param: 'aliquota-ssn', type: 'number' },
+ ssnHealthTaxMonthlyEUR: { param: 'importo-ssn', type: 'number' },
  // Technical params (included only when changed from defaults)
  avsRate: { param: 'avs', type: 'number' },
  acRate: { param: 'ac', type: 'number' },
