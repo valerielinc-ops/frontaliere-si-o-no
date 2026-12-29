@@ -2687,7 +2687,7 @@ const translations: Record<string, string> = {
  'faq.questions.permits.q5': 'Posso passare da Permesso G a Permesso B?',
  'faq.questions.permits.a5': 'Sì, trasferendo la residenza in Svizzera. Comporta cambiamenti fiscali significativi (tassazione ordinaria vs imposta alla fonte).',
  'faq.questions.permits.q6': 'Quanto tempo serve per ottenere il Permesso G?',
- 'faq.questions.permits.a6': 'Generalmente 2-4 settimane dalla richiesta del datore di lavoro. Serve: contratto di lavoro firmato, documento d\'identità valido, foto formato passaporto. Il datore avvia la procedura presso l\'Ufficio della Migrazione del Cantone.',
+ 'faq.questions.permits.a6': 'Il Canton Ticino non indica un tempo di rilascio. La domanda si presenta online, dopo il controllo del documento d’identità in un posto di Gendarmeria; foto e firma si prendono all’appuntamento comunicato per e-mail. Un cittadino UE/AELS può iniziare a lavorare appena la domanda è stata inviata.',
 
  // ── Salary Quiz ──
  'salaryQuiz.badge': 'Quiz Virale',
@@ -3478,7 +3478,7 @@ Regole:
  'seoContent.confronti.check1': 'LAMal: 14 casse malati a confronto, premi UFSP 2027 per adulti da 26 anni residenti in Italia, senza infortuni, da CHF 306.90/mese',
  'seoContent.confronti.check2': 'Tasso di cambio CHF-EUR in tempo reale via API',
  'seoContent.confronti.check3': 'Confronto costo vita tra 50+ città Svizzera e Italia',
- 'seoContent.confronti.check4': 'Oltre 4.000 offerte di lavoro in {canton} aggiornate settimanalmente',
+ 'seoContent.confronti.check4': 'Offerte di lavoro in {canton} aggiornate ogni giorno',
  'seoContent.confronti.check5': 'Comparazione conti bancari e tassi ipotecari per frontalieri',
 
  'seoContent.fisco.title': 'Fisco e Tasse per Frontalieri Svizzera-Italia',
@@ -3538,7 +3538,7 @@ Regole:
  'seoContent.stats.feature3.title': 'Andamento cambio',
  'seoContent.stats.feature3.desc': 'Storico e trend del tasso di cambio CHF-EUR.',
  'seoContent.stats.check1': '79.000 frontalieri quotidiani monitorati (UST, IV trim. 2025)',
- 'seoContent.stats.check2': 'Oltre 4.000 offerte di lavoro in {canton} tracciate ogni settimana',
+ 'seoContent.stats.check2': 'Offerte di lavoro in {canton} contate ogni giorno',
  'seoContent.stats.check3': 'Statistiche salariali per settore e cantone',
  'seoContent.stats.check4': 'Andamento storico cambio CHF-EUR e dati comunità frontaliera',
 

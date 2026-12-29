@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "universita-insubria-premia-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/universita-insubria-premia-frontalieri/",
-      "ts": "2026-05-08T08:48:35.030Z",
-      "seed": true
-    },
-    {
-      "id": "incendio-gallarate-frontalieri-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/incendio-gallarate-frontalieri-2026/",
-      "ts": "2026-05-08T09:21:13.237Z",
-      "seed": true
-    },
-    {
-      "id": "cardada-cimetta-riapre-bikers-2024",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/cardada-cimetta-riapre-bikers-2024/",
-      "ts": "2026-05-08T09:31:59.961Z",
-      "seed": true
-    },
-    {
-      "id": "frontalieri-ticino-8-maggio-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-ticino-8-maggio-2026/",
-      "ts": "2026-05-08T10:03:48.521Z",
-      "seed": true
-    },
-    {
       "id": "adam-walder-titolo-nazionale-under-14",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/adam-walder-titolo-nazionale-under-14/",
       "ts": "2026-05-08T10:11:06.092Z",
@@ -7441,6 +7417,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
       "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "sospensione-infortuni-lainf",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/sospensione-infortuni-lainf/",
+      "ts": "2026-12-29T04:46:16.537Z",
+      "fbPostId": "951226518080080_122135259525272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "assegno-formazione-apprendistato",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/assegno-formazione-apprendistato/",
+      "ts": "2026-12-29T04:46:22.661Z",
+      "fbPostId": "951226518080080_122135259555272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "ia-timore-lavoro",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/ia-timore-lavoro/",
+      "ts": "2026-12-29T04:46:29.124Z",
+      "fbPostId": "951226518080080_122135259585272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "permesso-g-frontalieri",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/permesso-g-frontalieri/",
+      "ts": "2026-12-29T04:46:35.281Z",
+      "fbPostId": "951226518080080_122135259639272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
     }
   ]
 }

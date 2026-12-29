@@ -1,20 +1,17 @@
 import { currentPensionContent } from '../services/pensionParameters';
 /**
- * Editorial copy for the 4 career quick-win landings × 4 locales (AE-2).
+ * Editorial copy for the 4 career landings × 4 locales.
  *
- * Italian is primary and hand-written (≥800 words each). EN/DE/FR are
- * condensed but complete (≥400 words each — no placeholder copy). Every
- * regulated claim cites the primary source inline:
- *   - Concorsi: concorsi.ti.ch + www4.ti.ch/index.php?id=147427
- *   - Agenzie SECO: vzavg1.admin.ch AVG directory
- *   - Frontalieri CCL / accordo fiscale: AFC / SECO / Ufficio Popolazione TI
- *   - Stage: UST — Ufficio federale di statistica per i numeri salariali
- *     dove applicabile.
+ * Every rule stated here was read on its official source on 2026-12-29: LC/AVG
+ * and its ordinance and fee tariff, CCL Prestito di personale, LORD and the EOC
+ * law, SEM and SPOP, CO, LL, UFSP, INPS, Fondo di garanzia LPP. Durations,
+ * percentages or shares without a public source stay out: when nobody publishes
+ * a figure, the page says so. Numbers that change every year (minimum wages of
+ * temporary work) are not quoted.
  *
- * The copy NEVER claims the SECO agency list is exhaustive — it ships
- * with a disclaimer + link to the SECO register. Similarly the concorsi
- * list is a snapshot with "aggiornato il" timestamp and a pointer to the
- * canonical listing on www4.ti.ch.
+ * The page lists the agencies found in the open listings, never a list of the
+ * licensed ones: that is the SECO register, linked in the sources. The concorsi
+ * list is a snapshot; concorsi.ti.ch is authoritative for the canton.
  */
 
 import type { CareerLocale, CareerLandingId } from './careerLandingsData';
@@ -102,13 +99,7 @@ export interface CareerTemplateBCopy {
   employerGridReplacement?: string;
   /** Section title for the featured jobs (defaults to shell). */
   featuredJobsTitle?: string;
-  /**
-   * Optional one-line subtitle rendered under the featured-jobs section title.
-   * Used for honesty disclaimers on pages where the listed roles are proxies
-   * (e.g. agenzie-lavoro-lugano shows Lugano-area staffing-typical roles, not
-   * jobs actually hosted by SECO agencies — the subtitle says so). Not
-   * rendered when empty.
-   */
+  /** Optional one-line subtitle under the featured-jobs title. Not rendered when empty. */
   featuredJobsSubtitle?: string;
   /** Section title for the employer grid (defaults to shell). */
   employerGridTitle?: string;
@@ -121,9 +112,9 @@ export interface CareerTemplateBCopy {
 const IT_AGENZIE: CareerLandingCopy = {
   title: 'Agenzie del lavoro a Lugano: guida SECO',
   description:
-    'Agenzie del lavoro a Lugano: come verificare l\'autorizzazione SECO, cosa controllare nel contratto interinale, diritti del frontaliere con permesso G.',
+    "Agenzie del lavoro a Lugano e in Ticino: annunci aperti, autorizzazione da verificare, contenuto del contratto e costi vietati.",
   h1: 'Agenzie del lavoro a Lugano: guida per frontalieri',
-  lede: 'A Lugano operano decine di agenzie di collocamento e di prestito di personale, tutte soggette al controllo SECO. Questa guida spiega come riconoscere un\'agenzia autorizzata, cosa deve contenere il contratto che firmi come frontaliere con permesso G, quali sono le principali agenzie attive in città e dove cercare l\'elenco ufficiale aggiornato.',
+  lede: "Prima di firmare con un’agenzia controlla due cose: che sia autorizzata e che cosa c’è scritto nel contratto. Questa guida spiega come si legge il registro della SECO, quali costi un’agenzia può chiederti e quali no, e che cosa cambia se lavori con il permesso G.",
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -135,7 +126,7 @@ const IT_AGENZIE: CareerLandingCopy = {
   sources: [
     {
       label:
-        'Registro SECO AVG — agenzie di collocamento e prestito di personale autorizzate',
+        'SECO — registro delle agenzie di collocamento e prestito di personale autorizzate',
       href: 'https://www.vzavg1.admin.ch/vzavg-verzeichnis-frontend/',
     },
     {
@@ -150,63 +141,60 @@ const IT_AGENZIE: CareerLandingCopy = {
   ],
   sections: [
     {
-      title: 'Come riconoscere un\'agenzia autorizzata SECO',
+      title: "Come riconoscere un’agenzia autorizzata",
       paragraphs: [
-        'In Svizzera il mercato del lavoro interinale è regolato dalla Legge federale sul collocamento (LC) del 6 ottobre 1989 e dalla relativa ordinanza (OC). Ogni agenzia che voglia fare collocamento (match fra candidato e datore di lavoro finale) o prestito di personale (l\'agenzia è il datore di lavoro del lavoratore, che viene "prestato" a un\'azienda utilizzatrice) deve avere un\'autorizzazione cantonale e — per operare oltre i confini del cantone o con candidati esteri — anche un\'autorizzazione federale SECO.',
-        'La SECO mantiene un registro elettronico pubblico di tutte le imprese autorizzate. L\'accesso è libero: si cerca per nome, città o cantone sul portale AVG-Verzeichnis. Se il nome dell\'agenzia che ti contatta non compare nel registro, è un campanello d\'allarme forte — potrebbe trattarsi di un\'attività non autorizzata. Verificare prima di firmare è il primo passo di tutela per qualsiasi frontaliere con permesso G.',
-        'Come frontaliere hai il diritto di chiedere all\'agenzia la copia del numero di autorizzazione SECO (sotto forma di decisione amministrativa) e la conferma che l\'attività coperta sia effettivamente collocamento o prestito di personale. Questo è particolarmente importante se l\'agenzia ti chiede di firmare un contratto interinale: in quel caso è l\'agenzia a essere il tuo datore di lavoro svizzero e a dover applicare il CCL Personalverleih (CCL NAM-FU) nazionale.',
+        "Un’agenzia può fare due cose diverse. Con il collocamento ti presenta a un’azienda, che ti assume direttamente. Con il prestito di personale, cioè il lavoro temporaneo, il contratto lo firmi con l’agenzia, che ti manda a lavorare da un’azienda cliente. Per tutte e due serve un’autorizzazione cantonale, che vale in tutta la Svizzera.",
+        "Quando l’attività riguarda l’estero serve anche l’autorizzazione federale della SECO. È il caso del frontaliere al primo impiego in Svizzera: nel registro cerca un’impresa con attività «transfrontaliera». Un’agenzia con sede in Italia non può invece prestare personale ad aziende in Svizzera.",
+        "Il registro pubblico della SECO si cerca per nome, località o regione. Dice se l’impresa è autorizzata per il collocamento, per il prestito di personale o per entrambi. Non mostra le autorizzazioni revocate: se un’agenzia non compare, chiedile copia dell’autorizzazione prima di firmare.",
       ],
     },
     {
-      title: 'Le principali agenzie attive a Lugano',
+      title: "Quali agenzie cercano personale in Ticino",
       paragraphs: [
-        'A Lugano e nel Sottoceneri operano numerose agenzie autorizzate. Fra i nomi più noti che hanno sede o filiale in città ci sono Adecco, Manpower, Randstad, Kelly Services, Interiman, Sintex, Axxon Services e Trenkwalder. Tutti questi brand sono presenti nel registro SECO AVG e applicano il CCL Personalverleih per il prestito di personale.',
-        'L\'elenco non è esaustivo: oltre ai grandi gruppi internazionali esistono decine di agenzie locali specializzate (sanitario, edilizia, IT, hospitality). Per ottenere la lista completa e sempre aggiornata delle agenzie autorizzate a operare nel Cantone Ticino, la fonte ufficiale è il registro SECO AVG, filtrabile per cantone (TI) e comune. Consigliamo di confrontare sempre due o tre agenzie prima di accettare una missione: le percentuali applicate al salario orario e le condizioni di fine missione possono variare sensibilmente.',
-        'Per i profili sanitari (infermieri, OSS) e industriali (tornitori, elettricisti, operai specializzati) la domanda è particolarmente elevata e le agenzie spesso offrono bonus di ingaggio, copertura spese trasporto e accompagnamento al riconoscimento del titolo. Il suggerimento operativo è: registrarsi contemporaneamente presso più agenzie per massimizzare le opportunità di matching.',
+        "L’elenco qui sopra viene dagli annunci che le agenzie pubblicano a proprio nome per posti in Ticino. Il numero accanto a ogni nome è quello degli annunci aperti. Non è la lista di tutte le agenzie autorizzate: per quella c’è il registro della SECO.",
+        "Puoi iscriverti a più agenzie. Confronta paga oraria, durata della missione e termini di disdetta, e segnati a quali aziende ognuna ha mandato il tuo curriculum: così eviti due candidature per lo stesso posto.",
       ],
     },
     {
-      title: 'Che cosa deve contenere il contratto interinale',
+      title: "Che cosa deve esserci nel contratto di lavoro temporaneo",
       paragraphs: [
-        'Un contratto di prestito di personale in Svizzera deve specificare: salario orario lordo, supplementi per straordinari e notturni, indennità per ferie (almeno 8,33% per chi ha diritto a 4 settimane), tredicesima (proporzionale al tempo lavorato), oneri sociali trattenuti (AVS/AI/IPG 5,3%, AD 1,1%, LPP variabile, LAINF non-professionale), durata minima garantita della missione se prevista.',
-        'Per i frontalieri con permesso G il contratto deve esplicitare l\'applicazione dell\'imposta alla fonte e la ritenuta del contributo di compensazione (per i nuovi frontalieri, disciplinato dall\'accordo fiscale Italia-Svizzera del 23 dicembre 2020 entrato in vigore nel 2024). L\'agenzia è tenuta a consegnare ogni mese il cedolino salariale dettagliato e, a fine anno, la certificazione per la dichiarazione italiana.',
-        'È legittimo chiedere all\'agenzia copia del CCL applicabile (tipicamente il CCL Personalverleih). Se l\'agenzia rifiuta o è evasiva, è un segnale di scarsa trasparenza: la firma di un contratto in Svizzera non è mai una formalità e prima di firmare vanno letti tutti gli articoli, inclusi quelli su tempo di preavviso, trattamento in caso di malattia e fine missione.',
+        "Il contratto va scritto e, salvo urgenze, firmato prima di iniziare. Deve indicare il tipo di lavoro, il luogo e la data d’inizio, la durata o il termine di disdetta, l’orario, il salario con spese e trattenute, le regole per straordinari, malattia, maternità, infortunio e vacanze, e le date di pagamento.",
+        "Per il lavoro temporaneo vale in tutta la Svizzera il contratto collettivo di lavoro (CCL) del prestito di personale. Prevede la tredicesima, 42 ore a settimana, un supplemento del 25 % dalla 45ª ora settimanale e 20 giorni di vacanza l’anno (8,33 % sulla paga oraria), che diventano 25 (10,6 %) fino ai 20 anni e dai 50. I salari minimi cambiano ogni anno e secondo la regione: controlla la tabella in vigore.",
+        "Con un impiego a tempo indeterminato la disdetta è di due giorni lavorativi nei primi tre mesi, di sette giorni dal quarto al sesto mese e di un mese dal settimo.",
       ],
     },
     {
-      title: 'Permesso G e agenzia interinale: cosa cambia',
+      title: "Permesso G e lavoro temporaneo",
       paragraphs: [
-        'Un frontaliere italiano che lavora tramite agenzia interinale in Ticino ha esattamente gli stessi diritti contrattuali di un residente svizzero: stesso CCL, stesso salario orario minimo per professione, stessi supplementi. La differenza è fiscale e assicurativa.',
-        'Dal lato fiscale, il salario è soggetto a imposta alla fonte svizzera; per i nuovi frontalieri (assunti dal 2024 ai sensi del nuovo accordo), si paga circa l\'80% dell\'imposta in Svizzera e il residuo in Italia. Dal lato assicurativo, la LAMal (malattia) può essere opzionata in Italia (diritto di opzione frontalieri); la LAINF (infortuni) è obbligatoria sul lavoro svizzero; il 2° pilastro (LPP) scatta sopra il salario minimo annuo di legge ({pension.lppEntry.dot} CHF nel {pension.year.plain} per l\'anno civile base).',
-        'Il calcolatore stipendio del sito permette di simulare il netto per missioni interinali di durata variabile, integrando tasse, contributi e assicurazioni. Per missioni brevi (< 3 mesi) bisogna fare attenzione agli effetti di soglia sull\'LPP e sulle indennità ferie: molte agenzie applicano lo schema "pay-as-you-go" che include le ferie nel lordo orario — l\'effetto sul netto mensile va considerato a parte.',
+        "Per impieghi fino a tre mesi in un anno civile basta la notifica online: la fa il datore di lavoro, cioè l’agenzia, al più tardi il giorno prima dell’inizio. Oltre i tre mesi serve il permesso G. Dura quanto il contratto, oppure cinque anni se il contratto è a tempo indeterminato o supera un anno.",
+        "Sullo stipendio si trattiene l’imposta alla fonte svizzera. I nuovi frontalieri pagano in Svizzera l’80 % dell’imposta ordinaria e dichiarano lo stipendio anche in Italia, con il credito per l’imposta svizzera. Entro tre mesi dall’inizio scegli l’assicurazione malattia: quella svizzera, oppure l’esenzione da chiedere al Cantone per restare nel servizio sanitario italiano.",
+        "Il secondo pilastro è obbligatorio sopra {pension.lppEntry.dot} CHF l’anno (valore {pension.year.plain}). Con missioni brevi chiedi all’agenzia da quando ti assicura, e se vacanze e tredicesima sono già comprese nella paga oraria: due offerte con la stessa cifra possono valere importi diversi.",
       ],
     },
     {
-      title: 'Errori comuni da evitare',
+      title: "Errori da evitare",
       paragraphs: [
-        'Primo errore: accettare la prima offerta senza confrontarla. In Ticino, per lo stesso profilo (es. operaio specializzato), lo spread fra la migliore e la peggiore agenzia può arrivare al 10-15% del salario orario. Dedicare mezza giornata al confronto vale spesso migliaia di franchi l\'anno.',
-        'Secondo errore: firmare contratti con agenzie non autorizzate, attratti da promesse salariali fuori mercato. Oltre al rischio legale (contratto nullo, salari non versati), c\'è il rischio pratico di non avere copertura LAINF in caso di infortunio — una tegola enorme per un frontaliere senza assicurazione italiana equivalente.',
-        'Terzo errore: accettare "sotto banco" parti di salario in nero per "ottimizzare" le tasse. È illegale sia per il datore sia per il lavoratore; le autorità cantonali fanno controlli incrociati sui cedolini e l\'imposta alla fonte viene ricalcolata d\'ufficio. Il costo di una rettifica è molto superiore al presunto risparmio.',
+        "Pagare quello che non è dovuto. Nel lavoro temporaneo l’agenzia non può chiederti soldi né trattenere una parte del salario. Nel collocamento può chiedere una tassa d’iscrizione di 45 franchi al massimo e, solo se firmi un contratto, una provvigione fino al 5 % del primo salario annuo lordo.",
+        "Firmare senza controllare l’autorizzazione. Con un’agenzia non autorizzata il contratto di lavoro temporaneo è nullo. Il lavoro fatto va pagato lo stesso, ma potresti doverlo far valere tu.",
+        "Accettare una parte del salario in nero. Il lavoro nero è vietato e su quella parte non risultano contributi per la pensione e per la disoccupazione.",
       ],
     },
   ],
   faqs: [
     {
-      question:
-        'Dove trovo l\'elenco ufficiale delle agenzie del lavoro autorizzate a Lugano?',
+      question: "Dove trovo l’elenco ufficiale delle agenzie del lavoro autorizzate a Lugano?",
       answer:
-        'Nel registro SECO AVG pubblico (vzavg1.admin.ch/vzavg-verzeichnis-frontend/), filtrando per cantone TI e Comune Lugano. È l\'unica fonte autoritativa: include sia collocamento sia prestito di personale, con il tipo di autorizzazione e lo stato (attiva / sospesa / revocata).',
+        "Nel registro pubblico della SECO (vzavg1.admin.ch/vzavg-verzeichnis-frontend/), cercando per località o regione. Per ogni impresa dice se è autorizzata per il collocamento, per il prestito di personale o per entrambi, e se può lavorare anche con l’estero.",
     },
     {
-      question:
-        'Posso iscrivermi a più agenzie contemporaneamente come frontaliere?',
+      question: "Posso iscrivermi a più agenzie contemporaneamente come frontaliere?",
       answer:
-        'Sì. Non c\'è esclusiva e molti frontalieri si registrano in 3-5 agenzie per massimizzare le opportunità. Attenzione però a evitare candidature doppie presso la stessa azienda utilizzatrice: alcune agenzie prevedono clausole di "lock-in" di 3-6 mesi su un cliente finale.',
+        "Sì. Tieni però nota delle aziende a cui ognuna manda il tuo curriculum, per non essere proposto due volte per lo stesso posto.",
     },
     {
-      question: 'L\'agenzia può trattenermi parte dello stipendio come commissione?',
+      question: "L’agenzia può trattenermi parte dello stipendio come commissione?",
       answer:
-        'No. La Legge federale sul collocamento vieta espressamente al lavoratore di pagare commissioni all\'agenzia; i costi del servizio sono a carico dell\'azienda utilizzatrice. Se un\'agenzia ti chiede di pagare per ottenere un posto, è illegale.',
+        "Nel lavoro temporaneo no: un accordo che ti chiede soldi o trattenute sul salario è nullo. Se invece l’agenzia ti fa assumere direttamente da un’azienda, può chiederti fino a 45 franchi d’iscrizione e, a contratto firmato, fino al 5 % del primo salario annuo lordo.",
     },
   ],
 };
@@ -227,7 +215,7 @@ const IT_CONCORSI: CareerLandingCopy = {
   description:
     'Concorsi pubblici aperti a Lugano e in Ticino: bandi di Città, EOC, OSC e amministrazione cantonale. Requisiti per frontalieri e scadenze.',
   h1: 'Concorsi pubblici aperti in Ticino: guida',
-  lede: 'L\'Amministrazione cantonale ticinese pubblica ogni anno centinaia di concorsi per profili amministrativi, sanitari, scolastici e tecnici. Questa guida raccoglie i concorsi attualmente aperti, con scadenze, enti coinvolti e link alla scheda ufficiale. Valida anche per frontalieri italiani — molte posizioni sono aperte a candidati con permesso G.',
+  lede: "Questa guida raccoglie i concorsi pubblici aperti in Ticino, con ente, scadenza e link al bando originale. Spiega anche quando può candidarsi un frontaliere e che cosa controllare nel bando.",
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -254,10 +242,10 @@ const IT_CONCORSI: CareerLandingCopy = {
   ],
   sections: [
     {
-      title: 'Come funziona un concorso pubblico cantonale',
+      title: "Come funziona un concorso pubblico cantonale",
       paragraphs: [
-        'Il Cantone Ticino bandisce concorsi pubblici per ogni posizione vacante nell\'Amministrazione cantonale (dipartimenti, sezioni, uffici), nell\'Organizzazione sociopsichiatrica cantonale (OSC), nell\'Ente Ospedaliero Cantonale (EOC) e nei servizi collegati. La procedura è standard: il bando viene pubblicato sul portale concorsi.ti.ch con un numero di riferimento (es. "23/26"), una scadenza di candidatura (tipicamente 3-6 settimane dopo la pubblicazione), requisiti, grado di occupazione e classe salariale.',
-        'La candidatura si inoltra online tramite il portale della Sezione risorse umane (www4.ti.ch/index.php?id=131450). I documenti richiesti sono lettera motivazionale, CV dettagliato, diplomi e certificati di lavoro. Per i profili sanitari serve anche il riconoscimento MEBEKO/SRK del titolo italiano, quando applicabile. Seguono colloquio, eventuali test attitudinali e graduatoria finale.',
+        "I concorsi dell’Amministrazione cantonale sono pubblicati su concorsi.ti.ch, ognuno con un numero di riferimento (per esempio «23/26»), i requisiti, il grado di occupazione, la classe salariale e la scadenza. La legge chiede che il bando resti pubblicato almeno 15 giorni, 8 nei casi urgenti: il tempo per preparare la candidatura può essere poco.",
+        "Ospedali, comuni, scuole universitarie e altri enti hanno procedure proprie. L’Ente Ospedaliero Cantonale (EOC), per esempio, pubblica le offerte e riceve le candidature sul proprio sito. I documenti richiesti sono elencati in ogni bando: di solito lettera, curriculum, diplomi e certificati di lavoro.",
       ],
     },
     {
@@ -268,44 +256,43 @@ const IT_CONCORSI: CareerLandingCopy = {
       ],
     },
     {
-      title: 'Requisiti e idoneità per i frontalieri italiani',
+      title: "Requisiti per i frontalieri italiani",
       paragraphs: [
-        'La maggior parte dei concorsi cantonali è aperta anche a candidati stranieri in possesso dei requisiti formali (diploma equipollente, permesso di lavoro, padronanza della lingua italiana). Per alcune posizioni specifiche (es. procuratori, magistrati, alcune funzioni di polizia) è richiesta la cittadinanza svizzera; la maggior parte dei ruoli amministrativi, sanitari e tecnici è invece accessibile.',
-        'Per un frontaliere italiano con permesso G la procedura è identica a quella di un residente: candidatura online, partecipazione al concorso, eventuale assunzione. Se si viene selezionati, l\'Ufficio Popolazione e Ufficio Migrazione del Cantone gestiscono l\'iter per il permesso di lavoro in parallelo. I requisiti di residenza (es. "residenza nel comprensorio ticinese") sono rari nei concorsi cantonali e di norma non si applicano ai frontalieri.',
-        'Attenzione ai requisiti linguistici: i concorsi cantonali ticinesi sono in italiano e richiedono padronanza scritta e orale. Alcuni bandi specifici (es. funzioni di confine, dogana, unità sanitarie bilingui) possono chiedere anche il tedesco o il francese a livello B2-C1.',
+        "Un cittadino italiano può candidarsi quando il bando non chiede la cittadinanza svizzera o il domicilio in Svizzera o nel Cantone. La cittadinanza svizzera è obbligatoria per le funzioni legate all’esercizio del potere pubblico, e per la nomina il Consiglio di Stato può chiedere il domicilio. Lo dice il bando: leggilo prima di preparare i documenti.",
+        "A parità di requisiti l’EOC dà la precedenza a chi risiede in Ticino o in Svizzera, e la stessa preferenza vale per il personale ausiliario dello Stato. Non è un’esclusione, ma conta sapere che c’è.",
+        "Per le professioni regolamentate, come quelle sanitarie, serve il riconoscimento del titolo italiano. Su recognition.swiss trovi l’ente giusto per la tua professione. Se il bando chiede una lingua nazionale oltre all’italiano, indica il livello e, se lo hai, il certificato.",
       ],
     },
     {
       title: 'Stipendi nell\'Amministrazione cantonale ticinese',
       paragraphs: [
         'L\'Amministrazione cantonale applica la Legge sugli stipendi degli impiegati dello Stato e dei docenti. La scala valida dal 1° gennaio 2026 ha 20 classi, ognuna con 24 aumenti: al 100% e con 13 mensilità va da CHF 41.834 lordi l\'anno (classe 1 senza aumenti) a CHF 228.534 (classe 20 al massimo). La classe 5, per esempio, va da CHF 63.297 a CHF 99.178. La classe di ogni funzione è fissata dal regolamento sulle funzioni e le classificazioni: fa fede quella indicata nel bando (fonte: Sezione delle risorse umane del Cantone Ticino, scala stipendi 2026).',
-        'Il calcolatore del sito permette di simulare il netto partendo dalla classe e scatto indicati nel bando. Per frontalieri, il netto effettivo dipende anche dal chilometraggio dal confine (rilevante per il calcolo IRPEF residuo in Italia ai sensi del nuovo accordo 2020).',
+        "Il calcolatore del sito ti dà il netto partendo dal lordo della classe indicata nel bando. Per un frontaliere il netto dipende anche dal comune in cui abita e da quando ha iniziato a lavorare in Svizzera, perché da questo dipendono le imposte.",
       ],
     },
     {
-      title: 'Come prepararsi al concorso: tempi e strategia',
+      title: "Come preparare la candidatura",
       paragraphs: [
-        'La procedura concorsuale richiede pazienza: fra pubblicazione, scadenza, valutazione dei dossier, colloquio e graduatoria passano in media 3-5 mesi. Per un frontaliere con lavoro in corso, l\'impatto operativo è limitato (solo i colloqui richiedono una giornata in Ticino), ma la preparazione del dossier è impegnativa.',
-        'Suggerimenti pratici: (1) leggere attentamente il bando — i requisiti obbligatori e preferenziali sono sempre distinti; (2) costruire un CV cronologico con dettaglio delle mansioni, non solo dei ruoli; (3) allegare i diplomi con traduzione e, dove richiesto, il riconoscimento MEBEKO/SRK; (4) inviare la candidatura con 2-3 giorni di margine rispetto alla scadenza per evitare problemi tecnici.',
+        "Gli enti non pubblicano un tempo medio tra la scadenza e l’assunzione. Se hai già un lavoro, controlla nel bando la data d’inizio prevista e confrontala con il tuo termine di disdetta.",
+        "Leggi prima i requisiti obbligatori e poi quelli preferenziali, e rispondi a ognuno nella lettera. Nel curriculum descrivi che cosa facevi, non solo il titolo del posto. Allega tutti i documenti richiesti e invia qualche giorno prima della scadenza: una candidatura incompleta o in ritardo può essere scartata.",
       ],
     },
   ],
   faqs: [
     {
-      question:
-        'I concorsi pubblici ticinesi sono aperti ai frontalieri italiani?',
+      question: "I concorsi pubblici ticinesi sono aperti ai frontalieri italiani?",
       answer:
-        'Sì, nella grande maggioranza. Solo alcune funzioni specifiche (magistratura, alcune forze di polizia) richiedono la cittadinanza svizzera. Per tutto il resto (amministrativo, sanitario, tecnico, scolastico) il candidato con permesso G è ammesso a parità di condizioni dei residenti.',
+        "Sì, se il bando non chiede la cittadinanza svizzera o il domicilio in Svizzera o nel Cantone. La cittadinanza è obbligatoria per le funzioni legate al potere pubblico. All’EOC, a parità di requisiti, hanno la precedenza le persone residenti.",
     },
     {
-      question: 'Dove trovo l\'elenco aggiornato dei concorsi aperti?',
+      question: "Dove trovo l’elenco aggiornato dei concorsi aperti?",
       answer:
-        'La fonte ufficiale è www4.ti.ch/index.php?id=147427 per i concorsi generali dell\'Amministrazione cantonale, mentre concorsi.ti.ch contiene le schede di dettaglio. Consigliamo di controllare entrambi i siti ogni 2-4 settimane.',
+        "Per il Cantone su concorsi.ti.ch. L’EOC, i comuni, la SUPSI e l’USI pubblicano le offerte sui propri siti. La tabella di questa pagina raccoglie gli annunci che troviamo ogni giorno su questi portali: prima di candidarti apri sempre il bando originale.",
     },
     {
-      question: 'Quanto dura un processo concorsuale dalla candidatura all\'assunzione?',
+      question: "Quanto dura un concorso, dalla candidatura all’assunzione?",
       answer:
-        'Mediamente 3-5 mesi. Alcuni bandi accelerati (es. infermieri OSC con carenza urgente) possono chiudersi in 6-8 settimane; concorsi dirigenziali richiedono invece 4-6 mesi fra valutazione, colloqui multipli e decisione del Consiglio di Stato.',
+        "Gli enti non pubblicano un tempo. L’unico termine fissato dalla legge cantonale riguarda la pubblicazione del bando: almeno 15 giorni, 8 nei casi urgenti. Se la data d’inizio non è scritta, chiedila al contatto indicato nel bando.",
     },
   ],
 };
@@ -313,9 +300,9 @@ const IT_CONCORSI: CareerLandingCopy = {
 const IT_STAGE: CareerLandingCopy = {
   title: 'Stage a Lugano: guida per frontalieri',
   description:
-    'Stage a Lugano: aziende svizzere aperte a tirocinanti italiani, indennità tipiche in Ticino, contratto e fisco per frontalieri con permesso G.',
+    "Stage a Lugano: offerte aperte, quando basta la notifica online e quando serve il permesso G, paga, contributi e imposte per chi abita in Italia.",
   h1: 'Stage a Lugano: guida per frontalieri e studenti italiani',
-  lede: 'Uno stage in Svizzera è spesso il primo passo verso un contratto a tempo indeterminato. A Lugano, banche, studi legali, società di revisione, aziende tech e amministrazione cantonale offrono stage strutturati con indennità significative. Questa guida spiega come candidarsi, quanto si guadagna, quali sono gli obblighi fiscali per un frontaliere e dove trovare le offerte aperte.',
+  lede: "Uno stage a Lugano segue le regole del lavoro svizzero: contano la durata, la paga scritta nel contratto e dove abiti. Questa guida spiega quando basta la notifica online e quando serve il permesso G, che cosa si trattiene dalla paga e dove cercare i posti aperti.",
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -326,74 +313,72 @@ const IT_STAGE: CareerLandingCopy = {
   sourcesLabel: 'Fonti',
   sources: [
     {
-      label:
-        'Amministrazione cantonale — stage universitari e post-universitari (bando 04/26)',
-      href: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4063",
+      label: 'Cantone Ticino — concorsi e candidature spontanee per stage',
+      href: 'https://www.concorsi.ti.ch/',
     },
     {
-      label:
-        'SECO — Personalfachmann / stagisti e tirocinanti (regolamento)',
-      href: 'https://www.seco.admin.ch/it/lavoro',
+      label: 'SEM — procedura di notifica per impieghi fino a tre mesi',
+      href: 'https://www.sem.admin.ch/it/procedura-di-notifica',
     },
     {
-      label: 'UST — Statistica degli stipendi e indennità di stage',
-      href: 'https://www.bfs.admin.ch/bfs/it/home/statistiche/lavoro-reddito.html',
+      label: 'Cantone Ticino — linee guida sugli stage e il salario minimo',
+      href: 'https://www4.ti.ch/fileadmin/DFE/DE-USML/commissione/Linee_guida_stage.pdf',
     },
   ],
   sections: [
     {
-      title: 'Quanto si guadagna in stage a Lugano',
+      title: "Quanto si guadagna in stage a Lugano",
       paragraphs: [
-        'L\'indennità di stage a Lugano cambia molto da un datore all\'altro e non esiste una statistica pubblica per settore: fa fede l\'importo scritto nel bando o nel contratto e, nei rami con un contratto collettivo, conviene controllarlo. Negli studi legali e notarili il praticantato offre un percorso strutturato verso l\'abilitazione.',
-        'Nell\'Amministrazione cantonale lo stage post-universitario è remunerato secondo la griglia cantonale (bando 04/26) — l\'importo specifico viene comunicato al momento della chiamata. Nel settore industriale e meccanico i tirocini pre-universitari rientrano invece nel sistema svizzero di formazione professionale (apprendistato), con salari regolati dai CCL di settore.',
-        'Attenzione: uno stage non coperto da indennità (gratuito) è legalmente permesso in Svizzera solo se rientra in un curriculum formativo obbligatorio (università, scuola superiore). Fuori da quel perimetro, lo stage va retribuito come lavoro dipendente — se non lo è, configura lavoro nero e va segnalato.',
+        "La paga di uno stage cambia molto da un datore all’altro e non esiste una statistica pubblica per settore: vale l’importo scritto nel bando o nel contratto. Se nel ramo c’è un contratto collettivo, controlla se fissa un minimo anche per gli stagisti.",
+        "In Ticino il salario minimo cantonale non si applica a chi è in stage o in formazione solo se la formazione porta a un certificato ufficiale riconosciuto. Il Cantone ha pubblicato delle linee guida con i criteri che distinguono uno stage vero da un normale posto di lavoro.",
+        "Uno stage non pagato fuori da un percorso di studi va guardato con attenzione. Per il Codice delle obbligazioni, se fai un lavoro che di solito si paga, il contratto di lavoro esiste anche senza firma e il salario è dovuto. Chiedi sempre un accordo scritto con durata, compiti, paga e nome di chi ti segue.",
       ],
     },
     {
-      title: 'Permesso G e stage: i passaggi obbligatori',
+      title: "Permesso G o notifica: che cosa serve",
       paragraphs: [
-        'Un frontaliere italiano che fa stage a Lugano con permesso G (residenza in Italia, rientro almeno settimanale) segue la stessa procedura di un dipendente. Il datore di lavoro annuncia il rapporto all\'Ufficio Migrazione; il permesso G ha validità 5 anni rinnovabile. L\'imposta alla fonte si applica sullo stipendio di stage secondo le tabelle cantonali.',
-        'Durante lo stage sono dovuti contributi AVS/AI/IPG (5,3%), AD (1,1%), LAINF non-professionale (trattenuta del datore). Il 2° pilastro (LPP) scatta solo sopra la soglia minima annuale ({pension.lppEntry.dot} CHF nel {pension.year.plain}): molti stage di durata inferiore a 6 mesi o con indennità modeste restano sotto soglia e non accedono alla LPP, ma è il datore a definire la policy.',
+        "Per uno stage retribuito fino a tre mesi in un anno civile basta la notifica online, che il datore di lavoro fa al più tardi il giorno prima dell’inizio. Oltre i tre mesi serve il permesso G, che dura quanto il contratto o cinque anni se il contratto supera un anno. Devi abitare in uno Stato UE/AELS e rientrare almeno una volta a settimana.",
+        "Dalla paga si trattengono AVS/AI/IPG (5,3 %), assicurazione contro la disoccupazione (1,1 %) e, se lavori almeno otto ore a settimana per lo stesso datore, l’assicurazione per gli infortuni fuori dal lavoro. Il secondo pilastro è obbligatorio solo sopra {pension.lppEntry.dot} CHF l’anno (valore {pension.year.plain}): molti stage restano sotto.",
       ],
     },
     {
-      title: 'Dove trovare stage aperti a Lugano',
+      title: "Dove trovare stage aperti a Lugano",
       paragraphs: [
-        'Oltre al bando cantonale per candidature spontanee (per il 2026 il n. 04/26, con scadenza 31 dicembre 2026), le fonti principali sono i portali aziendali delle banche attive in Ticino (UBS, Julius Baer, BSI), delle società fiduciarie (Deloitte, PwC, EY, KPMG), delle aziende tech (Centro Svizzero di Calcolo Scientifico, Dadi & Associates, software house della Regione Insubria). Anche SUPSI e USI pubblicano regolarmente offerte di stage integrate nei loro corsi.',
-        'Per i frontalieri italiani con esperienza industriale, il network locale conta: molte PMI manifatturiere ticinesi (componentistica, meccanica di precisione, orologeria) offrono stage semi-strutturati non sempre pubblicati online. Candidature spontanee + partecipazione a career day universitari (USI, SUPSI, Università dell\'Insubria) sono strade complementari.',
+        "Qui sopra trovi gli stage che rileviamo a Lugano e dintorni. Il Cantone pubblica ogni anno un bando per candidature spontanee a stage durante e dopo gli studi universitari: cercalo su concorsi.ti.ch.",
+        "USI e SUPSI hanno servizi per la carriera e molti corsi prevedono un tirocinio: se studi lì, comincia da loro. Se studi in Italia, chiedi all’ufficio tirocini della tua università se ha una convenzione con l’azienda e quale copertura assicurativa vale in Svizzera.",
       ],
     },
     {
-      title: 'Dopo lo stage: chances di assunzione',
+      title: "Dopo lo stage",
       paragraphs: [
-        'Statisticamente, in Ticino, oltre la metà degli stage in ambito bancario e di revisione sfocia in un\'offerta di assunzione. Per le PMI industriali la percentuale è più bassa (30-40%) ma in entrambi i casi la qualità della prestazione durante lo stage è il fattore determinante.',
-        'Per un frontaliere italiano, il passaggio stage → contratto indeterminato richiede attenzione al cambio di statuto fiscale: la tassazione passa dall\'essere integralmente alla fonte (per stage brevi) alla disciplina completa dei nuovi frontalieri (imposta alla fonte ridotta in Svizzera e IRPEF in Italia con credito d\'imposta). Il simulatore del sito aiuta a stimare il netto prima di firmare.',
+        "Nessuna fonte pubblica dice quanti stage diventano un’assunzione. Chiedilo al colloquio: quanti stagisti hanno avuto l’anno scorso e quanti sono rimasti. A metà percorso chiedi se è previsto un posto, così hai tempo per cercare altrove.",
+        "Se passi a un contratto di lavoro cambiano la durata del permesso e la paga, e può scattare il secondo pilastro. Le regole fiscali invece restano quelle dei frontalieri: i nuovi pagano in Svizzera l’80 % dell’imposta ordinaria e dichiarano il reddito anche in Italia.",
       ],
     },
     {
-      title: 'Come preparare la candidatura a uno stage a Lugano',
+      title: "Come preparare la candidatura",
       paragraphs: [
-        'La selezione per i programmi di stage strutturati delle banche ticinesi e delle Big Four avviene in media con 3-4 mesi di anticipo rispetto alla data di inizio: per uno stage estivo (giugno-agosto) le finestre di candidatura si aprono a gennaio-febbraio. Per la Kantonsverwaltung il bando 04/26 è sempre aperto durante tutto l\'anno con valutazione continuativa.',
-        'Documenti richiesti tipici: lettera motivazionale breve (massimo una pagina, redatta in italiano per studi / PA e in inglese per banche internazionali), CV con sezione "Formazione" in evidenza, trascrizioni dei voti universitari, un certificato di lingua (CAE, BEC, TOEIC o equivalente) se disponibile, lettere di referenza di professori universitari. Per profili quantitativi (finance, tech) è buona norma allegare un portfolio GitHub o un paper di tesi.',
-        'Preparazione al colloquio: aspettarsi case study quantitativi in banca e consulenza, technical interview in tech, colloqui motivazionali più generali in PA e studi legali. La domanda chiave per ogni frontaliere italiano è "perché proprio il Ticino" — avere una risposta concreta (radici familiari, carriera svizzera di lungo termine, progetto specifico) fa la differenza.',
+        "Le date delle selezioni le decide ogni azienda: controlla la pagina «lavora con noi» e chiedi quando si aprono le candidature per il periodo che ti interessa.",
+        "Nella lettera scrivi in poche righe che cosa studi, che cosa sai già fare e perché quell’azienda. Indica le date in cui sei disponibile e se lo stage è richiesto dal piano di studi. Allega il curriculum, l’elenco degli esami e i certificati di lingua che hai.",
+        "Al colloquio prepara un esempio concreto di qualcosa che hai fatto, anche un progetto universitario, e due domande sui compiti dello stage.",
       ],
     },
   ],
   faqs: [
     {
-      question: 'Quanto dura uno stage tipico a Lugano?',
+      question: "Quanto dura uno stage a Lugano?",
       answer:
-        '3-6 mesi nei settori bancario, fiduciario e IT. Stage nell\'Amministrazione cantonale e nelle università possono arrivare a 12 mesi. Per stage accademici (tesi, ricerca) la durata è quella del progetto.',
+        "Lo decide il datore di lavoro ed è scritto nel contratto. La durata conta anche per i documenti: fino a tre mesi in un anno civile basta la notifica online, oltre serve il permesso G.",
     },
     {
-      question: 'Posso fare stage in Svizzera come studente italiano non laureato?',
+      question: "Posso fare uno stage in Svizzera come studente italiano non laureato?",
       answer:
-        'Sì, se lo stage rientra nel tuo piano di studi italiano (tirocinio curricolare) o se l\'azienda ticinese ti assume con contratto di stage remunerato. In entrambi i casi serve il permesso G.',
+        "Sì, se l’azienda ti accetta e, per un tirocinio previsto dal corso, se l’università è d’accordo. Per uno stage retribuito fino a tre mesi il datore di lavoro fa la notifica online; oltre serve il permesso G.",
     },
     {
-      question: 'Lo stage a Lugano è tassato in Italia o in Svizzera?',
+      question: "Lo stage a Lugano è tassato in Italia o in Svizzera?",
       answer:
-        'L\'indennità di stage segue le regole dei frontalieri: imposta alla fonte in Svizzera e, per i nuovi frontalieri, tassazione anche in Italia con credito d\'imposta. Per stage inferiori a 3 mesi alcune regole specifiche possono applicarsi — verificare con il commercialista.',
+        "Di regola la Svizzera trattiene l’imposta alla fonte sulla paga. Se sei un nuovo frontaliere la dichiari anche in Italia, con il credito per l’imposta svizzera. Per uno stage breve o senza rientri regolari chiedi a un commercialista o a un patronato.",
     },
   ],
 };
@@ -401,9 +386,9 @@ const IT_STAGE: CareerLandingCopy = {
 const IT_CONTRATTI: CareerLandingCopy = {
   title: 'Contratti lavoro frontalieri: guida CCL',
   description:
-    'Contratti di lavoro per frontalieri in Ticino: CCL per settore, imposta alla fonte, ferie, malattia, tredicesima e LPP, clausole da controllare.',
+    "Contratto di lavoro svizzero per frontalieri: prova, disdetta, vacanze, straordinari, malattia, secondo pilastro, contratto collettivo e imposte.",
   h1: 'Contratti di lavoro per frontalieri: guida al CCL e all\'accordo fiscale',
-  lede: 'Firmare un contratto di lavoro svizzero come frontaliere italiano richiede di conoscere il CCL di riferimento, le regole fiscali (nuovo accordo 2020 in vigore dal 2024), i diritti su ferie, malattia, tredicesima e LPP. Questa guida riepiloga che cosa è obbligatorio per legge, che cosa è CCL e che cosa è negoziabile individualmente.',
+  lede: "Prima di firmare un contratto svizzero conviene sapere che cosa fissa la legge, che cosa aggiunge il contratto collettivo del settore e che cosa puoi trattare tu. Questa guida mette in fila le clausole da leggere e le regole che valgono per chi abita in Italia.",
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -426,9 +411,16 @@ const IT_CONTRATTI: CareerLandingCopy = {
       href: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it',
     },
     {
-      label:
-        'SECO — Condizioni di lavoro e CCL',
-      href: 'https://www.seco.admin.ch/it/lavoro',
+      label: 'SECO — contratti collettivi di obbligatorietà generale, Confederazione',
+      href: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione',
+    },
+    {
+      label: 'SECO — contratti collettivi di obbligatorietà generale, Ticino',
+      href: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-ticino',
+    },
+    {
+      label: 'UFSP — assicurazione malattia dei frontalieri',
+      href: 'https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera',
     },
     {
       label:
@@ -438,63 +430,62 @@ const IT_CONTRATTI: CareerLandingCopy = {
   ],
   sections: [
     {
-      title: 'Il CCL: cosa significa e perché è così importante',
+      title: "Il contratto collettivo: quando vale per te",
       paragraphs: [
-        'In Svizzera il Contratto Collettivo di Lavoro (CCL) è un accordo fra associazioni di categoria e sindacati che fissa le condizioni minime per un intero settore (edilizia, alberghiero, pulizie, metalmeccanico, sanità, prestito di personale). Una volta dichiarato di "obbligatorietà generale" (AOG), il CCL si applica a tutti i lavoratori del settore, anche a quelli non iscritti al sindacato — e include pienamente i frontalieri.',
-        'Per un frontaliere italiano, conoscere il CCL del proprio settore è cruciale: il CCL definisce il salario minimo orario/mensile, le ore settimanali, i supplementi per straordinari, la durata del preavviso, le ferie minime, le indennità per lavoro notturno e festivo. Il contratto individuale può essere più favorevole del CCL, ma mai meno favorevole. In caso di dubbio, il testo del CCL prevale.',
-        'I principali CCL applicabili ai frontalieri in Ticino sono: CCL Personalverleih (prestito di personale), CCL Edilizia Principale Ticino, CCL Alberghiero-Ristorazione Svizzera, CCL MEM (metalmeccanico), CCL EOC (ospedaliero pubblico), CCL Cliniche Private Ticinesi, CCL Case Anziani Ticino. Per settori senza CCL obbligatorio si applica direttamente il Codice delle obbligazioni (CO).',
+        "Il contratto collettivo di lavoro (CCL) è un accordo tra datori di lavoro e sindacati che fissa le condizioni minime di un settore: salari, orario, vacanze, supplementi, disdetta. Quando è dichiarato di obbligatorietà generale vale per tutte le aziende e i lavoratori del settore, frontalieri compresi, anche se il contratto non lo nomina.",
+        "Il tuo contratto può essere più favorevole del CCL, non meno favorevole. Hanno contratti collettivi, per esempio, il prestito di personale, l’edilizia, gli alberghi e ristoranti e l’industria metalmeccanica; ospedali e cliniche hanno spesso accordi propri, validi per chi li ha firmati.",
+        "Gli elenchi aggiornati dei CCL obbligatori, federali e ticinesi, sono sul sito della SECO. Dove non c’è un CCL valgono il Codice delle obbligazioni, la legge sul lavoro e, in Ticino, il salario minimo cantonale.",
       ],
     },
     {
-      title: 'Il nuovo accordo fiscale Italia-Svizzera dal 2024',
+      title: "Le imposte: che cosa cambia tra vecchi e nuovi frontalieri",
       paragraphs: [
-        'L\'accordo fiscale del 23 dicembre 2020, entrato in vigore il 17 luglio 2023 e operativo dal 1° gennaio 2024, distingue fra "vecchi frontalieri" (frontalieri fiscali che hanno lavorato in GR, TI o VS al 17 luglio 2023 o tra il 31 dicembre 2018 e quella data) e "nuovi frontalieri". I vecchi mantengono la tassazione esclusiva in Svizzera (100% imposta alla fonte, nessuna doppia imposizione); i nuovi sono in tassazione concorrente: pagano in Svizzera fino all\'80% dell\'imposta alla fonte ordinaria e dichiarano il reddito in Italia con credito per l\'imposta svizzera, entro la quota di IRPEF proporzionale.',
-        'Il telaio di calcolo è complesso: per un nuovo frontaliere con stipendio lordo 80.000 CHF, l\'imposta alla fonte svizzera può essere circa 7.200 CHF (variabile per cantone e situazione familiare); IRPEF e addizionali sono circa 22.000 EUR; dopo il credito d\'imposta il frontaliere versa circa 16.000 EUR in Italia, secondo il calcolatore del sito. La pressione fiscale totale può variare del 5-12% fra vecchio e nuovo regime.',
-        'Il calcolatore del sito tiene conto di questo meccanismo per i nuovi frontalieri, integrando cambio CHF/EUR, tabelle cantonali, contributi sociali, spese forfettarie e credito d\'imposta. È essenziale simulare prima di firmare un nuovo contratto: la differenza fra nuovo e vecchio regime può incidere decisamente sulla convenienza dell\'offerta.',
+        "L’accordo tra Italia e Svizzera del 23 dicembre 2020 si applica dal 1° gennaio 2024. I «vecchi frontalieri» hanno lavorato come frontalieri in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e abitano in un comune entro 20 km dal confine: sul salario pagano le imposte solo in Svizzera.",
+        "I «nuovi frontalieri» pagano in Svizzera l’80 % dell’imposta alla fonte ordinaria e dichiarano lo stipendio anche in Italia, dove si scala l’imposta svizzera entro i limiti del credito d’imposta. A parità di lordo il loro netto è di solito più basso.",
+        "La differenza dipende da stipendio, famiglia e comune di residenza, quindi una percentuale unica non esiste. Inserisci i tuoi dati nel calcolatore prima di rispondere a un’offerta e confronta il netto, non il lordo.",
       ],
     },
     {
-      title: 'Clausole contrattuali da controllare prima di firmare',
+      title: "Clausole da controllare prima di firmare",
       paragraphs: [
-        'Prima di firmare un contratto svizzero, controlla: (1) salario lordo annuo o orario + numero di mensilità (12 o 13); (2) grado di occupazione (100%, 80%, ecc.) e se è flessibile; (3) tempo di prova (massimo 3 mesi per legge, tipicamente 1-3) e preavviso in prova (7 giorni); (4) preavviso ordinario (per legge 1 mese nel primo anno di servizio, 2 dal secondo al nono, 3 dal decimo; molti CCL fissano 3 mesi già dal primo anno); (5) ferie minime (4 settimane per legge, 5 per molti CCL, 6 dopo i 50 anni in diversi settori).',
-        '(6) Tredicesima: il CO non la impone, ma la maggior parte dei CCL svizzeri sì; verifica che sia prevista. (7) Ore settimanali: massimo legale 45 o 50 ore (dipende dal settore); molti CCL fissano 40-42. (8) Supplementi per straordinari, notturni, festivi: variano per CCL. (9) Malattia: il CO prevede un minimo legale scalare, ma quasi tutti i CCL obbligano il datore a stipulare un\'assicurazione collettiva perdita di guadagno (PGM) al 80-90% del salario per 720-730 giorni.',
-        '(10) 2° pilastro (LPP): obbligatorio sopra {pension.lppEntry.dot} CHF lordi annui; controllare che il datore trattenga e versi la quota del dipendente. (11) Non-concorrenza post-contrattuale: se presente, deve essere geograficamente e temporalmente circoscritta; clausole troppo larghe sono nulle. (12) Clausole di rimborso formazione (es. restituire corsi se si lascia entro 2 anni): leggere con attenzione, possono costare decine di migliaia di franchi.',
+        "Paga e orario: (1) salario lordo annuo, mensile o orario e numero di mensilità, perché la tredicesima è dovuta solo se la prevedono il contratto o il CCL; (2) percentuale di impiego e ore a settimana, con un massimo di legge di 45 o 50 ore secondo l’attività; (3) straordinari: per il Codice delle obbligazioni si pagano con un supplemento del 25 % o si recuperano, salvo un diverso accordo scritto.",
+        "Prova e disdetta: (4) il primo mese è di prova e può arrivare a tre se è scritto, con sette giorni di disdetta; (5) dopo la prova la disdetta segue l’anzianità, per legge 1 mese nel primo anno di servizio, 2 dal secondo al nono, 3 dal decimo, sempre per la fine di un mese; contratto e CCL possono fissare termini diversi.",
+        "Assenze: (6) almeno quattro settimane di vacanza l’anno, cinque fino ai 20 anni compiuti; (7) in caso di malattia il datore paga il salario per un tempo limitato, almeno tre settimane nel primo anno. Molti contratti prevedono al suo posto un’assicurazione d’indennità giornaliera: guarda la percentuale, la durata e da quale giorno paga.",
+        "Clausole che restano dopo: (8) il divieto di concorrenza vale solo se è scritto e se hai avuto accesso a clienti o segreti; deve essere limitato e di regola non supera tre anni; (9) se il datore ti paga un corso, leggi quanto dovresti restituire e fino a quando; (10) il secondo pilastro è obbligatorio sopra {pension.lppEntry.dot} CHF l’anno: chiedi quanto versa il datore, perché può pagare più della metà.",
       ],
     },
     {
-      title: 'Diritti specifici dei frontalieri',
+      title: "Assicurazione malattia, disoccupazione e pensione",
       paragraphs: [
-        'Oltre ai diritti del CCL, il frontaliere italiano ha alcune tutele specifiche: diritto di opzione LAMal (l\'obbligo di assicurazione sanitaria svizzera può essere sostituito dall\'iscrizione al SSN italiano, usando il modulo S1); tassazione della retribuzione di fine rapporto con regole specifiche (trattamento del 2° pilastro al momento del ritiro); accesso al Fondo Nazionale Assicurazione Disoccupazione svizzero (DI) anche per i frontalieri che lavorano in Svizzera.',
-        'In caso di licenziamento, il frontaliere italiano richiede l\'indennità di disoccupazione in Italia (NASpI) secondo il principio del paese di residenza, ma il calcolo si basa sugli ultimi salari svizzeri. Il PD U1 certifica i periodi assicurativi e lavorativi svizzeri: non trasferisce i contributi. Il PD U2 riguarda invece l’esportazione di prestazioni durante la ricerca di lavoro all’estero, una procedura distinta. È una procedura spesso complessa: in caso di dubbio, contattare i sindacati OCST o UNIA (hanno sedi ticinesi ed esperienza specifica sul segmento frontalieri).',
+        "Entro tre mesi dall’inizio del lavoro scegli l’assicurazione malattia. Se vuoi restare nel servizio sanitario italiano devi chiedere l’esenzione al Cantone in cui lavori: in Ticino all’Istituto delle assicurazioni sociali. Il modulo S1 serve nel caso opposto, cioè a chi si assicura in Svizzera e abita in Italia.",
+        "Se perdi il lavoro, l’indennità di disoccupazione si chiede in Italia all’INPS. Si calcola sulla retribuzione svizzera, entro il massimale della NASpI. Il PD U1 certifica i periodi assicurativi e lavorativi svizzeri e lo rilascia una cassa di disoccupazione svizzera: non trasferisce i contributi. Il PD U2 riguarda invece l’esportazione di prestazioni durante la ricerca di lavoro all’estero, una procedura distinta.",
+        "Quando lasci la Svizzera per l’Italia, la parte obbligatoria del secondo pilastro resta su un conto o una polizza di libero passaggio finché in Italia sei assicurato per obbligo. La parte sovraobbligatoria si può incassare.",
       ],
     },
     {
-      title: 'Errori frequenti nella negoziazione',
+      title: "Errori frequenti quando si tratta",
       paragraphs: [
-        'Primo errore: valutare solo il lordo senza simulare il netto. Per un nuovo frontaliere lo spread lordo-netto è significativamente più ampio che per un vecchio frontaliere. Stesso lordo, netto sensibilmente diverso.',
-        'Secondo errore: accettare clausole di non-concorrenza eccessive. In Svizzera la giurisprudenza tutela il lavoratore quando la clausola è sproporzionata (es. divieto oltre i 12 mesi, oltre il settore, oltre il raggio di 100 km dal posto); firmare però senza negoziare lascia un\'ipoteca.',
-        'Terzo errore: ignorare la componente 2° pilastro. Per un frontaliere con 15-20 anni di carriera svizzera, il capitale LPP al momento del ritiro può superare i 200.000 CHF; trascurarlo nella valutazione dell\'offerta significa sottostimare il compenso totale del 10-15%.',
+        "Guardare solo il lordo. Con lo stesso lordo un vecchio e un nuovo frontaliere prendono netti diversi, e contano anche le mensilità, le ore e quanto il datore versa per il secondo pilastro.",
+        "Firmare un divieto di concorrenza senza leggerlo. Un giudice può ridurre un divieto eccessivo, ma è meglio chiedere prima di limitarne durata, zona e attività. Se il datore ti licenzia senza un motivo dato da te, il divieto cade.",
+        "Accontentarsi delle promesse a voce. Bonus, aumento dopo la prova, giorni di lavoro da casa e corsi pagati vanno scritti nel contratto o in un allegato.",
       ],
     },
   ],
   faqs: [
     {
-      question:
-        'Sono un nuovo frontaliere: posso scegliere di essere tassato solo in Svizzera?',
+      question: "Sono un nuovo frontaliere: posso scegliere di essere tassato solo in Svizzera?",
       answer:
-        'No. Il regime dei "vecchi frontalieri" (tassazione esclusiva in Svizzera) vale solo per chi rientra nell\'articolo 9: attività frontaliera in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e residenza in un comune entro 20 km dal confine. Per i nuovi la Svizzera trattiene fino all\'80% dell\'imposta alla fonte e l\'Italia tassa il reddito con credito d\'imposta.',
+        "No. L’imposizione solo in Svizzera vale per chi ha lavorato come frontaliere in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e abita in un comune entro 20 km dal confine. Per i nuovi la Svizzera trattiene l’80 % dell’imposta alla fonte ordinaria e l’Italia tassa il reddito con il credito d’imposta.",
     },
     {
-      question:
-        'Il mio contratto svizzero non menziona il CCL: come faccio a sapere se ne ho uno?',
+      question: "Il mio contratto svizzero non menziona il CCL: come faccio a sapere se ne ho uno?",
       answer:
-        'I CCL di obbligatorietà generale si applicano d\'ufficio anche se il contratto non li cita. Verifica sulla pagina SECO "CCL dichiarati di obbligatorietà generale" per cantone e settore. In caso di dubbio, contatta OCST o UNIA — la consulenza base è gratuita per iscritti.',
+        "Un CCL di obbligatorietà generale vale anche se il contratto non lo cita. Cerca il tuo settore negli elenchi della SECO, uno federale e uno per il Ticino, oppure chiedilo per iscritto al datore di lavoro o a un sindacato.",
     },
     {
-      question:
-        'Se mi licenziano ho diritto alla NASpI italiana anche se lavoravo in Svizzera?',
+      question: "Se mi licenziano ho diritto alla NASpI italiana anche se lavoravo in Svizzera?",
       answer:
-        'Sì. Come frontaliere residente in Italia con lavoro in Svizzera, in caso di disoccupazione la prestazione è erogata dall\'INPS sulla base degli ultimi salari svizzeri convertiti. Serve il modulo U1 dell\'autorità cantonale per certificare i periodi contributivi.',
+        "Sì, se rispetti i requisiti: chi abita in Italia chiede l’indennità all’INPS, che la calcola sulla retribuzione svizzera entro il massimale. Il documento U1, che attesta i periodi di lavoro, lo rilascia una cassa di disoccupazione svizzera.",
     },
   ],
 };
@@ -507,7 +498,7 @@ const IT_COPY: Record<CareerLandingId, CareerLandingCopy> = {
 };
 
 // ─────────────────────────────────────────────────────────────────
-// EN / DE / FR — condensed ≥400-word variants
+// EN / DE / FR — condensed variants
 // Each covers the same IT structure: context, who is concerned, key data,
 // sources cited. No placeholder / "coming soon" strings.
 // ─────────────────────────────────────────────────────────────────
@@ -590,90 +581,90 @@ const META_BY_LOCALE_AND_ID: Record<
     'agenzie-lavoro-lugano': {
       title: 'Staffing agencies in Lugano: SECO guide',
       description:
-        'Staffing agencies in Lugano: how to verify SECO authorisation, what to check in a temporary contract, and permit G cross-border worker rights.',
+        "Staffing agencies in Lugano and Ticino: open listings, how to check the licence, what the contract must contain and which fees are not allowed.",
       h1: 'Staffing agencies in Lugano: a cross-border worker guide',
-      lede: 'Dozens of staffing and placement agencies operate in Lugano, all supervised by SECO. This guide explains how to recognise an authorised agency, what a temporary-work contract must state for an Italian cross-border worker on permit G, which are the main brands with a Lugano branch, and where to find the official, always-up-to-date SECO list.',
+      lede: "Before you sign with an agency, check two things: that it is licensed and what the contract says. This guide explains how to read the SECO register, which fees an agency may and may not charge you, and what changes if you work with a G permit.",
     },
     'concorsi-pubblici-lugano': {
       title: 'Public-sector jobs in Ticino: guide',
       description:
         'Open public-sector jobs in Lugano and Canton Ticino: nurses, administrative staff, assistant doctors, interns. Requirements and deadlines.',
       h1: 'Open public-sector jobs in Ticino: guide',
-      lede: 'The Ticino cantonal administration publishes hundreds of competitions per year for administrative, healthcare, school and technical roles. This guide lists the currently open ones, with deadlines, hiring bodies and application links. Most roles are open to Italian cross-border workers with permit G.',
+      lede: "This guide lists the open public-sector notices in Ticino, with employer, deadline and a link to the original notice. It also explains when a cross-border worker can apply and what to check in the notice.",
     },
     'stage-lugano': {
       title: 'Internships in Lugano: guide',
       description:
-        'Internships in Lugano: Swiss employers open to Italian trainees, typical stipends in Ticino, contract and tax rules for permit G holders.',
+        "Internships in Lugano: open positions, when the online notification is enough and when you need a G permit, pay, contributions and tax.",
       h1: 'Internships in Lugano: a guide for Italian students',
-      lede: 'A Swiss internship often is the first step to a permanent contract. In Lugano banks, law firms, audit firms, tech companies and the cantonal administration offer structured internships with meaningful stipends. This guide explains how to apply, how much you earn, the tax aspects for cross-border workers and where to find open offers.',
+      lede: "An internship in Lugano follows Swiss employment rules: what counts is its length, the pay written in the contract and where you live. This guide explains when the online notification is enough and when you need a G permit, what is deducted from your pay and where to find open positions.",
     },
     'contratti-lavoro-frontalieri': {
       title: 'Cross-border contracts: CCL & tax guide',
       description:
-        'Cross-border employment contracts in Ticino: collective agreements by sector, source tax, vacation, sick leave, 13th salary, LPP and clauses to check.',
+        "Swiss employment contracts for cross-border workers: trial period, notice, holidays, overtime, sickness, second pillar, collective agreements and tax.",
       h1: 'Cross-border employment contracts: guide to collective agreements and the tax treaty',
-      lede: 'Signing a Swiss employment contract as an Italian cross-border worker means understanding the relevant collective agreement (CCL), the tax rules under the new 2020 treaty in force since 2024, and your rights on vacation, sick leave, 13th salary and pension. This guide summarises what is mandatory by law, what is set by CCL and what is individually negotiable.',
+      lede: "Before you sign a Swiss contract, it helps to know what the law sets, what the sector’s collective agreement adds and what you can negotiate yourself. This guide goes through the clauses to read and the rules that apply if you live in Italy.",
     },
   },
   de: {
     'agenzie-lavoro-lugano': {
       title: 'Personalvermittlung Lugano: SECO',
       description:
-        'Personalverleih und Stellenvermittlung in Lugano: SECO-Autorisierung prüfen, Temporärvertrag-Checkliste, Rechte für Grenzgänger mit G-Bewilligung.',
+        "Personalvermittler in Lugano und im Tessin: offene Anzeigen, Bewilligung prüfen, was im Vertrag stehen muss und welche Gebühren nicht erlaubt sind.",
       h1: 'Personalvermittler in Lugano: Grenzgänger-Leitfaden',
-      lede: 'Dutzende Personalverleih- und Vermittlungsfirmen sind in Lugano tätig, alle SECO-beaufsichtigt. Dieser Leitfaden erklärt, wie man eine autorisierte Firma erkennt, was ein Temporärvertrag für italienische Grenzgänger enthalten muss, welche grossen Marken eine Lugano-Filiale haben und wo die offizielle, immer aktuelle SECO-Liste zu finden ist.',
+      lede: "Bevor Sie bei einer Agentur unterschreiben, prüfen Sie zwei Dinge: ob sie bewilligt ist und was im Vertrag steht. Dieser Leitfaden erklärt, wie man das SECO-Verzeichnis liest, welche Gebühren eine Agentur verlangen darf und was mit einer G-Bewilligung anders ist.",
     },
     'concorsi-pubblici-lugano': {
       title: 'Öffentliche Stellen Tessin: Leitfaden',
       description:
         'Offene öffentliche Stellen in Lugano und im Kanton Tessin: Pflege, Verwaltung, Assistenzärzte, Praktika. Anforderungen und Bewerbungsfristen.',
       h1: 'Offene öffentliche Stellen im Tessin: Leitfaden',
-      lede: 'Die Tessiner Kantonsverwaltung schreibt jedes Jahr Hunderte von Concorsi aus: Verwaltung, Pflege, Schule, Technik. Dieser Leitfaden listet die aktuell offenen Stellen mit Fristen, Vergabestellen und Bewerbungslinks. Die meisten Rollen sind auch für italienische Grenzgänger mit G-Bewilligung zugänglich.',
+      lede: "Dieser Leitfaden sammelt die offenen öffentlichen Ausschreibungen im Tessin mit Arbeitgeber, Frist und Link zur Originalausschreibung. Er erklärt auch, wann sich Grenzgänger bewerben können und worauf Sie in der Ausschreibung achten.",
     },
     'stage-lugano': {
       title: 'Praktikum in Lugano: Leitfaden',
       description:
-        'Praktikum in Lugano: Schweizer Unternehmen für italienische Praktikanten, übliche Vergütungen im Tessin, Vertrag und Steuern mit G-Bewilligung.',
+        "Praktikum in Lugano: offene Stellen, wann die Online-Meldung genügt und wann es die G-Bewilligung braucht, Lohn, Abzüge und Steuern.",
       h1: 'Praktikum in Lugano: Leitfaden für italienische Studierende',
-      lede: 'Ein Praktikum in der Schweiz ist oft der erste Schritt zu einer Festanstellung. In Lugano bieten Banken, Anwaltskanzleien, Treuhand- und IT-Firmen sowie die Kantonsverwaltung strukturierte Praktika mit spürbarer Vergütung. Dieser Leitfaden zeigt, wie man sich bewirbt, wie viel man verdient, die Steueraspekte für Grenzgänger und wo offene Stellen zu finden sind.',
+      lede: "Für ein Praktikum in Lugano gelten die Schweizer Arbeitsregeln: Es zählen die Dauer, der Lohn im Vertrag und Ihr Wohnort. Dieser Leitfaden erklärt, wann die Online-Meldung genügt und wann es die G-Bewilligung braucht, was vom Lohn abgezogen wird und wo offene Stellen zu finden sind.",
     },
     'contratti-lavoro-frontalieri': {
       title: 'Grenzgänger-Verträge: GAV & Steuern',
       description:
-        'Arbeitsverträge für Grenzgänger im Tessin: GAV pro Sektor, Quellensteuer, Ferien, Krankheit, 13. Monatslohn, BVG und zu prüfende Klauseln.',
+        "Schweizer Arbeitsvertrag für Grenzgänger: Probezeit, Kündigung, Ferien, Überstunden, Krankheit, zweite Säule, GAV und Steuern.",
       h1: 'Grenzgänger-Arbeitsverträge: Leitfaden zu GAV und Steuerabkommen',
-      lede: 'Einen Schweizer Arbeitsvertrag als italienischer Grenzgänger zu unterzeichnen heisst, den geltenden Gesamtarbeitsvertrag (GAV), die Besteuerung nach dem neuen Abkommen von 2020 und die Rechte auf Ferien, Krankheit, 13. Monatslohn und BVG zu kennen. Dieser Leitfaden fasst zusammen, was gesetzlich zwingend ist, was GAV-geregelt ist und was individuell verhandelbar bleibt.',
+      lede: "Vor der Unterschrift lohnt es sich zu wissen, was das Gesetz festlegt, was der Gesamtarbeitsvertrag (GAV) der Branche ergänzt und was Sie selbst aushandeln können. Dieser Leitfaden geht die wichtigen Klauseln durch und erklärt die Regeln für Personen mit Wohnsitz in Italien.",
     },
   },
   fr: {
     'agenzie-lavoro-lugano': {
-      title: "Agences d'intérim Lugano: liste SECO",
+      title: "Agences d'intérim à Lugano: guide SECO",
       description:
-        "Agences de placement et d'intérim à Lugano : vérifier l'autorisation SECO, contrôler un contrat temporaire, droits des frontaliers avec permis G.",
+        "Agences d’intérim et de placement à Lugano et au Tessin : annonces ouvertes, autorisation à vérifier, contenu du contrat et frais interdits.",
       h1: "Agences d'intérim à Lugano: guide pour frontaliers",
-      lede: "Des dizaines d'agences de placement et d'intérim opèrent à Lugano, toutes sous supervision SECO. Ce guide explique comment reconnaître une agence autorisée, ce qu'un contrat temporaire doit contenir pour un frontalier italien avec permis G, quelles sont les principales marques présentes à Lugano et où trouver la liste officielle SECO toujours à jour.",
+      lede: "Avant de signer avec une agence, vérifiez deux choses : qu’elle est autorisée et ce que dit le contrat. Ce guide explique comment lire le registre du SECO, quels frais une agence peut demander ou non, et ce qui change avec un permis G.",
     },
     'concorsi-pubblici-lugano': {
       title: 'Concours publics Tessin: guide',
       description:
         "Postes publics ouverts à Lugano et au Canton Tessin : infirmiers, administratifs, médecins assistants, stages. Conditions et délais.",
       h1: 'Concours publics ouverts au Tessin: guide',
-      lede: "L'administration cantonale tessinoise publie chaque année des centaines de concorsi: administratif, soins, école, technique. Ce guide liste les concours actuellement ouverts, avec échéances, autorités recruteuses et liens de candidature. La plupart des postes sont accessibles aux frontaliers italiens avec permis G.",
+      lede: "Ce guide réunit les concours publics ouverts au Tessin, avec l’employeur, l’échéance et le lien vers l’avis original. Il explique aussi quand un frontalier peut postuler et ce qu’il faut vérifier dans l’avis.",
     },
     'stage-lugano': {
       title: 'Stages à Lugano: guide frontaliers',
       description:
-        "Stage à Lugano : entreprises suisses ouvertes aux stagiaires italiens, indemnités typiques au Tessin, contrat et fiscalité avec permis G.",
+        "Stages à Lugano : offres ouvertes, quand l’annonce en ligne suffit et quand il faut le permis G, salaire, cotisations et impôts.",
       h1: 'Stages à Lugano: guide pour étudiants italiens frontaliers',
-      lede: "Un stage en Suisse est souvent le premier pas vers un contrat permanent. À Lugano, banques, études d'avocats, fiduciaires, sociétés tech et administration cantonale proposent des stages structurés avec indemnités significatives. Ce guide explique comment postuler, combien on gagne, les aspects fiscaux pour frontaliers et où trouver les offres ouvertes.",
+      lede: "Un stage à Lugano suit les règles suisses du travail : ce qui compte, c’est sa durée, le salaire inscrit dans le contrat et votre lieu de résidence. Ce guide explique quand l’annonce en ligne suffit et quand il faut le permis G, ce qui est retenu sur le salaire et où chercher les offres ouvertes.",
     },
     'contratti-lavoro-frontalieri': {
       title: 'Contrats travail frontaliers: guide CCT',
       description:
-        "Contrats de travail pour frontaliers au Tessin : CCT par secteur, impôt à la source, vacances, maladie, 13e salaire, LPP et clauses à vérifier.",
+        "Contrat de travail suisse pour frontaliers : essai, congé, vacances, heures supplémentaires, maladie, deuxième pilier, CCT et impôts.",
       h1: 'Contrats de travail frontaliers: guide aux CCT et à l\'accord fiscal',
-      lede: "Signer un contrat de travail suisse comme frontalier italien implique de connaître la convention collective (CCT) du secteur, les règles fiscales du nouvel accord 2020 entré en vigueur en 2024, et vos droits aux vacances, maladie, 13e et LPP. Ce guide résume ce qui est obligatoire par la loi, ce qui est fixé par la CCT et ce qui reste négociable.",
+      lede: "Avant de signer un contrat suisse, il est utile de savoir ce que fixe la loi, ce qu’ajoute la convention collective (CCT) de la branche et ce que vous pouvez négocier. Ce guide passe en revue les clauses à lire et les règles qui valent pour les personnes domiciliées en Italie.",
     },
   },
 };
@@ -686,40 +677,40 @@ const CONDENSED_SECTIONS: Record<
   en: {
     'agenzie-lavoro-lugano': [
       {
-        title: 'How to verify SECO authorisation',
+        title: "How to recognise a licensed agency",
         paragraphs: [
-          'Every staffing and placement agency in Switzerland needs a cantonal licence and, to operate across cantons or with foreign candidates, a federal SECO authorisation under the 1989 Employment Service Act. The SECO maintains a public electronic register covering over 7,200 companies. If the agency contacting you is not in that register, it is a red flag — refuse to sign.',
-          'As a cross-border worker you have the right to ask for the authorisation reference and a copy of the applicable collective agreement (typically the national CCL Personalverleih). A transparent agency will provide both within 24 hours.',
+          "An agency can do two different things. In placement it introduces you to a company that hires you directly. In staff leasing, that is temporary work, you sign with the agency, which sends you to work at a client company. Both need a cantonal licence, valid throughout Switzerland. Activity involving other countries also needs a federal licence from SECO: this covers a cross-border worker’s first job in Switzerland. An agency based in Italy cannot lease staff to companies in Switzerland.",
+          "SECO’s public register can be searched by name, town or region. It says whether a company is licensed for placement, for staff leasing or for both, and whether it may work across the border. It does not show withdrawn licences: if an agency is missing, ask for a copy of its licence before you sign.",
         ],
       },
       {
-        title: 'Main agencies with a Lugano branch',
+        title: "Which agencies are hiring in Ticino",
         paragraphs: [
-          'International groups active in Lugano include Adecco, Manpower, Randstad, Kelly Services, Interiman and Trenkwalder. Regional agencies like Sintex and Axxon Services also hold SECO authorisation. Specialisations vary: healthcare, industrial, IT, hospitality, accounting.',
-          'The list here is not exhaustive: the complete, authoritative list is the SECO AVG register, filterable by canton (TI) and city. We recommend registering with 2-3 agencies simultaneously to maximise matching opportunities, while avoiding duplicate applications to the same end employer.',
+          "The list above comes from the listings agencies publish under their own name for jobs in Ticino. The number next to each name is its open listings. It is not a list of every licensed agency: for that, use the SECO register.",
+          "You can register with several agencies. Compare hourly pay, length of the assignment and notice periods, and note which companies each one has sent your CV to, so that you are not put forward twice for the same job.",
         ],
       },
       {
-        title: 'What a temporary-work contract must state',
+        title: "What a temporary work contract must contain",
         paragraphs: [
-          'A Swiss temporary-work contract must specify: gross hourly wage, overtime and night premiums, vacation allowance (minimum 8.33% for 4 weeks), 13th salary pro rata, social contributions deducted (AVS/AI/IPG 5.3%, AD 1.1%, LPP above threshold, LAINF non-professional), minimum guaranteed mission duration when applicable.',
-          'For permit G cross-border workers the contract must state how the source tax and the compensation charge are applied — under the new Italy-Switzerland tax treaty of 23 December 2020, in force since 2024.',
+          "The contract must be in writing and, except in urgent cases, signed before you start. It states the type of work, the place and start date, the duration or notice period, the hours, the pay with expenses and deductions, the rules for overtime, sickness, maternity, accident and holidays, and the payment dates.",
+          "Temporary work is covered throughout Switzerland by the collective agreement for staff leasing. It provides for a 13th salary, a 42-hour week, a 25 % supplement from the 45th hour of the week and 20 days of holiday a year (8.33 % on hourly pay), or 25 days (10.6 %) up to age 20 and from age 50. Minimum wages change every year and by region: check the current table. For open-ended assignments the notice period is two working days in the first three months, seven days from the fourth to the sixth month and one month from the seventh.",
         ],
       },
       {
-        title: 'Common mistakes to avoid',
+        title: "G permit and mistakes to avoid",
         paragraphs: [
-          'Three mistakes are repeated constantly: accepting the first offer without comparing; signing with a non-authorised agency lured by above-market promises (contract is null, LAINF coverage absent); accepting off-the-books salary components for “tax optimisation” (illegal, cantonal authorities cross-check payslips).',
-          'Dedicate half a day to comparing two or three agencies before accepting: the spread on identical profiles can reach 10-15% of the hourly wage.',
+          "For jobs of up to three months in a calendar year the online notification is enough: the employer, meaning the agency, files it no later than the day before you start. Beyond three months you need a G permit. Swiss tax is withheld from your pay, and within three months of starting you choose your health insurance: the Swiss one, or an exemption requested from the canton so that you stay in the Italian health service.",
+          "Do not pay what is not due. In temporary work the agency may not ask you for money or keep part of your pay. In placement it may charge a registration fee of up to CHF 45 and, only if you sign a contract, a commission of up to 5 % of the first gross annual salary. Refuse any pay off the books: undeclared work is illegal and that part shows no pension or unemployment contributions.",
         ],
       },
     ],
     'concorsi-pubblici-lugano': [
       {
-        title: 'How a cantonal competition works',
+        title: "How a cantonal competition works",
         paragraphs: [
-          'Every vacancy in the Ticino cantonal administration, OSC (mental-health organisation), EOC (public hospital) and linked services is filled through a public competition (concorso). The bid is published on concorsi.ti.ch with a reference (e.g. "23/26"), a closing date 3-6 weeks after publication, requirements, workload percentage and salary class.',
-          'Applications go online through the HR portal. Required documents: cover letter, detailed CV, diplomas, work references. Healthcare roles additionally require MEBEKO/SRK recognition of the Italian diploma when relevant.',
+          "Vacancies in the cantonal administration are published on concorsi.ti.ch, each with a reference number (for example “23/26”), the requirements, the workload, the salary class and the deadline. By law a notice stays online for at least 15 days, or 8 in urgent cases, so there may be little time to prepare your application.",
+          "Hospitals, municipalities, universities and other bodies have their own procedures. The public hospital group EOC, for instance, publishes its jobs and receives applications on its own website. Each notice lists the documents required: usually a letter, a CV, diplomas and work references.",
         ],
       },
       {
@@ -730,77 +721,77 @@ const CONDENSED_SECTIONS: Record<
         ],
       },
       {
-        title: 'Eligibility for Italian cross-border workers',
+        title: "Requirements for Italian cross-border workers",
         paragraphs: [
-          'Most cantonal competitions are open to foreign candidates meeting the formal criteria (equivalent diploma, valid work permit, Italian language proficiency). Only a few specific roles (magistrates, some police functions) require Swiss citizenship.',
-          'For an Italian permit G holder the procedure is identical to a resident: online application, assessment, possible hiring. The Cantonal Migration Office handles the work permit in parallel. Residence-area requirements are rare and usually do not apply to cross-border workers.',
+          "An Italian citizen can apply when the notice does not ask for Swiss citizenship or for residence in Switzerland or in the canton. Swiss citizenship is mandatory for positions that involve exercising public authority, and the cantonal government may require residence for a permanent appointment. The notice says so: read it before you prepare your documents.",
+          "With equal qualifications, EOC gives priority to people who live in Ticino or Switzerland, and the same preference applies to auxiliary staff of the canton. Regulated professions, such as those in healthcare, need the Italian qualification to be recognised: recognition.swiss shows the right body for each one.",
         ],
       },
       {
         title: 'Salaries in the cantonal administration',
         paragraphs: [
           'The cantonal administration applies the law on the salaries of State employees and teachers. The scale valid from 1 January 2026 has 20 classes, each with 24 increments: at 100% and over 13 monthly payments it runs from CHF 41,834 gross a year (class 1, no increments) to CHF 228,534 (class 20 at the top). Class 5, for example, runs from CHF 63,297 to CHF 99,178. The class of each position is set by the regulation on functions and classifications: the one stated in the job notice applies (source: Canton Ticino human resources section, 2026 salary scale).',
-          'Net for cross-border workers depends on distance from the border and the new-treaty status. Our salary calculator simulates the outcome from the class + increment stated in the bid.',
+          "Our salary calculator gives you the net from the gross of the class stated in the notice. For a cross-border worker the net also depends on the municipality you live in and on when you started working in Switzerland, because these decide how you are taxed.",
         ],
       },
     ],
     'stage-lugano': [
       {
-        title: 'How much you earn on a Lugano internship',
+        title: "How much you earn on a Lugano internship",
         paragraphs: [
-          'Internship pay in Lugano differs widely from one employer to another and there is no public statistic by sector: the amount written in the notice or contract applies and, in branches with a collective agreement, it is worth checking it. Law firms and notaries offer a structured path towards qualification.',
-          'The cantonal administration runs a spontaneous-internship programme (for 2026: notice 04/26, deadline 31 December 2026) with remuneration set by the cantonal grid. Unpaid internships are legal in Switzerland only inside a mandatory curriculum — otherwise they must be paid as regular employment.',
+          "Internship pay differs widely from one employer to another and there is no public statistic by sector: the amount written in the notice or contract applies. If the sector has a collective agreement, check whether it sets a minimum for interns too. In Ticino, interns and trainees are exempt from the cantonal minimum wage only if the training leads to an officially recognised certificate.",
+          "Look carefully at an unpaid internship outside a course of study. Under the Code of Obligations, if you do work that is normally paid, an employment contract exists even without a signature and the wage is due. Always ask for a written agreement with the length, the tasks, the pay and the name of the person supervising you.",
         ],
       },
       {
-        title: 'Permit G and internships: the steps',
+        title: "G permit or notification: which one you need",
         paragraphs: [
-          'An Italian cross-border intern with permit G follows the same procedure as an employee: the employer registers the relationship with the Migration Office, the permit is issued, the source tax applies to the stipend based on the cantonal scales.',
-          'Social contributions (AVS/AI/IPG 5.3%, AD 1.1%, LAINF non-professional) are withheld. The second pillar (LPP) kicks in only above the {pension.lppEntry.comma} CHF annual threshold — short internships usually stay below.',
+          "For a paid internship of up to three months in a calendar year the online notification is enough; the employer files it no later than the day before you start. Beyond three months you need a G permit, valid for the length of the contract, or five years if the contract is longer than one year. You must live in an EU/EFTA country and return home at least once a week.",
+          "Deductions from pay are AVS/AI/IPG (5.3 %), unemployment insurance (1.1 %) and, if you work at least eight hours a week for the same employer, insurance for accidents outside work. The second pillar is mandatory only above CHF {pension.lppEntry.comma} a year, so many internships stay below it.",
         ],
       },
       {
-        title: 'Where to find open internships',
+        title: "Where to find open internships",
         paragraphs: [
-          "Beyond the cantonal bid 04/26, the main sources are the career portals of banks operating in Ticino (UBS, Julius Baer, BSI), audit firms (Deloitte, PwC, EY, KPMG), tech employers (Swiss National Supercomputing Centre, regional software houses) and the USI + SUPSI universities, which publish internship offers embedded in their courses.",
-          'For industrial profiles, many Ticinese SMEs in precision mechanics, watchmaking and components offer semi-structured internships rarely published online — spontaneous applications and university career days are the right channels.',
+          "Above you find the internships we collect in and around Lugano. Every year the canton publishes a notice for spontaneous applications to internships during and after university studies: look for it on concorsi.ti.ch.",
+          "USI and SUPSI have career services, and many of their courses include a placement: if you study there, start with them. If you study in Italy, ask your university’s placement office whether it has an agreement with the company and which insurance covers you in Switzerland.",
         ],
       },
       {
-        title: 'After the internship: hiring odds',
+        title: "After the internship",
         paragraphs: [
-          'Statistically, more than half of banking and audit internships in Ticino lead to a permanent offer. Industrial SMEs convert at 30-40%. In all cases the quality of performance during the internship is the deciding factor.',
-          'For Italian cross-border workers, the internship-to-permanent transition involves a tax-status change: the calculation moves from pure source tax to the full new-treaty regime. Simulate the net before signing.',
+          "No public source says how many internships turn into a job. Ask at the interview: how many interns did they have last year, and how many stayed? Halfway through, ask whether a position is planned, so that you have time to look elsewhere.",
+          "If you move on to an employment contract, the permit’s validity and your pay change, and the second pillar may start. The tax rules stay those for cross-border workers: new ones pay 80 % of the ordinary tax in Switzerland and also declare the income in Italy.",
         ],
       },
     ],
     'contratti-lavoro-frontalieri': [
       {
-        title: 'Collective agreements (CCL): what they are',
+        title: "Collective agreements: when they apply to you",
         paragraphs: [
-          'A Swiss Collective Labour Agreement (CCL) is signed by sector associations and unions. Once declared generally binding it applies to every employee in the sector — including Italian cross-border workers — setting minimum hourly wage, weekly hours, overtime premiums, notice period, minimum vacation and so on.',
-          'Main CCLs for Ticino cross-border workers: CCL Personalverleih, CCL Main Construction Ticino, CCL Hospitality Switzerland, CCL MEM, CCL EOC, CCL Private Clinics Ticino, CCL Elderly-Care Ticino. For sectors without a CCL, the Code of Obligations applies directly.',
+          "A collective agreement (CCL in Italian) is signed by employers and unions and sets a sector’s minimum conditions: pay, hours, holidays, supplements, notice. Once declared generally binding, it applies to every company and worker in the sector, cross-border workers included, even if your contract does not mention it. Your contract may be more favourable, not less.",
+          "Staff leasing, construction, hotels and restaurants and the metal industry have collective agreements, for example; hospitals and clinics often have their own, valid for those that signed them. SECO keeps the current lists, one federal and one for Ticino. Where there is no agreement, the Code of Obligations, the Labour Act and, in Ticino, the cantonal minimum wage apply.",
         ],
       },
       {
-        title: 'The new Italy-Switzerland tax treaty from 2024',
+        title: "Tax: old and new cross-border workers",
         paragraphs: [
-          'The treaty of 23 December 2020 entered into force on 17 July 2023 and is operational since 1 January 2024. "Old" cross-border workers (employed by that date) keep exclusive taxation in Switzerland. "New" ones pay roughly 80% of the tax in Switzerland at source and the residual in Italy through an ordinary return, with a tax credit for what was paid in Switzerland.',
-          'The total pressure can differ by 5-12% between old and new regime. Always simulate the net before signing a new contract — our calculator covers both regimes, the CHF/EUR rate and the distance-from-border effect.',
+          "The Italy–Switzerland agreement of 23 December 2020 has applied since 1 January 2024. “Old” cross-border workers worked as such in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023 and live in a municipality within 20 km of the border: they pay tax on their salary only in Switzerland. “New” ones pay 80 % of the ordinary source tax in Switzerland and also declare the salary in Italy, with a credit for the Swiss tax.",
+          "On the same gross, the net of a new cross-border worker is usually lower. The gap depends on salary, family and municipality, so there is no single percentage. Enter your own figures in the calculator before you answer an offer.",
         ],
       },
       {
-        title: 'Contract clauses to check before signing',
+        title: "Clauses to check before you sign",
         paragraphs: [
-          'Key clauses: gross salary and number of monthly payments (12 or 13), workload, probation (max 3 months), notice period (legal minimum scales; many CCLs set 3 months from year one), minimum vacation (4 weeks by law, often 5 by CCL), 13th salary (not legal but CCL standard), weekly hours, overtime and night premiums, sick-leave insurance (most CCLs mandate PGM coverage at 80-90% for up to 730 days), second-pillar contributions.',
-          'Also: non-compete post-contract clauses (must be narrow to be valid), training-reimbursement clauses (can cost tens of thousands of francs if you leave early).',
+          "Pay and hours: gross salary and number of monthly payments (a 13th is due only if the contract or the collective agreement provides for it), workload, weekly hours (the legal maximum is 45 or 50, depending on the job) and overtime, which is paid with a 25 % supplement or taken as time off unless agreed otherwise in writing. The first month is a trial period, extendable to three in writing, with seven days’ notice. After that the legal notice is one month in the first year of service, two from the second to the ninth and three from the tenth.",
+          "You have at least four weeks of holiday a year, five up to age 20. If you are ill, the employer pays your salary for a limited time, at least three weeks in the first year; many contracts replace this with daily sickness insurance, so check the percentage, the duration and the first day covered. A non-compete clause is valid only in writing and if you had access to clients or secrets, and as a rule for no more than three years. If the employer pays for a course, read how much you would have to pay back and until when.",
         ],
       },
       {
-        title: 'Cross-border-specific rights',
+        title: "Health insurance, unemployment and pension",
         paragraphs: [
-          'Extra protections for cross-border workers: LAMal opt-out (replace Swiss health insurance with the Italian SSN via the S1 form); access to Italian unemployment benefits (NASpI) in case of layoff, calculated on Swiss salaries using the U1 form; tax-optimal treatment of the second-pillar payout at retirement.',
-          'In case of dispute, contact OCST or UNIA unions — both have Ticino offices with specific cross-border expertise and free basic consultations for members.',
+          "Within three months of starting you choose your health insurance. To stay in the Italian health service you must request an exemption from the canton where you work. The S1 form is for the opposite case: people insured in Switzerland who live in Italy. If you lose your job you claim unemployment benefit in Italy from INPS, which calculates it on your Swiss pay up to the NASpI ceiling; a Swiss unemployment fund issues the U1 document.",
+          "The second pillar is mandatory above CHF {pension.lppEntry.comma} a year: ask how much the employer pays, because it can be more than half. When you leave Switzerland for Italy, the mandatory part stays in a vested benefits account for as long as you are compulsorily insured in Italy; the extra-mandatory part can be paid out.",
         ],
       },
     ],
@@ -808,42 +799,40 @@ const CONDENSED_SECTIONS: Record<
   de: {
     'agenzie-lavoro-lugano': [
       {
-        title: 'SECO-Autorisierung prüfen',
+        title: "Eine bewilligte Agentur erkennen",
         paragraphs: [
-          'Jede Personalverleih- oder Vermittlungsfirma in der Schweiz benötigt eine kantonale Bewilligung und — für kantonsübergreifende oder Auslandskandidaten-Aktivitäten — zusätzlich eine eidgenössische SECO-Bewilligung gemäss dem Arbeitsvermittlungsgesetz von 1989. Die SECO führt ein öffentliches elektronisches Verzeichnis mit über 7.200 Unternehmen. Fehlt die Agentur, die Sie kontaktiert, im Verzeichnis, ist das ein klares Warnzeichen.',
-          'Als Grenzgänger dürfen Sie die Bewilligungsnummer und eine Kopie des geltenden GAV (meist GAV Personalverleih) verlangen. Eine transparente Agentur liefert beides innerhalb von 24 Stunden.',
+          "Eine Agentur kann zwei verschiedene Dinge tun. Bei der Arbeitsvermittlung stellt sie Sie einer Firma vor, die Sie direkt anstellt. Beim Personalverleih, also bei der Temporärarbeit, schliessen Sie den Vertrag mit der Agentur, die Sie bei einem Kunden einsetzt. Beides braucht eine kantonale Bewilligung, die in der ganzen Schweiz gilt. Für Tätigkeiten mit dem Ausland braucht es zusätzlich eine Bewilligung des SECO: Das betrifft die erste Stelle eines Grenzgängers in der Schweiz. Eine Agentur mit Sitz in Italien darf kein Personal an Firmen in der Schweiz verleihen.",
+          "Das öffentliche Verzeichnis des SECO lässt sich nach Name, Ort oder Region durchsuchen. Es zeigt, ob eine Firma für die Vermittlung, den Verleih oder beides bewilligt ist und ob sie auch grenzüberschreitend arbeiten darf. Entzogene Bewilligungen zeigt es nicht: Fehlt eine Agentur, verlangen Sie vor der Unterschrift eine Kopie der Bewilligung.",
         ],
       },
       {
-        title: 'Wichtige Agenturen mit Lugano-Filiale',
+        title: "Welche Agenturen im Tessin Personal suchen",
         paragraphs: [
-          'International aktiv in Lugano: Adecco, Manpower, Randstad, Kelly Services, Interiman und Trenkwalder. Regional: Sintex und Axxon Services besitzen ebenfalls SECO-Bewilligung. Die Spezialisierungen reichen von Pflege bis IT, Industrie und Hotellerie.',
-          'Die Liste ist nicht erschöpfend. Das SECO AVG-Register bleibt die einzige vollständige Quelle, filterbar nach Kanton (TI) und Gemeinde. Wir empfehlen, sich bei 2-3 Agenturen gleichzeitig einzutragen, um die Matching-Chancen zu maximieren.',
+          "Die Liste oben stammt aus den Anzeigen, die Agenturen unter eigenem Namen für Stellen im Tessin veröffentlichen. Die Zahl neben dem Namen ist die Zahl der offenen Anzeigen. Es ist keine Liste aller bewilligten Agenturen: Dafür gibt es das Verzeichnis des SECO.",
+          "Sie können sich bei mehreren Agenturen melden. Vergleichen Sie Stundenlohn, Einsatzdauer und Kündigungsfristen, und notieren Sie, an welche Firmen jede Agentur Ihren Lebenslauf geschickt hat. So werden Sie nicht zweimal für dieselbe Stelle vorgeschlagen.",
         ],
       },
       {
-        title: 'Temporärvertrag: Pflichtinhalt',
+        title: "Was im Temporärvertrag stehen muss",
         paragraphs: [
-          'Ein Schweizer Temporärvertrag muss enthalten: Bruttostundenlohn, Überstunden- und Nachtzulagen, Ferienentschädigung (mindestens 8,33% bei 4 Wochen), 13. Monatslohn pro rata, Sozialabzüge (AHV/IV/EO 5,3%, ALV 1,1%, BVG über Schwelle, UVG nicht-berufliche Unfälle) und bei garantierter Dauer die Mindestdauer des Einsatzes.',
-          'Für Grenzgänger mit G-Bewilligung ist die Quellensteuer und das Ausgleichsabgabensystem anzugeben — gemäss dem neuen Italien-Schweiz-Steuerabkommen vom 23.12.2020, in Kraft seit 2024.',
+          "Der Vertrag ist schriftlich und wird, ausser in dringenden Fällen, vor dem Arbeitsbeginn unterschrieben. Er nennt die Art der Arbeit, Ort und Beginn, Dauer oder Kündigungsfrist, Arbeitszeit, Lohn mit Spesen und Abzügen, die Regeln für Überstunden, Krankheit, Mutterschaft, Unfall und Ferien sowie die Zahlungstermine.",
+          "Für die Temporärarbeit gilt in der ganzen Schweiz der Gesamtarbeitsvertrag (GAV) Personalverleih. Er sieht einen 13. Monatslohn, 42 Stunden pro Woche, einen Zuschlag von 25 % ab der 45. Wochenstunde und 20 Ferientage pro Jahr vor (8,33 % auf dem Stundenlohn), bis zum Alter von 20 und ab 50 Jahren 25 Tage (10,6 %). Die Mindestlöhne ändern sich jedes Jahr und je nach Region: Massgebend ist die geltende Tabelle. Bei unbefristeten Einsätzen beträgt die Kündigungsfrist in den ersten drei Monaten zwei Arbeitstage, vom vierten bis zum sechsten Monat sieben Tage und ab dem siebten einen Monat.",
         ],
       },
       {
-        title: 'Häufige Fehler',
+        title: "G-Bewilligung und Fehler, die Sie vermeiden",
         paragraphs: [
-          'Drei Fehler sind verbreitet: das erste Angebot ohne Vergleich annehmen; mit einer nicht-autorisierten Firma unterschreiben, gelockt durch überhöhte Versprechen (Vertrag nichtig, UVG-Schutz fehlt); Schwarzgeld-Anteile akzeptieren („Steueroptimierung"). All diese Szenarien gefährden Grenzgänger zusätzlich.',
-          'Eine halbe Tag Vergleich zwischen 2-3 Agenturen lohnt sich: die Spanne beim gleichen Profil kann 10-15% des Stundenlohns ausmachen. Achten Sie auch auf die Feinheiten: der Bruttostundenlohn wird oft mit einem Ferienanteil und mit einem 13. Monatslohn pro rata angegeben — prüfen Sie, welche Bestandteile bereits enthalten sind, um keinen Netto-Überraschungen aufzusitzen.',
-          'Zusätzlicher Tipp für Italiener mit G-Bewilligung: bewahren Sie jeden Lohnausweis und jede Vertragsänderung auf. Die Schweizer Steuerbehörde rechnet die Quellensteuer periodisch nach, und die italienische Steuererklärung der neuen Grenzgänger verlangt den vollständigen Nachweis der Schweizer Einkünfte.',
+          "Für Einsätze bis drei Monate pro Kalenderjahr genügt die Online-Meldung: Der Arbeitgeber, also die Agentur, erledigt sie spätestens am Tag vor dem Beginn. Darüber hinaus brauchen Sie die G-Bewilligung. Vom Lohn wird die Schweizer Quellensteuer abgezogen. Innert drei Monaten nach Arbeitsbeginn wählen Sie die Krankenversicherung: die schweizerische oder eine Befreiung, die Sie beim Kanton beantragen, um im italienischen Gesundheitsdienst zu bleiben.",
+          "Zahlen Sie nichts, was nicht geschuldet ist. Bei Temporärarbeit darf die Agentur weder Geld verlangen noch einen Teil des Lohns behalten. Bei der Vermittlung darf sie höchstens 45 Franken Einschreibegebühr und, nur wenn ein Vertrag zustande kommt, bis zu 5 % des ersten Bruttojahreslohns verlangen. Lehnen Sie Lohn ohne Abrechnung ab: Schwarzarbeit ist verboten, und für diesen Teil sind keine Beiträge an AHV und Arbeitslosenversicherung ausgewiesen.",
         ],
       },
     ],
     'concorsi-pubblici-lugano': [
       {
-        title: 'Ablauf eines kantonalen Concorso',
+        title: "So funktioniert eine kantonale Ausschreibung",
         paragraphs: [
-          'Jede Vakanz in der Tessiner Kantonsverwaltung, bei OSC, EOC und verbundenen Diensten wird über ein öffentliches Ausschreibungsverfahren besetzt. Die Ausschreibung erscheint auf concorsi.ti.ch mit Referenz, Bewerbungsfrist (meist 3-6 Wochen), Anforderungen, Pensum und Lohnklasse.',
-          'Bewerbung läuft online via HR-Portal. Einzureichen: Motivationsschreiben, ausführlicher Lebenslauf, Diplome, Arbeitszeugnisse. Für Pflegeberufe zusätzlich MEBEKO/SRK-Anerkennung des italienischen Diploms.',
-          'Nach Abschluss der Frist folgt die Dossier-Bewertung (2-4 Wochen), dann ein oder zwei Gesprächsrunden und die Entscheidung des Staatsrats für Führungspositionen. Bei Dringlichkeit (Pflege, Notfalldienste) können Concorsi beschleunigt sein.',
+          "Die Stellen der Kantonsverwaltung stehen auf concorsi.ti.ch, jeweils mit einer Nummer (zum Beispiel «23/26»), den Anforderungen, dem Pensum, der Lohnklasse und der Frist. Von Gesetzes wegen bleibt eine Ausschreibung mindestens 15 Tage online, in dringenden Fällen 8: Für die Bewerbung kann wenig Zeit bleiben.",
+          "Spitäler, Gemeinden, Hochschulen und andere Stellen haben eigene Verfahren. Der Spitalverbund EOC zum Beispiel veröffentlicht seine Stellen auf der eigenen Website und nimmt dort die Bewerbungen entgegen. Jede Ausschreibung nennt die nötigen Unterlagen: meist Brief, Lebenslauf, Diplome und Arbeitszeugnisse.",
         ],
       },
       {
@@ -854,78 +843,77 @@ const CONDENSED_SECTIONS: Record<
         ],
       },
       {
-        title: 'Eignung italienischer Grenzgänger',
+        title: "Voraussetzungen für italienische Grenzgänger",
         paragraphs: [
-          'Die meisten kantonalen Concorsi stehen ausländischen Kandidaten offen, sofern formale Voraussetzungen erfüllt sind (äquivalentes Diplom, gültige Arbeitsbewilligung, italienische Sprachkenntnisse). Nur wenige Rollen (Magistratur, gewisse Polizeifunktionen) verlangen das Schweizer Bürgerrecht.',
-          'Für einen G-Bewilligungsinhaber läuft das Verfahren identisch zu einem Schweizer Einwohner. Die kantonale Migrationsbehörde bearbeitet die Bewilligung parallel. Wohnortsanforderungen sind selten und gelten meist nicht für Grenzgänger.',
+          "Italienische Staatsangehörige können sich bewerben, wenn die Ausschreibung weder das Schweizer Bürgerrecht noch einen Wohnsitz in der Schweiz oder im Kanton verlangt. Das Bürgerrecht ist für Aufgaben mit hoheitlicher Gewalt vorgeschrieben, und für die feste Wahl kann der Staatsrat den Wohnsitz verlangen. Das steht in der Ausschreibung: Lesen Sie sie, bevor Sie die Unterlagen vorbereiten.",
+          "Bei gleicher Eignung gibt das EOC Personen mit Wohnsitz im Tessin oder in der Schweiz den Vorrang; das Gleiche gilt beim Hilfspersonal des Kantons. Für reglementierte Berufe, etwa im Gesundheitswesen, muss der italienische Abschluss anerkannt werden: recognition.swiss zeigt die zuständige Stelle.",
         ],
       },
       {
         title: 'Gehälter in der Kantonsverwaltung',
         paragraphs: [
           'Die Kantonsverwaltung wendet das Gesetz über die Löhne der Staatsangestellten und Lehrpersonen an. Die ab 1. Januar 2026 gültige Skala hat 20 Klassen mit je 24 Erhöhungen: bei 100% und 13 Monatslöhnen reicht sie von CHF 41.834 brutto im Jahr (Klasse 1 ohne Erhöhungen) bis CHF 228.534 (Klasse 20, Maximum). Klasse 5 zum Beispiel reicht von CHF 63.297 bis CHF 99.178. Die Klasse jeder Funktion legt das Reglement über Funktionen und Einreihungen fest: massgebend ist die in der Ausschreibung genannte (Quelle: Personalabteilung des Kantons Tessin, Lohnskala 2026).',
-          'Der Netto-Wert für Grenzgänger hängt zusätzlich vom Wohnort ab (Distanz zur Grenze) und vom neuen Steuerregime. Unser Lohnrechner simuliert das Netto ausgehend von Klasse und Stufe des Concorso.',
-          'Zu beachten ist, dass die Kantonsverwaltung für einige strategische Funktionen auch Einstiegsprämien und Weiterbildungsbudgets bietet. Diese Elemente werden nie im Bruttolohn erwähnt, sondern separat im Anstellungsschreiben nach Auswahl — wer den Vergleich mit privaten Angeboten macht, sollte also beide Ebenen lesen.',
+          "Unser Lohnrechner zeigt den Nettolohn ausgehend vom Bruttolohn der Klasse in der Ausschreibung. Bei Grenzgängern hängt der Nettolohn auch von der Wohngemeinde und vom Beginn der Arbeit in der Schweiz ab, weil danach die Steuern berechnet werden.",
         ],
       },
     ],
     'stage-lugano': [
       {
-        title: 'Wie viel man in einem Lugano-Praktikum verdient',
+        title: "Wie viel man im Praktikum in Lugano verdient",
         paragraphs: [
-          'Die Praktikumsentschädigung in Lugano unterscheidet sich von Arbeitgeber zu Arbeitgeber stark, und eine öffentliche Statistik nach Branchen gibt es nicht: massgebend ist der Betrag in der Ausschreibung oder im Vertrag, und in Branchen mit Gesamtarbeitsvertrag lohnt sich ein Blick hinein. Anwaltskanzleien und Notariate bieten einen strukturierten Weg zur Zulassung.',
-          'Die Kantonsverwaltung führt ein Programm für Spontanbewerbungen (für 2026: Ref. 04/26, Frist 31. Dezember 2026) mit Vergütung nach Kantonsraster. Unbezahlte Praktika sind in der Schweiz nur innerhalb eines obligatorischen Curriculums zulässig — ausserhalb müssen sie als reguläre Anstellung entlöhnt werden.',
+          "Der Praktikumslohn ist je nach Arbeitgeber sehr verschieden, und es gibt keine öffentliche Statistik nach Branche: Es gilt der Betrag in der Ausschreibung oder im Vertrag. Hat die Branche einen GAV, prüfen Sie, ob er auch für Praktika einen Mindestlohn festlegt. Im Tessin sind Praktika und Ausbildungen nur dann vom kantonalen Mindestlohn ausgenommen, wenn die Ausbildung zu einem offiziell anerkannten Abschluss führt.",
+          "Prüfen Sie ein unbezahltes Praktikum ausserhalb eines Studiums genau. Nach dem Obligationenrecht besteht auch ohne Unterschrift ein Arbeitsvertrag, wenn Sie eine Arbeit leisten, die üblicherweise bezahlt wird, und der Lohn ist geschuldet. Verlangen Sie immer eine schriftliche Vereinbarung mit Dauer, Aufgaben, Lohn und dem Namen der Betreuungsperson.",
         ],
       },
       {
-        title: 'G-Bewilligung und Praktikum: der Ablauf',
+        title: "G-Bewilligung oder Meldung: was es braucht",
         paragraphs: [
-          'Ein italienischer Grenzgänger-Praktikant mit G-Bewilligung folgt demselben Ablauf wie ein Angestellter: der Arbeitgeber meldet das Verhältnis der Migrationsbehörde, die Bewilligung wird ausgestellt, die Quellensteuer wird auf die Vergütung nach kantonalen Tabellen erhoben.',
-          'Sozialbeiträge (AHV/IV/EO 5,3%, ALV 1,1%, UVG nicht-beruflich) werden abgezogen. Die BVG-Pflicht beginnt erst über der Schwelle von {pension.lppEntry.dot} CHF Jahreslohn — kurze Praktika bleiben meist darunter.',
+          "Für ein bezahltes Praktikum bis drei Monate pro Kalenderjahr genügt die Online-Meldung, die der Arbeitgeber spätestens am Tag vor dem Beginn erledigt. Darüber hinaus braucht es die G-Bewilligung. Sie gilt so lange wie der Vertrag, bei einem Vertrag von mehr als einem Jahr fünf Jahre. Sie müssen in einem EU/EFTA-Staat wohnen und mindestens einmal pro Woche heimkehren.",
+          "Vom Lohn abgezogen werden AHV/IV/EO (5,3 %), Arbeitslosenversicherung (1,1 %) und ab acht Wochenstunden beim selben Arbeitgeber die Versicherung für Nichtberufsunfälle. Die zweite Säule ist erst ab {pension.lppEntry.dot} CHF im Jahr obligatorisch, viele Praktika bleiben darunter.",
         ],
       },
       {
-        title: 'Wo offene Praktika zu finden sind',
+        title: "Wo Sie offene Praktika finden",
         paragraphs: [
-          'Neben der Kantonsausschreibung 04/26 sind die Hauptquellen die Karriereportale der in Tessin tätigen Banken (UBS, Julius Baer, BSI), der Prüfgesellschaften (Deloitte, PwC, EY, KPMG), der Tech-Arbeitgeber (Centro Svizzero di Calcolo Scientifico, regionale Software-Häuser) sowie die Universitäten USI und SUPSI, die Praktikumsangebote in ihre Studiengänge einbinden.',
-          'Für industrielle Profile bieten viele Tessiner KMU in Feinmechanik, Uhrmacherei und Komponentenfertigung halb-strukturierte Praktika, die selten online publiziert sind — Spontanbewerbungen und Karrieretage der Universitäten sind die passenden Kanäle.',
+          "Oben stehen die Praktika, die wir in Lugano und Umgebung erfassen. Der Kanton veröffentlicht jedes Jahr eine Ausschreibung für Spontanbewerbungen für Praktika während und nach dem Studium: Suchen Sie sie auf concorsi.ti.ch.",
+          "USI und SUPSI haben Karrieredienste, und viele Studiengänge enthalten ein Praktikum: Wer dort studiert, beginnt am besten da. Wer in Italien studiert, fragt das Praktikumsbüro der Universität, ob es eine Vereinbarung mit der Firma gibt und welche Versicherung in der Schweiz gilt.",
         ],
       },
       {
-        title: 'Nach dem Praktikum: Anstellungschancen',
+        title: "Nach dem Praktikum",
         paragraphs: [
-          'Statistisch mündet in Tessin mehr als die Hälfte der Bank- und Prüf-Praktika in ein unbefristetes Angebot. Industrielle KMU konvertieren zu 30-40%. Die Leistung während des Praktikums ist in allen Fällen der entscheidende Faktor.',
-          'Für italienische Grenzgänger bedeutet der Übergang Praktikum → Festanstellung einen Wechsel im Steuerstatus: von reiner Quellensteuer hin zum vollen neuen Abkommensregime. Netto vor Unterschrift simulieren.',
+          "Keine öffentliche Quelle nennt, wie viele Praktika zu einer Anstellung führen. Fragen Sie im Gespräch, wie viele Praktikanten die Firma letztes Jahr hatte und wie viele geblieben sind. Erkundigen Sie sich nach der Hälfte, ob eine Stelle geplant ist, damit Zeit für die Suche bleibt.",
+          "Mit einem Arbeitsvertrag ändern sich die Gültigkeit der Bewilligung und der Lohn, und die zweite Säule kann dazukommen. Die Steuerregeln für Grenzgänger bleiben gleich: Neue Grenzgänger zahlen in der Schweiz 80 % der ordentlichen Steuer und deklarieren den Lohn auch in Italien.",
         ],
       },
     ],
     'contratti-lavoro-frontalieri': [
       {
-        title: 'GAV: was sie sind',
+        title: "Gesamtarbeitsverträge: wann sie für Sie gelten",
         paragraphs: [
-          'Ein Schweizer Gesamtarbeitsvertrag (GAV) wird zwischen Branchenverbänden und Gewerkschaften geschlossen. Nach Allgemeinverbindlich-Erklärung gilt er für alle Angestellten des Sektors — inklusive italienische Grenzgänger. Er legt Mindest-Stundenlohn, Wochenstunden, Überstundenzulagen, Kündigungsfrist, Ferienminimum fest.',
-          'Wichtige GAV für Tessiner Grenzgänger: GAV Personalverleih, GAV Hauptbau Tessin, L-GAV Hotellerie, GAV MEM, GAV EOC, GAV Privatkliniken Tessin, GAV Alters- und Pflegeheime Tessin. In Sektoren ohne GAV gilt das Obligationenrecht direkt.',
+          "Ein GAV wird zwischen Arbeitgebern und Gewerkschaften geschlossen und legt die Mindestbedingungen einer Branche fest: Lohn, Arbeitszeit, Ferien, Zuschläge, Kündigung. Ist er allgemeinverbindlich erklärt, gilt er für alle Betriebe und Angestellten der Branche, auch für Grenzgänger und auch dann, wenn Ihr Vertrag ihn nicht erwähnt. Ihr Vertrag darf günstiger sein, aber nicht schlechter.",
+          "Gesamtarbeitsverträge haben zum Beispiel der Personalverleih, das Baugewerbe, Hotels und Restaurants und die Metallindustrie; Spitäler und Kliniken haben oft eigene, die für die Unterzeichner gelten. Die aktuellen Listen führt das SECO, eine für den Bund und eine für das Tessin. Ohne GAV gelten das Obligationenrecht, das Arbeitsgesetz und im Tessin der kantonale Mindestlohn.",
         ],
       },
       {
-        title: 'Das neue Steuerabkommen ab 2024',
+        title: "Steuern: alte und neue Grenzgänger",
         paragraphs: [
-          'Das Abkommen vom 23.12.2020 trat am 17.07.2023 in Kraft und ist seit 01.01.2024 operativ. „Alte" Grenzgänger behalten die ausschliessliche Besteuerung in der Schweiz. „Neue" zahlen rund 80% an der Quelle in der Schweiz und den Rest in Italien über eine ordentliche Steuererklärung mit Anrechnung.',
-          'Die Gesamtbelastung kann zwischen alt und neu 5-12% differieren. Vor Unterschrift eines neuen Vertrags immer Netto simulieren — unser Rechner deckt beide Regime, den CHF/EUR-Kurs und den Distanz-Effekt ab.',
+          "Das Abkommen zwischen Italien und der Schweiz vom 23. Dezember 2020 wird seit dem 1. Januar 2024 angewendet. «Alte» Grenzgänger haben zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als solche im Tessin, in Graubünden oder im Wallis gearbeitet und wohnen in einer Gemeinde im Umkreis von 20 km zur Grenze: Sie versteuern den Lohn nur in der Schweiz. «Neue» zahlen in der Schweiz 80 % der ordentlichen Quellensteuer und deklarieren den Lohn auch in Italien, wo die Schweizer Steuer angerechnet wird.",
+          "Beim gleichen Bruttolohn bleibt neuen Grenzgängern meist weniger netto. Der Unterschied hängt von Lohn, Familie und Wohngemeinde ab, eine einheitliche Prozentzahl gibt es nicht. Geben Sie Ihre Daten in den Rechner ein, bevor Sie auf ein Angebot antworten.",
         ],
       },
       {
-        title: 'Zu prüfende Vertragsklauseln',
+        title: "Klauseln, die Sie vor der Unterschrift prüfen",
         paragraphs: [
-          'Wichtige Klauseln: Bruttolohn und Anzahl Monatslöhne (12 oder 13), Pensum, Probezeit (max. 3 Monate), Kündigungsfrist, Ferienminimum, 13. Monatslohn, Wochenstunden, Überstunden- und Nachtzuschläge, Krankentaggeld-Versicherung (die meisten GAV verlangen 80-90% für bis zu 730 Tage), BVG-Beiträge.',
-          'Ebenfalls: nachvertragliche Konkurrenzklauseln (müssen eng gefasst sein), Rückzahlungsklauseln für Weiterbildung (können im Austrittsfall zehntausende Franken kosten).',
+          "Lohn und Arbeitszeit: Bruttolohn und Zahl der Monatslöhne (ein 13. ist nur geschuldet, wenn Vertrag oder GAV ihn vorsehen), Pensum, Wochenstunden (gesetzlich höchstens 45 oder 50, je nach Tätigkeit) und Überstunden, die mit 25 % Zuschlag bezahlt oder mit Freizeit ausgeglichen werden, wenn schriftlich nichts anderes vereinbart ist. Der erste Monat ist Probezeit, schriftlich verlängerbar auf drei, mit sieben Tagen Kündigungsfrist. Danach beträgt die gesetzliche Frist im ersten Dienstjahr einen Monat, im zweiten bis neunten zwei und ab dem zehnten drei Monate.",
+          "Sie haben mindestens vier Wochen Ferien im Jahr, bis zum vollendeten 20. Altersjahr fünf. Bei Krankheit zahlt der Arbeitgeber den Lohn für beschränkte Zeit, im ersten Dienstjahr mindestens drei Wochen; viele Verträge ersetzen das durch eine Krankentaggeldversicherung: Prüfen Sie Prozentsatz, Dauer und Beginn. Ein Konkurrenzverbot gilt nur schriftlich und nur, wenn Sie Einblick in Kundenkreis oder Geheimnisse hatten, in der Regel höchstens drei Jahre. Zahlt der Arbeitgeber eine Weiterbildung, lesen Sie, wie viel und bis wann Sie zurückzahlen müssten.",
         ],
       },
       {
-        title: 'Grenzgänger-spezifische Rechte',
+        title: "Krankenversicherung, Arbeitslosigkeit und Vorsorge",
         paragraphs: [
-          'Zusätzliche Rechte: LAMal-Optionsrecht (Ersatz durch italienische SSN via S1-Formular); Zugang zur italienischen Arbeitslosenversicherung (NASpI) im Entlassungsfall, berechnet auf Schweizer Löhnen über das U1-Formular; steueroptimale Behandlung der BVG-Auszahlung im Ruhestand.',
-          'Bei Streitigkeiten an OCST oder UNIA wenden — beide haben Tessiner Geschäftsstellen mit spezifischer Grenzgänger-Erfahrung und gratis Basisberatung für Mitglieder.',
+          "Innert drei Monaten nach Arbeitsbeginn wählen Sie die Krankenversicherung. Wer im italienischen Gesundheitsdienst bleiben will, beantragt die Befreiung beim Kanton, in dem er arbeitet. Das Formular S1 ist für den umgekehrten Fall: für Personen, die in der Schweiz versichert sind und in Italien wohnen. Bei Arbeitslosigkeit beantragen Sie die Entschädigung in Italien beim INPS, das sie auf dem Schweizer Lohn bis zur Höchstgrenze der NASpI berechnet; das Dokument U1 stellt eine Schweizer Arbeitslosenkasse aus.",
+          "Die zweite Säule ist ab {pension.lppEntry.dot} CHF im Jahr obligatorisch: Fragen Sie, wie viel der Arbeitgeber zahlt, denn es kann mehr als die Hälfte sein. Wenn Sie die Schweiz Richtung Italien verlassen, bleibt der obligatorische Teil auf einem Freizügigkeitskonto, solange Sie in Italien obligatorisch versichert sind; der überobligatorische Teil kann bar bezogen werden.",
         ],
       },
     ],
@@ -933,40 +921,40 @@ const CONDENSED_SECTIONS: Record<
   fr: {
     'agenzie-lavoro-lugano': [
       {
-        title: "Vérifier l'autorisation SECO",
+        title: "Reconnaître une agence autorisée",
         paragraphs: [
-          "Chaque agence de placement ou d'intérim en Suisse a besoin d'une autorisation cantonale et — pour opérer au-delà des frontières cantonales ou avec des candidats étrangers — d'une autorisation fédérale SECO au titre de la loi sur le service de l'emploi de 1989. Le SECO tient un registre électronique public avec plus de 7.200 entreprises. Si l'agence qui vous contacte n'y figure pas, refusez de signer.",
-          "En tant que frontalier vous avez le droit d'exiger le numéro d'autorisation et une copie de la convention collective applicable (généralement la CCT Location de services). Une agence transparente fournit les deux en 24 heures.",
+          "Une agence peut faire deux choses différentes. En placement, elle vous présente à une entreprise qui vous engage directement. En location de services, c’est-à-dire en travail temporaire, vous signez avec l’agence, qui vous envoie travailler chez un client. Les deux exigent une autorisation cantonale, valable dans toute la Suisse. Une activité en lien avec l’étranger demande aussi l’autorisation fédérale du SECO : c’est le cas du premier emploi d’un frontalier en Suisse. Une agence établie en Italie ne peut pas louer du personnel à des entreprises en Suisse.",
+          "Le registre public du SECO se consulte par nom, localité ou région. Il indique si l’entreprise est autorisée pour le placement, pour la location de services ou pour les deux, et si elle peut travailler avec l’étranger. Il ne montre pas les autorisations retirées : si une agence n’y figure pas, demandez une copie de son autorisation avant de signer.",
         ],
       },
       {
-        title: 'Principales agences avec agence à Lugano',
+        title: "Quelles agences recrutent au Tessin",
         paragraphs: [
-          "Groupes internationaux actifs à Lugano: Adecco, Manpower, Randstad, Kelly Services, Interiman, Trenkwalder. Régional: Sintex et Axxon Services sont aussi SECO-autorisés. Les spécialisations couvrent la santé, l'IT, l'industrie, l'hôtellerie.",
-          "La liste n'est pas exhaustive. Le registre SECO AVG reste la seule source complète, filtrable par canton (TI) et commune. Nous recommandons de s'inscrire simultanément auprès de 2-3 agences pour maximiser les opportunités de matching.",
+          "La liste ci-dessus vient des annonces que les agences publient sous leur propre nom pour des postes au Tessin. Le nombre à côté de chaque nom est celui des annonces ouvertes. Ce n’est pas la liste de toutes les agences autorisées : pour cela, il y a le registre du SECO.",
+          "Vous pouvez vous inscrire dans plusieurs agences. Comparez le salaire horaire, la durée de la mission et les délais de congé, et notez à quelles entreprises chacune a envoyé votre CV, pour ne pas être proposé deux fois au même poste.",
         ],
       },
       {
-        title: 'Contrat temporaire: contenu obligatoire',
+        title: "Ce que doit contenir un contrat temporaire",
         paragraphs: [
-          "Un contrat temporaire suisse doit préciser: salaire horaire brut, suppléments d'heures supplémentaires et de nuit, indemnité de vacances (au minimum 8,33% pour 4 semaines), 13e salaire au prorata, cotisations sociales (AVS/AI/APG 5,3%, AC 1,1%, LPP au-dessus du seuil, LAA non professionnelle), durée minimum garantie de la mission si applicable.",
-          "Pour un frontalier avec permis G, le contrat doit indiquer l'application de l'impôt à la source et du prélèvement compensatoire — selon le nouvel accord fiscal Italie-Suisse du 23.12.2020, en vigueur depuis 2024.",
+          "Le contrat est écrit et, sauf urgence, signé avant de commencer. Il indique le type de travail, le lieu et la date de début, la durée ou le délai de congé, l’horaire, le salaire avec les frais et les déductions, les règles pour les heures supplémentaires, la maladie, la maternité, l’accident et les vacances, ainsi que les dates de paiement.",
+          "Dans toute la Suisse, le travail temporaire est couvert par la convention collective (CCT) de la location de services. Elle prévoit un 13e salaire, 42 heures par semaine, un supplément de 25 % dès la 45e heure hebdomadaire et 20 jours de vacances par an (8,33 % sur le salaire horaire), ou 25 jours (10,6 %) jusqu’à 20 ans et dès 50 ans. Les salaires minimaux changent chaque année et selon la région : consultez le barème en vigueur. Pour une mission à durée indéterminée, le délai de congé est de deux jours ouvrables pendant les trois premiers mois, de sept jours du quatrième au sixième mois et d’un mois dès le septième.",
         ],
       },
       {
-        title: 'Erreurs courantes',
+        title: "Permis G et erreurs à éviter",
         paragraphs: [
-          "Trois erreurs sont fréquentes: accepter la première offre sans comparer; signer avec une agence non autorisée attirée par des promesses excessives (contrat nul, LAA absente); accepter des parts de salaire au noir pour « optimisation » (illégal, contrôles croisés des autorités cantonales).",
-          "Dédier une demi-journée à comparer 2-3 agences en vaut la peine: l'écart sur le même profil peut atteindre 10-15% du salaire horaire.",
+          "Pour un emploi de trois mois au maximum par année civile, l’annonce en ligne suffit : l’employeur, donc l’agence, la fait au plus tard la veille du début. Au-delà, il faut le permis G. L’impôt suisse à la source est retenu sur le salaire. Dans les trois mois qui suivent le début du travail, vous choisissez votre assurance maladie : la suisse, ou une exemption à demander au canton pour rester dans le service de santé italien.",
+          "Ne payez pas ce qui n’est pas dû. En travail temporaire, l’agence ne peut ni vous demander de l’argent ni garder une partie du salaire. En placement, elle peut demander une taxe d’inscription de 45 francs au maximum et, seulement si un contrat est signé, une commission allant jusqu’à 5 % du premier salaire annuel brut. Refusez tout salaire non déclaré : le travail au noir est interdit et, pour cette part, aucune cotisation à l’AVS et au chômage n’apparaît.",
         ],
       },
     ],
     'concorsi-pubblici-lugano': [
       {
-        title: "Fonctionnement d'un concours cantonal",
+        title: "Comment fonctionne un concours cantonal",
         paragraphs: [
-          "Chaque poste vacant à l'administration cantonale tessinoise, à l'OSC (santé mentale), à l'EOC (hôpital public) ou dans les services liés est pourvu via un concours public. Le concours est publié sur concorsi.ti.ch avec référence, délai de candidature (3-6 semaines), exigences, pourcentage et classe salariale.",
-          "Candidature en ligne via le portail RH. Documents à joindre: lettre de motivation, CV détaillé, diplômes, certificats de travail. Pour les rôles de santé: reconnaissance MEBEKO/SRK du diplôme italien si applicable.",
+          "Les postes de l’administration cantonale sont publiés sur concorsi.ti.ch, chacun avec un numéro de référence (par exemple « 23/26 »), les conditions, le taux d’occupation, la classe salariale et l’échéance. La loi demande que l’avis reste en ligne au moins 15 jours, 8 en cas d’urgence : le temps pour préparer le dossier peut être court.",
+          "Hôpitaux, communes, hautes écoles et autres employeurs ont leurs propres procédures. Le groupe hospitalier public EOC, par exemple, publie ses offres et reçoit les candidatures sur son propre site. Chaque avis indique les documents demandés : en général une lettre, un CV, les diplômes et les certificats de travail.",
         ],
       },
       {
@@ -977,77 +965,77 @@ const CONDENSED_SECTIONS: Record<
         ],
       },
       {
-        title: 'Éligibilité des frontaliers italiens',
+        title: "Conditions pour les frontaliers italiens",
         paragraphs: [
-          "La majorité des concours cantonaux sont ouverts aux candidats étrangers remplissant les conditions formelles (diplôme équivalent, permis de travail valide, italien). Seuls quelques rôles spécifiques (magistrature, certaines fonctions de police) exigent la nationalité suisse.",
-          "Pour un titulaire de permis G la procédure est identique à celle d'un résident. L'Office cantonal de la migration traite l'autorisation en parallèle. Les exigences de domicile sont rares et ne s'appliquent généralement pas aux frontaliers.",
+          "Un citoyen italien peut postuler lorsque l’avis ne demande ni la nationalité suisse ni un domicile en Suisse ou dans le canton. La nationalité suisse est obligatoire pour les fonctions liées à l’exercice de la puissance publique, et le Conseil d’État peut exiger le domicile pour une nomination. L’avis le précise : lisez-le avant de préparer vos documents.",
+          "À compétences égales, l’EOC donne la priorité aux personnes domiciliées au Tessin ou en Suisse ; la même préférence vaut pour le personnel auxiliaire du canton. Les professions réglementées, comme celles de la santé, exigent la reconnaissance du diplôme italien : recognition.swiss indique l’organisme compétent.",
         ],
       },
       {
         title: "Salaires à l'administration cantonale",
         paragraphs: [
           "L'administration cantonale applique la loi sur les traitements des employés de l'État et des enseignants. La grille valable dès le 1er janvier 2026 compte 20 classes de 24 augmentations chacune : à 100% et sur 13 mensualités, elle va de CHF 41 834 bruts par an (classe 1 sans augmentation) à CHF 228 534 (classe 20 au maximum). La classe 5, par exemple, va de CHF 63 297 à CHF 99 178. La classe de chaque fonction est fixée par le règlement sur les fonctions et les classifications : celle indiquée dans l'avis de concours fait foi (source : section des ressources humaines du canton du Tessin, grille 2026).",
-          "Le net pour un frontalier dépend en outre de la distance à la frontière et du régime fiscal. Notre calculateur simule le net à partir de la classe et de l'échelon indiqués dans l'avis de concours.",
+          "Notre calculateur donne le net à partir du brut de la classe indiquée dans l’avis. Pour un frontalier, le net dépend aussi de la commune où il habite et de la date à laquelle il a commencé à travailler en Suisse, car ces éléments déterminent les impôts.",
         ],
       },
     ],
     'stage-lugano': [
       {
-        title: 'Combien on gagne en stage à Lugano',
+        title: "Combien on gagne en stage à Lugano",
         paragraphs: [
-          "L'indemnité de stage à Lugano varie beaucoup d'un employeur à l'autre et il n'existe pas de statistique publique par branche : le montant inscrit dans l'annonce ou le contrat fait foi et, dans les branches couvertes par une convention collective, mieux vaut la consulter. Les études d'avocats et de notaires offrent un parcours structuré vers le brevet.",
-          "L'administration cantonale gère un programme de candidatures spontanées (pour 2026 : réf. 04/26, délai 31 décembre 2026) avec rémunération selon la grille cantonale. Les stages non rémunérés ne sont légaux en Suisse que dans un cursus obligatoire — sinon ils doivent être rémunérés comme un emploi.",
+          "Le salaire d’un stage varie beaucoup d’un employeur à l’autre et il n’existe pas de statistique publique par branche : c’est le montant inscrit dans l’annonce ou le contrat qui vaut. Si la branche a une CCT, vérifiez si elle fixe un minimum pour les stagiaires. Au Tessin, les personnes en stage ou en formation n’échappent au salaire minimum cantonal que si la formation mène à un certificat officiel reconnu.",
+          "Examinez avec attention un stage non payé hors d’un cursus. Selon le Code des obligations, si vous faites un travail qui se paie d’habitude, le contrat de travail existe même sans signature et le salaire est dû. Demandez toujours un accord écrit avec la durée, les tâches, le salaire et le nom de la personne qui vous encadre.",
         ],
       },
       {
-        title: 'Permis G et stage: le parcours',
+        title: "Permis G ou annonce : ce qu’il faut",
         paragraphs: [
-          "Un stagiaire frontalier italien avec permis G suit la même procédure qu'un salarié: l'employeur annonce la relation à l'Office de la migration, l'autorisation est délivrée, l'impôt à la source s'applique selon les barèmes cantonaux.",
-          "Les cotisations sociales (AVS/AI/APG 5,3%, AC 1,1%, LAA non pro) sont retenues. Le 2e pilier (LPP) s'active au-dessus du seuil de {pension.lppEntry.dot} CHF annuels — les stages courts restent généralement en dessous.",
+          "Pour un stage payé de trois mois au maximum par année civile, l’annonce en ligne suffit ; l’employeur la fait au plus tard la veille du début. Au-delà, il faut le permis G. Il vaut aussi longtemps que le contrat, ou cinq ans si le contrat dépasse un an. Il faut habiter dans un État UE/AELE et rentrer au moins une fois par semaine.",
+          "Sont retenus sur le salaire l’AVS/AI/APG (5,3 %), l’assurance-chômage (1,1 %) et, dès huit heures par semaine chez le même employeur, l’assurance pour les accidents non professionnels. Le deuxième pilier n’est obligatoire qu’au-dessus de {pension.lppEntry.dot} CHF par an : beaucoup de stages restent en dessous.",
         ],
       },
       {
         title: "Où trouver les stages ouverts",
         paragraphs: [
-          "Au-delà du concours cantonal 04/26, les sources principales sont les portails carrière des banques actives au Tessin (UBS, Julius Baer, BSI), des cabinets d'audit (Deloitte, PwC, EY, KPMG), des employeurs tech (Centre Suisse de Calcul Scientifique, software houses régionales) et des universités USI et SUPSI, qui publient des stages intégrés aux cursus.",
-          "Pour les profils industriels, de nombreuses PME tessinoises en mécanique de précision, horlogerie et composants offrent des stages semi-structurés rarement publiés en ligne — candidatures spontanées et journées carrières universitaires sont les bons canaux.",
+          "Vous trouvez plus haut les stages que nous relevons à Lugano et dans les environs. Le canton publie chaque année un avis pour les candidatures spontanées à des stages pendant et après les études universitaires : cherchez-le sur concorsi.ti.ch.",
+          "L’USI et la SUPSI ont des services carrière et beaucoup de leurs cursus prévoient un stage : si vous y étudiez, commencez par là. Si vous étudiez en Italie, demandez au bureau des stages de votre université s’il existe une convention avec l’entreprise et quelle assurance vous couvre en Suisse.",
         ],
       },
       {
-        title: "Après le stage: chances d'embauche",
+        title: "Après le stage",
         paragraphs: [
-          "Statistiquement plus de la moitié des stages en banque et en audit au Tessin débouchent sur une offre permanente. Les PME industrielles convertissent à 30-40%. La qualité de la prestation pendant le stage est le facteur décisif.",
-          "Pour un frontalier italien, le passage stage → CDI implique un changement de statut fiscal: du simple impôt à la source au régime complet du nouvel accord. Simulez le net avant de signer.",
+          "Aucune source publique ne dit combien de stages mènent à un engagement. Posez la question à l’entretien : combien de stagiaires l’an dernier, et combien sont restés ? À mi-parcours, demandez si un poste est prévu, pour avoir le temps de chercher ailleurs.",
+          "Avec un contrat de travail, la durée du permis et le salaire changent, et le deuxième pilier peut s’ajouter. Les règles fiscales restent celles des frontaliers : les nouveaux paient en Suisse 80 % de l’impôt ordinaire et déclarent aussi le revenu en Italie.",
         ],
       },
     ],
     'contratti-lavoro-frontalieri': [
       {
-        title: "Conventions collectives (CCT): de quoi il s'agit",
+        title: "Conventions collectives : quand elles s’appliquent",
         paragraphs: [
-          "Une Convention Collective de Travail (CCT) suisse est signée entre associations sectorielles et syndicats. Déclarée de force obligatoire, elle s'applique à tous les salariés du secteur — y compris les frontaliers italiens — et fixe le salaire horaire minimum, la durée hebdomadaire, les suppléments, le préavis, les vacances minimum.",
-          "Principales CCT pour frontaliers au Tessin: CCT Location de services, CCT Gros-œuvre Tessin, CCT Hôtellerie-Restauration Suisse, CCT MEM, CCT EOC, CCT Cliniques privées Tessin, CCT Maisons de retraite Tessin. Dans les secteurs sans CCT, le Code des obligations s'applique directement.",
+          "Une convention collective de travail (CCT) est conclue entre employeurs et syndicats et fixe les conditions minimales d’une branche : salaires, horaire, vacances, suppléments, congé. Déclarée de force obligatoire, elle vaut pour toutes les entreprises et tous les salariés de la branche, frontaliers compris, même si votre contrat n’en parle pas. Votre contrat peut être plus favorable, pas moins.",
+          "La location de services, la construction, l’hôtellerie-restauration et l’industrie des machines ont par exemple une CCT ; hôpitaux et cliniques ont souvent la leur, valable pour ceux qui l’ont signée. Le SECO tient les listes à jour, une fédérale et une pour le Tessin. Sans CCT, ce sont le Code des obligations, la loi sur le travail et, au Tessin, le salaire minimum cantonal qui s’appliquent.",
         ],
       },
       {
-        title: "Nouvel accord fiscal Italie-Suisse depuis 2024",
+        title: "Impôts : anciens et nouveaux frontaliers",
         paragraphs: [
-          "L'accord du 23.12.2020 est entré en vigueur le 17.07.2023 et opérationnel depuis le 01.01.2024. Les « anciens » frontaliers conservent la taxation exclusive en Suisse. Les « nouveaux » paient environ 80% à la source en Suisse et le reste en Italie via déclaration ordinaire avec crédit d'impôt sur le total suisse.",
-          "La pression totale peut différer de 5-12% entre anciens et nouveaux. Avant toute signature simulez le net — notre calculateur couvre les deux régimes, le cours CHF/EUR et l'effet de distance à la frontière.",
+          "L’accord entre l’Italie et la Suisse du 23 décembre 2020 s’applique depuis le 1er janvier 2024. Les « anciens » frontaliers ont travaillé comme tels au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023 et habitent une commune à moins de 20 km de la frontière : ils ne paient l’impôt sur le salaire qu’en Suisse. Les « nouveaux » paient en Suisse 80 % de l’impôt à la source ordinaire et déclarent aussi le salaire en Italie, avec un crédit pour l’impôt suisse.",
+          "À salaire brut égal, le net d’un nouveau frontalier est en général plus bas. L’écart dépend du salaire, de la famille et de la commune : il n’existe pas de pourcentage unique. Saisissez vos données dans le calculateur avant de répondre à une offre.",
         ],
       },
       {
-        title: "Clauses contractuelles à contrôler",
+        title: "Clauses à vérifier avant de signer",
         paragraphs: [
-          "Clauses clés: salaire brut et nombre de mensualités (12 ou 13), taux d'activité, période d'essai (max 3 mois), préavis, vacances minimum (4 semaines légales, souvent 5 par CCT), 13e salaire, heures hebdomadaires, suppléments heures supplémentaires / nuit, assurance perte de gain maladie (la plupart des CCT imposent 80-90% pendant 730 jours), cotisations 2e pilier.",
-          "Également: clauses de non-concurrence post-contractuelle (doivent être étroites), clauses de remboursement de formation (peuvent coûter des dizaines de milliers de francs en cas de départ précoce).",
+          "Salaire et horaire : salaire brut et nombre de mensualités (le 13e n’est dû que si le contrat ou la CCT le prévoit), taux d’occupation, heures par semaine (45 ou 50 au maximum selon l’activité) et heures supplémentaires, payées avec un supplément de 25 % ou compensées en congé, sauf autre accord écrit. Le premier mois est un temps d’essai, que l’on peut porter à trois par écrit, avec un délai de congé de sept jours. Ensuite, le délai légal est d’un mois la première année de service, de deux mois de la deuxième à la neuvième et de trois mois dès la dixième.",
+          "Vous avez droit à au moins quatre semaines de vacances par an, cinq jusqu’à 20 ans révolus. En cas de maladie, l’employeur paie le salaire pour un temps limité, au moins trois semaines la première année ; beaucoup de contrats le remplacent par une assurance d’indemnités journalières : vérifiez le pourcentage, la durée et le premier jour couvert. Une clause de non-concurrence ne vaut que par écrit et si vous avez eu accès à la clientèle ou à des secrets, en règle générale trois ans au maximum. Si l’employeur paie une formation, lisez combien vous devriez rembourser et jusqu’à quand.",
         ],
       },
       {
-        title: 'Droits spécifiques aux frontaliers',
+        title: "Assurance maladie, chômage et prévoyance",
         paragraphs: [
-          "Protections supplémentaires: droit d'option LAMal (remplacer l'assurance suisse par le SSN italien via le formulaire S1); accès à l'assurance-chômage italienne (NASpI) en cas de licenciement, calculée sur les salaires suisses via le formulaire U1; traitement fiscal optimisé du retrait LPP à la retraite.",
-          "En cas de litige, contacter les syndicats OCST ou UNIA — tous deux ont des bureaux au Tessin avec une expertise spécifique frontalière et un conseil de base gratuit pour les membres.",
+          "Dans les trois mois qui suivent le début du travail, vous choisissez votre assurance maladie. Pour rester dans le service de santé italien, il faut demander une exemption au canton où vous travaillez. Le formulaire S1 sert dans le cas inverse : aux personnes assurées en Suisse qui habitent en Italie. Si vous perdez votre emploi, vous demandez l’indemnité de chômage en Italie, à l’INPS, qui la calcule sur le salaire suisse dans la limite du plafond de la NASpI ; une caisse de chômage suisse délivre le document U1.",
+          "Le deuxième pilier est obligatoire au-dessus de {pension.lppEntry.dot} CHF par an : demandez combien verse l’employeur, car cela peut dépasser la moitié. Quand vous quittez la Suisse pour l’Italie, la part obligatoire reste sur un compte de libre passage tant que vous êtes assuré à titre obligatoire en Italie ; la part surobligatoire peut être versée.",
         ],
       },
     ],
@@ -1062,217 +1050,210 @@ const CONDENSED_FAQS: Record<
   en: {
     'agenzie-lavoro-lugano': [
       {
-        question:
-          'Where do I find the official list of SECO-authorised staffing agencies in Lugano?',
+        question: "Where do I find the official list of licensed staffing agencies in Lugano?",
         answer:
-          'Use the SECO AVG public register at vzavg1.admin.ch/vzavg-verzeichnis-frontend/, filter by canton TI and city Lugano. It is the only authoritative source.',
+          "In SECO’s public register (vzavg1.admin.ch/vzavg-verzeichnis-frontend/), by town or region. For each company it says whether it is licensed for placement, for staff leasing or for both, and whether it may also work across the border.",
       },
       {
-        question: 'Can I register with several staffing agencies at once?',
+        question: "Can I register with several staffing agencies at once?",
         answer:
-          'Yes. There is no exclusivity and many cross-border workers register with 3-5 agencies to maximise opportunities. Avoid duplicate applications to the same end client — some agencies apply lock-in clauses.',
+          "Yes. Keep a note of the companies each one sends your CV to, so that you are not put forward twice for the same job.",
       },
       {
-        question: 'Can the agency keep a share of my salary as commission?',
+        question: "Can the agency keep a share of my salary as commission?",
         answer:
-          'No. The Federal Employment Service Act bars the worker from paying commissions; agency fees are paid by the end employer. Any agency asking for money from the candidate is operating illegally.',
+          "Not in temporary work: any agreement asking you for money or deductions from pay is void. If the agency gets you hired directly by a company, it may charge up to CHF 45 for registration and, once the contract is signed, up to 5 % of the first gross annual salary.",
       },
     ],
     'concorsi-pubblici-lugano': [
       {
-        question: 'Are Ticino public-sector competitions open to Italian cross-border workers?',
+        question: "Are Ticino public-sector competitions open to Italian cross-border workers?",
         answer:
-          'Yes, for the large majority of roles. Only specific functions (magistracy, some police) require Swiss citizenship. Administrative, healthcare, school and technical roles are open to permit G holders.',
+          "Yes, if the notice does not ask for Swiss citizenship or for residence in Switzerland or in the canton. Citizenship is mandatory for positions involving public authority. At EOC, with equal qualifications, residents have priority.",
       },
       {
-        question: 'Where is the always-up-to-date list of open competitions?',
+        question: "Where is the always-up-to-date list of open competitions?",
         answer:
-          'www4.ti.ch/index.php?id=147427 for cantonal administration and concorsi.ti.ch for the detail pages. Check both every 2-4 weeks.',
+          "For the canton, on concorsi.ti.ch. EOC, the municipalities, SUPSI and USI publish their jobs on their own websites. The table on this page collects the listings we find on these portals every day: always open the original notice before applying.",
       },
       {
-        question: 'How long does the application-to-hiring process take?',
+        question: "How long does the application-to-hiring process take?",
         answer:
-          'Average 3-5 months. Urgent healthcare roles (e.g. OSC nurses) can close in 6-8 weeks; managerial roles can take 4-6 months.',
+          "Public bodies do not publish a time. The only period set by cantonal law concerns the notice itself: at least 15 days online, 8 in urgent cases. If no start date is given, ask the contact named in the notice.",
       },
     ],
     'stage-lugano': [
       {
-        question: 'How long does a typical Lugano internship last?',
+        question: "How long does a typical Lugano internship last?",
         answer:
-          '3-6 months in banking, audit and IT; up to 12 months in the cantonal administration and universities. Academic internships follow the project timeline.',
+          "The employer decides, and it is written in the contract. The length also decides the paperwork: up to three months in a calendar year the online notification is enough, beyond that you need a G permit.",
       },
       {
-        question: 'Can I intern in Switzerland as an Italian undergraduate?',
+        question: "Can I intern in Switzerland as an Italian undergraduate?",
         answer:
-          'Yes, either as a mandatory curricular traineeship or under a paid internship contract with a Ticino employer. Both require permit G.',
+          "Yes, if the company accepts you and, for a placement that is part of your course, if the university agrees. For a paid internship of up to three months the employer files the online notification; beyond that you need a G permit.",
       },
       {
-        question: 'Is my Lugano internship stipend taxed in Italy or Switzerland?',
+        question: "Is my Lugano internship stipend taxed in Italy or Switzerland?",
         answer:
-          'Under the new treaty the source tax applies in Switzerland plus a residual share in Italy for new cross-border workers. Short internships may follow specific rules — check with a cross-border tax advisor.',
+          "As a rule Switzerland withholds tax from the pay. New cross-border workers also declare it in Italy, with a credit for the Swiss tax. For a short internship, or one without regular returns home, ask a tax adviser.",
       },
     ],
     'contratti-lavoro-frontalieri': [
       {
-        question:
-          "I'm a new cross-border worker: can I opt for exclusive Swiss taxation?",
+        question: "I'm a new cross-border worker: can I opt for exclusive Swiss taxation?",
         answer:
-          'No. The old-regime (exclusive Swiss taxation) is closed to hires after 17 July 2023, unless you had continuous cross-border work before that date. New workers pay roughly 80% in Switzerland and the residual in Italy with tax credit.',
+          "No. Taxation only in Switzerland is for people who worked as cross-border workers in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023 and live in a municipality within 20 km of the border. For new ones Switzerland withholds 80 % of the ordinary source tax and Italy taxes the income with a credit.",
       },
       {
-        question: 'My Swiss contract does not mention a CCL — do I have one?',
+        question: "My Swiss contract does not mention a CCL — do I have one?",
         answer:
-          'Generally-binding CCLs apply ex officio even if the contract does not cite them. Check the SECO page on generally-binding CCLs per canton and sector. OCST and UNIA offer free basic consultations for members.',
+          "A generally binding agreement applies even if the contract does not mention it. Look for your sector in SECO’s lists, one federal and one for Ticino, or ask the employer or a union in writing.",
       },
       {
-        question: 'If I am laid off, do I qualify for Italian NASpI on Swiss salaries?',
+        question: "If I am laid off, do I qualify for Italian NASpI on Swiss salaries?",
         answer:
-          "Yes. As a resident in Italy with Swiss employment, NASpI is paid by INPS based on converted Swiss salaries. The cantonal U1 form certifies contribution periods.",
+          "Yes, if you meet the requirements: residents of Italy claim from INPS, which calculates the benefit on the Swiss pay up to the ceiling. The U1 document, which certifies your periods of work, is issued by a Swiss unemployment fund.",
       },
     ],
   },
   de: {
     'agenzie-lavoro-lugano': [
       {
-        question:
-          'Wo finde ich das offizielle Verzeichnis SECO-autorisierter Agenturen in Lugano?',
+        question: "Wo finde ich das offizielle Verzeichnis der bewilligten Agenturen in Lugano?",
         answer:
-          'Im öffentlichen SECO AVG-Register unter vzavg1.admin.ch/vzavg-verzeichnis-frontend/, gefiltert nach Kanton TI und Gemeinde Lugano. Einzige massgebliche Quelle.',
+          "Im öffentlichen Verzeichnis des SECO (vzavg1.admin.ch/vzavg-verzeichnis-frontend/), nach Ort oder Region. Es zeigt für jede Firma, ob sie für die Vermittlung, den Verleih oder beides bewilligt ist und ob sie auch grenzüberschreitend arbeiten darf.",
       },
       {
-        question: 'Darf ich mich bei mehreren Agenturen gleichzeitig eintragen?',
+        question: "Kann ich mich bei mehreren Agenturen gleichzeitig melden?",
         answer:
-          'Ja. Keine Exklusivität — viele Grenzgänger tragen sich bei 3-5 Agenturen ein. Doppelbewerbungen beim gleichen Endkunden sollten vermieden werden.',
+          "Ja. Notieren Sie, an welche Firmen jede Agentur Ihren Lebenslauf schickt, damit Sie nicht zweimal für dieselbe Stelle vorgeschlagen werden.",
       },
       {
-        question: 'Darf die Agentur einen Teil meines Lohns als Provision einbehalten?',
+        question: "Darf die Agentur einen Teil meines Lohns als Provision behalten?",
         answer:
-          'Nein. Das Arbeitsvermittlungsgesetz verbietet dem Arbeitnehmer Provisionen; die Vermittlungsgebühren trägt das Endunternehmen. Wer vom Kandidaten Geld verlangt, handelt illegal.',
+          "Bei Temporärarbeit nein: Abmachungen, die Geld oder Lohnabzüge verlangen, sind nichtig. Vermittelt die Agentur Sie an eine Firma, die Sie direkt anstellt, darf sie höchstens 45 Franken Einschreibegebühr und nach Vertragsabschluss bis zu 5 % des ersten Bruttojahreslohns verlangen.",
       },
     ],
     'concorsi-pubblici-lugano': [
       {
-        question:
-          'Sind Tessiner Concorsi für italienische Grenzgänger zugänglich?',
+        question: "Sind die öffentlichen Stellen im Tessin für italienische Grenzgänger offen?",
         answer:
-          'Ja, für die meisten Rollen. Nur einzelne Funktionen (Magistratur, bestimmte Polizeirollen) verlangen Schweizer Bürgerrecht. Verwaltung, Pflege, Schule, Technik sind für G-Bewilligungsinhaber offen.',
+          "Ja, wenn die Ausschreibung weder das Schweizer Bürgerrecht noch einen Wohnsitz in der Schweiz oder im Kanton verlangt. Das Bürgerrecht ist für Aufgaben mit hoheitlicher Gewalt vorgeschrieben. Beim EOC haben bei gleicher Eignung Ansässige den Vorrang.",
       },
       {
-        question: 'Wo finde ich die stets aktuelle Liste offener Concorsi?',
+        question: "Wo finde ich die aktuelle Liste der offenen Stellen?",
         answer:
-          'www4.ti.ch/index.php?id=147427 für die kantonale Verwaltung und concorsi.ti.ch für die Detailseiten. Alle 2-4 Wochen prüfen.',
+          "Für den Kanton auf concorsi.ti.ch. EOC, Gemeinden, SUPSI und USI veröffentlichen ihre Stellen auf der eigenen Website. Die Tabelle auf dieser Seite sammelt die Anzeigen, die wir dort täglich finden: Öffnen Sie vor der Bewerbung immer die Originalausschreibung.",
       },
       {
-        question: 'Wie lange dauert der Prozess von Bewerbung bis Anstellung?',
+        question: "Wie lange dauert es von der Bewerbung bis zur Anstellung?",
         answer:
-          'Im Schnitt 3-5 Monate. Dringende Pflegestellen (z.B. OSC) schliessen in 6-8 Wochen; Führungsrollen dauern 4-6 Monate.',
+          "Die Arbeitgeber veröffentlichen keine Dauer. Das kantonale Gesetz regelt nur, wie lange eine Ausschreibung online bleibt: mindestens 15 Tage, in dringenden Fällen 8. Fehlt das Datum des Stellenantritts, fragen Sie die angegebene Kontaktperson.",
       },
     ],
     'stage-lugano': [
       {
-        question: 'Wie lange dauert ein typisches Praktikum in Lugano?',
+        question: "Wie lange dauert ein Praktikum in Lugano?",
         answer:
-          '3-6 Monate in Bank, Prüfung und IT; bis zu 12 Monate in der Kantonsverwaltung und an Universitäten. Akademische Praktika folgen dem Projektzeitplan.',
+          "Das legt der Arbeitgeber fest, und es steht im Vertrag. Von der Dauer hängen auch die Formalitäten ab: Bis drei Monate pro Kalenderjahr genügt die Online-Meldung, darüber braucht es die G-Bewilligung.",
       },
       {
-        question: 'Darf ich als italienischer Student ein Praktikum in der Schweiz machen?',
+        question: "Kann ich als italienische Studentin oder italienischer Student ohne Abschluss ein Praktikum in der Schweiz machen?",
         answer:
-          'Ja, entweder als obligatorisches Curriculum-Praktikum oder als bezahltes Praktikum bei einem Tessiner Arbeitgeber. Beide Varianten brauchen die G-Bewilligung.',
+          "Ja, wenn die Firma Sie nimmt und bei einem Pflichtpraktikum die Universität einverstanden ist. Für ein bezahltes Praktikum bis drei Monate erledigt der Arbeitgeber die Online-Meldung, darüber braucht es die G-Bewilligung.",
       },
       {
-        question: 'Wird mein Praktikum-Lohn in Italien oder in der Schweiz besteuert?',
+        question: "Wird das Praktikum in Lugano in Italien oder in der Schweiz besteuert?",
         answer:
-          'Unter dem neuen Abkommen gilt Quellensteuer in der Schweiz plus ein italienischer Restbetrag für neue Grenzgänger. Kurze Praktika können Sonderregeln haben — bei einem Grenzgänger-Steuerberater klären.',
+          "In der Regel zieht die Schweiz vom Lohn die Quellensteuer ab. Neue Grenzgänger deklarieren ihn auch in Italien und erhalten die Schweizer Steuer angerechnet. Bei einem kurzen Praktikum oder ohne regelmässige Heimkehr fragen Sie eine Steuerberatung.",
       },
     ],
     'contratti-lavoro-frontalieri': [
       {
-        question:
-          'Ich bin neuer Grenzgänger: kann ich ausschliessliche Schweizer Besteuerung wählen?',
+        question: "Ich bin neuer Grenzgänger: Kann ich mich nur in der Schweiz besteuern lassen?",
         answer:
-          'Nein. Das Alt-Regime (ausschliessliche Schweizer Besteuerung) ist für Neuanstellungen nach dem 17.07.2023 geschlossen. Neue zahlen rund 80% in der Schweiz und den Rest in Italien mit Anrechnung.',
+          "Nein. Das gilt nur für Personen, die zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzgänger im Tessin, in Graubünden oder im Wallis gearbeitet haben und im Umkreis von 20 km zur Grenze wohnen. Bei neuen behält die Schweiz 80 % der ordentlichen Quellensteuer ein, und Italien besteuert den Lohn mit Anrechnung.",
       },
       {
-        question: 'Mein Schweizer Vertrag erwähnt keinen GAV — gilt trotzdem einer?',
+        question: "Mein Schweizer Vertrag erwähnt keinen GAV: Habe ich trotzdem einen?",
         answer:
-          'Allgemeinverbindliche GAV gelten von Amtes wegen. Prüfen Sie auf der SECO-Seite „allgemeinverbindlich erklärte GAV" nach Kanton und Sektor. OCST und UNIA bieten kostenlose Basis-Beratung für Mitglieder.',
+          "Ein allgemeinverbindlicher GAV gilt auch, wenn der Vertrag ihn nicht nennt. Suchen Sie Ihre Branche in den Listen des SECO, eine für den Bund und eine für das Tessin, oder fragen Sie den Arbeitgeber oder eine Gewerkschaft schriftlich.",
       },
       {
-        question: 'Habe ich im Entlassungsfall Anspruch auf italienisches NASpI trotz Schweizer Anstellung?',
+        question: "Habe ich nach einer Kündigung Anspruch auf die italienische NASpI?",
         answer:
-          'Ja. Als in Italien wohnhafter Grenzgänger wird NASpI von der INPS auf Basis umgerechneter Schweizer Löhne gezahlt. Das kantonale U1-Formular bestätigt die Beitragszeiten.',
+          "Ja, wenn Sie die Voraussetzungen erfüllen: Wer in Italien wohnt, beantragt sie beim INPS, das sie auf dem Schweizer Lohn bis zur Höchstgrenze berechnet. Das Dokument U1, das die Beschäftigungszeiten bescheinigt, stellt eine Schweizer Arbeitslosenkasse aus.",
       },
     ],
   },
   fr: {
     'agenzie-lavoro-lugano': [
       {
-        question:
-          "Où trouver le registre officiel des agences SECO autorisées à Lugano ?",
+        question: "Où trouver la liste officielle des agences autorisées à Lugano ?",
         answer:
-          "Dans le registre public SECO AVG sur vzavg1.admin.ch/vzavg-verzeichnis-frontend/, filtré par canton TI et commune Lugano. Source unique faisant foi.",
+          "Dans le registre public du SECO (vzavg1.admin.ch/vzavg-verzeichnis-frontend/), par localité ou région. Il indique pour chaque entreprise si elle est autorisée pour le placement, pour la location de services ou pour les deux, et si elle peut travailler avec l’étranger.",
       },
       {
-        question: "Puis-je m'inscrire simultanément auprès de plusieurs agences ?",
+        question: "Puis-je m’inscrire dans plusieurs agences en même temps ?",
         answer:
-          "Oui. Aucune exclusivité — de nombreux frontaliers s'inscrivent auprès de 3-5 agences. Évitez les candidatures en double chez le même client final.",
+          "Oui. Notez à quelles entreprises chacune envoie votre CV, pour ne pas être proposé deux fois au même poste.",
       },
       {
-        question: "L'agence peut-elle prélever une commission sur mon salaire ?",
+        question: "L’agence peut-elle garder une partie de mon salaire comme commission ?",
         answer:
-          "Non. La loi fédérale sur le service de l'emploi interdit au travailleur de payer des commissions; les frais de placement sont à la charge de l'entreprise utilisatrice.",
+          "Pas en travail temporaire : un accord qui demande de l’argent ou des retenues sur le salaire est nul. Si l’agence vous fait engager directement par une entreprise, elle peut demander jusqu’à 45 francs d’inscription et, une fois le contrat signé, jusqu’à 5 % du premier salaire annuel brut.",
       },
     ],
     'concorsi-pubblici-lugano': [
       {
-        question: 'Les concours tessinois sont-ils ouverts aux frontaliers italiens ?',
+        question: "Les concours publics tessinois sont-ils ouverts aux frontaliers italiens ?",
         answer:
-          "Oui pour la grande majorité des rôles. Seules certaines fonctions (magistrature, certaines fonctions de police) exigent la nationalité suisse. Administration, santé, école et technique sont ouverts aux permis G.",
+          "Oui, si l’avis ne demande ni la nationalité suisse ni un domicile en Suisse ou dans le canton. La nationalité est obligatoire pour les fonctions liées à la puissance publique. À l’EOC, à compétences égales, les personnes domiciliées ont la priorité.",
       },
       {
-        question: 'Où trouver la liste toujours à jour des concours ouverts ?',
+        question: "Où trouver la liste à jour des concours ouverts ?",
         answer:
-          "www4.ti.ch/index.php?id=147427 pour l'administration cantonale et concorsi.ti.ch pour les fiches détaillées. Contrôler toutes les 2-4 semaines.",
+          "Pour le canton, sur concorsi.ti.ch. L’EOC, les communes, la SUPSI et l’USI publient leurs offres sur leur propre site. Le tableau de cette page réunit les annonces que nous y trouvons chaque jour : ouvrez toujours l’avis original avant de postuler.",
       },
       {
-        question: "Combien de temps dure le processus candidature → embauche ?",
+        question: "Combien de temps dure un concours, de la candidature à l’engagement ?",
         answer:
-          "3-5 mois en moyenne. Les rôles urgents de santé (infirmiers OSC) se ferment en 6-8 semaines; les postes de direction prennent 4-6 mois.",
+          "Les employeurs ne publient pas de durée. La loi cantonale fixe seulement la durée de publication de l’avis : au moins 15 jours, 8 en cas d’urgence. Si la date de début n’est pas indiquée, demandez-la à la personne de contact.",
       },
     ],
     'stage-lugano': [
       {
-        question: 'Combien de temps dure un stage typique à Lugano ?',
+        question: "Combien de temps dure un stage à Lugano ?",
         answer:
-          "3-6 mois en banque, audit et IT; jusqu'à 12 mois à l'administration cantonale et dans les universités. Les stages académiques suivent le calendrier du projet.",
+          "C’est l’employeur qui le décide et c’est écrit dans le contrat. La durée compte aussi pour les formalités : jusqu’à trois mois par année civile, l’annonce en ligne suffit ; au-delà, il faut le permis G.",
       },
       {
-        question: 'Puis-je faire un stage en Suisse comme étudiant italien non diplômé ?',
+        question: "Puis-je faire un stage en Suisse comme étudiant italien sans diplôme ?",
         answer:
-          "Oui, soit comme stage curriculaire obligatoire de votre cursus italien, soit comme contrat de stage rémunéré chez un employeur tessinois. Les deux nécessitent le permis G.",
+          "Oui, si l’entreprise vous accepte et, pour un stage prévu par le cursus, si l’université est d’accord. Pour un stage payé de trois mois au maximum, l’employeur fait l’annonce en ligne ; au-delà, il faut le permis G.",
       },
       {
-        question: 'Mon indemnité de stage est-elle taxée en Italie ou en Suisse ?',
+        question: "Le stage à Lugano est-il imposé en Italie ou en Suisse ?",
         answer:
-          "Sous le nouvel accord: impôt à la source en Suisse plus un résiduel en Italie pour les nouveaux frontaliers. Les stages courts peuvent suivre des règles spécifiques — vérifier avec un conseiller fiscal frontalier.",
+          "En règle générale, la Suisse retient l’impôt à la source sur le salaire. Les nouveaux frontaliers le déclarent aussi en Italie, avec un crédit pour l’impôt suisse. Pour un stage court ou sans retours réguliers, demandez conseil à un fiscaliste.",
       },
     ],
     'contratti-lavoro-frontalieri': [
       {
-        question:
-          "Je suis nouveau frontalier: puis-je opter pour la taxation exclusive en Suisse ?",
+        question: "Je suis un nouveau frontalier : puis-je choisir d’être imposé seulement en Suisse ?",
         answer:
-          "Non. Le régime « ancien » est fermé aux embauches après le 17.07.2023, sauf continuité avec un emploi frontalier antérieur. Les nouveaux paient ~80% en Suisse et le reste en Italie avec crédit d'impôt.",
+          "Non. Cela vaut pour les personnes qui ont travaillé comme frontaliers au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023 et qui habitent à moins de 20 km de la frontière. Pour les nouveaux, la Suisse retient 80 % de l’impôt à la source ordinaire et l’Italie impose le revenu avec un crédit d’impôt.",
       },
       {
-        question: "Mon contrat suisse ne mentionne pas de CCT — en ai-je une ?",
+        question: "Mon contrat suisse ne mentionne pas de CCT : en ai-je une ?",
         answer:
-          "Les CCT de force obligatoire s'appliquent d'office même sans citation au contrat. Vérifiez sur la page SECO « CCT étendues » par canton et secteur. OCST et UNIA proposent un conseil de base gratuit aux membres.",
+          "Une CCT de force obligatoire s’applique même si le contrat ne la cite pas. Cherchez votre branche dans les listes du SECO, une fédérale et une pour le Tessin, ou posez la question par écrit à l’employeur ou à un syndicat.",
       },
       {
-        question: "En cas de licenciement, ai-je droit à la NASpI italienne sur salaires suisses ?",
+        question: "En cas de licenciement, ai-je droit à la NASpI italienne ?",
         answer:
-          "Oui. Comme résident italien travaillant en Suisse, l'INPS verse la NASpI sur la base des salaires suisses convertis. Le formulaire cantonal U1 atteste les périodes de cotisation.",
+          "Oui, si vous remplissez les conditions : les personnes domiciliées en Italie la demandent à l’INPS, qui la calcule sur le salaire suisse dans la limite du plafond. Le document U1, qui atteste les périodes de travail, est délivré par une caisse de chômage suisse.",
       },
     ],
   },
@@ -1420,13 +1401,13 @@ interface DenseLedeInputs {
 const DENSE_LEDE: Record<CareerLandingId, Record<CareerLocale, (i: DenseLedeInputs) => string>> = {
   'agenzie-lavoro-lugano': {
     it: (i) =>
-      `${i.agencyCount} agenzie SECO autorizzate a Lugano · interinale coperto da CCL · permesso G full rights.`,
+      `${fmtIntLocale(i.agencyCount, 'it')} annunci di agenzie aperti in Ticino · che cosa controllare prima di firmare.`,
     en: (i) =>
-      `${i.agencyCount} SECO-licensed staffing agencies in Lugano · CLA-covered interim work · full G-permit rights.`,
+      `${fmtIntLocale(i.agencyCount, 'en')} open agency listings in Ticino · what to check before you sign.`,
     de: (i) =>
-      `${i.agencyCount} SECO-bewilligte Personalvermittler in Lugano · GAV-geregelte Temporärarbeit · volle G-Bewilligungs-Rechte.`,
+      `${fmtIntLocale(i.agencyCount, 'de')} offene Anzeigen von Agenturen im Tessin · was vor der Unterschrift zu prüfen ist.`,
     fr: (i) =>
-      `${i.agencyCount} agences agréées SECO à Lugano · intérim couvert par CCT · droits complets du permis G.`,
+      `${fmtIntLocale(i.agencyCount, 'fr')} annonces d’agences ouvertes au Tessin · que vérifier avant de signer.`,
   },
   'concorsi-pubblici-lugano': {
     it: (i) =>
@@ -1440,23 +1421,23 @@ const DENSE_LEDE: Record<CareerLandingId, Record<CareerLocale, (i: DenseLedeInpu
   },
   'stage-lugano': {
     it: (i) =>
-      `${i.liveCount} stage attivi a Lugano · ${i.fresh30Count} nuovi negli ultimi 30 giorni · CCL e copertura LAINF garantite anche per stagisti frontalieri.`,
+      `${i.liveCount} stage attivi a Lugano · ${i.fresh30Count} nuovi negli ultimi 30 giorni · permesso, paga e imposte per chi abita in Italia.`,
     en: (i) =>
-      `${i.liveCount} active internships in Lugano · ${i.fresh30Count} new in the last 30 days · CLA and accident insurance covered for cross-border interns.`,
+      `${i.liveCount} active internships in Lugano · ${i.fresh30Count} new in the last 30 days · permit, pay and tax if you live in Italy.`,
     de: (i) =>
-      `${i.liveCount} aktive Praktika in Lugano · ${i.fresh30Count} neu in 30 Tagen · GAV und UVG-Deckung auch für Grenzgänger-Praktikanten.`,
+      `${i.liveCount} aktive Praktika in Lugano · ${i.fresh30Count} neu in 30 Tagen · Bewilligung, Lohn und Steuern bei Wohnsitz in Italien.`,
     fr: (i) =>
-      `${i.liveCount} stages actifs à Lugano · ${i.fresh30Count} nouveaux ces 30 derniers jours · CCT et LAA garanties pour les stagiaires frontaliers.`,
+      `${i.liveCount} stages actifs à Lugano · ${i.fresh30Count} nouveaux ces 30 derniers jours · permis, salaire et impôts si vous habitez en Italie.`,
   },
   'contratti-lavoro-frontalieri': {
     it: (i) =>
-      `${fmtIntLocale(i.liveCount, 'it')} offerte aperte in Ticino per permesso G · ${i.fresh30Count} nuove in 30 giorni · mediana delle fasce dichiarate CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'it') : '—'}/anno.`,
+      `${fmtIntLocale(i.liveCount, 'it')} offerte aperte in Ticino · ${i.fresh30Count} nuove in 30 giorni · mediana delle fasce dichiarate CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'it') : '—'}/anno.`,
     en: (i) =>
-      `${fmtIntLocale(i.liveCount, 'en')} G-permit openings in Ticino · ${i.fresh30Count} new in 30 days · median reported range CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'en') : '—'}/year.`,
+      `${fmtIntLocale(i.liveCount, 'en')} open jobs in Ticino · ${i.fresh30Count} new in 30 days · median reported range CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'en') : '—'}/year.`,
     de: (i) =>
-      `${fmtIntLocale(i.liveCount, 'de')} offene Stellen für G-Bewilligung im Tessin · ${i.fresh30Count} neu in 30 Tagen · Median gemeldeter Lohnspannen CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'de') : '—'}/Jahr.`,
+      `${fmtIntLocale(i.liveCount, 'de')} offene Stellen im Tessin · ${i.fresh30Count} neu in 30 Tagen · Median gemeldeter Lohnspannen CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'de') : '—'}/Jahr.`,
     fr: (i) =>
-      `${fmtIntLocale(i.liveCount, 'fr')} offres ouvertes au Tessin pour permis G · ${i.fresh30Count} nouveaux en 30 jours · médiane des fourchettes déclarées CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'fr') : '—'}/an.`,
+      `${fmtIntLocale(i.liveCount, 'fr')} offres ouvertes au Tessin · ${i.fresh30Count} nouveaux en 30 jours · médiane des fourchettes déclarées CHF ${i.medianSalary ? fmtIntLocale(i.medianSalary, 'fr') : '—'}/an.`,
   },
 };
 
@@ -1476,44 +1457,44 @@ interface CareerStatLabels {
 const STAT_LABELS: Record<CareerLandingId, Record<CareerLocale, CareerStatLabels>> = {
   'agenzie-lavoro-lugano': {
     it: {
-      tile1Label: 'Agenzie SECO a Lugano',
-      tile2Label: 'Autorizzazione SECO',
-      tile3Label: 'Diritto frontalieri',
-      primaryCtaLabel: 'Calcola il netto da interinale',
-      employerGridTitle: 'Agenzie SECO autorizzate a Lugano',
-      featuredJobsTitle: 'Posizioni tipiche reclutate dalle agenzie a Lugano',
+      tile1Label: "Annunci di agenzie in Ticino",
+      tile2Label: "Autorizzazione cantonale",
+      tile3Label: "Nuovi negli ultimi 30 gg",
+      primaryCtaLabel: "Calcola il netto",
+      employerGridTitle: "Agenzie con annunci aperti in Ticino",
+      featuredJobsTitle: "Annunci recenti di agenzie",
       featuredJobsSubtitle:
-        "Esempi di ruoli per cui le agenzie SECO di Lugano reclutano. Per candidarti, contatta direttamente l'agenzia.",
+        "In questi annunci chi cerca personale è un’agenzia: chiedi se il contratto lo firmi con lei o con l’azienda.",
     },
     en: {
-      tile1Label: 'SECO agencies in Lugano',
-      tile2Label: 'SECO licence required',
-      tile3Label: 'Cross-border rights',
-      primaryCtaLabel: 'Calculate net interim salary',
-      employerGridTitle: 'SECO-licensed staffing agencies in Lugano',
-      featuredJobsTitle: 'Roles typically placed by staffing agencies in Lugano',
+      tile1Label: "Agency listings in Ticino",
+      tile2Label: "Cantonal licence",
+      tile3Label: "New in last 30 days",
+      primaryCtaLabel: "Calculate your net pay",
+      employerGridTitle: "Agencies with open listings in Ticino",
+      featuredJobsTitle: "Recent agency listings",
       featuredJobsSubtitle:
-        'Examples of roles SECO-licensed staffing agencies in Lugano recruit for. To apply, contact the agency directly.',
+        "An agency published these listings: ask whether you sign the contract with it or with the company.",
     },
     de: {
-      tile1Label: 'SECO-Agenturen in Lugano',
-      tile2Label: 'SECO-Bewilligung Pflicht',
-      tile3Label: 'Grenzgänger-Rechte',
-      primaryCtaLabel: 'Temporär-Nettolohn berechnen',
-      employerGridTitle: 'SECO-bewilligte Personalvermittler in Lugano',
-      featuredJobsTitle: 'Typische Stellen von Vermittlungsagenturen in Lugano',
+      tile1Label: "Anzeigen von Agenturen im Tessin",
+      tile2Label: "Kantonale Bewilligung",
+      tile3Label: "Neu in 30 Tagen",
+      primaryCtaLabel: "Nettolohn berechnen",
+      employerGridTitle: "Agenturen mit offenen Anzeigen im Tessin",
+      featuredJobsTitle: "Neue Anzeigen von Agenturen",
       featuredJobsSubtitle:
-        'Beispiele für Rollen, die SECO-bewilligte Agenturen in Lugano besetzen. Zur Bewerbung wenden Sie sich direkt an die Agentur.',
+        "Diese Anzeigen stammen von Agenturen: Fragen Sie, ob Sie den Vertrag mit der Agentur oder mit der Firma schliessen.",
     },
     fr: {
-      tile1Label: 'Agences SECO à Lugano',
-      tile2Label: 'Autorisation SECO',
-      tile3Label: 'Droits frontaliers',
-      primaryCtaLabel: 'Calculer le net en intérim',
-      employerGridTitle: 'Agences agréées SECO à Lugano',
-      featuredJobsTitle: 'Postes typiquement placés par les agences à Lugano',
+      tile1Label: "Annonces d’agences au Tessin",
+      tile2Label: "Autorisation cantonale",
+      tile3Label: "Nouveaux en 30 j",
+      primaryCtaLabel: "Calculer le net",
+      employerGridTitle: "Agences avec des annonces ouvertes au Tessin",
+      featuredJobsTitle: "Annonces récentes d’agences",
       featuredJobsSubtitle:
-        'Exemples de postes pour lesquels les agences SECO de Lugano recrutent. Pour postuler, contactez directement l’agence.',
+        "Ces annonces viennent d’agences : demandez si vous signez le contrat avec elle ou avec l’entreprise.",
     },
   },
   'concorsi-pubblici-lugano': {
@@ -1558,7 +1539,7 @@ const STAT_LABELS: Record<CareerLandingId, Record<CareerLocale, CareerStatLabels
       primaryCtaLabel: 'Calcola netto da stagista frontaliere',
       featuredJobsTitle: 'Stage in evidenza a Lugano',
       employerGridReplacement:
-        'I principali sbocchi per stage a Lugano sono USI, SUPSI, EOC, Tether/Lugano crypto-valley, gruppo BancaStato e fondazioni cantonali. Lo stage frontaliere richiede permesso G ridotto (durata pari al contratto) ed è coperto dal CCL del settore di riferimento.',
+        "Per uno stage retribuito fino a tre mesi in un anno civile basta la notifica online del datore di lavoro; oltre serve il permesso G, che dura quanto il contratto o cinque anni se il contratto supera un anno. Prima di iniziare fatti mettere per iscritto durata, compiti, paga e chi ti segue.",
     },
     en: {
       tile1Label: 'Active internships in Lugano',
@@ -1567,7 +1548,7 @@ const STAT_LABELS: Record<CareerLandingId, Record<CareerLocale, CareerStatLabels
       primaryCtaLabel: 'Calculate cross-border intern net pay',
       featuredJobsTitle: 'Featured internships — Lugano',
       employerGridReplacement:
-        'Main destinations for internships in Lugano: USI, SUPSI, EOC, Tether / Lugano crypto-valley, BancaStato group and cantonal foundations. Cross-border internships use a short-term G-permit (term-matched) and are covered by the sector CLA.',
+        "For a paid internship of up to three months in a calendar year the employer’s online notification is enough; beyond that you need a G permit, valid for the length of the contract, or five years if the contract is longer than one year. Before you start, get the length, tasks, pay and supervisor in writing.",
     },
     de: {
       tile1Label: 'Aktive Praktika in Lugano',
@@ -1576,7 +1557,7 @@ const STAT_LABELS: Record<CareerLandingId, Record<CareerLocale, CareerStatLabels
       primaryCtaLabel: 'Grenzgänger-Praktikum-Nettolohn berechnen',
       featuredJobsTitle: 'Empfohlene Praktika — Lugano',
       employerGridReplacement:
-        'Hauptanbieter für Praktika in Lugano: USI, SUPSI, EOC, Tether / Lugano crypto-valley, BancaStato-Gruppe und kantonale Stiftungen. Grenzgänger-Praktika nutzen eine kurze G-Bewilligung (vertragslänge-gebunden) und sind durch den Sektor-GAV gedeckt.',
+        "Für ein bezahltes Praktikum bis drei Monate pro Kalenderjahr genügt die Online-Meldung des Arbeitgebers; darüber hinaus braucht es die G-Bewilligung, die so lange wie der Vertrag gilt, bei mehr als einem Jahr fünf Jahre. Lassen Sie sich vor dem Beginn Dauer, Aufgaben, Lohn und Betreuung schriftlich geben.",
     },
     fr: {
       tile1Label: 'Stages actifs à Lugano',
@@ -1585,41 +1566,41 @@ const STAT_LABELS: Record<CareerLandingId, Record<CareerLocale, CareerStatLabels
       primaryCtaLabel: 'Calculer net stagiaire frontalier',
       featuredJobsTitle: 'Stages mis en avant — Lugano',
       employerGridReplacement:
-        'Principaux débouchés pour les stages à Lugano : USI, SUPSI, EOC, Tether / Lugano crypto-valley, groupe BancaStato et fondations cantonales. Le stage frontalier utilise un permis G court (durée du contrat) et est couvert par la CCT sectorielle.',
+        "Pour un stage payé de trois mois au maximum par année civile, l’annonce en ligne de l’employeur suffit ; au-delà, il faut le permis G, valable aussi longtemps que le contrat, ou cinq ans si le contrat dépasse un an. Avant de commencer, faites mettre par écrit la durée, les tâches, le salaire et la personne qui vous encadre.",
     },
   },
   'contratti-lavoro-frontalieri': {
     it: {
-      tile1Label: 'Offerte CH per permesso G',
+      tile1Label: "Offerte aperte in Ticino",
       tile2Label: 'Mediana delle fasce dichiarate',
       tile3Label: 'Nuove negli ultimi 30 gg',
       primaryCtaLabel: 'Simula il tuo netto frontaliere',
       employerGridReplacement:
-        'Il contratto del frontaliere ricalca il diritto svizzero: CCL applicabile per settore, periodo di prova 1-3 mesi (art. 335b CO), 5 settimane di vacanza minime (6 dopo i 50 anni), assicurazioni sociali svizzere (AVS/AI/IPG, LAINF, LPP) trattenute alla fonte. Per l\'imposizione vale l\'Accordo 2020 (nuovi frontalieri ≥ 17/07/2023: 80 % imposta CH + dichiarazione IT).',
+        "Il contratto segue il diritto svizzero. Per legge il primo mese è di prova (fino a tre se è scritto), le vacanze sono almeno quattro settimane l’anno (cinque fino ai 20 anni) e la disdetta è di uno, due o tre mesi secondo l’anzianità. Se il tuo settore ha un contratto collettivo obbligatorio, valgono anche le sue regole.",
     },
     en: {
-      tile1Label: 'Swiss openings (G-permit)',
+      tile1Label: "Open jobs in Ticino",
       tile2Label: 'Median of reported ranges',
       tile3Label: 'New in last 30 days',
       primaryCtaLabel: 'Simulate your cross-border net',
       employerGridReplacement:
-        'A cross-border employment contract follows Swiss law: sector CLA applies, 1-3 month probation (art. 335b CO), minimum 5 weeks of paid leave (6 after age 50), Swiss social insurance (AVS/AI/IPG, LAINF, LPP) withheld at source. Taxation follows the 2020 bilateral accord (new cross-borderers ≥ 17/07/2023: 80 % CH source tax + Italian declaration).',
+        "The contract follows Swiss law. By law the first month is a trial period (up to three if agreed in writing), holidays are at least four weeks a year (five up to age 20) and notice is one, two or three months depending on length of service. If your sector has a generally binding collective agreement, its rules apply too.",
     },
     de: {
-      tile1Label: 'CH-Stellen (G-Bewilligung)',
+      tile1Label: "Offene Stellen im Tessin",
       tile2Label: 'Median gemeldeter Lohnspannen',
       tile3Label: 'Neu in 30 Tagen',
       primaryCtaLabel: 'Grenzgänger-Nettolohn simulieren',
       employerGridReplacement:
-        'Der Grenzgänger-Vertrag folgt dem Schweizer Recht: GAV nach Branche, Probezeit 1-3 Monate (Art. 335b OR), mindestens 5 Wochen Ferien (6 ab 50), Schweizer Sozialversicherungen (AHV/IV/EO, UVG, BVG) an der Quelle einbehalten. Besteuerung nach Abkommen 2020 (neue Grenzgänger ≥ 17.07.2023: 80 % CH-Quellensteuer + italienische Deklaration).',
+        "Der Vertrag folgt dem Schweizer Recht. Von Gesetzes wegen ist der erste Monat Probezeit (schriftlich bis zu drei), die Ferien betragen mindestens vier Wochen im Jahr (fünf bis zum vollendeten 20. Altersjahr) und die Kündigungsfrist je nach Dienstjahren einen, zwei oder drei Monate. Hat Ihre Branche einen allgemeinverbindlichen GAV, gelten auch dessen Regeln.",
     },
     fr: {
-      tile1Label: 'Offres CH (permis G)',
+      tile1Label: "Offres ouvertes au Tessin",
       tile2Label: 'Médiane des fourchettes déclarées',
       tile3Label: 'Nouveaux en 30 j',
       primaryCtaLabel: 'Simuler votre net frontalier',
       employerGridReplacement:
-        'Le contrat frontalier suit le droit suisse : CCT sectorielle, période d\'essai 1-3 mois (art. 335b CO), 5 semaines de vacances minimum (6 après 50 ans), assurances sociales suisses (AVS/AI/APG, LAA, LPP) prélevées à la source. Fiscalité selon l\'accord 2020 (nouveaux frontaliers ≥ 17/07/2023 : 80 % impôt source CH + déclaration italienne).',
+        "Le contrat suit le droit suisse. La loi prévoit un premier mois d’essai (jusqu’à trois par écrit), au moins quatre semaines de vacances par an (cinq jusqu’à 20 ans révolus) et un délai de congé d’un, deux ou trois mois selon l’ancienneté. Si votre branche a une CCT de force obligatoire, ses règles s’appliquent aussi.",
     },
   },
 };
@@ -1633,7 +1614,7 @@ export interface CareerTemplateBSnapshotInputs {
   fresh30Count: number;
   /** Median annual gross CHF salary — null when the topic doesn't ship one. */
   medianSalary: number | null;
-  /** Curated counts that override `liveCount` for the headline tile. */
+  /** Listing counts of the agencies and concorsi pages, for the headline tile. */
   agencyCount: number;
   concorsiCount: number;
 }
@@ -1665,16 +1646,11 @@ export function buildCareerTemplateBCopy(
       },
       statTile3: {
         label: labels.tile3Label,
-        valueFromFresh: () =>
-          ({ it: 'CCL pieno', en: 'Full CLA', de: 'Voller GAV', fr: 'CCT complète' }[locale]),
+        valueFromFresh: (f) => `+${fmtIntLocale(f, locale)}`,
         tone: 'success',
       },
       primaryCtaLabel: labels.primaryCtaLabel,
       primaryCtaHref: CALCULATOR_URL[locale],
-      // Featured cards source: Lugano-area staffing-typical roles (proxy —
-      // see buildStaffingSnapshot). Reframed honestly via per-id title +
-      // subtitle so visitors aren't misled that these jobs are hosted by the
-      // agencies themselves.
       showFeaturedJobs: true,
       showEmployerGrid: true,
       featuredJobsTitle: labels.featuredJobsTitle,

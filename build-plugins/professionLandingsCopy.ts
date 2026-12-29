@@ -1845,7 +1845,6 @@ function buildSections(
   const facts = PROFESSION_FACTS[id];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const shell = LOCALE_SHELLS[locale];
-  const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const refs = professionReferences(locale, id);
   const salaryParagraphs = [salarySourceParagraph(locale, id), ...salaryContextParagraphs(locale, strings)];
@@ -1865,12 +1864,12 @@ function buildSections(
         title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
-            ? `Il ruolo di ${strings.role} in Svizzera è una professione regolamentata: per essere assunti a tempo pieno o accedere ai concorsi pubblici serve il riconoscimento del titolo italiano. Autorità competente: ${refs.authority}. La procedura è disciplinata dall'Accordo sulla libera circolazione delle persone CH-UE e dura tipicamente ${minLead}–${maxLead} mesi dall'inoltro della pratica completa.`
-            : `Il ruolo di ${strings.role} in Svizzera non è una professione regolamentata: non è obbligatorio ottenere il riconoscimento del titolo italiano prima dell'assunzione. ${refs.authority ? `Tuttavia, molti datori di lavoro considerano il riconoscimento facoltativo un segnale positivo per posizioni tecniche o per accedere a concorsi pubblici. Autorità competente: ${refs.authority}.` : 'Contano esperienza, referenze e i certificati chiesti dall’annuncio.'}`,
+            ? `Il ruolo di ${strings.role} in Svizzera è una professione regolamentata: per esercitarla serve il riconoscimento del titolo italiano. Autorità competente: ${refs.authority}. La procedura si basa sull'Accordo sulla libera circolazione delle persone CH-UE; tempi ed emolumenti li indica l'autorità.`
+            : `Il ruolo di ${strings.role} in Svizzera non è una professione regolamentata: non è obbligatorio ottenere il riconoscimento del titolo italiano prima dell'assunzione. ${refs.authority ? `Il riconoscimento è facoltativo e lo rilascia: ${refs.authority}.` : 'Contano esperienza, referenze e i certificati chiesti dall’annuncio.'}`,
           `${refs.authority ? 'Prima di presentare la domanda, verifica con l’autorità competente i documenti e le eventuali misure compensative richieste per il tuo titolo. ' : ''}[Fonte ufficiale: ${refs.authoritySource}](${refs.authorityUrl}) — aggiornato ${buildMonthYearLabel('it')}.`,
           facts.regulated
-            ? `Se il percorso italiano risulta non pienamente equivalente allo standard svizzero, l'autorità può richiedere misure di compensazione: modulo di adattamento in struttura accreditata (3–12 mesi) oppure esame attitudinale. Molti datori offrono contratti-ponte durante l'iter.`
-            : `Il riconoscimento facoltativo è particolarmente utile per chi punta a passare nel tempo dal settore privato al pubblico (concorsi cantonali, amministrazioni comunali) dove può diventare discriminante.`,
+            ? `Se la formazione italiana si scosta in modo sostanziale da quella svizzera, l'autorità può chiedere misure di compensazione: un tirocinio di adattamento oppure una prova attitudinale.`
+            : `Se un annuncio o un concorso chiede un titolo svizzero o equivalente, il riconoscimento è il documento che lo dimostra.`,
         ],
       },
       {
@@ -1911,28 +1910,25 @@ function buildSections(
         title: shell.sectionHeadings.context,
         paragraphs: [
           `${employerContext} ${employerSummary}`,
-          `Typical Swiss context: indefinite-term contracts prevail, 1–3-month probation periods (art. 335b CO), minimum 5 weeks of paid leave (6 after age 50 in most CLAs), mandatory social insurance (AVS/AI/IPG, LAINF, LPP) shared between employer and employee.`,
-          `Requirements: ${strings.requisiti} Typical tasks: ${strings.typicalTasks}`,
+          `Typical daily tasks for ${strings.role} jobs: ${strings.typicalTasks}`,
         ],
       },
       {
         title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
-            ? `The role of ${strings.role} in Switzerland is a regulated profession. Full-time hiring and public-sector tenders require recognition of the Italian diploma. Competent authority: ${refs.authority}. The procedure derives from the EU-Switzerland Free Movement Agreement and typically takes ${minLead}–${maxLead} months from complete-file submission. [Source: ${refs.authoritySource}](${refs.authorityUrl}).`
-            : `The role of ${strings.role} is not regulated in Switzerland: Italian diploma recognition is not mandatory for hiring. ${refs.authority ? `Nevertheless, many employers see optional recognition as a quality signal for technical or public-sector positions. Competent authority: ${refs.authority}.` : 'Experience, references and the certificates named in the listing count.'} [Source: ${refs.authoritySource}](${refs.authorityUrl}).`,
-          `Prepare: legalised original diploma (Apostille), official Italian/German/French translation, curriculum with exams and internship hours, good-standing certificate, Swiss-standard CV. File the recognition request before accepting an open-ended contract to avoid delays.`,
+            ? `The role of ${strings.role} in Switzerland is a regulated profession: you need recognition of the Italian diploma to practise it. Competent authority: ${refs.authority}. The procedure is based on the EU-Switzerland Agreement on the Free Movement of Persons; the authority states its processing time and fees. [Source: ${refs.authoritySource}](${refs.authorityUrl}).`
+            : `The role of ${strings.role} is not regulated in Switzerland: Italian diploma recognition is not mandatory for hiring. ${refs.authority ? `Recognition is optional and issued by: ${refs.authority}.` : 'Experience, references and the certificates named in the listing count.'} [Source: ${refs.authoritySource}](${refs.authorityUrl}).`,
+          ...(refs.authority ? ['Before applying, check with the competent authority which documents and which compensation measures apply to your diploma.'] : []),
           facts.regulated
-            ? `If the Italian curriculum is not fully equivalent to Swiss standards, the authority may require compensation measures: an accredited 3–12-month adaptation module or an aptitude test. Several Ticino employers offer bridge contracts during the procedure.`
-            : `Optional recognition is especially useful to transition over time from private-sector to public-sector roles (cantonal tenders, municipalities) where it can become decisive.`,
+            ? `If the Italian training differs substantially from the Swiss one, the authority may require compensation measures: an adaptation period or an aptitude test.`
+            : `If a job advert or a public competition asks for a Swiss or equivalent qualification, recognition is the document that proves it.`,
         ],
       },
       {
         title: shell.sectionHeadings.ccl,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
           `${refs.agreement ? `Collective agreement for ${strings.role} jobs in Ticino: **${refs.agreement}**. Check minimum pay, 13th salary, holidays, night and holiday supplements, notice periods and sick pay in its text.` : refs.noAgreement} [Source: ${refs.agreementSource}](${refs.agreementUrl}).`,
-          `Cross-border G-permit workers are fully covered by the Swiss CLA: wages, holidays, 13th month, shift allowances. Swiss social insurance (AVS, AI, IPG, AD, LAINF, LPP) is withheld at source or paid by the employer, with aggregation under Regulation (EC) 883/2004 [source: INPS — Swiss pensions].`,
-          `Watch for derogations by small employers or sectors without a CLA: in that case the individual contract applies within SECO customary wage levels to prevent wage dumping.`,
         ],
       },
       {
@@ -1949,17 +1945,14 @@ function buildSections(
       {
         title: shell.sectionHeadings.permits,
         paragraphs: [
-          `G permit (cross-border): you stay resident in Italy. The permit requires a return at least once a week; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons. Switzerland withholds tax at source; new cross-border workers also declare the income in Italy. You may choose between LAMal and the Italian health service. [source: SEM — Work permits].`,
-          `B permit (resident): you live and are taxed in Switzerland and LAMal is compulsory. The occupational pension (LPP) is the same as with a G permit: it depends on your salary, not on the permit.`,
-          `The better option depends on where you want to live: compare the net of both cases with the calculator, then rent, health insurance and commuting costs.`,
+          `G permit (cross-border): you stay resident in Italy. The permit requires a return at least once a week; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons. Switzerland withholds tax at source; new cross-border workers also declare the income in Italy.`,
+          `B permit (resident): you live and are taxed in Switzerland and Swiss health insurance (LAMal) is compulsory. The occupational pension (LPP) depends on your salary, not on the permit. Check the conditions with the [SEM](https://www.sem.admin.ch).`,
         ],
       },
       {
         title: shell.sectionHeadings.application,
         paragraphs: [
-          `A successful application for ${withEnglishArticle(strings.role)} job in Ticino follows Swiss conventions: Italian-language CV in Swiss-standard format (photo, all diplomas, certified training hours, verifiable references), a targeted one-page cover letter, copies of language certificates.`,
-          `Selection usually involves: phone screen (10–15 min), HR interview (45–60 min), technical interview with the hiring manager (60–90 min), a possible practical test (especially for hospital, construction, electro-technical roles). Candidate feedback is typically delivered within 10 business days.`,
-          `Realistic timelines from CV submission to signed contract: 4–8 weeks. Launch recognition and permit requests in parallel to avoid blocking the start date.`,
+          `In your CV for ${strings.role} jobs, document the requirements: ${strings.requisiti}`,
         ],
       },
     ];
@@ -1971,28 +1964,25 @@ function buildSections(
         title: shell.sectionHeadings.context,
         paragraphs: [
           `${employerContext} ${employerSummary}`,
-          `Typischer Schweizer Kontext: unbefristete Verträge überwiegen, 1–3 Monate Probezeit (Art. 335b OR), mindestens 5 Wochen Ferien (6 ab 50), obligatorische Sozialversicherungen (AHV/IV/EO, UVG, BVG) mit geteilter Finanzierung.`,
-          `Anforderungen: ${strings.requisiti} Typische Aufgaben: ${strings.typicalTasks}`,
+          `Typische Aufgaben im Beruf ${strings.role}: ${strings.typicalTasks}`,
         ],
       },
       {
         title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
-            ? `Der Beruf ${strings.role} ist in der Schweiz reglementiert. Für eine Vollanstellung oder den Zugang zu öffentlichen Ausschreibungen ist die Anerkennung des italienischen Diploms nötig. Zuständige Behörde: ${refs.authority}. Das Verfahren stützt sich auf das Freizügigkeitsabkommen CH-EU und dauert typischerweise ${minLead}–${maxLead} Monate. [Quelle: ${refs.authoritySource}](${refs.authorityUrl}).`
-            : `Der Beruf ${strings.role} ist in der Schweiz nicht reglementiert: eine Anerkennung des italienischen Diploms ist für die Anstellung nicht obligatorisch. ${refs.authority ? `Viele Arbeitgeber schätzen eine freiwillige Anerkennung dennoch als Qualitätssignal. Zuständige Behörde: ${refs.authority}.` : 'Es zählen Erfahrung, Referenzen und die im Inserat verlangten Zertifikate.'} [Quelle: ${refs.authoritySource}](${refs.authorityUrl}).`,
-          `Vorzubereiten: legalisiertes Originaldiplom (Apostille), amtliche Übersetzung, Curriculum mit Prüfungs- und Praktikumsstunden, Leumundszeugnis, Swiss-Standard-Lebenslauf. Das Gesuch vor einem unbefristeten Vertrag einreichen, um Verzögerungen zu vermeiden.`,
+            ? `Der Beruf ${strings.role} ist in der Schweiz reglementiert: Für die Ausübung ist die Anerkennung des italienischen Diploms nötig. Zuständige Behörde: ${refs.authority}. Das Verfahren stützt sich auf das Freizügigkeitsabkommen CH-EU; Dauer und Gebühren nennt die Behörde. [Quelle: ${refs.authoritySource}](${refs.authorityUrl}).`
+            : `Der Beruf ${strings.role} ist in der Schweiz nicht reglementiert: eine Anerkennung des italienischen Diploms ist für die Anstellung nicht obligatorisch. ${refs.authority ? `Die Anerkennung ist freiwillig. Zuständige Behörde: ${refs.authority}.` : 'Es zählen Erfahrung, Referenzen und die im Inserat verlangten Zertifikate.'} [Quelle: ${refs.authoritySource}](${refs.authorityUrl}).`,
+          ...(refs.authority ? ['Klären Sie vor dem Gesuch mit der zuständigen Behörde, welche Unterlagen und welche Ausgleichsmassnahmen für Ihr Diplom gelten.'] : []),
           facts.regulated
-            ? `Ist der italienische Weg nicht vollständig gleichwertig, kann die Behörde Ausgleichsmassnahmen verlangen: akkreditiertes Anpassungsmodul (3–12 Monate) oder Eignungsprüfung. Mehrere Tessiner Arbeitgeber bieten Brückenverträge während des Verfahrens.`
-            : `Die freiwillige Anerkennung ist besonders nützlich für den späteren Wechsel von privat zu öffentlich (kantonale Wettbewerbe, Gemeinden), wo sie entscheidend werden kann.`,
+            ? `Weicht die italienische Ausbildung wesentlich von der schweizerischen ab, kann die Behörde Ausgleichsmassnahmen verlangen: einen Anpassungslehrgang oder eine Eignungsprüfung.`
+            : `Verlangt ein Inserat oder eine öffentliche Ausschreibung einen schweizerischen oder gleichwertigen Abschluss, ist die Anerkennung der Nachweis dafür.`,
         ],
       },
       {
         title: shell.sectionHeadings.ccl,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
           `${refs.agreement ? `Gesamtarbeitsvertrag für den Beruf ${strings.role} im Tessin: **${refs.agreement}**. Prüfen Sie darin Mindestlohn, 13. Monatslohn, Ferien, Nacht- und Feiertagszuschläge, Kündigungsfristen und Lohn bei Krankheit.` : refs.noAgreement} [Quelle: ${refs.agreementSource}](${refs.agreementUrl}).`,
-          `Grenzgänger mit G-Bewilligung sind voll unter dem Schweizer GAV: Löhne, Ferien, 13., Schichtzulagen. Sozialversicherungen (AHV, IV, EO, ALV, UVG, BVG) werden an der Quelle einbehalten, Zusammenrechnung nach Verordnung (EG) 883/2004 [Quelle: INPS].`,
-          `Achtung auf Abweichungen für kleine Arbeitgeber oder nicht abgedeckte Branchen: dann gilt der individuelle Vertrag unter Beachtung der SECO-Vergleichslöhne zur Verhinderung von Lohndumping.`,
         ],
       },
       {
@@ -2009,17 +1999,14 @@ function buildSections(
       {
         title: shell.sectionHeadings.permits,
         paragraphs: [
-          `G-Bewilligung (Grenzgänger): Der Wohnsitz bleibt in Italien. Die Bewilligung verlangt mindestens die wöchentliche Rückkehr; der steuerliche Grenzgängerstatus nach dem Abkommen von 2020 verlangt grundsätzlich die tägliche Rückkehr, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen. Die Schweiz erhebt Quellensteuer, neue Grenzgänger deklarieren das Einkommen auch in Italien. Zwischen KVG und italienischem Gesundheitsdienst kann gewählt werden. [Quelle: SEM — Arbeitsbewilligungen].`,
-          `B-Bewilligung (Aufenthalt): Wohnsitz und Steuerpflicht in der Schweiz, die KVG-Versicherung ist obligatorisch. Die berufliche Vorsorge (BVG) ist dieselbe wie mit G-Bewilligung: Sie hängt vom Lohn ab, nicht von der Bewilligung.`,
-          `Was besser passt, hängt vom gewünschten Wohnort ab: Netto beider Fälle mit dem Rechner vergleichen, dann Miete, Krankenkasse und Arbeitsweg.`,
+          `G-Bewilligung (Grenzgänger): Der Wohnsitz bleibt in Italien. Die Bewilligung verlangt mindestens die wöchentliche Rückkehr; der steuerliche Grenzgängerstatus nach dem Abkommen von 2020 verlangt grundsätzlich die tägliche Rückkehr, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen. Die Schweiz erhebt Quellensteuer, neue Grenzgänger deklarieren das Einkommen auch in Italien.`,
+          `B-Bewilligung (Aufenthalt): Wohnsitz und Steuerpflicht in der Schweiz, die KVG-Versicherung ist obligatorisch. Die berufliche Vorsorge (BVG) hängt vom Lohn ab, nicht von der Bewilligung. Die Voraussetzungen nennt das [SEM](https://www.sem.admin.ch).`,
         ],
       },
       {
         title: shell.sectionHeadings.application,
         paragraphs: [
-          `Eine erfolgreiche Bewerbung als ${strings.role} im Tessin folgt Schweizer Konventionen: Lebenslauf auf Italienisch im Swiss-Standard-Format (Foto, alle Diplome, zertifizierte Ausbildungsstunden, prüfbare Referenzen), einseitiges Motivationsschreiben, Sprachzertifikate.`,
-          `Auswahlprozess: Telefonscreening (10–15 Min.), HR-Gespräch (45–60 Min.), Fachgespräch mit verantwortlicher Person (60–90 Min.), allfällige praktische Prüfung. Rückmeldung typischerweise innerhalb von 10 Arbeitstagen.`,
-          `Realistische Dauer von CV bis unterschriebenem Vertrag: 4–8 Wochen. Anerkennung und Bewilligung parallel beantragen, um das Startdatum nicht zu blockieren.`,
+          `Belegen Sie im Lebenslauf für den Beruf ${strings.role} die verlangten Voraussetzungen: ${strings.requisiti}`,
         ],
       },
     ];
@@ -2031,28 +2018,25 @@ function buildSections(
       title: shell.sectionHeadings.context,
       paragraphs: [
         `${employerContext} ${employerSummary}`,
-        `Contexte suisse typique : contrats à durée indéterminée majoritaires, périodes d'essai de 1 à 3 mois (art. 335b CO), 5 semaines de vacances minimum (6 après 50 ans dans de nombreuses CCT), assurances sociales obligatoires (AVS/AI/APG, LAA, LPP) à charge partagée.`,
-        `Exigences : ${strings.requisiti} Tâches typiques : ${strings.typicalTasks}`,
+        `Tâches typiques du métier ${frenchOf(strings.role)} : ${strings.typicalTasks}`,
       ],
     },
     {
       title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
       paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
         facts.regulated
-          ? `Le métier ${frenchOf(strings.role)} est réglementé en Suisse. Un engagement à temps plein ou l'accès aux concours publics exige la reconnaissance du diplôme italien. Autorité compétente : ${refs.authority}. La procédure découle de l'Accord sur la libre circulation CH-UE et dure typiquement ${minLead}–${maxLead} mois. [Source : ${refs.authoritySource}](${refs.authorityUrl}).`
-          : `Le métier ${frenchOf(strings.role)} n'est pas réglementé en Suisse : la reconnaissance du diplôme italien n'est pas obligatoire pour l'embauche. ${refs.authority ? `De nombreux employeurs voient néanmoins la reconnaissance facultative comme un gage de qualité. Autorité compétente : ${refs.authority}.` : 'L’expérience, les références et les certificats demandés dans l’annonce comptent.'} [Source : ${refs.authoritySource}](${refs.authorityUrl}).`,
-        `À préparer : diplôme original légalisé (Apostille), traduction officielle italien/allemand/français, curriculum avec heures de stage, certificat de bonne conduite, CV au format suisse. Déposer la demande avant un contrat à durée indéterminée pour éviter les retards.`,
+          ? `Le métier ${frenchOf(strings.role)} est réglementé en Suisse : pour l'exercer, il faut la reconnaissance du diplôme italien. Autorité compétente : ${refs.authority}. La procédure repose sur l'Accord sur la libre circulation des personnes CH-UE ; l'autorité indique ses délais et ses émoluments. [Source : ${refs.authoritySource}](${refs.authorityUrl}).`
+          : `Le métier ${frenchOf(strings.role)} n'est pas réglementé en Suisse : la reconnaissance du diplôme italien n'est pas obligatoire pour l'embauche. ${refs.authority ? `La reconnaissance est facultative. Autorité compétente : ${refs.authority}.` : 'L’expérience, les références et les certificats demandés dans l’annonce comptent.'} [Source : ${refs.authoritySource}](${refs.authorityUrl}).`,
+        ...(refs.authority ? ['Avant de déposer la demande, vérifiez auprès de l’autorité compétente les documents requis et les mesures de compensation prévues pour votre diplôme.'] : []),
         facts.regulated
-          ? `Si le parcours italien n'est pas pleinement équivalent, l'autorité peut exiger des mesures de compensation : module d'adaptation accrédité (3–12 mois) ou examen d'aptitude. Plusieurs employeurs tessinois offrent des contrats-ponts pendant la procédure.`
-          : `La reconnaissance facultative est particulièrement utile pour passer au fil du temps du privé au public (concours cantonaux, communes), où elle peut devenir déterminante.`,
+          ? `Si la formation italienne s'écarte sensiblement de la formation suisse, l'autorité peut exiger des mesures de compensation : un stage d'adaptation ou une épreuve d'aptitude.`
+          : `Si une annonce ou un concours demande un titre suisse ou équivalent, la reconnaissance est le document qui le prouve.`,
       ],
     },
     {
       title: shell.sectionHeadings.ccl,
       paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
         `${refs.agreement ? `Convention collective pour le métier ${frenchOf(strings.role)} au Tessin : **${refs.agreement}**. Vérifiez-y le salaire minimum, le 13e salaire, les vacances, les suppléments de nuit et de jours fériés, les délais de congé et le salaire en cas de maladie.` : refs.noAgreement} [Source : ${refs.agreementSource}](${refs.agreementUrl}).`,
-        `Les frontaliers avec permis G sont intégralement couverts par la CCT suisse : salaires, vacances, 13e, indemnités de rotation. Les assurances sociales (AVS, AI, APG, AC, LAA, LPP) sont prélevées à la source, avec totalisation selon le Règlement (CE) 883/2004 [source : INPS].`,
-        `Attention aux dérogations pour les petits employeurs ou secteurs sans CCT : le contrat individuel s'applique dans le respect des salaires usuels SECO pour éviter le dumping salarial.`,
       ],
     },
     {
@@ -2069,17 +2053,14 @@ function buildSections(
     {
       title: shell.sectionHeadings.permits,
       paragraphs: [
-          `Permis G (frontalier) : vous restez domicilié en Italie. Le permis exige un retour au moins une fois par semaine; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles. La Suisse prélève l’impôt à la source, les nouveaux frontaliers déclarent aussi le revenu en Italie. Vous pouvez choisir entre LAMal et service de santé italien. [source : SEM].`,
-          `Permis B (résident) : résidence et imposition en Suisse, LAMal obligatoire. La prévoyance professionnelle (LPP) est la même qu’avec un permis G : elle dépend du salaire, pas du permis.`,
-          `La meilleure option dépend du lieu de vie souhaité : comparez le net des deux cas avec le calculateur, puis le loyer, l’assurance-maladie et les trajets.`,
+        `Permis G (frontalier) : vous restez domicilié en Italie. Le permis exige un retour au moins une fois par semaine ; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles. La Suisse prélève l’impôt à la source, les nouveaux frontaliers déclarent aussi le revenu en Italie.`,
+        `Permis B (résident) : résidence et imposition en Suisse, assurance-maladie suisse (LAMal) obligatoire. La prévoyance professionnelle (LPP) dépend du salaire, pas du permis. Vérifiez les conditions auprès du [SEM](https://www.sem.admin.ch).`,
       ],
     },
     {
       title: shell.sectionHeadings.application,
       paragraphs: [
-        `Une candidature réussie comme ${strings.role} au Tessin suit les conventions suisses : CV en italien au format swiss-standard (photo, tous les diplômes, heures de formation certifiées, références vérifiables), lettre de motivation ciblée d'une page, copies des certificats de langue.`,
-        `Processus de sélection habituel : entretien téléphonique (10–15 min), entretien RH (45–60 min), entretien technique avec le responsable (60–90 min), test pratique éventuel (hôpital, chantier, électrotechnique). Retour au candidat dans les 10 jours ouvrés.`,
-        `Délais réalistes du CV au contrat : 4–8 semaines. Lancer la reconnaissance et la demande de permis en parallèle pour ne pas bloquer la date de début.`,
+        `Dans le CV pour un poste ${frenchOf(strings.role)}, documentez les conditions demandées : ${strings.requisiti}`,
       ],
     },
   ];
@@ -2098,7 +2079,6 @@ function buildFaqs(
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const refs = professionReferences(locale, id);
-  const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const salaryAnswer = salarySourceParagraph(locale, id);
   const employerAnswer = formatProfessionEmployerEvidence(locale, employerEvidence);
 
@@ -2109,8 +2089,8 @@ function buildFaqs(
         answer: specificRuleCopy
           ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
           : facts.regulated
-          ? `Sì — ${strings.role} è una professione regolamentata. Il riconoscimento è obbligatorio per l'assunzione a tempo pieno o per accedere ai concorsi pubblici. Autorità competente: ${refs.authority}; la procedura dura ${minLead}–${maxLead} mesi. Fonte: ${refs.authorityUrl}.`
-          : `No — ${strings.role} non è una professione regolamentata. Puoi essere assunto direttamente con il diploma italiano. ${refs.authority ? `Il riconoscimento resta facoltativo ma utile per i concorsi pubblici. Autorità competente: ${refs.authority}. ` : ''}Fonte: ${refs.authorityUrl}.`,
+          ? `Sì — ${strings.role} è una professione regolamentata. Per esercitarla serve il riconoscimento del titolo italiano. Autorità competente: ${refs.authority}, che indica anche tempi ed emolumenti. Fonte: ${refs.authorityUrl}.`
+          : `No — ${strings.role} non è una professione regolamentata. Puoi essere assunto direttamente con il diploma italiano. ${refs.authority ? `Il riconoscimento è facoltativo. Autorità competente: ${refs.authority}. ` : ''}Fonte: ${refs.authorityUrl}.`,
       },
       {
         question: `Quale mediana salariale riporta l’UST per il settore di ${strings.role} in Ticino?`,
@@ -2136,8 +2116,8 @@ function buildFaqs(
         answer: specificRuleCopy
           ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
           : facts.regulated
-          ? `Yes — ${strings.role} is a regulated profession. Recognition is mandatory for full-time employment or public-sector competitions. Competent authority: ${refs.authority}; the procedure takes ${minLead}–${maxLead} months. Source: ${refs.authorityUrl}.`
-          : `No — ${strings.role} is not a regulated profession. You can be hired directly with your Italian diploma. ${refs.authority ? `Recognition remains optional but useful for public-sector jobs. Competent authority: ${refs.authority}. ` : ''}Source: ${refs.authorityUrl}.`,
+          ? `Yes — ${strings.role} is a regulated profession. You need recognition of the Italian diploma to practise it. Competent authority: ${refs.authority}, which also states processing time and fees. Source: ${refs.authorityUrl}.`
+          : `No — ${strings.role} is not a regulated profession. You can be hired directly with your Italian diploma. ${refs.authority ? `Recognition is optional. Competent authority: ${refs.authority}. ` : ''}Source: ${refs.authorityUrl}.`,
       },
       {
         question: `What sector median does the FSO report for ${strings.role} jobs in Ticino?`,
@@ -2163,8 +2143,8 @@ function buildFaqs(
         answer: specificRuleCopy
           ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
           : facts.regulated
-          ? `Ja — ${strings.role} ist ein reglementierter Beruf. Die Anerkennung ist für eine Vollanstellung oder öffentliche Ausschreibungen obligatorisch. Zuständige Behörde: ${refs.authority}; Dauer ${minLead}–${maxLead} Monate. Quelle: ${refs.authorityUrl}.`
-          : `Nein — ${strings.role} ist kein reglementierter Beruf. Sie können direkt mit dem italienischen Diplom angestellt werden. ${refs.authority ? `Die Anerkennung bleibt freiwillig, ist aber für öffentliche Stellen nützlich. Zuständige Behörde: ${refs.authority}. ` : ''}Quelle: ${refs.authorityUrl}.`,
+          ? `Ja — ${strings.role} ist ein reglementierter Beruf. Für die Ausübung ist die Anerkennung des italienischen Diploms nötig. Zuständige Behörde: ${refs.authority}, die auch Dauer und Gebühren nennt. Quelle: ${refs.authorityUrl}.`
+          : `Nein — ${strings.role} ist kein reglementierter Beruf. Sie können direkt mit dem italienischen Diplom angestellt werden. ${refs.authority ? `Die Anerkennung ist freiwillig. Zuständige Behörde: ${refs.authority}. ` : ''}Quelle: ${refs.authorityUrl}.`,
       },
       {
         question: `Welchen Sektormedian nennt das BFS für Stellen als ${strings.role} im Tessin?`,
@@ -2190,8 +2170,8 @@ function buildFaqs(
       answer: specificRuleCopy
         ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
         : facts.regulated
-        ? `Oui — ${strings.role} est une profession réglementée. La reconnaissance est obligatoire pour un engagement à temps plein ou l'accès aux concours publics. Autorité compétente : ${refs.authority} ; durée ${minLead}–${maxLead} mois. Source : ${refs.authorityUrl}.`
-        : `Non — ${strings.role} n'est pas une profession réglementée. Vous pouvez être engagé directement avec votre diplôme italien. ${refs.authority ? `La reconnaissance reste facultative mais utile pour les postes publics. Autorité compétente : ${refs.authority}. ` : ''}Source : ${refs.authorityUrl}.`,
+        ? `Oui — ${strings.role} est une profession réglementée. Pour l'exercer, il faut la reconnaissance du diplôme italien. Autorité compétente : ${refs.authority}, qui indique aussi ses délais et ses émoluments. Source : ${refs.authorityUrl}.`
+        : `Non — ${strings.role} n'est pas une profession réglementée. Vous pouvez être engagé directement avec votre diplôme italien. ${refs.authority ? `La reconnaissance est facultative. Autorité compétente : ${refs.authority}. ` : ''}Source : ${refs.authorityUrl}.`,
     },
     {
       question: `Quelle médiane sectorielle l’OFS publie-t-il pour les postes ${frenchOf(strings.role)} au Tessin ?`,

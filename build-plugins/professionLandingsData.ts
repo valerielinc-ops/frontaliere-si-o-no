@@ -254,8 +254,6 @@ export interface ProfessionFacts {
   cclReference: string;
   /** CCL source URL. */
   cclUrl: string;
-  /** Typical recognition lead-time in months [min, max]. 0,0 = non-regulated. */
-  recognitionLeadTimeMonths: readonly [number, number];
 }
 
 export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
@@ -275,7 +273,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     cclReference: 'CCL EOC + CCL Cliniche private ticinesi',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
     // CRS: first decision at most four months after a complete, paid file.
-    recognitionLeadTimeMonths: [1, 4],
   },
   operaio: {
     jobsCount: 14,
@@ -293,7 +290,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CCL di settore (metallurgia, chimica, alimentare)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [0, 0],
   },
   impiegato: {
     jobsCount: 185,
@@ -305,7 +301,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CCL di settore (banche, commercio al dettaglio, industria)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [2, 5],
   },
   ingegnere: {
     jobsCount: 95,
@@ -323,7 +318,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.reg.ch/',
     cclReference: 'Nessun CCL obbligatorio sitewide',
     cclUrl: 'https://www.reg.ch/',
-    recognitionLeadTimeMonths: [3, 8],
   },
   educatore: {
     jobsCount: 2,
@@ -341,7 +335,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CCL Settore socio-educativo Ticino',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 8],
   },
   autista: {
     jobsCount: 19,
@@ -353,7 +346,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.astra.admin.ch/astra/it/home.html',
     cclReference: 'CCL Trasporti stradali Ticino',
     cclUrl: 'https://www.les-routiers.ch/it/',
-    recognitionLeadTimeMonths: [1, 3],
   },
   muratore: {
     jobsCount: 0, // Not in dataset — copy cites CCL CNM public data instead.
@@ -371,7 +363,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CNM – Contratto nazionale mantello edilizia principale',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [4, 6],
   },
   cuoco: {
     jobsCount: 28,
@@ -389,7 +380,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'L-GAV – CCNL gastronomia e alberghiero (obbligatorio)',
     cclUrl: 'https://www.l-gav.ch/it/',
-    recognitionLeadTimeMonths: [2, 5],
   },
   cameriere: {
     jobsCount: 7,
@@ -407,7 +397,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'L-GAV – CCNL gastronomia e alberghiero (obbligatorio)',
     cclUrl: 'https://www.l-gav.ch/it/',
-    recognitionLeadTimeMonths: [0, 0],
   },
   elettricista: {
     jobsCount: 38,
@@ -425,7 +414,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.esti.admin.ch/it/temi/riconoscimento-di-diplomi',
     cclReference: 'CCL Ramo installazione elettrotelecomunicazioni',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 9],
   },
   // ── Batch sanitario/paramedico + batch 2 (#3393) ────────────────────────
   // Snapshot 2026-07 from data/jobs/by-crawler shards (same matchers as
@@ -449,7 +437,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.bag.admin.ch/it',
     cclReference: 'CCL EOC / contratti istituzionali OSC per il settore pubblico',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 8],
   },
   fisioterapista: {
     jobsCount: 77,
@@ -467,7 +454,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.redcross.ch/it/la-nostra-offerta/professioni-sanitarie-riconoscimento-e-registrazione/riconoscimento-dei-diplomi-esteri',
     cclReference: 'CCL EOC + CCL Cliniche private ticinesi',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [4, 9],
   },
   logopedista: {
     jobsCount: 7,
@@ -485,7 +471,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.edk.ch',
     cclReference: 'Contratti cantonali scuola/sanità (nessun CCL nazionale)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 7],
   },
   farmacista: {
     jobsCount: 49,
@@ -503,7 +488,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.bag.admin.ch/it/commissione-delle-professioni-mediche-mebeko',
     cclReference: 'Nessun CCL obbligatorio (raccomandazioni salariali pharmaSuisse)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 6],
   },
   ostetrica: {
     jobsCount: 27,
@@ -521,7 +505,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.redcross.ch/it/la-nostra-offerta/professioni-sanitarie-riconoscimento-e-registrazione/riconoscimento-dei-diplomi-esteri',
     cclReference: 'CCL EOC',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [2, 6],
   },
   'assistente-dentale': {
     jobsCount: 6,
@@ -539,7 +522,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'Nessun CCL obbligatorio (raccomandazioni SSO — Società svizzera odontoiatri)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [2, 4],
   },
   'tecnico-radiologia': {
     jobsCount: 62,
@@ -557,7 +539,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.redcross.ch/it/la-nostra-offerta/professioni-sanitarie-riconoscimento-e-registrazione/riconoscimento-dei-diplomi-esteri',
     cclReference: 'CCL EOC + CCL Cliniche private ticinesi',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 6],
   },
   oss: {
     jobsCount: 300,
@@ -575,7 +556,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.redcross.ch/it/la-nostra-offerta/professioni-sanitarie-riconoscimento-e-registrazione/riconoscimento-dei-diplomi-esteri',
     cclReference: 'CCL EOC + ROCA (case per anziani ticinesi)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [1, 4],
   },
   'ottico-optometrista': {
     jobsCount: 26,
@@ -593,7 +573,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.redcross.ch/it/la-nostra-offerta/professioni-sanitarie-riconoscimento-e-registrazione/riconoscimento-dei-diplomi-esteri',
     cclReference: 'Nessun CCL obbligatorio',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [3, 6],
   },
   contabile: {
     jobsCount: 58,
@@ -611,7 +590,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'Nessun CCL obbligatorio',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [0, 0],
   },
   'assistente-sociale': {
     jobsCount: 59,
@@ -629,7 +607,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CCL Settore sociale ticinese (istituti sociali)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [2, 5],
   },
   macellaio: {
     jobsCount: 139,
@@ -647,7 +624,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CCL per l\'industria svizzera della carne (obbligatorietà generale)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [2, 4],
   },
   saldatore: {
     jobsCount: 7,
@@ -665,7 +641,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.sbfi.admin.ch/it',
     cclReference: 'CCL industria MEM / metalcostruzione',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [0, 0],
   },
   architetto: {
     jobsCount: 9,
@@ -683,7 +658,6 @@ export const PROFESSION_FACTS: Record<ProfessionId, ProfessionFacts> = {
     recognitionAuthorityUrl: 'https://www.reg.ch/',
     cclReference: 'Nessun CCL (onorari secondo regolamenti SIA)',
     cclUrl: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro',
-    recognitionLeadTimeMonths: [2, 6],
   },
 };
 

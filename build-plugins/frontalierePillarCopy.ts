@@ -80,7 +80,7 @@ const IT: FrontalierePillarCopy = {
     {
       heading: 'Chi è frontaliere e come funziona il permesso G',
       paragraphsHtml: [
-        'Il frontaliere è un lavoratore residente in Italia (o in un altro Stato UE/AELS) impiegato in Svizzera che rientra al proprio domicilio almeno una volta alla settimana. Il documento che autorizza il lavoro è il <strong>permesso G</strong>, richiesto dal datore di lavoro al momento dell\'assunzione e rinnovabile. I requisiti, i tempi e i documenti sono spiegati passo-passo nella <a href="/guida-frontaliere/permessi-di-lavoro/">guida ai permessi di lavoro</a>; se stai valutando il trasferimento in Svizzera, il <a href="/guida-frontaliere/confronta-permesso-g-vs-b/">confronto permesso G vs B</a> mette i due statuti fianco a fianco.',
+        'Il frontaliere è un lavoratore residente in Italia (o in un altro Stato UE/AELS) impiegato in Svizzera che rientra al proprio domicilio almeno una volta alla settimana. Il documento che autorizza il lavoro è il <strong>permesso G</strong>, che si chiede online al Cantone prima di iniziare a lavorare e che si può rinnovare. I requisiti e i documenti sono spiegati passo-passo nella <a href="/guida-frontaliere/permessi-di-lavoro/">guida ai permessi di lavoro</a>; se stai valutando il trasferimento in Svizzera, il <a href="/guida-frontaliere/confronta-permesso-g-vs-b/">confronto permesso G vs B</a> mette i due statuti fianco a fianco.',
       ],
     },
     {
@@ -116,7 +116,7 @@ const IT: FrontalierePillarCopy = {
     {
       question: 'Chi può lavorare come frontaliere in Svizzera?',
       answer:
-        'I cittadini UE/AELS residenti in un comune estero che rientrano al domicilio almeno una volta alla settimana. Serve un contratto di lavoro svizzero: il datore richiede il permesso G alle autorità cantonali.',
+        'I cittadini UE/AELS residenti in un comune estero che rientrano al domicilio almeno una volta alla settimana. Servono un contratto di lavoro svizzero e il permesso G, da chiedere al Cantone prima di iniziare.',
     },
     {
       question: 'Quanto guadagna in media un frontaliere in Ticino?',
@@ -136,7 +136,7 @@ const IT: FrontalierePillarCopy = {
     {
       question: 'Quanto tempo serve per ottenere il permesso G?',
       answer:
-        'In Ticino tipicamente poche settimane dalla richiesta del datore di lavoro, se il dossier è completo. Il rinnovo è quinquennale per i contratti a tempo indeterminato.',
+        'Il Canton Ticino non indica un tempo. Un cittadino UE/AELS può però iniziare a lavorare appena la domanda online è stata inviata. Con un contratto a tempo indeterminato o superiore a un anno il permesso vale cinque anni.',
     },
   ],
   relatedHeading: 'Approfondisci',
@@ -183,7 +183,7 @@ const EN: FrontalierePillarCopy = {
     {
       heading: 'Who counts as a cross-border worker and how the G permit works',
       paragraphsHtml: [
-        'A cross-border worker lives in Italy (or another EU/EFTA state) and works in Switzerland, returning home at least weekly. Work is authorised by the <strong>G permit</strong>, requested by the employer at hiring and renewable. Requirements and timelines are covered in the cross-border guide.',
+        'A cross-border worker lives in Italy (or another EU/EFTA state) and works in Switzerland, returning home at least weekly. Work is authorised by the <strong>G permit</strong>, which you apply for online to the canton before you start and can renew. Requirements are covered in the cross-border guide.',
       ],
     },
     {
@@ -219,7 +219,7 @@ const EN: FrontalierePillarCopy = {
     {
       question: 'Who can work as a cross-border commuter in Switzerland?',
       answer:
-        'EU/EFTA citizens resident abroad who return home at least once a week. A Swiss employment contract is required: the employer applies for the G permit with the cantonal authorities.',
+        'EU/EFTA citizens resident abroad who return home at least once a week. You need a Swiss employment contract and a G permit, applied for with the canton before you start.',
     },
     {
       question: 'How much does a cross-border worker earn in Ticino?',
@@ -239,7 +239,7 @@ const EN: FrontalierePillarCopy = {
     {
       question: 'How long does the G permit take?',
       answer:
-        'Typically a few weeks from the employer\'s application in Ticino, if the file is complete. Renewal is five-yearly for permanent contracts.',
+        'Canton Ticino does not state a time. However, an EU/EFTA citizen may start work as soon as the online application has been sent. With an open-ended contract, or one over a year, the permit is valid for five years.',
     },
   ],
   relatedHeading: 'Go deeper',
@@ -285,7 +285,7 @@ const DE: FrontalierePillarCopy = {
     {
       heading: 'Wer Grenzgänger ist und wie die G-Bewilligung funktioniert',
       paragraphsHtml: [
-        'Grenzgänger wohnen in Italien (oder einem anderen EU/EFTA-Staat), arbeiten in der Schweiz und kehren mindestens wöchentlich an den Wohnort zurück. Die Arbeit autorisiert die <strong>G-Bewilligung</strong>, die der Arbeitgeber bei der Anstellung beantragt; sie ist erneuerbar.',
+        'Grenzgänger wohnen in Italien (oder einem anderen EU/EFTA-Staat), arbeiten in der Schweiz und kehren mindestens wöchentlich an den Wohnort zurück. Die Arbeit autorisiert die <strong>G-Bewilligung</strong>, die vor dem ersten Arbeitstag beim Kanton beantragt wird und verlängert werden kann.',
       ],
     },
     {
@@ -321,7 +321,7 @@ const DE: FrontalierePillarCopy = {
     {
       question: 'Wer kann als Grenzgänger in der Schweiz arbeiten?',
       answer:
-        'EU/EFTA-Bürger mit Wohnsitz im Ausland, die mindestens wöchentlich nach Hause zurückkehren. Nötig ist ein Schweizer Arbeitsvertrag: der Arbeitgeber beantragt die G-Bewilligung beim Kanton.',
+        'EU/EFTA-Bürger mit Wohnsitz im Ausland, die mindestens wöchentlich nach Hause zurückkehren. Nötig sind ein Schweizer Arbeitsvertrag und die G-Bewilligung, die vor dem ersten Arbeitstag beim Kanton beantragt wird.',
     },
     {
       question: 'Wie viel verdient ein Grenzgänger im Tessin?',
@@ -341,7 +341,7 @@ const DE: FrontalierePillarCopy = {
     {
       question: 'Wie lange dauert die G-Bewilligung?',
       answer:
-        'Im Tessin typischerweise wenige Wochen ab Antrag des Arbeitgebers, sofern das Dossier vollständig ist. Erneuerung alle fünf Jahre bei unbefristeten Verträgen.',
+        'Der Kanton Tessin nennt keine Dauer. EU/EFTA-Bürger dürfen aber arbeiten, sobald das Online-Gesuch eingereicht ist. Bei einem unbefristeten oder über einjährigen Vertrag gilt die Bewilligung fünf Jahre.',
     },
   ],
   relatedHeading: 'Vertiefen',
@@ -387,7 +387,7 @@ const FR: FrontalierePillarCopy = {
     {
       heading: 'Qui est frontalier et comment fonctionne le permis G',
       paragraphsHtml: [
-        'Le frontalier réside en Italie (ou dans un autre État UE/AELE), travaille en Suisse et rentre chez lui au moins une fois par semaine. Le travail est autorisé par le <strong>permis G</strong>, demandé par l\'employeur à l\'embauche et renouvelable.',
+        'Le frontalier réside en Italie (ou dans un autre État UE/AELE), travaille en Suisse et rentre chez lui au moins une fois par semaine. Le travail est autorisé par le <strong>permis G</strong>, à demander au canton avant de commencer et renouvelable.',
       ],
     },
     {
@@ -423,7 +423,7 @@ const FR: FrontalierePillarCopy = {
     {
       question: 'Qui peut travailler comme frontalier en Suisse ?',
       answer:
-        'Les citoyens UE/AELE résidant à l\'étranger qui rentrent chez eux au moins une fois par semaine. Il faut un contrat de travail suisse : l\'employeur demande le permis G au canton.',
+        'Les citoyens UE/AELE résidant à l\'étranger qui rentrent chez eux au moins une fois par semaine. Il faut un contrat de travail suisse et le permis G, à demander au canton avant de commencer.',
     },
     {
       question: 'Combien gagne un frontalier au Tessin ?',
@@ -443,7 +443,7 @@ const FR: FrontalierePillarCopy = {
     {
       question: 'Combien de temps pour obtenir le permis G ?',
       answer:
-        'Au Tessin, généralement quelques semaines après la demande de l\'employeur, si le dossier est complet. Renouvellement quinquennal pour les contrats à durée indéterminée.',
+        'Le canton du Tessin n’indique pas de délai. Un citoyen UE/AELE peut toutefois commencer à travailler dès que la demande en ligne est envoyée. Avec un contrat à durée indéterminée ou de plus d’un an, le permis vaut cinq ans.',
     },
   ],
   relatedHeading: 'Approfondir',
