@@ -1213,6 +1213,10 @@ describe('Swiss job titles from the sector audit', () => {
     ['de', 'educatori', 'Fachfrau Gesundheit EFZ', false],
     ['de', 'case-anziani', 'Pflegeassistent im Alterszentrum', true],
     ['fr', 'case-anziani', 'Infirmier en EMS', true],
+    ['de', 'case-anziani', 'Lernende Fachperson Gesundheit EFZ Seniorenpark', true],
+    ['de', 'case-anziani', 'Stationsleitung Langzeitbereich', true],
+    ['it', 'case-anziani', 'Custode presso il Centro anziani', true],
+    ['it', 'case-anziani', 'Concorso presso l’Istituto per anziani', true],
     ['fr', 'case-anziani', 'Laborantin chez EMS-Chemie', false],
     ['fr', 'case-anziani', 'Responsable des systèmes', false],
     ['de', 'camerieri', 'Servicefachperson', true],
@@ -1262,5 +1266,37 @@ describe('Swiss job titles from the sector audit', () => {
     expect(jobMatchesSector({ titleByLocale: { de: 'Servicefachperson' } }, 'camerieri', 'fr')).toBe(false);
     expect(jobMatchesSector({ company: 'EMS du Parc' }, 'case-anziani', 'fr')).toBe(true);
     expect(jobMatchesSector({ company: 'EMS-Chemie' }, 'case-anziani', 'fr')).toBe(false);
+  });
+
+  it.each([
+    ['home with its residents', 'Pflegefachperson HF', 'Stiftung Lindenhalde', 'In unserem Alterszentrum betreust du 60 Bewohnerinnen und Bewohner.'],
+    ['nursing home, residents as a verb form', 'Koch EFZ', 'Haus am Bach', 'Du kochst für die Bewohnenden unseres Pflegeheims.'],
+    ['French acronym', 'Infirmier', 'Fondation du Parc', 'Au sein de notre EMS, vous accompagnez les résidents au quotidien.'],
+    ['French inclusive plural', 'Aide-soignant-e', 'Fondation du Parc', "Vous travaillez en EMS auprès des résident·e·s."],
+    ['English text', 'Registered nurse', 'Lakeside Care', 'You look after the residents of our nursing home.'],
+    ['Italian home named in the text', 'Cuoco', 'Comune di Montescuro', 'Assunzione presso la casa per anziani comunale.'],
+    ['Italian home as employer', 'Manutentore', 'Istituto Centro anziani Montescuro', 'Lavori di manutenzione.'],
+  ])('lists an elderly-care job read from the text: %s', (_case, title, company, description) => {
+    expect(jobMatchesSector({ title, company, description }, 'case-anziani')).toBe(true);
+    expect(jobMatchesSector({ title, company, descriptionByLocale: { de: description } }, 'case-anziani', 'de')).toBe(true);
+  });
+
+  it.each([
+    ['electronics manufacturing', 'Supplier Quality Engineer', 'Elettronica Esempio SA', 'You manage our EMS suppliers for PCBA and cables.'],
+    ['energy management system', 'Project Engineer', 'Batterie Esempio SA', 'Interfaces between PCS, EMS/SCADA and auxiliary systems. Open to residents of Switzerland.'],
+    ['village', 'Pizzaiolo', 'Kurier Esempio', 'Dein Arbeitsort ist Domat/Ems.'],
+    ['caterer that serves homes', 'Kommissionierer', 'Menü Esempio AG', 'Wir beliefern Schulen und Pflegeheime.'],
+    ['home-care service of a foundation', 'Pflegefachperson HF', 'Spitex Esempio', 'Die Spitex gehört zur Stiftung Alterszentrum.'],
+    ['experience asked by an employer elsewhere', 'Infirmier référent', 'Soins à domicile Esempio', 'Expérience dans le domaine médico-social.'],
+    ['hospital with a nursing ward', 'Radiologiefachperson', 'Spital Esempio', '188 Betten im Akutbereich und 126 Betten in der Langzeitpflege für unsere Bewohner.'],
+    ['hospital group with homes', 'Électricien', 'Ensemble hospitalier Esempio', "Le groupe compte deux EMS et leurs résidents."],
+    ['hospitals, umlaut plural', 'Operationstechnik HF', 'Spitäler Esempio AG', 'Dazu gehören die Seniorenzentren mit ihren Bewohnern.'],
+  ])('leaves out a job that only mentions a home: %s', (_case, title, company, description) => {
+    expect(jobMatchesSector({ title, company, description }, 'case-anziani')).toBe(false);
+    expect(jobMatchesSector({ title, company, descriptionByLocale: { de: description } }, 'case-anziani', 'de')).toBe(false);
+  });
+
+  it('still lists a hospital ad whose title names the home', () => {
+    expect(jobMatchesSector({ title: 'Lernende Fachperson Gesundheit, Seniorenzentrum', company: 'Spitäler Esempio AG' }, 'case-anziani')).toBe(true);
   });
 });
