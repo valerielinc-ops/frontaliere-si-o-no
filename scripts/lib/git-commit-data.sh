@@ -5,6 +5,7 @@
 # Usage:
 #   bash scripts/lib/git-commit-data.sh "commit message" [extra-paths ...]
 #   bash scripts/lib/git-commit-data.sh --slice-only "commit message" [extra-paths ...]
+#   bash scripts/lib/git-commit-data.sh --slug-regeneration "commit message"
 #   bash scripts/lib/git-commit-data.sh --group-receipt-repair "repair message"
 #   bash scripts/lib/git-commit-data.sh --extra-only "commit message" [extra-paths ...]
 #
@@ -209,12 +210,17 @@ SLICE_ONLY=false
 GROUP_BATCH=false
 GROUP_RECEIPT_REPAIR=false
 EXTRA_ONLY=false
+SLUG_REGENERATION=false
 # Set to true (below) only for grouped crawler-group invocations, which share
 # one working copy across ~25 concurrent sibling crawlers and therefore must
 # never mutate the shared worktree/index while committing.
 GROUPED_ISOLATED=false
 CRAWLER_GENERATION_RECEIPT_FAILURE_EXIT=46
-if [ "${1:-}" = "--extra-only" ]; then
+if [ "${1:-}" = "--slug-regeneration" ]; then
+  SLUG_REGENERATION=true
+  SLICE_ONLY=true
+  shift
+elif [ "${1:-}" = "--extra-only" ]; then
   EXTRA_ONLY=true
   SLICE_ONLY=true
   GROUPED_ISOLATED=true
@@ -240,7 +246,7 @@ elif [ "${1:-}" = "--slice-only" ]; then
   shift
 fi
 
-COMMIT_MSG="${1:?Usage: git-commit-data.sh [--slice-only|--group-batch] 'commit message' [extra-paths...]}"
+COMMIT_MSG="${1:?Usage: git-commit-data.sh [--slice-only|--slug-regeneration|--group-batch] 'commit message' [extra-paths...]}"
 shift
 EXTRA_PATHS=("$@")
 
@@ -3691,6 +3697,21 @@ commit_isolated_from_worktree() {
       append_translation_stats_to_index "$tmp_index" "$new_tree" || return 1
       new_tree="$(write_isolated_tree "$tmp_index")" || return 1
     fi
+    if [ "$SLUG_REGENERATION" = true ] && [ "$new_tree" != "$remote_tree" ]; then
+      if [ -z "${RUNNER_TEMP:-}" ]; then
+        echo "❌ Slug regeneration requires RUNNER_TEMP for the staged-tree receipt" >&2
+        return 1
+      fi
+      # The receipt is recomputed after every retry against that attempt's
+      # actual parent and tree. Only the successful push publishes it.
+      if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "staged slug regeneration proof" \
+        node "$(dirname "$0")/staged-slug-regeneration-proof.mjs" "$PWD" "$remote_sha" "$new_tree" \
+        "${SLUG_REGENERATION_PROOF_PATH:-$RUNNER_TEMP/slug-regeneration-proof.json}" \
+        "$merge_dir/staged-slug-regeneration-proof.json"; then
+        echo "❌ Staged slug regeneration proof failed; refusing to commit" >&2
+        return 1
+      fi
+    fi
     isolated_phase_add tree "$phase_started"
     if [ "$new_tree" = "$remote_tree" ]; then
       isolated_phase_report "$push_attempt"
@@ -3747,6 +3768,10 @@ commit_isolated_from_worktree() {
       printf '%s\n' "$push_out"
       isolated_phase_report "$push_attempt"
       emit_crawler_generation_receipt "pushed" "$new_commit" "$remote_sha" || return $?
+      if [ "$SLUG_REGENERATION" = true ]; then
+        cp "$merge_dir/staged-slug-regeneration-proof.json" "$RUNNER_TEMP/staged-slug-regeneration-proof.json" || return 1
+        [ -n "${GITHUB_OUTPUT:-}" ] && echo "staged_slug_proof=true" >> "$GITHUB_OUTPUT"
+      fi
       echo "✅ Pushed successfully (grouped-isolated commit ${new_commit})"
       [ -n "${GITHUB_OUTPUT:-}" ] && echo "has_changes=true" >> "$GITHUB_OUTPUT"
       [ -n "${GITHUB_OUTPUT:-}" ] && echo "final_commit=$new_commit" >> "$GITHUB_OUTPUT"

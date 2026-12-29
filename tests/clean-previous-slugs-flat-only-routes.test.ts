@@ -214,6 +214,31 @@ describe('flat-only previous slug that is one locale active slug', () => {
     }
   });
 
+  it('attests only the exact owner and locale of a transfer that was persisted', () => {
+    const claimantFile = 'data/jobs/by-crawler/claimant.json';
+    const targetFile = 'data/jobs/by-crawler/target.json';
+    const url = 'https://jobs.example.com/posting/language-owner';
+    const foreign = `foreign-claim-${stableSlugHash({ url })}`;
+    const entries = () => [
+      { filePath: claimantFile, slice: { jobs: [job({ previousSlugsByLocale: { en: [foreign] } })] } },
+      { filePath: targetFile, slice: { jobs: [job({ id: 'acme-2', url })] } },
+    ];
+    const proofs: unknown[] = [];
+    const onTransfer = (proof: object) => proofs.push(proof);
+
+    decontaminateEntries(entries(), { apply: true, writeSlice: () => true, onTransfer });
+    expect(proofs).toEqual([{
+      filePath: claimantFile, jobId: 'acme-1', locale: 'en', slug: foreign,
+      targetFilePath: targetFile, targetJobId: 'acme-2',
+    }]);
+
+    proofs.length = 0;
+    decontaminateEntries(entries(), {
+      apply: true, writeSlice: (file: string) => file !== targetFile, onTransfer,
+    });
+    expect(proofs).toEqual([]);
+  });
+
   it('gives an expired owner the Italian route that its master alone does not serve', () => {
     const url = 'https://jobs.example.com/posting/expired-owner';
     const master = `rotta-del-proprietario-scaduto-${stableSlugHash({ url })}`;

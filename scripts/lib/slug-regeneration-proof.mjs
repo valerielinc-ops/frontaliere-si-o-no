@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { activeJobEmittedRouteSlugsForLocale } from './active-job-route-slug.mjs';
+import { resolveJobDiffKey } from './job-match-key.mjs';
 import { digestDocument } from './canonical-json-digest.mjs';
 import { isCrawlerGenerationToken } from './crawler-generation-token.mjs';
 
@@ -46,8 +48,8 @@ function publicSnapshot(snapshot) {
  */
 export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = readJson } = {}) {
   const activeByLocale = new Map(LOCALES.map((locale) => [locale, new Set()]));
-  const bridgeByLocale = new Map(LOCALES.map((locale) => [locale, new Set()]));
-  const flatHistory = new Set();
+  const owners = new Map();
+  const duplicateOwners = new Map();
   const activeRouteRefs = [];
   const bridgeRefs = [];
   const files = [];
@@ -61,7 +63,8 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
 
   for (const filePath of [...filePaths].sort()) {
     const payload = read(filePath);
-    const jobs = Array.isArray(payload?.jobs) ? payload.jobs : [];
+    const jobs = Array.isArray(payload) ? payload : payload?.jobs;
+    if (!Array.isArray(jobs)) throw new Error(`Invalid crawler slice: ${filePath}`);
     files.push({
       path: relativePath(filePath, root),
       digest: digestDocument(payload),
@@ -71,7 +74,10 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
     for (const job of jobs) {
       if (!job || typeof job !== 'object') continue;
       jobCount++;
-      const holder = { jobId: job.id, filePath };
+      const jobId = resolveJobDiffKey(job);
+      const holder = { jobId, filePath };
+      const ownerKey = referenceOwnerKey(holder);
+      const ownerRoutes = new Map(LOCALES.map((locale) => [locale, new Set()]));
       const slugByLocale = job.slugByLocale && typeof job.slugByLocale === 'object'
         ? job.slugByLocale
         : {};
@@ -79,18 +85,19 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
       const activeForJob = new Set();
       for (const locale of LOCALES) {
         const explicitSlug = normalizedSlug(slugByLocale[locale]);
-        const activeSlug = explicitSlug || masterSlug;
-        if (!activeSlug) continue;
-        activeForJob.add(activeSlug);
-        if (ensureSet(activeByLocale, locale).has(activeSlug) === false) {
-          activeSlugCount++;
+        const activeSlugs = new Set(
+          activeJobEmittedRouteSlugsForLocale(job, locale).map(({ slug }) => slug),
+        );
+        if (locale === 'it' && masterSlug) activeSlugs.add(masterSlug);
+        for (const activeSlug of activeSlugs) {
+          ownerRoutes.get(locale).add(activeSlug);
+          if (!ensureSet(activeByLocale, locale).has(activeSlug)) activeSlugCount++;
+          ensureSet(activeByLocale, locale).add(activeSlug);
+          activeRouteCount++;
+          activeRouteRefs.push({ kind: 'locale', locale, slug: activeSlug, ...holder });
         }
-        ensureSet(activeByLocale, locale).add(activeSlug);
-        activeRouteCount++;
-        activeRouteRefs.push({ kind: 'locale', locale, slug: activeSlug, ...holder });
-      }
-      if (masterSlug && !normalizedSlug(slugByLocale.it)) {
-        activeForJob.add(masterSlug);
+        const localeCanonical = explicitSlug || masterSlug;
+        if (localeCanonical) activeForJob.add(localeCanonical);
       }
 
       let jobBridgeCount = 0;
@@ -102,7 +109,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
           if (!slug) continue;
           bridgeCount++;
           jobBridgeCount++;
-          ensureSet(bridgeByLocale, locale).add(slug);
+          ownerRoutes.get(locale).add(slug);
           bridgeRefs.push({ kind: 'locale', locale, slug, ...holder });
           // A locale-aware bridge is self-referential only when it points to
           // that locale's effective active route. When a locale has no
@@ -118,30 +125,42 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
       if (Array.isArray(job.previousSlugs)) {
         flatLengths.push({ length: job.previousSlugs.length, ...holder });
         const localeAwareHistory = new Set(
-          Object.values(job.previousSlugsByLocale || {})
-            .flatMap((slugs) => (Array.isArray(slugs) ? slugs : []))
-            .map(normalizedSlug)
-            .filter(Boolean),
+          LOCALES.map((locale) => job.previousSlugsByLocale?.[locale])
+            .flatMap((slugs) => (Array.isArray(slugs) ? slugs : [])),
         );
         for (const slugValue of job.previousSlugs) {
           const slug = normalizedSlug(slugValue);
           if (!slug) continue;
           bridgeCount++;
           jobBridgeCount++;
-          flatHistory.add(slug);
-          bridgeRefs.push({ kind: 'flat', slug, ...holder });
+          if (!localeAwareHistory.has(slugValue)) {
+            for (const locale of LOCALES) ownerRoutes.get(locale).add(slug);
+            bridgeRefs.push({ kind: 'flat', slug, ...holder });
+          }
           // The flat array is a legacy union of locale-aware history. A slug
           // that is active in another locale but still has locale provenance
           // is a valid cross-locale bridge; only a flat-only active slug is a
           // self-bridge.
-          if (activeForJob.has(slug) && !localeAwareHistory.has(slug)) selfBridgeCount++;
+          if (activeForJob.has(slug) && !localeAwareHistory.has(slugValue)) selfBridgeCount++;
         }
       }
 
       if (jobBridgeCount > 0 && activeForJob.size === 0) missingCanonicalCount++;
+      if (!ownerKey) continue;
+      if (owners.has(ownerKey)) {
+        const group = duplicateOwners.get(ownerKey) ?? [ownerRouteSignature(owners.get(ownerKey))];
+        group.push(ownerRouteSignature(ownerRoutes));
+        duplicateOwners.set(ownerKey, group);
+        owners.set(ownerKey, null);
+      } else {
+        owners.set(ownerKey, ownerRoutes);
+      }
     }
   }
 
+  for (const [owner, group] of duplicateOwners) {
+    duplicateOwners.set(owner, JSON.stringify(group.sort()));
+  }
   return {
     ...publicSnapshot({
       digest: digestDocument(files),
@@ -154,24 +173,51 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
       missingCanonicalCount,
       files,
     }),
-    activeByLocale,
-    bridgeByLocale,
-    flatHistory,
+    root,
+    owners,
+    duplicateOwners,
     activeRouteRefs,
     bridgeRefs,
     flatLengths,
   };
 }
 
-function bridgeIsCovered(reference, after) {
-  if (reference.kind === 'flat') {
-    return [...after.activeByLocale.values()].some((slugs) => slugs.has(reference.slug))
-      || [...after.bridgeByLocale.values()].some((slugs) => slugs.has(reference.slug))
-      || after.flatHistory.has(reference.slug);
-  }
-  return after.activeByLocale.get(reference.locale)?.has(reference.slug)
-    || after.bridgeByLocale.get(reference.locale)?.has(reference.slug)
-    || after.flatHistory.has(reference.slug);
+function ownerRouteSignature(routes) {
+  return JSON.stringify(LOCALES.map((locale) => [...routes.get(locale)].sort()));
+}
+
+function referenceOwnerKey({ filePath, jobId }) {
+  return jobId ? JSON.stringify([filePath, jobId]) : null;
+}
+
+function routeIsHeld({ kind, locale, slug, ...owner }, snapshot) {
+  const routes = snapshot.owners.get(referenceOwnerKey(owner));
+  if (!routes) return false;
+  return (kind === 'flat' ? LOCALES : [locale]).every((lang) => routes.get(lang)?.has(slug));
+}
+
+export function slugTransferKey({ filePath, jobId, locale, slug }) {
+  return JSON.stringify([filePath, jobId, locale ?? null, slug]);
+}
+
+export function indexSlugTransfers(transfers = []) {
+  return new Map(transfers.map((transfer) => [slugTransferKey(transfer), transfer]));
+}
+
+function bridgeIsCovered(reference, before, after, transfers) {
+  const owner = referenceOwnerKey(reference);
+  // Legacy duplicate IDs are ambiguous. An unchanged group proves no route
+  // moved between records, even when another job in the slice changed.
+  const beforeGroup = before.duplicateOwners.get(owner);
+  if (beforeGroup) return beforeGroup === after.duplicateOwners.get(owner);
+  if (after.owners.get(owner) === null) return false;
+  if (routeIsHeld(reference, after)) return true;
+  const transfer = transfers.get(slugTransferKey(reference));
+  return Boolean(transfer && routeIsHeld({
+    ...reference,
+    filePath: transfer.targetFilePath,
+    jobId: transfer.targetJobId,
+  }, after));
 }
 
 /**
@@ -181,6 +227,7 @@ function bridgeIsCovered(reference, after) {
 function isDeclaredEviction(reference, declaredEvictions) {
   return reference.kind === 'flat' && declaredEvictions.some((eviction) => (
     eviction.jobId === reference.jobId && eviction.slug === reference.slug
+    && eviction.file === path.basename(reference.filePath)
   ));
 }
 
@@ -188,14 +235,14 @@ function isDeclaredEviction(reference, declaredEvictions) {
  * Every route the pre-run corpus held and the post-run one lost, each with the
  * job (`jobId`, `filePath`) that held it. Same predicate as the proof.
  */
-export function missingRouteReferences(before, after, declaredEvictions = []) {
+export function missingRouteReferences(before, after, declaredEvictions = [], transfers = new Map()) {
   return [...before.activeRouteRefs, ...before.bridgeRefs]
-    .filter((reference) => !bridgeIsCovered(reference, after)
+    .filter((reference) => !bridgeIsCovered(reference, before, after, transfers)
       && !isDeclaredEviction(reference, declaredEvictions));
 }
 
-export function compareSlugBridgeCoverage(before, after, declaredEvictions = []) {
-  const uncovered = before.bridgeRefs.filter((reference) => !bridgeIsCovered(reference, after));
+export function compareSlugBridgeCoverage(before, after, declaredEvictions = [], transfers = new Map()) {
+  const uncovered = before.bridgeRefs.filter((reference) => !bridgeIsCovered(reference, before, after, transfers));
   const missing = uncovered.filter((reference) => !isDeclaredEviction(reference, declaredEvictions));
   return {
     beforeBridgeRefs: before.bridgeRefs.length,
@@ -205,8 +252,8 @@ export function compareSlugBridgeCoverage(before, after, declaredEvictions = [])
   };
 }
 
-export function compareActiveRouteCoverage(before, after) {
-  const missing = before.activeRouteRefs.filter((reference) => !bridgeIsCovered(reference, after));
+export function compareActiveRouteCoverage(before, after, transfers = new Map()) {
+  const missing = before.activeRouteRefs.filter((reference) => !bridgeIsCovered(reference, before, after, transfers));
   return {
     beforeActiveRouteRefs: before.activeRouteRefs.length,
     missingActiveRouteCount: missing.length,
@@ -214,9 +261,11 @@ export function compareActiveRouteCoverage(before, after) {
   };
 }
 
-export function assertSlugRegenerationPostRun({ before, after, ownership, declaredEvictions = [] }) {
-  const bridgeCoverage = compareSlugBridgeCoverage(before, after, declaredEvictions);
-  const activeRouteCoverage = compareActiveRouteCoverage(before, after);
+export function assertSlugRegenerationPostRun({
+  before, after, ownership, declaredEvictions = [], transfers = new Map(),
+}) {
+  const bridgeCoverage = compareSlugBridgeCoverage(before, after, declaredEvictions, transfers);
+  const activeRouteCoverage = compareActiveRouteCoverage(before, after, transfers);
   const ownershipResiduals = {
     moved: Number(ownership?.moved || 0),
     emptyLocaleBucketsPruned: Number(ownership?.emptyLocaleBucketsPruned || 0),
@@ -247,7 +296,9 @@ export function assertSlugRegenerationPostRun({ before, after, ownership, declar
   };
 }
 
-export function createSlugRegenerationProof({ generationToken, before, after, verification }) {
+export function createSlugRegenerationProof({
+  generationToken, before, after, verification, declaredEvictions = [], transfers = [],
+}) {
   if (!isCrawlerGenerationToken(generationToken)) {
     throw new TypeError('Slug regeneration proof requires a valid generation token');
   }
@@ -258,5 +309,11 @@ export function createSlugRegenerationProof({ generationToken, before, after, ve
     before: publicSnapshot(before),
     after: publicSnapshot(after),
     verification,
+    declaredEvictions,
+    transfers: transfers.map((transfer) => ({
+      ...transfer,
+      filePath: relativePath(transfer.filePath, before.root),
+      targetFilePath: relativePath(transfer.targetFilePath, before.root),
+    })),
   };
 }

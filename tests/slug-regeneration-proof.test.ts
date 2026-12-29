@@ -109,7 +109,7 @@ describe('slug regeneration post-run proof', () => {
       const after = snapshotSlugCorpus([slicePath], { root });
 
       expect(compareActiveRouteCoverage(before, after)).toMatchObject({
-        beforeActiveRouteRefs: 4,
+        beforeActiveRouteRefs: 5,
         missingActiveRouteCount: 1,
         missingActiveRouteSamples: [{ kind: 'locale', locale: 'en', slug: 'served-en' }],
       });
@@ -121,6 +121,49 @@ describe('slug regeneration post-run proof', () => {
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }
+  });
+
+
+  it('rejects a route held by a different job in the same locale', () => {
+    const before = snapshotSlugCorpus(['slice'], { read: () => ({ jobs: [
+      { id: 'old-owner', slug: 'master', slugByLocale: { en: 'served-en' } },
+      { id: 'other', slug: 'other-slug' },
+    ] }) });
+    const after = snapshotSlugCorpus(['slice'], { read: () => ({ jobs: [
+      { id: 'old-owner', slug: 'master', slugByLocale: { en: 'replacement' } },
+      { id: 'other', slug: 'other-slug', previousSlugs: ['served-en'] },
+    ] }) });
+
+    expect(compareActiveRouteCoverage(before, after)).toMatchObject({
+      missingActiveRouteCount: 1,
+      missingActiveRouteSamples: [{ jobId: 'old-owner', locale: 'en', slug: 'served-en' }],
+    });
+  });
+
+  it('accepts an unchanged duplicate-ID group but refuses to use it as ownership evidence', () => {
+    const first = { id: 'duplicate', slug: 'first' };
+    const second = { id: 'duplicate', slug: 'second' };
+    const snapshot = (jobs: object[]) => snapshotSlugCorpus(['slice'], { read: () => ({ jobs }) });
+    const before = snapshot([first, second]);
+    const retained = snapshot([second, first]);
+    const collapsed = snapshot([{ ...second, previousSlugs: ['first'] }]);
+
+    expect(compareActiveRouteCoverage(before, retained).missingActiveRouteCount).toBe(0);
+    expect(compareActiveRouteCoverage(before, collapsed).missingActiveRouteCount).toBeGreaterThan(0);
+  });
+
+  it('rejects a flat-only route narrowed to a different locale on the same job', () => {
+    const before = snapshotSlugCorpus(['slice'], { read: () => ({ jobs: [
+      { id: 'owner', slug: 'master', previousSlugs: ['old-route'] },
+    ] }) });
+    const after = snapshotSlugCorpus(['slice'], { read: () => ({ jobs: [
+      { id: 'owner', slug: 'master', previousSlugs: ['old-route'], previousSlugsByLocale: { de: ['old-route'] } },
+    ] }) });
+
+    expect(compareSlugBridgeCoverage(before, after)).toMatchObject({
+      missingBridgeCount: 1,
+      missingBridgeSamples: [{ jobId: 'owner', kind: 'flat', slug: 'old-route' }],
+    });
   });
 
   it('accepts an active locale route moved to locale-aware history', () => {
