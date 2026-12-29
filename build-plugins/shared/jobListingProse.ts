@@ -102,7 +102,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
   it: [
     {
       methodology: 'Raccogliamo offerte dai siti e dalle pagine carriera dei datori di lavoro, da Job-Room della SECO e dal portale dei concorsi del Cantone Ticino. Per leggere un annuncio insieme alla sua fonte, cerca il titolo e il nome del datore. Controlla che la sede citata nella descrizione corrisponda al luogo in cui lavoreresti.',
-      context: 'Per confrontare due retribuzioni, parti dal lordo annuo e dalla percentuale di impiego. Chiedi quante mensilità sono previste e quali importi dipendono da turni o premi. Il netto può variare secondo la tua situazione fiscale e previdenziale. Tieni separate le spese del tragitto quando confronti il budget con quello del tuo lavoro attuale.',
+      context: 'Per confrontare due retribuzioni, parti dal lordo annuo e dalla percentuale di impiego. Chiedi quante mensilità sono previste e quali importi dipendono da turni o premi. Se vivi in Italia e rientri nel regime dei nuovi frontalieri, si applica la tassazione concorrente. La Svizzera trattiene l’imposta alla fonte e l’Italia tassa lo stipendio, riconoscendo un credito per l’imposta pagata in Svizzera secondo le regole applicabili. Tieni separate le spese del tragitto quando confronti il budget con quello del tuo lavoro attuale.',
       crossLinks: `Se hai un lordo indicato nell’offerta, prova il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a>. Con il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a> puoi valutare quanto cambia il budget in euro quando converti il salario.`,
       faq: [
         {
@@ -164,7 +164,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
   en: [
     {
       methodology: 'We collect vacancies from employer websites and careers pages, SECO’s Job-Room and the Canton of Ticino’s public vacancies portal. To check a listing against its source, look for the role title and employer name. Confirm that the workplace in the description is where you would actually be based.',
-      context: 'Start a salary comparison with annual gross pay and working hours. Ask how many payments are made each year and whether any amounts depend on shifts or bonuses. Take-home pay can vary with your tax and social insurance circumstances. Keep commuting costs separate when comparing the offer with your current budget.',
+      context: 'Start a salary comparison with annual gross pay and working hours. Ask how many payments are made each year and whether any amounts depend on shifts or bonuses. If you live in Italy and qualify as a new frontier worker under the agreement, both countries tax your pay. Switzerland withholds tax and Italy taxes the salary, giving credit for the Swiss tax paid under the applicable rules. Keep commuting costs separate when comparing the offer with your current budget.',
       crossLinks: `If the offer gives gross pay, try the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a>. Use the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a> to see how converting your salary affects your budget in euros.`,
       faq: [
         {
@@ -226,7 +226,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
   de: [
     {
       methodology: 'Wir sammeln Stellen von Websites und Karriereseiten der Arbeitgeber, von Job-Room des SECO und vom Stellenportal des Kantons Tessin. Wenn Sie ein Inserat mit der Quelle abgleichen möchten, suchen Sie nach Stellenbezeichnung und Arbeitgeber. Prüfen Sie, ob der genannte Standort Ihr tatsächlicher Arbeitsort wäre.',
-      context: 'Vergleichen Sie zuerst den Jahresbruttolohn und das Arbeitspensum. Fragen Sie nach der Anzahl der Lohnzahlungen und danach, welche Beträge von Schichten oder Boni abhängen. Der Nettolohn hängt auch von Ihrer Steuer- und Versicherungssituation ab. Rechnen Sie die Kosten für den Arbeitsweg separat, wenn Sie Ihr Budget mit dem heutigen vergleichen.',
+      context: 'Vergleichen Sie zuerst den Jahresbruttolohn und das Arbeitspensum. Fragen Sie nach der Anzahl der Lohnzahlungen und danach, welche Beträge von Schichten oder Boni abhängen. Wenn Sie in Italien wohnen und nach dem Abkommen als neuer Grenzgänger gelten, besteuern beide Länder Ihren Lohn. Die Schweiz erhebt Quellensteuer. Italien besteuert den Lohn und rechnet die in der Schweiz gezahlte Steuer nach den geltenden Regeln an. Rechnen Sie die Kosten für den Arbeitsweg separat, wenn Sie Ihr Budget mit dem heutigen vergleichen.',
       crossLinks: `Wenn ein Angebot den Bruttolohn nennt, nutzen Sie den <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a>. Der <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a> hilft Ihnen zu prüfen, wie sich der Umtausch auf Ihr Budget in Euro auswirkt.`,
       faq: [
         {
@@ -288,7 +288,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
   fr: [
     {
       methodology: 'Nous recueillons les offres sur les sites et les pages carrières des employeurs, sur Job-Room du SECO et sur le portail des postes mis au concours par le canton du Tessin. Pour vérifier une annonce à la source, recherchez l’intitulé et le nom de l’employeur. Confirmez que le lieu indiqué correspond à votre futur site de travail.',
-      context: 'Pour comparer deux rémunérations, partez du brut annuel et du taux d’activité. Demandez combien de versements sont prévus dans l’année et quels montants dépendent des horaires ou des primes. Le net varie selon votre situation fiscale et sociale. Comptez séparément les frais de trajet dans votre comparaison avec votre budget actuel.',
+      context: 'Pour comparer deux rémunérations, partez du brut annuel et du taux d’activité. Demandez combien de versements sont prévus dans l’année et quels montants dépendent des horaires ou des primes. Si vous résidez en Italie et relevez du régime des nouveaux frontaliers, les deux pays imposent votre salaire. La Suisse prélève l’impôt à la source. L’Italie impose le salaire et impute l’impôt payé en Suisse selon les règles applicables. Comptez séparément les frais de trajet dans votre comparaison avec votre budget actuel.',
       crossLinks: `Si l’offre indique un salaire brut, utilisez le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a>. Le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> aide à déterminer l’effet de la conversion du salaire sur votre budget en euros.`,
       faq: [
         {
