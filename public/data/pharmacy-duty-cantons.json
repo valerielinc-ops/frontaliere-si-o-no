@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T17:59:33.304Z",
+  "generatedAt": "2026-12-29T01:37:29.659Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:58:43.817Z",
+      "fetchedAt": "2026-12-29T01:36:41.321Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -129,19 +129,10 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:59:32.135Z",
+      "fetchedAt": "2026-12-29T01:37:28.454Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "pharma24",
-          "city": "Genève",
-          "coverageName": "Genève",
-          "dutyType": "24h",
-          "startsAt": "2026-12-27T23:00:00.000Z",
-          "endsAt": "2026-12-28T23:00:00.000Z",
-          "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/"
-        },
         {
           "pharmacy": "pharma24",
           "city": "Genève",
@@ -188,19 +179,10 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:59:33.304Z",
+      "fetchedAt": "2026-12-29T01:37:29.659Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "24 Stunden Apotheke Basel AG",
-          "city": "Basel",
-          "coverageName": "Basilea Città",
-          "dutyType": "24h",
-          "startsAt": "2026-12-27T23:00:00.000Z",
-          "endsAt": "2026-12-28T23:00:00.000Z",
-          "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt"
-        },
         {
           "pharmacy": "24 Stunden Apotheke Basel AG",
           "city": "Basel",
@@ -236,19 +218,10 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:59:33.304Z",
+      "fetchedAt": "2026-12-29T01:37:29.659Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "Bellevue Apotheke",
-          "city": "Zürich",
-          "coverageName": "Zurigo",
-          "dutyType": "24h",
-          "startsAt": "2026-12-27T23:00:00.000Z",
-          "endsAt": "2026-12-28T23:00:00.000Z",
-          "sourceUrl": "https://www.avkz.ch/notfalldienst"
-        },
         {
           "pharmacy": "Bellevue Apotheke",
           "city": "Zürich",
