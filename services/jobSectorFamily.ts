@@ -2,7 +2,7 @@
  * One sector list for the job board filter. Sources write the same sector in
  * several ways and four languages; the filter groups them into these families.
  */
-import type { Locale } from '@/services/i18n';
+import type { Locale } from './i18n';
 import { normalizeSearchText } from './textUtils';
 
 const FAMILIES = {

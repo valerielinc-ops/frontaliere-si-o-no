@@ -1,5 +1,7 @@
 import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
-import { regionWageSentence } from './shared/lseSentences';
+import { renderCompanyHubAbout, renderCompanyHubFrontalierFacts } from './shared/companyHubFacts';
+import { companyProfilesBySlug, renderCompanyProfile, type CompanyProfile } from './shared/companyProfileFacts';
+import { renderExpiredJobFaq, renderExpiredJobFrontalierInfo } from './shared/expiredJobFaq';
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { readMedimeoWorkplaceContinuity } from '../scripts/lib/medimeo-workplace-hold.mjs';
@@ -342,6 +344,7 @@ import {
  renderJobCardHtml,
  renderJobCardListHtml,
  jobSaveLinkAttrs,
+ localizedContract,
  type JobCardJob,
  type JobCardLocale,
 } from './shared/jobCardHtml';
@@ -3348,25 +3351,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   * "thin content" Semrush threshold (issue 117). Companies absent from the
   * map fall back to the generic enrichment derived from job-data only.
   */
- type CompanyProfile = {
-  name?: string;
-  founded?: number;
-  size?: string;
-  sector?: string;
-  headquarters?: string;
-  description?: Partial<Record<'it' | 'en' | 'de' | 'fr', string>>;
- };
  const companyProfiles: Record<string, CompanyProfile> = (() => {
   try {
    const profilePath = np.resolve(rootDir, 'data/company-profiles.json');
    if (!fs.existsSync(profilePath)) return {};
    const raw = JSON.parse(fs.readFileSync(profilePath, 'utf-8'));
-   if (!raw || typeof raw !== 'object') return {};
-   const cleaned: Record<string, CompanyProfile> = {};
-   for (const [k, v] of Object.entries(raw)) {
-    if (k === '_meta') continue;
-    if (v && typeof v === 'object') cleaned[k] = v as CompanyProfile;
-   }
+   const cleaned = companyProfilesBySlug(raw);
    if (Object.keys(cleaned).length > 0) {
     console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Loaded ${Object.keys(cleaned).length} company profiles for enrichment`);
    }
@@ -6641,42 +6631,9 @@ ${staticAnalyticsHtml}
  const isStubCompany = companyJobCount < 1 && !curatedBrand && !companyProfile;
  const companyRobots = isStubCompany ? 'noindex,follow' : 'index,follow';
 
- // Phase 3B — curated profile prose. When a manual profile exists, we
- // inject a multi-fact paragraph (founded, size, sector, HQ) plus a
- // localized description. This raises the page's text/HTML ratio and
- // word count well above the Semrush thin-content threshold for the
- // top-50 employers without depending on noisy job-data autodescriptions.
+ // Verified facts and localized description, when the employer has a profile.
  const companyProfileHtml = !curatedBrand && companyProfile
-  ? (() => {
-   const desc = companyProfile.description?.[locale]
-    || companyProfile.description?.it
-    || companyProfile.description?.en
-    || '';
-   const factsLineByLocale: Record<string, string> = {
-    it: 'Informazioni chiave',
-    en: 'Key facts',
-    de: 'Eckdaten',
-    fr: 'Informations cles',
-   };
-   const labels: Record<string, Record<'founded' | 'size' | 'sector' | 'hq', string>> = {
-    it: { founded: 'Anno fondazione', size: 'Dimensione', sector: 'Settore', hq: 'Sede principale' },
-    en: { founded: 'Founded', size: 'Size', sector: 'Sector', hq: 'Headquarters' },
-    de: { founded: 'Gegruendet', size: 'Groesse', sector: 'Sektor', hq: 'Hauptsitz' },
-    fr: { founded: 'Fondee', size: 'Taille', sector: 'Secteur', hq: 'Siege' },
-   };
-   const factsTitle = factsLineByLocale[locale] || factsLineByLocale.it;
-   const lbl = labels[locale] || labels.it;
-   const facts: string[] = [];
-   if (companyProfile.founded) facts.push(`<li><strong>${esc(lbl.founded)}:</strong> ${esc(String(companyProfile.founded))}</li>`);
-   if (companyProfile.size) facts.push(`<li><strong>${esc(lbl.size)}:</strong> ${esc(companyProfile.size)}</li>`);
-   if (companyProfile.sector) facts.push(`<li><strong>${esc(lbl.sector)}:</strong> ${esc(companyProfile.sector)}</li>`);
-   if (companyProfile.headquarters) facts.push(`<li><strong>${esc(lbl.hq)}:</strong> ${esc(companyProfile.headquarters)}</li>`);
-   const factsBlock = facts.length > 0
-    ? `<aside class="s-nq3Bca"><h3 class="s-R_q_mI">${esc(factsTitle)}</h3><ul class="s-fGW3CV">${facts.join('')}</ul></aside>`
-    : '';
-   if (!desc && !factsBlock) return '';
-   return `<section class="company-profile s-vJhV9y">${factsBlock}${desc ? `<p class="s-AA8lz_">${esc(desc)}</p>` : ''}</section>`;
-  })()
+  ? renderCompanyProfile(companyProfile, locale, esc)
   : '';
 
  // SPA-shell contract (CLAUDE.md non-negotiable #14): the static content
@@ -6709,10 +6666,8 @@ ${staticAnalyticsHtml}
 ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? publicCopy?.headline ?? copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
  // Collect location info from company jobs
  const companyLocations = [...new Set(companyJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
- const companySectors = [...new Set(companyJobs.map((j: any) => String(j.category || j.sector || '')).filter(Boolean))];
- const companyContracts = [...new Set(companyJobs.map((j: any) => String(j.contract || '')).filter(Boolean))];
+ const companyContracts = [...new Set(companyJobs.map((j: any) => localizedContract(j.contract, locale)).filter(Boolean))];
  const displayCanton = companyDisplayCanton;
- const locationListStr = companyLocations.slice(0, 5).join(', ');
  const locationListLinkedHtml = companyLocations
  .slice(0, 5)
  .map((loc) => linkifyCityInLocation(loc, locale))
@@ -6729,142 +6684,32 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts.push(`<p><a href="${listingUrl}">${esc(copy.viewAll)}</a></p>`);
  parts.push('</section>');
 
- // Company info section. When locationListStr / companySectors are empty
- // (small employers with 1-2 listings or thinly-classified sources), append
- // a fallback paragraph so the page still carries substantive context
- // and clears the Semrush text-to-HTML ratio gate.
- const noLocOrSectors = !locationListStr && companySectors.length === 0;
- if (locale === 'it') {
- parts.push(`<section class="s-7uP4UM"><h2>Informazioni su ${esc(companyName)}</h2>`);
- parts.push(`<p>${esc(companyName)} offre attualmente <strong>${companyJobs.length} posizioni aperte</strong> in Canton ${esc(displayCanton)}.`);
- if (locationListStr) parts[parts.length - 1] += ` Le sedi di lavoro includono: ${locationListLinkedHtml}.`;
- if (companySectors.length > 0) parts[parts.length - 1] += ` L'azienda opera nel settore ${esc(companySectors.slice(0, 3).join(', '))}.`;
- parts[parts.length - 1] += '</p>';
- if (companyContracts.length > 0) parts.push(`<p>Tipologie di contratto disponibili: ${esc(companyContracts.join(', '))}.</p>`);
- if (noLocOrSectors) {
- parts.push(`<p>Quando il nostro crawler non rileva ancora una sede di lavoro o un settore esplicito per ${esc(companyName)}, significa di solito che l'azienda è di dimensioni contenute o che pubblica le offerte tramite un ATS che non espone esplicitamente la classificazione: in questi casi apri il singolo annuncio per leggere mansionario, requisiti, sede di lavoro e tipologia contrattuale dichiarata. Per i frontalieri, i datori di lavoro nel Canton ${esc(displayCanton)} si suddividono tipicamente in tre categorie — multinazionali (sanitario, farmaceutico, finanziario) con processi HR strutturati e benefit estesi (LPP gold, formazione continua, mensa); PMI ticinesi (commercio, edilizia, servizi professionali) con flessibilità contrattuale e un percorso di carriera più rapido; e enti pubblici/parapubblici (cantone, scuole, sanità) con stabilità del posto e regole di residenza più stringenti. Se ${esc(companyName)} non ha ancora una scheda dettagliata sul nostro sito, leggi le sezioni qui sotto sui meccanismi del Permesso G e sull'imposta alla fonte cantonale: si applicano a qualunque rapporto di lavoro frontaliero ${esc(cantonPlacePhrase(displayCanton, 'it'))}.</p>`);
- }
- parts.push('</section>');
- } else if (locale === 'en') {
- parts.push(`<section class="s-7uP4UM"><h2>About ${esc(companyName)}</h2>`);
- parts.push(`<p>${esc(companyName)} currently has <strong>${companyJobs.length} open positions</strong> in the Canton of ${esc(displayCanton)}.`);
- if (locationListStr) parts[parts.length - 1] += ` Work locations include: ${locationListLinkedHtml}.`;
- if (companySectors.length > 0) parts[parts.length - 1] += ` The company operates in the ${esc(companySectors.slice(0, 3).join(', '))} sector.`;
- parts[parts.length - 1] += '</p>';
- if (companyContracts.length > 0) parts.push(`<p>Available contract types: ${esc(companyContracts.join(', '))}.</p>`);
- if (noLocOrSectors) {
- parts.push(`<p>When our crawler hasn't yet picked up a work location or explicit sector for ${esc(companyName)}, it usually means the company is on the smaller side or posts through an ATS that doesn't expose explicit classification: in those cases open the individual listing to read the job description, requirements, work location and contract type. For cross-border workers, employers in the Canton of ${esc(displayCanton)} typically split into three buckets — multinationals (healthcare, pharma, finance) with structured HR processes and rich benefits (gold LPP, training budget, on-site canteen); Ticino SMEs (retail, construction, professional services) with contractual flexibility and faster career paths; and public/parapublic bodies (cantonal, schools, healthcare) with strong job security and tighter residence rules. If ${esc(companyName)} doesn't yet have a detailed profile on our site, the sections below on G permit mechanics and cantonal withholding tax still apply to any cross-border employment in ${esc(displayCanton)}.</p>`);
- }
- parts.push('</section>');
- } else if (locale === 'de') {
- parts.push(`<section class="s-7uP4UM"><h2>\u00dcber ${esc(companyName)}</h2>`);
- parts.push(`<p>${esc(companyName)} bietet derzeit <strong>${companyJobs.length} offene Stellen</strong> im Kanton ${esc(displayCanton)} an.`);
- if (locationListStr) parts[parts.length - 1] += ` Arbeitsorte sind unter anderem: ${locationListLinkedHtml}.`;
- if (companySectors.length > 0) parts[parts.length - 1] += ` Das Unternehmen ist in den Bereichen ${esc(companySectors.slice(0, 3).join(', '))} t\u00e4tig.`;
- parts[parts.length - 1] += '</p>';
- if (companyContracts.length > 0) parts.push(`<p>Verf\u00fcgbare Vertragsarten: ${esc(companyContracts.join(', '))}.</p>`);
- if (noLocOrSectors) {
- parts.push(`<p>Wenn unser Crawler noch keinen Arbeitsort oder keine explizite Branche f\u00fcr ${esc(companyName)} erfasst hat, ist das Unternehmen meist kleiner oder ver\u00f6ffentlicht \u00fcber ein ATS, das die Klassifikation nicht offenlegt: In solchen F\u00e4llen \u00f6ffnen Sie die einzelne Ausschreibung f\u00fcr Stellenbeschreibung, Anforderungen, Arbeitsort und Vertragsart. F\u00fcr Grenzg\u00e4nger lassen sich die Arbeitgeber im Kanton ${esc(displayCanton)} typischerweise in drei Gruppen einteilen — Multinationals (Gesundheit, Pharma, Finanzen) mit strukturierten HR-Prozessen und umfangreichen Benefits (Gold-BVG, Weiterbildungsbudget, Personalrestaurant); Tessiner KMU (Detailhandel, Bau, Dienstleistungen) mit vertraglicher Flexibilit\u00e4t und schnelleren Karrierepfaden; und \u00f6ffentliche/parastaatliche Stellen (Kanton, Schulen, Gesundheit) mit hoher Anstellungssicherheit und strengeren Wohnsitzregeln. Falls ${esc(companyName)} noch kein detailliertes Profil auf unserer Seite hat, gelten die unten stehenden Abschnitte zu G-Bewilligung und kantonaler Quellensteuer dennoch f\u00fcr jedes Grenzg\u00e4ngerverh\u00e4ltnis ${esc(cantonPlacePhrase(displayCanton, 'de'))}.</p>`);
- }
- parts.push('</section>');
- } else {
- parts.push(`<section class="s-7uP4UM"><h2>\u00c0 propos de ${esc(companyName)}</h2>`);
- parts.push(`<p>${esc(companyName)} propose actuellement <strong>${companyJobs.length} postes ouverts</strong> ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.`);
- if (locationListStr) parts[parts.length - 1] += ` Les lieux de travail incluent : ${locationListLinkedHtml}.`;
- if (companySectors.length > 0) parts[parts.length - 1] += ` L'entreprise op\u00e8re dans le secteur ${esc(companySectors.slice(0, 3).join(', '))}.`;
- parts[parts.length - 1] += '</p>';
- if (companyContracts.length > 0) parts.push(`<p>Types de contrat disponibles : ${esc(companyContracts.join(', '))}.</p>`);
- if (noLocOrSectors) {
- parts.push(`<p>Quand notre crawler n'a pas encore identifi\u00e9 de lieu de travail ou de secteur explicite pour ${esc(companyName)}, l'entreprise est en g\u00e9n\u00e9ral de petite taille ou publie via un ATS qui n'expose pas la classification : dans ce cas, ouvrez l'annonce individuelle pour le descriptif, les exigences, le lieu et le type de contrat. Pour les frontaliers, les employeurs du ${esc(frenchCantonNoun(displayCanton))} se r\u00e9partissent typiquement en trois cat\u00e9gories — multinationales (sant\u00e9, pharma, finance) aux processus RH structur\u00e9s et aux benefits \u00e9tendus (LPP de premier ordre, budget formation, cantine d'entreprise) ; PME tessinoises (commerce, construction, services professionnels) offrant flexibilit\u00e9 contractuelle et carri\u00e8re plus rapide ; et entit\u00e9s publiques/parapubliques (canton, \u00e9coles, sant\u00e9) avec une grande s\u00e9curit\u00e9 d'emploi et des r\u00e8gles de r\u00e9sidence plus strictes. Si ${esc(companyName)} n'a pas encore de fiche d\u00e9taill\u00e9e sur notre site, les sections ci-dessous sur le permis G et l'imp\u00f4t \u00e0 la source cantonal s'appliquent \u00e0 tout emploi frontalier ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.</p>`);
- }
- parts.push('</section>');
- }
+ const companyFacts = {
+ companyName,
+ displayCanton,
+ cantonCode: companyPrimaryCanton,
+ primaryLocation,
+ locationsHtml: locationListLinkedHtml,
+ companyContracts,
+ jobCount: companyJobs.length,
+ locale,
+ esc,
+ };
+ parts.push(renderCompanyHubAbout(companyFacts));
 
  // Internal-linking chips (city + sector hubs)
  const hubChips = renderHubChipsHtml(companyJobs, locale);
  if (hubChips) parts.push(hubChips);
 
- // Frontalier info section — extended with permit, fiscal, social-charge and
- // commute paragraphs to give the canonical company-hub page substantive
- // content (was failing the Semrush low-text/HTML gate at ~4.5 %). All
- // strings interpolate companyName / primaryLocation / displayCanton so the
- // text stays page-specific and Google won't see boilerplate.
- if (locale === 'it') {
- parts.push(`<section class="s-7uP4UM"><h2>Informazioni per frontalieri</h2>`);
- parts.push(`<p>${esc(companyName)} ha sede${primaryLocation ? ` a ${esc(primaryLocation)}` : ''} in Canton ${esc(displayCanton)}, Svizzera. Per lavorare come frontaliere presso questa azienda serve il Permesso G. Il Canton ${esc(displayCanton)} applica l'imposta alla fonte con aliquote variabili sul reddito lordo dei lavoratori transfrontalieri. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto e confrontare i costi della vita tra Svizzera e Italia.</p>`);
- parts.push(`<p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p>`);
- parts.push(`<p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>`);
- parts.push(`<p><strong>Contributi sociali svizzeri.</strong> Lo stipendio lordo dichiarato negli annunci ${esc(companyName)} è soggetto a AVS-AI-IPG (5,3 % a carico del dipendente, 5,3 % a carico del datore), assicurazione contro la disoccupazione (1,1 % fino a 148.200 CHF/anno) e LPP — la previdenza professionale obbligatoria — con aliquote che salgono dal 7 % a 25 anni fino al 18 % oltre i 55 anni. Sommando l'imposta alla fonte e i contributi sociali la differenza fra lordo annuale dichiarato e netto è tipicamente del 18-28 %. Per la simulazione esatta sulla città di lavoro indicata e con i tuoi parametri personali utilizza il <a href="/calcola-stipendio/">calcolatore busta paga</a>.</p>`);
- parts.push(`<p><strong>Pendolarismo: cosa aspettarsi.</strong> ${primaryLocation ? `Lavorando per ${esc(companyName)} a ${esc(primaryLocation)} ` : `Lavorando per ${esc(companyName)} `}, il tragitto giornaliero da Como passa tipicamente dal valico di Brogeda (autostrada A2) o di Chiasso-strada per le destinazioni del Mendrisiotto/Luganese, con tempi di 25-50 minuti in ora di punta in funzione delle code al confine. Da Varese o Luino il valico di Stabio o Gaggiolo offre tragitti alternativi. Per stimare costo carburante mensile, usura veicolo e il tempo perso al confine consulta la guida pendolarismo e la mappa dei tempi di attesa: integrarli con lo stipendio netto è il modo corretto per valutare se il salario di ${esc(companyName)} è competitivo rispetto a un'alternativa italiana.</p>`);
- parts.push('</section>');
- } else if (locale === 'en') {
- parts.push(`<section class="s-7uP4UM"><h2>Information for cross-border workers</h2>`);
- parts.push(`<p>${esc(companyName)} is based${primaryLocation ? ` in ${esc(primaryLocation)}` : ''} in the Canton of ${esc(displayCanton)}, Switzerland. Cross-border workers need a G Permit to work at this company. The Canton of ${esc(displayCanton)} applies withholding tax at variable rates on the gross income of cross-border employees. Use our <a href="/en/">free tax simulator</a> to calculate your net salary and compare the cost of living between Switzerland and Italy.</p>`);
- parts.push(`<p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p>`);
- parts.push(`<p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>`);
- parts.push(`<p><strong>Swiss social-charge breakdown.</strong> The gross salary advertised in ${esc(companyName)} listings is subject to AVS-AI-IPG (5.3 % employee, 5.3 % employer), unemployment insurance (1.1 % up to CHF 148,200/year) and LPP — the mandatory occupational pension — with rates climbing from 7 % at age 25 to 18 % over age 55. Adding withholding tax and social charges, the typical gross-to-net gap is 18-28 %. For an exact calculation on the work city in the listing and your personal parameters use the <a href="/en/calculate-salary/">salary calculator</a>.</p>`);
- parts.push(`<p><strong>What to expect from the commute.</strong> ${primaryLocation ? `Working for ${esc(companyName)} in ${esc(primaryLocation)} ` : `Working for ${esc(companyName)} `}, the daily commute from Como typically goes through the Brogeda (A2 motorway) or Chiasso-strada crossing for destinations in Mendrisiotto/Luganese, taking 25-50 minutes at peak times depending on the border queue. From Varese or Luino, the Stabio or Gaggiolo crossings offer alternatives. To estimate monthly fuel cost, vehicle wear and time lost at the border, see the cross-border commuter guide and the live border-wait map: combining those numbers with net salary is the right way to compare a ${esc(companyName)} offer with an Italian alternative.</p>`);
- parts.push('</section>');
- } else if (locale === 'de') {
- parts.push(`<section class="s-7uP4UM"><h2>Informationen f\u00fcr Grenzg\u00e4nger</h2>`);
- parts.push(`<p>${esc(companyName)} hat seinen Sitz${primaryLocation ? ` in ${esc(primaryLocation)}` : ''} im Kanton ${esc(displayCanton)}, Schweiz. Grenzg\u00e4nger ben\u00f6tigen eine G-Bewilligung, um bei diesem Unternehmen zu arbeiten. Der Kanton ${esc(displayCanton)} erhebt eine Quellensteuer mit variablen S\u00e4tzen auf das Bruttoeinkommen der Grenzg\u00e4nger. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>, um Ihr Nettogehalt zu berechnen und die Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.</p>`);
- parts.push(`<p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p>`);
- parts.push(`<p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>`);
- parts.push(`<p><strong>Schweizerische Sozialabz\u00fcge.</strong> Der in ${esc(companyName)}-Inseraten angegebene Bruttolohn unterliegt AHV-IV-EO (5,3 % Arbeitnehmer, 5,3 % Arbeitgeber), Arbeitslosenversicherung (1,1 % bis CHF 148'200/Jahr) und der obligatorischen beruflichen Vorsorge BVG mit Beitr\u00e4gen, die von 7 % mit 25 Jahren bis 18 % \u00fcber 55 Jahren steigen. Mit Quellensteuer und Sozialabgaben zusammen betr\u00e4gt der typische Brutto-Netto-Abstand 18-28 %. F\u00fcr eine exakte Berechnung auf den Arbeitsort der Stelle und Ihre pers\u00f6nlichen Parameter nutzen Sie den <a href="/de/gehalt-berechnen/">Lohnrechner</a>.</p>`);
- parts.push(`<p><strong>Was Sie beim Pendeln erwartet.</strong> ${primaryLocation ? `Wer f\u00fcr ${esc(companyName)} in ${esc(primaryLocation)} arbeitet ` : `Wer f\u00fcr ${esc(companyName)} arbeitet `}, pendelt typischerweise von Como \u00fcber den Grenz\u00fcbergang Brogeda (Autobahn A2) oder Chiasso-Strasse zu Zielen im Mendrisiotto/Luganese, mit Fahrzeiten von 25-50 Minuten in Stosszeiten je nach Grenzwartezeit. Von Varese oder Luino bieten Stabio oder Gaggiolo Alternativen. F\u00fcr eine monatliche Sch\u00e4tzung von Treibstoffkosten, Fahrzeugverschleiss und Zeitverlust an der Grenze konsultieren Sie den Grenzg\u00e4nger-Leitfaden und die Live-Wartezeitenkarte: diese Zahlen zusammen mit dem Nettolohn ergeben die richtige Grundlage, um ein ${esc(companyName)}-Angebot gegen eine italienische Alternative abzuw\u00e4gen.</p>`);
- parts.push('</section>');
- } else {
- parts.push(`<section class="s-7uP4UM"><h2>Informations pour les frontaliers</h2>`);
- parts.push(`<p>${esc(companyName)} a son si\u00e8ge${primaryLocation ? ` \u00e0 ${esc(primaryLocation)}` : ''} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}, en Suisse. Les travailleurs frontaliers ont besoin d'un permis G pour travailler dans cette entreprise. ${esc(capitalizeFirst(frenchTheCanton(displayCanton)))} applique un imp\u00f4t \u00e0 la source \u00e0 taux variable sur le revenu brut des frontaliers. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p>`);
- parts.push(`<p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p>`);
- parts.push(`<p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>`);
- parts.push(`<p><strong>Charges sociales suisses.</strong> Le salaire brut annonc\u00e9 dans les offres ${esc(companyName)} est soumis \u00e0 l'AVS-AI-APG (5,3 % salari\u00e9, 5,3 % employeur), \u00e0 l'assurance ch\u00f4mage (1,1 % jusqu'\u00e0 CHF 148'200/an) et \u00e0 la LPP — la pr\u00e9voyance professionnelle obligatoire — avec des taux qui passent de 7 % \u00e0 25 ans \u00e0 18 % au-del\u00e0 de 55 ans. Imp\u00f4t \u00e0 la source et charges sociales additionn\u00e9s, l'\u00e9cart brut-net typique est de 18 \u00e0 28 %. Pour un calcul exact sur la ville de travail de l'offre et vos param\u00e8tres personnels utilisez le <a href="/fr/calculer-salaire/">calculateur de salaire</a>.</p>`);
- parts.push(`<p><strong>\u00c0 quoi s'attendre c\u00f4t\u00e9 trajet.</strong> ${primaryLocation ? `Travailler pour ${esc(companyName)} \u00e0 ${esc(primaryLocation)} ` : `Travailler pour ${esc(companyName)} `} signifie en g\u00e9n\u00e9ral un trajet quotidien depuis C\u00f4me par le poste-fronti\u00e8re de Brogeda (autoroute A2) ou par Chiasso-route pour les destinations du Mendrisiotto/Luganese, avec des temps de 25-50 minutes en heure de pointe selon la file. Depuis Var\u00e8se ou Luino, les passages de Stabio ou Gaggiolo offrent des alternatives. Pour estimer le co\u00fbt mensuel du carburant, l'usure du v\u00e9hicule et le temps perdu au poste-fronti\u00e8re, consultez le guide frontalier et la carte des temps d'attente : combiner ces chiffres avec le salaire net est la bonne mani\u00e8re de comparer une offre ${esc(companyName)} avec une alternative italienne.</p>`);
- parts.push('</section>');
- }
+ parts.push(renderCompanyHubFrontalierFacts(companyFacts));
 
- // Extended economic-context section — boosts text/HTML on EN/DE/FR
- // company-hub pages that hovered at 7-8 % (under the 10 % gate).
- // Three paragraphs covering: salary ranges in the canton, exchange-rate
- // impact on take-home, and benefit benchmarks. All values interpolate
- // companyName / displayCanton so Google sees page-specific copy.
- if (locale === 'it') {
- parts.push(`<section class="s-7uP4UM"><h2>Contesto economico per chi valuta ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Salari di riferimento.</strong> ${esc(regionWageSentence(companyPrimaryCanton, 'it'))} Sono valori di tutti i settori, non di ${esc(companyName)}: la retribuzione dipende dal contratto collettivo applicato, dalla funzione, dall\'anzianità e dalle certificazioni richieste.</p>`);
- parts.push(`<p><strong>Impatto del cambio CHF/EUR sul potere d'acquisto.</strong> Lo stipendio in franchi va riconvertito in euro per le spese italiane (mutuo, scuola, spesa, utenze): un CHF/EUR a 1,06 vs 0,95 cambia il netto in euro fino al 12 % a parità di lordo svizzero. I frontalieri che lavorano per aziende come ${esc(companyName)} possono ridurre questo rischio cambio aprendo un conto multivaluta in Italia, mantenendo una riserva CHF per le spese svizzere (parking, mensa, eventuale spesa nei valichi) e cambiando in EUR solo la quota destinata alle uscite italiane. Le commissioni di cambio bancarie tradizionali (1,5-3 %) erodono il vantaggio: usa fornitori specializzati (Wise, Revolut Premium) o accordi di cambio negoziato con la propria banca italiana per massimizzare il netto effettivo.</p>`);
- parts.push(`<p><strong>Benefit accessori da chiedere in colloquio.</strong> Oltre allo stipendio lordo, valuta sempre i benefit non monetari quando ricevi un'offerta da ${esc(companyName)}: contributi di cassa pensione sopra il minimo LPP, 13ª (ed eventuale 14ª) mensilità, bonus legato a obiettivi, giorni di vacanza oltre le 4 settimane minime di legge, budget di formazione continua, copertura assicurativa malattia LCA integrativa e flessibilità di telelavoro. Quest'ultimo punto è critico: dal 1° gennaio 2024 i frontalieri possono telelavorare fino al 25 % del tempo senza perdere lo status fiscale, ma il datore di lavoro deve esplicitarlo nel contratto. Chiedi le condizioni per iscritto.</p>`);
- parts.push('</section>');
- } else if (locale === 'en') {
- parts.push(`<section class="s-7uP4UM"><h2>Economic context for evaluating ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Reference salaries.</strong> ${esc(regionWageSentence(companyPrimaryCanton, 'en'))} These figures cover every industry, not ${esc(companyName)}: pay depends on the applicable collective agreement, the position, seniority and the certifications required.</p>`);
- parts.push(`<p><strong>CHF/EUR exchange rate impact on purchasing power.</strong> Your CHF salary needs to be converted into EUR for Italian expenses (mortgage, school, groceries, utilities): a CHF/EUR rate at 1.06 vs 0.95 changes net EUR by up to 12 % at the same Swiss gross. Cross-border workers at companies like ${esc(companyName)} can hedge this exchange-rate risk by opening a multi-currency account in Italy, keeping a CHF reserve for Swiss expenses (parking, canteen, occasional shopping near the border) and converting to EUR only the share destined for Italian spending. Traditional bank FX fees (1.5-3 %) erode the benefit: use specialised providers (Wise, Revolut Premium) or a negotiated FX deal with your Italian bank to maximise effective net.</p>`);
- parts.push(`<p><strong>Benefits to negotiate at offer stage.</strong> Beyond the gross salary, always evaluate non-cash benefits when ${esc(companyName)} extends an offer: pension contributions above the LPP minimum, 13th (and any 14th) month payment, bonus tied to targets, holiday entitlement beyond the legal 4-week minimum, continuous training budget, supplementary LCA health insurance and remote-work flexibility. The latter is critical: since 1 January 2024 cross-border workers can work remotely up to 25 % of the time without losing fiscal status, but the employer must explicitly include this in the contract. Ask for the terms in writing.</p>`);
- parts.push('</section>');
- } else if (locale === 'de') {
- parts.push(`<section class="s-7uP4UM"><h2>Wirtschaftlicher Kontext zur Bewertung von ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Referenzlöhne.</strong> ${esc(regionWageSentence(companyPrimaryCanton, 'de'))} Die Werte gelten für alle Branchen, nicht für ${esc(companyName)}: Der Lohn hängt vom anwendbaren Gesamtarbeitsvertrag, von der Funktion, vom Dienstalter und von den verlangten Zertifikaten ab.</p>`);
- parts.push(`<p><strong>Auswirkungen des CHF/EUR-Kurses auf die Kaufkraft.</strong> Ihr CHF-Lohn muss f\u00fcr italienische Ausgaben (Hypothek, Schule, Eink\u00e4ufe, Nebenkosten) in EUR umgerechnet werden: ein CHF/EUR-Kurs von 1,06 vs 0,95 \u00e4ndert den Nettobetrag in EUR bei gleichem Schweizer Brutto um bis zu 12 %. Grenzg\u00e4nger bei Unternehmen wie ${esc(companyName)} k\u00f6nnen dieses Wechselkursrisiko absichern, indem sie ein Multiw\u00e4hrungskonto in Italien er\u00f6ffnen, eine CHF-Reserve f\u00fcr Schweizer Ausgaben halten (Parking, Personalrestaurant, gelegentliche Eink\u00e4ufe nahe der Grenze) und nur den Anteil f\u00fcr italienische Ausgaben in EUR konvertieren. Traditionelle Bankgeb\u00fchren (1,5-3 %) zehren am Vorteil: spezialisierte Anbieter (Wise, Revolut Premium) oder ein verhandelter FX-Deal mit Ihrer italienischen Bank maximieren das effektive Netto.</p>`);
- parts.push(`<p><strong>Verhandelbare Zusatzleistungen.</strong> \u00dcber das Bruttogehalt hinaus pr\u00fcfen Sie bei einem Angebot von ${esc(companyName)} stets die nicht monet\u00e4ren Leistungen: Pensionskassenbeitr\u00e4ge \u00fcber dem BVG-Minimum, 13. (und allf\u00e4lliger 14.) Monatslohn, an Ziele gekoppelter Bonus, Ferienanspruch \u00fcber dem gesetzlichen Minimum von 4 Wochen, Weiterbildungsbudget, erg\u00e4nzende LCA-Krankenversicherung und Telearbeit-Flexibilit\u00e4t. Letzteres ist entscheidend: seit dem 1. Januar 2024 d\u00fcrfen Grenzg\u00e4nger bis zu 25 % der Zeit im Homeoffice arbeiten, ohne den Steuerstatus zu verlieren — der Arbeitgeber muss dies aber im Vertrag explizit regeln. Lassen Sie sich die Bedingungen schriftlich geben.</p>`);
- parts.push('</section>');
- } else {
- parts.push(`<section class="s-7uP4UM"><h2>Contexte \u00e9conomique pour \u00e9valuer ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Salaires de référence.</strong> ${esc(regionWageSentence(companyPrimaryCanton, 'fr'))} Ces valeurs couvrent toutes les branches, pas ${esc(companyName)} : la rémunération dépend de la convention collective applicable, de la fonction, de l\'ancienneté et des certifications demandées.</p>`);
- parts.push(`<p><strong>Impact du taux de change CHF/EUR sur le pouvoir d'achat.</strong> Votre salaire en CHF doit \u00eatre converti en EUR pour les d\u00e9penses italiennes (hypoth\u00e8que, \u00e9cole, courses, charges) : un taux CHF/EUR \u00e0 1,06 vs 0,95 modifie le net en EUR jusqu'\u00e0 12 % \u00e0 brut suisse \u00e9gal. Les frontaliers chez des entreprises comme ${esc(companyName)} peuvent couvrir ce risque de change en ouvrant un compte multi-devises en Italie, en gardant une r\u00e9serve CHF pour les d\u00e9penses suisses (parking, cantine, achats occasionnels pr\u00e8s de la fronti\u00e8re) et en convertissant en EUR seulement la part destin\u00e9e aux d\u00e9penses italiennes. Les frais de change bancaires traditionnels (1,5-3 %) r\u00e9duisent l'avantage : utilisez des prestataires sp\u00e9cialis\u00e9s (Wise, Revolut Premium) ou un accord de change n\u00e9goci\u00e9 avec votre banque italienne pour maximiser le net effectif.</p>`);
- parts.push(`<p><strong>Avantages \u00e0 n\u00e9gocier au moment de l'offre.</strong> Au-del\u00e0 du salaire brut, \u00e9valuez toujours les avantages non mon\u00e9taires lorsque ${esc(companyName)} fait une offre : cotisations de caisse de pension au-del\u00e0 du minimum LPP, 13e (et \u00e9ventuel 14e) mois, bonus li\u00e9 \u00e0 des objectifs, cong\u00e9s au-del\u00e0 du minimum l\u00e9gal de 4 semaines, budget de formation continue, assurance maladie compl\u00e9mentaire LCA et flexibilit\u00e9 du t\u00e9l\u00e9travail. Ce dernier point est critique : depuis le 1er janvier 2024, les frontaliers peuvent t\u00e9l\u00e9travailler jusqu'\u00e0 25 % du temps sans perdre leur statut fiscal, mais l'employeur doit l'inscrire explicitement dans le contrat. Demandez les conditions par \u00e9crit.</p>`);
- parts.push('</section>');
- }
-
- // Per-company hub frontalier context (separate shared helper):
- // sector-aware salary scenario + how-to-apply methodology + 3-FAQ.
- // Lifts the text-to-HTML ratio for thin per-company hubs flagged as
- // `career-landings` by scripts/audit-text-html-ratio.mjs. Always renders
- // (not gated on companyJobs.length) — thin pages need this most.
+ // Collapsed Q&A with a sourced net-pay example (shared helper). Always
+ // rendered, not gated on companyJobs.length: thin pages need it most.
  const companyHubFrontalierContext = renderCompanyHubFrontalierContext({
  companyName,
  displayCanton,
  primaryLocation,
- sector: companyProfile?.sector,
- companySectors,
+ nogaDivision: companyProfile?.nogaDivision,
  companyContracts,
  jobCount: companyJobs.length,
  locale,
@@ -16050,16 +15895,7 @@ ${staticAnalyticsHtml}
  const key = `${locale}\x00${escDisplayCantonArg}\x00${lamalHrefArg}`;
  const cached = expiredFaqCache.get(key);
  if (cached !== undefined) return cached;
- let html: string;
- if (locale === 'it') {
- html = `<section><h2>Domande frequenti</h2><dl><dt><strong>Qual \u00e8 lo stipendio netto per un frontaliere ${cantonPlacePhrase(escDisplayCantonArg, 'it')}?</strong></dt><dd>Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${escDisplayCantonArg} l'imposta alla fonte varia dal 2% al 15% circa. Sommando AVS-AI-IPG (5,3%), assicurazione disoccupazione (1,1% fino a CHF 148.200/anno) e LPP (7-18% in base all'et\u00e0), la differenza fra lordo e netto \u00e8 tipicamente del 18-28%. Usa il nostro simulatore per un calcolo personalizzato sui dati di questa offerta.</dd><dt><strong>Serve la cassa malati svizzera LAMal come frontaliere?</strong></dt><dd>Chi abita in Italia e lavora in Svizzera deve assicurarsi con la LAMal entro 3 mesi dall'inizio del lavoro, salvo esercizio del diritto d'opzione per restare nel SSN italiano. Il premio \u00e8 quello che ogni cassa fissa per chi abita in Italia, uguale in tutti i cantoni di lavoro, con modello standard e franchigia ordinaria (CHF 300 per gli adulti): <a href="${lamalHrefArg}">confronta i premi LAMal</a>.</dd><dt><strong>Come si ottiene il Permesso G per lavorare in Canton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>Tredicesima, ferie e straordinari: cosa prevede la legge svizzera?</strong></dt><dd>La tredicesima non \u00e8 obbligatoria per legge ma \u00e8 prassi consolidata in Ticino e quasi sempre menzionata nel contratto: viene pagata in dicembre o ripartita in due tranche (giugno + novembre). Le ferie minime di legge sono 4 settimane (5 sotto i 20 anni o sopra i 50 con anzianit\u00e0). Gli straordinari oltre le 40-45 ore settimanali, secondo la Legge sul lavoro (LL), sono compensati con un supplemento del 25% o con tempo libero equivalente entro 14 settimane.</dd><dt><strong>Quali documenti servono per candidarsi a un'offerta in Svizzera?</strong></dt><dd>Per la candidatura iniziale bastano CV (formato europeo o svizzero, una lingua del cantone), lettera di motivazione e un certificato di lavoro recente. Dopo la firma del contratto servono carta d'identit\u00e0 valida (passaporto consigliato), certificato di residenza italiano, atto di nascita per la richiesta di Permesso G e — per i settori regolamentati (sanit\u00e0, scuole, sicurezza) — il riconoscimento del titolo italiano da parte di SBFI/SEFRI o dell'autorit\u00e0 cantonale competente, processo che richiede 3-6 mesi.</dd></dl></section>`;
- } else if (locale === 'en') {
- html = `<section><h2>Frequently asked questions</h2><dl><dt><strong>What is the net salary for a cross-border worker in ${escDisplayCantonArg}?</strong></dt><dd>Net salary depends on gross income, marital status and number of children. In the Canton of ${escDisplayCantonArg}, withholding tax ranges from about 2% to 15%. Together with AVS-AI-IPG (5.3%), unemployment insurance (1.1% up to CHF 148,200/year) and LPP (7-18% by age), the typical gross-to-net gap is 18-28%. Use our simulator for a personalised calculation against this listing.</dd><dt><strong>Do cross-border workers need Swiss LAMal health insurance?</strong></dt><dd>People who live in Italy and work in Switzerland must take out Swiss LAMal cover within 3 months of starting work, unless they exercise the right of option to stay in the Italian SSN. The premium is the one each insurer sets for residents of Italy, the same in every canton of work, with the standard model and the ordinary deductible (CHF 300 for adults): <a href="${lamalHrefArg}">compare LAMal premiums</a>.</dd><dt><strong>How do I get a G permit to work in the Canton of ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13th-month salary, vacation and overtime: what does Swiss law say?</strong></dt><dd>The 13th salary is not statutory but is standard practice in Ticino and almost always specified in the contract: paid in December or split into two tranches (June + November). Minimum statutory holiday is 4 weeks (5 weeks for under-20s and over-50s with seniority). Overtime above 40-45 weekly hours, under the Labour Act (LL), is compensated with a 25% premium or equivalent time off within 14 weeks.</dd><dt><strong>What documents do I need to apply for a Swiss job?</strong></dt><dd>For the initial application: CV (European or Swiss format, in a cantonal language), cover letter, and a recent work certificate. After the contract is signed: valid ID card (passport recommended), Italian residence certificate, birth certificate for the G-permit filing, and — for regulated sectors (healthcare, schools, security) — recognition of the Italian degree by SBFI/SEFRI or the relevant cantonal authority, a process that takes 3-6 months.</dd></dl></section>`;
- } else if (locale === 'de') {
- html = `<section><h2>H\u00e4ufig gestellte Fragen</h2><dl><dt><strong>Wie hoch ist das Nettogehalt f\u00fcr Grenzg\u00e4nger ${cantonPlacePhrase(escDisplayCantonArg, 'de')}?</strong></dt><dd>Das Nettogehalt h\u00e4ngt vom Bruttoeinkommen, Familienstand und der Kinderzahl ab. Im Kanton ${escDisplayCantonArg} liegt die Quellensteuer zwischen ca. 2% und 15%. Zusammen mit AHV-IV-EO (5,3%), Arbeitslosenversicherung (1,1% bis CHF 148'200/Jahr) und BVG (7-18% je nach Alter) betr\u00e4gt der typische Brutto-Netto-Abstand 18-28%. Nutzen Sie unseren Simulator f\u00fcr eine personalisierte Berechnung zu diesem Inserat.</dd><dt><strong>Brauchen Grenzg\u00e4nger eine Schweizer KVG-Versicherung?</strong></dt><dd>Wer in Italien wohnt und in der Schweiz arbeitet, muss sich innerhalb von 3 Monaten nach Arbeitsbeginn nach KVG versichern, ausser er nutzt das Optionsrecht zugunsten des italienischen SSN. Es gilt die Pr\u00e4mie, die jede Kasse f\u00fcr Personen mit Wohnsitz in Italien festlegt, in jedem Arbeitskanton gleich, mit Standardmodell und ordentlicher Franchise (CHF 300 f\u00fcr Erwachsene): <a href="${lamalHrefArg}">KVG-Pr\u00e4mien vergleichen</a>.</dd><dt><strong>Wie erhalte ich die G-Bewilligung f\u00fcr eine Anstellung im Kanton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13. Monatslohn, Ferien und \u00dcberzeit: was schreibt das Schweizer Recht vor?</strong></dt><dd>Der 13. Monatslohn ist nicht gesetzlich vorgeschrieben, aber im Tessin Standardpraxis und fast immer im Vertrag spezifiziert: ausgezahlt im Dezember oder in zwei Tranchen (Juni + November) aufgeteilt. Der gesetzliche Ferienanspruch betr\u00e4gt mindestens 4 Wochen (5 Wochen f\u00fcr Unter-20-J\u00e4hrige und \u00dcber-50-J\u00e4hrige mit Anstellungsdauer). \u00dcberzeit \u00fcber die 40-45 Wochenstunden hinaus wird gem\u00e4ss Arbeitsgesetz (ArG) mit 25% Zuschlag oder Freizeitausgleich innerhalb von 14 Wochen kompensiert.</dd><dt><strong>Welche Unterlagen brauche ich f\u00fcr eine Bewerbung in der Schweiz?</strong></dt><dd>F\u00fcr die Erstbewerbung: Lebenslauf (europ\u00e4isches oder Schweizer Format, in einer Kantonssprache), Motivationsschreiben und ein aktuelles Arbeitszeugnis. Nach Vertragsunterzeichnung: g\u00fcltige Identit\u00e4tskarte (Pass empfohlen), italienische Wohnsitzbescheinigung, Geburtsurkunde f\u00fcr die G-Bewilligung und — bei regulierten Branchen (Gesundheit, Schulen, Sicherheit) — die Anerkennung des italienischen Titels durch SBFI/SEFRI oder die zust\u00e4ndige kantonale Beh\u00f6rde, ein Verfahren von 3-6 Monaten.</dd></dl></section>`;
- } else {
- html = `<section><h2>Questions fr\u00e9quentes</h2><dl><dt><strong>Quel est le salaire net pour un frontalier ${cantonPlacePhrase(escDisplayCantonArg, 'fr')} ?</strong></dt><dd>Le salaire net d\u00e9pend du revenu brut, de l'\u00e9tat civil et du nombre d'enfants. ${capitalizeFirst(cantonPlacePhrase(escDisplayCantonArg, 'fr'))}, l'imp\u00f4t \u00e0 la source varie d'environ 2% \u00e0 15%. En ajoutant l'AVS-AI-APG (5,3%), l'assurance ch\u00f4mage (1,1% jusqu'\u00e0 CHF 148'200/an) et la LPP (7-18% selon l'\u00e2ge), l'\u00e9cart brut-net typique est de 18-28%. Utilisez notre simulateur pour un calcul personnalis\u00e9 sur cette offre.</dd><dt><strong>Les frontaliers doivent-ils souscrire \u00e0 la LAMal suisse ?</strong></dt><dd>Les personnes qui habitent en Italie et travaillent en Suisse doivent s'assurer selon la LAMal dans les 3 mois suivant le d\u00e9but du travail, sauf si elles exercent le droit d'option pour rester au SSN italien. La prime est celle que chaque caisse fixe pour les personnes domicili\u00e9es en Italie, identique dans tous les cantons de travail, avec le mod\u00e8le standard et la franchise ordinaire (CHF 300 pour les adultes) : <a href="${lamalHrefArg}">comparer les primes LAMal</a>.</dd><dt><strong>Comment obtenir le permis G pour travailler ${cantonPlacePhrase(escDisplayCantonArg, 'fr')} ?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13e mois, vacances et heures suppl\u00e9mentaires : que pr\u00e9voit le droit suisse ?</strong></dt><dd>Le 13e mois n'est pas obligatoire mais c'est une pratique courante au Tessin et presque toujours mentionn\u00e9e dans le contrat : il est pay\u00e9 en d\u00e9cembre ou r\u00e9parti en deux tranches (juin + novembre). Les vacances l\u00e9gales minimales sont de 4 semaines (5 pour les moins de 20 ans et plus de 50 ans avec anciennet\u00e9). Les heures suppl\u00e9mentaires au-del\u00e0 de 40-45 heures hebdomadaires, selon la loi sur le travail (LTr), sont compens\u00e9es par une majoration de 25% ou par du temps libre \u00e9quivalent dans les 14 semaines.</dd><dt><strong>Quels documents pour postuler \u00e0 un emploi en Suisse ?</strong></dt><dd>Pour la candidature initiale : CV (format europ\u00e9en ou suisse, dans une langue cantonale), lettre de motivation et un certificat de travail r\u00e9cent. Apr\u00e8s la signature du contrat : carte d'identit\u00e9 valable (passeport recommand\u00e9), certificat de r\u00e9sidence italien, acte de naissance pour le d\u00e9p\u00f4t du permis G, et — pour les secteurs r\u00e9glement\u00e9s (sant\u00e9, \u00e9coles, s\u00e9curit\u00e9) — la reconnaissance du titre italien par le SBFI/SEFRI ou l'autorit\u00e9 cantonale comp\u00e9tente, une proc\u00e9dure de 3-6 mois.</dd></dl></section>`;
- }
+ const html = renderExpiredJobFaq({ locale, canton: escDisplayCantonArg, lamalHref: lamalHrefArg });
  expiredFaqCache.set(key, html);
  return html;
  };
@@ -17329,27 +17165,18 @@ ${staticAnalyticsHtml}
  staticBodyParts.push(`<section><h2>${hasRealTitle ? `Chercher des offres ${esc(cantonPlacePhrase(displayCanton, 'fr'))}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Parcourez notre <a href="${listingPath}">job board complet</a>.</p>${hasRealTitle && jobLocation ? `<p>Recherchez d'autres offres pr\u00e8s de ${esc(jobLocation)}: <a href="${listingPath}">Emplois ${esc(cantonPlacePhrase(displayCanton, 'fr'))}</a></p>` : ''}<p>Trouvez votre prochaine opportunit\u00e9 en tant que frontalier en Suisse.</p></section>`);
  }
 
- // --- Frontalier info section: extended with permit-mechanics, gross-to-net
- // detail, commute reality and cost-of-living comparison so each job-detail
- // page carries substantive contextual content. ~2 KB of visible text per
- // locale; uses jobCompany / jobLocation / displayCanton so pages stay
- // distinct and Google won't see boilerplate. ---
- // Gated by STRIP_EXPIRED_JOB_PROSE (default on) — see top of file.
- // `__slKeepProse` (real-traffic evidence only) overrides the strip so
- // recently-trafficked expired URLs stay substantial (see above).
+ // --- Frontalier info section: permit, tax, contributions and commute. Gated by
+ // STRIP_EXPIRED_JOB_PROSE (default on) — see top of file. `__slKeepProse`
+ // (real-traffic evidence only) overrides the strip so recently-trafficked
+ // expired URLs stay substantial (see above). ---
  if (hasRealTitle && (!STRIP_EXPIRED_JOB_PROSE || __slKeepProse)) {
- const taxUrl = locale === 'it' ? `${BASE_URL}/` : `${BASE_URL}/${locale}/`;
- if (locale === 'it') {
- staticBodyParts.push(`<section><h2>Informazioni per frontalieri</h2><p>${jobCompany ? `${esc(jobCompany)} si trova` : 'Questa posizione si trovava'}${jobLocation ? ` a ${esc(jobLocation)}` : ''} in Canton ${esc(displayCanton)}. Per lavorare come frontaliere in Svizzera serve il <strong>Permesso G</strong>, da rinnovare alla scadenza prevista. Il Canton ${esc(displayCanton)} applica l'<strong>imposta alla fonte</strong> con aliquote variabili sul reddito lordo, mentre i frontalieri dal 2024 sono soggetti al <strong>Nuovo Accordo fiscale</strong> che prevede una tassazione concorrente Italia-Svizzera.</p><p>I contributi sociali svizzeri includono AVS (5,3%), assicurazione disoccupazione (1,1%) e LPP (previdenza professionale). Usa il nostro <a href="${taxUrl}">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto e confrontare i costi della vita tra Svizzera e Italia.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendolarismo e qualità della vita.</strong> ${jobLocation ? `Lavorare a ${esc(jobLocation)} significa ` : `Lavorare nel Canton ${esc(displayCanton)} significa `}un tragitto giornaliero che dipende dal valico scelto: Brogeda (autostrada A2) e Chiasso-strada coprono le destinazioni del Mendrisiotto e del Luganese; Stabio e Gaggiolo servono chi parte dal Varesotto; Ponte Tresa è l'opzione storica per Luino e il Verbano. In ora di punta un tragitto Como-Lugano si esaurisce in 25-50 minuti; da Varese verso Lugano servono tipicamente 35-60 minuti. Per chi valuta il trasferimento in Ticino, l'affitto medio per un 3.5 locali a Lugano è 1.500-2.200 CHF/mese, contro 600-900 EUR per un appartamento equivalente in provincia di Como. La rete sanitaria svizzera (LAMal) offre tempi di accesso più brevi del SSN italiano ma con un premio che in Ticino, nel 2026, ha una mediana di 681 CHF al mese per adulto con franchigia di 300 CHF, voce che pesa nel confronto netto-netto.</p></section>`);
- } else if (locale === 'en') {
- staticBodyParts.push(`<section><h2>Information for cross-border workers</h2><p>${jobCompany ? `${esc(jobCompany)} is located` : 'This position was located'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} in the Canton of ${esc(displayCanton)}. Cross-border workers need a <strong>G Permit</strong>, renewable according to the permit validity, to work in Switzerland. The Canton of ${esc(displayCanton)} applies <strong>withholding tax</strong> at variable rates on gross income. Since 2024, the <strong>New Tax Agreement</strong> introduces concurrent taxation between Italy and Switzerland.</p><p>Swiss social contributions include AVS (5.3%), unemployment insurance (1.1%) and LPP (occupational pension). Use our <a href="${taxUrl}">free tax simulator</a> to calculate your net salary and compare the cost of living between Switzerland and Italy.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Commute and quality of life.</strong> ${jobLocation ? `Working in ${esc(jobLocation)} means ` : `Working in the Canton of ${esc(displayCanton)} means `}a daily commute that depends on which crossing you use: Brogeda (A2 motorway) and Chiasso-strada cover the Mendrisiotto and Luganese areas; Stabio and Gaggiolo serve commuters from the Varese province; Ponte Tresa is the historic gateway for Luino and the Verbano lake region. At peak times a Como-Lugano leg runs 25-50 minutes; Varese-Lugano typically takes 35-60. For those considering relocation to Ticino, average rent for a 3.5-room flat in Lugano is CHF 1,500-2,200/month, against EUR 600-900 for an equivalent unit in the province of Como. The Swiss healthcare network (LAMal) offers shorter access times than the Italian SSN but at a premium whose 2026 median in Ticino is CHF 681 a month per adult with a CHF 300 deductible — a substantial line item in any net-vs-net comparison.</p></section>`);
- } else if (locale === 'de') {
- staticBodyParts.push(`<section><h2>Informationen f\u00fcr Grenzg\u00e4nger</h2><p>${jobCompany ? `${esc(jobCompany)} befindet sich` : 'Diese Stelle befand sich'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} im Kanton ${esc(displayCanton)}. Grenzg\u00e4nger ben\u00f6tigen eine <strong>G-Bewilligung</strong> (j\u00e4hrlich erneuerbar), um in der Schweiz zu arbeiten. Der Kanton ${esc(displayCanton)} erhebt eine <strong>Quellensteuer</strong> mit variablen S\u00e4tzen auf das Bruttoeinkommen. Seit 2024 gilt das <strong>Neue Steuerabkommen</strong> mit konkurrierender Besteuerung zwischen Italien und der Schweiz.</p><p>Die Schweizer Sozialabgaben umfassen AHV (5,3%), Arbeitslosenversicherung (1,1%) und BVG (berufliche Vorsorge). Nutzen Sie unseren <a href="${taxUrl}">kostenlosen Steuersimulator</a>, um Ihr Nettogehalt zu berechnen und die Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendelweg und Lebensqualit\u00e4t.</strong> ${jobLocation ? `Arbeiten in ${esc(jobLocation)} bedeutet ` : `Arbeiten im Kanton ${esc(displayCanton)} bedeutet `}einen t\u00e4glichen Pendelweg, der von der Wahl des Grenz\u00fcbergangs abh\u00e4ngt: Brogeda (Autobahn A2) und Chiasso-Strasse decken das Mendrisiotto und das Luganese ab; Stabio und Gaggiolo bedienen Pendler aus der Provinz Varese; Ponte Tresa ist der historische Zugang f\u00fcr Luino und die Region Verbano. In Stosszeiten dauert eine Strecke Como-Lugano 25-50 Minuten; Varese-Lugano typischerweise 35-60 Minuten. F\u00fcr alle, die einen Umzug ins Tessin erw\u00e4gen, betr\u00e4gt die durchschnittliche Miete f\u00fcr eine 3,5-Zimmer-Wohnung in Lugano CHF 1'500-2'200/Monat, gegen\u00fcber EUR 600-900 f\u00fcr eine vergleichbare Wohnung in der Provinz Como. Das schweizerische Gesundheitsnetz (KVG) bietet k\u00fcrzere Zugangszeiten als der italienische SSN, kostet aber: 2026 liegt die mittlere Pr\u00e4mie im Tessin bei CHF 681 pro Monat f\u00fcr Erwachsene mit Franchise CHF 300 — ein erheblicher Posten in jedem Netto-zu-Netto-Vergleich.</p></section>`);
- } else {
- staticBodyParts.push(`<section><h2>Informations pour les frontaliers</h2><p>${jobCompany ? `${esc(jobCompany)} se trouve` : 'Ce poste se trouvait'}${jobLocation ? ` \u00e0 ${esc(jobLocation)}` : ''} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}. Les travailleurs frontaliers ont besoin d'un <strong>permis G</strong> (renouvelable annuellement) pour travailler en Suisse. ${esc(capitalizeFirst(frenchTheCanton(displayCanton)))} applique un <strong>imp\u00f4t \u00e0 la source</strong> \u00e0 taux variable sur le revenu brut. Depuis 2024, le <strong>Nouvel Accord fiscal</strong> introduit une imposition concurrente entre l'Italie et la Suisse.</p><p>Les cotisations sociales suisses comprennent l'AVS (5,3%), l'assurance ch\u00f4mage (1,1%) et la LPP (pr\u00e9voyance professionnelle). Utilisez notre <a href="${taxUrl}">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Trajet et qualit\u00e9 de vie.</strong> ${jobLocation ? `Travailler \u00e0 ${esc(jobLocation)} signifie ` : `Travailler ${esc(cantonPlacePhrase(displayCanton, 'fr'))} signifie `}un trajet quotidien qui d\u00e9pend du poste-fronti\u00e8re choisi : Brogeda (autoroute A2) et Chiasso-route couvrent le Mendrisiotto et le Luganese ; Stabio et Gaggiolo desservent les pendulaires partant de la province de Var\u00e8se ; Ponte Tresa est l'acc\u00e8s historique pour Luino et la r\u00e9gion du Verbano. En heure de pointe, un trajet C\u00f4me-Lugano dure 25-50 minutes ; Var\u00e8se-Lugano typiquement 35-60. Pour qui envisage un d\u00e9m\u00e9nagement au Tessin, le loyer moyen d'un 3,5 pi\u00e8ces \u00e0 Lugano est de CHF 1'500-2'200/mois, contre EUR 600-900 pour un appartement \u00e9quivalent en province de C\u00f4me. Le r\u00e9seau de soins suisse (LAMal) offre des temps d'acc\u00e8s plus courts que le SSN italien, mais avec une prime dont la m\u00e9diane 2026 au Tessin est de CHF 681 par mois pour un adulte avec une franchise de CHF 300 — un poste de d\u00e9pense significatif \u00e0 int\u00e9grer dans toute comparaison net-net.</p></section>`);
+ staticBodyParts.push(renderExpiredJobFrontalierInfo({
+ locale: locale as EmploymentFactsLocale,
+ location: esc(jobLocation),
+ canton: escDisplayCanton,
+ isTicino: jobCanton === 'TI',
+ }));
  }
-
- } // end STRIP_EXPIRED_JOB_PROSE guard (Informazioni per frontalieri)
 
  // --- FAQ section — gated by STRIP_EXPIRED_JOB_PROSE (default off = stripped).
  // 5 Q&A per locale (net salary, LAMal, G permit, statutory pay, documents). ---

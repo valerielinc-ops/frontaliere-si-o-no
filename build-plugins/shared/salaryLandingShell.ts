@@ -228,7 +228,7 @@ function extraNetCHF(base: number, extra: number, frontierWorkerType: 'NEW' | 'O
 }
 
 /** Forbice dei contributi sociali sul lordo: da 30 a 55 anni, sui lordi delle pagine di netto. */
-function socialShareRange(): string {
+export function socialShareRange(): string {
   const share = (ral: number, age: number) => (calculateSimulation({
     ...DEFAULT_INPUTS, annualIncomeCHF: ral, age, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
   }).itResident.socialContributions / ral) * 100;

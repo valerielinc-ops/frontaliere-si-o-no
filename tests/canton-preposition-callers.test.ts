@@ -13,7 +13,9 @@ import * as editorial from '@/build-plugins/jobEditorialLanding';
 import { cantonLocative } from '@/build-plugins/shared/cantonLocative';
 import { resolveCantonSection } from '@/build-plugins/shared/cantonSection';
 import { renderCantonSeoProse, buildCantonSeoProseFaqItems, type CantonSeoSlot } from '@/build-plugins/shared/cantonSeoProse';
+import { renderCompanyHubAbout, renderCompanyHubFrontalierFacts } from '@/build-plugins/shared/companyHubFacts';
 import { renderCompanyHubFrontalierContext } from '@/build-plugins/shared/companyHubFrontalierContext';
+import { renderExpiredJobFaq } from '@/build-plugins/shared/expiredJobFaq';
 import { buildJobPostingFaqPairs } from '@/build-plugins/shared/jobPostingFaq';
 import { CANTON_CODES, cantonAtPhrase, cantonPlacePhrase, getCantonLabel } from '@/services/cantonList';
 import { getCantonI18nParams, setLocale } from '@/services/i18n';
@@ -90,9 +92,15 @@ describe('one preposition per canton, across the callers', () => {
       check(`employer ${code}`, name, buildEmployerHubTitle({ locale, companyDisplay: 'Acme', location: name, locationIsCanton: true, count: 3, year: 2026 }));
       check(`prose ${code}`, name, proseTexts(name, locale));
       check(`company context ${code}`, name, renderCompanyHubFrontalierContext({
-        companyName: 'Acme', displayCanton: name, primaryLocation: 'Centro', companySectors: [], companyContracts: [],
+        companyName: 'Acme', displayCanton: name, primaryLocation: 'Centro', companyContracts: [],
         jobCount: 3, locale, esc: (raw: string) => raw,
       }));
+      const facts = {
+        companyName: 'Acme', displayCanton: name, cantonCode: code, primaryLocation: 'Centro', locationsHtml: 'Centro',
+        companyContracts: [], jobCount: 3, locale, esc: (raw: string) => raw,
+      };
+      check(`company facts ${code}`, name, renderCompanyHubAbout(facts) + renderCompanyHubFrontalierFacts(facts));
+      check(`expired faq ${code}`, name, renderExpiredJobFaq({ locale, canton: name, lamalHref: '/' }));
       check(`faq ${code}`, name, JSON.stringify(buildJobPostingFaqPairs({
         title: 'Dev', hiringOrganization: { name: 'Acme' }, salary: { currency: 'CHF', minValue: 60000, maxValue: 80000 },
         employmentTypes: ['FULL_TIME'], jobLocation: { address: { addressLocality: 'Centro' } },

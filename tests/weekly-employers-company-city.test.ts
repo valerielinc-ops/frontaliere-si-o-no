@@ -395,8 +395,14 @@ describe('buildCompanyCityStats — gate + aggregation', () => {
     expect(stats?.topRoles).toHaveLength(0);
   });
 
-  it('computes salary midpoint average when baseSalary is present', () => {
-    const jobs = makeEocJobs(3, 'Lugano'); // salaryMin=60k, salaryMax=80k → midpoint=70k
+  it('averages only the salaries the ads declare', () => {
+    // salaryMin=60k, salaryMax=80k → midpoint=70k; the third one is our own estimate.
+    const jobs = makeEocJobs(3, 'Lugano').map((job, i) => ({
+      ...job,
+      currency: 'CHF',
+      salarySource: i < 2 ? 'reported' : 'estimated',
+      ...(i < 2 ? {} : { salaryMin: 200000, salaryMax: 220000 }),
+    })) as WeeklyCountableJob[];
     const stats = buildCompanyCityStats({
       city: 'lugano',
       companySlug: 'eoc',
@@ -406,6 +412,20 @@ describe('buildCompanyCityStats — gate + aggregation', () => {
       previousSnapshot: null,
     });
     expect(stats?.avgSalary).toBe(70000);
+    expect(stats?.reportedSalaryCount).toBe(2);
+  });
+
+  it('gives no average when every salary is estimated', () => {
+    const stats = buildCompanyCityStats({
+      city: 'lugano',
+      companySlug: 'eoc',
+      employerKey: 'eoc-ente-ospedaliero-cantonale',
+      locale: 'it',
+      jobs: makeEocJobs(3, 'Lugano'),
+      previousSnapshot: null,
+    });
+    expect(stats?.avgSalary).toBeUndefined();
+    expect(stats?.reportedSalaryCount).toBe(0);
   });
 
   it('links jobs to the per-locale detail page', () => {
