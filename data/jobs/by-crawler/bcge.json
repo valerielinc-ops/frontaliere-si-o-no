@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bcge",
-  "assembledAt": "2026-12-29T02:58:30.461Z",
-  "runId": "179851303156016870",
+  "assembledAt": "2026-12-29T10:56:59.038Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "bcge-303",
@@ -19,7 +19,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:23.691Z",
+      "crawledAt": "2026-12-29T10:56:46.172Z",
       "title": "Apprentissage Employé.e de commerce à la BCGE",
       "titleByLocale": {
         "fr": "Apprentissage Employé.e de commerce à la BCGE",
@@ -57,9 +57,7 @@
       "postedDate": "2026-09-30",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff"
@@ -83,7 +81,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T02:58:23.691Z",
+      "validThrough": "2027-01-28T10:56:46.172Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:23.691Z"
     },
@@ -103,7 +101,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:22.189Z",
+      "crawledAt": "2026-12-29T10:56:44.658Z",
       "title": "Formation bancaire initiale pour porteurs de maturité (BEM)",
       "titleByLocale": {
         "fr": "Formation bancaire initiale pour porteurs de maturité (BEM)",
@@ -141,9 +139,7 @@
       "postedDate": "2026-11-20",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 85000,
       "salaryMax": 180500,
       "salarySource": "estimated",
@@ -159,7 +155,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T02:58:22.189Z",
+      "validThrough": "2027-02-18T10:56:44.658Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:22.189Z"
     },
@@ -179,7 +175,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:20.667Z",
+      "crawledAt": "2026-12-29T10:56:43.157Z",
       "title": "Spécialiste Compliance front",
       "titleByLocale": {
         "fr": "Spécialiste Compliance front",
@@ -217,9 +213,7 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 85000,
       "salaryMax": 180500,
       "salarySource": "estimated",
@@ -235,7 +229,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T02:58:20.667Z",
+      "validThrough": "2027-03-01T10:56:43.157Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:20.667Z"
     },
@@ -255,7 +249,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:19.183Z",
+      "crawledAt": "2026-12-29T10:56:41.696Z",
       "title": "Responsable Prévoyance et bancassurance",
       "titleByLocale": {
         "fr": "Responsable Prévoyance et bancassurance",
@@ -293,9 +287,7 @@
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -311,7 +303,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T02:58:19.183Z",
+      "validThrough": "2027-03-02T10:56:41.696Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:19.183Z"
     },
@@ -331,7 +323,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:17.675Z",
+      "crawledAt": "2026-12-29T10:56:40.136Z",
       "title": "Product Owner CRM",
       "titleByLocale": {
         "fr": "Product Owner CRM",
@@ -369,9 +361,7 @@
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 72500,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -387,7 +377,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T02:58:17.675Z",
+      "validThrough": "2027-03-02T10:56:40.136Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:17.675Z"
     },
@@ -407,7 +397,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:16.189Z",
+      "crawledAt": "2026-12-29T10:56:38.670Z",
       "title": "Responsable Antenne compliance front",
       "titleByLocale": {
         "fr": "Responsable Antenne compliance front",
@@ -445,9 +435,7 @@
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 85000,
       "salaryMax": 180500,
       "salarySource": "estimated",
@@ -463,7 +451,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T02:58:16.189Z",
+      "validThrough": "2027-03-15T10:56:38.670Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:16.189Z"
     },
@@ -483,7 +471,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:14.692Z",
+      "crawledAt": "2026-12-29T10:56:37.162Z",
       "title": "Junior investment manager",
       "titleByLocale": {
         "fr": "Junior investment manager",
@@ -522,9 +510,7 @@
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 59000,
       "salaryMax": 125000,
       "salarySource": "estimated",
@@ -540,7 +526,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T02:58:14.692Z",
+      "validThrough": "2027-03-21T10:56:37.162Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:14.692Z"
     },
@@ -560,7 +546,7 @@
       "companyDomain": "bcge.ch",
       "source": "Banque Cantonale de Genève (jobs.bcge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:13.336Z",
+      "crawledAt": "2026-12-29T10:56:35.945Z",
       "title": "Chargé de relations Immobilier",
       "titleByLocale": {
         "fr": "Chargé de relations Immobilier",
@@ -598,9 +584,7 @@
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 85000,
       "salaryMax": 180500,
       "salarySource": "estimated",
@@ -616,7 +600,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T02:58:13.336Z",
+      "validThrough": "2027-03-21T10:56:35.945Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:13.336Z"
     }
