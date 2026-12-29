@@ -184,15 +184,17 @@
     },
     "slugByLocale": {
       "it": "medico-specialista-aim-o-medico-dottore-pratico-a-80-100-medbase-kloten",
-      "en": "specialist-doctor-aim-or-practical-doctor-doctor-a-80-100-medbase-kloten",
+      "en": "specialist-doctor-aim-or-practical-doctor-doctor-a-80-100-medbase-kloten-f14aa362",
       "de": "facharztin-arzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
-      "fr": "docteur-specialiste-aim-ou-medecin-doctorant-pratique-a-80-100-medbase-kloten"
+      "fr": "docteur-specialiste-aim-ou-medecin-doctorant-pratique-a-80-100-medbase-kloten-e977a699"
     },
     "sector": "Sanità / Farmacie",
     "expiredAt": "2026-12-24T21:06:21.994Z",
     "previousSlugs": [
       "facharztin-arzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
-      "facharztin-arzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten"
+      "facharztin-arzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten",
+      "specialist-doctor-aim-or-practical-doctor-doctor-a-80-100-medbase-kloten",
+      "docteur-specialiste-aim-ou-medecin-doctorant-pratique-a-80-100-medbase-kloten"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -200,10 +202,12 @@
         "facharztin-arzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten"
       ],
       "en": [
-        "facharztin-arzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch"
+        "facharztin-arzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
+        "specialist-doctor-aim-or-practical-doctor-doctor-a-80-100-medbase-kloten"
       ],
       "fr": [
-        "facharztin-arzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch"
+        "facharztin-arzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
+        "docteur-specialiste-aim-ou-medecin-doctorant-pratique-a-80-100-medbase-kloten"
       ]
     },
     "postalCode": "8302",
@@ -239,7 +243,15 @@
         "path": "/fr/trouver-emploi-zurich/medico-specialista-aim-o-medico-dottore-pratico-a-80-100-medbase-kloten",
         "canton": "ZH"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "en": {
+        "specialist-doctor-aim-or-practical-doctor-doctor-a-80-100-medbase-kloten-f14aa362": "ZH"
+      },
+      "fr": {
+        "docteur-specialiste-aim-ou-medecin-doctorant-pratique-a-80-100-medbase-kloten-e977a699": "ZH"
+      }
+    }
   },
   {
     "id": "medbase-47ab67f9b309",
@@ -8092,7 +8104,10 @@
     "sourceIdentity": "url:https://medbase.wd502.myworkdayjobs.com/en-us/medbase_jobs/job/fribourg/mdecin-assistante--tous-genres--80---100-_jr07601",
     "firstSeenAt": "2026-08-14T10:19:38.929Z",
     "previousSlugs": [
-      "medecin-assistant-e-tous-genres-80-100-medbase-ch"
+      "medecin-assistant-e-tous-genres-80-100-medbase-ch",
+      "assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+      "assistant-physician-e-all-kinds-80-100-medbase-bulle",
+      "medecin-assistent-e-tous-genres-80-100-medbase-bulle"
     ],
     "sourceIdentityHistory": [
       {
