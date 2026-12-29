@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
-import { loadHistoricalJobRouteSeeds, planHistoricalJobRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { planHistoricalJobRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { loadHistoricalJobRouteSeeds } from '../scripts/lib/job-historical-route-seeds.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

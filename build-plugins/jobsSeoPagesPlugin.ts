@@ -20,7 +20,8 @@ import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../sc
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
 import { collectSeiroArchiveContinuityCandidates, hasExactSeiroProviderEvidence } from '../scripts/lib/seiro-archive-continuity.mjs';
 import { sourcePostingUrlHref } from '../scripts/lib/job-identity.mjs';
-import { loadHistoricalJobRouteSeeds, planHistoricalJobRoutes, planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { planHistoricalJobRoutes, planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { loadHistoricalJobRouteSeeds } from '../scripts/lib/job-historical-route-seeds.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';

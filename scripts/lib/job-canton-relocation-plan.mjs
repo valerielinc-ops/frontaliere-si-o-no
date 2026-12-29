@@ -1,8 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { activeJobPersistedSlugForLocale } from './active-job-route-slug.mjs';
 import { sourcePostingUrlHref } from './job-identity.mjs';
-import { exactVacancyPath, isExactVacancyOwnerId } from './job-canon-exact-vacancy-paths.mjs';
+import { exactVacancyPath, isExactVacancyOwnerId } from './job-canton-detail-path.mjs';
 import { jobDetailOwnershipPathsFor, jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 
 const LOCALES = new Set(['it', 'en', 'de', 'fr']);
@@ -46,26 +44,6 @@ export function mergeHistoricalJobRoutes(previous, next) {
     }
   }
   return history.size ? [...history.values()] : undefined;
-}
-
-export function loadHistoricalJobRouteSeeds(rootDir) {
-  const file = join(rootDir, 'data', 'job-historical-routes.json');
-  if (!existsSync(file)) return new Map();
-  const { routes } = JSON.parse(readFileSync(file, 'utf8'));
-  if (!Array.isArray(routes)) throw new Error('Invalid historical job route seeds');
-  const byOwner = new Map();
-  const seenPaths = new Set();
-  for (const entry of routes) {
-    if (cantonDetailPath(entry?.path)?.locale !== entry?.locale
-      || !isExactVacancyOwnerId(entry.ownerId)
-      || sourcePostingUrlHref(entry.sourcePostingUrlHref) !== entry.sourcePostingUrlHref
-      || seenPaths.has(entry.path)) throw new Error('Invalid or duplicate historical job route seed');
-    seenPaths.add(entry.path);
-    const group = byOwner.get(entry.ownerId) ?? [];
-    group.push(entry);
-    byOwner.set(entry.ownerId, group);
-  }
-  return byOwner;
 }
 
 export function historicalJobRouteProjection(job, seeds = []) {

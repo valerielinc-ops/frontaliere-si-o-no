@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { historicalJobRouteProjection, loadHistoricalJobRouteSeeds } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { historicalJobRouteProjection } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { loadHistoricalJobRouteSeeds } from '../scripts/lib/job-historical-route-seeds.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import type { Plugin } from 'vite';
 import {
