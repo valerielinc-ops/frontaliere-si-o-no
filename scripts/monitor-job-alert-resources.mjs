@@ -57,8 +57,13 @@ export async function readPeakRss(lines) {
 const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
 
 export function classifyLogDownload(stderr) {
-  const trailer = stderr.trimEnd().split(/\r?\n/).at(-1);
-  const status = Number(/^gh: .*\(HTTP ([45][0-9]{2})\)$/.exec(trailer)?.[1]) || null;
+  const lines = stderr.trimEnd().split(/\r?\n/);
+  const trailer = lines.at(-1);
+  const hasSingleGhPrefix = lines[0].startsWith('gh: ')
+    && lines.every((line, index) => line.length > 0 && (index === 0 || !line.startsWith('gh: ')));
+  const status = hasSingleGhPrefix
+    ? Number(/\(HTTP ([45][0-9]{2})\)$/.exec(trailer)?.[1]) || null
+    : null;
   if (status !== null) {
     if (TRANSIENT_HTTP.has(status)) return { reason: 'http-transient', status };
     if (status === 401 || status === 403) return { reason: 'http-access', status };

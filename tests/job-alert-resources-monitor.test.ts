@@ -130,8 +130,10 @@ describe('Actions log download diagnostics', () => {
   });
 
   it('uses only the terminal CLI diagnostic when stderr is multiline', () => {
-    expect(classifyLogDownload('gh: Unavailable (HTTP 503)\r\ngh: Forbidden (HTTP 403)\r\n'))
+    expect(classifyLogDownload('gh: unavailable (HTTP 503)\nactual forbidden (HTTP 403)\n'))
       .toEqual({ reason: 'http-access', status: 403 });
+    expect(classifyLogDownload('gh: unavailable (HTTP 503)\ngh: Forbidden (HTTP 403)\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
     expect(classifyLogDownload('Get "https://example.test": i/o timeout\nopaque footer\n'))
       .toEqual({ reason: 'exit-nonzero', status: null });
     expect(classifyLogDownload('server message mentions a connection reset by peer\n'))
