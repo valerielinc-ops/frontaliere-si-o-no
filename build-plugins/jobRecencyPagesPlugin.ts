@@ -20,7 +20,8 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 import { clampMetaDescription, finalizeJobBoardTitle } from './shared/titleSuffix';
 import { railGutters } from './shared/railGutters';
-import { renderCompactJobRows } from './shared/compactJobRows';
+import { classifyStaffingEmployer, loadStaffingRegistry } from '../scripts/lib/prospector/seco-staffing-classifier.mjs';
+import { renderCompactJobRows, renderJobRowLanguageLinks } from './shared/compactJobRows';
 import { DatasetReadError, jobsFromParsedDataset } from './shared/readJobsDatasetStrict';
 import {
   BASE_URL,
@@ -181,22 +182,6 @@ const RECENCY_HUB_CARD_LIMIT = 30;
 
 /** Upper bound of fresh-language anchors emitted by one recency page. */
 const MAX_FRESH_LANGUAGE_LINKS = 6000;
-
-function capFreshLanguageLinks(
-  rows: ReadonlyArray<RecencyCompactJobLink>,
-  budget: { remaining: number },
-): RecencyCompactJobLink[] {
-  return rows.map((row) => {
-    if (!row.alt?.length) return row;
-    const alt = row.alt.slice(0, budget.remaining);
-    budget.remaining -= alt.length;
-    if (alt.length === row.alt.length) return row;
-    const capped: RecencyCompactJobLink = { ...row };
-    if (alt.length > 0) capped.alt = alt;
-    else delete capped.alt;
-    return capped;
-  });
-}
 
 /** Heading of the link-only list that follows the cards. */
 const ALL_JOBS_HEADING: Record<JobRecencyVariant, Record<JobLandingLocale, string>> = {
@@ -380,6 +365,16 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
         ensuredDirs.add(dir);
       };
 
+      const staffingRegistry = loadStaffingRegistry();
+      const agencyByCompany = new Map<string, boolean>();
+      const isStaffingAgency = (company: string): boolean => {
+        const cached = agencyByCompany.get(company);
+        if (cached !== undefined) return cached;
+        const agency = classifyStaffingEmployer(company, staffingRegistry).classification === 'agency';
+        agencyByCompany.set(company, agency);
+        return agency;
+      };
+
       for (const variant of VARIANTS) {
         for (const locale of LOCALES) {
           const validJobs = validJobsForLocale(locale);
@@ -404,6 +399,8 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             // compact list so EVERY active indexable job of the window stays
             // one click from a page Googlebot revisits all day.
             maxJobs: RECENCY_HUB_CARD_LIMIT,
+            maxLanguageLinks: MAX_FRESH_LANGUAGE_LINKS,
+            isStaffingAgency: staffingRegistry.available ? isStaffingAgency : undefined,
             maxLinkedJobs: RECENCY_HUB_MAX_LINKED_JOBS,
             maxAddedJobs: isLinkable ? RECENCY_HUB_MAX_LINKED_JOBS : 0,
             // The page, its count and its title speak about Ticino: only
@@ -435,13 +432,6 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
               : undefined,
           });
 
-          // The cap follows rendered section order and trims only optional
-          // locale anchors. Every compact posting row remains in the model.
-          const freshLanguageBudget = { remaining: MAX_FRESH_LANGUAGE_LINKS };
-          const moreJobs = capFreshLanguageLinks(model.moreJobs, freshLanguageBudget);
-          const addedJobs = capFreshLanguageLinks(model.addedJobs, freshLanguageBudget);
-          const otherCantonJobs = capFreshLanguageLinks(model.otherCantonJobs, freshLanguageBudget);
-
           const canonicalPath = withSlash(
             `${LOCALE_PREFIX[locale]}/${SECTION_BY_LOCALE[locale]}/${model.slug}`.replace(/\/+/g, '/'),
           );
@@ -461,6 +451,8 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             // canton, featured, titleByLocale).
             job: job as JobCardJob,
             href: job.href,
+            nofollow: job.nofollow,
+            afterCardHtml: renderJobRowLanguageLinks(job, BASE_URL),
           }));
           const jobsHtml = renderJobCardListHtml(cardItems, {
             locale,
@@ -475,18 +467,18 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             : '';
 
           const allJobsHtml = renderRecencyCompactListHtml(
-            moreJobs,
+            model.moreJobs,
             ALL_JOBS_HEADING[variant][locale],
           );
           const addedJobsHtml = renderRecencyCompactListHtml(
-            addedJobs,
+            model.addedJobs,
             ADDED_JOBS_COPY[locale].heading,
             BASE_URL,
             { marker: 'data-recency-added-jobs', note: ADDED_JOBS_COPY[locale].note },
           );
 
           const otherCantonsHtml = renderRecencyCompactListHtml(
-            otherCantonJobs,
+            model.otherCantonJobs,
             OTHER_CANTONS_COPY[locale].heading,
             BASE_URL,
             { marker: 'data-recency-other-cantons', note: OTHER_CANTONS_COPY[locale].note },

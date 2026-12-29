@@ -565,28 +565,111 @@ describe('static rendering of the recency hubs', () => {
     expect(row).not.toContain('hreflang=');
   });
 
-  it('caps 3000 synthetic jobs at 6000 language links without dropping any posting row', async () => {
-    const jobs = Array.from({ length: 3000 }, (_, index) =>
-      job(`cap-${index}`, (index % 70) + 1, { id: `job-${index}` }),
+  it('keeps the capped link allocation when a SECO agency and direct employer cross the card boundary', async () => {
+    const agency = 'Alpe Quarzo SA';
+    const date = new Date();
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - 1);
+    const jobs = Array.from({ length: 3001 }, (_, index) =>
+      job(`cap-${index}`, 1, {
+        id: `job-${index}`,
+        company: index === 29 ? agency : 'Falegnameria Betulla',
+        datePosted: new Date(date.getTime() + 3001 - index).toISOString(),
+      }),
     );
-    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '100');
+    vi.stubEnv('PROSPECTOR_DATA_ROOT', path.join(fixture.root, 'data'));
+    vi.resetModules();
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const signals = await import('../build-plugins/shared/buildSignals');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
     fixture.writeJobs(jobs);
-    setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
-    setJobSitemapAllowlist(new Set(jobs.flatMap((candidate) =>
+    signals.setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
+    signals.setJobSitemapAllowlist(new Set(jobs.flatMap((candidate) =>
       (['fr', 'de', 'en'] as const).map((locale) => localizedJobHref(candidate, locale)),
     )));
+    const render = async () => {
+      registry.reset();
+      await (fresh.jobRecencyPagesPlugin(fixture.root) as unknown as {
+        closeBundle(this: unknown): Promise<void>;
+      }).closeBundle.call({});
+      return read('it', 'ultimi-3-giorni');
+    };
+    const cards = (html: string) =>
+      [...html.matchAll(/<a href="([^"]+)" class="jc-link"/g)].map((match) => match[1]);
+    const languageLinks = (html: string) =>
+      [...html.matchAll(/<a href="([^"]+)" hreflang="(?:fr|de|en)"/g)].map((match) => match[1]).sort();
 
-    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    try {
+      const missingRegistry = await render();
+      expect(cards(missingRegistry)).toHaveLength(30);
+      expect(cards(missingRegistry).at(-1)).toBe('/cerca-lavoro-ticino/cap-29/');
+      const missingCompact = compactSection(missingRegistry, 'data-recency-all-jobs');
+      expect(compactRowForSlug(missingCompact, 'cap-30')).toContain('hreflang="fr"');
+      expect(languageLinks(missingRegistry)).toHaveLength(6000);
 
-    const html = read('it', 'ultimi-3-giorni');
-    const section = compactSection(html, 'data-recency-all-jobs');
-    const compactRows = section.match(/<li\b/g) ?? [];
-    const languageLinks = section.match(/hreflang="(?:fr|de|en)"/g) ?? [];
-    const richCards = html.match(/class="jc-link"/g) ?? [];
-    expect(compactRows).toHaveLength(2970);
-    expect(languageLinks).toHaveLength(6000);
-    expect(richCards).toHaveLength(30);
-    expect(compactRows.length + richCards.length).toBe(3000);
+      fs.writeFileSync(path.join(fixture.root, 'data/seco-staffing-registry.json'),
+        JSON.stringify({ agencies: [{ name: agency }] }));
+      const classified = await render();
+      expect(cards(classified)).toHaveLength(30);
+      expect(cards(classified).at(-1)).toBe('/cerca-lavoro-ticino/cap-30/');
+      const classifiedCompact = compactSection(classified, 'data-recency-all-jobs');
+      const demoted = compactRowForSlug(classifiedCompact, 'cap-29');
+      expect(demoted).toContain('/cap-29/');
+      expect(demoted).not.toContain('hreflang=');
+      expect(classified.split('data-recency-all-jobs')[0]).toContain('/fr/trouver-emploi-tessin/cap-30/" hreflang="fr"');
+      expect(languageLinks(classified)).toEqual(languageLinks(missingRegistry));
+      expect(classifiedCompact.match(/<li\b/g)).toHaveLength(2970);
+      expect(classified).not.toContain('/cap-3000/');
+    } finally {
+      signals.setActiveJobSitemapLocs(null);
+      signals.setJobSitemapAllowlist(null);
+      registry.reset();
+    }
+  });
+
+  it('preserves nofollow on a French holdout promoted from the compact list at 80 percent', async () => {
+    const agency = 'Alpe Quarzo SA';
+    const date = new Date();
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - 1);
+    const jobs = Array.from({ length: 31 }, (_, index) =>
+      job(`fr-boundary-${index}`, 1, {
+        id: index === 30 ? 'svar-spitalverbund-ar-07411f3f4838' : `fr-boundary-${index}`,
+        company: index === 29 ? agency : 'Falegnameria Betulla',
+        datePosted: new Date(date.getTime() + 31 - index).toISOString(),
+      }),
+    );
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    vi.stubEnv('PROSPECTOR_DATA_ROOT', path.join(fixture.root, 'data'));
+    vi.resetModules();
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
+    fixture.writeJobs(jobs);
+    const render = async () => {
+      registry.reset();
+      await (fresh.jobRecencyPagesPlugin(fixture.root) as unknown as {
+        closeBundle(this: unknown): Promise<void>;
+      }).closeBundle.call({});
+      return read('fr', 'derniers-3-jours');
+    };
+    const holdoutHref = '/fr/trouver-emploi-tessin/fr-boundary-30/';
+    try {
+      const original = await render();
+      expect(original).toContain('<a href="/fr/trouver-emploi-tessin/fr-boundary-29/" class="jc-link"');
+      expect(compactRowForSlug(compactSection(original, 'data-recency-all-jobs'), 'fr-boundary-30'))
+        .toContain(`<a href="${holdoutHref}" rel="nofollow">`);
+
+      fs.writeFileSync(path.join(fixture.root, 'data/seco-staffing-registry.json'),
+        JSON.stringify({ agencies: [{ name: agency }] }));
+      const classified = await render();
+      expect(classified).toContain(`<a href="${holdoutHref}" class="jc-link" rel="nofollow">`);
+      const compact = compactSection(classified, 'data-recency-all-jobs');
+      expect(compactRowForSlug(compact, 'fr-boundary-29')).toContain('/fr-boundary-29/');
+      expect(compact).not.toContain(holdoutHref);
+    } finally {
+      registry.reset();
+    }
   });
 
   it('derives title, counts, cards and ItemList from live stable-ID route owners', async () => {
