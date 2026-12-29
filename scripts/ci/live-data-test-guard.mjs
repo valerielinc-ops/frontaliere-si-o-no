@@ -77,6 +77,8 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/events-description-rewrites.json',
   'data/events-geocode-cache.json',
   'data/events-image-manifest.json',
+  // One file per year, written with the rewrite cache by the same hourly job.
+  'data/events-riscritture-archivio',
   'data/events-translation-cache.json',
   'data/evidence-index.json',
   'data/experimental-candidates.json',
@@ -178,6 +180,7 @@ export const LIVE_DATA_ROOTS = Object.freeze([
   'data/adsense-format-ab-history.jsonl',
   'data/employer-profiles.json',
   'data/events.json',
+  'data/events-parti/',
   'data/events/',
   'data/exchange-rate-snapshot.json',
   'data/fuel-prices',

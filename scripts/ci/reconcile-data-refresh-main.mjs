@@ -15,6 +15,7 @@ import {
   existsSync,
   mkdtempSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -24,7 +25,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { filterCompatPaths } from '../lib/compat-path-safety.mjs';
 import { readGitBlobIfPresent } from '../lib/read-git-blob.mjs';
-import { EVENT_CACHE_PATHS, mergeRefreshContent } from './open-data-refresh-merge.mjs';
+import { isEventCachePath, mergeRefreshContent } from './open-data-refresh-merge.mjs';
 
 const EVENT_DERIVED_DATASET_RECONCILIATION = 'events';
 const EVENT_DERIVED_DATASET_PATHS = [
@@ -35,6 +36,7 @@ const EVENT_PARTS_ROOT = 'data/events-parti';
 const EVENT_SOURCE_SLICE_ROOT = 'data/events/by-source';
 const EVENT_SOURCE_CHECKPOINT_ROOT = 'data/events/checkpoints';
 const EVENT_REWRITE_CACHE_PATH = 'data/events-description-rewrites.json';
+const EVENT_REWRITE_PARTS_ROOT = 'data/events-riscritture-archivio';
 const EVENT_IMAGE_LIBRARY_PATH = 'data/event-image-library.json';
 const COMPAT_MANIFEST_PATH = 'data/seo-404-compat/manifest.json';
 const COMPAT_SHARD_ROOT = 'data/seo-404-compat';
@@ -311,6 +313,17 @@ async function regenerateEventDataset({ tree, head, base, main, cacheOverrides, 
       mkdirSync(path.dirname(rewriteCachePath), { recursive: true });
       writeFileSync(rewriteCachePath, rewriteCache);
     }
+    const rewritePartFiles = new Set([
+      ...treeFiles(tree, EVENT_REWRITE_PARTS_ROOT),
+      ...[...cacheOverrides.keys()].filter((file) => file.startsWith(`${EVENT_REWRITE_PARTS_ROOT}/`)),
+    ]);
+    for (const file of rewritePartFiles) {
+      const content = cacheOverrides.get(file) ?? readBlob(tree, file, { encoding: null });
+      if (content === null) throw new Error(`Cannot read event rewrite archive part ${file} from merged refresh tree`);
+      const target = path.join(tempRoot, file);
+      mkdirSync(path.dirname(target), { recursive: true });
+      writeFileSync(target, content);
+    }
 
     // The prior dataset is only used by the assembler for route/history
     // retention. Prefer the stable refresh tree; the event list itself comes
@@ -360,6 +373,31 @@ async function regenerateEventDataset({ tree, head, base, main, cacheOverrides, 
       if (!existsSync(generated)) throw new Error(`Assembler did not produce ${file}`);
       writeIndexBlob(file, readFileSync(generated));
     }
+    const generatedPartsDir = path.join(tempRoot, EVENT_PARTS_ROOT);
+    const generatedParts = existsSync(generatedPartsDir)
+      ? readdirSync(generatedPartsDir, { withFileTypes: true })
+        .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+        .map((entry) => `${EVENT_PARTS_ROOT}/${entry.name}`)
+        .sort()
+      : [];
+    const generatedPartSet = new Set(generatedParts);
+    const priorParts = new Set([
+      ...treeFiles(tree, EVENT_PARTS_ROOT),
+      ...treeFiles(head, EVENT_PARTS_ROOT),
+      ...treeFiles(main, EVENT_PARTS_ROOT),
+      ...treeFiles(base, EVENT_PARTS_ROOT),
+    ]);
+    for (const file of generatedParts) writeIndexBlob(file, readFileSync(path.join(tempRoot, file)));
+    for (const file of priorParts) {
+      if (!generatedPartSet.has(file)) git(['update-index', '--force-remove', '--', file]);
+    }
+    const generatedPartPaths = [...generatedParts];
+    if (generatedPartPaths.length > 0) {
+      git(['checkout-index', '--force', '--ignore-skip-worktree-bits', '--', ...generatedPartPaths]);
+    }
+    for (const file of priorParts) {
+      if (!generatedPartSet.has(file)) rmSync(file, { force: true });
+    }
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -367,6 +405,10 @@ async function regenerateEventDataset({ tree, head, base, main, cacheOverrides, 
 
 const head = git(['rev-parse', 'HEAD']);
 const derivedDatasetPaths = configuredDerivedDatasetPaths();
+const isDerivedDatasetPath = (file) => (
+  derivedDatasetPaths.has(file)
+  || (derivedDatasetPaths.has('data/events.json') && file.startsWith(`${EVENT_PARTS_ROOT}/`))
+);
 const compatPaths = configuredCompatPaths();
 const merge = spawnSync('git', [
   'merge-tree', '--write-tree', '--name-only', '--no-messages',
@@ -389,8 +431,8 @@ const continuedSourceState = new Set(
 );
 const eligibleRefreshPathConflict = (file) => (
   isRefreshPath(file)
-    && !EVENT_CACHE_PATHS.has(file)
-    && !derivedDatasetPaths.has(file)
+    && !isEventCachePath(file)
+    && !isDerivedDatasetPath(file)
     && !compatPaths.has(file)
     && !isEventSourceState(file)
     && !continuedSourceState.has(file)
@@ -414,8 +456,8 @@ const refreshPathConflicts = conflicts.filter((file) => (
   eligibleRefreshPathConflict(file) && !staleRefreshPathConflicts.has(file)
 ));
 const blockers = conflicts.filter((file) =>
-  !EVENT_CACHE_PATHS.has(file)
-    && !derivedDatasetPaths.has(file)
+  !isEventCachePath(file)
+    && !isDerivedDatasetPath(file)
     && !compatPaths.has(file)
     && !refreshPathConflicts.includes(file)
     && !continuedSourceState.has(file));
@@ -444,7 +486,7 @@ for (const file of continuedSourceState) {
 }
 const cacheOverrides = new Map();
 for (const file of conflicts) {
-  if (!EVENT_CACHE_PATHS.has(file)) continue;
+  if (!isEventCachePath(file)) continue;
   const content = mergeRefreshContent(file, blob(options.base, file), blob(options.main, file), blob(head, file));
   if (content === null) throw new Error(`Cannot resolve missing cache ${file}`);
   cacheOverrides.set(file, content);
@@ -526,7 +568,7 @@ if (options.compat) {
   for (const file of [...compatWorktreeDeletions].sort()) rmSync(file, { force: true });
 }
 
-const derivedConflicts = conflicts.filter((file) => derivedDatasetPaths.has(file));
+const derivedConflicts = conflicts.filter(isDerivedDatasetPath);
 if (derivedConflicts.length > 0 && derivedDatasetPaths.has('data/events.json')) {
   await regenerateEventDataset({
     tree,
@@ -544,7 +586,7 @@ const mergedTree = git(['write-tree', '--missing-ok']);
 const commit = git(['commit-tree', mergedTree, '-p', head, '-p', options.main, '-m', options.message]);
 git(['update-ref', 'HEAD', commit, head]);
 process.stdout.write(
-  `[reconcile-data-refresh-main] merged main; resolved ${conflicts.filter((file) => EVENT_CACHE_PATHS.has(file)).length} cache conflict(s)`
+  `[reconcile-data-refresh-main] merged main; resolved ${conflicts.filter((file) => isEventCachePath(file)).length} cache conflict(s)`
     + (refreshPathConflicts.length > 0
       ? `; resolved ${refreshPathConflicts.length} refresh-path conflict(s)`
       : '')
@@ -552,6 +594,8 @@ process.stdout.write(
       ? `; continued ${continuedSourceState.size} source state file(s) from the carried refresh`
       : '')
     + (compatOverrides.size > 0 ? `; resolved ${compatOverrides.size} compatibility conflict(s)` : '')
-    + (derivedConflicts.length > 0 ? `; regenerated ${EVENT_DERIVED_DATASET_PATHS.join(', ')}` : '')
+    + (derivedConflicts.length > 0
+      ? `; regenerated ${EVENT_DERIVED_DATASET_PATHS.join(', ')}, ${EVENT_PARTS_ROOT}/*`
+      : '')
     + '\n',
 );

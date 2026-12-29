@@ -503,6 +503,55 @@ describe('license audit replacement invariants', () => {
     expect(queue.items['fixture-article'].fromCover).toBe(queue.items['fixture-article'].toCover);
   });
 
+  it('writes the replacement into the archive part that holds the event', async () => {
+    const root = tempRoot();
+    const oldEvent = {
+      id: 'tio:agenda:old-item',
+      sourceKey: 'tio-agenda',
+      title: 'Fixture event',
+      category: 'sport',
+      canton: 'TI',
+      startDate: '2026-01-10',
+      imageUrl: '/images/events/tio-agenda-old.webp',
+    };
+    const partPath = path.join(root, 'data', 'events-parti', 'archivio-2026.json');
+    const index = { schemaVersion: 1, totalEvents: 1, parts: [{ path: 'events-parti/archivio-2026.json', count: 1, order: [0] }] };
+    fs.mkdirSync(path.dirname(partPath), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data', 'events.json'), JSON.stringify(index));
+    fs.writeFileSync(partPath, JSON.stringify({ schemaVersion: 1, events: [oldEvent] }));
+    fs.copyFileSync(path.resolve(EVENT_LIBRARY_FIXTURE), path.join(root, 'data', 'event-image-library.json'));
+
+    const candidate = auditEventImages({ events: [oldEvent], eventRegistry: { assets: [] } }).candidates[0];
+    const generated = {
+      ...generatedFixture(),
+      assetId: candidate.assetId,
+      imageUrl: candidate.imageUrl,
+      sha256: 'e'.repeat(64),
+      category: candidate.category,
+      area: candidate.area,
+      season: candidate.season,
+      variant: 'license-audit-part-test',
+    };
+    const result = await applyLicenseReplacements({
+      root,
+      candidates: [candidate],
+      limit: 1,
+      outputDir: path.join(root, '.cache/license-audit'),
+      generator: async (_spec, options) => {
+        const filePath = path.join(options.outputDir, candidate.assetId + '.webp');
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, 'fixture');
+        return { filePath, record: generated };
+      },
+    });
+
+    expect(result.failures).toHaveLength(0);
+    const part = fs.readFileSync(partPath, 'utf8');
+    expect(JSON.parse(part).events[0].imageUrl).toBe(candidate.imageUrl);
+    expect(part).toContain(`\n    ${JSON.stringify(JSON.parse(part).events[0])}\n`);
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'data', 'events.json'), 'utf8'))).toEqual(index);
+  });
+
   it('routes a removed event source to a unique governed event-library record and reuses it', async () => {
     const root = tempRoot();
     const oldEvent = {

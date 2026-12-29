@@ -88,6 +88,7 @@ import {
   serializeEventsDataset,
 } from './lib/events-utils.mjs';
 import { assertEventDataGitSize } from './lib/event-data-json.mjs';
+import { createPublicEventsDataset, writeEventsDatasetParts } from './lib/events-dataset-split.mjs';
 import { preserveEventHistory, publishedEventRoutes } from './lib/events-retention.mjs';
 import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
 import { eventDateIssues } from './lib/events-date-quality.mjs';
@@ -920,7 +921,10 @@ export function assemble({
   rewriteCachePath = path.join(path.dirname(datasetPath), 'events-description-rewrites.json'),
   recoveryArchivePath = path.join(path.dirname(datasetPath), 'events-recovery-archive.json'),
 } = {}) {
-  const todayIso = new Date().toISOString().slice(0, 10);
+  // One clock for the whole run: the public window is later checked against the
+  // day of `generatedAt`, so a run that crosses midnight must not split them.
+  const generatedAt = new Date().toISOString();
+  const todayIso = generatedAt.slice(0, 10);
   const editorialOverrides = loadEditorialOverrides(path.join(path.dirname(datasetPath), 'event-editorial-overrides.json'));
   const priorDataset = loadEventsDataset(datasetPath);
   const recovery = existsSync(recoveryArchivePath) ? JSON.parse(readFileSync(recoveryArchivePath, 'utf8')) : { events: [] };
@@ -1013,7 +1017,7 @@ export function assemble({
 
   const out = {
     schemaVersion: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     totalEvents: events.length,
     events,
   };
@@ -1021,24 +1025,18 @@ export function assemble({
   // that leaked into it once must not be carried forward either.
   assertNoPrivateEvents(events, 'data/events.json and public/data/events.json');
   if (privateRecords > 0) console.warn(`[assemble-events] dropped ${privateRecords} private-source record(s) found in public slices`);
-  const json = serializeEventsDataset(out);
-  assertEventDataGitSize(json, 'events.json');
 
-  // Second copy under public/, mirroring what compute-border-wait-averages.mjs
-  // does for its own dataset and for the same reason (issue #4974 item 3).
-  //
-  // `data/` is not part of the deployed surface, so a consumer outside this repo
-  // has no way to read events.json at all. The events digest article moved to the
-  // articles repo with the rest of the generator, and it cannot reach into this
-  // repo's checkout without inverting the one-way architecture the migration
-  // exists to establish. Publishing the file is what makes that fetch possible;
-  // the crawling itself stays here, because it is a site data pipeline (§0.2).
-  // Derived from EVENTS_DATASET_PATH (…/data/events.json) rather than a second
-  // root computation, so the two copies cannot drift apart if the layout moves.
+  // The corpus reads only this public, monolithic projection over HTTP. Keep its
+  // schemaVersion/events contract, while the site keeps the full history in
+  // ordered internal parts. The two files intentionally have different event
+  // populations after the split.
   const publicPath = path.join(path.dirname(datasetPath), '..', 'public', 'data', 'events.json');
+  const publicJson = serializeEventsDataset(createPublicEventsDataset(out, todayIso));
+  // Checked before anything is written: a refused run leaves both copies as they were.
+  assertEventDataGitSize(publicJson, 'public/data/events.json');
+  writeEventsDatasetParts(datasetPath, out, { todayIso });
   mkdirSync(path.dirname(publicPath), { recursive: true });
-  writeFileSync(datasetPath, json, 'utf-8');
-  writeFileSync(publicPath, json, 'utf-8');
+  writeFileSync(publicPath, publicJson, 'utf-8');
 
   return {
     events,

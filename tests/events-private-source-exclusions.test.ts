@@ -34,6 +34,7 @@ import {
   uploadPrivateEventDescriptionSources,
 } from '../scripts/lib/private-event-description-sources.mjs';
 import { assemble } from '../scripts/assemble-events-dataset.mjs';
+import { loadEventsDataset } from '../scripts/lib/events-utils.mjs';
 import { run as runFbPoster } from '../scripts/schedule-fb-events-daily.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -97,17 +98,19 @@ describe('the public events dataset (data/events.json + public/data/events.json,
     const sliceDir = path.join(root, 'data', 'events', 'by-source');
     fs.mkdirSync(sliceDir, { recursive: true });
     const assembledAt = new Date().toISOString();
-    fs.writeFileSync(path.join(sliceDir, 'tio-agenda.json'), JSON.stringify({ schemaVersion: 1, sourceKey: 'tio-agenda', assembledAt, events: [TIO] }));
+    const past = { ...TIO, id: 'tio-agenda:past', startDate: inDays(-45), endDate: inDays(-45) };
+    fs.writeFileSync(path.join(sliceDir, 'tio-agenda.json'), JSON.stringify({ schemaVersion: 1, sourceKey: 'tio-agenda', assembledAt, events: [TIO, past] }));
     fs.writeFileSync(path.join(sliceDir, 'eventfrog.json'), JSON.stringify({ schemaVersion: 1, sourceKey: 'eventfrog', assembledAt, events: [FROG] }));
     const datasetPath = path.join(root, 'data', 'events.json');
     const result = assemble({ sliceDir, datasetPath });
     expect(result.privateRecords).toBe(1);
-    for (const file of [datasetPath, result.publicPath]) {
-      expect(file.startsWith(root)).toBe(true);
-      const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-      expect(doc.events.map((e: { id: string }) => e.id)).toEqual(['tio-agenda:1']);
-      expect(fs.readFileSync(file, 'utf8')).not.toContain('eventfrog');
-    }
+    expect(datasetPath.startsWith(root)).toBe(true);
+    const internal = loadEventsDataset(datasetPath, { normalizeStartTimes: false });
+    const publicDoc = JSON.parse(fs.readFileSync(result.publicPath, 'utf8'));
+    expect(internal.events.map((e: { id: string }) => e.id)).toEqual(['tio-agenda:past', 'tio-agenda:1']);
+    expect(publicDoc.events.map((e: { id: string }) => e.id)).toEqual(['tio-agenda:1']);
+    expect(fs.readFileSync(datasetPath, 'utf8')).not.toContain('eventfrog');
+    expect(fs.readFileSync(result.publicPath, 'utf8')).not.toContain('eventfrog');
   });
 });
 
@@ -156,7 +159,11 @@ describe('performer cleanup in the public events dataset', () => {
       expect(byId.get(ongoing.id)).not.toHaveProperty('performer');
       expect(byId.get(past.id)?.performer).toEqual(past.performer);
       expect(byId.get(reviewed.id)?.performer).toEqual(editorial);
-      expect(fs.readFileSync(publicPath, 'utf8')).toBe(fs.readFileSync(datasetPath, 'utf8'));
+      const publicDataset = JSON.parse(fs.readFileSync(publicPath, 'utf8'));
+      const internalIndex = JSON.parse(fs.readFileSync(datasetPath, 'utf8'));
+      expect(publicDataset.events).toEqual(events);
+      expect(publicDataset.totalEvents).toBe(events.length);
+      expect(internalIndex.parts).toBeDefined();
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

@@ -282,6 +282,7 @@ jobs:
           bash scripts/lib/restore-stable-refresh-files.sh \
             refs/crawl-events/carried-forward \
             data/events.json \
+            data/events-parti/ \
             public/data/events.json \
             data/events-geocode-cache.json \
             data/events-translation-cache.json \
@@ -723,6 +724,7 @@ jobs:
 
           paths=(
             --path data/events.json
+            --path data/events-parti/
             --path public/data/events.json
             --path data/events/by-source/tio-agenda.json
             --path data/events/by-source/guidle.json

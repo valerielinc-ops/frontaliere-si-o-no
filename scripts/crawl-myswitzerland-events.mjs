@@ -74,6 +74,7 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import {
   EVENT_SOURCES,
+  EVENTS_DATASET_PATH,
   EVENTS_SLICE_DIR,
   eventStableId,
   resolveComuneNationwide,
@@ -165,9 +166,10 @@ const configuredMaxNewPerRun = Number(process.env.MYSWITZERLAND_MAX_NEW_PER_RUN)
 const INDEX_MAX_NEW_PER_RUN = Number.isSafeInteger(configuredMaxNewPerRun) && configuredMaxNewPerRun > 0
   ? configuredMaxNewPerRun
   : Infinity;
-// data/events.json is one Git blob and GitHub rejects blobs of 100 MB: past
-// that the whole events workflow stops publishing. New index rows stop at the
-// ceiling below, whatever MYSWITZERLAND_MAX_NEW_PER_RUN says.
+// GitHub rejects blobs of 100 MB: past that the whole events workflow stops
+// publishing. New index rows stop at the ceiling below, whatever
+// MYSWITZERLAND_MAX_NEW_PER_RUN says. See growingEventsBlobBytes for which file
+// they grow.
 export const EVENTS_JSON_CEILING_BYTES = 85_000_000;
 // Measured 2026-12-28: 2.75 kB per MySwitzerland row in data/events.json.
 export const EVENTS_JSON_BYTES_PER_NEW_ROW = 3_000;
@@ -531,7 +533,21 @@ export function retainGeoResolvedIndexFallbackEvents(events, existingEvents, geo
   });
 }
 
-/** New rows that still fit in data/events.json; none when its size is unknown. */
+/**
+ * Size of the largest single Git blob that new rows of this source would grow.
+ * A monolithic data/events.json carries every row. Once it is an index, its
+ * parts are split at a fixed size by the assembler and the source slice is the
+ * one file left without a cap. Undefined when either file cannot be measured.
+ */
+export function growingEventsBlobBytes({ datasetPath, slicePath }) {
+  const datasetBytes = statSync(datasetPath, { throwIfNoEntry: false })?.size;
+  if (datasetBytes === undefined) return undefined;
+  if (!Array.isArray(JSON.parse(readFileSync(datasetPath, 'utf8'))?.parts)) return datasetBytes;
+  const sliceBytes = statSync(slicePath, { throwIfNoEntry: false })?.size;
+  return sliceBytes === undefined ? undefined : Math.max(datasetBytes, sliceBytes);
+}
+
+/** New rows that still fit in that blob; none when its size is unknown. */
 export function newRowsFittingEventsJson(publishedBytes) {
   if (!Number.isFinite(publishedBytes)) return 0;
   return Math.max(0, Math.floor((EVENTS_JSON_CEILING_BYTES - publishedBytes) / EVENTS_JSON_BYTES_PER_NEW_ROW));
@@ -1404,10 +1420,10 @@ async function main() {
     const mappedBeforeGeoGate = events.length;
     events = retainGeoResolvedIndexFallbackEvents(events, existingSlice.events, geocodeCache);
     indexFallbackWaitingForGeo = mappedBeforeGeoGate - events.length;
-    const publishedBytes = statSync(path.join(EVENTS_SLICE_DIR, '..', '..', 'events.json'), { throwIfNoEntry: false })?.size;
+    const publishedBytes = growingEventsBlobBytes({ datasetPath: EVENTS_DATASET_PATH, slicePath });
     const fittingNewRows = newRowsFittingEventsJson(publishedBytes);
     if (fittingNewRows < INDEX_MAX_NEW_PER_RUN) {
-      console.warn(`[myswitzerland] events.json is ${publishedBytes ?? 'missing'} bytes: at most ${fittingNewRows} new event(s) this run`);
+      console.warn(`[myswitzerland] the largest events file is ${publishedBytes ?? 'unknown'} bytes: at most ${fittingNewRows} new event(s) this run`);
     }
     const staged = capMySwitzerlandIndexFallbackEvents(
       events,

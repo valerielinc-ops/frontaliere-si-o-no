@@ -76,6 +76,8 @@ const DATASETS = [
   path.join(REPO_ROOT, 'data', 'events.json'),
   path.join(REPO_ROOT, 'public', 'data', 'events.json'),
 ];
+// Where the assembler puts the events themselves once data/events.json is an index.
+const PARTS_DIR = path.join(REPO_ROOT, 'data', 'events-parti');
 const UPLOADER = path.join(REPO_ROOT, 'scripts', 'lib', 'upload-cdn-file.sh');
 // Same class Cache-Control _r2_sync gives images/ in deploy-it-pages-prep.sh.
 const CACHE_CONTROL = 'public, max-age=86400';
@@ -117,7 +119,7 @@ export function pruneFailedImageRefs(failedNames, files) {
       }
     }
     if (n > 0) {
-      const isDataset = path.basename(file) === 'events.json';
+      const isDataset = path.basename(file) === 'events.json' || path.basename(path.dirname(file)) === 'events-parti';
       const json = isDataset ? serializeEventsDataset(doc) : `${JSON.stringify(doc, null, 2)}\n`;
       if (isDataset) assertEventDataGitSize(json, file);
       pending.push({ file, json, count: n });
@@ -135,18 +137,20 @@ export function pruneFailedImageRefs(failedNames, files) {
   return cleaned;
 }
 
-/** Slices + both assembled datasets — everything that can carry an `imageUrl`. */
-function datasetFilesToPrune() {
-  let slices = [];
+function jsonFilesIn(dir) {
   try {
-    slices = readdirSync(SLICE_DIR)
+    return readdirSync(dir)
       .filter((name) => name.endsWith('.json'))
       .sort()
-      .map((name) => path.join(SLICE_DIR, name));
+      .map((name) => path.join(dir, name));
   } catch {
-    slices = []; // no slice dir in this checkout → only the assembled copies
+    return []; // no such dir in this checkout → only the other copies
   }
-  return [...slices, ...DATASETS];
+}
+
+/** Slices + assembled datasets and their parts — everything that can carry an `imageUrl`. */
+export function datasetFilesToPrune({ sliceDir = SLICE_DIR, partsDir = PARTS_DIR, datasets = DATASETS } = {}) {
+  return [...jsonFilesIn(sliceDir), ...jsonFilesIn(partsDir), ...datasets];
 }
 
 // Executed directly? The upload flow runs. Imported (tests)? Only the exports.

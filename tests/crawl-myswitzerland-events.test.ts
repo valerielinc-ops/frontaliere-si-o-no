@@ -3,6 +3,9 @@
  * only — no live network calls here (see scripts/crawl-myswitzerland-events.mjs
  * header for the live Algolia + detail-page research this is built from).
  */
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import {
   parseCompactUtc,
@@ -29,6 +32,7 @@ import {
   retainGeoResolvedIndexFallbackEvents,
   EVENTS_JSON_CEILING_BYTES,
   capMySwitzerlandIndexFallbackEvents,
+  growingEventsBlobBytes,
   newRowsFittingEventsJson,
   parseMySwitzerlandArgs,
   selectMySwitzerlandRecords,
@@ -1486,6 +1490,30 @@ describe('MySwitzerland index-only fallback', () => {
     expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES)).toBe(0);
     expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES + 1)).toBe(0);
     expect(newRowsFittingEventsJson(undefined)).toBe(0);
+  });
+
+  it('measures the one file that new rows can still push over the limit', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'myswitzerland-blob-'));
+    try {
+      const datasetPath = path.join(dir, 'events.json');
+      const slicePath = path.join(dir, 'myswitzerland.json');
+      expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBeUndefined();
+
+      const monolithic = JSON.stringify({ events: [{ id: 'myswitzerland:1', title: 'x'.repeat(500) }] });
+      writeFileSync(datasetPath, monolithic);
+      writeFileSync(slicePath, '{}');
+      expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBe(monolithic.length);
+
+      // An index is small whatever the archive weighs: the slice is what grows.
+      writeFileSync(datasetPath, JSON.stringify({ totalEvents: 0, parts: [] }));
+      const slice = JSON.stringify({ events: [{ id: 'myswitzerland:1', title: 'y'.repeat(900) }] });
+      writeFileSync(slicePath, slice);
+      expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBe(slice.length);
+      rmSync(slicePath);
+      expect(newRowsFittingEventsJson(growingEventsBlobBytes({ datasetPath, slicePath }))).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('keeps refreshing published rows when no new row fits', () => {
