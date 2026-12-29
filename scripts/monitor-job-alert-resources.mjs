@@ -57,13 +57,14 @@ export async function readPeakRss(lines) {
 const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
 
 export function classifyLogDownload(stderr) {
-  const status = Number(/\(HTTP ([45][0-9]{2})\)[ \t]*$/m.exec(stderr)?.[1]) || null;
+  const trailer = stderr.trimEnd().split(/\r?\n/).at(-1);
+  const status = Number(/^gh: .*\(HTTP ([45][0-9]{2})\)$/.exec(trailer)?.[1]) || null;
   if (status !== null) {
     if (TRANSIENT_HTTP.has(status)) return { reason: 'http-transient', status };
     if (status === 401 || status === 403) return { reason: 'http-access', status };
     return { reason: 'http-error', status };
   }
-  if (/(?:i\/o timeout|TLS handshake timeout|connection reset by peer)\s*$/m.test(stderr)) {
+  if (/^Get "https?:\/\/[^"]+": .*(?:i\/o timeout|TLS handshake timeout|connection reset by peer)$/.test(trailer)) {
     return { reason: 'transport-transient', status: null };
   }
   return { reason: 'exit-nonzero', status: null };

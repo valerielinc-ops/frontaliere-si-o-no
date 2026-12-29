@@ -129,6 +129,17 @@ describe('Actions log download diagnostics', () => {
       .toEqual({ reason: 'exit-nonzero', status: null });
   });
 
+  it('uses only the terminal CLI diagnostic when stderr is multiline', () => {
+    expect(classifyLogDownload('gh: Unavailable (HTTP 503)\r\ngh: Forbidden (HTTP 403)\r\n'))
+      .toEqual({ reason: 'http-access', status: 403 });
+    expect(classifyLogDownload('Get "https://example.test": i/o timeout\nopaque footer\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+    expect(classifyLogDownload('server message mentions a connection reset by peer\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+    expect(classifyLogDownload('context (HTTP 503)\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+  });
+
   it('retries one explicit transient by calling the original endpoint again', async () => {
     const failure = { reason: 'http-transient', status: 503 };
     const attempt = vi.fn().mockResolvedValue(failure);
