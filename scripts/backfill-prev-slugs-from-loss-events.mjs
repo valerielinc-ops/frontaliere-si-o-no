@@ -543,12 +543,72 @@ function expectedPublishedRoutes(item, historicalRoutes, currentClaims) {
   return routes;
 }
 
+/** Index exact canonical routes for slugs requested by this recovery run. */
+export function indexCurrentCanonicalRecoveryRoutes(currentSlices, requestedSlugs) {
+  const ownersByPath = new Map();
+  for (const { jobs } of currentSlices) {
+    for (const job of jobs) {
+      for (const locale of LOCALES) {
+        const slug = activeJobPersistedSlugForLocale(job, locale);
+        if (!requestedSlugs.has(slug)) continue;
+        const route = jobDetailOwnershipPathsFor(locale, slug, job)?.paths[0];
+        if (!route) continue;
+        const source = recoveryRoutePath(route);
+        if (!ownersByPath.has(source)) ownersByPath.set(source, []);
+        ownersByPath.get(source).push(job);
+      }
+    }
+  }
+  return ownersByPath;
+}
+
+function canonicalReleaseProof(item, eventParents, currentCanonicalRoutes) {
+  let owner;
+  const routes = new Map();
+  for (const { event, jobs } of eventParents) {
+    if (!event.file || !event.commit) return null;
+    const claimants = jobs.filter((job) => resolveJobDiffKey(job) === item.inputJobId);
+    if (claimants.length !== 1) return null;
+    const claimant = claimants[0];
+    const claims = jobDetailOwnershipRouteClaimsFor(claimant, { expired: false })
+      .filter((claim) => claim.slug === item.slug);
+    if (!claims.length) return null;
+    for (const { locale, resolved, path: route } of claims) {
+      if (!resolved || !route || activeJobPersistedSlugForLocale(claimant, locale) !== item.slug
+        || jobDetailOwnershipPathsFor(locale, item.slug, claimant)?.paths[0] !== route) return null;
+      const source = recoveryRoutePath(route);
+      const candidates = currentCanonicalRoutes.get(source);
+      if (candidates?.length !== 1 || (owner && owner !== candidates[0])) return null;
+      [owner] = candidates;
+      const ownerKey = resolveJobDiffKey(owner);
+      if (!ownerKey || ownerKey === item.inputJobId) return null;
+      const previousOwners = jobs.filter((job) => (
+        resolveJobDiffKey(job) === ownerKey
+        && activeJobPersistedSlugForLocale(job, locale) === item.slug
+        && jobDetailOwnershipPathsFor(locale, item.slug, job)?.paths[0] === route
+      ));
+      const currentIdentities = new Set(recoverySourceIdentityKeys(owner, { includeHistory: true }));
+      if (previousOwners.length !== 1
+        || !recoverySourceIdentityKeys(previousOwners[0]).some((identity) => currentIdentities.has(identity))) return null;
+      routes.set(source, { source, targets: [source] });
+    }
+  }
+  const ownerId = String(owner?.id || owner?.slug || '');
+  if (!routes.size || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(ownerId)) return null;
+  return {
+    ownerId,
+    events: eventParents.map(({ event: { file, commit } }) => ({ file, commit }))
+      .sort((left, right) => left.file.localeCompare(right.file) || left.commit.localeCompare(right.commit)),
+    routes: [...routes.values()].sort((left, right) => left.source.localeCompare(right.source)),
+  };
+}
+
 /**
  * Compare record-derived paths at the actual loss boundary. A match describes
  * the records only. A complete proof input records exact paths and expected
  * destinations for a later check against the current publication.
  */
-export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJobs) {
+export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJobs, currentCanonicalRoutes = new Map()) {
   const eventsByRequest = new Map();
   const requestKey = (jobId, slug) => JSON.stringify([jobId, slug]);
   for (const event of lossEvents) {
@@ -559,26 +619,44 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
     }
   }
 
-  const noopJobIds = new Set(items.filter((item) => item.decision === 'noop').map((item) => item.inputJobId));
+  const relevantJobIds = new Set(items.map((item) => item.inputJobId));
+  for (const owners of currentCanonicalRoutes.values()) {
+    if (owners.length === 1) relevantJobIds.add(resolveJobDiffKey(owners[0]));
+  }
   const parents = new Map();
   const described = [];
   for (const item of items) {
-    if (item.decision !== 'noop') {
+    const events = eventsByRequest.get(requestKey(item.inputJobId, item.slug)) || new Map();
+    if (item.decision !== 'noop' && (currentCanonicalRoutes.size === 0
+      || ['denylisted', 'invalid_slug', 'slice_missing'].includes(item.reason))) {
       described.push(item);
       continue;
     }
-    const events = eventsByRequest.get(requestKey(item.inputJobId, item.slug)) || new Map();
+    const eventParents = [];
+    for (const [parentKey, event] of events) {
+      if (!parents.has(parentKey)) {
+        const jobs = await loadParentJobs(event.commit, event.file);
+        parents.set(parentKey, jobs.filter((job) => relevantJobIds.has(resolveJobDiffKey(job))));
+      }
+      eventParents.push({ event, jobs: parents.get(parentKey) });
+    }
+    if (item.decision !== 'noop') {
+      // A sibling already held the same canonical route at the loss boundary.
+      // Keep the release read-only and let the live verifier confirm its owner.
+      const proof = canonicalReleaseProof(item, eventParents, currentCanonicalRoutes);
+      described.push(proof
+        ? { ...item, decision: 'noop', reason: 'canonical_route_released', publishedRouteProof: proof }
+        : item);
+      continue;
+    }
     const historicalPaths = new Set();
     const historicalLocales = new Set();
     const historicalRoutes = new Map();
     let incomplete = false;
     let exactRoutesComplete = events.size > 0;
-    for (const [parentKey, { file, commit }] of events) {
+    for (const { event: { file, commit }, jobs } of eventParents) {
       if (!file || !commit) exactRoutesComplete = false;
-      if (!parents.has(parentKey)) {
-        parents.set(parentKey, (await loadParentJobs(commit, file)).filter((job) => noopJobIds.has(resolveJobDiffKey(job))));
-      }
-      const claimants = parents.get(parentKey).filter((job) => resolveJobDiffKey(job) === item.inputJobId);
+      const claimants = jobs.filter((job) => resolveJobDiffKey(job) === item.inputJobId);
       if (claimants.length !== 1) {
         incomplete = true;
         exactRoutesComplete = false;
@@ -907,6 +985,9 @@ async function main() {
       return { file, jobs: Array.isArray(slice.jobs) ? slice.jobs : [] };
     });
   const uniqueOwnerFiles = buildUniqueSuffixOwnerFiles(currentSlices);
+  const currentCanonicalRoutes = indexCurrentCanonicalRecoveryRoutes(
+    currentSlices, new Set(rawRecoverList.flatMap((entry) => entry.slugs || [])),
+  );
 
   // Shared long-lived `git cat-file --batch` process (see
   // scripts/lib/git-cat-file-batch.mjs) — ONE process serves every historical
@@ -954,11 +1035,12 @@ async function main() {
           const parent = JSON.parse(content);
           return Array.isArray(parent?.jobs) ? parent.jobs : [];
         },
+        currentCanonicalRoutes,
       );
       planItems.push(...reportedPlan);
 
       const changedJobIds = new Set();
-      for (const item of filePlan) {
+      for (const item of reportedPlan) {
         if (item.decision !== 'restore') continue;
         const { restored } = applyRecoveredSlug(item.targetJob, item.locale, item.slug, CAP);
         if (restored) {

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { describeRecoveryNoopRoutes, indexCurrentCanonicalRecoveryRoutes } from '../scripts/backfill-prev-slugs-from-loss-events.mjs';
 import { classifyPublishedPreviousSlugs, confirmPublishedPreviousSlugs } from '../scripts/lib/prev-slug-publication-proof.mjs';
 
 const owner = { file: 'target.json', jobId: 'posting-a', slugs: ['old-job'] };
@@ -97,6 +98,68 @@ describe('live previous slug verification', () => {
     ])) {
       expect(result.residual).toEqual([owner]);
       expect(result.confirmed).toEqual([]);
+    }
+  });
+});
+
+describe('released canonical routes', () => {
+  const slug = 'old-job';
+  const claimant = {
+    id: owner.jobId, canton: 'BE', slug: 'claimant-master',
+    slugByLocale: { en: slug }, url: 'https://jobs.example/claimant',
+  };
+  const sibling = { ...claimant, id: 'posting-b', slug: 'sibling-master', url: 'https://jobs.example/sibling' };
+  const item = { ...proof, decision: 'reject', reason: 'ambiguous_historical_posting', publishedRouteProof: undefined };
+
+  const plan = async (currentJobs = [sibling], parentJobs = [claimant, sibling]) => (
+    await describeRecoveryNoopRoutes(
+      [item], [first], async () => parentJobs,
+      indexCurrentCanonicalRecoveryRoutes([{ jobs: currentJobs }], new Set([slug])),
+    )
+  )[0];
+
+  it('proves the exact canonical path at the loss boundary and checks its current owner', async () => {
+    const planned = await plan();
+    expect(planned).toMatchObject({
+      decision: 'noop', reason: 'canonical_route_released',
+      publishedRouteProof: {
+        ownerId: sibling.id,
+        events: [{ file: first.file, commit: first.commit }],
+        routes: [{ source: '/en/find-jobs-bern/old-job/', targets: ['/en/find-jobs-bern/old-job/'] }],
+      },
+    });
+
+    const path = planned.publishedRouteProof.routes[0].source;
+    async function confirm(id: string) {
+      return confirmPublishedPreviousSlugs({
+        candidates: [owner], events: [first], planItems: [planned],
+        fetchImpl: async (url: string) => {
+          const { pathname } = new URL(url);
+          if (pathname === '/cdn-build-id.txt') return new Response('123');
+          if (pathname.startsWith('/job-canon/releases/123/v2/')) {
+            return Response.json({ [slug]: { en: path.slice(0, -slug.length - 2) } });
+          }
+          if (pathname !== path) throw new Error('Unexpected request');
+          return new Response(`<link rel="canonical" href="https://frontaliereticino.ch${path}">
+            <script type="application/ld+json">{"@type":"JobPosting","identifier":{"value":"${id}"},"url":"https://frontaliereticino.ch${path}"}</script>`);
+        },
+      });
+    }
+
+    expect((await confirm(sibling.id)).residual).toEqual([]);
+    expect((await confirm(claimant.id)).residual).toEqual([owner]);
+  });
+
+  it('keeps missing, ambiguous and reused routes unresolved', async () => {
+    for (const result of await Promise.all([
+      plan([{ ...sibling, canton: 'ZH' }]),
+      plan([sibling, { ...sibling, id: 'other-owner' }]),
+      plan([{ ...sibling, url: 'https://jobs.example/new-posting' }]),
+      plan([{ ...sibling, slugByLocale: { fr: slug } }]),
+      plan([sibling], [claimant]),
+      plan([sibling], [{ ...claimant, previousSlugsByLocale: { fr: [slug] } }, sibling]),
+    ])) {
+      expect(result).toEqual(item);
     }
   });
 });
