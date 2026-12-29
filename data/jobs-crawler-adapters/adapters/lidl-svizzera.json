@@ -111,6 +111,8 @@
     "https://team.lidl.ch/de/jobs/mitarbeiter-mitarbeiterin-reinigung-m-w-d-30-landquart-776393",
     "https://team.lidl.ch/de/jobs/mitarbeiter-mitarbeiterin-self-checkout-und-verkauf-20-80-buchs-777900",
     "https://team.lidl.ch/de/jobs/mitarbeiter-mitarbeiterin-self-checkout-und-verkauf-40-60-schaenis-775844",
+    "https://team.lidl.ch/de/jobs/mitarbeiter-warenverraeumung-teilzeit-m-w-d-40-60-trimbach-784637",
+    "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-administration-m-w-d-60-sevaz-782334",
     "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-administration-m-w-d-80-100-sevaz-775453",
     "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-marketing-m-w-d-80-100-weinfelden-779226",
     "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-qualitaetssicherung-m-w-d-80-100-weinfelden-730812",
@@ -190,6 +192,7 @@
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-oensingen-781879",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-spiez-736184",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-thun-770955",
+    "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-wangs-784505",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-60-chur-772500",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-40-60-kriens-784096",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-60-1-schaffhausen-764628",
@@ -264,11 +267,10 @@
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-60-lausanne-784193",
     "https://team.lidl.ch/it/jobs/apprendistato-nel-commercio-al-dettaglio-cfp-o-afc-giubiasco-727553",
     "https://team.lidl.ch/it/jobs/apprendistato-nel-commercio-al-dettaglio-cfp-o-afc-riazzino-738062",
-    "https://team.lidl.ch/it/jobs/venditore-venditrice-con-responsabilita-del-turno-m-f-d-60-80-minusio-784548",
     "https://team.lidl.ch/it/jobs/venditore-venditrice-m-f-d-40-lugano-784353"
   ],
   "notes": "Dedicated Lidl crawler seeds from team.lidl.ch LiCa search API (/it/api/v1/search), drained through count-bound language partitions whose totals equal the national CH-wide feed; per-job canton inferred from source-backed city/postal signals, with unresolved CH locations failing closed.",
-  "updatedAt": "2026-12-29T10:25:29.124Z",
+  "updatedAt": "2026-12-29T22:24:15.954Z",
   "seedMetaByUrl": {
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-1-sierre-707576": {
       "location": "Sierre",
@@ -395,6 +397,15 @@
       "company": "Lidl Svizzera",
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
+    },
+    "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-administration-m-w-d-60-sevaz-782334": {
+      "location": "Sévaz",
+      "addressLocality": "Sévaz",
+      "canton": "FR",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
     },
     "https://team.lidl.ch/de/jobs/gerant-gerante-de-magasin-region-broye-m-w-d-80-100-broye-773763": {
       "location": "Broye",
@@ -1188,6 +1199,15 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
+    "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-wangs-784505": {
+      "location": "Wangs",
+      "addressLocality": "Wangs",
+      "canton": "SG",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
+    },
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-60-80-cham-783811": {
       "location": "Cham",
       "addressLocality": "Cham",
@@ -1412,6 +1432,15 @@
       "company": "Lidl Svizzera",
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
+    },
+    "https://team.lidl.ch/de/jobs/mitarbeiter-warenverraeumung-teilzeit-m-w-d-40-60-trimbach-784637": {
+      "location": "Trimbach",
+      "addressLocality": "Trimbach",
+      "canton": "SO",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
     },
     "https://team.lidl.ch/de/jobs/lehrstelle-detailhandel-eba-oder-efz-rueschlikon-777355": {
       "location": "Rüschlikon",
@@ -2559,15 +2588,6 @@
     "https://team.lidl.ch/it/jobs/venditore-venditrice-m-f-d-40-lugano-784353": {
       "location": "Lugano",
       "addressLocality": "Lugano",
-      "canton": "TI",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
-    },
-    "https://team.lidl.ch/it/jobs/venditore-venditrice-con-responsabilita-del-turno-m-f-d-60-80-minusio-784548": {
-      "location": "Minusio",
-      "addressLocality": "Minusio",
       "canton": "TI",
       "country": "CH",
       "company": "Lidl Svizzera",
