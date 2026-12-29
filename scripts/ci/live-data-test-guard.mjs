@@ -414,6 +414,8 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
   // `public/data/fuel-prices.json` (traccia del 2026-10-03: senza quel file il
   // modulo non si importa nemmeno).
   { file: 'tests/weekly-employers.test.ts', roots: ['public/data/'], transitive: true },
+  // Stesso plugin, stesso import di `public/data/fuel-prices.json`: gli annunci sono inventati.
+  { file: 'tests/weekly-employer-identity.test.ts', roots: ['public/data/'], transitive: true },
 
   // ══════════════════════════════════════════════════════════════════════
   // CENSIMENTO 2026-09-19 — misurato, non dedotto.

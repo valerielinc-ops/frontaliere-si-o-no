@@ -146,7 +146,8 @@ describe('weekly pages of Ticino', () => {
     ...ads(12, 'Pemsa', 'pemsa'),
     ...ads(4, 'Cornèr Banca', 'corner-banca'),
     ...ads(2, 'Cornèr Banca SA', 'seco-jobroom', 'Lugano', { companyLogoKey: 'corner-banca-sa' }),
-    ...ads(2, 'Alfa SA', 'alfa'),
+    ad('Alfa SA', 'alfa', 'Lugano', { title: 'Annuncio di lavoro per aiuto cuoco' }),
+    ad('Alfa SA', 'alfa', 'Lugano', { title: 'Custode – 50%' }),
     ...ads(9, 'Nuova Fonte SA', 'nuova-fonte'),
     ...ads(5, 'Agenzia Senza Luogo AG', 'senza-luogo', '', { canton: undefined }),
   ];
@@ -184,9 +185,18 @@ describe('weekly pages of Ticino', () => {
     expect(current.ranking).toMatch(/Alfa SA Ticino · 3 in meno questa settimana 2 offerte/);
   });
 
+  it('names who has the most open positions, whatever the week did', () => {
+    expect(current.ranking).toContain('Più annunci aperti in Ticino: Pemsa (12), Nuova Fonte SA (9) e Cornèr Banca (6).');
+  });
+
   it('lists an employer never seen before apart, without calling its ads new', () => {
-    expect(current.ranking).not.toContain('Nuova Fonte SA');
+    expect(current.ranking).not.toMatch(/\d+\. Nuova Fonte SA/);
     expect(current.newcomers).toMatch(/Nuova Fonte SA Ticino · ✨ Prima apparizione 9 offerte/);
+  });
+
+  it('does not list «annuncio di lavoro» as a role', () => {
+    expect(current.text).not.toMatch(/annuncio di lavoro —/i);
+    expect(current.text).toMatch(/custode —/);
   });
 
   it('does not count in Ticino an ad without a place', () => {

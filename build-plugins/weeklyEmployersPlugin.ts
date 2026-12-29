@@ -380,6 +380,8 @@ export interface CityWeeklyStats {
   activeJobsCount: number;
   /** Every employer with an active vacancy, not only the ranked ones. */
   employersCount: number;
+  /** The three with the most vacancies: the ranking goes by increase and may not show them. */
+  largestEmployers?: Array<{ employer: string; active: number }>;
   topCompanies: Array<{
     employer: string;
     employerKey?: string;
@@ -901,6 +903,21 @@ function snapshotEmployerKeys(rows: JobsSnapshot['jobs']): SnapshotEmployerKeys 
   return keys;
 }
 
+/**
+ * The first three words of the title: a reasonable «role family».
+ * The official gazette calls its ads «Annuncio di lavoro per …», not a role.
+ */
+function roleFamily(job: WeeklyCountableJob, locale: WeeklyEmployersLocale): string {
+  if (/^annuncio di lavoro\b/i.test(job.title || '')) return '';
+  return (job.titleByLocale?.[locale] || job.title || '')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 3)
+    .join(' ')
+    .toLowerCase()
+    .replace(/[\s–—:,;(/-]+$/, '');
+}
+
 /** Build a per-city aggregation from current jobs + optional previous snapshot. */
 export function buildCityWeeklyStats(opts: {
   city: WeeklyEmployersCity;
@@ -1024,15 +1041,8 @@ export function buildCityWeeklyStats(opts: {
   // Top roles
   const roleCounts = new Map<string, number>();
   for (const j of cityJobs) {
-    const role = (j.titleByLocale?.[locale] || j.title || '').trim();
-    if (!role) continue;
-    // Extract first 3-4 words — a reasonable "role family" bucket
-    const bucket = role
-      .split(/\s+/)
-      .slice(0, 3)
-      .join(' ')
-      .toLowerCase();
-    roleCounts.set(bucket, (roleCounts.get(bucket) || 0) + 1);
+    const role = roleFamily(j, locale);
+    if (role) roleCounts.set(role, (roleCounts.get(role) || 0) + 1);
   }
   const topRoles = Array.from(roleCounts.entries())
     .map(([role, count]) => ({ role, count }))
@@ -1043,6 +1053,10 @@ export function buildCityWeeklyStats(opts: {
     city,
     activeJobsCount: cityJobs.length,
     employersCount: activeCounts.size,
+    largestEmployers: [...activeCounts.values()]
+      .sort((a, b) => b.active - a.active || (a.employer < b.employer ? -1 : 1))
+      .slice(0, 3)
+      .map(({ employer, active }) => ({ employer, active })),
     topCompanies,
     newcomers,
     topRoles,
@@ -1355,10 +1369,8 @@ export function buildCompanyCityStats(opts: {
   // Role families: first 3 words lowercase.
   const roleCounts = new Map<string, number>();
   for (const j of matching) {
-    const role = (j.titleByLocale?.[locale] || j.title || '').trim();
-    if (!role) continue;
-    const bucket = role.split(/\s+/).slice(0, 3).join(' ').toLowerCase();
-    roleCounts.set(bucket, (roleCounts.get(bucket) || 0) + 1);
+    const role = roleFamily(j, locale);
+    if (role) roleCounts.set(role, (roleCounts.get(role) || 0) + 1);
   }
   const topRoles = Array.from(roleCounts.entries())
     .map(([role, count]) => ({ role, count }))
@@ -1628,6 +1640,7 @@ export interface WeeklyCopy {
   intro: (place: string) => string;
   topCompaniesTitle: string;
   topCompaniesEmpty: string;
+  largestEmployers: (place: string, list: string) => string;
   newcomersTitle: string;
   newcomersDesc: string;
   newcomersEmpty: string;
@@ -1733,6 +1746,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Classifica aggiornata ogni lunedì mattina: prima le aziende i cui annunci ${place} sono aumentati di più rispetto alla settimana precedente. Aiuta a capire chi cerca personale adesso e quali ruoli sono più richiesti. I dati vengono dai siti che controlliamo: pagine carriera delle aziende, portali di annunci e fonti pubbliche.`,
     topCompaniesTitle: 'Top aziende che stanno assumendo',
     topCompaniesEmpty: 'Nessuna offerta aperta in questa zona al momento della rilevazione.',
+    largestEmployers: (place, list) => `Più annunci aperti ${place}: ${list}.`,
     newcomersTitle: 'Aziende nuove — prima apparizione',
     newcomersDesc:
       'Aziende che compaiono per la prima volta nelle nostre rilevazioni: hanno cominciato ora a pubblicare annunci, oppure abbiamo appena aggiunto il loro sito a quelli che controlliamo.',
@@ -1821,6 +1835,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Ranking updated every Monday morning: first the companies whose openings ${place} grew the most compared with the previous week. It helps you see who is looking for staff now and which roles are most in demand. The data comes from the sites we check: company career pages, job portals and public sources.`,
     topCompaniesTitle: 'Top companies hiring',
     topCompaniesEmpty: 'No open positions in this area at the time of the count.',
+    largestEmployers: (place, list) => `Most open positions ${place}: ${list}.`,
     newcomersTitle: 'New companies — first appearance',
     newcomersDesc:
       'Companies that appear in our counts for the first time: either they have just started publishing openings, or we have just added their site to the ones we check.',
@@ -1906,6 +1921,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     topCompaniesTitle: 'Top-Unternehmen mit offenen Stellen',
     topCompaniesEmpty:
       'Zum Zeitpunkt der Zählung gab es in diesem Gebiet keine offenen Stellen.',
+    largestEmployers: (place, list) => `Am meisten offene Stellen ${place}: ${list}.`,
     newcomersTitle: 'Neue Unternehmen — erste Erwähnung',
     newcomersDesc:
       'Unternehmen, die zum ersten Mal in unseren Zählungen erscheinen: Sie haben gerade begonnen, Stellen auszuschreiben, oder wir haben ihre Website neu in unsere Prüfung aufgenommen.',
@@ -1993,6 +2009,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Classement mis à jour chaque lundi matin : d’abord les entreprises dont les offres ${place} ont le plus augmenté par rapport à la semaine précédente. Il aide à voir qui cherche du personnel en ce moment et quelles fonctions sont les plus demandées. Les données viennent des sites que nous consultons : pages carrière des entreprises, portails d’emploi et sources publiques.`,
     topCompaniesTitle: 'Meilleures entreprises qui recrutent',
     topCompaniesEmpty: 'Aucun poste ouvert dans cette zone au moment du relevé.',
+    largestEmployers: (place, list) => `Le plus de postes ouverts ${place} : ${list}.`,
     newcomersTitle: 'Nouvelles entreprises — première apparition',
     newcomersDesc:
       'Entreprises qui apparaissent pour la première fois dans nos relevés : elles viennent de commencer à publier des offres, ou nous venons d’ajouter leur site à ceux que nous consultons.',
@@ -3047,7 +3064,14 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
       locale,
       variant: 'detailed',
     });
-    return `${coldStartBannerHtml}${listHtml}`;
+    // With three employers or fewer the list already says it.
+    const largest = stats.employersCount > 3 ? stats.largestEmployers ?? [] : [];
+    const largestHtml = largest.length > 0
+      ? `<p class="s-R4vH2z">${esc(copy.largestEmployers(place, new Intl.ListFormat(locale).format(
+        largest.map((c) => `${c.employer} (${formatLocalisedInteger(c.active, locale)})`),
+      )))}</p>`
+      : '';
+    return `${coldStartBannerHtml}${largestHtml}${listHtml}`;
   })();
 
   // Newcomers use the SAME detailed employer-card layout as the top-companies
