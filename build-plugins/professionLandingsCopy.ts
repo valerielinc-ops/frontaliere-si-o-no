@@ -31,7 +31,9 @@ import type { ProfessionLocale, ProfessionId } from './professionLandingsData';
 import type { ProfessionEmployerEvidence } from './professionJobsAggregate';
 import { PROFESSION_FACTS } from './professionLandingsData';
 import { PROFESSION_FLOOR_GRACE_DAYS } from './shared/professionJobsFloor';
+import { professionReferences } from './shared/professionReferences';
 import { professionSalarySource } from './shared/professionSalarySource';
+import { frenchOf, withEnglishArticle, withoutFinalStop } from './shared/roleGrammar';
 
 /**
  * Build-time "month year" freshness label in the page language (e.g. it:
@@ -1517,18 +1519,18 @@ const IT_SHELL: LocaleShell = {
   // The live count says both "there is something here" and "this is current",
   // which is what a guide-shaped title failed to do at position 5,7.
   titleTemplate: (role, liveCount) =>
-    `Lavoro da ${role} in Ticino: ${liveCount} offerte`,
+    `Lavoro da ${role} in Ticino: ${liveCount} ${liveCount === 1 ? 'offerta' : 'offerte'}`,
   // Keep the live count, salary estimate, CCL and Italian-title recognition
   // complete inside the shared 150-character SERP budget.
   descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} offerte per ${role} in Ticino (${buildMonthYearLabel('it')}). Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`
+      ? `${liveCount} ${liveCount === 1 ? 'offerta' : 'offerte'} per ${role} in Ticino (${buildMonthYearLabel('it')}). Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`
       : `Per ${role} in Ticino: nessuna offerta. Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`,
   h1Template: (role) => `Lavoro da ${role} in Ticino: guida per frontalieri`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Stai cercando ${s.descriptor}? Nel settore ${sector}, la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; descrive il settore, non il solo mestiere. ${jobs} posizioni attive di recente. ${s.roleSummary}`
-      : `Stai cercando ${s.descriptor}? Non risultano posizioni attive di recente. Nel settore ${sector}, la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; non è una tariffa del mestiere. ${s.roleSummary}`,
+      ? `Stai cercando ${s.descriptor}? ${sector.charAt(0).toUpperCase()}${sector.slice(1)} la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; non descrive il solo mestiere. ${jobs === 1 ? '1 posizione attiva' : `${jobs} posizioni attive`} di recente. ${s.roleSummary}`
+      : `Stai cercando ${s.descriptor}? Non risultano posizioni attive di recente. ${sector.charAt(0).toUpperCase()}${sector.slice(1)} la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; non è una tariffa del mestiere. ${s.roleSummary}`,
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -1558,14 +1560,14 @@ const IT_SHELL: LocaleShell = {
   sourcesLabel: 'Fonti ufficiali',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} posizioni aperte per ${role} in Ticino · ${fresh30} nuove di recente · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese nel settore ${sector}.`
-      : `Nessuna posizione aperta al momento per ${role} in Ticino · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese nel settore ${sector}.`,
+      ? `${live === 1 ? '1 posizione aperta' : `${live} posizioni aperte`} per ${role} in Ticino · ${fresh30} ${fresh30 === 1 ? 'nuova' : 'nuove'} di recente · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese ${sector}.`
+      : `Nessuna posizione aperta al momento per ${role} in Ticino · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese ${sector}.`,
   eyebrow: 'Mestiere · Ticino',
   statTileLiveLabel: 'Offerte aperte',
   statTileSalaryLabel: 'Mediana settore · UST',
   statTileFreshLabel: 'Nuove (30 gg)',
   statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('it-CH')}/mese`,
-  statFreshValueFmt: (n) => `${n} nuove`,
+  statFreshValueFmt: (n) => `${n} ${n === 1 ? 'nuova' : 'nuove'}`,
   primaryCtaLabel: 'Calcola il tuo netto come frontaliere',
   featuredJobsTitle: 'Offerte di lavoro',
   featuredJobsCtaAll: (n) => (n > 0 ? `Apri la lista completa nel job board →` : 'Vai al job board completo →'),
@@ -1584,17 +1586,17 @@ const IT_SHELL: LocaleShell = {
 
 const EN_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
-    `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs Ticino: ${liveCount} openings`,
+    `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs Ticino: ${liveCount} ${liveCount === 1 ? 'opening' : 'openings'}`,
   descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} ${role} jobs in Ticino (${buildMonthYearLabel('en')}). UST ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross.`
-      : `${role} jobs in Ticino: no current openings. UST ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross, not profession-specific.`,
+      ? `${liveCount} ${role} ${liveCount === 1 ? 'job' : 'jobs'} in Ticino (${buildMonthYearLabel('en')}). FSO ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross.`
+      : `${role} jobs in Ticino: no current openings. FSO ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross, not profession-specific.`,
   h1Template: (role) =>
     `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs in Ticino: cross-border guide`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Looking for ${s.descriptor}? The UST ${year} standardised gross monthly median for ${sector} is CHF ${median.toLocaleString('en-CH')}; it describes the whole sector, not this profession alone. ${jobs} recent openings are listed. ${s.roleSummary}`
-      : `Looking for ${s.descriptor}? No recent openings are listed at the moment. The UST ${year} standardised gross monthly median for ${sector} is CHF ${median.toLocaleString('en-CH')}; it is not a profession-specific salary. ${s.roleSummary}`,
+      ? `Looking for ${s.descriptor}? The FSO ${year} standardised gross monthly median ${sector} is CHF ${median.toLocaleString('en-CH')}; it does not describe this profession alone. ${jobs === 1 ? '1 recent opening is' : `${jobs} recent openings are`} listed. ${s.roleSummary}`
+      : `Looking for ${s.descriptor}? No recent openings are listed at the moment. The FSO ${year} standardised gross monthly median ${sector} is CHF ${median.toLocaleString('en-CH')}; it is not a profession-specific salary. ${s.roleSummary}`,
   updatedLabel: 'Updated',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Ticino jobs',
@@ -1624,11 +1626,11 @@ const EN_SHELL: LocaleShell = {
   sourcesLabel: 'Official sources',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} open ${role} jobs in Ticino · ${fresh30} recent · UST ${year} median: CHF ${median.toLocaleString('en-CH')}/month for ${sector}.`
-      : `No current ${role} openings in Ticino · UST ${year} median: CHF ${median.toLocaleString('en-CH')}/month for ${sector}.`,
+      ? `${live} open ${role} ${live === 1 ? 'job' : 'jobs'} in Ticino · ${fresh30} recent · FSO ${year} median: CHF ${median.toLocaleString('en-CH')}/month ${sector}.`
+      : `No current ${role} openings in Ticino · FSO ${year} median: CHF ${median.toLocaleString('en-CH')}/month ${sector}.`,
   eyebrow: 'Profession · Ticino',
   statTileLiveLabel: 'Open positions',
-  statTileSalaryLabel: 'UST sector median',
+  statTileSalaryLabel: 'FSO sector median',
   statTileFreshLabel: 'New (30 days)',
   statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('en-CH')}/month`,
   statFreshValueFmt: (n) => `${n} new`,
@@ -1650,16 +1652,16 @@ const EN_SHELL: LocaleShell = {
 
 const DE_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
-    `${role} im Tessin: ${liveCount} Stellen`,
+    `${role} im Tessin: ${liveCount} ${liveCount === 1 ? 'Stelle' : 'Stellen'}`,
   descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} Stellen für ${role} im Tessin (${buildMonthYearLabel('de')}). UST-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto.`
-      : `${role} im Tessin: derzeit keine Stellen. UST-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto, kein Berufssalär.`,
+      ? `${liveCount} ${liveCount === 1 ? 'Stelle' : 'Stellen'} als ${role} im Tessin (${buildMonthYearLabel('de')}). BFS-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto.`
+      : `${role} im Tessin: derzeit keine Stellen. BFS-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto, kein Berufssalär.`,
   h1Template: (role) => `${role} im Tessin: Grenzgänger-Leitfaden`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Suchen Sie ${s.descriptor}? Der standardisierte UST-Bruttomedian ${year} für den Sektor ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat. Der Wert gilt für den ganzen Sektor, nicht nur für diesen Beruf. Kürzlich waren ${jobs} passende Stellen aktiv. ${s.roleSummary}`
-      : `Suchen Sie ${s.descriptor}? Zurzeit sind keine passenden Stellen aktiv. Der standardisierte UST-Bruttomedian ${year} für den Sektor ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat und ist kein Berufssalär. ${s.roleSummary}`,
+      ? `Suchen Sie ${s.descriptor}? Der standardisierte BFS-Bruttomedian ${year} ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat. Der Wert gilt nicht nur für diesen Beruf. Kürzlich ${jobs === 1 ? 'war 1 passende Stelle' : `waren ${jobs} passende Stellen`} aktiv. ${s.roleSummary}`
+      : `Suchen Sie ${s.descriptor}? Zurzeit sind keine passenden Stellen aktiv. Der standardisierte BFS-Bruttomedian ${year} ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat und ist kein Berufssalär. ${s.roleSummary}`,
   updatedLabel: 'Aktualisiert',
   breadcrumbHome: 'Startseite',
   breadcrumbJobs: 'Tessin-Jobs',
@@ -1689,11 +1691,11 @@ const DE_SHELL: LocaleShell = {
   sourcesLabel: 'Offizielle Quellen',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} offene Stellen für ${role} im Tessin · ${fresh30} kürzlich neu · UST-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat im Sektor ${sector}.`
-      : `Zurzeit keine offenen Stellen für ${role} im Tessin · UST-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat im Sektor ${sector}.`,
+      ? `${live === 1 ? '1 offene Stelle' : `${live} offene Stellen`} als ${role} im Tessin · ${fresh30} kürzlich neu · BFS-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat ${sector}.`
+      : `Zurzeit keine offenen Stellen als ${role} im Tessin · BFS-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat ${sector}.`,
   eyebrow: 'Beruf · Tessin',
   statTileLiveLabel: 'Offene Stellen',
-  statTileSalaryLabel: 'UST-Sektormedian',
+  statTileSalaryLabel: 'BFS-Sektormedian',
   statTileFreshLabel: 'Neu (30 Tage)',
   statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('de-CH')}/Monat`,
   statFreshValueFmt: (n) => `${n} neu`,
@@ -1715,21 +1717,19 @@ const DE_SHELL: LocaleShell = {
 
 const FR_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
-    `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${liveCount} offres`,
-  // Leads with the role rather than "offres de ${role}": French role nouns here
-  // are long ("assistant en soins et santé communautaire", 41 chars) and the
-  // "de + vowel" form would also need elision. Fronting the role avoids both,
-  // and keeps the longest profession under META_DESCRIPTION_MAX_CHARS.
+    `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${liveCount} ${liveCount === 1 ? 'offre' : 'offres'}`,
+  // French role nouns are long ("assistant en soins et santé communautaire", 41
+  // chars): keep the longest one under META_DESCRIPTION_MAX_CHARS.
   descriptionTemplate: (role, median, year, liveCount) =>
     liveCount > 0
-      ? `${liveCount} offres de ${role} au Tessin (${buildMonthYearLabel('fr')}). Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut.`
+      ? `${liveCount} ${liveCount === 1 ? 'offre' : 'offres'} ${frenchOf(role)} au Tessin (${buildMonthYearLabel('fr')}). Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut.`
       : `${role} au Tessin : aucune offre. Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut, pas le salaire du métier.`,
   h1Template: (role) =>
     `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : guide frontalier`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
-      ? `Vous cherchez ${s.descriptor} ? La médiane brute mensuelle standardisée de l’OFS ${year} pour le secteur ${sector} est de CHF ${median.toLocaleString('fr-CH')}. Elle décrit le secteur entier, pas ce métier seul. ${jobs} offres récentes sont répertoriées. ${s.roleSummary}`
-      : `Vous cherchez ${s.descriptor} ? Aucune offre récente n’est répertoriée pour le moment. La médiane brute mensuelle standardisée de l’OFS ${year} pour le secteur ${sector} est de CHF ${median.toLocaleString('fr-CH')}; ce n’est pas un salaire propre au métier. ${s.roleSummary}`,
+      ? `Vous cherchez ${s.descriptor} ? La médiane brute mensuelle standardisée de l’OFS ${year} ${sector} est de CHF ${median.toLocaleString('fr-CH')}. Elle ne décrit pas ce métier seul. ${jobs === 1 ? '1 offre récente est répertoriée' : `${jobs} offres récentes sont répertoriées`}. ${s.roleSummary}`
+      : `Vous cherchez ${s.descriptor} ? Aucune offre récente n’est répertoriée pour le moment. La médiane brute mensuelle standardisée de l’OFS ${year} ${sector} est de CHF ${median.toLocaleString('fr-CH')}; ce n’est pas un salaire propre au métier. ${s.roleSummary}`,
   updatedLabel: 'Mis à jour',
   breadcrumbHome: 'Accueil',
   breadcrumbJobs: 'Emploi Tessin',
@@ -1759,14 +1759,14 @@ const FR_SHELL: LocaleShell = {
   sourcesLabel: 'Sources officielles',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
-      ? `${live} offres de ${role} au Tessin · ${fresh30} récentes · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois dans le secteur ${sector}.`
-      : `Aucune offre actuelle de ${role} au Tessin · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois dans le secteur ${sector}.`,
+      ? `${live} ${live === 1 ? 'offre' : 'offres'} ${frenchOf(role)} au Tessin · ${fresh30} ${fresh30 === 1 ? 'récente' : 'récentes'} · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois ${sector}.`
+      : `Aucune offre actuelle ${frenchOf(role)} au Tessin · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois ${sector}.`,
   eyebrow: 'Métier · Tessin',
   statTileLiveLabel: 'Postes ouverts',
   statTileSalaryLabel: 'Médiane sectorielle OFS',
   statTileFreshLabel: 'Nouveaux (30 j)',
   statSalaryValueFmt: (n) => `CHF ${n.toLocaleString('fr-CH')}/mois`,
-  statFreshValueFmt: (n) => `${n} nouveaux`,
+  statFreshValueFmt: (n) => `${n} ${n === 1 ? 'nouveau' : 'nouveaux'}`,
   primaryCtaLabel: 'Calculer votre net frontalier',
   featuredJobsTitle: 'Offres disponibles',
   featuredJobsCtaAll: () => 'Ouvrir la liste complète dans la bourse →',
@@ -1804,33 +1804,33 @@ function salarySourceParagraph(locale: ProfessionLocale, id: ProfessionId): stri
     : '';
 
   if (locale === 'it') {
-    return `Nell’ultima Rilevazione svizzera della struttura dei salari pubblicata dall’UST, la mediana lorda mensile standardizzata ${salary.year} per il settore ${salary.sectorLabel} in Ticino è CHF ${amount}. È un dato del settore, non una stima per il mestiere di ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} né delle offerte attive; la standardizzazione include un dodicesimo della tredicesima. ${limited} [Fonte UST — RSS ${salary.year}](${salary.sourceUrl})`;
+    return `Nell’ultima Rilevazione svizzera della struttura dei salari pubblicata dall’UST, la mediana lorda mensile standardizzata ${salary.year} ${salary.sectorPhrase} in Ticino è CHF ${amount}. È un dato statistico generale, non una stima per il mestiere di ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} né delle offerte attive; la standardizzazione include un dodicesimo della tredicesima. ${limited} [Fonte UST — RSS ${salary.year}](${salary.sourceUrl})`;
   }
   if (locale === 'en') {
-    return `In the latest Swiss Earnings Structure Survey published by the FSO, the ${salary.year} standardised gross monthly median for the ${salary.sectorLabel} sector in Ticino is CHF ${amount}. This is a sector statistic, not a salary estimate for ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} or a measure of active listings; standardisation includes one twelfth of the 13th salary. ${limited} [Source: FSO — ESS ${salary.year}](${salary.sourceUrl})`;
+    return `In the latest Swiss Earnings Structure Survey published by the FSO, the ${salary.year} standardised gross monthly median ${salary.sectorPhrase} in Ticino is CHF ${amount}. This is a general statistic, not a salary estimate for the ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} profession or a measure of active listings; standardisation includes one twelfth of the 13th salary. ${limited} [Source: FSO — ESS ${salary.year}](${salary.sourceUrl})`;
   }
   if (locale === 'de') {
-    return `In der zuletzt veröffentlichten Schweizerischen Lohnstrukturerhebung des BFS beträgt der standardisierte Bruttomonatsmedian ${salary.year} im Sektor ${salary.sectorLabel} im Tessin CHF ${amount}. Das ist ein Branchenwert, keine Lohnschätzung für den Beruf ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} und keine Messung aktueller Stellenanzeigen; die Standardisierung enthält ein Zwölftel des 13. Monatslohns. ${limited} [Quelle: BFS — LSE ${salary.year}](${salary.sourceUrl})`;
+    return `In der zuletzt veröffentlichten Schweizerischen Lohnstrukturerhebung des BFS beträgt der standardisierte Bruttomonatsmedian ${salary.year} ${salary.sectorPhrase} im Tessin CHF ${amount}. Das ist ein allgemeiner Wert, keine Lohnschätzung für den Beruf ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} und keine Messung aktueller Stellenanzeigen; die Standardisierung enthält ein Zwölftel des 13. Monatslohns. ${limited} [Quelle: BFS — LSE ${salary.year}](${salary.sourceUrl})`;
   }
-  return `Dans la dernière Enquête suisse sur la structure des salaires publiée par l’OFS, la médiane brute mensuelle standardisée ${salary.year} du secteur ${salary.sectorLabel} au Tessin est de CHF ${amount}. Il s’agit d’une statistique sectorielle, pas d’une estimation du salaire de ${PROFESSION_STRINGS_BY_LOCALE[locale][id].role} ni d’une mesure des offres actives ; la standardisation comprend un douzième du 13e salaire. ${limited} [Source : OFS — ESS ${salary.year}](${salary.sourceUrl})`;
+  return `Dans la dernière Enquête suisse sur la structure des salaires publiée par l’OFS, la médiane brute mensuelle standardisée ${salary.year} ${salary.sectorPhrase} au Tessin est de CHF ${amount}. Il s’agit d’une statistique générale, pas d’une estimation du salaire ${frenchOf(PROFESSION_STRINGS_BY_LOCALE[locale][id].role)} ni d’une mesure des offres actives ; la standardisation comprend un douzième du 13e salaire. ${limited} [Source : OFS — ESS ${salary.year}](${salary.sourceUrl})`;
 }
 
 function salaryContextParagraphs(locale: ProfessionLocale, strings: ProfessionStrings): [string, string] {
   if (locale === 'it') return [
     'La mediana è lorda e descrive un dipendente a tempo pieno standardizzato. Il netto personale dipende dal contratto, dalle ore lavorate, dai contributi e dalla situazione fiscale; puoi fare una simulazione con il calcolatore stipendio frontaliero.',
-    `Per ${strings.role}, confronta le mansioni dell’offerta con il profilo descritto: ${strings.typicalTasks}; requisiti come ${strings.requisiti} possono distinguere le posizioni nello stesso settore; la mediana non sostituisce la retribuzione del singolo contratto.`,
+    `Per il mestiere di ${strings.role}, confronta le mansioni dell’offerta con quelle tipiche: ${withoutFinalStop(strings.typicalTasks)}. Anche i requisiti distinguono le posizioni dello stesso settore; la mediana non sostituisce la retribuzione del singolo contratto.`,
   ];
   if (locale === 'en') return [
     'The median is gross pay for a standardised full-time position. Personal net pay depends on the contract, working hours, social contributions and tax situation; use the cross-border salary calculator for an individual estimate.',
-    `For ${strings.role}, compare a vacancy’s duties with the profile described here: ${strings.typicalTasks}; requirements such as ${strings.requisiti} can distinguish jobs in the same sector; the median does not replace the pay in an individual contract.`,
+    `For ${strings.role} jobs, compare a vacancy’s duties with the typical ones: ${withoutFinalStop(strings.typicalTasks)}. Requirements also distinguish jobs in the same sector; the median does not replace the pay in an individual contract.`,
   ];
   if (locale === 'de') return [
     'Der Median ist der Bruttolohn einer standardisierten Vollzeitstelle. Der persönliche Nettolohn hängt vom Vertrag, den Arbeitsstunden, den Sozialabgaben und der Steuersituation ab; für eine individuelle Schätzung dient der Grenzgänger-Lohnrechner.',
-    `Bei ${strings.role} vergleichen Sie die Aufgaben der Stelle mit dem hier beschriebenen Berufsprofil: ${strings.typicalTasks}; Anforderungen wie ${strings.requisiti} unterscheiden Stellen innerhalb desselben Sektors; der Median ersetzt nicht den Lohn im konkreten Arbeitsvertrag.`,
+    `Beim Beruf ${strings.role} vergleichen Sie die Aufgaben der Stelle mit den typischen: ${withoutFinalStop(strings.typicalTasks)}. Auch die Anforderungen unterscheiden Stellen innerhalb desselben Sektors; der Median ersetzt nicht den Lohn im konkreten Arbeitsvertrag.`,
   ];
   return [
     'La médiane correspond au salaire brut d’un poste standardisé à plein temps. Le net personnel dépend du contrat, des heures travaillées, des cotisations sociales et de la situation fiscale ; utilisez le calculateur de salaire frontalier pour une estimation individuelle.',
-    `Pour ${strings.role}, comparez les tâches de l’offre au profil décrit ici : ${strings.typicalTasks} ; des exigences comme ${strings.requisiti} distinguent les postes d’un même secteur ; la médiane ne remplace pas la rémunération d’un contrat précis.`,
+    `Pour le métier ${frenchOf(strings.role)}, comparez les tâches de l’offre aux tâches typiques : ${withoutFinalStop(strings.typicalTasks)}. Les exigences distinguent aussi les postes d’un même secteur ; la médiane ne remplace pas la rémunération d’un contrat précis.`,
   ];
 }
 
@@ -1848,6 +1848,7 @@ function buildSections(
   const shell = LOCALE_SHELLS[locale];
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
+  const refs = professionReferences(locale, id);
   const salaryParagraphs = [salarySourceParagraph(locale, id), ...salaryContextParagraphs(locale, strings)];
   const employerSummary = formatProfessionEmployerEvidence(locale, employerEvidence);
   const employerContext = professionEmployerEvidenceContext(locale);
@@ -1865,9 +1866,9 @@ function buildSections(
         title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
-            ? `Il ruolo di ${strings.role} in Svizzera è una professione regolamentata: per essere assunti a tempo pieno o accedere ai concorsi pubblici serve il riconoscimento del titolo italiano da parte di ${facts.recognitionAuthority}. La procedura è disciplinata dall'Accordo sulla libera circolazione delle persone CH-UE e dura tipicamente ${minLead}–${maxLead} mesi dall'inoltro della pratica completa.`
-            : `Il ruolo di ${strings.role} in Svizzera non è una professione regolamentata: non è obbligatorio ottenere il riconoscimento del titolo italiano prima dell'assunzione. Tuttavia, molti datori di lavoro considerano la pratica ${facts.recognitionAuthority} un segnale positivo per posizioni tecniche o per accedere a concorsi pubblici.`,
-          `Per ${strings.role}, verifica con ${facts.recognitionAuthority} i documenti e le eventuali misure compensative richieste per il tuo titolo. [Fonte ufficiale: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}) — aggiornato ${buildMonthYearLabel('it')}.`,
+            ? `Il ruolo di ${strings.role} in Svizzera è una professione regolamentata: per essere assunti a tempo pieno o accedere ai concorsi pubblici serve il riconoscimento del titolo italiano. Autorità competente: ${refs.authority}. La procedura è disciplinata dall'Accordo sulla libera circolazione delle persone CH-UE e dura tipicamente ${minLead}–${maxLead} mesi dall'inoltro della pratica completa.`
+            : `Il ruolo di ${strings.role} in Svizzera non è una professione regolamentata: non è obbligatorio ottenere il riconoscimento del titolo italiano prima dell'assunzione. ${refs.authority ? `Tuttavia, molti datori di lavoro considerano il riconoscimento facoltativo un segnale positivo per posizioni tecniche o per accedere a concorsi pubblici. Autorità competente: ${refs.authority}.` : 'Contano esperienza, referenze e i certificati chiesti dall’annuncio.'}`,
+          `${refs.authority ? 'Prima di presentare la domanda, verifica con l’autorità competente i documenti e le eventuali misure compensative richieste per il tuo titolo. ' : ''}[Fonte ufficiale: ${refs.authoritySource}](${refs.authorityUrl}) — aggiornato ${buildMonthYearLabel('it')}.`,
           facts.regulated
             ? `Se il percorso italiano risulta non pienamente equivalente allo standard svizzero, l'autorità può richiedere misure di compensazione: modulo di adattamento in struttura accreditata (3–12 mesi) oppure esame attitudinale. Molti datori offrono contratti-ponte durante l'iter.`
             : `Il riconoscimento facoltativo è particolarmente utile per chi punta a passare nel tempo dal settore privato al pubblico (concorsi cantonali, amministrazioni comunali) dove può diventare discriminante.`,
@@ -1876,7 +1877,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.ccl,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
-          `Il contratto di riferimento per ${strings.role} in Ticino è il **${facts.cclReference}**. [Fonte: SECO — CCL/GAV](${facts.cclUrl}) — consultato ${buildMonthYearLabel('it')}.`,
+          `${refs.agreement ? `Il contratto collettivo di riferimento per il mestiere di ${strings.role} in Ticino è: **${refs.agreement}**.` : refs.noAgreement} [Fonte: ${refs.agreementSource}](${refs.agreementUrl}) — consultato ${buildMonthYearLabel('it')}.`,
         ],
       },
       {
@@ -1893,13 +1894,13 @@ function buildSections(
       {
         title: shell.sectionHeadings.permits,
         paragraphs: [
-          `Per ${strings.role}, il permesso G si applica a chi risiede in Italia e rientra con la frequenza prevista; il permesso B a chi si trasferisce in Svizzera. Verifica condizioni e assicurazione sanitaria con la [SEM](https://www.sem.admin.ch).`,
+          `Per chi lavora come ${strings.role}, il permesso G si applica a chi risiede in Italia e rientra con la frequenza prevista; il permesso B a chi si trasferisce in Svizzera. Verifica condizioni e assicurazione sanitaria con la [SEM](https://www.sem.admin.ch).`,
         ],
       },
       {
         title: shell.sectionHeadings.application,
         paragraphs: [
-          `Nel CV per ${strings.role}, documenta i requisiti richiesti: ${strings.requisiti}.`,
+          `Nel CV da ${strings.role}, documenta i requisiti richiesti: ${strings.requisiti}`,
         ],
       },
     ];
@@ -1912,15 +1913,15 @@ function buildSections(
         paragraphs: [
           `${employerContext} ${employerSummary}`,
           `Typical Swiss context: indefinite-term contracts prevail, 1–3-month probation periods (art. 335b CO), minimum 5 weeks of paid leave (6 after age 50 in most CLAs), mandatory social insurance (AVS/AI/IPG, LAINF, LPP) shared between employer and employee.`,
-          `Requirements: ${strings.requisiti}. Typical tasks: ${strings.typicalTasks}`,
+          `Requirements: ${strings.requisiti} Typical tasks: ${strings.typicalTasks}`,
         ],
       },
       {
         title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
-            ? `The role of ${strings.role} in Switzerland is a regulated profession. Full-time hiring and public-sector tenders require Italian-diploma recognition from ${facts.recognitionAuthority}. The procedure derives from the EU-Switzerland Free Movement Agreement and typically takes ${minLead}–${maxLead} months from complete-file submission. [source: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`
-            : `The role of ${strings.role} is not regulated in Switzerland: Italian diploma recognition is not mandatory for hiring. Nevertheless, many employers value an ${facts.recognitionAuthority} dossier as a quality signal for technical or public-sector positions. [source: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`,
+            ? `The role of ${strings.role} in Switzerland is a regulated profession. Full-time hiring and public-sector tenders require recognition of the Italian diploma. Competent authority: ${refs.authority}. The procedure derives from the EU-Switzerland Free Movement Agreement and typically takes ${minLead}–${maxLead} months from complete-file submission. [Source: ${refs.authoritySource}](${refs.authorityUrl}).`
+            : `The role of ${strings.role} is not regulated in Switzerland: Italian diploma recognition is not mandatory for hiring. ${refs.authority ? `Nevertheless, many employers see optional recognition as a quality signal for technical or public-sector positions. Competent authority: ${refs.authority}.` : 'Experience, references and the certificates named in the listing count.'} [Source: ${refs.authoritySource}](${refs.authorityUrl}).`,
           `Prepare: legalised original diploma (Apostille), official Italian/German/French translation, curriculum with exams and internship hours, good-standing certificate, Swiss-standard CV. File the recognition request before accepting an open-ended contract to avoid delays.`,
           facts.regulated
             ? `If the Italian curriculum is not fully equivalent to Swiss standards, the authority may require compensation measures: an accredited 3–12-month adaptation module or an aptitude test. Several Ticino employers offer bridge contracts during the procedure.`
@@ -1930,7 +1931,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.ccl,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
-          `The applicable collective agreement for ${strings.role} in Ticino is the **${facts.cclReference}**. It governs minimum salary, 13th-month pay, holidays, night/holiday surcharges, notice periods, sickness and injury indemnities. [source: SECO — General-scope CLAs](${facts.cclUrl}).`,
+          `${refs.agreement ? `Collective agreement for ${strings.role} jobs in Ticino: **${refs.agreement}**. Check minimum pay, 13th salary, holidays, night and holiday supplements, notice periods and sick pay in its text.` : refs.noAgreement} [Source: ${refs.agreementSource}](${refs.agreementUrl}).`,
           `Cross-border G-permit workers are fully covered by the Swiss CLA: wages, holidays, 13th month, shift allowances. Swiss social insurance (AVS, AI, IPG, AD, LAINF, LPP) is withheld at source or paid by the employer, with aggregation under Regulation (EC) 883/2004 [source: INPS — Swiss pensions].`,
           `Watch for derogations by small employers or sectors without a CLA: in that case the individual contract applies within SECO customary wage levels to prevent wage dumping.`,
         ],
@@ -1957,7 +1958,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.application,
         paragraphs: [
-          `A successful application for ${strings.role} in Ticino follows Swiss conventions: Italian-language CV in Swiss-standard format (photo, all diplomas, certified training hours, verifiable references), a targeted one-page cover letter, copies of language certificates.`,
+          `A successful application for ${withEnglishArticle(strings.role)} job in Ticino follows Swiss conventions: Italian-language CV in Swiss-standard format (photo, all diplomas, certified training hours, verifiable references), a targeted one-page cover letter, copies of language certificates.`,
           `Selection usually involves: phone screen (10–15 min), HR interview (45–60 min), technical interview with the hiring manager (60–90 min), a possible practical test (especially for hospital, construction, electro-technical roles). Candidate feedback is typically delivered within 10 business days.`,
           `Realistic timelines from CV submission to signed contract: 4–8 weeks. Launch recognition and permit requests in parallel to avoid blocking the start date.`,
         ],
@@ -1972,15 +1973,15 @@ function buildSections(
         paragraphs: [
           `${employerContext} ${employerSummary}`,
           `Typischer Schweizer Kontext: unbefristete Verträge überwiegen, 1–3 Monate Probezeit (Art. 335b OR), mindestens 5 Wochen Ferien (6 ab 50), obligatorische Sozialversicherungen (AHV/IV/EO, UVG, BVG) mit geteilter Finanzierung.`,
-          `Anforderungen: ${strings.requisiti}. Typische Aufgaben: ${strings.typicalTasks}`,
+          `Anforderungen: ${strings.requisiti} Typische Aufgaben: ${strings.typicalTasks}`,
         ],
       },
       {
         title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
-            ? `Der Beruf ${strings.role} ist in der Schweiz reglementiert. Für eine Vollanstellung oder den Zugang zu öffentlichen Ausschreibungen ist die Anerkennung des italienischen Diploms durch ${facts.recognitionAuthority} nötig. Das Verfahren stützt sich auf das Freizügigkeitsabkommen CH-EU und dauert typischerweise ${minLead}–${maxLead} Monate. [Quelle: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`
-            : `Der Beruf ${strings.role} ist in der Schweiz nicht reglementiert: eine Anerkennung des italienischen Diploms ist für die Anstellung nicht obligatorisch. Viele Arbeitgeber schätzen ein ${facts.recognitionAuthority}-Dossier dennoch als Qualitätssignal. [Quelle: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`,
+            ? `Der Beruf ${strings.role} ist in der Schweiz reglementiert. Für eine Vollanstellung oder den Zugang zu öffentlichen Ausschreibungen ist die Anerkennung des italienischen Diploms nötig. Zuständige Behörde: ${refs.authority}. Das Verfahren stützt sich auf das Freizügigkeitsabkommen CH-EU und dauert typischerweise ${minLead}–${maxLead} Monate. [Quelle: ${refs.authoritySource}](${refs.authorityUrl}).`
+            : `Der Beruf ${strings.role} ist in der Schweiz nicht reglementiert: eine Anerkennung des italienischen Diploms ist für die Anstellung nicht obligatorisch. ${refs.authority ? `Viele Arbeitgeber schätzen eine freiwillige Anerkennung dennoch als Qualitätssignal. Zuständige Behörde: ${refs.authority}.` : 'Es zählen Erfahrung, Referenzen und die im Inserat verlangten Zertifikate.'} [Quelle: ${refs.authoritySource}](${refs.authorityUrl}).`,
           `Vorzubereiten: legalisiertes Originaldiplom (Apostille), amtliche Übersetzung, Curriculum mit Prüfungs- und Praktikumsstunden, Leumundszeugnis, Swiss-Standard-Lebenslauf. Das Gesuch vor einem unbefristeten Vertrag einreichen, um Verzögerungen zu vermeiden.`,
           facts.regulated
             ? `Ist der italienische Weg nicht vollständig gleichwertig, kann die Behörde Ausgleichsmassnahmen verlangen: akkreditiertes Anpassungsmodul (3–12 Monate) oder Eignungsprüfung. Mehrere Tessiner Arbeitgeber bieten Brückenverträge während des Verfahrens.`
@@ -1990,7 +1991,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.ccl,
         paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
-          `Der einschlägige Gesamtarbeitsvertrag für ${strings.role} im Tessin ist der **${facts.cclReference}**. Er regelt Mindestlohn, 13. Monatslohn, Ferien, Nacht- und Feiertagszuschläge, Kündigungsfristen, Krankheits- und Unfallindemnitäten. [Quelle: SECO — Allgemeinverbindliche GAV](${facts.cclUrl}).`,
+          `${refs.agreement ? `Gesamtarbeitsvertrag für den Beruf ${strings.role} im Tessin: **${refs.agreement}**. Prüfen Sie darin Mindestlohn, 13. Monatslohn, Ferien, Nacht- und Feiertagszuschläge, Kündigungsfristen und Lohn bei Krankheit.` : refs.noAgreement} [Quelle: ${refs.agreementSource}](${refs.agreementUrl}).`,
           `Grenzgänger mit G-Bewilligung sind voll unter dem Schweizer GAV: Löhne, Ferien, 13., Schichtzulagen. Sozialversicherungen (AHV, IV, EO, ALV, UVG, BVG) werden an der Quelle einbehalten, Zusammenrechnung nach Verordnung (EG) 883/2004 [Quelle: INPS].`,
           `Achtung auf Abweichungen für kleine Arbeitgeber oder nicht abgedeckte Branchen: dann gilt der individuelle Vertrag unter Beachtung der SECO-Vergleichslöhne zur Verhinderung von Lohndumping.`,
         ],
@@ -2017,7 +2018,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.application,
         paragraphs: [
-          `Eine erfolgreiche Bewerbung für ${strings.role} im Tessin folgt Schweizer Konventionen: Lebenslauf auf Italienisch im Swiss-Standard-Format (Foto, alle Diplome, zertifizierte Ausbildungsstunden, prüfbare Referenzen), einseitiges Motivationsschreiben, Sprachzertifikate.`,
+          `Eine erfolgreiche Bewerbung als ${strings.role} im Tessin folgt Schweizer Konventionen: Lebenslauf auf Italienisch im Swiss-Standard-Format (Foto, alle Diplome, zertifizierte Ausbildungsstunden, prüfbare Referenzen), einseitiges Motivationsschreiben, Sprachzertifikate.`,
           `Auswahlprozess: Telefonscreening (10–15 Min.), HR-Gespräch (45–60 Min.), Fachgespräch mit verantwortlicher Person (60–90 Min.), allfällige praktische Prüfung. Rückmeldung typischerweise innerhalb von 10 Arbeitstagen.`,
           `Realistische Dauer von CV bis unterschriebenem Vertrag: 4–8 Wochen. Anerkennung und Bewilligung parallel beantragen, um das Startdatum nicht zu blockieren.`,
         ],
@@ -2032,15 +2033,15 @@ function buildSections(
       paragraphs: [
         `${employerContext} ${employerSummary}`,
         `Contexte suisse typique : contrats à durée indéterminée majoritaires, périodes d'essai de 1 à 3 mois (art. 335b CO), 5 semaines de vacances minimum (6 après 50 ans dans de nombreuses CCT), assurances sociales obligatoires (AVS/AI/APG, LAA, LPP) à charge partagée.`,
-        `Exigences : ${strings.requisiti}. Tâches typiques : ${strings.typicalTasks}`,
+        `Exigences : ${strings.requisiti} Tâches typiques : ${strings.typicalTasks}`,
       ],
     },
     {
       title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
       paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
         facts.regulated
-          ? `Le métier de ${strings.role} est réglementé en Suisse. Un engagement à temps plein ou l'accès aux concours publics exige la reconnaissance du diplôme italien par ${facts.recognitionAuthority}. La procédure découle de l'Accord sur la libre circulation CH-UE et dure typiquement ${minLead}–${maxLead} mois. [source : ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`
-          : `Le métier de ${strings.role} n'est pas réglementé en Suisse : la reconnaissance du diplôme italien n'est pas obligatoire pour l'embauche. De nombreux employeurs valorisent néanmoins un dossier ${facts.recognitionAuthority} comme signal qualité. [source : ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`,
+          ? `Le métier ${frenchOf(strings.role)} est réglementé en Suisse. Un engagement à temps plein ou l'accès aux concours publics exige la reconnaissance du diplôme italien. Autorité compétente : ${refs.authority}. La procédure découle de l'Accord sur la libre circulation CH-UE et dure typiquement ${minLead}–${maxLead} mois. [Source : ${refs.authoritySource}](${refs.authorityUrl}).`
+          : `Le métier ${frenchOf(strings.role)} n'est pas réglementé en Suisse : la reconnaissance du diplôme italien n'est pas obligatoire pour l'embauche. ${refs.authority ? `De nombreux employeurs voient néanmoins la reconnaissance facultative comme un gage de qualité. Autorité compétente : ${refs.authority}.` : 'L’expérience, les références et les certificats demandés dans l’annonce comptent.'} [Source : ${refs.authoritySource}](${refs.authorityUrl}).`,
         `À préparer : diplôme original légalisé (Apostille), traduction officielle italien/allemand/français, curriculum avec heures de stage, certificat de bonne conduite, CV au format suisse. Déposer la demande avant un contrat à durée indéterminée pour éviter les retards.`,
         facts.regulated
           ? `Si le parcours italien n'est pas pleinement équivalent, l'autorité peut exiger des mesures de compensation : module d'adaptation accrédité (3–12 mois) ou examen d'aptitude. Plusieurs employeurs tessinois offrent des contrats-ponts pendant la procédure.`
@@ -2050,7 +2051,7 @@ function buildSections(
     {
       title: shell.sectionHeadings.ccl,
       paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
-        `La convention collective applicable pour ${strings.role} au Tessin est la **${facts.cclReference}**. Elle régit le salaire minimum, le 13e mois, les vacances, les suppléments nuit/fériés, les délais de congé, les indemnités maladie et accident. [source : SECO — CCT de portée générale](${facts.cclUrl}).`,
+        `${refs.agreement ? `Convention collective pour le métier ${frenchOf(strings.role)} au Tessin : **${refs.agreement}**. Vérifiez-y le salaire minimum, le 13e salaire, les vacances, les suppléments de nuit et de jours fériés, les délais de congé et le salaire en cas de maladie.` : refs.noAgreement} [Source : ${refs.agreementSource}](${refs.agreementUrl}).`,
         `Les frontaliers avec permis G sont intégralement couverts par la CCT suisse : salaires, vacances, 13e, indemnités de rotation. Les assurances sociales (AVS, AI, APG, AC, LAA, LPP) sont prélevées à la source, avec totalisation selon le Règlement (CE) 883/2004 [source : INPS].`,
         `Attention aux dérogations pour les petits employeurs ou secteurs sans CCT : le contrat individuel s'applique dans le respect des salaires usuels SECO pour éviter le dumping salarial.`,
       ],
@@ -2077,7 +2078,7 @@ function buildSections(
     {
       title: shell.sectionHeadings.application,
       paragraphs: [
-        `Une candidature réussie pour ${strings.role} au Tessin suit les conventions suisses : CV en italien au format swiss-standard (photo, tous les diplômes, heures de formation certifiées, références vérifiables), lettre de motivation ciblée d'une page, copies des certificats de langue.`,
+        `Une candidature réussie comme ${strings.role} au Tessin suit les conventions suisses : CV en italien au format swiss-standard (photo, tous les diplômes, heures de formation certifiées, références vérifiables), lettre de motivation ciblée d'une page, copies des certificats de langue.`,
         `Processus de sélection habituel : entretien téléphonique (10–15 min), entretien RH (45–60 min), entretien technique avec le responsable (60–90 min), test pratique éventuel (hôpital, chantier, électrotechnique). Retour au candidat dans les 10 jours ouvrés.`,
         `Délais réalistes du CV au contrat : 4–8 semaines. Lancer la reconnaissance et la demande de permis en parallèle pour ne pas bloquer la date de début.`,
       ],
@@ -2097,6 +2098,7 @@ function buildFaqs(
   const facts = PROFESSION_FACTS[id];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
+  const refs = professionReferences(locale, id);
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const salaryAnswer = salarySourceParagraph(locale, id);
   const employerAnswer = formatProfessionEmployerEvidence(locale, employerEvidence);
@@ -2108,21 +2110,21 @@ function buildFaqs(
         answer: specificRuleCopy
           ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
           : facts.regulated
-          ? `Sì — ${strings.role} è una professione regolamentata. Il riconoscimento è obbligatorio per l'assunzione a tempo pieno o per accedere ai concorsi pubblici. L'autorità competente è ${facts.recognitionAuthority} e la procedura dura ${minLead}–${maxLead} mesi. Fonte: ${facts.recognitionAuthorityUrl}.`
-          : `No — ${strings.role} non è una professione regolamentata. Puoi essere assunto direttamente con il diploma italiano. La pratica ${facts.recognitionAuthority} resta facoltativa ma utile per concorsi pubblici. Fonte: ${facts.recognitionAuthorityUrl}.`,
+          ? `Sì — ${strings.role} è una professione regolamentata. Il riconoscimento è obbligatorio per l'assunzione a tempo pieno o per accedere ai concorsi pubblici. Autorità competente: ${refs.authority}; la procedura dura ${minLead}–${maxLead} mesi. Fonte: ${refs.authorityUrl}.`
+          : `No — ${strings.role} non è una professione regolamentata. Puoi essere assunto direttamente con il diploma italiano. ${refs.authority ? `Il riconoscimento resta facoltativo ma utile per i concorsi pubblici. Autorità competente: ${refs.authority}. ` : ''}Fonte: ${refs.authorityUrl}.`,
       },
       {
         question: `Quale mediana salariale riporta l’UST per il settore di ${strings.role} in Ticino?`,
         answer: salaryAnswer,
       },
       {
-        question: `Quale CCL si applica a ${strings.role} in Ticino?`,
+        question: `Quale CCL si applica al mestiere di ${strings.role} in Ticino?`,
         answer: specificRuleCopy
           ? specificRuleCopy.collectiveAgreementParagraphs[0]
-          : `Il contratto di riferimento è **${facts.cclReference}**, pubblicato e consultabile sul sito SECO. Regola salario minimo, 13a mensilità, vacanze, indennità turni, preavvisi e indennità malattia. Fonte: ${facts.cclUrl}.`,
+          : `${refs.agreement ? `Contratto collettivo di riferimento: **${refs.agreement}**. Verifica nel testo salario minimo, tredicesima, vacanze, indennità di turno, preavvisi e malattia.` : refs.noAgreement} Fonte: ${refs.agreementUrl}.`,
       },
       {
-        question: `Quali sono i principali datori di lavoro in Ticino per ${strings.role}?`,
+        question: `Quali sono i principali datori di lavoro in Ticino per il mestiere di ${strings.role}?`,
         answer: employerAnswer,
       },
     ];
@@ -2131,25 +2133,25 @@ function buildFaqs(
   if (locale === 'en') {
     return [
       {
-        question: specificRuleCopy?.recognitionQuestion ?? `Do I need Italian diploma recognition to work as a ${strings.role} in Ticino?`,
+        question: specificRuleCopy?.recognitionQuestion ?? `Do I need Italian diploma recognition to work as ${withEnglishArticle(strings.role)} in Ticino?`,
         answer: specificRuleCopy
           ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
           : facts.regulated
-          ? `Yes — ${strings.role} is a regulated profession. Recognition is mandatory for full-time employment or public-sector competitions. The competent authority is ${facts.recognitionAuthority} and the procedure takes ${minLead}–${maxLead} months. Source: ${facts.recognitionAuthorityUrl}.`
-          : `No — ${strings.role} is not a regulated profession. You can be hired directly with your Italian diploma. The ${facts.recognitionAuthority} dossier remains optional but useful for public-sector tenders. Source: ${facts.recognitionAuthorityUrl}.`,
+          ? `Yes — ${strings.role} is a regulated profession. Recognition is mandatory for full-time employment or public-sector competitions. Competent authority: ${refs.authority}; the procedure takes ${minLead}–${maxLead} months. Source: ${refs.authorityUrl}.`
+          : `No — ${strings.role} is not a regulated profession. You can be hired directly with your Italian diploma. ${refs.authority ? `Recognition remains optional but useful for public-sector jobs. Competent authority: ${refs.authority}. ` : ''}Source: ${refs.authorityUrl}.`,
       },
       {
-        question: `What sector median does the UST report for ${strings.role} jobs in Ticino?`,
+        question: `What sector median does the FSO report for ${strings.role} jobs in Ticino?`,
         answer: salaryAnswer,
       },
       {
-        question: `Which collective agreement applies to ${strings.role} in Ticino?`,
+        question: `Which collective agreement applies to ${strings.role} jobs in Ticino?`,
         answer: specificRuleCopy
           ? specificRuleCopy.collectiveAgreementParagraphs[0]
-          : `The reference contract is **${facts.cclReference}**, published on the SECO website. It sets minimum wage, 13th month, holidays, shift premiums, notice periods and sickness indemnities. Source: ${facts.cclUrl}.`,
+          : `${refs.agreement ? `Reference agreement: **${refs.agreement}**. Check minimum pay, 13th salary, holidays, shift supplements, notice periods and sick pay in its text.` : refs.noAgreement} Source: ${refs.agreementUrl}.`,
       },
       {
-        question: `Who are the main Ticino employers for ${strings.role}s?`,
+        question: `Who are the main Ticino employers for ${strings.role} jobs?`,
         answer: employerAnswer,
       },
     ];
@@ -2162,21 +2164,21 @@ function buildFaqs(
         answer: specificRuleCopy
           ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
           : facts.regulated
-          ? `Ja — ${strings.role} ist ein reglementierter Beruf. Die Anerkennung ist für eine Vollanstellung oder öffentliche Ausschreibungen obligatorisch. Zuständige Behörde: ${facts.recognitionAuthority}, Dauer ${minLead}–${maxLead} Monate. Quelle: ${facts.recognitionAuthorityUrl}.`
-          : `Nein — ${strings.role} ist kein reglementierter Beruf. Sie können direkt mit dem italienischen Diplom angestellt werden. Das ${facts.recognitionAuthority}-Dossier bleibt optional, aber für öffentliche Ausschreibungen nützlich. Quelle: ${facts.recognitionAuthorityUrl}.`,
+          ? `Ja — ${strings.role} ist ein reglementierter Beruf. Die Anerkennung ist für eine Vollanstellung oder öffentliche Ausschreibungen obligatorisch. Zuständige Behörde: ${refs.authority}; Dauer ${minLead}–${maxLead} Monate. Quelle: ${refs.authorityUrl}.`
+          : `Nein — ${strings.role} ist kein reglementierter Beruf. Sie können direkt mit dem italienischen Diplom angestellt werden. ${refs.authority ? `Die Anerkennung bleibt freiwillig, ist aber für öffentliche Stellen nützlich. Zuständige Behörde: ${refs.authority}. ` : ''}Quelle: ${refs.authorityUrl}.`,
       },
       {
         question: `Welchen Sektormedian nennt das BFS für Stellen als ${strings.role} im Tessin?`,
         answer: salaryAnswer,
       },
       {
-        question: `Welcher GAV gilt für ${strings.role} im Tessin?`,
+        question: `Welcher GAV gilt für den Beruf ${strings.role} im Tessin?`,
         answer: specificRuleCopy
           ? specificRuleCopy.collectiveAgreementParagraphs[0]
-          : `Der massgebende Vertrag ist **${facts.cclReference}**, auf der SECO-Website veröffentlicht. Er regelt Mindestlohn, 13., Ferien, Schichtzulagen, Kündigungsfristen und Krankheitsindemnitäten. Quelle: ${facts.cclUrl}.`,
+          : `${refs.agreement ? `Massgebender Vertrag: **${refs.agreement}**. Prüfen Sie darin Mindestlohn, 13. Monatslohn, Ferien, Schichtzulagen, Kündigungsfristen und Lohn bei Krankheit.` : refs.noAgreement} Quelle: ${refs.agreementUrl}.`,
       },
       {
-        question: `Wer sind die wichtigsten Tessiner Arbeitgeber für ${strings.role}?`,
+        question: `Wer sind die wichtigsten Tessiner Arbeitgeber für den Beruf ${strings.role}?`,
         answer: employerAnswer,
       },
     ];
@@ -2189,21 +2191,21 @@ function buildFaqs(
       answer: specificRuleCopy
         ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
         : facts.regulated
-        ? `Oui — ${strings.role} est une profession réglementée. La reconnaissance est obligatoire pour un engagement à temps plein ou l'accès aux concours publics. Autorité compétente : ${facts.recognitionAuthority}, durée ${minLead}–${maxLead} mois. Source : ${facts.recognitionAuthorityUrl}.`
-        : `Non — ${strings.role} n'est pas une profession réglementée. Vous pouvez être engagé directement avec votre diplôme italien. Le dossier ${facts.recognitionAuthority} reste facultatif mais utile pour les concours publics. Source : ${facts.recognitionAuthorityUrl}.`,
+        ? `Oui — ${strings.role} est une profession réglementée. La reconnaissance est obligatoire pour un engagement à temps plein ou l'accès aux concours publics. Autorité compétente : ${refs.authority} ; durée ${minLead}–${maxLead} mois. Source : ${refs.authorityUrl}.`
+        : `Non — ${strings.role} n'est pas une profession réglementée. Vous pouvez être engagé directement avec votre diplôme italien. ${refs.authority ? `La reconnaissance reste facultative mais utile pour les postes publics. Autorité compétente : ${refs.authority}. ` : ''}Source : ${refs.authorityUrl}.`,
     },
     {
-      question: `Quelle médiane sectorielle l’OFS publie-t-il pour les postes de ${strings.role} au Tessin ?`,
+      question: `Quelle médiane sectorielle l’OFS publie-t-il pour les postes ${frenchOf(strings.role)} au Tessin ?`,
       answer: salaryAnswer,
     },
     {
-      question: `Quelle CCT s'applique aux ${strings.role} au Tessin ?`,
+      question: `Quelle CCT s'applique au métier ${frenchOf(strings.role)} au Tessin ?`,
       answer: specificRuleCopy
         ? specificRuleCopy.collectiveAgreementParagraphs[0]
-        : `Le contrat de référence est **${facts.cclReference}**, publié sur le site SECO. Il fixe le salaire minimum, le 13e, les vacances, les suppléments de rotation, les délais de congé et les indemnités maladie. Source : ${facts.cclUrl}.`,
+        : `${refs.agreement ? `Convention de référence : **${refs.agreement}**. Vérifiez-y le salaire minimum, le 13e salaire, les vacances, les suppléments d’équipe, les délais de congé et le salaire en cas de maladie.` : refs.noAgreement} Source : ${refs.agreementUrl}.`,
     },
     {
-      question: `Quels sont les principaux employeurs tessinois pour les ${strings.role} ?`,
+      question: `Quels sont les principaux employeurs tessinois pour le métier ${frenchOf(strings.role)} ?`,
       answer: employerAnswer,
     },
   ];
@@ -2284,13 +2286,13 @@ export function buildProfessionLandingCopy(
     h1: displayCount === 0
       ? sparseCopy.guideTitle(strings.role, snapshot.hasOutsideTicinoJobs ?? false)
       : shell.h1Template(strings.role),
-    lede: shell.ledeTemplate(strings, salary.chf, salary.sectorLabel, salary.year, displayCount),
+    lede: shell.ledeTemplate(strings, salary.chf, salary.sectorPhrase, salary.year, displayCount),
     denseLede: shell.denseLedeTemplate({
       role: strings.role,
       live: displayCount,
       fresh30: snapshot.fresh30Count,
       median: salary.chf,
-      sector: salary.sectorLabel,
+      sector: salary.sectorPhrase,
       year: salary.year,
     }),
     salaryMedianChf: salary.chf,
