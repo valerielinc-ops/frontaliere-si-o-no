@@ -33,7 +33,7 @@ const FORBIDDEN: ReadonlyArray<{ pattern: RegExp; why: string }> = [
   { pattern: /38[,.]8\s?%/, why: 'Accordo 2020 art. 9: la cifra normativa e\' 40%' },
   { pattern: /meno del 50% di attività a domicilio/, why: 'il limite fiscale del Protocollo e\' 25%' },
   { pattern: /CHF 3[.,' ]104\b/, why: 'era il 38,8% di CHF 8.000: l\'Accordo prevede il 40% dell\'imposta lorda art. 9' },
-  { pattern: /bleibt die Steuer vollstaendig in der Schweiz|l.imposta resta integralmente trattenuta in Svizzera/, why: 'oltre 20 km l\'Italia tassa con credito' },
+  { pattern: /bleibt die Steuer vollst(?:ae|ä)ndig in der Schweiz|l.imposta resta integralmente trattenuta in Svizzera/, why: 'oltre 20 km l\'Italia tassa con credito' },
   { pattern: /\b(?:art\.?|Art\.)\s?66\b[^.\n]{0,30}(?:83\/2023|L\. 83)/, why: 'la L. 83/2023 ha 15 articoli' },
   { pattern: /83\/2023[^.\n]{0,12}\bart\.?\s?66\b/i, why: 'la L. 83/2023 ha 15 articoli' },
   {
@@ -69,6 +69,10 @@ const FORBIDDEN: ReadonlyArray<{ pattern: RegExp; why: string }> = [
   },
   { pattern: /\b52 (?:giorni|working days|Arbeitstage|jours)\b/, why: 'non presente nel Protocollo' },
   { pattern: /ratifica definitiva del telelavoro[^.\n]{0,60}45 giorni/i, why: 'il Protocollo riguarda il 25% di telelavoro; 45 giorni sono mancati rientri' },
+  {
+    pattern: /(?:Oltre|Sopra) il 25 ?% (?:si perde|serve un accordo)|(?:Beyond|Above) 25 ?% (?:you lose|a specific agreement)|Über 25 ?% (?:verliert man|braucht es eine spezifische)|Au-delà de 25 ?%,? (?:on perd|il faut un accord)/,
+    why: 'il Protocollo non fissa le conseguenze oltre il 25% di telelavoro',
+  },
   {
     pattern: /Accordo integrativo|Supplementary Agreement|Zusatzabkommen|Accord additionnel/,
     why: 'e\' il Protocollo di modifica, in vigore dal 9/2/2026',

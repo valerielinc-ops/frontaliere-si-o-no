@@ -66,14 +66,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Complete guide to Swiss work permits: G (cross-border workers), B (residence), C (settlement), L (short-term).',
  },
  de: {
- headline: 'Schweizer Arbeitsbewilligungen G, B, C, L - Vollstaendiger Leitfaden 2026',
+ headline: 'Schweizer Arbeitsbewilligungen G, B, C, L - Vollständiger Leitfaden 2026',
  description:
- 'Vollstaendiger Leitfaden zu Schweizer Arbeitsbewilligungen: G (Grenzgaenger), B (Aufenthalt), C (Niederlassung), L (Kurzaufenthalt).',
+ 'Vollständiger Leitfaden zu Schweizer Arbeitsbewilligungen: G (Grenzgänger), B (Aufenthalt), C (Niederlassung), L (Kurzaufenthalt).',
  },
  fr: {
  headline: 'Permis de travail suisses G, B, C, L - Guide complet 2026',
  description:
- 'Guide complet des permis de travail suisses : G (frontaliers), B (sejour), C (etablissement), L (courte duree).',
+ 'Guide complet des permis de travail suisses : G (frontaliers), B (séjour), C (établissement), L (courte durée).',
  },
  },
 
@@ -85,14 +85,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Everything about living in Switzerland: cost of living, rents, LAMal healthcare, schools and bureaucracy in Canton Ticino.',
  },
  de: {
- headline: 'Leben in der Schweiz: Vollstaendiger Leitfaden fuer Grenzgaenger und Einwohner',
+ headline: 'Leben in der Schweiz: Vollständiger Leitfaden für Grenzgänger und Einwohner',
  description:
- 'Alles ueber das Leben in der Schweiz: Lebenshaltungskosten, Mieten, KVG-Krankenversicherung, Schulen und Buerokratie im Kanton Tessin.',
+ 'Alles über das Leben in der Schweiz: Lebenshaltungskosten, Mieten, KVG-Krankenversicherung, Schulen und Bürokratie im Kanton Tessin.',
  },
  fr: {
- headline: 'Vivre en Suisse : guide complet pour frontaliers et residents',
+ headline: 'Vivre en Suisse : guide complet pour frontaliers et résidents',
  description:
- "Tout sur la vie en Suisse : cout de la vie, loyers, assurance maladie LAMal, ecoles et administration au Canton du Tessin.",
+ "Tout sur la vie en Suisse : coût de la vie, loyers, assurance maladie LAMal, écoles et administration au Canton du Tessin.",
  },
  },
 
@@ -104,14 +104,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Pros and cons of living in Italy while working in Switzerland: costs, deductions, Italian SSN healthcare in border provinces.',
  },
  de: {
- headline: 'Leben in Italien als Grenzgaenger: Vor- und Nachteile',
+ headline: 'Leben in Italien als Grenzgänger: Vor- und Nachteile',
  description:
- 'Vor- und Nachteile des Lebens in Italien bei Arbeit in der Schweiz: Kosten, Abzuege, italienische SSN-Gesundheitsversorgung in den Grenzprovinzen.',
+ 'Vor- und Nachteile des Lebens in Italien bei Arbeit in der Schweiz: Kosten, Abzüge, italienische SSN-Gesundheitsversorgung in den Grenzprovinzen.',
  },
  fr: {
- headline: 'Vivre en Italie en tant que frontalier : avantages et inconvenients',
+ headline: 'Vivre en Italie en tant que frontalier : avantages et inconvénients',
  description:
- "Avantages et inconvenients de vivre en Italie tout en travaillant en Suisse : couts, deductions, assurance maladie SSN italienne dans les provinces frontalieres.",
+ "Avantages et inconvénients de vivre en Italie tout en travaillant en Suisse : coûts, déductions, assurance maladie SSN italienne dans les provinces frontalières.",
  },
  },
 
@@ -123,14 +123,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Complete guide to CH-IT border crossings: Chiasso, Ponte Tresa, Gaggiolo, Brogeda, Stabio, with opening hours and alternative routes.',
  },
  de: {
- headline: 'Schweiz-Italien-Grenzuebergaenge: Oeffnungszeiten, Verkehr und Routen',
+ headline: 'Schweiz-Italien-Grenzübergänge: Öffnungszeiten, Verkehr und Routen',
  description:
- 'Vollstaendiger Leitfaden zu den CH-IT-Grenzuebergaengen: Chiasso, Ponte Tresa, Gaggiolo, Brogeda, Stabio, mit Oeffnungszeiten und alternativen Routen.',
+ 'Vollständiger Leitfaden zu den CH-IT-Grenzübergängen: Chiasso, Ponte Tresa, Gaggiolo, Brogeda, Stabio, mit Öffnungszeiten und alternativen Routen.',
  },
  fr: {
- headline: 'Passages frontaliers Suisse-Italie : horaires, trafic et itineraires',
+ headline: 'Passages frontaliers Suisse-Italie : horaires, trafic et itinéraires',
  description:
- "Guide complet des passages frontaliers CH-IT : Chiasso, Ponte Tresa, Gaggiolo, Brogeda, Stabio, avec horaires et itineraires alternatifs.",
+ "Guide complet des passages frontaliers CH-IT : Chiasso, Ponte Tresa, Gaggiolo, Brogeda, Stabio, avec horaires et itinéraires alternatifs.",
  },
  },
 
@@ -142,14 +142,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Guide to the most beautiful places in Canton Ticino: mountains, lakes, cities, culture and family-friendly activities.',
  },
  de: {
- headline: 'Sehenswuerdigkeiten im Tessin: Natur, Kultur und Aktivitaeten',
+ headline: 'Sehenswürdigkeiten im Tessin: Natur, Kultur und Aktivitäten',
  description:
- 'Leitfaden zu den schoensten Orten im Kanton Tessin: Berge, Seen, Staedte, Kultur und familienfreundliche Aktivitaeten.',
+ 'Leitfaden zu den schönsten Orten im Kanton Tessin: Berge, Seen, Städte, Kultur und familienfreundliche Aktivitäten.',
  },
  fr: {
- headline: 'Lieux a visiter au Tessin : nature, culture et activites',
+ headline: 'Lieux à visiter au Tessin : nature, culture et activités',
  description:
- "Guide des plus beaux lieux du Canton du Tessin : montagnes, lacs, villes, culture et activites pour les familles.",
+ "Guide des plus beaux lieux du Canton du Tessin : montagnes, lacs, villes, culture et activités pour les familles.",
  },
  },
 
@@ -161,14 +161,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Complete guide to schools in Canton Ticino for cross-border workers: nursery, kindergarten, primary, middle and high school, with costs and schedules.',
  },
  de: {
- headline: 'Schulen im Tessin fuer Grenzgaenger: vom Kindergarten bis zum Gymnasium',
+ headline: 'Schulen im Tessin für Grenzgänger: vom Kindergarten bis zum Gymnasium',
  description:
- 'Vollstaendiger Leitfaden zu den Schulen im Kanton Tessin fuer Grenzgaenger: Krippe, Kindergarten, Primar-, Sekundar- und Mittelschule, mit Kosten und Zeitplaenen.',
+ 'Vollständiger Leitfaden zu den Schulen im Kanton Tessin für Grenzgänger: Krippe, Kindergarten, Primar-, Sekundar- und Mittelschule, mit Kosten und Zeitplänen.',
  },
  fr: {
- headline: 'Ecoles au Tessin pour frontaliers : de la maternelle au lycee',
+ headline: 'Écoles au Tessin pour frontaliers : de la maternelle au lycée',
  description:
- "Guide complet des ecoles du Canton du Tessin pour frontaliers : creche, maternelle, primaire, secondaire et lycee, avec couts et horaires.",
+ "Guide complet des écoles du Canton du Tessin pour frontaliers : crèche, maternelle, primaire, secondaire et lycée, avec coûts et horaires.",
  },
  },
 
@@ -180,14 +180,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'Complete guide to unemployment for cross-border workers: NASpI, AD/ALV, PD U1 form, amounts and step-by-step procedures.',
  },
  de: {
- headline: 'Arbeitslosigkeit fuer Grenzgaenger: NASpI Italien und ALV Schweiz',
+ headline: 'Arbeitslosigkeit für Grenzgänger: NASpI Italien und ALV Schweiz',
  description:
- 'Vollstaendiger Leitfaden zur Arbeitslosigkeit fuer Grenzgaenger: NASpI, AD/ALV, Formular PD U1, Betraege und Schritt-fuer-Schritt-Verfahren.',
+ 'Vollständiger Leitfaden zur Arbeitslosigkeit für Grenzgänger: NASpI, AD/ALV, Formular PD U1, Beträge und Schritt-für-Schritt-Verfahren.',
  },
  fr: {
- headline: 'Chomage pour frontaliers : NASpI Italie et AC Suisse',
+ headline: 'Chômage pour frontaliers : NASpI Italie et AC Suisse',
  description:
- "Guide complet du chomage pour frontaliers : NASpI, AD/AC, formulaire PD U1, montants et procedures etape par etape.",
+ "Guide complet du chômage pour frontaliers : NASpI, AD/AC, formulaire PD U1, montants et procédures étape par étape.",
  },
  },
 
@@ -201,12 +201,12 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  de: {
  headline: 'Tessiner Feiertage 2026: alle Feiertage des Kantons Tessin',
  description:
- 'Tessiner Feiertage 2026: alle 15 offiziellen Feiertage des Kantons Tessin, kantonale und eidgenoessische Feiertage, Brueckentage und Vergleich mit Italien.',
+ 'Tessiner Feiertage 2026: alle 15 offiziellen Feiertage des Kantons Tessin, kantonale und eidgenössische Feiertage, Brückentage und Vergleich mit Italien.',
  },
  fr: {
- headline: 'Jours feries au Tessin 2026 : tous les jours feries du Canton du Tessin',
+ headline: 'Jours fériés au Tessin 2026 : tous les jours fériés du Canton du Tessin',
  description:
- "Jours feries au Tessin 2026 : les 15 jours feries officiels du Canton du Tessin, feries cantonaux et federaux, ponts et comparaison avec l'Italie.",
+ "Jours fériés au Tessin 2026 : les 15 jours fériés officiels du Canton du Tessin, fériés cantonaux et fédéraux, ponts et comparaison avec l'Italie.",
  },
  },
 
@@ -218,14 +218,14 @@ export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  'The definitive guide for Italy-Switzerland cross-border workers: G permit, new tax agreement, AVS/LPP social contributions, LAMal insurance, commuting and tax return. Updated for 2026.',
  },
  de: {
- headline: 'Vollstaendiger Leitfaden zur Grenzgaengerarbeit in der Schweiz 2026',
+ headline: 'Vollständiger Leitfaden zur Grenzgängerarbeit in der Schweiz 2026',
  description:
- 'Der massgebliche Leitfaden fuer Italien-Schweiz-Grenzgaenger: G-Bewilligung, neues Steuerabkommen, Sozialbeitraege AHV/BVG, KVG-Versicherung, Pendeln und Steuererklaerung. Aktualisiert fuer 2026.',
+ 'Der massgebliche Leitfaden für Italien-Schweiz-Grenzgänger: G-Bewilligung, neues Steuerabkommen, Sozialbeiträge AHV/BVG, KVG-Versicherung, Pendeln und Steuererklärung. Aktualisiert für 2026.',
  },
  fr: {
  headline: 'Guide complet du travail frontalier en Suisse 2026',
  description:
- "Le guide de reference pour les frontaliers Italie-Suisse : permis G, nouvel accord fiscal, cotisations sociales AVS/LPP, assurance LAMal, pendulaires et declaration de revenus. Mis a jour pour 2026.",
+ "Le guide de référence pour les frontaliers Italie-Suisse : permis G, nouvel accord fiscal, cotisations sociales AVS/LPP, assurance LAMal, pendulaires et déclaration de revenus. Mis à jour pour 2026.",
  },
  },
 };

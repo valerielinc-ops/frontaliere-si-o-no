@@ -139,7 +139,7 @@ function buildCopy(locale: BridgeProseLocale): ProseCopy {
       faqs: [
         {
           q: `Quanto telelavoro è ammesso per un frontaliere italo-svizzero?`,
-          a: `Il telelavoro è consentito fino al 25 % del tempo di lavoro (circa un giorno a settimana su orario standard) senza perdere lo status di frontaliere e senza far scattare l'obbligo contributivo nel paese di residenza. Sopra il 25 % serve un accordo specifico fra datore, dipendente e autorità — il superamento sposta la base previdenziale e fiscale verso l'Italia. La regola vale identica in tutti i cantoni svizzeri, inclusi Ticino, Vallese, Grigioni e i cantoni non di confine.`,
+          a: `Il telelavoro è consentito fino al 25 % del tempo di lavoro (circa un giorno a settimana su orario standard) senza perdere lo status di frontaliere e senza far scattare l'obbligo contributivo nel paese di residenza. Oltre il 25 % il Protocollo fiscale non fissa le conseguenze e per i contributi conta il certificato A1: la situazione va verificata caso per caso. La regola vale identica in tutti i cantoni svizzeri, inclusi Ticino, Vallese, Grigioni e i cantoni non di confine.`,
         },
         {
           q: `Conviene davvero lo stipendio svizzero rispetto al lordo italiano?`,
@@ -176,7 +176,7 @@ function buildCopy(locale: BridgeProseLocale): ProseCopy {
       faqs: [
         {
           q: `How much remote work is allowed for an Italian-Swiss cross-border worker?`,
-          a: `Teleworking is allowed up to 25 % of the working time (about one day per week on a standard schedule) without losing cross-border status and without triggering social-security contributions in the country of residence. Above 25 % a specific agreement between employer, employee and authorities is required — exceeding the cap shifts the social and fiscal basis toward Italy. The rule applies identically across all Swiss cantons including Ticino, Valais, Graubünden and non-border cantons.`,
+          a: `Teleworking is allowed up to 25 % of the working time (about one day per week on a standard schedule) without losing cross-border status and without triggering social-security contributions in the country of residence. Above 25 % the tax Protocol does not set the consequences, and social-security cover depends on the A1 certificate: check case by case. The rule applies identically across all Swiss cantons including Ticino, Valais, Graubünden and non-border cantons.`,
         },
         {
           q: `Is a Swiss salary really worth it compared with the Italian gross?`,
@@ -213,7 +213,7 @@ function buildCopy(locale: BridgeProseLocale): ProseCopy {
       faqs: [
         {
           q: `Wie viel Homeoffice ist für einen italienisch-schweizerischen Grenzgänger erlaubt?`,
-          a: `Telearbeit ist bis zu 25 % der Arbeitszeit erlaubt (etwa ein Tag pro Woche bei Vollzeit), ohne den Grenzgängerstatus zu verlieren und ohne Sozialabgaben im Wohnland auszulösen. Über 25 % braucht es eine spezifische Vereinbarung zwischen Arbeitgeber, Arbeitnehmer und Behörden — eine Überschreitung verschiebt die Sozial- und Steuerbasis nach Italien. Die Regel gilt identisch in allen Schweizer Kantonen, einschliesslich Tessin, Wallis, Graubünden und Nichtgrenzkantonen.`,
+          a: `Telearbeit ist bis zu 25 % der Arbeitszeit erlaubt (etwa ein Tag pro Woche bei Vollzeit), ohne den Grenzgängerstatus zu verlieren und ohne Sozialabgaben im Wohnland auszulösen. Über 25 % regelt das Steuerprotokoll die Folgen nicht, und bei den Sozialabgaben zählt die A1-Bescheinigung: Das ist im Einzelfall zu prüfen. Die Regel gilt identisch in allen Schweizer Kantonen, einschliesslich Tessin, Wallis, Graubünden und Nichtgrenzkantonen.`,
         },
         {
           q: `Lohnt sich ein Schweizer Lohn wirklich verglichen mit dem italienischen Brutto?`,
@@ -250,7 +250,7 @@ function buildCopy(locale: BridgeProseLocale): ProseCopy {
     faqs: [
       {
         q: `Combien de télétravail est autorisé pour un frontalier italo-suisse ?`,
-        a: `Le télétravail est autorisé jusqu'à 25 % du temps de travail (environ un jour par semaine à temps plein) sans perdre le statut de frontalier et sans déclencher de cotisations sociales dans le pays de résidence. Au-delà de 25 % il faut un accord spécifique entre employeur, salarié et autorités — le dépassement déplace la base sociale et fiscale vers l'Italie. La règle s'applique identiquement dans tous les cantons suisses, y compris Tessin, Valais, Grisons et cantons non-frontaliers.`,
+        a: `Le télétravail est autorisé jusqu'à 25 % du temps de travail (environ un jour par semaine à temps plein) sans perdre le statut de frontalier et sans déclencher de cotisations sociales dans le pays de résidence. Au-delà de 25 %, le Protocole fiscal ne fixe pas les conséquences et, pour les cotisations, c'est le certificat A1 qui compte : à vérifier au cas par cas. La règle s'applique identiquement dans tous les cantons suisses, y compris Tessin, Valais, Grisons et cantons non-frontaliers.`,
       },
       {
         q: `Le salaire suisse vaut-il vraiment la peine comparé au brut italien ?`,

@@ -1696,11 +1696,11 @@ const MAILTO_COPY_BY_LOCALE: Record<'it' | 'en' | 'de' | 'fr', {
  footerCta: 'Come back to frontaliereticino.ch for more jobs, net salary tools and cross-border work tips.',
  },
  de: {
- subject: (jobTitle, company) => `Bewerbung fur ${jobTitle} - ${company}`,
+ subject: (jobTitle, company) => `Bewerbung für ${jobTitle} - ${company}`,
  intro: (jobTitle, company) => `Guten Tag,\n\nich kontaktiere Sie wegen der Position"${jobTitle}" bei ${company}.`,
  placeholder: '[Schreiben Sie hier Ihre Nachricht]',
  footerLead: 'Stellenangebot gefunden auf Frontaliere Ticino.',
- footerCta: 'Kommen Sie auf frontaliereticino.ch zuruck fur weitere Jobs, Nettolohn-Tools und Tipps fur Grenzganger.',
+ footerCta: 'Kommen Sie auf frontaliereticino.ch zurück für weitere Jobs, Nettolohn-Tools und Tipps für Grenzgänger.',
  },
  fr: {
  subject: (jobTitle, company) => `Candidature pour ${jobTitle} - ${company}`,
@@ -11629,7 +11629,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  >
  <ArrowLeft className="w-4 h-4" />
  {/* BLOCK-B: Regionalize for national expansion — currently hardcodes Ticino/Tessin text */}
- {locale === 'it' ? 'Torna a infermieri in Ticino' : locale === 'en' ? 'Back to nurses in Ticino' : locale === 'de' ? 'Zuruck zu Pflege-Jobs im Tessin' : 'Retour a infirmiers au Tessin'}
+ {locale === 'it' ? 'Torna a infermieri in Ticino' : locale === 'en' ? 'Back to nurses in Ticino' : locale === 'de' ? 'Zurück zu Pflege-Jobs im Tessin' : 'Retour a infirmiers au Tessin'}
  </button>
  </section>
 
@@ -11833,7 +11833,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent-border px-4 py-2 min-h-[44px] text-sm font-bold text-accent"
  >
  <ArrowLeft className="w-4 h-4" />
- {locale === 'it' ? `Torna a lavoro a ${editorialLocationTypeLanding.location}` : locale === 'en' ? `Back to jobs in ${editorialLocationTypeLanding.location}` : locale === 'de' ? `Zuruck zu Jobs in ${editorialLocationTypeLanding.location}` : `Retour aux emplois a ${editorialLocationTypeLanding.location}`}
+ {locale === 'it' ? `Torna a lavoro a ${editorialLocationTypeLanding.location}` : locale === 'en' ? `Back to jobs in ${editorialLocationTypeLanding.location}` : locale === 'de' ? `Zurück zu Jobs in ${editorialLocationTypeLanding.location}` : `Retour aux emplois a ${editorialLocationTypeLanding.location}`}
  </button>
  </section>
 
@@ -11927,7 +11927,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent-border px-4 py-2 min-h-[44px] text-sm font-bold text-accent"
  >
  <ArrowLeft className="w-4 h-4" />
- {locale === 'it' ? `Torna a lavoro a ${editorialLocationSectorLanding.location}` : locale === 'en' ? `Back to jobs in ${editorialLocationSectorLanding.location}` : locale === 'de' ? `Zuruck zu Jobs in ${editorialLocationSectorLanding.location}` : `Retour aux emplois a ${editorialLocationSectorLanding.location}`}
+ {locale === 'it' ? `Torna a lavoro a ${editorialLocationSectorLanding.location}` : locale === 'en' ? `Back to jobs in ${editorialLocationSectorLanding.location}` : locale === 'de' ? `Zurück zu Jobs in ${editorialLocationSectorLanding.location}` : `Retour aux emplois a ${editorialLocationSectorLanding.location}`}
  </button>
  </section>
 

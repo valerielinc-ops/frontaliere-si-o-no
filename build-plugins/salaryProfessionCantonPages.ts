@@ -391,12 +391,12 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
   },
   de: {
     title: (r, c) => `${r}-Lohn im Kanton ${c}`,
-    body: (r, c) => `Im Kanton ${c} gibt es derzeit nicht genug ${r}-Stellendaten fur eine eigene Lohnseite. Lohne im Kanton ${c} ansehen.`,
+    body: (r, c) => `Im Kanton ${c} gibt es derzeit nicht genug ${r}-Stellendaten für eine eigene Lohnseite. Löhne im Kanton ${c} ansehen.`,
     cta: (c) => `Zu den Lohnen im Kanton ${c}`,
   },
   fr: {
     title: (r, c) => `Salaire ${r} dans ${frenchTheCanton(c)}`,
-    body: (r, c) => `Il n'y a pas assez de donnees d'offres pour ${r} dans ${frenchTheCanton(c)} pour une page de salaire dediee actuellement. Consultez les salaires du ${frenchCantonNoun(c)}.`,
+    body: (r, c) => `Il n'y a pas assez de données d'offres pour ${r} dans ${frenchTheCanton(c)} pour une page de salaire dédiée actuellement. Consultez les salaires du ${frenchCantonNoun(c)}.`,
     cta: (c) => `Voir les salaires du ${frenchCantonNoun(c)}`,
   },
 };
