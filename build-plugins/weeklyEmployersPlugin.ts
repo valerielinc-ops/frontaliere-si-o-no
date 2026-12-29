@@ -3410,7 +3410,8 @@ export function renderWeeklyEmployersPage(inp: WeeklyEmployersPageInputs): strin
   <section class="s-sC82IX" aria-label="advertisement">
     ${adSlotHtml('JOBLIST_END_MULTIPLEX')}
   </section>
-  ${wrapHubSeoContextWeekly(locale, cityDisplay, isRegional)}
+  ${/* The permit and commute guide is for who applies now, not for a past week. */
+    variant === 'current' ? wrapHubSeoContextWeekly(locale, cityDisplay, isRegional) : ''}
 </article>`;
 
   // `alternatesHtml` already includes x-default via the shared helper.
