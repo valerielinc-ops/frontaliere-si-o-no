@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 808,
+  "crawlerCount": 812,
   "groups": {
     "10": [
       "atec-personal",
@@ -512,6 +512,7 @@
       "ofible",
       "pantr-ch",
       "pflegeleben-ch",
+      "philip-morris",
       "physioswiss",
       "pianorm",
       "posta-svizzera-centro-regionale",
@@ -697,6 +698,7 @@
       "h-ju-hopital-du-jura",
       "ipersonal",
       "klinik-schuetzen",
+      "merck",
       "monnin-ch",
       "nefrocure",
       "neoproconseils",
@@ -717,6 +719,7 @@
       "croix-rouge-fribourgeoise",
       "denner",
       "ehnv",
+      "eldora",
       "epi-stiftung",
       "fincons-group",
       "gmo",
@@ -751,6 +754,7 @@
     "07": [
       "anker-swiss",
       "asutto",
+      "bcge",
       "citta-di-locarno",
       "citta-di-lugano",
       "clinica-varini",
@@ -939,6 +943,7 @@
     "baronie": "data/jobs/by-crawler/baronie.json",
     "barry-callebaut": "data/jobs/by-crawler/barry-callebaut.json",
     "bb-trading-werbeartikel-ag": "data/jobs/by-crawler/bb-trading-werbeartikel-ag.json",
+    "bcge": "data/jobs/by-crawler/bcge.json",
     "bcv": "data/jobs/by-crawler/bcv.json",
     "bcvs": "data/jobs/by-crawler/bcvs.json",
     "beekeeper": "data/jobs/by-crawler/beekeeper.json",
@@ -1079,6 +1084,7 @@
     "efg-international": "data/jobs/by-crawler/efg-international.json",
     "ehc-vd": "data/jobs/by-crawler/ehc-vd.json",
     "ehnv": "data/jobs/by-crawler/ehnv.json",
+    "eldora": "data/jobs/by-crawler/eldora.json",
     "elektriker-elektromonteur-jobs-ch": "data/jobs/by-crawler/elektriker-elektromonteur-jobs-ch.json",
     "elettra-1938": "data/jobs/by-crawler/elettra-1938.json",
     "elite-interim": "data/jobs/by-crawler/elite-interim.json",
@@ -1342,6 +1348,7 @@
     "medimeo": "data/jobs/by-crawler/medimeo.json",
     "medtronic": "data/jobs/by-crawler/medtronic.json",
     "mein-wab-kurs-ch": "data/jobs/by-crawler/mein-wab-kurs-ch.json",
+    "merck": "data/jobs/by-crawler/merck.json",
     "merian-iselin": "data/jobs/by-crawler/merian-iselin.json",
     "michaelpage": "data/jobs/by-crawler/michaelpage.json",
     "michel-gruppe-ag": "data/jobs/by-crawler/michel-gruppe-ag.json",
@@ -1409,6 +1416,7 @@
     "pemsa": "data/jobs/by-crawler/pemsa.json",
     "pfister": "data/jobs/by-crawler/pfister.json",
     "pflegeleben-ch": "data/jobs/by-crawler/pflegeleben-ch.json",
+    "philip-morris": "data/jobs/by-crawler/philip-morris.json",
     "physioswiss": "data/jobs/by-crawler/physioswiss.json",
     "pianorm": "data/jobs/by-crawler/pianorm.json",
     "pictet": "data/jobs/by-crawler/pictet.json",
@@ -1672,5 +1680,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:93808d9c1ecdda8d24c0ccd183166e786649e709f1123214725eda966b62a9fa"
+  "digest": "sha256:fdf45983ebd25aa478e0fbdefc44bf50dd23cef01ac4ab39f32f30f9d634d673"
 }
