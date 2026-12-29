@@ -59,6 +59,10 @@ export const SECTOR_HUB_SLUG = Object.freeze({
     energia: 'energia',
     media: 'media-giornalismo',
     tecnici: 'tecnici',
+    impiegati: 'impiegati-ufficio',
+    stage: 'stage',
+    operai: 'operai',
+    giardinieri: 'giardinieri',
   }),
   en: Object.freeze({
     infermieri: 'nurses',
@@ -111,6 +115,10 @@ export const SECTOR_HUB_SLUG = Object.freeze({
     energia: 'energy',
     media: 'media',
     tecnici: 'technicians',
+    impiegati: 'office-staff',
+    stage: 'internships',
+    operai: 'factory-workers',
+    giardinieri: 'gardeners',
   }),
   de: Object.freeze({
     infermieri: 'pflegepersonal',
@@ -163,6 +171,10 @@ export const SECTOR_HUB_SLUG = Object.freeze({
     energia: 'energie',
     media: 'medien',
     tecnici: 'techniker',
+    impiegati: 'bueroangestellte',
+    stage: 'praktika',
+    operai: 'produktionsmitarbeiter',
+    giardinieri: 'gaertner',
   }),
   fr: Object.freeze({
     infermieri: 'infirmiers',
@@ -215,6 +227,10 @@ export const SECTOR_HUB_SLUG = Object.freeze({
     energia: 'energie',
     media: 'medias',
     tecnici: 'techniciens',
+    impiegati: 'employes-bureau',
+    stage: 'stages',
+    operai: 'ouvriers-production',
+    giardinieri: 'jardiniers',
   }),
 });
 

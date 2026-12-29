@@ -6,6 +6,8 @@ import { decodeHtmlEntities } from './lib/decode-html-entities.mjs';
 import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 import { extractMetaDescriptionRaw } from './lib/meta-description-extract.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { SECTION_LEGACY_TI_PATH } from '../build-plugins/shared/cantonResolvers.mjs';
+import { SECTOR_HUB_SLUG } from '../build-plugins/shared/jobSectorSlugs.mjs';
 
 const SITE = 'https://frontaliereticino.ch';
 const CDN = 'https://cdn.frontaliereticino.ch/data';
@@ -39,6 +41,8 @@ export const ROLLOVER_PATHS = [
   '/guida-frontaliere/primo-giorno-lavoro/',
   '/calcola-stipendio/simula-busta-paga/',
   '/statistiche/premi-malattia-comuni/',
+  // Its year is the start of the advertised apprenticeships, read from the ads.
+  `${SECTION_LEGACY_TI_PATH.it}${SECTOR_HUB_SLUG.it.apprendistato}/`,
 ];
 
 function readPensionEdition(year) {

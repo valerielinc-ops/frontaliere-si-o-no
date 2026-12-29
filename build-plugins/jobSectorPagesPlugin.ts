@@ -1,4 +1,4 @@
-import { sectorHubEvidence } from './shared/sectorHubEvidence';
+import { apprenticeshipStartYear, sectorHubEvidence } from './shared/sectorHubEvidence';
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import {
@@ -101,6 +101,7 @@ import {
 import { SECTOR_HUB_SIBLINGS } from './shared/sectorHubClusters';
 import { buildProfessionLandingPath, type ProfessionId } from './professionLandingsData';
 import { buildNursingLandingPath, type NursingLandingId } from './nursingLandingsData';
+import { buildCareerLandingPath, type CareerLandingId } from './careerLandingsData';
 import { reportedSalarySummary } from './shared/realSalaryMedian';
 import {
   buildProfessionJourneyAlertHref,
@@ -144,6 +145,7 @@ type ProfessionJourneyTarget = {
   roleTitle?: RegExp;
   professionLanding?: ProfessionId;
   nursingLanding?: NursingLandingId;
+  careerLanding?: CareerLandingId;
   /** The company rail intentionally reflects the wider named sector. */
   companyScope: 'role' | 'sector';
 };
@@ -193,6 +195,29 @@ const PROFESSION_JOURNEY_TARGETS: Partial<Record<SectorHubKey, ProfessionJourney
     roleLabel: { it: 'pasticcieri', en: 'pastry chefs', de: 'Konditoren', fr: 'pâtissiers' },
     alertKeyword: { it: 'pasticciere', en: 'pastry chef', de: 'Konditor', fr: 'pâtissier' },
     roleTitle: /pasticcier|pasticcer|pastry[ -]chef|konditor|p[aâ]tissier|confectioner/i,
+    companyScope: 'sector',
+  },
+  // These hubs hold one role, so every ad and every employer belongs to it. The
+  // guide page explains pay and requirements; the hub lists the ads.
+  impiegati: {
+    professionKey: 'impiegato',
+    roleLabel: { it: 'impiegati d’ufficio', en: 'office staff', de: 'Büroangestellte', fr: 'employés de bureau' },
+    alertKeyword: { it: 'impiegato', en: 'office clerk', de: 'Sachbearbeiter', fr: 'employé de commerce' },
+    professionLanding: 'impiegato',
+    companyScope: 'sector',
+  },
+  operai: {
+    professionKey: 'operaio',
+    roleLabel: { it: 'operai', en: 'factory workers', de: 'Produktionsmitarbeiter', fr: 'ouvriers de production' },
+    alertKeyword: { it: 'operaio', en: 'production worker', de: 'Produktionsmitarbeiter', fr: 'ouvrier' },
+    professionLanding: 'operaio',
+    companyScope: 'sector',
+  },
+  stage: {
+    professionKey: 'stage',
+    roleLabel: { it: 'stage', en: 'internships', de: 'Praktika', fr: 'stages' },
+    alertKeyword: { it: 'stage', en: 'internship', de: 'Praktikum', fr: 'stage' },
+    careerLanding: 'stage-lugano',
     companyScope: 'sector',
   },
 };
@@ -597,7 +622,10 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
   const hasSpaBundle = !!(entryJs && entryCss);
 
   // The page names the employers of its own listing (never a fixed list).
-  const evidence = sectorHubEvidence(matchingJobs);
+  const evidence = {
+    ...sectorHubEvidence(matchingJobs),
+    ...(sector === 'apprendistato' ? { startYear: apprenticeshipStartYear(matchingJobs, year) } : {}),
+  };
   const seo = buildSectorHubSeo(locale, sector, count, year, evidence);
   const pageLabel = SECTOR_PAGE_LABELS[locale].page;
   const pageTitle = page === 1
@@ -918,7 +946,9 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
               : roleSearchHref
             : journeyTarget.nursingLanding
               ? `${buildNursingLandingPath(locale, journeyTarget.nursingLanding)}#${PROFESSION_JOURNEY_ANCHORS.requirements}`
-              : `#${PROFESSION_JOURNEY_ANCHORS.requirements}`,
+              : journeyTarget.careerLanding
+                ? buildCareerLandingPath(locale, journeyTarget.careerLanding)
+                : `#${PROFESSION_JOURNEY_ANCHORS.requirements}`,
           net: buildProfessionJourneyNetHref(CALCULATOR_PATH[locale], roleSalary.medianChf),
           companies: `#${PROFESSION_JOURNEY_ANCHORS.companies}`,
           alert: buildProfessionJourneyAlertHref(buildJobBoardUrl(locale), journeyTarget.alertKeyword[locale]),

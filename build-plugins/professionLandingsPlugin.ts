@@ -147,8 +147,8 @@ import {
  */
 const PROFESSION_SECTOR_HUB: Partial<Record<ProfessionId, SectorHubKey>> = {
   infermiere: 'infermieri',
-  operaio: 'industria',
-  impiegato: 'commercio',
+  operaio: 'operai',
+  impiegato: 'impiegati',
   ingegnere: 'ingegneri',
   educatore: 'educatori',
   autista: 'autisti',

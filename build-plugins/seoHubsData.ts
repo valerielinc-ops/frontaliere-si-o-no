@@ -339,6 +339,10 @@ export const HUB_SECTORS: readonly SectorEntry[] = [
   { key: 'energia', it: 'Energia e utility', en: 'Energy & utilities', de: 'Energie', fr: 'Énergie' },
   { key: 'media', it: 'Media e comunicazione', en: 'Media', de: 'Medien', fr: 'Médias' },
   { key: 'tecnici', it: 'Tecnici', en: 'Technicians', de: 'Techniker', fr: 'Techniciens' },
+  { key: 'impiegati', it: 'Impiegati d’ufficio', en: 'Office staff', de: 'Büroangestellte', fr: 'Employés de bureau' },
+  { key: 'stage', it: 'Stage', en: 'Internships', de: 'Praktika', fr: 'Stages' },
+  { key: 'operai', it: 'Operai', en: 'Factory workers', de: 'Produktionsmitarbeiter', fr: 'Ouvriers de production' },
+  { key: 'giardinieri', it: 'Giardinieri', en: 'Gardeners', de: 'Gärtner', fr: 'Jardiniers' },
 ] as const;
 
 /** Top 8 sector keys featured in the footer "Esplora settori" widget. */

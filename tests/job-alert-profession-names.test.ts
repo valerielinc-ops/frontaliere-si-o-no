@@ -55,16 +55,19 @@ describe('profession names saved by our pages', () => {
     expect(expand(keyword)).toEqual(expect.arrayContaining(aliasesOf(id)));
   });
 
-  // Sector pages: the profession each one names (care homes are a sector, not one).
+  // Sector pages: the profession each one names (care homes are a sector and an
+  // internship is a contract: neither has a taxonomy entry).
   const SECTOR_PAGE_IDS: Record<string, string> = {
     infermiere: 'infermiere',
     educatore: 'educatore',
     autista: 'autista',
     receptionist: 'receptionist',
     pasticciere: 'pasticcere',
+    impiegato: 'impiegato',
+    operaio: 'operaio',
   };
   const sectorRows = localeLiterals(pluginSource('jobSectorPagesPlugin.ts'), /^\s*alertKeyword: \{ it:/)
-    .filter(([it]) => it !== 'case anziani');
+    .filter(([it]) => it !== 'case anziani' && it !== 'stage');
 
   it.each(sectorRows)('widens the sector page words %s / %s / %s / %s', (...words) => {
     const id = SECTOR_PAGE_IDS[words[0]];

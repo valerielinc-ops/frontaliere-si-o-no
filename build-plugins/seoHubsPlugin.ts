@@ -2000,6 +2000,10 @@ const SECTOR_EMOJI: Record<string, string> = {
   'energia': '⚡',
   'media': '📰',
   'tecnici': '🛠️',
+  'impiegati': '🗂️',
+  'stage': '🎒',
+  'operai': '🔩',
+  'giardinieri': '🌳',
 };
 
 function sectorEmojiFor(key: string): string {

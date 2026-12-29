@@ -67,6 +67,10 @@ export const SECTOR_HUB_EMOJI: Record<SectorHubKey, string> = {
   energia: '🔋',
   media: '📰',
   tecnici: '🔌',
+  impiegati: '🗂️',
+  stage: '🎒',
+  operai: '🔩',
+  giardinieri: '🌳',
 };
 
 /** Sector-hub emoji with a neutral compass fallback for unknown keys. */
