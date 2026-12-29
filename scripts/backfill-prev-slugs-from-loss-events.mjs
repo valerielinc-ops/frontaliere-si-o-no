@@ -589,6 +589,7 @@ function canonicalReleaseProof(item, eventParents, currentCanonicalRoutes) {
       ));
       const currentIdentities = new Set(recoverySourceIdentityKeys(owner, { includeHistory: true }));
       if (previousOwners.length !== 1
+        || !recoverySourceIdentityKeys(claimant).some((identity) => currentIdentities.has(identity))
         || !recoverySourceIdentityKeys(previousOwners[0]).some((identity) => currentIdentities.has(identity))) return null;
       routes.set(source, { source, targets: [source] });
     }

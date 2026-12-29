@@ -108,7 +108,7 @@ describe('released canonical routes', () => {
     id: owner.jobId, canton: 'BE', slug: 'claimant-master',
     slugByLocale: { en: slug }, url: 'https://jobs.example/claimant',
   };
-  const sibling = { ...claimant, id: 'posting-b', slug: 'sibling-master', url: 'https://jobs.example/sibling' };
+  const sibling = { ...claimant, id: 'posting-b', slug: 'sibling-master' };
   const item = { ...proof, decision: 'reject', reason: 'ambiguous_historical_posting', publishedRouteProof: undefined };
 
   const plan = async (currentJobs = [sibling], parentJobs = [claimant, sibling]) => (
@@ -157,6 +157,7 @@ describe('released canonical routes', () => {
       plan([{ ...sibling, url: 'https://jobs.example/new-posting' }]),
       plan([{ ...sibling, slugByLocale: { fr: slug } }]),
       plan([sibling], [claimant]),
+      plan([sibling], [{ ...claimant, url: 'https://jobs.example/different-claimant' }, sibling]),
       plan([sibling], [{ ...claimant, previousSlugsByLocale: { fr: [slug] } }, sibling]),
     ])) {
       expect(result).toEqual(item);
