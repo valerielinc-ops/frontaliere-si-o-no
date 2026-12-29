@@ -1420,10 +1420,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  stats: {
  title: 'Statistiche Frontalieri e Lavoro Ticino | Frontaliere Ticino',
- description: 'Circa 79.000 frontalieri in Ticino (USTAT 2026) e 4.000+ offerte attive. Statistiche aggiornate: aziende, località, settori in crescita e trend giornalieri.',
+ description: 'Circa 79.000 frontalieri in Ticino (USTAT 2026) e le offerte aperte ogni giorno: aziende che assumono, località, settori in crescita e andamento.',
  keywords: 'statistiche frontalieri, lavoro ticino, offerte lavoro ticino, aziende che assumono ticino, trend offerte lavoro, bfs frontalieri, annunci lavoro svizzera italiana, statistiche lavoro ticino 2026',
  ogTitle: 'Statistiche Frontalieri e Lavoro Ticino | BFS e Job Board',
- ogDescription: 'Circa 79.000 frontalieri in Ticino (USTAT 2026) e 4.000+ offerte lavoro attive. Statistiche aggiornate: aziende che assumono, località, settori in crescita e trend giornalieri.',
+ ogDescription: 'Circa 79.000 frontalieri in Ticino (USTAT 2026) e le offerte aperte ogni giorno: aziende che assumono, località, settori in crescita e andamento.',
  canonicalPath: '/statistiche/',
  structuredData: [
  {
@@ -1653,8 +1653,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "HowToStep",
  "position": 3,
- "name": "Il datore presenta la domanda",
- "text": "Il datore di lavoro svizzero inoltra la domanda di permesso G all'Ufficio della migrazione del cantone in cui si trova la sede di lavoro."
+ "name": "Presenta la domanda",
+ "text": "La domanda va al cantone in cui lavorerai: chiedi al datore di lavoro chi dei due la invia. In Ticino si presenta solo online, dopo il controllo del documento d’identità in un posto di Gendarmeria."
  },
  {
  "@type": "HowToStep",
@@ -3045,7 +3045,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto tempo ci vuole per ottenere il permesso G?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per cittadini UE il permesso G viene rilasciato in 5-10 giorni lavorativi dalla richiesta del datore di lavoro. Si può iniziare a lavorare con la ricevuta della richiesta. Il permesso fisico (formato tessera) arriva per posta in 2-4 settimane."
+ "text": "Il Canton Ticino non indica un tempo di rilascio. La domanda si presenta online, dopo il controllo del documento d’identità in un posto di Gendarmeria; foto e firma si prendono all’appuntamento comunicato per e-mail. Un cittadino UE/AELS può iniziare a lavorare appena la domanda è stata inviata."
  }
  },
  {
@@ -6287,20 +6287,20 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 1,
  "name": "Trovare un lavoro in Svizzera",
- "text": "Cerca offerte di lavoro in Canton Ticino su portali specializzati (jobs.ch, jobscout24.ch, LinkedIn). Il Ticino offre circa 79.000 posizioni frontaliere nei settori manifattura, finanza, IT, sanita e costruzioni.",
+ "text": "Cerca le offerte aperte in Canton Ticino su questo sito, su job-room.ch (il portale pubblico svizzero), su jobs.ch e sui siti delle aziende. In Ticino lavorano circa 79.000 frontalieri (USTAT, I trimestre 2026).",
  "url": `${BASE_URL}/cerca-lavoro-ticino/`
  },
  {
  "@type": "HowToStep",
  "position": 2,
  "name": "Firmare il contratto di lavoro",
- "text": "Firma il contratto con il datore di lavoro svizzero. Verifica che includa: salario lordo annuo, percentuale di impiego, data di inizio, contributi LPP e assicurazioni. Il datore avvia la richiesta del permesso G."
+ "text": "Firma il contratto con il datore di lavoro svizzero. Verifica che includa: salario lordo annuo, percentuale di impiego, data di inizio, contributi LPP e assicurazioni. Chiedi anche chi invia la domanda di permesso G."
  },
  {
  "@type": "HowToStep",
  "position": 3,
  "name": "Ottenere il permesso G",
- "text": "Il datore di lavoro richiede il permesso G presso l'ufficio della migrazione cantonale. Per cittadini UE il rilascio avviene in 5-10 giorni lavorativi. Si puo iniziare a lavorare con la ricevuta della richiesta.",
+ "text": "Il Canton Ticino non indica un tempo di rilascio. La domanda si presenta online, dopo il controllo del documento d’identità in un posto di Gendarmeria; foto e firma si prendono all’appuntamento comunicato per e-mail. Un cittadino UE/AELS può iniziare a lavorare appena la domanda è stata inviata.",
  "url": `${BASE_URL}/guida-frontaliere/permessi-di-lavoro/`
  },
  {

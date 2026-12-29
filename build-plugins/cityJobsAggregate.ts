@@ -100,8 +100,8 @@ export interface CityFeaturedJob {
   /**
    * True when the job was added via the cantonal fallback path (city had
    * fewer than {@link FEATURED_TARGET} strict matches, so we topped up from
-   * the wider canton scope). UI must show a "Ticino" badge so the user
-   * knows the job isn't physically in `cityId`.
+   * the wider canton scope). The page lists these under a separate heading,
+   * because the job isn't physically in `cityId`.
    */
   readonly isCantonalFallback: boolean;
 }
@@ -195,7 +195,7 @@ function loadJobs(rootDir: string): readonly JobRecord[] {
  * Target number of featured jobs per city. When strict (city-scope) matches
  * fall below this threshold, we top up from the surrounding canton
  * ({@link buildSnapshotForCity}) and flag the borrowed jobs with
- * `isCantonalFallback: true` so the UI can render a "Ticino" badge.
+ * `isCantonalFallback: true` so the page lists them under a separate heading.
  */
 const FEATURED_TARGET = 3;
 

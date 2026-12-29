@@ -202,7 +202,8 @@ const CANTON_COMMUTE_METHOD: Record<CantonSeoLocale, string> = {
   "fr": "Évaluez le trajet domicile–travail selon les horaires réels : dernier train, solution en cas de retard, stationnement, péages et devis de logement éventuel. Comparez des frais documentés sur une même période. Le retour hebdomadaire du permis G diffère du retour en principe quotidien du statut fiscal ; un week-end par mois ne remplit pas une obligation hebdomadaire."
 };
 
-function teleworkFacts(locale: CantonSeoLocale): string {
+/** Tax and social-security rules on telework, as HTML with its BSV sources. */
+export function teleworkFacts(locale: CantonSeoLocale): string {
   return `${esc(CANTON_TELEWORK_FACTS[locale])} <a href="https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">BSV</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">BSV: A1</a>.`; // locale-segment-ok: fixed verified external authority URL, not a site locale route
 }
 

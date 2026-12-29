@@ -2585,7 +2585,7 @@ const frCore: Record<string, string> = {
  'faq.questions.permits.q5': 'Puis-je passer du Permis G au Permis B ?',
  'faq.questions.permits.a5': 'Oui, en transférant votre résidence en Suisse. Cela implique des changements fiscaux importants.',
  'faq.questions.permits.q6': 'Combien de temps faut-il pour obtenir un Permis G ?',
- 'faq.questions.permits.a6': 'En général 2 à 4 semaines à partir de la demande de l\'employeur. Requis : contrat de travail signé, pièce d\'identité valide, photo d\'identité. L\'employeur initie la procédure auprès de l\'Office cantonal de la migration.',
+ 'faq.questions.permits.a6': 'Le canton du Tessin n’indique pas de délai. La demande se fait en ligne, après le contrôle de la pièce d’identité dans un poste de gendarmerie ; la photo et la signature sont prises à un rendez-vous communiqué par e-mail. Un citoyen UE/AELE peut commencer à travailler dès que la demande est envoyée.',
  'salaryQuiz.badge': 'Quiz Viral',
  'salaryQuiz.title': 'Combien gagne-t-on au Tessin ? 🇨🇭',
  'salaryQuiz.subtitle': 'En 3 questions : ce que gagnent les personnes de votre secteur',
@@ -3366,7 +3366,7 @@ Règles :
  'seoContent.confronti.check1': 'LAMal : 14 caisses maladie comparées, primes OFSP 2027 pour adultes dès 26 ans résidant en Italie, sans accident, dès CHF 306.90/mois',
  'seoContent.confronti.check2': 'Taux de change CHF-EUR en temps réel via API',
  'seoContent.confronti.check3': 'Comparaison coût de la vie dans 50+ villes suisses et italiennes',
- 'seoContent.confronti.check4': 'Plus de 4 000 offres d\'emploi {cantonPrep} mises à jour chaque semaine',
+ 'seoContent.confronti.check4': 'Offres d\'emploi {cantonPrep} mises à jour chaque jour',
  'seoContent.confronti.check5': 'Comparaison comptes bancaires et taux hypothécaires pour frontaliers',
 
  'seoContent.fisco.title': 'Impôts et Fiscalité pour Frontaliers Suisse-Italie',
@@ -3426,7 +3426,7 @@ Règles :
  'seoContent.stats.feature3.title': 'Tendances du change',
  'seoContent.stats.feature3.desc': 'Historique et tendances du taux de change CHF-EUR.',
  'seoContent.stats.check1': '79 000 frontaliers quotidiens suivis (OFS, T4 2025)',
- 'seoContent.stats.check2': 'Plus de 4 000 offres d\'emploi {cantonPrep} suivies chaque semaine',
+ 'seoContent.stats.check2': 'Offres d\'emploi {cantonPrep} comptées chaque jour',
  'seoContent.stats.check3': 'Statistiques salariales par secteur et canton',
  'seoContent.stats.check4': 'Historique du change CHF-EUR et données communauté frontalière',
 

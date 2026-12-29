@@ -1013,15 +1013,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto tempo ci vuole per ottenere il permesso G?": {
  en: {
  q: "How long does it take to obtain a G permit?",
- a: "For EU citizens, the G permit is issued within 5–10 working days from the employer's application. You can begin working with the application receipt. The physical permit (card format) arrives by post in 2–4 weeks."
+ a: "Canton Ticino does not state a processing time. You apply online, after having your identity document checked at a cantonal police station (Gendarmeria); the photo and signature are taken at an appointment announced by e-mail. An EU/EFTA citizen may start work as soon as the application has been sent."
  },
  de: {
  q: "Wie lange dauert es, eine G-Bewilligung zu erhalten?",
- a: "Für EU-Bürger wird die G-Bewilligung innerhalb von 5–10 Arbeitstagen nach dem Antrag des Arbeitgebers ausgestellt. Man kann bereits mit der Empfangsbestätigung zu arbeiten beginnen. Die physische Bewilligung (Kartenformat) kommt per Post in 2–4 Wochen."
+ a: "Der Kanton Tessin nennt keine Bearbeitungszeit. Das Gesuch wird online eingereicht, nachdem ein Posten der Kantonspolizei (Gendarmeria) das Ausweisdokument geprüft hat; Foto und Unterschrift werden an einem per E-Mail mitgeteilten Termin erfasst. EU/EFTA-Bürger dürfen arbeiten, sobald das Gesuch eingereicht ist."
  },
  fr: {
  q: "Combien de temps faut-il pour obtenir un permis G ?",
- a: "Pour les citoyens de l'UE, le permis G est délivré sous 5 à 10 jours ouvrables à partir de la demande de l'employeur. On peut commencer à travailler avec le récépissé de la demande. Le permis physique (format carte) arrive par courrier sous 2 à 4 semaines."
+ a: "Le canton du Tessin n’indique pas de délai. La demande se fait en ligne, après le contrôle de la pièce d’identité dans un poste de gendarmerie ; la photo et la signature sont prises à un rendez-vous communiqué par e-mail. Un citoyen UE/AELE peut commencer à travailler dès que la demande est envoyée."
  }
  },
 
@@ -3743,15 +3743,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono i portali migliori per cercare lavoro in Ticino?": {
  en: {
  q: "Which are the best portals to look for jobs in Ticino?",
- a: "The main portals are job.ticino.ch (cantonal), jobs.ch and jobup.ch (national), LinkedIn, and the Frontaliere Ticino job board with over 4,000 offers. Temp agencies such as Adecco, Manpower and Randstad have branches in Lugano and Mendrisio."
+ a: "Start with job-room.ch, the Swiss public employment portal, concorsi.ti.ch for cantonal jobs, jobs.ch and LinkedIn. The Frontaliere Ticino job board collects the listings published on employers’ websites every day. Before signing with an agency, check its licence in SECO’s register."
  },
  de: {
  q: "Welches sind die besten Portale für die Stellensuche im Tessin?",
- a: "Die wichtigsten Portale sind job.ticino.ch (kantonal), jobs.ch und jobup.ch (national), LinkedIn und das Job-Board von Frontaliere Ticino mit über 4.000 Angeboten. Personalvermittlungen wie Adecco, Manpower und Randstad haben Niederlassungen in Lugano und Mendrisio."
+ a: "Beginnen Sie mit job-room.ch, dem öffentlichen Schweizer Stellenportal, concorsi.ti.ch für Stellen beim Kanton, jobs.ch und LinkedIn. Die Jobbörse von Frontaliere Ticino erfasst täglich die Inserate auf den Websites der Arbeitgeber. Prüfen Sie vor der Unterschrift bei einer Agentur deren Bewilligung im Verzeichnis des SECO."
  },
  fr: {
  q: "Quels sont les meilleurs portails pour chercher un emploi au Tessin ?",
- a: "Les principaux portails sont job.ticino.ch (cantonal), jobs.ch et jobup.ch (nationaux), LinkedIn et la plateforme emploi de Frontaliere Ticino avec plus de 4 000 offres. Les agences de travail temporaire comme Adecco, Manpower et Randstad ont des bureaux à Lugano et Mendrisio."
+ a: "Commencez par job-room.ch, le portail public suisse de l’emploi, concorsi.ti.ch pour les postes du canton, jobs.ch et LinkedIn. La bourse d’emploi de Frontaliere Ticino relève chaque jour les annonces publiées sur les sites des employeurs. Avant de signer avec une agence, vérifiez son autorisation dans le registre du SECO."
  }
  },
 
@@ -4097,9 +4097,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Quelles sont les différences entre permis G et permis B ?", a: "Le permis G implique un domicile à l’étranger et un retour au moins hebdomadaire ; le B concerne le séjour en Suisse. Le permis seul ne détermine pas les impôts : les titulaires G peuvent relever des anciens frontaliers fiscaux, des nouveaux ou être hors accord. Comparer résidence effective, revenu et frais du ménage sans seuil salarial universel. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Dove trovare lavoro da frontaliere in Ticino?": {
- en: { q: "Where to find a cross-border job in Ticino?", a: "Main sources for cross-border job openings are the federal JobRoom portal, cantonal job boards (lavoro.swiss), private sites like jobs.ch, jobup.ch and indeed.ch, staffing agencies (Adecco, Manpower, Randstad, Kelly), and the dedicated cross-border job board on frontaliereticino.ch/cerca-lavoro-ticino with around 6,000 listings refreshed daily from Ticino-specific crawls." },
- de: { q: "Wo findet man einen Grenzgänger-Job im Tessin?", a: "Wichtigste Quellen für Grenzgänger-Stellen sind das Bundesportal JobRoom, kantonale Jobbörsen (lavoro.swiss), private Anbieter wie jobs.ch, jobup.ch und indeed.ch, Personalvermittler (Adecco, Manpower, Randstad, Kelly) sowie die Grenzgänger-Jobbörse auf frontaliereticino.ch/cerca-lavoro-ticino mit rund 6'000 täglich aktualisierten Inseraten aus Tessin-spezifischen Crawls." },
- fr: { q: "Ou trouver un emploi de frontalier au Tessin ?", a: "Les principales sources d'offres pour frontaliers sont le portail fédéral JobRoom, les bourses cantonales (lavoro.swiss), des sites privés comme jobs.ch, jobup.ch et indeed.ch, les agences d'intérim (Adecco, Manpower, Randstad, Kelly), ainsi que la bourse dédiée sur frontaliereticino.ch/cerca-lavoro-ticino avec environ 6 000 annonces mises à jour quotidiennement depuis des crawls spécifiques au Tessin." }
+ en: { q: "Where to find a cross-border job in Ticino?", a: "The public portal is job-room.ch; the canton publishes its jobs on concorsi.ti.ch. Private sites such as jobs.ch and staffing agencies licensed by the canton come next. On frontaliereticino.ch/cerca-lavoro-ticino/ you find the listings we collect every day from employers’ websites, each with a link to apply." },
+ de: { q: "Wo findet man einen Grenzgänger-Job im Tessin?", a: "Das öffentliche Portal ist job-room.ch; der Kanton schreibt seine Stellen auf concorsi.ti.ch aus. Dazu kommen private Websites wie jobs.ch und vom Kanton bewilligte Personalvermittler. Auf frontaliereticino.ch/cerca-lavoro-ticino/ stehen die Inserate, die wir täglich auf den Websites der Arbeitgeber erfassen, jeweils mit Link zur Bewerbung." },
+ fr: { q: "Où trouver un emploi de frontalier au Tessin ?", a: "Le portail public est job-room.ch ; le canton publie ses postes sur concorsi.ti.ch. Viennent ensuite les sites privés comme jobs.ch et les agences autorisées par le canton. Sur frontaliereticino.ch/cerca-lavoro-ticino/, vous trouvez les annonces que nous relevons chaque jour sur les sites des employeurs, chacune avec un lien pour postuler." }
  },
  "Come diventare frontaliere in Svizzera passo per passo?": {
  en: { q: "How to become a cross-border worker in Switzerland step by step?", a: "To become a cross-border worker you need: (1) EU/EFTA citizenship and a home in an EU/EFTA country; (2) an employment contract with a Swiss employer; (3) a G permit application at the migration office of the canton where you work, with your contract and ID. With a contract longer than one year the G permit lasts 5 years and can be renewed. Before day one: open a Swiss bank account. Within 3 months of starting, choose between LAMal and the SSN." },

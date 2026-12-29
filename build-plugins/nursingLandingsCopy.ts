@@ -909,7 +909,7 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       question: 'Can I work as a cross-border worker in a Ticino healthcare facility?',
       answer:
-        'Yes with a G permit, returning to Italy at least once a week. The employer and the cantonal migration office handle the permit application. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
+        'Yes with a G permit, returning to Italy at least once a week. The application goes to the canton before you start: ask the employer which of you sends it. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
     },
   ],
 };

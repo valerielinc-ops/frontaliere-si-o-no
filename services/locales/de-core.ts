@@ -2611,7 +2611,7 @@ const deCore: Record<string, string> = {
  'faq.questions.permits.q5': 'Kann ich von Ausweis G zu Ausweis B wechseln?',
  'faq.questions.permits.a5': 'Ja, durch Verlegung des Wohnsitzes in die Schweiz. Dies bringt erhebliche steuerliche Änderungen mit sich.',
  'faq.questions.permits.q6': 'Wie lange dauert es, eine G-Bewilligung zu erhalten?',
- 'faq.questions.permits.a6': 'In der Regel 2-4 Wochen ab Antrag des Arbeitgebers. Erforderlich: unterschriebener Arbeitsvertrag, gültiger Ausweis, Passfoto. Der Arbeitgeber leitet das Verfahren beim kantonalen Migrationsamt ein.',
+ 'faq.questions.permits.a6': 'Der Kanton Tessin nennt keine Bearbeitungszeit. Das Gesuch wird online eingereicht, nachdem ein Posten der Kantonspolizei (Gendarmeria) das Ausweisdokument geprüft hat; Foto und Unterschrift werden an einem per E-Mail mitgeteilten Termin erfasst. EU/EFTA-Bürger dürfen arbeiten, sobald das Gesuch eingereicht ist.',
  'salaryQuiz.badge': 'Virales Quiz',
  'salaryQuiz.title': 'Was verdient man im Tessin? 🇨🇭',
  'salaryQuiz.subtitle': 'In 3 Fragen: Was Beschäftigte Ihrer Branche verdienen',
@@ -3392,7 +3392,7 @@ Regeln:
  'seoContent.confronti.check1': 'KVG: 14 Krankenversicherer im Vergleich, BAG-Prämien 2027 für Erwachsene ab 26 mit Wohnsitz in Italien, ohne Unfall, ab CHF 306.90/Monat',
  'seoContent.confronti.check2': 'Echtzeit CHF-EUR Wechselkurs via API',
  'seoContent.confronti.check3': 'Lebenshaltungskosten-Vergleich in 50+ Schweizer und italienischen Städten',
- 'seoContent.confronti.check4': 'Über 4.000 Stellenangebote {cantonPrep} wöchentlich aktualisiert',
+ 'seoContent.confronti.check4': 'Stellenangebote {cantonPrep}, täglich aktualisiert',
  'seoContent.confronti.check5': 'Bankkonto- und Hypothekenzinsvergleich für Grenzgänger',
 
  'seoContent.fisco.title': 'Steuern und Fiskales für Grenzgänger Schweiz-Italien',
@@ -3452,7 +3452,7 @@ Regeln:
  'seoContent.stats.feature3.title': 'Kursentwicklung',
  'seoContent.stats.feature3.desc': 'Historische Trends des CHF-EUR Wechselkurses.',
  'seoContent.stats.check1': '79.000 tägliche Grenzgänger-Pendler erfasst (BFS, Q4 2025)',
- 'seoContent.stats.check2': 'Über 4.000 Stellenangebote {cantonPrep} wöchentlich erfasst',
+ 'seoContent.stats.check2': 'Stellenangebote {cantonPrep}, täglich gezählt',
  'seoContent.stats.check3': 'Lohnstatistiken nach Branche und Kanton',
  'seoContent.stats.check4': 'Historische CHF-EUR Kursentwicklung und Gemeinschaftsdaten',
 

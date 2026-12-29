@@ -2608,7 +2608,7 @@ const enCore: Record<string, string> = {
  'faq.questions.permits.q5': 'Can I switch from Permit G to Permit B?',
  'faq.questions.permits.a5': 'Yes, by moving your residence to Switzerland. This involves significant tax changes (ordinary vs withholding taxation).',
  'faq.questions.permits.q6': 'How long does it take to get a G Permit?',
- 'faq.questions.permits.a6': 'Generally 2-4 weeks from the employer\'s application. Requirements: signed employment contract, valid ID document, passport-size photo. The employer initiates the process with the cantonal Migration Office.',
+ 'faq.questions.permits.a6': 'Canton Ticino does not state a processing time. You apply online, after having your identity document checked at a cantonal police station (Gendarmeria); the photo and signature are taken at an appointment announced by e-mail. An EU/EFTA citizen may start work as soon as the application has been sent.',
  'salaryQuiz.badge': 'Viral Quiz',
  'salaryQuiz.title': 'What do people earn in Ticino? 🇨🇭',
  'salaryQuiz.subtitle': '3 questions: what people working in your sector earn',
@@ -3389,7 +3389,7 @@ Rules:
  'seoContent.confronti.check1': 'LAMal: 14 health insurers compared, FOPH 2027 premiums for adults from 26 living in Italy, without accident cover, from CHF 306.90/month',
  'seoContent.confronti.check2': 'Real-time CHF-EUR exchange rate via API',
  'seoContent.confronti.check3': 'Cost of living comparison across 50+ Swiss and Italian cities',
- 'seoContent.confronti.check4': 'Over 4,000 job offers in {canton} updated weekly',
+ 'seoContent.confronti.check4': 'Job offers in {canton} updated every day',
  'seoContent.confronti.check5': 'Bank account and mortgage rate comparison for cross-border workers',
 
  'seoContent.fisco.title': 'Taxes and Fiscal Topics for Cross-Border Workers',
@@ -3449,7 +3449,7 @@ Rules:
  'seoContent.stats.feature3.title': 'Exchange trends',
  'seoContent.stats.feature3.desc': 'Historical trends of the CHF-EUR exchange rate.',
  'seoContent.stats.check1': '79,000 daily cross-border commuters tracked (FSO, Q4 2025)',
- 'seoContent.stats.check2': 'Over 4,000 {canton} job offers tracked weekly',
+ 'seoContent.stats.check2': '{canton} job offers counted every day',
  'seoContent.stats.check3': 'Salary statistics by sector and canton',
  'seoContent.stats.check4': 'Historical CHF-EUR exchange trends and community data',
 
