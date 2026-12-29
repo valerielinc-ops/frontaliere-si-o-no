@@ -338,6 +338,7 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
       ...(deadline ? { deadline, validThrough: deadline, validThroughSource: 'source' } : {}),
       url: pdfUrl,
       ...(applyUrl ? { applyUrl } : {}),
+      // Same value as `externalId` above: consumers accept the evidence only when the two match.
       ...(officialApplicationEvidenceId ? { officialApplicationEvidenceId } : {}),
       ...(APPLICATION_DELIVERY_TYPES.has(deliveryType) ? { officialNoticeApplicationDelivery: deliveryType } : {}),
       source: `${FOGLIO_UFFICIALE_TI_NAME}; avviso ${normalizeSpace(meta.publicationNumber || id)}; PDF firmato, fa fede`,

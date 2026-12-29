@@ -1112,6 +1112,8 @@ export function normalizeIncomingJob(raw: any): JobListing {
  // Static SEO and runtime JSON-LD must both use the crawler's raw domain.
  companyDomain: rawCompanyDomain || undefined,
  applyUrl: rawApplyUrl || undefined,
+  // The notice identity travels with its evidence ID: the destination resolver
+  // accepts the reviewed evidence only when the two values are the same.
   externalId: String(raw?.externalId || '').trim() || undefined,
   officialApplicationEvidenceId: String(raw?.officialApplicationEvidenceId || '').trim() || undefined,
   officialNoticeApplicationDelivery: String(raw?.officialNoticeApplicationDelivery || '').trim() || undefined,
