@@ -1272,6 +1272,8 @@ describe('Swiss job titles from the sector audit', () => {
     ['home with its residents', 'Pflegefachperson HF', 'Stiftung Lindenhalde', 'In unserem Alterszentrum betreust du 60 Bewohnerinnen und Bewohner.'],
     ['nursing home, residents as a verb form', 'Koch EFZ', 'Haus am Bach', 'Du kochst für die Bewohnenden unseres Pflegeheims.'],
     ['French acronym', 'Infirmier', 'Fondation du Parc', 'Au sein de notre EMS, vous accompagnez les résidents au quotidien.'],
+    ['hospitality employer', 'Cuisinier', 'Esempio Hospitality Group', 'Dans cet EMS, les résidents mangent sur place.'],
+    ['French workplace, residents in the next sentence', 'Gestionnaire en intendance', 'Réseau Santé Esempio', 'Pour le service de gériatrie de l’EMS du village. Veiller au confort des résidents.'],
     ['French inclusive plural', 'Aide-soignant-e', 'Fondation du Parc', "Vous travaillez en EMS auprès des résident·e·s."],
     ['English text', 'Registered nurse', 'Lakeside Care', 'You look after the residents of our nursing home.'],
     ['Italian home named in the text', 'Cuoco', 'Comune di Montescuro', 'Assunzione presso la casa per anziani comunale.'],
@@ -1284,6 +1286,8 @@ describe('Swiss job titles from the sector audit', () => {
   it.each([
     ['electronics manufacturing', 'Supplier Quality Engineer', 'Elettronica Esempio SA', 'You manage our EMS suppliers for PCBA and cables.'],
     ['energy management system', 'Project Engineer', 'Batterie Esempio SA', 'Interfaces between PCS, EMS/SCADA and auxiliary systems. Open to residents of Switzerland.'],
+    ['inspection of many institutions', 'Inspecteur en santé', 'Canton Esempio', 'Surveillance des institutions (soins à domicile, EMS, entreprises). Un système de santé pour les résidents du canton.'],
+    ['energy system next to a sentence on residents', 'Électricien', 'Alpina', 'Nous accompagnons les résidents. Le système EMS gère l’énergie.'],
     ['village', 'Pizzaiolo', 'Kurier Esempio', 'Dein Arbeitsort ist Domat/Ems.'],
     ['caterer that serves homes', 'Kommissionierer', 'Menü Esempio AG', 'Wir beliefern Schulen und Pflegeheime.'],
     ['home-care service of a foundation', 'Pflegefachperson HF', 'Spitex Esempio', 'Die Spitex gehört zur Stiftung Alterszentrum.'],

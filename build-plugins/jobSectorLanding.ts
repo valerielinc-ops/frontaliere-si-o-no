@@ -838,11 +838,15 @@ const CATEGORY_SECTOR_HUBS = new Map<string, SectorHubKey>([
 // Elderly-care words also turn up in ads of hospitals, home-care services and
 // suppliers, next to "we also run" or "you will visit".
 const CARE_HOME_RESIDENTS = /bewohn(?:er|end)|(?<!\p{L})(?:r[ée]sident[·.-]?e?[·.-]?s|residenti)(?!\p{L})/iu;
-const HOSPITAL_EMPLOYER = /spit[aä]l|hospital|h[ôo]pita|ospedal|klinik|clini(?:que|c)|psychiatr|\bchuv\b|\bswiss medical network\b/i;
+const HOSPITAL_EMPLOYER = /spit[aä]l|hospital(?!ity)|h[ôo]pita|ospedal|klinik|clini(?:que|c)|psychiatr|\bchuv\b|\bswiss medical network\b/i;
 // "EMS" is a care home in French only: elsewhere it is an electronics
 // manufacturer, an energy management system, a chemical company or a village.
+// So the French text must name the residents, either in the sentence of the
+// acronym or next to a workplace written as "notre EMS", "en EMS", "l'EMS".
 const FRENCH_RESIDENTS = /(?<!\p{L})résident[·.-]?e?[·.-]?s(?!\p{L})/iu;
+const SENTENCE = /[^.!?;\n]+(?:[.!?;\n]+|$)/g;
 const EMS_ACRONYM = /(?<![-\p{L}\p{N}_])ems(?![-\p{L}\p{N}_])/giu;
+const EMS_NOT_A_WORKPLACE = /(?<![-\p{L}\p{N}_])(?<!(?<!\p{L})(?:(?:notre|nos|cet|en|dans un)\s+|l['’]\s*))ems(?![-\p{L}\p{N}_])/giu;
 
 /**
  * True when the text of an ad places the job in a home for the elderly.
@@ -856,7 +860,9 @@ const EMS_ACRONYM = /(?<![-\p{L}\p{N}_])ems(?![-\p{L}\p{N}_])/giu;
 function describesCareHome(text: string, company: string): boolean {
   if (NAMED_CARE_HOME.test(text)) return true;
   if (!CARE_HOME_RESIDENTS.test(text) || HOSPITAL_EMPLOYER.test(company)) return false;
-  const words = FRENCH_RESIDENTS.test(text) ? text : text.replace(EMS_ACRONYM, ' ');
+  const words = FRENCH_RESIDENTS.test(text)
+    ? text.replace(SENTENCE, (sentence) => (FRENCH_RESIDENTS.test(sentence) ? sentence : sentence.replace(EMS_NOT_A_WORKPLACE, ' ')))
+    : text.replace(EMS_ACRONYM, ' ');
   return SECTOR_MATCHERS['case-anziani'].test(words) || SECTOR_TITLE_ADDITIONS['case-anziani']!.test(words);
 }
 
