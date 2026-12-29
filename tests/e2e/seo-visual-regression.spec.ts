@@ -235,6 +235,7 @@ for (const c of CASES) {
     // even if a future case's readySelector under-specifies readiness.
     await waitForNoAboveFoldSkeletons(page, page.viewportSize()?.height ?? 800);
     if (c.hiddenSelectors) {
+      await waitForRequiredMaskSelectors(page, c.hiddenSelectors);
       await page.addStyleTag({ content: `${c.hiddenSelectors.join(', ')} { display: none !important; }` });
     }
     // Brief settle: wait for layout shift to stabilize after font load.
