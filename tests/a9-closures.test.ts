@@ -94,6 +94,7 @@ describe('the A9 panel', () => {
     expect(text(renderA9Closures(file, 'en', today))).toContain('Closed between Como Centro and Chiasso, towards Chiasso (roadworks)');
     expect(text(renderA9Closures(file, 'de', today))).toContain('Gesperrt zwischen Como Centro und Chiasso, Richtung Chiasso (Bauarbeiten)');
     expect(text(renderA9Closures(file, 'fr', today))).toContain('Tronçon fermé entre Como Centro et Chiasso, en direction de Chiasso (travaux)');
+    expect(text(renderA9Closures(file, 'fr', today))).toMatch(/Du lundi 11 janvier 2027.*au mardi 12 janvier 2027/u);
     for (const locale of BORDER_WAIT_LOCALES) {
       expect(renderA9Closures(file, locale, today)).toContain('href="https://www.autostrade.it/it/previsioni"');
     }

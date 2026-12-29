@@ -36,7 +36,7 @@ export const COLLECTION_PAGE_TRANSLATIONS: BasicLocaleMap = {
  "Comuni Italiani di Frontiera": {
  en: { name: "Italian Border Municipalities", description: "List of Italian municipalities in the border zone with Switzerland" },
  de: { name: "Italienische Grenzgemeinden", description: "Liste der italienischen Gemeinden im Grenzgebiet zur Schweiz" },
- fr: { name: "Communes frontalieres italiennes", description: "Liste des communes italiennes dans la zone frontaliere avec la Suisse" }
+ fr: { name: "Communes frontalières italiennes", description: "Liste des communes italiennes dans la zone frontalière avec la Suisse" }
  },
  "Comparatori Servizi Frontalieri": {
  en: { name: "Cross-Border Worker Service Comparators", description: "Comparison tools for essential services for cross-border workers" },
@@ -113,7 +113,7 @@ export const ITEM_LIST_TRANSLATIONS: ItemListLocaleMap = {
  "Operatori Mobili": { en: "Mobile Operators", de: "Mobilfunkanbieter", fr: "Operateurs mobiles" },
  "Assicurazioni Sanitarie LAMal": { en: "LAMal Health Insurance", de: "LAMal Krankenversicherungen", fr: "Assurance maladie LAMal" },
  "Confronto Banche CH-IT": { en: "CH-IT Bank Comparison", de: "Bankenvergleich CH-IT", fr: "Comparaison banques CH-IT" },
- "Spesa Transfrontaliera": { en: "Cross-Border Shopping", de: "Grenzueberschreitender Einkauf", fr: "Courses transfrontalieres" },
+ "Spesa Transfrontaliera": { en: "Cross-Border Shopping", de: "Grenzueberschreitender Einkauf", fr: "Courses transfrontalières" },
  "Costo della Vita": { en: "Cost of Living", de: "Lebenshaltungskosten", fr: "Cout de la vie" },
  "Confronto Offerte Lavoro": { en: "Job Offer Comparison", de: "Vergleich von Stellenangeboten", fr: "Comparaison d'offres d'emploi" },
  "Bonus Ristrutturazione": { en: "Renovation Bonus", de: "Renovierungsbonus", fr: "Bonus de renovation" }
@@ -148,7 +148,7 @@ export const ITEM_LIST_TRANSLATIONS: ItemListLocaleMap = {
  "Primo Giorno di Lavoro": { en: "First Day at Work", de: "Erster Arbeitstag", fr: "Premier jour de travail" },
  "Trasferire Auto in Svizzera": { en: "Transferring Your Car to Switzerland", de: "Auto in die Schweiz ueberfuehren", fr: "Transferer votre voiture en Suisse" },
  "Disoccupazione Transfrontaliera": { en: "Cross-Border Unemployment", de: "Grenzueberschreitende Arbeitslosigkeit", fr: "Chomage transfrontalier" },
- "Mappa Comuni di Frontiera": { en: "Border Municipalities Map", de: "Karte der Grenzgemeinden", fr: "Carte des communes frontalieres" },
+ "Mappa Comuni di Frontiera": { en: "Border Municipalities Map", de: "Karte der Grenzgemeinden", fr: "Carte des communes frontalières" },
  "Costo Auto Pendolare": { en: "Commuter Car Cost", de: "Kosten fuer Pendlerauto", fr: "Cout de la voiture pour navetteurs" }
  }
  },
@@ -196,7 +196,7 @@ export const ITEM_LIST_TRANSLATIONS: ItemListLocaleMap = {
  "Scuole Svizzera Italiana": { en: "Italian-Swiss Schools", de: "Italienischsprachige Schweizer Schulen", fr: "Ecoles de Suisse italienne" },
  "Attrazioni Ticino": { en: "Ticino Attractions", de: "Tessiner Attraktionen", fr: "Attractions du Tessin" },
  "Confronta Asili Nido": { en: "Compare Nurseries", de: "Kitas vergleichen", fr: "Comparer les creches" },
- "Comuni di Frontiera": { en: "Border Municipalities", de: "Grenzgemeinden", fr: "Communes frontalieres" }
+ "Comuni di Frontiera": { en: "Border Municipalities", de: "Grenzgemeinden", fr: "Communes frontalières" }
  }
  },
  de: { name: "Leitfaeden zum Leben im Tessin", children: {} },
@@ -205,7 +205,7 @@ export const ITEM_LIST_TRANSLATIONS: ItemListLocaleMap = {
  "Comuni Italiani di Frontiera": {
  en: { name: "Italian Border Municipalities", description: "List of Italian municipalities in the border zone with Switzerland" },
  de: { name: "Italienische Grenzgemeinden", description: "Liste der italienischen Gemeinden im Grenzgebiet zur Schweiz" },
- fr: { name: "Communes frontalieres italiennes", description: "Liste des communes italiennes dans la zone frontaliere avec la Suisse" }
+ fr: { name: "Communes frontalières italiennes", description: "Liste des communes italiennes dans la zone frontalière avec la Suisse" }
  },
  "Scuole in Ticino per Frontalieri": {
  en: { name: "Schools in Ticino for Cross-Border Workers", description: "Complete list of schools in Canton Ticino: nurseries, kindergartens, primary, middle and secondary schools" },

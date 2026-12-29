@@ -63,7 +63,7 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
   });
 
   it('keeps every localized guide sibling intent-specific in static metadata', () => {
-    expect(GUIDE_LOCALE_SEO_SOURCE_PATHS).toHaveLength(10);
+    expect(GUIDE_LOCALE_SEO_SOURCE_PATHS).toHaveLength(11);
 
     for (const locale of ['en', 'de', 'fr']) {
       for (const sourcePath of GUIDE_LOCALE_SEO_SOURCE_PATHS) {
