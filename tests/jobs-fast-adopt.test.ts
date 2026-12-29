@@ -20,6 +20,8 @@ import {
   recordFastPublishAdoptionMisses,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
 import {
+  dryRunParityStrategy,
+  hasCompleteDryRunAdoptionProof,
   isSameFastJobPage,
   selectProvenDryRunParitySample,
 } from "../scripts/publish-jobs-fast.mjs";
@@ -340,5 +342,24 @@ describe("dry-run parity sampling follows adoption proof", () => {
     expect(() => selectProvenDryRunParitySample(partialReceipt, ["partial"])).toThrow(
       "[jobs-fast] dry-run adoption found no identical live offer for byte-parity sampling",
     );
+  });
+
+  it("rejects a substituted route even when page count and locale coverage match", () => {
+    const expectedPages = ["it", "en", "de", "fr"].map((locale) => ({
+      locale,
+      path: `/${locale}/expected/`,
+    }));
+    const renderedPages = expectedPages.map((page) =>
+      page.locale === "fr" ? { ...page, path: "/fr/replacement/" } : page,
+    );
+    expect(
+      hasCompleteDryRunAdoptionProof(expectedPages, renderedPages, renderedPages),
+    ).toBe(false);
+  });
+
+  it("keeps ordinary dry runs on the live-sample parity path when adoption is disabled", () => {
+    expect(dryRunParityStrategy(true, false)).toBe("live-sample");
+    expect(dryRunParityStrategy(true, true)).toBe("adoption-proof");
+    expect(dryRunParityStrategy(false, true)).toBe("off");
   });
 });

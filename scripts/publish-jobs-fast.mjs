@@ -249,6 +249,15 @@ async function fetchLiveText(url, { allowMissing = false, redirect = "follow" } 
   return response.text();
 }
 
+async function fetchLiveStatus(url) {
+  const response = await fetch(url, {
+    method: "GET",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    headers: buildFastLaneRequestHeaders("text/html"),
+  });
+  return response.status;
+}
+
 function extractAttr(tag, name) {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
   return (
@@ -1073,6 +1082,30 @@ export function isSameFastJobPage(live, rendered, expectedRelatedHrefs) {
   return comparison.relatedMatchesPlan && comparison.live === comparison.rendered;
 }
 
+export function dryRunParityStrategy(dryRun, adoptionEnabled) {
+  if (!dryRun) return "off";
+  return adoptionEnabled ? "adoption-proof" : "live-sample";
+}
+
+const dryRunParityPageKey = ({ locale, path }) => JSON.stringify([locale, path]);
+
+export function hasCompleteDryRunAdoptionProof(expectedPages, renderedPages, identicalPages) {
+  if (!expectedPages.length || expectedPages.length !== renderedPages.length) return false;
+  const expectedKeys = new Set(expectedPages.map(dryRunParityPageKey));
+  const renderedKeys = new Set(renderedPages.map(dryRunParityPageKey));
+  const identicalKeys = new Set(identicalPages.map(dryRunParityPageKey));
+  return expectedKeys.size === expectedPages.length &&
+    renderedKeys.size === renderedPages.length &&
+    identicalKeys.size === identicalPages.length &&
+    expectedKeys.size === renderedKeys.size &&
+    [...expectedKeys].every((key) => renderedKeys.has(key)) &&
+    renderedKeys.size === identicalKeys.size &&
+    [...renderedKeys].every((key) => identicalKeys.has(key)) &&
+    LOCALES.every((locale) =>
+      expectedPages.some((page) => page.locale === locale) &&
+      renderedPages.some((page) => page.locale === locale));
+}
+
 /** Select only an offer whose every locale page was already proved identical by adoption. */
 export function selectProvenDryRunParitySample(receipt, provenIds) {
   for (const id of provenIds) {
@@ -1781,6 +1814,55 @@ async function publishNewJobsSitemap({
       `[jobs-fast] new-jobs sitemap NOT updated (batch unaffected, next full publish rewrites it): ${error?.message || error}`,
     );
   }
+}
+
+async function selectLiveParitySample(
+  validJobs,
+  pendingIds,
+  helpers,
+  pathOwners,
+) {
+  const { buildCanonicalJobDetailPath, resolveJobCanton } = helpers;
+  let tried = 0;
+  for (const job of validJobs) {
+    const id = stableJobId(job);
+    if (!id || pendingIds.has(id)) continue;
+    const canton = resolveJobCanton(job);
+    const ownedLocales = LOCALES.filter(
+      (locale) =>
+        pathOwners.get(
+          activeJobPathOwnerKey(
+            canton,
+            locale,
+            localizedActiveJobSlug(job, locale),
+          ),
+        ) === job,
+    );
+    if (ownedLocales.length !== LOCALES.length) continue;
+    try {
+      let allLive = true;
+      for (const locale of LOCALES) {
+        const route = buildCanonicalJobDetailPath(
+          locale,
+          job,
+          localizedActiveJobSlug(job, locale),
+          canton,
+        );
+        if ((await fetchLiveStatus(BASE_URL + route)) !== 200) {
+          allLive = false;
+          break;
+        }
+      }
+      if (allLive) return { id };
+    } catch {
+      // The bounded scan moves to the next candidate; no partial publish follows a failed parity check.
+    }
+    tried += 1;
+    if (tried >= 30) break;
+  }
+  throw new Error(
+    "[jobs-fast] no already-live active offer is available for byte-parity sampling",
+  );
 }
 
 export function estimateFastBatchPages(candidates, pageCountForId, planHubUpdates) {
@@ -2603,6 +2685,41 @@ export async function runJobsFastPublish({
   });
   discovered.length = 0;
   const adoptionMode = liveAdoptionMode(process.env, { dryRun });
+  const parityStrategy = dryRunParityStrategy(dryRun, adoptionMode.enabled);
+  let paritySample = null;
+  if (parityStrategy === "live-sample") {
+    paritySample = await selectLiveParitySample(
+      validJobs,
+      new Set([...pendingIds, ...waitingForCantonHandoff]),
+      pagePlanHelpers,
+      fullBuildPathOwners,
+    );
+    if (!candidates.some((candidate) => candidate.id === paritySample.id)) {
+      const sampleCandidate = validJobs.find(
+        (job) => stableJobId(job) === paritySample.id,
+      );
+      if (!sampleCandidate)
+        throw new Error(
+          "[jobs-fast] parity sample disappeared from the active corpus",
+        );
+      const sample = { id: paritySample.id, hash: "", previousPaths: [], job: sampleCandidate };
+      const samplePagePlan = buildFastLaneExpectedPagePlan(
+        validJobs,
+        [paritySample.id],
+        pagePlanHelpers,
+        fullBuildPathOwners,
+      );
+      const pageCountWithSample = (id) => id === sample.id
+        ? samplePagePlan.pagesById.get(id).length
+        : detailPagesForId(id);
+      while (candidates.length > 0 && estimateFastBatchPages(
+        [...candidates, sample], pageCountWithSample, plannedHubs,
+      ) > MAX_FILLED_PAGES_PER_RUN) {
+        candidates.pop();
+      }
+      candidates.push(sample);
+    }
+  }
   const adoptionCandidates = adoptionMode.enabled
     ? selectAdoptionCandidates(ready, {
         excludeIds: new Set(candidates.map((candidate) => candidate.id)),
@@ -2611,7 +2728,7 @@ export async function runJobsFastPublish({
     : [];
 
   const sitemapOnly = candidates.length === 0;
-  if (sitemapOnly && dryRun && adoptionCandidates.length === 0) {
+  if (sitemapOnly && parityStrategy === "adoption-proof" && adoptionCandidates.length === 0) {
     console.log(
       `[jobs-fast] dry-run adoption has no candidate available to prove byte parity; candidates=${discoveredCount}`,
     );
@@ -2740,7 +2857,7 @@ export async function runJobsFastPublish({
         throw Object.assign(error, { failClosed: !error.offerId });
       }
       return rendered;
-    }, undefined, {
+    }, paritySample?.id, {
       routesForId: (id) => (expectedPagePlan.pagesById.get(id) || []).map((page) => page.path),
       onDefect: (failed) => defects.defer(failed, "render-failed"),
       onUnproven: () => defects.undoSaved("no-render-passed"),
@@ -2757,7 +2874,14 @@ export async function runJobsFastPublish({
         "[jobs-fast] jobs SEO renderer did not publish the full-build sitemap allowlist; refusing previous-route removals",
       );
     }
-    const actualBatchIds = candidates.map((candidate) => candidate.id);
+    const actualBatchIds = candidates
+      .filter(
+        (candidate) =>
+          !paritySample ||
+          candidate.id !== paritySample.id ||
+          discoveredIds.has(candidate.id),
+      )
+      .map((candidate) => candidate.id);
     const estimatedPageCount = estimateFastBatchPages(
       candidates, (id) => finalPagePlan.pagesById.get(id).length, plannedHubs,
     );
@@ -2830,21 +2954,21 @@ export async function runJobsFastPublish({
             const offloaded = prepareOffloadedPages(rootDir, rendered.pages, adoptDist, path.join(tempDir, "adopt-stage"));
             const listed = extractSitemapUrls(listedJobsXml);
             const pagesById = Map.groupBy(rendered.pages, ({ id }) => id);
-            const identicalPathsById = new Map();
+            const identicalPagesById = new Map();
             // A few examples per run: without them a low match rate cannot be explained.
             let examples = 0;
             const renderedForParity = { receipt: rendered, offloadedDist: offloaded };
             finishDryRunAdoptionParityProof = () => {
               const provenIds = adoptionCandidates
                 .filter(({ id }) => {
-                  const pages = pagesById.get(id) || [];
-                  const expectedPageCount = (discoveredPagePlan.pagesById.get(id) || []).length;
-                  const matchedPaths = identicalPathsById.get(id) || new Set();
-                  return pages.length > 0 &&
-                    pages.length === expectedPageCount &&
-                    matchedPaths.size === pages.length &&
-                    pages.every((page) => matchedPaths.has(page.path)) &&
-                    LOCALES.every((locale) => pages.some((page) => page.locale === locale));
+                  const expectedPages = discoveredPagePlan.pagesById.get(id) || [];
+                  const renderedPages = pagesById.get(id) || [];
+                  const identicalPages = identicalPagesById.get(id) || [];
+                  return hasCompleteDryRunAdoptionProof(
+                    expectedPages,
+                    renderedPages,
+                    identicalPages,
+                  );
                 })
                 .map(({ id }) => id);
               return { ...renderedForParity, provenIds };
@@ -2869,9 +2993,9 @@ export async function runJobsFastPublish({
                 const expected = fs.readFileSync(routeToDistFile(offloaded, page.path), "utf8");
                 const same = isSameFastJobPage(live, expected, page.relatedHrefs);
                 if (same) {
-                  const matchedPaths = identicalPathsById.get(page.id) || new Set();
-                  matchedPaths.add(page.path);
-                  identicalPathsById.set(page.id, matchedPaths);
+                  const matchedPages = identicalPagesById.get(page.id) || [];
+                  matchedPages.push({ locale: page.locale, path: page.path });
+                  identicalPagesById.set(page.id, matchedPages);
                 }
                 if (!same && examples < 5) {
                   examples += 1;
@@ -2883,7 +3007,7 @@ export async function runJobsFastPublish({
             };
           },
         });
-        if (dryRun && finishDryRunAdoptionParityProof) {
+        if (parityStrategy === "adoption-proof" && finishDryRunAdoptionParityProof) {
           dryRunAdoptionParity = finishDryRunAdoptionParityProof();
         }
         return adoption?.recorded || 0;
@@ -2954,24 +3078,28 @@ export async function runJobsFastPublish({
       await prepareHubUpdates();
       stampScopePages();
       await adoptLivePages();
-      if (!dryRunAdoptionParity) {
-        throw new Error(
-          "[jobs-fast] dry-run adoption produced no parity evidence; refusing byte-parity verification",
+      if (parityStrategy === "adoption-proof") {
+        if (!dryRunAdoptionParity) {
+          throw new Error(
+            "[jobs-fast] dry-run adoption produced no parity evidence; refusing byte-parity verification",
+          );
+        }
+        paritySample = selectProvenDryRunParitySample(
+          dryRunAdoptionParity.receipt,
+          dryRunAdoptionParity.provenIds,
         );
+        await verifyDryRunParity(
+          dryRunAdoptionParity.receipt,
+          [paritySample.id],
+          paritySample,
+          dryRunAdoptionParity.offloadedDist,
+          tempDir,
+        );
+      } else {
+        await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
       }
-      const paritySample = selectProvenDryRunParitySample(
-        dryRunAdoptionParity.receipt,
-        dryRunAdoptionParity.provenIds,
-      );
-      await verifyDryRunParity(
-        dryRunAdoptionParity.receipt,
-        [paritySample.id],
-        paritySample,
-        dryRunAdoptionParity.offloadedDist,
-        tempDir,
-      );
       console.log(
-        `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=1 pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
+        `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
       );
       return {
         outcome: "dry-run-clean",
