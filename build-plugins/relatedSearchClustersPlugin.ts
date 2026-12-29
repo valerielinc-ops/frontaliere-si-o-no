@@ -2203,6 +2203,42 @@ export function filterAndDedupeCandidates(all: CandidateEntry[]): CandidateEntry
   return Array.from(bySlug.values());
 }
 
+const CLOSING_BRACKET: Readonly<Record<string, string>> = { '(': ')', '[': ']' };
+
+/**
+ * Harvested terms are cut on token boundaries, so one in 65 starts or ends
+ * inside a bracket: "Senior physician (80%", "Infirmière diplômée a)". Close
+ * an opened bracket before the one around it closes, drop an empty one and
+ * drop the orphan closing side.
+ */
+export function balanceBrackets(term: string): string {
+  let out = '';
+  const opened: number[] = [];
+  const closeInnermost = (): void => {
+    const at = opened.pop()!;
+    const inside = out.slice(at + 1);
+    out = !inside.trim() || /^\s/.test(inside)
+      ? `${out.slice(0, at)}${inside}`
+      : `${out.trimEnd()}${CLOSING_BRACKET[out[at]]}`;
+  };
+  for (const char of term) {
+    if (CLOSING_BRACKET[char]) opened.push(out.length);
+    if (char !== ')' && char !== ']') {
+      out += char;
+      continue;
+    }
+    if (!opened.some((at) => CLOSING_BRACKET[out[at]] === char)) {
+      out = out.replace(/\s\p{L}{1,2}$/u, '');
+      continue;
+    }
+    while (CLOSING_BRACKET[out[opened.at(-1)!]] !== char) closeInnermost();
+    opened.pop();
+    out += char;
+  }
+  while (opened.length) closeInnermost();
+  return out.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Displayed keyword for a candidate: the harvested sample term with the
  * detected city and any leaked literal markdown stripped.
@@ -2224,7 +2260,7 @@ export function clusterKeywordFromCandidate(
   // descriptions into the harvested sample term BEFORE it flows into the
   // displayed keyword (H1, title, hub link, intro, JSON-LD). The slug stays
   // `candidate.slug` (already markdown-free), so canonical URLs are unaffected.
-  const keyword = stripLiteralMarkdown(stripCityFromKeyword(sampleTerm, city));
+  const keyword = balanceBrackets(stripLiteralMarkdown(stripCityFromKeyword(sampleTerm, city)));
   if (!keyword) return null;
   return { city, keyword };
 }
@@ -4323,7 +4359,7 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
     ? copy.publicTender.h1(publicTenderCity, clusterMatchingJobCount(ctx))
     : clusterMatchingJobCount(ctx) === 0
       ? `${headline}${regionPart} — ${copy.alertCta}`
-      : `${headline} — ${clusterMatchingJobCount(ctx)} ${copy.jobsHeading.toLowerCase()}${regionPart}`;
+      : `${headline} — ${copy.openCount(clusterMatchingJobCount(ctx))}${regionPart}`;
 
   // Top companies / cities for the search-query intro paragraph (used by
   // `renderSearchQueryIntro` to vary opening framing per page).
