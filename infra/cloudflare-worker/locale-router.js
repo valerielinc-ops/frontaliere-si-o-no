@@ -55,6 +55,7 @@
  *   their versioned release key comes from edge/sections/registry.json.
  */
 
+import historicalRouteSeeds from '../../data/job-historical-routes.json' with { type: 'json' };
 import { hasOffensiveTerm } from '../../scripts/lib/offensive-term-guard.mjs';
 import { JOB_CANON_VACANCY_SHARD_PROOF, readJobCanonVacancyProof, verifyOriginBodyStream } from './job-canon-vacancy-proof.js';
 import { WEEKLY_EMPLOYERS_LEGACY_REDIRECTS } from '../../build-plugins/shared/weeklyEmployersRoutes.mjs';
@@ -1609,10 +1610,11 @@ async function fetchJobCanonMap(slug, buildId) {
     });
     if (resp.status === 404 || resp.status === 410) return { kind: 'missing' };
     if (!resp.ok) return { kind: 'unavailable', failure: httpStatusFailure(resp) };
-    const map = await resp.json();
+    const bytes = await resp.arrayBuffer();
+    const map = JSON.parse(new TextDecoder().decode(bytes));
     if (!isPlainObject(map)) return { kind: 'unavailable', failure: { cause: 'invalid-shape' } };
     logJobCanonV2Success();
-    return { kind: 'map', map };
+    return { kind: 'map', map, bytes };
   } catch (error) {
     return { kind: 'unavailable', failure: verificationFailure(error, controller.signal) };
   } finally {
@@ -1718,34 +1720,34 @@ async function getHistoricalRouteManifest(buildId) {
   return files;
 }
 
-async function recoverHistoricalJobRoute(url, route, requestMap) {
-  const match = JOB_DETAIL_RE.exec(url.pathname);
-  if (!match || match[2] || !route || route.section === 'svizzera') return null;
-  const slug = match[1];
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || COMPANY_PREFIX_RE.test(slug)) return null;
-  const source = `${route.prefix}/${slug}/`;
-  if (url.pathname !== source) return null;
+// Only the attested backfill can supersede an existing origin response.
+// New historical sources use the exact claim on the existing 404 recovery path.
+const HISTORICAL_PREFLIGHT_PATHS = new Set(historicalRouteSeeds.routes.map(({ path }) => path));
+
+async function recoverSeededHistoricalJobRoute(url, route, requestMap) {
+  if (!route || !HISTORICAL_PREFLIGHT_PATHS.has(url.pathname)) return null;
+  const marker = await fetchJobRecoveryMarker(requestMap);
+  requestMap.marker = marker;
+  if (marker.kind !== 'available') return null;
+  const slug = JOB_DETAIL_RE.exec(url.pathname)?.[1];
+  if (!slug) return null;
+  const result = await fetchJobCanonMapForRequest(slug, marker.buildId, requestMap);
+  return historicalJobRouteRedirect(url, url.pathname, slug, route, marker.buildId, result);
+}
+
+async function historicalJobRouteRedirect(url, source, slug, route, buildId, result) {
+  const entry = result.map?.[slug];
+  if (!isPlainObject(entry?.exactRoutes) || !Object.hasOwn(entry.exactRoutes, source)
+    || Object.hasOwn(entry.exactVacancyRedirects ?? {}, source)) return null;
+  if (!route || route.section === 'svizzera' || source !== `${route.prefix}/${slug}/`
+    || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || COMPANY_PREFIX_RE.test(slug)) return null;
   try {
-    const marker = await fetchJobRecoveryMarker(requestMap);
-    requestMap.marker = marker;
-    if (marker.kind !== 'available') return null;
-    const { buildId } = marker;
     const file = jobCanonV2ShardKey(slug) + '.json';
     const spec = (await getHistoricalRouteManifest(buildId))?.get(file);
-    if (!spec) return null;
-    const endpoint = jobCanonMapUrl('/job-canon/v2/' + file, buildId);
-    const response = await fetch(endpoint.href, {
-      signal: AbortSignal.timeout(MAP_FETCH_TIMEOUT_MS),
-      cf: publicOriginCacheOptions(JOB_CANON_CACHE_TTL),
-    });
-    if (!response.ok) return null;
-    const bytes = await response.arrayBuffer();
-    if (bytes.byteLength !== spec.bytes) return null;
+    const bytes = result.bytes;
+    if (!spec || bytes.byteLength !== spec.bytes) return null;
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
     if (Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('') !== spec.sha256) return null;
-    const entry = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))?.[slug];
-    if (!isPlainObject(entry?.exactRoutes) || !Object.hasOwn(entry.exactRoutes, source)
-      || Object.hasOwn(entry.exactVacancyRedirects ?? {}, source)) return null;
     const claim = entry.exactRoutes[source];
     if (!isPlainObject(claim) || Object.keys(claim).length !== 5 || claim.buildId !== buildId
       || claim.locale !== route.locale || typeof claim.ownerId !== 'string'
@@ -1992,6 +1994,10 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
   // deploy) or a missing per-locale prefix → null, so we never 301 cross-locale.
   if (!entry || typeof entry !== 'object') return CANTON_DRIFT_CANONICAL_NULL;
   const exactPath = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
+  if (!m[2] && Object.hasOwn(entry.exactRoutes ?? {}, exactPath)) {
+    const recovered = await historicalJobRouteRedirect(url, exactPath, slug, matchSection(exactPath), buildId, mapResult);
+    return recovered ?? aliasVerificationUnavailable(url, 'job-canon-historical-route', {});
+  }
   const exactTarget = exactJobCanonVacancyTarget(entry, exactPath, slug, locale);
   if (exactTarget !== undefined) {
     const probe = {};
@@ -5428,7 +5434,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
   // Share the marker and settled v2 reads across exact and ordinary recovery.
   const jobCanonRequestMap = {};
   if (isRead && !articleSection) {
-    const historical = await recoverHistoricalJobRoute(url, sectionRoute, jobCanonRequestMap);
+    const historical = await recoverSeededHistoricalJobRoute(url, sectionRoute, jobCanonRequestMap);
     if (historical) return historical;
   }
   const upstream = documentOriginUrl(request.url);

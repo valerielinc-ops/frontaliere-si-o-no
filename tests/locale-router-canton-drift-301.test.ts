@@ -20,6 +20,7 @@ import { resolve } from 'node:path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, { jobCanonTarget, jobCanonV2ShardKey, resetJobRecoveryMemosForTests } from '../infra/cloudflare-worker/locale-router.js';
+import historicalRouteSeeds from '../data/job-historical-routes.json';
 import { jobSlugShardKey } from '../services/jobSlugShards';
 
 const APEX = 'https://frontaliereticino.ch';
@@ -511,7 +512,7 @@ describe('locale-router canton-drift 301', () => {
 
   it('coalesces an unavailable marker refresh and serves concurrent canonical GET and HEAD from origin', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    const canonical = '/cerca-lavoro-argovia/canonical-outage-listing/';
+    const canonical = historicalRouteSeeds.routes[0].path;
     let markerAttempts = 0;
     const originMethods: string[] = [];
     let reportMarkerStarted!: () => void;
@@ -1248,15 +1249,16 @@ it('requires exact vacancy custody for both slash forms despite an old legacy ca
 });
 
 it('activates an exact historical redirect only once the CDN marker and current target agree', async () => {
-  const slug = 'employment-listing';
-  const source = '/cerca-lavoro-giura/' + slug + '/';
+  const { path: source, ownerId, sourcePostingUrlHref } = historicalRouteSeeds.routes[0];
+  const slug = source.split('/').at(-2)!;
   const target = '/cerca-lavoro-argovia/' + slug + '/';
-  const ownerId = 'listing-owner';
+  const futureSource = '/cerca-lavoro-berna/' + slug + '/';
   const buildId = '1002';
   const file = jobCanonV2ShardKey(slug) + '.json';
   const entry = {
     [slug]: { exactRoutes: {
-      [source]: { target, locale: 'it', buildId, ownerId, sourcePostingUrlHref: 'https://jobs.example.test/owner' },
+      [source]: { target, locale: 'it', buildId, ownerId, sourcePostingUrlHref },
+      [futureSource]: { target, locale: 'it', buildId, ownerId, sourcePostingUrlHref },
     } },
   };
   const shard = JSON.stringify(entry);
@@ -1266,6 +1268,8 @@ it('activates an exact historical redirect only once the CDN marker and current 
   let shardAvailable = true;
   let targetState = 'missing';
   let sourceRequests = 0;
+  let v2Requests = 0;
+  let futureOriginStatus = 200;
   class FixtureRewriter {
     handlers: Array<[string, { element?: (node) => void; text?: (node) => void }]> = [];
     on(selector, handler) { this.handlers.push([selector, handler]); return this; }
@@ -1292,6 +1296,7 @@ it('activates an exact historical redirect only once the CDN marker and current 
   vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
     const { pathname } = new URL(fetchUrl(input));
     if (pathname === '/cdn-build-id.txt') return new Response(marker);
+    if (pathname === '/edge/expired-jobs/v1/it/manifest.json') return new Response(null, { status: 404 });
     if (pathname === '/job-canon/releases/1001/manifest.json') return Response.json({ schemaVersion: 3 });
     if (pathname === '/job-canon/releases/1002/manifest.json') {
       return Response.json({
@@ -1300,6 +1305,7 @@ it('activates an exact historical redirect only once the CDN marker and current 
       });
     }
     if (pathname === '/job-canon/releases/1002/v2/' + file) {
+      v2Requests += 1;
       return shardAvailable ? new Response(shard) : new Response(null, { status: 404 });
     }
     if (pathname.startsWith(target)) {
@@ -1313,6 +1319,10 @@ it('activates an exact historical redirect only once the CDN marker and current 
       });
     }
     if (pathname.startsWith(source)) sourceRequests += 1;
+    // Bern may probe a fanned physical path before the public pathname.
+    if (pathname.startsWith('/cerca-lavoro-berna/') && futureOriginStatus === 404) {
+      return new Response(null, { status: 404 });
+    }
     return new Response('generic origin landing', { headers: { 'Content-Type': 'text/plain' } });
   });
   const request = (pathname = source) => worker.fetch(new Request(APEX + pathname), {}, ctx);
@@ -1334,7 +1344,20 @@ it('activates an exact historical redirect only once the CDN marker and current 
     expect(response.status).toBe(301);
     expect(response.headers.get('location')).toBe(target + '?from=original');
     expect(sourceRequests).toBe(previousSourceRequests);
-    expect((await request('/cerca-lavoro-berna/' + slug + '/')).status).toBe(200);
+    const beforeFuture = v2Requests;
+    expect((await request(futureSource)).status).toBe(200);
+    expect(v2Requests).toBe(beforeFuture);
+    futureOriginStatus = 404;
+    const future = await request(futureSource);
+    expect(future.status).toBe(301);
+    expect(future.headers.get('Location')).toBe(target);
+    expect(v2Requests).toBe(beforeFuture + 1);
+    targetState = 'foreign';
+    const unproven = await request(futureSource);
+    expect(unproven.status).toBe(503);
+    expect(unproven.headers.get('Location')).toBeNull();
+    expect(v2Requests).toBe(beforeFuture + 2);
+    targetState = 'fresh';
     manifestValid = false;
     resetJobRecoveryMemosForTests();
     expect((await request()).status).toBe(200);
