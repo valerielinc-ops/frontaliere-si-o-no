@@ -59,7 +59,8 @@ it.each([
 
     for (const [i, [locale, calculatorQuestion, taxQuestion, ...fragments]] of copy.entries()) {
       for (const [paths, question] of [[routes[0], calculatorQuestion], [routes[1], taxQuestion]] as const) {
-        const document = new JSDOM(readFileSync(join(destination, 'dist', paths[i], 'index.html'), 'utf8')).window.document;
+        const html = readFileSync(join(destination, 'dist', paths[i], 'index.html'), 'utf8');
+        const document: Document = new JSDOM(html).window.document;
         const faq = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
           .map(script => JSON.parse(script.textContent ?? ''))
           .find(schema => schema['@type'] === 'FAQPage');
