@@ -144,6 +144,21 @@ describe('salaryProfessionCanton — render', () => {
     }
   });
 
+  it.each([
+    ['it', 'infermiere', 'Quanto guadagna un infermiere nel Canton Zurigo:'],
+    ['it', 'psicologo', 'Quanto guadagna uno psicologo nel Canton Zurigo:'],
+    ['it', 'ostetrica', 'Quanto guadagna un’ostetrica nel Canton Zurigo:'],
+    ['en', 'infermiere', 'How much a nurse earns in Canton Zürich:'],
+    ['de', 'infermiere', 'Lohn als Pflegefachperson im Kanton Zürich:'],
+    ['fr', 'infermiere', 'Salaire d’infirmier·ère dans le canton de Zurich :'],
+  ] as const)('names the profession inside the %s description as a sentence does (%s)', (locale, id, expected) => {
+    const preset = (medians as unknown as { presets: (typeof PRESET)[] }).presets.find((entry) => entry.id === id)!;
+    const { html } = renderSalaryProfessionCantonPage({ locale, cantonKey: 'ZH', id, preset, snapshot: SNAP, distDir: '' });
+    const description = /<meta name="?description"? content="([^"]*)"/.exec(html)![1];
+    expect(description.startsWith(expected), description).toBe(true);
+    expect(description.length).toBeLessThanOrEqual(150);
+  });
+
   it('renders featured jobs as shared cards, so they get the save bookmark', () => {
     const { html } = renderSalaryProfessionCantonPage({
       locale: 'it', cantonKey: 'ZH', id: 'infermiere', preset: PRESET, snapshot: SNAP, distDir: '',
