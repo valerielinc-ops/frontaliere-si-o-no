@@ -4,11 +4,11 @@
   "detailRejected": 0,
   "key": "haeny-com",
   "label": "Häny AG",
-  "generatedAt": "2026-12-29T11:11:22.227Z",
+  "generatedAt": "2026-12-29T11:24:03.983Z",
   "total": 0,
   "discovered": 0,
   "parsed": 0,
-  "lastFetchOutcome": "source_extraction_failed",
+  "lastFetchOutcome": "filtered_empty",
   "fetchReceipt": {
     "specKey": "haeny-com",
     "seedUrls": [
@@ -23,14 +23,14 @@
       }
     ],
     "listingTerminalStatus": 200,
-    "listingCompletion": "incomplete",
+    "listingCompletion": "complete",
     "proxiedBy": [],
-    "fetchOutcome": "free_text_llm_failure",
-    "fetchDetail": "[prospector:haeny-com] runtime output snapshot incomplete: fetch outcome free_text_llm_failure is not successful"
+    "fetchOutcome": "filtered_empty",
+    "fetchDetail": null
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "source-extraction-failed",
+  "abortKind": "no-jobs-parsed",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
