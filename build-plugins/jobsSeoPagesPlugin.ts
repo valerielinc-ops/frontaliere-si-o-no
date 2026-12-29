@@ -571,6 +571,8 @@ import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs'
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { freshLinksPercent, rotationLinksPercent } from './shared/freshLinksExperiment.mjs';
+import { similarTopGroup, similarTopPercent } from './shared/similarTopExperiment.mjs';
+import { renderSimilarTop } from './shared/similarTopSection';
 import { renderFreshJobsBlock, selectFreshJobLinks, selectRotationJobLinks } from './shared/freshJobsBlock';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
@@ -4774,6 +4776,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return __jobSeed;
  };
  const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
+ const perJob_similarTop = activeRelatedJobs.length > 0 ? similarTopGroup(stableJobId(job), similarTopPercent()) : null;
  const jobPostingDescriptionHtmlPercentForBuild = jobPostingDescriptionHtmlPercent();
  const activeJobManifestInput = incrementalManifests
   ? {
@@ -4804,6 +4807,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    // The profile can gain or lose reported pay without this job changing.
    ...(employerHub ? { employerHubAnchor, employerHubActiveJobs: employerHub.activeJobs } : {}),
    socialImage,
+   ...(perJob_similarTop ? { similarTop: perJob_similarTop } : {}),
   }
  : null;
  const activeJobReuseInput = activeJobManifestInput
@@ -5022,6 +5026,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const __tPh_related = phaseTimer();
  // close related-pool phase (selection done); relatedHtml render goes into
  // the same bucket so the bucket measures the full cross-link block cost.
+ const relatedCards: string[] = [];
  const relatedHtml = related
  .map(({ job: r, href }, i: number) => {
  const relatedTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(r, locale));
@@ -5051,6 +5056,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // location, salary and logo alt text. An explicit aria-label would override
  // those descendants and can omit a fragment of the visible label (WCAG 2.5.3).
  const li = `<li class="rj"><a href="${href}" class="rja">${rLogoImg}<div class="rjw"><div class="rjt">${esc(relatedTitle)}</div><div class="rjs">${esc(rCompany)}${rLocation ? ` · ${esc(rLocation)}` : ''}</div>${rSalary ? `<div class="rjp">${esc(rSalary)}</div>` : ''}</div></a></li>`;
+ relatedCards.push(li);
  // One in-feed ad `<li>` after every Nth related card (shared `shouldPlaceInfeedAd`
  // cadence), never after the last — same logic as `jobCardListBody`. `.rul` is a
  // plain block list (not a grid), so no `spanFull` is needed.
@@ -5362,6 +5368,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const jobRobotsTag = activeJobLocaleIndexable
   ? ROBOTS_INDEX_ENHANCED
   : ROBOTS_NOINDEX_FOLLOW;
+ const similarTop = renderSimilarTop({
+  group: perJob_similarTop, locale, cards: relatedCards, sectionPath: jobSectionPath,
+  category: String(job.category || ''), title: localizedTitle,
+ });
  html = `<!doctype html>
 <html lang="${locale}">
  <head>
@@ -5389,7 +5399,7 @@ ${hreflangHtml}
  <script type="application/ld+json">${jobFaqLd}</script>
  <script type="application/ld+json">${inlineScriptJson({'@context':'https://schema.org','@type':'WebPage',name:localizedTitle,url:canonicalUrl,inLanguage:locale,isPartOf:{'@type':'CollectionPage','@id':`${BASE_URL}${withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g,'/'))}`,name:cantonSectionName(locale,dc)}})}</script>
  <script type="application/ld+json">${inlineScriptJson({"@context":"https://schema.org","@type":"SpeakableSpecification","cssSelector":["h1",".hero-sub",".section"]})}</script>
- ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
+ ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}${similarTop.css}
  ${seedScript}
  ${SPA_ACTION_REDIRECT_SCRIPT}
 ${staticAnalyticsHtml}
@@ -5398,7 +5408,7 @@ ${staticAnalyticsHtml}
   ? jobAction.href
   : referralUrl(jobAction.href, job);
  const actionLabel = jobActionLabel(jobAction.kind, locale, localeCopy[locale].applyNow);
- const staticJobMainHtml = `<main class="seo-static-content static-job-page">
+ const staticJobMainHtml = `<main class="seo-static-content static-job-page"${similarTop.mainAttr}>
  <div class="job-detail-top-row">
  <nav class="bn s-bcr" aria-label="breadcrumb">${jobTrail.map((crumb) => `<a href="${crumb.path}" class="s-bcl">${esc(crumb.name)}</a><span> / </span>`).join('')}<span aria-current="page">${esc(localizedTitle)}</span></nav>
  <div class="job-detail-top-banner-reserve" aria-hidden="true"></div>
@@ -5420,7 +5430,7 @@ ${staticAnalyticsHtml}
  </section>
  <!-- jobs-seo-reuse:mobile-action:start -->${renderMobileActionBlock({ job, locale, canonicalUrl, addressLocality, salaryMin, salaryText, localeLabels: { applyNow: localeCopy[locale].applyNow, quickDetails: localeCopy[locale].quickDetails, location: localeCopy[locale].location, contract: localeCopy[locale].contract }, referralUrl, esc, now: jobsSeoReuseBuildNow })}<!-- jobs-seo-reuse:mobile-action:end -->
  ${fullJobDescriptionHtml}
- <a href="${jobActionHref}" rel="noopener noreferrer" class="cta" data-job-action="${jobAction.kind}">${esc(actionLabel)}</a>
+ <a href="${jobActionHref}" rel="noopener noreferrer" class="cta" data-job-action="${jobAction.kind}">${esc(actionLabel)}</a>${similarTop.section}
  ${jobFaqHtml}
  </article>
  ${renderRightRail({ job, locale, addressLocality, addressRegion, postalCode, salaryMin, salaryText, canonicalKeywords, esc })}
@@ -5611,26 +5621,28 @@ ${staticAnalyticsHtml}
  de: `<a href="/de/krankenkassenpraemien/">KVG-Vergleich</a>`,
  fr: `<a href="/fr/primes-assurance-maladie/">comparateur LAMal</a>`,
  };
+ // Three months to insure or to ask the canton of work for the exemption, for
+ // every cross-border worker: bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera
  const faqA2Templates: Record<string, string[]> = {
  it: [
- `I nuovi frontalieri dal 2024 devono iscriversi alla LAMal svizzera entro 3 mesi dall'inizio del lavoro. I premi variano per cantone, modello e franchigia. Confronta con il nostro ${lamalLink.it}.`,
- `Prima di firmare${co ? ` con ${co}` : ''}, sappi che dal 2024 la LAMal è obbligatoria entro 3 mesi. Il premio medio ${esc(cantonPlacePhrase(dc, 'it'))} dipende dal modello. Vedi il nostro ${lamalLink.it}.`,
- `Il ruolo <strong>${safeTitle}</strong> a ${loc} richiede la scelta tra LAMal (obbligatoria per nuovi frontalieri dal 2024) e diritto di opzione. Confronta i premi con il ${lamalLink.it}.`,
+ `Chi lavora in Svizzera come frontaliere ha tre mesi dall'inizio del lavoro per assicurarsi con la LAMal o per chiedere l'esenzione al Cantone e restare assicurato nel Paese dove abita. I premi cambiano con assicuratore, modello e franchigia. Confronta con il nostro ${lamalLink.it}.`,
+ `Prima di firmare${co ? ` con ${co}` : ''}, tieni conto di questa scadenza: entro tre mesi dall'inizio del lavoro scegli la LAMal oppure chiedi l'esenzione al Cantone dove lavori. Di regola la scelta vale finché lavori in Svizzera. Vedi il nostro ${lamalLink.it}.`,
+ `Per il ruolo <strong>${safeTitle}</strong> a ${loc} scegli entro tre mesi dall'inizio del lavoro: la LAMal, oppure l'esenzione per restare con l'assicurazione del Paese dove abiti. Confronta i premi con il ${lamalLink.it}.`,
  ],
  en: [
- `New cross-border workers since 2024 must enrol in Swiss LAMal within 3 months of starting. Premiums vary by canton, model and deductible. Compare with our ${lamalLink.en}.`,
- `Before signing${co ? ` with ${co}` : ''}, note that LAMal is mandatory within 3 months since 2024. The average premium in ${esc(dc)} depends on the model. See our ${lamalLink.en}.`,
- `The <strong>${safeTitle}</strong> role in ${loc} requires choosing between LAMal (mandatory for new cross-border workers since 2024) and the right of option. Compare premiums with our ${lamalLink.en}.`,
+ `Cross-border workers in Switzerland have three months from the start of the job to take out LAMal insurance or to ask the canton for an exemption and stay insured where they live. Premiums vary by insurer, model and deductible. Compare with our ${lamalLink.en}.`,
+ `Before signing${co ? ` with ${co}` : ''}, keep this deadline in mind: within three months of starting you choose LAMal or ask the canton where you work for an exemption. As a rule the choice holds for as long as you work in Switzerland. See our ${lamalLink.en}.`,
+ `For the <strong>${safeTitle}</strong> role in ${loc} you choose within three months of starting: LAMal, or an exemption to stay with the insurance of the country where you live. Compare premiums with our ${lamalLink.en}.`,
  ],
  de: [
- `Neue Grenzgänger seit 2024 müssen sich innerhalb von 3 Monaten nach Arbeitsbeginn bei der KVG anmelden. Die Prämien variieren nach Kanton, Modell und Franchise. Vergleichen Sie mit unserem ${lamalLink.de}.`,
- `Bevor Sie${co ? ` bei ${co}` : ''} unterschreiben: die KVG ist seit 2024 innerhalb von 3 Monaten Pflicht. Die durchschnittliche Prämie ${esc(deCantonPrep)} hängt vom Modell ab. Siehe ${lamalLink.de}.`,
- `Die Rolle <strong>${safeTitle}</strong> in ${loc} erfordert die Wahl zwischen KVG (seit 2024 Pflicht) und Optionsrecht. Vergleichen Sie die Prämien mit unserem ${lamalLink.de}.`,
+ `Wer als Grenzgänger in der Schweiz arbeitet, hat ab Arbeitsbeginn drei Monate Zeit, sich nach KVG zu versichern oder beim Kanton die Befreiung zu beantragen und im Wohnland versichert zu bleiben. Die Prämien hängen von Versicherer, Modell und Franchise ab. Vergleichen Sie mit unserem ${lamalLink.de}.`,
+ `Bevor Sie${co ? ` bei ${co}` : ''} unterschreiben, beachten Sie die Frist: Innert drei Monaten nach Arbeitsbeginn wählen Sie die KVG oder beantragen beim Arbeitskanton die Befreiung. In der Regel gilt die Wahl, solange Sie in der Schweiz arbeiten. Siehe ${lamalLink.de}.`,
+ `Für die Stelle <strong>${safeTitle}</strong> in ${loc} wählen Sie innert drei Monaten nach Arbeitsbeginn: die KVG oder die Befreiung, um im Wohnland versichert zu bleiben. Vergleichen Sie die Prämien mit unserem ${lamalLink.de}.`,
  ],
  fr: [
- `Les nouveaux frontaliers depuis 2024 doivent s'inscrire à la LAMal dans les 3 mois. Les primes varient selon canton, modèle et franchise. Comparez avec notre ${lamalLink.fr}.`,
- `Avant de signer${co ? ` chez ${co}` : ''}, notez que la LAMal est obligatoire sous 3 mois depuis 2024. La prime moyenne ${esc(frCantonPrep)} dépend du modèle. Voir notre ${lamalLink.fr}.`,
- `Le poste <strong>${safeTitle}</strong> à ${loc} impose de choisir entre LAMal (obligatoire pour les nouveaux frontaliers depuis 2024) et droit d'option. Comparez les primes via notre ${lamalLink.fr}.`,
+ `Les frontaliers qui travaillent en Suisse ont trois mois dès le début du travail pour s'assurer à la LAMal ou demander l'exemption au canton et rester assurés dans leur pays de résidence. Les primes varient selon l'assureur, le modèle et la franchise. Comparez avec notre ${lamalLink.fr}.`,
+ `Avant de signer${co ? ` chez ${co}` : ''}, notez ce délai : dans les trois mois suivant le début du travail, vous choisissez la LAMal ou demandez l'exemption au canton où vous travaillez. En règle générale, ce choix vaut tant que vous travaillez en Suisse. Voir notre ${lamalLink.fr}.`,
+ `Pour le poste <strong>${safeTitle}</strong> à ${loc}, vous choisissez dans les trois mois suivant le début du travail : la LAMal, ou l'exemption pour garder l'assurance de votre pays de résidence. Comparez les primes via notre ${lamalLink.fr}.`,
  ],
  };
  const faqHeading: Record<string, string> = { it: 'Domande frequenti', en: 'Frequently asked questions', de: 'Häufig gestellte Fragen', fr: 'Questions fréquentes' };

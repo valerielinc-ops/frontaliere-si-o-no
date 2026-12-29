@@ -47,6 +47,7 @@ const FINGERPRINT_ENV_KEYS = [
   'KILL_JOBLIST_INFEED_EXPERIMENT',
   'ASSET_CDN',
   'FAST_BUILD',
+  'JOB_SIMILAR_TOP_PERCENT',
 ];
 const envBefore = Object.fromEntries([
   'JOBS_SEO_REUSE',
@@ -1287,6 +1288,23 @@ describe('jobs SEO disk HTML reuse', () => {
       const before = computeJobsSeoEmitterFingerprints(rootDir)['active-job'];
       process.env.STRIP_ACTIVE_JOB_PROSE = '0';
       expect(computeJobsSeoEmitterFingerprints(rootDir)['active-job']).not.toBe(before);
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  it('rebuilds the pages when the similar-offers trial goes on, not for a value it does not know', () => {
+    const rootDir = fingerprintFixtureRoot();
+    try {
+      clearFingerprintEnv();
+      const fingerprint = (percent: string) => {
+        process.env.JOB_SIMILAR_TOP_PERCENT = percent;
+        return computeJobsSeoEmitterFingerprints(rootDir)['active-job'];
+      };
+      const off = computeJobsSeoEmitterFingerprints(rootDir)['active-job'];
+      expect(fingerprint('0')).toBe(off);
+      expect(fingerprint('100')).toBe(off);
+      expect(fingerprint('50')).not.toBe(off);
     } finally {
       fs.rmSync(rootDir, { recursive: true, force: true });
     }

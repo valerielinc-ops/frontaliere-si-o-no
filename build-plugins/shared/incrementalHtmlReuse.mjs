@@ -12,6 +12,7 @@ import {
   normalizeManifestPath,
   templateVersionForKind,
 } from './incrementalManifest.mjs';
+import { similarTopPercent } from './similarTopExperiment.mjs';
 
 export const JOBS_SEO_REUSE_ENV = 'JOBS_SEO_REUSE';
 export const JOBS_SEO_REUSE_VERIFY_ENV = 'JOBS_SEO_REUSE_VERIFY';
@@ -424,6 +425,7 @@ export function computeJobsSeoEmitterFingerprints(rootDir) {
     INFEED_AD_EXPERIMENT_ACTIVE: process.env.KILL_JOBLIST_INFEED_EXPERIMENT?.trim().toLowerCase() !== 'true',
     ASSET_CDN: (process.env.ASSET_CDN || '').trim().replace(/\/+$/, ''),
     FAST_BUILD: Boolean(process.env.FAST_BUILD),
+    JOB_SIMILAR_TOP_PERCENT: similarTopPercent(),
   };
   return Object.fromEntries(JOBS_SEO_EMITTER_KINDS.map((kind) => [
     kind,

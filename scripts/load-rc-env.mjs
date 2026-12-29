@@ -58,6 +58,8 @@ export const SITE_ONLY_RC_KEYS = new Set([
   'JOB_ROTATION_LINKS_PERCENT',
   // JobPosting HTML description experiment; missing or unsupported values stay off.
   'JOB_POSTING_DESCRIPTION_HTML_PERCENT',
+  // Similar offers right after the description; missing or unsupported values stay off.
+  'JOB_SIMILAR_TOP_PERCENT',
   OVERTURE_SERVER_RC_KEY,
   'NEWSLETTER_SECRET',
   'NEWSLETTER_FROM',
@@ -152,6 +154,7 @@ export const RC_TO_ENV = {
   JOB_FRESH_LINKS_PERCENT:         ['JOB_FRESH_LINKS_PERCENT'],
   JOB_ROTATION_LINKS_PERCENT:      ['JOB_ROTATION_LINKS_PERCENT'],
   JOB_POSTING_DESCRIPTION_HTML_PERCENT: ['JOB_POSTING_DESCRIPTION_HTML_PERCENT'],
+  JOB_SIMILAR_TOP_PERCENT:         ['JOB_SIMILAR_TOP_PERCENT'],
   // Build-time, comma-separated section allowlist for expired-job edge
   // soft-landings. Missing/invalid input means off and keeps pages static.
   EXPIRED_JOB_EDGE_SECTIONS: ['EXPIRED_JOB_EDGE_SECTIONS'],

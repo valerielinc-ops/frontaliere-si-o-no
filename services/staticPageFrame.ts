@@ -48,10 +48,17 @@ export interface StaticPageFrame {
    */
   relatedOffers?: StaticPagePart | null;
   offerLinks?: StaticPagePart | null;
+  /**
+   * Job detail in the V11 trial only: the half the build gave this page
+   * (build-plugins/shared/similarTopSection.ts) and, in `test`, a copy of the
+   * three offers served right after the description.
+   */
+  similarTopGroup?: 'test' | 'control' | null;
+  similarTop?: StaticPagePart | null;
 }
 
 type CapturedParts = Pick<StaticPageFrame, 'heading' | 'view' | 'body'>
-  & Partial<Pick<StaticPageFrame, 'relatedOffers' | 'offerLinks'>>;
+  & Partial<Pick<StaticPageFrame, 'relatedOffers' | 'offerLinks' | 'similarTopGroup' | 'similarTop'>>;
 
 const normalizePath = (path: string): string => (path.endsWith('/') ? path : `${path}/`);
 
@@ -208,7 +215,16 @@ function captureJobDetail(main: HTMLElement): CapturedParts | null {
     // Copies: the originals are part of `view`, which React replaces as a whole.
     relatedOffers: copyOf(main, 'section.related:not([data-relevant-articles])'),
     offerLinks: copyOf(main, 'nav.fn'),
+    ...captureSimilarTop(main),
   };
+}
+
+/** Outside the trial there is nothing to read and the frame stays as it was. */
+function captureSimilarTop(main: HTMLElement): Pick<CapturedParts, 'similarTopGroup' | 'similarTop'> {
+  const group = main.dataset.similarTop;
+  if (group === 'control') return { similarTopGroup: group };
+  const similarTop = group === 'test' ? copyOf(main, 'section.similar-top') : null;
+  return similarTop ? { similarTopGroup: 'test', similarTop } : {};
 }
 
 /** A detached copy of one served block. */
