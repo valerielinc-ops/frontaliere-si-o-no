@@ -60,8 +60,49 @@ describe('performer evidence', () => {
     ['an offer', 'Paul die Laterne - Mit Kundenkarte Rabatt', 'Kundenkarte Rabatt', 'Musical'],
     ['a compound event word', 'Waffen Sammlerbörse Luzern', 'Waffen Sammlerbörse', 'Event'],
     ['a one-word name outside music', 'Schnee – Fotografien', 'Schnee', 'Exhibition'],
+    ['a partner of the organizer', 'Quellmann Tentett - In Kooperation mit Jazzclub Ginsterau', 'Jazzclub Ginsterau', 'Jazz'],
+    ['a partner of the organizer (it)', 'Concerto di Brina, in collaborazione con la Scuola Ginestra', 'Scuola Ginestra', 'Music'],
+    ['a name cut at a suspended hyphen', 'Ginsterauer Lach- & Singgesellschaft - Rückblick', 'Ginsterauer Lach', 'Cabaret'],
+    ['a name cut at an initial', 'Lesung mit Nora B. Quellmann', 'Nora B', 'Event'],
+    ['half of a group name', 'Trio con Brio Ginsterau', 'Brio Ginsterau', 'Altri eventi'],
+    ['an information session', 'Lehrgänge mit GINS Infoveranstaltung', 'GINS Infoveranstaltung', 'Event'],
+    ['a seminar', 'Wochenende mit Atem Seminar', 'Atem Seminar', 'Event'],
+    ['a dish', 'Romance with Raclette Delight', 'Raclette Delight', 'Event'],
+    ['a foundation', 'Vernissage der Stiftung Ginsterhilfe', 'Stiftung Ginsterhilfe', 'Event'],
+    ['the actor of the film on show', 'Der stille Hafen starring Nora Quellmann', 'Nora Quellmann', 'Event'],
+    ['the name of the tour', 'Quarzo - The Slow River Tour', 'Slow River', 'Hip-Hop'],
+    ['a talk a theatre presents', 'Theater Ginster präsentiert: Vertrau dem Wind', 'Vertrau dem Wind', 'Event'],
+    ['a musical', 'Drei Laternen - Das Musical', 'Drei Laternen', 'Musical'],
+    ['a play and its company', 'Grand Hiver — La compagnie du Genêt', 'Grand Hiver', 'Event'],
+    ['a title with its subtitle', 'Quarzo - The Nora Quellmann Story', 'Quarzo - The Nora Quellmann Story', 'Soul'],
+    ['a fragment with half a bracket', '(Basel) Ginster Room', 'Basel) Ginster Room', 'Altri eventi'],
   ])('drops %s', (_case, title, name, category) => {
     expect(withoutUnsupportedPerformers(event({ title, category, performer: { name } }))).not.toHaveProperty('performer');
+  });
+
+  it('drops the cast of a film even when only one language of the title says so', () => {
+    const titleByLocale = { de: 'Der stille Hafen mit Nora Quellmann', en: 'The Silent Harbour starring Nora Quellmann' };
+    expect(withoutUnsupportedPerformers(event({ title: titleByLocale.de, titleByLocale, performer: { name: 'Nora Quellmann' } })))
+      .not.toHaveProperty('performer');
+  });
+
+  it('keeps the act of the evening next to the name of its programme', () => {
+    const performer = [{ name: 'Lea Brina' }, { name: 'Songs of Rain' }];
+    expect(withoutUnsupportedPerformers(event({ title: 'Lea Brina - Songs of Rain 2027', category: 'Pop generalmente', performer })).performer)
+      .toEqual([{ name: 'Lea Brina' }]);
+    // A second act that the title introduces after the dash stays.
+    const guests = event({ title: 'Lea Brina - Winterabend mit Nora Quellmann', performer: [{ name: 'Lea Brina' }, { name: 'Nora Quellmann' }] });
+    expect(withoutUnsupportedPerformers(guests)).toBe(guests);
+  });
+
+  it.each([
+    ['music', 'Herzbaracke präsentiert: Quarzo Panettone', 'Quarzo Panettone', "Rock'n'Roll"],
+    ['a folk chapel', 'Stubete mit Kapelle Ginster', 'Kapelle Ginster', 'Event'],
+    ['a preposition in the name', 'Sleeping With Lanterns - Farewell Tour', 'Sleeping With Lanterns', 'Pop generalmente'],
+    ['a hyphenated subtitle without spaces', 'Ginster Big Band-Winter Grooves', 'Ginster Big Band', 'Jazz'],
+  ])('keeps a real act: %s', (_case, title, name, category) => {
+    const record = event({ title, category, performer: { name } });
+    expect(withoutUnsupportedPerformers(record)).toBe(record);
   });
 
   it('keeps the supported names of a list and the shape of the value', () => {

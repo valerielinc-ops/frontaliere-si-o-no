@@ -506,8 +506,11 @@ function firstCaptured(text, patterns) {
   return undefined;
 }
 
+/** "Main act Nora Muster": the billing before the name is not part of it. */
+const BILLING_RE = /^(?:main\s?act|special\s+guests?|ospit[ei]\s+special[ei]|invitée?s?\s+spéciale?s?)\s*:?\s+(?=\p{Lu})/iu;
+
 function splitPerformerNames(value) {
-  const raw = sourceEntityName(value);
+  const raw = sourceEntityName(value)?.replace(BILLING_RE, '');
   if (!raw) return [];
   const parts = raw
     .split(/\s*,\s*|\s+(?:und|and|e|et)\s+|\s*&\s*/iu)
@@ -516,7 +519,8 @@ function splitPerformerNames(value) {
   return parts.length > 1 ? parts : [raw];
 }
 
-const PERFORMER_NAME_TOKEN = String.raw`\p{Lu}[\p{L}\p{M}'’\-]*`;
+// With the initials before it: "B. Muster" in "Anna B. Muster", "S.K.Muster".
+const PERFORMER_NAME_TOKEN = String.raw`(?:\p{Lu}\.\s?)*\p{Lu}[\p{L}\p{M}'’\-]*`;
 const PERFORMER_NAME = String.raw`${PERFORMER_NAME_TOKEN}(?:\s+${PERFORMER_NAME_TOKEN}){0,2}`;
 const PERFORMER_PERSON_NAME = String.raw`${PERFORMER_NAME_TOKEN}(?:\s+${PERFORMER_NAME_TOKEN}){1,3}`;
 const PERFORMER_GROUP_NAME_RE = /\b(?:string\s+quartet|trio|quartet|quartett|quartetto|ensemble|orchestra|orchester|band|duo)\s*$/iu;
@@ -609,7 +613,7 @@ const PERFORMER_PATTERNS = [
 const TITLE_PERFORMER_PATTERNS = [
   /\b(?:präsentiert|presentiert|presented|presenta|présente)\s*:\s*(\p{Lu}[\p{L}\p{M}'’\-]*(?:\s+\p{Lu}[\p{L}\p{M}'’\-]*){1,4}(?:\s*(?:&|und|and|e|et)\s*\p{Lu}[\p{L}\p{M}'’\-]*(?:\s+\p{Lu}[\p{L}\p{M}'’\-]*){1,4})*)/iu,
   /\b(?:mit|con|avec|with|featuring|feat\.?)\s+[«“„"']([^.!?«„"']{1,120}?)(?:[»”"']|(?=[.!?](?:\s|$)|$))/iu,
-  new RegExp(String.raw`\b(?:[Mm]it|[Cc]on|[Aa]vec|[Ww]ith|[Ff]eaturing|[Ff]eat\.?)\s+(\p{Lu}[\p{L}\p{M}'’\-]*(?:\s+\p{Lu}[\p{L}\p{M}'’\-]*){1,4}(?:\s*(?:&|und|and|e|et)\s*\p{Lu}[\p{L}\p{M}'’\-]*(?:\s+\p{Lu}[\p{L}\p{M}'’\-]*){1,4})*)`, 'u'),
+  new RegExp(String.raw`\b(?:[Mm]it|[Cc]on|[Aa]vec|[Ww]ith|[Ff]eaturing|[Ff]eat\.?)\s+(${PERFORMER_NAME_TOKEN}(?:\s+${PERFORMER_NAME_TOKEN}){1,4}(?:\s*(?:&|und|and|e|et)\s*${PERFORMER_NAME_TOKEN}(?:\s+${PERFORMER_NAME_TOKEN}){1,4})*)`, 'u'),
 ];
 
 /**
@@ -636,6 +640,13 @@ export function extractEventPeopleFromText(value, options = {}) {
   };
 }
 
+/** Partners of the organizer: "… – In Kooperation mit Jazzclub Musterstadt". */
+const PARTNER_CREDIT_RE = /(?:\b(?:in|en)\s+)?\b(?:Kooperation|Zusammenarbeit|Partnerschaft|collaborat?ion|collaborazione|cooperation|cooperazione|partnership|partenariat)\s+(?:mit|avec|con|with)\s+[^–—|:;(]*/giu;
+/** "Trio con Brio Musterstadt": with a tempo marking, "con" belongs to the name of the group. */
+const GROUP_CON_TEMPO_RE = new RegExp(String.raw`^\s*((?:Trio|Duo|Quartett?o?|Quintett?o?|Ensemble)\s+[Cc]on\s+(?:Anima|Brio|Fuoco|Grazia|Moto|Passione|Spirito)(?:\s+${PERFORMER_NAME})?)\s*(?:[–—-]\s+.+)?$`, 'u');
+/** "Neustädter Lach- & Singgesellschaft": one word split by a suspended hyphen. */
+const SUSPENDED_NAME = String.raw`${PERFORMER_NAME_TOKEN}(?:\s+${PERFORMER_NAME_TOKEN})+(?<=-)\s*(?:&|und)\s+${PERFORMER_NAME_TOKEN}`;
+
 /**
  * Extract the deliberately stronger performer signal used by event titles.
  * Unquoted titles require at least two capitalized name tokens, so phrases
@@ -643,8 +654,10 @@ export function extractEventPeopleFromText(value, options = {}) {
  * not become false performers merely because they contain "mit".
  */
 export function extractEventPeopleFromTitle(value, options = {}) {
-  const text = sourceText(value);
+  const text = sourceText(value)?.replace(PARTNER_CREDIT_RE, ' ').trim();
   if (!text) return {};
+  const groupConTempo = GROUP_CON_TEMPO_RE.exec(text)?.[1];
+  if (groupConTempo) return { performer: performerValue([groupConTempo], true) };
   const explicitName = firstCaptured(text, TITLE_PERFORMER_PATTERNS);
   if (explicitName) return { performer: performerValue(splitPerformerNames(explicitName)) };
   const category = sourceText(options.category);
@@ -656,7 +669,10 @@ export function extractEventPeopleFromTitle(value, options = {}) {
   const nameBeforeShow = new RegExp(String.raw`^\s*(${PERFORMER_PERSON_NAME})\s+[«“„"'][^.!?«„"']+[»”„"']\s*$`, 'u').exec(text)?.[1];
   if (nameBeforeShow && isSpecificPerformerTitle(nameBeforeShow)) return { performer: performerValue([nameBeforeShow]) };
 
-  const nameBeforeSubtitle = new RegExp(String.raw`^\s*(${PERFORMER_PERSON_NAME})\s*[–—-]\s+.+$`, 'u').exec(text)?.[1];
+  const suspendedName = new RegExp(String.raw`^\s*(${SUSPENDED_NAME})\s*(?:[–—-]\s+.+)?$`, 'u').exec(text)?.[1];
+  if (suspendedName) return { performer: performerValue([suspendedName], true) };
+
+  const nameBeforeSubtitle = new RegExp(String.raw`^\s*(${PERFORMER_PERSON_NAME})(?:\s+[–—-]\s+|[–—-]\s+(?!(?:&|und|and|et|e)\s)).+$`, 'u').exec(text)?.[1];
   if (nameBeforeSubtitle && isSpecificPerformerTitle(nameBeforeSubtitle)) return { performer: performerValue([nameBeforeSubtitle]) };
 
   const duoName = new RegExp(String.raw`^\s*(${PERFORMER_NAME}(?:\s+${PERFORMER_NAME_TOKEN}){0,1}\s*&\s*${PERFORMER_NAME}(?:\s+${PERFORMER_NAME_TOKEN}){0,1})\s*$`, 'u').exec(text)?.[1];
