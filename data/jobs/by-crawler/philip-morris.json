@@ -1,7 +1,7 @@
 {
   "crawlerKey": "philip-morris",
-  "assembledAt": "2026-12-29T02:59:05.133Z",
-  "runId": "179851303137492997",
+  "assembledAt": "2026-12-29T10:34:52.471Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "philip-morris-36817",
@@ -19,7 +19,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:57.061Z",
+      "crawledAt": "2026-12-29T10:34:19.651Z",
       "title": "Sr Manager Integrated Communications",
       "titleByLocale": {
         "en": "Sr Manager Integrated Communications",
@@ -57,9 +57,7 @@
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 103000,
       "salaryMax": 160500,
       "salarySource": "estimated",
@@ -75,19 +73,19 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T02:58:57.061Z",
+      "validThrough": "2027-03-21T10:34:19.651Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:57.061Z"
     },
     {
       "id": "philip-morris-32463",
       "externalId": "32463",
-      "slug": "director-design-hnb-philip-morris-lausanne-083dacb2",
+      "slug": "direttore-design-hnb-philip-morris-international-lausanne-083dacb2",
       "slugByLocale": {
+        "it": "direttore-design-hnb-philip-morris-international-lausanne-083dacb2",
         "en": "director-design-hnb-philip-morris-lausanne-083dacb2",
-        "it": "director-design-hnb-philip-morris-lausanne-083dacb2",
-        "de": "director-design-hnb-philip-morris-lausanne-083dacb2",
-        "fr": "director-design-hnb-philip-morris-lausanne-083dacb2"
+        "de": "direktor-design-hnb-philip-morris-international-lausanne-083dacb2",
+        "fr": "directeur-design-hnb-philip-morris-international-lausanne-083dacb2"
       },
       "slugDisambiguator": "083dacb2",
       "company": "Philip Morris International",
@@ -95,7 +93,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:55.149Z",
+      "crawledAt": "2026-12-29T10:34:15.103Z",
       "title": "Director Design HnB",
       "titleByLocale": {
         "en": "Director Design HnB",
@@ -133,9 +131,7 @@
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 119500,
       "salaryMax": 175000,
       "salarySource": "estimated",
@@ -151,19 +147,33 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T02:58:55.149Z",
+      "validThrough": "2027-03-09T10:34:15.103Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:55.149Z"
+      "firstSeenAt": "2026-12-29T02:58:55.149Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "director-design-hnb-philip-morris-lausanne-083dacb2"
+        ],
+        "de": [
+          "director-design-hnb-philip-morris-lausanne-083dacb2"
+        ],
+        "fr": [
+          "director-design-hnb-philip-morris-lausanne-083dacb2"
+        ]
+      },
+      "previousSlugs": [
+        "director-design-hnb-philip-morris-lausanne-083dacb2"
+      ]
     },
     {
       "id": "philip-morris-36866",
       "externalId": "36866",
-      "slug": "mpc-intern-philip-morris-lausanne-d37d2207",
+      "slug": "mpc-tirocinante-philip-morris-international-lausanne-d37d2207",
       "slugByLocale": {
-        "fr": "mpc-intern-philip-morris-lausanne-d37d2207",
-        "it": "mpc-intern-philip-morris-lausanne-d37d2207",
+        "it": "mpc-tirocinante-philip-morris-international-lausanne-d37d2207",
         "en": "mpc-intern-philip-morris-lausanne-d37d2207",
-        "de": "mpc-intern-philip-morris-lausanne-d37d2207"
+        "de": "mpc-praktikant-philip-morris-international-lausanne-d37d2207",
+        "fr": "mpc-intern-philip-morris-lausanne-d37d2207"
       },
       "slugDisambiguator": "d37d2207",
       "company": "Philip Morris International",
@@ -171,7 +181,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:53.711Z",
+      "crawledAt": "2026-12-29T10:34:18.195Z",
       "title": "MPC Intern",
       "titleByLocale": {
         "fr": "MPC Intern",
@@ -209,9 +219,7 @@
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 34500,
       "salaryMax": 54000,
       "salarySource": "estimated",
@@ -227,9 +235,20 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T02:58:53.711Z",
+      "validThrough": "2027-03-18T10:34:18.195Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:53.711Z"
+      "firstSeenAt": "2026-12-29T02:58:53.711Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpc-intern-philip-morris-lausanne-d37d2207"
+        ],
+        "de": [
+          "mpc-intern-philip-morris-lausanne-d37d2207"
+        ]
+      },
+      "previousSlugs": [
+        "mpc-intern-philip-morris-lausanne-d37d2207"
+      ]
     },
     {
       "id": "philip-morris-37011",
@@ -247,7 +266,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:52.178Z",
+      "crawledAt": "2026-12-29T10:34:13.732Z",
       "title": "Director Tech Product Innovations",
       "titleByLocale": {
         "en": "Director Tech Product Innovations",
@@ -285,9 +304,7 @@
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 97500,
       "salaryMax": 168000,
       "salarySource": "estimated",
@@ -303,7 +320,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T02:58:52.178Z",
+      "validThrough": "2027-03-22T10:34:13.732Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:52.178Z"
     },
@@ -323,7 +340,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:50.736Z",
+      "crawledAt": "2026-12-29T10:34:16.847Z",
       "title": "Senior Manager Category IT Services",
       "titleByLocale": {
         "en": "Senior Manager Category IT Services",
@@ -361,9 +378,7 @@
       "postedDate": "2026-12-03",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 97500,
       "salaryMax": 168000,
       "salarySource": "estimated",
@@ -379,7 +394,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T02:58:50.736Z",
+      "validThrough": "2027-03-03T10:34:16.847Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:50.736Z"
     },
@@ -399,7 +414,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:49.624Z",
+      "crawledAt": "2026-12-29T10:34:36.153Z",
       "title": "Sr Scientist Oral Innovation",
       "titleByLocale": {
         "en": "Sr Scientist Oral Innovation",
@@ -437,9 +452,7 @@
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 81000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -455,7 +468,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T02:58:49.624Z",
+      "validThrough": "2027-01-31T10:34:36.153Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:49.624Z"
     },
@@ -475,7 +488,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:47.697Z",
+      "crawledAt": "2026-12-29T10:34:37.646Z",
       "title": "Scientist Medical Sciences Technology",
       "titleByLocale": {
         "en": "Scientist Medical Sciences Technology",
@@ -513,9 +526,7 @@
       "postedDate": "2026-12-20",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
@@ -531,19 +542,19 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T02:58:47.697Z",
+      "validThrough": "2027-03-20T10:34:37.646Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:47.697Z"
     },
     {
       "id": "philip-morris-34193",
       "externalId": "34193",
-      "slug": "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745",
+      "slug": "tirocinante-analytical-chemistry-philip-morris-international-neuchatel-ed9a2745",
       "slugByLocale": {
+        "it": "tirocinante-analytical-chemistry-philip-morris-international-neuchatel-ed9a2745",
         "en": "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745",
-        "it": "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745",
-        "de": "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745",
-        "fr": "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745"
+        "de": "praktikant-analytical-chemistry-philip-morris-international-neuchatel-ed9a2745",
+        "fr": "stagiaire-analytical-chemistry-philip-morris-international-neuchatel-ed9a2745"
       },
       "slugDisambiguator": "ed9a2745",
       "company": "Philip Morris International",
@@ -551,7 +562,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:46.150Z",
+      "crawledAt": "2026-12-29T10:34:35.049Z",
       "title": "Intern - Analytical Chemistry",
       "titleByLocale": {
         "en": "Intern - Analytical Chemistry",
@@ -589,9 +600,7 @@
       "postedDate": "2026-11-06",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 34500,
       "salaryMax": 54000,
       "salarySource": "estimated",
@@ -607,19 +616,33 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T02:58:46.150Z",
+      "validThrough": "2027-02-04T10:34:35.049Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:46.150Z"
+      "firstSeenAt": "2026-12-29T02:58:46.150Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745"
+        ],
+        "de": [
+          "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745"
+        ],
+        "fr": [
+          "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745"
+        ]
+      },
+      "previousSlugs": [
+        "intern-analytical-chemistry-philip-morris-neuchatel-ed9a2745"
+      ]
     },
     {
       "id": "philip-morris-35547",
       "externalId": "35547",
       "slug": "electronic-technician-philip-morris-neuchatel-3d009f23",
       "slugByLocale": {
-        "fr": "electronic-technician-philip-morris-neuchatel-3d009f23",
         "it": "electronic-technician-philip-morris-neuchatel-3d009f23",
         "en": "electronic-technician-philip-morris-neuchatel-3d009f23",
-        "de": "electronic-technician-philip-morris-neuchatel-3d009f23"
+        "de": "electronic-techniker-philip-morris-international-neuchatel-3d009f23",
+        "fr": "electronic-technician-philip-morris-neuchatel-3d009f23"
       },
       "slugDisambiguator": "3d009f23",
       "company": "Philip Morris International",
@@ -627,7 +650,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:44.652Z",
+      "crawledAt": "2026-12-29T10:34:33.175Z",
       "title": "Electronic Technician",
       "titleByLocale": {
         "fr": "Electronic Technician",
@@ -666,9 +689,7 @@
       "postedDate": "2026-11-19",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 68500,
       "salaryMax": 100000,
       "salarySource": "estimated",
@@ -684,19 +705,27 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T02:58:44.652Z",
+      "validThrough": "2027-02-17T10:34:33.175Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:44.652Z"
+      "firstSeenAt": "2026-12-29T02:58:44.652Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "electronic-technician-philip-morris-neuchatel-3d009f23"
+        ]
+      },
+      "previousSlugs": [
+        "electronic-technician-philip-morris-neuchatel-3d009f23"
+      ]
     },
     {
       "id": "philip-morris-31056",
       "externalId": "31056",
-      "slug": "director-evidence-development-philip-morris-neuchatel-64b80e71",
+      "slug": "direttore-evidence-development-philip-morris-international-neuchatel-64b80e71",
       "slugByLocale": {
+        "it": "direttore-evidence-development-philip-morris-international-neuchatel-64b80e71",
         "en": "director-evidence-development-philip-morris-neuchatel-64b80e71",
-        "it": "director-evidence-development-philip-morris-neuchatel-64b80e71",
-        "de": "director-evidence-development-philip-morris-neuchatel-64b80e71",
-        "fr": "director-evidence-development-philip-morris-neuchatel-64b80e71"
+        "de": "direktor-evidence-development-philip-morris-international-neuchatel-64b80e71",
+        "fr": "directeur-evidence-development-philip-morris-international-neuchatel-64b80e71"
       },
       "slugDisambiguator": "64b80e71",
       "company": "Philip Morris International",
@@ -704,7 +733,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:43.252Z",
+      "crawledAt": "2026-12-29T10:34:27.182Z",
       "title": "Director Evidence Development",
       "titleByLocale": {
         "en": "Director Evidence Development",
@@ -742,9 +771,7 @@
       "postedDate": "2026-07-24",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 81000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -760,9 +787,23 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T02:58:43.252Z",
+      "validThrough": "2027-01-28T10:34:27.182Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:43.252Z"
+      "firstSeenAt": "2026-12-29T02:58:43.252Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "director-evidence-development-philip-morris-neuchatel-64b80e71"
+        ],
+        "de": [
+          "director-evidence-development-philip-morris-neuchatel-64b80e71"
+        ],
+        "fr": [
+          "director-evidence-development-philip-morris-neuchatel-64b80e71"
+        ]
+      },
+      "previousSlugs": [
+        "director-evidence-development-philip-morris-neuchatel-64b80e71"
+      ]
     },
     {
       "id": "philip-morris-35507",
@@ -780,7 +821,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:41.781Z",
+      "crawledAt": "2026-12-29T10:34:25.667Z",
       "title": "Sr Scientist Consumer Sciences Projects",
       "titleByLocale": {
         "en": "Sr Scientist Consumer Sciences Projects",
@@ -818,9 +859,7 @@
       "postedDate": "2026-11-24",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 81000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -836,7 +875,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T02:58:41.781Z",
+      "validThrough": "2027-02-22T10:34:25.667Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:41.781Z"
     },
@@ -856,7 +895,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:40.337Z",
+      "crawledAt": "2026-12-29T10:34:30.549Z",
       "title": "Apprenti-e employé-e de commerce",
       "titleByLocale": {
         "fr": "Apprenti-e employé-e de commerce",
@@ -894,9 +933,7 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 10000,
       "salaryMax": 18200,
       "salarySource": "estimated",
@@ -912,7 +949,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T02:58:40.337Z",
+      "validThrough": "2027-03-01T10:34:30.549Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:40.337Z"
     },
@@ -932,7 +969,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:38.688Z",
+      "crawledAt": "2026-12-29T10:34:31.710Z",
       "title": "Sr Scientist Computational Modelling",
       "titleByLocale": {
         "en": "Sr Scientist Computational Modelling",
@@ -970,9 +1007,7 @@
       "postedDate": "2026-11-26",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 81000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -988,7 +1023,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T02:58:38.688Z",
+      "validThrough": "2027-02-24T10:34:31.710Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:38.688Z"
     },
@@ -1008,7 +1043,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:37.183Z",
+      "crawledAt": "2026-12-29T10:34:28.606Z",
       "title": "Apprenti-e polymécanicien-ne",
       "titleByLocale": {
         "fr": "Apprenti-e polymécanicien-ne",
@@ -1046,9 +1081,7 @@
       "postedDate": "2026-12-14",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 6800,
       "salaryMax": 15200,
       "salarySource": "estimated",
@@ -1064,7 +1097,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T02:58:37.183Z",
+      "validThrough": "2027-03-14T10:34:28.606Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:37.183Z"
     },
@@ -1084,7 +1117,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:35.754Z",
+      "crawledAt": "2026-12-29T10:34:21.547Z",
       "title": "Principal Scientist Novel Compounds Biology & Pharmacology",
       "titleByLocale": {
         "en": "Principal Scientist Novel Compounds Biology & Pharmacology",
@@ -1122,9 +1155,7 @@
       "postedDate": "2026-07-24",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 81000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -1140,7 +1171,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T02:58:35.754Z",
+      "validThrough": "2027-01-28T10:34:21.547Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:35.754Z"
     },
@@ -1160,7 +1191,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:34.217Z",
+      "crawledAt": "2026-12-29T10:34:24.529Z",
       "title": "Apprenti-e laborantin-ne en chimie",
       "titleByLocale": {
         "fr": "Apprenti-e laborantin-ne en chimie",
@@ -1199,9 +1230,7 @@
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 10000,
       "salaryMax": 18200,
       "salarySource": "estimated",
@@ -1217,7 +1246,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T02:58:34.217Z",
+      "validThrough": "2027-03-02T10:34:24.529Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:34.217Z"
     },
@@ -1237,7 +1266,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T02:58:32.837Z",
+      "crawledAt": "2026-12-29T10:34:22.827Z",
       "title": "Apprenti-e employé-e de commerce",
       "titleByLocale": {
         "fr": "Apprenti-e employé-e de commerce",
@@ -1275,9 +1304,7 @@
       "postedDate": "2026-12-04",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 10000,
       "salaryMax": 18200,
       "salarySource": "estimated",
@@ -1293,19 +1320,19 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T02:58:32.837Z",
+      "validThrough": "2027-03-04T10:34:22.827Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:32.837Z"
     },
     {
       "id": "philip-morris-35344",
       "externalId": "35344",
-      "slug": "sr-supervisor-b2c-philip-morris-zurich-de6e81b3",
+      "slug": "sr-supervisore-b2c-philip-morris-international-zurich-de6e81b3",
       "slugByLocale": {
+        "it": "sr-supervisore-b2c-philip-morris-international-zurich-de6e81b3",
         "en": "sr-supervisor-b2c-philip-morris-zurich-de6e81b3",
-        "it": "sr-supervisor-b2c-philip-morris-zurich-de6e81b3",
-        "de": "sr-supervisor-b2c-philip-morris-zurich-de6e81b3",
-        "fr": "sr-supervisor-b2c-philip-morris-zurich-de6e81b3"
+        "de": "sr-vorgesetzter-b2c-philip-morris-international-zurich-de6e81b3",
+        "fr": "sr-superviseur-b2c-philip-morris-international-zurich-de6e81b3"
       },
       "slugDisambiguator": "de6e81b3",
       "company": "Philip Morris International",
@@ -1313,7 +1340,7 @@
       "companyDomain": "pmi.com",
       "source": "Philip Morris International (join.pmicareers.com)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T02:58:31.406Z",
+      "crawledAt": "2026-12-29T10:34:12.348Z",
       "title": "Sr Supervisor B2C",
       "titleByLocale": {
         "en": "Sr Supervisor B2C",
@@ -1351,9 +1378,7 @@
       "postedDate": "2026-11-04",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 119000,
       "salaryMax": 185500,
       "salarySource": "estimated",
@@ -1369,9 +1394,23 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T02:58:31.406Z",
+      "validThrough": "2027-02-02T10:34:12.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:31.406Z"
+      "firstSeenAt": "2026-12-29T02:58:31.406Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-supervisor-b2c-philip-morris-zurich-de6e81b3"
+        ],
+        "de": [
+          "sr-supervisor-b2c-philip-morris-zurich-de6e81b3"
+        ],
+        "fr": [
+          "sr-supervisor-b2c-philip-morris-zurich-de6e81b3"
+        ]
+      },
+      "previousSlugs": [
+        "sr-supervisor-b2c-philip-morris-zurich-de6e81b3"
+      ]
     }
   ]
 }
