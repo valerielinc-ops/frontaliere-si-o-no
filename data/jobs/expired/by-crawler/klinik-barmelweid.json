@@ -490,9 +490,9 @@
     },
     "slugByLocale": {
       "it": "specialista-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid-121491ca",
-      "en": "specialist-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid",
+      "en": "specialist-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid-277be47b",
       "de": "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166",
-      "fr": "specialiste-specialiste-gestion-du-rendement-et-facturation-a-klinik-barmelweid-barmelweid"
+      "fr": "specialiste-specialiste-gestion-du-rendement-et-facturation-a-klinik-barmelweid-barmelweid-30647edb"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-06T09:23:42.084Z",
@@ -501,10 +501,12 @@
         "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166"
       ],
       "en": [
-        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166"
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166",
+        "specialist-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid"
       ],
       "fr": [
-        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166"
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166",
+        "specialiste-specialiste-gestion-du-rendement-et-facturation-a-klinik-barmelweid-barmelweid"
       ]
     },
     "postalCode": "5017",
@@ -525,12 +527,18 @@
         "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
       },
       "en": {
-        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG",
+        "specialist-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid-277be47b": "AG"
       },
       "fr": {
-        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG",
+        "specialiste-specialiste-gestion-du-rendement-et-facturation-a-klinik-barmelweid-barmelweid-30647edb": "AG"
       }
-    }
+    },
+    "previousSlugs": [
+      "specialist-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid",
+      "specialiste-specialiste-gestion-du-rendement-et-facturation-a-klinik-barmelweid-barmelweid"
+    ]
   },
   {
     "slug": "segreteria-medica-a-klinik-barmelweid-barmelweid-b47216",

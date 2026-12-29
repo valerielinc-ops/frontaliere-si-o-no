@@ -8575,22 +8575,22 @@
     "slugByLocale": {
       "it": "specialista-di-settore-in-managed-care-50-60-concordia-luzern",
       "en": "subject-matter-specialist-managed-care-50-60-concordia-luzern",
-      "de": "fachspezialist-in-managed-care-50-60-concordia-luzern",
+      "de": "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26",
       "fr": "specialiste-en-managed-care-50-60-concordia-luzern"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-10-26T21:20:18.040Z",
-    "previousSlugs": [
-      "fachspezialist-in-managed-care-50-60-concordia-luzern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26",
         "fachspezialist-in-managed-care-50-60-concordia-luzern"
       ],
       "en": [
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26",
         "fachspezialist-in-managed-care-50-60-concordia-luzern"
       ],
       "fr": [
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26",
         "fachspezialist-in-managed-care-50-60-concordia-luzern"
       ]
     },
@@ -8605,15 +8605,21 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachspezialist-in-managed-care-50-60-concordia-luzern": "LU"
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26": "LU"
       },
       "en": {
-        "fachspezialist-in-managed-care-50-60-concordia-luzern": "LU"
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26": "LU"
       },
       "fr": {
-        "fachspezialist-in-managed-care-50-60-concordia-luzern": "LU"
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26": "LU"
+      },
+      "de": {
+        "fachspezialist-in-managed-care-50-60-concordia-luzern-aeb87b26": "LU"
       }
-    }
+    },
+    "previousSlugs": [
+      "fachspezialist-in-managed-care-50-60-concordia-luzern"
+    ]
   },
   {
     "slug": "consulente-clienti-100-in-frick-concordia-frick",
