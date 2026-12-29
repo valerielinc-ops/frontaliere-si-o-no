@@ -265,7 +265,7 @@ const frCore: Record<string, string> = {
  'salaryCompare.totalProfessions': 'professions analysées',
  'salaryCompare.methodology': 'Méthodologie & Sources de Données',
  'salaryCompare.methodologyText1': 'Les données salariales sont basées sur l\'Enquête suisse sur la structure des salaires (ESS) de l\'Office fédéral de la statistique (OFS), complétées par des données du SECO, des portails d\'emploi (jobs.ch, Michael Page) et des estimations de marché 2024-2025. Les salaires suisses sont spécifiquement ajustés pour le Canton du Tessin, qui affiche en moyenne 10-15% de moins que la médiane nationale.',
- 'salaryCompare.methodologyText2': 'Pour l\'Italie, les données proviennent de l\'ISTAT, Glassdoor et Indeed, avec un focus sur les régions frontalières (Lombardie, Piémont, Ligurie). Les calculs nets incluent les déductions sociales suisses (AVS/AI/APG 5.3%, AC 1.1%, LAA 0.7%, IJM 0.8%, LPP moyenne), l\'impôt à la source tessinois et pour l\'Italie l\'IRPEF 2026, les surtaxes régionales et les cotisations INPS.',
+ 'salaryCompare.methodologyText2': 'Pour l\'Italie, les données proviennent de l\'ISTAT, Glassdoor et Indeed, avec un focus sur les régions frontalières (Lombardie, Piémont, Ligurie). Les calculs nets incluent les déductions sociales suisses (AVS/AI/APG 5.3%, AC 1.1%, LAA 0.7%, IJM 0.8%, LPP moyenne), l\'impôt à la source tessinois et pour l\'Italie l\'IRPEF {year}, les surtaxes régionales et les cotisations INPS.',
  'salaryCompare.methodologyText3': 'Les fourchettes salariales (minimum-médian-maximum) reflètent la variabilité due à la taille de l\'entreprise, l\'expérience spécifique, les certifications et la capacité de négociation. La Parité de Pouvoir d\'Achat (PPA) est calculée avec le facteur 0.65, tenant compte du coût de la vie significativement plus élevé en Suisse.',
  'salaryCompare.faqTitle': 'Questions Fréquentes sur les Salaires',
  'salaryCompare.faq1Q': 'Quel est le salaire médian au Tessin ?',
@@ -2308,7 +2308,7 @@ const frCore: Record<string, string> = {
  'ral.swissDetails': 'Détails Suisse',
  'ral.taxableIncome': 'Revenu imposable',
  'ral.deductions': 'Déductions sociales',
- 'ral.disclaimer': 'Calcul indicatif : impôt à la source selon le barème tessinois {year}, cotisations suisses {parametersYear}, IRPEF 2026. Ne remplace pas un conseil fiscal professionnel.',
+ 'ral.disclaimer': 'Calcul indicatif : impôt à la source selon le barème tessinois {year}, cotisations suisses {parametersYear}, IRPEF {year}. Ne remplace pas un conseil fiscal professionnel.',
  'comparators.parentalLeave': 'Congé Parental',
  'comparators.borderMap': 'Carte Frontière',
  'bordermap.title': 'Carte Interactive des Communes Frontalières',
@@ -3215,7 +3215,7 @@ Règles :
  'jobBoard.salaryRangeFilter.active': 'Filtré par fourchette salariale : CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Supprimer le filtre',
  'results.methodology.title': 'Méthodologie de calcul :',
- 'results.methodology.description': 'Impôt à la source : barème officiel {year} du Tessin (AFC), déjà à 80 % pour les nouveaux frontaliers à moins de 20 km. Cotisations sociales {parametersYear} : AVS 5,3 %, chômage 1,1 %, accidents 0,7 %, maladie 0,8 % (source : OFAS). IRPEF : tranches 2026 (Agenzia delle Entrate), avec une franchise de 10 000 euros pour les nouveaux frontaliers.',
+ 'results.methodology.description': 'Impôt à la source : barème officiel {year} du Tessin (AFC), déjà à 80 % pour les nouveaux frontaliers à moins de 20 km. Cotisations sociales {parametersYear} : AVS 5,3 %, chômage 1,1 %, accidents 0,7 %, maladie 0,8 % (source : OFAS). IRPEF : tranches {year} (Agenzia delle Entrate), avec une franchise de 10 000 euros pour les nouveaux frontaliers.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Créer une carte partageable',

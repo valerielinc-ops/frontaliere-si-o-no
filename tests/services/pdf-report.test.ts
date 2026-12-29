@@ -168,4 +168,23 @@ describe('LAMal/SSN PDF capped contribution labels', () => {
     expect(text).not.toContain('Contributo SSN stimato \\(3%\\)');
     expect(text).not.toContain('Contributo SSN stimato \\(6%\\)');
   });
+
+  it('dal 2027 parla di importo fisso, non di aliquota', async () => {
+    const pdf = await generateLamalSsnPdfReport({
+      incomeCHF: 50000, age: 10, franchiseCHF: 0,
+      lamalMonthlyCHF: 80, lamalAnnualCHF: 960, cheapestInsurer: 'Test insurer',
+      ssnMinCHF: 330, ssnMaxCHF: 1640, breakevenPct: null, breakevenMonthlyEUR: 87.6, fixedSsn: true, verdict: 'depends',
+    }, 'test@example.com');
+    const text = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsBinaryString(pdf);
+    });
+    expect(text).toContain('Importo di break-even');
+    expect(text).toContain('88 EUR/mese');
+    expect(text).toContain('30-150 EUR/mese');
+    expect(text).not.toContain('Aliquota di break-even');
+    expect(text).not.toContain('3-6%');
+  });
 });

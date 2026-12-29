@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/i18n', () => ({
   useTranslation: () => ({ t: (key: string) => key, locale: 'it' as const }),
@@ -44,6 +44,39 @@ describe('InputCard: fascia di confine', () => {
     expect(screen.queryByText('input.experimentalFeatures')).toBeNull();
     renderCard({ frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
     expect(screen.queryByText('input.experimentalFeatures')).not.toBeNull();
+  });
+});
+
+describe('InputCard: contributo SSN dei vecchi frontalieri', () => {
+  afterEach(() => { vi.useRealTimers(); });
+  const openField = (instant: string) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(instant));
+    const setInputs = renderCard({ frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM', enableOldFrontierHealthTax: true });
+    fireEvent.click(screen.getByText('input.experimentalFeatures'));
+    return setInputs;
+  };
+  const written = (setInputs: ReturnType<typeof vi.fn>) => setInputs.mock.calls
+    .map(([update]) => typeof update === 'function' ? update({ ...DEFAULT_INPUTS }) : update).at(-1);
+
+  it('fino al 2026 chiede la percentuale del salario', () => {
+    openField('2026-12-31T22:59:59Z');
+    expect(screen.getByLabelText('input.netIncomePercentage')).toHaveValue(3);
+    expect(screen.queryByLabelText('input.ssnMonthlyAmount')).toBeNull();
+  });
+
+  it('dal 2027 chiede l’importo al mese e lo riporta fra 30 e 150 €', () => {
+    const setInputs = openField('2026-12-31T23:00:00Z');
+    expect(screen.queryByLabelText('input.netIncomePercentage')).toBeNull();
+    const field = screen.getByLabelText('input.ssnMonthlyAmount');
+    expect(field).toHaveValue(30);
+    // Le cifre intermedie restano libere: scrivendo «100» il campo passa da 1 e 10.
+    fireEvent.change(field, { target: { value: '1' } });
+    expect(field).toHaveValue(1);
+    fireEvent.change(field, { target: { value: '400' } });
+    fireEvent.blur(field);
+    expect(field).toHaveValue(150);
+    expect(written(setInputs)).toMatchObject({ ssnHealthTaxMonthlyEUR: 150 });
   });
 });
 
