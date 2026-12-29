@@ -114,6 +114,19 @@ describe('calculateSimulation', () => {
       expect(withoutRent.itResident.netIncomeAnnual - withRent.itResident.netIncomeAnnual).toBeCloseTo(12000, 2);
     });
 
+    it('dal 2027 è un importo fisso al mese, uguale per ogni salario', () => {
+      const run = (annualIncomeCHF: number, ssnHealthTaxMonthlyEUR?: number) => calculateSimulation(makeInputs({
+        frontierWorkerType: 'OLD', annualIncomeCHF, enableOldFrontierHealthTax: true, ssnHealthTaxPercentage: 6,
+        ssnHealthTaxMonthlyEUR, ticinoWithholdingTaxYear: 2027,
+      })).itResident;
+      const yearly = (simulation: ReturnType<typeof run>) =>
+        -simulation.breakdown.find(item => item.label === 'calc.ssnHealthTax')!.amountEUR!;
+      expect([yearly(run(50_000, 100)), yearly(run(120_000, 100))]).toEqual([1200, 1200]);
+      expect([yearly(run(50_000)), yearly(run(50_000, 500))]).toEqual([360, 1800]);
+      // Nessuna aliquota nella nota: nel 2027 il contributo non è una quota del salario.
+      expect(run(50_000, 100).details.notes).toContain('calc.ssnHealthTaxNote|100');
+    });
+
     it('taxes are higher when SSN is enabled', () => {
       const resultWithout = calculateSimulation(makeInputs({
         frontierWorkerType: 'OLD',

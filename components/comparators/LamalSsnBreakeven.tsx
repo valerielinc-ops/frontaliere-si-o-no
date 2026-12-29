@@ -30,7 +30,8 @@ import { SEND_CALCULATOR_REPORT_URL } from '@/services/functionsBase';
 import { reportCaughtError } from '@/services/errorReporter';
 
 import { DEFAULT_EXCHANGE_RATE } from '@/constants';
-import { compareFrontierSsnWithLamal } from '@/services/frontierHealthContribution';
+import { compareFrontierSsnWithLamal, isFrontierSsnFixed } from '@/services/frontierHealthContribution';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 type BreakevenAgeGroup = '0-18' | '19-25' | '26+';
 
@@ -88,11 +89,13 @@ const LamalSsnBreakeven: React.FC<LamalSsnBreakevenProps> = ({
  [computeCheapestPremium, effectiveFranchise, ageGroup],
  );
 
+ const year = defaultTicinoCalculatorTaxYear();
+ const fixedSsn = isFrontierSsnFixed(year);
  const result = useMemo(() => {
  if (!cheapest || !Number.isFinite(income) || income <= 0) return null;
  const lamalAnnual = cheapest.premium * 12;
- return { lamalAnnual, ...compareFrontierSsnWithLamal(income, lamalAnnual, DEFAULT_EXCHANGE_RATE) };
- }, [cheapest, income]);
+ return { lamalAnnual, ...compareFrontierSsnWithLamal(income, lamalAnnual, DEFAULT_EXCHANGE_RATE, year) };
+ }, [cheapest, income, year]);
 
  const handleSendPdf = async (e: React.FormEvent) => {
  e.preventDefault();
@@ -139,6 +142,8 @@ const LamalSsnBreakeven: React.FC<LamalSsnBreakevenProps> = ({
  ssnMinCHF: result.ssnMin,
  ssnMaxCHF: result.ssnMax,
  breakevenPct: result.breakevenPct,
+ breakevenMonthlyEUR: result.breakevenMonthlyEUR,
+ fixedSsn,
  verdict: result.verdict,
  }, trimmed);
  const pdfBase64 = await pdfBlobToBase64(pdfBlob);
@@ -251,7 +256,7 @@ const LamalSsnBreakeven: React.FC<LamalSsnBreakevenProps> = ({
  <div className="p-3 bg-surface-alt/60 rounded-lg">
  <p className="text-xs text-muted uppercase font-bold">{t('health.lamalSsn.ssnCostLabel')}</p>
  <p className="text-lg font-bold text-strong">CHF {fmtCHF(result.ssnMin)} – {fmtCHF(result.ssnMax)}<span className="text-xs font-normal text-muted">/{t('health.lamalSsn.year')}</span></p>
- <p className="text-xs text-muted">{t('health.lamalSsn.ssnRateNote', { rate: String(DEFAULT_EXCHANGE_RATE) })}</p>
+ <p className="text-xs text-muted">{t(fixedSsn ? 'health.lamalSsn.ssnFixedNote' : 'health.lamalSsn.ssnRateNote', { rate: String(DEFAULT_EXCHANGE_RATE) })}</p>
  </div>
  </div>
  <p className="text-sm font-semibold text-strong flex items-start gap-2">
@@ -260,6 +265,7 @@ const LamalSsnBreakeven: React.FC<LamalSsnBreakevenProps> = ({
  {result.verdict === 'lamal' && t('health.lamalSsn.verdictLamal', { amount: fmtCHF(result.saving) })}
  {result.verdict === 'ssn' && t('health.lamalSsn.verdictSsn', { amount: fmtCHF(result.saving) })}
  {result.verdict === 'depends' && result.breakevenPct !== null && t('health.lamalSsn.verdictDepends', { pct: result.breakevenPct.toFixed(1) })}
+ {result.verdict === 'depends' && result.breakevenMonthlyEUR !== null && t('health.lamalSsn.verdictDependsFixed', { amount: String(Math.round(result.breakevenMonthlyEUR)) })}
  </span>
  </p>
  </>

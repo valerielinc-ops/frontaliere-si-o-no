@@ -584,8 +584,10 @@ export function repairGPermitSentence(sentence, locale, { ticino = false } = {})
 }
 
 /**
- * Tassa sulla salute. L. 213/2023 art. 1 c. 237-239: quota progressiva dal 3% al
- * 6% del salario netto, da 30 a 200 euro per mese lavorato. Sono plausibili le
+ * Tassa sulla salute. L. 213/2023 art. 1 c. 237-239: fino al 2026 quota dal 3% al
+ * 6% del salario netto, da 30 a 200 euro per mese lavorato; dal 2027 importo fisso
+ * da 30 a 150 euro al mese (legge di bilancio 2027, commi 386-387), quindi da 360
+ * a 1.800 euro l'anno. Per gli anni fino al 2026 sono plausibili le
  * aliquote intermedie in questo intervallo sul netto; la base lorda e le aliquote
  * fuori intervallo sono errate. I sondaggi sulla tassa («l'87,8% la ritiene
  * penalizzante») e i ristorni sospesi non sono importi della tassa.
@@ -622,6 +624,32 @@ const MONTHLY_EURO = {
   fr: /(?:(?:€|EUR)\s?(\d[\d\s.'’]*)|(\d[\d\s.'’]*)\s?(?:euros?|€|EUR))\s+(?:par\s+mois|mensuels?)/gi,
 };
 
+/**
+ * L'anno a cui si riferisce un importo: quello scritto nella stessa parte di
+ * frase (prima dell'importo, altrimenti dopo); se li' non c'e', il piu' vicino
+ * prima nella frase, poi il primo dopo.
+ */
+function yearOfAmount(sentence, start, end) {
+  const separators = [...sentence.matchAll(/[;:,()]\s|\s[–—-]\s/g)].map((match) => match.index);
+  const from = separators.filter((index) => index < start).pop() ?? 0;
+  const to = separators.find((index) => index >= end) ?? sentence.length;
+  const years = [...sentence.matchAll(/\b20\d{2}\b/g)]
+    .map((match) => ({ index: match.index, year: Number(match[0]) }))
+    .filter(({ index }) => index < start || index >= end);
+  const nearest = (candidates) => candidates.filter(({ index }) => index < start).pop()
+    ?? candidates.find(({ index }) => index >= end);
+  return (nearest(years.filter(({ index }) => index >= from && index < to)) ?? nearest(years))?.year ?? null;
+}
+
+/** Dal 2027 l'importo e' fisso: un totale annuo e' vero se il suo anno e' dal 2027 in poi e sta nei limiti. */
+function hasWrongYearlyAmount(sentence, locale) {
+  return [...sentence.matchAll(new RegExp(YEARLY_EURO[locale].source, 'gi'))].some((match) => {
+    const euro = Number(match[0].replace(/\D/g, ''));
+    const year = yearOfAmount(sentence, match.index, match.index + match[0].length);
+    return year === null || year < 2027 || euro < 360 || euro > 1800;
+  });
+}
+
 function hasMonthlyAmountOutOfRange(sentence, locale) {
   return [...sentence.matchAll(MONTHLY_EURO[locale])].some(([, before, after]) => {
     const amount = Number(String(before ?? after).replace(/\D/g, ''));
@@ -647,7 +675,7 @@ function isHealthTaxClaim(sentence, locale) {
   if (!HEALTH_TAX[locale].test(sentence) || /\?\s*$/.test(sentence)) return false;
   if (HEALTH_TAX_WRONG_LAW[locale].test(sentence)) return true;
   if (HEALTH_TAX_EXEMPT[locale].test(sentence)) return false;
-  if (SWISS_FRANC_AMOUNT.test(sentence) || YEARLY_EURO[locale].test(sentence)) return true;
+  if (SWISS_FRANC_AMOUNT.test(sentence) || hasWrongYearlyAmount(sentence, locale)) return true;
   if (hasMonthlyAmountOutOfRange(sentence, locale)) return true;
   return [...sentence.matchAll(PERCENT_OF_PAY[locale])].some((match) => {
     const rates = [match[1], match[2]].filter(Boolean).map((rate) => Number(rate.replace(',', '.')));
@@ -663,10 +691,10 @@ export function repairHealthTaxSentence(sentence, locale) {
 
 /** Sintesi per excerpt e description rimasti vuoti dopo la rimozione di una cifra. */
 export const HEALTH_TAX_SUMMARY = Object.freeze({
-  it: 'Tassa sulla salute: quota al SSN dal 3% al 6% del salario netto svizzero, da 30 a 200 euro per mese lavorato, definita ogni anno dalla Regione.',
-  en: 'Health tax: a contribution to the Italian health service of 3% to 6% of the Swiss net salary, 30 to 200 euros per month worked, set yearly by the region.',
-  de: 'Gesundheitssteuer: Beitrag an den italienischen Gesundheitsdienst von 3 % bis 6 % des Schweizer Nettolohns, 30 bis 200 Euro pro Arbeitsmonat, jährlich von der Region festgelegt.',
-  fr: 'Taxe santé : contribution au service de santé italien de 3 % à 6 % du salaire net suisse, de 30 à 200 euros par mois travaillé, fixée chaque année par la région.',
+  it: 'Tassa sulla salute: dal 2027 importo fisso da 30 a 150 euro al mese, deciso dalla Regione; fino al 2026 dal 3% al 6% del salario netto svizzero.',
+  en: 'Health tax: from 2027 a fixed amount of 30 to 150 euros a month, set by the region; until 2026, 3% to 6% of the Swiss net salary.',
+  de: 'Gesundheitssteuer: ab 2027 ein fester Betrag von 30 bis 150 Euro pro Monat, den die Region festlegt; bis 2026 3 % bis 6 % des Schweizer Nettolohns.',
+  fr: 'Taxe santé : dès 2027, un montant fixe de 30 à 150 euros par mois, décidé par la région ; jusqu’en 2026, de 3 % à 6 % du salaire net suisse.',
 });
 
 const CLASS_RULES = Object.freeze([

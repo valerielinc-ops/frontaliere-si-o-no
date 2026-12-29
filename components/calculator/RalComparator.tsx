@@ -68,7 +68,7 @@ function calculateItalianNet(ral: number, maritalStatus: string, children: numbe
  const taxableIncome = ral - inpsEmployee;
 
  // IRPEF progressive
- const irpefGross = calculateIrpefGross(taxableIncome);
+ const irpefGross = calculateIrpefGross(taxableIncome, defaultTicinoCalculatorTaxYear());
 
  // Detrazioni: lavoro dipendente (art. 13, con +65 e ulteriore detrazione), coniuge
  // a carico (art. 12 c.1 lett. a-b). Figli: la detrazione di 950 EUR spetta solo

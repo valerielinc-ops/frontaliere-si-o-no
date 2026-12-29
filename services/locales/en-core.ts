@@ -262,7 +262,7 @@ const enCore: Record<string, string> = {
  'salaryCompare.totalProfessions': 'professions analyzed',
  'salaryCompare.methodology': 'Methodology & Data Sources',
  'salaryCompare.methodologyText1': 'Salary data is based on the Swiss Earnings Structure Survey (LSE) from the Federal Statistical Office (FSO), supplemented with SECO data, job portals (jobs.ch, Michael Page) and 2024-2025 market estimates. Swiss salaries are specifically adjusted for Canton Ticino, which averages 10-15% below the national median.',
- 'salaryCompare.methodologyText2': 'For Italy, data comes from ISTAT, Glassdoor and Indeed, focusing on border regions (Lombardy, Piedmont, Liguria). Net calculations include Swiss social deductions (AHV/IV/EO 5.3%, ALV 1.1%, UVG 0.7%, KTG 0.8%, BVG average), Ticino withholding tax, and for Italy IRPEF 2026, regional surcharges and INPS contributions.',
+ 'salaryCompare.methodologyText2': 'For Italy, data comes from ISTAT, Glassdoor and Indeed, focusing on border regions (Lombardy, Piedmont, Liguria). Net calculations include Swiss social deductions (AHV/IV/EO 5.3%, ALV 1.1%, UVG 0.7%, KTG 0.8%, BVG average), Ticino withholding tax, and for Italy IRPEF {year}, regional surcharges and INPS contributions.',
  'salaryCompare.methodologyText3': 'Salary ranges (min-median-max) reflect variability due to company size, specific experience, certifications and negotiation skills. Purchasing Power Parity (PPP) is calculated with factor 0.65, considering Switzerland\'s significantly higher cost of living compared to Italy.',
  'salaryCompare.faqTitle': 'Frequently Asked Questions about Salaries',
  'salaryCompare.faq1Q': 'What is the median salary in Ticino?',
@@ -2331,7 +2331,7 @@ const enCore: Record<string, string> = {
  'ral.swissDetails': 'Switzerland Details',
  'ral.taxableIncome': 'Taxable income',
  'ral.deductions': 'Social deductions',
- 'ral.disclaimer': 'Indicative calculation: tax at source from the {year} Ticino tariff, {parametersYear} Swiss contributions, 2026 IRPEF. Does not replace professional tax advice.',
+ 'ral.disclaimer': 'Indicative calculation: tax at source from the {year} Ticino tariff, {parametersYear} Swiss contributions, {year} IRPEF. Does not replace professional tax advice.',
  'comparators.parentalLeave': 'Parental Leave',
  'comparators.borderMap': 'Border Map',
  'bordermap.title': 'Interactive Border Municipalities Map',
@@ -3238,7 +3238,7 @@ Rules:
  'jobBoard.salaryRangeFilter.active': 'Filtered by salary range: CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Remove filter',
  'results.methodology.title': 'Calculation methodology:',
- 'results.methodology.description': 'Tax at source: official {year} Ticino tariff (FTA), already at 80% for new cross-border workers within 20 km. Social contributions {parametersYear}: AVS 5.3%, unemployment 1.1%, accident 0.7%, sickness 0.8% (source: FSIO). IRPEF: 2026 brackets (Italian Revenue Agency), with a €10,000 allowance for new cross-border workers.',
+ 'results.methodology.description': 'Tax at source: official {year} Ticino tariff (FTA), already at 80% for new cross-border workers within 20 km. Social contributions {parametersYear}: AVS 5.3%, unemployment 1.1%, accident 0.7%, sickness 0.8% (source: FSIO). IRPEF: {year} brackets (Italian Revenue Agency), with a €10,000 allowance for new cross-border workers.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Create shareable card',
