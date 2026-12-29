@@ -145,9 +145,9 @@ describe('weekly pages of Ticino', () => {
   const jobs = [
     ...ads(12, 'Pemsa', 'pemsa'),
     ...ads(4, 'Cornèr Banca', 'corner-banca'),
-    ...ads(2, 'Cornèr Banca SA', 'seco-jobroom', 'Lugano', { companyLogoKey: 'corner-banca-sa' }),
+    ...ads(2, 'Cornèr Banca SA', 'seco-jobroom', 'Lugano', { companyLogoKey: 'corner-banca-sa', title: 'Aiuto cuoco – 80%' }),
     ad('Alfa SA', 'alfa', 'Lugano', { title: 'Annuncio di lavoro per aiuto cuoco' }),
-    ad('Alfa SA', 'alfa', 'Lugano', { title: 'Custode – 50%' }),
+    ad('Alfa SA', 'alfa', 'Lugano', { title: 'Aiuto cuoco – 50%' }),
     ...ads(9, 'Nuova Fonte SA', 'nuova-fonte'),
     ...ads(5, 'Agenzia Senza Luogo AG', 'senza-luogo', '', { canton: undefined }),
   ];
@@ -196,7 +196,7 @@ describe('weekly pages of Ticino', () => {
 
   it('does not list «annuncio di lavoro» as a role', () => {
     expect(current.text).not.toMatch(/annuncio di lavoro —/i);
-    expect(current.text).toMatch(/custode —/);
+    expect(current.text).toContain('aiuto cuoco — 3 offerte');
   });
 
   it('does not count in Ticino an ad without a place', () => {
