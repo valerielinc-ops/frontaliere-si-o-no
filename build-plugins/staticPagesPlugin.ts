@@ -5964,7 +5964,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // static HTML, so we inject simplified comparison tables here.
  let comparisonTableHtml = '';
  if (italianPath.startsWith('/statistiche/confronta-stipendi')) {
-        comparisonTableHtml = ticinoSectorWagesTableHtml(locale as HpSeoLocale);
+ comparisonTableHtml = ticinoSectorWagesTableHtml(locale as HpSeoLocale);
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
