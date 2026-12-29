@@ -28,7 +28,7 @@
  * requirements instead of applying Italian-specific tax or permit claims.
  */
 
-import { cantonPlacePhrase, frenchCantonNoun } from '../../services/cantonList';
+import { cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun } from '../../services/cantonList';
 import {
   PAGINATION_INDEX_THRESHOLD,
   paginationIndexCount,
@@ -395,10 +395,10 @@ export interface CantonRealDataBlockOpts {
 }
 
 const REAL_DATA_H2: Record<ArchiveHubLocale, (display: string) => string> = {
-  it: (d) => `Dati reali per chi lavora a ${d}`,
-  en: (d) => `Real data for working in ${d}`,
-  de: (d) => `Echte Daten für die Arbeit in ${d}`,
-  fr: (d) => `Données réelles pour travailler à ${d}`,
+  it: (d) => `Dati reali per chi lavora ${cantonAtPhrase(d, 'it')}`,
+  en: (d) => `Real data for working ${cantonAtPhrase(d, 'en')}`,
+  de: (d) => `Echte Daten für die Arbeit ${cantonAtPhrase(d, 'de')}`,
+  fr: (d) => `Données réelles pour travailler ${cantonAtPhrase(d, 'fr')}`,
 };
 
 const REAL_DATA_SUBHEAD: Record<ArchiveHubLocale, { salary: string; cost: string; permit: string; employers: string }> = {
@@ -434,24 +434,23 @@ function costOfLivingParagraph(
   const tiChf = fmtChfDot(lamalMonthlyTicinoChf);
   switch (locale) {
     case 'en': {
-      const wageDir = wagePct >= 0 ? 'about' : 'about';
       const lamalDir = lamalDelta >= 0 ? 'higher' : 'lower';
-      return `The median gross salary in ${display} is ${wageDir} ${Math.abs(wagePct)}% ${wagePct >= 0 ? 'higher' : 'lower'} than in Ticino (BFS LSE 2024 regional wage-level data). The median LAMal health-insurance premium is also ${lamalDir}: CHF ${wageChf}/month vs CHF ${tiChf}/month in Ticino (${Math.abs(lamalPct)}% ${lamalDir}, BAG/UFSP data) — a real extra cost to factor into your net income.`;
+      return `The median gross salary in ${display} is about ${Math.abs(wagePct)}% ${wagePct >= 0 ? 'higher' : 'lower'} than in Ticino (BFS LSE 2024 regional wage-level data). The median LAMal health-insurance premium is ${lamalDir}: CHF ${wageChf}/month vs CHF ${tiChf}/month in Ticino (${Math.abs(lamalPct)}% ${lamalDir}, BAG/UFSP data) — a cost to factor into your net income.`;
     }
     case 'de': {
       const dir = wagePct >= 0 ? 'höher' : 'niedriger';
       const lamalDir = lamalDelta >= 0 ? 'höher' : 'niedriger';
-      return `Der Medianlohn brutto in ${display} liegt rund ${Math.abs(wagePct)}% ${dir} als im Tessin (BFS-LSE-2024-Lohnniveau nach Grossregion). Auch die mediane LAMal-Krankenkassenprämie ist ${lamalDir}: CHF ${wageChf}/Monat gegenüber CHF ${tiChf}/Monat im Tessin (${Math.abs(lamalPct)}% ${lamalDir}, BAG-Daten) — ein realer Zusatzkosten-Faktor für das Nettoeinkommen.`;
+      return `Der Medianlohn brutto ${cantonAtPhrase(display, 'de')} liegt rund ${Math.abs(wagePct)}% ${dir} als im Tessin (BFS-LSE-2024-Lohnniveau nach Grossregion). Die mediane LAMal-Krankenkassenprämie ist ${lamalDir}: CHF ${wageChf}/Monat gegenüber CHF ${tiChf}/Monat im Tessin (${Math.abs(lamalPct)}% ${lamalDir}, BAG-Daten) — ein Kostenpunkt für die Berechnung des Nettoeinkommens.`;
     }
     case 'fr': {
       const dir = wagePct >= 0 ? 'supérieur' : 'inférieur';
       const lamalDir = lamalDelta >= 0 ? 'plus élevée' : 'plus basse';
-      return `Le salaire brut médian à ${display} est environ ${Math.abs(wagePct)}% ${dir} par rapport au Tessin (niveau salarial régional BFS LSE 2024). La prime LAMal médiane est aussi ${lamalDir}: CHF ${wageChf}/mois contre CHF ${tiChf}/mois au Tessin (${Math.abs(lamalPct)}%, données OFSP) — un coût réel à intégrer dans le calcul du net.`;
+      return `Le salaire brut médian ${cantonAtPhrase(display, 'fr')} est environ ${Math.abs(wagePct)}% ${dir} par rapport au Tessin (niveau salarial régional BFS LSE 2024). La prime LAMal médiane est ${lamalDir} : CHF ${wageChf}/mois contre CHF ${tiChf}/mois au Tessin (${Math.abs(lamalPct)}%, données OFSP) — un coût à intégrer dans le calcul du net.`;
     }
     default: {
       const dir = wagePct >= 0 ? 'più alto' : 'più basso';
       const lamalDir = lamalDelta >= 0 ? 'più alto' : 'più basso';
-      return `Il salario mediano lordo a ${display} è circa il ${Math.abs(wagePct)}% ${dir} rispetto al Ticino (dato BFS LSE 2024 sul livello salariale regionale). Anche il premio mediano di cassa malati (LAMal) è ${lamalDir}: CHF ${wageChf}/mese contro CHF ${tiChf}/mese in Ticino (${Math.abs(lamalPct)}%, dato UFSP/BAG) — un costo reale da considerare nel calcolo del netto.`;
+      return `Il salario mediano lordo ${cantonAtPhrase(display, 'it')} è circa il ${Math.abs(wagePct)}% ${dir} rispetto al Ticino (dato BFS LSE 2024 sul livello salariale regionale). Il premio mediano di cassa malati (LAMal) è ${lamalDir}: CHF ${wageChf}/mese contro CHF ${tiChf}/mese in Ticino (${Math.abs(lamalPct)}%, dato UFSP/BAG) — un costo da considerare nel calcolo del netto.`;
     }
   }
 }
