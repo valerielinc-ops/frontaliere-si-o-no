@@ -15,6 +15,13 @@ export type TicinoWithholdingTaxYear = 2026 | 2027;
  */
 export const TI_WITHHOLDING_TARIFF_YEAR: TicinoWithholdingTaxYear = 2026;
 
+/**
+ * Fine del secondo scaglione IRPEF (33%): 50.000 EUR, 55.000 per il solo 2027
+ * (D.Lgs. 117/2026 art. 11 c. 5-bis, aggiunto dalla legge di bilancio 2027).
+ * Sta qui perche' lo scrivono anche etichette e pagine che non caricano il motore.
+ */
+export const irpefSecondBracketLimitEUR = (year: TicinoWithholdingTaxYear): number => year === 2027 ? 55_000 : 50_000;
+
 /** Mezzanotte svizzera del 1° gennaio 2027: da qui vale il file AFC tar27ti. */
 const TARIFF_2027_STARTS_AT = Date.parse('2027-01-01T00:00:00+01:00');
 

@@ -43,6 +43,7 @@ import { cantonAtPhrase, cantonPlacePhrase } from '../cantonList';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
 import { cityAtPhrase, cityNamesItsCanton, townAtPhrase } from '../../build-plugins/shared/cityPhrases';
 import { buildTitleWithBrand, stableTitleToken } from '../../build-plugins/shared/titleSuffix';
+import { jobNoun } from './singleJobCopy';
 
 export type JobPageLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -82,19 +83,15 @@ function safeCount(n: unknown): number {
 }
 
 /**
- * Pad the end of `title` with `padWord` until its visible length hits
- * `TITLE_MIN_CHARS`, but never exceed `TITLE_MAX_CHARS`. Used as a safety
- * net when a short city name / small count would otherwise yield a title
- * under 50 chars.
+ * Add `padWord` at the end of a `title` under `TITLE_MIN_CHARS`, but never
+ * exceed `TITLE_MAX_CHARS`. Used as a safety net when a short city name /
+ * small count would otherwise yield a title under 50 chars. Once only: a title
+ * that is still short beats «in Switzerland in Switzerland».
  */
 function padToMin(title: string, padWord: string): string {
-  let out = title;
-  while (visibleLength(out) < TITLE_MIN_CHARS) {
-    const candidate = `${out} ${padWord}`;
-    if (visibleLength(candidate) > TITLE_MAX_CHARS) break;
-    out = candidate;
-  }
-  return out;
+  if (visibleLength(title) >= TITLE_MIN_CHARS) return title;
+  const candidate = `${title} ${padWord}`;
+  return visibleLength(candidate) > TITLE_MAX_CHARS ? title : candidate;
 }
 
 /**
@@ -158,7 +155,7 @@ export function buildCantonLandingTitle({
   let fresh: string;
   let compact: string;
   let fallback: string;
-  let qualifier: string;
+  let country: string;
   switch (locale) {
     case 'it': {
       // «a Ginevra», «nei Grigioni»: the preposition belongs to the canton.
@@ -169,7 +166,7 @@ export function buildCantonLandingTitle({
       fresh = `Offerte di lavoro ${inPlace} ${year} — Aggiornate ogni giorno`;
       compact = `Offerte di lavoro ${inPlace} ${year}`;
       fallback = `Offerte di lavoro ${inPlace}`;
-      qualifier = 'in Svizzera';
+      country = 'Svizzera';
       break;
     }
     case 'en':
@@ -179,7 +176,7 @@ export function buildCantonLandingTitle({
       fresh = `Jobs in ${location} ${year} — Updated daily`;
       compact = `Jobs in ${location} ${year}`;
       fallback = `Jobs in ${location}`;
-      qualifier = 'Switzerland';
+      country = 'Switzerland';
       break;
     case 'de':
       dynamic = n > 0
@@ -188,7 +185,7 @@ export function buildCantonLandingTitle({
       fresh = `Grenzgänger-Jobs ${location} ${year} — Täglich aktualisiert`;
       compact = `Grenzgänger-Jobs ${location} ${year}`;
       fallback = `Grenzgänger-Jobs ${location}`;
-      qualifier = 'Schweiz';
+      country = 'Schweiz';
       break;
     case 'fr':
     default:
@@ -198,7 +195,7 @@ export function buildCantonLandingTitle({
       fresh = `Emploi ${location} ${year} — Mises à jour quotidiennes`;
       compact = `Emploi ${location} ${year}`;
       fallback = `Emploi ${location}`;
-      qualifier = 'Suisse';
+      country = 'Suisse';
       break;
   }
 
@@ -207,10 +204,15 @@ export function buildCantonLandingTitle({
     : [dynamic, fresh, compact, fallback];
   const selected = candidates.find((candidate) => visibleLength(candidate) <= TITLE_MAX_CHARS)
     ?? fallback;
-  const padded = visibleLength(selected) < TITLE_MIN_CHARS
-    ? padToMin(selected, qualifier)
+  // A short title has room for the country, next to the place it belongs to and
+  // only when the place is not the country itself: never «… openings today
+  // Switzerland Switzerland».
+  const withCountry = selected.replace(` ${year}`, `, ${country} ${year}`);
+  const title = visibleLength(selected) < TITLE_MIN_CHARS && !selected.includes(country)
+    && visibleLength(withCountry) <= TITLE_MAX_CHARS
+    ? withCountry
     : selected;
-  return buildTitleWithBrand(padded, undefined, TITLE_MAX_CHARS, visibleLength);
+  return buildTitleWithBrand(title, undefined, TITLE_MAX_CHARS, visibleLength);
 }
 
 // ────────────────────────────────────────────────────────────────
@@ -572,49 +574,49 @@ export function buildEmployerHubTitle({
         case 'it':
           return [
             n > 0
-              ? `${co}: offerte di lavoro ${atPlace} — ${n} posizioni aperte`
+              ? `${co}: offerte di lavoro ${atPlace} — ${n} ${jobNoun('posizioni aperte', n, 'it')}`
               : `${co}: offerte di lavoro ${atPlace} — Candidature aperte`,
             n > 0
-              ? `${shortCo}: offerte di lavoro ${atPlace} — ${n} posizioni aperte`
+              ? `${shortCo}: offerte di lavoro ${atPlace} — ${n} ${jobNoun('posizioni aperte', n, 'it')}`
               : `${shortCo}: offerte di lavoro ${atPlace} — Candidature aperte`,
             n > 0
-              ? `Offerte ${atPlace}: ${shortCo} — ${n} posti`
+              ? `Offerte ${atPlace}: ${shortCo} — ${n} ${jobNoun('posti', n, 'it')}`
               : `Offerte di lavoro ${atPlace}: ${shortCo} — Candidati oggi`,
           ];
         case 'en':
           return [
             n > 0
-              ? `${co}: jobs ${atPlace} — ${n} open roles`
+              ? `${co}: jobs ${atPlace} — ${n} ${jobNoun('open roles', n, 'en')}`
               : `${co}: jobs ${atPlace} — Open roles updated`,
             n > 0
-              ? `${shortCo}: jobs ${atPlace} — ${n} open roles`
+              ? `${shortCo}: jobs ${atPlace} — ${n} ${jobNoun('open roles', n, 'en')}`
               : `${shortCo}: jobs ${atPlace} — Open roles updated`,
             n > 0
-              ? `Jobs ${place}: ${shortCo} — ${n} roles`
+              ? `Jobs ${place}: ${shortCo} — ${n} ${jobNoun('roles', n, 'en')}`
               : `Jobs ${atPlace}: ${shortCo} — Apply today`,
           ];
         case 'de':
           return [
             n > 0
-              ? `${co}: offene Stellen ${atPlace} — ${n} Jobs`
+              ? `${co}: offene Stellen ${atPlace} — ${n} ${jobNoun('Jobs', n, 'de')}`
               : `${co}: offene Stellen ${atPlace} — Bewerben`,
             n > 0
-              ? `${shortCo}: offene Stellen ${atPlace} — ${n} Jobs`
+              ? `${shortCo}: offene Stellen ${atPlace} — ${n} ${jobNoun('Jobs', n, 'de')}`
               : `${shortCo}: offene Stellen ${atPlace} — Bewerben`,
             n > 0
-              ? `Jobs ${place}: ${shortCo} — ${n} Stellen`
+              ? `Jobs ${place}: ${shortCo} — ${n} ${jobNoun('Stellen', n, 'de')}`
               : `Jobs ${atPlace}: ${shortCo} — Jetzt bewerben`,
           ];
         case 'fr':
           return [
             n > 0
-              ? `${co} : offres d’emploi ${atPlace} — ${n} postes`
+              ? `${co} : offres d’emploi ${atPlace} — ${n} ${jobNoun('postes', n, 'fr')}`
               : `${co} : offres d’emploi ${atPlace} — Postuler`,
             n > 0
-              ? `${shortCo} : offres d’emploi ${atPlace} — ${n} postes`
+              ? `${shortCo} : offres d’emploi ${atPlace} — ${n} ${jobNoun('postes', n, 'fr')}`
               : `${shortCo} : offres d’emploi ${atPlace} — Postuler`,
             n > 0
-              ? `Emplois ${place} : ${shortCo} — ${n} postes`
+              ? `Emplois ${place} : ${shortCo} — ${n} ${jobNoun('postes', n, 'fr')}`
               : `Emplois ${atPlace} : ${shortCo} — Postulez`,
           ];
       }
@@ -641,22 +643,22 @@ export function buildEmployerHubTitle({
   switch (locale) {
     case 'it':
       base = n > 0
-        ? `Lavorare da ${co} ${where} ${year} — ${n} posizioni aperte`
+        ? `Lavorare da ${co} ${where} ${year} — ${n} ${jobNoun('posizioni aperte', n, 'it')}`
         : `Lavorare da ${co} ${where} ${year} — Candidature Aperte`;
       break;
     case 'en':
       base = n > 0
-        ? `Work at ${co} ${where} ${year} — ${n} open roles`
+        ? `Work at ${co} ${where} ${year} — ${n} ${jobNoun('open roles', n, 'en')}`
         : `Work at ${co} ${where} ${year} — Open Roles Updated`;
       break;
     case 'de':
       base = n > 0
-        ? `Arbeiten bei ${co} ${where} ${year} — ${n} offene Stellen`
+        ? `Arbeiten bei ${co} ${where} ${year} — ${n} ${jobNoun('offene Stellen', n, 'de')}`
         : `Arbeiten bei ${co} ${where} ${year} — Offene Stellen`;
       break;
     case 'fr':
       base = n > 0
-        ? `Travailler chez ${co} ${where} ${year} — ${n} postes ouverts`
+        ? `Travailler chez ${co} ${where} ${year} — ${n} ${jobNoun('postes ouverts', n, 'fr')}`
         : `Travailler chez ${co} ${where} ${year} — Postes Ouverts`;
       break;
   }

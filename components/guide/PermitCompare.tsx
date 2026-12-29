@@ -160,7 +160,7 @@ function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_C
  // NEW agreement 2026: franchigia, social deductions, detrazioni Art. 13 TUIR
  const franchigia = FRANCHIGIA_NUOVI_FRONTALIERI;
  const taxableIT = Math.max(0, grossEUR - socialEUR - franchigia);
- const irpefGross = calculateIrpefGross(taxableIT);
+ const irpefGross = calculateIrpefGross(taxableIT, defaultTicinoCalculatorTaxYear());
  const detrazioni = calculateEmployeeDeduction(taxableIT);
  const addRegionale = taxableIT * 0.0173; // Lombardia
  const addComunale = taxableIT * (muni.irpefAddizionale / 100);
@@ -241,7 +241,7 @@ function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typ
  let italianTax = 0;
  if (gType !== 'old') {
  const taxableIT = Math.max(0, grossEUR - FRANCHIGIA_NUOVI_FRONTALIERI);
- const irpef = calculateIrpefGross(taxableIT);
+ const irpef = calculateIrpefGross(taxableIT, defaultTicinoCalculatorTaxYear());
  const addRegionale = taxableIT * 0.0173;
  const addComunale = taxableIT * (muni.irpefAddizionale / 100);
  italianTax = irpef + addRegionale + addComunale;

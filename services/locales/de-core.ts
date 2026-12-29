@@ -265,7 +265,7 @@ const deCore: Record<string, string> = {
  'salaryCompare.totalProfessions': 'analysierte Berufe',
  'salaryCompare.methodology': 'Methodik & Datenquellen',
  'salaryCompare.methodologyText1': 'Die Gehaltsdaten basieren auf der Schweizerischen Lohnstrukturerhebung (LSE) des Bundesamtes für Statistik (BFS), ergänzt durch SECO-Daten, Jobportale (jobs.ch, Michael Page) und Marktschätzungen 2024-2025. Die Schweizer Gehälter sind spezifisch für den Kanton Tessin angepasst, der durchschnittlich 10-15% unter dem nationalen Median liegt.',
- 'salaryCompare.methodologyText2': 'Für Italien stammen die Daten von ISTAT, Glassdoor und Indeed, mit Fokus auf die Grenzregionen (Lombardei, Piemont, Ligurien). Die Nettoberechnungen beinhalten Schweizer Sozialabzüge (AHV/IV/EO 5.3%, ALV 1.1%, UVG 0.7%, KTG 0.8%, BVG-Durchschnitt), Tessiner Quellensteuer und für Italien IRPEF 2026, regionale Zuschläge und INPS-Beiträge.',
+ 'salaryCompare.methodologyText2': 'Für Italien stammen die Daten von ISTAT, Glassdoor und Indeed, mit Fokus auf die Grenzregionen (Lombardei, Piemont, Ligurien). Die Nettoberechnungen beinhalten Schweizer Sozialabzüge (AHV/IV/EO 5.3%, ALV 1.1%, UVG 0.7%, KTG 0.8%, BVG-Durchschnitt), Tessiner Quellensteuer und für Italien IRPEF {year}, regionale Zuschläge und INPS-Beiträge.',
  'salaryCompare.methodologyText3': 'Die Gehaltsspannen (Minimum-Median-Maximum) spiegeln Variabilität nach Unternehmensgrösse, spezifischer Erfahrung, Zertifizierungen und Verhandlungsgeschick wider. Die Kaufkraftparität (KKP) wird mit Faktor 0.65 berechnet, unter Berücksichtigung der deutlich höheren Lebenshaltungskosten in der Schweiz.',
  'salaryCompare.faqTitle': 'Häufige Fragen zu Gehältern',
  'salaryCompare.faq1Q': 'Wie hoch ist der Medianlohn im Tessin?',
@@ -2334,7 +2334,7 @@ const deCore: Record<string, string> = {
  'ral.swissDetails': 'Details Schweiz',
  'ral.taxableIncome': 'Steuerbares Einkommen',
  'ral.deductions': 'Sozialabzüge',
- 'ral.disclaimer': 'Indikative Berechnung: Quellensteuer nach dem Tessiner Tarif {year}, Schweizer Beiträge {parametersYear}, IRPEF 2026. Ersetzt keine professionelle Steuerberatung.',
+ 'ral.disclaimer': 'Indikative Berechnung: Quellensteuer nach dem Tessiner Tarif {year}, Schweizer Beiträge {parametersYear}, IRPEF {year}. Ersetzt keine professionelle Steuerberatung.',
  'comparators.parentalLeave': 'Elternzeit',
  'comparators.borderMap': 'Grenzkarte',
  'bordermap.title': 'Interaktive Grenzgemeindenkarte',
@@ -3241,7 +3241,7 @@ Regeln:
  'jobBoard.salaryRangeFilter.active': 'Gefiltert nach Gehaltsspanne: CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Filter entfernen',
  'results.methodology.title': 'Berechnungsmethodik:',
- 'results.methodology.description': 'Quellensteuer: offizieller Tessiner Tarif {year} (ESTV), für neue Grenzgänger innerhalb von 20 km bereits zu 80 %. Sozialbeiträge {parametersYear}: AHV 5,3 %, ALV 1,1 %, UVG 0,7 %, KTG 0,8 % (Quelle: BSV). IRPEF: Stufen 2026 (Agenzia delle Entrate), mit 10\'000 Euro Freibetrag für neue Grenzgänger.',
+ 'results.methodology.description': 'Quellensteuer: offizieller Tessiner Tarif {year} (ESTV), für neue Grenzgänger innerhalb von 20 km bereits zu 80 %. Sozialbeiträge {parametersYear}: AHV 5,3 %, ALV 1,1 %, UVG 0,7 %, KTG 0,8 % (Quelle: BSV). IRPEF: Stufen {year} (Agenzia delle Entrate), mit 10\'000 Euro Freibetrag für neue Grenzgänger.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Teilbare Karte erstellen',

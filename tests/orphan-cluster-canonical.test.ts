@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { buildOrphanQueryAliases } from '../scripts/lib/orphan-query-aliases.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -21,7 +22,7 @@ function makeRepo() {
   fs.mkdirSync(path.join(root, 'data'));
   fs.copyFileSync(path.join(ROOT, 'scripts/cluster-orphan-queries.mjs'), path.join(root, 'scripts/cluster-orphan-queries.mjs'));
   fs.symlinkSync(path.join(ROOT, 'scripts/lib'), path.join(root, 'scripts/lib'));
-  fs.writeFileSync(path.join(root, 'data/all-known-job-slugs.json'), '{}');
+  writeAllKnownJobSlugs({}, root);
   const env = { ...process.env };
   delete env.GSC_ORPHAN_CLUSTERS_OUT;
   return (queries: Query[]) => {

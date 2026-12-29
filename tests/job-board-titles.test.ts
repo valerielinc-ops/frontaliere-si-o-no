@@ -170,16 +170,17 @@ describe('buildCantonLandingTitle — per-canton job-board hub', () => {
     }
   });
 
-  it('pads short English canton titles to the floor before the brand budget', () => {
-    const title = buildCantonLandingTitle({
-      locale: 'en',
-      cantonDisplay: 'Uri',
-      count: 10,
-      year: YEAR,
-    });
-
-    expect(visibleLength(title)).toBeGreaterThanOrEqual(TITLE_MIN_CHARS);
-    expect(visibleLength(title)).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+  it('names the country next to a short canton, and only once', () => {
+    const title = (locale: JobPageLocale, cantonDisplay: string, count: number) =>
+      buildCantonLandingTitle({ locale, cantonDisplay, count, year: 2026 });
+    expect(title('en', 'Uri', 134)).toBe('Jobs in Uri, Switzerland 2026 — 134 openings today');
+    expect(title('en', 'Uri', 10)).toBe('Jobs in Uri, Switzerland 2026 — 10 openings today');
+    expect(title('fr', 'Jura', 9)).toContain('Jura, Suisse 2026 — ');
+    for (const [locale, display, country] of [
+      ['it', 'Svizzera', 'Svizzera'], ['en', 'Switzerland', 'Switzerland'], ['de', 'Schweiz', 'Schweiz'], ['fr', 'Suisse', 'Suisse'],
+    ] as const) {
+      expect(title(locale, display, 36987).split(country)).toHaveLength(2);
+    }
   });
 });
 
@@ -511,5 +512,25 @@ describe('buildCityHubTitle — non-TI cantonDisplay (no Ticino/Tessin leak)', (
     expect(en).toContain('Ticino');
     expect(de).toContain('Tessin');
     expect(fr).toContain('Tessin');
+  });
+});
+
+describe('buildEmployerHubTitle — one job', () => {
+  it('counts one job in the singular, everywhere', () => {
+    const plural = /(?<![\d.,’'])1 (?:posizioni|posti|open roles|roles|offene Stellen|Stellen|Jobs|postes)(?!\p{L})/u;
+    for (const locale of LOCALES) {
+      for (const companyDisplay of ['EOC', 'Fondazione Diamante', 'Casa Anziani Malcantonese']) {
+        for (const place of [{}, { location: 'Lugano' }, { location: locale === 'it' || locale === 'en' ? 'Ticino' : 'Tessin', locationIsCanton: true }]) {
+          expect(buildEmployerHubTitle({ locale, companyDisplay, count: 1, year: 2026, ...place })).not.toMatch(plural);
+        }
+      }
+    }
+    expect(buildEmployerHubTitle({ locale: 'it', companyDisplay: 'Fondazione Diamante', count: 1, year: 2026, region: 'in Ticino' }))
+      .toBe('Lavorare da Fondazione Diamante in Ticino 2026 — 1 posizione');
+  });
+
+  it('adds the country once to a short title', () => {
+    expect(buildEmployerHubTitle({ locale: 'en', companyDisplay: 'EOC', count: 1, year: 2026, location: 'Ticino', locationIsCanton: true }))
+      .toBe('EOC: jobs in Ticino — 1 open role in Switzerland');
   });
 });
