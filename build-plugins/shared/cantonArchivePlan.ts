@@ -1,8 +1,9 @@
 /** Snapshot source and pagination plan shared by canton landings and archives. */
 import type fsT from 'node:fs';
 import type npT from 'node:path';
-import { resolveJobCanton } from './cantonSection';
+import { resolveKnownJobCanton } from './cantonSection';
 import { JOBS_PAGE_SIZE } from '../seoHubsData';
+import { rankEmployers, type RankedEmployer } from './employerCounts';
 
 function slugifyEmployer(value: string): string {
   return String(value || '').toLowerCase().normalize('NFD')
@@ -18,6 +19,7 @@ function slugifyEmployer(value: string): string {
  * which mirrors how `jobsSeoPagesPlugin` builds `companyMap` keys. The reverse
  * map lets us resolve logos from `company-logos-manifest.json` (keyed by short
  * `employerKey`) when given the long URL slug from `known-company-slugs.json`.
+ * - `cantonEmployers`: canton → its employers, most ads first
  */
 export interface CantonJobEntry {
   readonly slug: string;
@@ -40,24 +42,25 @@ export function readJobsData(
   urlToKey: Map<string, string>;
   cantonJobCounts: Map<string, number>;
   cantonJobs: Map<string, CantonJobEntry[]>;
-  cantonEmployerCounts: Map<string, Map<string, number>>;
+  cantonEmployers: Map<string, RankedEmployer[]>;
 } {
   const counts = new Map<string, number>();
   const urlToKey = new Map<string, string>();
   const cantonJobCounts = new Map<string, number>();
   const cantonJobs = new Map<string, CantonJobEntry[]>();
-  const cantonEmployerCounts = new Map<string, Map<string, number>>();
+  const cantonEmployers = new Map<string, RankedEmployer[]>();
+  const cantonAds = new Map<string, Array<{ company: string; companyKey: string }>>();
   const historyDir = np.resolve(rootDir, 'data', 'jobs-snapshots-history');
   try {
     if (!fs.existsSync(historyDir)) {
-      return { counts, urlToKey, cantonJobCounts, cantonJobs, cantonEmployerCounts };
+      return { counts, urlToKey, cantonJobCounts, cantonJobs, cantonEmployers };
     }
     const files = fs.readdirSync(historyDir)
       .filter((f) => f.endsWith('.json'))
       .sort()
       .reverse();
     if (files.length === 0) {
-      return { counts, urlToKey, cantonJobCounts, cantonJobs, cantonEmployerCounts };
+      return { counts, urlToKey, cantonJobCounts, cantonJobs, cantonEmployers };
     }
     // large-dataset-read-ok: one weekly snapshot shard (≤14 MB, 40x under the limit) through the injected fs
     const raw = JSON.parse(fs.readFileSync(np.join(historyDir, files[0]), 'utf-8'));
@@ -69,13 +72,14 @@ export function readJobsData(
           if (urlSlug && !urlToKey.has(urlSlug)) urlToKey.set(urlSlug, job.employerKey);
         }
       }
-      // Canton resolution: use explicit `job.canton` when present, else fall
-      // back to the city → canton mapping in `resolveJobCanton`.
-      const cantonInput = {
-        canton: typeof job?.canton === 'string' ? job.canton : undefined,
-        location: typeof job?.city === 'string' ? job.city : undefined,
-      };
-      const canton = resolveJobCanton(cantonInput);
+      // Canton resolution: explicit `job.canton` when present, else the city →
+      // canton mapping. A row that stays unknown joins no canton: filing it
+      // under Ticino listed Biel and Emmenbrücke among the Ticino ads.
+      // Some crawlers write the canton in words: then the town decides.
+      const location = typeof job?.city === 'string' ? job.city : undefined;
+      const canton = (typeof job?.canton === 'string' && resolveKnownJobCanton({ canton: job.canton, location }))
+        || resolveKnownJobCanton({ location });
+      if (!canton) continue;
       cantonJobCounts.set(canton, (cantonJobCounts.get(canton) ?? 0) + 1);
       if (typeof job?.slug === 'string' && job.slug) {
         // BFS-depth closure (2026-05-12): removed the prior 200-job cap. The
@@ -95,16 +99,20 @@ export function readJobsData(
         });
         cantonJobs.set(canton, arr);
       }
-      if (typeof job?.employerKey === 'string' && job.employerKey) {
-        const empMap = cantonEmployerCounts.get(canton) ?? new Map<string, number>();
-        empMap.set(job.employerKey, (empMap.get(job.employerKey) ?? 0) + 1);
-        cantonEmployerCounts.set(canton, empMap);
+      if (typeof job?.employer === 'string' && job.employer) {
+        const ads = cantonAds.get(canton) ?? [];
+        ads.push({ company: job.employer, companyKey: typeof job?.employerKey === 'string' ? job.employerKey : '' });
+        cantonAds.set(canton, ads);
       }
     }
+    // By employer name, not by `employerKey`: the key names the source of the
+    // ad, so a job board (`seco-jobroom`) or a group feed (`coop-ticino`) would
+    // rank as one employer with the ads of everybody it carries.
+    for (const [canton, ads] of cantonAds) cantonEmployers.set(canton, rankEmployers(ads));
   } catch (err) {
     console.warn('[seo-hubs] failed to read job snapshot', err);
   }
-  return { counts, urlToKey, cantonJobCounts, cantonJobs, cantonEmployerCounts };
+  return { counts, urlToKey, cantonJobCounts, cantonJobs, cantonEmployers };
 }
 
 /**
