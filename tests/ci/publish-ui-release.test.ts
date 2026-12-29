@@ -63,7 +63,7 @@ import { syncBuiltinESMExports } from 'node:module';
 const spawn = childProcess.spawnSync;
 childProcess.spawnSync = (command, args, options) => {
   if (command !== 'rclone') return spawn(command, args, options);
-  appendFileSync(process.env.RCLONE_CALLS, JSON.stringify(args) + '\\n');
+  appendFileSync(process.env.RCLONE_CALLS, JSON.stringify({ args, input: options.input, timeout: options.timeout }) + '\\n');
   return { error: Object.assign(new Error('timed out'), { code: 'ETIMEDOUT' }), status: null };
 };
 syncBuiltinESMExports();
@@ -95,11 +95,12 @@ syncBuiltinESMExports();
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(/rollback preflight could not read .*\(attempt 2\).*ETIMEDOUT/);
     const attempts = readFileSync(calls, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
-    expect(attempts).toEqual([
-      ['cat', expect.stringContaining(ID)],
-      ['cat', expect.stringContaining(ID)],
-    ]);
-    expect(attempts[0]).toEqual(attempts[1]);
+    const exactRead = {
+      args: ['cat', ':s3:test-bucket/', '--files-from-raw', '-', '--no-traverse'],
+      input: `ui-fast-publish/previous/${ID}/index-entry.js\n`,
+      timeout: 25_000,
+    };
+    expect(attempts).toEqual([exactRead, exactRead]);
   });
 
   it('rejects permanent failures immediately', async () => {
