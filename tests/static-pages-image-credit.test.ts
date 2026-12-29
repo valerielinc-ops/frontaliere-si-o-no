@@ -143,7 +143,8 @@ describe('the cover credit on the hand-written page (P14)', () => {
   });
 
   it('feeds the record into the JSON-LD ImageObject', () => {
-    expect(has(/const sdForPage[\s\S]{0,800}?blogDetailHeroImageObject\([^)]*blogDetailCredit\)/),
+    const sdForPage = SOURCE.split('const sdForPage = ')[1]?.split('\n })();')[0] ?? '';
+    expect(/obj\.image\s*=\s*blogDetailHeroImageObject\(imageRecord,\s*measuredHero,\s*blogDetailCredit\)/.test(sdForPage),
       'sdForPage does not pass the record').toBe(true);
   });
 
