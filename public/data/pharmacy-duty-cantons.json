@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T12:49:41.677Z",
+  "generatedAt": "2026-12-29T17:05:58.513Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T12:48:53.430Z",
+      "fetchedAt": "2026-12-29T17:05:09.475Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -129,6 +129,15 @@
           "startsAt": "2027-01-05T07:00:00.000Z",
           "endsAt": "2027-01-09T07:00:00.000Z",
           "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
+        },
+        {
+          "pharmacy": "Moderna",
+          "city": "Bodio",
+          "coverageName": "Biasca e Valli",
+          "dutyType": "day",
+          "startsAt": "2027-01-05T17:00:00.000Z",
+          "endsAt": "2027-01-08T17:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
         }
       ],
       "unresolvedDuties": 4
@@ -138,7 +147,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T12:49:40.434Z",
+      "fetchedAt": "2026-12-29T17:05:57.139Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -188,7 +197,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T12:49:41.677Z",
+      "fetchedAt": "2026-12-29T17:05:58.513Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -227,7 +236,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T12:49:41.677Z",
+      "fetchedAt": "2026-12-29T17:05:58.513Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
