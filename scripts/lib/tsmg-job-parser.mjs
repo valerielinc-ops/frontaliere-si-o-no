@@ -3,7 +3,7 @@ import { JSDOM } from 'jsdom';
 import { inferAnyCanton, isTargetSwissLocation } from './target-swiss-locations.mjs';
 import { isTargetCanton } from './crawler-location-config.mjs';
 import { isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
-import { functionWordLanguage, shortTextFunctionWordLanguage } from './function-word-language.mjs';
+import { functionWordLanguage, leadingFunctionWordLanguage } from './function-word-language.mjs';
 import { fetchIdentifiedPostingPublication, identifiedPostingPublication } from './identified-posting-publication.mjs';
 
 /** Read only the title-matched employer date from a TSMG Lever detail page. */
@@ -160,8 +160,8 @@ function leverTexts(job = {}) {
 
 /**
  * The language a posting is written in. Lever declares none, and the title says
- * nothing about it: German and French ads carry an English role title. A body too
- * short for `functionWordLanguage` goes by the language that leads in it. English,
+ * nothing about it: German and French ads carry an English role title. A body
+ * `functionWordLanguage` abstains on goes by the language that leads in it. English,
  * the language of most postings, is left for a text with no leading language.
  *
  * @param {object} job Lever posting
@@ -170,7 +170,7 @@ function leverTexts(job = {}) {
 export function resolveTsmgAdLanguage(job = {}) {
   const { descriptionPlain, openingPlain, listSections, additionalPlain } = leverTexts(job);
   const text = [descriptionPlain, openingPlain, ...listSections, additionalPlain].join('\n');
-  return functionWordLanguage(text) || shortTextFunctionWordLanguage(text) || 'en';
+  return functionWordLanguage(text) || leadingFunctionWordLanguage(text) || 'en';
 }
 
 export function buildTsmgDescription(job = {}, locale = 'en') {

@@ -17,6 +17,7 @@ import {
   mergeTsmgJob,
   normalizeTsmgCountry,
 } from '../scripts/update-tsmg-jobs.mjs';
+import { functionWordLanguage } from '../scripts/lib/function-word-language.mjs';
 import { extractStableJobId } from '../scripts/lib/job-match-key.mjs';
 import { needsTranslation } from '../scripts/relocalize-pending-jobs.mjs';
 
@@ -258,7 +259,7 @@ describe('tsmg-job-parser', () => {
       expect(needsTranslation(job)).toBe(true);
     });
 
-    // Under 200 characters `functionWordLanguage` abstains. The German text also has «an» and
+    // Under 200 characters `functionWordLanguage` always abstains. The German text also has «an» and
     // «will», which are English function words too.
     it.each([
       ['de', 'Du fährst ein Messfahrzeug und sammelst Daten auf der Strasse. Wer gern unterwegs ist und an moderner Technik arbeiten will, ist bei uns richtig. Der Einsatz dauert drei Monate.'],
@@ -276,6 +277,18 @@ describe('tsmg-job-parser', () => {
     it('falls back to English when no language leads', () => {
       expect(resolveTsmgAdLanguage({ descriptionPlain: 'Techniker gesucht.' })).toBe('en');
       expect(resolveTsmgAdLanguage({})).toBe('en');
+      // Two stray function words do not decide a text full of other words.
+      expect(resolveTsmgAdLanguage({ descriptionPlain: `der die ${'ZXQ '.repeat(60)}` })).toBe('en');
+    });
+
+    // From 200 characters on `functionWordLanguage` answers, but it needs 12 function words.
+    it.each([
+      ['de', 'Du fährst ein Messfahrzeug und sammelst Daten auf der Strasse. Wer gern unterwegs ist und moderne Technik mag, ist bei uns richtig. Der Einsatz dauert drei Monate, die Ausbildung findet vor dem ersten Einsatz statt.'],
+      ['fr', 'Vous conduisez un véhicule de mesure et collectez des données sur route. Formation prévue avant chaque départ, avec un technicien expérimenté. Cette mission dure trois mois et peut reprendre pendant la saison suivante.'],
+    ] as const)('files a %s text of just over 200 characters under its own language', (locale, descriptionPlain) => {
+      expect(descriptionPlain.length).toBeGreaterThan(200);
+      expect(functionWordLanguage(descriptionPlain)).toBe('');
+      expect(resolveTsmgAdLanguage({ descriptionPlain })).toBe(locale);
     });
 
     it('keeps the four titles the crawler translates itself, and the URLs of today', () => {
