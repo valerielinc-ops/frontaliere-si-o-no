@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { sourcePostingDateFields, sourceRssPostingDateFields, mergeSourcePostingDates } from '../scripts/lib/source-posting-date.mjs';
+import { mergeTsmgJob } from '../scripts/update-tsmg-jobs.mjs';
 import { parseTplListingPage } from '../scripts/lib/tpl-lugano-job-parser.mjs';
 import { buildTplJobRow, mergeTplJobRows, buildTplAdapterSeedFields } from '../scripts/update-tpl-lugano-jobs.mjs';
 import { buildJobFromPublicDetail as buildSmnJob } from '../scripts/update-swiss-medical-network-jobs.mjs';
@@ -119,7 +120,7 @@ describe('source publication dates across crawler families', () => {
   it('does not interpret Lever record creation or modification as original publication', () => {
     const localized = Object.fromEntries(['it', 'en', 'de', 'fr'].map((locale) => [locale, { title: 'Engineer', slug: 'engineer', description: 'Source description' }]));
     const build = declaration('update-tsmg-jobs.mjs', 'buildJob', {
-      buildTsmgLocalizedContent: () => localized, inferTsmgRegion: () => ({ canton: 'TI', country: 'CH' }),
+      buildTsmgLocalizedContent: () => localized, resolveTsmgAdLanguage: () => 'en', inferTsmgRegion: () => ({ canton: 'TI', country: 'CH' }),
       appendSlugDisambiguator: (slug: string) => slug, inferTsmgCategory: () => 'engineering', normalize: String,
       COMPANY_NAME: 'TSMG', COMPANY_KEY: 'tsmg', COMPANY_DOMAIN: 'tsmg.com', sourcePostingDateFields,
     });
@@ -133,10 +134,9 @@ describe('source publication dates across crawler families', () => {
     const merge = declaration('update-tsmg-jobs.mjs', 'mergeJobs', {
       readExistingCrawlerJobs: () => existing, COMPANY_KEY: 'tsmg', DATA_JOBS: 'scratch', PUBLIC_JOBS: 'scratch-public',
       isTargetJob: () => true, snapshotJobSlugs: () => new Map(), jobMatchKey: (job: { url: string }) => job.url,
-      mergeLocaleTextMap: (before: unknown, after: unknown) => after || before, captureLostSlugs: () => {},
+      mergeTsmgJob,
       writeJson: (_path: string, jobs: Record<string, unknown>[]) => { written = jobs; },
       computeCrawlDiff: () => ({}), printCrawlChangeSummary: () => {}, writeCrawlChangeSummaryToGH: () => {}, writeJobsSummary: () => {}, printPublishedJobUrls: () => {},
-      mergeSourcePostingDates,
     });
     const fresh = { url, ...unknown, titleByLocale: {}, descriptionByLocale: {}, slugByLocale: {} };
     existing = [{ ...fresh, postedDate: daysAgo(20), datePosted: daysAgo(20), postingDateSource: undefined }];

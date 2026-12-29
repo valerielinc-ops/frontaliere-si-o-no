@@ -18,6 +18,7 @@
  * reuses its language detection.
  */
 import { detectLang } from './dedicated-crawler-common.mjs';
+import { functionWordLanguage } from './function-word-language.mjs';
 import { sourceLocaleDescription } from './source-locale-description.mjs';
 
 export const SITE_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
@@ -130,4 +131,43 @@ export function resyncStoredSourceLang(job) {
   dropStaleLocaleDescriptions(job);
   job.needsRetranslation = true;
   return true;
+}
+
+/**
+ * A stored job without the texts filed under a language they are not written
+ * in, each gone with its title. Meant for the merge input of the runners that
+ * wrote one body in all four slots behind an intro in each language: no slot
+ * was an exact copy, the locale-preserving merge kept them as translations and
+ * the translation queue saw nothing to do.
+ *
+ * It differs from `dropStaleLocaleDescriptions` in two ways. The function words
+ * decide, so a localized intro or heading does not hide a foreign body, and a
+ * text whose language cannot be told stays. And `needsRetranslation` is not
+ * set: the empty slot already queues the job, while the flag also takes its
+ * good languages out of sitemap, hubs and alerts.
+ *
+ * Slugs are published URLs and stay.
+ *
+ * @param {object} job stored job (not mutated)
+ * @returns {object} the same job when nothing had to go
+ */
+export function withoutForeignLanguageSlots(job) {
+  const foreign = Object.entries(job?.descriptionByLocale || {}).filter(([locale, text]) => {
+    const language = functionWordLanguage(text);
+    return language && language !== locale;
+  }).map(([locale]) => locale);
+  if (!foreign.length) return job;
+  const keep = (byLocale) => Object.fromEntries(
+    Object.entries(byLocale || {}).filter(([locale]) => !foreign.includes(locale)),
+  );
+  const kept = {
+    ...job,
+    titleByLocale: keep(job.titleByLocale),
+    descriptionByLocale: keep(job.descriptionByLocale),
+  };
+  // A past give-up was judged on text filed under the wrong language.
+  delete kept.localeMismatchSuppressed;
+  delete kept.localeMismatchSuppressedLen;
+  delete kept.retranslationAttempts;
+  return kept;
 }

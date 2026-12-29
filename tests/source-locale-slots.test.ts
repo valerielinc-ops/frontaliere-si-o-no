@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { dropStaleLocaleDescriptions, sourceLangOfBody } from '../scripts/lib/source-locale-slots.mjs';
+import { dropStaleLocaleDescriptions, sourceLangOfBody, withoutForeignLanguageSlots } from '../scripts/lib/source-locale-slots.mjs';
 import { buildAristonLocalizedContent } from '../scripts/lib/ariston-job-parser.mjs';
 import { buildBoschLocalizedContent } from '../scripts/lib/bosch-job-parser.mjs';
 import { buildSkyguideLocalizedContent } from '../scripts/lib/skyguide-job-parser.mjs';
@@ -109,5 +109,34 @@ describe('dropStaleLocaleDescriptions', () => {
   it('is a no-op without a source language or a locale map', () => {
     expect(dropStaleLocaleDescriptions({ descriptionByLocale: { it: german } })).toEqual([]);
     expect(dropStaleLocaleDescriptions({ sourceLang: 'de' })).toEqual([]);
+  });
+});
+
+describe('withoutForeignLanguageSlots (issue 24007)', () => {
+  const german = samples.agroscope.description;
+
+  it('sees a foreign body behind a localized intro, and does not hide the ad from the sitemap', () => {
+    const job = {
+      sourceLang: 'en',
+      titleByLocale: { it: 'Titolo', de: 'Titel' },
+      descriptionByLocale: { it: `Di seguito trovi il testo dell'annuncio.\n\n${german}`, de: german, fr: 'Texte court.' },
+      slugByLocale: { it: 'titolo', de: 'titel' },
+      localeMismatchSuppressed: true,
+      retranslationAttempts: 3,
+    };
+    const kept = withoutForeignLanguageSlots(job);
+    expect(kept).toEqual({
+      sourceLang: 'en',
+      titleByLocale: { de: 'Titel' },
+      descriptionByLocale: { de: german, fr: 'Texte court.' },
+      slugByLocale: job.slugByLocale,
+    });
+    expect(job.descriptionByLocale).toHaveProperty('it');
+  });
+
+  it('returns the same job when every text is in its language or cannot be told', () => {
+    const job = { descriptionByLocale: { de: german, it: 'Breve testo.' }, retranslationAttempts: 1 };
+    expect(withoutForeignLanguageSlots(job)).toBe(job);
+    expect(withoutForeignLanguageSlots({})).toEqual({});
   });
 });

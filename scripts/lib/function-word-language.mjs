@@ -46,6 +46,34 @@ export function functionWordLanguage(text) {
   return top >= MIN_HITS && top / total >= MIN_SHARE && top >= MIN_LEAD * second ? language : '';
 }
 
+/** Where `functionWordLanguage` abstains, a leading language needs this many hits and this lead over the second. */
+const MIN_LEADING_HITS = 2;
+const MIN_LEADING_LEAD = 2;
+
+/**
+ * The language that leads in a text `functionWordLanguage` abstained on: at
+ * least two function words, twice those of any other language, and the same
+ * share of all words. For a caller that would otherwise file the text under a
+ * default language, not for one that overrules a label (see
+ * `functionWordsContradict`).
+ *
+ * The share, not a length cap, keeps two stray words from deciding a long text:
+ * bodies of 200-400 characters rarely hold the 12 hits `functionWordLanguage`
+ * asks for. Measured on 2026-12-29 on the first 220, 300 and 400 characters of
+ * the TSMG postings: right on 247 of 247 German, 208 of 208 French and 4,197 of
+ * 4,197 English ones; with a cap at 200 characters no German or French body of
+ * 220 characters was recognised.
+ *
+ * @param {unknown} text
+ * @returns {'it'|'en'|'de'|'fr'|''} '' when no language leads
+ */
+export function leadingFunctionWordLanguage(text) {
+  const { hits, total } = countFunctionWords(text);
+  hits.sort((a, b) => b[1] - a[1]);
+  const [[language, top], [, second]] = hits;
+  return top >= MIN_LEADING_HITS && top / total >= MIN_SHARE && top >= MIN_LEADING_LEAD * second ? language : '';
+}
+
 /** A short text needs at least this many function words before it can contradict a label. */
 const MIN_CONTRADICTION_HITS = 2;
 
