@@ -628,6 +628,50 @@ describe('static rendering of the recency hubs', () => {
     }
   });
 
+  it('preserves nofollow on a French holdout promoted from the compact list at 80 percent', async () => {
+    const agency = 'Alpe Quarzo SA';
+    const date = new Date();
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - 1);
+    const jobs = Array.from({ length: 31 }, (_, index) =>
+      job(`fr-boundary-${index}`, 1, {
+        id: index === 30 ? 'svar-spitalverbund-ar-07411f3f4838' : `fr-boundary-${index}`,
+        company: index === 29 ? agency : 'Falegnameria Betulla',
+        datePosted: new Date(date.getTime() + 31 - index).toISOString(),
+      }),
+    );
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    vi.stubEnv('PROSPECTOR_DATA_ROOT', path.join(fixture.root, 'data'));
+    vi.resetModules();
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
+    fixture.writeJobs(jobs);
+    const render = async () => {
+      registry.reset();
+      await (fresh.jobRecencyPagesPlugin(fixture.root) as unknown as {
+        closeBundle(this: unknown): Promise<void>;
+      }).closeBundle.call({});
+      return read('fr', 'derniers-3-jours');
+    };
+    const holdoutHref = '/fr/trouver-emploi-tessin/fr-boundary-30/';
+    try {
+      const original = await render();
+      expect(original).toContain('<a href="/fr/trouver-emploi-tessin/fr-boundary-29/" class="jc-link"');
+      expect(compactRowForSlug(compactSection(original, 'data-recency-all-jobs'), 'fr-boundary-30'))
+        .toContain(`<a href="${holdoutHref}" rel="nofollow">`);
+
+      fs.writeFileSync(path.join(fixture.root, 'data/seco-staffing-registry.json'),
+        JSON.stringify({ agencies: [{ name: agency }] }));
+      const classified = await render();
+      expect(classified).toContain(`<a href="${holdoutHref}" class="jc-link" rel="nofollow">`);
+      const compact = compactSection(classified, 'data-recency-all-jobs');
+      expect(compactRowForSlug(compact, 'fr-boundary-29')).toContain('/fr-boundary-29/');
+      expect(compact).not.toContain(holdoutHref);
+    } finally {
+      registry.reset();
+    }
+  });
+
   it('derives title, counts, cards and ItemList from live stable-ID route owners', async () => {
     const staleDuplicate = job('expired-stale-route', 1, {
       id: 'expired-shared-id',
