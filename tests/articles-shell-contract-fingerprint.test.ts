@@ -11,12 +11,18 @@
 // records and verifies its own scalar digest; do not copy this site digest to
 // `host/shell-contract-fingerprint.json`. When changing the site contract,
 // re-record this digest and verify the host's independently recorded digest.
-import { describe, it, expect } from 'vitest';
+import { afterAll, describe, it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { contract } from '../build-plugins/articlesSiteShellBootstrap';
+
+// The contract stamps the current year into its copyright notices when the
+// module loads. The digest pins the code, not the calendar: without a fixed
+// clock it turns red on every open PR on 1 January.
+vi.hoisted(() => vi.setSystemTime(new Date('2026-12-15T12:00:00Z')));
+afterAll(() => vi.useRealTimers());
 
 const expected = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), 'tests/articles-shell-contract-fingerprint.json'), 'utf-8'),
