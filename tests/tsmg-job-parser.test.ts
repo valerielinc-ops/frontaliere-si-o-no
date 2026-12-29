@@ -258,7 +258,22 @@ describe('tsmg-job-parser', () => {
       expect(needsTranslation(job)).toBe(true);
     });
 
-    it('falls back to English when the text is too short to tell', () => {
+    // Under 200 characters `functionWordLanguage` abstains. The German text also has «an» and
+    // «will», which are English function words too.
+    it.each([
+      ['de', 'Du fährst ein Messfahrzeug und sammelst Daten auf der Strasse. Wer gern unterwegs ist und an moderner Technik arbeiten will, ist bei uns richtig. Der Einsatz dauert drei Monate.'],
+      ['fr', 'Vous conduisez un véhicule de mesure et collectez des données sur la route. Une formation est prévue avant le départ, avec un technicien. La mission dure trois mois.'],
+      ['it', 'Guidi un veicolo di misura e raccogli dati sulla strada. La formazione è prevista prima della partenza, con un tecnico che ti segue. La missione dura tre mesi.'],
+      ['en', 'You drive a measuring vehicle and collect data on the road. Training is planned before you leave, with a technician at your side. The assignment lasts three months.'],
+    ] as const)('files a short %s text under its own language', (locale, descriptionPlain) => {
+      expect(descriptionPlain.length).toBeLessThan(200);
+      const job = buildJob({ ...lever(locale), descriptionPlain, openingPlain: '', additionalPlain: '', lists: [] });
+      expect(job.sourceLang).toBe(locale);
+      expect(Object.keys(job.descriptionByLocale)).toEqual([locale]);
+      expect(job.descriptionByLocale[locale]).toContain(descriptionPlain);
+    });
+
+    it('falls back to English when no language leads', () => {
       expect(resolveTsmgAdLanguage({ descriptionPlain: 'Techniker gesucht.' })).toBe('en');
       expect(resolveTsmgAdLanguage({})).toBe('en');
     });

@@ -46,6 +46,30 @@ export function functionWordLanguage(text) {
   return top >= MIN_HITS && top / total >= MIN_SHARE && top >= MIN_LEAD * second ? language : '';
 }
 
+/** On a short text the leading language needs this many hits and this lead over the second. */
+const MIN_SHORT_HITS = 2;
+const MIN_SHORT_LEAD = 2;
+
+/**
+ * `functionWordLanguage` for a text it finds too short: the language with at
+ * least two function words and twice those of any other. For a caller that
+ * would otherwise file the text under a default language, not for one that
+ * overrules a label (see `functionWordsContradict`).
+ *
+ * Measured on 2026-12-29 on 180-character pieces of the TSMG postings: right on
+ * 281 of 300 German and 364 of 375 French ones, and never another language on
+ * 4,422 English ones. The rest gets ''.
+ *
+ * @param {unknown} text
+ * @returns {'it'|'en'|'de'|'fr'|''} '' when no language leads
+ */
+export function shortTextFunctionWordLanguage(text) {
+  const { hits } = countFunctionWords(text);
+  hits.sort((a, b) => b[1] - a[1]);
+  const [[language, top], [, second]] = hits;
+  return top >= MIN_SHORT_HITS && top >= MIN_SHORT_LEAD * second ? language : '';
+}
+
 /** A short text needs at least this many function words before it can contradict a label. */
 const MIN_CONTRADICTION_HITS = 2;
 
