@@ -10,7 +10,7 @@
 export const DEFAULT_SHARD_COUNT = 3;
 export const MIN_SHARD_COUNT = 1;
 export const MAX_SHARD_COUNT = 4;
-export const DEFAULT_EVENTS_PER_SHARD = 40;
+export const DEFAULT_EVENTS_PER_SHARD = 80;
 export const MIN_EVENTS_PER_SHARD = 1;
 export const MAX_EVENTS_PER_SHARD = 10_000;
 export const QUOTA_ERROR_THRESHOLD = 2;

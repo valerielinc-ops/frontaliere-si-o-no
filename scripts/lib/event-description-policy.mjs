@@ -1038,6 +1038,7 @@ export function validateRewriteDescription(candidate, {
   requireStructuredPriceEvidence = true,
   factValidationContext,
   namesVerifiedAtSource = false,
+  explain = false,
 } = {}) {
   const text = normalizeDescriptionText(candidate);
   if (!text) return { ok: false, code: 'empty' };
@@ -1065,7 +1066,8 @@ export function validateRewriteDescription(candidate, {
   if (!isSelfContextValidation) {
     const validationContext = factValidationContext || buildFactValidationContext(factTexts, requireStructuredPriceEvidence);
     const allowedNumbers = validationContext.allowedNumbers;
-    if ([...numericValues(text)].some((number) => !allowedNumbers.has(number))) return { ok: false, code: 'new-number' };
+    const newNumbers = [...numericValues(text)].filter((number) => !allowedNumbers.has(number));
+    if (newNumbers.length) return { ok: false, code: 'new-number', ...(explain ? { offending: newNumbers.map(String) } : {}) };
     const allowedStructuredFacts = validationContext.allowedStructuredFacts;
     if ([...structuredFactSignatures(text)].some((signature) => !allowedStructuredFacts.has(signature))) {
       return { ok: false, code: 'new-date-or-price' };
@@ -1095,37 +1097,58 @@ export function validateRewriteDescription(candidate, {
       const names = sourceTexts.length
         ? allowedNamePhrases(sourceTexts, factTexts)
         : validationContext.names;
-      const invalidNameRun = capitalizedNameRuns(text, { withMetadata: true })
-        .find((run) => !containsAllowedNamePhrase(run.text, names) && !isKnownNameVariant(run.text, names));
-      if (invalidNameRun) return { ok: false, code: 'new-name', detail: nameFailureDetail(invalidNameRun) };
+      const invalidNameRuns = capitalizedNameRuns(text, { withMetadata: true })
+        .filter((run) => !containsAllowedNamePhrase(run.text, names) && !isKnownNameVariant(run.text, names));
+      if (invalidNameRuns.length) {
+        return {
+          ok: false,
+          code: 'new-name',
+          detail: nameFailureDetail(invalidNameRuns[0]),
+          ...(explain ? { offending: invalidNameRuns.map((run) => run.text) } : {}),
+        };
+      }
     }
   }
   if (/[*_`#<>]/.test(text)) return { ok: false, code: 'markup' };
   return { ok: true };
 }
 
+/**
+ * `errors` and `details` are public-safe codes. With `explain`, `offending`
+ * holds the refused words themselves, per locale: they go back to the model on
+ * a retry and never into stats, cache or logs.
+ */
 export function validateRewriteBundle(descriptions, {
   sourceTexts = [],
   factTexts = [],
   requireStructuredPriceEvidence = true,
   namesVerifiedAtSource = false,
+  explain = false,
 } = {}) {
   if (!descriptions || typeof descriptions !== 'object') return { ok: false, errors: { bundle: 'missing' } };
   const errors = {};
   const details = {};
+  const offending = {};
   for (const locale of EVENT_DESCRIPTION_LOCALES) {
     const result = validateRewriteDescription(descriptions[locale], {
       sourceTexts,
       factTexts,
       requireStructuredPriceEvidence,
       namesVerifiedAtSource,
+      explain,
     });
     if (!result.ok) {
       errors[locale] = result.code;
       if (result.detail) details[locale] = result.detail;
+      if (result.offending) offending[locale] = result.offending;
     }
   }
-  return { ok: Object.keys(errors).length === 0, errors, ...(Object.keys(details).length ? { details } : {}) };
+  return {
+    ok: Object.keys(errors).length === 0,
+    errors,
+    ...(Object.keys(details).length ? { details } : {}),
+    ...(Object.keys(offending).length ? { offending } : {}),
+  };
 }
 
 export function factsForPrompt(event) {

@@ -128,6 +128,16 @@ test('admission skip summary does not execute shell command substitutions', () =
   assert.doesNotMatch(workflow, /motivo: `\$reason`/u);
 });
 
+test('the rewriter never has more batches in flight than the broker has lanes, and the input cap covers the shard', () => {
+  const lanes = Number(workflow.match(/broker_max_concurrency: '(\d)'/u)?.[1]);
+  const batches = Number(workflow.match(/--parallel-batches (\d)/u)?.[1]);
+  assert.ok(lanes > 1);
+  assert.equal(batches, lanes);
+  // 299,452 characters covered 31 of the 40 events of a shard (run 52560428637).
+  const cap = Number(workflow.match(/--max-total-input-chars (\d+)/u)?.[1]);
+  assert.ok(cap >= DEFAULT_EVENTS_PER_SHARD * 10_000, `cap ${cap}`);
+});
+
 test('GitHub Actions reads use bounded retry and keep optional observations optional', () => {
   assert.match(workflow, /scripts\/ci\/run-gh-read\.mjs/u);
   assert.match(workflow, /node scripts\/load-rc-env\.mjs --only-env=GITHUB_PAT/u);
