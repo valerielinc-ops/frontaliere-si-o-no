@@ -36,6 +36,7 @@ import {
   renderEventSlugRedirectPage,
   pruneStaleEventSlugRedirects,
   categoryLabel,
+  hasMeaningfulDetailCategoryInEveryLocale,
   normalizeCategoryKey,
   materializeEventImageLibrary,
 } from '../build-plugins/eventsSeoPagesPlugin';
@@ -201,8 +202,28 @@ describe('categoryLabel', () => {
     expect(categoryLabel('Teatro: improvisazione', 'en')).toBe('Theatre');
   });
 
-  it('still title-cases a genuinely unmapped raw category (unchanged pre-existing fallback)', () => {
-    expect(categoryLabel('Contemplazione / Meditazione', 'it')).toBe('Contemplazione / Meditazione');
+  it('maps the source sub-genres on cards in the page language', () => {
+    expect(categoryLabel('Altri musica', 'en')).toBe('Music');
+    expect(categoryLabel('Blues', 'fr')).toBe('Musique');
+    expect(categoryLabel('Magia', 'de')).toBe('Theater');
+    expect(categoryLabel('Danza libera', 'en')).toBe('Happenings');
+    expect(categoryLabel('Balade – Excursion', 'it')).toBe('Sport');
+    expect(categoryLabel('Bicicletta da corso', 'de')).toBe('Sport');
+    expect(categoryLabel('Conférence (yc. Workshop, séminaire, forum, colloque...)', 'de')).toBe('Vorträge');
+    expect(categoryLabel('Comunione', 'fr')).toBe('Social');
+  });
+
+  it('never prints a raw source label, whatever the category', () => {
+    for (const raw of ['Altri eventi', 'Contemplazione / Meditazione', 'Piaggere nel neve', 'terza']) {
+      expect(['it', 'en', 'de', 'fr'].map((locale) => categoryLabel(raw, locale as 'it'))).toEqual([
+        'Eventi', 'Events', 'Anlässe', 'Événements',
+      ]);
+    }
+  });
+
+  it('keeps the card-only rules out of the facts counted for a detail page', () => {
+    expect(hasMeaningfulDetailCategoryInEveryLocale('Magia')).toBe(false);
+    expect(hasMeaningfulDetailCategoryInEveryLocale('Altri musica')).toBe(true);
   });
 
   it('falls back to the "altro" label for missing/blank category, in every locale', () => {
