@@ -1,7 +1,7 @@
 {
   "key": "work4youag-ch-work4youag-ch",
   "label": "Work4You AG",
-  "generatedAt": "2026-12-29T10:59:27.764Z",
+  "generatedAt": "2026-12-29T22:56:07.141Z",
   "total": 6,
   "discovered": 4,
   "parsed": 3,
@@ -62,19 +62,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 3,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 25112,
-  "avgDurationMs": 25112,
+  "durationMs": 23307,
+  "avgDurationMs": 23307,
   "durationHistory": [
-    25112
+    23307
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "work4youag-ch-work4youag-ch-05cf2d912cdd",
-      "slug": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
+      "slug": "ingegnere-meccanico-ingegnere-di-sviluppo-a-work4you-ag-basel-region-basel",
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
       "companyDomain": "work4youag.ch",
@@ -84,7 +85,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-rr-8742-maschinenbauingenieur-entwicklungsingenieur-a",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:59:15.654Z",
+      "crawledAt": "2026-12-29T22:55:55.589Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -102,19 +103,18 @@
       "postedDate": "2026-10-09T15:18:49+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-8742-maschinenbauingenieur-entwicklungsingenieur-a",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-29T10:59:15.654Z",
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:59:15.654Z",
+      "validThrough": "2027-01-28T22:55:55.589Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:15.654Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     },
@@ -130,7 +130,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-rr-11827-produktmanager-product-manager-100-a",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:59:15.653Z",
+      "crawledAt": "2026-12-29T22:55:55.588Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -148,25 +148,24 @@
       "postedDate": "2026-12-02T08:35:10+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-11827-produktmanager-product-manager-100-a",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-29T10:59:15.653Z",
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:59:15.653Z",
+      "validThrough": "2027-03-02T22:55:55.588Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:15.653Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     },
     {
       "id": "work4youag-ch-work4youag-ch-1d0d4de6ab5f",
-      "slug": "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
+      "slug": "meccanico-a-di-manutenzione-a-risolvere-i-guasti-e-ottimizzare-gli-impianti-di-produzione-work4you-ag-regensdorf-zh",
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
       "companyDomain": "work4youag.ch",
@@ -176,7 +175,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-ms-11814-instandhaltungsmechaniker-a-stoerungen-beheben-und-produktionsanlagen-optimieren",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:59:15.651Z",
+      "crawledAt": "2026-12-29T22:55:55.584Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -194,24 +193,22 @@
       "postedDate": "2026-12-02T08:27:15+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-ms-11814-instandhaltungsmechaniker-a-stoerungen-beheben-und-produktionsanlagen-optimieren",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-29T10:59:15.651Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:59:15.651Z",
+      "validThrough": "2027-03-02T22:55:55.584Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:15.651Z",
-      "_qualityScore": 91,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 19,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -291,7 +288,6 @@
       "postedDate": "2026-11-30T09:28:05+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-ms-11708-senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-26T22:30:33.878Z",
       "salaryMin": 138000,
       "salaryMax": 202000,
@@ -299,7 +295,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:15:46.695Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1,
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-29T10:59:15.658Z",
       "_qualityScore": 99,
@@ -358,5 +353,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
