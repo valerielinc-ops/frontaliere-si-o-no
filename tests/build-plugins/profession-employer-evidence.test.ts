@@ -89,6 +89,23 @@ describe('profession employer listing evidence', () => {
     expect(beta).toMatchObject({ city: null, source: 'active' });
   });
 
+  it('tells apart the employers of a shared job board and joins the ads read twice', () => {
+    const now = Date.now();
+    const root = makeRoot([
+      job(now, { id: 'board-1', title: 'Autista C', company: 'Zeta Agenzia', companyKey: 'seco-jobroom', city: 'Locarno' }),
+      job(now, { id: 'board-2', title: 'Autista B', company: 'Alpha SA', companyKey: 'seco-jobroom', city: 'Bellinzona', days: 2 }),
+      job(now, { id: 'own-site', title: 'Autista bus', company: 'Alpha SA', companyKey: 'alpha', city: 'Lugano', days: 3 }),
+    ]);
+
+    const { employerEvidence } = aggregateProfessionJobs(root, now).autista;
+
+    expect(employerEvidence.map(({ name, companyKey, city, count }) => ({ name, companyKey, city, count }))).toEqual([
+      { name: 'Alpha SA', companyKey: 'alpha', city: 'Bellinzona', count: 2 },
+      { name: 'Zeta Agenzia', companyKey: 'seco-jobroom', city: 'Locarno', count: 1 },
+    ]);
+    expect(selectProfessionEmployerEvidence(employerEvidence, [])).toHaveLength(2);
+  });
+
   it('uses only recently expired Ticino rows, deduplicates them, and fills slots after active employers', () => {
     const now = Date.now();
     const activeRoot = makeRoot([
