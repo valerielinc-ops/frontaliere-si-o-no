@@ -160,9 +160,11 @@ const TRAILING_FOOTNOTE_REF = /\s+\[?\^?\d{1,3}\]?$/;
 // languages, while a material drop in a real body section is actionable.
 const TRANSLATION_WORD_RE = /[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu;
 const MIN_TRANSLATION_REFERENCE_WORDS = 40;
+const MIN_TRANSLATION_REFERENCE_CHARACTERS = 400;
 const TRANSLATION_RATIO_THRESHOLD = 0.70;
 const TRANSLATION_PARAGRAPH_DROP_RATIO = 0.85;
 const TRANSLATION_CRITICAL_RATIO = 0.50;
+const TRANSLATION_CRITICAL_CHARACTER_RATIO = 0.45;
 
 function countTranslationWords(text) {
   return typeof text === 'string' ? (text.match(TRANSLATION_WORD_RE) || []).length : 0;
@@ -180,12 +182,35 @@ function detectSemanticTruncation(text, referenceText, opts = {}) {
 
   const referenceWords = countTranslationWords(referenceText);
   const translatedWords = countTranslationWords(text);
+  const referenceCharacters = referenceText.trim().length;
+  const translatedCharacters = text.trim().length;
   // Il floor protegge le sezioni brevi dalla varianza naturale fra lingue. Un
   // body senza ALCUNA parola («...», «…», «—») contro un italiano che ne ha non
   // e' varianza: e' una traduzione assente, e chiusa da un punto passava ogni
   // controllo di punteggiatura (`como-fai-giornate-autunno`, 2026-10-03). Il
   // placeholder si giudica quindi PRIMA del floor; tutto il resto dopo.
   const placeholder = translatedWords === 0 && referenceWords > 0;
+
+  // A section can have fewer than 40 words and still be substantial (for
+  // example, a long unbroken identifier or prose with very few spaces). Keep
+  // the word floor for normal language variation, but do not let it hide a
+  // translation that retained less than 45% of a body section over 400 chars.
+  if (!placeholder
+    && referenceWords > 0
+    && referenceCharacters > MIN_TRANSLATION_REFERENCE_CHARACTERS
+    && translatedCharacters / referenceCharacters < TRANSLATION_CRITICAL_CHARACTER_RATIO) {
+    const label = opts.label ? `[${opts.label}] ` : '';
+    return [{ ...issue(
+      'translation-semantic-truncation',
+      'critical',
+      `${label}La traduzione contiene meno del 45% della lunghezza dell'italiano `
+        + `(${translatedCharacters}/${referenceCharacters} caratteri) — possibile troncamento grave`,
+      `${label}caratteri: ${referenceCharacters} → ${translatedCharacters}`,
+      `Confronta la sezione ${label || 'tradotta'} con l'italiano e reintegra ogni parte mancante. `
+        + 'Il testo tradotto deve conservare tutto il contenuto, non solo terminare con punteggiatura valida.',
+    ), rule: 'character-ratio' }];
+  }
+
   if (!placeholder && referenceWords < MIN_TRANSLATION_REFERENCE_WORDS) return [];
 
   const ratio = translatedWords / referenceWords;
