@@ -802,7 +802,7 @@ describe('loadPreviouslyEmittedClusterKeys — the manifests are the emit record
     fs.writeFileSync(
       path.join(collisionDir, 'manifest.json'),
       JSON.stringify({
-        version: 'v15',
+        version: 'v16',
         files: [
           'cerca-lavoro-svizzera/ricerca-infermiere-lugano/index.html',
           retired,
@@ -835,7 +835,7 @@ describe('loadPreviouslyEmittedClusterKeys — the manifests are the emit record
         'manifest.json',
       );
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      expect(manifest.version).toBe('v15');
+      expect(manifest.version).toBe('v16');
       manifest.files.push(retired);
       fs.writeFileSync(manifestPath, JSON.stringify(manifest));
 
@@ -845,7 +845,7 @@ describe('loadPreviouslyEmittedClusterKeys — the manifests are the emit record
     }
   });
 
-  it('quarantines a collision in a historical manifest without blocking the build', () => {
+  it.each(['v10', 'v15'])('quarantines a collision in a historical %s manifest', (version) => {
     const historicalRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'rsc-cache-historical-collision-'));
     const historicalDir = path.join(historicalRoot, '.cache', 'related-search-clusters', 'historical');
     fs.mkdirSync(historicalDir, { recursive: true });
@@ -853,7 +853,7 @@ describe('loadPreviouslyEmittedClusterKeys — the manifests are the emit record
     fs.writeFileSync(
       path.join(historicalDir, 'manifest.json'),
       JSON.stringify({
-        version: 'v10',
+        version,
         files: [
           'cerca-lavoro-svizzera/ricerca-infermiere-lugano/index.html',
           retired,
