@@ -85,6 +85,19 @@ function professionText(locale: Locale): string {
 const RANGE = /\d+\s*(?:-|–|a|to|bis|à)\s*\d+\s*(?:%|settiman|week|Woche|semaine|giorni lavorativi|business day|working day|Arbeitstag|Werktag|jours ouvr|mesi|month|Monat|mois|CHF|agenzie|agencies|Agenturen|agences)/;
 
 describe('index and career page copy', () => {
+  it.each([
+    ['it', 'cercare lavoro in Italia?'],
+    ['en', 'versus working in Italy?'],
+    ['de', 'im Vergleich zu einer Stelle in Italien?'],
+    ['fr', 'plutôt que de travailler en Italie ?'],
+  ] as const)('renders the archived jobs comparison question without a year (%s)', (locale, ending) => {
+    const html = buildHubFaqHtml(locale, 'jobs');
+    const questions = Array.from(html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g), match => match[1]);
+    expect(questions).toHaveLength(5);
+    expect(questions[2]).toContain(ending);
+    expect(questions[2]).not.toMatch(/\b20\d{2}\b/);
+  });
+
   it.each(CAREER_LOCALES)('prints no range of times, shares or fees (%s)', (locale) => {
     expect(careerText(locale)).not.toMatch(RANGE);
     expect(indexText(locale)).not.toMatch(RANGE);
