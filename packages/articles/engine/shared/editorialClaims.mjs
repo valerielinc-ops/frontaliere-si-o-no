@@ -624,14 +624,29 @@ const MONTHLY_EURO = {
   fr: /(?:(?:€|EUR)\s?(\d[\d\s.'’]*)|(\d[\d\s.'’]*)\s?(?:euros?|€|EUR))\s+(?:par\s+mois|mensuels?)/gi,
 };
 
-/** Dal 2027 l'importo e' fisso: un totale annuo e' vero se la frase dice un anno dal 2027 in poi e sta nei limiti. */
+/**
+ * L'anno a cui si riferisce un importo: quello scritto nella stessa parte di
+ * frase (prima dell'importo, altrimenti dopo); se li' non c'e', il piu' vicino
+ * prima nella frase, poi il primo dopo.
+ */
+function yearOfAmount(sentence, start, end) {
+  const separators = [...sentence.matchAll(/[;:,()]\s|\s[–—-]\s/g)].map((match) => match.index);
+  const from = separators.filter((index) => index < start).pop() ?? 0;
+  const to = separators.find((index) => index >= end) ?? sentence.length;
+  const years = [...sentence.matchAll(/\b20\d{2}\b/g)]
+    .map((match) => ({ index: match.index, year: Number(match[0]) }))
+    .filter(({ index }) => index < start || index >= end);
+  const nearest = (candidates) => candidates.filter(({ index }) => index < start).pop()
+    ?? candidates.find(({ index }) => index >= end);
+  return (nearest(years.filter(({ index }) => index >= from && index < to)) ?? nearest(years))?.year ?? null;
+}
+
+/** Dal 2027 l'importo e' fisso: un totale annuo e' vero se il suo anno e' dal 2027 in poi e sta nei limiti. */
 function hasWrongYearlyAmount(sentence, locale) {
-  const amounts = sentence.match(new RegExp(YEARLY_EURO[locale].source, 'gi')) ?? [];
-  if (!amounts.length) return false;
-  if (!/\b20(?:2[7-9]|[3-9]\d)\b/.test(sentence)) return true;
-  return amounts.some((amount) => {
-    const euro = Number(amount.replace(/\D/g, ''));
-    return euro < 360 || euro > 1800;
+  return [...sentence.matchAll(new RegExp(YEARLY_EURO[locale].source, 'gi'))].some((match) => {
+    const euro = Number(match[0].replace(/\D/g, ''));
+    const year = yearOfAmount(sentence, match.index, match.index + match[0].length);
+    return year === null || year < 2027 || euro < 360 || euro > 1800;
   });
 }
 
