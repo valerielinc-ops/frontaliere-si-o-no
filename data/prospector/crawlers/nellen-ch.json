@@ -1,0 +1,27 @@
+{
+  "companyKey": "nellen-ch",
+  "companyName": "Nellen & Partner AG",
+  "companyHost": "nellen.ch",
+  "verifiedEmployerDomain": "nellen.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.nellen.ch/stellen/"
+  ],
+  "detailTemplate": "/stellen/stellen-details/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 24,
+  "sampleTitles": [
+    "Zur Stellenausschreibung",
+    "Zur Stellenausschreibung",
+    "Zur Stellenausschreibung",
+    "Zur Stellenausschreibung",
+    "Zur Stellenausschreibung"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-29T14:48:41.105Z",
+  "candidateKey": "nellen-partner@wil-sg"
+}
