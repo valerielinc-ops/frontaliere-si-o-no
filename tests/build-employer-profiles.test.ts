@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { foldDeclaredAliases, groupJobsByEmployerSlug, settleDeclaredEmployers, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
+import { employerDisplayName, foldDeclaredAliases, groupJobsByEmployerSlug, settleDeclaredEmployers, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { buildTrendMap } from '../scripts/build-employer-profiles.mjs';
 
 it('loads the deploy prep entry point in native Node ESM', () => {
@@ -107,7 +107,7 @@ describe('an employer read again on a job board', () => {
     expect(companies.get('migros')?.jobs).toEqual([migros]);
   });
 
-  it('names an employer in a canton after most of its ads, each vacancy once', () => {
+  it('names an employer in a canton after its own ads, each vacancy once', () => {
     const board = (address: string) => ({ company: 'Raiffeisen Schweiz', companyKey: 'seco-jobroom', applyUrl: address });
     const direct = (address: string) => ({ company: 'Raiffeisen', companyKey: 'raiffeisen', applyUrl: address });
     const [a, b, c] = ['a', 'b', 'c'].map((id) => `https://jobs.example.ch/${id}`);
@@ -119,6 +119,15 @@ describe('an employer read again on a job board', () => {
     settleDeclaredEmployers(companies);
     expect(companies.get('raiffeisen')).toEqual({ name: 'Raiffeisen', jobs: [board(c), direct(a), direct(b)] });
     expect(companies.get('esempio-sa')).toBe(other);
+  });
+
+  it('shows the name of a declared alias only when no ad carries the own name', () => {
+    const board = { company: 'Lonza AG', companyKey: 'seco-jobroom' };
+    const own = { company: 'Lonza', companyKey: 'lonza' };
+    // Even when the alias has more ads.
+    expect(employerDisplayName([board, board, own])).toBe('Lonza');
+    expect(employerDisplayName([{ company: 'Die Schweizerische Post AG', companyKey: 'seco-jobroom' }, { company: 'Die Schweizerische Post', companyKey: 'posta' }])).toBe('Die Schweizerische Post');
+    expect(employerDisplayName([board])).toBe('Lonza AG');
   });
 
   it('never drops an ad of an employer without a declared alias', () => {
