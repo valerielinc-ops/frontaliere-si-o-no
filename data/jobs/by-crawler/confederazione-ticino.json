@@ -312,8 +312,8 @@
       "slugByLocale": {
         "de": "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
         "it": "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
-        "en": "research-associate-armed-forces-relations-cooperation-confederazione-svizzera-bern",
-        "fr": "collaborateur-rice-scientifique-en-relations-avec-les-forces-armees-cooperation-confederazione-svizzera-bern"
+        "en": "research-associate-armed-forces-relations-cooperation-swiss-armed-forces-vtg-bern",
+        "fr": "collaborateur-rice-scientifique-en-relations-avec-les-forces-armees-cooperation-swiss-armed-forces-vtg-bern"
       },
       "id": "confederazione-ticino-694688c3b40e",
       "previousSlugsByLocale": {
@@ -321,28 +321,38 @@
           "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
           "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-confederazione-svizzera-bern",
           "research-associate-in-armed-forces-relations-cooperation-confederazione-svizzera-bern",
-          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow"
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
+          "research-associate-armed-forces-relations-cooperation-confederazione-svizzera-bern",
+          "collaboratore-trice-scientifico-a-per-le-relazioni-con-le-forze-armate-cooperazione-confederazione-svizzera-bern-39cec004e7"
         ],
         "fr": [
           "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
           "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-confederazione-svizzera-bern",
           "collaborateur-rice-scientifique-relations-avec-les-forces-armees-cooperation-confederazione-svizzera-bern",
-          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow"
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
+          "collaborateur-rice-scientifique-en-relations-avec-les-forces-armees-cooperation-confederazione-svizzera-bern",
+          "collaboratore-trice-scientifico-a-per-le-relazioni-con-le-forze-armate-cooperazione-confederazione-svizzera-bern-39cec004e7"
         ],
         "de": [
           "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-confederazione-svizzera-bern",
-          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern"
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
+          "collaboratore-trice-scientifico-a-per-le-relazioni-con-le-forze-armate-cooperazione-confederazione-svizzera-bern-39cec004e7"
         ],
         "it": [
           "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
-          "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-confederazione-svizzera-bern"
+          "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-confederazione-svizzera-bern",
+          "collaboratore-trice-scientifico-a-per-le-relazioni-con-le-forze-armate-cooperazione-confederazione-svizzera-bern-39cec004e7"
         ]
       },
       "previousSlugs": [
         "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
         "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-confederazione-svizzera-bern",
         "research-associate-in-armed-forces-relations-cooperation-confederazione-svizzera-bern",
-        "collaborateur-rice-scientifique-relations-avec-les-forces-armees-cooperation-confederazione-svizzera-bern"
+        "collaborateur-rice-scientifique-relations-avec-les-forces-armees-cooperation-confederazione-svizzera-bern",
+        "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
+        "research-associate-armed-forces-relations-cooperation-confederazione-svizzera-bern",
+        "collaborateur-rice-scientifique-en-relations-avec-les-forces-armees-cooperation-confederazione-svizzera-bern",
+        "collaboratore-trice-scientifico-a-per-le-relazioni-con-le-forze-armate-cooperazione-confederazione-svizzera-bern-39cec004e7"
       ],
       "salaryMin": 75000,
       "salaryMax": 120500,
@@ -22720,9 +22730,9 @@
       },
       "slugByLocale": {
         "de": "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
-        "it": "responsabile-della-lavanderia-textilcenter-sursee-confederazione-svizzera-sursee-lu",
-        "en": "head-of-laundry-textilcenter-sursee-confederazione-svizzera-sursee-lu",
-        "fr": "responsable-de-blanchisserie-textilcenter-sursee-confederazione-svizzera-sursee-lu"
+        "it": "responsabile-della-lavanderia-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+        "en": "head-of-laundry-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+        "fr": "responsable-de-blanchisserie-textilcenter-sursee-swiss-armed-forces-vtg-sursee"
       },
       "id": "confederazione-ticino-04ab0b67afc6",
       "salaryMin": 76000,
@@ -22747,19 +22757,28 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-29T10:33:43.140Z",
       "previousSlugs": [
-        "chef-in-wascherei-textilcenter-sursee-confederazione-sursee"
+        "chef-in-wascherei-textilcenter-sursee-confederazione-sursee",
+        "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
+        "responsabile-della-lavanderia-textilcenter-sursee-confederazione-svizzera-sursee-lu",
+        "head-of-laundry-textilcenter-sursee-confederazione-svizzera-sursee-lu",
+        "responsable-de-blanchisserie-textilcenter-sursee-confederazione-svizzera-sursee-lu"
       ],
       "previousSlugsByLocale": {
         "en": [
           "chef-in-wascherei-textilcenter-sursee-confederazione-sursee",
-          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy"
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
+          "head-of-laundry-textilcenter-sursee-confederazione-svizzera-sursee-lu",
+          "responsabile-della-lavanderia-textilcenter-sursee-confederazione-svizzera-sursee-lu"
         ],
         "de": [
-          "chef-in-wascherei-textilcenter-sursee-confederazione-sursee"
+          "chef-in-wascherei-textilcenter-sursee-confederazione-sursee",
+          "responsabile-della-lavanderia-textilcenter-sursee-confederazione-svizzera-sursee-lu"
         ],
         "fr": [
           "chef-in-wascherei-textilcenter-sursee-confederazione-sursee",
-          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy"
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
+          "responsable-de-blanchisserie-textilcenter-sursee-confederazione-svizzera-sursee-lu",
+          "responsabile-della-lavanderia-textilcenter-sursee-confederazione-svizzera-sursee-lu"
         ],
         "it": [
           "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",

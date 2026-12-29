@@ -36111,7 +36111,6 @@
           "gipser-in-efz-emmen-chrampfcheibe-ch-2-ch-2"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-24T09:28:41.193Z",
       "salaryMin": 75000,
       "salaryMax": 109500,
@@ -36128,8 +36127,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T10:47:19.929Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "chrampfcheibe-ch-2-d2a45396ea33",
