@@ -1,0 +1,26 @@
+{
+  "companyKey": "dorfbaeckereiherrmann-ch",
+  "companyName": "Dorfbäckerei Hermann",
+  "companyHost": "jobs-regional.ch",
+  "verifiedEmployerDomain": "dorfbaeckereiherrmann.ch",
+  "platform": "jobs-regional.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.jobs-regional.ch/de/"
+  ],
+  "detailTemplate": "/de/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Verkäufer*in - Kassierer*in mit flexiblem Arbeitspensum LAVEBA Genossenschaft Buchs 10 - 60 % Für unseren LAVEBA Shop in Buchs suchen wir per sofort oder nach V",
+    "Leiter*in Konditorei LAVEBA Genossenschaft Gams 80 - 100 % Zur Ergänzung unseres Teams suchen wir per sofort oder nach Vereinbarung Vollzeit Teilzeit Job ansehe",
+    "Chauffeuse oder Chauffeur Kat. C / Lagermitarbeiter*in LAVEBA Genossenschaft Gams 100 % Zur Verstärkung unseres Logistikteams suchen wir per 01.02.2027 oder nac",
+    "Cloud und Support-Engineer (w/m/d) KYBERNA AG Gemeinsam die digitale Zukunft gestalten Vaduz 100 % Zur Erweiterung unseres Teams im Bereich Cloud & IT Services"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-29T14:48:37.914Z",
+  "candidateKey": "dorfbaeckereiherrmann.ch"
+}

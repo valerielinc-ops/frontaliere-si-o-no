@@ -111,6 +111,7 @@ import { applyDescriptionRewrite, loadEventDescriptionRewriteCache, sanitizeEven
 import { applyEditorialOverride, loadEditorialOverrides } from './lib/event-editorial-overrides.mjs';
 import { stampContentChanges } from './lib/event-content-changed.mjs';
 import { withoutFalseEventPerformers } from './lib/event-metadata.mjs';
+import { withoutUnsupportedPerformers } from './lib/event-people-evidence.mjs';
 
 /** Keep published past records when a source slice is replaced or removed. */
 export function retainPublishedPastEvents(current, previous, todayIso = new Date().toISOString().slice(0, 10)) {
@@ -999,7 +1000,7 @@ export function assemble({
     .map((event) => applyDescriptionRewrite(event, rewriteCache))
     .map((event) => {
       const clean = (event.endDate || event.startDate) >= todayIso
-        ? withoutFalseEventPerformers(event, EVENT_SOURCES[event.sourceKey])
+        ? withoutUnsupportedPerformers(withoutFalseEventPerformers(event, EVENT_SOURCES[event.sourceKey]))
         : event;
       return applyEditorialOverride(clean, editorialOverrides);
     });

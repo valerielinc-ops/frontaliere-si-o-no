@@ -1,0 +1,52 @@
+name: Border articles monitor
+
+on:
+  schedule:
+    - cron: '43 5 * * *'
+
+concurrency:
+  group: border-articles-monitor
+  cancel-in-progress: false
+
+jobs:
+  border-articles:
+    name: Monitor border articles
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout monitor scripts
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: scripts
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install the Google auth client
+        run: |
+          npm install --prefix "$RUNNER_TEMP/google-deps" --no-save --ignore-scripts --no-fund --no-audit google-auth-library@11.1.0 >/dev/null
+          ln -s "$RUNNER_TEMP/google-deps/node_modules" node_modules
+
+      - name: Count the published border articles
+        id: articles
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/monitor-border-articles.mjs
+
+      - name: Open or update the border articles issue
+        if: steps.articles.outputs.status == 'alarm'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Articoli di confine sotto soglia per due giorni consecutivi" \
+            --description "La sezione frontaliere ha pubblicato meno di 8 articoli in ciascuna delle ultime due finestre di 24 ore, con la generazione attiva. I conteggi sono nel registro del workflow. Controllare gli slot della sezione, gli scarti del fact-check e l'ultima pubblicazione riuscita." \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"
