@@ -283,7 +283,7 @@ describe('tsmg-job-parser', () => {
 
     // From 200 characters on `functionWordLanguage` answers, but it needs 12 function words.
     it.each([
-      ['de', 'Du fährst ein Messfahrzeug und sammelst Daten auf der Strasse. Wer gern unterwegs ist und moderne Technik mag, ist bei uns richtig. Der Einsatz dauert drei Monate, die Ausbildung findet vor dem ersten Einsatz statt.'],
+      ['de', 'Du fährst ein Messfahrzeug und sammelst Daten auf der Strasse. Wer gern unterwegs ist und moderne Technik mag, ist bei uns richtig. Einsatzdauer drei Monate, bezahlte Ausbildung findet vor Beginn jedes Einsatzes statt.'],
       ['fr', 'Vous conduisez un véhicule de mesure et collectez des données sur route. Formation prévue avant chaque départ, avec un technicien expérimenté. Cette mission dure trois mois et peut reprendre pendant la saison suivante.'],
     ] as const)('files a %s text of just over 200 characters under its own language', (locale, descriptionPlain) => {
       expect(descriptionPlain.length).toBeGreaterThan(200);
