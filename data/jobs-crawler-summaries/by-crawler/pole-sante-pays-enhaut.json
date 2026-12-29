@@ -1,7 +1,7 @@
 {
   "key": "pole-sante-pays-enhaut",
   "label": "Pôle Santé Pays-d'Enhaut",
-  "generatedAt": "2026-12-28T21:15:38.996Z",
+  "generatedAt": "2026-12-29T09:20:52.253Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 21752,
-  "avgDurationMs": 21752,
+  "durationMs": 25896,
+  "avgDurationMs": 25896,
   "durationHistory": [
-    21752
+    25896
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/8b6c8406-d026-4dee-9862-f04b9777db16/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:15:27.492Z",
+      "crawledAt": "2026-12-29T09:20:41.428Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:15:27.492Z",
+      "validThrough": "2027-03-16T09:20:41.428Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/91a9a32a-a73c-40b5-bb4a-650b7054db03/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:15:24.467Z",
+      "crawledAt": "2026-12-29T09:20:38.259Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:15:24.467Z",
+      "validThrough": "2027-01-28T09:20:38.259Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/8cf9226e-3c18-4da7-9a61-2d5b7119d893/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:15:22.971Z",
+      "crawledAt": "2026-12-29T09:20:33.848Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -153,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:15:22.971Z",
+      "validThrough": "2027-02-24T09:20:33.848Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -175,7 +175,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/ac7b5558-fca7-48c2-a2af-cb0d1ea891fd/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:15:22.174Z",
+      "crawledAt": "2026-12-29T09:20:33.271Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -198,7 +198,7 @@
       "salarySource": "estimated",
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:15:22.174Z",
+      "validThrough": "2027-02-24T09:20:33.271Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -220,7 +220,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/6dc2a84f-938b-4f98-a097-b20dd3f00b3e/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:15:20.124Z",
+      "crawledAt": "2026-12-29T09:20:27.551Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -243,7 +243,7 @@
       "salarySource": "estimated",
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:15:20.124Z",
+      "validThrough": "2027-02-24T09:20:27.551Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -265,7 +265,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/993acf85-a6b6-449f-941c-1814859c961f/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:15:18.074Z",
+      "crawledAt": "2026-12-29T09:20:26.970Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -288,7 +288,7 @@
       "salarySource": "estimated",
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:15:18.074Z",
+      "validThrough": "2027-03-12T09:20:26.970Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -299,5 +299,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

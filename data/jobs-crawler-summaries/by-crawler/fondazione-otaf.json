@@ -1,7 +1,7 @@
 {
   "key": "fondazione-otaf",
   "label": "Fondazione OTAF",
-  "generatedAt": "2026-12-28T21:20:06.145Z",
+  "generatedAt": "2026-12-29T09:24:10.144Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 11467,
-  "avgDurationMs": 11467,
+  "durationMs": 11280,
+  "avgDurationMs": 11280,
   "durationHistory": [
-    11467
+    11280
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,7 +42,7 @@
       "applyUrl": "https://www.otaf.ch/images/pdf/Annuncio_educatore_falegnameria_2.pdf",
       "source": "fondazione-otaf-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T21:19:56.628Z",
+      "crawledAt": "2026-12-29T09:24:01.039Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }
