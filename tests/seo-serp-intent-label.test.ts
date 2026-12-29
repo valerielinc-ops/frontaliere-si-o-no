@@ -45,7 +45,7 @@ describe('getSerpIntentLabel — calculator-only vocabulary (issue #5479)', () =
     expect(getSerpIntentLabel('/tasse-e-pensione/simula-terzo-pilastro/', 'it')).toBe('pensione frontalieri');
 
     expect(getSerpIntentLabel('/en/simulatore/oltre-20km/', 'en')).toBe('over 20km');
-    expect(getSerpIntentLabel('/de/simulatore/oltre-20km/', 'de')).toBe('ueber 20km');
+    expect(getSerpIntentLabel('/de/simulatore/oltre-20km/', 'de')).toBe('über 20km');
     expect(getSerpIntentLabel('/fr/simulatore/oltre-20km/', 'fr')).toBe('au-dela de 20km');
   });
 });

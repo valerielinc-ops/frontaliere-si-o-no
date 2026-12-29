@@ -457,13 +457,13 @@ const BRIDGE_COPY: Record<Locale, BridgeCopy> = {
   },
   de: {
     title: (c) => `Firmen, die einstellen — Kanton ${c}`,
-    body: (c) => `Im Kanton ${c} gibt es derzeit nicht genug aktive Firmen fur eine eigene Seite. Lohn- und Arbeitsmarktdaten fur den Kanton ${c} ansehen.`,
-    cta: (c) => `Zu den Daten fur Kanton ${c}`,
+    body: (c) => `Im Kanton ${c} gibt es derzeit nicht genug aktive Firmen für eine eigene Seite. Lohn- und Arbeitsmarktdaten für den Kanton ${c} ansehen.`,
+    cta: (c) => `Zu den Daten für Kanton ${c}`,
   },
   fr: {
     title: (c) => `Entreprises qui recrutent — canton ${c}`,
-    body: (c) => `Il n'y a pas assez d'entreprises actives dans ${frenchTheCanton(c)} pour une page dediee actuellement. Consultez les donnees salariales et du marche du travail du ${frenchCantonNoun(c)}.`,
-    cta: (c) => `Voir les donnees du ${frenchCantonNoun(c)}`,
+    body: (c) => `Il n'y a pas assez d'entreprises actives dans ${frenchTheCanton(c)} pour une page dédiée actuellement. Consultez les données salariales et du marché du travail du ${frenchCantonNoun(c)}.`,
+    cta: (c) => `Voir les données du ${frenchCantonNoun(c)}`,
   },
 };
 

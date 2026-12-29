@@ -920,7 +920,7 @@ describe('jobEditorialLanding', () => {
     expect(model.kind).toBe('sector-region');
     expect(model.sectorKey).toBe('health');
     expect(model.totalJobs).toBe(2);
-    expect(model.heading).toContain('Sanita');
+    expect(model.heading).toContain('Sanità');
     expect(model.heading).toContain('Ticino');
     expect(model.siblingSectorLinks.every((l) => l.key !== 'health')).toBe(true);
     expect(model.siblingSectorLinks.find((l) => l.key === 'finance')).toBeTruthy();

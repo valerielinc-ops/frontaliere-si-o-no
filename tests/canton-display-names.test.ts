@@ -51,10 +51,10 @@ describe('French «in the canton of»', () => {
   it('elides on the editorial landings', () => {
     const heading = (canton: string) =>
       buildJobNursesHubLandingModel({ jobs: [], locale: 'fr', canton, localizedSlug: (job) => String(job.slug), baseUrl: 'https://example.test', sectionSlug: 'x', localePrefix: '/fr' }).heading;
-    expect(heading('UR')).toBe("Infirmiers et sante dans le canton d'Uri");
-    expect(heading('OW')).toBe("Infirmiers et sante dans le canton d'Obwald");
-    expect(heading('AG')).toBe("Infirmiers et sante dans le canton d'Argovie");
-    expect(heading('ZH')).toBe('Infirmiers et sante dans le canton de Zurich');
+    expect(heading('UR')).toBe("Infirmiers et santé dans le canton d'Uri");
+    expect(heading('OW')).toBe("Infirmiers et santé dans le canton d'Obwald");
+    expect(heading('AG')).toBe("Infirmiers et santé dans le canton d'Argovie");
+    expect(heading('ZH')).toBe('Infirmiers et santé dans le canton de Zurich');
   });
 
   // The job-page copy of the helper is a closure inside the plugin: run its source.

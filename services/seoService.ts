@@ -357,7 +357,7 @@ function localizedJobKeywords(locale: Locale, title: string, company: string, lo
  const baseByLocale: Record<Locale, string> = {
  it: 'lavoro ticino, offerte lavoro frontalieri, lavoro svizzera frontalieri, impiego ticino, carriera svizzera',
  en: 'jobs ticino, cross-border jobs switzerland italy, job offers ticino, work in ticino',
- de: 'jobs tessin, stellenangebote grenzgaenger, arbeit im tessin, stellen schweiz italien',
+ de: 'jobs tessin, stellenangebote grenzgänger, arbeit im tessin, stellen schweiz italien',
  fr: 'emplois tessin, offres frontaliers, travail tessin, emploi suisse italie',
  };
  return `${role}, ${org}, ${loc}, ${baseByLocale[locale]}`;
@@ -737,7 +737,7 @@ export function getSerpIntentLabel(path: string, locale: Locale): string | null 
  pension: 'cross-border pension',
  },
  de: {
- over20: 'ueber 20km',
+ over20: 'über 20km',
  within20: 'innerhalb 20km',
  exchange: 'CHF EUR wechsel',
  pension: 'grenzgaenger rente',

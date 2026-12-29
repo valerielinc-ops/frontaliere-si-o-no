@@ -101,7 +101,7 @@ const SECTOR_LABELS: Record<SectorBucket, SectorBandLabels> = {
   it: 'sanitario / farmaceutico',
   en: 'healthcare / pharmaceutical',
   de: 'Gesundheit / Pharma',
-  fr: 'sante / pharmaceutique',
+  fr: 'santé / pharmaceutique',
  },
  finance: {
   it: 'bancario / finanziario / assicurativo',
@@ -130,14 +130,14 @@ const SECTOR_LABELS: Record<SectorBucket, SectorBandLabels> = {
  public: {
   it: 'pubblico / parapubblico / istruzione',
   en: 'public / parapublic / education',
-  de: 'oeffentlich / parastaatlich / Bildung',
-  fr: 'public / parapublic / education',
+  de: 'öffentlich / parastaatlich / Bildung',
+  fr: 'public / parapublic / éducation',
  },
  hospitality: {
   it: 'turismo / ristorazione / alberghiero',
   en: 'hospitality / tourism / food service',
-  de: 'Tourismus / Gastronomie / Hotellerie',
-  fr: 'tourisme / restauration / hotellerie',
+  de: 'Tourismus / Gastronomie / Hôtellerie',
+  fr: 'tourisme / restauration / hôtellerie',
  },
  logistics: {
   it: 'logistica / trasporti / spedizioni',
@@ -170,7 +170,7 @@ const SECTOR_BANDS: Record<SectorBucket, SectorBandData> = {
    it: 'infermiere/a o tecnico/a sanitario/a',
    en: 'nurse or healthcare technician',
    de: 'Pflegefachperson oder medizinisch-technische Fachkraft',
-   fr: 'infirmier/ere ou technicien/ne de sante',
+   fr: 'infirmier/ère ou technicien/ne de santé',
   },
  },
  finance: {
@@ -181,7 +181,7 @@ const SECTOR_BANDS: Record<SectorBucket, SectorBandData> = {
    it: 'analista o consulente clientela',
    en: 'analyst or client advisor',
    de: 'Analyst/in oder Kundenberater/in',
-   fr: 'analyste ou conseiller/ere clientele',
+   fr: 'analyste ou conseiller/ère clientele',
   },
  },
  industry: {
@@ -214,7 +214,7 @@ const SECTOR_BANDS: Record<SectorBucket, SectorBandData> = {
    it: 'sviluppatore/sviluppatrice software o sistemista',
    en: 'software developer or systems engineer',
    de: 'Softwareentwickler/in oder Systemingenieur/in',
-   fr: 'developpeur/se logiciel ou ingenieur/e systemes',
+   fr: 'développeur/se logiciel ou ingénieur/e systèmes',
   },
  },
  public: {
@@ -293,7 +293,7 @@ function pickContractHint(
    it: 'tempo indeterminato',
    en: 'permanent contract',
    de: 'unbefristeter Vertrag',
-   fr: 'contrat a duree indeterminee',
+   fr: 'contrat à durée indéterminée',
   }[locale];
  }
  return cleaned.slice(0, 2).join(', ');
@@ -485,26 +485,26 @@ export function renderCompanyHubFrontalierContext(
   blocks.push(
    `<section class="s-7uP4UM"><h2>Travailler chez ${eCompany} comme frontalier</h2>` +
    `<p>${eCompany} recrute dans le secteur ${eSector} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}` +
-   `${eLocation ? `, avec une presence directe a ${eLocation}` : ''}. Pour les frontaliers italiens, postuler a l’un des ${jobCount} postes ouverts signifie travailler avec un permis G : domicile dans un État de l’UE ou de l’AELE, retour au domicile au moins une fois par semaine et contrat avec un employeur suisse. La distance de la frontière ne compte pas pour le permis. Les types de contrat typiques chez ${eCompany} sont ${eContract}, et le poste de reference pour la grille salariale de cette page est ${eRole}.</p>` +
-   `<p>Trois elements pesent davantage que le brut affiche au moment d’evaluer une offre de ${eCompany} : la <strong>fourchette salariale du secteur ${eSector}</strong> ${esc(cantonPlacePhrase(displayCanton, 'fr'))} (${juniorBand} pour les postes juniors, ${midBand} pour les postes intermediaires, ${seniorBand} pour les postes seniors, 13e inclus) ; l’<strong>impôt à la source cantonal</strong> et les charges sociales suisses (voir le <a href="${fiscalGuide}">guide frontalier</a>) ; et la <strong>distance domicile-travail</strong>${eLocation ? `, en particulier si ${eLocation} ne se trouve pas sur les axes habituels de Brogeda ou Stabio` : ''}. Comparez toujours le net suisse avec l’equivalent net italien avant d’accepter.</p>` +
+   `${eLocation ? `, avec une presence directe a ${eLocation}` : ''}. Pour les frontaliers italiens, postuler à l’un des ${jobCount} postes ouverts signifie travailler avec un permis G : domicile dans un État de l’UE ou de l’AELE, retour au domicile au moins une fois par semaine et contrat avec un employeur suisse. La distance de la frontière ne compte pas pour le permis. Les types de contrat typiques chez ${eCompany} sont ${eContract}, et le poste de référence pour la grille salariale de cette page est ${eRole}.</p>` +
+   `<p>Trois éléments pèsent davantage que le brut affiché au moment d’évaluer une offre de ${eCompany} : la <strong>fourchette salariale du secteur ${eSector}</strong> ${esc(cantonPlacePhrase(displayCanton, 'fr'))} (${juniorBand} pour les postes juniors, ${midBand} pour les postes intermédiaires, ${seniorBand} pour les postes seniors, 13e inclus) ; l’<strong>impôt à la source cantonal</strong> et les charges sociales suisses (voir le <a href="${fiscalGuide}">guide frontalier</a>) ; et la <strong>distance domicile-travail</strong>${eLocation ? `, en particulier si ${eLocation} ne se trouve pas sur les axes habituels de Brogeda ou Stabio` : ''}. Comparez toujours le net suisse avec l’équivalent net italien avant d’accepter.</p>` +
    `</section>`
   );
   blocks.push(
-   `<section class="s-7uP4UM"><h2>Salaire moyen dans le secteur de ${eCompany} : scenario CHF→EUR</h2>` +
-   `<p>Pour quantifier le gain reel d’une embauche chez ${eCompany}, nous prenons comme reference ${eRole} en bas de la fourchette intermediaire (${grossMid.toLocaleString('fr-CH')} CHF brut mensuel). Sur 13 mois, cela donne ${grossYearLabel} brut par an. Apres impôt à la source (~10 % ${esc(cantonPlacePhrase(displayCanton, 'fr'))} pour un celibataire sans personne a charge) et charges sociales suisses (AVS/AI/APG, AC, LPP), il reste environ ${netYearChfLabel} net annuel. Converti a un taux CHF/EUR de ${fxRateLabel} (snapshot BCE local mis a jour le ${fxDateLabel}), cela represente ${netYearEurLabel} de pouvoir d’achat italien.</p>` +
-   `<p>Avant de comparer ce montant avec un salaire italien, retranchez les coûts du travail frontalier : trajet, parking éventuel et, si vous choisissez la LAMal, la prime de la caisse maladie. Un nouveau frontalier déclare aussi le salaire en Italie, il peut donc rester moins. Pour une simulation personnalisee tenant compte de votre age, situation familiale et ville de residence, utilisez le <a href="${calc}">calculateur de salaire</a> ; pour decouvrir d’autres employeurs du secteur ${eSector}, consultez le <a href="${sectorHub}">job board ${eCanton}</a>.</p>` +
+   `<section class="s-7uP4UM"><h2>Salaire moyen dans le secteur de ${eCompany} : scénario CHF→EUR</h2>` +
+   `<p>Pour quantifier le gain réel d’une embauche chez ${eCompany}, nous prenons comme référence ${eRole} en bas de la fourchette intermédiaire (${grossMid.toLocaleString('fr-CH')} CHF brut mensuel). Sur 13 mois, cela donne ${grossYearLabel} brut par an. Après impôt à la source (~10 % ${esc(cantonPlacePhrase(displayCanton, 'fr'))} pour un célibataire sans personne à charge) et charges sociales suisses (AVS/AI/APG, AC, LPP), il reste environ ${netYearChfLabel} net annuel. Converti à un taux CHF/EUR de ${fxRateLabel} (snapshot BCE local mis à jour le ${fxDateLabel}), cela représente ${netYearEurLabel} de pouvoir d’achat italien.</p>` +
+   `<p>Avant de comparer ce montant avec un salaire italien, retranchez les coûts du travail frontalier : trajet, parking éventuel et, si vous choisissez la LAMal, la prime de la caisse maladie. Un nouveau frontalier déclare aussi le salaire en Italie, il peut donc rester moins. Pour une simulation personnalisée tenant compte de votre âge, situation familiale et ville de résidence, utilisez le <a href="${calc}">calculateur de salaire</a> ; pour découvrir d’autres employeurs du secteur ${eSector}, consultez le <a href="${sectorHub}">job board ${eCanton}</a>.</p>` +
    `</section>`
   );
   blocks.push(
    `<section class="s-7uP4UM"><h2>Comment postuler &amp; FAQ</h2>` +
-   `<p><strong>Methodologie.</strong> Les ${jobCount} postes ouverts de ${eCompany} affiches sur cette page sont agreges par notre crawler toutes les 24 heures depuis les pages « Carrieres » officielles et les principaux ATS suisses (Greenhouse, Workday, SmartRecruiters, jobs.ch, jobup.ch). Un clic sur une annonce vous redirige vers la fiche d’origine de l’entreprise : postulez toujours sur le site officiel, jamais via des intermediaires non verifies. Le cache peut accuser jusqu’à 24 heures de retard sur le flux source.</p>` +
+   `<p><strong>Méthodologie.</strong> Les ${jobCount} postes ouverts de ${eCompany} affichés sur cette page sont agrégés par notre crawler toutes les 24 heures depuis les pages « Carrières » officielles et les principaux ATS suisses (Greenhouse, Workday, SmartRecruiters, jobs.ch, jobup.ch). Un clic sur une annonce vous redirige vers la fiche d’origine de l’entreprise : postulez toujours sur le site officiel, jamais via des intermédiaires non vérifiés. Le cache peut accuser jusqu’à 24 heures de retard sur le flux source.</p>` +
    `<dl class="s-i7j-Ox">` +
-   `<dt class="s-mRmzDD">${eCompany} accepte-t-elle les candidatures spontanees ?</dt>` +
-   `<dd class="s-afNmi4">La plupart des employeurs suisses de la taille de ${eCompany} maintiennent un portail candidatures ouvert toute l’annee. Même en l’absence de poste ouvert correspondant, envoyez votre CV et une lettre de motivation via la section carrieres officielle : les RH suisses conservent les candidatures spontanees 6 a 12 mois et les reactivent dès qu’un poste similaire s’ouvre.</dd>` +
-   `<dt class="s-mRmzDD">Quels avantages ${eCompany} offre-t-elle au-dela du salaire ?</dt>` +
+   `<dt class="s-mRmzDD">${eCompany} accepte-t-elle les candidatures spontanées ?</dt>` +
+   `<dd class="s-afNmi4">La plupart des employeurs suisses de la taille de ${eCompany} maintiennent un portail candidatures ouvert toute l’année. Même en l’absence de poste ouvert correspondant, envoyez votre CV et une lettre de motivation via la section carrières officielle : les RH suisses conservent les candidatures spontanées 6 à 12 mois et les réactivent dès qu’un poste similaire s’ouvre.</dd>` +
+   `<dt class="s-mRmzDD">Quels avantages ${eCompany} offre-t-elle au-delà du salaire ?</dt>` +
    `<dd class="s-afNmi4">Les employeurs du secteur ${eSector} ${esc(cantonPlacePhrase(displayCanton, 'fr'))} n’offrent pas tous les mêmes avantages : tout dépend du contrat. Demandez si un 13e salaire est prévu (la loi ne l’impose pas), combien l’entreprise verse à la caisse de pension et combien de jours de télétravail sont admis. La loi garantit au moins 4 semaines de vacances. Pour l’impôt des frontaliers, le télétravail depuis l’Italie ne doit pas dépasser 25 % du temps de travail.</dd>` +
-   `<dt class="s-mRmzDD">Combien de temps dure le processus de selection ?</dt>` +
-   `<dd class="s-afNmi4">Pour des rôles operationnels ou intermediaires chez des entreprises de la taille de ${eCompany}, le processus standard est : tri de CV (1 a 2 semaines), entretien RH telephonique ou video (30 a 45 minutes), un ou deux entretiens techniques ou managers, eventuel assessment ou cas pratique, offre. Duree typique de bout en bout : 4 a 8 semaines entre la candidature et la signature. Le permis G est ensuite demande par l’employeur et prend 2 a 6 semaines supplementaires.</dd>` +
+   `<dt class="s-mRmzDD">Combien de temps dure le processus de sélection ?</dt>` +
+   `<dd class="s-afNmi4">Pour des rôles opérationnels ou intermédiaires chez des entreprises de la taille de ${eCompany}, le processus standard est : tri de CV (1 à 2 semaines), entretien RH téléphonique ou vidéo (30 à 45 minutes), un ou deux entretiens techniques ou managers, éventuel assessment ou cas pratique, offre. Durée typique de bout en bout : 4 à 8 semaines entre la candidature et la signature. Le permis G est ensuite demandé par l’employeur et prend 2 à 6 semaines supplémentaires.</dd>` +
    `</dl>` +
    `</section>`
   );
