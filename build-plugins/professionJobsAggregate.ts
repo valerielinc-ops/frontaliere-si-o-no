@@ -58,7 +58,8 @@ import {
 } from './shared/jobRoleTitleSignals';
 import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
-import { topEmployersByAds } from './shared/employerCounts';
+import { employerKey, topEmployersByAds } from './shared/employerCounts';
+import { MULTI_EMPLOYER_SOURCE_KEYS } from './shared/employerProfileRecords.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -466,7 +467,7 @@ function toFeatured(job: JobRecord, now: number): FeaturedJob | null {
 }
 
 function employerEvidenceKey(row: Pick<ProfessionEmployerEvidence, 'name' | 'companyKey'>): string {
-  return (row.companyKey?.trim() || row.name.trim()).normalize('NFC').toLowerCase();
+  return employerKey({ company: row.name, companyKey: row.companyKey ?? undefined });
 }
 
 function stableTextCompare(a: string, b: string): number {
@@ -529,7 +530,8 @@ function summarizeEmployerListings(
     // default is no evidence that the employer hires there.
     if (!resolveKnownJobCanton(job)) continue;
     const companyKey = job.companyKey?.trim() || null;
-    const key = (companyKey ?? name).normalize('NFC').toLowerCase();
+    // A job board has one key for all its employers: the name tells them apart.
+    const key = employerKey({ company: name, companyKey: companyKey ?? undefined });
     const timestamp = timestampFor(job);
     const municipality = resolveJobMunicipality(job);
     const city = municipality?.display ?? null;
@@ -539,7 +541,7 @@ function summarizeEmployerListings(
       groups.set(key, group);
     } else {
       if (stableTextCompare(name, group.name) < 0) group.name = name;
-      if (!group.companyKey && companyKey) group.companyKey = companyKey;
+      if (companyKey && (!group.companyKey || MULTI_EMPLOYER_SOURCE_KEYS.has(group.companyKey))) group.companyKey = companyKey;
       const cityIsBetter = city && (
         !group.city
         || timestamp > group.cityTimestamp

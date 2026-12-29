@@ -10108,7 +10108,7 @@
       "id": "jumbo-05ab5d26-54b",
       "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
       "slugByLocale": {
-        "de": "verkaufer-in-kassen-services-jumbo-emmen-3xq8nr",
+        "de": "verkaufer-in-kassen-services-jumbo-emmen",
         "it": "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
         "en": "sales-associate-checkout-services-jumbo-emmen",
         "fr": "vendeur-euse-caisses-services-jumbo-emmen"
@@ -10180,11 +10180,12 @@
           "verkaufer-in-kassen-services-jumbo-emmen"
         ],
         "de": [
-          "verkaufer-in-kassen-services-jumbo-emmen"
+          "verkaufer-in-kassen-services-jumbo-emmen-3xq8nr"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-kassen-services-jumbo-emmen"
+        "verkaufer-in-kassen-services-jumbo-emmen",
+        "verkaufer-in-kassen-services-jumbo-emmen-3xq8nr"
       ],
       "salaryMin": 79500,
       "salaryMax": 124000,
@@ -21493,7 +21494,7 @@
       "id": "jumbo-fb70d48b-f60",
       "slug": "vendita-cassa-servizi-jumbo-emmen-8f457dbebb",
       "slugByLocale": {
-        "de": "verkaufer-in-kassen-services-jumbo-emmen-682rpu",
+        "de": "verkaufer-in-kassen-services-jumbo-emmen",
         "it": "vendita-cassa-servizi-jumbo-emmen-8f457dbebb",
         "en": "seller-cash-register-services-jumbo-emmen",
         "fr": "caisse-enregistreuse-services-du-vendeur-jumbo-emmen"
@@ -21562,7 +21563,8 @@
         "vendita-cassa-servizi-jumbo-emmen",
         "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
         "sales-associate-checkout-services-jumbo-emmen",
-        "vendeur-euse-caisses-services-jumbo-emmen"
+        "vendeur-euse-caisses-services-jumbo-emmen",
+        "verkaufer-in-kassen-services-jumbo-emmen-682rpu"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -21571,7 +21573,7 @@
           "addetto-a-alle-vendite-casse-servizi-jumbo-emmen"
         ],
         "de": [
-          "verkaufer-in-kassen-services-jumbo-emmen"
+          "verkaufer-in-kassen-services-jumbo-emmen-682rpu"
         ],
         "en": [
           "sales-associate-checkout-services-jumbo-emmen",
@@ -22033,7 +22035,7 @@
       "id": "jumbo-7cced80d-686",
       "slug": "consulente-di-vendita-deco-jumbo-chur-8caea2ffb5",
       "slugByLocale": {
-        "de": "verkaufsberater-in-deco-jumbo-chur-7y2hcb",
+        "de": "verkaufsberater-in-deco-jumbo-chur",
         "it": "consulente-di-vendita-deco-jumbo-chur-8caea2ffb5",
         "en": "sales-consultant-deco-jumbo-chur",
         "fr": "conseiller-conseillere-de-vente-deco-jumbo-chur"
@@ -22098,7 +22100,8 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "consulente-di-vendita-deco-jumbo-chur",
-        "verkaufsberater-in-deco-jumbo-chur"
+        "verkaufsberater-in-deco-jumbo-chur",
+        "verkaufsberater-in-deco-jumbo-chur-7y2hcb"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -22112,7 +22115,7 @@
           "verkaufsberater-in-deco-jumbo-chur"
         ],
         "de": [
-          "verkaufsberater-in-deco-jumbo-chur"
+          "verkaufsberater-in-deco-jumbo-chur-7y2hcb"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.350Z",
@@ -23079,8 +23082,8 @@
       "slugByLocale": {
         "de": "verkaufsberater-in-deco-jumbo-chur-cn57u7",
         "it": "verkaufsberater-in-deco-jumbo-chur-35a0b42d88",
-        "en": "verkaufsberater-in-deco-jumbo-chur-cn57u7",
-        "fr": "verkaufsberater-in-deco-jumbo-chur-cn57u7"
+        "en": "verkaufsberater-in-deco-jumbo-chur",
+        "fr": "verkaufsberater-in-deco-jumbo-chur"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -23147,10 +23150,10 @@
           "verkaufsberater-in-deco-jumbo-chur"
         ],
         "en": [
-          "verkaufsberater-in-deco-jumbo-chur"
+          "verkaufsberater-in-deco-jumbo-chur-cn57u7"
         ],
         "fr": [
-          "verkaufsberater-in-deco-jumbo-chur"
+          "verkaufsberater-in-deco-jumbo-chur-cn57u7"
         ]
       },
       "previousSlugs": [
