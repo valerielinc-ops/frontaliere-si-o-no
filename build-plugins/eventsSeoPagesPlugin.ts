@@ -134,7 +134,7 @@ import { PRIVATE_EVENT_SOURCES, withoutPrivateEvents } from '../scripts/lib/priv
 import { loadEphemeralEvents } from '../scripts/lib/private-event-snapshots.mjs';
 export { cleanEventText } from '../scripts/lib/events-utils.mjs';
 import { cityAtPhrase } from './shared/cityPhrases';
-import { CANTON_CODES, cantonPlacePhrase, getCantonLabel, type CantonLocale } from '../services/cantonList';
+import { CANTON_CODES, cantonPlacePhrase, frenchCantonNoun, getCantonLabel, type CantonLocale } from '../services/cantonList';
 import { imageObjectLd, type ImageObjectLd } from '../services/seo/imageObjectLd';
 import { differentiateH1FromTitle, osmEmbedSrc, CTA_PRIMARY_CLASS } from './shared/seoContentTokens';
 import { normalizeEventPeople, withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
@@ -798,7 +798,7 @@ interface Copy {
   faqComuneA2: string;
   hubLabel: string;
   allEvents: string;
-  eventsWord: string;
+  eventsCount: (n: number) => string;
   // #4414: data-driven 3rd FAQ pair (hub = canton-scoped, comune = per-comune)
   // — real weekly event count + soonest upcoming event, computed at render
   // time from already-available data, instead of reusing generic boilerplate
@@ -856,7 +856,7 @@ const COPY: Record<Locale, Copy> = {
     faqComuneA2: 'Riprendiamo i dati dalle agende pubbliche. Per orari definitivi, biglietti e dettagli consulta sempre la pagina dell\'organizzatore collegata a ogni evento.',
     hubLabel: 'Eventi Ticino',
     allEvents: 'Vedi tutti gli eventi del Ticino',
-    eventsWord: 'eventi',
+    eventsCount: (n) => `${n} ${n === 1 ? 'evento' : 'eventi'}`,
     faqHubDynamicQ: 'Quanti eventi ci sono in Ticino questa settimana?',
     faqHubDynamicAHasEvents: (weekCount, title, date) =>
       `${weekCount} event${weekCount === 1 ? 'o' : 'i'} in programma in Ticino nei prossimi 7 giorni: il prossimo è "${title}" il ${date}${sentenceEndAfterDate(date)}`,
@@ -908,7 +908,7 @@ const COPY: Record<Locale, Copy> = {
     faqComuneA2: 'We mirror data from public agendas. For final times, tickets and details always check the organiser\'s page linked on each event.',
     hubLabel: 'Ticino Events',
     allEvents: 'See all Ticino events',
-    eventsWord: 'events',
+    eventsCount: (n) => `${n} ${n === 1 ? 'event' : 'events'}`,
     faqHubDynamicQ: 'How many events are on in Ticino this week?',
     faqHubDynamicAHasEvents: (weekCount, title, date) =>
       `${weekCount} event${weekCount === 1 ? '' : 's'} coming up in Ticino in the next 7 days: the next one is "${title}" on ${date}${sentenceEndAfterDate(date)}`,
@@ -960,7 +960,7 @@ const COPY: Record<Locale, Copy> = {
     faqComuneA2: 'Wir spiegeln Daten aus öffentlichen Agenden. Für endgültige Zeiten, Tickets und Details prüfe immer die verlinkte Veranstalterseite.',
     hubLabel: 'Tessin Events',
     allEvents: 'Alle Tessiner Veranstaltungen ansehen',
-    eventsWord: 'Anlässe',
+    eventsCount: (n) => `${n} ${n === 1 ? 'Anlass' : 'Anlässe'}`,
     faqHubDynamicQ: 'Wie viele Veranstaltungen gibt es diese Woche im Tessin?',
     faqHubDynamicAHasEvents: (weekCount, title, date) =>
       `${weekCount} Veranstaltung${weekCount === 1 ? '' : 'en'} in den nächsten 7 Tagen im Tessin: die nächste ist „${title}" am ${date}${sentenceEndAfterDate(date)}`,
@@ -1012,7 +1012,7 @@ const COPY: Record<Locale, Copy> = {
     faqComuneA2: 'Nous reprenons les données des agendas publics. Pour les horaires définitifs, billets et détails, consultez toujours la page de l\'organisateur liée à chaque événement.',
     hubLabel: 'Événements Tessin',
     allEvents: 'Voir tous les événements du Tessin',
-    eventsWord: 'événements',
+    eventsCount: (n) => `${n} ${n === 1 ? 'événement' : 'événements'}`,
     faqHubDynamicQ: 'Combien d\'événements y a-t-il au Tessin cette semaine?',
     faqHubDynamicAHasEvents: (weekCount, title, date) =>
       `${weekCount} événement${weekCount === 1 ? '' : 's'} prévu${weekCount === 1 ? '' : 's'} au Tessin dans les 7 prochains jours: le prochain est « ${title} » le ${date}${sentenceEndAfterDate(date)}`,
@@ -1047,37 +1047,63 @@ function cantonDisplayLabel(canton: string, locale: Locale): string {
   return getCantonLabel(canton, locale as CantonLocale);
 }
 
-function cantonSubstitutionRules(canton: string, locale: Locale): Array<[RegExp, string]> {
+/**
+ * The canton after «in» and after «of», in the forms of `services/cantonList.ts`.
+ * A canton page never takes the town form («a Zurigo», «à Zurich»): the city of
+ * the same name has its own events page.
+ */
+function cantonPhrases(canton: string, locale: Locale): { display: string; inCanton: string; ofCanton: string } {
   const display = cantonDisplayLabel(canton, locale);
+  const unresolved = canton.toUpperCase() === UNRESOLVED_CANTON_KEY;
+  switch (locale) {
+    case 'it': {
+      const place = unresolved ? `in ${display}` : cantonPlacePhrase(display, locale);
+      return {
+        display,
+        inCanton: place.startsWith('a ') ? `nel Canton ${display}` : place,
+        ofCanton: unresolved ? `di ${display}` : place.startsWith('nei ') ? `dei ${display}` : `del Canton ${display}`,
+      };
+    }
+    case 'fr':
+      return unresolved
+        ? { display, inCanton: `dans d’${display}`, ofCanton: `d’${display}` }
+        : { display, inCanton: cantonPlacePhrase(display, locale), ofCanton: `du ${frenchCantonNoun(display)}` };
+    case 'de':
+      return { display, inCanton: `${germanCantonPreposition(canton)} ${display}`, ofCanton: `von ${display}` };
+    case 'en':
+      return { display, inCanton: `in ${display}`, ofCanton: `of ${display}` };
+  }
+}
+
+function cantonSubstitutionRules(canton: string, locale: Locale): Array<[RegExp, string]> {
+  const { display, inCanton, ofCanton } = cantonPhrases(canton, locale);
   switch (locale) {
     case 'it':
       return [
-        [/\bin tutto il Ticino\b/g, `in ${display}`],
-        [/\bdel Ticino\b/g, `di ${display}`],
+        [/\bin tutto il Ticino\b/g, inCanton],
+        [/\bdel (?:Canton )?Ticino\b/g, ofCanton],
         [/\(Ticino\)/g, `(${display})`],
-        [/\bin Ticino\b/g, `in ${display}`],
+        [/\bin Ticino\b/g, inCanton],
         [/\bticinesi\b/g, 'locali'],
         [/\bTicino\b/g, display],
       ];
     case 'en':
       return [[/\bTicino\b/g, display]];
-    case 'de': {
-      const prep = germanCantonPreposition(canton);
+    case 'de':
       return [
         [/Tessiner öffentlichen Verkehr\b/g, 'öffentlichen Verkehrsmitteln'],
-        [/\bim ganzen Tessin\b/g, `${prep} ${display}`],
-        [/\bim Tessin\b/g, `${prep} ${display}`],
-        [/\bdes Tessins\b/g, `von ${display}`],
+        [/\bim ganzen Tessin\b/g, inCanton],
+        [/\bim Tessin\b/g, inCanton],
+        [/\bdes Tessins\b/g, ofCanton],
         [/Tessiner /g, `${display}-`],
         [/\(Tessin\)/g, `(${display})`],
         [/\bTessin\b/g, display],
       ];
-    }
     case 'fr':
       return [
-        [/\bdans tout le Tessin\b/g, `à ${display}`],
-        [/\bau Tessin\b/g, `à ${display}`],
-        [/\bdu Tessin\b/g, `de ${display}`],
+        [/\bdans tout le Tessin\b/g, inCanton],
+        [/\bau Tessin\b/g, inCanton],
+        [/\bdu (?:canton du )?Tessin\b/g, ofCanton],
         [/\btessinois\b/g, 'locaux'],
         [/\(Tessin\)/g, `(${display})`],
         [/\bTessin\b/g, display],
@@ -1094,11 +1120,11 @@ function applyCantonSubstitution(text: string, rules: Array<[RegExp, string]>): 
  * "Ticino"/"Tessin" with no re-check, so a long canton name (e.g. German
  * "Appenzell Ausserrhoden") can push it past TITLE_MAX_CHARS. Composed via
  * {@link composePlaceTitle} like `comuneTitle`, never emitted verbatim. */
-const HUB_TITLE_FALLBACK: Record<Locale, (display: string) => string> = {
-  it: (d) => `Eventi in ${d}: agenda aggiornata`,
-  en: (d) => `Events in ${d}: an updated agenda`,
-  de: (d) => `Veranstaltungen in ${d}: aktuelle Agenda`,
-  fr: (d) => `Événements à ${d} : agenda à jour`,
+const HUB_TITLE_FALLBACK: Record<Locale, (inCanton: string) => string[]> = {
+  it: (place) => [`Eventi ${place}: agenda aggiornata`],
+  en: (place) => [`Events ${place}: an updated agenda`],
+  de: (place) => [`Veranstaltungen ${place}: aktuelle Agenda`],
+  fr: (place) => [`Événements ${place} : agenda à jour`, `Événements ${place}`],
 };
 
 const copyCache = new Map<string, Copy>();
@@ -1113,11 +1139,11 @@ function copyFor(canton: string, locale: Locale): Copy {
   const rules = cantonSubstitutionRules(canton, locale);
   const base = COPY[locale];
   const sub = (s: string) => applyCantonSubstitution(s, rules);
-  const display = cantonDisplayLabel(canton, locale);
+  const { inCanton } = cantonPhrases(canton, locale);
   const out: Copy = {
     ...base,
     hubTitle: composePlaceTitle(
-      [sub(base.hubTitle), HUB_TITLE_FALLBACK[locale](display)],
+      [sub(base.hubTitle), ...HUB_TITLE_FALLBACK[locale](inCanton)],
       TITLE_MAX_CHARS,
       (s) => esc(s).length,
     ),
@@ -1375,18 +1401,18 @@ const digestCopyCache = new Map<string, DigestCopy>();
  * budgeted for TI's short name, no re-check). Keeps the weekend/week
  * distinction so the two digest pages for one canton never end up with an
  * identical (or near-identical) truncated `<title>`. */
-const DIGEST_TITLE_FALLBACK: Record<string, Record<Locale, (display: string) => string>> = {
+const DIGEST_TITLE_FALLBACK: Record<string, Record<Locale, (inCanton: string, display: string) => string>> = {
   weekend: {
-    it: (d) => `Eventi nel weekend a ${d}`,
-    en: (d) => `Events this weekend in ${d}`,
-    de: (d) => `Veranstaltungen am Wochenende: ${d}`,
-    fr: (d) => `Événements ce week-end à ${d}`,
+    it: (place) => `Eventi nel weekend ${place}`,
+    en: (place) => `Events this weekend ${place}`,
+    de: (_place, display) => `Veranstaltungen am Wochenende: ${display}`,
+    fr: (_place, display) => `Événements ce week-end : ${display}`,
   },
   week: {
-    it: (d) => `Eventi questa settimana a ${d}`,
-    en: (d) => `Events this week in ${d}`,
-    de: (d) => `Veranstaltungen diese Woche: ${d}`,
-    fr: (d) => `Événements cette semaine à ${d}`,
+    it: (place) => `Eventi questa settimana ${place}`,
+    en: (place) => `Events this week ${place}`,
+    de: (_place, display) => `Veranstaltungen diese Woche: ${display}`,
+    fr: (_place, display) => `Événements cette semaine : ${display}`,
   },
 };
 
@@ -1400,11 +1426,11 @@ function digestCopyFor(def: { key: string; copy: Record<Locale, DigestCopy> }, c
   if (cached) return cached;
   const rules = cantonSubstitutionRules(canton, locale);
   const sub = (s: string) => applyCantonSubstitution(s, rules);
-  const display = cantonDisplayLabel(canton, locale);
+  const { inCanton, display } = cantonPhrases(canton, locale);
   const fallbackTitle = DIGEST_TITLE_FALLBACK[def.key]?.[locale];
   const out: DigestCopy = {
     title: fallbackTitle
-      ? composePlaceTitle([sub(base.title), fallbackTitle(display)], TITLE_MAX_CHARS, (s) => esc(s).length)
+      ? composePlaceTitle([sub(base.title), fallbackTitle(inCanton, display)], TITLE_MAX_CHARS, (s) => esc(s).length)
       : sub(base.title),
     h1: sub(base.h1),
     lede: sub(base.lede),
@@ -2924,7 +2950,7 @@ export function renderHubPage(params: {
           `<a class="group flex items-center justify-between gap-2 rounded-lg border border-edge bg-surface p-4 shadow-stripe-sm transition-all hover:-translate-y-0.5 hover:border-accent-border hover:shadow-stripe-md" href="${pathFor(locale, canton, comune)}">
           <span class="min-w-0">
             <span class="block truncate text-sm font-semibold text-heading">${esc(comune)}</span>
-            <span class="mt-1 block text-xs text-muted">${list.length} ${esc(copy.eventsWord)}</span>
+            <span class="mt-1 block text-xs text-muted">${esc(copy.eventsCount(list.length))}</span>
           </span>
           <span class="shrink-0 text-lg text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">→</span>
         </a>`,
@@ -2934,7 +2960,7 @@ export function renderHubPage(params: {
       ? `<a class="group flex items-center justify-between gap-2 rounded-lg border border-edge bg-surface p-4 shadow-stripe-sm transition-all hover:-translate-y-0.5 hover:border-accent-border hover:shadow-stripe-md" href="${pathFor(locale, canton, OTHER_EVENTS_COMUNE_KEY)}">
           <span class="min-w-0">
             <span class="block truncate text-sm font-semibold text-heading">${esc(otherEventsCopyFor(canton, locale).tileLabel)}</span>
-            <span class="mt-1 block text-xs text-muted">${otherEvents.length} ${esc(copy.eventsWord)}</span>
+            <span class="mt-1 block text-xs text-muted">${esc(copy.eventsCount(otherEvents.length))}</span>
           </span>
           <span class="shrink-0 text-lg text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">→</span>
         </a>`
@@ -3103,7 +3129,7 @@ export function renderEventsIndexPage(params: {
         `<a class="group flex items-center justify-between gap-2 rounded-lg border border-edge bg-surface p-4 shadow-stripe-sm transition-all hover:-translate-y-0.5 hover:border-accent-border hover:shadow-stripe-md" href="${pathFor(locale, canton)}">
           <span class="min-w-0">
             <span class="block truncate text-sm font-semibold text-heading">${esc(cantonDisplayLabel(canton, locale))}</span>
-            <span class="mt-1 block text-xs text-muted">${eventCount} ${esc(COPY[locale].eventsWord)}</span>
+            <span class="mt-1 block text-xs text-muted">${esc(COPY[locale].eventsCount(eventCount))}</span>
           </span>
           <span class="shrink-0 text-lg text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">→</span>
         </a>`,
@@ -3548,11 +3574,11 @@ const OTHER_EVENTS_COPY: Record<Locale, OtherEventsCopy> = {
 
 /** Short, budget-safe fallback `metaTitle` per locale — same overflow risk
  * as `HUB_TITLE_FALLBACK`/`DIGEST_TITLE_FALLBACK`. */
-const OTHER_EVENTS_TITLE_FALLBACK: Record<Locale, (display: string) => string> = {
-  it: (d) => `Altri eventi in ${d}`,
-  en: (d) => `Other events in ${d}`,
-  de: (d) => `Weitere Veranstaltungen in ${d}`,
-  fr: (d) => `Autres événements à ${d}`,
+const OTHER_EVENTS_TITLE_FALLBACK: Record<Locale, (inCanton: string) => string> = {
+  it: (place) => `Altri eventi ${place}`,
+  en: (place) => `Other events ${place}`,
+  de: (place) => `Weitere Veranstaltungen ${place}`,
+  fr: (place) => `Autres événements ${place}`,
 };
 
 const otherEventsCopyCache = new Map<string, OtherEventsCopy>();
@@ -3565,11 +3591,11 @@ function otherEventsCopyFor(canton: string, locale: Locale): OtherEventsCopy {
   const rules = cantonSubstitutionRules(canton, locale);
   const base = OTHER_EVENTS_COPY[locale];
   const sub = (s: string) => applyCantonSubstitution(s, rules);
-  const display = cantonDisplayLabel(canton, locale);
+  const { inCanton } = cantonPhrases(canton, locale);
   const out: OtherEventsCopy = {
     ...base,
     metaTitle: composePlaceTitle(
-      [sub(base.metaTitle), OTHER_EVENTS_TITLE_FALLBACK[locale](display)],
+      [sub(base.metaTitle), OTHER_EVENTS_TITLE_FALLBACK[locale](inCanton)],
       TITLE_MAX_CHARS,
       (s) => esc(s).length,
     ),
@@ -5135,7 +5161,7 @@ export function renderDigestPage(params: {
     .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
     .map(
       ([comune, l]) =>
-        `<a class="rounded-md border border-edge bg-surface p-4 shadow-stripe-sm transition-colors hover:border-accent-border" href="${pathFor(locale, canton, comune)}"><span class="block text-sm font-semibold text-heading">${esc(comune)}</span><span class="mt-1 block text-xs text-muted">${l.length} ${esc(copy.eventsWord)}</span></a>`,
+        `<a class="rounded-md border border-edge bg-surface p-4 shadow-stripe-sm transition-colors hover:border-accent-border" href="${pathFor(locale, canton, comune)}"><span class="block text-sm font-semibold text-heading">${esc(comune)}</span><span class="mt-1 block text-xs text-muted">${esc(copy.eventsCount(l.length))}</span></a>`,
     )
     .join('');
 

@@ -1883,7 +1883,7 @@ describe('renderHubPage / renderComunePage generalize to a non-TI canton (#3125 
     // sections like job search — that's a separate, out-of-scope feature, so
     // we don't assert "Ticino" is absent from the WHOLE page, only from the
     // hub's own lede/header text.)
-    expect(page.html).toContain('Eventi in Zurigo, comune per comune');
+    expect(page.html).toContain('Eventi nel Canton Zurigo, comune per comune');
     expect(page.html).not.toMatch(/agenda di Ticino|in tutto il Ticino/);
   });
 
