@@ -16,6 +16,14 @@ const CANTON_NAMES = new Map(Object.entries({
   ti: 'Ticino|Tessin', ur: 'Uri', vd: 'Vaud|Waadt', vs: 'Valais|Wallis|Vallese', zg: 'Zug|Zugo|Zoug', zh: 'Zurich|Zürich|Zurigo',
 }).flatMap(([code, names]) => names.split('|').map(name => [fold(name), code])));
 
+/** Return a known canton code from the directory's code or localized label. */
+export function resolveAssistedCantonCode(value) {
+  const raw = typeof value === 'object' && value ? value.name : value;
+  const normalized = fold(raw).replace(/^(?:canton of|canton de|canton|cantone|kanton)\s+/, '').trim();
+  if (CANTON_CODES.has(normalized)) return normalized.toUpperCase();
+  return CANTON_NAMES.get(normalized)?.toUpperCase() || null;
+}
+
 let countries;
 function countryNames() {
   if (countries) return countries;

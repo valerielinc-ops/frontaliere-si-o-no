@@ -7,12 +7,15 @@
  * bundle as a subscription or as ten independent payments.
  */
 
+import { APPLICATION_CONCIERGE_PATHS } from './lib/newsletterUrlPaths.js';
+
 export const APPLICATION_CONCIERGE_SERVICES_COLLECTION = 'application_concierge_services';
 export const APPLICATION_CONCIERGE_PRODUCT = 'application_concierge';
 export const APPLICATION_CONCIERGE_PRICE_EUR_CENTS = 3999;
 export const APPLICATION_CONCIERGE_CURRENCY = 'eur';
 export const APPLICATION_CONCIERGE_DURATION_DAYS = 30;
 export const APPLICATION_CONCIERGE_MAX_POSITIONS = 10;
+export { APPLICATION_CONCIERGE_PATHS };
 export const APPLICATION_CONCIERGE_MAX_OPEN_PROPOSALS = 3;
 export const APPLICATION_CONCIERGE_MAX_OPEN_PREPROPOSAL_CHECKS = 3;
 // The consent texts candidates agreed to, oldest first; the last is the one shown now and recorded on a new
