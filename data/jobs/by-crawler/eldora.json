@@ -6,12 +6,12 @@
     {
       "id": "eldora-69510087",
       "externalId": "69510087",
-      "slug": "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2",
+      "slug": "seconda-cucina-100-settore-sanitario-eldora-geneve-44c433f2",
       "slugByLocale": {
         "fr": "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2",
-        "it": "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2",
-        "en": "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2",
-        "de": "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2"
+        "it": "seconda-cucina-100-settore-sanitario-eldora-geneve-44c433f2",
+        "en": "second-kitchen-100-health-department-eldora-geneve-44c433f2",
+        "de": "zweite-kuche-100-gesundheitsabteilung-eldora-geneve-44c433f2"
       },
       "slugDisambiguator": "44c433f2",
       "company": "Eldora",
@@ -75,7 +75,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:27:08.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.884Z"
+      "firstSeenAt": "2026-12-29T02:58:11.884Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2"
+        ],
+        "en": [
+          "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2"
+        ],
+        "de": [
+          "second-e-de-cuisine-100-pole-sante-eldora-geneve-44c433f2"
+        ]
+      }
     },
     {
       "id": "eldora-69480573",
@@ -154,12 +165,12 @@
     {
       "id": "eldora-69461448",
       "externalId": "69461448",
-      "slug": "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab",
+      "slug": "formazione-risorse-umane-e-amministrazione-eldora-rolle-bf49d9ab",
       "slugByLocale": {
         "fr": "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab",
-        "it": "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab",
-        "en": "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab",
-        "de": "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab"
+        "it": "formazione-risorse-umane-e-amministrazione-eldora-rolle-bf49d9ab",
+        "en": "trainee-human-resources-and-administration-eldora-rolle-bf49d9ab",
+        "de": "trainee-human-resources-und-administration-eldora-rolle-bf49d9ab"
       },
       "slugDisambiguator": "bf49d9ab",
       "company": "Eldora",
@@ -220,17 +231,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:27:08.411Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.874Z"
+      "firstSeenAt": "2026-12-29T02:58:11.874Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab"
+        ],
+        "en": [
+          "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab"
+        ],
+        "de": [
+          "stagiaire-ressources-humaines-et-administration-eldora-rolle-bf49d9ab"
+        ]
+      }
     },
     {
       "id": "eldora-69379797",
       "externalId": "69379797",
-      "slug": "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda",
+      "slug": "chef-specializzato-in-cucina-italiana-100-eldora-rolle-62207cda",
       "slugByLocale": {
         "fr": "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda",
-        "it": "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda",
-        "en": "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda",
-        "de": "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda"
+        "it": "chef-specializzato-in-cucina-italiana-100-eldora-rolle-62207cda",
+        "en": "chef-specialized-in-italian-cuisine-100-eldora-rolle-62207cda",
+        "de": "koch-spezialisiert-auf-italienische-kuche-100-eldora-rolle-62207cda"
       },
       "slugDisambiguator": "62207cda",
       "company": "Eldora",
@@ -294,17 +316,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:27:08.407Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.867Z"
+      "firstSeenAt": "2026-12-29T02:58:11.867Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda"
+        ],
+        "en": [
+          "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda"
+        ],
+        "de": [
+          "chef-fe-de-cuisine-specialise-e-en-cuisine-italienne-100-eldora-rolle-62207cda"
+        ]
+      }
     },
     {
       "id": "eldora-69288877",
       "externalId": "69288877",
-      "slug": "koch-kochin-100-eldora-fehraltorf-6316d154",
+      "slug": "cucinare-cucinare-100-eldora-fehraltorf-6316d154",
       "slugByLocale": {
         "de": "koch-kochin-100-eldora-fehraltorf-6316d154",
-        "it": "koch-kochin-100-eldora-fehraltorf-6316d154",
-        "en": "koch-kochin-100-eldora-fehraltorf-6316d154",
-        "fr": "koch-kochin-100-eldora-fehraltorf-6316d154"
+        "it": "cucinare-cucinare-100-eldora-fehraltorf-6316d154",
+        "en": "cook-cook-100-eldora-fehraltorf-6316d154",
+        "fr": "cuire-cuire-100-eldora-fehraltorf-6316d154"
       },
       "slugDisambiguator": "6316d154",
       "company": "Eldora",
@@ -368,17 +401,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:27:08.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.861Z"
+      "firstSeenAt": "2026-12-29T02:58:11.861Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-100-eldora-fehraltorf-6316d154"
+        ],
+        "en": [
+          "koch-kochin-100-eldora-fehraltorf-6316d154"
+        ],
+        "fr": [
+          "koch-kochin-100-eldora-fehraltorf-6316d154"
+        ]
+      }
     },
     {
       "id": "eldora-69245522",
       "externalId": "69245522",
-      "slug": "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3",
+      "slug": "fornello-swc-apprendista-eldora-hautemorges-0ec39da3",
       "slugByLocale": {
         "fr": "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3",
-        "it": "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3",
-        "en": "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3",
-        "de": "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3"
+        "it": "fornello-swc-apprendista-eldora-hautemorges-0ec39da3",
+        "en": "apprentice-swc-cooker-eldora-hautemorges-0ec39da3",
+        "de": "auszubildender-swc-herd-eldora-hautemorges-0ec39da3"
       },
       "slugDisambiguator": "0ec39da3",
       "company": "Eldora",
@@ -439,17 +483,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T10:27:08.399Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.856Z"
+      "firstSeenAt": "2026-12-29T02:58:11.856Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3"
+        ],
+        "en": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3"
+        ],
+        "de": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-hautemorges-0ec39da3"
+        ]
+      }
     },
     {
       "id": "eldora-51369348",
       "externalId": "51369348",
-      "slug": "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59",
+      "slug": "fornello-swc-apprendista-eldora-saint-maurice-7f413c59",
       "slugByLocale": {
         "fr": "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59",
-        "it": "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59",
-        "en": "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59",
-        "de": "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59"
+        "it": "fornello-swc-apprendista-eldora-saint-maurice-7f413c59",
+        "en": "apprentice-swc-cooker-eldora-saint-maurice-7f413c59",
+        "de": "auszubildender-swc-herd-eldora-saint-maurice-7f413c59"
       },
       "slugDisambiguator": "7f413c59",
       "company": "Eldora",
@@ -510,17 +565,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T10:27:08.396Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.851Z"
+      "firstSeenAt": "2026-12-29T02:58:11.851Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59"
+        ],
+        "en": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59"
+        ],
+        "de": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-saint-maurice-7f413c59"
+        ]
+      }
     },
     {
       "id": "eldora-42957796",
       "externalId": "42957796",
-      "slug": "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d",
+      "slug": "fornello-swc-apprendista-eldora-lausanne-06b75a5d",
       "slugByLocale": {
         "fr": "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d",
-        "it": "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d",
-        "en": "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d",
-        "de": "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d"
+        "it": "fornello-swc-apprendista-eldora-lausanne-06b75a5d",
+        "en": "apprentice-swc-cooker-eldora-lausanne-06b75a5d",
+        "de": "auszubildender-swc-herd-eldora-lausanne-06b75a5d"
       },
       "slugDisambiguator": "06b75a5d",
       "company": "Eldora",
@@ -581,17 +647,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:27:08.389Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.841Z"
+      "firstSeenAt": "2026-12-29T02:58:11.841Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d"
+        ],
+        "en": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d"
+        ],
+        "de": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-lausanne-06b75a5d"
+        ]
+      }
     },
     {
       "id": "eldora-52897974",
       "externalId": "52897974",
-      "slug": "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e",
+      "slug": "fornello-swc-apprendista-eldora-geneve-3d98793e",
       "slugByLocale": {
         "fr": "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e",
-        "it": "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e",
-        "en": "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e",
-        "de": "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e"
+        "it": "fornello-swc-apprendista-eldora-geneve-3d98793e",
+        "en": "apprentice-swc-cooker-eldora-geneve-3d98793e",
+        "de": "auszubildender-swc-herd-eldora-geneve-3d98793e"
       },
       "slugDisambiguator": "3d98793e",
       "company": "Eldora",
@@ -652,17 +729,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:27:08.385Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.834Z"
+      "firstSeenAt": "2026-12-29T02:58:11.834Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e"
+        ],
+        "en": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e"
+        ],
+        "de": [
+          "apprenti-e-cuisinier-ere-cfc-eldora-geneve-3d98793e"
+        ]
+      }
     },
     {
       "id": "eldora-69123842",
       "externalId": "69123842",
-      "slug": "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0",
+      "slug": "imballaggio-della-linea-di-livello-superiore-m-f-d-menu-and-more-ag-spreitenbach-063e54f0",
       "slugByLocale": {
         "de": "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0",
-        "it": "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0",
-        "en": "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0",
-        "fr": "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0"
+        "it": "imballaggio-della-linea-di-livello-superiore-m-f-d-menu-and-more-ag-spreitenbach-063e54f0",
+        "en": "layer-line-packaging-late-layer-m-f-d-menu-and-more-ag-spreitenbach-063e54f0",
+        "fr": "layer-ligne-emballage-couche-tardive-h-f-d-menu-and-more-ag-spreitenbach-063e54f0"
       },
       "slugDisambiguator": "063e54f0",
       "company": "Menu and More AG",
@@ -723,17 +811,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T10:27:08.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.822Z"
+      "firstSeenAt": "2026-12-29T02:58:11.822Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0"
+        ],
+        "en": [
+          "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0"
+        ],
+        "fr": [
+          "schichtleitung-verpackung-spatschicht-m-w-d-eldora-spreitenbach-063e54f0"
+        ]
+      }
     },
     {
       "id": "eldora-68809670",
       "externalId": "68809670",
-      "slug": "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107",
+      "slug": "addetto-a-alla-preparazione-degli-ordini-con-funzione-di-sostituto-m-f-d-menu-and-more-ag-spreitenbach-27025107",
       "slugByLocale": {
         "de": "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107",
-        "it": "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107",
-        "en": "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107",
-        "fr": "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107"
+        "it": "addetto-a-alla-preparazione-degli-ordini-con-funzione-di-sostituto-m-f-d-menu-and-more-ag-spreitenbach-27025107",
+        "en": "order-picker-with-deputy-responsibilities-m-f-d-menu-and-more-ag-spreitenbach-27025107",
+        "fr": "preparateur-preparatrice-de-commandes-avec-fonction-de-suppleance-h-f-d-menu-and-more-ag-spreitenbach-27025107"
       },
       "slugDisambiguator": "27025107",
       "company": "Menu and More AG",
@@ -779,16 +878,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107"
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107",
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107"
         ],
         "en": [
-          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107"
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107",
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107"
         ],
         "fr": [
-          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107"
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107",
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107"
+        ],
+        "de": [
+          "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107"
         ]
       },
       "previousSlugs": [
+        "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-menu-and-more-ag-spreitenbach-27025107",
         "kommissionierer-in-mit-stellvertretungsfunktion-m-w-d-eldora-spreitenbach-27025107"
       ],
       "salaryMin": 62500,
@@ -813,12 +919,12 @@
     {
       "id": "eldora-68659053",
       "externalId": "68659053",
-      "slug": "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c",
+      "slug": "assistente-responsabile-ristorante-m-f-d-80-eldora-munchenstein-ba9ddd1c",
       "slugByLocale": {
         "de": "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c",
-        "it": "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c",
-        "en": "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c",
-        "fr": "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c"
+        "it": "assistente-responsabile-ristorante-m-f-d-80-eldora-munchenstein-ba9ddd1c",
+        "en": "restaurant-manager-assistant-m-f-d-80-eldora-munchenstein-ba9ddd1c",
+        "fr": "directeur-de-restaurant-assistant-h-f-d-80-eldora-munchenstein-ba9ddd1c"
       },
       "slugDisambiguator": "ba9ddd1c",
       "company": "Eldora",
@@ -882,17 +988,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:27:08.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.807Z"
+      "firstSeenAt": "2026-12-29T02:58:11.807Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c"
+        ],
+        "en": [
+          "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c"
+        ],
+        "fr": [
+          "restaurantleiterassistent-w-m-d-80-eldora-munchenstein-ba9ddd1c"
+        ]
+      }
     },
     {
       "id": "eldora-68639133",
       "externalId": "68639133",
-      "slug": "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082",
+      "slug": "seconda-cucina-100-insegnamento-pole-eldora-renens-60102082",
       "slugByLocale": {
         "fr": "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082",
-        "it": "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082",
-        "en": "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082",
-        "de": "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082"
+        "it": "seconda-cucina-100-insegnamento-pole-eldora-renens-60102082",
+        "en": "second-kitchen-100-teaching-pole-eldora-renens-60102082",
+        "de": "zweite-kuche-100-teaching-pole-eldora-renens-60102082"
       },
       "slugDisambiguator": "60102082",
       "company": "Eldora",
@@ -956,17 +1073,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T10:27:08.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.802Z"
+      "firstSeenAt": "2026-12-29T02:58:11.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082"
+        ],
+        "en": [
+          "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082"
+        ],
+        "de": [
+          "second-e-de-cuisine-100-pole-enseignement-eldora-renens-60102082"
+        ]
+      }
     },
     {
       "id": "eldora-68363297",
       "externalId": "68363297",
-      "slug": "chef-de-partie-80-eldora-zurich-38d4fd9f",
+      "slug": "capo-del-gioco-80-eldora-zurich-38d4fd9f",
       "slugByLocale": {
         "de": "chef-de-partie-80-eldora-zurich-38d4fd9f",
-        "it": "chef-de-partie-80-eldora-zurich-38d4fd9f",
-        "en": "chef-de-partie-80-eldora-zurich-38d4fd9f",
-        "fr": "chef-de-partie-80-eldora-zurich-38d4fd9f"
+        "it": "capo-del-gioco-80-eldora-zurich-38d4fd9f",
+        "en": "chief-of-the-game-80-eldora-zurich-38d4fd9f",
+        "fr": "chef-du-jeu-80-eldora-zurich-38d4fd9f"
       },
       "slugDisambiguator": "38d4fd9f",
       "company": "Eldora",
@@ -1030,17 +1158,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T10:27:08.360Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.795Z"
+      "firstSeenAt": "2026-12-29T02:58:11.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-partie-80-eldora-zurich-38d4fd9f"
+        ],
+        "en": [
+          "chef-de-partie-80-eldora-zurich-38d4fd9f"
+        ],
+        "fr": [
+          "chef-de-partie-80-eldora-zurich-38d4fd9f"
+        ]
+      }
     },
     {
       "id": "eldora-68356718",
       "externalId": "68356718",
-      "slug": "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed",
+      "slug": "sous-chef-springer-koch-m-f-d-100-a-partire-da-gennaio-2027-eldora-zurich-366af3ed",
       "slugByLocale": {
         "de": "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed",
-        "it": "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed",
-        "en": "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed",
-        "fr": "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed"
+        "it": "sous-chef-springer-koch-m-f-d-100-a-partire-da-gennaio-2027-eldora-zurich-366af3ed",
+        "en": "sous-chef-springer-koch-m-f-d-100-as-of-january-2027-eldora-zurich-366af3ed",
+        "fr": "sous-chef-springer-koch-h-f-d-100-en-janvier-2027-eldora-zurich-366af3ed"
       },
       "slugDisambiguator": "366af3ed",
       "company": "Eldora",
@@ -1104,17 +1243,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T10:27:08.356Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.789Z"
+      "firstSeenAt": "2026-12-29T02:58:11.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed"
+        ],
+        "en": [
+          "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed"
+        ],
+        "fr": [
+          "sous-chef-springerkoch-m-w-d-100-per-januar-2027-eldora-zurich-366af3ed"
+        ]
+      }
     },
     {
       "id": "eldora-65515411",
       "externalId": "65515411",
-      "slug": "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf",
+      "slug": "cuocere-cucinare-80-immediatamente-eldora-willisau-3c43a9bf",
       "slugByLocale": {
         "de": "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf",
-        "it": "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf",
-        "en": "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf",
-        "fr": "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf"
+        "it": "cuocere-cucinare-80-immediatamente-eldora-willisau-3c43a9bf",
+        "en": "cook-cook-80-immediately-eldora-willisau-3c43a9bf",
+        "fr": "faire-cuire-cuire-immediatement-80-eldora-willisau-3c43a9bf"
       },
       "slugDisambiguator": "3c43a9bf",
       "company": "Eldora",
@@ -1178,7 +1328,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:27:08.350Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:11.780Z"
+      "firstSeenAt": "2026-12-29T02:58:11.780Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf"
+        ],
+        "en": [
+          "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf"
+        ],
+        "fr": [
+          "koch-kochin-80-per-sofort-eldora-willisau-3c43a9bf"
+        ]
+      }
     }
   ]
 }

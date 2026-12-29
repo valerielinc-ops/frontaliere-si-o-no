@@ -867,9 +867,11 @@
     },
     {
       "id": "alpiq-2dd697dc8a77",
-      "slug": "head-deal-regulatory-operations-alpiq-switzerland",
+      "slug": "operazioni-di-gestione-e-di-regolazione-alpiq-lausanne",
       "slugByLocale": {
-        "en": "head-deal-regulatory-operations-alpiq-switzerland"
+        "en": "head-deal-regulatory-operations-alpiq-switzerland",
+        "it": "operazioni-di-gestione-e-di-regolazione-alpiq-lausanne",
+        "fr": "vente-en-chef-et-operations-reglementaires-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -928,7 +930,18 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-29T09:53:15.291Z"
+      "firstSeenAt": "2026-12-29T09:53:15.291Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-deal-regulatory-operations-alpiq-switzerland"
+        ],
+        "de": [
+          "head-deal-regulatory-operations-alpiq-switzerland"
+        ],
+        "fr": [
+          "head-deal-regulatory-operations-alpiq-switzerland"
+        ]
+      }
     }
   ]
 }

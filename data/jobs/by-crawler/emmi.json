@@ -7183,12 +7183,12 @@
     },
     {
       "id": "emmi-48bfb93f6511",
-      "slug": "aushilfsmitarbeiter-in-produktion-100-emmi-ch",
+      "slug": "addetto-a-temporaneo-a-alla-produzione-100-emmi-emmen-luzern",
       "slugByLocale": {
         "de": "aushilfsmitarbeiter-in-produktion-100-emmi-ch",
-        "it": "aushilfsmitarbeiter-in-produktion-100-emmi-ch",
-        "en": "aushilfsmitarbeiter-in-produktion-100-emmi-ch",
-        "fr": "aushilfsmitarbeiter-in-produktion-100-emmi-ch"
+        "it": "addetto-a-temporaneo-a-alla-produzione-100-emmi-emmen-luzern",
+        "en": "temporary-production-assistant-100-emmi-emmen-luzern",
+        "fr": "employe-e-temporaire-en-production-100-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7259,16 +7259,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T09:11:14.016Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:11:14.016Z"
+      "firstSeenAt": "2026-12-29T09:11:14.016Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfsmitarbeiter-in-produktion-100-emmi-ch"
+        ],
+        "en": [
+          "aushilfsmitarbeiter-in-produktion-100-emmi-ch"
+        ],
+        "fr": [
+          "aushilfsmitarbeiter-in-produktion-100-emmi-ch"
+        ]
+      }
     },
     {
       "id": "emmi-3958803787e9",
-      "slug": "anlagenfuhrer-in-abfullanlage-emmi-ch",
+      "slug": "operatore-trice-dell-impianto-di-riempimento-emmi-emmen-luzern",
       "slugByLocale": {
         "de": "anlagenfuhrer-in-abfullanlage-emmi-ch",
-        "it": "anlagenfuhrer-in-abfullanlage-emmi-ch",
-        "en": "anlagenfuhrer-in-abfullanlage-emmi-ch",
-        "fr": "anlagenfuhrer-in-abfullanlage-emmi-ch"
+        "it": "operatore-trice-dell-impianto-di-riempimento-emmi-emmen-luzern",
+        "en": "filling-line-operator-emmi-emmen-luzern",
+        "fr": "operateur-trice-d-installation-de-remplissage-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7345,7 +7356,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T09:11:14.015Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:11:14.015Z"
+      "firstSeenAt": "2026-12-29T09:11:14.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anlagenfuhrer-in-abfullanlage-emmi-ch"
+        ],
+        "en": [
+          "anlagenfuhrer-in-abfullanlage-emmi-ch"
+        ],
+        "fr": [
+          "anlagenfuhrer-in-abfullanlage-emmi-ch"
+        ]
+      }
     },
     {
       "id": "emmi-6919b0e35310-rb6db60ce",
@@ -7449,8 +7471,8 @@
       "slugByLocale": {
         "de": "stellvertretende-ladenleitung-verkauf-emmi-ch",
         "it": "stellvertretende-ladenleitung-vendita-emmi-kappelen",
-        "en": "stellvertretende-ladenleitung-verkauf-emmi-ch",
-        "fr": "stellvertretende-ladenleitung-verkauf-emmi-ch"
+        "en": "deputy-store-manager-sales-emmi-kappelen-bern",
+        "fr": "responsable-adjoint-e-de-magasin-vente-emmi-kappelen-bern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7509,6 +7531,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stellvertretende-ladenleitung-verkauf-emmi-ch"
+        ],
+        "en": [
+          "stellvertretende-ladenleitung-verkauf-emmi-ch"
+        ],
+        "fr": [
           "stellvertretende-ladenleitung-verkauf-emmi-ch"
         ]
       },

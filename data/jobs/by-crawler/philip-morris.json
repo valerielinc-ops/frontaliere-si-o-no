@@ -6,11 +6,11 @@
     {
       "id": "philip-morris-36817",
       "externalId": "36817",
-      "slug": "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291",
+      "slug": "sr-manager-comunicazioni-integrate-philip-morris-international-lausanne-b6f1b291",
       "slugByLocale": {
         "en": "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291",
-        "it": "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291",
-        "de": "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291",
+        "it": "sr-manager-comunicazioni-integrate-philip-morris-international-lausanne-b6f1b291",
+        "de": "sr-manager-integrierte-kommunikation-philip-morris-international-lausanne-b6f1b291",
         "fr": "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291"
       },
       "slugDisambiguator": "b6f1b291",
@@ -75,7 +75,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:34:19.651Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:57.061Z"
+      "firstSeenAt": "2026-12-29T02:58:57.061Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291"
+        ],
+        "de": [
+          "sr-manager-integrated-communications-philip-morris-lausanne-b6f1b291"
+        ]
+      }
     },
     {
       "id": "philip-morris-32463",
@@ -171,7 +179,7 @@
       "slug": "mpc-tirocinante-philip-morris-international-lausanne-d37d2207",
       "slugByLocale": {
         "it": "mpc-tirocinante-philip-morris-international-lausanne-d37d2207",
-        "en": "mpc-intern-philip-morris-lausanne-d37d2207",
+        "en": "mpc-internal-philip-morris-international-lausanne-d37d2207",
         "de": "mpc-praktikant-philip-morris-international-lausanne-d37d2207",
         "fr": "mpc-intern-philip-morris-lausanne-d37d2207"
       },
@@ -243,6 +251,9 @@
           "mpc-intern-philip-morris-lausanne-d37d2207"
         ],
         "de": [
+          "mpc-intern-philip-morris-lausanne-d37d2207"
+        ],
+        "en": [
           "mpc-intern-philip-morris-lausanne-d37d2207"
         ]
       },
@@ -327,12 +338,12 @@
     {
       "id": "philip-morris-36454",
       "externalId": "36454",
-      "slug": "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566",
+      "slug": "senior-manager-categoria-servizi-it-philip-morris-international-lausanne-ff4f4566",
       "slugByLocale": {
         "en": "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566",
-        "it": "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566",
+        "it": "senior-manager-categoria-servizi-it-philip-morris-international-lausanne-ff4f4566",
         "de": "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566",
-        "fr": "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566"
+        "fr": "gestionnaire-principal-categorie-services-de-ti-philip-morris-international-lausanne-ff4f4566"
       },
       "slugDisambiguator": "ff4f4566",
       "company": "Philip Morris International",
@@ -396,17 +407,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:34:16.847Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:50.736Z"
+      "firstSeenAt": "2026-12-29T02:58:50.736Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566"
+        ],
+        "fr": [
+          "senior-manager-category-it-services-philip-morris-lausanne-ff4f4566"
+        ]
+      }
     },
     {
       "id": "philip-morris-34359",
       "externalId": "34359",
-      "slug": "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5",
+      "slug": "sr-scienziato-innovazione-orale-philip-morris-international-neuchatel-76c9ffc5",
       "slugByLocale": {
         "en": "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5",
-        "it": "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5",
+        "it": "sr-scienziato-innovazione-orale-philip-morris-international-neuchatel-76c9ffc5",
         "de": "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5",
-        "fr": "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5"
+        "fr": "sr-scientifique-innovation-orale-philip-morris-international-neuchatel-76c9ffc5"
       },
       "slugDisambiguator": "76c9ffc5",
       "company": "Philip Morris International",
@@ -470,17 +489,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:34:36.153Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:49.624Z"
+      "firstSeenAt": "2026-12-29T02:58:49.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5"
+        ],
+        "fr": [
+          "sr-scientist-oral-innovation-philip-morris-neuchatel-76c9ffc5"
+        ]
+      }
     },
     {
       "id": "philip-morris-36520",
       "externalId": "36520",
-      "slug": "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1",
+      "slug": "scienza-medica-tecnologia-philip-morris-international-neuchatel-24b316a1",
       "slugByLocale": {
         "en": "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1",
-        "it": "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1",
-        "de": "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1",
-        "fr": "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1"
+        "it": "scienza-medica-tecnologia-philip-morris-international-neuchatel-24b316a1",
+        "de": "wissenschaftler-medizinische-wissenschaften-technologie-philip-morris-international-neuchatel-24b316a1",
+        "fr": "scientifique-sciences-medicales-technologie-philip-morris-international-neuchatel-24b316a1"
       },
       "slugDisambiguator": "24b316a1",
       "company": "Philip Morris International",
@@ -544,7 +571,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T10:34:37.646Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:47.697Z"
+      "firstSeenAt": "2026-12-29T02:58:47.697Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1"
+        ],
+        "de": [
+          "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1"
+        ],
+        "fr": [
+          "scientist-medical-sciences-technology-philip-morris-neuchatel-24b316a1"
+        ]
+      }
     },
     {
       "id": "philip-morris-34193",
@@ -637,9 +675,9 @@
     {
       "id": "philip-morris-35547",
       "externalId": "35547",
-      "slug": "electronic-technician-philip-morris-neuchatel-3d009f23",
+      "slug": "tecnico-elettronico-philip-morris-international-neuchatel-3d009f23",
       "slugByLocale": {
-        "it": "electronic-technician-philip-morris-neuchatel-3d009f23",
+        "it": "tecnico-elettronico-philip-morris-international-neuchatel-3d009f23",
         "en": "electronic-technician-philip-morris-neuchatel-3d009f23",
         "de": "electronic-techniker-philip-morris-international-neuchatel-3d009f23",
         "fr": "electronic-technician-philip-morris-neuchatel-3d009f23"
@@ -709,6 +747,9 @@
       "firstSeenAt": "2026-12-29T02:58:44.652Z",
       "previousSlugsByLocale": {
         "de": [
+          "electronic-technician-philip-morris-neuchatel-3d009f23"
+        ],
+        "it": [
           "electronic-technician-philip-morris-neuchatel-3d009f23"
         ]
       },
@@ -812,7 +853,7 @@
         "en": "sr-scientist-consumer-sciences-projects-philip-morris-neuchatel-8b736afc",
         "it": "sr-scientist-consumer-sciences-projects-philip-morris-neuchatel-8b736afc",
         "de": "sr-scientist-consumer-sciences-projects-philip-morris-neuchatel-8b736afc",
-        "fr": "sr-scientist-consumer-sciences-projects-philip-morris-neuchatel-8b736afc"
+        "fr": "sr-scientist-sciences-des-consommateurs-philip-morris-international-neuchatel-8b736afc"
       },
       "slugDisambiguator": "8b736afc",
       "company": "Philip Morris International",
@@ -876,17 +917,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T10:34:25.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:41.781Z"
+      "firstSeenAt": "2026-12-29T02:58:41.781Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sr-scientist-consumer-sciences-projects-philip-morris-neuchatel-8b736afc"
+        ]
+      }
     },
     {
       "id": "philip-morris-36338",
       "externalId": "36338",
-      "slug": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34",
+      "slug": "apprendista-commerciale-philip-morris-international-neuchatel-1f304c34",
       "slugByLocale": {
         "fr": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34",
-        "it": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34",
-        "en": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34",
-        "de": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34"
+        "it": "apprendista-commerciale-philip-morris-international-neuchatel-1f304c34",
+        "en": "apprentice-trade-employee-philip-morris-international-neuchatel-1f304c34",
+        "de": "auszubildender-handelsmitarbeiter-philip-morris-international-neuchatel-1f304c34"
       },
       "slugDisambiguator": "1f304c34",
       "company": "Philip Morris International",
@@ -950,16 +996,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:34:30.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:40.337Z"
+      "firstSeenAt": "2026-12-29T02:58:40.337Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34"
+        ],
+        "en": [
+          "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34"
+        ],
+        "de": [
+          "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-1f304c34"
+        ]
+      }
     },
     {
       "id": "philip-morris-35332",
       "externalId": "35332",
-      "slug": "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff",
+      "slug": "sr-scienziato-modelli-computazionali-philip-morris-international-neuchatel-3eabbbff",
       "slugByLocale": {
         "en": "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff",
-        "it": "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff",
-        "de": "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff",
+        "it": "sr-scienziato-modelli-computazionali-philip-morris-international-neuchatel-3eabbbff",
+        "de": "sr-scientist-computermodellierung-philip-morris-international-neuchatel-3eabbbff",
         "fr": "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff"
       },
       "slugDisambiguator": "3eabbbff",
@@ -1024,17 +1081,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T10:34:31.710Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:38.688Z"
+      "firstSeenAt": "2026-12-29T02:58:38.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff"
+        ],
+        "de": [
+          "sr-scientist-computational-modelling-philip-morris-neuchatel-3eabbbff"
+        ]
+      }
     },
     {
       "id": "philip-morris-36141",
       "externalId": "36141",
-      "slug": "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c",
+      "slug": "apparecchio-polimeccanico-philip-morris-international-neuchatel-abeaa66c",
       "slugByLocale": {
         "fr": "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c",
-        "it": "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c",
-        "en": "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c",
-        "de": "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c"
+        "it": "apparecchio-polimeccanico-philip-morris-international-neuchatel-abeaa66c",
+        "en": "polymechanic-apprentice-philip-morris-international-neuchatel-abeaa66c",
+        "de": "polymechanischer-lehrling-philip-morris-international-neuchatel-abeaa66c"
       },
       "slugDisambiguator": "abeaa66c",
       "company": "Philip Morris International",
@@ -1098,17 +1163,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:34:28.606Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:37.183Z"
+      "firstSeenAt": "2026-12-29T02:58:37.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c"
+        ],
+        "en": [
+          "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c"
+        ],
+        "de": [
+          "apprenti-e-polymecanicien-ne-philip-morris-neuchatel-abeaa66c"
+        ]
+      }
     },
     {
       "id": "philip-morris-30974",
       "externalId": "30974",
-      "slug": "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb",
+      "slug": "principali-scientist-novel-compounds-biologia-farmacologia-philip-morris-international-neuchatel-681776fb",
       "slugByLocale": {
         "en": "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb",
-        "it": "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb",
-        "de": "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb",
-        "fr": "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb"
+        "it": "principali-scientist-novel-compounds-biologia-farmacologia-philip-morris-international-neuchatel-681776fb",
+        "de": "hauptwissenschaftler-novel-compounds-biologie-pharmakologie-philip-morris-international-neuchatel-681776fb",
+        "fr": "chercheur-principal-nouveaux-composes-biologie-et-pharmacologie-philip-morris-international-neuchatel-681776fb"
       },
       "slugDisambiguator": "681776fb",
       "company": "Philip Morris International",
@@ -1172,17 +1248,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T10:34:21.547Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:35.754Z"
+      "firstSeenAt": "2026-12-29T02:58:35.754Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb"
+        ],
+        "de": [
+          "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb"
+        ],
+        "fr": [
+          "principal-scientist-novel-compounds-biology-pharmacology-philip-morris-neuchatel-681776fb"
+        ]
+      }
     },
     {
       "id": "philip-morris-36140",
       "externalId": "36140",
-      "slug": "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c",
+      "slug": "apprendista-tecnico-a-di-laboratorio-in-chimica-philip-morris-international-neuchatel-8abdb91c",
       "slugByLocale": {
         "fr": "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c",
-        "it": "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c",
-        "en": "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c",
-        "de": "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c"
+        "it": "apprendista-tecnico-a-di-laboratorio-in-chimica-philip-morris-international-neuchatel-8abdb91c",
+        "en": "chemistry-laboratory-technician-apprentice-philip-morris-international-neuchatel-8abdb91c",
+        "de": "auszubildende-r-als-chemielaborant-in-philip-morris-international-neuchatel-8abdb91c"
       },
       "slugDisambiguator": "8abdb91c",
       "company": "Philip Morris International",
@@ -1246,17 +1333,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T10:34:24.529Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:34.217Z"
+      "firstSeenAt": "2026-12-29T02:58:34.217Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c"
+        ],
+        "en": [
+          "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c"
+        ],
+        "de": [
+          "apprenti-e-laborantin-ne-en-chimie-philip-morris-neuchatel-8abdb91c"
+        ]
+      }
     },
     {
       "id": "philip-morris-36095",
       "externalId": "36095",
-      "slug": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e",
+      "slug": "apprendista-commerciale-philip-morris-international-neuchatel-3f85c70e",
       "slugByLocale": {
         "fr": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e",
-        "it": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e",
-        "en": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e",
-        "de": "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e"
+        "it": "apprendista-commerciale-philip-morris-international-neuchatel-3f85c70e",
+        "en": "apprentice-trade-employee-philip-morris-international-neuchatel-3f85c70e",
+        "de": "auszubildender-handelsmitarbeiter-philip-morris-international-neuchatel-3f85c70e"
       },
       "slugDisambiguator": "3f85c70e",
       "company": "Philip Morris International",
@@ -1320,7 +1418,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T10:34:22.827Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:32.837Z"
+      "firstSeenAt": "2026-12-29T02:58:32.837Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e"
+        ],
+        "en": [
+          "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e"
+        ],
+        "de": [
+          "apprenti-e-employe-e-de-commerce-philip-morris-neuchatel-3f85c70e"
+        ]
+      }
     },
     {
       "id": "philip-morris-35344",

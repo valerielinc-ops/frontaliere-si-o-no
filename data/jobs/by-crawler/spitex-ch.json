@@ -15405,8 +15405,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
         "it": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
-        "en": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
-        "fr": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        "en": "dipl-care-professional-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-1e2ed4",
+        "fr": "dipl-soins-professionnels-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-1e2ed4"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -15468,16 +15468,24 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:27.445Z"
+      "firstSeenAt": "2026-12-02T14:58:27.445Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        ]
+      }
     },
     {
       "id": "spitex-ch-e71e5099646e",
-      "slug": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
+      "slug": "operatore-trice-sociosanitario-a-afc-spitex-gesundheitszentrum-dielsdorf-regensdorf",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
-        "it": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
-        "en": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
-        "fr": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        "it": "operatore-trice-sociosanitario-a-afc-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+        "en": "health-professional-efz-spitex-gesundheitszentrum-dielsdorf-regensdorf-378c97",
+        "fr": "professionnels-de-la-sante-efz-spitex-gesundheitszentrum-dielsdorf-regensdorf-378c97"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -15539,7 +15547,18 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:26.821Z"
+      "firstSeenAt": "2026-12-02T14:58:26.821Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        ]
+      }
     },
     {
       "id": "spitex-ch-4bea73c14a3a",
@@ -15547,8 +15566,8 @@
       "slugByLocale": {
         "de": "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf",
         "it": "studi-per-infermiere-a-sss-presso-spitex-gesundheitszentrum-dielsdorf-regensdorf-a81e433aa9",
-        "en": "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf",
-        "fr": "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
+        "en": "hf-nursing-studies-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+        "fr": "formation-d-infirmier-iere-es-en-soins-a-domicile-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -15600,13 +15619,15 @@
           "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-6ede846e8b"
         ],
         "en": [
-          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-6ede846e8b"
+          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-6ede846e8b",
+          "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
         ],
         "de": [
           "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-6ede846e8b"
         ],
         "fr": [
-          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-6ede846e8b"
+          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-6ede846e8b",
+          "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
         ]
       },
       "previousSlugs": [
@@ -15633,12 +15654,12 @@
     },
     {
       "id": "spitex-ch-232861609bdf",
-      "slug": "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477",
+      "slug": "infermiere-a-diplomato-a-sss-spitex-specializzazione-in-psichiatria-gesundheitszentrum-dielsdorf-regensdorf",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf",
-        "it": "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477",
-        "en": "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf",
-        "fr": "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
+        "it": "infermiere-a-diplomato-a-sss-spitex-specializzazione-in-psichiatria-gesundheitszentrum-dielsdorf-regensdorf",
+        "en": "dipl-nurse-hf-spitex-specialised-in-psychiatry-gesundheitszentrum-dielsdorf-regensdorf",
+        "fr": "dipl-infirmiere-hf-spitex-specialisee-en-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -15687,19 +15708,26 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf",
-          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf"
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf",
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477"
         ],
         "en": [
-          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf"
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477",
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf",
+          "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
         ],
         "de": [
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477",
           "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf"
         ],
         "fr": [
-          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf"
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477",
+          "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf",
+          "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf-623f20d477",
         "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf",
         "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf"
       ],

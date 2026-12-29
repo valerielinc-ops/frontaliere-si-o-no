@@ -1426,7 +1426,7 @@
       "slugByLocale": {
         "it": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich",
         "en": "family-doctor-general-practitioner-60-80-take-the-time-to-live-medimeo-ag-region-zurich",
-        "de": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-agglomeration",
+        "de": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-medimeo-ag-zurich",
         "fr": "medecin-de-famille-medecin-generaliste-60-80-prenez-le-temps-de-vivre-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
@@ -1482,7 +1482,8 @@
           "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-agglomeration"
         ],
         "de": [
-          "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich"
+          "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich",
+          "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-agglomeration"
         ],
         "fr": [
           "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich",
@@ -7810,12 +7811,12 @@
     },
     {
       "id": "medimeo-da003bc852d0",
-      "slug": "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch",
+      "slug": "senior-medico-senior-medico-sala-di-emergenza-centrale-medimeo-ag-kanton-bern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch",
-        "it": "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch",
-        "en": "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch",
-        "fr": "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch"
+        "it": "senior-medico-senior-medico-sala-di-emergenza-centrale-medimeo-ag-kanton-bern",
+        "en": "senior-physician-senior-physician-central-emergency-room-medimeo-ag-kanton-bern",
+        "fr": "medecin-superieur-medecin-superieur-salle-d-urgence-centrale-medimeo-ag-kanton-bern"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -7877,7 +7878,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:24:11.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:24:11.064Z"
+      "firstSeenAt": "2026-12-29T09:24:11.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-zentrale-notaufnahme-kanton-bern-medimeo-ch"
+        ]
+      }
     },
     {
       "id": "medimeo-33083a7b9882",

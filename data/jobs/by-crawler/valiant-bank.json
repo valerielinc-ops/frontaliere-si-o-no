@@ -1116,12 +1116,12 @@
     },
     {
       "id": "valiant-bank-deb0491aa08c",
-      "slug": "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz",
+      "slug": "consulente-clienti-privati-e-aziendali-80-100-valiant-bank-ag-koniz",
       "slugByLocale": {
         "de": "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz",
-        "it": "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz",
-        "en": "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz",
-        "fr": "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz"
+        "it": "consulente-clienti-privati-e-aziendali-80-100-valiant-bank-ag-koniz",
+        "en": "private-and-business-client-advisor-80-100-valiant-bank-ag-koniz",
+        "fr": "conseiller-conseillere-clientele-privee-et-entreprises-80-100-valiant-bank-ag-koniz"
       },
       "company": "Valiant Bank AG",
       "companyKey": "valiant-bank",
@@ -1170,10 +1170,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz",
+          "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz"
+        ],
+        "en": [
+          "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz",
           "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz"
+        ],
+        "fr": [
+          "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz",
+          "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz"
+        ],
+        "de": [
+          "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz"
         ]
       },
       "previousSlugs": [
+        "berater-in-privat-e-geschaftskunden-80-100-valiant-bank-ag-koniz",
         "berater-in-privat-und-geschaftskunden-80-100-valiant-koniz"
       ],
       "salaryMin": 75000,

@@ -1736,12 +1736,12 @@
     },
     {
       "id": "globus-b1edc30053b9",
-      "slug": "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch",
+      "slug": "consulente-di-vendita-ai-settori-freschi-della-nostra-delicatessa-all-80-globus-geneve",
       "slugByLocale": {
         "fr": "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch",
-        "it": "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch",
-        "en": "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch",
-        "de": "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch"
+        "it": "consulente-di-vendita-ai-settori-freschi-della-nostra-delicatessa-all-80-globus-geneve",
+        "en": "sales-advisor-to-the-fresh-sectors-of-our-delicatessa-at-80-globus-geneve",
+        "de": "verkaufsberater-fur-die-frischen-sektoren-unserer-delicatessa-bei-80-globus-geneve"
       },
       "company": "Globus",
       "companyKey": "globus",
@@ -1803,7 +1803,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T10:33:02.274Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:33:02.274Z"
+      "firstSeenAt": "2026-12-29T10:33:02.274Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch"
+        ],
+        "en": [
+          "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch"
+        ],
+        "de": [
+          "conseiller-ere-de-vente-aux-secteurs-frais-de-notre-delicatessa-a-80-globus-ch"
+        ]
+      }
     }
   ]
 }

@@ -181,12 +181,12 @@
     },
     {
       "id": "psgn-d9d2ff8ba597",
-      "slug": "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers",
+      "slug": "specialista-in-trasformazione-digitale-e-processi-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers",
-        "it": "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers",
-        "en": "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers",
-        "fr": "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers"
+        "it": "specialista-in-trasformazione-digitale-e-processi-psychiatrie-st-gallen-pfafers",
+        "en": "specialist-digital-transformation-and-processes-psychiatrie-st-gallen-pfafers",
+        "fr": "transformation-et-processus-numeriques-specialises-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -233,17 +233,27 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers"
+          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers",
+          "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers"
         ],
         "en": [
-          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers"
+          "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers",
+          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers",
+          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers"
         ],
         "fr": [
-          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers"
+          "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers",
+          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers",
+          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
-        "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers"
+        "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers",
+        "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers",
+        "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -270,8 +280,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
         "it": "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
-        "en": "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil",
-        "fr": "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
+        "en": "employee-patient-hospitality-staff-psychiatrie-st-gallen-wil",
+        "fr": "employe-personnel-d-accueil-des-patients-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -322,14 +332,17 @@
           "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil"
         ],
         "en": [
-          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil"
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
         ],
         "fr": [
-          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil"
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil"
+        "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
+        "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
       ],
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -352,12 +365,12 @@
     },
     {
       "id": "psgn-af37b68c968b",
-      "slug": "oberarztin-oberarzt-psgn-pfafers",
+      "slug": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psgn-pfafers",
-        "it": "oberarztin-oberarzt-psgn-pfafers",
-        "en": "oberarztin-oberarzt-psgn-pfafers",
-        "fr": "oberarztin-oberarzt-psgn-pfafers"
+        "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers",
+        "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -419,16 +432,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:51:27.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:51:27.899Z"
+      "firstSeenAt": "2026-12-29T10:51:27.899Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-psgn-pfafers"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psgn-pfafers"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psgn-pfafers"
+        ]
+      }
     },
     {
       "id": "psgn-0551b3da8087",
-      "slug": "oberarztin-oberarzt-psgn-pfafers-2",
+      "slug": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers-cca70b",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psgn-pfafers-nlzvyr",
-        "it": "oberarztin-oberarzt-psgn-pfafers-2",
-        "en": "oberarztin-oberarzt-psgn-pfafers-2",
-        "fr": "oberarztin-oberarzt-psgn-pfafers-2"
+        "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers-cca70b",
+        "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers-cca70b",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers-cca70b"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -492,22 +516,33 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-25T14:44:45.642Z",
       "previousSlugs": [
-        "oberarztin-oberarzt-psgn-pfafers"
+        "oberarztin-oberarzt-psgn-pfafers",
+        "oberarztin-oberarzt-psgn-pfafers-2"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "oberarztin-oberarzt-psgn-pfafers"
+          "oberarztin-oberarzt-psgn-pfafers",
+          "oberarztin-oberarzt-psgn-pfafers-2"
+        ],
+        "it": [
+          "oberarztin-oberarzt-psgn-pfafers-2"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psgn-pfafers-2"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psgn-pfafers-2"
         ]
       }
     },
     {
       "id": "psgn-498f29d54332",
-      "slug": "leitung-sekretariat-psgn-wil",
+      "slug": "il-segretariato-psychiatrie-st-gallen-wil",
       "slugByLocale": {
         "de": "leitung-sekretariat-psgn-wil",
-        "it": "leitung-sekretariat-psgn-wil",
-        "en": "leitung-sekretariat-psgn-wil",
-        "fr": "leitung-sekretariat-psgn-wil"
+        "it": "il-segretariato-psychiatrie-st-gallen-wil",
+        "en": "the-secretariat-psychiatrie-st-gallen-wil",
+        "fr": "le-secretariat-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -569,16 +604,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:51:26.954Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:51:26.954Z"
+      "firstSeenAt": "2026-12-29T10:51:26.954Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-sekretariat-psgn-wil"
+        ],
+        "en": [
+          "leitung-sekretariat-psgn-wil"
+        ],
+        "fr": [
+          "leitung-sekretariat-psgn-wil"
+        ]
+      }
     },
     {
       "id": "psgn-1098bbdae16a",
-      "slug": "oberarztin-oberarzt-mbf-psgn-pfafers",
+      "slug": "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-mbf-psgn-pfafers",
-        "it": "oberarztin-oberarzt-mbf-psgn-pfafers",
-        "en": "oberarztin-oberarzt-mbf-psgn-pfafers",
-        "fr": "oberarztin-oberarzt-mbf-psgn-pfafers"
+        "it": "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-pfafers",
+        "en": "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers",
+        "fr": "medecin-superieur-medecin-superieur-mbf-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -640,16 +686,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T10:51:26.503Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:52:46.179Z"
+      "firstSeenAt": "2026-09-19T22:52:46.179Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-mbf-psgn-pfafers"
+        ],
+        "en": [
+          "oberarztin-oberarzt-mbf-psgn-pfafers"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-mbf-psgn-pfafers"
+        ]
+      }
     },
     {
       "id": "psgn-a396b2812dce",
-      "slug": "oberarztin-oberarzt-psgn-pfafers-3",
+      "slug": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers-274519",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psgn-pfafers-3nvsh7",
-        "it": "oberarztin-oberarzt-psgn-pfafers-3",
-        "en": "oberarztin-oberarzt-psgn-pfafers-3",
-        "fr": "oberarztin-oberarzt-psgn-pfafers-3"
+        "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers-274519",
+        "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers-274519",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers-274519"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -713,22 +770,33 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-25T14:44:45.642Z",
       "previousSlugs": [
-        "oberarztin-oberarzt-psgn-pfafers"
+        "oberarztin-oberarzt-psgn-pfafers",
+        "oberarztin-oberarzt-psgn-pfafers-3"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "oberarztin-oberarzt-psgn-pfafers"
+          "oberarztin-oberarzt-psgn-pfafers",
+          "oberarztin-oberarzt-psgn-pfafers-3"
+        ],
+        "it": [
+          "oberarztin-oberarzt-psgn-pfafers-3"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psgn-pfafers-3"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psgn-pfafers-3"
         ]
       }
     },
     {
       "id": "psgn-f4c71960724f",
-      "slug": "oberarztin-oberarzt-psgn-pfafers-4",
+      "slug": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers-089d01",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psgn-pfafers-cf9e46",
-        "it": "oberarztin-oberarzt-psgn-pfafers-4",
-        "en": "oberarztin-oberarzt-psgn-pfafers-4",
-        "fr": "oberarztin-oberarzt-psgn-pfafers-4"
+        "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers-089d01",
+        "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers-089d01",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers-089d01"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -792,11 +860,22 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T10:51:25.412Z",
       "previousSlugs": [
-        "oberarztin-oberarzt-psgn-pfafers"
+        "oberarztin-oberarzt-psgn-pfafers",
+        "oberarztin-oberarzt-psgn-pfafers-4"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "oberarztin-oberarzt-psgn-pfafers"
+          "oberarztin-oberarzt-psgn-pfafers",
+          "oberarztin-oberarzt-psgn-pfafers-4"
+        ],
+        "it": [
+          "oberarztin-oberarzt-psgn-pfafers-4"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psgn-pfafers-4"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psgn-pfafers-4"
         ]
       }
     },

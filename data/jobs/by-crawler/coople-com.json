@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "coople-com-dd18f2469173",
-      "slug": "barmitarbeiter-in-spiez-coople-com-ch",
+      "slug": "addetto-a-al-bar-coople-ag-spiez",
       "slugByLocale": {
         "de": "barmitarbeiter-in-spiez-coople-com-ch",
-        "it": "barmitarbeiter-in-spiez-coople-com-ch",
-        "en": "barmitarbeiter-in-spiez-coople-com-ch",
-        "fr": "barmitarbeiter-in-spiez-coople-com-ch"
+        "it": "addetto-a-al-bar-coople-ag-spiez",
+        "en": "bar-staff-member-coople-ag-spiez",
+        "fr": "employe-e-de-bar-coople-ag-spiez"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.220Z"
+      "firstSeenAt": "2026-12-29T10:11:41.220Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "barmitarbeiter-in-spiez-coople-com-ch"
+        ],
+        "en": [
+          "barmitarbeiter-in-spiez-coople-com-ch"
+        ],
+        "fr": [
+          "barmitarbeiter-in-spiez-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-858eb4ffc542",
@@ -166,12 +177,12 @@
     },
     {
       "id": "coople-com-9aee07484f5e",
-      "slug": "kasse-spielwaren-damen-schaffhausen-coople-com-ch",
+      "slug": "giocattoli-di-cassiere-delle-donne-coople-ag-schaffhausen",
       "slugByLocale": {
         "de": "kasse-spielwaren-damen-schaffhausen-coople-com-ch",
-        "it": "kasse-spielwaren-damen-schaffhausen-coople-com-ch",
-        "en": "kasse-spielwaren-damen-schaffhausen-coople-com-ch",
-        "fr": "kasse-spielwaren-damen-schaffhausen-coople-com-ch"
+        "it": "giocattoli-di-cassiere-delle-donne-coople-ag-schaffhausen",
+        "en": "women-s-cashier-toys-coople-ag-schaffhausen",
+        "fr": "jouets-de-caissiere-pour-femmes-coople-ag-schaffhausen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -233,16 +244,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.219Z"
+      "firstSeenAt": "2026-12-29T10:11:41.219Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kasse-spielwaren-damen-schaffhausen-coople-com-ch"
+        ],
+        "en": [
+          "kasse-spielwaren-damen-schaffhausen-coople-com-ch"
+        ],
+        "fr": [
+          "kasse-spielwaren-damen-schaffhausen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-cc8c92d36d40",
-      "slug": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
+      "slug": "ausiliario-a-di-cura-crs-ags-coople-ag-berlingen",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
-        "it": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
-        "en": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        "it": "ausiliario-a-di-cura-crs-ags-coople-ag-berlingen",
+        "en": "nursing-aide-srk-ags-coople-ag-berlingen",
+        "fr": "aide-soignant-e-crs-asa-coople-ag-berlingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -304,7 +326,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.219Z"
+      "firstSeenAt": "2026-12-29T10:11:41.219Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f9ed45975fe4",
@@ -486,7 +519,7 @@
         "de": "nomaka-x-globus-glatt-andere-standorte-sales-promotion-staff-nov-dez-2026-wallisellen",
         "it": "nomaka-x-globus-glatt-andere-standorte-sales-promotion-staff-nov-dez-2026-wallisellen",
         "en": "nomaka-x-globus-glatt-andere-standorte-sales-promotion-staff-nov-dez-2026-wallisellen",
-        "fr": "nomaka-x-globus-glatt-andere-standorte-sales-promotion-staff-nov-dez-2026-wallisellen"
+        "fr": "nomaka-x-globus-glatt-autres-emplacements-exclusivite-et-promotions-nov-decembre-2026-coople-ag-wallisellen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -549,16 +582,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.219Z"
+      "firstSeenAt": "2026-12-29T10:11:41.219Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "nomaka-x-globus-glatt-andere-standorte-sales-promotion-staff-nov-dez-2026-wallisellen"
+        ]
+      }
     },
     {
       "id": "coople-com-01727ae76d6f",
-      "slug": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch",
+      "slug": "dipendenti-di-servizio-al-fronte-m-f-d-coople-ag-zurich",
       "slugByLocale": {
         "de": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch",
-        "it": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch",
-        "en": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch",
-        "fr": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch"
+        "it": "dipendenti-di-servizio-al-fronte-m-f-d-coople-ag-zurich",
+        "en": "service-employees-at-the-front-m-f-d-coople-ag-zurich",
+        "fr": "employes-de-service-a-l-avant-h-f-d-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -620,7 +658,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.218Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.218Z"
+      "firstSeenAt": "2026-12-29T10:11:41.218Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch"
+        ],
+        "en": [
+          "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f6a5c6b3ff3e",
@@ -628,8 +677,8 @@
       "slugByLocale": {
         "de": "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch",
         "it": "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-murten",
-        "en": "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch",
-        "fr": "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch"
+        "en": "nursing-assistant-or-nursing-aide-srk-coople-ag-murten",
+        "fr": "assistant-e-en-soins-ou-aide-soignant-e-crs-coople-ag-murten"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -677,6 +726,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch"
+        ],
+        "en": [
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch"
+        ],
+        "fr": [
           "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch"
         ]
       },
@@ -786,8 +841,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch",
         "it": "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich",
-        "en": "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch",
-        "fr": "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
+        "en": "retail-employee-leimbach-bakery-coople-ag-zurich",
+        "fr": "employe-e-du-commerce-de-detail-boulangerie-leimbach-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -836,6 +891,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -861,12 +922,12 @@
     },
     {
       "id": "coople-com-17080d7c3de6",
-      "slug": "chef-de-partie-frauenfeld-coople-com-ch",
+      "slug": "capopartita-coople-ag-frauenfeld",
       "slugByLocale": {
         "de": "chef-de-partie-frauenfeld-coople-com-ch",
-        "it": "chef-de-partie-frauenfeld-coople-com-ch",
-        "en": "chef-de-partie-frauenfeld-coople-com-ch",
-        "fr": "chef-de-partie-frauenfeld-coople-com-ch"
+        "it": "capopartita-coople-ag-frauenfeld",
+        "en": "station-chef-coople-ag-frauenfeld",
+        "fr": "chef-de-parti-coople-ag-frauenfeld"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -928,7 +989,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.216Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.216Z"
+      "firstSeenAt": "2026-12-29T10:11:41.216Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-partie-frauenfeld-coople-com-ch"
+        ],
+        "en": [
+          "chef-de-partie-frauenfeld-coople-com-ch"
+        ],
+        "fr": [
+          "chef-de-partie-frauenfeld-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-537303b3cdfd",
@@ -1026,8 +1098,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch",
         "it": "collaboratore-trice-in-kasse-m-w-d-coople-ag-freienbach",
-        "en": "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch",
-        "fr": "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch"
+        "en": "cashier-m-f-d-coople-ag-freienbach",
+        "fr": "employe-e-de-caisse-h-f-d-coople-ag-freienbach"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1075,6 +1147,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch"
         ]
       },

@@ -9,9 +9,9 @@
       "slug": "concorso-generale-abad-bellinzona-9fcbc550",
       "slugByLocale": {
         "it": "concorso-generale-abad-bellinzona-9fcbc550",
-        "en": "concorso-generale-abad-bellinzona-9fcbc550",
-        "de": "concorso-generale-abad-bellinzona-9fcbc550",
-        "fr": "concorso-generale-abad-bellinzona-9fcbc550"
+        "en": "general-competition-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-9fcbc550",
+        "de": "allgemeiner-wettbewerb-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-9fcbc550",
+        "fr": "concours-general-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-9fcbc550"
       },
       "slugDisambiguator": "9fcbc550",
       "company": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio",
@@ -75,7 +75,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T10:59:34.621Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:34.621Z"
+      "firstSeenAt": "2026-12-29T10:59:34.621Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "concorso-generale-abad-bellinzona-9fcbc550"
+        ],
+        "de": [
+          "concorso-generale-abad-bellinzona-9fcbc550"
+        ],
+        "fr": [
+          "concorso-generale-abad-bellinzona-9fcbc550"
+        ]
+      }
     },
     {
       "id": "abad-ricerca-pers-inf",
@@ -83,9 +94,9 @@
       "slug": "infermiera-e-abad-bellinzona-dfc033fe",
       "slugByLocale": {
         "it": "infermiera-e-abad-bellinzona-dfc033fe",
-        "en": "infermiera-e-abad-bellinzona-dfc033fe",
-        "de": "infermiera-e-abad-bellinzona-dfc033fe",
-        "fr": "infermiera-e-abad-bellinzona-dfc033fe"
+        "en": "nursery-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-dfc033fe",
+        "de": "baumschulen-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-dfc033fe",
+        "fr": "pepinieres-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-dfc033fe"
       },
       "slugDisambiguator": "dfc033fe",
       "company": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio",
@@ -152,7 +163,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:59:31.876Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:31.876Z"
+      "firstSeenAt": "2026-12-29T10:59:31.876Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "infermiera-e-abad-bellinzona-dfc033fe"
+        ],
+        "de": [
+          "infermiera-e-abad-bellinzona-dfc033fe"
+        ],
+        "fr": [
+          "infermiera-e-abad-bellinzona-dfc033fe"
+        ]
+      }
     },
     {
       "id": "abad-ricerca-stagisti-e-civ",
@@ -160,9 +182,9 @@
       "slug": "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e",
       "slugByLocale": {
         "it": "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e",
-        "en": "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e",
-        "de": "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e",
-        "fr": "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
+        "en": "stages-and-civilists-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-a01afb6e",
+        "de": "buhnen-und-zivilisten-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-a01afb6e",
+        "fr": "stades-et-civilistes-associazione-bellinzonese-per-l-assistenza-e-cura-a-domicilio-bellinzona-a01afb6e"
       },
       "slugDisambiguator": "a01afb6e",
       "company": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio",
@@ -232,7 +254,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T10:59:31.041Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:31.041Z"
+      "firstSeenAt": "2026-12-29T10:59:31.041Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
+        ],
+        "de": [
+          "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
+        ],
+        "fr": [
+          "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
+        ]
+      }
     }
   ]
 }

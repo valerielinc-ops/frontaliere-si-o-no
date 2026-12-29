@@ -6,12 +6,12 @@
     {
       "id": "bcge-303",
       "externalId": "303",
-      "slug": "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve",
+      "slug": "apprendimento-dipendente-di-affari-a-bcge-banque-cantonale-de-geneve-geneve-f4f06eff",
       "slugByLocale": {
         "fr": "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff",
-        "it": "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve",
-        "en": "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff",
-        "de": "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff"
+        "it": "apprendimento-dipendente-di-affari-a-bcge-banque-cantonale-de-geneve-geneve-f4f06eff",
+        "en": "learning-business-employee-at-bcge-banque-cantonale-de-geneve-geneve-f4f06eff",
+        "de": "learning-business-mitarbeiter-bei-bcge-banque-cantonale-de-geneve-geneve-f4f06eff"
       },
       "slugDisambiguator": "f4f06eff",
       "company": "Banque Cantonale de Genève",
@@ -60,10 +60,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff",
+          "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve"
+        ],
+        "en": [
+          "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve",
           "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff"
+        ],
+        "de": [
+          "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve",
+          "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff"
+        ],
+        "fr": [
+          "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve"
         ]
       },
       "previousSlugs": [
+        "apprentissage-employe-e-de-commerce-a-la-bcge-banque-cantonale-de-geneve",
         "apprentissage-employe-e-de-commerce-a-la-bcge-bcge-geneve-f4f06eff"
       ],
       "salaryMin": 10000,
@@ -88,12 +101,12 @@
     {
       "id": "bcge-328",
       "externalId": "328",
-      "slug": "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b",
+      "slug": "formazione-bancaria-iniziale-per-i-titolari-di-maturita-bem-banque-cantonale-de-geneve-geneve-04cb790b",
       "slugByLocale": {
         "fr": "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b",
-        "it": "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b",
-        "en": "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b",
-        "de": "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b"
+        "it": "formazione-bancaria-iniziale-per-i-titolari-di-maturita-bem-banque-cantonale-de-geneve-geneve-04cb790b",
+        "en": "initial-banking-training-for-maturity-holders-bem-banque-cantonale-de-geneve-geneve-04cb790b",
+        "de": "erstausbildung-im-bankgeschaft-fur-maturitatsinhaber-bem-banque-cantonale-de-geneve-geneve-04cb790b"
       },
       "slugDisambiguator": "04cb790b",
       "company": "Banque Cantonale de Genève",
@@ -157,15 +170,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T10:56:44.658Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:22.189Z"
+      "firstSeenAt": "2026-12-29T02:58:22.189Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b"
+        ],
+        "en": [
+          "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b"
+        ],
+        "de": [
+          "formation-bancaire-initiale-pour-porteurs-de-maturite-bem-bcge-geneve-04cb790b"
+        ]
+      }
     },
     {
       "id": "bcge-330",
       "externalId": "330",
-      "slug": "specialiste-compliance-front-bcge-geneve-34b570ca",
+      "slug": "compliance-specialist-front-banque-cantonale-de-geneve-geneve-34b570ca",
       "slugByLocale": {
         "fr": "specialiste-compliance-front-bcge-geneve-34b570ca",
-        "it": "specialiste-compliance-front-bcge-geneve-34b570ca",
+        "it": "compliance-specialist-front-banque-cantonale-de-geneve-geneve-34b570ca",
         "en": "specialiste-compliance-front-bcge-geneve-34b570ca",
         "de": "specialiste-compliance-front-bcge-geneve-34b570ca"
       },
@@ -231,17 +255,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:56:43.157Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:20.667Z"
+      "firstSeenAt": "2026-12-29T02:58:20.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-compliance-front-bcge-geneve-34b570ca"
+        ]
+      }
     },
     {
       "id": "bcge-338",
       "externalId": "338",
-      "slug": "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577",
+      "slug": "capo-delle-assicurazioni-e-delle-assicurazioni-banque-cantonale-de-geneve-geneve-523d8577",
       "slugByLocale": {
         "fr": "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577",
-        "it": "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577",
-        "en": "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577",
-        "de": "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577"
+        "it": "capo-delle-assicurazioni-e-delle-assicurazioni-banque-cantonale-de-geneve-geneve-523d8577",
+        "en": "head-of-insurance-and-insurance-banque-cantonale-de-geneve-geneve-523d8577",
+        "de": "leiter-versicherung-und-versicherung-banque-cantonale-de-geneve-geneve-523d8577"
       },
       "slugDisambiguator": "523d8577",
       "company": "Banque Cantonale de Genève",
@@ -305,17 +334,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T10:56:41.696Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:19.183Z"
+      "firstSeenAt": "2026-12-29T02:58:19.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577"
+        ],
+        "en": [
+          "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577"
+        ],
+        "de": [
+          "responsable-prevoyance-et-bancassurance-bcge-geneve-523d8577"
+        ]
+      }
     },
     {
       "id": "bcge-333",
       "externalId": "333",
-      "slug": "product-owner-crm-bcge-geneve-11147794",
+      "slug": "proprietario-del-prodotto-crm-banque-cantonale-de-geneve-geneve-11147794",
       "slugByLocale": {
         "fr": "product-owner-crm-bcge-geneve-11147794",
-        "it": "product-owner-crm-bcge-geneve-11147794",
+        "it": "proprietario-del-prodotto-crm-banque-cantonale-de-geneve-geneve-11147794",
         "en": "product-owner-crm-bcge-geneve-11147794",
-        "de": "product-owner-crm-bcge-geneve-11147794"
+        "de": "produktverantwortliche-r-fur-crm-banque-cantonale-de-geneve-geneve-11147794"
       },
       "slugDisambiguator": "11147794",
       "company": "Banque Cantonale de Genève",
@@ -379,16 +419,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T10:56:40.136Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:17.675Z"
+      "firstSeenAt": "2026-12-29T02:58:17.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-owner-crm-bcge-geneve-11147794"
+        ],
+        "de": [
+          "product-owner-crm-bcge-geneve-11147794"
+        ]
+      }
     },
     {
       "id": "bcge-343",
       "externalId": "343",
-      "slug": "responsable-antenne-compliance-front-bcge-geneve-44b28d11",
+      "slug": "testa-anteriore-di-conformita-antenna-banque-cantonale-de-geneve-geneve-44b28d11",
       "slugByLocale": {
         "fr": "responsable-antenne-compliance-front-bcge-geneve-44b28d11",
-        "it": "responsable-antenne-compliance-front-bcge-geneve-44b28d11",
-        "en": "responsable-antenne-compliance-front-bcge-geneve-44b28d11",
+        "it": "testa-anteriore-di-conformita-antenna-banque-cantonale-de-geneve-geneve-44b28d11",
+        "en": "head-antenna-compliance-front-banque-cantonale-de-geneve-geneve-44b28d11",
         "de": "responsable-antenne-compliance-front-bcge-geneve-44b28d11"
       },
       "slugDisambiguator": "44b28d11",
@@ -453,17 +501,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T10:56:38.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:16.189Z"
+      "firstSeenAt": "2026-12-29T02:58:16.189Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-antenne-compliance-front-bcge-geneve-44b28d11"
+        ],
+        "en": [
+          "responsable-antenne-compliance-front-bcge-geneve-44b28d11"
+        ]
+      }
     },
     {
       "id": "bcge-350",
       "externalId": "350",
-      "slug": "junior-investment-manager-bcge-geneve-922db4e6",
+      "slug": "gestore-junior-degli-investimenti-banque-cantonale-de-geneve-geneve-922db4e6",
       "slugByLocale": {
         "fr": "junior-investment-manager-bcge-geneve-922db4e6",
-        "it": "junior-investment-manager-bcge-geneve-922db4e6",
+        "it": "gestore-junior-degli-investimenti-banque-cantonale-de-geneve-geneve-922db4e6",
         "en": "junior-investment-manager-bcge-geneve-922db4e6",
-        "de": "junior-investment-manager-bcge-geneve-922db4e6"
+        "de": "junior-investmentmanager-banque-cantonale-de-geneve-geneve-922db4e6"
       },
       "slugDisambiguator": "922db4e6",
       "company": "Banque Cantonale de Genève",
@@ -528,16 +584,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:56:37.162Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:14.692Z"
+      "firstSeenAt": "2026-12-29T02:58:14.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-investment-manager-bcge-geneve-922db4e6"
+        ],
+        "de": [
+          "junior-investment-manager-bcge-geneve-922db4e6"
+        ]
+      }
     },
     {
       "id": "bcge-349",
       "externalId": "349",
-      "slug": "charge-de-relations-immobilier-bcge-geneve-a73802ea",
+      "slug": "responsabile-relazioni-immobiliari-banque-cantonale-de-geneve-geneve-a73802ea",
       "slugByLocale": {
         "fr": "charge-de-relations-immobilier-bcge-geneve-a73802ea",
-        "it": "charge-de-relations-immobilier-bcge-geneve-a73802ea",
-        "en": "charge-de-relations-immobilier-bcge-geneve-a73802ea",
+        "it": "responsabile-relazioni-immobiliari-banque-cantonale-de-geneve-geneve-a73802ea",
+        "en": "real-estate-relations-officer-banque-cantonale-de-geneve-geneve-a73802ea",
         "de": "charge-de-relations-immobilier-bcge-geneve-a73802ea"
       },
       "slugDisambiguator": "a73802ea",
@@ -602,7 +666,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:56:35.945Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:13.336Z"
+      "firstSeenAt": "2026-12-29T02:58:13.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-relations-immobilier-bcge-geneve-a73802ea"
+        ],
+        "en": [
+          "charge-de-relations-immobilier-bcge-geneve-a73802ea"
+        ]
+      }
     }
   ]
 }

@@ -832,7 +832,7 @@
     },
     {
       "title": "Visual Merchandiser",
-      "slug": "visual-merchandiser-guess-europe-sagl-bioggio-switzerland",
+      "slug": "merchandiser-visivo-guess-europe-sagl-bioggio",
       "url": "https://apply.workable.com/guess-europe-sagl/j/0637741925/",
       "applyUrl": "https://apply.workable.com/guess-europe-sagl/j/0637741925/apply/",
       "company": "Guess Europe Sagl",
@@ -869,9 +869,9 @@
       },
       "slugByLocale": {
         "en": "visual-merchandiser-guess-europe-sagl-bioggio-switzerland",
-        "it": "visual-merchandiser-guess-europe-sagl-bioggio-switzerland",
-        "de": "visual-merchandiser-guess-europe-sagl-bioggio-switzerland",
-        "fr": "visual-merchandiser-guess-europe-sagl-bioggio-switzerland"
+        "it": "merchandiser-visivo-guess-europe-sagl-bioggio",
+        "de": "visueller-merchandiser-guess-europe-sagl-bioggio",
+        "fr": "marchandiser-visuel-guess-europe-sagl-bioggio"
       },
       "requirements": [
         "Bachelor’s degree or equivalent. A specific certification in Visual Merchandising would be considered as a plus.",
@@ -953,7 +953,18 @@
       "streetAddress": "Strada Regina 44",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:52:33.152Z"
+      "firstSeenAt": "2026-12-29T10:52:33.152Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "visual-merchandiser-guess-europe-sagl-bioggio-switzerland"
+        ],
+        "de": [
+          "visual-merchandiser-guess-europe-sagl-bioggio-switzerland"
+        ],
+        "fr": [
+          "visual-merchandiser-guess-europe-sagl-bioggio-switzerland"
+        ]
+      }
     }
   ]
 }

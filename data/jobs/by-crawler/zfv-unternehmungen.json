@@ -7055,12 +7055,12 @@
     },
     {
       "id": "zfv-unternehmungen-489ee182363e",
-      "slug": "betriebstournant-e-70-zfv-unternehmungen-worblaufen",
+      "slug": "operatore-turistico-operativo-e-70-zfv-unternehmungen-worblaufen",
       "slugByLocale": {
         "de": "betriebstournant-e-70-zfv-unternehmungen-worblaufen",
-        "it": "betriebstournant-e-70-zfv-unternehmungen-worblaufen",
-        "en": "betriebstournant-e-70-zfv-unternehmungen-worblaufen",
-        "fr": "betriebstournant-e-70-zfv-unternehmungen-worblaufen"
+        "it": "operatore-turistico-operativo-e-70-zfv-unternehmungen-worblaufen",
+        "en": "operating-tour-operator-e-70-zfv-unternehmungen-worblaufen",
+        "fr": "tour-operateur-e-70-zfv-unternehmungen-worblaufen"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -7122,16 +7122,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T10:29:30.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:29:30.598Z"
+      "firstSeenAt": "2026-12-29T10:29:30.598Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebstournant-e-70-zfv-unternehmungen-worblaufen"
+        ],
+        "en": [
+          "betriebstournant-e-70-zfv-unternehmungen-worblaufen"
+        ],
+        "fr": [
+          "betriebstournant-e-70-zfv-unternehmungen-worblaufen"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-e13eae56ea8e",
-      "slug": "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich",
+      "slug": "addetto-a-alle-pulizie-40-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich",
-        "it": "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich",
-        "en": "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich",
-        "fr": "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich"
+        "it": "addetto-a-alle-pulizie-40-zfv-unternehmungen-zurich",
+        "en": "cleaning-staff-member-40-zfv-unternehmungen-zurich",
+        "fr": "employe-e-de-nettoyage-40-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -7179,10 +7190,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich",
+          "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich",
           "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich",
+          "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich"
+        ],
+        "de": [
+          "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich"
         ]
       },
       "previousSlugs": [
+        "reinigungs-collaboratore-trice-40-zfv-unternehmungen-zurich",
         "reinigungs-mitarbeiter-in-40-zfv-unternehmungen-zurich"
       ],
       "salaryMin": 52000,

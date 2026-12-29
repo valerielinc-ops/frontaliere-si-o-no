@@ -272,12 +272,12 @@
     },
     {
       "id": "work4youag-ch-work4youag-ch-05cf2d912cdd",
-      "slug": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
+      "slug": "ingegnere-meccanico-ingegnere-di-sviluppo-a-work4you-ag-basel-region-basel",
       "slugByLocale": {
         "de": "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag",
-        "it": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
-        "en": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
-        "fr": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel"
+        "it": "ingegnere-meccanico-ingegnere-di-sviluppo-a-work4you-ag-basel-region-basel",
+        "en": "mechanical-engineer-development-engineer-a-work4you-ag-basel-region-basel",
+        "fr": "ingenieur-mecanique-ingenieur-de-developpement-a-work4you-ag-basel-region-basel"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -325,16 +325,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag",
+          "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel"
         ],
         "en": [
-          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag",
+          "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel"
         ],
         "fr": [
-          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag",
+          "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel"
+        ],
+        "de": [
+          "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel"
         ]
       },
       "previousSlugs": [
+        "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
         "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
       ],
       "salaryMin": 70000,
@@ -362,7 +369,7 @@
         "de": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
         "it": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
         "en": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
-        "fr": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch"
+        "fr": "gestionnaire-de-produits-gestionnaire-de-produits-100-a-work4you-ag-basel-region-basel"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -424,16 +431,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T10:59:15.653Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:59:15.653Z"
+      "firstSeenAt": "2026-12-29T10:59:15.653Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch"
+        ]
+      }
     },
     {
       "id": "work4youag-ch-work4youag-ch-1d0d4de6ab5f",
-      "slug": "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
+      "slug": "meccanico-a-di-manutenzione-a-risolvere-i-guasti-e-ottimizzare-gli-impianti-di-produzione-work4you-ag-regensdorf-zh",
       "slugByLocale": {
         "de": "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf",
-        "it": "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
-        "en": "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf",
-        "fr": "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
+        "it": "meccanico-a-di-manutenzione-a-risolvere-i-guasti-e-ottimizzare-gli-impianti-di-produzione-work4you-ag-regensdorf-zh",
+        "en": "maintenance-mechanic-a-troubleshooting-and-optimizing-production-facilities-work4you-ag-regensdorf-zh-zurcher-unterland",
+        "fr": "mecanicien-d-entretien-a-depannage-et-optimisation-des-installations-de-production-work4you-ag-regensdorf-zh-zurcher"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -481,10 +493,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf",
+          "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf"
+        ],
+        "en": [
+          "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
           "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
+        ],
+        "fr": [
+          "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
+          "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
+        ],
+        "de": [
+          "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf"
         ]
       },
       "previousSlugs": [
+        "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
         "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
       ],
       "salaryMin": 79000,

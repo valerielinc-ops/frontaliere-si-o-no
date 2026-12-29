@@ -2016,12 +2016,12 @@
     },
     {
       "id": "migrolino-984b28e87d14",
-      "slug": "verkaufsmitarbeiter-in-migrolino-brugg",
+      "slug": "addetto-a-alle-vendite-migrolino-brugg",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-migrolino-brugg",
-        "it": "verkaufsmitarbeiter-in-migrolino-brugg",
-        "en": "verkaufsmitarbeiter-in-migrolino-brugg",
-        "fr": "verkaufsmitarbeiter-in-migrolino-brugg"
+        "it": "addetto-a-alle-vendite-migrolino-brugg",
+        "en": "sales-associate-migrolino-brugg",
+        "fr": "employe-e-de-vente-migrolino-brugg"
       },
       "company": "migrolino",
       "companyKey": "migrolino",
@@ -2083,14 +2083,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T10:19:31.739Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-20T21:31:54.597Z"
+      "firstSeenAt": "2026-08-20T21:31:54.597Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-brugg"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-migrolino-brugg"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-migrolino-brugg"
+        ]
+      }
     },
     {
       "id": "migrolino-5b13906fdd63",
-      "slug": "verkaufsmitarbeiter-in-migrolino-thun",
+      "slug": "addetto-a-alle-vendite-migrolino-thun",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-migrolino-thun",
-        "it": "verkaufsmitarbeiter-in-migrolino-thun",
+        "it": "addetto-a-alle-vendite-migrolino-thun",
         "en": "verkaufsmitarbeiter-in-migrolino-thun",
         "fr": "verkaufsmitarbeiter-in-migrolino-thun"
       },
@@ -2154,7 +2165,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T10:19:31.429Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:19:31.429Z"
+      "firstSeenAt": "2026-12-29T10:19:31.429Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-thun"
+        ]
+      }
     }
   ]
 }

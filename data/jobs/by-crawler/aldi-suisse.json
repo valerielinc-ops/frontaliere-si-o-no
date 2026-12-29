@@ -120,7 +120,7 @@
       "slugByLocale": {
         "it": "direttore-di-filiale-aggiunto-m-f-d-aldi-suisse-altstatten",
         "en": "deputy-branch-manager-m-f-d-aldi-suisse-altstatten",
-        "de": "stellvertretender-filialleiter-m-w-d-aldi-suisse-ihys74",
+        "de": "stellvertretender-filialleiter-m-w-d-aldi-suisse-altstatten",
         "fr": "directeur-adjoint-de-branche-h-f-d-aldi-suisse-altstatten"
       },
       "company": "ALDI SUISSE",
@@ -194,7 +194,8 @@
       "crawledAt": "2026-12-29T10:51:11.499Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
-        "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+        "stellvertretender-filialleiter-m-w-d-aldi-suisse",
+        "stellvertretender-filialleiter-m-w-d-aldi-suisse-ihys74"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -207,7 +208,8 @@
         ],
         "de": [
           "stellvertretender-filialleiter-m-w-d-aldi-suisse",
-          "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse-ihys74"
         ],
         "fr": [
           "stellvertretender-filialleiter-m-w-d-aldi-suisse",
@@ -6410,12 +6412,12 @@
     },
     {
       "id": "aldi-suisse-00f9d3b4cbbf",
-      "slug": "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens",
+      "slug": "direttore-sussidiario-aggiunto-m-f-d-aldi-suisse-ecublens",
       "slugByLocale": {
         "fr": "gerant-de-filiale-adjoint-m-f-d-aldi-suisse",
-        "it": "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens",
-        "en": "gerant-de-filiale-adjoint-m-f-d-aldi-suisse",
-        "de": "gerant-de-filiale-adjoint-m-f-d-aldi-suisse"
+        "it": "direttore-sussidiario-aggiunto-m-f-d-aldi-suisse-ecublens",
+        "en": "deputy-subsidiary-manager-m-f-d-aldi-suisse-ecublens",
+        "de": "stellvertretende-tochtergesellschaft-m-w-d-aldi-suisse-ecublens"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -6500,10 +6502,23 @@
       "experienceLevel": "senior",
       "previousSlugsByLocale": {
         "it": [
+          "gerant-de-filiale-adjoint-m-f-d-aldi-suisse",
+          "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens"
+        ],
+        "en": [
+          "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens",
           "gerant-de-filiale-adjoint-m-f-d-aldi-suisse"
+        ],
+        "de": [
+          "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens",
+          "gerant-de-filiale-adjoint-m-f-d-aldi-suisse"
+        ],
+        "fr": [
+          "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens"
         ]
       },
       "previousSlugs": [
+        "gerant-de-filiale-adjoint-m-w-d-aldi-suisse-ecublens",
         "gerant-de-filiale-adjoint-m-f-d-aldi-suisse"
       ],
       "salaryMin": 72500,

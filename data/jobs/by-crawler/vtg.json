@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-yozwdy",
-      "slug": "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
+      "slug": "responsabile-della-lavanderia-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Chef/-in Wäscherei (Textilcenter Sursee)",
       "location": "Sursee",
@@ -45,10 +45,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
-        "en": "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
+        "it": "responsabile-della-lavanderia-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+        "en": "head-of-laundry-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
         "de": "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy",
-        "fr": "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy"
+        "fr": "responsable-de-blanchisserie-textilcenter-sursee-swiss-armed-forces-vtg-sursee"
       },
       "sourceLang": "de",
       "experienceLevel": "senior",
@@ -58,16 +58,19 @@
       "streetAddress": "Kanonierstrasse 8",
       "previousSlugsByLocale": {
         "it": [
-          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee"
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy"
         ],
         "en": [
-          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee"
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy"
         ],
         "de": [
           "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee"
         ],
         "fr": [
-          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee"
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee",
+          "chef-in-wascherei-textilcenter-sursee-swiss-armed-forces-vtg-sursee-yozwdy"
         ]
       },
       "previousSlugs": [
@@ -421,9 +424,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
-        "en": "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
+        "en": "research-associate-armed-forces-relations-cooperation-swiss-armed-forces-vtg-bern",
         "de": "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow",
-        "fr": "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow"
+        "fr": "collaborateur-rice-scientifique-en-relations-avec-les-forces-armees-cooperation-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "experienceLevel": "mid",
@@ -436,13 +439,15 @@
           "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
         ],
         "en": [
-          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern",
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow"
         ],
         "de": [
           "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
         ],
         "fr": [
-          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern",
+          "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-0vsdow"
         ]
       },
       "previousSlugs": [
@@ -11391,7 +11396,7 @@
         "it": "pioneer-maurer-m-f-swiss-armed-forces-vtg-bern",
         "de": "pionier-maurer-m-w-d-swiss-armed-forces-vtg-bern-szsnuw",
         "en": "pioneer-maurer-m-f-swiss-armed-forces-vtg-stans-oberdorf",
-        "fr": "pionier-maurer-m-w-d-swiss-armed-forces-vtg-bern-szsnuw"
+        "fr": "macon-pionnier-h-f-swiss-armed-forces-vtg-stans-oberdorf"
       },
       "titleByLocale": {
         "de": "Pionier Maurer (m/w)",
@@ -11428,7 +11433,12 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T09:53:14.474Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "pionier-maurer-m-w-d-swiss-armed-forces-vtg-bern-szsnuw"
+        ]
+      }
     },
     {
       "id": "company-6iaf9o",

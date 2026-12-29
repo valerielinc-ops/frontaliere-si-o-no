@@ -1123,8 +1123,8 @@
       "slugByLocale": {
         "de": "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich",
         "it": "it-collaboratore-trice-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-group-zurich",
-        "en": "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich",
-        "fr": "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
+        "en": "it-employees-first-level-support-m-f-d-temporary-until-the-end-of-august-2027-nsn-medical-group-zurich",
+        "fr": "employes-it-premier-niveau-soutien-h-f-d-temporaire-jusqu-a-fin-aout-2027-nsn-medical-group-zurich"
       },
       "company": "NSN Medical Group",
       "companyKey": "nsn-medical",
@@ -1172,6 +1172,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
+        ],
+        "en": [
+          "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
+        ],
+        "fr": [
           "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
         ]
       },

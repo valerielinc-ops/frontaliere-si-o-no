@@ -26915,8 +26915,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-service-80-tertianum-bern",
         "it": "collaboratore-trice-service-80-tertianum-bern",
-        "en": "mitarbeiter-in-service-80-tertianum-bern",
-        "fr": "mitarbeiter-in-service-80-tertianum-bern"
+        "en": "service-employee-80-tertianum-bern",
+        "fr": "employe-e-de-service-80-tertianum-bern"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -26963,6 +26963,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-service-80-tertianum-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-service-80-tertianum-bern"
+        ],
+        "fr": [
           "mitarbeiter-in-service-80-tertianum-bern"
         ]
       },

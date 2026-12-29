@@ -3998,12 +3998,12 @@
     },
     {
       "id": "klinik-barmelweid-a2be92462e91",
-      "slug": "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid",
+      "slug": "formatore-trice-professionale-come-operatore-trice-sociosanitario-a-afc-a-riabilitazione-interdisciplinare-klinik",
       "slugByLocale": {
         "de": "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation",
-        "it": "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid",
-        "en": "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation",
-        "fr": "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
+        "it": "formatore-trice-professionale-come-operatore-trice-sociosanitario-a-afc-a-riabilitazione-interdisciplinare-klinik",
+        "en": "vocational-trainer-as-a-healthcare-specialist-efz-a-interdisciplinary-rehabilitation-klinik-barmelweid-barmelweid",
+        "fr": "formateur-professionnel-en-tant-que-specialiste-de-la-sante-efz-a-readaptation-interdisciplinaire-klinik-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -4050,10 +4050,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation",
+          "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid"
+        ],
+        "en": [
+          "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid",
           "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
+        ],
+        "fr": [
+          "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid",
+          "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
+        ],
+        "de": [
+          "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid"
         ]
       },
       "previousSlugs": [
+        "berufsbildner-in-come-fachfrau-fachmann-gesundheit-cfc-a-interdisziplinare-rehabilitation-klinik-barmelweid",
         "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
       ],
       "salaryMin": 87500,

@@ -1123,7 +1123,7 @@
       "slugByLocale": {
         "it": "pittore-in-kobot-personal-gmbh-st-gallen-sg",
         "en": "painter-in-kobot-personal-gmbh-st-gallen-sg",
-        "de": "maler-in-st-gallen-sg-kobot-ch-ch",
+        "de": "maler-in-kobot-personal-gmbh-st-gallen",
         "fr": "peintre-en-kobot-personal-gmbh-st-gallen-sg"
       },
       "company": "Kobot Personal GmbH",
@@ -1176,6 +1176,9 @@
           "maler-in-st-gallen-sg-kobot-ch-ch"
         ],
         "fr": [
+          "maler-in-st-gallen-sg-kobot-ch-ch"
+        ],
+        "de": [
           "maler-in-st-gallen-sg-kobot-ch-ch"
         ]
       },
@@ -4995,12 +4998,12 @@
     },
     {
       "id": "kobot-ch-a44d3837a642",
-      "slug": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
+      "slug": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "it": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "en": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "fr": "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        "it": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
+        "en": "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5046,20 +5049,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
-        "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh",
-        "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh"
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ],
         "en": [
-          "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh"
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ],
         "fr": [
-          "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ]
       },
       "salaryMin": 79000,

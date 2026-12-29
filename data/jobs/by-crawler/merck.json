@@ -155,10 +155,10 @@
     {
       "id": "merck-307261",
       "externalId": "307261",
-      "slug": "biotech-compliance-expert-m-f-d-merck-aubonne-89afbfaf",
+      "slug": "esperto-di-conformita-biotech-m-f-d-merck-aubonne-89afbfaf",
       "slugByLocale": {
         "fr": "biotech-compliance-expert-m-f-d-merck-aubonne-89afbfaf",
-        "it": "biotech-compliance-expert-m-f-d-merck-aubonne-89afbfaf",
+        "it": "esperto-di-conformita-biotech-m-f-d-merck-aubonne-89afbfaf",
         "en": "biotech-compliance-expert-m-f-d-merck-aubonne-89afbfaf",
         "de": "biotech-compliance-expert-m-f-d-merck-aubonne-89afbfaf"
       },
@@ -225,15 +225,20 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T11:12:27.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:57.882Z"
+      "firstSeenAt": "2026-12-29T02:58:57.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biotech-compliance-expert-m-f-d-merck-aubonne-89afbfaf"
+        ]
+      }
     },
     {
       "id": "merck-306495",
       "externalId": "306495",
-      "slug": "internship-usp-quality-productivity-improvement-m-f-d-merck-corsier-sur-vevey-d0800041",
+      "slug": "internship-miglioramento-della-qualita-e-della-produttivita-usp-m-f-d-merck-corsier-sur-vevey-d0800041",
       "slugByLocale": {
         "en": "internship-usp-quality-productivity-improvement-m-f-d-merck-corsier-sur-vevey-d0800041",
-        "it": "internship-usp-quality-productivity-improvement-m-f-d-merck-corsier-sur-vevey-d0800041",
+        "it": "internship-miglioramento-della-qualita-e-della-produttivita-usp-m-f-d-merck-corsier-sur-vevey-d0800041",
         "de": "internship-usp-quality-productivity-improvement-m-f-d-merck-corsier-sur-vevey-d0800041",
         "fr": "internship-usp-quality-productivity-improvement-m-f-d-merck-corsier-sur-vevey-d0800041"
       },
@@ -299,17 +304,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T11:12:26.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:56.487Z"
+      "firstSeenAt": "2026-12-29T02:58:56.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-usp-quality-productivity-improvement-m-f-d-merck-corsier-sur-vevey-d0800041"
+        ]
+      }
     },
     {
       "id": "merck-305933",
       "externalId": "305933",
-      "slug": "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19",
+      "slug": "specialista-di-area-terapeutica-svizzera-romanda-ticino-neurologia-tutti-i-generi-merck-zug-91acbb19",
       "slugByLocale": {
         "de": "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19",
-        "it": "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19",
-        "en": "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19",
-        "fr": "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19"
+        "it": "specialista-di-area-terapeutica-svizzera-romanda-ticino-neurologia-tutti-i-generi-merck-zug-91acbb19",
+        "en": "therapeutic-area-specialist-western-switzerland-ticino-neurology-all-genders-merck-zug-91acbb19",
+        "fr": "specialiste-du-domaine-therapeutique-suisse-romande-tessin-neurologie-tous-genres-merck-zug-91acbb19"
       },
       "slugDisambiguator": "91acbb19",
       "company": "Merck",
@@ -373,15 +383,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T11:12:24.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:54.910Z"
+      "firstSeenAt": "2026-12-29T02:58:54.910Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19"
+        ],
+        "en": [
+          "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19"
+        ],
+        "fr": [
+          "therapeutic-area-specialist-westschweiz-tessin-neurologie-all-genders-merck-zug-91acbb19"
+        ]
+      }
     },
     {
       "id": "merck-307250",
       "externalId": "307250",
-      "slug": "ad-val-and-qc-testing-lc-ms-senior-technician-all-genders-merck-corsier-sur-vevey-c9ee95fa",
+      "slug": "tecnico-senior-per-ad-convalida-e-test-qc-lc-e-ms-tutti-i-generi-merck-corsier-sur-vevey-c9ee95fa",
       "slugByLocale": {
         "en": "ad-val-and-qc-testing-lc-ms-senior-technician-all-genders-merck-corsier-sur-vevey-c9ee95fa",
-        "it": "ad-val-and-qc-testing-lc-ms-senior-technician-all-genders-merck-corsier-sur-vevey-c9ee95fa",
+        "it": "tecnico-senior-per-ad-convalida-e-test-qc-lc-e-ms-tutti-i-generi-merck-corsier-sur-vevey-c9ee95fa",
         "de": "ad-val-and-qc-testing-lc-ms-senior-technician-all-genders-merck-corsier-sur-vevey-c9ee95fa",
         "fr": "ad-val-and-qc-testing-lc-ms-senior-technician-all-genders-merck-corsier-sur-vevey-c9ee95fa"
       },
@@ -447,7 +468,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T11:12:23.143Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:53.396Z"
+      "firstSeenAt": "2026-12-29T02:58:53.396Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ad-val-and-qc-testing-lc-ms-senior-technician-all-genders-merck-corsier-sur-vevey-c9ee95fa"
+        ]
+      }
     },
     {
       "id": "merck-306548",
@@ -526,12 +552,12 @@
     {
       "id": "merck-306492",
       "externalId": "306492",
-      "slug": "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f",
+      "slug": "stage-adc-emtg-indagine-e2e-coniugazione-m-f-d-merck-corsier-sur-vevey-56eda99f",
       "slugByLocale": {
         "en": "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f",
-        "it": "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f",
-        "de": "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f",
-        "fr": "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f"
+        "it": "stage-adc-emtg-indagine-e2e-coniugazione-m-f-d-merck-corsier-sur-vevey-56eda99f",
+        "de": "praktikum-adc-emtg-untersuchung-e2e-konjugation-m-w-d-merck-corsier-sur-vevey-56eda99f",
+        "fr": "stage-adc-emtg-enquete-e2e-conjugaison-h-f-d-merck-corsier-sur-vevey-56eda99f"
       },
       "slugDisambiguator": "56eda99f",
       "company": "Merck",
@@ -595,7 +621,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T11:12:20.077Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:50.435Z"
+      "firstSeenAt": "2026-12-29T02:58:50.435Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f"
+        ],
+        "de": [
+          "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f"
+        ],
+        "fr": [
+          "internship-adc-emtg-investigation-e2e-conjugation-m-f-d-merck-corsier-sur-vevey-56eda99f"
+        ]
+      }
     },
     {
       "id": "merck-305720",
@@ -604,7 +641,7 @@
       "slugByLocale": {
         "de": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba028a67",
         "it": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba028a67",
-        "en": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba028a67",
+        "en": "operator-chemical-production-all-genders-merck-schaffhausen-ba028a67",
         "fr": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba028a67"
       },
       "slugDisambiguator": "ba028a67",
@@ -669,7 +706,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T11:12:18.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:48.889Z"
+      "firstSeenAt": "2026-12-29T02:58:48.889Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operator-chemische-produktion-all-genders-merck-schaffhausen-ba028a67"
+        ]
+      }
     },
     {
       "id": "merck-305725",
@@ -678,7 +720,7 @@
       "slugByLocale": {
         "de": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba399d75",
         "it": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba399d75",
-        "en": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba399d75",
+        "en": "operator-chemical-production-all-genders-merck-schaffhausen-ba399d75",
         "fr": "operator-chemische-produktion-all-genders-merck-schaffhausen-ba399d75"
       },
       "slugDisambiguator": "ba399d75",
@@ -743,7 +785,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T11:12:17.174Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:47.391Z"
+      "firstSeenAt": "2026-12-29T02:58:47.391Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operator-chemische-produktion-all-genders-merck-schaffhausen-ba399d75"
+        ]
+      }
     },
     {
       "id": "merck-306235",
@@ -753,7 +800,7 @@
         "en": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-schaffhausen-77d25eea",
         "it": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-schaffhausen-77d25eea",
         "de": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-schaffhausen-77d25eea",
-        "fr": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-schaffhausen-77d25eea"
+        "fr": "controleur-de-la-fabrication-des-sciences-de-la-vie-schaffhausen-altdorf-tous-les-sexes-merck-schaffhausen-77d25eea"
       },
       "slugDisambiguator": "77d25eea",
       "company": "Merck",
@@ -817,17 +864,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T11:12:15.571Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:45.950Z"
+      "firstSeenAt": "2026-12-29T02:58:45.950Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-schaffhausen-77d25eea"
+        ]
+      }
     },
     {
       "id": "merck-305896",
       "externalId": "305896",
-      "slug": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d",
+      "slug": "controller-di-produzione-nel-settore-delle-scienze-della-vita-schaffhausen-e-altdorf-tutti-i-generi-merck-buchs-357a812d",
       "slugByLocale": {
         "en": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d",
-        "it": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d",
-        "de": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d",
-        "fr": "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d"
+        "it": "controller-di-produzione-nel-settore-delle-scienze-della-vita-schaffhausen-e-altdorf-tutti-i-generi-merck-buchs-357a812d",
+        "de": "life-science-produktionscontroller-schaffhausen-altdorf-alle-geschlechter-merck-buchs-357a812d",
+        "fr": "controleur-de-la-fabrication-des-sciences-de-la-vie-schaffhausen-altdorf-tous-les-sexes-merck-buchs-357a812d"
       },
       "slugDisambiguator": "357a812d",
       "company": "Merck",
@@ -891,7 +943,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T11:12:14.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:45.151Z"
+      "firstSeenAt": "2026-12-29T02:58:45.151Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d"
+        ],
+        "de": [
+          "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d"
+        ],
+        "fr": [
+          "life-science-manufacturing-controller-schaffhausen-altdorf-all-genders-merck-buchs-357a812d"
+        ]
+      }
     },
     {
       "id": "merck-305232",
@@ -974,8 +1037,8 @@
       "slugByLocale": {
         "en": "internship-utilities-all-genders-merck-aubonne-29c97904",
         "it": "internship-utilities-all-genders-merck-aubonne-29c97904",
-        "de": "internship-utilities-all-genders-merck-aubonne-29c97904",
-        "fr": "internship-utilities-all-genders-merck-aubonne-29c97904"
+        "de": "internship-utilities-alle-geschlechter-merck-aubonne-29c97904",
+        "fr": "services-publics-de-stages-tous-les-sexes-merck-aubonne-29c97904"
       },
       "slugDisambiguator": "29c97904",
       "company": "Merck",
@@ -1039,7 +1102,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-13T11:12:11.085Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:41.525Z"
+      "firstSeenAt": "2026-12-29T02:58:41.525Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "internship-utilities-all-genders-merck-aubonne-29c97904"
+        ],
+        "fr": [
+          "internship-utilities-all-genders-merck-aubonne-29c97904"
+        ]
+      }
     },
     {
       "id": "merck-301644",
@@ -1118,12 +1189,12 @@
     {
       "id": "merck-302265",
       "externalId": "302265",
-      "slug": "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3",
+      "slug": "eccellenza-di-gestione-del-sito-clinica-lead-tutti-i-generi-merck-eysins-23c6b7a3",
       "slugByLocale": {
         "en": "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3",
-        "it": "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3",
+        "it": "eccellenza-di-gestione-del-sito-clinica-lead-tutti-i-generi-merck-eysins-23c6b7a3",
         "de": "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3",
-        "fr": "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3"
+        "fr": "excellence-en-gestion-de-site-clinique-responsable-tous-les-sexes-merck-eysins-23c6b7a3"
       },
       "slugDisambiguator": "23c6b7a3",
       "company": "Merck",
@@ -1187,7 +1258,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T11:12:08.293Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:38.661Z"
+      "firstSeenAt": "2026-12-29T02:58:38.661Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3"
+        ],
+        "fr": [
+          "clinical-site-management-excellence-lead-all-genders-merck-eysins-23c6b7a3"
+        ]
+      }
     },
     {
       "id": "merck-307109",
@@ -1196,8 +1275,8 @@
       "slugByLocale": {
         "en": "vice-president-global-drug-substance-development-merck-corsier-sur-vevey-bea51643",
         "it": "vice-president-global-drug-substance-development-merck-corsier-sur-vevey-bea51643",
-        "de": "vice-president-global-drug-substance-development-merck-corsier-sur-vevey-bea51643",
-        "fr": "vice-president-global-drug-substance-development-merck-corsier-sur-vevey-bea51643"
+        "de": "vizeprasident-fur-globale-wirkstoffentwicklung-merck-corsier-sur-vevey-bea51643",
+        "fr": "vice-president-developpement-mondial-des-substances-medicamenteuses-merck-corsier-sur-vevey-bea51643"
       },
       "slugDisambiguator": "bea51643",
       "company": "Merck",
@@ -1261,17 +1340,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T11:12:06.850Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:36.892Z"
+      "firstSeenAt": "2026-12-29T02:58:36.892Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "vice-president-global-drug-substance-development-merck-corsier-sur-vevey-bea51643"
+        ],
+        "fr": [
+          "vice-president-global-drug-substance-development-merck-corsier-sur-vevey-bea51643"
+        ]
+      }
     },
     {
       "id": "merck-306403",
       "externalId": "306403",
-      "slug": "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded",
+      "slug": "operazioni-di-imballaggio-associate-manager-m-f-d-merck-aubonne-c5d8dded",
       "slugByLocale": {
         "fr": "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded",
-        "it": "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded",
+        "it": "operazioni-di-imballaggio-associate-manager-m-f-d-merck-aubonne-c5d8dded",
         "en": "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded",
-        "de": "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded"
+        "de": "stellvertretende-r-manager-in-fur-verpackungsbetrieb-m-w-d-merck-aubonne-c5d8dded"
       },
       "slugDisambiguator": "c5d8dded",
       "company": "Merck",
@@ -1336,7 +1423,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T11:12:05.815Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:35.354Z"
+      "firstSeenAt": "2026-12-29T02:58:35.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded"
+        ],
+        "de": [
+          "packaging-operations-associate-manager-m-f-d-merck-aubonne-c5d8dded"
+        ]
+      }
     },
     {
       "id": "merck-306811",
@@ -1486,12 +1581,12 @@
     {
       "id": "merck-306491",
       "externalId": "306491",
-      "slug": "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d",
+      "slug": "internship-valutazione-dei-nuovi-dispositivi-dsp-m-fd-merck-corsier-sur-vevey-05259a7d",
       "slugByLocale": {
         "en": "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d",
-        "it": "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d",
+        "it": "internship-valutazione-dei-nuovi-dispositivi-dsp-m-fd-merck-corsier-sur-vevey-05259a7d",
         "de": "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d",
-        "fr": "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d"
+        "fr": "stage-evaluation-des-nouveaux-dispositifs-dsp-m-fd-merck-corsier-sur-vevey-05259a7d"
       },
       "slugDisambiguator": "05259a7d",
       "company": "Merck",
@@ -1555,15 +1650,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T11:12:00.552Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:30.876Z"
+      "firstSeenAt": "2026-12-29T02:58:30.876Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d"
+        ],
+        "fr": [
+          "internship-dsp-new-devices-evaluation-m-fd-merck-corsier-sur-vevey-05259a7d"
+        ]
+      }
     },
     {
       "id": "merck-299980",
       "externalId": "299980",
-      "slug": "internship-microbiology-quality-control-m-f-d-merck-corsier-sur-vevey-a6ba166e",
+      "slug": "internship-controllo-qualita-microbiologia-m-f-d-merck-corsier-sur-vevey-a6ba166e",
       "slugByLocale": {
         "en": "internship-microbiology-quality-control-m-f-d-merck-corsier-sur-vevey-a6ba166e",
-        "it": "internship-microbiology-quality-control-m-f-d-merck-corsier-sur-vevey-a6ba166e",
+        "it": "internship-controllo-qualita-microbiologia-m-f-d-merck-corsier-sur-vevey-a6ba166e",
         "de": "internship-microbiology-quality-control-m-f-d-merck-corsier-sur-vevey-a6ba166e",
         "fr": "internship-microbiology-quality-control-m-f-d-merck-corsier-sur-vevey-a6ba166e"
       },
@@ -1629,17 +1732,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T11:11:59.217Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:29.733Z"
+      "firstSeenAt": "2026-12-29T02:58:29.733Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-microbiology-quality-control-m-f-d-merck-corsier-sur-vevey-a6ba166e"
+        ]
+      }
     },
     {
       "id": "merck-306043",
       "externalId": "306043",
-      "slug": "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f",
+      "slug": "internship-qa-qualification-validation-tutti-i-generi-merck-corsier-sur-vevey-b0ec711f",
       "slugByLocale": {
         "en": "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f",
-        "it": "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f",
-        "de": "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f",
-        "fr": "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f"
+        "it": "internship-qa-qualification-validation-tutti-i-generi-merck-corsier-sur-vevey-b0ec711f",
+        "de": "praktikum-qa-qualification-validation-alle-geschlechter-merck-corsier-sur-vevey-b0ec711f",
+        "fr": "stage-qa-qualification-et-validation-tous-les-sexes-merck-corsier-sur-vevey-b0ec711f"
       },
       "slugDisambiguator": "b0ec711f",
       "company": "Merck",
@@ -1703,17 +1811,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T11:11:57.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:28.294Z"
+      "firstSeenAt": "2026-12-29T02:58:28.294Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f"
+        ],
+        "de": [
+          "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f"
+        ],
+        "fr": [
+          "internship-qa-qualification-validation-all-genders-merck-corsier-sur-vevey-b0ec711f"
+        ]
+      }
     },
     {
       "id": "merck-303156",
       "externalId": "303156",
-      "slug": "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd",
+      "slug": "apprendista-operatore-trice-su-macchine-automatizzate-cfc-m-d-f-merck-aubonne-ea2f7fdd",
       "slugByLocale": {
         "fr": "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd",
-        "it": "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd",
-        "en": "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd",
-        "de": "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd"
+        "it": "apprendista-operatore-trice-su-macchine-automatizzate-cfc-m-d-f-merck-aubonne-ea2f7fdd",
+        "en": "apprentice-automated-machine-operator-cfc-m-d-f-merck-aubonne-ea2f7fdd",
+        "de": "auszubildender-automatischer-maschinenbediener-cfc-m-d-f-merck-aubonne-ea2f7fdd"
       },
       "slugDisambiguator": "ea2f7fdd",
       "company": "Merck",
@@ -1777,7 +1896,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T11:11:56.121Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:26.453Z"
+      "firstSeenAt": "2026-12-29T02:58:26.453Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd"
+        ],
+        "en": [
+          "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd"
+        ],
+        "de": [
+          "apprenti-operateur-trice-sur-machine-automatisees-cfc-m-d-f-merck-aubonne-ea2f7fdd"
+        ]
+      }
     },
     {
       "id": "merck-297168",
@@ -1787,7 +1917,7 @@
         "en": "internship-software-engineering-m-f-d-merck-eysins-d8f62169",
         "it": "internship-software-engineering-m-f-d-merck-eysins-d8f62169",
         "de": "internship-software-engineering-m-f-d-merck-eysins-d8f62169",
-        "fr": "internship-software-engineering-m-f-d-merck-eysins-d8f62169"
+        "fr": "stage-genie-logiciel-h-f-d-merck-eysins-d8f62169"
       },
       "slugDisambiguator": "d8f62169",
       "company": "Merck",
@@ -1855,15 +1985,20 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T02:58:24.910Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-29T11:12:30.577Z"
+      "crawlerMissAt": "2026-12-29T11:12:30.577Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "internship-software-engineering-m-f-d-merck-eysins-d8f62169"
+        ]
+      }
     },
     {
       "id": "merck-306038",
       "externalId": "306038",
-      "slug": "internship-quality-systems-all-genders-merck-corsier-sur-vevey-ac489ad8",
+      "slug": "stage-sistemi-di-qualita-tutti-i-genders-merck-corsier-sur-vevey-ac489ad8",
       "slugByLocale": {
         "en": "internship-quality-systems-all-genders-merck-corsier-sur-vevey-ac489ad8",
-        "it": "internship-quality-systems-all-genders-merck-corsier-sur-vevey-ac489ad8",
+        "it": "stage-sistemi-di-qualita-tutti-i-genders-merck-corsier-sur-vevey-ac489ad8",
         "de": "internship-quality-systems-all-genders-merck-corsier-sur-vevey-ac489ad8",
         "fr": "internship-quality-systems-all-genders-merck-corsier-sur-vevey-ac489ad8"
       },
@@ -1929,14 +2064,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T11:11:54.571Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:23.776Z"
+      "firstSeenAt": "2026-12-29T02:58:23.776Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-quality-systems-all-genders-merck-corsier-sur-vevey-ac489ad8"
+        ]
+      }
     },
     {
       "id": "merck-305992",
       "externalId": "305992",
-      "slug": "intership-supply-chain-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe",
+      "slug": "stage-in-eccellenza-della-catena-di-approvvigionamento-tutti-i-generi-merck-corsier-sur-vevey-0fe80ebe",
       "slugByLocale": {
-        "it": "intership-supply-chain-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe",
+        "it": "stage-in-eccellenza-della-catena-di-approvvigionamento-tutti-i-generi-merck-corsier-sur-vevey-0fe80ebe",
         "en": "intership-supply-chain-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe",
         "de": "intership-supply-chain-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe",
         "fr": "intership-chaine-d-approvisionnement-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe"
@@ -2007,6 +2147,9 @@
       "previousSlugsByLocale": {
         "fr": [
           "intership-supply-chain-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe"
+        ],
+        "it": [
+          "intership-supply-chain-excellence-all-genders-merck-corsier-sur-vevey-0fe80ebe"
         ]
       },
       "previousSlugs": [
@@ -2016,10 +2159,10 @@
     {
       "id": "merck-304981",
       "externalId": "304981",
-      "slug": "apprentice-employe-de-commerce-cfc-m-f-d-merck-corsier-sur-vevey-722d0629",
+      "slug": "apprendista-impiegato-a-di-commercio-cfc-m-f-d-merck-corsier-sur-vevey-722d0629",
       "slugByLocale": {
         "en": "apprentice-employe-de-commerce-cfc-m-f-d-merck-corsier-sur-vevey-722d0629",
-        "it": "apprentice-employe-de-commerce-cfc-m-f-d-merck-corsier-sur-vevey-722d0629",
+        "it": "apprendista-impiegato-a-di-commercio-cfc-m-f-d-merck-corsier-sur-vevey-722d0629",
         "de": "apprentice-employe-de-commerce-cfc-m-f-d-merck-corsier-sur-vevey-722d0629",
         "fr": "apprentice-employe-de-commerce-cfc-m-f-d-merck-corsier-sur-vevey-722d0629"
       },
@@ -2085,15 +2228,20 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T11:11:51.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:20.480Z"
+      "firstSeenAt": "2026-12-29T02:58:20.480Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentice-employe-de-commerce-cfc-m-f-d-merck-corsier-sur-vevey-722d0629"
+        ]
+      }
     },
     {
       "id": "merck-301769",
       "externalId": "301769",
-      "slug": "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey",
+      "slug": "apprendistato-tecnico-a-di-laboratorio-in-chimica-m-f-d-merck-corsier-sur-vevey-7de25ace",
       "slugByLocale": {
         "en": "apprentissage-laborantin-e-en-chimie-m-f-d-merck-corsier-sur-vevey-7de25ace",
-        "it": "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey",
+        "it": "apprendistato-tecnico-a-di-laboratorio-in-chimica-m-f-d-merck-corsier-sur-vevey-7de25ace",
         "de": "apprentissage-laborantin-e-en-chimie-m-f-d-merck-corsier-sur-vevey-7de25ace",
         "fr": "apprentissage-laborantin-e-en-chimie-m-f-d-merck-corsier-sur-vevey-7de25ace"
       },
@@ -2144,10 +2292,21 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "apprentissage-laborantin-e-en-chimie-m-f-d-merck-corsier-sur-vevey-7de25ace"
+          "apprentissage-laborantin-e-en-chimie-m-f-d-merck-corsier-sur-vevey-7de25ace",
+          "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey"
+        ],
+        "en": [
+          "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey"
+        ],
+        "de": [
+          "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey"
+        ],
+        "fr": [
+          "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey"
         ]
       },
       "previousSlugs": [
+        "apprentissage-laborantin-e-en-chimie-m-w-d-merck-corsier-sur-vevey",
         "apprentissage-laborantin-e-en-chimie-m-f-d-merck-corsier-sur-vevey-7de25ace"
       ],
       "salaryMin": 10000,
@@ -2172,12 +2331,12 @@
     {
       "id": "merck-304282",
       "externalId": "304282",
-      "slug": "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34",
+      "slug": "stage-modelli-adc-m-f-d-merck-corsier-sur-vevey-401e1a34",
       "slugByLocale": {
         "en": "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34",
-        "it": "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34",
-        "de": "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34",
-        "fr": "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34"
+        "it": "stage-modelli-adc-m-f-d-merck-corsier-sur-vevey-401e1a34",
+        "de": "praktikum-adc-modellierung-m-w-d-merck-corsier-sur-vevey-401e1a34",
+        "fr": "stage-modelisation-adc-h-f-d-merck-corsier-sur-vevey-401e1a34"
       },
       "slugDisambiguator": "401e1a34",
       "company": "Merck",
@@ -2241,17 +2400,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T11:11:48.658Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:17.966Z"
+      "firstSeenAt": "2026-12-29T02:58:17.966Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34"
+        ],
+        "de": [
+          "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34"
+        ],
+        "fr": [
+          "internship-adc-modeling-m-f-d-merck-corsier-sur-vevey-401e1a34"
+        ]
+      }
     },
     {
       "id": "merck-300656",
       "externalId": "300656",
-      "slug": "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3",
+      "slug": "apprendistato-tecnologo-a-in-produzione-biotecnologica-cfc-m-f-d-merck-corsier-sur-vevey-02a516b3",
       "slugByLocale": {
         "fr": "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3",
-        "it": "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3",
-        "en": "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3",
-        "de": "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3"
+        "it": "apprendistato-tecnologo-a-in-produzione-biotecnologica-cfc-m-f-d-merck-corsier-sur-vevey-02a516b3",
+        "en": "apprenticeship-technologist-in-biotechnology-production-cfc-m-f-d-merck-corsier-sur-vevey-02a516b3",
+        "de": "lehrling-technologe-in-der-biotechnologie-produktion-cfc-m-w-d-merck-corsier-sur-vevey-02a516b3"
       },
       "slugDisambiguator": "02a516b3",
       "company": "Merck",
@@ -2315,7 +2485,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T11:11:47.266Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T02:58:16.119Z"
+      "firstSeenAt": "2026-12-29T02:58:16.119Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3"
+        ],
+        "en": [
+          "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3"
+        ],
+        "de": [
+          "apprentisage-technologue-en-production-biotechnologique-cfc-h-f-d-merck-corsier-sur-vevey-02a516b3"
+        ]
+      }
     }
   ]
 }

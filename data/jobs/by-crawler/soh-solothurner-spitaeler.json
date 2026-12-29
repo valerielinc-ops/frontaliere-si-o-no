@@ -14455,12 +14455,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-10060f1dc950",
-      "slug": "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn",
+      "slug": "stazione-sanitaria-professionale-c0-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "it": "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "en": "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "fr": "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "it": "stazione-sanitaria-professionale-c0-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "professional-health-station-c0-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "centre-de-sante-professionnel-c0-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14522,7 +14522,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:02:14.862Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:02:14.862Z"
+      "firstSeenAt": "2026-12-29T09:02:14.862Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-station-c0-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-7a9fdd2810ed",

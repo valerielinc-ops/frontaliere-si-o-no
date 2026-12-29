@@ -92,8 +92,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-logistik-60-m-w-d-cordenpharma-ettingen",
         "it": "addetto-a-alla-logistica-60-m-w-d-cordenpharma-ettingen",
-        "en": "mitarbeiter-logistik-60-m-w-d-cordenpharma-ettingen",
-        "fr": "mitarbeiter-logistik-60-m-w-d-cordenpharma-ettingen"
+        "en": "employee-logistics-60-m-f-d-cordenpharma-ettingen",
+        "fr": "logistique-des-employes-60-h-f-d-cordenpharma-ettingen"
       },
       "company": "CordenPharma",
       "companyKey": "cordenpharma",
@@ -141,6 +141,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-logistik-60-m-w-d-cordenpharma-ettingen"
+        ],
+        "en": [
+          "mitarbeiter-logistik-60-m-w-d-cordenpharma-ettingen"
+        ],
+        "fr": [
           "mitarbeiter-logistik-60-m-w-d-cordenpharma-ettingen"
         ]
       },

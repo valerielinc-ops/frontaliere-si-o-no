@@ -1420,12 +1420,12 @@
     },
     {
       "id": "rehab-basel-2b256f2c95a4",
-      "slug": "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel",
+      "slug": "operatore-trice-sociosanitario-a-assistente-di-studio-medico-infermiere-a-diplomato-a-come-coordinatore-trice-di-reparto",
       "slugByLocale": {
         "de": "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel",
-        "it": "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel",
-        "en": "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel",
-        "fr": "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel"
+        "it": "operatore-trice-sociosanitario-a-assistente-di-studio-medico-infermiere-a-diplomato-a-come-coordinatore-trice-di-reparto",
+        "en": "healthcare-assistant-medical-practice-assistant-qualified-nursing-professional-as-ward-coordinator-80-100-rehab-basel",
+        "fr": "assc-assistant-e-medical-e-infirmier-ere-diplome-e-comme-coordinateur-rice-d-unite-80-100-rehab-basel-basel"
       },
       "company": "REHAB Basel",
       "companyKey": "rehab-basel",
@@ -1472,10 +1472,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel",
+          "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel"
+        ],
+        "en": [
+          "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel",
           "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel"
+        ],
+        "fr": [
+          "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel",
+          "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel"
+        ],
+        "de": [
+          "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel"
         ]
       },
       "previousSlugs": [
+        "fage-mpa-dipl-pflegefachperson-come-stationskoordinator-in-80-100-rehab-basel",
         "fage-mpa-dipl-pflegefachperson-als-stationskoordinator-in-80-100-rehab-basel-basel"
       ],
       "salaryMin": 87500,

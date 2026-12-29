@@ -70469,10 +70469,10 @@
     },
     {
       "id": "yellowshark-d79bab7e9d36",
-      "slug": "technischer-sachbearbeiter-m-w-80-100-biel-bienne-be-yellowshark-ch",
+      "slug": "operatore-tecnico-m-f-80-100-yellowshark-ag-biel-bienne-be",
       "slugByLocale": {
         "de": "technischer-sachbearbeiter-m-w-80-100-biel-bienne-be-yellowshark-ch",
-        "it": "technischer-sachbearbeiter-m-w-80-100-biel-bienne-be-yellowshark-ch",
+        "it": "operatore-tecnico-m-f-80-100-yellowshark-ag-biel-bienne-be",
         "en": "technischer-sachbearbeiter-m-w-80-100-biel-bienne-be-yellowshark-ch",
         "fr": "technischer-sachbearbeiter-m-w-80-100-biel-bienne-be-yellowshark-ch"
       },
@@ -70536,7 +70536,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:45:01.964Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:45:01.964Z"
+      "firstSeenAt": "2026-12-29T10:45:01.964Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-sachbearbeiter-m-w-80-100-biel-bienne-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-091e52e458c6",
@@ -70784,12 +70789,12 @@
     },
     {
       "id": "yellowshark-d70ae2af0417",
-      "slug": "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf",
+      "slug": "specialista-di-reti-it-e-firewall-m-f-100-yellowshark-ag-burgdorf-be",
       "slugByLocale": {
         "de": "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch",
-        "it": "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf",
-        "en": "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch",
-        "fr": "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch"
+        "it": "specialista-di-reti-it-e-firewall-m-f-100-yellowshark-ag-burgdorf-be",
+        "en": "it-network-and-firewall-specialist-m-f-100-yellowshark-ag-burgdorf-be",
+        "fr": "specialiste-du-reseau-informatique-et-du-pare-feu-h-f-100-yellowshark-ag-burgdorf-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70836,10 +70841,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch",
+          "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf"
+        ],
+        "en": [
+          "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf",
           "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf",
+          "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch"
+        ],
+        "de": [
+          "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf"
         ]
       },
       "previousSlugs": [
+        "it-netzwerk-e-firewall-spezialist-m-w-d-100-yellowshark-ag-burgdorf",
         "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch"
       ],
       "salaryMin": 105000,
@@ -70863,12 +70881,12 @@
     },
     {
       "id": "yellowshark-c0ae859f3c98",
-      "slug": "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch",
+      "slug": "specialista-del-sistema-it-80-100-m-f-yellowshark-ag-sempach-lu",
       "slugByLocale": {
         "de": "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch",
-        "it": "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch",
-        "en": "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch",
-        "fr": "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch"
+        "it": "specialista-del-sistema-it-80-100-m-f-yellowshark-ag-sempach-lu",
+        "en": "it-system-specialist-80-100-m-f-yellowshark-ag-sempach-lu",
+        "fr": "specialiste-du-systeme-informatique-80-100-h-f-yellowshark-ag-sempach-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70930,7 +70948,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:45:01.959Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:45:01.959Z"
+      "firstSeenAt": "2026-12-29T10:45:01.959Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch"
+        ],
+        "en": [
+          "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch"
+        ],
+        "fr": [
+          "it-systemspezialist-80-100-m-w-sempach-lu-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-ba965718a600",

@@ -5302,12 +5302,12 @@
     {
       "id": "hirslanden-b93ace1bcb2b",
       "externalId": "1381368155",
-      "slug": "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
+      "slug": "addetta-addetto-al-servizio-alberghiero-a-50-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital",
-        "it": "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
-        "en": "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital",
-        "fr": "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital"
+        "it": "addetta-addetto-al-servizio-alberghiero-a-50-hirslanden-klinik-hirslanden-salem-spital",
+        "en": "employee-hotel-service-a-50-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "employe-hotellerie-a-50-hirslanden-klinik-hirslanden-salem-spital"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -5354,10 +5354,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital",
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
           "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
+          "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
         "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital"
       ],
       "salaryMin": 42000,

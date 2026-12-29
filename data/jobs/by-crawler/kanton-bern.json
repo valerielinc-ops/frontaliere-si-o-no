@@ -9532,12 +9532,12 @@
     {
       "id": "kanton-bern-fcb715b9-ec09-4dec-9e01-ac5392d2088b",
       "externalId": "fcb715b9-ec09-4dec-9e01-ac5392d2088b",
-      "slug": "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff",
+      "slug": "progetti-di-costruzione-60-80-kanton-bern-burgdorf-a80652ff",
       "slugByLocale": {
         "de": "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff",
-        "it": "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff",
-        "en": "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff",
-        "fr": "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff"
+        "it": "progetti-di-costruzione-60-80-kanton-bern-burgdorf-a80652ff",
+        "en": "project-management-assistance-construction-projects-60-80-kanton-bern-burgdorf-a80652ff",
+        "fr": "aide-a-la-gestion-de-projets-projets-de-construction-60-80-kanton-bern-burgdorf-a80652ff"
       },
       "slugDisambiguator": "a80652ff",
       "company": "Kanton Bern",
@@ -9603,7 +9603,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T09:24:38.067Z"
+      "firstSeenAt": "2026-12-29T09:24:38.067Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff"
+        ],
+        "en": [
+          "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff"
+        ],
+        "fr": [
+          "projektleitungsassistenz-bauprojekte-60-80-kanton-bern-burgdorf-a80652ff"
+        ]
+      }
     },
     {
       "id": "kanton-bern-05f1427a-b606-4280-9cb0-09bed56016d3",

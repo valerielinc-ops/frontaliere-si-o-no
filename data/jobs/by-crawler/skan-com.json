@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "skan-com-a32d66ef9dc3",
-      "slug": "quality-assurance-manager-allschwil-skan-com-ch",
+      "slug": "gestione-dell-assicurazione-di-qualita-skan-ag-allschwil",
       "slugByLocale": {
         "en": "quality-assurance-manager-allschwil-skan-com-ch",
-        "it": "quality-assurance-manager-allschwil-skan-com-ch",
-        "de": "quality-assurance-manager-allschwil-skan-com-ch",
-        "fr": "quality-assurance-manager-allschwil-skan-com-ch"
+        "it": "gestione-dell-assicurazione-di-qualita-skan-ag-allschwil",
+        "de": "qualitat-assurance-manager-skan-ag-allschwil",
+        "fr": "qualite-assurance-manager-skan-ag-allschwil"
       },
       "company": "SKAN AG",
       "companyKey": "skan-com",
@@ -86,7 +86,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-29T10:56:14.267Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:56:14.267Z"
+      "firstSeenAt": "2026-12-29T10:56:14.267Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quality-assurance-manager-allschwil-skan-com-ch"
+        ],
+        "de": [
+          "quality-assurance-manager-allschwil-skan-com-ch"
+        ],
+        "fr": [
+          "quality-assurance-manager-allschwil-skan-com-ch"
+        ]
+      }
     },
     {
       "id": "skan-com-70eaec3bb954",

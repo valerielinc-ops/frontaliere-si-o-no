@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-6365dabfc654",
-      "slug": "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
+      "slug": "consulente-clienti-online-m-f-d-agenzia-generale-di-basilea-die-mobiliar-basel",
       "slugByLocale": {
         "de": "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch",
-        "it": "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
-        "en": "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch",
-        "fr": "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch"
+        "it": "consulente-clienti-online-m-f-d-agenzia-generale-di-basilea-die-mobiliar-basel",
+        "en": "online-customer-advisor-m-f-d-general-agency-basel-die-mobiliar-basel",
+        "fr": "conseiller-client-en-ligne-h-f-d-agence-generale-bale-die-mobiliar-basel"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -57,10 +57,23 @@
       "sfJobId": "1458532474",
       "previousSlugsByLocale": {
         "it": [
+          "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch",
+          "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel"
+        ],
+        "en": [
+          "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
           "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch"
+        ],
+        "fr": [
+          "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
+          "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch"
+        ],
+        "de": [
+          "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel"
         ]
       },
       "previousSlugs": [
+        "online-kundenberater-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
         "online-kundenberater-w-m-d-generalagentur-basel-mobiliar-ch"
       ],
       "salaryMin": 87000,

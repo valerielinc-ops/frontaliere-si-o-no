@@ -10329,12 +10329,12 @@
     },
     {
       "id": "raiffeisen-12b58270eb5c",
-      "slug": "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root",
+      "slug": "servizio-clienti-clienti-privati-individual-m-f-d-raiffeisen-root",
       "slugByLocale": {
         "de": "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root",
-        "it": "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root",
-        "en": "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root",
-        "fr": "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root"
+        "it": "servizio-clienti-clienti-privati-individual-m-f-d-raiffeisen-root",
+        "en": "customer-service-private-customers-individual-m-f-d-raiffeisen-root",
+        "fr": "service-clientele-clients-prives-individuels-h-f-d-raiffeisen-root"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10396,14 +10396,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:04:08.855Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:04:08.855Z"
+      "firstSeenAt": "2026-12-29T09:04:08.855Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root"
+        ],
+        "en": [
+          "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root"
+        ],
+        "fr": [
+          "kundenberater-privatkunden-individual-w-m-d-raiffeisen-root"
+        ]
+      }
     },
     {
       "id": "raiffeisen-8374ea11f74e",
-      "slug": "teamleiter-in-kundenberatung-raiffeisen-muri-ag",
+      "slug": "responsabile-del-team-consulenza-clienti-raiffeisen-muri-ag",
       "slugByLocale": {
         "de": "teamleiter-in-kundenberatung-raiffeisen-muri-ag",
-        "it": "teamleiter-in-kundenberatung-raiffeisen-muri-ag",
+        "it": "responsabile-del-team-consulenza-clienti-raiffeisen-muri-ag",
         "en": "teamleiter-in-kundenberatung-raiffeisen-muri-ag",
         "fr": "teamleiter-in-kundenberatung-raiffeisen-muri-ag"
       },
@@ -10467,7 +10478,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T09:04:08.853Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:04:08.853Z"
+      "firstSeenAt": "2026-12-29T09:04:08.853Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-kundenberatung-raiffeisen-muri-ag"
+        ]
+      }
     },
     {
       "id": "raiffeisen-3b23781b6de6",
@@ -10561,10 +10577,10 @@
     },
     {
       "id": "raiffeisen-ce4a8534592f",
-      "slug": "planificateur-financier-h-f-raiffeisen-vernier",
+      "slug": "piano-finanziario-m-f-raiffeisen-vernier",
       "slugByLocale": {
         "fr": "planificateur-financier-h-f-raiffeisen-vernier",
-        "it": "planificateur-financier-h-f-raiffeisen-vernier",
+        "it": "piano-finanziario-m-f-raiffeisen-vernier",
         "en": "planificateur-financier-h-f-raiffeisen-vernier",
         "de": "planificateur-financier-h-f-raiffeisen-vernier"
       },
@@ -10628,7 +10644,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:04:08.846Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:04:08.846Z"
+      "firstSeenAt": "2026-12-29T09:04:08.846Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-financier-h-f-raiffeisen-vernier"
+        ]
+      }
     },
     {
       "id": "raiffeisen-669b10e83807",

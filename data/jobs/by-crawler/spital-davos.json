@@ -2225,12 +2225,12 @@
     },
     {
       "id": "spital-davos-f43dd5e7cc6f",
-      "slug": "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch",
+      "slug": "analista-biomedico-a-grado-d-impiego-40-80-spital-davos-davos",
       "slugByLocale": {
         "de": "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch",
-        "it": "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch",
-        "en": "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch",
-        "fr": "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch"
+        "it": "analista-biomedico-a-grado-d-impiego-40-80-spital-davos-davos",
+        "en": "biomedical-analyst-workload-40-80-spital-davos-davos",
+        "fr": "technicien-ne-en-analyses-biomedicales-taux-d-activite-40-80-spital-davos-davos"
       },
       "company": "Spital Davos",
       "companyKey": "spital-davos",
@@ -2297,7 +2297,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:24:11.091Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:24:11.091Z"
+      "firstSeenAt": "2026-12-29T10:24:11.091Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch"
+        ],
+        "en": [
+          "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch"
+        ],
+        "fr": [
+          "biomedizinische-n-analytiker-in-pensum-40-80-spital-davos-ch"
+        ]
+      }
     },
     {
       "id": "spital-davos-391df091b826",

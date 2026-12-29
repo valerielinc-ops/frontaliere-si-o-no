@@ -263,10 +263,10 @@
     },
     {
       "id": "fondation-soins-lausanne-47815a59e488",
-      "slug": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
+      "slug": "infermiera-di-riferimento-m-f-fondation-soins-lausanne-lausanne-ddff6a",
       "slugByLocale": {
         "fr": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
-        "it": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
+        "it": "infermiera-di-riferimento-m-f-fondation-soins-lausanne-lausanne-ddff6a",
         "en": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
         "de": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
       },
@@ -331,14 +331,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:45:27.117Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T23:47:38.519Z"
+      "firstSeenAt": "2026-09-23T23:47:38.519Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
+        ]
+      }
     },
     {
       "id": "fondation-soins-lausanne-088ab34d4b08",
-      "slug": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2",
+      "slug": "infermiera-di-riferimento-m-f-fondation-soins-lausanne-lausanne-789709",
       "slugByLocale": {
         "fr": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-0yj1lp",
-        "it": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2",
+        "it": "infermiera-di-riferimento-m-f-fondation-soins-lausanne-lausanne-789709",
         "en": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2",
         "de": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2"
       },
@@ -405,11 +410,16 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-23T23:47:38.519Z",
       "previousSlugs": [
-        "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
+        "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
+        "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2"
       ],
       "previousSlugsByLocale": {
         "fr": [
-          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2"
+        ],
+        "it": [
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-2"
         ]
       }
     },
@@ -872,8 +882,8 @@
       "slug": "infermiera-di-riferimento-m-f-fondation-soins-lausanne-lausanne",
       "slugByLocale": {
         "it": "infermiera-di-riferimento-m-f-fondation-soins-lausanne-lausanne",
-        "en": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-164x8o",
-        "de": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-164x8o",
+        "en": "referent-nurse-m-f-fondation-soins-lausanne-lausanne",
+        "de": "uberweisende-krankenschwester-m-w-fondation-soins-lausanne-lausanne",
         "fr": "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-164x8o"
       },
       "company": "Fondation Soins Lausanne",
@@ -927,10 +937,12 @@
           "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
         ],
         "en": [
-          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-164x8o"
         ],
         "de": [
-          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne",
+          "infirmier-referent-h-f-fondation-soins-lausanne-lausanne-164x8o"
         ],
         "fr": [
           "infirmier-referent-h-f-fondation-soins-lausanne-lausanne"

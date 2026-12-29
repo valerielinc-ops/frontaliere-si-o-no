@@ -12418,12 +12418,12 @@
     },
     {
       "id": "anker-swiss-e2341cec4768",
-      "slug": "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec",
+      "slug": "pittura-100-anker-swiss-ticino-ag-balsthal-e2341cec",
       "slugByLocale": {
         "de": "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec",
-        "it": "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec",
-        "en": "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec",
-        "fr": "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec"
+        "it": "pittura-100-anker-swiss-ticino-ag-balsthal-e2341cec",
+        "en": "painter-100-anker-swiss-ticino-ag-balsthal-e2341cec",
+        "fr": "peintre-100-anker-swiss-ticino-ag-balsthal-e2341cec"
       },
       "slugDisambiguator": "e2341cec",
       "company": "Anker Swiss Ticino AG",
@@ -12486,16 +12486,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:58:10.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:58:10.180Z"
+      "firstSeenAt": "2026-12-29T10:58:10.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec"
+        ],
+        "en": [
+          "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec"
+        ],
+        "fr": [
+          "maler-100-anker-swiss-ticino-ag-balsthal-e2341cec"
+        ]
+      }
     },
     {
       "id": "anker-swiss-b252ba42e1ce",
-      "slug": "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42",
+      "slug": "praticanti-di-sigillamento-100-anker-swiss-ticino-ag-kloten-b252ba42",
       "slugByLocale": {
         "de": "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42",
-        "it": "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42",
-        "en": "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42",
-        "fr": "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42"
+        "it": "praticanti-di-sigillamento-100-anker-swiss-ticino-ag-kloten-b252ba42",
+        "en": "sealing-practitioners-100-anker-swiss-ticino-ag-kloten-b252ba42",
+        "fr": "sceller-les-praticiens-100-anker-swiss-ticino-ag-kloten-b252ba42"
       },
       "slugDisambiguator": "b252ba42",
       "company": "Anker Swiss Ticino AG",
@@ -12558,16 +12569,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:58:10.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:58:10.180Z"
+      "firstSeenAt": "2026-12-29T10:58:10.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42"
+        ],
+        "en": [
+          "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42"
+        ],
+        "fr": [
+          "abdichtungspraktiker-100-anker-swiss-ticino-ag-kloten-b252ba42"
+        ]
+      }
     },
     {
       "id": "anker-swiss-d190dcda14af",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda",
+      "slug": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-adliswil-d190dcda",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda"
+        "it": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-adliswil-d190dcda",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-adliswil-d190dcda",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-adliswil-d190dcda"
       },
       "slugDisambiguator": "d190dcda",
       "company": "Anker Swiss Ticino AG",
@@ -12630,7 +12652,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:58:10.178Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:58:10.178Z"
+      "firstSeenAt": "2026-12-29T10:58:10.178Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-adliswil-d190dcda"
+        ]
+      }
     }
   ]
 }

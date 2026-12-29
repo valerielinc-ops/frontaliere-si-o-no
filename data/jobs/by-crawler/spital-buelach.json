@@ -3890,12 +3890,12 @@
     },
     {
       "id": "spital-buelach-389d137c97ee",
-      "slug": "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach",
+      "slug": "medico-senior-medicina-del-dolore-medico-senior-spital-bulach-bulach",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach",
-        "it": "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach",
-        "en": "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach",
-        "fr": "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach"
+        "it": "medico-senior-medicina-del-dolore-medico-senior-spital-bulach-bulach",
+        "en": "senior-physician-senior-physician-pain-medicine-spital-bulach-bulach",
+        "fr": "medecin-superieur-medecin-superieur-de-la-douleur-spital-bulach-bulach"
       },
       "company": "Spital Bülach",
       "companyKey": "spital-buelach",
@@ -3957,16 +3957,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T09:53:33.183Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:53:33.183Z"
+      "firstSeenAt": "2026-12-29T09:53:33.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach"
+        ],
+        "en": [
+          "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-schmerzmedizin-spital-buelach-bulach"
+        ]
+      }
     },
     {
       "id": "spital-buelach-a5d80de22ef4",
-      "slug": "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach",
+      "slug": "capo-dipartimento-endocrinologia-diabetologia-la-spital-bulach-bulach",
       "slugByLocale": {
         "de": "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach",
-        "it": "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach",
-        "en": "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach",
-        "fr": "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach"
+        "it": "capo-dipartimento-endocrinologia-diabetologia-la-spital-bulach-bulach",
+        "en": "head-of-department-endocrinology-diabetology-la-spital-bulach-bulach",
+        "fr": "chef-du-departement-endocrinologie-diabetologie-la-spital-bulach-bulach"
       },
       "company": "Spital Bülach",
       "companyKey": "spital-buelach",
@@ -4028,7 +4039,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T09:53:33.176Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:53:33.176Z"
+      "firstSeenAt": "2026-12-29T09:53:33.176Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach"
+        ],
+        "en": [
+          "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach"
+        ],
+        "fr": [
+          "abteilungsleitung-endokrinologie-diabetologie-la-spital-buelach-bulach"
+        ]
+      }
     }
   ]
 }

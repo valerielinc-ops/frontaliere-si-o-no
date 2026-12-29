@@ -3358,12 +3358,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-5a9b459c47cf",
-      "slug": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-1e4e03",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-1e4e03",
+        "en": "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-1e4e03",
+        "fr": "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-1e4e03"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3437,7 +3437,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-28T10:52:43.249Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-02T13:36:29.491Z"
+      "firstSeenAt": "2026-09-02T13:36:29.491Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-2bce12dbf4d6",
@@ -3539,12 +3550,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-a60a76b7a85c",
-      "slug": "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "operatore-trice-sociosanitario-a-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "operatore-trice-sociosanitario-a-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "health-professional-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden-729160",
+        "fr": "professionnels-de-la-sante-efz-h-f-d-gesundheitszentrum-fricktal-rheinfelden-729160"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3617,7 +3628,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-25T10:52:42.523Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:13:25.015Z"
+      "firstSeenAt": "2026-12-24T22:13:25.015Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      }
     },
     {
       "id": "gesundheitszentrum-fricktal-27acaee35c09",

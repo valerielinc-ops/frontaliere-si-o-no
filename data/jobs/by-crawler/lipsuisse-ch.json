@@ -2736,10 +2736,10 @@
     },
     {
       "id": "lipsuisse-ch-1b0dae5ce240",
-      "slug": "railway-lip-suisse-1227",
+      "slug": "lattoniere-lip-suisse-1227",
       "slugByLocale": {
-        "it": "railway-lip-suisse-1227",
-        "en": "railway-lip-suisse-1227",
+        "it": "lattoniere-lip-suisse-1227",
+        "en": "sheet-metal-roofer-lip-suisse-1227",
         "de": "eisenbahn-lip-suisse-1227",
         "fr": "ferblantier-1227-lipsuisse-ch-ch"
       },
@@ -2787,19 +2787,24 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
+          "railway-lip-suisse-1227",
           "ferblantier-lip-suisse-1227"
         ],
         "it": [
-          "ferblantier-1227-lipsuisse-ch-ch"
+          "ferblantier-1227-lipsuisse-ch-ch",
+          "railway-lip-suisse-1227"
         ],
         "en": [
-          "ferblantier-1227-lipsuisse-ch-ch"
+          "ferblantier-1227-lipsuisse-ch-ch",
+          "railway-lip-suisse-1227"
         ],
         "de": [
+          "railway-lip-suisse-1227",
           "ferblantier-1227-lipsuisse-ch-ch"
         ]
       },
       "previousSlugs": [
+        "railway-lip-suisse-1227",
         "ferblantier-1227-lipsuisse-ch-ch",
         "ferblantier-lip-suisse-1227"
       ],

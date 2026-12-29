@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "agat-3821df66d511",
-      "slug": "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
+      "slug": "giardiniere-paesaggista-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
       "slugByLocale": {
-        "it": "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
+        "it": "giardiniere-paesaggista-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
         "en": "landscaper-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
-        "de": "landschaftsgestalter-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
+        "de": "landschaftsgartner-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
         "fr": "paysagiste-100-canton-de-vaud-agat-ch-3821df66"
       },
       "slugDisambiguator": "3821df66",
@@ -50,17 +50,26 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "paysagiste-100-canton-de-vaud-agat-ch-3821df66"
+        "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
+        "paysagiste-100-canton-de-vaud-agat-ch-3821df66",
+        "landschaftsgestalter-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "paysagiste-100-canton-de-vaud-agat-ch-3821df66"
+          "paysagiste-100-canton-de-vaud-agat-ch-3821df66",
+          "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66"
         ],
         "en": [
+          "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
           "paysagiste-100-canton-de-vaud-agat-ch-3821df66"
         ],
         "de": [
-          "paysagiste-100-canton-de-vaud-agat-ch-3821df66"
+          "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
+          "paysagiste-100-canton-de-vaud-agat-ch-3821df66",
+          "landschaftsgestalter-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66"
+        ],
+        "fr": [
+          "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66"
         ]
       },
       "firstSeenAt": "2026-11-26T21:37:45.390Z",

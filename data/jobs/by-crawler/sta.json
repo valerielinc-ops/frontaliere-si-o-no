@@ -148177,12 +148177,12 @@
     },
     {
       "id": "sta-de2b2b22465e",
-      "slug": "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau",
+      "slug": "carpentiere-a-per-progetti-di-costruzione-in-legno-sta-personal-ag-aarau-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-aarau",
-        "it": "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau",
-        "en": "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-aarau",
-        "fr": "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-aarau"
+        "it": "carpentiere-a-per-progetti-di-costruzione-in-legno-sta-personal-ag-aarau-aargau",
+        "en": "carpenter-for-timber-construction-projects-sta-personal-ag-aarau-aargau",
+        "fr": "charpentier-charpentiere-pour-des-projets-de-construction-bois-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148228,19 +148228,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch"
+          "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch",
+          "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau"
         ],
         "en": [
-          "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch"
+          "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau",
+          "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch",
+          "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-aarau"
         ],
         "de": [
+          "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau",
           "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch"
         ],
         "fr": [
-          "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch"
+          "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau",
+          "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch",
+          "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-aarau"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-aarau",
         "zimmermann-zimmerin-fur-holzbauprojekte-aarau-aargau-sta-ch"
       ],
       "salaryMin": 70000,
@@ -148262,16 +148269,16 @@
       "validThrough": "2027-03-29T09:33:54.763Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T09:33:54.763Z",
-      "translationHoldSince": "2026-12-29T09:34:28.316Z"
+      "translationHoldReleasedAt": "2026-12-29T18:18:06.753Z"
     },
     {
       "id": "sta-6d6b51714d00",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm",
+      "slug": "carpentiere-a-per-costruzioni-in-legno-e-allestimenti-interni-sta-personal-ag-kulm-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-sta-personal-ag-kulm",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch"
+        "it": "carpentiere-a-per-costruzioni-in-legno-e-allestimenti-interni-sta-personal-ag-kulm-aargau",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-sta-personal-ag-kulm-aargau",
+        "fr": "charpentier-charpentiere-pour-la-construction-bois-et-l-amenagement-interieur-sta-personal-ag-kulm-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148317,13 +148324,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch"
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm"
         ],
         "de": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm",
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch"
+        ],
+        "en": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm",
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm",
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-sta-personal-ag-kulm",
         "zimmermann-zimmerin-fur-holzbau-und-innenausbau-kulm-aargau-sta-ch"
       ],
       "salaryMin": 70000,
@@ -148345,16 +148363,16 @@
       "validThrough": "2027-03-29T09:33:54.762Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T09:33:54.762Z",
-      "translationHoldSince": "2026-12-29T09:34:28.316Z"
+      "translationHoldReleasedAt": "2026-12-29T18:18:06.753Z"
     },
     {
       "id": "sta-153387e1ef4d",
-      "slug": "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
+      "slug": "pittore-trice-per-lavori-di-pittura-versatili-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
-        "it": "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
-        "en": "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch",
-        "fr": "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch"
+        "it": "pittore-trice-per-lavori-di-pittura-versatili-sta-personal-ag-winterthur-zurich",
+        "en": "painter-for-varied-painting-work-sta-personal-ag-winterthur-zurich",
+        "fr": "peintre-pour-travaux-de-peinture-varies-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148400,13 +148418,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch"
+          "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch",
+          "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur"
         ],
         "de": [
+          "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
+          "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
+          "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
           "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-vielseitige-malerarbeiten-sta-personal-ag-winterthur",
         "maler-in-fur-vielseitige-malerarbeiten-winterthur-zurich-sta-ch"
       ],
       "salaryMin": 76000,
@@ -148428,7 +148457,7 @@
       "validThrough": "2027-03-29T09:33:54.715Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T09:33:54.715Z",
-      "translationHoldSince": "2026-12-29T09:34:28.316Z"
+      "translationHoldReleasedAt": "2026-12-29T18:18:06.753Z"
     },
     {
       "id": "sta-4a645d881374",
@@ -148436,8 +148465,8 @@
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
         "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
-        "en": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
-        "fr": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148486,8 +148515,6 @@
         "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
         "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld-thurgau",
         "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld-thurgau",
-        "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld",
-        "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld",
         "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
       ],
       "previousSlugsByLocale": {
@@ -148496,8 +148523,8 @@
         ],
         "en": [
           "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld-thurgau",
-          "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld",
-          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
         ],
         "de": [
           "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-frauenfeld",
@@ -148505,8 +148532,8 @@
         ],
         "fr": [
           "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld-thurgau",
-          "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld",
-          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
         ]
       },
       "salaryMin": 58000,
@@ -148634,12 +148661,12 @@
     },
     {
       "id": "sta-5962a57ba18f",
-      "slug": "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern",
+      "slug": "saldatore-trice-per-strutture-in-acciaio-inox-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch",
-        "it": "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern",
-        "en": "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch",
-        "fr": "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch"
+        "it": "saldatore-trice-per-strutture-in-acciaio-inox-sta-personal-ag-luzern-luzern",
+        "en": "welder-for-stainless-steel-structures-sta-personal-ag-luzern-luzern",
+        "fr": "soudeur-euse-de-constructions-en-acier-inoxydable-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148685,10 +148712,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch",
+          "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern",
           "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch"
+        ],
+        "fr": [
+          "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern",
+          "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch"
+        ],
+        "de": [
+          "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "schweisser-in-per-chromstahlkonstruktionen-sta-personal-ag-luzern",
         "schweisser-in-fur-chromstahlkonstruktionen-luzern-luzern-sta-ch"
       ],
       "salaryMin": 72000,
@@ -148710,16 +148750,16 @@
       "validThrough": "2027-03-29T09:33:54.659Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T09:33:54.659Z",
-      "translationHoldSince": "2026-12-29T09:34:28.316Z"
+      "translationHoldReleasedAt": "2026-12-29T18:18:06.753Z"
     },
     {
       "id": "sta-a7294774fb4d",
-      "slug": "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch",
+      "slug": "falegname-operaio-a-ausiliario-a-per-impiego-temporaneo-sta-personal-ag-entlebuch-luzern",
       "slugByLocale": {
         "de": "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch",
-        "it": "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch",
-        "en": "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch",
-        "fr": "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch"
+        "it": "falegname-operaio-a-ausiliario-a-per-impiego-temporaneo-sta-personal-ag-entlebuch-luzern",
+        "en": "carpenter-assistant-for-temporary-assignment-sta-personal-ag-entlebuch-luzern",
+        "fr": "menuisier-iere-aide-menuisier-iere-pour-une-mission-temporaire-sta-personal-ag-entlebuch-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148765,13 +148805,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch",
           "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-sta-personal-ag-entlebuch"
         ],
         "it": [
+          "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch",
+          "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch"
+        ],
+        "en": [
+          "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch",
+          "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch"
+        ],
+        "fr": [
+          "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch",
           "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-hilfsarbeiter-in-per-temporaren-einsatz-sta-personal-ag-entlebuch",
         "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-sta-personal-ag-entlebuch",
         "schreiner-in-hilfsarbeiter-in-fur-temporaren-einsatz-entlebuch-luzern-sta-ch"
       ],
@@ -148794,16 +148845,16 @@
       "validThrough": "2027-03-29T09:33:54.655Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-17T21:57:11.869Z",
-      "translationHoldSince": "2026-12-29T09:34:28.316Z"
+      "translationHoldReleasedAt": "2026-12-29T18:18:06.753Z"
     },
     {
       "id": "sta-2c6689634ed7",
-      "slug": "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
+      "slug": "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch",
-        "it": "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
-        "en": "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch",
-        "fr": "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch"
+        "it": "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
+        "en": "heating-systems-installer-sta-personal-ag-luzern-luzern",
+        "fr": "installateur-trice-de-systemes-de-chauffage-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -148848,6 +148899,7 @@
         "de": []
       },
       "previousSlugs": [
+        "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
         "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
         "heating-installer-for-heating-systems-sta-personal-ag-luzern-luzern",
         "installateur-trice-en-chauffage-pour-installations-de-chauffage-sta-personal-ag-luzern-luzern",
@@ -148855,18 +148907,23 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
-          "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch"
+          "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch",
+          "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern"
         ],
         "en": [
+          "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
           "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
-          "heating-installer-for-heating-systems-sta-personal-ag-luzern-luzern"
+          "heating-installer-for-heating-systems-sta-personal-ag-luzern-luzern",
+          "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch"
         ],
         "fr": [
+          "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
           "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
-          "installateur-trice-en-chauffage-pour-installations-de-chauffage-sta-personal-ag-luzern-luzern"
+          "installateur-trice-en-chauffage-pour-installations-de-chauffage-sta-personal-ag-luzern-luzern",
+          "heizungsinstallateur-in-fur-heizungsanlagen-luzern-luzern-sta-ch"
         ],
         "de": [
+          "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
           "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern"
         ]
       },

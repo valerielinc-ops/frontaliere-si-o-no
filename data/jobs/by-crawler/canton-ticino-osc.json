@@ -313,9 +313,9 @@
       "slug": "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione",
       "slugByLocale": {
         "it": "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione",
-        "en": "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione",
-        "de": "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione",
-        "fr": "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione"
+        "en": "psychologist-s-i-or-partial-time-psychologist-s-ii-50-at-the-cantonal-sociopsychiatric-organization-osc-psychological",
+        "de": "psychologin-en-i-oder-teilzeitpsychologin-en-ii-50-bei-der-kantonalen-soziopsychiatrischen-organisation-osc",
+        "fr": "psychologues-i-ou-partial-time-psychologues-ii-50-a-l-organisation-sociopsychiatrique-cantonale-osc-service"
       },
       "company": "Organizzazione Sociopsichiatrica Cantonale (OSC) — Cantone Ticino",
       "companyKey": "canton-ticino-osc",
@@ -377,7 +377,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:10:51.542Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:10:51.542Z"
+      "firstSeenAt": "2026-12-29T09:10:51.542Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione"
+        ],
+        "de": [
+          "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione"
+        ],
+        "fr": [
+          "psicologo-a-i-oppure-psicologo-a-ii-a-tempo-parziale-50-presso-l-organizzazione"
+        ]
+      }
     },
     {
       "id": "canton-ticino-osc-112-447863291b5f",

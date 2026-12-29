@@ -15323,7 +15323,7 @@
       "slug": "responsabile-della-boutique-montblanc-lugano",
       "slugByLocale": {
         "it": "responsabile-della-boutique-montblanc-lugano",
-        "en": "boutique-manager-richemont-lugano",
+        "en": "boutique-manager-montblanc-lugano",
         "de": "boutique-manager-richemont-lugano",
         "fr": "gestionnaire-de-boutiques-montblanc-lugano"
       },
@@ -15373,6 +15373,9 @@
           "boutique-manager-richemont-lugano"
         ],
         "fr": [
+          "boutique-manager-richemont-lugano"
+        ],
+        "en": [
           "boutique-manager-richemont-lugano"
         ]
       },
@@ -16581,12 +16584,12 @@
     },
     {
       "id": "richemont-25bc8543228e",
-      "slug": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
+      "slug": "procedure-di-formazione-procadrans-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
         "en": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
-        "it": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
-        "de": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds"
+        "it": "procedure-di-formazione-procadrans-la-chaux-de-fonds",
+        "de": "trainee-progress-verfahren-procadrans-la-chaux-de-fonds"
       },
       "company": "ProCadrans",
       "companyKey": "richemont",
@@ -16653,14 +16656,14 @@
           "progress-initiatives-trainee-procadrans-la-chaux-de-fonds",
           "trainee-progress-procedures-procadrans-la-chaux-de-fonds-142a0c",
           "trainee-progress-procedures-procadrans-la-chaux-de-fonds",
-          "procedure-di-formazione-procadrans-la-chaux-de-fonds"
+          "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds"
         ],
         "en": [
           "procedure-di-formazione-procadrans-la-chaux-de-fonds"
         ],
         "de": [
           "procedure-di-formazione-procadrans-la-chaux-de-fonds",
-          "trainee-progress-verfahren-procadrans-la-chaux-de-fonds"
+          "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds"
         ],
         "fr": [
           "procedure-di-formazione-procadrans-la-chaux-de-fonds",
@@ -16689,12 +16692,12 @@
     },
     {
       "id": "richemont-3be4ed4ab658",
-      "slug": "angleur-manuel-touret-f-h-richemont-le-brassus",
+      "slug": "angler-manual-touret-m-f-vacheron-constantin-le-brassus",
       "slugByLocale": {
         "fr": "angleur-manuel-touret-f-h-richemont-le-brassus",
-        "it": "angleur-manuel-touret-f-h-richemont-le-brassus",
+        "it": "angler-manual-touret-m-f-vacheron-constantin-le-brassus",
         "en": "angleur-manuel-touret-f-h-richemont-le-brassus",
-        "de": "angleur-manuel-touret-f-h-richemont-le-brassus"
+        "de": "angler-manual-touret-m-w-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16757,16 +16760,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:10:10.139Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:10:10.139Z"
+      "firstSeenAt": "2026-12-29T09:10:10.139Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "angleur-manuel-touret-f-h-richemont-le-brassus"
+        ],
+        "de": [
+          "angleur-manuel-touret-f-h-richemont-le-brassus"
+        ]
+      }
     },
     {
       "id": "richemont-5c29d6e4ebf9",
-      "slug": "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus",
+      "slug": "metodi-tecnici-e-industrializzazione-m-f-vacheron-constantin-le-brassus",
       "slugByLocale": {
         "fr": "technicien-methodes-industrialisation-f-h-richemont-le-brassus",
-        "it": "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus",
-        "en": "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus",
-        "de": "technicien-methodes-industrialisation-f-h-richemont-le-brassus"
+        "it": "metodi-tecnici-e-industrializzazione-m-f-vacheron-constantin-le-brassus",
+        "en": "technician-methods-industrialization-m-f-vacheron-constantin-le-brassus",
+        "de": "techniker-methoden-industrialisierung-m-w-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16813,13 +16824,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "technicien-methodes-industrialisation-f-h-richemont-le-brassus"
+          "technicien-methodes-industrialisation-f-h-richemont-le-brassus",
+          "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus"
         ],
         "en": [
+          "technicien-methodes-industrialisation-f-h-richemont-le-brassus",
+          "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus"
+        ],
+        "de": [
+          "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus",
           "technicien-methodes-industrialisation-f-h-richemont-le-brassus"
+        ],
+        "fr": [
+          "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus"
         ]
       },
       "previousSlugs": [
+        "technicien-methodes-industrialisation-f-h-vacheron-constantin-le-brassus",
         "technicien-methodes-industrialisation-f-h-richemont-le-brassus"
       ],
       "salaryMin": 67000,

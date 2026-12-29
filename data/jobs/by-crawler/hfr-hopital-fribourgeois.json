@@ -3174,12 +3174,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-98ec4206622a",
-      "slug": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
+      "slug": "medico-associato-hopital-fribourgeois-hfr-fribourg-switzerland",
       "slugByLocale": {
         "fr": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
-        "it": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
-        "en": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
-        "de": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
+        "it": "medico-associato-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "en": "associate-physician-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "de": "assoziierter-arzt-hopital-fribourgeois-hfr-fribourg-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -3243,7 +3243,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:50:30.332Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:50:30.332Z"
+      "firstSeenAt": "2026-12-29T09:50:30.332Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "en": [
+          "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
+        ]
+      }
     }
   ]
 }

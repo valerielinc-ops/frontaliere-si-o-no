@@ -19773,12 +19773,12 @@
     },
     {
       "id": "jumbo-9faa4592-701",
-      "slug": "rayonleiter-in-administration-jumbo-glarus",
+      "slug": "responsabile-di-reparto-amministrazione-jumbo-glarus",
       "slugByLocale": {
         "de": "rayonleiter-in-administration-jumbo-glarus",
-        "it": "rayonleiter-in-administration-jumbo-glarus",
-        "en": "rayonleiter-in-administration-jumbo-glarus",
-        "fr": "rayonleiter-in-administration-jumbo-glarus"
+        "it": "responsabile-di-reparto-amministrazione-jumbo-glarus",
+        "en": "administration-department-manager-jumbo-glarus",
+        "fr": "responsable-de-secteur-administration-jumbo-glarus"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19854,7 +19854,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T09:02:24.885Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:02:24.885Z"
+      "firstSeenAt": "2026-12-29T09:02:24.885Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rayonleiter-in-administration-jumbo-glarus"
+        ],
+        "en": [
+          "rayonleiter-in-administration-jumbo-glarus"
+        ],
+        "fr": [
+          "rayonleiter-in-administration-jumbo-glarus"
+        ]
+      }
     },
     {
       "id": "jumbo-2bf6c047-dad",

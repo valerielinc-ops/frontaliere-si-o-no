@@ -5105,12 +5105,12 @@
     },
     {
       "id": "spital-sts-a90d5e920683",
-      "slug": "pflegeassistent-in-notfallzentrum-spital-sts-thun",
+      "slug": "assistente-infermieristico-a-presso-il-centro-di-emergenza-spital-sts-thun",
       "slugByLocale": {
         "de": "pflegeassistent-in-notfallzentrum-spital-sts-thun",
-        "it": "pflegeassistent-in-notfallzentrum-spital-sts-thun",
-        "en": "pflegeassistent-in-notfallzentrum-spital-sts-thun",
-        "fr": "pflegeassistent-in-notfallzentrum-spital-sts-thun"
+        "it": "assistente-infermieristico-a-presso-il-centro-di-emergenza-spital-sts-thun",
+        "en": "nursing-assistant-emergency-center-spital-sts-thun",
+        "fr": "assistant-e-en-soins-au-centre-d-urgence-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -5186,7 +5186,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-29T11:07:55.415Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T11:07:55.415Z"
+      "firstSeenAt": "2026-12-29T11:07:55.415Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeassistent-in-notfallzentrum-spital-sts-thun"
+        ],
+        "en": [
+          "pflegeassistent-in-notfallzentrum-spital-sts-thun"
+        ],
+        "fr": [
+          "pflegeassistent-in-notfallzentrum-spital-sts-thun"
+        ]
+      }
     },
     {
       "id": "spital-sts-5f207d8bae6b",

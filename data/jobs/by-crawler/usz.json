@@ -18104,12 +18104,12 @@
     },
     {
       "id": "usz-d17a883ab234",
-      "slug": "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "specialista-in-farmacia-per-il-day-hospital-con-focus-sull-oncologia-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch",
-        "it": "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch",
-        "fr": "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch"
+        "it": "specialista-in-farmacia-per-il-day-hospital-con-focus-sull-oncologia-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "specialist-pharmacy-for-the-day-clinic-with-focus-on-oncology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "pharmacie-specialisee-pour-la-clinique-de-jour-avec-l-accent-sur-l-oncologie-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18156,10 +18156,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch",
+          "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
           "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch"
+        ],
+        "fr": [
+          "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
+          "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch"
+        ],
+        "de": [
+          "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
+        "fachperson-apotheke-per-la-tagesklinik-con-schwerpunkt-onkologie-80-100-universitatsspital-zurich-usz-zurich",
         "fachperson-apotheke-fur-die-tagesklinik-mit-schwerpunkt-onkologie-80-100-usz-ch"
       ],
       "salaryMin": 90500,
@@ -18363,12 +18376,12 @@
     },
     {
       "id": "usz-e8b46a565d08",
-      "slug": "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch",
+      "slug": "assistenza-speciale-assistenza-specialistica-neurochirurgia-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch",
-        "it": "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch",
-        "en": "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch",
-        "fr": "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch"
+        "it": "assistenza-speciale-assistenza-specialistica-neurochirurgia-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "special-care-specialist-storage-care-neurosurgery-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "soins-speciaux-neurochirurgie-de-soins-de-stockage-specialises-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18430,16 +18443,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T09:02:16.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:02:16.481Z"
+      "firstSeenAt": "2026-12-29T09:02:16.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch"
+        ],
+        "en": [
+          "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch"
+        ],
+        "fr": [
+          "spezialpflege-fachperson-lagerungspflege-neurochirurgie-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-e9056f978a70",
-      "slug": "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenza-specialistica-collaboratore-trice-presso-la-centrale-operatoria-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch",
-        "it": "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch",
-        "fr": "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch"
+        "it": "assistenza-specialistica-collaboratore-trice-presso-la-centrale-operatoria-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "specialized-nursing-operating-room-control-center-employee-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "soins-specialises-collaborateur-trice-de-la-centrale-du-bloc-operatoire-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18486,10 +18510,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch",
+          "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich",
           "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch"
+        ],
+        "fr": [
+          "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich",
+          "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch"
+        ],
+        "de": [
+          "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
+        "spezialpflege-collaboratore-trice-leitstelle-op-80-100-universitatsspital-zurich-usz-zurich",
         "spezialpflege-mitarbeiter-in-leitstelle-op-80-100-usz-ch"
       ],
       "salaryMin": 76000,

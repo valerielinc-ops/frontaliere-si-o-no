@@ -801,9 +801,9 @@
     },
     {
       "id": "sympajobs-reinach-bl-d78219990ede",
-      "slug": "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
+      "slug": "gessatore-m-f-d-sympajobs-ag-baselland-d7821999",
       "slugByLocale": {
-        "it": "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
+        "it": "gessatore-m-f-d-sympajobs-ag-baselland-d7821999",
         "en": "plasterer-m-f-d-sympajobs-ag-baselland-d7821999",
         "de": "gipser-m-w-d-sympajobs-ag-baselland-d7821999",
         "fr": "platrier-h-f-d-baselland-sympajobs-ch-d7821999"
@@ -849,11 +849,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
         "platrier-m-w-d-sympajobs-ag-baselland"
       ],
       "previousSlugsByLocale": {
         "en": [
+          "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
           "platrier-m-w-d-sympajobs-ag-baselland"
+        ],
+        "it": [
+          "platrier-h-f-d-baselland-sympajobs-ch-d7821999"
+        ],
+        "de": [
+          "platrier-h-f-d-baselland-sympajobs-ch-d7821999"
         ]
       },
       "firstSeenAt": "2026-10-19T09:25:37.396Z",
@@ -878,11 +886,11 @@
     },
     {
       "id": "sympajobs-reinach-bl-961255fa3c6c",
-      "slug": "grutier-h-f-d-baselland-sympajobs-ch-961255fa",
+      "slug": "gruista-m-f-d-sympajobs-ag-baselland-961255fa",
       "slugByLocale": {
-        "it": "grutier-h-f-d-baselland-sympajobs-ch-961255fa",
-        "en": "grutier-h-f-d-baselland-sympajobs-ch-961255fa",
-        "de": "grutier-h-f-d-baselland-sympajobs-ch-961255fa",
+        "it": "gruista-m-f-d-sympajobs-ag-baselland-961255fa",
+        "en": "crane-operator-m-f-d-sympajobs-ag-baselland-961255fa",
+        "de": "kranfuhrer-m-w-d-sympajobs-ag-baselland-961255fa",
         "fr": "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
       },
       "slugDisambiguator": "961255fa",
@@ -943,7 +951,18 @@
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T09:12:42.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
+        ],
+        "en": [
+          "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
+        ],
+        "de": [
+          "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
+        ]
+      }
     }
   ]
 }

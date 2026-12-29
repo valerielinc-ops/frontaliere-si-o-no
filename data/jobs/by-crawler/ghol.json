@@ -1336,10 +1336,10 @@
     },
     {
       "id": "ghol-726a596bef52",
-      "slug": "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de",
+      "slug": "data-governance-officer-cdo-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
         "fr": "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de",
-        "it": "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de",
+        "it": "data-governance-officer-cdo-groupement-hospitalier-de-l-ouest-lemanique-nyon",
         "en": "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de",
         "de": "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de"
       },
@@ -1399,16 +1399,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T11:14:27.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T11:14:27.481Z"
+      "firstSeenAt": "2026-12-29T11:14:27.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de"
+        ]
+      }
     },
     {
       "id": "ghol-c50f91f1ceea",
-      "slug": "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier",
+      "slug": "responsabile-del-programma-pmo-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
         "fr": "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier",
-        "it": "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier",
+        "it": "responsabile-del-programma-pmo-groupement-hospitalier-de-l-ouest-lemanique-nyon",
         "en": "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier",
-        "de": "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier"
+        "de": "programmoffizier-pmo-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
       "companyKey": "ghol",
@@ -1466,15 +1471,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T11:14:27.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T11:14:27.480Z"
+      "firstSeenAt": "2026-12-29T11:14:27.480Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier"
+        ],
+        "de": [
+          "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier"
+        ]
+      }
     },
     {
       "id": "ghol-5479f1640225",
-      "slug": "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest",
+      "slug": "responsabile-della-sicurezza-delle-informazioni-ciso-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
         "fr": "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest",
-        "it": "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest",
-        "en": "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest",
+        "it": "responsabile-della-sicurezza-delle-informazioni-ciso-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "information-security-officer-ciso-groupement-hospitalier-de-l-ouest-lemanique-nyon",
         "de": "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
@@ -1533,7 +1546,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T11:14:27.479Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T11:14:27.479Z"
+      "firstSeenAt": "2026-12-29T11:14:27.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest"
+        ]
+      }
     }
   ]
 }
