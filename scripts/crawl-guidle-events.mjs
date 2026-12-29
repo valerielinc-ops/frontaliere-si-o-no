@@ -111,6 +111,7 @@ import {
   EVENT_SOURCES,
   EVENTS_DATASET_PATH,
   EVENTS_SLICE_DIR,
+  EVENT_DESCRIPTION_REWRITE_CACHE_PATH,
   loadEventsDataset,
   eventStableId,
   resolveComuneNationwide,
@@ -1391,9 +1392,9 @@ async function main() {
     for (const code of ids) delete initialVisited[code];
   }
   const discoveryCursor = !ids && !limit ? loadCursor(SOURCE.key) : 0;
-  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
-    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
-  );
+  const descriptionRewriteCache = loadEventDescriptionRewriteCache(EVENT_DESCRIPTION_REWRITE_CACHE_PATH);
+  const cachedRewrites = Object.keys(descriptionRewriteCache.entries || {}).length;
+  console.log(`[guidle] ${cachedRewrites} rewritten description(s) available to keep`);
 
   const batch = await collectGuidleRefreshBatch({
     sitemapComplete,

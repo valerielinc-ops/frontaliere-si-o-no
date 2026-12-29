@@ -2072,6 +2072,9 @@ export function isoDay(date) {
 // ── Dataset I/O ──────────────────────────────────────────────
 export const EVENTS_DATASET_PATH = path.join(REPO_ROOT, 'data', 'events.json');
 export const EVENTS_SLICE_DIR = path.join(REPO_ROOT, 'data', 'events', 'by-source');
+// Next to events.json, NOT inside data/events/: the loader answers an absent
+// file with an empty cache, so a wrong path here silently hides every rewrite.
+export const EVENT_DESCRIPTION_REWRITE_CACHE_PATH = path.join(REPO_ROOT, 'data', 'events-description-rewrites.json');
 
 /**
  * A start time the source did not give must not be shown (#S10). Two
