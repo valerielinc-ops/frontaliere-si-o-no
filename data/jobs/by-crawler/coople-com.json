@@ -56,7 +56,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
@@ -126,7 +125,6 @@
       "applyUrl": "https://www.coople.com/ch/jobs/de/d04419d5-0142-4c39-b2f5-bd2db3fc7468",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "panorama-pflegehelfer-in-srk-bern-coople-com-ch",
@@ -290,7 +288,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -360,7 +357,6 @@
       "applyUrl": "https://www.coople.com/ch/jobs/de/5dee5171-2cfa-4c11-997f-1a9a1adc599e",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "pflegehelfer-in-altendorf-coople-com-ch",
@@ -451,7 +447,6 @@
       "applyUrl": "https://www.coople.com/ch/jobs/de/413d8041-a5e0-4c6e-bb45-6a78704253b9",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch"
@@ -680,7 +675,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistent-in-oder-pflegehelfer-in-srk-murten-coople-com-ch"
@@ -711,7 +705,7 @@
       "id": "coople-com-3280a2344f56",
       "slug": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch-2",
       "slugByLocale": {
-        "de": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch",
+        "de": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch-taffhu",
         "it": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch-2",
         "en": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch-2",
         "fr": "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch-2"
@@ -776,7 +770,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:11:41.216Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:11:41.216Z"
+      "firstSeenAt": "2026-12-29T10:11:41.216Z",
+      "previousSlugs": [
+        "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "servicemitarbeitende-an-der-front-m-w-d-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c0d14b91e48a",
@@ -831,7 +833,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
@@ -911,7 +912,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
@@ -1073,7 +1073,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kasse-m-w-d-freienbach-coople-com-ch"

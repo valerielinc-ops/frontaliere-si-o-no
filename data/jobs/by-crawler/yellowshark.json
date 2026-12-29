@@ -3241,8 +3241,7 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T10:45:02.159Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-a4fd4ca4d018",
@@ -9524,8 +9523,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T10:45:02.142Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "yellowshark-aaee5a089340",
@@ -13136,7 +13134,6 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:55:53.904Z",
-      "needsRetranslation": true,
       "salaryMin": 75000,
       "salaryMax": 109500,
       "salarySource": "estimated",
@@ -16490,7 +16487,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-15T22:12:26.209Z",
-      "needsRetranslation": true,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -25274,7 +25270,6 @@
         ]
       },
       "firstSeenAt": "2026-11-24T22:14:00.691Z",
-      "needsRetranslation": true,
       "salaryMin": 75000,
       "salaryMax": 109500,
       "salarySource": "estimated",
@@ -28498,7 +28493,6 @@
         ]
       },
       "firstSeenAt": "2026-10-14T10:08:31.235Z",
-      "needsRetranslation": true,
       "salaryMin": 87000,
       "salaryMax": 184500,
       "salarySource": "estimated",
@@ -51663,7 +51657,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:42:00.167Z",
-      "needsRetranslation": true,
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -60439,7 +60432,7 @@
       "slug": "falegname-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-aarau-ag",
-        "en": "carpenter-m-f-yellowshark-ag-aarau-ag",
+        "en": "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963",
         "de": "schreiner-m-w-aarau-ag-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-aarau-ag"
       },
@@ -60486,7 +60479,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
+        "carpenter-m-f-yellowshark-ag-aarau-ag"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -60494,7 +60487,7 @@
         ],
         "en": [
           "schreiner-m-w-aarau-ag-yellowshark-ch",
-          "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
+          "carpenter-m-f-yellowshark-ag-aarau-ag"
         ],
         "fr": [
           "schreiner-m-w-aarau-ag-yellowshark-ch"
@@ -60745,7 +60738,6 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:20:41.437Z",
-      "needsRetranslation": true,
       "salaryMin": 72000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -61679,7 +61671,6 @@
         ]
       },
       "firstSeenAt": "2026-12-19T22:40:38.249Z",
-      "needsRetranslation": true,
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -69878,7 +69869,6 @@
         ]
       },
       "firstSeenAt": "2026-12-28T10:11:30.099Z",
-      "needsRetranslation": true,
       "salaryMin": 105000,
       "salaryMax": 110000,
       "salarySource": "reported",
@@ -70844,7 +70834,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "it-netzwerk-und-firewall-spezialist-m-w-100-burgdorf-be-yellowshark-ch"
