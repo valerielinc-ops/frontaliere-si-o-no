@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-28T23:07:31.633Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:50:31.376Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "nord-anglia-7f13815d476b",
@@ -82,7 +82,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T23:07:14.645Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:50:18.351Z"
     },
     {
       "id": "nord-anglia-586f36aeb733",
@@ -115,7 +117,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-MoniteursMonitrices-SkiSnowboard/1443646733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:07:14.644Z",
+      "crawledAt": "2026-12-29T10:50:18.342Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -162,7 +164,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:07:14.644Z",
+      "validThrough": "2027-01-28T10:50:18.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +198,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-IT-Service-Technician-80/1462981833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.642Z",
+      "crawledAt": "2026-12-29T10:50:18.340Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -246,7 +248,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:07:14.642Z",
+      "validThrough": "2027-03-21T10:50:18.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +282,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Summer-Leadership-Camp-Internship-6-months/1029039901/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.640Z",
+      "crawledAt": "2026-12-29T10:50:18.337Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -330,7 +332,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:07:14.640Z",
+      "validThrough": "2027-03-04T10:50:18.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +366,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Enseignants-es-Primaire/1145233801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:07:14.635Z",
+      "crawledAt": "2026-12-29T10:50:18.332Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -417,7 +419,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:07:14.635Z",
+      "validThrough": "2027-01-28T10:50:18.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +453,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.633Z",
+      "crawledAt": "2026-12-29T10:50:18.331Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -501,7 +503,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:07:14.633Z",
+      "validThrough": "2027-01-28T10:50:18.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +537,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Coordinateur-Technique/1464784733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:07:14.627Z",
+      "crawledAt": "2026-12-29T10:50:18.330Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -597,7 +599,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:07:14.627Z",
+      "validThrough": "2027-03-15T10:50:18.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -631,7 +633,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Temporary-History-andor-Sociology-Teacher/1464801233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.623Z",
+      "crawledAt": "2026-12-29T10:50:18.329Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -693,7 +695,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:07:14.623Z",
+      "validThrough": "2027-03-15T10:50:18.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +729,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-IB-Teachers/1142314801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.621Z",
+      "crawledAt": "2026-12-29T10:50:18.327Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -777,7 +779,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:07:14.621Z",
+      "validThrough": "2027-01-28T10:50:18.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -811,7 +813,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.614Z",
+      "crawledAt": "2026-12-29T10:50:18.326Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -865,7 +867,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:07:14.614Z",
+      "validThrough": "2027-03-15T10:50:18.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +901,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.612Z",
+      "crawledAt": "2026-12-29T10:50:18.315Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -953,7 +955,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:07:14.612Z",
+      "validThrough": "2027-03-15T10:50:18.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +989,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.610Z",
+      "crawledAt": "2026-12-29T10:50:18.321Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1042,7 +1044,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:07:14.610Z",
+      "validThrough": "2027-03-15T10:50:18.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1078,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:07:14.607Z",
+      "crawledAt": "2026-12-29T10:50:18.324Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1124,7 +1126,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:07:14.607Z",
+      "validThrough": "2027-03-21T10:50:18.324Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -1159,7 +1161,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Assistant-e-Administration-et-Communications/1465976633/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:07:14.604Z",
+      "crawledAt": "2026-12-29T10:50:18.317Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -1216,7 +1218,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:07:14.604Z",
+      "validThrough": "2027-03-15T10:50:18.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1250,7 +1252,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.602Z",
+      "crawledAt": "2026-12-29T10:50:18.319Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1316,7 +1318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:07:14.602Z",
+      "validThrough": "2027-03-15T10:50:18.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1350,7 +1352,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Administrative-Assistant-50/1466344533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.600Z",
+      "crawledAt": "2026-12-29T10:50:18.312Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1405,7 +1407,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:07:14.600Z",
+      "validThrough": "2027-03-19T10:50:18.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1439,7 +1441,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Activity-Leader-on-call/1466739233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.595Z",
+      "crawledAt": "2026-12-29T10:50:18.311Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1494,7 +1496,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:07:14.595Z",
+      "validThrough": "2027-03-19T10:50:18.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1530,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-EHL-Administrative-Intern/1450843433/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.588Z",
+      "crawledAt": "2026-12-29T10:50:18.307Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1578,7 +1580,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:07:14.588Z",
+      "validThrough": "2027-01-28T10:50:18.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1612,7 +1614,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Boarding-Assistant-2027_2028/1452579533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:07:14.580Z",
+      "crawledAt": "2026-12-29T10:50:18.300Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1659,8 +1661,81 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:07:14.580Z",
+      "validThrough": "2027-01-31T10:50:18.300Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nord-anglia-d72a0f43e761",
+      "slug": "after-school-care-assistant-nord-anglia-aubonne",
+      "slugByLocale": {
+        "en": "after-school-care-assistant-nord-anglia-aubonne",
+        "it": "after-school-care-assistant-nord-anglia-aubonne",
+        "de": "after-school-care-assistant-nord-anglia-aubonne",
+        "fr": "after-school-care-assistant-nord-anglia-aubonne"
+      },
+      "company": "Nord Anglia Education Switzerland",
+      "companyKey": "nord-anglia",
+      "companyDomain": "nordangliaeducation.com",
+      "title": "After School Care Assistant",
+      "titleByLocale": {
+        "it": "After School Care Assistant",
+        "fr": "After School Care Assistant",
+        "en": "After School Care Assistant",
+        "de": "After School Care Assistent"
+      },
+      "description": "Founded in 2008, La Côte International School is a co-educational, English-language-based day school for students aged 3 to 18. Situated in Aubonne, Switzerland—within easy reach of Geneva and Lausanne—our school is home to nearly 420 students representing a variety of cultures and backgrounds.\n\nAt LCIS, we offer a unique blend of international education and strong local community ties with English, French, and bilingual pathways, leading to the globally recognized International Baccalaureate Diploma Programme (IBDP). Through exclusive collaborations with Juilliard, MIT, and UNICEF, we deliver enriching opportunities that inspire students to thrive academically, creatively, and personally. It is in this dynamic environment that we invite you to join our team as:\n Job Description\n\nAs part of our after-school care programme, we are seeking a qualified Socio-Educational Assistant (ASE) to supervise children aged 3 to 12 after their school day.\n\nKey Responsibilities\n\n• Supervise children and ensure their safety and well-being.\n\n• Organise and lead a variety of indoor and outdoor activities.\n\n• Support snack time, playtime and relaxation periods.\n\n• Provide a welcoming, safe and child-friendly environment.\n\n• Contribute to daily follow-up and administrative tasks related to after-school care.\n\n• Coordinate the daily operations of the ASC team and ensure effective communication between stakeholders.\n\n• Work with the Finance team on administrative follow-up and billing for after-school services.\n\n• Collaborate with all school departments (teaching staff, transport team, extracurricular club coordinators, cleaning team, maintenance, kitchen, reception, etc.) to ensure the smooth running of the after-school care service.\n\nRequired Skills/Abilities\n\n• Federal VET Diploma (CFC) as a Socio-Educational Assistant (ASE) – essential.\n\n• Good level of English – essential.\n\n• Experience working with children, ideally aged 3 to 12.\n\n• Reliable, dynamic and organised individual, comfortable managing a group of children independently.\n\n• Strong team spirit and initiative.\n\n• Valid Swiss work permit and criminal record extracts meeting the requirements of the role.\n\nIf you share our passion for education and would like to join our team, please apply directly online through our website.",
+      "descriptionByLocale": {
+        "en": "Founded in 2008, La Côte International School is a co-educational, English-language-based day school for students aged 3 to 18. Situated in Aubonne, Switzerland—within easy reach of Geneva and Lausanne—our school is home to nearly 420 students representing a variety of cultures and backgrounds.\n\nAt LCIS, we offer a unique blend of international education and strong local community ties with English, French, and bilingual pathways, leading to the globally recognized International Baccalaureate Diploma Programme (IBDP). Through exclusive collaborations with Juilliard, MIT, and UNICEF, we deliver enriching opportunities that inspire students to thrive academically, creatively, and personally. It is in this dynamic environment that we invite you to join our team as:\n Job Description\n\nAs part of our after-school care programme, we are seeking a qualified Socio-Educational Assistant (ASE) to supervise children aged 3 to 12 after their school day.\n\nKey Responsibilities\n\n• Supervise children and ensure their safety and well-being.\n\n• Organise and lead a variety of indoor and outdoor activities.\n\n• Support snack time, playtime and relaxation periods.\n\n• Provide a welcoming, safe and child-friendly environment.\n\n• Contribute to daily follow-up and administrative tasks related to after-school care.\n\n• Coordinate the daily operations of the ASC team and ensure effective communication between stakeholders.\n\n• Work with the Finance team on administrative follow-up and billing for after-school services.\n\n• Collaborate with all school departments (teaching staff, transport team, extracurricular club coordinators, cleaning team, maintenance, kitchen, reception, etc.) to ensure the smooth running of the after-school care service.\n\nRequired Skills/Abilities\n\n• Federal VET Diploma (CFC) as a Socio-Educational Assistant (ASE) – essential.\n\n• Good level of English – essential.\n\n• Experience working with children, ideally aged 3 to 12.\n\n• Reliable, dynamic and organised individual, comfortable managing a group of children independently.\n\n• Strong team spirit and initiative.\n\n• Valid Swiss work permit and criminal record extracts meeting the requirements of the role.\n\nIf you share our passion for education and would like to join our team, please apply directly online through our website.",
+        "it": "Founded in 2008, La Côte International School is a co-educational, English-language-based day school for students aged 3 to 18. Situated in Aubonne, Switzerland—within easy reach of Geneva and Lausanne—our school is home to nearly 420 students representing a variety of cultures and backgrounds.\n\nAt LCIS, we offer a unique blend of international education and strong local community ties with English, French, and bilingual pathways, leading to the globally recognized International Baccalaureate Diploma Programme (IBDP). Through exclusive collaborations with Juilliard, MIT, and UNICEF, we deliver enriching opportunities that inspire students to thrive academically, creatively, and personally. It is in this dynamic environment that we invite you to join our team as:\n Job Description\n\nAs part of our after-school care programme, we are seeking a qualified Socio-Educational Assistant (ASE) to supervise children aged 3 to 12 after their school day.\n\nKey Responsibilities\n\n• Supervise children and ensure their safety and well-being.\n\n• Organise and lead a variety of indoor and outdoor activities.\n\n• Support snack time, playtime and relaxation periods.\n\n• Provide a welcoming, safe and child-friendly environment.\n\n• Contribute to daily follow-up and administrative tasks related to after-school care.\n\n• Coordinate the daily operations of the ASC team and ensure effective communication between stakeholders.\n\n• Work with the Finance team on administrative follow-up and billing for after-school services.\n\n• Collaborate with all school departments (teaching staff, transport team, extracurricular club coordinators, cleaning team, maintenance, kitchen, reception, etc.) to ensure the smooth running of the after-school care service.\n\nRequired Skills/Abilities\n\n• Federal VET Diploma (CFC) as a Socio-Educational Assistant (ASE) – essential.\n\n• Good level of English – essential.\n\n• Experience working with children, ideally aged 3 to 12.\n\n• Reliable, dynamic and organised individual, comfortable managing a group of children independently.\n\n• Strong team spirit and initiative.\n\n• Valid Swiss work permit and criminal record extracts meeting the requirements of the role.\n\nIf you share our passion for education and would like to join our team, please apply directly online through our website.",
+        "de": "Founded in 2008, La Côte International School is a co-educational, English-language-based day school for students aged 3 to 18. Situated in Aubonne, Switzerland—within easy reach of Geneva and Lausanne—our school is home to nearly 420 students representing a variety of cultures and backgrounds.\n\nAt LCIS, we offer a unique blend of international education and strong local community ties with English, French, and bilingual pathways, leading to the globally recognized International Baccalaureate Diploma Programme (IBDP). Through exclusive collaborations with Juilliard, MIT, and UNICEF, we deliver enriching opportunities that inspire students to thrive academically, creatively, and personally. It is in this dynamic environment that we invite you to join our team as:\n Job Description\n\nAs part of our after-school care programme, we are seeking a qualified Socio-Educational Assistant (ASE) to supervise children aged 3 to 12 after their school day.\n\nKey Responsibilities\n\n• Supervise children and ensure their safety and well-being.\n\n• Organise and lead a variety of indoor and outdoor activities.\n\n• Support snack time, playtime and relaxation periods.\n\n• Provide a welcoming, safe and child-friendly environment.\n\n• Contribute to daily follow-up and administrative tasks related to after-school care.\n\n• Coordinate the daily operations of the ASC team and ensure effective communication between stakeholders.\n\n• Work with the Finance team on administrative follow-up and billing for after-school services.\n\n• Collaborate with all school departments (teaching staff, transport team, extracurricular club coordinators, cleaning team, maintenance, kitchen, reception, etc.) to ensure the smooth running of the after-school care service.\n\nRequired Skills/Abilities\n\n• Federal VET Diploma (CFC) as a Socio-Educational Assistant (ASE) – essential.\n\n• Good level of English – essential.\n\n• Experience working with children, ideally aged 3 to 12.\n\n• Reliable, dynamic and organised individual, comfortable managing a group of children independently.\n\n• Strong team spirit and initiative.\n\n• Valid Swiss work permit and criminal record extracts meeting the requirements of the role.\n\nIf you share our passion for education and would like to join our team, please apply directly online through our website.",
+        "fr": "Founded in 2008, La Côte International School is a co-educational, English-language-based day school for students aged 3 to 18. Situated in Aubonne, Switzerland—within easy reach of Geneva and Lausanne—our school is home to nearly 420 students representing a variety of cultures and backgrounds.\n\nAt LCIS, we offer a unique blend of international education and strong local community ties with English, French, and bilingual pathways, leading to the globally recognized International Baccalaureate Diploma Programme (IBDP). Through exclusive collaborations with Juilliard, MIT, and UNICEF, we deliver enriching opportunities that inspire students to thrive academically, creatively, and personally. It is in this dynamic environment that we invite you to join our team as:\n Job Description\n\nAs part of our after-school care programme, we are seeking a qualified Socio-Educational Assistant (ASE) to supervise children aged 3 to 12 after their school day.\n\nKey Responsibilities\n\n• Supervise children and ensure their safety and well-being.\n\n• Organise and lead a variety of indoor and outdoor activities.\n\n• Support snack time, playtime and relaxation periods.\n\n• Provide a welcoming, safe and child-friendly environment.\n\n• Contribute to daily follow-up and administrative tasks related to after-school care.\n\n• Coordinate the daily operations of the ASC team and ensure effective communication between stakeholders.\n\n• Work with the Finance team on administrative follow-up and billing for after-school services.\n\n• Collaborate with all school departments (teaching staff, transport team, extracurricular club coordinators, cleaning team, maintenance, kitchen, reception, etc.) to ensure the smooth running of the after-school care service.\n\nRequired Skills/Abilities\n\n• Federal VET Diploma (CFC) as a Socio-Educational Assistant (ASE) – essential.\n\n• Good level of English – essential.\n\n• Experience working with children, ideally aged 3 to 12.\n\n• Reliable, dynamic and organised individual, comfortable managing a group of children independently.\n\n• Strong team spirit and initiative.\n\n• Valid Swiss work permit and criminal record extracts meeting the requirements of the role.\n\nIf you share our passion for education and would like to join our team, please apply directly online through our website."
+      },
+      "location": "Aubonne",
+      "canton": "VD",
+      "url": "https://careers.nordanglia.com/job/Aubonne-After-School-Care-Assistant/1461698833/",
+      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-29T10:50:18.291Z",
+      "addressLocality": "Aubonne",
+      "addressRegion": "VD",
+      "streetAddress": "Aubonne",
+      "postalCode": "1170",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Istruzione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Istruzione / Scuole internazionali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.nordanglia.com/job/Aubonne-After-School-Care-Assistant/1461698833/",
+      "jobReqId": "1461698833",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 54500,
+          "maxValue": 87500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-03T10:50:18.291Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:59:12.361Z"
     }
   ]
 }

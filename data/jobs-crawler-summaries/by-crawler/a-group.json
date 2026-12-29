@@ -1,7 +1,7 @@
 {
   "key": "a-group",
   "label": "a-plus-plus-group",
-  "generatedAt": "2026-12-28T23:13:18.678Z",
+  "generatedAt": "2026-12-29T10:56:20.235Z",
   "total": 5,
   "discovered": 7,
   "parsed": 5,
@@ -13,10 +13,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 4022,
-  "avgDurationMs": 4022,
+  "durationMs": 4469,
+  "avgDurationMs": 4469,
   "durationHistory": [
-    4022
+    4469
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -45,7 +45,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-27T23:13:18.177Z",
+      "validThrough": "2027-01-28T10:56:19.620Z",
       "id": "a-group-3ed7b9973902",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -57,7 +57,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-28T23:13:18.177Z",
+      "crawledAt": "2026-12-29T10:56:19.620Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -90,7 +90,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-27T23:13:18.177Z",
+      "validThrough": "2027-01-28T10:56:19.620Z",
       "id": "a-group-f6cc88ac0649",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -102,7 +102,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-28T23:13:18.177Z",
+      "crawledAt": "2026-12-29T10:56:19.620Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -135,7 +135,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-27T23:13:18.177Z",
+      "validThrough": "2027-01-28T10:56:19.620Z",
       "id": "a-group-b849e7fb9f65",
       "salaryMin": 54500,
       "salaryMax": 87500,
@@ -147,7 +147,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-28T23:13:18.177Z",
+      "crawledAt": "2026-12-29T10:56:19.620Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -180,7 +180,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-27T23:13:18.177Z",
+      "validThrough": "2027-01-28T10:56:19.620Z",
       "id": "a-group-555f4c55dbc7",
       "salaryMin": 53500,
       "salaryMax": 89000,
@@ -192,7 +192,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-28T23:13:18.177Z",
+      "crawledAt": "2026-12-29T10:56:19.620Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -225,7 +225,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-27T23:13:18.177Z",
+      "validThrough": "2027-01-28T10:56:19.620Z",
       "id": "a-group-cf1b4e6d7133",
       "salaryMin": 61500,
       "salaryMax": 106500,
@@ -237,9 +237,9 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-28T23:13:18.177Z",
+      "crawledAt": "2026-12-29T10:56:19.620Z",
       "crawledAtSource": "slice-writer",
-      "retranslationAttempts": 6,
+      "retranslationAttempts": 7,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2273,
       "needsRetranslation": true,
@@ -252,5 +252,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

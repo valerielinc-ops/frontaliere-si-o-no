@@ -1,7 +1,7 @@
 {
   "crawlerKey": "work4youag-ch-work4youag-ch",
-  "assembledAt": "2026-12-28T23:15:58.100Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:59:27.545Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "work4youag-ch-work4youag-ch-107abba8f4d9",
@@ -91,7 +91,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:15:46.701Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:59:15.658Z"
     },
     {
       "id": "work4youag-ch-work4youag-ch-6a4e47ffd2db",
@@ -170,7 +172,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:15:46.695Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:59:15.658Z"
     },
     {
       "id": "work4youag-ch-work4youag-ch-bbe941eeee89",
@@ -262,7 +266,247 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T23:15:46.693Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:59:15.658Z"
+    },
+    {
+      "id": "work4youag-ch-work4youag-ch-05cf2d912cdd",
+      "slug": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
+      "slugByLocale": {
+        "de": "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag",
+        "it": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
+        "en": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel",
+        "fr": "maschinenbauingenieur-entwicklungsingenieur-a-work4you-ag-basel"
+      },
+      "company": "Work4You AG",
+      "companyKey": "work4youag-ch-work4youag-ch",
+      "companyDomain": "work4youag.ch",
+      "title": "Maschinenbauingenieur / Entwicklungsingenieur (a)",
+      "titleByLocale": {
+        "de": "Maschinenbauingenieur / Entwicklungsingenieur (a)",
+        "it": "Maschinenbauingenieur / Entwicklungsingenieur (a)",
+        "en": "Maschinenbauingenieur / Entwicklungsingenieur (a)",
+        "fr": "Maschinenbauingenieur / Entwicklungsingenieur (a)"
+      },
+      "description": "Technik, die bewegt – im wahrsten Sinne des Wortes. Als Entwicklungsingenieur gestaltest du die Zukunft innovativer Maschinentechnologie aktiv mit, übernimmst echte Verantwortung und bringst deine Ideen in einem dynamischen, international ausgerichteten Umfeld ein. Wenn du Lust hast, Entwicklungsprojekte zu leiten und Maschinen von der Idee bis zur Serienreife zu begleiten, dann ist diese Stelle genau das Richtige für dich.\nUnser Kunde ist eine innovative, global agierende und führende Unternehmensgruppe in der Technik mit Hauptsitz in Basel. Zusammen mit den Tochtergesellschaften und Vertriebspartnern betreut das Unternehmen eine weltweite Kundschaft.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in der Forschung und Entwicklung\n- Ein junges, dynamisches Team mit echter Teamkultur\n- Hohe Selbstständigkeit in deiner täglichen Arbeit\n- Abteilungsübergreifende Zusammenarbeit in einem internationalen Umfeld\n- Attraktive Vorsorgelösung\n- Leitung von Entwicklungsprojekten zur Neu- und Weiterentwicklung des Maschinenportfolios\n- Erstellen von mechanischen Detailkonstruktionen und Baugruppenzeichnungen\n- Simulation und Berechnung von Einzelteilen und Baugruppen\n- Verifizierung der Berechnungsgrundlagen an Versuchsaufbauten im hauseigenen Technikum\n- Technische Unterstützung des Verkaufsteams\n- Abgeschlossenes Maschinenbaustudium (ETH, Uni oder FH)\n- Interesse an fachübergreifenden technischen Fragestellungen, etwa in der Verfahrens- und Automatisierungstechnik\n- Sicherer Umgang mit moderner 3D-CAD-Software, vorzugsweise SolidWorks\n- Erfahrung im Umgang mit Konformitätsbewertungsverfahren\n- Kenntnisse im Bereich Finite-Element-Simulation, vorzugsweise ANSYS Mechanical\n- Erfahrungen mit der Explosionsschutzrichtlinie und Hygienic Design von Vorteil\n- Gute Deutsch- und Englischkenntnisse in Wort und Schrift",
+      "descriptionByLocale": {
+        "de": "Technik, die bewegt – im wahrsten Sinne des Wortes. Als Entwicklungsingenieur gestaltest du die Zukunft innovativer Maschinentechnologie aktiv mit, übernimmst echte Verantwortung und bringst deine Ideen in einem dynamischen, international ausgerichteten Umfeld ein. Wenn du Lust hast, Entwicklungsprojekte zu leiten und Maschinen von der Idee bis zur Serienreife zu begleiten, dann ist diese Stelle genau das Richtige für dich.\nUnser Kunde ist eine innovative, global agierende und führende Unternehmensgruppe in der Technik mit Hauptsitz in Basel. Zusammen mit den Tochtergesellschaften und Vertriebspartnern betreut das Unternehmen eine weltweite Kundschaft.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in der Forschung und Entwicklung\n- Ein junges, dynamisches Team mit echter Teamkultur\n- Hohe Selbstständigkeit in deiner täglichen Arbeit\n- Abteilungsübergreifende Zusammenarbeit in einem internationalen Umfeld\n- Attraktive Vorsorgelösung\n- Leitung von Entwicklungsprojekten zur Neu- und Weiterentwicklung des Maschinenportfolios\n- Erstellen von mechanischen Detailkonstruktionen und Baugruppenzeichnungen\n- Simulation und Berechnung von Einzelteilen und Baugruppen\n- Verifizierung der Berechnungsgrundlagen an Versuchsaufbauten im hauseigenen Technikum\n- Technische Unterstützung des Verkaufsteams\n- Abgeschlossenes Maschinenbaustudium (ETH, Uni oder FH)\n- Interesse an fachübergreifenden technischen Fragestellungen, etwa in der Verfahrens- und Automatisierungstechnik\n- Sicherer Umgang mit moderner 3D-CAD-Software, vorzugsweise SolidWorks\n- Erfahrung im Umgang mit Konformitätsbewertungsverfahren\n- Kenntnisse im Bereich Finite-Element-Simulation, vorzugsweise ANSYS Mechanical\n- Erfahrungen mit der Explosionsschutzrichtlinie und Hygienic Design von Vorteil\n- Gute Deutsch- und Englischkenntnisse in Wort und Schrift",
+        "it": "Technik, die bewegt – im wahrsten Sinne des Wortes. Als Entwicklungsingenieur gestaltest du die Zukunft innovativer Maschinentechnologie aktiv mit, übernimmst echte Verantwortung und bringst deine Ideen in einem dynamischen, international ausgerichteten Umfeld ein. Wenn du Lust hast, Entwicklungsprojekte zu leiten und Maschinen von der Idee bis zur Serienreife zu begleiten, dann ist diese Stelle genau das Richtige für dich.\nUnser Kunde ist eine innovative, global agierende und führende Unternehmensgruppe in der Technik mit Hauptsitz in Basel. Zusammen mit den Tochtergesellschaften und Vertriebspartnern betreut das Unternehmen eine weltweite Kundschaft.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in der Forschung und Entwicklung\n- Ein junges, dynamisches Team mit echter Teamkultur\n- Hohe Selbstständigkeit in deiner täglichen Arbeit\n- Abteilungsübergreifende Zusammenarbeit in einem internationalen Umfeld\n- Attraktive Vorsorgelösung\n- Leitung von Entwicklungsprojekten zur Neu- und Weiterentwicklung des Maschinenportfolios\n- Erstellen von mechanischen Detailkonstruktionen und Baugruppenzeichnungen\n- Simulation und Berechnung von Einzelteilen und Baugruppen\n- Verifizierung der Berechnungsgrundlagen an Versuchsaufbauten im hauseigenen Technikum\n- Technische Unterstützung des Verkaufsteams\n- Abgeschlossenes Maschinenbaustudium (ETH, Uni oder FH)\n- Interesse an fachübergreifenden technischen Fragestellungen, etwa in der Verfahrens- und Automatisierungstechnik\n- Sicherer Umgang mit moderner 3D-CAD-Software, vorzugsweise SolidWorks\n- Erfahrung im Umgang mit Konformitätsbewertungsverfahren\n- Kenntnisse im Bereich Finite-Element-Simulation, vorzugsweise ANSYS Mechanical\n- Erfahrungen mit der Explosionsschutzrichtlinie und Hygienic Design von Vorteil\n- Gute Deutsch- und Englischkenntnisse in Wort und Schrift",
+        "en": "Technik, die bewegt – im wahrsten Sinne des Wortes. Als Entwicklungsingenieur gestaltest du die Zukunft innovativer Maschinentechnologie aktiv mit, übernimmst echte Verantwortung und bringst deine Ideen in einem dynamischen, international ausgerichteten Umfeld ein. Wenn du Lust hast, Entwicklungsprojekte zu leiten und Maschinen von der Idee bis zur Serienreife zu begleiten, dann ist diese Stelle genau das Richtige für dich.\nUnser Kunde ist eine innovative, global agierende und führende Unternehmensgruppe in der Technik mit Hauptsitz in Basel. Zusammen mit den Tochtergesellschaften und Vertriebspartnern betreut das Unternehmen eine weltweite Kundschaft.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in der Forschung und Entwicklung\n- Ein junges, dynamisches Team mit echter Teamkultur\n- Hohe Selbstständigkeit in deiner täglichen Arbeit\n- Abteilungsübergreifende Zusammenarbeit in einem internationalen Umfeld\n- Attraktive Vorsorgelösung\n- Leitung von Entwicklungsprojekten zur Neu- und Weiterentwicklung des Maschinenportfolios\n- Erstellen von mechanischen Detailkonstruktionen und Baugruppenzeichnungen\n- Simulation und Berechnung von Einzelteilen und Baugruppen\n- Verifizierung der Berechnungsgrundlagen an Versuchsaufbauten im hauseigenen Technikum\n- Technische Unterstützung des Verkaufsteams\n- Abgeschlossenes Maschinenbaustudium (ETH, Uni oder FH)\n- Interesse an fachübergreifenden technischen Fragestellungen, etwa in der Verfahrens- und Automatisierungstechnik\n- Sicherer Umgang mit moderner 3D-CAD-Software, vorzugsweise SolidWorks\n- Erfahrung im Umgang mit Konformitätsbewertungsverfahren\n- Kenntnisse im Bereich Finite-Element-Simulation, vorzugsweise ANSYS Mechanical\n- Erfahrungen mit der Explosionsschutzrichtlinie und Hygienic Design von Vorteil\n- Gute Deutsch- und Englischkenntnisse in Wort und Schrift",
+        "fr": "Technik, die bewegt – im wahrsten Sinne des Wortes. Als Entwicklungsingenieur gestaltest du die Zukunft innovativer Maschinentechnologie aktiv mit, übernimmst echte Verantwortung und bringst deine Ideen in einem dynamischen, international ausgerichteten Umfeld ein. Wenn du Lust hast, Entwicklungsprojekte zu leiten und Maschinen von der Idee bis zur Serienreife zu begleiten, dann ist diese Stelle genau das Richtige für dich.\nUnser Kunde ist eine innovative, global agierende und führende Unternehmensgruppe in der Technik mit Hauptsitz in Basel. Zusammen mit den Tochtergesellschaften und Vertriebspartnern betreut das Unternehmen eine weltweite Kundschaft.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in der Forschung und Entwicklung\n- Ein junges, dynamisches Team mit echter Teamkultur\n- Hohe Selbstständigkeit in deiner täglichen Arbeit\n- Abteilungsübergreifende Zusammenarbeit in einem internationalen Umfeld\n- Attraktive Vorsorgelösung\n- Leitung von Entwicklungsprojekten zur Neu- und Weiterentwicklung des Maschinenportfolios\n- Erstellen von mechanischen Detailkonstruktionen und Baugruppenzeichnungen\n- Simulation und Berechnung von Einzelteilen und Baugruppen\n- Verifizierung der Berechnungsgrundlagen an Versuchsaufbauten im hauseigenen Technikum\n- Technische Unterstützung des Verkaufsteams\n- Abgeschlossenes Maschinenbaustudium (ETH, Uni oder FH)\n- Interesse an fachübergreifenden technischen Fragestellungen, etwa in der Verfahrens- und Automatisierungstechnik\n- Sicherer Umgang mit moderner 3D-CAD-Software, vorzugsweise SolidWorks\n- Erfahrung im Umgang mit Konformitätsbewertungsverfahren\n- Kenntnisse im Bereich Finite-Element-Simulation, vorzugsweise ANSYS Mechanical\n- Erfahrungen mit der Explosionsschutzrichtlinie und Hygienic Design von Vorteil\n- Gute Deutsch- und Englischkenntnisse in Wort und Schrift"
+      },
+      "location": "Basel, Region Basel",
+      "canton": "BS",
+      "url": "https://work4youag.ch/stelleninserat/work4-rr-8742-maschinenbauingenieur-entwicklungsingenieur-a",
+      "source": "Work4You AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-29T10:59:15.654Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4001",
+      "streetAddress": "Basel",
+      "category": "Ingegneria",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-09T15:18:49+02:00",
+      "postedDate": "2026-10-09T15:18:49+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-8742-maschinenbauingenieur-entwicklungsingenieur-a",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+        ],
+        "en": [
+          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+        ],
+        "fr": [
+          "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+        ]
+      },
+      "previousSlugs": [
+        "maschinenbauingenieur-entwicklungsingenieur-a-basel-region-basel-work4youag-ch-work4youag"
+      ],
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T10:59:15.654Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-29T10:59:15.654Z"
+    },
+    {
+      "id": "work4youag-ch-work4youag-ch-180e40f833ab",
+      "slug": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
+      "slugByLocale": {
+        "de": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
+        "it": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
+        "en": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch",
+        "fr": "produktmanager-product-manager-100-a-basel-region-basel-work4youag-ch-work4youag-ch-ch"
+      },
+      "company": "Work4You AG",
+      "companyKey": "work4youag-ch-work4youag-ch",
+      "companyDomain": "work4youag.ch",
+      "title": "Produktmanager / Product Manager 100 % (a)",
+      "titleByLocale": {
+        "de": "Produktmanager / Product Manager 100 % (a)",
+        "it": "Produktmanager / Product Manager 100 % (a)",
+        "en": "Produktmanager / Product Manager 100 % (a)",
+        "fr": "Produktmanager / Product Manager 100 % (a)"
+      },
+      "description": "Du möchtest Produktreihen weltweit betreuen, Innovation vorantreiben und technische Exzellenz mit strategischem Denken verbinden? Dann bietet dir diese Rolle die perfekte Plattform, um deine Fachkompetenz und deine Gestaltungsfähigkeit unter Beweis zu stellen. Als Product ManagerIn wirst du zum Schnittstelle zwischen Engineering, Vertrieb und internationalen Partnern – mit echter Eigenverantwortung und Einfluss auf den Markterfolg.\nEin international ausgerichtetes Industrieunternehmen im Raum Basel-Landschaft sucht nach einer starken Fachperson für die technische Produktbetreuung. Das Unternehmen arbeitet mit Vertriebspartnern zusammen und legt Wert auf Innovation und technische Qualität.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in einem dynamischen Team\n- Hohe Selbstständigkeit und Eigenverantwortung in der Produktentwicklung\n- Zeitgemässe Anstellungsbedingungen und modernes Arbeitsumfeld\n- Attraktive Vorsorgelösung\n- Internationale Zusammenarbeit und Gestaltungsspielraum\n- Betreuung aller technischen Unterlagen gegenüber Tochtergesellschaften und Vertriebspartnern\n- Evaluation von Produktverbesserungen, Begleitung der Entwicklung und Steuerung der Markteinführung\n- Sicherstellung der Einhaltung von länderspezifischen Gesetzen, Normen und Richtlinien\n- Bearbeitung von Kundenreklamationen und Initiierung von Verbesserungsprozessen\n- Terminüberwachung bei Kundenreklamationen, Fehlermeldungen und Änderungswesen\n- Erarbeitung und Weiterentwicklung des Produktportfolio- und LifeCycle-Managements\n- Koordination des Innovation Management Prozesses für neue Anlagen und Technologien\n- Enge Zusammenarbeit mit Engineering, R&D und Sales\n- Abgeschlossenes Ingenieurstudium (ETH/Uni/FH)\n- Berufserfahrung im Bereich Product Management oder technische Produktebetreuung\n- Selbstständig arbeitende und belastbare Persönlichkeit\n- Teamfähigkeit, Dienstleistungsorientierung, Flexibilität, Eigeninitiative und Verantwortungsbewusstsein\n- Sehr gute Sprachkenntnisse in Deutsch und Englisch, weitere Sprachen von Vorteil",
+      "descriptionByLocale": {
+        "de": "Du möchtest Produktreihen weltweit betreuen, Innovation vorantreiben und technische Exzellenz mit strategischem Denken verbinden? Dann bietet dir diese Rolle die perfekte Plattform, um deine Fachkompetenz und deine Gestaltungsfähigkeit unter Beweis zu stellen. Als Product ManagerIn wirst du zum Schnittstelle zwischen Engineering, Vertrieb und internationalen Partnern – mit echter Eigenverantwortung und Einfluss auf den Markterfolg.\nEin international ausgerichtetes Industrieunternehmen im Raum Basel-Landschaft sucht nach einer starken Fachperson für die technische Produktbetreuung. Das Unternehmen arbeitet mit Vertriebspartnern zusammen und legt Wert auf Innovation und technische Qualität.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in einem dynamischen Team\n- Hohe Selbstständigkeit und Eigenverantwortung in der Produktentwicklung\n- Zeitgemässe Anstellungsbedingungen und modernes Arbeitsumfeld\n- Attraktive Vorsorgelösung\n- Internationale Zusammenarbeit und Gestaltungsspielraum\n- Betreuung aller technischen Unterlagen gegenüber Tochtergesellschaften und Vertriebspartnern\n- Evaluation von Produktverbesserungen, Begleitung der Entwicklung und Steuerung der Markteinführung\n- Sicherstellung der Einhaltung von länderspezifischen Gesetzen, Normen und Richtlinien\n- Bearbeitung von Kundenreklamationen und Initiierung von Verbesserungsprozessen\n- Terminüberwachung bei Kundenreklamationen, Fehlermeldungen und Änderungswesen\n- Erarbeitung und Weiterentwicklung des Produktportfolio- und LifeCycle-Managements\n- Koordination des Innovation Management Prozesses für neue Anlagen und Technologien\n- Enge Zusammenarbeit mit Engineering, R&D und Sales\n- Abgeschlossenes Ingenieurstudium (ETH/Uni/FH)\n- Berufserfahrung im Bereich Product Management oder technische Produktebetreuung\n- Selbstständig arbeitende und belastbare Persönlichkeit\n- Teamfähigkeit, Dienstleistungsorientierung, Flexibilität, Eigeninitiative und Verantwortungsbewusstsein\n- Sehr gute Sprachkenntnisse in Deutsch und Englisch, weitere Sprachen von Vorteil",
+        "it": "Du möchtest Produktreihen weltweit betreuen, Innovation vorantreiben und technische Exzellenz mit strategischem Denken verbinden? Dann bietet dir diese Rolle die perfekte Plattform, um deine Fachkompetenz und deine Gestaltungsfähigkeit unter Beweis zu stellen. Als Product ManagerIn wirst du zum Schnittstelle zwischen Engineering, Vertrieb und internationalen Partnern – mit echter Eigenverantwortung und Einfluss auf den Markterfolg.\nEin international ausgerichtetes Industrieunternehmen im Raum Basel-Landschaft sucht nach einer starken Fachperson für die technische Produktbetreuung. Das Unternehmen arbeitet mit Vertriebspartnern zusammen und legt Wert auf Innovation und technische Qualität.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in einem dynamischen Team\n- Hohe Selbstständigkeit und Eigenverantwortung in der Produktentwicklung\n- Zeitgemässe Anstellungsbedingungen und modernes Arbeitsumfeld\n- Attraktive Vorsorgelösung\n- Internationale Zusammenarbeit und Gestaltungsspielraum\n- Betreuung aller technischen Unterlagen gegenüber Tochtergesellschaften und Vertriebspartnern\n- Evaluation von Produktverbesserungen, Begleitung der Entwicklung und Steuerung der Markteinführung\n- Sicherstellung der Einhaltung von länderspezifischen Gesetzen, Normen und Richtlinien\n- Bearbeitung von Kundenreklamationen und Initiierung von Verbesserungsprozessen\n- Terminüberwachung bei Kundenreklamationen, Fehlermeldungen und Änderungswesen\n- Erarbeitung und Weiterentwicklung des Produktportfolio- und LifeCycle-Managements\n- Koordination des Innovation Management Prozesses für neue Anlagen und Technologien\n- Enge Zusammenarbeit mit Engineering, R&D und Sales\n- Abgeschlossenes Ingenieurstudium (ETH/Uni/FH)\n- Berufserfahrung im Bereich Product Management oder technische Produktebetreuung\n- Selbstständig arbeitende und belastbare Persönlichkeit\n- Teamfähigkeit, Dienstleistungsorientierung, Flexibilität, Eigeninitiative und Verantwortungsbewusstsein\n- Sehr gute Sprachkenntnisse in Deutsch und Englisch, weitere Sprachen von Vorteil",
+        "en": "Du möchtest Produktreihen weltweit betreuen, Innovation vorantreiben und technische Exzellenz mit strategischem Denken verbinden? Dann bietet dir diese Rolle die perfekte Plattform, um deine Fachkompetenz und deine Gestaltungsfähigkeit unter Beweis zu stellen. Als Product ManagerIn wirst du zum Schnittstelle zwischen Engineering, Vertrieb und internationalen Partnern – mit echter Eigenverantwortung und Einfluss auf den Markterfolg.\nEin international ausgerichtetes Industrieunternehmen im Raum Basel-Landschaft sucht nach einer starken Fachperson für die technische Produktbetreuung. Das Unternehmen arbeitet mit Vertriebspartnern zusammen und legt Wert auf Innovation und technische Qualität.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in einem dynamischen Team\n- Hohe Selbstständigkeit und Eigenverantwortung in der Produktentwicklung\n- Zeitgemässe Anstellungsbedingungen und modernes Arbeitsumfeld\n- Attraktive Vorsorgelösung\n- Internationale Zusammenarbeit und Gestaltungsspielraum\n- Betreuung aller technischen Unterlagen gegenüber Tochtergesellschaften und Vertriebspartnern\n- Evaluation von Produktverbesserungen, Begleitung der Entwicklung und Steuerung der Markteinführung\n- Sicherstellung der Einhaltung von länderspezifischen Gesetzen, Normen und Richtlinien\n- Bearbeitung von Kundenreklamationen und Initiierung von Verbesserungsprozessen\n- Terminüberwachung bei Kundenreklamationen, Fehlermeldungen und Änderungswesen\n- Erarbeitung und Weiterentwicklung des Produktportfolio- und LifeCycle-Managements\n- Koordination des Innovation Management Prozesses für neue Anlagen und Technologien\n- Enge Zusammenarbeit mit Engineering, R&D und Sales\n- Abgeschlossenes Ingenieurstudium (ETH/Uni/FH)\n- Berufserfahrung im Bereich Product Management oder technische Produktebetreuung\n- Selbstständig arbeitende und belastbare Persönlichkeit\n- Teamfähigkeit, Dienstleistungsorientierung, Flexibilität, Eigeninitiative und Verantwortungsbewusstsein\n- Sehr gute Sprachkenntnisse in Deutsch und Englisch, weitere Sprachen von Vorteil",
+        "fr": "Du möchtest Produktreihen weltweit betreuen, Innovation vorantreiben und technische Exzellenz mit strategischem Denken verbinden? Dann bietet dir diese Rolle die perfekte Plattform, um deine Fachkompetenz und deine Gestaltungsfähigkeit unter Beweis zu stellen. Als Product ManagerIn wirst du zum Schnittstelle zwischen Engineering, Vertrieb und internationalen Partnern – mit echter Eigenverantwortung und Einfluss auf den Markterfolg.\nEin international ausgerichtetes Industrieunternehmen im Raum Basel-Landschaft sucht nach einer starken Fachperson für die technische Produktbetreuung. Das Unternehmen arbeitet mit Vertriebspartnern zusammen und legt Wert auf Innovation und technische Qualität.\nDas bietet die Firma\n- Abwechslungsreiche und anspruchsvolle Tätigkeit in einem dynamischen Team\n- Hohe Selbstständigkeit und Eigenverantwortung in der Produktentwicklung\n- Zeitgemässe Anstellungsbedingungen und modernes Arbeitsumfeld\n- Attraktive Vorsorgelösung\n- Internationale Zusammenarbeit und Gestaltungsspielraum\n- Betreuung aller technischen Unterlagen gegenüber Tochtergesellschaften und Vertriebspartnern\n- Evaluation von Produktverbesserungen, Begleitung der Entwicklung und Steuerung der Markteinführung\n- Sicherstellung der Einhaltung von länderspezifischen Gesetzen, Normen und Richtlinien\n- Bearbeitung von Kundenreklamationen und Initiierung von Verbesserungsprozessen\n- Terminüberwachung bei Kundenreklamationen, Fehlermeldungen und Änderungswesen\n- Erarbeitung und Weiterentwicklung des Produktportfolio- und LifeCycle-Managements\n- Koordination des Innovation Management Prozesses für neue Anlagen und Technologien\n- Enge Zusammenarbeit mit Engineering, R&D und Sales\n- Abgeschlossenes Ingenieurstudium (ETH/Uni/FH)\n- Berufserfahrung im Bereich Product Management oder technische Produktebetreuung\n- Selbstständig arbeitende und belastbare Persönlichkeit\n- Teamfähigkeit, Dienstleistungsorientierung, Flexibilität, Eigeninitiative und Verantwortungsbewusstsein\n- Sehr gute Sprachkenntnisse in Deutsch und Englisch, weitere Sprachen von Vorteil"
+      },
+      "location": "Basel, Region Basel",
+      "canton": "BS",
+      "url": "https://work4youag.ch/stelleninserat/work4-rr-11827-produktmanager-product-manager-100-a",
+      "source": "Work4You AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-29T10:59:15.653Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4001",
+      "streetAddress": "Basel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02T08:35:10+01:00",
+      "postedDate": "2026-12-02T08:35:10+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-11827-produktmanager-product-manager-100-a",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T10:59:15.653Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-29T10:59:15.653Z"
+    },
+    {
+      "id": "work4youag-ch-work4youag-ch-1d0d4de6ab5f",
+      "slug": "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
+      "slugByLocale": {
+        "de": "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf",
+        "it": "instandhaltungsmechaniker-a-storungen-beheben-e-produktionsanlagen-optimieren-work4you-ag-regensdorf",
+        "en": "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf",
+        "fr": "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
+      },
+      "company": "Work4You AG",
+      "companyKey": "work4youag-ch-work4youag-ch",
+      "companyDomain": "work4youag.ch",
+      "title": "Instandhaltungsmechaniker (a) – Störungen beheben und Produktionsanlagen optimieren",
+      "titleByLocale": {
+        "de": "Instandhaltungsmechaniker (a) – Störungen beheben und Produktionsanlagen optimieren",
+        "it": "Instandhaltungsmechaniker (a) – Störungen beheben e Produktionsanlagen optimieren",
+        "en": "Instandhaltungsmechaniker (a) – Störungen beheben und Produktionsanlagen optimieren",
+        "fr": "Instandhaltungsmechaniker (a) – Störungen beheben und Produktionsanlagen optimieren"
+      },
+      "description": "Du suchst eine neue Herausforderung, bei der Du Dein handwerkliches Geschick und Deine technische Expertise voll einbringen kannst? Wir suchen einen erfahrenen Betriebsmechaniker, der unsere Produktionsanlagen in Topform hält und aktiv zur Optimierung unserer Prozesse beiträgt. Dies ist eine Vollzeitstelle mit vielfältigen Aufgaben und echtem Gestaltungsspielraum.\nUnser Kunde ist ein etabliertes Schweizer Industrieunternehmen, das sich auf die Verarbeitung und Bereitstellung hochwertiger technischer Produkte für unterschiedliche gewerbliche und industrielle Anwendungen spezialisiert hat. Moderne Produktionsanlagen, langjährige Erfahrung und ein hoher Qualitätsanspruch bilden die Grundlage des Unternehmenserfolgs.\nDas bietet die Firma\n- Spannende und herausfordernde Aufgaben in einem Unternehmen mit Tradition und zugleich digitalem Spirit\n- Attraktive Anstellungsbedingungen und echte Möglichkeiten der beruflichen Weiterentwicklung\n- Eine werteorientierte Unternehmenskultur, die auf Zusammenarbeit, Exzellenz und Verantwortung setzt\n- Modernes Arbeitsumfeld mit guter Infrastruktur\n- Störungsanalyse, Fehlerbehebung und Reparaturen an Produktionsanlagen und deren Einrichtungen\n- Planung und Durchführung von Revisionsarbeiten sowie Neuanfertigung von Vorrichtungen und Ersatzteilen\n- Neuinstallation, Inbetriebnahme und Integration von Anlagen in neue Prozessabläufe inklusive Dokumentation\n- Allgemeine Reparaturarbeiten an Gebäuden und Infrastruktur\n- Erkennen von Verbesserungspotenzialen, Verfolgen dieser sowie Suche und Umsetzung von Lösungen\n- Bewirtschaftung der Ersatzteile für die Produktionsanlagen\n- Abgeschlossene Berufsausbildung mit mehrjähriger Erfahrung als Instandhaltungsfachmann, Maschinen-, Landmaschinen- oder Baumaschinenmechaniker\n- Gute Deutschkenntnisse in Wort und Schrift\n- Selbstständige und zuverlässige Arbeitsweise mit Bereitschaft für Pikett-Einsätze\n- Flexibilität, Stressresistenz, Belastbarkeit und ausgeprägtes Teamfähigkeit\n- Kenntnisse in Pneumatik, Hydraulik und Schweisstechnik\n- Elektrische Kenntnisse und SPS-Erfahrung von Vorteil\n**Click, Call & Work**",
+      "descriptionByLocale": {
+        "de": "Du suchst eine neue Herausforderung, bei der Du Dein handwerkliches Geschick und Deine technische Expertise voll einbringen kannst? Wir suchen einen erfahrenen Betriebsmechaniker, der unsere Produktionsanlagen in Topform hält und aktiv zur Optimierung unserer Prozesse beiträgt. Dies ist eine Vollzeitstelle mit vielfältigen Aufgaben und echtem Gestaltungsspielraum.\nUnser Kunde ist ein etabliertes Schweizer Industrieunternehmen, das sich auf die Verarbeitung und Bereitstellung hochwertiger technischer Produkte für unterschiedliche gewerbliche und industrielle Anwendungen spezialisiert hat. Moderne Produktionsanlagen, langjährige Erfahrung und ein hoher Qualitätsanspruch bilden die Grundlage des Unternehmenserfolgs.\nDas bietet die Firma\n- Spannende und herausfordernde Aufgaben in einem Unternehmen mit Tradition und zugleich digitalem Spirit\n- Attraktive Anstellungsbedingungen und echte Möglichkeiten der beruflichen Weiterentwicklung\n- Eine werteorientierte Unternehmenskultur, die auf Zusammenarbeit, Exzellenz und Verantwortung setzt\n- Modernes Arbeitsumfeld mit guter Infrastruktur\n- Störungsanalyse, Fehlerbehebung und Reparaturen an Produktionsanlagen und deren Einrichtungen\n- Planung und Durchführung von Revisionsarbeiten sowie Neuanfertigung von Vorrichtungen und Ersatzteilen\n- Neuinstallation, Inbetriebnahme und Integration von Anlagen in neue Prozessabläufe inklusive Dokumentation\n- Allgemeine Reparaturarbeiten an Gebäuden und Infrastruktur\n- Erkennen von Verbesserungspotenzialen, Verfolgen dieser sowie Suche und Umsetzung von Lösungen\n- Bewirtschaftung der Ersatzteile für die Produktionsanlagen\n- Abgeschlossene Berufsausbildung mit mehrjähriger Erfahrung als Instandhaltungsfachmann, Maschinen-, Landmaschinen- oder Baumaschinenmechaniker\n- Gute Deutschkenntnisse in Wort und Schrift\n- Selbstständige und zuverlässige Arbeitsweise mit Bereitschaft für Pikett-Einsätze\n- Flexibilität, Stressresistenz, Belastbarkeit und ausgeprägtes Teamfähigkeit\n- Kenntnisse in Pneumatik, Hydraulik und Schweisstechnik\n- Elektrische Kenntnisse und SPS-Erfahrung von Vorteil\n**Click, Call & Work**",
+        "it": "Du suchst eine neue Herausforderung, bei der Du Dein handwerkliches Geschick und Deine technische Expertise voll einbringen kannst? Wir suchen einen erfahrenen Betriebsmechaniker, der unsere Produktionsanlagen in Topform hält und aktiv zur Optimierung unserer Prozesse beiträgt. Dies ist eine Vollzeitstelle mit vielfältigen Aufgaben und echtem Gestaltungsspielraum.\nUnser Kunde ist ein etabliertes Schweizer Industrieunternehmen, das sich auf die Verarbeitung und Bereitstellung hochwertiger technischer Produkte für unterschiedliche gewerbliche und industrielle Anwendungen spezialisiert hat. Moderne Produktionsanlagen, langjährige Erfahrung und ein hoher Qualitätsanspruch bilden die Grundlage des Unternehmenserfolgs.\nDas bietet die Firma\n- Spannende und herausfordernde Aufgaben in einem Unternehmen mit Tradition und zugleich digitalem Spirit\n- Attraktive Anstellungsbedingungen und echte Möglichkeiten der beruflichen Weiterentwicklung\n- Eine werteorientierte Unternehmenskultur, die auf Zusammenarbeit, Exzellenz und Verantwortung setzt\n- Modernes Arbeitsumfeld mit guter Infrastruktur\n- Störungsanalyse, Fehlerbehebung und Reparaturen an Produktionsanlagen und deren Einrichtungen\n- Planung und Durchführung von Revisionsarbeiten sowie Neuanfertigung von Vorrichtungen und Ersatzteilen\n- Neuinstallation, Inbetriebnahme und Integration von Anlagen in neue Prozessabläufe inklusive Dokumentation\n- Allgemeine Reparaturarbeiten an Gebäuden und Infrastruktur\n- Erkennen von Verbesserungspotenzialen, Verfolgen dieser sowie Suche und Umsetzung von Lösungen\n- Bewirtschaftung der Ersatzteile für die Produktionsanlagen\n- Abgeschlossene Berufsausbildung mit mehrjähriger Erfahrung als Instandhaltungsfachmann, Maschinen-, Landmaschinen- oder Baumaschinenmechaniker\n- Gute Deutschkenntnisse in Wort und Schrift\n- Selbstständige und zuverlässige Arbeitsweise mit Bereitschaft für Pikett-Einsätze\n- Flexibilität, Stressresistenz, Belastbarkeit und ausgeprägtes Teamfähigkeit\n- Kenntnisse in Pneumatik, Hydraulik und Schweisstechnik\n- Elektrische Kenntnisse und SPS-Erfahrung von Vorteil\n**Click, Call & Work**",
+        "en": "Du suchst eine neue Herausforderung, bei der Du Dein handwerkliches Geschick und Deine technische Expertise voll einbringen kannst? Wir suchen einen erfahrenen Betriebsmechaniker, der unsere Produktionsanlagen in Topform hält und aktiv zur Optimierung unserer Prozesse beiträgt. Dies ist eine Vollzeitstelle mit vielfältigen Aufgaben und echtem Gestaltungsspielraum.\nUnser Kunde ist ein etabliertes Schweizer Industrieunternehmen, das sich auf die Verarbeitung und Bereitstellung hochwertiger technischer Produkte für unterschiedliche gewerbliche und industrielle Anwendungen spezialisiert hat. Moderne Produktionsanlagen, langjährige Erfahrung und ein hoher Qualitätsanspruch bilden die Grundlage des Unternehmenserfolgs.\nDas bietet die Firma\n- Spannende und herausfordernde Aufgaben in einem Unternehmen mit Tradition und zugleich digitalem Spirit\n- Attraktive Anstellungsbedingungen und echte Möglichkeiten der beruflichen Weiterentwicklung\n- Eine werteorientierte Unternehmenskultur, die auf Zusammenarbeit, Exzellenz und Verantwortung setzt\n- Modernes Arbeitsumfeld mit guter Infrastruktur\n- Störungsanalyse, Fehlerbehebung und Reparaturen an Produktionsanlagen und deren Einrichtungen\n- Planung und Durchführung von Revisionsarbeiten sowie Neuanfertigung von Vorrichtungen und Ersatzteilen\n- Neuinstallation, Inbetriebnahme und Integration von Anlagen in neue Prozessabläufe inklusive Dokumentation\n- Allgemeine Reparaturarbeiten an Gebäuden und Infrastruktur\n- Erkennen von Verbesserungspotenzialen, Verfolgen dieser sowie Suche und Umsetzung von Lösungen\n- Bewirtschaftung der Ersatzteile für die Produktionsanlagen\n- Abgeschlossene Berufsausbildung mit mehrjähriger Erfahrung als Instandhaltungsfachmann, Maschinen-, Landmaschinen- oder Baumaschinenmechaniker\n- Gute Deutschkenntnisse in Wort und Schrift\n- Selbstständige und zuverlässige Arbeitsweise mit Bereitschaft für Pikett-Einsätze\n- Flexibilität, Stressresistenz, Belastbarkeit und ausgeprägtes Teamfähigkeit\n- Kenntnisse in Pneumatik, Hydraulik und Schweisstechnik\n- Elektrische Kenntnisse und SPS-Erfahrung von Vorteil\n**Click, Call & Work**",
+        "fr": "Du suchst eine neue Herausforderung, bei der Du Dein handwerkliches Geschick und Deine technische Expertise voll einbringen kannst? Wir suchen einen erfahrenen Betriebsmechaniker, der unsere Produktionsanlagen in Topform hält und aktiv zur Optimierung unserer Prozesse beiträgt. Dies ist eine Vollzeitstelle mit vielfältigen Aufgaben und echtem Gestaltungsspielraum.\nUnser Kunde ist ein etabliertes Schweizer Industrieunternehmen, das sich auf die Verarbeitung und Bereitstellung hochwertiger technischer Produkte für unterschiedliche gewerbliche und industrielle Anwendungen spezialisiert hat. Moderne Produktionsanlagen, langjährige Erfahrung und ein hoher Qualitätsanspruch bilden die Grundlage des Unternehmenserfolgs.\nDas bietet die Firma\n- Spannende und herausfordernde Aufgaben in einem Unternehmen mit Tradition und zugleich digitalem Spirit\n- Attraktive Anstellungsbedingungen und echte Möglichkeiten der beruflichen Weiterentwicklung\n- Eine werteorientierte Unternehmenskultur, die auf Zusammenarbeit, Exzellenz und Verantwortung setzt\n- Modernes Arbeitsumfeld mit guter Infrastruktur\n- Störungsanalyse, Fehlerbehebung und Reparaturen an Produktionsanlagen und deren Einrichtungen\n- Planung und Durchführung von Revisionsarbeiten sowie Neuanfertigung von Vorrichtungen und Ersatzteilen\n- Neuinstallation, Inbetriebnahme und Integration von Anlagen in neue Prozessabläufe inklusive Dokumentation\n- Allgemeine Reparaturarbeiten an Gebäuden und Infrastruktur\n- Erkennen von Verbesserungspotenzialen, Verfolgen dieser sowie Suche und Umsetzung von Lösungen\n- Bewirtschaftung der Ersatzteile für die Produktionsanlagen\n- Abgeschlossene Berufsausbildung mit mehrjähriger Erfahrung als Instandhaltungsfachmann, Maschinen-, Landmaschinen- oder Baumaschinenmechaniker\n- Gute Deutschkenntnisse in Wort und Schrift\n- Selbstständige und zuverlässige Arbeitsweise mit Bereitschaft für Pikett-Einsätze\n- Flexibilität, Stressresistenz, Belastbarkeit und ausgeprägtes Teamfähigkeit\n- Kenntnisse in Pneumatik, Hydraulik und Schweisstechnik\n- Elektrische Kenntnisse und SPS-Erfahrung von Vorteil\n**Click, Call & Work**"
+      },
+      "location": "Regensdorf ZH, Zürcher Unterland/ Limmattal",
+      "canton": "ZH",
+      "url": "https://work4youag.ch/stelleninserat/work4-ms-11814-instandhaltungsmechaniker-a-stoerungen-beheben-und-produktionsanlagen-optimieren",
+      "source": "Work4You AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-29T10:59:15.651Z",
+      "addressLocality": "Regensdorf",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8105",
+      "streetAddress": "Regensdorf",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02T08:27:15+01:00",
+      "postedDate": "2026-12-02T08:27:15+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://work4youag.ch/stelleninserat/work4-ms-11814-instandhaltungsmechaniker-a-stoerungen-beheben-und-produktionsanlagen-optimieren",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
+        ]
+      },
+      "previousSlugs": [
+        "instandhaltungsmechaniker-a-storungen-beheben-und-produktionsanlagen-optimieren-regensdorf"
+      ],
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T10:59:15.651Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-29T10:59:15.651Z"
     }
   ]
 }
