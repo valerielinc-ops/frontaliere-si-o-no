@@ -2213,21 +2213,28 @@ const BRACKET_PAIRS = [['(', ')'], ['[', ']']] as const;
 export function balanceBrackets(term: string): string {
   let out = term;
   for (const [open, close] of BRACKET_PAIRS) {
-    const opens = out.split(open).length - 1;
-    const closes = out.split(close).length - 1;
-    if (opens > closes) {
-      const at = out.lastIndexOf(open);
+    for (let at = unpairedBracket(out, open, close); at >= 0; at = unpairedBracket(out, open, close)) {
+      if (out[at] === close) {
+        out = `${out.slice(0, at).replace(/\s\p{L}{1,2}$/u, '')}${out.slice(at + 1)}`;
+        continue;
+      }
       const inside = out.slice(at + 1);
       out = !inside.trim() || /^\s/.test(inside)
         ? `${out.slice(0, at)}${inside}`
         : `${out}${close}`;
-    } else if (closes > opens) {
-      const at = out.indexOf(close);
-      const lead = out.slice(0, at).replace(/\s\p{L}{1,2}$/u, '');
-      out = `${lead}${out.slice(at + 1)}`;
     }
   }
   return out.replace(/\s+/g, ' ').trim();
+}
+
+/** Index of the first closing bracket without its opening one, else of the last opening one left open, else -1. */
+function unpairedBracket(text: string, open: string, close: string): number {
+  const opened: number[] = [];
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === open) opened.push(i);
+    else if (text[i] === close && opened.pop() === undefined) return i;
+  }
+  return opened.at(-1) ?? -1;
 }
 
 /**

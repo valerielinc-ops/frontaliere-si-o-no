@@ -50,6 +50,10 @@ describe('related search wording', () => {
     ['Infirmier (', 'Infirmier'],
     ['Infirmière diplômée a)', 'Infirmière diplômée'],
     ['Addetto vendite (part time)', 'Addetto vendite (part time)'],
+    ['C (80%) a)', 'C (80%)'],
+    ['Pflegefachperson (HF) 80%) Bern', 'Pflegefachperson (HF) 80% Bern'],
+    ['Cuoco) (stagione', 'Cuoco (stagione)'],
+    ['Verkäufer (m/w (80%', 'Verkäufer (m/w (80%))'],
     ['Data Center Technician', 'Data Center Technician'],
   ])('shows balanced brackets: %s', (raw, shown) => {
     expect(balanceBrackets(raw)).toBe(shown);
@@ -72,6 +76,8 @@ describe('related search wording', () => {
   it('treats a CSS class fragment as noise', () => {
     expect(isJunkSearchKeyword('&]:pt')).toBe(true);
     expect(isJunkSearchKeyword('&]:pt Frutiger AG')).toBe(true);
+    expect(isJunkSearchKeyword('[&_li]:pt manager')).toBe(true);
     expect(isJunkSearchKeyword('pt manager')).toBe(false);
+    expect(isJunkSearchKeyword('Software Engineer [AWS]: Cloud')).toBe(false);
   });
 });

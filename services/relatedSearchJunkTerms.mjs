@@ -156,8 +156,9 @@ function tokenizeKeyword(keyword) {
  * @returns {boolean}
  */
 export function isJunkSearchKeyword(keyword) {
-  // A CSS class fragment ("&]:pt") harvested from page markup names no search.
-  if (String(keyword || '').includes(']:')) return true;
+  // A CSS variant fragment ("&]:pt") harvested from page markup names no search.
+  // «Software Engineer [AWS]: Cloud» does: the ampersand tells them apart.
+  if (/\[&|&\]:/.test(String(keyword || ''))) return true;
   const tokens = tokenizeKeyword(keyword);
   if (tokens.length === 0) return true;
   const isJunkToken = (t) => /^\d+$/.test(t) || RELATED_SEARCH_JUNK_TERMS.has(t);
