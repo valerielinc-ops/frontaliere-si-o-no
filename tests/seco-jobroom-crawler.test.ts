@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildJobPostingSchema } from '../build-plugins/shared/jobPostingSchema';
 import { evaluateAuthoritativeSnapshot } from '../scripts/lib/crawler-template.mjs';
 import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { needsTranslation } from '../scripts/relocalize-pending-jobs.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 import { fetchSecoAdSnapshot, fetchSecoEmployers, probeSecoOnlineSinceCeiling, probeSecoSearchWindow, readSecoSearchPage, SECO_WIDE_READ_SIZE } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
 import {
@@ -216,13 +217,21 @@ describe('classifyAdvertisement — what may be published', () => {
       expect(job.titleByLocale).toEqual({ fr: 'Menuisier CFC', it: 'Falegname CFC' });
       expect(job.descriptionByLocale).toEqual({ fr: FRENCH_BODY, it: ITALIAN });
       expect(job.slugByLocale).toEqual(stored().slugByLocale);
-      expect(job.needsRetranslation).toBe(true);
+    });
+
+    it.each([
+      ['a plain ad', {}],
+      ['an ad the queue had given up on', { localeMismatchSuppressed: true, localeMismatchSuppressedLen: FRENCH_BODY.length, retranslationAttempts: 3 }],
+    ])('queues the empty languages of %s without the flag that hides pages', (_case, state) => {
+      const [job] = resyncStoredSecoLanguages([{ ...stored(), ...state }]) as any[];
+      expect(job.descriptionByLocale.de).toBeUndefined();
+      expect(job).not.toHaveProperty('needsRetranslation');
+      expect(needsTranslation(job)).toBe(true);
     });
 
     it('leaves an ad already in its language untouched, so a second run changes nothing', () => {
       const once = resyncStoredSecoLanguages([stored()]);
       const again = structuredClone(once);
-      delete (again[0] as any).needsRetranslation;
       expect(resyncStoredSecoLanguages(structuredClone(again))).toEqual(again);
     });
 

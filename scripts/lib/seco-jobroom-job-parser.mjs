@@ -345,8 +345,10 @@ export function resolveSecoAdLanguage(title, description, label = '') {
  *
  * The other slots were machine-translated from the wrong language, so a slot
  * survives only when its description really is in its own language; its title
- * follows it. The emptied slots go back to the translation queue. Slugs are
- * published URLs and stay.
+ * follows it. An empty slot is what puts the ad back in the translation queue
+ * (`needsTranslation`); `needsRetranslation` is not set here, because it also
+ * takes translated pages out of sitemap, hubs and alerts. Slugs are published
+ * URLs and stay.
  *
  * @param {object[]} jobs stored jobs (mutated)
  * @returns {object[]} the same array
@@ -368,7 +370,10 @@ export function resyncStoredSecoLanguages(jobs) {
     job.titleByLocale = keep(job.titleByLocale, title);
     job.descriptionByLocale = keep(job.descriptionByLocale, description);
     job.sourceLang = language;
-    job.needsRetranslation = true;
+    // A past give-up was judged on the wrong language.
+    delete job.localeMismatchSuppressed;
+    delete job.localeMismatchSuppressedLen;
+    delete job.retranslationAttempts;
     moved += 1;
   }
   if (moved) console.log(`  🔁 ${SECO_JOBROOM_KEY}: ${moved} stored ad(s) moved to the language they are written in`);
