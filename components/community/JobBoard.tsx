@@ -11478,7 +11478,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">
- {locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}
+ {locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Häufige Fragen' : 'Questions fréquentes'}
  </h2>
  <div className="space-y-3">
  {editorialOfficialGazetteLanding.faq.map((entry) => (
@@ -11583,7 +11583,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">
- {locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}
+ {locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Häufige Fragen' : 'Questions fréquentes'}
  </h2>
  <div className="space-y-3">
  {editorialNursesHubLanding.faq.map((entry) => (
@@ -11642,7 +11642,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {editorialCareVariantLanding.siblingLinks.length > 0 && (
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">
- {locale === 'it' ? 'Altri percorsi sanitari' : locale === 'en' ? 'Other care paths' : locale === 'de' ? 'Weitere Pflegepfade' : 'Autres parcours sante'}
+ {locale === 'it' ? 'Altre offerte nella sanità' : locale === 'en' ? 'Other health jobs' : locale === 'de' ? 'Weitere Stellen im Gesundheitswesen' : 'Autres offres dans la santé'}
  </h2>
  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
  {editorialCareVariantLanding.siblingLinks.map((link) => {
