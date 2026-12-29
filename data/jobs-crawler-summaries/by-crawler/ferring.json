@@ -1,7 +1,7 @@
 {
   "key": "ferring",
   "label": "Ferring Pharmaceuticals",
-  "generatedAt": "2026-12-28T22:24:30.734Z",
+  "generatedAt": "2026-12-29T10:27:39.160Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 12285,
-  "avgDurationMs": 12285,
+  "durationMs": 13519,
+  "avgDurationMs": 13519,
   "durationHistory": [
-    12285
+    13519
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Director--Group-Patents_R0038826",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:24:19.831Z",
+      "crawledAt": "2026-12-29T10:27:26.918Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:24:19.831Z",
+      "validThrough": "2027-03-01T10:27:26.918Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Senior-IP-Specialist---Brand-IP_R0038870",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:24:19.477Z",
+      "crawledAt": "2026-12-29T10:27:26.564Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:24:19.477Z",
+      "validThrough": "2027-03-02T10:27:26.564Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -133,7 +133,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Manufacturing-Cost---Inventory-Financial-Analyst_R0038892-1",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:24:19.123Z",
+      "crawledAt": "2026-12-29T10:27:26.212Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -157,7 +157,7 @@
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:24:19.123Z",
+      "validThrough": "2027-03-11T10:27:26.212Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -180,7 +180,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Vice-President--Uro-Oncology-Therapeutic-Area-Head_R0038965",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:24:18.770Z",
+      "crawledAt": "2026-12-29T10:27:25.858Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -204,7 +204,7 @@
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:24:18.770Z",
+      "validThrough": "2027-03-16T10:27:25.858Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -227,7 +227,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/EUCAN-Business-Controller_R0038989",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:24:18.416Z",
+      "crawledAt": "2026-12-29T10:27:25.504Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -251,7 +251,7 @@
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:24:18.416Z",
+      "validThrough": "2027-03-17T10:27:25.504Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -262,5 +262,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }
