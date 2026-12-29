@@ -101,6 +101,7 @@ const COPY: Record<CommuterLocale, CommuterCopy> = {
 export { CALC_HREF } from './calcHref';
 import { cantonAtPhrase, frenchTheCanton } from '../../services/cantonList';
 import { CALC_HREF } from './calcHref';
+import { G_PERMIT_APPLICATION_TICINO } from '../../services/crossBorderEmploymentFacts';
 // FX_HREF / HEALTH_HREF come from the shared comparatorHref SSOT (canonical,
 // curl-verified-200). Local copies had drifted to a dead orphan scheme (#1997).
 import { FX_HREF, HEALTH_HREF } from './comparatorHref';
@@ -123,7 +124,7 @@ function buildCommuterParagraph(locale: CommuterLocale, location: string, knownC
     if (locale === 'de') return `Wer in Italien wohnt und mindestens einmal pro Woche heimkehrt, kann für eine Stelle in ${loc} eine G-Bewilligung beantragen. Für EU/EFTA-Staatsangehörige kann bei kurzen Verträgen das Meldeverfahren gelten. Ist eine Bewilligung erforderlich, reicht der Arbeitgeber nach der Vertragsunterzeichnung das Gesuch beim Migrationsamt des Kantons ${display} ein. Verfahren und Dauer hängen vom Kanton, der Kategorie der antragstellenden Person und den Unterlagen ab. Prüfen Sie Gültigkeit und Voraussetzungen beim <a href="https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung">Staatssekretariat für Migration</a>. Die Verlängerung erfolgt nicht automatisch: Sie muss vor Ablauf beantragt werden.`;
     return `Si vous habitez en Italie et rentrez au moins une fois par semaine, vous pouvez demander un permis G pour travailler à ${loc}. Pour les ressortissants UE/AELE, les contrats courts peuvent relever de la procédure d’annonce. Si un permis est nécessaire, l’employeur dépose la demande après la signature du contrat auprès de l'office des migrations ${cantonAtPhrase(display, 'fr')}. La procédure et les délais dépendent du canton, de la catégorie du demandeur et des documents fournis. Vérifiez les conditions et la durée auprès du <a href="https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere">Secrétariat d’État aux migrations</a>. Le renouvellement n'est pas automatique : il faut le demander avant l'échéance.`;
   }
-  if (!knownCity) return buildOmitCommuteParagraph(locale, location);
+  if (!knownCity) return buildOmitCommuteParagraph(locale, location, display || location);
 
   const commute: Record<CommuterLocale, string> = {
     it: `Per un posto a ${escAttr(loc)}, chiedi l’indirizzo preciso prima di confrontare auto e mezzi pubblici. Controlla il percorso agli orari dei turni, compresi l’ultimo tratto a piedi e le possibilità di rientro. Se vai in auto, verifica parcheggio e valico lungo l’itinerario effettivo.`,
@@ -135,15 +136,23 @@ function buildCommuterParagraph(locale: CommuterLocale, location: string, knownC
 }
 
 /** Canton-wide listing context: permit rules and tax status are distinct. */
-function buildOmitCommuteParagraph(locale: CommuterLocale, location: string): string {
-  const isTicino = /^(ticino|tessin)$/i.test(location.trim());
+function buildOmitCommuteParagraph(locale: CommuterLocale, location: string, cantonDisplay = location): string {
+  const isTicino = /^(ticino|tessin)$/i.test(cantonDisplay.trim());
   const country = { it: 'Svizzera', en: 'Switzerland', de: 'Schweiz', fr: 'Suisse' };
-  const scope = escAttr(CH_REGION_NAMES.has(location.trim()) ? country[locale] : isTicino && locale === 'de' ? 'Tessin' : location.trim());
-  const source = '<a href="https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/">SPOP Ticino</a>';
-  if (locale === 'it') return `Le offerte riguardano ${scope}. Il permesso G consente di lavorare sul territorio svizzero mantenendo la residenza principale all’estero e rientrando almeno settimanalmente. La fascia dei 20 km è un requisito fiscale dell’accordo, non una condizione generale del permesso G UE/AELS. ${isTicino ? 'In Ticino rilascio e rinnovo per cittadini UE/AELS maggiorenni costano CHF 75; altre categorie e pratiche hanno tariffe diverse.' : 'Costi, procedura e scadenza dipendono dal cantone e dalla categoria del richiedente.'} Presenta la domanda prima di iniziare l’attività e verifica la scadenza riportata sul permesso. Fonte per il Ticino: ${source}.`;
-  if (locale === 'en') return `These listings concern ${scope}. A G permit covers work in Switzerland while keeping a main residence abroad and returning at least weekly. The 20 km border zone is a treaty tax condition, not a general EU/EFTA G-permit requirement. ${isTicino ? 'In Ticino, issuance and renewal for adult EU/EFTA nationals cost CHF 75; other categories and procedures have different fees.' : 'Fees, procedures and expiry depend on the canton and applicant category.'} Apply before starting work and check the expiry shown on the permit. Source for Ticino: ${source}.`;
-  if (locale === 'de') return `Die Angebote betreffen ${scope}. Die G-Bewilligung ermöglicht Arbeit in der Schweiz bei Hauptwohnsitz im Ausland und mindestens wöchentlicher Rückkehr. Die 20-km-Grenzzone ist eine steuerliche Abkommensbedingung, keine allgemeine Voraussetzung der G-Bewilligung EU/EFTA. ${isTicino ? 'Im Tessin kosten Erteilung und Verlängerung für volljährige EU/EFTA-Angehörige CHF 75; andere Kategorien und Verfahren haben andere Gebühren.' : 'Gebühren, Verfahren und Ablauf hängen vom Kanton und der Kategorie ab.'} Stellen Sie den Antrag vor Arbeitsbeginn und beachten Sie das Ablaufdatum. Quelle für das Tessin: ${source}.`;
-  return `Les offres concernent ${scope}. Le permis G permet de travailler en Suisse avec résidence principale à l’étranger et retour au moins hebdomadaire. La zone de 20 km est une condition fiscale de l’accord, non une condition générale du permis G UE/AELE. ${isTicino ? 'Au Tessin, délivrance et renouvellement pour majeurs UE/AELE coûtent CHF 75; les autres catégories et démarches ont des tarifs différents.' : 'Les frais, démarches et échéances dépendent du canton et de la catégorie.'} Déposez la demande avant de commencer l’activité et vérifiez l’échéance du permis. Source pour le Tessin: ${source}.`;
+  const scope = escAttr(CH_REGION_NAMES.has(location.trim()) ? country[locale] : TI_REGION_NAMES.has(location.trim()) && locale === 'de' ? 'Tessin' : location.trim());
+  const application = {
+    it: 'Per i contratti brevi UE/AELS può bastare la notifica. Se serve il permesso, segui la procedura cantonale.',
+    en: 'Short EU/EFTA contracts may qualify for notification. If you need a permit, follow the cantonal procedure.',
+    de: 'Für kurze Verträge von EU/EFTA-Angehörigen kann die Meldung genügen. Falls eine Bewilligung nötig ist, gilt das kantonale Verfahren.',
+    fr: 'Pour les contrats courts UE/AELE, une annonce peut suffire. Si un permis est requis, suivez la procédure cantonale.',
+  }[locale];
+  const ticinoApplication = isTicino
+    ? ` ${escAttr(G_PERMIT_APPLICATION_TICINO[locale])} <a href="https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/">SPOP Ticino</a>.`
+    : '';
+  if (locale === 'it') return `Le offerte riguardano ${scope}. Il permesso G consente di lavorare sul territorio svizzero mantenendo la residenza principale all’estero e rientrando almeno settimanalmente. La fascia dei 20 km è un requisito fiscale dell’accordo, non una condizione generale del permesso G UE/AELS. ${isTicino ? 'In Ticino rilascio e rinnovo per cittadini UE/AELS maggiorenni costano CHF 75; altre categorie e pratiche hanno tariffe diverse.' : 'Costi, procedura e scadenza dipendono dal cantone e dalla categoria del richiedente.'} ${application}${ticinoApplication}`;
+  if (locale === 'en') return `These listings concern ${scope}. A G permit covers work in Switzerland while keeping a main residence abroad and returning at least weekly. The 20 km border zone is a treaty tax condition, not a general EU/EFTA G-permit requirement. ${isTicino ? 'In Ticino, issuance and renewal for adult EU/EFTA nationals cost CHF 75; other categories and procedures have different fees.' : 'Fees, procedures and expiry depend on the canton and applicant category.'} ${application}${ticinoApplication}`;
+  if (locale === 'de') return `Die Angebote betreffen ${scope}. Die G-Bewilligung ermöglicht Arbeit in der Schweiz bei Hauptwohnsitz im Ausland und mindestens wöchentlicher Rückkehr. Die 20-km-Grenzzone ist eine steuerliche Abkommensbedingung, keine allgemeine Voraussetzung der G-Bewilligung EU/EFTA. ${isTicino ? 'Im Tessin kosten Erteilung und Verlängerung für volljährige EU/EFTA-Angehörige CHF 75; andere Kategorien und Verfahren haben andere Gebühren.' : 'Gebühren, Verfahren und Ablauf hängen vom Kanton und der Kategorie ab.'} ${application}${ticinoApplication}`;
+  return `Les offres concernent ${scope}. Le permis G permet de travailler en Suisse avec résidence principale à l’étranger et retour au moins hebdomadaire. La zone de 20 km est une condition fiscale de l’accord, non une condition générale du permis G UE/AELE. ${isTicino ? 'Au Tessin, délivrance et renouvellement pour majeurs UE/AELE coûtent CHF 75; les autres catégories et démarches ont des tarifs différents.' : 'Les frais, démarches et échéances dépendent du canton et de la catégorie.'} ${application}${ticinoApplication}`;
 }
 
 function buildSalaryParagraph(locale: CommuterLocale): string {
@@ -508,7 +517,7 @@ export function renderJobBoardCommuterContext(
     : copy.salaryH;
 
   const commuterParagraph = omitCommute
-    ? buildOmitCommuteParagraph(locale, location)
+    ? buildOmitCommuteParagraph(locale, location, cantonDisplay?.trim() || location)
     : buildCommuterParagraph(locale, location, knownCity, cantonDisplay);
   const salaryParagraph = buildSalaryParagraph(locale);
   const scenarioCallout = buildScenarioCallout(locale);
