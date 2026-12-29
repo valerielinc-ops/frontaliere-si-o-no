@@ -1,7 +1,7 @@
 {
   "key": "bobst",
   "label": "Bobst",
-  "generatedAt": "2026-12-28T22:53:01.505Z",
+  "generatedAt": "2026-12-29T10:54:24.795Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 9,
-  "durationMs": 36215,
-  "avgDurationMs": 36215,
+  "durationMs": 38521,
+  "avgDurationMs": 38521,
   "durationHistory": [
-    36215
+    38521
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.bobst.com/Vacancies/7706/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:52:47.698Z",
+      "crawledAt": "2026-12-29T10:54:08.733Z",
       "addressLocality": "Switzerland (Grenchen)",
       "addressCountry": "CH",
       "country": "CH",
@@ -62,7 +62,7 @@
       "addressRegion": "SO",
       "streetAddress": "Switzerland (Grenchen)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:47.698Z",
+      "validThrough": "2027-01-28T10:54:08.733Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://jobs.bobst.com/Vacancies/8868/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:46.999Z",
+      "crawledAt": "2026-12-29T10:54:08.019Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -109,7 +109,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:46.999Z",
+      "validThrough": "2027-01-28T10:54:08.019Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9073/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:52:46.313Z",
+      "crawledAt": "2026-12-29T10:54:07.282Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -155,7 +155,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:46.313Z",
+      "validThrough": "2027-01-28T10:54:07.282Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -178,7 +178,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9221/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:45.658Z",
+      "crawledAt": "2026-12-29T10:54:06.543Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -202,7 +202,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:45.658Z",
+      "validThrough": "2027-01-28T10:54:06.543Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -225,7 +225,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9222/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:44.974Z",
+      "crawledAt": "2026-12-29T10:54:05.846Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -249,7 +249,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:44.974Z",
+      "validThrough": "2027-01-28T10:54:05.846Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -272,7 +272,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9223/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:44.269Z",
+      "crawledAt": "2026-12-29T10:54:05.123Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -296,7 +296,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:44.269Z",
+      "validThrough": "2027-01-28T10:54:05.123Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -319,7 +319,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9225/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:43.578Z",
+      "crawledAt": "2026-12-29T10:54:04.323Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -343,7 +343,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:43.578Z",
+      "validThrough": "2027-01-28T10:54:04.323Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -365,7 +365,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9228/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:42.888Z",
+      "crawledAt": "2026-12-29T10:54:03.571Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -389,7 +389,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:42.888Z",
+      "validThrough": "2027-01-28T10:54:03.571Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -412,7 +412,7 @@
       "url": "https://jobs.bobst.com/Vacancies/8728/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:42.200Z",
+      "crawledAt": "2026-12-29T10:54:02.822Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -436,7 +436,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:52:42.200Z",
+      "validThrough": "2027-02-24T10:54:02.822Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -447,5 +447,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

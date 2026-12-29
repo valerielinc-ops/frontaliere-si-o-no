@@ -27,25 +27,71 @@
       "de": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-j6wr5h"
     },
     "sector": "Administration publique / Service public",
-    "expiredAt": "2026-12-28T22:49:39.015Z",
+    "expiredAt": "2026-12-29T10:51:01.835Z",
     "previousSlugs": [
       "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
       "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-      "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+      "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne",
+      "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+      "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon",
+      "first-deputy-registrar-of-the-cantonal-court-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "file-manager-at-the-prefecture-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+      "erste-r-kanzler-stellvertreter-in-am-kantonsgericht-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "dateimanager-in-der-prafektur-etat-de-vaud-administration-cantonale-vaudoise-nyon"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
+        "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne",
+        "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
       ],
       "en": [
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
-        "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "first-deputy-registrar-of-the-cantonal-court-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne",
+        "file-manager-at-the-prefecture-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
       ],
       "de": [
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
-        "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "erste-r-kanzler-stellvertreter-in-am-kantonsgericht-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne",
+        "dateimanager-in-der-prafektur-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
+      ],
+      "fr": [
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
       ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne": "VD",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon": "VD"
+      },
+      "en": {
+        "first-deputy-registrar-of-the-cantonal-court-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD",
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne": "VD",
+        "file-manager-at-the-prefecture-etat-de-vaud-administration-cantonale-vaudoise-nyon": "VD",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon": "VD"
+      },
+      "de": {
+        "erste-r-kanzler-stellvertreter-in-am-kantonsgericht-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD",
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne": "VD",
+        "dateimanager-in-der-prafektur-etat-de-vaud-administration-cantonale-vaudoise-nyon": "VD",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon": "VD"
+      },
+      "fr": {
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne": "VD",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon": "VD"
+      }
     },
     "routeOwners": [
       {
@@ -58,6 +104,54 @@
         "locale": "fr",
         "slug": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-j6wr5h",
         "path": "/fr/trouver-emploi-vaud/gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-j6wr5h",
+        "canton": "VD"
+      },
+      {
+        "locale": "it",
+        "slug": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "path": "/cerca-lavoro-ticino/primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "path": "/en/find-jobs-vaud/primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "path": "/de/jobs-in-der-waadt/primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "path": "/fr/trouver-emploi-vaud/primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "it",
+        "slug": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "path": "/cerca-lavoro-ticino/file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "path": "/en/find-jobs-vaud/file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "path": "/de/jobs-in-der-waadt/file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "path": "/fr/trouver-emploi-vaud/file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
         "canton": "VD"
       }
     ],

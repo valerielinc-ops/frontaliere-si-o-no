@@ -1,7 +1,7 @@
 {
   "key": "pkb-private-bank",
   "label": "PKB",
-  "generatedAt": "2026-12-28T22:51:20.479Z",
+  "generatedAt": "2026-12-29T10:52:49.381Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -25,12 +25,12 @@
   "written": 2,
   "newCount": 0,
   "updatedCount": 1,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 17674,
-  "avgDurationMs": 17674,
+  "durationMs": 15225,
+  "avgDurationMs": 15225,
   "durationHistory": [
-    17674
+    15225
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -49,13 +49,13 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-22T22:51:02.687Z",
+      "validThrough": "2027-03-22T10:52:34.301Z",
       "sector": "Banca e servizi finanziari",
       "role": "Contabilità/Banca/Finanza",
       "employmentType": "FULL_TIME",
       "source": "PKB Dedicated Parser (Arca24)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:51:02.687Z",
+      "crawledAt": "2026-12-29T10:52:34.301Z",
       "id": "pkb-private-bank-7b27f3102fe9",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-25T22:37:11.312Z",
@@ -79,52 +79,7 @@
       }
     }
   ],
-  "removedJobs": [
-    {
-      "title": "Junior Internal Auditor",
-      "company": "PKB Private Bank SA",
-      "companyKey": "pkb-private-bank",
-      "companyDomain": "pkb.ch",
-      "url": "https://careers.pkb.ch/job/view-job.php?id=32-junior-internal-auditor-lugano&language=it",
-      "slug": "junior-internal-auditor-pkb-private-bank-sa-lugano-b8c9808943",
-      "location": "Lugano",
-      "canton": "TI",
-      "country": "CH",
-      "postalCode": "6900",
-      "streetAddress": "Via Serafino Balestra 1",
-      "datePosted": "2026-12-22",
-      "postedDate": "2026-12-22",
-      "postingDateSource": "reported",
-      "validThrough": "2027-03-22T22:27:38.157Z",
-      "sector": "Banca e servizi finanziari",
-      "role": "Contabilità/Banca/Finanza",
-      "employmentType": "FULL_TIME",
-      "source": "PKB Dedicated Parser (Arca24)",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-27T22:27:38.157Z",
-      "id": "pkb-private-bank-20de5ad22f75",
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-25T22:37:11.312Z",
-      "category": "finance",
-      "experienceLevel": "junior",
-      "salaryMin": 48000,
-      "salaryMax": 102500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "applyUrl": "https://careers.pkb.ch/job/view-job.php?id=32-junior-internal-auditor-lugano&language=it",
-      "addressLocality": "Lugano",
-      "addressRegion": "TI",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "title": "Compliance Officer",
@@ -141,13 +96,13 @@
       "datePosted": "2026-10-23",
       "postedDate": "2026-10-23",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-27T22:51:02.960Z",
+      "validThrough": "2027-01-28T10:52:34.564Z",
       "sector": "Banca e servizi finanziari",
       "role": "Contabilità/Banca/Finanza",
       "employmentType": "FULL_TIME",
       "source": "PKB Dedicated Parser (Arca24)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:51:02.960Z",
+      "crawledAt": "2026-12-29T10:52:34.564Z",
       "id": "pkb-private-bank-861a521add1e",
       "firstSeenAt": "2026-10-23T09:46:10.994Z",
       "category": "finance",
@@ -170,5 +125,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }
