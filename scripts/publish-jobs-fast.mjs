@@ -1082,6 +1082,43 @@ export function isSameFastJobPage(live, rendered, expectedRelatedHrefs) {
   return comparison.relatedMatchesPlan && comparison.live === comparison.rendered;
 }
 
+export function dryRunParityStrategy(dryRun, adoptionEnabled) {
+  if (!dryRun) return "off";
+  return adoptionEnabled ? "adoption-proof" : "live-sample";
+}
+
+const dryRunParityPageKey = ({ locale, path }) => JSON.stringify([locale, path]);
+
+export function hasCompleteDryRunAdoptionProof(expectedPages, renderedPages, identicalPages) {
+  if (!expectedPages.length || expectedPages.length !== renderedPages.length) return false;
+  const expectedKeys = new Set(expectedPages.map(dryRunParityPageKey));
+  const renderedKeys = new Set(renderedPages.map(dryRunParityPageKey));
+  const identicalKeys = new Set(identicalPages.map(dryRunParityPageKey));
+  return expectedKeys.size === expectedPages.length &&
+    renderedKeys.size === renderedPages.length &&
+    identicalKeys.size === identicalPages.length &&
+    expectedKeys.size === renderedKeys.size &&
+    [...expectedKeys].every((key) => renderedKeys.has(key)) &&
+    renderedKeys.size === identicalKeys.size &&
+    [...renderedKeys].every((key) => identicalKeys.has(key)) &&
+    LOCALES.every((locale) =>
+      expectedPages.some((page) => page.locale === locale) &&
+      renderedPages.some((page) => page.locale === locale));
+}
+
+/** Select only an offer whose every locale page was already proved identical by adoption. */
+export function selectProvenDryRunParitySample(receipt, provenIds) {
+  for (const id of provenIds) {
+    if (LOCALES.every((locale) =>
+      receipt.pages.some((page) => page.id === id && page.locale === locale))) {
+      return { id };
+    }
+  }
+  throw new Error(
+    "[jobs-fast] dry-run adoption found no identical live offer for byte-parity sampling",
+  );
+}
+
 function describeFastJobPageDifference(live, rendered, expectedRelatedHrefs) {
   const comparison = normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs);
   let at = 0;
@@ -2647,8 +2684,10 @@ export async function runJobsFastPublish({
     routesForCandidate: fastLaneOfferRoutes(discoveredPagePlan),
   });
   discovered.length = 0;
+  const adoptionMode = liveAdoptionMode(process.env, { dryRun });
+  const parityStrategy = dryRunParityStrategy(dryRun, adoptionMode.enabled);
   let paritySample = null;
-  if (dryRun) {
+  if (parityStrategy === "live-sample") {
     paritySample = await selectLiveParitySample(
       validJobs,
       new Set([...pendingIds, ...waitingForCantonHandoff]),
@@ -2681,13 +2720,21 @@ export async function runJobsFastPublish({
       candidates.push(sample);
     }
   }
+  const adoptionCandidates = adoptionMode.enabled
+    ? selectAdoptionCandidates(ready, {
+        excludeIds: new Set(candidates.map((candidate) => candidate.id)),
+        pathsForId: (id) => (discoveredPagePlan.pagesById.get(id) || []).map((page) => page.path),
+      })
+    : [];
 
   const sitemapOnly = candidates.length === 0;
-  if (sitemapOnly && dryRun) {
+  if (sitemapOnly && parityStrategy === "adoption-proof" && adoptionCandidates.length === 0) {
     console.log(
-      `[jobs-fast] no pending active offers; candidates=${discoveredCount} dry_run=${dryRun}`,
+      `[jobs-fast] dry-run adoption has no candidate available to prove byte parity; candidates=${discoveredCount}`,
     );
-    return { outcome: "empty", offers: 0, pages: 0 };
+    throw new Error(
+      "[jobs-fast] dry-run adoption found no identical live offer for byte-parity sampling",
+    );
   }
   if (sitemapOnly) {
     console.log(
@@ -2721,13 +2768,8 @@ export async function runJobsFastPublish({
       });
     },
   });
-  const adoptionMode = liveAdoptionMode(process.env, { dryRun });
-  const adoptionCandidates = adoptionMode.enabled
-    ? selectAdoptionCandidates(ready, {
-        excludeIds: new Set(candidates.map((candidate) => candidate.id)),
-        pathsForId: (id) => (discoveredPagePlan.pagesById.get(id) || []).map((page) => page.path),
-      })
-    : [];
+  let dryRunAdoptionParity = null;
+  let finishDryRunAdoptionParityProof = null;
   const batchIds = candidates.map((candidate) => candidate.id);
   const heldResult = (outcome) => ({
     outcome, offers: 0, pages: 0,
@@ -2912,8 +2954,25 @@ export async function runJobsFastPublish({
             const offloaded = prepareOffloadedPages(rootDir, rendered.pages, adoptDist, path.join(tempDir, "adopt-stage"));
             const listed = extractSitemapUrls(listedJobsXml);
             const pagesById = Map.groupBy(rendered.pages, ({ id }) => id);
+            const identicalPagesById = new Map();
             // A few examples per run: without them a low match rate cannot be explained.
             let examples = 0;
+            const renderedForParity = { receipt: rendered, offloadedDist: offloaded };
+            finishDryRunAdoptionParityProof = () => {
+              const provenIds = adoptionCandidates
+                .filter(({ id }) => {
+                  const expectedPages = discoveredPagePlan.pagesById.get(id) || [];
+                  const renderedPages = pagesById.get(id) || [];
+                  const identicalPages = identicalPagesById.get(id) || [];
+                  return hasCompleteDryRunAdoptionProof(
+                    expectedPages,
+                    renderedPages,
+                    identicalPages,
+                  );
+                })
+                .map(({ id }) => id);
+              return { ...renderedForParity, provenIds };
+            };
             return {
               // All the pages a publish would write, or none.
               pagesForId: (id) => {
@@ -2933,6 +2992,11 @@ export async function runJobsFastPublish({
               samePage: (live, page) => {
                 const expected = fs.readFileSync(routeToDistFile(offloaded, page.path), "utf8");
                 const same = isSameFastJobPage(live, expected, page.relatedHrefs);
+                if (same) {
+                  const matchedPages = identicalPagesById.get(page.id) || [];
+                  matchedPages.push({ locale: page.locale, path: page.path });
+                  identicalPagesById.set(page.id, matchedPages);
+                }
                 if (!same && examples < 5) {
                   examples += 1;
                   console.log(`[jobs-fast] adoption differs path=${page.path} ${describeFastJobPageDifference(live, expected, page.relatedHrefs)}`);
@@ -2943,6 +3007,9 @@ export async function runJobsFastPublish({
             };
           },
         });
+        if (parityStrategy === "adoption-proof" && finishDryRunAdoptionParityProof) {
+          dryRunAdoptionParity = finishDryRunAdoptionParityProof();
+        }
         return adoption?.recorded || 0;
       } catch (error) {
         console.warn(`[jobs-fast] adoption pass failed: ${error?.message || error}`);
@@ -3011,7 +3078,26 @@ export async function runJobsFastPublish({
       await prepareHubUpdates();
       stampScopePages();
       await adoptLivePages();
-      await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
+      if (parityStrategy === "adoption-proof") {
+        if (!dryRunAdoptionParity) {
+          throw new Error(
+            "[jobs-fast] dry-run adoption produced no parity evidence; refusing byte-parity verification",
+          );
+        }
+        paritySample = selectProvenDryRunParitySample(
+          dryRunAdoptionParity.receipt,
+          dryRunAdoptionParity.provenIds,
+        );
+        await verifyDryRunParity(
+          dryRunAdoptionParity.receipt,
+          [paritySample.id],
+          paritySample,
+          dryRunAdoptionParity.offloadedDist,
+          tempDir,
+        );
+      } else {
+        await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
+      }
       console.log(
         `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
       );
