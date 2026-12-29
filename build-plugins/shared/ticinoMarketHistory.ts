@@ -24,6 +24,8 @@ export interface SnapshotRow {
   readonly employer?: string;
   readonly employerKey?: string;
   readonly city?: string;
+  /** Written since January 2027; older rows are placed by their town. */
+  readonly canton?: string;
   readonly role?: string;
 }
 
@@ -149,9 +151,12 @@ interface RawReading {
   readonly elsewhere: ReadonlySet<string>;
 }
 
-function toRawReading(snapshot: WeeklySnapshot, inTicino: (city: string) => boolean): RawReading | null {
+function toRawReading(
+  snapshot: Pick<WeeklySnapshot, 'jobs'> & { readonly generatedAt?: string },
+  inTicino: (city: string, canton?: string) => boolean,
+): RawReading | null {
   const takenOn = String(snapshot?.generatedAt ?? '').slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(takenOn) || !Array.isArray(snapshot.jobs)) return null;
+  if (!Array.isArray(snapshot?.jobs)) return null;
   const isEvidence = takenOn >= PLACES_FIXED_ON && takenOn <= PLACES_EVIDENCE_END;
   const seen = new Set<string>();
   const ticino: Array<Posting & { key: string }> = [];
@@ -165,7 +170,7 @@ function toRawReading(snapshot: WeeklySnapshot, inTicino: (city: string) => bool
     const key = String(row.employerKey || fold(employer));
     totals.set(key, (totals.get(key) ?? 0) + 1);
     const city = String(row.city ?? '').trim();
-    if (inTicino(city)) ticino.push({ slug, employer, city, role: String(row.role ?? '').trim(), key });
+    if (inTicino(city, row.canton)) ticino.push({ slug, employer, city, role: String(row.role ?? '').trim(), key });
     else if (isEvidence) elsewhere.add(slug);
   }
   return { takenOn, ticino, totals, elsewhere };
@@ -272,14 +277,47 @@ export function countEmployers(postings: Iterable<Posting>): number {
 }
 
 export function buildTicinoMarketHistory(snapshots: Iterable<WeeklySnapshot>): TicinoMarketHistory {
-  const inTicino = createTicinoTest();
+  const isTown = createTicinoTest();
+  const inTicino = (city: string): boolean => isTown(city);
   const raw: RawReading[] = [];
   for (const snapshot of snapshots) {
     const reading = toRawReading(snapshot, inTicino);
-    if (reading) raw.push(reading);
+    if (reading && /^\d{4}-\d{2}-\d{2}$/.test(reading.takenOn)) raw.push(reading);
   }
   raw.sort((a, b) => a.takenOn.localeCompare(b.takenOn));
   return toReadings(withoutIsolatedReadings(withoutMisplacedAds(raw)));
+}
+
+/**
+ * The same weekly snapshots with only the ads in Ticino: each ad once, and
+ * without the ones a crawler default had put there.
+ *
+ * A row says its canton since January 2027. Older rows have a town only: the
+ * hamlets missing from the municipality list are placed like the ads that name
+ * them today, so an employer in Bironico does not look new every week.
+ */
+export function ticinoSnapshots<S extends { readonly generatedAt?: string; readonly jobs: ReadonlyArray<SnapshotRow> }>(
+  snapshots: ReadonlyArray<S>,
+  jobsToday: ReadonlyArray<{ canton?: string; addressLocality?: string; location?: string }>,
+): S[] {
+  const hamlets = new Map<string, string | null>();
+  for (const job of jobsToday) {
+    const town = String(job.addressLocality || job.location || '').trim();
+    const canton = job.canton ? resolveKnownJobCanton({ canton: job.canton }) : null;
+    if (!town || !canton || /\b(ticino|tessin)\b/i.test(town)) continue;
+    const known = hamlets.get(town);
+    hamlets.set(town, known === undefined || known === canton ? canton : null);
+  }
+  const isTown = createTicinoTest();
+  const inTicino = (city: string, canton?: string): boolean =>
+    canton ? resolveKnownJobCanton({ canton }) === 'TI' : isTown(city) || hamlets.get(city) === 'TI';
+  const readings = withoutMisplacedAds(snapshots.map((snapshot) =>
+    toRawReading(snapshot, inTicino) ?? { takenOn: '', ticino: [], totals: new Map(), elsewhere: new Set() }));
+  return snapshots.map((snapshot, i) => {
+    const kept = new Set(readings[i].ticino.map((posting) => posting.slug));
+    // `delete` keeps the first row of a repeated slug, as the reading does.
+    return { ...snapshot, jobs: snapshot.jobs.filter((row) => kept.delete(String(row?.slug ?? ''))) };
+  });
 }
 
 /** Weekly snapshots of the repository, one parsed file at a time (13 MB each). */
