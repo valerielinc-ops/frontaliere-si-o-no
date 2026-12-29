@@ -98,6 +98,36 @@ it('redacts the same private number in translations and preserves office and amb
   expect(stored.descriptionByLocale.it).toBe(repeatedCopy);
 });
 
+it('preserves an earlier office sentence and counts duplicate numbers before redaction', () => {
+  const international = '+41 (0)79 000 00 01';
+  const [stored] = stripStoredPersonalJobContacts([{
+    description: `${jobBody} Mira Beispiel, Leitung Pflege: Tel. ${personal}.`,
+    descriptionByLocale: {
+      en: `${jobBody} Reception: ${office}. Mira Example can help. Phone: ${international}.`,
+      fr: `${jobBody} Ms. Mira Example, Phone: ${personal}; Other enquiries: ${international}.`,
+      it: `${jobBody} Reception: Tel. ${international}.`,
+    },
+  }]);
+  expect(stored.descriptionByLocale.en).toContain(`Reception: ${office}.`);
+  expect(stored.descriptionByLocale.en).not.toContain(international);
+  expect(stored.descriptionByLocale.fr).not.toContain(personal);
+  expect(stored.descriptionByLocale.fr).toContain(`Other enquiries: ${international}.`);
+  expect(stored.descriptionByLocale.it).toContain(international);
+});
+
+it('uses the German locale for attribution when the legacy source is empty', () => {
+  const [stored] = stripStoredPersonalJobContacts([{
+    description: '',
+    descriptionByLocale: {
+      de: `${jobBody} Mira Beispiel, Leitung Pflege: Tel. ${personal}.`,
+      en: `${jobBody} Reach us on ${personal}.`,
+    },
+  }]);
+  expect(stored.description).toBe('');
+  expect(stored.descriptionByLocale.de).not.toContain(personal);
+  expect(stored.descriptionByLocale.en).not.toContain(personal);
+});
+
 it('redacts an under-floor contact without making its stored source publishable', () => {
   const number = personal.replace(/ /g, '');
   const contact = `Mira Beispiel, Leitung Pflege: Tel. ${number}.`;

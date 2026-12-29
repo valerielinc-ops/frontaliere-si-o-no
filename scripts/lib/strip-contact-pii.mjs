@@ -38,7 +38,7 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 // equivalent) is specific enough that 4-digit postal codes (6500), years (2026)
 // and salary figures (7500) do not match.
 const SWISS_PHONE_RX =
-  /(?:\+41[\s./-]?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
+  /(?:\+41[\s./-]?(?:\(0\)[ \t]?)?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
 
 // A phone parenthetical: a telephone label with a number behind it, either a full
 // one (seven digits or more) or a short extension right after a «tel.» label.
@@ -361,7 +361,7 @@ function isPersonalPhonePrefix(prefix) {
 }
 
 function phoneKey(phone) {
-  return phone.replace(/\D/gu, '').replace(/^41(?=\d{9}$)/u, '0');
+  return phone.replace(/\D/gu, '').replace(/^410?(?=\d{9}$)/u, '0');
 }
 
 function uniquePersonalPhones(text) {
@@ -380,21 +380,36 @@ function uniquePersonalPhones(text) {
 
 const LOCAL_OFFICE_CUE_RX = /\b(?:centrale|centralino|reception|réception|secrétariat|segreteria|accueil|switchboard|front desk|office|zentrale|empfang|sekretariat|geschäftsstelle|büro)\b/iu;
 
+// A sentence stop separates contact clauses. Titles, initials and phone
+// labels can contain a period within a single clause.
+function localContactClause(prefix) {
+  const clause = prefix.split(/[!?;\n]/u).at(-1);
+  let start = 0;
+  for (const stop of clause.matchAll(/\.(?=[ \t]+\p{Lu})/gu)) {
+    if (/(?:^|[^\p{L}])(?:\p{Lu}|tel|dr|mr|mrs|ms|mme|prof|ext)$/iu.test(clause.slice(0, stop.index))) continue;
+    start = stop.index + 1;
+  }
+  return clause.slice(start);
+}
+
 function stripTranslatedPersonalPhones(text, phoneKeys, lang) {
-  if (phoneKeys.size === 0) return text;
+  if (phoneKeys.size === 0) return stripPersonalJobContacts(text, lang);
   const counts = new Map();
   for (const [phone] of text.matchAll(SWISS_PHONE_RX)) {
     const key = phoneKey(phone);
     counts.set(key, (counts.get(key) || 0) + 1);
   }
-  const placeholder = meetsSourceBodyFloor(text) ? PHONE_PLACEHOLDER[lang] || PHONE_PLACEHOLDER.de : '—';
-  return text.replace(SWISS_PHONE_RX, (phone, offset) => {
+  const hasSourceBody = meetsSourceBodyFloor(text);
+  const placeholder = hasSourceBody ? PHONE_PLACEHOLDER[lang] || PHONE_PLACEHOLDER.de : '—';
+  const redacted = text.replace(SWISS_PHONE_RX, (phone, offset) => {
+    const prefix = text.slice(Math.max(0, offset - 140), offset);
     const key = phoneKey(phone);
-    if (!phoneKeys.has(key) || counts.get(key) !== 1) return phone;
-    const local = text.slice(Math.max(0, offset - 75), offset).split(/[!?;\n]/u).at(-1);
-    if (LOCAL_OFFICE_CUE_RX.test(local)) return phone;
-    return /\s$/u.test(local) ? placeholder : ` ${placeholder}`;
+    const fromSource = phoneKeys.has(key) && counts.get(key) === 1
+      && !LOCAL_OFFICE_CUE_RX.test(localContactClause(prefix));
+    if (!isPersonalPhonePrefix(prefix) && !fromSource) return phone;
+    return /\s$/u.test(prefix) ? placeholder : ` ${placeholder}`;
   });
+  return hasSourceBody ? stripPersonEmails(redacted, lang) : redactPersonEmails(redacted, '—');
 }
 
 export function stripPersonalJobContacts(text, lang = 'de') {
@@ -413,7 +428,8 @@ export function stripStoredPersonalJobContacts(jobs) {
 function repairStoredPersonalJobContacts(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return false;
   let changed = false;
-  const personalPhones = typeof job.description === 'string' ? uniquePersonalPhones(job.description) : new Set();
+  const primary = typeof job.description === 'string' && job.description.trim() ? job.description : job.descriptionByLocale?.de;
+  const personalPhones = typeof primary === 'string' ? uniquePersonalPhones(primary) : new Set();
   if (typeof job.description === 'string') {
     const description = stripPersonalJobContacts(job.description, job.sourceLang);
     changed = description !== job.description;
@@ -423,7 +439,7 @@ function repairStoredPersonalJobContacts(job) {
   if (!descriptions || typeof descriptions !== 'object') return changed;
   for (const [locale, text] of Object.entries(descriptions)) {
     if (typeof text !== 'string') continue;
-    const description = stripTranslatedPersonalPhones(stripPersonalJobContacts(text, locale), personalPhones, locale);
+    const description = stripTranslatedPersonalPhones(text, personalPhones, locale);
     if (description !== text) {
       job.descriptionByLocale[locale] = description;
       changed = true;
