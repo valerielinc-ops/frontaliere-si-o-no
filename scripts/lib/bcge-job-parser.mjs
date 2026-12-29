@@ -26,6 +26,7 @@ export const BCGE_EMPLOYER = Object.freeze({
   postalCode: '1204',
   streetAddress: 'Quai de l’Ile 17',
   origins: [ORIGIN],
+  // locale-segment-ok: the bank's own vacancy route, published in French only
   urlPrefixes: [`${ORIGIN}/fr/nos-offres/`],
 });
 export const { isCompanyJob: isBcgeJob, isTrustedDomain: isBcgeTrustedDomain } = publicEmployerMatchers(BCGE_EMPLOYER);
