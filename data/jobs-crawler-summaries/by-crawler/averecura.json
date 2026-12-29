@@ -1,7 +1,7 @@
 {
   "key": "averecura",
   "label": "averecura",
-  "generatedAt": "2026-12-29T10:05:13.153Z",
+  "generatedAt": "2026-12-29T22:11:15.499Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9998,
-  "avgDurationMs": 9998,
+  "durationMs": 10090,
+  "avgDurationMs": 10090,
   "durationHistory": [
-    9998
+    10090
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://app.reflinejobs.io/3034/0072/index.html",
       "source": "averecura Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:05:03.849Z",
+      "crawledAt": "2026-12-29T22:11:06.101Z",
       "addressLocality": "Gossau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:05:03.849Z",
+      "validThrough": "2027-01-28T22:11:06.101Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }

@@ -1,16 +1,16 @@
 {
   "key": "grace-la-margna",
   "label": "grace",
-  "generatedAt": "2026-12-29T09:48:44.606Z",
+  "generatedAt": "2026-12-29T21:53:11.740Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 798,
-  "avgDurationMs": 798,
+  "durationMs": 873,
+  "avgDurationMs": 873,
   "durationHistory": [
-    798
+    873
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,9 +39,9 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-22T09:48:43.394Z",
+      "validThrough": "2027-03-22T21:53:10.521Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-29T09:48:43.394Z",
+      "crawledAt": "2026-12-29T21:53:10.521Z",
       "id": "grace-la-margna-27dff5e1a0e2",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -61,5 +61,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }

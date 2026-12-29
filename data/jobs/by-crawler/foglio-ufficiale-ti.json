@@ -1,7 +1,7 @@
 {
   "crawlerKey": "foglio-ufficiale-ti",
-  "assembledAt": "2026-12-29T10:05:27.073Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-29T22:11:28.936Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "foglio-ufficiale-ti-5b92bd56-74bf-4fb9-bff3-fa493e8af298",
@@ -26,7 +26,7 @@
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/5b92bd56-74bf-4fb9-bff3-fa493e8af298/pdf\n\nConcorso per la nomina o l'incarico di funzionari/e presso l'Amministrazione cantonale Compiti, requisiti e condizioni di partecipazione sono consultabili sul sito www.ti.ch/concorsi . Le candidature vanno inoltrate unicamente on-line, altre forme di candidature non saranno ritenute valide.\n\n50%\n\nAmministrazione cantonale\n\nPsicologo/a I oppure Psicologo/a II presso l’Organizzazione sociopsichiatrica cantonale (OSC), Servizio medico psicologico (SMP) (concorso n. 187/26)",
         "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/5b92bd56-74bfb9-bff3-fa493e8af298/pdf\n\nCompetition for the appointment or appointment of officials at the cantonal administration Tasks, requirements and conditions of participation can be consulted on www.ti.ch/concourses . Applications should only be submitted online, other forms of application will not be considered valid.\n\n50%\n\nCantonal administration\n\nPsychologist/s I or Psychologist/s II at the cantonal sociopsychiatric Organization (OSC), Psychological Medical Service (SMP) (Address No 187/26)",
-        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/5b92bd56-74bfb9-bff3-fa493e8af298/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n50%\n\nKantonsverwaltung\n\nPsychologe/s I oder Psychologe/s II bei der kantonalen soziopsychiatrischen Organisation (OSC), Psychologischer Medizinischer Dienst (SMP) (Adresse Nr. 187/26)",
+        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/5b92bd56-74bfb9-bff3-fa493e8af298/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung \n• Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n50%\n\nKantonsverwaltung\n\nPsychologe/s I oder Psychologe/s II bei der kantonalen soziopsychiatrischen Organisation (OSC), Psychologischer Medizinischer Dienst (SMP) (Adresse Nr. 187/26)",
         "fr": "PDF officiel signé: https://www.amtsblattportal.ch/api/v1/publications/5b92bd56-74bfb9-bff3-fa493e8af298/pdf\n\nConcours de nomination ou de nomination de fonctionnaires à l'administration cantonale Les tâches, exigences et conditions de participation peuvent être consultées sur le site www.ti.ch/courses. Les demandes ne devraient être présentées qu'en ligne, d'autres formes de demande ne seront pas considérées comme valides.\n\n50%\n\nAdministration cantonale\n\nPsychologues I ou Psychologues II de l'Organisation sociopsychiatrique cantonale (OSC), Service de médecine psychologique (SMP) (Adresse n° 187/26)"
       },
       "location": "Amministrazione cantonale",
@@ -46,7 +46,22 @@
       "datePosted": "2026-12-29T00:00:00.000Z",
       "postedDate": "2026-12-29T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
+      ],
+      "firstSeenAt": "2026-12-29T10:05:14.216Z",
       "category": "health",
       "salaryMin": 34800,
       "salaryMax": 49500,
@@ -65,20 +80,8 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:05:14.216Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T10:05:14.216Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-psicologo-a-i-oppure-psicologo-a-ii-presso-l-organizzazione"
-        ]
-      }
+      "validThrough": "2027-03-29T22:11:17.467Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-b5d59f85-77ed-4487-92b0-190383768d75",
@@ -125,7 +128,7 @@
       "datePosted": "2026-12-24T00:00:00.000Z",
       "postedDate": "2026-12-24T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
       ],
@@ -206,7 +209,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
       ],
@@ -285,7 +288,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
       ],
@@ -364,7 +367,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
       ],
@@ -443,7 +446,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
       ],
@@ -523,7 +526,7 @@
       "datePosted": "2026-12-22T00:00:00.000Z",
       "postedDate": "2026-12-22T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
       ],
@@ -557,7 +560,7 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:05:14.216Z",
+      "validThrough": "2027-03-22T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -603,7 +606,7 @@
       "datePosted": "2026-12-21T00:00:00.000Z",
       "postedDate": "2026-12-21T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "experienceLevel": "mid",
@@ -623,7 +626,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:05:14.216Z",
+      "validThrough": "2027-03-21T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -666,13 +669,15 @@
       "validThrough": "2027-01-22T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/a79965aa-d316-40f9-8e72-d7d4f634c483/pdf",
+      "applyUrl": "https://concorsi.minusio.ch/index.php?MasterId=g1_10615&id_item=10615&lng=1&node=617&rif=0c8a3fb56e",
+      "officialApplicationEvidenceId": "a79965aa-d316-40f9-8e72-d7d4f634c483",
       "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004791; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-18T00:00:00.000Z",
       "postedDate": "2026-12-18T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -735,7 +740,7 @@
       "datePosted": "2026-12-18T00:00:00.000Z",
       "postedDate": "2026-12-18T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
       ],
@@ -769,7 +774,7 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:05:14.216Z",
+      "validThrough": "2027-03-18T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -813,7 +818,7 @@
       "datePosted": "2026-12-15T00:00:00.000Z",
       "postedDate": "2026-12-15T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
       ],
@@ -891,7 +896,7 @@
       "datePosted": "2026-12-11T00:00:00.000Z",
       "postedDate": "2026-12-11T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
@@ -955,7 +960,7 @@
       "datePosted": "2026-12-10T00:00:00.000Z",
       "postedDate": "2026-12-10T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
       ],
@@ -1037,7 +1042,7 @@
       "datePosted": "2026-12-09T00:00:00.000Z",
       "postedDate": "2026-12-09T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -1102,7 +1107,7 @@
       "datePosted": "2026-12-07T00:00:00.000Z",
       "postedDate": "2026-12-07T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
       ],
@@ -1137,7 +1142,7 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:05:14.216Z",
+      "validThrough": "2027-03-07T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1179,7 +1184,7 @@
       "datePosted": "2026-12-07T00:00:00.000Z",
       "postedDate": "2026-12-07T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
       ],
@@ -1214,7 +1219,7 @@
       "postalCode": "6500",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:05:14.216Z",
+      "validThrough": "2027-03-07T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1262,7 +1267,7 @@
       "datePosted": "2026-12-04T00:00:00.000Z",
       "postedDate": "2026-12-04T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
@@ -1326,7 +1331,7 @@
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-capo-servizio-i-a-tempo-pieno-100-presso-l-ufficio-per-la"
       ],
@@ -1361,7 +1366,7 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:05:14.216Z",
+      "validThrough": "2027-03-01T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1404,7 +1409,7 @@
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
       ],
@@ -1437,7 +1442,7 @@
       "employmentType": "FULL_TIME",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:05:14.216Z",
+      "validThrough": "2027-03-01T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1488,7 @@
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
       ],
@@ -1516,7 +1521,7 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:05:14.216Z",
+      "validThrough": "2027-03-01T22:11:17.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1564,7 +1569,7 @@
       "datePosted": "2026-11-30T00:00:00.000Z",
       "postedDate": "2026-11-30T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
       ],
@@ -1641,7 +1646,7 @@
       "datePosted": "2026-11-26T00:00:00.000Z",
       "postedDate": "2026-11-26T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
       ],
@@ -1721,7 +1726,7 @@
       "datePosted": "2026-10-23T00:00:00.000Z",
       "postedDate": "2026-10-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
       ],
@@ -1790,7 +1795,7 @@
       "addressLocality": "Locarno",
       "postalCode": "6600",
       "deadline": "2027-12-31",
-      "validThrough": "2027-01-28T10:05:14.216Z",
+      "validThrough": "2027-01-28T22:11:17.467Z",
       "validThroughSource": "last-observed-window",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/a176039f-afb2-412c-aa1d-b0c2fd100a4e/pdf",
       "officialNoticeApplicationDelivery": "electronically",
@@ -1799,7 +1804,7 @@
       "datePosted": "2026-10-19T00:00:00.000Z",
       "postedDate": "2026-10-19T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
       ],
@@ -1875,7 +1880,7 @@
       "datePosted": "2026-08-11T00:00:00.000Z",
       "postedDate": "2026-08-11T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "classifierHints": {
@@ -1943,7 +1948,7 @@
       "datePosted": "2026-01-09T00:00:00.000Z",
       "postedDate": "2026-01-09T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-29T10:05:14.216Z",
+      "crawledAt": "2026-12-29T22:11:17.467Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di",
         "arbeitsankundigung-fur-die-einstellung-von-personal-bei-den-sozialinstituten-der-gemeinde-chiasso-comune-di-chiasso-6830"
