@@ -101,6 +101,11 @@ export interface JobRecencyLandingModel {
    */
   addedJobs: RecencyCompactJobLink[];
   /**
+   * The part of the same 72-hour list whose workplace is outside `scopeCanton`.
+   * Kept apart so that a reader of the Ticino page meets the Ticino rows first.
+   */
+  addedOtherCantonJobs: RecencyCompactJobLink[];
+  /**
    * Window jobs of OTHER cantons than the one the hub is about (only when the
    * builder got `scopeCanton`). They are not part of `totalJobs`, the title,
    * the cards or the JSON-LD: the page links them from a separate section so
@@ -658,6 +663,7 @@ export function buildJobRecencyLandingModel(options: {
   // pages and never repeats a URL the hub already shows.
   const maxAddedJobs = Math.max(0, options.maxAddedJobs ?? 0);
   const addedJobs: RecencyCompactJobLink[] = [];
+  const addedOtherCantonJobs: RecencyCompactJobLink[] = [];
   // Fail closed: without an admission gate nothing proves a candidate is a
   // canonical, indexable page, so the section stays empty.
   if (maxAddedJobs > 0 && options.isLinkable) {
@@ -676,10 +682,11 @@ export function buildJobRecencyLandingModel(options: {
     // is deterministic whatever the dataset order.
     candidates.sort((a, b) => b.ms - a.ms || a.href.localeCompare(b.href));
     for (const { job, href } of candidates) {
-      if (addedJobs.length >= maxAddedJobs) break;
+      if (addedJobs.length + addedOtherCantonJobs.length >= maxAddedJobs) break;
       if (linkedHrefs.has(href)) continue;
       linkedHrefs.add(href);
-      addedJobs.push(budgetRow(compactLinkFor(job)));
+      // One newest-first pass over both lists: cap and language links stay as they were.
+      (inScope(job) ? addedJobs : addedOtherCantonJobs).push(budgetRow(compactLinkFor(job)));
     }
   }
 
@@ -787,6 +794,7 @@ export function buildJobRecencyLandingModel(options: {
     jobs,
     moreJobs,
     addedJobs,
+    addedOtherCantonJobs,
     otherCantonJobs,
     faq: copy.faq,
   };

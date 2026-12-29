@@ -269,6 +269,26 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
     expect(backward.addedJobs).toEqual(forward.addedJobs);
   });
 
+  it('with a scope canton the rows of the other cantons go to their own list, under one shared cap', () => {
+    const jobs = [
+      observed('davos', 1, { canton: 'GR', location: 'Davos' }),
+      observed('lugano', 2),
+      observed('sion', 3, { canton: 'VS', location: 'Sion' }),
+      observed('locarno', 4, { location: 'Locarno' }),
+    ];
+    const build = (maxAddedJobs: number) => buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs, scopeCanton: 'TI', ...ADMIT_ALL }));
+    const model = build(10);
+    expect(model.addedJobs.map((j) => j.href)).toEqual(['lugano', 'locarno'].map((s) => hrefOf('it', s)));
+    expect(model.addedOtherCantonJobs).toHaveLength(2);
+    expect(model.addedOtherCantonJobs.map((j) => j.location)).toEqual(['Davos', 'Sion']);
+    // Newest first across both lists: the cap keeps the same postings as before the split.
+    const capped = build(3);
+    expect([...capped.addedJobs, ...capped.addedOtherCantonJobs].map((j) => j.location).sort()).toEqual(['Davos', 'Lugano', 'Sion']);
+    const unscoped = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    expect(unscoped.addedJobs).toHaveLength(4);
+    expect(unscoped.addedOtherCantonJobs).toEqual([]);
+  });
+
   it('does not feed the publication surfaces: count, title, description and datePosted are unchanged', () => {
     const base = [job('riportato', 2), job('altro', 10)];
     const withObserved = [...base, observed('visto-1', 1), observed('visto-2', 2)];
@@ -796,6 +816,23 @@ describe('static rendering of the recency hubs', () => {
     // The observed posting stays out of the structured data.
     const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
     expect(jsonLd).not.toContain('visto-ok');
+  });
+
+  it.each(LOCALES)('%s: a posting added outside Ticino is listed after the Ticino ones, under its own heading', async (locale) => {
+    const seen = [observed('visto-coira', 1, { canton: 'GR', location: 'Chur' }), observed('visto-lugano', 2)];
+    fixture.writeJobs([job('riportato', 1), ...seen]);
+    setActiveJobSitemapLocs({ has: () => true } as unknown as Set<string>);
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
+    const html = read(locale, variantSlug);
+    const section = (marker: string) => new RegExp(`<section[^>]*${marker}[^>]*>[\\s\\S]*?</section>`).exec(html)?.[0] ?? '';
+    const ticino = section('data-recency-added-jobs');
+    const others = section('data-recency-added-other-cantons');
+    expect(ticino).toContain('visto-lugano');
+    expect(ticino).not.toContain('visto-coira');
+    expect(others).toContain('visto-coira');
+    expect(others).toContain({ it: 'Aggiunti di recente in altri cantoni', en: 'Recently added in other cantons', de: 'Kürzlich in anderen Kantonen hinzugefügt', fr: 'Récemment ajoutées dans d’autres cantons' }[locale]);
+    expect(html.indexOf(ticino)).toBeLessThan(html.indexOf(others));
   });
 
   it('with no registry (no admission gate) no first-seen posting is linked from any hub', async () => {
