@@ -1,5 +1,17 @@
+import type { CandidateEntry } from './relatedSearchClustersData';
 import type { Locale } from '../services/i18n';
 import type { SectorHubKey } from './shared/jobSectorPaths';
+
+// Keep this previously searched URL in the build even when the title audit
+// produces only other word orders. Live matching and demand still decide SEO.
+const CARE_ASSISTANT_SLUG = 'ricerca-assistente-di-cura-offerte-di-lavoro';
+export const RELATED_SEARCH_CLUSTER_FLOOR_FILL_SEEDS: readonly CandidateEntry[] = [{
+  locale: 'it',
+  slug: CARE_ASSISTANT_SLUG,
+  sampleTerms: ['Assistente di cura'],
+  jobCount: 0,
+  editorialCollision: null,
+}];
 
 const FLOOR_FILL_SECTOR_BY_CLUSTER: Readonly<Record<string, SectorHubKey>> = {
   'it::ricerca-offerte-lavoro-insegnante-italiano-e-h-d': 'educatori',
@@ -8,7 +20,7 @@ const FLOOR_FILL_SECTOR_BY_CLUSTER: Readonly<Record<string, SectorHubKey>> = {
   'it::ricerca-tecnico-biomedico-50': 'farmaceutica',
   'it::ricerca-biblioteche-lugano': 'scuola',
   'it::ricerca-massaggiatrice-medica-massaggiatore-medico': 'fisioterapisti',
-  'it::ricerca-assistente-di-cura-offerte-di-lavoro': 'oss',
+  [`it::${CARE_ASSISTANT_SLUG}`]: 'oss',
   'it::ricerca-junior-legale-lugano': 'avvocati',
   'it::ricerca-knx': 'elettricisti',
   'it::ricerca-offerte-lavoro-meccanico-di-mezzi-pesanti': 'meccanici',

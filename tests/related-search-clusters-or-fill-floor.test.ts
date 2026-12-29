@@ -23,6 +23,8 @@ import {
   buildClusterContext,
   buildClusterContextFromSummary,
   buildRelatedSearchClusterFloorFillSection,
+  decideClusterEmission,
+  filterAndDedupeCandidates,
   isClusterBelowFloor,
 } from '../build-plugins/relatedSearchClustersPlugin';
 import {
@@ -222,6 +224,74 @@ describe('related-search same-sector floor fill', () => {
     })!;
 
     expect(isClusterBelowFloor(summarized, undefined)).toBe(false);
+  });
+
+  it('uses the active English sitemap rows for both the owner and a foreign shard', () => {
+    const candidate: CandidateEntry = {
+      ...makeCandidate('Radiology Specialist in Breast Imaging'),
+      slug: 'search-radiology-specialist-in-breast-imaging',
+      locale: 'en',
+    };
+    const jobs: RawJob[] = [
+      { id: 'radiology', title: 'Radiology Specialist in Breast Imaging', canton: 'TI', slug: 'radiology' },
+      ...[1, 2, 3, 4, 5].map((n) => ({
+        id: `doctor-${n}`, title: 'Medico specialista', canton: 'TI', slug: `doctor-${n}`,
+        titleByLocale: { it: 'Medico specialista', en: 'Specialist doctor' },
+      })),
+    ];
+    const activeJobSitemapLocs = new Set(jobs.slice(0, 5).map((job) => (
+      `${BASE_URL}${buildCanonicalJobDetailPath('en', job, job.slug!)}`
+    )));
+    const index = new TokenIndex(jobs);
+    const prep = buildClusterContext(candidate, index, jobs, {
+      activeJobSitemapLocs: new Set(),
+      captureFloorFillMatches: true,
+      retainMatchingJobs: false,
+    })!;
+    const owner = buildClusterContext(candidate, index, jobs, { activeJobSitemapLocs })!;
+    const foreign = buildClusterContextFromSummary(candidate, {
+      ...prep,
+      key: `en::${candidate.slug}`,
+    }, { jobs, activeJobSitemapLocs })!;
+
+    expect(prep.floorFillJobCount).toBe(0);
+    expect(prep.floorFillMatchIndexes).toEqual([0]);
+    expect(owner.floorFillJobCount).toBe(4);
+    expect(foreign.floorFillJobCount).toBe(owner.floorFillJobCount);
+    for (const ctx of [owner, foreign]) {
+      const decision = decideClusterEmission({
+        ctx, locale: 'en', enriched: undefined, indexedClusterUrlsByKey: new Map(),
+        trafficFilter: { decideMulti: () => ({ action: 'full', reason: 'has-traffic' }) },
+        demand: { active: false, hasImpressions: () => false },
+      });
+      expect(decision.noindex).toBe(false);
+      expect(decision.sitemapEligible).toBe(true);
+    }
+  });
+
+  it('builds the missing care-assistant route and still requires jobs and own demand', () => {
+    const slug = 'ricerca-assistente-di-cura-offerte-di-lavoro';
+    const candidate = filterAndDedupeCandidates([]).find((entry) => entry.slug === slug)!;
+    const jobs: RawJob[] = Array.from({ length: 5 }, (_, n) => ({
+      id: `care-${n}`, title: 'Assistente di cura', canton: 'TI', slug: `care-${n}`,
+    }));
+    const legacyPath = `/cerca-lavoro-ticino/${slug}/`;
+    const decide = (rows: RawJob[], hasImpressions: (paths: readonly string[]) => boolean) => (
+      decideClusterEmission({
+        ctx: buildClusterContext(candidate, new TokenIndex(rows), rows)!,
+        locale: 'it', enriched: undefined, indexedClusterUrlsByKey: new Map(),
+        trafficFilter: { decideMulti: () => ({ action: 'full', reason: 'has-traffic' }) },
+        demand: { active: true, hasImpressions },
+      })
+    );
+
+    expect(decide(jobs, (paths) => paths.includes(legacyPath))).toMatchObject({
+      urlPath: `/cerca-lavoro-svizzera/${slug}/`, noindex: false, sitemapEligible: true,
+    });
+    expect(decide([], () => true)).toMatchObject({ belowFloor: true, noindex: true, sitemapEligible: false });
+    expect(decide(jobs, () => false)).toMatchObject({
+      belowFloor: false, demandReason: 'no-gsc-impressions-90d', noindex: true, sitemapEligible: false,
+    });
   });
 
   it('renders localized same-sector links with the expected heading', () => {

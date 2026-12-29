@@ -135,8 +135,10 @@ import {
 import { splitClusterTokens } from './shared/clusterQueryTokens';
 import { recoverLocalSectorJobs } from './shared/cantonSectorFallback';
 import {
+  getRelatedSearchClusterFloorFillEntries,
   getRelatedSearchClusterFloorFillSector,
   RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS,
+  RELATED_SEARCH_CLUSTER_FLOOR_FILL_SEEDS,
 } from './relatedSearchClusterFloorFill';
 import type { SectorHubKey } from './shared/jobSectorPaths';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
@@ -630,7 +632,8 @@ const CACHE_KEY_INPUTS = [
 // the host on every run since 2026-07-07.)
 // v15: floor-fill jobs must have an active localized detail URL before they
 // can affect rendered output or the cluster indexability floor.
-const CACHE_VERSION = 'v15';
+// v16: admit the curated care-assistant route and recompute floor fill from the job allowlist.
+const CACHE_VERSION = 'v16';
 
 // `SITEMAP_SHARD_CAP` and `padShardIndex` are imported from
 // scripts/lib/sitemap-limits.mjs — see that module for why 39,000 and not
@@ -1048,6 +1051,7 @@ function loadRelatedSearchClusterSummary(
   }
 
   const candidateKeys = new Set(candidates.map((candidate) => `${candidate.locale}::${candidate.slug}`));
+  const floorFillKeys = new Set(getRelatedSearchClusterFloorFillEntries().map(([key]) => key));
   const index = new Map<string, RelatedSearchClusterSummaryEntry | null>();
   for (const entry of raw.entries) {
     if (
@@ -1060,6 +1064,10 @@ function loadRelatedSearchClusterSummary(
       || entry.matchingJobCount < 0
       || !Number.isInteger(entry.floorFillJobCount)
       || entry.floorFillJobCount < 0
+      || (floorFillKeys.has(entry.key) && entry.matchingJobCount < RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS
+        && (!Array.isArray(entry.floorFillMatchIndexes)
+          || entry.floorFillMatchIndexes.length !== entry.matchingJobCount
+          || !entry.floorFillMatchIndexes.every((index) => Number.isInteger(index) && index >= 0 && index < jobs.length)))
       || typeof entry.legacyCantonGroup !== 'string'
       || index.has(entry.key)
     ) {
@@ -1266,6 +1274,7 @@ interface ClusterContext {
   floorFillJobs: RawJob[];
   /** Count of same-sector rows used by the shared indexability decision. */
   floorFillJobCount: number;
+  floorFillMatchIndexes?: number[];
   topCompanies: string[];
   /** The canonical URL is in the first-seen ledger: it was indexable before. */
   reachedSitemap?: boolean;
@@ -1416,6 +1425,8 @@ export interface ClusterContextBuildOptions {
   readonly stopWhenAtLeast?: number;
   /** Keep the matching rows for rendering; false is for metadata-only shard contexts. */
   readonly retainMatchingJobs?: boolean;
+  /** Prep shares the job order with each shard, so it can send just the positions. */
+  readonly captureFloorFillMatches?: boolean;
   /** Restrict floor-fill rows to the active detail URLs that the renderer can link. */
   readonly activeJobSitemapLocs?: ReadonlySet<string> | null;
 }
@@ -2142,7 +2153,7 @@ function lowerBound(sorted: readonly string[], value: string): number {
   return lo;
 }
 
-function filterAndDedupeCandidates(all: CandidateEntry[]): CandidateEntry[] {
+export function filterAndDedupeCandidates(all: CandidateEntry[]): CandidateEntry[] {
   const passing = all.filter((c) =>
     c.jobCount >= MIN_JOB_COUNT
     && c.editorialCollision === null
@@ -2156,6 +2167,12 @@ function filterAndDedupeCandidates(all: CandidateEntry[]): CandidateEntry[] {
     const key = `${c.locale}::${c.slug}`;
     const existing = bySlug.get(key);
     if (!existing || (c.jobCount > existing.jobCount)) bySlug.set(key, c);
+  }
+  for (const seed of RELATED_SEARCH_CLUSTER_FLOOR_FILL_SEEDS) {
+    const key = `${seed.locale}::${seed.slug}`;
+    if (!all.some(({ locale, slug }) => locale === seed.locale && slug === seed.slug)) {
+      bySlug.set(key, seed);
+    }
   }
   return Array.from(bySlug.values());
 }
@@ -2379,6 +2396,11 @@ export function buildClusterContext(
     matchingJobs: retainMatchingJobs ? matching : [],
     floorFillJobs: retainMatchingJobs ? selectedFloorFillJobs : [],
     floorFillJobCount: selectedFloorFillJobs.length,
+    floorFillMatchIndexes: options.captureFloorFillMatches
+      && matchingJobCount < RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS
+      && getRelatedSearchClusterFloorFillSector(candidate.locale, candidate.slug)
+      ? matching.map((job) => jobs.indexOf(job))
+      : undefined,
     topCompanies,
     cantonGroup,
     legacyCantonGroup,
@@ -2394,6 +2416,7 @@ export function buildClusterContext(
 export function buildClusterContextFromSummary(
   candidate: CandidateEntry,
   summary: RelatedSearchClusterSummaryEntry,
+  floorFillSource?: { jobs: ReadonlyArray<RawJob>; activeJobSitemapLocs: ReadonlySet<string> },
 ): ClusterContext | null {
   const expectedKey = `${candidate.locale}::${candidate.slug}`;
   if (
@@ -2409,6 +2432,18 @@ export function buildClusterContextFromSummary(
     return null;
   }
 
+  // Prep has the shared job inventory but does not run jobsSeo. Recompute only
+  // floor-fill rows using the real all-locale registry once it is available.
+  const floorFillJobCount = floorFillSource && summary.floorFillMatchIndexes
+    ? selectClusterFloorFillJobs(
+        candidate,
+        summary.floorFillMatchIndexes.map((index) => floorFillSource.jobs[index]),
+        summary.matchingJobCount,
+        floorFillSource.jobs,
+        floorFillSource.activeJobSitemapLocs,
+      ).length
+    : summary.floorFillJobCount;
+
   return {
     candidate,
     keyword: summary.keyword,
@@ -2416,7 +2451,7 @@ export function buildClusterContextFromSummary(
     matchingJobCount: summary.matchingJobCount,
     matchingJobs: [],
     floorFillJobs: [],
-    floorFillJobCount: summary.floorFillJobCount,
+    floorFillJobCount,
     topCompanies: [],
     cantonGroup: AGGREGATE_KEY,
     legacyCantonGroup: summary.legacyCantonGroup,
@@ -2441,6 +2476,7 @@ function writeRelatedSearchClusterSummary(
       city: ctx.city,
       matchingJobCount: ctx.matchingJobCount,
       floorFillJobCount: ctx.floorFillJobCount,
+      floorFillMatchIndexes: ctx.floorFillMatchIndexes,
       legacyCantonGroup: ctx.legacyCantonGroup,
     });
   }
@@ -2518,6 +2554,7 @@ function writeRelatedSearchClusterSummaryPartial(
         city: ctx.city,
         matchingJobCount: ctx.matchingJobCount,
         floorFillJobCount: ctx.floorFillJobCount,
+        floorFillMatchIndexes: ctx.floorFillMatchIndexes,
         legacyCantonGroup: ctx.legacyCantonGroup,
       },
     });
@@ -6315,6 +6352,10 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
       profileRecord('load-enriched', __tLoadEnriched);
       const __tLoadJobs = profileStart();
       const jobs = loadJobs(rootDir);
+      const floorFillSource = {
+        jobs,
+        activeJobSitemapLocs: getJobSitemapAllowlist() ?? activeJobSitemapLocs,
+      };
       profileRecord('load-jobs', __tLoadJobs);
       const enrichedEntryCount = Object.keys(enriched).length;
       console.log(`\x1b[36m[related-search-clusters]\x1b[0m ${candidates.length} candidates, ${enrichedEntryCount} enriched entries, ${jobs.length} jobs, ${indexedClusterUrlsByKey.size} GSC-driven mirror keys, ${publishedClusterKeys.size} previously-emitted cluster keys`);
@@ -6554,10 +6595,13 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
           ? matchingSummary.get(`${cand.locale}::${cand.slug}`)
           : undefined;
         const ctx = summaryEntry !== undefined
-          ? (summaryEntry === null ? null : buildClusterContextFromSummary(cand, summaryEntry))
+          ? (summaryEntry === null ? null : buildClusterContextFromSummary(cand, summaryEntry, floorFillSource))
           : buildClusterContext(cand, tokenIndex, jobs, {
               retainMatchingJobs: summaryOnly ? false : shouldEmitLocale(cand.locale),
-              activeJobSitemapLocs,
+              captureFloorFillMatches: summaryOnly,
+              activeJobSitemapLocs: shouldEmitLocale(cand.locale)
+                ? activeJobSitemapLocs
+                : floorFillSource.activeJobSitemapLocs,
             });
         if (ctx) contexts.push(ctx);
         if (++processedContexts % 10_000 === 0) {

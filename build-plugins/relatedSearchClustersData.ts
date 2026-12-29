@@ -61,6 +61,8 @@ export interface RelatedSearchClusterSummaryEntry {
   city: string | null;
   matchingJobCount: number;
   floorFillJobCount: number;
+  /** Positions in the shared live inventory, only for candidates that need floor fill. */
+  floorFillMatchIndexes?: number[];
   legacyCantonGroup: string;
 }
 

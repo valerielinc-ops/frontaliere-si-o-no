@@ -164,6 +164,27 @@ describe('decideClusterEmission — sitemap membership derives from noindex', ()
     expect(em.sitemapEligible).toBe(false);
   });
 
+  it('keeps the multimedia technician route out of the sitemap at 2 + 3 without own demand', () => {
+    const slug = 'ricerca-tecnico-a-multimediale-100';
+    const decision = decide(
+      {
+        candidate: { ...makeCtx().candidate, slug },
+        matchingJobCount: 2,
+        floorFillJobCount: 3,
+      },
+      { action: 'full', reason: 'has-traffic' },
+      undefined,
+      'it',
+      demandWith('/cerca-lavoro-svizzera/ricerca-offerte-lavoro-tecnico-a-multimediale-100/'),
+    );
+    expect(decision).toMatchObject({
+      belowFloor: false,
+      demandReason: 'no-gsc-impressions-90d',
+      noindex: true,
+      sitemapEligible: false,
+    });
+  });
+
   it('an indexable page IS sitemap-eligible', () => {
     const em = decide({}, { action: 'thin', reason: 'p' });
     expect(em.noindex).toBe(false);
