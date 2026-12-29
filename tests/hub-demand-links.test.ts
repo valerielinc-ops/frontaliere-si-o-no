@@ -5,11 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hubDemandLinksPlugin, pageLabels, selectHubLinks } from '../build-plugins/hubDemandLinksPlugin';
 import { hubIndexPages, listedSearches } from '../build-plugins/relatedSearchClustersPlugin';
 import {
+  getCantonDetailNavBlocks,
   _resetJobsSeoPagesSignalForTests,
   registerRelatedSearchClustersProducer,
   resolveRelatedSearchClustersFlushed,
   resolveSectorPagesFlushed,
   resolveStaticPagesFlushed,
+  setCantonDetailNavBlocks,
 } from '../build-plugins/shared/buildSignals';
 import { isKnownCityHubSlug, resolveCantonSection } from '../build-plugins/shared/cantonSection';
 import {
@@ -18,6 +20,7 @@ import {
   HUB_CANTONS,
   HUB_DEMAND_LINKS_MARKER,
   HUB_DEMAND_LINKS_SLOT,
+  SWISS_CANTON_DETAIL_NAV_SLOT,
   hubDemandKey,
   hubLinkLabel,
   hubPath,
@@ -151,12 +154,15 @@ describe('hubDemandLinksPlugin', () => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-demand-'));
     fs.mkdirSync(path.join(root, 'data'));
     vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    setCantonDetailNavBlocks(null);
     _resetJobsSeoPagesSignalForTests();
     resolveStaticPagesFlushed();
     resolveSectorPagesFlushed();
     registerRelatedSearchClustersProducer();
   });
   afterEach(() => {
+    setCantonDetailNavBlocks(null);
     vi.restoreAllMocks();
     fs.rmSync(root, { recursive: true, force: true });
   });
@@ -193,6 +199,96 @@ describe('hubDemandLinksPlugin', () => {
     resolveRelatedSearchClustersFlushed();
     await run();
     expect(read(ZH)).toBe('<h1>Zurigo</h1><p>elenco</p>');
+  });
+
+  it('fills the demand and detailed canton slots in one national-page write, preserving every anchor', async () => {
+    const blocks = Object.fromEntries(LOCALES.map((locale) => [
+      locale,
+      `<details data-canton-detail-fixture="${locale}"><a href="${hubPath(locale, 'ZH')}">Zurigo</a>`
+        + `<a href="${hubPath(locale, 'ZH')}">Zurigo duplicato</a></details>`,
+    ]));
+    setCantonDetailNavBlocks(blocks);
+    expect(getCantonDetailNavBlocks()).toEqual(blocks);
+
+    const candidatePaths = LOCALES.map((locale) => `${hubPath(locale, '_AGGREGATE_')}offerte-${locale}/`);
+    for (const locale of LOCALES) {
+      const nationalPath = hubPath(locale, '_AGGREGATE_');
+      write(nationalPath, `<h1>Svizzera ${locale}</h1>${HUB_DEMAND_LINKS_SLOT}${SWISS_CANTON_DETAIL_NAV_SLOT}`);
+      const candidatePath = `${nationalPath}offerte-${locale}/`;
+      write(candidatePath, listing(candidatePath, `Offerte in Svizzera ${locale}`));
+    }
+    fs.writeFileSync(path.join(root, 'data/evidence-index.json'), JSON.stringify(evidence(
+      Object.fromEntries(candidatePaths.map((candidatePath) => [candidatePath, 300])),
+    )));
+
+    const aggregateFiles = LOCALES.map((locale) => {
+      const nationalPath = hubPath(locale, '_AGGREGATE_');
+      return path.join(root, 'dist', nationalPath.slice(1), 'index.html');
+    });
+    const writeFile = vi.spyOn(fs, 'writeFileSync');
+    resolveRelatedSearchClustersFlushed();
+    await run();
+
+    for (const locale of LOCALES) {
+      const nationalPath = hubPath(locale, '_AGGREGATE_');
+      const html = read(nationalPath);
+      const detailBlock = blocks[locale];
+      expect(html).toContain(`<a href="${candidatePaths[LOCALES.indexOf(locale)]}" class="jbx-l">Offerte in Svizzera ${locale}</a>`);
+      expect(html).toContain(detailBlock);
+      expect(html.split(detailBlock)).toHaveLength(2);
+      expect(html).not.toContain(HUB_DEMAND_LINKS_SLOT);
+      expect(html).not.toContain(SWISS_CANTON_DETAIL_NAV_SLOT);
+      expect((detailBlock.match(/<a\b/g) ?? [])).toHaveLength(2);
+    }
+    for (const aggregateFile of aggregateFiles) {
+      expect(writeFile.mock.calls.filter(([file]) => file === aggregateFile)).toHaveLength(1);
+    }
+  });
+
+  it('warns and removes the detailed canton slot when its producer signal is absent', async () => {
+    for (const locale of LOCALES) {
+      write(hubPath(locale, '_AGGREGATE_'), `<h1>Svizzera ${locale}</h1>${HUB_DEMAND_LINKS_SLOT}${SWISS_CANTON_DETAIL_NAV_SLOT}`);
+    }
+    const warning = vi.mocked(console.warn);
+    resolveRelatedSearchClustersFlushed();
+    await run();
+
+    for (const locale of LOCALES) {
+      const html = read(hubPath(locale, '_AGGREGATE_'));
+      expect(html).not.toContain(SWISS_CANTON_DETAIL_NAV_SLOT);
+      expect(html).not.toContain(HUB_DEMAND_LINKS_SLOT);
+    }
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('canton detail signal missing for it, en, de, fr; slot removed'));
+  });
+
+  it('warns for an already-rendered aggregate without a detail slot and stays idempotent', async () => {
+    const blocks = Object.fromEntries(LOCALES.map((locale) => [
+      locale,
+      `<details data-canton-detail-fixture="${locale}"><a href="${hubPath(locale, 'ZH')}">Zurigo</a></details>`,
+    ]));
+    setCantonDetailNavBlocks(blocks);
+    for (const locale of LOCALES) {
+      const nationalPath = hubPath(locale, '_AGGREGATE_');
+      write(nationalPath, `<h1>Svizzera ${locale}</h1>${blocks[locale]}${HUB_DEMAND_LINKS_SLOT}`);
+    }
+
+    const warning = vi.mocked(console.warn);
+    const writeFile = vi.spyOn(fs, 'writeFileSync');
+    resolveRelatedSearchClustersFlushed();
+    await run();
+    const firstPass = LOCALES.map((locale) => read(hubPath(locale, '_AGGREGATE_')));
+    await run();
+
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('4 national hub(s) without the canton detail slot'));
+    for (const [index, locale] of LOCALES.entries()) {
+      const nationalPath = hubPath(locale, '_AGGREGATE_');
+      const html = read(nationalPath);
+      expect(html).toBe(firstPass[index]);
+      expect(html.split(blocks[locale])).toHaveLength(2);
+      expect(html).not.toContain(HUB_DEMAND_LINKS_SLOT);
+      const file = path.join(root, 'dist', nationalPath.slice(1), 'index.html');
+      expect(writeFile.mock.calls.filter(([written]) => written === file)).toHaveLength(1);
+    }
   });
 
   it('stops at the limit and never repeats a heading', () => {

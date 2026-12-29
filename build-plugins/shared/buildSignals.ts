@@ -99,6 +99,7 @@ let verifiedExpiredTermPaths: ReadonlySet<string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
+let cantonDetailNavBlocks: Readonly<Record<string, string>> | null = null;
 let homeNewJobsBlocks: Readonly<Record<string, string>> | null = null;
 let expiredArchiveRows: Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null = null;
 const sectorPagesSignal = makeSignal();
@@ -467,6 +468,22 @@ export function setTiHubLatestJobsBlocks(blocks: Readonly<Record<string, string>
 
 export function getTiHubLatestJobsBlocks(): Readonly<Record<string, string>> | null {
   return tiHubLatestJobsBlocks;
+}
+
+/**
+ * Per-locale HTML for the detailed non-TI canton navigation, rendered by
+ * staticPagesPlugin from the same entries it used to place on the TI hub.
+ * hubDemandLinksPlugin owns the aggregate page write and inserts this block
+ * alongside its demand-links slot after both page producers have flushed.
+ * `null` means staticPagesPlugin did not produce the signal; a locale mapped
+ * to '' means the producer ran but had no detailed links for that locale.
+ */
+export function setCantonDetailNavBlocks(blocks: Readonly<Record<string, string>> | null): void {
+  cantonDetailNavBlocks = blocks;
+}
+
+export function getCantonDetailNavBlocks(): Readonly<Record<string, string>> | null {
+  return cantonDetailNavBlocks;
 }
 
 /**

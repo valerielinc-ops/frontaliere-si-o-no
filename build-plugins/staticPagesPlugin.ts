@@ -57,7 +57,7 @@ import { withCurrentCopyrightNotice } from '../services/seo/copyright';
 import { asyncCssLink, rootShell, ASYNC_CSS_FALLBACK_SCRIPT, HEAD_PREFIX, asyncCssHeadBlock } from './htmlTemplate';
 import { WriteCollector } from './batchWrite';
 import { resolveSpaBundle } from './spaBundleResolver';
-import { resolveStaticPagesFlushed } from './shared/buildSignals';
+import { resolveStaticPagesFlushed, setCantonDetailNavBlocks } from './shared/buildSignals';
 import { stableChunkFile, stableChunkFiles } from './shared/chunkFiles';
 import { CRITICAL_CSS_LINK } from './shared/criticalCss';
 import { jsToJson as sharedJsToJson } from './shared/jsToJson';
@@ -2374,6 +2374,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  async closeBundle() {
 
  const distDir = np.resolve(rootDir, 'dist');
+ setCantonDetailNavBlocks(null);
+ const cantonDetailNavBlocks: Record<string, string> = {};
  const healthComparisonYear = new Date().getUTCFullYear();
  const healthComparisonSummary = readItalianComparisonSummary(np.resolve(rootDir, 'public'), healthComparisonYear);
  const directEmployerSeoBuildEnabled = isDirectEmployerBuildEnabled(process.env);
@@ -2747,13 +2749,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   *
   * Fix: pre-compute the per-canton link set (sector hubs capped at 10 —
   * see below, all of them have real pages since 2026-07-16, PR #4254 + follow-up,
-  * but every sector still has a real page reachable via the canton's own
-  * `/settori/` hub regardless of what this widget links; editorial slot
+  * but every sector still has a real page reachable via the canton’s own
+  * `/settori/` hub regardless of what this block links; editorial slot
   * pages always emitted (7 slots), top company hubs gated MIN=3, city hubs
-  * from `getCantonCities`), then push a single collapsible `<details>`
-  * navigator on every TI hub (locale-aware) that links all 23 non-TI
-  * cantons' leaves. Since the TI hub is at depth 1 from `/` and is always
-  * `index,follow`, every leaf lifts to BFS depth 2.
+  * from `getCantonCities`), then publish the locale-specific block for the
+  * national aggregate writer. Each same-locale home links the aggregate, so
+  * its leaves are at depth 2 from that home. The detailed navigation stays
+  * beside the canton list while the simple all-canton navigator remains on TI.
   *
   * Sector cap rationale: all SECTOR_HUB_KEYS have real pages, and every
   * sector hub is already linked unconditionally from its canton `/settori/`
@@ -2761,7 +2763,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   * shortcut, not the only path, so it links the first 10 deterministic slugs
   * without a job-count check. The other per-canton link groups are also kept
   * as focused lists inside a collapsed `<details>` for mobile (CLAUDE.md
-  * #15/#16).
+  * #15/#16). EN/DE/FR blocks are generated here before the localized
+  * editorial branch chain, which does not enter `isJobsIndex` for those hubs.
   */
  type NonTiNavLocale = 'it' | 'en' | 'de' | 'fr';
  type NonTiCantonNavEntry = {
@@ -2911,6 +2914,72 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
 
  console.log(`\x1b[36m[static-pages]\x1b[0m Non-TI canton nav entries: ${nonTiCantonNavEntries.length} cantons (avg ${nonTiCantonNavEntries.length > 0 ? Math.round(nonTiCantonNavEntries.reduce((s, e) => s + e.editorialSlots.it.length + e.sectorSlugs.it.length + e.companyHubs.it.length + e.cityHubs.length, 0) / nonTiCantonNavEntries.length) : 0} links/canton in IT)`);
+
+ const renderCantonDetailNavigation = (navLocale: NonTiNavLocale): string => {
+ const escapeNavText = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+ const localePref = navLocale === 'it' ? '' : `${navLocale}/`;
+ const outerNavLabel = navLocale === 'it' ? 'Esplora i cantoni in dettaglio'
+   : navLocale === 'en' ? 'Explore cantons in detail'
+   : navLocale === 'de' ? 'Kantone im Detail erkunden'
+   : 'Explorer les cantons en détail';
+ const editorialLabel = navLocale === 'it' ? 'Pagine in evidenza'
+   : navLocale === 'en' ? 'Featured pages'
+   : navLocale === 'de' ? 'Empfohlene Seiten'
+   : 'Pages à la une';
+ const sectorLabel = navLocale === 'it' ? 'Settori'
+   : navLocale === 'en' ? 'Sectors'
+   : navLocale === 'de' ? 'Branchen'
+   : 'Secteurs';
+ const companyLabel = navLocale === 'it' ? 'Aziende che assumono'
+   : navLocale === 'en' ? 'Top employers'
+   : navLocale === 'de' ? 'Top-Arbeitgeber'
+   : 'Employeurs principaux';
+ const cityLabel = navLocale === 'it' ? 'Città principali'
+   : navLocale === 'en' ? 'Top cities'
+   : navLocale === 'de' ? 'Top-Städte'
+   : 'Villes principales';
+ const subSectionDetails: string[] = [];
+ for (const e of nonTiCantonNavEntries) {
+   const cantonSection = resolveCantonSection(navLocale as CantonLocale, e.canton);
+   const cantonBase = `/${localePref}${cantonSection}/`.replace(/\/+/g, '/');
+   const cantonDisplay = e.labels[navLocale];
+   const blocks: string[] = [];
+   if (e.editorialSlots[navLocale].length > 0) {
+     const anchors = e.editorialSlots[navLocale]
+       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-e">${escapeNavText(it.label)}</a>`)
+       .join('');
+     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${escapeNavText(editorialLabel)}:</strong> ${anchors}</div>`);
+   }
+   if (e.sectorSlugs[navLocale].length > 0) {
+     const anchors = e.sectorSlugs[navLocale]
+       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-s">${escapeNavText(it.label)}</a>`)
+       .join('');
+     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${escapeNavText(sectorLabel)}:</strong> ${anchors}</div>`);
+   }
+   if (e.companyHubs[navLocale].length > 0) {
+     const anchors = e.companyHubs[navLocale]
+       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-c">${escapeNavText(it.label)}</a>`)
+       .join('');
+     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${escapeNavText(companyLabel)}:</strong> ${anchors}</div>`);
+   }
+   if (e.cityHubs.length > 0) {
+     const anchors = e.cityHubs
+       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-a">${escapeNavText(it.label)}</a>`)
+       .join('');
+     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${escapeNavText(cityLabel)}:</strong> ${anchors}</div>`);
+   }
+   if (blocks.length === 0) continue;
+   const totalCount = e.editorialSlots[navLocale].length + e.sectorSlugs[navLocale].length + e.companyHubs[navLocale].length + e.cityHubs.length;
+   subSectionDetails.push(
+     `<details class="s-1y-RCP"><summary class="s-SVmSBd">${escapeNavText(cantonDisplay)} (${totalCount})</summary><div class="s-IGZ79Z">${blocks.join('')}</div></details>`,
+   );
+ }
+ if (subSectionDetails.length === 0) return '';
+ return `<details class="s-01GpQM"><summary class="s-DhA4PZ">${escapeNavText(outerNavLabel)} (${subSectionDetails.length})</summary><div class="s-4vhLHi">${subSectionDetails.join('')}</div></details>`;
+ };
+ for (const navLocale of ['it', 'en', 'de', 'fr'] as const) {
+   cantonDetailNavBlocks[navLocale] = renderCantonDetailNavigation(navLocale);
+ }
 
  // Explicit major GC checkpoint (established pattern — see
  // jobsSeoPagesPlugin.ts's `expiredSoftLandingCache.clear()` + gc() before
@@ -5350,86 +5419,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<details class="s-01GpQM" open><summary class="s-DhA4PZ">${esc(cantonNavLabel)} (${codesForNav.length})</summary><nav class="s-6_t7LY" aria-label="${esc(cantonNavLabel)}">${cantonAnchors.join('')}</nav></details>`,
  );
  }
- // ── BFS-depth closure (May 2026, run 25739076601) — per-canton deep leaves ──
- // Iterate every non-TI canton and push a collapsed <details> linking that
- // canton's sector hubs, editorial slot pages, top company hubs, and top
- // city hubs. Sits BELOW the canton list so the user-facing summary stays
- // compact; collapsed by default so mobile fold remains intact. The TI hub
- // is at BFS depth 1, so every link inside this block resolves at depth 2.
- // Fixes the ~399 sitemap-jobs.xml depth>4 regression caused by
- // cathedral-expansion canton hubs being `noindex,follow` (which the BFS
- // walker treats as a dead-end, leaving their leaves unreachable).
- if (nonTiCantonNavEntries.length > 0) {
- const navLocale = locale as NonTiNavLocale;
- const localePref = navLocale === 'it' ? '' : `${navLocale}/`;
- // Pill styling lives in public/assets/seo-static.css (.jbx-*), avoiding
- // repeated inline style attributes on each canton link.
- const outerNavLabel = navLocale === 'it' ? 'Esplora i cantoni in dettaglio'
-   : navLocale === 'en' ? 'Explore cantons in detail'
-   : navLocale === 'de' ? 'Kantone im Detail erkunden'
-   : 'Explorer les cantons en détail';
- const editorialLabel = navLocale === 'it' ? 'Pagine in evidenza'
-   : navLocale === 'en' ? 'Featured pages'
-   : navLocale === 'de' ? 'Empfohlene Seiten'
-   : 'Pages à la une';
- const sectorLabel = navLocale === 'it' ? 'Settori'
-   : navLocale === 'en' ? 'Sectors'
-   : navLocale === 'de' ? 'Branchen'
-   : 'Secteurs';
- const companyLabel = navLocale === 'it' ? 'Aziende che assumono'
-   : navLocale === 'en' ? 'Top employers'
-   : navLocale === 'de' ? 'Top-Arbeitgeber'
-   : 'Employeurs principaux';
- const cityLabel = navLocale === 'it' ? 'Città principali'
-   : navLocale === 'en' ? 'Top cities'
-   : navLocale === 'de' ? 'Top-Städte'
-   : 'Villes principales';
- const subSectionDetails: string[] = [];
- for (const e of nonTiCantonNavEntries) {
-   const cantonSection = resolveCantonSection(navLocale as CantonLocale, e.canton);
-   const cantonBase = `/${localePref}${cantonSection}/`.replace(/\/+/g, '/');
-   const cantonDisplay = e.labels[navLocale];
-   const blocks: string[] = [];
-   // Editorial slots (7 anchors).
-   if (e.editorialSlots[navLocale].length > 0) {
-     const anchors = e.editorialSlots[navLocale]
-       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-e">${esc(it.label)}</a>`)
-       .join('');
-     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${esc(editorialLabel)}:</strong> ${anchors}</div>`);
-   }
-   // Sector hubs (≤10).
-   if (e.sectorSlugs[navLocale].length > 0) {
-     const anchors = e.sectorSlugs[navLocale]
-       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-s">${esc(it.label)}</a>`)
-       .join('');
-     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${esc(sectorLabel)}:</strong> ${anchors}</div>`);
-   }
-   // Top company hubs (≤6).
-   if (e.companyHubs[navLocale].length > 0) {
-     const anchors = e.companyHubs[navLocale]
-       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-c">${esc(it.label)}</a>`)
-       .join('');
-     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${esc(companyLabel)}:</strong> ${anchors}</div>`);
-   }
-   // City hubs (≤8) — slug is locale-agnostic (citySlug normalised).
-   if (e.cityHubs.length > 0) {
-     const anchors = e.cityHubs
-       .map((it) => `<a href="${cantonBase}${it.slug}/" class="jbx-a">${esc(it.label)}</a>`)
-       .join('');
-     blocks.push(`<div class="s-GP_Yr7"><strong class="s-htiQGR">${esc(cityLabel)}:</strong> ${anchors}</div>`);
-   }
-   if (blocks.length === 0) continue;
-   const totalCount = e.editorialSlots[navLocale].length + e.sectorSlugs[navLocale].length + e.companyHubs[navLocale].length + e.cityHubs.length;
-   subSectionDetails.push(
-     `<details class="s-1y-RCP"><summary class="s-SVmSBd">${esc(cantonDisplay)} (${totalCount})</summary><div class="s-IGZ79Z">${blocks.join('')}</div></details>`,
-   );
- }
- if (subSectionDetails.length > 0) {
-   editorialBlocks.push(
-     `<details class="s-01GpQM"><summary class="s-DhA4PZ">${esc(outerNavLabel)} (${subSectionDetails.length})</summary><div class="s-4vhLHi">${subSectionDetails.join('')}</div></details>`,
-   );
- }
- }
  }
  // ── BFS-depth closure (May 2026) — TI hub deep navigators ─────────
  // Push the collapsibles linking the long-tail TI internal
@@ -7191,6 +7180,7 @@ ${hrefTags}
  // after every static page and sitemap write has landed on disk. In
  // particular, the locale-variant backfill above must be complete before the
  // sitemap alias/sanitizer starts its final reconciliation.
+ setCantonDetailNavBlocks(cantonDetailNavBlocks);
  resolveStaticPagesFlushed();
  },
  };
