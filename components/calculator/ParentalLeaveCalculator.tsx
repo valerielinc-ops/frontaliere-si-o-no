@@ -16,7 +16,10 @@ const SWISS_NOTES: Record<ParentalLeaveType, string[]> = {
  maternity: ['leave.ch.maternity.note1', 'leave.ch.maternity.note2', 'leave.ch.maternity.note3'],
  paternity: ['leave.ch.paternity.note1', 'leave.ch.paternity.note2'],
 };
-const INPS_NOTES = ['leave.inps.note1', 'leave.inps.note2', 'leave.inps.note3'];
+const INPS_NOTES: Record<ParentalLeaveType, string[]> = {
+ maternity: ['leave.inps.note1', 'leave.inps.note3', 'leave.inps.note2', 'leave.inps.note4'],
+ paternity: ['leave.inps.note1', 'leave.inps.note2', 'leave.inps.note4'],
+};
 
 const CLAIM_CHECKLIST: Record<ParentalLeaveType, string[]> = {
  maternity: ['leave.doc.ipgForm', 'leave.doc.employerNotice', 'leave.doc.birthCert', 'leave.doc.periods', 'leave.doc.deadline'],
@@ -175,7 +178,7 @@ const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) 
  <span className="text-xl">🇮🇹</span>
  <h3 className="font-bold text-strong">{t('leave.itTitle')}</h3>
  </div>
- {INPS_NOTES.map((note) => (
+ {INPS_NOTES[leaveType].map((note) => (
  <p key={note} className="text-sm text-body flex items-start gap-1.5">
  <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />
  {t(note)}

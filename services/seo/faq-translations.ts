@@ -3291,15 +3291,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "La frontaliera riceve anche qualcosa dall'INPS italiano?": {
  en: {
  q: "Does the female cross-border worker also receive anything from the Italian INPS?",
- a: "Not if she works only in Switzerland: under the European coordination rules she is insured in one country, the one where she works, and the allowance comes from there. Anyone who also works in Italy or lost their job before the birth should ask a patronato (free advice office) which country pays. If the other parent works in Italy, their leave follows INPS rules."
+ a: "Not if she works only in Switzerland: under the European coordination rules she is insured in one country, the one where she works, and the allowance comes from there. If she has lost her job and receives Italian unemployment benefit, she claims maternity benefit from INPS instead, even if she only ever worked in Switzerland: Italy's Supreme Court confirmed it (ruling 18960/2024). Anyone working in both countries should ask a patronato (free advice office) which one pays. If the other parent works in Italy, their leave follows INPS rules."
  },
  de: {
  q: "Erhält die Grenzgängerin auch etwas von der italienischen INPS?",
- a: "Nein, wenn sie nur in der Schweiz arbeitet: Nach den europäischen Koordinierungsregeln ist sie in einem einzigen Land versichert, nämlich dort, wo sie arbeitet, und die Entschädigung kommt von dort. Wer auch in Italien arbeitet oder die Stelle vor der Geburt verloren hat, fragt bei einem Patronato nach, welches Land zahlt. Arbeitet der andere Elternteil in Italien, gelten für dessen Urlaub die Regeln der INPS."
+ a: "Nein, wenn sie nur in der Schweiz arbeitet: Nach den europäischen Koordinierungsregeln ist sie in einem einzigen Land versichert, nämlich dort, wo sie arbeitet, und die Entschädigung kommt von dort. Wer die Stelle verloren hat und italienisches Arbeitslosengeld erhält, beantragt das Mutterschaftsgeld dagegen bei der INPS, auch nach Arbeit nur in der Schweiz: Das hat der italienische Kassationshof bestätigt (Urteil 18960/2024). Wer in beiden Ländern arbeitet, fragt bei einem Patronato nach, welches zahlt. Arbeitet der andere Elternteil in Italien, gelten für dessen Urlaub die Regeln der INPS."
  },
  fr: {
  q: "La frontalière reçoit-elle aussi quelque chose de l'INPS italien ?",
- a: "Non, si elle travaille seulement en Suisse : selon les règles européennes de coordination, elle est assurée dans un seul pays, celui où elle travaille, et l'allocation vient de là. Qui travaille aussi en Italie ou a perdu son emploi avant l'accouchement doit demander à un patronato quel pays paie. Si c'est l'autre parent qui travaille en Italie, ses congés suivent les règles de l'INPS."
+ a: "Non, si elle travaille seulement en Suisse : selon les règles européennes de coordination, elle est assurée dans un seul pays, celui où elle travaille, et l'allocation vient de là. Si elle a perdu son emploi et touche le chômage italien, elle demande en revanche l'indemnité de maternité à l'INPS, même après un emploi seulement en Suisse : la Cour de cassation italienne l'a confirmé (arrêt 18960/2024). Qui travaille dans les deux pays doit demander à un patronato lequel paie. Si c'est l'autre parent qui travaille en Italie, ses congés suivent les règles de l'INPS."
  }
  },
 
