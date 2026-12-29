@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { emitProfessionLandingPages } from '../build-plugins/professionLandingsPlugin';
 import { _resetProfessionJobsAggregateCache } from '../build-plugins/professionJobsAggregate';
 import { buildProfessionLandingPath, PROFESSION_LOCALES } from '../build-plugins/professionLandingsData';
+import { SECO_AGREEMENTS_URL } from '../build-plugins/shared/professionReferences';
 import { professionSalarySource } from '../build-plugins/shared/professionSalarySource';
 
 const priorityProfessions = ['educatore', 'autista', 'muratore', 'elettricista'] as const;
@@ -78,7 +79,7 @@ describe('fonti e perimetro delle regole nelle landing professionali', () => {
         const html = readFileSync(join(root, 'dist', landingPath, 'index.html'), 'utf8');
         expect(countVisibleWords(html), `${locale}/${id} should remain indexable`).toBeGreaterThanOrEqual(50);
         expect(html).toContain(ruleMarkers[id][locale]);
-        expect(html).toContain('https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione/');
+        expect(html).toContain(SECO_AGREEMENTS_URL[locale]);
 
         const salary = professionSalarySource(locale, id);
         expect(html).toContain(String(salary.year));
