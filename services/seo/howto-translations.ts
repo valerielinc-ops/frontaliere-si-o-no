@@ -172,7 +172,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  "Compilare la Dichiarazione dei Redditi in Italia da Frontaliere": {
  en: {
  name: "Filing Italian Tax Returns as a Cross-Border Worker",
- description: "Guide to the Italian tax return for cross-border workers: documents, IRPEF deductions, tax credit and 2026 deadlines.",
+ description: "Guide to the Italian tax return for cross-border workers: documents, IRPEF deductions, tax credit and deadlines.",
  steps: [
  { name: "Check your tax regime", text: "Check the transitional regime in Article 9 of the 2020 Agreement and, separately, the Italian €10,000 allowance in Article 4 of Law 83/2023. The hiring date alone does not decide the regime." },
  { name: "Gather documents", text: "Swiss salary certificate (Lohnausweis), Certificazione Unica, pension fund certificate, receipts for medical and transport expenses." },
@@ -182,7 +182,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  },
  de: {
  name: "Italienische Steuererklärung als Grenzgänger ausfüllen",
- description: "Anleitung zur italienischen Steuererklärung für Grenzgänger: Unterlagen, IRPEF-Abzüge, Steueranrechnung und Fristen 2026.",
+ description: "Anleitung zur italienischen Steuererklärung für Grenzgänger: Unterlagen, IRPEF-Abzüge, Steueranrechnung und Fristen.",
  steps: [
  { name: "Steuerstatus prüfen", text: "Prüfen Sie die Übergangsregelung in Artikel 9 des Abkommens von 2020 und getrennt davon den italienischen Freibetrag von 10'000 Euro in Artikel 4 des Gesetzes 83/2023. Das Einstellungsdatum allein entscheidet nicht." },
  { name: "Unterlagen sammeln", text: "Lohnausweis, Certificazione Unica, Pensionskassenausweis, Belege für Arzt- und Fahrkosten." },
@@ -192,7 +192,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  },
  fr: {
  name: "Remplir la déclaration de revenus italienne en tant que frontalier",
- description: "Guide de la déclaration de revenus italienne des frontaliers : documents, déductions IRPEF, crédit d'impôt et délais 2026.",
+ description: "Guide de la déclaration de revenus italienne des frontaliers : documents, déductions IRPEF, crédit d'impôt et délais.",
  steps: [
  { name: "Vérifier le régime fiscal", text: "Vérifiez le régime transitoire de l'article 9 de l'Accord de 2020 et, séparément, l'abattement italien de 10 000 euros prévu par l'article 4 de la loi 83/2023. La date d'embauche ne détermine pas à elle seule le régime." },
  { name: "Rassembler les documents", text: "Certificat de salaire suisse (Lohnausweis), Certificazione Unica, certificat de la caisse de pension, justificatifs de frais médicaux et de transport." },
@@ -240,40 +240,40 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  "Come simulare la busta paga del nuovo frontaliere Svizzera-Italia": {
  en: {
  name: "How to simulate the payslip of a new cross-border worker (Switzerland-Italy)",
- description: "Step-by-step guide to simulating a new cross-border worker's payslip for 2026 with Ticino withholding tax, AVS/LPP deductions and CH vs IT net comparison.",
+ description: "Step-by-step guide to simulating a new cross-border worker's payslip with Ticino withholding tax, AVS/LPP deductions and CH vs IT net comparison.",
  steps: [
  { name: "Enter the annual gross salary in CHF", text: "Enter the annual gross salary in Swiss francs (CHF) as stated in the employment contract. The simulator automatically derives the monthly gross by dividing by 13 (13th month included)." },
  { name: "Provide age, marital status and children", text: "Select age (drives the LPP rate), marital status and number of dependent children. Marital status and children decide the tax table, and so the rate." },
  { name: "Pick where you live", text: "Say whether your municipality is on the official list of border municipalities. New cross-border workers who live in a listed municipality and return home as a rule every day pay 80% of the ordinary Swiss tax at source. Distance alone does not decide the rate." },
  { name: "Review the Swiss social deductions", text: "Check the breakdown of mandatory contributions: AVS/AI/IPG (5.3%), AD unemployment (1.1%), AINF non-occupational accident insurance, IJM daily sickness allowance, and LPP (2nd pillar, age-bracketed rate 25-65)." },
  { name: "Check the tax at source", text: "See the tax at source calculated on the Ticino tables in force (R, S, T or U for new cross-border workers), with the percentage and the monthly amount in CHF." },
- { name: "Compare the Swiss net with the Italian net in euro", text: "Compare the Swiss net with the Italian net taking into account IRPEF and the tax credit: this is the amount actually left to a new cross-border worker in 2026." },
+ { name: "Compare the Swiss net with the Italian net in euro", text: "Compare the Swiss net with the Italian net taking into account IRPEF and the tax credit: this is an estimate of what a new cross-border worker keeps." },
  { name: "Export the payslip to PDF", text: "Download the simulation summary as a PDF including all AVS, AD, AINF, IJM, LPP deductions and withholding tax: useful for comparing it against the real payslip issued by the employer." }
  ]
  },
  de: {
  name: "So simulieren Sie die Lohnabrechnung eines neuen Grenzgängers (Schweiz-Italien)",
- description: "Schritt-für-Schritt-Anleitung zur Simulation der Lohnabrechnung eines neuen Grenzgängers für 2026 mit Tessiner Quellensteuer, AHV/BVG-Abzügen und Netto-Vergleich CH vs. IT.",
+ description: "Schritt-für-Schritt-Anleitung zur Simulation der Lohnabrechnung eines neuen Grenzgängers mit Tessiner Quellensteuer, AHV/BVG-Abzügen und Netto-Vergleich CH vs. IT.",
  steps: [
  { name: "Bruttojahresgehalt in CHF eingeben", text: "Geben Sie das Bruttojahresgehalt in Schweizer Franken (CHF) gemäss Arbeitsvertrag ein. Der Simulator berechnet das Monatsbrutto durch Division durch 13 (13. Monatslohn inbegriffen)." },
  { name: "Alter, Zivilstand und Kinder angeben", text: "Wählen Sie Alter (bestimmt den BVG-Satz), Zivilstand und Anzahl der unterhaltsberechtigten Kinder. Zivilstand und Kinder bestimmen den Tarif und damit den Steuersatz." },
  { name: "Wohnort wählen", text: "Geben Sie an, ob Ihre Gemeinde auf der offiziellen Liste der Grenzgemeinden steht. Neue Grenzgänger, die in einer Gemeinde der Liste wohnen und in der Regel täglich heimkehren, zahlen 80 % der ordentlichen Schweizer Quellensteuer. Die Entfernung allein entscheidet nicht." },
  { name: "Schweizer Sozialabzüge prüfen", text: "Überprüfen Sie die Aufschlüsselung der obligatorischen Beiträge: AHV/IV/EO (5,3%), ALV Arbeitslosenversicherung (1,1%), UVG Nichtberufsunfallversicherung, Krankentaggeld IJM und BVG (2. Säule, altersgestaffelter Satz 25-65)." },
  { name: "Quellensteuer prüfen", text: "Sehen Sie die Quellensteuer nach den geltenden Tessiner Tarifen (R, S, T oder U für neue Grenzgänger) mit Prozentsatz und Monatsbetrag in CHF." },
- { name: "Schweizer Netto mit italienischem Netto in Euro vergleichen", text: "Vergleichen Sie das Schweizer Netto mit dem italienischen unter Berücksichtigung von IRPEF und Steuergutschrift: das ist der Betrag, der einem neuen Grenzgänger 2026 tatsächlich bleibt." },
+ { name: "Schweizer Netto mit italienischem Netto in Euro vergleichen", text: "Vergleichen Sie das Schweizer Netto mit dem italienischen unter Berücksichtigung von IRPEF und Steuergutschrift: das ist eine Schätzung dessen, was einem neuen Grenzgänger bleibt." },
  { name: "Lohnabrechnung als PDF exportieren", text: "Laden Sie die Zusammenfassung der Simulation als PDF mit allen Abzügen AHV, ALV, UVG, IJM, BVG und Quellensteuer herunter: nützlich zum Vergleich mit der echten Lohnabrechnung des Arbeitgebers." }
  ]
  },
  fr: {
  name: "Comment simuler la fiche de paie d'un nouveau frontalier (Suisse-Italie)",
- description: "Guide étape par étape pour simuler la fiche de paie d'un nouveau frontalier en 2026 avec l'impôt à la source tessinois, les déductions AVS/LPP et la comparaison du net CH vs IT.",
+ description: "Guide étape par étape pour simuler la fiche de paie d'un nouveau frontalier avec l'impôt à la source tessinois, les déductions AVS/LPP et la comparaison du net CH vs IT.",
  steps: [
  { name: "Saisissez le salaire brut annuel en CHF", text: "Saisissez le salaire brut annuel en francs suisses (CHF) tel qu'indique sur le contrat de travail. Le simulateur calcule automatiquement le brut mensuel en divisant par 13 (13e mois inclus)." },
  { name: "Indiquez âge, état civil et enfants à charge", text: "Sélectionnez l'âge (détermine le taux LPP), l'état civil et le nombre d'enfants à charge. L'état civil et les enfants déterminent le barème, donc le taux." },
  { name: "Choisissez votre commune de résidence", text: "Indiquez si votre commune figure sur la liste officielle des communes frontalières. Les nouveaux frontaliers qui habitent dans une commune de la liste et rentrent en principe chaque jour paient 80 % de l'impôt à la source suisse ordinaire. La distance ne détermine pas à elle seule le taux." },
  { name: "Vérifiez les déductions sociales suisses", text: "Consultez le détail des cotisations obligatoires : AVS/AI/APG (5,3%), AC chômage (1,1%), AANP accident non professionnel, IJM indemnités maladie et LPP (2e pilier, taux par tranche d'âge 25-65)." },
  { name: "Vérifiez l'impôt à la source", text: "Consultez l'impôt à la source calculé selon les barèmes tessinois en vigueur (R, S, T ou U pour les nouveaux frontaliers), avec le pourcentage et le montant mensuel en CHF." },
- { name: "Comparez le net suisse avec le net italien en euros", text: "Comparez le net suisse au net italien en tenant compte de l'IRPEF et du crédit d'impôt : c'est le montant qui reste effectivement à un nouveau frontalier en 2026." },
+ { name: "Comparez le net suisse avec le net italien en euros", text: "Comparez le net suisse au net italien en tenant compte de l'IRPEF et du crédit d'impôt : c'est une estimation de ce qui reste à un nouveau frontalier." },
  { name: "Exportez la fiche de paie en PDF", text: "Téléchargez le récapitulatif de la simulation en PDF avec toutes les déductions AVS, AC, AANP, IJM, LPP et l'impôt à la source : utile pour la comparer à la vraie fiche de paie remise par l'employeur." }
  ]
  }

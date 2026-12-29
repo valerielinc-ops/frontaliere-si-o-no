@@ -62,7 +62,7 @@ const translations: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Strumenti',
  'nav.support': 'Aiutaci a Migliorare',
- 'nav.subtitle': 'Analisi Fiscale 2026',
+ 'nav.subtitle': 'Analisi Fiscale',
  
  // Comparator sub-tabs
  'comparators.exchange': 'Cambio Valuta',
@@ -3498,7 +3498,7 @@ Regole:
  'seoContent.fisco.check5': 'Calcolo del credito d\'imposta e stima dei ristorni del Canton Ticino',
 
  'seoContent.guida.title': 'Guida Completa per Frontalieri Svizzera',
- 'seoContent.guida.subtitle': 'Dalla A alla Z secondo la SEM (Segreteria di Stato della migrazione, 2026): permessi, primo giorno, contratti, glossario e tutto quello che serve per lavorare in Svizzera dall\'Italia.',
+ 'seoContent.guida.subtitle': 'Permessi, primo giorno, contratti e glossario: quello che serve per lavorare in Svizzera abitando in Italia.',
  'seoContent.guida.feature1.title': 'Confronto permessi',
  'seoContent.guida.feature1.desc': 'Permesso G vs B: quale scegliere e perché.',
  'seoContent.guida.feature2.title': 'Primo giorno',
@@ -3628,7 +3628,7 @@ Regole:
  'seo.whatif.description': 'Simulatore what-if per frontalieri: scopri come cambiano imposta alla fonte e netto al variare di stipendio, figli, stato civile e comune di residenza.',
  'seo.ral.description': 'Confronta la RAL netta tra Svizzera e Italia per frontalieri: imposta alla fonte, IRPEF, contributi AVS e INPS messi a confronto in una simulazione 2026.',
  'seo.bonus.description': 'Come viene tassato il bonus dei frontalieri tra Svizzera e Italia: calcolo dell\'imposta alla fonte, dichiarazione in Italia ed effetto sul netto annuale.',
- 'seo.parentalLeave.description': 'Congedo maternità e paternità per frontalieri: IPG svizzera (14 settimane, 80%) e indennità INPS italiana a confronto, con importi, durata e documenti.',
+ 'seo.parentalLeave.description': 'Congedo maternità e paternità per frontalieri: calcola l’indennità svizzera (80%, massimo 220 franchi al giorno) e guarda quando c’entra l’INPS.',
  'seo.salaryQuiz.description': 'Quiz interattivo per frontalieri: scopri quanto guadagneresti in Svizzera con una stima del netto basata su professione, esperienza e settore. Gratis.',
  'seo.jobs.description': 'Confronta fino a 4 offerte di lavoro in Svizzera per frontalieri: netto reale al netto di tasse, trasporti, tempo di viaggio, home office e benefit aziendali.',
  'seo.taxReturnItalia.description': 'Dichiarazione dei redditi in Italia per frontalieri: Modello 730 e Redditi PF, franchigia di 10.000 euro, credito d\'imposta e scadenze fiscali 2026.',

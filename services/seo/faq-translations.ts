@@ -1589,15 +1589,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Conviene fare il frontaliere dal punto di vista economico?": {
  en: {
  q: "Is being a cross-border worker financially worthwhile?",
- a: "In most sectors, cross-border workers earn 100% to 200% more than in Italy, even considering transport costs. With PPP adjustment, the advantage reduces to 30–80%."
+ a: "Swiss pay is usually higher than Italian pay for the same job, but the real advantage depends on taxes, commuting and health insurance. New cross-border workers also declare their salary in Italy: on the same gross they keep less than old ones. Compare the two net figures with your own data before deciding."
  },
  de: {
  q: "Lohnt es sich finanziell, Grenzgänger zu sein?",
- a: "In den meisten Branchen verdienen Grenzgänger 100 % bis 200 % mehr als in Italien, selbst unter Berücksichtigung der Transportkosten. Mit Kaufkraftbereinigung reduziert sich der Vorteil auf 30–80 %."
+ a: "In der Regel ist der Schweizer Lohn höher als der italienische für dieselbe Arbeit, der tatsächliche Vorteil hängt aber von Steuern, Arbeitsweg und Krankenkasse ab. Neue Grenzgänger deklarieren den Lohn auch in Italien: Bei gleichem Brutto bleibt ihnen weniger als alten. Vergleichen Sie beide Nettolöhne mit Ihren Daten, bevor Sie entscheiden."
  },
  fr: {
  q: "Est-ce financièrement avantageux d'être frontalier ?",
- a: "Dans la plupart des secteurs, les frontaliers gagnent 100 à 200 % de plus qu'en Italie, même en tenant compte des frais de transport. En parité de pouvoir d'achat, l'avantage se réduit à 30–80 %."
+ a: "En général, le salaire suisse est plus élevé que le salaire italien pour le même travail, mais l'avantage réel dépend des impôts, du trajet et de l'assurance maladie. Un nouveau frontalier déclare aussi son salaire en Italie : à brut égal, il lui reste moins qu'à un ancien. Comparez les deux nets avec vos données avant de décider."
  }
  },
 
@@ -1973,20 +1973,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: {
  q: "Comment fonctionne la simulation fiscale pour les nouveaux frontaliers ?",
  a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes en vigueur, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
- }
- },
- "Cosa cambia nel 2026 con il nuovo accordo frontalieri?": {
- en: {
- q: "What changes in 2026 with the new cross-border workers agreement?",
- a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- de: {
- q: "Was ändert sich 2026 mit dem neuen Grenzgängerabkommen?",
- a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- fr: {
- q: "Qu'est-ce qui change en 2026 avec le nouvel accord des frontaliers ?",
- a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
  "Come si calcolano le tasse dei frontalieri oltre 20 km dal confine?": {
@@ -2844,7 +2830,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
  de: {
  q: "Um wie viel sind die Kraftstoffpreise im Tessin 2026 gestiegen?",
- a: "2026 sind die Kraftstoffpreise im Tessin im Vergleich zum Jahresbeginn um rund +19 Rappen pro Liter bei Benzin und +46 Rappen pro Liter bei Diesel gestiegen, so die Zahlen von TCS und Adnkronos. Der Anstieg liegt im nationalen Schweizer Durchschnitt und ist auf die Volatilität der Rohölpreise und die Anpassung der CO₂-Zuschläge zurückzuführen."
+ a: "2026 sind die Kraftstoffpreise im Tessin im Vergleich zum Jahresbeginn um rund 19 Tausendstel pro Liter bei Benzin und 46 Tausendstel pro Liter bei Diesel gestiegen, so die Zahlen von TCS und Adnkronos. Der Anstieg liegt im nationalen Schweizer Durchschnitt und ist auf die Volatilität der Rohölpreise und die Anpassung der CO₂-Zuschläge zurückzuführen."
  },
  fr: {
  q: "De combien les prix des carburants ont-ils augmenté au Tessin en 2026 ?",
@@ -3276,90 +3262,90 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quale congedo maternità spetta a una frontaliera in Svizzera?": {
  en: {
  q: "What maternity leave is a female cross-border worker entitled to in Switzerland?",
- a: "A female cross-border worker with a Swiss contract is entitled to federal APG (loss-of-earnings allowance): 14 weeks of maternity leave at 80% of salary (max CHF 220/day, about CHF 6,600/month). It starts on the day of childbirth. Some Ticino collective agreements improve coverage to 100% of the first few weeks. The leave can only be extended via an unpaid company agreement."
+ a: "With a Swiss contract you get 14 weeks of leave from the day of the birth and an allowance of 80% of your previous average income, at most 220 francs a day for 98 days. You reach the maximum with a gross income of 8,250 francs a month. You must have been insured with the AHV/AVS for the nine months before the birth and have worked for at least five of them: periods in Italy and other EU countries count too. For a premature birth, 6 months of insurance are enough before the seventh month of pregnancy, 7 before the eighth and 8 before the ninth. Your contract or collective agreement may provide more."
  },
  de: {
  q: "Welchen Mutterschaftsurlaub hat eine Grenzgängerin in der Schweiz?",
- a: "Die Grenzgängerin mit Schweizer Arbeitsvertrag hat Anspruch auf die bundesrechtliche EO (Erwerbsersatzordnung): 14 Wochen Mutterschaftsurlaub zu 80 % des Lohnes (max. CHF 220/Tag, rund CHF 6.600/Monat). Beginn am Tag der Geburt. Einige Tessiner GAV verbessern die Deckung auf 100 % in den ersten Wochen. Eine Verlängerung ist nur per unbezahltem Betriebsvereinbarung möglich."
+ a: "Mit einem Schweizer Vertrag haben Sie ab dem Tag der Geburt 14 Wochen Urlaub und eine Entschädigung von 80 % des bisherigen Durchschnittseinkommens, höchstens 220 Franken pro Tag während 98 Tagen. Das Maximum erreichen Sie mit 8'250 Franken brutto im Monat. Sie müssen in den neun Monaten vor der Geburt bei der AHV versichert gewesen sein und davon mindestens fünf Monate gearbeitet haben: Zeiten in Italien und anderen EU-Staaten zählen mit. Bei einer Frühgeburt genügen 6 Versicherungsmonate vor dem siebten Schwangerschaftsmonat, 7 vor dem achten und 8 vor dem neunten. Vertrag oder GAV können mehr vorsehen."
  },
  fr: {
  q: "À quel congé maternité une frontalière a-t-elle droit en Suisse ?",
- a: "La frontalière avec contrat suisse a droit à l'APG fédérale (allocation pour perte de gain) : 14 semaines de maternité à 80 % du salaire (max CHF 220/jour, environ CHF 6 600/mois). Début au jour de l'accouchement. Certaines CCT tessinoises améliorent la couverture à 100 % pour les premières semaines. Le congé ne peut être prolongé que via un accord d'entreprise non rémunéré."
+ a: "Avec un contrat suisse, vous avez droit à 14 semaines de congé dès le jour de l'accouchement et à une allocation de 80 % du revenu moyen précédent, au plus 220 francs par jour pendant 98 jours. Le maximum est atteint avec 8 250 francs bruts par mois. Il faut avoir été assurée à l'AVS pendant les neuf mois avant l'accouchement et avoir travaillé au moins cinq de ces mois : les périodes en Italie et dans les autres États de l'UE comptent aussi. En cas d'accouchement prématuré, 6 mois d'assurance suffisent avant le septième mois de grossesse, 7 avant le huitième et 8 avant le neuvième. Le contrat ou la CCT peut prévoir davantage."
  }
  },
 
  "La frontaliera riceve anche qualcosa dall'INPS italiano?": {
  en: {
  q: "Does the female cross-border worker also receive anything from the Italian INPS?",
- a: "No for compulsory maternity leave: the lex loci laboris applies, so the Swiss system is used. Italian INPS only intervenes if the cross-border worker is unemployed (at birth) or at the end of the Swiss leave during the optional parental leave period. Some mothers may combine mixed allowances if they also work part-time in Italy: a patronato check is required."
+ a: "Not if she works only in Switzerland: under the European coordination rules she is insured in one country, the one where she works, and the allowance comes from there. If she has lost her job and receives Italian unemployment benefit, she claims maternity benefit from INPS instead, even if she only ever worked in Switzerland: Italy's Supreme Court confirmed it (ruling 18960/2024). Anyone working in both countries should ask a patronato (free advice office) which one pays. If the other parent works in Italy, their leave follows INPS rules."
  },
  de: {
  q: "Erhält die Grenzgängerin auch etwas von der italienischen INPS?",
- a: "Nein, nicht für den obligatorischen Mutterschaftsurlaub: Es gilt die lex loci laboris, daher kommt das Schweizer System zur Anwendung. Die italienische INPS tritt nur ein, wenn die Grenzgängerin zum Zeitpunkt der Geburt arbeitslos ist oder nach Ende des Schweizer Urlaubs während der fakultativen Elternzeit. Einige Mütter können Mischleistungen kumulieren, wenn sie auch in Italien Teilzeit arbeiten: eine Prüfung durch ein Patronat ist nötig."
+ a: "Nein, wenn sie nur in der Schweiz arbeitet: Nach den europäischen Koordinierungsregeln ist sie in einem einzigen Land versichert, nämlich dort, wo sie arbeitet, und die Entschädigung kommt von dort. Wer die Stelle verloren hat und italienisches Arbeitslosengeld erhält, beantragt das Mutterschaftsgeld dagegen bei der INPS, auch nach Arbeit nur in der Schweiz: Das hat der italienische Kassationshof bestätigt (Urteil 18960/2024). Wer in beiden Ländern arbeitet, fragt bei einem Patronato nach, welches zahlt. Arbeitet der andere Elternteil in Italien, gelten für dessen Urlaub die Regeln der INPS."
  },
  fr: {
  q: "La frontalière reçoit-elle aussi quelque chose de l'INPS italien ?",
- a: "Non pour le congé maternité obligatoire : c'est la lex loci laboris qui s'applique, donc le système suisse est utilisé. L'INPS italien intervient uniquement si la frontalière est au chômage (au moment de l'accouchement) ou après le congé suisse pendant la période de congé parental facultatif. Certaines mères peuvent cumuler des indemnités mixtes si elles travaillent aussi à temps partiel en Italie : vérification avec un patronato indispensable."
+ a: "Non, si elle travaille seulement en Suisse : selon les règles européennes de coordination, elle est assurée dans un seul pays, celui où elle travaille, et l'allocation vient de là. Si elle a perdu son emploi et touche le chômage italien, elle demande en revanche l'indemnité de maternité à l'INPS, même après un emploi seulement en Suisse : la Cour de cassation italienne l'a confirmé (arrêt 18960/2024). Qui travaille dans les deux pays doit demander à un patronato lequel paie. Si c'est l'autre parent qui travaille en Italie, ses congés suivent les règles de l'INPS."
  }
  },
 
  "Quanto dura il congedo di paternità in Svizzera per frontalieri?": {
  en: {
  q: "How long is paternity leave in Switzerland for cross-border workers?",
- a: "Since 2021, a cross-border father has been entitled to 2 weeks (10 working days) of paternity leave at 80% of salary through federal APG, to be taken within 6 months of birth. The leave is much shorter than the Italian version (10 Swiss days vs. 10 Italian days plus 6 months of optional parental leave at 30%). Some collective agreements improve it to 3–4 weeks."
+ a: "Two weeks, that is ten working days, to be taken within six months of the birth, in one go or day by day. The allowance is 80% of average income, at most 220 francs a day for 14 days: 3,080 francs in total. Since 2024 the law calls it leave for the other parent, and it also applies to the mother's wife."
  },
  de: {
  q: "Wie lange dauert der Vaterschaftsurlaub für Grenzgänger in der Schweiz?",
- a: "Seit 2021 hat der Grenzgänger-Vater Anspruch auf 2 Wochen (10 Arbeitstage) Vaterschaftsurlaub zu 80 % des Lohnes über die bundesrechtliche EO, zu beziehen innerhalb von 6 Monaten nach der Geburt. Der Urlaub ist deutlich kürzer als der italienische (10 Tage Schweiz gegenüber 10 Tage Italien + fakultativem 6-monatigem Elternurlaub zu 30 %). Einige GAV verbessern ihn auf 3–4 Wochen."
+ a: "Zwei Wochen, also zehn Arbeitstage, die innert sechs Monaten nach der Geburt am Stück oder tageweise bezogen werden. Die Entschädigung beträgt 80 % des Durchschnittseinkommens, höchstens 220 Franken pro Tag während 14 Tagen: insgesamt 3'080 Franken. Seit 2024 heisst er im Gesetz Urlaub des anderen Elternteils und gilt auch für die Ehefrau der Mutter."
  },
  fr: {
  q: "Quelle est la durée du congé paternité en Suisse pour les frontaliers ?",
- a: "Depuis 2021, le père frontalier a droit à 2 semaines (10 jours ouvrés) de congé paternité à 80 % du salaire via l'APG fédérale, à prendre dans les 6 mois suivant la naissance. Le congé est beaucoup plus court que celui italien (10 jours suisses contre 10 jours italiens + congé parental facultatif de 6 mois à 30 %). Certaines CCT l'améliorent à 3–4 semaines."
+ a: "Deux semaines, soit dix jours de travail, à prendre dans les six mois après la naissance, en une fois ou jour par jour. L'allocation est de 80 % du revenu moyen, au plus 220 francs par jour pendant 14 jours : 3 080 francs au total. Depuis 2024, la loi parle de congé de l'autre parent, et il vaut aussi pour l'épouse de la mère."
  }
  },
 
  "Posso estendere il congedo con la normativa italiana?": {
  en: {
  q: "Can I extend the leave under Italian rules?",
- a: "Italian parental leave (up to 10 months combinable between parents, 30% INPS allowance for the first 6 months, optional) does not apply to cross-border workers because of the lex loci laboris. However, some Swiss companies grant unpaid company parental leave of up to 12 months. The choice between returning to work and extending leave is an individual economic decision."
+ a: "Not with a job only in Switzerland: Italian parental leave is for people insured in Italy. In Switzerland maternity leave is extended by up to 56 days if the baby stays in hospital for more than 14 days right after the birth and the mother then goes back to work. Any further months need a clause in your contract or an agreement with your employer."
  },
  de: {
  q: "Kann ich den Urlaub nach italienischem Recht verlängern?",
- a: "Die italienische Elternzeit (bis 10 Monate zwischen den Eltern aufteilbar, INPS-Leistung von 30 % für die ersten 6 Monate, fakultativ) gilt für Grenzgänger nicht, da die lex loci laboris Anwendung findet. Einige Schweizer Unternehmen gewähren jedoch bis zu 12 Monate unbezahlten betrieblichen Elternurlaub. Die Entscheidung zwischen Rückkehr und Verlängerung ist eine individuelle wirtschaftliche Frage."
+ a: "Nicht mit einer Stelle nur in der Schweiz: Die italienische Elternzeit steht Personen zu, die in Italien versichert sind. In der Schweiz verlängert sich der Mutterschaftsurlaub um bis zu 56 Tage, wenn das Neugeborene direkt nach der Geburt mehr als 14 Tage im Spital bleibt und die Mutter danach wieder arbeitet. Für weitere Monate braucht es eine Klausel im Vertrag oder eine Vereinbarung mit dem Arbeitgeber."
  },
  fr: {
  q: "Puis-je prolonger le congé en vertu de la réglementation italienne ?",
- a: "Le congé parental italien (jusqu'à 10 mois cumulables entre parents, indemnité INPS à 30 % les 6 premiers mois, facultatif) ne s'applique pas aux frontaliers en raison de la lex loci laboris. Certaines entreprises suisses accordent toutefois un congé parental d'entreprise non rémunéré jusqu'à 12 mois. Le choix entre la reprise du travail et la prolongation en congé sans solde est une décision économique personnelle."
+ a: "Pas avec un emploi seulement en Suisse : le congé parental italien revient aux personnes assurées en Italie. En Suisse, le congé maternité est prolongé de 56 jours au plus si le nouveau-né reste plus de 14 jours à l'hôpital juste après la naissance et que la mère reprend ensuite le travail. Pour d'autres mois, il faut une clause du contrat ou un accord avec l'employeur."
  }
  },
 
  "Come si calcola l'indennità IPG per la maternità?": {
  en: {
  q: "How is the APG maternity allowance calculated?",
- a: "Swiss APG is 80% of the average AVS salary over the months preceding childbirth, capped at CHF 220/day (max CHF 6,600/month gross). The calculation considers all AVS contributions of the previous 12 months divided by the number of days worked. The allowance is subject to withholding tax like an ordinary salary. No BVG contributions are paid on the allowance (the 2nd pillar is suspended for that period)."
+ a: "Divide your average gross monthly income before the birth by 30 and take 80% of it: with 6,000 francs a month that is 160 francs a day, 15,680 francs over 98 days. The cap is 220 francs a day, 21,560 francs in total. AHV/IV/EO contributions, unemployment insurance and withholding tax are due on the allowance. Second-pillar cover stays as it was."
  },
  de: {
  q: "Wie wird die EO-Mutterschaftsentschädigung berechnet?",
- a: "Die Schweizer EO entspricht 80 % des durchschnittlichen AHV-Lohnes der Monate vor der Geburt, höchstens CHF 220/Tag (max. CHF 6.600/Monat brutto). Der Berechnung liegen alle AHV-Beiträge der letzten 12 Monate geteilt durch die Anzahl der gearbeiteten Tage zugrunde. Die Entschädigung unterliegt wie der ordentliche Lohn der Quellensteuer. Auf der Entschädigung werden keine BVG-Beiträge erhoben (Unterbruch der 2. Säule für diesen Zeitraum)."
+ a: "Das durchschnittliche Bruttomonatseinkommen vor der Geburt wird durch 30 geteilt, davon zählen 80 %: Bei 6'000 Franken im Monat sind das 160 Franken pro Tag, 15'680 Franken in 98 Tagen. Die Obergrenze liegt bei 220 Franken pro Tag, insgesamt 21'560 Franken. Auf der Entschädigung werden Beiträge an AHV/IV/EO und Arbeitslosenversicherung sowie die Quellensteuer abgezogen. Der Schutz der zweiten Säule bleibt wie vorher."
  },
  fr: {
  q: "Comment l'APG maternité est-elle calculée ?",
- a: "L'APG suisse est de 80 % du salaire AVS moyen des mois précédant l'accouchement, plafonnée à CHF 220/jour (max CHF 6 600/mois brut). Le calcul prend en compte toutes les cotisations AVS des 12 derniers mois divisées par le nombre de jours travaillés. L'indemnité est soumise à l'impôt à la source comme un salaire ordinaire. Aucune cotisation LPP n'est perçue sur l'indemnité (le 2e pilier est interrompu pour cette période)."
+ a: "On divise par 30 le revenu brut mensuel moyen avant l'accouchement et on en prend 80 % : avec 6 000 francs par mois, cela fait 160 francs par jour, 15 680 francs sur 98 jours. Le plafond est de 220 francs par jour, 21 560 francs au total. L'allocation est soumise aux cotisations AVS/AI/APG, à l'assurance-chômage et à l'impôt à la source. La couverture du deuxième pilier reste la même."
  }
  },
 
  "Perdo il posto di lavoro se prendo il congedo maternità svizzero?": {
  en: {
  q: "Do I lose my job if I take Swiss maternity leave?",
- a: "No. The Swiss Code of Obligations (art. 336c) forbids dismissal during pregnancy and for the 16 weeks following childbirth. A dismissal notified in this period is null and void. The employment relationship and contract continue normally. On return, the employer must offer tasks compatible with the previous role. Protection is similar to but not identical to the Italian one."
+ a: "No. Once the probation period is over, your employer cannot terminate the contract during pregnancy and in the 16 weeks after the birth (art. 336c of the Code of Obligations): notice given in that period is void. Working is forbidden in the first eight weeks after the birth."
  },
  de: {
  q: "Verliere ich meine Stelle, wenn ich den Schweizer Mutterschaftsurlaub nehme?",
- a: "Nein. Das Schweizer Obligationenrecht (Art. 336c OR) verbietet die Kündigung während der Schwangerschaft und in den 16 Wochen nach der Geburt. Eine in diesem Zeitraum ausgesprochene Kündigung ist nichtig. Arbeitsverhältnis und Vertrag laufen normal weiter. Bei der Rückkehr muss der Arbeitgeber Aufgaben anbieten, die mit der vorherigen Funktion kompatibel sind. Der Schutz ist ähnlich, aber nicht identisch mit dem italienischen."
+ a: "Nein. Nach Ablauf der Probezeit darf der Arbeitgeber während der Schwangerschaft und in den 16 Wochen nach der Geburt nicht kündigen (Art. 336c OR): Eine in dieser Zeit ausgesprochene Kündigung ist nichtig. In den ersten acht Wochen nach der Geburt gilt ein Arbeitsverbot."
  },
  fr: {
  q: "Est-ce que je perds mon emploi si je prends le congé maternité suisse ?",
- a: "Non. Le Code des obligations suisse (art. 336c) interdit le licenciement pendant la grossesse et les 16 semaines suivant l'accouchement. Un licenciement notifié pendant cette période est nul. La relation de travail et le contrat se poursuivent normalement. Au retour, l'employeur doit proposer des tâches compatibles avec le poste précédent. La protection est similaire mais non identique à celle prévue en Italie."
+ a: "Non. Une fois le temps d'essai terminé, l'employeur ne peut pas résilier le contrat pendant la grossesse et les 16 semaines après l'accouchement (art. 336c du Code des obligations) : un congé donné pendant cette période est nul. Il est interdit de travailler pendant les huit premières semaines après l'accouchement."
  }
  },
 
@@ -3525,21 +3511,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: {
  q: "Quelles sont les conditions du permis G pour les frontaliers de l’UE/AELE ?",
  a: "Pour travailler comme frontalier en Suisse, il faut la nationalité d'un pays de l'UE/AELE, un domicile dans un pays de l'UE/AELE, un contrat de travail avec un employeur suisse et le permis G délivré par le canton. Le permis G dure cinq ans si le contrat est à durée indéterminée ou dépasse un an, sinon autant que le contrat. Il n'y a pas de limite de distance par rapport à la frontière."
- }
- },
-
- "Come funziona nel 2026 la tassazione dei frontalieri con il nuovo accordo?": {
- en: {
- q: "How does cross-border worker taxation work in 2026 under the new tax agreement?",
- a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- de: {
- q: "Wie funktioniert die Besteuerung der Grenzgänger 2026 nach dem neuen Abkommen?",
- a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- fr: {
- q: "Comment fonctionne l'imposition des frontaliers en 2026 selon le nouvel accord ?",
- a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
 
@@ -4217,11 +4188,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  en: { q: "How many companies hire in Lugano each week?", a: "According to the weekly job-market snapshot on frontaliereticino.ch, around 250–350 distinct Lugano-based employers post at least one new vacancy per week, with 900–1,400 total active openings across all sectors. Values fluctuate with the season — September and January are peak months; August and December the slowest." },
  de: { q: "Wie viele Unternehmen stellen in Lugano pro Woche ein?", a: "Laut der wöchentlichen Arbeitsmarkt-Auswertung auf frontaliereticino.ch veröffentlichen rund 250–350 verschiedene in Lugano ansässige Arbeitgeber pro Woche mindestens eine neue Stelle, mit insgesamt 900–1'400 offenen Positionen über alle Branchen. Die Werte schwanken saisonal — September und Januar sind Spitzenmonate, August und Dezember die ruhigsten." },
  fr: { q: "Combien d'entreprises recrutent a Lugano chaque semaine ?", a: "Selon le bilan hebdomadaire du marché de l'emploi sur frontaliereticino.ch, environ 250–350 employeurs distincts basés à Lugano publient au moins une nouvelle offre par semaine, pour un total de 900–1 400 postes ouverts tous secteurs confondus. Les valeurs varient selon la saison : septembre et janvier sont les mois forts, août et décembre les plus calmes." }
- },
- "Cosa cambia con la nuova legge frontalieri 2026?": {
- en: { q: "What changes with the new 2026 cross-border-workers law?", a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Was ändert sich mit dem neuen Grenzgängergesetz 2026?", a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Qu'est-ce qui change avec la nouvelle loi frontaliers 2026 ?", a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Chi è considerato nuovo frontaliere secondo il Nuovo Accordo?": {
  en: { q: "Who counts as a new cross-border worker under the New Agreement?", a: "A new fiscal frontier worker meets the agreement’s definition but does not qualify under Article 9 through eligible work during 31 December 2018–17 July 2023. The definition requires residence in a municipality on the official 20 km list, work in Ticino, Graubünden or Valais and return home in principle daily. Changing employer alone does not determine the regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },

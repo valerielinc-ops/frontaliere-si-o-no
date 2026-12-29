@@ -219,15 +219,15 @@ export const WEB_APPLICATION_TRANSLATIONS: Record<string, LocaleBundle<Localized
  "Calcolatore Congedo Genitoriale Frontalieri": {
  en: {
  name: "Cross-Border Worker Parental Leave Calculator",
- description: "Calculate maternity and paternity leave for cross-border workers: Swiss IPG vs Italian INPS, amounts and documents"
+ description: "Work out the Swiss maternity and paternity allowance for people who work in Switzerland and live in Italy"
  },
  de: {
  name: "Elternzeit-Rechner für Grenzgänger",
- description: "Berechnen Sie Mutterschafts- und Vaterschaftsurlaub für Grenzgänger: Schweizer EO vs italienische INPS, Beträge und Unterlagen"
+ description: "Berechnen Sie die Schweizer Mutterschafts- und Vaterschaftsentschädigung, wenn Sie in der Schweiz arbeiten und in Italien wohnen"
  },
  fr: {
  name: "Calculateur de congé parental pour frontaliers",
- description: "Calculez le congé maternité et paternité pour frontaliers : APG suisse vs INPS italien, montants et documents"
+ description: "Calculez l'allocation suisse de maternité et de paternité si vous travaillez en Suisse et habitez en Italie"
  }
  },
  "Buongiorno Frontaliere - Dashboard Mattutino": {
@@ -542,18 +542,18 @@ export const DATASET_TRANSLATIONS: Record<string, LocaleBundle<DatasetTranslatio
  description: "Données statistiques sur les frontaliers suisses-italiens et observatoire du job board Tessin : nombre de permis G, entreprises actives, localités, tendances des offres et statistiques BFS 2026."
  }
  },
- "Confronto Stipendi Frontalieri Svizzera-Italia 2026": {
+ "Confronto Stipendi Frontalieri Svizzera-Italia": {
  en: {
- name: "Cross-Border Worker Salary Comparison Switzerland-Italy 2026",
- description: "Salary database with 60 professions across 15 sectors: min-median-max range for junior, mid and senior levels. Swiss (CHF) and Italian (EUR) data for cross-border workers."
+ name: "Cross-Border Worker Salary Comparison Switzerland-Italy",
+ description: "Salary database with 90 professions across 20 sectors: min-median-max range for junior, mid and senior levels. Swiss (CHF) and Italian (EUR) data for cross-border workers."
  },
  de: {
- name: "Gehaltsvergleich Grenzgänger Schweiz-Italien 2026",
- description: "Gehaltsdatenbank mit 60 Berufen in 15 Sektoren: Min-Median-Max-Bereich für Junior-, Mid- und Senior-Stufen. Schweizer (CHF) und italienische (EUR) Daten für Grenzgänger."
+ name: "Gehaltsvergleich Grenzgänger Schweiz-Italien",
+ description: "Gehaltsdatenbank mit 90 Berufen in 20 Sektoren: Min-Median-Max-Bereich für Junior-, Mid- und Senior-Stufen. Schweizer (CHF) und italienische (EUR) Daten für Grenzgänger."
  },
  fr: {
- name: "Comparaison salariale frontaliers Suisse-Italie 2026",
- description: "Base de données salariale avec 60 professions dans 15 secteurs : fourchette min-médiane-max pour les niveaux junior, mid et senior. Données Suisse (CHF) et Italie (EUR) pour les frontaliers."
+ name: "Comparaison salariale frontaliers Suisse-Italie",
+ description: "Base de données salariale avec 90 professions dans 20 secteurs : fourchette min-médiane-max pour les niveaux junior, mid et senior. Données Suisse (CHF) et Italie (EUR) pour les frontaliers."
  }
  },
  "Osservatorio stipendi e lavori in Ticino": {

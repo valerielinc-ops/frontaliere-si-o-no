@@ -47,7 +47,7 @@ const criticalTranslations: Record<string, string> = {
  'nav.vita.mobile': 'Vita',
  'nav.stats.mobile': 'Stats',
  // Navbar tagline under the brand
- 'nav.subtitle': 'Analisi Fiscale 2026',
+ 'nav.subtitle': 'Analisi Fiscale',
  // Calculator sub-tabs (rendered immediately on `/` since calculator is the default tab)
  'strumenti.payslip': 'Busta Paga',
  'simulator.calculator': 'Calcolatore',

@@ -201,7 +201,7 @@ export const SkeletonBlog: React.FC = () => {
  return (
  <div className="min-h-[80vh] space-y-6">
  <h2 className="text-2xl font-bold font-display text-heading">Articoli e Notizie per Frontalieri</h2>
- <p className="text-sm text-subtle">Approfondimenti su tassazione, permessi, vita quotidiana e normative 2026</p>
+ <p className="text-sm text-subtle">Approfondimenti su tasse, permessi, vita quotidiana e regole</p>
  <div className={`${pulse} h-64 sm:h-80 rounded-2xl`} />
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
  {Array.from({ length: 6 }).map((_, i) => (

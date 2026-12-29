@@ -22,7 +22,7 @@ describe('AI SEO P0: Dataset date provenance', () => {
     // do not fill it from the coverage period, a review date or the build clock.
     const unknownDateDatasets = new Set([
       'Statistiche frontalieri e osservatorio offerte lavoro Ticino 2026',
-      'Confronto Stipendi Frontalieri Svizzera-Italia 2026',
+      'Confronto Stipendi Frontalieri Svizzera-Italia',
       'Classifica Migliori Comuni di Frontiera 2026',
       'Osservatorio stipendi e lavori in Ticino',
       'Storico Traffico Dogane Svizzera-Italia',

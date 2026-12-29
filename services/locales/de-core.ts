@@ -56,7 +56,7 @@ const deCore: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Werkzeuge',
  'nav.support': 'Helfen Sie uns',
- 'nav.subtitle': 'Steueranalyse 2026',
+ 'nav.subtitle': 'Steueranalyse',
  'comparators.exchange': 'Währungstausch',
  // CTA "Prova anche" labels — eager-loaded (sibling chunks comparatori/guide load post-paint via requestIdleCallback)
  'strumenti.permitCompare': 'G vs B',
@@ -3412,7 +3412,7 @@ Regeln:
  'seoContent.fisco.check5': 'Berechnung der Steueranrechnung und Schätzung der Tessiner Ristorni an Italien',
 
  'seoContent.guida.title': 'Vollständige Anleitung für Schweizer Grenzgänger',
- 'seoContent.guida.subtitle': 'Von A bis Z gemäss SEM (Staatssekretariat für Migration, 2026): Bewilligungen, erster Tag, Verträge, Glossar und alles, was Sie brauchen, um von Italien aus in der Schweiz zu arbeiten.',
+ 'seoContent.guida.subtitle': 'Bewilligungen, erster Tag, Verträge und Glossar: was Sie brauchen, um in der Schweiz zu arbeiten und in Italien zu wohnen.',
  'seoContent.guida.feature1.title': 'Bewilligungsvergleich',
  'seoContent.guida.feature1.desc': 'G-Bewilligung vs B-Bewilligung: welche wählen und warum.',
  'seoContent.guida.feature2.title': 'Erster Tag',
@@ -3542,7 +3542,7 @@ Regeln:
  'seo.whatif.description': 'What-if-Simulator für Grenzgänger: sieh, wie sich Quellensteuer und Nettolohn bei Gehalt, Kindern, Zivilstand und Wohngemeinde verändern. Szenarien live.',
  'seo.ral.description': 'Vergleiche das Brutto-Netto zwischen der Schweiz und Italien für Grenzgänger: Quellensteuer, IRPEF, AHV- und INPS-Beiträge in einer Simulation für 2026.',
  'seo.bonus.description': 'Wie der Bonus von Grenzgängern zwischen der Schweiz und Italien besteuert wird: Berechnung der Quellensteuer, Erklärung in Italien und Effekt auf den Nettolohn.',
- 'seo.parentalLeave.description': 'Mutterschafts- und Vaterschaftsurlaub für Grenzgänger: Schweizer Erwerbsersatz (14 Wochen, 80%) und italienische INPS-Leistung im Vergleich, mit Beträgen.',
+ 'seo.parentalLeave.description': 'Mutterschafts- und Vaterschaftsurlaub für Grenzgänger: Schweizer Entschädigung berechnen (80 %, höchstens 220 Franken pro Tag), mit Hinweis zur INPS.',
  'seo.salaryQuiz.description': 'Interaktives Quiz für Grenzgänger: finde heraus, wie viel du in der Schweiz verdienen würdest, mit einer Nettoschätzung nach Beruf, Erfahrung und Branche.',
  'seo.jobs.description': 'Vergleiche bis zu 4 Stellenangebote in der Schweiz für Grenzgänger: echtes Netto nach Steuern, Pendelkosten, Reisezeit, Homeoffice und Zusatzleistungen.',
  'seo.taxReturnItalia.description': 'Italienische Steuererklärung für Grenzgänger: Formular 730 und Redditi PF, Freibetrag von 10.000 Euro, Anrechnung ausländischer Steuern und Fristen 2026.',
