@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zurich-insurance-sede-ticino",
-  "assembledAt": "2026-12-28T22:50:55.437Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:49:19.245Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1381007557",
@@ -35,7 +35,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-UVG-und-KTG-im-Mitarbeiterschaden-DEFRIT-%28mwd%29/1381007557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-24",
       "postedDate": "2026-12-24",
       "postingDateSource": "reported",
@@ -96,7 +96,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:50:28.390Z",
+      "validThrough": "2027-03-24T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Gesch%C3%A4ftsf%C3%BChrung-der-Sammelstiftungen-%28mwd%29/1380963857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-23",
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
@@ -188,7 +188,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:50:28.390Z",
+      "validThrough": "2027-03-23T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,6 @@
         "de": "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
         "fr": "senior-underwriting-qualite-specialiste-m-w-d-zurich-insurance-zurich-1380791957"
       },
-      "slugDisambiguator": "1380791957",
       "company": "Zurich Insurance",
       "companyKey": "zurich-insurance-sede-ticino",
       "companyDomain": "zurich.ch",
@@ -224,7 +223,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Senior-Underwriting-Quality-Specialist-%28mwd%29/1380791957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -243,6 +242,22 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "slugDisambiguator": "1380791957",
+      "firstSeenAt": "2026-12-28T11:01:13.619Z",
       "salaryMin": 176500,
       "salaryMax": 375000,
       "salarySource": "estimated",
@@ -257,23 +272,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:50:28.390Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:01:13.619Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "fr": [
-          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "it": [
-          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ]
+      "validThrough": "2027-03-22T10:49:04.628Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zurich-insurance-sede-ticino-1380796457",
@@ -307,7 +307,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Contact-Center-Solution-Specialist-%28mwd%29/1380796457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -357,7 +357,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:50:28.390Z",
+      "validThrough": "2027-03-22T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -392,7 +392,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-student-Data-Science-&-AI-%2860-80%29-12-months/1380709257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -442,7 +442,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:50:28.390Z",
+      "validThrough": "2027-03-21T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -477,7 +477,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Group-Talent-Enablement-&-Delivery-Consultant%2C-80-100%2C-temporary-April-to-November-2027/1380681857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -497,6 +497,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": false,
+      "previousSlugs": [
+        "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
@@ -508,9 +511,6 @@
           "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
         ]
       },
-      "previousSlugs": [
-        "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
-      ],
       "slugDisambiguator": "1380681857",
       "firstSeenAt": "2026-12-28T11:01:13.619Z",
       "salaryMin": 106000,
@@ -527,7 +527,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:50:28.390Z",
+      "validThrough": "2027-02-04T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -562,7 +562,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Technischer-Support-Vorsorge-&-Investment-Operations-%28mwd%29/1380724957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -611,7 +611,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:50:28.390Z",
+      "validThrough": "2027-03-21T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -646,7 +646,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Head-Payroll-%28mwd%29/1380733057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -665,6 +665,9 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
@@ -673,9 +676,6 @@
           "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
         ]
       },
-      "previousSlugs": [
-        "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ],
       "slugDisambiguator": "1380733057",
       "firstSeenAt": "2026-12-28T11:01:13.619Z",
       "salaryMin": 176500,
@@ -692,7 +692,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:50:28.390Z",
+      "validThrough": "2027-03-21T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Legal-Counsel-Distribution-&-HR-%28mwd%29/1380725257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -747,8 +747,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": false,
-      "slugDisambiguator": "1380725257",
-      "firstSeenAt": "2026-12-28T11:01:13.619Z",
+      "previousSlugs": [
+        "legal-counsel-distribution-hr-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "legal-counsel-distribution-hr-m-w-d-zurich-insurance-sede-ticino-zurich"
@@ -760,9 +761,8 @@
           "legal-counsel-distribution-hr-m-w-d-zurich-insurance-sede-ticino-zurich"
         ]
       },
-      "previousSlugs": [
-        "legal-counsel-distribution-hr-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ],
+      "slugDisambiguator": "1380725257",
+      "firstSeenAt": "2026-12-28T11:01:13.619Z",
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -777,7 +777,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:50:28.390Z",
+      "validThrough": "2027-03-21T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-%28Junior%29-Underwriter-Haftpflicht-International-%28mwd%29/1380731957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -832,6 +832,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": false,
+      "previousSlugs": [
+        "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
@@ -843,9 +846,6 @@
           "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
         ]
       },
-      "previousSlugs": [
-        "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ],
       "slugDisambiguator": "1380731957",
       "firstSeenAt": "2026-12-28T11:01:13.619Z",
       "salaryMin": 66000,
@@ -862,7 +862,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:50:28.390Z",
+      "validThrough": "2027-03-21T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +897,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Senior-Financial-Controller-%282-year-contract%29-80-100/1380564757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -947,7 +947,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:50:28.390Z",
+      "validThrough": "2027-03-18T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -982,7 +982,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -1031,7 +1031,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:50:28.390Z",
+      "validThrough": "2027-03-18T10:49:04.628Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -1067,7 +1067,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-BVG-Mahnwesen-DEITFR-%28mwd%29/1380557257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -1117,7 +1117,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:50:28.390Z",
+      "validThrough": "2027-03-18T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-Student-Finance-Transformation-%2880-100%29-12-months/1374028457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-17",
       "postedDate": "2026-12-17",
       "postingDateSource": "reported",
@@ -1196,7 +1196,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:50:28.390Z",
+      "validThrough": "2027-03-17T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1231,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Data-Operations-Specialist-Investment-Data-80-100/1373176057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-15",
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
@@ -1280,7 +1280,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:50:28.390Z",
+      "validThrough": "2027-03-15T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1316,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Head-Financial-Accounting-&-Reporting-Life-%28mwd%29/1379926357/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-11",
       "postedDate": "2026-12-11",
       "postingDateSource": "reported",
@@ -1335,6 +1335,7 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
+      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "head-financial-accounting-reporting-life-m-w-d-zurich-insurance-sede-ticino-zurich"
@@ -1363,13 +1364,11 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:50:28.390Z",
+      "validThrough": "2027-03-11T10:49:04.628Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T02:24:23.883Z",
-      "retranslationAttempts": 3,
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 4299,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 4299
     },
     {
       "id": "zurich-insurance-sede-ticino-1379628357",
@@ -1403,7 +1402,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-MF-Auslandschaden-%28mwd%29/1379628357/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-09",
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
@@ -1447,7 +1446,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:50:28.390Z",
+      "validThrough": "2027-03-09T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1482,7 +1481,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-Sach-und-Haft-%28mwd%29/1379041557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-12-02",
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
@@ -1526,7 +1525,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:50:28.390Z",
+      "validThrough": "2027-03-02T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1561,7 +1560,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Junior-Regressspezialist-DEIT-%28mwd%29/1378804057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-30",
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
@@ -1605,7 +1604,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:50:28.390Z",
+      "validThrough": "2027-02-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1640,7 +1639,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Sachbearbeiter-Schaden-Assistance-FR-%28mwd%29/1378497257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-25",
       "postedDate": "2026-11-25",
       "postingDateSource": "reported",
@@ -1688,7 +1687,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:50:28.390Z",
+      "validThrough": "2027-02-23T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1723,7 +1722,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-BVG-Sachbearbeiter-Versichertenverwaltung-FR-%28mwd%29/1375453757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-19",
       "postedDate": "2026-11-19",
       "postingDateSource": "reported",
@@ -1777,7 +1776,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:50:28.390Z",
+      "validThrough": "2027-02-17T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1812,7 +1811,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Treasurer-EME-and-Life-%28100%29/1377395657/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-12",
       "postedDate": "2026-11-12",
       "postingDateSource": "reported",
@@ -1862,7 +1861,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:50:28.390Z",
+      "validThrough": "2027-02-10T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1897,7 +1896,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-KTG-%28mwd%29/1377269857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-11",
       "postedDate": "2026-11-11",
       "postingDateSource": "reported",
@@ -1955,7 +1954,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:50:28.390Z",
+      "validThrough": "2027-02-09T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1990,7 +1989,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Werkstudent-Schaden-SOS-&-Assistance-%28mwd%29%2C-befristet-f%C3%BCr-mind_-1-Jahr/1376447957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -2042,7 +2041,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:50:28.390Z",
+      "validThrough": "2027-01-31T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2077,7 +2076,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-UVG-%28mwd%29/1376454257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -2127,7 +2126,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:50:28.390Z",
+      "validThrough": "2027-01-31T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2162,7 +2161,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Kriens-Spezialist-Kundenteam-KTG-%28mwd%29/826021702/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-11-01",
       "postedDate": "2026-11-01",
       "postingDateSource": "reported",
@@ -2217,7 +2216,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:50:28.390Z",
+      "validThrough": "2027-01-30T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2252,7 +2251,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Versicherungsexperte-KMU-%28mwd%29-80-100/1375790557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-10-26",
       "postedDate": "2026-10-26",
       "postingDateSource": "reported",
@@ -2304,7 +2303,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2339,7 +2338,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-VIP-Kundenbetreuer-im-Direct-Sales-DEFR-%28mwd%29/1374699257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-10-13",
       "postedDate": "2026-10-13",
       "postingDateSource": "reported",
@@ -2385,7 +2384,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2420,7 +2419,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-SOS-First-Level-IT-FR-%28mwd%29/1374166557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-10-07",
       "postedDate": "2026-10-07",
       "postingDateSource": "reported",
@@ -2472,7 +2471,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2507,7 +2506,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Organisations-und-Sprachtalent-im-Schaden-SOS-247-%28mwd%29/1373613557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-09-30",
       "postedDate": "2026-09-30",
       "postingDateSource": "reported",
@@ -2554,7 +2553,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2589,7 +2588,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Senior-Property-&-Casualty-Risk-Manager-80-100/1373463257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-09-29",
       "postedDate": "2026-09-29",
       "postingDateSource": "reported",
@@ -2632,7 +2631,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2667,7 +2666,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-maladie-%28hfd%29-80-100/1362611857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-09-27",
       "postedDate": "2026-09-27",
       "postingDateSource": "reported",
@@ -2732,7 +2731,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2767,7 +2766,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Lead-Data-Solutions-Engineer-Einzelleben-%28mwd%29/1362412057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-09-25",
       "postedDate": "2026-09-25",
       "postingDateSource": "reported",
@@ -2826,7 +2825,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2861,7 +2860,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-accidents-%28hfd%29/1372924257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:50:28.390Z",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
       "datePosted": "2026-09-23",
       "postedDate": "2026-09-23",
       "postingDateSource": "reported",
@@ -2909,44 +2908,45 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:50:28.390Z",
+      "validThrough": "2027-01-28T10:49:04.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "zurich-insurance-sede-ticino-1380794757",
-      "slug": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
+      "id": "zurich-insurance-sede-ticino-1380272157",
+      "slug": "projektleiter-kunden-e-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance-zurich",
       "slugByLocale": {
-        "it": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
-        "en": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
-        "de": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "business-innovation-manager-h-f-d-zurich-insurance-zurich-1380794757"
+        "de": "projektleiter-kunden-und-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance",
+        "it": "projektleiter-kunden-e-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance-zurich",
+        "en": "projektleiter-kunden-und-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance",
+        "fr": "projektleiter-kunden-und-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance"
       },
+      "slugDisambiguator": "1380272157",
       "company": "Zurich Insurance",
       "companyKey": "zurich-insurance-sede-ticino",
       "companyDomain": "zurich.ch",
-      "title": "Business Innovation Manager (m/w/d)",
+      "title": "Projektleiter Kunden- und Leistungsmanagement Personenversicherungen (m/w/d)",
       "titleByLocale": {
-        "it": "Business Innovation Manager (m/f/d)",
-        "en": "Business Innovation Manager (m/f/d)",
-        "de": "Business Innovation Manager (m/w/d)",
-        "fr": "Business Innovation Manager (h/f/d)"
+        "de": "Projektleiter Kunden- und Leistungsmanagement Personenversicherungen (m/w/d)",
+        "it": "Projektleiter Kunden- e Leistungsmanagement Personenversicherungen (m/w/d)",
+        "en": "Projektleiter Kunden- und Leistungsmanagement Personenversicherungen (m/w/d)",
+        "fr": "Projektleiter Kunden- und Leistungsmanagement Personenversicherungen (m/w/d)"
       },
-      "description": "139052 | 100 | Oerlikon, Zürich | Hybrid\n\nFasziniert dich die Möglichkeit, die digitale Transformation aktiv mitzugestalten und den Kundenservice der Zukunft zu entwickeln? Möchtest du mit innovativen Technologien, künstlicher Intelligenz und intelligenten Prozessautomatisierungen einen echten Mehrwert für unsere Kundinnen und Kunden schaffen?\n\nIn dieser Rolle bist du Teil des Geschäftsbereichs Brokers, Direct & Partnerships im Bereich Direct, Digital & Customer Care und gestaltest die Weiterentwicklung von Zurich Schweiz aktiv mit.\n\nAls Business Innovation Manager treibst du innovative Lösungen voran, optimierst bestehende Prozesse und verbindest die Anforderungen des Business mit den Möglichkeiten moderner Technologien. Gemeinsam mit interdisziplinären Teams entwickelst du unseren Direktvertrieb weiter und sorgst dafür, dass neue Ideen erfolgreich in die Praxis umgesetzt werden.\n\nDas erwartet dich\n\n• Du analysierst, optimierst und automatisierst Geschäftsprozesse in enger Zusammenarbeit mit operativen Teams und Führungskräften.\n\n• Du identifizierst Potenziale für den Einsatz von künstlicher Intelligenz und neuen Technologien und begleitest deren Umsetzung.\n\n• Du entwickelst innovative Lösungen für den Kundenservice der Zukunft und stärkst damit die Kundenorientierung unseres Direktvertriebs.\n\n• Du begleitest Transformations- und Innovationsprojekte und unterstützt deren erfolgreiche Einführung durch aktives Change Management.\n\n• Du bearbeitest operative und strategische Fragestellungen und bereitest fundierte Analysen und Entscheidungsgrundlagen für das Management auf.\n\nDas zeichnet dich aus\n\n• Fachhochschul- oder Universitätsabschluss in Wirtschaftswissenschaften oder einem verwandten Fachgebiet\n\n• Mehrjährige Erfahrung in der Umsetzung von Transformations- und Innovationsprojekten, idealerweise im Versicherungs- oder Finanzdienstleistungsumfeld\n\n• Ausgeprägte Affinität zu künstlicher Intelligenz, IT und digitalen Technologien sowie Erfahrung mit agilen Arbeitsmethoden\n\n• Analytisches Denkvermögen, Eigeninitiative, selbstständige Arbeitsweise und ausgeprägte Teamorientierung\n\n• Fliessende Deutsch- und Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80–100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: Per sofort\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben, dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Jasmina, Senior Talent Acquisition Consultant, steht dir unter +41 44 628 42 50 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+      "description": "139001 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nDu kennst die Leistungsabwicklung im Bereich Krankentaggeld oder Unfallversicherung und möchtest deine Erfahrung künftig noch stärker in der Betreuung von Firmenkunden und Brokern einbringen? Begeistert dich die Möglichkeit, über die klassische Schadenbearbeitung hinauszugehen, kundenorientierte Prozesse weiterzuentwickeln und bereichsübergreifende Projekte mitzugestalten?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Center of Competence Claims Personenversicherung und gestaltest die Zukunft unseres Kunden- und Leistungsmanagements aktiv mit. Du betreust ausgewählte Firmenkunden und deren Broker bei übergeordneten Leistungsfragen, vertrittst ihre Bedürfnisse innerhalb unserer Organisation und entwickelst gemeinsam mit den beteiligten Fachbereichen passende Servicelösungen. Dabei verbindest du deine Versicherungsexpertise mit Kundenorientierung und Projektmanagement und hast die Möglichkeit, eigene Ideen einzubringen und die Zusammenarbeit zwischen den Leistungsteams, Underwriting und Vertrieb nachhaltig weiterzuentwickeln.\n\nDas erwartet dich\n\n• Kunden- und Partnermanagement : Du betreust ausgewählte Firmenkunden und deren Broker, führst Kundenbesuche durch und koordinierst übergeordnete Leistungsanliegen mit den zuständigen Fachbereichen\n\n• Prozessmanagement : Du gestaltest und optimierst kundenbezogene Prozesse von der Offertphase bis zum Vertragsende und entwickelst praxistaugliche Lösungen für individuelle Kundenanforderungen\n\n• Administration & Daten : Du entwickelst administrative Abläufe weiter und stellst ein strukturiertes und effizientes Management von Kundendaten und Kundendokumenten sicher\n\n• Rollen und Verantwortlichkeiten : Du entwickelst gemeinsam mit den beteiligten Bereichen klare Rahmenbedingungen und koordinierst die bedarfsgerechte Zusammensetzung der Kundenteams\n\n• Bereichsübergreifende Zusammenarbeit : Du bist eine zentrale Anlaufstelle für Underwriting und Vertrieb, vernetzt die beteiligten Fachbereiche und förderst eine kundenorientierte Zusammenarbeit\n\nDas zeichnet dich aus\n\n• Fundierte Berufserfahrung in der Schaden- und Leistungsbearbeitung von Personenversicherungen, insbesondere im Bereich Krankentaggeld oder Unfallversicherung\n\n• Erfahrung in der Betreuung von Firmenkunden oder in der Zusammenarbeit mit Brokern\n\n• Erfahrung in der Mitarbeit an Projekten, Prozessoptimierungen oder bereichsübergreifenden Vorhaben\n\n• Ausgeprägte Kundenorientierung und Kommunikationsfähigkeit sowie Freude daran, unterschiedliche Anspruchsgruppen zusammenzubringen und gemeinsam Lösungen zu entwickeln\n\n• Sehr gute Deutsch- und gute Englischkenntnisse\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.03.2027 oder nach Vereinbarung\n\nReisetätigkeit: bis zu 30% pro Jahr\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
       "descriptionByLocale": {
-        "it": "139052, 100, Oerlikon, Zurigo, Hybrid\n\nÈ affascinante vedere l'opportunità di modellare attivamente la trasformazione digitale e sviluppare il servizio clienti del futuro? Vuoi creare un reale valore aggiunto per i nostri clienti con tecnologie innovative, intelligenza artificiale e automazione intelligente dei processi?\n\nIn questo ruolo, fai parte dell'unità di business Brokers, Direct & Partnerships nel settore Direct, Digital & Customer Care e contribuisci attivamente allo sviluppo di Zurigo Svizzera.\n\nCome Business Innovation Manager, guidate soluzioni innovative, ottimizzate i processi esistenti e unite le esigenze del business con le possibilità delle moderne tecnologie. Insieme ai team interdisciplinare, continuate a sviluppare le nostre vendite dirette e assicurarvi che le nuove idee siano implementate con successo nella pratica.\n\nEcco cosa ti aspetta.\n\n• Analizza, ottimizza e automatizza i processi aziendali in stretta collaborazione con team operativi e dirigenti.\n\n• Identificate le potenzialità per l'uso dell'intelligenza artificiale e delle nuove tecnologie e ne accompagnate l'attuazione.\n\n• Sviluppate soluzioni innovative per il servizio clienti del futuro e quindi rafforzate l'orientamento dei clienti nelle nostre vendite dirette.\n\n• Si accompagnano i progetti di trasformazione e innovazione e si sostengono la loro introduzione con successo attraverso una gestione attiva dei cambiamenti.\n\n• Lavori su questioni operative e strategiche e prepari solide analisi e basi decisionali per la gestione.\n\nE' questo che ti fa sentire bene\n\n• Laurea in economia o in campi affini\n\n• Diversi anni di esperienza nell'attuazione di progetti di trasformazione e innovazione, idealmente nel settore assicurativo o dei servizi finanziari\n\n• Un alto livello di intelligenza artificiale, tecnologie informatiche e digitali, e l'esperienza con i metodi di lavoro dell'AA\n\n• Capacità di pensiero analitico, iniziativa, metodi di lavoro indipendenti e forte orientamento del team\n\n• Capacità di inglese e tedesco in termini di parole e scrittura\n\nBuono a sapersi\n\nParziale o a tempo pieno: 80.100\n\nLuogo di lavoro: Oerlikon, Zurigo\n\nInizio della posizione: Per immediatamente\n\nAttività di viaggio: Nessuno\n\nLavori ibridi: fino al 40%\n\nTutto sulla tua domanda\n\nPuoi applicare direttamente online con noi in un primo momento, per questo hai solo bisogno del tuo CV. Puoi trovare maggiori informazioni sul processo di applicazione qui.\n\nAbbiamo apprezzato un processo di applicazione efficiente e apprezzato. Il team di TantScif controlla personalmente la tua applicazione senza utilizzare l'intelligenza artificiale. Dal tuo primo incontro con il responsabile, riceverai sempre feedback individuali da noi. Siamo convinti che feedback significativi si basano su scambio personale.\n\nNon lavoriamo con agenzie di reclutamento per questa posizione. Le domande presentate non sollecitate non sono prese in considerazione né remunerate.\n\nJasmina, Consulente Senior di IntantSriving, è disponibile al numero +41 44 628 42 50.\n\nCurioso?\n\nLearn di più su Zurigo Svizzera come datore di lavoro.\n\nclicca qui\n\nZurigo Versicherungs-Gesellschaft AG, TantSriver Zurigo Svizzera",
-        "en": "139052 | 100 | Oerlikon, Zurich | Hybrid\n\nAre you fascinated by the opportunity to actively shape the digital transformation and develop the customer service of the future? Do you want to create real added value for our customers with innovative technologies, artificial intelligence and intelligent process automation?\n\nIn this role, you are part of the Brokers, Direct & Partnerships business unit in the field of Direct, Digital & Customer Care and actively shape the further development of Zurich Switzerland.\n\nAs a Business Innovation Manager, you drive innovative solutions, optimize existing processes and combine the requirements of business with the possibilities of modern technologies. Together with interdisciplinary teams, you will continue to develop our direct sales and ensure that new ideas are successfully put into practice.\n\nThis is what awaits you\n\n• You will analyze, optimize and automate business processes in close collaboration with operational teams and executives.\n\n• You identify potential for the use of artificial intelligence and new technologies and accompany their implementation.\n\n• You develop innovative solutions for the customer service of the future and thus strengthen the customer orientation of our direct sales.\n\n• You will accompany transformation and innovation projects and support their successful introduction through active change management.\n\n• You will work on operational and strategic issues and prepare well-founded analyses and decision-making bases for management.\n\nThis sets you apart\n\n• University of applied sciences or university degree in economics or a related field\n\n• Several years of experience in implementing transformation and innovation projects, ideally in the insurance or financial services environment\n\n• Strong affinity for artificial intelligence, IT and digital technologies as well as experience with agile working methods\n\n• Analytical thinking skills, initiative, independent working methods and strong team orientation\n\n• Flowing knowledge of German and English in words and writing\n\nGood to know\n\nPart-time or full-time: 80–100 %\n\nPlace of work: Oerlikon, Zurich\n\nJob: Immediately\n\nTravel activity: None\n\nHybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly to us online in a first step, you only need your CV. More information about the application process can be found here.\n\nWe attach importance to an efficient and appreciative application process. The Talent Acquisition Team will personally review your application without using artificial intelligence. From your first meeting with the responsible manager, you will always receive individual feedback from us. Because we are convinced: meaningful feedback is based on personal exchange.\n\nFor this position, we do not cooperate with recruitment agencies. Unsolicited applications shall not be considered or paid.\n\nDo you have any questions? Jasmina, Senior Talent Acquisition Consultant, is available on +41 44 628 42 50.\n\nHave you become curious?\n\nLearn more about Zurich Switzerland as an employer.\n\nClick here\n\nZurich Insurance Company AG | Talent Acquisition Zurich Switzerland",
-        "de": "139052 | 100 | Oerlikon, Zürich | Hybrid\n\nFasziniert dich die Möglichkeit, die digitale Transformation aktiv mitzugestalten und den Kundenservice der Zukunft zu entwickeln? Möchtest du mit innovativen Technologien, künstlicher Intelligenz und intelligenten Prozessautomatisierungen einen echten Mehrwert für unsere Kundinnen und Kunden schaffen?\n\nIn dieser Rolle bist du Teil des Geschäftsbereichs Brokers, Direct & Partnerships im Bereich Direct, Digital & Customer Care und gestaltest die Weiterentwicklung von Zurich Schweiz aktiv mit.\n\nAls Business Innovation Manager treibst du innovative Lösungen voran, optimierst bestehende Prozesse und verbindest die Anforderungen des Business mit den Möglichkeiten moderner Technologien. Gemeinsam mit interdisziplinären Teams entwickelst du unseren Direktvertrieb weiter und sorgst dafür, dass neue Ideen erfolgreich in die Praxis umgesetzt werden.\n\nDas erwartet dich\n\n• Du analysierst, optimierst und automatisierst Geschäftsprozesse in enger Zusammenarbeit mit operativen Teams und Führungskräften.\n\n• Du identifizierst Potenziale für den Einsatz von künstlicher Intelligenz und neuen Technologien und begleitest deren Umsetzung.\n\n• Du entwickelst innovative Lösungen für den Kundenservice der Zukunft und stärkst damit die Kundenorientierung unseres Direktvertriebs.\n\n• Du begleitest Transformations- und Innovationsprojekte und unterstützt deren erfolgreiche Einführung durch aktives Change Management.\n\n• Du bearbeitest operative und strategische Fragestellungen und bereitest fundierte Analysen und Entscheidungsgrundlagen für das Management auf.\n\nDas zeichnet dich aus\n\n• Fachhochschul- oder Universitätsabschluss in Wirtschaftswissenschaften oder einem verwandten Fachgebiet\n\n• Mehrjährige Erfahrung in der Umsetzung von Transformations- und Innovationsprojekten, idealerweise im Versicherungs- oder Finanzdienstleistungsumfeld\n\n• Ausgeprägte Affinität zu künstlicher Intelligenz, IT und digitalen Technologien sowie Erfahrung mit agilen Arbeitsmethoden\n\n• Analytisches Denkvermögen, Eigeninitiative, selbstständige Arbeitsweise und ausgeprägte Teamorientierung\n\n• Fliessende Deutsch- und Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80–100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: Per sofort\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben, dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Jasmina, Senior Talent Acquisition Consultant, steht dir unter +41 44 628 42 50 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-        "fr": "Oerlikon, Zurich\n\nÊtes-vous fasciné par l'occasion de façonner activement la transformation numérique et de développer le service client du futur? Voulez-vous créer une réelle valeur ajoutée pour nos clients grâce à des technologies innovantes, à l'intelligence artificielle et à l'automatisation intelligente des processus ?\n\nDans ce rôle, vous faites partie de l'unité Courtiers, Direct & Partenariats dans le domaine du Direct, Digital & Customer Care et façonnez activement le développement de Zurich Suisse.\n\nEn tant que Business Innovation Manager, vous pilotez des solutions innovantes, optimisez les processus existants et combinez les exigences de l'entreprise avec les possibilités des technologies modernes. Avec des équipes interdisciplinaires, vous continuerez à développer nos ventes directes et vous assurerez que de nouvelles idées sont mises en pratique avec succès.\n\nC'est ce qui vous attend\n\n• Vous analyserez, optimiserez et automatiserez les processus opérationnels en étroite collaboration avec les équipes opérationnelles et les cadres.\n\n• Vous identifiez les possibilités d'utilisation de l'intelligence artificielle et des nouvelles technologies et accompagnez leur mise en œuvre.\n\n• Vous développez des solutions innovantes pour le service client du futur et renforcez ainsi l'orientation client de nos ventes directes.\n\n• Vous accompagnerez les projets de transformation et d'innovation et accompagnerez leur introduction réussie par une gestion active du changement.\n\n• Vous travaillerez sur des questions opérationnelles et stratégiques et préparerez des analyses et des bases décisionnelles bien fondées pour la gestion.\n\nCela vous distingue\n\n• Université des sciences appliquées ou diplôme universitaire en économie ou dans un domaine connexe\n\n• Plusieurs années d'expérience dans la mise en œuvre de projets de transformation et d'innovation, idéalement dans l'environnement des assurances ou des services financiers\n\n• Forte affinité pour l'intelligence artificielle, les technologies informatiques et numériques ainsi que l'expérience des méthodes de travail agiles\n\n• Capacités de réflexion analytique, initiative, méthodes de travail indépendantes et forte orientation de l'équipe\n\n• Connaissance de l'allemand et de l'anglais en mots et en écriture\n\nBon à savoir\n\nTemps partiel ou temps plein: 80–100 %\n\nLieu de travail: Oerlikon, Zurich\n\nEmploi: Immédiatement\n\nActivité de voyage : Néant\n\nTravail hybride: jusqu'à 40%\n\nTout sur votre application\n\nVous pouvez vous adresser directement à nous en ligne dans un premier temps, vous n'avez besoin que de votre CV. Vous trouverez plus d'informations sur le processus de demande ici.\n\nNous attachons de l'importance à un processus de demande efficace et reconnaissant. L'équipe d'acquisition de talents examinera personnellement votre demande sans utiliser l'intelligence artificielle. Dès votre première rencontre avec le gestionnaire responsable, vous recevrez toujours des commentaires individuels de notre part. Parce que nous sommes convaincus : la rétroaction significative est basée sur l'échange personnel.\n\nPour ce poste, nous ne coopérons pas avec les agences de recrutement. Les demandes non sollicitées ne sont ni examinées ni payées.\n\nVous avez des questions ? Jasmina, Senior Talent Acquisition Consultant, est disponible au +41 44 628 42 50.\n\nTu es devenu curieux ?\n\nEn savoir plus sur Zurich Suisse en tant qu'employeur.\n\nCliquez ici\n\nZurich Compagnie d'Assurances AG.."
+        "de": "139001 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nDu kennst die Leistungsabwicklung im Bereich Krankentaggeld oder Unfallversicherung und möchtest deine Erfahrung künftig noch stärker in der Betreuung von Firmenkunden und Brokern einbringen? Begeistert dich die Möglichkeit, über die klassische Schadenbearbeitung hinauszugehen, kundenorientierte Prozesse weiterzuentwickeln und bereichsübergreifende Projekte mitzugestalten?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Center of Competence Claims Personenversicherung und gestaltest die Zukunft unseres Kunden- und Leistungsmanagements aktiv mit. Du betreust ausgewählte Firmenkunden und deren Broker bei übergeordneten Leistungsfragen, vertrittst ihre Bedürfnisse innerhalb unserer Organisation und entwickelst gemeinsam mit den beteiligten Fachbereichen passende Servicelösungen. Dabei verbindest du deine Versicherungsexpertise mit Kundenorientierung und Projektmanagement und hast die Möglichkeit, eigene Ideen einzubringen und die Zusammenarbeit zwischen den Leistungsteams, Underwriting und Vertrieb nachhaltig weiterzuentwickeln.\n\nDas erwartet dich\n\n• Kunden- und Partnermanagement : Du betreust ausgewählte Firmenkunden und deren Broker, führst Kundenbesuche durch und koordinierst übergeordnete Leistungsanliegen mit den zuständigen Fachbereichen\n\n• Prozessmanagement : Du gestaltest und optimierst kundenbezogene Prozesse von der Offertphase bis zum Vertragsende und entwickelst praxistaugliche Lösungen für individuelle Kundenanforderungen\n\n• Administration & Daten : Du entwickelst administrative Abläufe weiter und stellst ein strukturiertes und effizientes Management von Kundendaten und Kundendokumenten sicher\n\n• Rollen und Verantwortlichkeiten : Du entwickelst gemeinsam mit den beteiligten Bereichen klare Rahmenbedingungen und koordinierst die bedarfsgerechte Zusammensetzung der Kundenteams\n\n• Bereichsübergreifende Zusammenarbeit : Du bist eine zentrale Anlaufstelle für Underwriting und Vertrieb, vernetzt die beteiligten Fachbereiche und förderst eine kundenorientierte Zusammenarbeit\n\nDas zeichnet dich aus\n\n• Fundierte Berufserfahrung in der Schaden- und Leistungsbearbeitung von Personenversicherungen, insbesondere im Bereich Krankentaggeld oder Unfallversicherung\n\n• Erfahrung in der Betreuung von Firmenkunden oder in der Zusammenarbeit mit Brokern\n\n• Erfahrung in der Mitarbeit an Projekten, Prozessoptimierungen oder bereichsübergreifenden Vorhaben\n\n• Ausgeprägte Kundenorientierung und Kommunikationsfähigkeit sowie Freude daran, unterschiedliche Anspruchsgruppen zusammenzubringen und gemeinsam Lösungen zu entwickeln\n\n• Sehr gute Deutsch- und gute Englischkenntnisse\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.03.2027 oder nach Vereinbarung\n\nReisetätigkeit: bis zu 30% pro Jahr\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+        "it": "139001 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nDu kennst die Leistungsabwicklung im Bereich Krankentaggeld oder Unfallversicherung und möchtest deine Erfahrung künftig noch stärker in der Betreuung von Firmenkunden und Brokern einbringen? Begeistert dich die Möglichkeit, über die klassische Schadenbearbeitung hinauszugehen, kundenorientierte Prozesse weiterzuentwickeln und bereichsübergreifende Projekte mitzugestalten?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Center of Competence Claims Personenversicherung und gestaltest die Zukunft unseres Kunden- und Leistungsmanagements aktiv mit. Du betreust ausgewählte Firmenkunden und deren Broker bei übergeordneten Leistungsfragen, vertrittst ihre Bedürfnisse innerhalb unserer Organisation und entwickelst gemeinsam mit den beteiligten Fachbereichen passende Servicelösungen. Dabei verbindest du deine Versicherungsexpertise mit Kundenorientierung und Projektmanagement und hast die Möglichkeit, eigene Ideen einzubringen und die Zusammenarbeit zwischen den Leistungsteams, Underwriting und Vertrieb nachhaltig weiterzuentwickeln.\n\nDas erwartet dich\n\n• Kunden- und Partnermanagement : Du betreust ausgewählte Firmenkunden und deren Broker, führst Kundenbesuche durch und koordinierst übergeordnete Leistungsanliegen mit den zuständigen Fachbereichen\n\n• Prozessmanagement : Du gestaltest und optimierst kundenbezogene Prozesse von der Offertphase bis zum Vertragsende und entwickelst praxistaugliche Lösungen für individuelle Kundenanforderungen\n\n• Administration & Daten : Du entwickelst administrative Abläufe weiter und stellst ein strukturiertes und effizientes Management von Kundendaten und Kundendokumenten sicher\n\n• Rollen und Verantwortlichkeiten : Du entwickelst gemeinsam mit den beteiligten Bereichen klare Rahmenbedingungen und koordinierst die bedarfsgerechte Zusammensetzung der Kundenteams\n\n• Bereichsübergreifende Zusammenarbeit : Du bist eine zentrale Anlaufstelle für Underwriting und Vertrieb, vernetzt die beteiligten Fachbereiche und förderst eine kundenorientierte Zusammenarbeit\n\nDas zeichnet dich aus\n\n• Fundierte Berufserfahrung in der Schaden- und Leistungsbearbeitung von Personenversicherungen, insbesondere im Bereich Krankentaggeld oder Unfallversicherung\n\n• Erfahrung in der Betreuung von Firmenkunden oder in der Zusammenarbeit mit Brokern\n\n• Erfahrung in der Mitarbeit an Projekten, Prozessoptimierungen oder bereichsübergreifenden Vorhaben\n\n• Ausgeprägte Kundenorientierung und Kommunikationsfähigkeit sowie Freude daran, unterschiedliche Anspruchsgruppen zusammenzubringen und gemeinsam Lösungen zu entwickeln\n\n• Sehr gute Deutsch- und gute Englischkenntnisse\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.03.2027 oder nach Vereinbarung\n\nReisetätigkeit: bis zu 30% pro Jahr\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+        "en": "139001 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nDu kennst die Leistungsabwicklung im Bereich Krankentaggeld oder Unfallversicherung und möchtest deine Erfahrung künftig noch stärker in der Betreuung von Firmenkunden und Brokern einbringen? Begeistert dich die Möglichkeit, über die klassische Schadenbearbeitung hinauszugehen, kundenorientierte Prozesse weiterzuentwickeln und bereichsübergreifende Projekte mitzugestalten?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Center of Competence Claims Personenversicherung und gestaltest die Zukunft unseres Kunden- und Leistungsmanagements aktiv mit. Du betreust ausgewählte Firmenkunden und deren Broker bei übergeordneten Leistungsfragen, vertrittst ihre Bedürfnisse innerhalb unserer Organisation und entwickelst gemeinsam mit den beteiligten Fachbereichen passende Servicelösungen. Dabei verbindest du deine Versicherungsexpertise mit Kundenorientierung und Projektmanagement und hast die Möglichkeit, eigene Ideen einzubringen und die Zusammenarbeit zwischen den Leistungsteams, Underwriting und Vertrieb nachhaltig weiterzuentwickeln.\n\nDas erwartet dich\n\n• Kunden- und Partnermanagement : Du betreust ausgewählte Firmenkunden und deren Broker, führst Kundenbesuche durch und koordinierst übergeordnete Leistungsanliegen mit den zuständigen Fachbereichen\n\n• Prozessmanagement : Du gestaltest und optimierst kundenbezogene Prozesse von der Offertphase bis zum Vertragsende und entwickelst praxistaugliche Lösungen für individuelle Kundenanforderungen\n\n• Administration & Daten : Du entwickelst administrative Abläufe weiter und stellst ein strukturiertes und effizientes Management von Kundendaten und Kundendokumenten sicher\n\n• Rollen und Verantwortlichkeiten : Du entwickelst gemeinsam mit den beteiligten Bereichen klare Rahmenbedingungen und koordinierst die bedarfsgerechte Zusammensetzung der Kundenteams\n\n• Bereichsübergreifende Zusammenarbeit : Du bist eine zentrale Anlaufstelle für Underwriting und Vertrieb, vernetzt die beteiligten Fachbereiche und förderst eine kundenorientierte Zusammenarbeit\n\nDas zeichnet dich aus\n\n• Fundierte Berufserfahrung in der Schaden- und Leistungsbearbeitung von Personenversicherungen, insbesondere im Bereich Krankentaggeld oder Unfallversicherung\n\n• Erfahrung in der Betreuung von Firmenkunden oder in der Zusammenarbeit mit Brokern\n\n• Erfahrung in der Mitarbeit an Projekten, Prozessoptimierungen oder bereichsübergreifenden Vorhaben\n\n• Ausgeprägte Kundenorientierung und Kommunikationsfähigkeit sowie Freude daran, unterschiedliche Anspruchsgruppen zusammenzubringen und gemeinsam Lösungen zu entwickeln\n\n• Sehr gute Deutsch- und gute Englischkenntnisse\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.03.2027 oder nach Vereinbarung\n\nReisetätigkeit: bis zu 30% pro Jahr\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+        "fr": "139001 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nDu kennst die Leistungsabwicklung im Bereich Krankentaggeld oder Unfallversicherung und möchtest deine Erfahrung künftig noch stärker in der Betreuung von Firmenkunden und Brokern einbringen? Begeistert dich die Möglichkeit, über die klassische Schadenbearbeitung hinauszugehen, kundenorientierte Prozesse weiterzuentwickeln und bereichsübergreifende Projekte mitzugestalten?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Center of Competence Claims Personenversicherung und gestaltest die Zukunft unseres Kunden- und Leistungsmanagements aktiv mit. Du betreust ausgewählte Firmenkunden und deren Broker bei übergeordneten Leistungsfragen, vertrittst ihre Bedürfnisse innerhalb unserer Organisation und entwickelst gemeinsam mit den beteiligten Fachbereichen passende Servicelösungen. Dabei verbindest du deine Versicherungsexpertise mit Kundenorientierung und Projektmanagement und hast die Möglichkeit, eigene Ideen einzubringen und die Zusammenarbeit zwischen den Leistungsteams, Underwriting und Vertrieb nachhaltig weiterzuentwickeln.\n\nDas erwartet dich\n\n• Kunden- und Partnermanagement : Du betreust ausgewählte Firmenkunden und deren Broker, führst Kundenbesuche durch und koordinierst übergeordnete Leistungsanliegen mit den zuständigen Fachbereichen\n\n• Prozessmanagement : Du gestaltest und optimierst kundenbezogene Prozesse von der Offertphase bis zum Vertragsende und entwickelst praxistaugliche Lösungen für individuelle Kundenanforderungen\n\n• Administration & Daten : Du entwickelst administrative Abläufe weiter und stellst ein strukturiertes und effizientes Management von Kundendaten und Kundendokumenten sicher\n\n• Rollen und Verantwortlichkeiten : Du entwickelst gemeinsam mit den beteiligten Bereichen klare Rahmenbedingungen und koordinierst die bedarfsgerechte Zusammensetzung der Kundenteams\n\n• Bereichsübergreifende Zusammenarbeit : Du bist eine zentrale Anlaufstelle für Underwriting und Vertrieb, vernetzt die beteiligten Fachbereiche und förderst eine kundenorientierte Zusammenarbeit\n\nDas zeichnet dich aus\n\n• Fundierte Berufserfahrung in der Schaden- und Leistungsbearbeitung von Personenversicherungen, insbesondere im Bereich Krankentaggeld oder Unfallversicherung\n\n• Erfahrung in der Betreuung von Firmenkunden oder in der Zusammenarbeit mit Brokern\n\n• Erfahrung in der Mitarbeit an Projekten, Prozessoptimierungen oder bereichsübergreifenden Vorhaben\n\n• Ausgeprägte Kundenorientierung und Kommunikationsfähigkeit sowie Freude daran, unterschiedliche Anspruchsgruppen zusammenzubringen und gemeinsam Lösungen zu entwickeln\n\n• Sehr gute Deutsch- und gute Englischkenntnisse\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.03.2027 oder nach Vereinbarung\n\nReisetätigkeit: bis zu 30% pro Jahr\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz"
       },
       "location": "Zürich",
       "canton": "ZH",
-      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
-      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
+      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Projektleiter-Kunden-und-Leistungsmanagement-Personenversicherungen-%28mwd%29/1380272157/",
+      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Projektleiter-Kunden-und-Leistungsmanagement-Personenversicherungen-%28mwd%29/1380272157/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:44:24.395Z",
-      "datePosted": "2026-12-22",
-      "postedDate": "2026-12-22",
+      "crawledAt": "2026-12-29T10:49:04.628Z",
+      "datePosted": "2026-12-16",
+      "postedDate": "2026-12-16",
       "postingDateSource": "reported",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
@@ -2954,49 +2954,43 @@
       "country": "CH",
       "postalCode": "8001",
       "streetAddress": "Zürich",
-      "category": "finance",
+      "category": "admin",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "Insurance",
       "currency": "CHF",
       "featured": false,
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "en": [
-          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "fr": [
-          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+          "projektleiter-kunden-und-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance"
         ]
       },
-      "slugDisambiguator": "1380794757",
-      "firstSeenAt": "2026-12-22T23:25:16.748Z",
-      "salaryMin": 106000,
-      "salaryMax": 225000,
+      "previousSlugs": [
+        "projektleiter-kunden-und-leistungsmanagement-personenversicherungen-m-w-d-zurich-insurance"
+      ],
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 106000,
-          "maxValue": 225000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:44:24.395Z",
+      "validThrough": "2027-03-16T10:49:04.628Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-28T11:01:26.000Z"
+      "firstSeenAt": "2026-12-29T10:49:04.628Z"
     }
   ]
 }
