@@ -102,6 +102,7 @@ import {
   type RootGuideInput,
 } from './shared/healthPremiumGuides';
 import { officialMeanNote } from './shared/officialPremiumChange';
+import { TICINO_AVERAGE_PREMIUM_SOURCE_URL, ticinoAdultAveragePremium } from '../services/ticinoAveragePremium';
 
 // ── Feature-specific "Scopri di più" CTAs ─────────────────────
 // Three contextually relevant links per locale for the F2 health-premiums feature.
@@ -1860,6 +1861,43 @@ function renderCantonNationalComparison(args: {
   return `${priceBlock}${yoyBlock}`;
 }
 
+const TICINO_OFFICIAL_AVERAGE_COPY = {
+  it: {
+    title: 'Premio medio ufficiale per chi vive in Ticino',
+    amount: (year: number, chf: string) => `Nel ${year} gli adulti dai 26 anni residenti in Ticino pagano in media ${chf} CHF al mese per la LAMal, considerando tutte le franchigie e tutti i modelli assicurativi.`,
+    context: 'La mediana del confronto qui sopra riguarda le offerte delle casse. Per chi risiede in Italia valgono i premi per il paese di residenza.',
+    source: 'Tabella dei premi medi dell’UFSP (PDF)',
+  },
+  en: {
+    title: 'Official average premium for Ticino residents',
+    amount: (year: number, chf: string) => `In ${year}, Ticino residents aged 26 and over pay an average of CHF ${chf} a month for basic health insurance across all deductibles and insurance models.`,
+    context: 'The median in the comparison above describes insurers’ quotes. Residents of Italy pay premiums set for their country of residence.',
+    source: 'FOPH average premium table (PDF)',
+  },
+  de: {
+    title: 'Offizielle Durchschnittsprämie für Personen mit Wohnsitz im Tessin',
+    amount: (year: number, chf: string) => `${year} zahlen Erwachsene ab 26 Jahren mit Wohnsitz im Tessin durchschnittlich ${chf} CHF pro Monat für die Grundversicherung, über alle Franchisen und Versicherungsmodelle hinweg.`,
+    context: 'Der Median im Vergleich oben bezieht sich auf die Angebote der Krankenkassen. Für Personen mit Wohnsitz in Italien gelten die Prämien für ihr Wohnland.',
+    source: 'BAG-Tabelle der mittleren Prämien (PDF)',
+  },
+  fr: {
+    title: 'Prime moyenne officielle pour les personnes qui résident au Tessin',
+    amount: (year: number, chf: string) => `En ${year}, les adultes de 26 ans et plus qui résident au Tessin paient en moyenne ${chf} CHF par mois pour l’assurance de base, toutes franchises et tous modèles confondus.`,
+    context: 'La médiane du comparatif ci-dessus porte sur les offres des caisses. Pour les personnes qui résident en Italie, les primes applicables sont celles de leur pays de résidence.',
+    source: 'Tableau des primes moyennes de l’OFSP (PDF)',
+  },
+};
+
+function renderTicinoOfficialAverage(locale: HealthPremiumLocale, today: Date): string {
+  const copy = TICINO_OFFICIAL_AVERAGE_COPY[locale];
+  const { year, chf } = ticinoAdultAveragePremium(today);
+  return `<section class="s-ziawP1" aria-labelledby="ticinoOfficialAverage">
+    <h2 id="ticinoOfficialAverage" style="${H2_STYLE}">${esc(copy.title)}</h2>
+    <p class="s-1j3K91">${esc(copy.amount(year, formatCHF(chf, locale)))} ${esc(copy.context)}</p>
+    <p class="s-1j3K91"><a href="${esc(TICINO_AVERAGE_PREMIUM_SOURCE_URL)}" style="${LINK_ACCENT_STYLE}">${esc(copy.source)}</a></p>
+  </section>`;
+}
+
 function renderCantonHubPage(inp: CantonHubInputs): string {
   const { locale, canton, dataset, stats, allCantonStats, canonicalPath, alternates, today, yoy, allYoy, triYear, distDir } = inp;
   const copy = HUB_COPY[locale];
@@ -2130,6 +2168,7 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
   ${statsHtml}
   ${rankingLineHtml}
   ${renderAboveFoldJobCta(locale, 'switzerland')}
+  ${canton === 'ticino' ? renderTicinoOfficialAverage(locale, today) : ''}
   <section class="s-ziawP1" aria-labelledby="cantonComparatorCta">
     <h2 id="cantonComparatorCta" style="${H2_STYLE}">${esc(copy.comparatorCTA)}</h2>
     <p class="s-1j3K91">${esc(copy.comparatorCTAText)}</p>

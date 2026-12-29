@@ -762,6 +762,27 @@ describe('computeCantonStats', () => {
 const today = new Date('2026-04-20T06:00:00.000Z');
 const generation = generateHealthPremiumsPages({ dataset: DATASET, today });
 
+describe('media ufficiale del Ticino', () => {
+  it.each([
+    ['2026-12-31T23:59:59.999Z', 2026, '582.30', /603[.,]60/],
+    ['2027-01-01T00:00:00.000Z', 2027, '603.60', /582[.,]30/],
+  ] as const)('pubblica la media in vigore al %s nelle quattro lingue', (instant, year, amount, otherAmount) => {
+    const { pages } = generateHealthPremiumsPages({ dataset: DATASET, today: new Date(instant) });
+    for (const locale of HEALTH_PREMIUM_LOCALES) {
+      const html = pages[buildHealthPremiumsCantonPath(locale, 'ticino')];
+      const sectionStart = htmlTagWithAttrs('section', { 'aria-labelledby': 'ticinoOfficialAverage' });
+      const start = html.search(sectionStart);
+      expect(start, locale).toBeGreaterThanOrEqual(0);
+      const section = html.slice(start, html.indexOf('</section>', start));
+      expect(section).toContain(String(year));
+      expect(section).toContain(locale === 'it' || locale === 'fr' ? amount.replace('.', ',') : amount);
+      expect(section).not.toMatch(otherAmount);
+      expect(section).toContain('https://cms.news.admin.ch/fileservice/');
+      expect(pages[buildHealthPremiumsCantonPath(locale, 'grigioni')]).not.toContain('ticinoOfficialAverage');
+    }
+  });
+});
+
 describe('generateHealthPremiumsPages — counts', () => {
   it('generates 144 pages from the 5-canton fixture and skips the 21 others', () => {
     // 4 locales × (1 root + 5 canton hubs + 5×6 leaves) = 144.
