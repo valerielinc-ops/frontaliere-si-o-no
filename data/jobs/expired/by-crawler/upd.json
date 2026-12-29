@@ -105,22 +105,22 @@
     "slugByLocale": {
       "it": "assistente-psicologo-i-assistente-psicologo-i-universitare-psychiatrische-dienste-bern-upd-bern",
       "en": "assistant-psychologist-i-assistant-psychologist-i-universitare-psychiatrische-dienste-bern-upd-bern",
-      "de": "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern",
+      "de": "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a",
       "fr": "assistant-psychologue-i-assistant-psychologue-i-universitare-psychiatrische-dienste-bern-upd-bern"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-24T22:19:20.402Z",
-    "previousSlugs": [
-      "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a",
         "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern"
       ],
       "en": [
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a",
         "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern"
       ],
       "fr": [
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a",
         "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern"
       ]
     },
@@ -157,6 +157,23 @@
         "path": "/fr/trouver-emploi-berne/assistente-psicologo-i-assistente-psicologo-i-universitare-psychiatrische-dienste-bern-upd-bern",
         "canton": "BE"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a": "BE"
+      },
+      "en": {
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a": "BE"
+      },
+      "de": {
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a": "BE"
+      },
+      "fr": {
+        "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern-acf9c38a": "BE"
+      }
+    },
+    "previousSlugs": [
+      "assistenzpsychologin-i-assistenzpsychologe-i-upd-bern"
     ]
   },
   {
