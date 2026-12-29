@@ -1,7 +1,7 @@
 {
   "crawlerKey": "blatters-hotel",
-  "assembledAt": "2026-12-28T21:11:59.166Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T09:11:46.741Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "blatters-hotel-bf41b48e8b12",
@@ -34,7 +34,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/etagenportier-f%C3%BCr-die-wintersaison-4067049?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T21:11:49.097Z",
+      "crawledAt": "2026-12-29T09:11:34.917Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -86,8 +86,88 @@
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T21:11:49.097Z",
+      "validThrough": "2027-03-25T09:11:34.917Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "blatters-hotel-5d3058d2cec9",
+      "slug": "chef-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+      "slugByLocale": {
+        "de": "chef-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch",
+        "it": "chef-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "en": "chef-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch",
+        "fr": "chef-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch"
+      },
+      "company": "Blatter",
+      "companyKey": "blatters-hotel",
+      "companyDomain": "hotelcareer.ch",
+      "title": "Chef de Rang (m/w) für die Wintersaison",
+      "titleByLocale": {
+        "de": "Chef de Rang (m/w) für die Wintersaison",
+        "it": "Chef de Rang (m/w) per la Wintersaison",
+        "en": "Chef de Rang (m/w) für die Wintersaison",
+        "fr": "Chef de Rang (m/w) für die Wintersaison"
+      },
+      "description": "Einleitung\nWir bieten Ihnen eine spannende Position im Blatter’s Arosa Hotel.\nIn dieser Rolle unterstützen Sie unser Serviceteam während der Wintersaison – mit der Möglichkeit, auch in der kommenden Sommersaison Teil unseres Teams zu bleiben.\nMit Ihrem charmanten Auftreten, Ihrer herzlichen Art und Ihrer Motivation tragen Sie dazu bei, unsere hohe Qualität zu wahren und unsere Gäste immer wieder aufs Neue zu begeistern.\nIhre Aufgaben\nIm Team sind Sie verantwortlich für:\n- Beratung, Bestellaufnahme, Bedienung der Gäste\n- Mithilfe im Frühstück-, Mittag- und Abendservice\n- Ein- und Umdecken der Tische\n- Eigenständige Abrechnung Ihrer Station\n- Mise en Place für einen reibungslosen Serviceablauf\n- weitere Arbeiten im Servicebereich\nIhr Profil\nWir erwarten von Ihnen:\n- eine abgeschlossene Berufslehre und/oder mehrjährige Erfahrung in der (Saison-)Hotellerie\n- herzliches und fröhliches Naturell - ein Lächeln ist für Sie normal\n- Spass an dem Beruf und ausgeprägte Dienstleistungsorientierung\n- eine gesunde Flexibilität und Belastbarkeit, auch wenn es einmal hektisch wird\n- Aufmerksamkeit, Verständnis und ein gutes Gespür für unsere Gäste\n- sehr gute Deutschkenntnisse\nWir bieten\nSie arbeiten in einem interessanten und abwechslungsreichen Umfeld. Als privat geführtes Hotel legen wir grossen Wert auf ein angenehmes Arbeitsklima und tendieren zu einer langfristigen Zusammenarbeit. Eine moderne Arbeitszeiterfassung ist für uns selbstverständlich.\nZusätzlich profitieren Sie von:\n- Vergünstigte Skipässe und an ausgewählten Tagen kostenlose Skipässe im Winter sowie die Arosa All-Inclusive-Karte im Sommer\n- Unserem Rundum-Paket, das alle Eintritts- und Formalitätsaufwendungen abdeckt\n- Vergünstigte Zimmerpreise für Familienangehörige\n- Bonus für die Vermittlung von Berufskollegen/-innen\nSie arbeiten und leben in einem der schönsten Tourismusorte der Schweiz. Vielfältige Sportmöglichkeiten sind im Sommer wie auch im Winter gegeben.\nKontakt\nFür erste Informartionen dürfen Sie uns gerne anrufen und senden Sie uns Ihre kompletten Unterlagen.\nIhr Ansprechpartner:\nBlatter's Arosa Hotel\n7050 Arosa\nSchweiz\nTelefon: +41 (0) 81 378 66 66\nE-Mail: hr@blatters-hotel.ch\nInternet: www.blatters-hotel.ch\nAnsprechpartner: Frau Eva Keel\nBlatter's Hotel Arosa\nUntere Waldpromenade 2-6\n7050 Arosa\nFrau Eva Keel\n0813786666\n+41 (0) 81 378 66 00 (Fax)\nhr@blatters-hotel.ch\nwww.blatters-hotel.ch",
+      "descriptionByLocale": {
+        "de": "Einleitung\nWir bieten Ihnen eine spannende Position im Blatter’s Arosa Hotel.\nIn dieser Rolle unterstützen Sie unser Serviceteam während der Wintersaison – mit der Möglichkeit, auch in der kommenden Sommersaison Teil unseres Teams zu bleiben.\nMit Ihrem charmanten Auftreten, Ihrer herzlichen Art und Ihrer Motivation tragen Sie dazu bei, unsere hohe Qualität zu wahren und unsere Gäste immer wieder aufs Neue zu begeistern.\nIhre Aufgaben\nIm Team sind Sie verantwortlich für:\n- Beratung, Bestellaufnahme, Bedienung der Gäste\n- Mithilfe im Frühstück-, Mittag- und Abendservice\n- Ein- und Umdecken der Tische\n- Eigenständige Abrechnung Ihrer Station\n- Mise en Place für einen reibungslosen Serviceablauf\n- weitere Arbeiten im Servicebereich\nIhr Profil\nWir erwarten von Ihnen:\n- eine abgeschlossene Berufslehre und/oder mehrjährige Erfahrung in der (Saison-)Hotellerie\n- herzliches und fröhliches Naturell - ein Lächeln ist für Sie normal\n- Spass an dem Beruf und ausgeprägte Dienstleistungsorientierung\n- eine gesunde Flexibilität und Belastbarkeit, auch wenn es einmal hektisch wird\n- Aufmerksamkeit, Verständnis und ein gutes Gespür für unsere Gäste\n- sehr gute Deutschkenntnisse\nWir bieten\nSie arbeiten in einem interessanten und abwechslungsreichen Umfeld. Als privat geführtes Hotel legen wir grossen Wert auf ein angenehmes Arbeitsklima und tendieren zu einer langfristigen Zusammenarbeit. Eine moderne Arbeitszeiterfassung ist für uns selbstverständlich.\nZusätzlich profitieren Sie von:\n- Vergünstigte Skipässe und an ausgewählten Tagen kostenlose Skipässe im Winter sowie die Arosa All-Inclusive-Karte im Sommer\n- Unserem Rundum-Paket, das alle Eintritts- und Formalitätsaufwendungen abdeckt\n- Vergünstigte Zimmerpreise für Familienangehörige\n- Bonus für die Vermittlung von Berufskollegen/-innen\nSie arbeiten und leben in einem der schönsten Tourismusorte der Schweiz. Vielfältige Sportmöglichkeiten sind im Sommer wie auch im Winter gegeben.\nKontakt\nFür erste Informartionen dürfen Sie uns gerne anrufen und senden Sie uns Ihre kompletten Unterlagen.\nIhr Ansprechpartner:\nBlatter's Arosa Hotel\n7050 Arosa\nSchweiz\nTelefon: +41 (0) 81 378 66 66\nE-Mail: hr@blatters-hotel.ch\nInternet: www.blatters-hotel.ch\nAnsprechpartner: Frau Eva Keel\nBlatter's Hotel Arosa\nUntere Waldpromenade 2-6\n7050 Arosa\nFrau Eva Keel\n0813786666\n+41 (0) 81 378 66 00 (Fax)\nhr@blatters-hotel.ch\nwww.blatters-hotel.ch",
+        "it": "Einleitung\nWir bieten Ihnen eine spannende Position im Blatter’s Arosa Hotel.\nIn dieser Rolle unterstützen Sie unser Serviceteam während der Wintersaison – mit der Möglichkeit, auch in der kommenden Sommersaison Teil unseres Teams zu bleiben.\nMit Ihrem charmanten Auftreten, Ihrer herzlichen Art und Ihrer Motivation tragen Sie dazu bei, unsere hohe Qualität zu wahren und unsere Gäste immer wieder aufs Neue zu begeistern.\nIhre Aufgaben\nIm Team sind Sie verantwortlich für:\n- Beratung, Bestellaufnahme, Bedienung der Gäste\n- Mithilfe im Frühstück-, Mittag- und Abendservice\n- Ein- und Umdecken der Tische\n- Eigenständige Abrechnung Ihrer Station\n- Mise en Place für einen reibungslosen Serviceablauf\n- weitere Arbeiten im Servicebereich\nIhr Profil\nWir erwarten von Ihnen:\n- eine abgeschlossene Berufslehre und/oder mehrjährige Erfahrung in der (Saison-)Hotellerie\n- herzliches und fröhliches Naturell - ein Lächeln ist für Sie normal\n- Spass an dem Beruf und ausgeprägte Dienstleistungsorientierung\n- eine gesunde Flexibilität und Belastbarkeit, auch wenn es einmal hektisch wird\n- Aufmerksamkeit, Verständnis und ein gutes Gespür für unsere Gäste\n- sehr gute Deutschkenntnisse\nWir bieten\nSie arbeiten in einem interessanten und abwechslungsreichen Umfeld. Als privat geführtes Hotel legen wir grossen Wert auf ein angenehmes Arbeitsklima und tendieren zu einer langfristigen Zusammenarbeit. Eine moderne Arbeitszeiterfassung ist für uns selbstverständlich.\nZusätzlich profitieren Sie von:\n- Vergünstigte Skipässe und an ausgewählten Tagen kostenlose Skipässe im Winter sowie die Arosa All-Inclusive-Karte im Sommer\n- Unserem Rundum-Paket, das alle Eintritts- und Formalitätsaufwendungen abdeckt\n- Vergünstigte Zimmerpreise für Familienangehörige\n- Bonus für die Vermittlung von Berufskollegen/-innen\nSie arbeiten und leben in einem der schönsten Tourismusorte der Schweiz. Vielfältige Sportmöglichkeiten sind im Sommer wie auch im Winter gegeben.\nKontakt\nFür erste Informartionen dürfen Sie uns gerne anrufen und senden Sie uns Ihre kompletten Unterlagen.\nIhr Ansprechpartner:\nBlatter's Arosa Hotel\n7050 Arosa\nSchweiz\nTelefon: +41 (0) 81 378 66 66\nE-Mail: hr@blatters-hotel.ch\nInternet: www.blatters-hotel.ch\nAnsprechpartner: Frau Eva Keel\nBlatter's Hotel Arosa\nUntere Waldpromenade 2-6\n7050 Arosa\nFrau Eva Keel\n0813786666\n+41 (0) 81 378 66 00 (Fax)\nhr@blatters-hotel.ch\nwww.blatters-hotel.ch",
+        "en": "Einleitung\nWir bieten Ihnen eine spannende Position im Blatter’s Arosa Hotel.\nIn dieser Rolle unterstützen Sie unser Serviceteam während der Wintersaison – mit der Möglichkeit, auch in der kommenden Sommersaison Teil unseres Teams zu bleiben.\nMit Ihrem charmanten Auftreten, Ihrer herzlichen Art und Ihrer Motivation tragen Sie dazu bei, unsere hohe Qualität zu wahren und unsere Gäste immer wieder aufs Neue zu begeistern.\nIhre Aufgaben\nIm Team sind Sie verantwortlich für:\n- Beratung, Bestellaufnahme, Bedienung der Gäste\n- Mithilfe im Frühstück-, Mittag- und Abendservice\n- Ein- und Umdecken der Tische\n- Eigenständige Abrechnung Ihrer Station\n- Mise en Place für einen reibungslosen Serviceablauf\n- weitere Arbeiten im Servicebereich\nIhr Profil\nWir erwarten von Ihnen:\n- eine abgeschlossene Berufslehre und/oder mehrjährige Erfahrung in der (Saison-)Hotellerie\n- herzliches und fröhliches Naturell - ein Lächeln ist für Sie normal\n- Spass an dem Beruf und ausgeprägte Dienstleistungsorientierung\n- eine gesunde Flexibilität und Belastbarkeit, auch wenn es einmal hektisch wird\n- Aufmerksamkeit, Verständnis und ein gutes Gespür für unsere Gäste\n- sehr gute Deutschkenntnisse\nWir bieten\nSie arbeiten in einem interessanten und abwechslungsreichen Umfeld. Als privat geführtes Hotel legen wir grossen Wert auf ein angenehmes Arbeitsklima und tendieren zu einer langfristigen Zusammenarbeit. Eine moderne Arbeitszeiterfassung ist für uns selbstverständlich.\nZusätzlich profitieren Sie von:\n- Vergünstigte Skipässe und an ausgewählten Tagen kostenlose Skipässe im Winter sowie die Arosa All-Inclusive-Karte im Sommer\n- Unserem Rundum-Paket, das alle Eintritts- und Formalitätsaufwendungen abdeckt\n- Vergünstigte Zimmerpreise für Familienangehörige\n- Bonus für die Vermittlung von Berufskollegen/-innen\nSie arbeiten und leben in einem der schönsten Tourismusorte der Schweiz. Vielfältige Sportmöglichkeiten sind im Sommer wie auch im Winter gegeben.\nKontakt\nFür erste Informartionen dürfen Sie uns gerne anrufen und senden Sie uns Ihre kompletten Unterlagen.\nIhr Ansprechpartner:\nBlatter's Arosa Hotel\n7050 Arosa\nSchweiz\nTelefon: +41 (0) 81 378 66 66\nE-Mail: hr@blatters-hotel.ch\nInternet: www.blatters-hotel.ch\nAnsprechpartner: Frau Eva Keel\nBlatter's Hotel Arosa\nUntere Waldpromenade 2-6\n7050 Arosa\nFrau Eva Keel\n0813786666\n+41 (0) 81 378 66 00 (Fax)\nhr@blatters-hotel.ch\nwww.blatters-hotel.ch",
+        "fr": "Einleitung\nWir bieten Ihnen eine spannende Position im Blatter’s Arosa Hotel.\nIn dieser Rolle unterstützen Sie unser Serviceteam während der Wintersaison – mit der Möglichkeit, auch in der kommenden Sommersaison Teil unseres Teams zu bleiben.\nMit Ihrem charmanten Auftreten, Ihrer herzlichen Art und Ihrer Motivation tragen Sie dazu bei, unsere hohe Qualität zu wahren und unsere Gäste immer wieder aufs Neue zu begeistern.\nIhre Aufgaben\nIm Team sind Sie verantwortlich für:\n- Beratung, Bestellaufnahme, Bedienung der Gäste\n- Mithilfe im Frühstück-, Mittag- und Abendservice\n- Ein- und Umdecken der Tische\n- Eigenständige Abrechnung Ihrer Station\n- Mise en Place für einen reibungslosen Serviceablauf\n- weitere Arbeiten im Servicebereich\nIhr Profil\nWir erwarten von Ihnen:\n- eine abgeschlossene Berufslehre und/oder mehrjährige Erfahrung in der (Saison-)Hotellerie\n- herzliches und fröhliches Naturell - ein Lächeln ist für Sie normal\n- Spass an dem Beruf und ausgeprägte Dienstleistungsorientierung\n- eine gesunde Flexibilität und Belastbarkeit, auch wenn es einmal hektisch wird\n- Aufmerksamkeit, Verständnis und ein gutes Gespür für unsere Gäste\n- sehr gute Deutschkenntnisse\nWir bieten\nSie arbeiten in einem interessanten und abwechslungsreichen Umfeld. Als privat geführtes Hotel legen wir grossen Wert auf ein angenehmes Arbeitsklima und tendieren zu einer langfristigen Zusammenarbeit. Eine moderne Arbeitszeiterfassung ist für uns selbstverständlich.\nZusätzlich profitieren Sie von:\n- Vergünstigte Skipässe und an ausgewählten Tagen kostenlose Skipässe im Winter sowie die Arosa All-Inclusive-Karte im Sommer\n- Unserem Rundum-Paket, das alle Eintritts- und Formalitätsaufwendungen abdeckt\n- Vergünstigte Zimmerpreise für Familienangehörige\n- Bonus für die Vermittlung von Berufskollegen/-innen\nSie arbeiten und leben in einem der schönsten Tourismusorte der Schweiz. Vielfältige Sportmöglichkeiten sind im Sommer wie auch im Winter gegeben.\nKontakt\nFür erste Informartionen dürfen Sie uns gerne anrufen und senden Sie uns Ihre kompletten Unterlagen.\nIhr Ansprechpartner:\nBlatter's Arosa Hotel\n7050 Arosa\nSchweiz\nTelefon: +41 (0) 81 378 66 66\nE-Mail: hr@blatters-hotel.ch\nInternet: www.blatters-hotel.ch\nAnsprechpartner: Frau Eva Keel\nBlatter's Hotel Arosa\nUntere Waldpromenade 2-6\n7050 Arosa\nFrau Eva Keel\n0813786666\n+41 (0) 81 378 66 00 (Fax)\nhr@blatters-hotel.ch\nwww.blatters-hotel.ch"
+      },
+      "location": "Arosa",
+      "canton": "GR",
+      "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/chef-de-rang-f%C3%BCr-die-wintersaison-3926747?rltr=comp",
+      "source": "Blatter's Arosa Hotel Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-29T09:11:34.916Z",
+      "addressLocality": "Arosa",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "hospitality",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-28",
+      "postedDate": "2026-12-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/chef-de-rang-f%C3%BCr-die-wintersaison-3926747?rltr=comp",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch"
+      ],
+      "salaryMin": 63500,
+      "salaryMax": 79000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63500,
+          "maxValue": 79000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "7050",
+      "streetAddress": "Arosa",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-28T09:11:34.916Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-25T14:42:51.132Z"
     }
   ]
 }

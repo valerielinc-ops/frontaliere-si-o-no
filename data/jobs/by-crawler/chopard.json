@@ -1,78 +1,8 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-28T21:11:36.977Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T09:11:17.344Z",
+  "runId": "179853486729975581",
   "jobs": [
-    {
-      "id": "chopard-cc64eb02f9cf",
-      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
-      "slugByLocale": {
-        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
-        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
-        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
-        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Constructeur Mouvements (H/F/D)",
-      "titleByLocale": {
-        "it": "Constructeur Mouvements (f/m/d)",
-        "en": "Manufacturer Movements (M/F/D)",
-        "de": "Hersteller Uhrwerke (M/W/D)",
-        "fr": "Constructeur Mouvements (H/F/D)"
-      },
-      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
-      "descriptionByLocale": {
-        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
-        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
-        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
-        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.238Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "jobReqId": "2644",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-07T09:23:31.807Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:11:25.238Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "chopard-cbc25eff9178",
       "slug": "assistente-esecutivo-di-comunicazione-m-f-chopard-meyrin",
@@ -104,7 +34,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.238Z",
+      "crawledAt": "2026-12-29T09:11:06.715Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -160,91 +90,77 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:11:25.238Z",
+      "validThrough": "2027-01-28T09:11:06.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-fe9c0dc7d197",
-      "slug": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
+      "id": "chopard-cc64eb02f9cf",
+      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
       "slugByLocale": {
-        "it": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
-        "en": "apprenticeship-jewellery-joaillier-cfc-chopard-meyrin",
-        "de": "lehrling-schmuck-joaillier-cfc-chopard-meyrin",
-        "fr": "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
+        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
+        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
+        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC",
+      "title": "Constructeur Mouvements (H/F/D)",
       "titleByLocale": {
-        "it": "Apprendistato Gioielli-Joaillier CFC",
-        "en": "Apprenticeship Jewellery-Joaillier CFC",
-        "de": "Lehrling Schmuck-Joaillier CFC",
-        "fr": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC"
+        "it": "Constructeur Mouvements (f/m/d)",
+        "en": "Manufacturer Movements (M/F/D)",
+        "de": "Hersteller Uhrwerke (M/W/D)",
+        "fr": "Constructeur Mouvements (H/F/D)"
       },
-      "description": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®",
+      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
       "descriptionByLocale": {
-        "it": "Informazioni importanti in anticipo: Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo la formazione nel seguente commercio: Gioielli/CWC Gioielli Il lavoro di gioiellieri/gioielli riunisce diverse sfaccettature dalla creazione di oggetti alla creazione di gioielli. Il loro lavoro è fatto utilizzando disegni e/o disegni tecnici. Oltre a comprovate capacità tecniche, la creatività è un elemento chiave di questa professione, permettendo di abbellire l'oggetto lavorato con finezza ed eleganza. Un video esplicativo del mestiere è presentato attraverso il link qui sotto: Apprenti artigiani in gioielli di lusso - Benjamin - Chopard®",
-        "en": "Important information in advance: Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Jewellery/CWC Jewellery The work of jewellers/jewelers brings together different facets from the creation of objects to the creation of jewellery. Their work is done using drawings and/or technical drawings. In addition to proven technical skills, creativity is a key element of this profession, allowing to embellish the object worked with finesse and elegance. An explanatory video of the trade is presented via the link below: Apprenti artisan in luxury jewellery - Benjamin - Chopard®",
-        "de": "Wichtige Informationen vorab: Die Kommunikation über die Nachverfolgung Ihrer Datei erfolgt im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Schmuck / CWC Schmuck Die Arbeit von Juwelieren / Juwelieren vereint verschiedene Facetten von der Schaffung von Objekten bis zur Schaffung von Schmuck. Ihre Arbeit erfolgt unter Verwendung von Zeichnungen und/oder technischen Zeichnungen. Neben bewährten technischen Fähigkeiten ist Kreativität ein Schlüsselelement dieses Berufes, so dass das Objekt mit Finesse und Eleganz verschönert werden kann. Ein erklärendes Video des Handels wird über den folgenden Link präsentiert: Auszubildender in Luxusschmuck - Benjamin - Chopard®",
-        "fr": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®"
+        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
+        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
+        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
+        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
       },
-      "location": "Meyrin",
+      "location": "Fleurier",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.237Z",
-      "addressLocality": "Meyrin",
+      "crawledAt": "2026-12-29T09:11:06.714Z",
+      "addressLocality": "Fleurier",
       "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Produzione / Manifattura",
+      "category": "Amministrazione",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "intern",
+      "experienceLevel": "mid",
       "sector": "Orologeria / Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-10-13",
-      "postedDate": "2026-10-13",
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
-      "jobReqId": "2583",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "jobReqId": "2644",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ],
-        "en": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ],
-        "de": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T21:17:23.966Z",
-      "salaryMin": 9000,
-      "salaryMax": 16500,
+      "firstSeenAt": "2026-10-07T09:23:31.807Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 9000,
-          "maxValue": 16500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:11:25.237Z",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T09:11:06.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.236Z",
+      "crawledAt": "2026-12-29T09:11:06.713Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,41 +244,41 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:11:25.236Z",
+      "validThrough": "2027-01-28T09:11:06.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-6a9180685d9e",
-      "slug": "apprentice-clockmaker-cfc-chopard-meyrin",
+      "id": "chopard-fe9c0dc7d197",
+      "slug": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
       "slugByLocale": {
-        "it": "apprentice-clockmaker-cfc-chopard-meyrin",
-        "en": "apprentice-clockmaker-cfc-chopard-meyrin",
-        "de": "auszubildender-uhrmacher-cfc-chopard-meyrin",
-        "fr": "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+        "it": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
+        "en": "apprenticeship-jewellery-joaillier-cfc-chopard-meyrin",
+        "de": "lehrling-schmuck-joaillier-cfc-chopard-meyrin",
+        "fr": "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "Apprenti(e) Horloger(ère) CFC",
+      "title": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC",
       "titleByLocale": {
-        "it": "Apprentice Clockmaker CFC",
-        "en": "Apprentice Clockmaker CFC",
-        "de": "Auszubildender Uhrmacher CFC",
-        "fr": "Apprenti(e) Horloger(ère) CFC"
+        "it": "Apprendistato Gioielli-Joaillier CFC",
+        "en": "Apprenticeship Jewellery-Joaillier CFC",
+        "de": "Lehrling Schmuck-Joaillier CFC",
+        "fr": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC"
       },
-      "description": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Horloger/Horlogère CFC Les horlogers/horlogères assemblent les différents composants constituant une montre afin que celle-ci fonctionne correctement. De plus, grâce à leurs compétences en micromécanique, les horlogers/horlogères sont amené(e)s à fabriquer et ajuster certains composants de mouvements ainsi qu’à fabriquer une partie de leur outillage et à l’entretenir. Une vidéo de présentation du métier est disponible en cliquant sur le lien suivant : Apprentie Artisan en Horlogerie de Luxe - Mégane | Chopard®",
+      "description": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®",
       "descriptionByLocale": {
-        "it": "Informazioni importanti in anticipo Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo formazione nel seguente commercio: orologiai / orologiai CWC Watchmakers/horlogers assemblare i diversi componenti di un orologio in modo che funzioni correttamente. Inoltre, grazie alle loro competenze micromeccaniche, orologiai / orologiai sono tenuti a produrre e regolare alcuni componenti di movimento così come per produrre parte dei loro strumenti e mantenerli. Una presentazione video del commercio è disponibile cliccando sul seguente link: Artisan Apprenticeship in Orologi di lusso - Megane - Chopard®",
-        "en": "Important information in advance Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Clockmaker/CWC watchmaker Watchmakers/horlogers assemble the different components of a watch so that it works properly. In addition, thanks to their micromechanical skills, watchmakers/horlogers are required to manufacture and adjust certain movement components as well as to manufacture part of their tools and maintain them. A video presentation of the trade is available by clicking on the following link: Artisan Apprenticeship in Luxury Watches - Megane - Chopard®",
-        "de": "Wichtige Informationen im Voraus Kommunikationen über die Nachverfolgung Ihrer Datei sind im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Uhrmacher/CWC-Uhrmacher Uhrmacher/Horloge montieren die verschiedenen Komponenten einer Uhr so, dass sie richtig funktioniert. Darüber hinaus sind Uhrmacher/Horloge dank ihrer mikromechanischen Fähigkeiten verpflichtet, bestimmte Bewegungskomponenten herzustellen und einzustellen sowie einen Teil ihrer Werkzeuge herzustellen und zu warten. Eine Video-Präsentation des Gewerbes ist unter folgendem Link verfügbar: Artisan Apprenticeship in Luxury Watches - Megane - Chopard®",
-        "fr": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Horloger/Horlogère CFC Les horlogers/horlogères assemblent les différents composants constituant une montre afin que celle-ci fonctionne correctement. De plus, grâce à leurs compétences en micromécanique, les horlogers/horlogères sont amené(e)s à fabriquer et ajuster certains composants de mouvements ainsi qu’à fabriquer une partie de leur outillage et à l’entretenir. Une vidéo de présentation du métier est disponible en cliquant sur le lien suivant : Apprentie Artisan en Horlogerie de Luxe - Mégane | Chopard®"
+        "it": "Informazioni importanti in anticipo: Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo la formazione nel seguente commercio: Gioielli/CWC Gioielli Il lavoro di gioiellieri/gioielli riunisce diverse sfaccettature dalla creazione di oggetti alla creazione di gioielli. Il loro lavoro è fatto utilizzando disegni e/o disegni tecnici. Oltre a comprovate capacità tecniche, la creatività è un elemento chiave di questa professione, permettendo di abbellire l'oggetto lavorato con finezza ed eleganza. Un video esplicativo del mestiere è presentato attraverso il link qui sotto: Apprenti artigiani in gioielli di lusso - Benjamin - Chopard®",
+        "en": "Important information in advance: Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Jewellery/CWC Jewellery The work of jewellers/jewelers brings together different facets from the creation of objects to the creation of jewellery. Their work is done using drawings and/or technical drawings. In addition to proven technical skills, creativity is a key element of this profession, allowing to embellish the object worked with finesse and elegance. An explanatory video of the trade is presented via the link below: Apprenti artisan in luxury jewellery - Benjamin - Chopard®",
+        "de": "Wichtige Informationen vorab: Die Kommunikation über die Nachverfolgung Ihrer Datei erfolgt im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Schmuck / CWC Schmuck Die Arbeit von Juwelieren / Juwelieren vereint verschiedene Facetten von der Schaffung von Objekten bis zur Schaffung von Schmuck. Ihre Arbeit erfolgt unter Verwendung von Zeichnungen und/oder technischen Zeichnungen. Neben bewährten technischen Fähigkeiten ist Kreativität ein Schlüsselelement dieses Berufes, so dass das Objekt mit Finesse und Eleganz verschönert werden kann. Ein erklärendes Video des Handels wird über den folgenden Link präsentiert: Auszubildender in Luxusschmuck - Benjamin - Chopard®",
+        "fr": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®"
       },
       "location": "Meyrin",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.235Z",
+      "crawledAt": "2026-12-29T09:11:06.713Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -379,124 +295,40 @@
       "datePosted": "2026-10-13",
       "postedDate": "2026-10-13",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
-      "jobReqId": "2640",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
+      "jobReqId": "2583",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+        "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
         ],
         "en": [
-          "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
         ],
         "de": [
-          "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
         ]
       },
-      "firstSeenAt": "2026-10-13T21:17:23.962Z",
-      "salaryMin": 7200,
-      "salaryMax": 21500,
+      "firstSeenAt": "2026-10-13T21:17:23.966Z",
+      "salaryMin": 9000,
+      "salaryMax": 16500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 7200,
-          "maxValue": 21500,
+          "minValue": 9000,
+          "maxValue": 16500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:11:25.235Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-1bc91b2cdfbd",
-      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
-      "slugByLocale": {
-        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
-        "en": "m-f-collaborator-export-chopard-meyrin",
-        "de": "m-w-mitarbeiter-export-chopard-meyrin",
-        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "(H/F) Collaborateur(trice) Export",
-      "titleByLocale": {
-        "it": "(M/F) Collaboratore Esportatore",
-        "en": "(M/F) Collaborator Export",
-        "de": "(M/W) Mitarbeiter Export",
-        "fr": "(H/F) Collaborateur(trice) Export"
-      },
-      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
-      "descriptionByLocale": {
-        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
-        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
-        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
-        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.234Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "jobReqId": "2740",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "h-f-collaborateur-trice-export-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "en": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "de": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T09:25:29.797Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:11:25.234Z",
+      "validThrough": "2027-01-28T09:11:06.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.234Z",
+      "crawledAt": "2026-12-29T09:11:06.711Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -580,7 +412,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:11:25.234Z",
+      "validThrough": "2027-02-07T09:11:06.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +446,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.234Z",
+      "crawledAt": "2026-12-29T09:11:06.711Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -658,7 +490,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:11:25.234Z",
+      "validThrough": "2027-01-28T09:11:06.711Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-6a9180685d9e",
+      "slug": "apprentice-clockmaker-cfc-chopard-meyrin",
+      "slugByLocale": {
+        "it": "apprentice-clockmaker-cfc-chopard-meyrin",
+        "en": "apprentice-clockmaker-cfc-chopard-meyrin",
+        "de": "auszubildender-uhrmacher-cfc-chopard-meyrin",
+        "fr": "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Apprenti(e) Horloger(ère) CFC",
+      "titleByLocale": {
+        "it": "Apprentice Clockmaker CFC",
+        "en": "Apprentice Clockmaker CFC",
+        "de": "Auszubildender Uhrmacher CFC",
+        "fr": "Apprenti(e) Horloger(ère) CFC"
+      },
+      "description": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Horloger/Horlogère CFC Les horlogers/horlogères assemblent les différents composants constituant une montre afin que celle-ci fonctionne correctement. De plus, grâce à leurs compétences en micromécanique, les horlogers/horlogères sont amené(e)s à fabriquer et ajuster certains composants de mouvements ainsi qu’à fabriquer une partie de leur outillage et à l’entretenir. Une vidéo de présentation du métier est disponible en cliquant sur le lien suivant : Apprentie Artisan en Horlogerie de Luxe - Mégane | Chopard®",
+      "descriptionByLocale": {
+        "it": "Informazioni importanti in anticipo Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo formazione nel seguente commercio: orologiai / orologiai CWC Watchmakers/horlogers assemblare i diversi componenti di un orologio in modo che funzioni correttamente. Inoltre, grazie alle loro competenze micromeccaniche, orologiai / orologiai sono tenuti a produrre e regolare alcuni componenti di movimento così come per produrre parte dei loro strumenti e mantenerli. Una presentazione video del commercio è disponibile cliccando sul seguente link: Artisan Apprenticeship in Orologi di lusso - Megane - Chopard®",
+        "en": "Important information in advance Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Clockmaker/CWC watchmaker Watchmakers/horlogers assemble the different components of a watch so that it works properly. In addition, thanks to their micromechanical skills, watchmakers/horlogers are required to manufacture and adjust certain movement components as well as to manufacture part of their tools and maintain them. A video presentation of the trade is available by clicking on the following link: Artisan Apprenticeship in Luxury Watches - Megane - Chopard®",
+        "de": "Wichtige Informationen im Voraus Kommunikationen über die Nachverfolgung Ihrer Datei sind im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Uhrmacher/CWC-Uhrmacher Uhrmacher/Horloge montieren die verschiedenen Komponenten einer Uhr so, dass sie richtig funktioniert. Darüber hinaus sind Uhrmacher/Horloge dank ihrer mikromechanischen Fähigkeiten verpflichtet, bestimmte Bewegungskomponenten herzustellen und einzustellen sowie einen Teil ihrer Werkzeuge herzustellen und zu warten. Eine Video-Präsentation des Gewerbes ist unter folgendem Link verfügbar: Artisan Apprenticeship in Luxury Watches - Megane - Chopard®",
+        "fr": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Horloger/Horlogère CFC Les horlogers/horlogères assemblent les différents composants constituant une montre afin que celle-ci fonctionne correctement. De plus, grâce à leurs compétences en micromécanique, les horlogers/horlogères sont amené(e)s à fabriquer et ajuster certains composants de mouvements ainsi qu’à fabriquer une partie de leur outillage et à l’entretenir. Une vidéo de présentation du métier est disponible en cliquant sur le lien suivant : Apprentie Artisan en Horlogerie de Luxe - Mégane | Chopard®"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T09:11:06.711Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Produzione / Manifattura",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-13",
+      "postedDate": "2026-10-13",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
+      "jobReqId": "2640",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+        ],
+        "en": [
+          "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+        ],
+        "de": [
+          "apprenti-e-horloger-ere-cfc-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-10-13T21:17:23.962Z",
+      "salaryMin": 7200,
+      "salaryMax": 21500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 7200,
+          "maxValue": 21500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-28T09:11:06.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +608,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.233Z",
+      "crawledAt": "2026-12-29T09:11:06.710Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -742,91 +658,91 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:11:25.233Z",
+      "validThrough": "2027-02-22T09:11:06.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-63c75fa8324f",
-      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+      "id": "chopard-1bc91b2cdfbd",
+      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
       "slugByLocale": {
-        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
-        "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
-        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
-        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
+        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
+        "en": "m-f-collaborator-export-chopard-meyrin",
+        "de": "m-w-mitarbeiter-export-chopard-meyrin",
+        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "International Sales Training Manager (H/F/D)",
+      "title": "(H/F) Collaborateur(trice) Export",
       "titleByLocale": {
-        "it": "Responsabile della formazione alle vendite internazionali (M/F/D)",
-        "en": "International Sales Training Manager (H/F/D)",
-        "de": "Manager für internationales Vertriebstraining (M/W/D)",
-        "fr": "Responsable de la formation aux ventes internationales (H/F/D)"
+        "it": "(M/F) Collaboratore Esportatore",
+        "en": "(M/F) Collaborator Export",
+        "de": "(M/W) Mitarbeiter Export",
+        "fr": "(H/F) Collaborateur(trice) Export"
       },
-      "description": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
       "descriptionByLocale": {
-        "it": "La vostra missione L'International Sales Training Manager assicura la formazione di vendite e l'eccellenza al dettaglio di Chopard ha bisogno di soddisfare costantemente i requisiti aziendali. In questo ruolo, sei responsabile della gestione, della gestione, dello sviluppo, dello sviluppo e dell'esecuzione di programmi, sistemi, approccio, strumenti, pratiche, misure e ricompense per la creazione di un'organizzazione focalizzata sul cliente per le boutique Retail e Franchised insieme all'appropriato follow-up insieme al supporto della rete Training. Il tuo principale\n• Responsabilità Sviluppo dei contenuti (per la popolazione di boutique principalmente) Essere la forza trainante chiave nella direzione e lo sviluppo degli standard internazionali di formazione vendite per la popolazione della boutique. Creare e aggiornare il percorso formativo per le seguenti popolazioni: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers e Distributors. Supporta il reparto Retail e la popolazione di boutique Franchised, allineando gli sforzi per affrontare le esigenze e le lacune, aiutando a standardizzare le migliori pratiche, programmi di formazione e moduli per infondere la crescita delle vendite. Assicurare la formazione essenziale per i team di vendita all'ingrosso sono disponibili e implementati (moduli di prodotto) Responsabile per la definizione del processo di onboarding al dettaglio e coordinare il roll out da parte dei team locali di vendita al dettaglio o HR: aggiornamento regolare del processo e follow-up su base globale Responsabile per lo sviluppo, la guida e la distribuzione del programma di coaching al dettaglio Chopard per i seminari di Boutique Managers (seminari on-site o virtuali) Organizza seminari regolari di boutique manager e seminari di benvenuto per i nuovi iscritti. Creare, guidare, comunicare e organizzare programmi di incentivazione al dettaglio all'interno della rete Retail e Corporate Guidare ed eseguire iniziative globali di Train-the-Trainer (TTT) su contenuti specifici di vendita al dettaglio per distribuire contenuti alla rete di formazione regionale, supportando i team di formazione di vendita in-paese per costruire soluzioni commerciali robuste. Efficacemente modellare e coach training manager per agevolare e formare l'eccellenza sul retail e sul contenuto specifico delle vendite (TTT), tra cui i responsabili delle vendite dell'area con sede a Ginevra Coordinate e organizzare tutti i seminari richiesti per i dipendenti di vendita Gestione Essere proattivo, efficiente e mostrare la leadership all'interno di un ambiente matrice in particolare, sviluppare un rapporto di lavoro formale e informale con i formatori locali Monitorare i programmi e i programmi di formazione reali nelle nostre boutique Raccogliere feedback e garantire l'identità e processi di formazione aziendale Anticipare il futuro sviluppo dei membri del team Tenere riunioni mensili con relazioni dirette e tratteggiate (gestori di formazione locali) su argomenti di formazione al dettaglio",
-        "en": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
-        "de": "Der International Sales Training Manager stellt sicher, dass die Anforderungen von Sales Training und Chopard Retail Excellence, die die Geschäftsanforderungen unterstützen, konsequent erfüllt werden. In dieser Rolle sind Sie dafür verantwortlich, Programme, Systeme, Ansätze, Tools, Praktiken, Maßnahmen und Belohnungen zu verwalten, zu leiten, zu entwickeln und auszuführen, um eine vertriebsorientierte - kundenorientierte Organisation für Einzelhandels- und Franchise-Boutiquen zusammen mit der entsprechenden Nachverfolgung zusammen mit der Unterstützung des Trainingsnetzwerks zu etablieren. Dein Main\n• Verantwortlichkeiten Content Development (vor allem für Boutiquen Bevölkerung) Seien Sie die treibende Kraft in Richtung und die Entwicklung der International Sales Training Standards für die Bevölkerung der Boutique. Stellen Sie sicher, dass Inhalte Teams unterstützen, um Einzelhandels-KPIs zu erreichen Erstellen und aktualisieren Sie den Schulungspfad für die folgenden Populationen: Boutique New Hires, Sales Associates, Boutique Manager, Retail Manager, Area Sales Manager, Sales Trainer und Distributoren. Unterstützen Sie die Bevölkerung von Einzelhandelsabteilungen und Franchise-Boutiquen, indem Sie die Bemühungen auf Bedürfnisse und Lücken ausrichten und dabei helfen, Best Practices, Schulungsprogramme und Module zu standardisieren, um das Umsatzwachstum zu steigern. Sicherstellen, dass die wesentlichen Schulungen für Großhandels-Vertriebsteams verfügbar sind und eingesetzt werden (Produktmodule) Verantwortlich für die Definition des Einzelhandels-Onboarding-Prozesses und Koordination der Einführung durch lokale Einzelhandels- oder HR-Teams: regelmäßige Aktualisierung des Prozesses und Folgemaßnahmen auf globaler Ebene Verantwortlich für die Entwicklung, Leitung und Bereitstellung des Chopard-Einzelhandels-Coaching-Programms für Boutique-Manager-Seminare (Vor-Ort- oder virtuelle Seminare) Organisieren Sie regelmäßige Boutique-Manager-Seminare sowie Willkommensseminare für neue Teilnehmer. Erstellen, Leiten, Kommunizieren und Organisieren von Retail-Incentive-Programmen innerhalb des Retail- und Corporate-Netzwerks Lead und führen Sie globale Train-the-Trainer (TTT)-Initiativen zu Einzelhandels- und vertriebsspezifischen Inhalten durch, um Inhalte für regionale Schulungsnetzwerke bereitzustellen und Vertriebsschulungsteams im Land zu unterstützen, um robuste kommerzielle Lösungen zu entwickeln. Modellierung und Coaching von Trainingsmanagern in Bezug auf Erleichterungen und Schulungen zu Einzelhandels- und verkaufsspezifischen Inhalten (TTT), einschließlich der in Genf ansässigen Verkaufsleiter, koordinieren und organisieren Sie alle gewünschten Seminare für das Management von Vertriebsmitarbeitern Seien Sie proaktiv, effizient und zeigen Sie Führung in einer Matrixumgebung, entwickeln Sie eine formelle und informelle Arbeitsbeziehung mit lokalen Trainern Überwachen Sie die aktuellen Schulungslehrpläne und -programme in unseren Boutiquen Sammeln Sie Feedback und stellen Sie die Identität und die Prozesse der Unternehmensschulung sicher Antizipieren Sie die zukünftige Entwicklung der Teammitglieder Halten Sie monatliche Meetings mit direkten und gepunkteten Berichten (lokale Schulungsmanager) zu Einzelhandelsschulungsthemen ab",
-        "fr": "Votre mission Le gestionnaire de la formation sur les ventes internationales veille à ce que les besoins en formation sur les ventes et en excellence du commerce de détail Chopard soient constamment satisfaits. Dans ce rôle, vous êtes responsable de la gestion, de la direction, de l'élaboration et de l'exécution de programmes, de systèmes, d'approche, d'outils, de pratiques, de mesures et de récompenses pour établir une organisation axée sur les ventes – une organisation axée sur les clients pour les boutiques de détail et de franchise, ainsi que le suivi approprié et le soutien du réseau de formation. Votre Main\n• Responsabilités Développement du contenu (pour la population des boutiques principalement) Soyez la force motrice clé dans la direction et l'élaboration des standards de formation aux ventes internationales pour la population boutique. S'assurer que les équipes de soutien du contenu permettent d'atteindre les ICR de détail Créer et mettre à jour le parcours de formation pour les populations suivantes : Nouvelles locations Boutique, Associés de vente, Gestionnaires de boutique, Gestionnaires de vente au détail, Directeurs régionaux de vente, Formateurs de vente et Distributeurs. Appuyer les services de détail et la population des boutiques franchisées, harmoniser les efforts pour combler les besoins et combler les lacunes, aider à normaliser les pratiques exemplaires, les programmes de formation et les modules pour favoriser la croissance des ventes. Veiller à ce que la formation essentielle pour les équipes de vente en gros soit disponible et déployée (modules produits) Responsable de la définition du processus de vente au détail et de la coordination du déploiement par les équipes locales de vente au détail ou de RH : mise à jour régulière du processus et suivi à l'échelle mondiale Responsable de l'élaboration, de la direction et du déploiement du programme de coaching Chopard pour les séminaires Boutique Managers (sur place ou virtuels) Organiser régulièrement des séminaires de gestion de boutiques ainsi que des séminaires de bienvenue pour les nouveaux participants. Créer, diriger, communiquer et organiser des programmes d'incitation au commerce de détail au sein du réseau de vente au détail et d'entreprise Diriger et exécuter des initiatives mondiales de formation au commerce de détail et de vente (TTT) afin de déployer du contenu dans le réseau de formation régional et de soutenir les équipes de formation au commerce dans le pays afin d'élaborer des solutions commerciales solides. Modélisez et coachez efficacement les responsables de la formation en matière de facilitation et de formation à l'excellence en matière de contenu spécifique aux ventes et au commerce (TTT), y compris les directeurs régionaux des ventes basés à Genève Coordonnée et organisez tous les séminaires demandés à l'intention des employés de vente Gestion Être proactif, efficace et faire preuve de leadership dans un environnement matriciel en particulier, développer une relation de travail formelle et informelle avec les formateurs locaux Surveiller les programmes et programmes de formation réels dans nos boutiques Recueillir des commentaires et assurer l'identité et les processus de formation de l'entreprise Prévoir le développement futur des membres de l'équipe Organiser des réunions mensuelles avec des rapports directs et pointillés (gestionnaires locaux de la formation) sur des thèmes de formation au commerce de détail"
+        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
+        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
+        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
+        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
       },
       "location": "Meyrin",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-28T21:11:25.230Z",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T09:11:06.710Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
       "postalCode": "1217",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Management",
+      "category": "Amministrazione",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "Orologeria / Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-17",
-      "postedDate": "2026-12-17",
+      "datePosted": "2026-11-23",
+      "postedDate": "2026-11-23",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
-      "jobReqId": "2363",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
+      "jobReqId": "2740",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "international-sales-training-manager-h-f-d-chopard-meyrin"
+        "h-f-collaborateur-trice-export-chopard-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ],
+        "en": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
         ],
         "de": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
-        ],
-        "fr": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
+          "h-f-collaborateur-trice-export-chopard-meyrin"
         ]
       },
-      "firstSeenAt": "2026-12-18T01:05:32.728Z",
-      "salaryMin": 67000,
-      "salaryMax": 107500,
+      "firstSeenAt": "2026-11-24T09:25:29.797Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 107500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:11:25.230Z",
+      "validThrough": "2027-02-21T09:11:06.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -860,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.230Z",
+      "crawledAt": "2026-12-29T09:11:06.708Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -941,7 +857,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:11:25.230Z",
+      "validThrough": "2027-03-09T09:11:06.708Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-63c75fa8324f",
+      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+      "slugByLocale": {
+        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+        "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
+        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
+        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "International Sales Training Manager (H/F/D)",
+      "titleByLocale": {
+        "it": "Responsabile della formazione alle vendite internazionali (M/F/D)",
+        "en": "International Sales Training Manager (H/F/D)",
+        "de": "Manager für internationales Vertriebstraining (M/W/D)",
+        "fr": "Responsable de la formation aux ventes internationales (H/F/D)"
+      },
+      "description": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+      "descriptionByLocale": {
+        "it": "La vostra missione L'International Sales Training Manager assicura la formazione di vendite e l'eccellenza al dettaglio di Chopard ha bisogno di soddisfare costantemente i requisiti aziendali. In questo ruolo, sei responsabile della gestione, della gestione, dello sviluppo, dello sviluppo e dell'esecuzione di programmi, sistemi, approccio, strumenti, pratiche, misure e ricompense per la creazione di un'organizzazione focalizzata sul cliente per le boutique Retail e Franchised insieme all'appropriato follow-up insieme al supporto della rete Training. Il tuo principale\n• Responsabilità Sviluppo dei contenuti (per la popolazione di boutique principalmente) Essere la forza trainante chiave nella direzione e lo sviluppo degli standard internazionali di formazione vendite per la popolazione della boutique. Creare e aggiornare il percorso formativo per le seguenti popolazioni: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers e Distributors. Supporta il reparto Retail e la popolazione di boutique Franchised, allineando gli sforzi per affrontare le esigenze e le lacune, aiutando a standardizzare le migliori pratiche, programmi di formazione e moduli per infondere la crescita delle vendite. Assicurare la formazione essenziale per i team di vendita all'ingrosso sono disponibili e implementati (moduli di prodotto) Responsabile per la definizione del processo di onboarding al dettaglio e coordinare il roll out da parte dei team locali di vendita al dettaglio o HR: aggiornamento regolare del processo e follow-up su base globale Responsabile per lo sviluppo, la guida e la distribuzione del programma di coaching al dettaglio Chopard per i seminari di Boutique Managers (seminari on-site o virtuali) Organizza seminari regolari di boutique manager e seminari di benvenuto per i nuovi iscritti. Creare, guidare, comunicare e organizzare programmi di incentivazione al dettaglio all'interno della rete Retail e Corporate Guidare ed eseguire iniziative globali di Train-the-Trainer (TTT) su contenuti specifici di vendita al dettaglio per distribuire contenuti alla rete di formazione regionale, supportando i team di formazione di vendita in-paese per costruire soluzioni commerciali robuste. Efficacemente modellare e coach training manager per agevolare e formare l'eccellenza sul retail e sul contenuto specifico delle vendite (TTT), tra cui i responsabili delle vendite dell'area con sede a Ginevra Coordinate e organizzare tutti i seminari richiesti per i dipendenti di vendita Gestione Essere proattivo, efficiente e mostrare la leadership all'interno di un ambiente matrice in particolare, sviluppare un rapporto di lavoro formale e informale con i formatori locali Monitorare i programmi e i programmi di formazione reali nelle nostre boutique Raccogliere feedback e garantire l'identità e processi di formazione aziendale Anticipare il futuro sviluppo dei membri del team Tenere riunioni mensili con relazioni dirette e tratteggiate (gestori di formazione locali) su argomenti di formazione al dettaglio",
+        "en": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+        "de": "Der International Sales Training Manager stellt sicher, dass die Anforderungen von Sales Training und Chopard Retail Excellence, die die Geschäftsanforderungen unterstützen, konsequent erfüllt werden. In dieser Rolle sind Sie dafür verantwortlich, Programme, Systeme, Ansätze, Tools, Praktiken, Maßnahmen und Belohnungen zu verwalten, zu leiten, zu entwickeln und auszuführen, um eine vertriebsorientierte - kundenorientierte Organisation für Einzelhandels- und Franchise-Boutiquen zusammen mit der entsprechenden Nachverfolgung zusammen mit der Unterstützung des Trainingsnetzwerks zu etablieren. Dein Main\n• Verantwortlichkeiten Content Development (vor allem für Boutiquen Bevölkerung) Seien Sie die treibende Kraft in Richtung und die Entwicklung der International Sales Training Standards für die Bevölkerung der Boutique. Stellen Sie sicher, dass Inhalte Teams unterstützen, um Einzelhandels-KPIs zu erreichen Erstellen und aktualisieren Sie den Schulungspfad für die folgenden Populationen: Boutique New Hires, Sales Associates, Boutique Manager, Retail Manager, Area Sales Manager, Sales Trainer und Distributoren. Unterstützen Sie die Bevölkerung von Einzelhandelsabteilungen und Franchise-Boutiquen, indem Sie die Bemühungen auf Bedürfnisse und Lücken ausrichten und dabei helfen, Best Practices, Schulungsprogramme und Module zu standardisieren, um das Umsatzwachstum zu steigern. Sicherstellen, dass die wesentlichen Schulungen für Großhandels-Vertriebsteams verfügbar sind und eingesetzt werden (Produktmodule) Verantwortlich für die Definition des Einzelhandels-Onboarding-Prozesses und Koordination der Einführung durch lokale Einzelhandels- oder HR-Teams: regelmäßige Aktualisierung des Prozesses und Folgemaßnahmen auf globaler Ebene Verantwortlich für die Entwicklung, Leitung und Bereitstellung des Chopard-Einzelhandels-Coaching-Programms für Boutique-Manager-Seminare (Vor-Ort- oder virtuelle Seminare) Organisieren Sie regelmäßige Boutique-Manager-Seminare sowie Willkommensseminare für neue Teilnehmer. Erstellen, Leiten, Kommunizieren und Organisieren von Retail-Incentive-Programmen innerhalb des Retail- und Corporate-Netzwerks Lead und führen Sie globale Train-the-Trainer (TTT)-Initiativen zu Einzelhandels- und vertriebsspezifischen Inhalten durch, um Inhalte für regionale Schulungsnetzwerke bereitzustellen und Vertriebsschulungsteams im Land zu unterstützen, um robuste kommerzielle Lösungen zu entwickeln. Modellierung und Coaching von Trainingsmanagern in Bezug auf Erleichterungen und Schulungen zu Einzelhandels- und verkaufsspezifischen Inhalten (TTT), einschließlich der in Genf ansässigen Verkaufsleiter, koordinieren und organisieren Sie alle gewünschten Seminare für das Management von Vertriebsmitarbeitern Seien Sie proaktiv, effizient und zeigen Sie Führung in einer Matrixumgebung, entwickeln Sie eine formelle und informelle Arbeitsbeziehung mit lokalen Trainern Überwachen Sie die aktuellen Schulungslehrpläne und -programme in unseren Boutiquen Sammeln Sie Feedback und stellen Sie die Identität und die Prozesse der Unternehmensschulung sicher Antizipieren Sie die zukünftige Entwicklung der Teammitglieder Halten Sie monatliche Meetings mit direkten und gepunkteten Berichten (lokale Schulungsmanager) zu Einzelhandelsschulungsthemen ab",
+        "fr": "Votre mission Le gestionnaire de la formation sur les ventes internationales veille à ce que les besoins en formation sur les ventes et en excellence du commerce de détail Chopard soient constamment satisfaits. Dans ce rôle, vous êtes responsable de la gestion, de la direction, de l'élaboration et de l'exécution de programmes, de systèmes, d'approche, d'outils, de pratiques, de mesures et de récompenses pour établir une organisation axée sur les ventes – une organisation axée sur les clients pour les boutiques de détail et de franchise, ainsi que le suivi approprié et le soutien du réseau de formation. Votre Main\n• Responsabilités Développement du contenu (pour la population des boutiques principalement) Soyez la force motrice clé dans la direction et l'élaboration des standards de formation aux ventes internationales pour la population boutique. S'assurer que les équipes de soutien du contenu permettent d'atteindre les ICR de détail Créer et mettre à jour le parcours de formation pour les populations suivantes : Nouvelles locations Boutique, Associés de vente, Gestionnaires de boutique, Gestionnaires de vente au détail, Directeurs régionaux de vente, Formateurs de vente et Distributeurs. Appuyer les services de détail et la population des boutiques franchisées, harmoniser les efforts pour combler les besoins et combler les lacunes, aider à normaliser les pratiques exemplaires, les programmes de formation et les modules pour favoriser la croissance des ventes. Veiller à ce que la formation essentielle pour les équipes de vente en gros soit disponible et déployée (modules produits) Responsable de la définition du processus de vente au détail et de la coordination du déploiement par les équipes locales de vente au détail ou de RH : mise à jour régulière du processus et suivi à l'échelle mondiale Responsable de l'élaboration, de la direction et du déploiement du programme de coaching Chopard pour les séminaires Boutique Managers (sur place ou virtuels) Organiser régulièrement des séminaires de gestion de boutiques ainsi que des séminaires de bienvenue pour les nouveaux participants. Créer, diriger, communiquer et organiser des programmes d'incitation au commerce de détail au sein du réseau de vente au détail et d'entreprise Diriger et exécuter des initiatives mondiales de formation au commerce de détail et de vente (TTT) afin de déployer du contenu dans le réseau de formation régional et de soutenir les équipes de formation au commerce dans le pays afin d'élaborer des solutions commerciales solides. Modélisez et coachez efficacement les responsables de la formation en matière de facilitation et de formation à l'excellence en matière de contenu spécifique aux ventes et au commerce (TTT), y compris les directeurs régionaux des ventes basés à Genève Coordonnée et organisez tous les séminaires demandés à l'intention des employés de vente Gestion Être proactif, efficace et faire preuve de leadership dans un environnement matriciel en particulier, développer une relation de travail formelle et informelle avec les formateurs locaux Surveiller les programmes et programmes de formation réels dans nos boutiques Recueillir des commentaires et assurer l'identité et les processus de formation de l'entreprise Prévoir le développement futur des membres de l'équipe Organiser des réunions mensuelles avec des rapports directs et pointillés (gestionnaires locaux de la formation) sur des thèmes de formation au commerce de détail"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-29T09:11:06.707Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Management",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-17",
+      "postedDate": "2026-12-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "jobReqId": "2363",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "international-sales-training-manager-h-f-d-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "de": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "fr": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T01:05:32.728Z",
+      "salaryMin": 67000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-17T09:11:06.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.228Z",
+      "crawledAt": "2026-12-29T09:11:06.706Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:11:25.228Z",
+      "validThrough": "2027-03-18T09:11:06.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:11:25.227Z",
+      "crawledAt": "2026-12-29T09:11:06.704Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:11:25.227Z",
+      "validThrough": "2027-03-18T09:11:06.704Z",
       "validThroughSource": "last-observed-window"
     }
   ]
