@@ -1,108 +1,27 @@
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useTranslation } from '@/services/i18n';
 import { useExchangeRate } from '@/services/exchangeRateService';
-import { Baby, Info, Calendar, ChevronDown, ChevronUp, FileText, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Baby, Info, ChevronDown, ChevronUp, FileText, CheckCircle2, RefreshCw } from 'lucide-react';
 import { lazyRetry } from '@/services/lazyRetry';
+import { swissParentalAllowance, type ParentalLeaveType } from '@/services/swissParentalAllowance';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import type { UserProfileData } from '@/components/pages/UserProfile';
 
-// ─── Swiss IPG (Maternity/Paternity Insurance) ──────────────────────────
+/** Official AHV/IV leaflets: 6.02 for the mother, 6.04 for the other parent. */
+const LEAFLET: Record<ParentalLeaveType, string> = { maternity: '6.02', paternity: '6.04' };
+const LEAFLET_LANGUAGE: Record<string, string> = { it: 'i', en: 'e', de: 'd', fr: 'f' };
 
-// Switzerland: Mutterschaftsentschädigung (MSE)
-// - 14 weeks (98 days) maternity leave, 80% of insured salary (max CHF 220/day = CHF 6'720/month)
-// - Paternity: 2 weeks (10 working days), 80% of salary (max CHF 220/day)
-const IPG_DAILY_MAX_CHF = 220;
-const IPG_RATE = 0.80;
-const MATERNITY_WEEKS_CH = 14;
-const PATERNITY_WEEKS_CH = 2;
-const WORKING_DAYS_PER_WEEK = 5;
+const SWISS_NOTES: Record<ParentalLeaveType, string[]> = {
+ maternity: ['leave.ch.maternity.note1', 'leave.ch.maternity.note2', 'leave.ch.maternity.note3'],
+ paternity: ['leave.ch.paternity.note1', 'leave.ch.paternity.note2'],
+};
+const INPS_NOTES = ['leave.inps.note1', 'leave.inps.note2', 'leave.inps.note3'];
 
-// Italy: INPS Maternità obbligatoria
-// - 5 months (2 before + 3 after OR 1 before + 4 after), 80% of salary
-// - Paternity: 10 days at 100%
-// - Congedo parentale: 6 months additional at 30%
-const MATERNITY_MONTHS_IT = 5;
-const MATERNITY_RATE_IT = 0.80;
-const PATERNITY_DAYS_IT = 10;
-const PATERNITY_RATE_IT = 1.0;
-const PARENTAL_MONTHS_IT = 6;
-const PARENTAL_RATE_IT = 0.30;
-
-interface LeaveResult {
- dailyAllowance: number;
- totalAllowance: number;
- duration: string;
- rate: number;
- maxMonthly: number;
- notes: string[];
-}
-
-function calculateSwissLeave(grossMonthlyCHF: number, type: 'maternity' | 'paternity'): LeaveResult {
- const dailySalary = (grossMonthlyCHF * 12) / 260; // 260 working days/year
- const dailyAllowance = Math.min(dailySalary * IPG_RATE, IPG_DAILY_MAX_CHF);
- const weeks = type === 'maternity' ? MATERNITY_WEEKS_CH : PATERNITY_WEEKS_CH;
- const days = weeks * WORKING_DAYS_PER_WEEK;
- const totalAllowance = dailyAllowance * days;
-
- return {
- dailyAllowance,
- totalAllowance,
- duration: type === 'maternity' ? '14 settimane (98 giorni)' : '2 settimane (10 giorni lavorativi)',
- rate: IPG_RATE,
- maxMonthly: IPG_DAILY_MAX_CHF * 21.7,
- notes: type === 'maternity'
- ? ['leave.ch.maternity.note1', 'leave.ch.maternity.note2', 'leave.ch.maternity.note3']
- : ['leave.ch.paternity.note1', 'leave.ch.paternity.note2'],
- };
-}
-
-function calculateItalianLeave(grossMonthlyEUR: number, type: 'maternity' | 'paternity'): LeaveResult {
- if (type === 'paternity') {
- const dailySalary = grossMonthlyEUR / 21.7;
- return {
- dailyAllowance: dailySalary * PATERNITY_RATE_IT,
- totalAllowance: dailySalary * PATERNITY_RATE_IT * PATERNITY_DAYS_IT,
- duration: '10 giorni lavorativi',
- rate: PATERNITY_RATE_IT,
- maxMonthly: grossMonthlyEUR,
- notes: ['leave.it.paternity.note1', 'leave.it.paternity.note2'],
- };
- }
- // Maternity
- const monthlyAllowance = grossMonthlyEUR * MATERNITY_RATE_IT;
- return {
- dailyAllowance: monthlyAllowance / 21.7,
- totalAllowance: monthlyAllowance * MATERNITY_MONTHS_IT,
- duration: '5 mesi (2+3 o 1+4)',
- rate: MATERNITY_RATE_IT,
- maxMonthly: monthlyAllowance,
- notes: ['leave.it.maternity.note1', 'leave.it.maternity.note2', 'leave.it.maternity.note3'],
- };
-}
-
-// ─── Documents Checklist ─────────────────────────────────────────────────
-
-interface DocumentItem {
- key: string;
- country: 'CH' | 'IT' | 'both';
-}
-
-const MATERNITY_DOCS: DocumentItem[] = [
- { key: 'leave.doc.medical', country: 'both' },
- { key: 'leave.doc.ipgForm', country: 'CH' },
- { key: 'leave.doc.inpsDomanda', country: 'IT' },
- { key: 'leave.doc.birthCert', country: 'both' },
- { key: 'leave.doc.employerNotice', country: 'both' },
- { key: 'leave.doc.e104', country: 'both' },
-];
-
-const PATERNITY_DOCS: DocumentItem[] = [
- { key: 'leave.doc.birthCert', country: 'both' },
- { key: 'leave.doc.ipgFormPat', country: 'CH' },
- { key: 'leave.doc.inpsDomandaPat', country: 'IT' },
- { key: 'leave.doc.employerNotice', country: 'both' },
-];
+const CLAIM_CHECKLIST: Record<ParentalLeaveType, string[]> = {
+ maternity: ['leave.doc.ipgForm', 'leave.doc.employerNotice', 'leave.doc.birthCert', 'leave.doc.periods', 'leave.doc.deadline'],
+ paternity: ['leave.doc.ipgFormPat', 'leave.doc.employerNotice', 'leave.doc.birthCert', 'leave.doc.periods', 'leave.doc.deadline'],
+};
 
 // ─── Component ───────────────────────────────────────────────────────────
 
@@ -111,12 +30,11 @@ interface ParentalLeaveProps {
 }
 
 const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) => {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const { rate: chfEurRate, loading: rateLoading } = useExchangeRate();
  const [grossMonthlyCHF, setGrossMonthlyCHF] = useState(8333);
- const [leaveType, setLeaveType] = useState<'maternity' | 'paternity'>('maternity');
+ const [leaveType, setLeaveType] = useState<ParentalLeaveType>('maternity');
  const [showDocs, setShowDocs] = useState(false);
- const [showParental, setShowParental] = useState(false);
 
  // Prefill from user profile when available
  useEffect(() => {
@@ -127,21 +45,10 @@ const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) 
  }
  }, [userProfile]);
 
- // CHF→EUR rate from API (e.g. 0.94)
- const grossMonthlyEUR = grossMonthlyCHF * chfEurRate;
-
- const chResult = useMemo(() => calculateSwissLeave(grossMonthlyCHF, leaveType), [grossMonthlyCHF, leaveType]);
- const itResult = useMemo(() => calculateItalianLeave(grossMonthlyEUR, leaveType), [grossMonthlyEUR, leaveType]);
-
- // Frontalieri: get BOTH — CH IPG + IT integration if applicable
- const totalFrontaliereEUR = (chResult.totalAllowance * chfEurRate);
- 
- // Parental leave (congedo parentale) — only available in Italy after maternity
- const parentalMonthlyEUR = grossMonthlyEUR * PARENTAL_RATE_IT;
- const parentalTotalEUR = parentalMonthlyEUR * PARENTAL_MONTHS_IT;
+ const swiss = useMemo(() => swissParentalAllowance(grossMonthlyCHF, leaveType), [grossMonthlyCHF, leaveType]);
 
  const fmt = (n: number, c: string = '€') => `${c} ${Math.round(n).toLocaleString('it-IT')}`;
- const docs = leaveType === 'maternity' ? MATERNITY_DOCS : PATERNITY_DOCS;
+ const leafletUrl = `https://www.ahv-iv.ch/p/${LEAFLET[leaveType]}.${LEAFLET_LANGUAGE[locale] ?? 'i'}`;
 
  return (
  <div className="space-y-6">
@@ -222,36 +129,36 @@ const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) 
  </div>
 
  <div className="space-y-2 text-sm">
- <div className="flex justify-between">
+ <div className="flex justify-between gap-4">
  <span className="text-muted">{t('leave.duration')}</span>
- <span className="font-bold">{chResult.duration}</span>
+ <span className="font-bold text-right">{t(`leave.duration.${leaveType}`)}</span>
  </div>
- <div className="flex justify-between">
+ <div className="flex justify-between gap-4">
  <span className="text-muted">{t('leave.rate')}</span>
- <span className="font-bold">{(chResult.rate * 100).toFixed(0)}% {t('leave.ofSalary')}</span>
+ <span className="font-bold text-right">{t('leave.rateValue')}</span>
  </div>
- <div className="flex justify-between">
+ <div className="flex justify-between gap-4">
  <span className="text-muted">{t('leave.dailyAllowance')}</span>
- <span className="font-bold">{fmt(chResult.dailyAllowance, 'CHF')}</span>
- </div>
- <div className="flex justify-between">
- <span className="text-muted">{t('leave.maxDaily')}</span>
- <span className="text-sm text-muted">CHF {IPG_DAILY_MAX_CHF}/giorno</span>
+ <span className="font-bold">{fmt(swiss.dailyAllowance, 'CHF')}</span>
  </div>
  <hr className="border-edge" />
  <div className="flex justify-between">
  <span className="font-bold">{t('leave.totalAllowance')}</span>
- <span className="font-bold text-lg text-success">{fmt(chResult.totalAllowance, 'CHF')}</span>
+ <span className="font-bold text-lg text-success">{fmt(swiss.totalAllowance, 'CHF')}</span>
  </div>
  <div className="flex justify-between text-muted">
  <span>{t('leave.inEUR')}</span>
- <span className="font-bold">{fmt(chResult.totalAllowance * chfEurRate)}</span>
+ <span className="font-bold">{fmt(swiss.totalAllowance * chfEurRate)}</span>
+ </div>
+ <div className="flex justify-between gap-4">
+ <span className="text-muted">{t('leave.gap')}</span>
+ <span className="font-bold text-warning whitespace-nowrap">{fmt(swiss.gapVsSalary, 'CHF')}</span>
  </div>
  </div>
 
  <div className="space-y-1 mt-3">
- {chResult.notes.map((note, i) => (
- <p key={i} className="text-xs text-muted flex items-start gap-1">
+ {SWISS_NOTES[leaveType].map((note) => (
+ <p key={note} className="text-sm text-muted flex items-start gap-1.5">
  <Info className="w-3 h-3 mt-0.5 shrink-0" />
  {t(note)}
  </p>
@@ -268,97 +175,20 @@ const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) 
  <span className="text-xl">🇮🇹</span>
  <h3 className="font-bold text-strong">{t('leave.itTitle')}</h3>
  </div>
-
- <div className="space-y-2 text-sm">
- <div className="flex justify-between">
- <span className="text-muted">{t('leave.duration')}</span>
- <span className="font-bold">{itResult.duration}</span>
- </div>
- <div className="flex justify-between">
- <span className="text-muted">{t('leave.rate')}</span>
- <span className="font-bold">{(itResult.rate * 100).toFixed(0)}% {t('leave.ofSalary')}</span>
- </div>
- <div className="flex justify-between">
- <span className="text-muted">{t('leave.dailyAllowance')}</span>
- <span className="font-bold">{fmt(itResult.dailyAllowance)}</span>
- </div>
- <hr className="border-edge" />
- <div className="flex justify-between">
- <span className="font-bold">{t('leave.totalAllowance')}</span>
- <span className="font-bold text-lg text-success">{fmt(itResult.totalAllowance)}</span>
- </div>
- </div>
-
- <div className="space-y-1 mt-3">
- {itResult.notes.map((note, i) => (
- <p key={i} className="text-xs text-muted flex items-start gap-1">
- <Info className="w-3 h-3 mt-0.5 shrink-0" />
+ {INPS_NOTES.map((note) => (
+ <p key={note} className="text-sm text-body flex items-start gap-1.5">
+ <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />
  {t(note)}
  </p>
  ))}
  </div>
  </div>
  </div>
- </div>
-
- {/* Frontaliere Summary */}
- <div className="bg-gradient-to-r from-info-subtle to-success-subtle rounded-2xl p-5 border border-info-border">
- <h4 className="font-bold text-info mb-3 flex items-center gap-2">
- <Calendar className="w-5 h-5" />
- {t('leave.frontaliereTitle')}
- </h4>
- <p className="text-xs text-info mb-3">{t('leave.frontaliereDesc')}</p>
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
- <div className="bg-surface/60 rounded-lg p-3">
- <p className="text-muted">{t('leave.chIPG')}</p>
- <p className="font-bold text-lg">{fmt(chResult.totalAllowance, 'CHF')}</p>
- <p className="text-xs text-muted">≈ {fmt(totalFrontaliereEUR)}</p>
- </div>
- <div className="bg-surface/60 rounded-lg p-3">
- <p className="text-muted">{t('leave.monthlySalaryLoss')}</p>
- <p className="font-bold text-lg text-warning">-{fmt(grossMonthlyCHF - chResult.maxMonthly / (leaveType === 'maternity' ? 3.5 : 1), 'CHF')}</p>
- <p className="text-xs text-muted">{t('leave.vsFullSalary')}</p>
- </div>
- </div>
- </div>
-
- {/* Congedo Parentale (after maternity) */}
- {leaveType === 'maternity' && (
- <>
- <button
- onClick={() => setShowParental(!showParental)}
- className="flex items-center gap-2 text-sm font-bold text-accent hover:text-accent-hover transition-colors"
- >
- {showParental ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
- {t('leave.parentalTitle')}
- </button>
-
- {showParental && (
- <div className="bg-surface rounded-2xl border border-edge p-5 space-y-3">
- <h4 className="font-bold text-strong">{t('leave.parentalTitle')}</h4>
- <p className="text-sm text-muted">{t('leave.parentalDesc')}</p>
- <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
- <div className="bg-surface-alt rounded-lg p-3">
- <p className="text-muted">{t('leave.duration')}</p>
- <p className="font-bold">6 {t('leave.months')}</p>
- </div>
- <div className="bg-surface-alt rounded-lg p-3">
- <p className="text-muted">{t('leave.rate')}</p>
- <p className="font-bold">30% {t('leave.ofSalary')}</p>
- </div>
- <div className="bg-surface-alt rounded-lg p-3">
- <p className="text-muted">{t('leave.total')}</p>
- <p className="font-bold text-success">{fmt(parentalTotalEUR)}</p>
- </div>
- </div>
- </div>
- )}
- </>
- )}
 
  {/* Documents Checklist */}
  <button
  onClick={() => setShowDocs(!showDocs)}
+ aria-expanded={showDocs}
  className="flex items-center gap-2 text-sm font-bold text-muted hover:text-body transition-colors"
  >
  <FileText size={16} />
@@ -369,19 +199,13 @@ const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) 
  {showDocs && (
  <div className="bg-surface rounded-2xl border border-edge p-5">
  <div className="space-y-2">
- {docs.map((doc, i) => (
- <div key={i} className="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-raised/50 transition-colors">
- <CheckCircle2 className="w-4 h-4 text-edge shrink-0" />
- <span className="text-sm text-body flex-1">{t(doc.key)}</span>
- <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
- doc.country === 'CH' ? 'bg-danger-subtle text-danger' :
- doc.country === 'IT' ? 'bg-success-subtle text-success' :
- 'bg-accent-subtle text-accent'
- }`}>
- {doc.country === 'both' ? 'CH + IT' : doc.country}
- </span>
+ {CLAIM_CHECKLIST[leaveType].map((item) => (
+ <div key={item} className="flex items-center gap-3 p-2">
+ <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
+ <span className="text-sm text-body flex-1">{t(item)}</span>
  </div>
  ))}
+ <a href={leafletUrl} target="_blank" rel="noopener noreferrer" className="inline-block px-2 text-sm font-bold text-link hover:underline">{t('leave.leaflet')}</a>
  </div>
  </div>
  )}
@@ -405,34 +229,11 @@ const ParentalLeaveCalculator: React.FC<ParentalLeaveProps> = ({ userProfile }) 
  <p className="text-body">{t('leave.lppBvg')}</p>
  </div>
  <div className="bg-accent-subtle rounded-lg p-3">
- <p className="text-xs text-link font-bold uppercase">INPS</p>
- <p className="text-body">{t('leave.lppInps')}</p>
+ <p className="text-xs text-link font-bold uppercase">{t('leave.taxTitle')}</p>
+ <p className="text-body">{t('leave.tax')}</p>
  </div>
  </div>
  </div>
-
- {/* INPS Application Steps */}
- {leaveType === 'maternity' && (
- <div className="bg-success-subtle rounded-2xl border border-success-border p-5">
- <h4 className="font-bold text-success mb-3 flex items-center gap-2">
- <FileText className="w-4 h-4" />
- {t('leave.inpsGuideTitle')}
- </h4>
- <div className="space-y-3">
- {[1, 2, 3, 4, 5].map((step) => (
- <div key={step} className="flex gap-3">
- <div className="w-7 h-7 rounded-full bg-success-border flex items-center justify-center text-xs font-bold text-success shrink-0">
- {step}
- </div>
- <div>
- <p className="text-sm font-bold text-body">{t(`leave.inpsStep${step}Title`)}</p>
- <p className="text-xs text-muted">{t(`leave.inpsStep${step}Desc`)}</p>
- </div>
- </div>
- ))}
- </div>
- </div>
- )}
 
  {/* Disclaimer */}
  <div className="p-3 bg-warning-subtle rounded-xl border border-warning-border">

@@ -2399,10 +2399,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'parental-leave': {
  title: 'Congedo Maternità e Paternità Frontalieri',
- description: 'Calcolatore congedo maternità e paternità per frontalieri: IPG svizzera (14 settimane, 80%) vs INPS italiana (5 mesi, 80%). Importi, durata, documenti.',
+ description: 'Congedo maternità e paternità per frontalieri: calcola l’indennità svizzera (80%, massimo 220 franchi al giorno) e guarda quando c’entra l’INPS.',
  keywords: 'congedo maternità frontalieri, congedo paternità svizzera, IPG svizzera, maternità INPS frontaliere, indennità maternità svizzera italia, congedo parentale frontaliere',
  ogTitle: 'Congedo Maternità/Paternità per Frontalieri',
- ogDescription: '👶 Calcola il congedo maternità e paternità per frontalieri: confronto IPG Svizzera vs INPS Italia, importi e documenti.',
+ ogDescription: '👶 Congedo maternità e paternità per frontalieri: quanto paga la Svizzera, per quanti giorni e come chiederla.',
  canonicalPath: '/calcola-stipendio/verifica-congedo-parentale/',
  structuredData: [
  {
@@ -2410,7 +2410,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Calcolatore Congedo Genitoriale Frontalieri",
  "url": `${BASE_URL}/calcola-stipendio/verifica-congedo-parentale/`,
- "description": "Calcola congedo maternità e paternità per frontalieri: IPG svizzera vs INPS italiana, importi e documenti",
+ "description": "Calcola l'indennità svizzera di maternità e paternità per chi lavora in Svizzera e abita in Italia",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -2420,12 +2420,12 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quale congedo maternità spetta a una frontaliera in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La frontaliera con contratto svizzero ha diritto all'IPG (Indennità Perdita Guadagno) federale: 14 settimane di maternità all'80% dello stipendio (max CHF 220/giorno, circa CHF 6.600/mese). Parte dal giorno del parto. Alcuni CCL ticinesi migliorano la copertura al 100% delle prime settimane. Il congedo può essere prolungato solo con accordo aziendale non retribuito." } },
- { "@type": "Question", "name": "La frontaliera riceve anche qualcosa dall'INPS italiano?", "acceptedAnswer": { "@type": "Answer", "text": "No per il congedo obbligatorio di maternità: vige la lex loci laboris, quindi si applica il sistema svizzero. L'INPS italiano interviene solo se la frontaliera è disoccupata (al momento del parto) oppure a fine congedo svizzero nel periodo di congedo parentale facoltativo. Alcune mamme possono cumulare indennità miste se lavorano part-time anche in Italia: serve verifica con patronato." } },
- { "@type": "Question", "name": "Quanto dura il congedo di paternità in Svizzera per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Dal 2021 il padre frontaliere ha diritto a 2 settimane (10 giorni lavorativi) di congedo di paternità all'80% del salario tramite IPG federale, da fruire entro 6 mesi dalla nascita. Il congedo è molto più breve di quello italiano (10 giorni svizzeri vs 10 giorni italiani + congedo parentale di 6 mesi facoltativo al 30%). Alcuni CCL migliorano a 3–4 settimane." } },
- { "@type": "Question", "name": "Posso estendere il congedo con la normativa italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Il congedo parentale italiano (fino a 10 mesi cumulabili tra i genitori, indennità INPS al 30% per primi 6 mesi, facoltativo) non si applica ai frontalieri perché in regime di lex loci laboris. Alcune aziende svizzere concedono però congedo parentale aziendale non retribuito fino a 12 mesi. La scelta tra rientrare a lavoro e prolungare in aspettativa è una decisione individuale economica." } },
- { "@type": "Question", "name": "Come si calcola l'indennità IPG per la maternità?", "acceptedAnswer": { "@type": "Answer", "text": "L'IPG svizzera è l'80% del salario AVS medio degli ultimi mesi prima del parto, con massimo CHF 220/giorno (quindi massimo CHF 6.600/mese lordi). Il calcolo considera tutti i contributi AVS degli ultimi 12 mesi divisi per il numero di giorni lavorati. L'indennità è soggetta a imposta alla fonte come lo stipendio normale. Non ci sono contributi LPP sull'indennità (interruzione del 2° pilastro per il periodo)." } },
- { "@type": "Question", "name": "Perdo il posto di lavoro se prendo il congedo maternità svizzero?", "acceptedAnswer": { "@type": "Answer", "text": "No. Il Codice delle Obbligazioni svizzero (art. 336c) proibisce il licenziamento durante la gravidanza e nelle 16 settimane successive al parto. Un licenziamento comunicato in questo periodo è nullo. Il rapporto di lavoro e il contratto continuano regolarmente. Anzi, al rientro il datore deve offrire mansioni compatibili con il ruolo precedente. Tutela simile ma non identica a quella italiana." } }
+ { "@type": "Question", "name": "Quale congedo maternità spetta a una frontaliera in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Con un contratto svizzero spettano 14 settimane di congedo dal giorno del parto e un'indennità dell'80% del reddito medio precedente, al massimo 220 franchi al giorno per 98 giorni. Il massimo si raggiunge con 8.250 franchi lordi al mese. Serve essere stata assicurata all'AVS nei nove mesi prima del parto e avere lavorato almeno cinque di quei mesi: contano anche i periodi in Italia e negli altri Stati UE. Il contratto o il CCL può prevedere di più." } },
+ { "@type": "Question", "name": "La frontaliera riceve anche qualcosa dall'INPS italiano?", "acceptedAnswer": { "@type": "Answer", "text": "No, se lavora solo in Svizzera: per le regole europee di coordinamento è assicurata in un solo Paese, quello in cui lavora, e l'indennità arriva da lì. Chi lavora anche in Italia o ha perso il posto prima del parto deve chiedere a un patronato quale Paese paga. Se è l'altro genitore a lavorare in Italia, i suoi congedi seguono le regole dell'INPS." } },
+ { "@type": "Question", "name": "Quanto dura il congedo di paternità in Svizzera per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Due settimane, cioè dieci giorni di lavoro, da prendere entro sei mesi dalla nascita, tutti insieme o a giornate. L'indennità è l'80% del reddito medio, al massimo 220 franchi al giorno per 14 giorni: 3.080 franchi in tutto. Dal 2024 la legge lo chiama congedo per l'altro genitore e vale anche per la moglie della madre." } },
+ { "@type": "Question", "name": "Posso estendere il congedo con la normativa italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Non con un impiego solo in Svizzera: il congedo parentale italiano spetta a chi è assicurato in Italia. In Svizzera il congedo di maternità si allunga fino a 56 giorni se il neonato resta in ospedale più di 14 giorni subito dopo il parto e la madre poi torna a lavorare. Per altri mesi serve una clausola del contratto o un accordo con il datore." } },
+ { "@type": "Question", "name": "Come si calcola l'indennità IPG per la maternità?", "acceptedAnswer": { "@type": "Answer", "text": "Si divide per 30 il reddito lordo mensile medio prima del parto e se ne prende l'80%: con 6.000 franchi al mese sono 160 franchi al giorno, 15.680 franchi in 98 giorni. Il tetto è 220 franchi al giorno, 21.560 franchi in tutto. Sull'indennità si pagano i contributi AVS/AI/IPG, quello contro la disoccupazione e l'imposta alla fonte. La copertura del secondo pilastro resta quella di prima." } },
+ { "@type": "Question", "name": "Perdo il posto di lavoro se prendo il congedo maternità svizzero?", "acceptedAnswer": { "@type": "Answer", "text": "No. Finito il periodo di prova, il datore non può disdire il contratto durante la gravidanza e nelle 16 settimane dopo il parto (art. 336c del Codice delle obbligazioni): una disdetta data in quel periodo è nulla. Nelle prime otto settimane dopo il parto è vietato lavorare." } }
  ]
  }
  ]

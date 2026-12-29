@@ -219,15 +219,15 @@ export const WEB_APPLICATION_TRANSLATIONS: Record<string, LocaleBundle<Localized
  "Calcolatore Congedo Genitoriale Frontalieri": {
  en: {
  name: "Cross-Border Worker Parental Leave Calculator",
- description: "Calculate maternity and paternity leave for cross-border workers: Swiss IPG vs Italian INPS, amounts and documents"
+ description: "Work out the Swiss maternity and paternity allowance for people who work in Switzerland and live in Italy"
  },
  de: {
  name: "Elternzeit-Rechner für Grenzgänger",
- description: "Berechnen Sie Mutterschafts- und Vaterschaftsurlaub für Grenzgänger: Schweizer EO vs italienische INPS, Beträge und Unterlagen"
+ description: "Berechnen Sie die Schweizer Mutterschafts- und Vaterschaftsentschädigung, wenn Sie in der Schweiz arbeiten und in Italien wohnen"
  },
  fr: {
  name: "Calculateur de congé parental pour frontaliers",
- description: "Calculez le congé maternité et paternité pour frontaliers : APG suisse vs INPS italien, montants et documents"
+ description: "Calculez l'allocation suisse de maternité et de paternité si vous travaillez en Suisse et habitez en Italie"
  }
  },
  "Buongiorno Frontaliere - Dashboard Mattutino": {
