@@ -1,6 +1,7 @@
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
+import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
@@ -53,6 +54,63 @@ export async function readPeakRss(lines) {
   return peak;
 }
 
+const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
+
+export function classifyLogDownload(stderr) {
+  const status = Number(/\(HTTP ([45][0-9]{2})\)[ \t]*$/m.exec(stderr)?.[1]) || null;
+  if (status !== null) {
+    if (TRANSIENT_HTTP.has(status)) return { reason: 'http-transient', status };
+    if (status === 401 || status === 403) return { reason: 'http-access', status };
+    return { reason: 'http-error', status };
+  }
+  if (/(?:i\/o timeout|TLS handshake timeout|connection reset by peer)\s*$/m.test(stderr)) {
+    return { reason: 'transport-transient', status: null };
+  }
+  return { reason: 'exit-nonzero', status: null };
+}
+
+async function downloadLogAttempt(endpoint) {
+  const child = spawn('gh', ['api', endpoint], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+    timeout: 45_000,
+    killSignal: 'SIGKILL',
+  });
+  let stderrTail = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', (chunk) => {
+    stderrTail = (stderrTail + chunk).slice(-4096);
+  });
+  let spawnFailed = false;
+  child.once('error', () => { spawnFailed = true; });
+  const exited = new Promise((resolve) => {
+    child.once('close', (code, signal) => resolve({ code, signal }));
+  });
+  let peakRssMiB;
+  try {
+    peakRssMiB = await readPeakRss(createInterface({ input: child.stdout, crlfDelay: Infinity }));
+  } catch {
+    const exit = await exited;
+    if (!spawnFailed && exit.code === 0) return { reason: 'stream-error', status: null };
+  }
+  const { code, signal } = await exited;
+  if (spawnFailed) return { reason: 'spawn-error', status: null };
+  if (signal) return { reason: 'terminated', status: null };
+  if (code !== 0) return classifyLogDownload(stderrTail);
+  return { reason: peakRssMiB === null ? 'no-sample' : 'sampled', status: null, peakRssMiB };
+}
+
+export async function downloadJobPeakRss(endpoint, { attempt = downloadLogAttempt, wait = delay } = {}) {
+  let result = await attempt(endpoint);
+  console.log(`Job alerts: log download attempt=1 result=${result.reason} http=${result.status ?? 'unknown'}`);
+  if (result.reason === 'http-transient' || result.reason === 'transport-transient') {
+    await wait(2000);
+    // Request a fresh signed redirect through the original API endpoint.
+    result = await attempt(endpoint);
+    console.log(`Job alerts: log download attempt=2 result=${result.reason} http=${result.status ?? 'unknown'}`);
+  }
+  return result.peakRssMiB ?? null;
+}
+
 export async function evaluateCompletedRun(run, { listJobs, readRss }) {
   const primary = Boolean(primaryDay(run));
   if (!primary && run.event !== 'schedule') return { alarms: [] };
@@ -89,16 +147,7 @@ async function main() {
     const { stdout } = await runGh('gh', ['api', '--paginate', '--slurp', endpoint]);
     return JSON.parse(stdout).flatMap((page) => page.jobs);
   };
-  const readRss = async (jobId) => {
-    const child = spawn('gh', ['api', `${api}/jobs/${jobId}/logs`], { stdio: ['ignore', 'pipe', 'ignore'] });
-    const exited = new Promise((resolve) => {
-      child.once('error', () => resolve(false));
-      child.once('close', (code) => resolve(code === 0));
-    });
-    const peak = await readPeakRss(createInterface({ input: child.stdout, crlfDelay: Infinity }));
-    if (!await exited) throw new Error('Actions job logs unavailable');
-    return peak;
-  };
+  const readRss = (jobId) => downloadJobPeakRss(`${api}/jobs/${jobId}/logs`);
 
   let result;
   if (GITHUB_EVENT_NAME === 'schedule') {
