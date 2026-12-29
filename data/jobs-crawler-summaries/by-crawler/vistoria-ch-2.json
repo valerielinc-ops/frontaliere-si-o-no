@@ -1,7 +1,7 @@
 {
   "key": "vistoria-ch-2",
   "label": "Vistoria Group",
-  "generatedAt": "2026-12-28T22:31:08.954Z",
+  "generatedAt": "2026-12-29T10:36:13.472Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,19 +34,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 4553,
-  "avgDurationMs": 4553,
+  "durationMs": 13532,
+  "avgDurationMs": 13532,
   "durationHistory": [
-    4553
+    13532
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "vistoria-ch-2-3198e50ab129",
-      "slug": "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon",
+      "slug": "servizio-tecnico-hlk-m-f-100-zona-di-zurigo-vistoria-group-dietikon-zh",
       "company": "Vistoria Group",
       "companyKey": "vistoria-ch-2",
       "companyDomain": "vistoria.ch",
@@ -56,7 +57,7 @@
       "url": "https://vistoria.ch/stellen/vg-144-servicetechniker-hlk-w-m-100-raum-zuerich-20261218.html",
       "source": "Vistoria Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:31:05.099Z",
+      "crawledAt": "2026-12-29T10:36:00.598Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
       "applyUrl": "https://vistoria.ch/stellen/vg-144-servicetechniker-hlk-w-m-100-raum-zuerich-20261218.html",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-28T22:31:05.099Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:31:05.099Z",
+      "validThrough": "2027-03-18T10:36:00.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:31:05.099Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }
