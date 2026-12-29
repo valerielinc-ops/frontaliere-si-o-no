@@ -2137,12 +2137,15 @@ const FULL_VISIBLE_FAQ_PATHS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Quante domande del FAQPage JSON-LD vanno nel testo visibile. Per la simulazione
+ * Quante domande del FAQPage JSON-LD vanno nel testo visibile. La bacheca Ticino
+ * mostra anche la sesta domanda, con il rimando al rapporto sul mercato. Per la simulazione
  * dei nuovi frontalieri, i festivi del Ticino e la tassa salute tutte: i dati strutturati devono coincidere con cio' che
  * il lettore vede, quindi nessuna domanda resta solo nello `<script>`.
  */
 export function visibleFaqLimit(italianPath: string): number {
- return FULL_VISIBLE_FAQ_PATHS.has(italianPath.replace(/\/+$/, '')) ? Number.POSITIVE_INFINITY : 5;
+ const path = italianPath.replace(/\/+$/, '');
+ if (FULL_VISIBLE_FAQ_PATHS.has(path)) return Number.POSITIVE_INFINITY;
+ return jobboardLocaleForPath(path) ? 6 : 5;
 }
 
 /**

@@ -1554,18 +1554,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q85: Average salaries in Ticino ──
- "Quali sono gli stipendi medi in Ticino nel 2026?": {
+ "Qual è lo stipendio mediano in Ticino?": {
  en: {
- q: "What are the average salaries in Ticino in 2026?",
- a: "The latest Federal Statistical Office survey is from 2024: in Ticino the full-time gross median is CHF 5,708 a month, including one twelfth of the 13th salary (private and public sector). By position it ranges from CHF 5,254 without a management function to CHF 9,132 for upper and middle management; by industry, among those we track, from CHF 4,020 in electronics, optics and watches to CHF 8,565 in banking and financial services."
+ q: "What is the median salary in Ticino?",
+ a: "According to the Federal Statistical Office’s 2024 Swiss Earnings Structure Survey, Ticino’s full-time gross median is CHF 5,708 a month, including one twelfth of the 13th salary (private and public sector). By position it ranges from CHF 5,254 without a management function to CHF 9,132 for upper and middle management; by industry, among those we track, from CHF 4,020 in electronics, optics and watches to CHF 8,565 in banking and financial services."
  },
  de: {
- q: "Wie hoch sind die Durchschnittslöhne im Tessin 2026?",
- a: "Die neueste Erhebung des Bundesamts für Statistik stammt von 2024: Im Tessin beträgt der Bruttomedian bei Vollzeit CHF 5.708 im Monat, inklusive eines Zwölftels des 13. Monatslohns (privater und öffentlicher Sektor). Nach Stellung reicht er von CHF 5.254 ohne Kaderfunktion bis CHF 9.132 im oberen und mittleren Kader; nach Branche, unter den von uns verfolgten, von CHF 4.020 in Elektronik, Optik und Uhren bis CHF 8.565 bei Finanzdienstleistungen."
+ q: "Wie hoch ist der Medianlohn im Tessin?",
+ a: "Laut der Lohnstrukturerhebung 2024 des Bundesamts für Statistik liegt der Bruttomedian bei Vollzeit im Tessin bei CHF 5.708 im Monat, inklusive eines Zwölftels des 13. Monatslohns (privater und öffentlicher Sektor). Nach Stellung reicht er von CHF 5.254 ohne Kaderfunktion bis CHF 9.132 im oberen und mittleren Kader; nach Branche, unter den von uns verfolgten, von CHF 4.020 in Elektronik, Optik und Uhren bis CHF 8.565 bei Finanzdienstleistungen."
  },
  fr: {
- q: "Quels sont les salaires moyens au Tessin en 2026 ?",
- a: "La dernière enquête de l'Office fédéral de la statistique date de 2024 : au Tessin, la médiane brute à plein temps est de CHF 5 708 par mois, un douzième du 13e salaire compris (secteurs privé et public). Selon la position, elle va de CHF 5 254 sans fonction de cadre à CHF 9 132 pour les cadres supérieurs et moyens ; selon la branche, parmi celles que nous suivons, de CHF 4 020 dans l'électronique, l'optique et l'horlogerie à CHF 8 565 dans la banque et les services financiers."
+ q: "Quel est le salaire médian au Tessin ?",
+ a: "Selon l’enquête suisse sur la structure des salaires 2024 de l’Office fédéral de la statistique, au Tessin, la médiane brute à plein temps est de CHF 5 708 par mois, un douzième du 13e salaire compris (secteurs privé et public). Selon la position, elle va de CHF 5 254 sans fonction de cadre à CHF 9 132 pour les cadres supérieurs et moyens ; selon la branche, parmi celles que nous suivons, de CHF 4 020 dans l'électronique, l'optique et l'horlogerie à CHF 8 565 dans la banque et les services financiers."
  }
  },
 
@@ -3378,18 +3378,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Quali sono le offerte di lavoro più richieste in Ticino nel 2026?": {
+ "Dove vedere quali professioni compaiono più spesso negli annunci in Ticino?": {
  en: {
- q: "Which are the most sought-after jobs in Ticino in 2026?",
- a: "In 2026, the most sought-after profiles in Ticino are: software developers and IT specialists, nurses and social-health workers (OSS), pharmaceutical laboratory technicians, accountants and financial analysts, and mechanical engineers. Pharma and life science positions offer the highest pay, followed by finance and tech."
+ q: "Where can I see which roles appear most often in Ticino job listings?",
+ a: "The Ticino job market dashboard shows the most frequent roles in the listings for periods with available data. Open a report and check its dates and whether the count covers new listings in that period or listings active on the snapshot date. https://frontaliereticino.ch/en/ticino-job-market/"
  },
  de: {
- q: "Welche Stellen sind 2026 im Tessin am gefragtesten?",
- a: "2026 sind im Tessin die gefragtesten Profile: Softwareentwickler und IT-Spezialisten, Pflegefachpersonen und Sozialpflege (OSS), Labortechniker in der Pharmaindustrie, Buchhalter und Finanzanalysten sowie Maschinenbauingenieure. Stellen in Pharma und Life Sciences bieten die höchsten Gehälter, gefolgt von Finanzen und Technologie."
+ q: "Wo sehe ich, welche Berufe in Tessiner Stellenanzeigen am häufigsten vorkommen?",
+ a: "Die Übersicht zum Tessiner Arbeitsmarkt zeigt die häufigsten Berufe in den erfassten Stellenanzeigen für Zeiträume mit verfügbaren Daten. Prüfen Sie die Datumsangaben im Bericht und ob neue Anzeigen im Zeitraum oder aktive Anzeigen am Stichtag gezählt werden. https://frontaliereticino.ch/de/tessiner-arbeitsmarkt/"
  },
  fr: {
- q: "Quels sont les emplois les plus demandes au Tessin en 2026 ?",
- a: "En 2026, les profils les plus recherchés au Tessin sont : développeurs logiciels et spécialistes IT, infirmiers et opérateurs socio-sanitaires (OSS), techniciens de laboratoire pharmaceutique, comptables et analystes financiers, et ingénieurs mécaniques. Les postes dans la pharma et les sciences de la vie offrent les meilleures rémunérations, suivis de la finance et de la tech."
+ q: "Où voir quels métiers apparaissent le plus souvent dans les offres d’emploi au Tessin ?",
+ a: "Le tableau de bord du marché du travail tessinois présente les métiers les plus fréquents dans les annonces recensées pour les périodes documentées. Vérifiez dans le rapport les dates et si le décompte porte sur les nouvelles annonces de la période ou celles actives à la date du relevé. https://frontaliereticino.ch/fr/marche-travail-tessin/"
  }
  },
 
@@ -4906,8 +4906,15 @@ const OVER20_FAQ_TRANSLATIONS: FaqLocaleMap = Object.fromEntries(
  ]),
 );
 
+// Preserve old question keys for existing callers while storing each translation once.
+const LEGACY_FAQ_TRANSLATIONS = Object.fromEntries([
+ ["Quali sono gli stipendi medi in Ticino nel 2026?", FAQ_TRANSLATION_BASE["Qual è lo stipendio mediano in Ticino?"]],
+ ["Quali sono le offerte di lavoro più richieste in Ticino nel 2026?", FAQ_TRANSLATION_BASE["Dove vedere quali professioni compaiono più spesso negli annunci in Ticino?"]],
+]);
+
 export const FAQ_TRANSLATIONS: FaqLocaleMap = currentPensionContent({
  ...FAQ_TRANSLATION_BASE,
+ ...LEGACY_FAQ_TRANSLATIONS,
  ...HOMEPAGE_FAQ_TRANSLATIONS,
  ...SIMULATION_FAQ_TRANSLATIONS,
  ...OVER20_FAQ_TRANSLATIONS,
