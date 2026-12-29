@@ -5,14 +5,22 @@ import { JSDOM } from 'jsdom';
 import { expect, it, vi } from 'vitest';
 import { injectCalculatorSeoContent, staticPagesPlugin } from '../build-plugins/staticPagesPlugin';
 import { getSeoSection, parsePath } from '../services/router';
-import { updateMetaTags } from '../services/seoService';
+import { rereadServedStaticPage } from '../services/servedStaticPage';
 import { releaseStaticMainFromRoot } from '../services/staticPageFrame';
+
+const { updateMetaTags } = await vi.importActual<typeof import('../services/seoService')>('../services/seoService');
 
 const site = 'https://frontaliereticino.ch';
 const work = '/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/';
 const tax = '/guida-tassazione-frontalieri-2026/';
 const glossary = '/glossario-frontaliere/';
-const paths = [work, tax];
+const articlePaths = [
+  '/tasse-e-pensione/tasse-svizzere-frontalieri/',
+  '/vita-in-ticino/lavoro-a-lugano/',
+  '/vita-in-ticino/oss-svizzera/',
+  '/statistiche/stipendi-svizzera-vs-italia/',
+];
+const paths = [work, tax, ...articlePaths];
 
 it.each(['2026-12-31T22:59:59Z', '2027-01-01T00:00:00Z'])('keeps guide schema current on static output and hydration at %s', async (date) => {
   const root = mkdtempSync(join(tmpdir(), 'italian-guide-schema-'));
@@ -37,11 +45,12 @@ it.each(['2026-12-31T22:59:59Z', '2027-01-01T00:00:00Z'])('keeps guide schema cu
         script => JSON.parse(script.textContent ?? ''));
       const nodes = schema();
       const articles = nodes.filter(node => node['@type'] === 'Article');
-      expect(articles).toHaveLength(1);
-      expect(articles[0].headline).toContain('2027');
+      expect(articles, path).toHaveLength(1);
+      expect(articles[0].headline, path).toContain('2027');
       expect(articles[0].headline).not.toContain('2026');
       expect(articles[0].datePublished).toMatch(/^2026-/);
-      expect(articles[0].url).toBe(url);
+      expect(articles[0].mainEntityOfPage).toBe(url);
+      expect(articles[0].url).toBe(articlePaths.includes(path) ? undefined : url);
       expect(document.title).toContain('2027');
       expect(document.querySelector('h1')?.textContent).toContain('2027');
       expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toContain('2027');
@@ -56,14 +65,16 @@ it.each(['2026-12-31T22:59:59Z', '2027-01-01T00:00:00Z'])('keeps guide schema cu
       }
       vi.stubGlobal('window', window);
       vi.stubGlobal('document', document);
+      rereadServedStaticPage();
       const { route } = parsePath(path);
-      expect(route.staticOverlay).toBe(true);
       const appRoot = document.getElementById('root');
-      if (appRoot) releaseStaticMainFromRoot(appRoot);
-      expect(document.querySelector('main.seo-static-content')).not.toBeNull();
+      if (route.staticOverlay && appRoot) releaseStaticMainFromRoot(appRoot);
       await updateMetaTags(getSeoSection(route));
-      expect(schema()).toEqual(nodes);
-      expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(url);
+      expect(schema(), path).toEqual(nodes);
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), path).toBe(url);
+      expect(document.title, path).toContain('2027');
+      document.querySelector('link[rel="canonical"]')?.remove();
+      rereadServedStaticPage();
       vi.unstubAllGlobals();
       window.close();
     }
@@ -71,6 +82,10 @@ it.each(['2026-12-31T22:59:59Z', '2027-01-01T00:00:00Z'])('keeps guide schema cu
     const glossaryHtml = readFileSync(join(root, 'dist', glossary, 'index.html'), 'utf8');
     expect(glossaryHtml).toContain(`href="${work}">guida completa sul lavoro frontaliero</a>`);
   } finally {
+    if (typeof document !== 'undefined') {
+      document.querySelector('link[rel="canonical"]')?.remove();
+      rereadServedStaticPage();
+    }
     vi.unstubAllGlobals();
     vi.useRealTimers();
     rmSync(root, { recursive: true, force: true });
