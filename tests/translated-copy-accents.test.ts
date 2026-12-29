@@ -20,11 +20,16 @@ const FILES = [
   'components/fisco/WithholdingRatesHub.tsx',
   'build-plugins/jobEditorialLanding.ts',
   'build-plugins/shared/companyHubFrontalierContext.ts',
+  'services/locales/fr-core.ts',
+  'services/locales/fr-fisco.ts',
+  'scripts/lib/goline-job-parser.mjs',
+  'scripts/lib/tsmg-job-parser.mjs',
+  'functions/src/assistedApplicationPostalPacket.js',
 ];
 
 const LITERAL = /'((?:\\.|[^'\\\n])*)'|"((?:\\.|[^"\\\n])*)"|`((?:\\.|[^`\\])*)`/g;
-const GERMAN = /(?<![\w/-])(?:fuer|fur (?!et)|ueber\w*|Ueber\w*|Grenzg(?:ae|a)nger\w*|koennen|konnen|muessen|Beitraege\w*|Loehne\w*|Gehaelter|Pruef\w*|pruef\w*|jaehrlich\w*|moeglich\w*|oeffentlich\w*|offentlich\w*|Woechentlich\w*|Vollstaendig\w*)(?![\w/-])/;
-const FRENCH = /(?<![\w/-])(?:impots?|sante|deja|annee|chomage|bareme|jusqu'a|a la source|donnees|cout de|dernieres|hopitaux|educateurs)(?![\w/-])/;
+const GERMAN = /(?<![\w/-])(?:fuer|fur (?!et)|ueber\w*|Ueber\w*|Grenzg(?:ae|a)nger\w*|koennen|konnen|muessen|Beitraege\w*|Loehne\w*|Gehaelter|Pruef\w*|pruef\w*|verfuegbar|muessen|vollstandige\w*|jaehrlich\w*|moeglich\w*|oeffentlich\w*|offentlich\w*|Woechentlich\w*|Vollstaendig\w*)(?![\w/-])/;
+const FRENCH = /(?<![\w/-])(?:impots?|sante|deja|annee|chomage|baremes?|jusqu'a|a la source|a jour|qualite|separement|activites|numerique|donnees|cout de|dernieres|hopitaux|educateurs)(?![\w/-])/;
 
 function proseOf(source: string): string[] {
   return [...source.matchAll(LITERAL)]

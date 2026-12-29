@@ -11,7 +11,7 @@ import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { buildCityHubPath, buildCityHubSeo, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS } from './cityJobsHub';
-import { cantonPlacePhrase } from '../services/cantonList';
+import { cantonPlacePhrase, capitalizeFirst } from '../services/cantonList';
 import { CANTON_DISPLAY } from './shared/cantonDisplay';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { schoolCompetitionsLink } from './careerLandingsData';
@@ -593,7 +593,7 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  heading: `Offres d'emploi ${frenchCantonPrep(cd.fr)} aujourd'hui`,
  description: `Consultez les offres d'emploi ${frenchCantonPrep(cd.fr)} publiées aujourd'hui ou ces 3 derniers jours, avec blocs 24h, temps partiel et villes.`,
  intro: `Cette landing page regroupe les offres les plus récentes de notre job board ${frenchCantonPrep(cd.fr)} et les organise en blocs utiles pour lire rapidement le marché.`,
- updatedLabel: 'Mis a jour',
+ updatedLabel: 'Mis à jour',
  countsLabel: 'offres actives suivies',
  fresh24h: 'Nouvelles offres des dernières 24 heures',
  fresh3d: 'Offres des 3 derniers jours',
@@ -754,7 +754,7 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  heading: "Emplois de la Feuille officielle au Tessin",
  description: (count) => `Consultez ${count} concours publics et offres de sources officielles du Tessin indexés par Frontaliere Ticino, avec explication concours, job board et sources.`,
  intro: "Cette page vous aide à distinguer les concours publics, notre job board plus large et les sources officielles cantonales. Elle se concentre sur les offres publiques déjà indexées depuis des sources officielles comme concorsi.ti.ch.",
- updatedLabel: 'Mis a jour',
+ updatedLabel: 'Mis à jour',
  countsLabel: 'concours publics indexés',
  feedLabel: "Concours publics et offres de la Feuille officielle",
  latestLabel: 'Nouveaux concours publics des 3 derniers jours',
@@ -884,7 +884,7 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  heading: `Infirmiers et santé ${frenchCantonPrep(cd.fr)}`,
  description: (count) => `Consultez ${count} offres infirmiers, OSS, éducateurs et cliniques ou EMS ${frenchCantonPrep(cd.fr)}, avec pages dédiées aux sous-clusters performants.`,
  intro: `Ce hub regroupe les offres santé et care qui attirent le plus de demande: infirmiers, OSS, éducateurs, cliniques privées et maisons de retraite.`,
- updatedLabel: 'Mis a jour',
+ updatedLabel: 'Mis à jour',
  countsLabel: 'offres santé et care',
  feedLabel: `Offres infirmiers et santé ${frenchCantonPrep(cd.fr)}`,
  nearbyRolesLabel: 'Métiers proches',
@@ -1031,14 +1031,14 @@ const LOCATION_COPY: Record<JobLandingLocale, {
  openAll: 'Alle Jobs im Tessin ansehen',
  },
  fr: {
- heading: (location) => `Emploi a ${location}, Tessin`,
- title: (location) => `Offres d'emploi a ${location}, Tessin | Emploi local a jour`,
+ heading: (location) => `Emploi à ${location}, Tessin`,
+ title: (location) => `Offres d'emploi à ${location}, Tessin | Emploi local à jour`,
  description: (location, count) => `Consultez ${count} offres d'emploi à ${location} au Tessin avec annonces à jour, employeurs actifs, offres des 3 derniers jours et liens vers la candidature.`,
  intro: (location) => `Cette page regroupe les offres basées à ${location} afin de voir rapidement quelles entreprises recrutent localement et quels profils reviennent le plus souvent.`,
  countsLabel: 'offres locales actives',
- updatedLabel: 'Mis a jour',
- feedLabel: (location) => `Offres actives a ${location}`,
- latestLabel: (location) => `Nouvelles offres a ${location} sur 3 jours`,
+ updatedLabel: 'Mis à jour',
+ feedLabel: (location) => `Offres actives à ${location}`,
+ latestLabel: (location) => `Nouvelles offres à ${location} sur 3 jours`,
  openAll: 'Voir toutes les offres au Tessin',
  },
 };
@@ -1059,7 +1059,7 @@ const LANDING_TITLE_SHORT_SUFFIX: Record<JobLandingLocale, string> = {
   it: 'Offerte aggiornate',
   en: 'Updated jobs',
   de: 'Aktuelle Stellen',
-  fr: 'Offres a jour',
+  fr: 'Offres à jour',
 };
 
 /**
@@ -1091,59 +1091,77 @@ function composeLandingTitle(
   );
 }
 
+/** Each category as the plural noun phrase its sentences need ("offres d’apprentissage", "Stellen im Vertrieb"). */
+const TYPE_OFFERS: Record<JobLandingTypeKey, Record<JobLandingLocale, string>> = {
+  apprenticeship: { it: 'offerte di apprendistato', en: 'apprenticeships', de: 'Lehrstellen', fr: 'offres d’apprentissage' },
+  internship: { it: 'offerte di stage', en: 'internships', de: 'Praktikumsstellen', fr: 'offres de stage' },
+  partTime: { it: 'offerte part-time', en: 'part-time jobs', de: 'Teilzeitstellen', fr: 'offres à temps partiel' },
+};
+const SECTOR_OFFERS: Record<JobLandingSectorKey, Record<JobLandingLocale, string>> = {
+  health: { it: 'offerte nella sanità', en: 'health jobs', de: 'Stellen im Gesundheitswesen', fr: 'offres dans la santé' },
+  finance: { it: 'offerte nella finanza', en: 'finance jobs', de: 'Stellen im Finanzwesen', fr: 'offres dans la finance' },
+  tech: { it: 'offerte nella tecnologia', en: 'tech jobs', de: 'Stellen im Bereich Technik', fr: 'offres dans la tech' },
+  engineering: { it: 'offerte nell’ingegneria', en: 'engineering jobs', de: 'Stellen im Ingenieurwesen', fr: 'offres dans l’ingénierie' },
+  admin: { it: 'offerte nell’amministrazione', en: 'admin jobs', de: 'Stellen in der Verwaltung', fr: 'offres dans l’administration' },
+  hospitality: { it: 'offerte nella ristorazione e negli hotel', en: 'hospitality jobs', de: 'Stellen im Gastgewerbe', fr: 'offres dans l’hôtellerie et la restauration' },
+  sales: { it: 'offerte nelle vendite', en: 'sales jobs', de: 'Stellen im Vertrieb', fr: 'offres dans la vente' },
+};
+/** "Lehrstellen in Lugano", "Santé à Lugano". */
+const IN_PLACE: Record<JobLandingLocale, string> = { it: 'a', en: 'in', de: 'in', fr: 'à' };
+
 const LOCATION_TYPE_COPY: Record<JobLandingLocale, {
  heading: (label: string, location: string) => string;
  title: (label: string, location: string) => string;
- description: (label: string, location: string, count: number) => string;
- intro: (label: string, location: string) => string;
+ description: (offers: string, location: string, count: number) => string;
+ intro: (offers: string, location: string) => string;
  countsLabel: string;
  updatedLabel: string;
- feedLabel: (label: string, location: string) => string;
- latestLabel: (label: string, location: string) => string;
+ feedLabel: (offers: string, location: string) => string;
+ latestLabel: (offers: string, location: string) => string;
  openAll: string;
 }> = {
  it: {
  heading: (label, location) => `${label} a ${location} in Ticino`,
  title: (label, location) => `${label} a ${location} in Ticino | Offerte di lavoro aggiornate`,
- description: (label, location, count) => `Scopri ${count} offerte di ${label.toLowerCase()} a ${location} in Ticino, con annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link diretti alle candidature ufficiali.`,
- intro: (label, location) => `Questa pagina raccoglie le offerte di ${label.toLowerCase()} con sede a ${location}, utile per chi cerca un ingresso nel mercato locale o un percorso più compatibile con studio e formazione.`,
+ description: (offers, location, count) => `Scopri ${count} ${offers} a ${location} in Ticino, con annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link diretti alle candidature ufficiali.`,
+ intro: (offers, location) => `Questa pagina raccoglie le ${offers} con sede a ${location}, utile per chi cerca un ingresso nel mercato locale o un percorso più compatibile con studio e formazione.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label, location) => `Offerte di ${label.toLowerCase()} a ${location}`,
- latestLabel: (label, location) => `Nuovi ${label.toLowerCase()} a ${location} negli ultimi 3 giorni`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} a ${location}`,
+ latestLabel: (offers, location) => `Nuove ${offers} a ${location} negli ultimi 3 giorni`,
  openAll: 'Vedi tutte le offerte in Ticino',
  },
  en: {
  heading: (label, location) => `${label} jobs in ${location}, Ticino`,
  title: (label, location) => `${label} jobs in ${location}, Ticino | Updated job offers`,
- description: (label, location, count) => `Browse ${count} ${label.toLowerCase()} jobs in ${location}, Ticino, with updated job listings, roles from the last 3 days and direct links to official applications.`,
- intro: (label, location) => `This page focuses on ${label.toLowerCase()} opportunities based in ${location}, useful if you want a more specific local job feed rather than a generic filtered list.`,
+ description: (offers, location, count) => `Browse ${count} ${offers} in ${location}, Ticino, with updated job listings, roles from the last 3 days and direct links to official applications.`,
+ intro: (offers, location) => `This page focuses on ${offers} based in ${location}, useful if you want a more specific local job feed rather than a generic filtered list.`,
  countsLabel: 'active listings',
  updatedLabel: 'Updated',
- feedLabel: (label, location) => `${label} roles in ${location}`,
- latestLabel: (label, location) => `Newest ${label.toLowerCase()} jobs in ${location}`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} in ${location}`,
+ latestLabel: (offers, location) => `Newest ${offers} in ${location}`,
  openAll: 'See all jobs in Ticino',
  },
  de: {
  heading: (label, location) => `${label} in ${location}, Tessin`,
  title: (label, location) => `${label} in ${location}, Tessin | Aktuelle Jobangebote`,
- description: (label, location, count) => `Entdecken Sie ${count} Stellen für ${label.toLowerCase()} in ${location} im Tessin mit aktuellen Stellenangeboten, Inseraten der letzten 3 Tage und direkten Links zur offiziellen Bewerbung.`,
- intro: (label, location) => `Diese Seite sammelt ${label.toLowerCase()}-Angebote mit Arbeitsort ${location} und bietet damit eine gezieltere lokale Auswahl statt nur einer gefilterten Liste.`,
+ description: (offers, location, count) => `Entdecken Sie ${count} ${offers} in ${location} im Tessin mit aktuellen Stellenangeboten, Inseraten der letzten 3 Tage und direkten Links zur offiziellen Bewerbung.`,
+ intro: (offers, location) => `Diese Seite sammelt ${offers} mit Arbeitsort ${location} und bietet damit eine gezieltere lokale Auswahl statt nur einer gefilterten Liste.`,
  countsLabel: 'aktive Inserate',
  updatedLabel: 'Aktualisiert',
- feedLabel: (label, location) => `${label}-Jobs in ${location}`,
- latestLabel: (label, location) => `Neueste ${label.toLowerCase()} in ${location}`,
+ feedLabel: (offers, location) => `${offers} in ${location}`,
+ latestLabel: (offers, location) => `Neueste ${offers} in ${location}`,
  openAll: 'Alle Jobs im Tessin ansehen',
  },
  fr: {
- heading: (label, location) => `${label} a ${location}, Tessin`,
- title: (label, location) => `${label} a ${location}, Tessin | Offres d'emploi a jour`,
- description: (label, location, count) => `Consultez ${count} offres de ${label.toLowerCase()} à ${location} au Tessin, avec annonces à jour, nouvelles offres des 3 derniers jours et liens directs vers la candidature officielle.`,
- intro: (label, location) => `Cette page regroupe les offres de ${label.toLowerCase()} basées à ${location}, afin d'offrir un flux local plus utile qu'une simple liste filtrée.`,
+ heading: (label, location) => `${label} à ${location}, Tessin`,
+ title: (label, location) => `${label} à ${location}, Tessin | Offres d'emploi à jour`,
+ description: (offers, location, count) => `Consultez ${count} ${offers} à ${location} au Tessin, avec annonces à jour, nouvelles offres des 3 derniers jours et liens directs vers la candidature officielle.`,
+ intro: (offers, location) => `Cette page regroupe les ${offers} basées à ${location}, afin d'offrir un flux local plus utile qu'une simple liste filtrée.`,
  countsLabel: 'offres actives',
- updatedLabel: 'Mis a jour',
- feedLabel: (label, location) => `Offres ${label.toLowerCase()} a ${location}`,
- latestLabel: (label, location) => `Nouveaux ${label.toLowerCase()} a ${location}`,
+ updatedLabel: 'Mis à jour',
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} à ${location}`,
+ latestLabel: (offers, location) => `Nouvelles ${offers} à ${location}`,
  openAll: 'Voir toutes les offres au Tessin',
  },
 };
@@ -1151,56 +1169,56 @@ const LOCATION_TYPE_COPY: Record<JobLandingLocale, {
 const LOCATION_SECTOR_COPY: Record<JobLandingLocale, {
  heading: (label: string, location: string) => string;
  title: (label: string, location: string) => string;
- description: (label: string, location: string, count: number) => string;
- intro: (label: string, location: string) => string;
+ description: (offers: string, location: string, count: number) => string;
+ intro: (offers: string, location: string) => string;
  countsLabel: string;
  updatedLabel: string;
- feedLabel: (label: string, location: string) => string;
- latestLabel: (label: string, location: string) => string;
+ feedLabel: (offers: string, location: string) => string;
+ latestLabel: (offers: string, location: string) => string;
  openAll: string;
 }> = {
  it: {
  heading: (label, location) => `${label} a ${location} in Ticino`,
  title: (label, location) => `${label} a ${location} in Ticino | Offerte di lavoro aggiornate`,
- description: (label, location, count) => `Scopri ${count} offerte ${label.toLowerCase()} a ${location} in Ticino con aziende attive, annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link alle candidature.`,
- intro: (label, location) => `Questa pagina raccoglie le offerte di ${label.toLowerCase()} con sede a ${location}, utile per capire subito quali aziende cercano profili di questo settore nella zona.`,
+ description: (offers, location, count) => `Scopri ${count} ${offers} a ${location} in Ticino con aziende attive, annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link alle candidature.`,
+ intro: (offers, location) => `Questa pagina raccoglie le ${offers} con sede a ${location}, utile per capire subito quali aziende cercano profili di questo settore nella zona.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label, location) => `${label} attivi a ${location}`,
- latestLabel: (label, location) => `Nuovi annunci ${label.toLowerCase()} a ${location}`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} a ${location}`,
+ latestLabel: (offers, location) => `Nuove ${offers} a ${location}`,
  openAll: 'Vedi tutte le offerte in Ticino',
  },
  en: {
  heading: (label, location) => `${label} jobs in ${location}, Ticino`,
  title: (label, location) => `${label} jobs in ${location}, Ticino | Updated job offers`,
- description: (label, location, count) => `Browse ${count} ${label.toLowerCase()} jobs in ${location}, Ticino, with active employers, fresh job listings, roles from the last 3 days and direct links to official application pages.`,
- intro: (label, location) => `This page groups ${label.toLowerCase()} opportunities based in ${location}, so you can focus on a local sector instead of a generic listing.`,
+ description: (offers, location, count) => `Browse ${count} ${offers} in ${location}, Ticino, with active employers, fresh job listings, roles from the last 3 days and direct links to official application pages.`,
+ intro: (offers, location) => `This page groups ${offers} based in ${location}, so you can focus on a local sector instead of a generic listing.`,
  countsLabel: 'active listings',
  updatedLabel: 'Updated',
- feedLabel: (label, location) => `${label} jobs in ${location}`,
- latestLabel: (label, location) => `Newest ${label.toLowerCase()} jobs in ${location}`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} in ${location}`,
+ latestLabel: (offers, location) => `Newest ${offers} in ${location}`,
  openAll: 'See all jobs in Ticino',
  },
  de: {
  heading: (label, location) => `${label} in ${location}, Tessin`,
  title: (label, location) => `${label} in ${location}, Tessin | Aktuelle Jobangebote`,
- description: (label, location, count) => `Entdecken Sie ${count} ${label.toLowerCase()}-Stellen in ${location} im Tessin mit aktiven Arbeitgebern, aktuellen Angeboten und direkten Bewerbungslinks.`,
- intro: (label, location) => `Diese Seite bündelt ${label.toLowerCase()}-Stellen mit Arbeitsort ${location}, damit Sie einen lokalen Sektor gezielt durchsuchen können.`,
+ description: (offers, location, count) => `Entdecken Sie ${count} ${offers} in ${location} im Tessin mit aktiven Arbeitgebern, aktuellen Angeboten und direkten Bewerbungslinks.`,
+ intro: (offers, location) => `Diese Seite bündelt ${offers} mit Arbeitsort ${location}, damit Sie einen lokalen Sektor gezielt durchsuchen können.`,
  countsLabel: 'aktive Inserate',
  updatedLabel: 'Aktualisiert',
- feedLabel: (label, location) => `${label} in ${location}`,
- latestLabel: (label, location) => `Neueste ${label.toLowerCase()} in ${location}`,
+ feedLabel: (offers, location) => `${offers} in ${location}`,
+ latestLabel: (offers, location) => `Neueste ${offers} in ${location}`,
  openAll: 'Alle Jobs im Tessin ansehen',
  },
  fr: {
- heading: (label, location) => `${label} a ${location}, Tessin`,
- title: (label, location) => `${label} a ${location}, Tessin | Offres d'emploi a jour`,
- description: (label, location, count) => `Consultez ${count} offres ${label.toLowerCase()} à ${location} au Tessin avec employeurs actifs, annonces à jour et liens directs vers la candidature.`,
- intro: (label, location) => `Cette page rassemble les offres de ${label.toLowerCase()} basées à ${location}, afin de suivre un secteur local de manière plus utile qu'une liste généraliste.`,
+ heading: (label, location) => `${label} à ${location}, Tessin`,
+ title: (label, location) => `${label} à ${location}, Tessin | Offres d'emploi à jour`,
+ description: (offers, location, count) => `Consultez ${count} ${offers} à ${location} au Tessin avec employeurs actifs, annonces à jour et liens directs vers la candidature.`,
+ intro: (offers, location) => `Cette page rassemble les ${offers} basées à ${location}, afin de suivre un secteur local de manière plus utile qu'une liste généraliste.`,
  countsLabel: 'offres actives',
- updatedLabel: 'Mis a jour',
- feedLabel: (label, location) => `${label} a ${location}`,
- latestLabel: (label, location) => `Nouvelles offres ${label.toLowerCase()} a ${location}`,
+ updatedLabel: 'Mis à jour',
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} à ${location}`,
+ latestLabel: (offers, location) => `Nouvelles ${offers} à ${location}`,
  openAll: 'Voir toutes les offres au Tessin',
  },
 };
@@ -1698,7 +1716,7 @@ function buildLocationTypeLinks(options: {
  : locationJobs!.filter((job) => typeDef.matcher(job)).length;
  return {
  key: typeKey,
- label: `${typeDef.label[options.locale]} a ${options.location}`,
+ label: `${typeDef.label[options.locale]} ${IN_PLACE[options.locale]} ${options.location}`,
  href: ensureTrailingSlash(`${options.baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationTypeSlug(options.locale, options.location, typeKey)}`.replace(/\/+/g, '/')}`),
  count,
  };
@@ -1731,7 +1749,7 @@ function buildLocationSectorLinks(options: {
  : locationJobs!.filter((job) => sectorDef.matcher(job)).length;
  return {
  key: sectorKey,
- label: `${sectorDef.label[options.locale]} a ${options.location}`,
+ label: `${sectorDef.label[options.locale]} ${IN_PLACE[options.locale]} ${options.location}`,
  href: ensureTrailingSlash(`${options.baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSectorSlug(options.locale, options.location, sectorKey)}`.replace(/\/+/g, '/')}`),
  count,
  };
@@ -2128,7 +2146,7 @@ export function buildJobCareVariantLandingModel(options: {
  ? `${label} | Updated job offers`
  : locale === 'de'
  ? `${label} | Aktuelle Jobangebote`
- : `${label} | Offres a jour`;
+ : `${label} | Offres à jour`;
  const description = locale === 'it'
  ? isEducators
  ? `Concorso educatore ${cd.it}: ${matches.length} offerte di lavoro per educatori dell'infanzia, educatrici e pedagoghi con candidature dirette.`
@@ -2156,7 +2174,7 @@ export function buildJobCareVariantLandingModel(options: {
  heading: label,
  description,
  intro,
- updatedLabel: locale === 'it' ? 'Aggiornamento' : locale === 'en' ? 'Updated' : locale === 'de' ? 'Aktualisiert' : 'Mis a jour',
+ updatedLabel: locale === 'it' ? 'Aggiornamento' : locale === 'en' ? 'Updated' : locale === 'de' ? 'Aktualisiert' : 'Mis à jour',
  countsLabel: locale === 'it' ? 'offerte attive' : locale === 'en' ? 'active job offers' : locale === 'de' ? 'aktive Angebote' : 'offres actives',
  totalJobs: matches.length,
  feed: {
@@ -2341,6 +2359,7 @@ export function buildJobLocationTypeLandingModel(options: {
  const typeKey = options.typeKey;
  const typeDef = getTypeDef(typeKey);
  const label = typeDef.label[locale];
+ const offers = TYPE_OFFERS[typeKey][locale];
  const copy = LOCATION_TYPE_COPY[locale];
  const now = options.now instanceof Date ? options.now : new Date(options.now || new Date().toISOString());
  const baseUrl = options.baseUrl.replace(/\/+$/, '');
@@ -2360,13 +2379,13 @@ export function buildJobLocationTypeLandingModel(options: {
  typeLabel: label,
  title: composeLandingTitle(locale, copy.title(label, location), copy.heading(label, location)),
  heading: copy.heading(label, location),
- description: copy.description(label, location, matches.length),
- intro: copy.intro(label, location),
+ description: copy.description(offers, location, matches.length),
+ intro: copy.intro(offers, location),
  updatedLabel: copy.updatedLabel,
  countsLabel: copy.countsLabel,
  totalJobs: matches.length,
- feed: { label: copy.feedLabel(label, location), jobs: feedJobsLocType },
- latestLabel: copy.latestLabel(label, location),
+ feed: { label: copy.feedLabel(offers, location), jobs: feedJobsLocType },
+ latestLabel: copy.latestLabel(offers, location),
  latestCount: latestJobs.length,
  latestJobs: latestJobsLocType,
  parentLocationHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSlug(locale, location)}`.replace(/\/+/g, '/')}`),
@@ -2392,6 +2411,7 @@ export function buildJobLocationSectorLandingModel(options: {
  const sectorKey = options.sectorKey;
  const sectorDef = getSectorDef(sectorKey);
  const label = sectorDef.label[locale];
+ const offers = SECTOR_OFFERS[sectorKey][locale];
  const copy = LOCATION_SECTOR_COPY[locale];
  const now = options.now instanceof Date ? options.now : new Date(options.now || new Date().toISOString());
  const baseUrl = options.baseUrl.replace(/\/+$/, '');
@@ -2411,13 +2431,13 @@ export function buildJobLocationSectorLandingModel(options: {
  sectorLabel: label,
  title: composeLandingTitle(locale, copy.title(label, location), copy.heading(label, location)),
  heading: copy.heading(label, location),
- description: copy.description(label, location, matches.length),
- intro: copy.intro(label, location),
+ description: copy.description(offers, location, matches.length),
+ intro: copy.intro(offers, location),
  updatedLabel: copy.updatedLabel,
  countsLabel: copy.countsLabel,
  totalJobs: matches.length,
- feed: { label: copy.feedLabel(label, location), jobs: feedJobsLocSector },
- latestLabel: copy.latestLabel(label, location),
+ feed: { label: copy.feedLabel(offers, location), jobs: feedJobsLocSector },
+ latestLabel: copy.latestLabel(offers, location),
  latestCount: latestJobs.length,
  latestJobs: latestJobsLocSector,
  parentLocationHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSlug(locale, location)}`.replace(/\/+/g, '/')}`),
@@ -2446,8 +2466,8 @@ function makeSectorRegionCopy(cantonCode: string): Record<JobLandingLocale, {
  intro: (label) => `Tutte le offerte nel settore ${label.toLowerCase()} disponibili nel Canton ${cd.it}, ideale per chi cerca lavoro come frontaliere.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label) => `${label} attivi ${italianCantonPrep(cd.it)}`,
- latestLabel: (label) => `Nuovi annunci ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
+ feedLabel: (label) => `Annunci nel settore ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
+ latestLabel: (label) => `Nuovi annunci nel settore ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
  openAll: `Vedi tutte le offerte ${italianCantonPrep(cd.it)}`,
  },
  en: {
@@ -2478,7 +2498,7 @@ function makeSectorRegionCopy(cantonCode: string): Record<JobLandingLocale, {
  description: (label, count) => `Découvrez ${count} offres d'emploi dans le secteur ${label.toLowerCase()} ${frenchCantonPrep(cd.fr)}. Mises à jour quotidiennement pour les frontaliers.`,
  intro: (label) => `Toutes les offres dans le secteur ${label.toLowerCase()} disponibles ${frenchCantonPrep(cd.fr)} pour les frontaliers.`,
  countsLabel: 'annonces actives',
- updatedLabel: 'Mis a jour',
+ updatedLabel: 'Mis à jour',
  feedLabel: (label) => `Emplois ${label} ${frenchCantonPrep(cd.fr)}`,
  latestLabel: (label) => `Derniers emplois ${label.toLowerCase()} ${frenchCantonPrep(cd.fr)}`,
  openAll: `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
@@ -2649,7 +2669,7 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  heading: `Emploi temps partiel ${frenchCantonPrep(cd.fr)}`,
  description: (count) => `Consultez ${count} offres à temps partiel ${frenchCantonPrep(cd.fr)} pour frontaliers. Postes flexibles mis à jour quotidiennement, filtrables par ville et secteur.`,
  intro: `Cette page regroupe toutes les offres à temps partiel disponibles ${frenchCantonPrep(cd.fr)}, idéales pour les frontaliers à la recherche de flexibilité. Les postes vont de contrats à 20% jusqu'à 80% dans tous les secteurs majeurs.`,
- updatedLabel: 'Mis a jour',
+ updatedLabel: 'Mis à jour',
  countsLabel: 'offres temps partiel actives',
  feedLabel: `Offres a temps partiel ${frenchCantonPrep(cd.fr)}`,
  latestLabel: 'Nouvelles offres temps partiel des 3 derniers jours',
