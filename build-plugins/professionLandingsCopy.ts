@@ -34,6 +34,7 @@ import { PROFESSION_FLOOR_GRACE_DAYS } from './shared/professionJobsFloor';
 import { professionReferences, SECO_AGREEMENTS_URL } from './shared/professionReferences';
 import { professionSalarySource } from './shared/professionSalarySource';
 import { frenchOf, withEnglishArticle, withoutFinalStop } from './shared/roleGrammar';
+import { professionPayScaleParagraphs, professionSalaryHeading } from './shared/professionPayScales';
 
 /**
  * Build-time "month year" freshness label in the page language (e.g. it:
@@ -1480,7 +1481,8 @@ interface LocaleShell {
   ctaSimulator: string;
   relatedLabel: string;
   faqTitle: string;
-  sectionHeadings: ProfessionLandingCopy['sectionHeadings'];
+  /** The salary heading names the profession: professionSalaryHeading() builds it. */
+  sectionHeadings: Omit<ProfessionLandingCopy['sectionHeadings'], 'salary'>;
   tableHeadings: ProfessionLandingCopy['tableHeadings'];
   employersTableTitle: string;
   employersTableNote: string;
@@ -1541,7 +1543,6 @@ const IT_SHELL: LocaleShell = {
     context: 'Il mestiere in Ticino: domanda, lingue, caratteristiche',
     recognition: 'Riconoscimento del titolo italiano',
     ccl: 'CCL e inquadramento contrattuale',
-    salary: 'Mediana mensile del settore',
     employers: 'Datori citati negli annunci del Ticino',
     permits: 'Permesso G vs B: cosa scegliere',
     application: 'Come candidarsi con successo',
@@ -1607,7 +1608,6 @@ const EN_SHELL: LocaleShell = {
     context: 'The role in Ticino: demand, languages, profile',
     recognition: 'Italian diploma recognition',
     ccl: 'Collective agreement and contract framework',
-    salary: 'Sector monthly median',
     employers: 'Employers named in Ticino listings',
     permits: 'G-permit vs B-permit',
     application: 'How to apply',
@@ -1672,7 +1672,6 @@ const DE_SHELL: LocaleShell = {
     context: 'Der Beruf im Tessin: Nachfrage, Sprachen, Profil',
     recognition: 'Anerkennung italienischer Diplome',
     ccl: 'Gesamtarbeitsvertrag und Vertragsrahmen',
-    salary: 'Monatsmedian des Sektors',
     employers: 'Arbeitgeber in Tessiner Stellenanzeigen',
     permits: 'G-Bewilligung vs B-Bewilligung',
     application: 'So bewerben Sie sich erfolgreich',
@@ -1740,7 +1739,6 @@ const FR_SHELL: LocaleShell = {
     context: 'Le métier au Tessin : demande, langues, profil',
     recognition: 'Reconnaissance du diplôme italien',
     ccl: 'Convention collective et cadre contractuel',
-    salary: 'Médiane mensuelle du secteur',
     employers: 'Employeurs cités dans les annonces tessinoises',
     permits: 'Permis G vs permis B',
     application: 'Comment postuler avec succès',
@@ -1847,7 +1845,11 @@ function buildSections(
   const shell = LOCALE_SHELLS[locale];
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const refs = professionReferences(locale, id);
-  const salaryParagraphs = [salarySourceParagraph(locale, id), ...salaryContextParagraphs(locale, strings)];
+  const salaryParagraphs = [
+    salarySourceParagraph(locale, id),
+    ...professionPayScaleParagraphs(locale, id, strings.role),
+    ...salaryContextParagraphs(locale, strings),
+  ];
   const employerSummary = formatProfessionEmployerEvidence(locale, employerEvidence);
   const employerContext = professionEmployerEvidenceContext(locale);
 
@@ -1879,7 +1881,7 @@ function buildSections(
         ],
       },
       {
-        title: shell.sectionHeadings.salary,
+        title: professionSalaryHeading(locale, strings.role),
         paragraphs: salaryParagraphs,
       },
       {
@@ -1932,7 +1934,7 @@ function buildSections(
         ],
       },
       {
-        title: shell.sectionHeadings.salary,
+        title: professionSalaryHeading(locale, strings.role),
         paragraphs: salaryParagraphs,
       },
       {
@@ -1986,7 +1988,7 @@ function buildSections(
         ],
       },
       {
-        title: shell.sectionHeadings.salary,
+        title: professionSalaryHeading(locale, strings.role),
         paragraphs: salaryParagraphs,
       },
       {
@@ -2040,7 +2042,7 @@ function buildSections(
       ],
     },
     {
-      title: shell.sectionHeadings.salary,
+      title: professionSalaryHeading(locale, strings.role),
       paragraphs: salaryParagraphs,
     },
     {
@@ -2286,7 +2288,7 @@ export function buildProfessionLandingCopy(
     ctaSimulator: shell.ctaSimulator,
     relatedLabel: shell.relatedLabel,
     faqTitle: shell.faqTitle,
-    sectionHeadings: shell.sectionHeadings,
+    sectionHeadings: { ...shell.sectionHeadings, salary: professionSalaryHeading(locale, strings.role) },
     tableHeadings: shell.tableHeadings,
     employersTableTitle: shell.employersTableTitle,
     employersTableNote: shell.employersTableNote,
