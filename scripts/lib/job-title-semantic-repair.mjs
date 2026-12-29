@@ -25,6 +25,156 @@ const SECO_ITALIAN_ROLES = new Map([
   }],
 ]);
 
+// Validated complete French occupation names. Keep qualifications such as CNC in the key.
+const FRENCH_ROLES = new Map([
+  ["charpentier", { it: "Carpentiere in legno", en: "Carpenter", de: "Zimmermann" }],
+  ["menuisier", { it: "Falegname", en: "Joiner", de: "Schreiner" }],
+  ["menuisier poseur", { it: "Falegname posatore", en: "Joinery fitter", de: "Schreiner Montage" }],
+  ["contremaître menuisier", { it: "Capo falegname", en: "Joinery foreman", de: "Vorarbeiter Schreinerei" }],
+  ["technicien charpente", { it: "Tecnico di carpenteria in legno", en: "Timber construction technician", de: "Holzbautechniker" }],
+  ["maçon", { it: "Muratore", en: "Bricklayer", de: "Maurer" }],
+  ["aide maçon", { it: "Aiuto muratore", en: "Bricklayer's assistant", de: "Hilfsmaurer" }],
+  ["coffreur", { it: "Casseratore", en: "Formwork carpenter", de: "Schaler" }],
+  ["monteur en chauffage", { it: "Installatore di riscaldamenti", en: "Heating installer", de: "Heizungsmonteur" }],
+  ["installateur en chauffage", { it: "Installatore di riscaldamenti", en: "Heating installer", de: "Heizungsinstallateur" }],
+  ["installateur sanitaire", { it: "Installatore di impianti sanitari", en: "Plumber", de: "Sanitärinstallateur" }],
+  ["polisseur", { it: "Lucidatore", en: "Polisher", de: "Polierer" }],
+  ["cuisinier", { it: "Cuoco", en: "Cook", de: "Koch" }],
+  ["aide de cuisine", { it: "Aiuto cucina", en: "Kitchen assistant", de: "Küchenhilfe" }],
+  ["plongeur", { it: "Lavapiatti", en: "Dishwasher", de: "Tellerwäscher" }],
+  ["serveur", { it: "Cameriere", en: "Waiter", de: "Servicemitarbeiter" }],
+  ["ferblantier", { it: "Lattoniere", en: "Sheet metal roofer", de: "Spengler" }],
+  ["couvreur", { it: "Copritetto", en: "Roofer", de: "Dachdecker" }],
+  ["étancheur", { it: "Impermeabilizzatore", en: "Waterproofing installer", de: "Abdichter" }],
+  ["carreleur", { it: "Piastrellista", en: "Tiler", de: "Plattenleger" }],
+  ["plâtrier", { it: "Gessatore", en: "Plasterer", de: "Gipser" }],
+  ["peintre en bâtiment", { it: "Pittore", en: "Painter", de: "Maler" }],
+  ["paysagiste", { it: "Giardiniere paesaggista", en: "Landscape gardener", de: "Landschaftsgärtner" }],
+  ["grutier", { it: "Gruista", en: "Crane operator", de: "Kranführer" }],
+  ["machiniste de chantier", { it: "Macchinista di cantiere", en: "Construction machine operator", de: "Baumaschinenführer" }],
+  ["constructeur métallique", { it: "Metalcostruttore", en: "Metalworker", de: "Metallbauer" }],
+  ["serrurier", { it: "Fabbro", en: "Metalworker", de: "Schlosser" }],
+  ["soudeur", { it: "Saldatore", en: "Welder", de: "Schweisser" }],
+  ["polymécanicien", { it: "Polimeccanico", en: "Precision mechanic", de: "Polymechaniker" }],
+  ["décolleteur", { it: "Tornitore su torni automatici", en: "Bar turning operator", de: "Automatendreher" }],
+  ["mécanicien régleur cnc", { it: "Meccanico attrezzista CNC", en: "CNC setter", de: "CNC-Einrichter" }],
+  ["opérateur-régleur cnc", { it: "Operatore attrezzista CNC", en: "CNC operator and setter", de: "CNC-Bediener und Einrichter" }],
+  ["programmeur-régleur cnc", { it: "Programmatore attrezzista CNC", en: "CNC programmer and setter", de: "CNC-Programmierer und Einrichter" }],
+  ["mécanicien monteur", { it: "Meccanico montatore", en: "Assembly mechanic", de: "Montagemechaniker" }],
+  ["horloger", { it: "Orologiaio", en: "Watchmaker", de: "Uhrmacher" }],
+  ["opérateur en horlogerie", { it: "Operatore in orologeria", en: "Watchmaking operator", de: "Mitarbeiter Uhrenproduktion" }],
+  ["contrôleur qualité", { it: "Controllore qualità", en: "Quality inspector", de: "Qualitätsprüfer" }],
+  ["contrôleur esthétique", { it: "Controllore estetico", en: "Visual quality inspector", de: "Sichtprüfer" }],
+  ["électricien", { it: "Elettricista", en: "Electrician", de: "Elektriker" }],
+  ["installateur électricien", { it: "Installatore elettricista", en: "Electrician", de: "Elektroinstallateur" }],
+  ["installateur-électricien", { it: "Installatore elettricista", en: "Electrician", de: "Elektroinstallateur" }],
+  ["monteur électricien", { it: "Montatore elettricista", en: "Electrical fitter", de: "Elektromonteur" }],
+  ["aide-électricien", { it: "Aiuto elettricista", en: "Electrician's assistant", de: "Hilfselektriker" }],
+  ["planificateur électricien", { it: "Pianificatore elettricista", en: "Electrical planner", de: "Elektroplaner" }],
+  ["planificateur-électricien", { it: "Pianificatore elettricista", en: "Electrical planner", de: "Elektroplaner" }],
+  ["électricien de réseau", { it: "Elettricista per reti di distribuzione", en: "Power network electrician", de: "Netzelektriker" }],
+  ["automaticien", { it: "Operatore in automazione", en: "Automation technician", de: "Automatiker" }],
+  ["monteur en photovoltaïque", { it: "Montatore di impianti fotovoltaici", en: "Solar panel installer", de: "Solarmonteur" }],
+  ["agent de nettoyage", { it: "Addetto alle pulizie", en: "Cleaner", de: "Reinigungskraft" }],
+  ["vendeur", { it: "Addetto alla vendita", en: "Sales assistant", de: "Verkäufer" }],
+  ["infirmier", { it: "Infermiere", en: "Nurse", de: "Pflegefachperson" }],
+  ["assistante médicale", { it: "Assistente di studio medico", en: "Medical practice assistant", de: "Medizinische Praxisassistentin" }],
+  ["assistante dentaire", { it: "Assistente dentale", en: "Dental assistant", de: "Dentalassistentin" }],
+  ["hygiéniste dentaire", { it: "Igienista dentale", en: "Dental hygienist", de: "Dentalhygienikerin" }],
+  ["médecin-dentiste", { it: "Medico dentista", en: "Dentist", de: "Zahnarzt" }],
+  ["courtier immobilier", { it: "Mediatore immobiliare", en: "Real estate agent", de: "Immobilienmakler" }],
+  ["conducteur de travaux", { it: "Conduttore di lavori edili", en: "Construction site manager", de: "Bauführer" }],
+  ["directeur de travaux", { it: "Direttore dei lavori", en: "Construction manager", de: "Bauleiter" }],
+  ["dessinateur en bâtiment", { it: "Disegnatore edile", en: "Building draughtsperson", de: "Hochbauzeichner" }],
+  ["magasinier", { it: "Magazziniere", en: "Warehouse worker", de: "Lagerist" }],
+  ["logisticien", { it: "Impiegato in logistica", en: "Logistics specialist", de: "Logistiker" }],
+  ["décolleteur cnc", { it: "Tornitore su torni automatici CNC", en: "CNC bar turning operator", de: "CNC-Automatendreher" }],
+]);
+
+// Map only known feminine spellings and complete forms for both genders. A
+// slash between unrelated occupations never becomes a match.
+const FRENCH_GENDER_PAIRS = new Map();
+for (const [male, female, it, de, compact = [], en] of [
+  ['charpentier', 'charpentière', 'Carpentiera in legno', 'Zimmerin', ['ère']],
+  ['menuisier', 'menuisière', 'Falegname', 'Schreinerin', ['ère']],
+  ['menuisier poseur', 'menuisière poseuse', 'Falegname posatrice', 'Schreinerin Montage'],
+  ['contremaître menuisier', 'contremaîtresse menuisière', 'Capo falegname', 'Vorarbeiterin Schreinerei'],
+  ['technicien charpente', 'technicienne charpente', 'Tecnica di carpenteria in legno', 'Holzbautechnikerin'],
+  ['maçon', 'maçonne', 'Muratrice', 'Maurerin', ['ne']],
+  ['aide maçon', 'aide maçonne', 'Aiuto muratrice', 'Hilfsmaurerin'],
+  ['coffreur', 'coffreuse', 'Casseratrice', 'Schalerin', ['euse']],
+  ['monteur en chauffage', 'monteuse en chauffage', 'Installatrice di riscaldamenti', 'Heizungsmonteurin'],
+  ['installateur en chauffage', 'installatrice en chauffage', 'Installatrice di riscaldamenti', 'Heizungsinstallateurin'],
+  ['installateur sanitaire', 'installatrice sanitaire', 'Installatrice di impianti sanitari', 'Sanitärinstallateurin'],
+  ['polisseur', 'polisseuse', 'Lucidatrice', 'Poliererin', ['euse', 'se']],
+  ['cuisinier', 'cuisinière', 'Cuoca', 'Köchin', ['ère', 'ière']],
+  ['plongeur', 'plongeuse', 'Lavapiatti', 'Tellerwäscherin', ['euse']],
+  ['serveur', 'serveuse', 'Cameriera', 'Servicemitarbeiterin', ['euse'], 'Waitress'],
+  ['ferblantier', 'ferblantière', 'Lattoniera', 'Spenglerin', ['ère']],
+  ['couvreur', 'couvreuse', 'Copritetto', 'Dachdeckerin', ['euse']],
+  ['étancheur', 'étancheuse', 'Impermeabilizzatrice', 'Abdichterin', ['euse']],
+  ['carreleur', 'carreleuse', 'Piastrellista', 'Plattenlegerin', ['euse', 'se']],
+  ['plâtrier', 'plâtrière', 'Gessatrice', 'Gipserin', ['ère']],
+  ['grutier', 'grutière', 'Gruista', 'Kranführerin', ['ère']],
+  ['constructeur métallique', 'constructrice métallique', 'Metalcostruttrice', 'Metallbauerin'],
+  ['serrurier', 'serrurière', 'Fabbra', 'Schlosserin', ['ère']],
+  ['soudeur', 'soudeuse', 'Saldatrice', 'Schweisserin', ['euse']],
+  ['polymécanicien', 'polymécanicienne', 'Polimeccanica', 'Polymechanikerin', ['ne']],
+  ['décolleteur', 'décolleteuse', 'Tornitrice su torni automatici', 'Automatendreherin', ['euse']],
+  ['décolleteur cnc', 'décolleteuse cnc', 'Tornitrice su torni automatici CNC', 'CNC-Automatendreherin'],
+  ['mécanicien régleur cnc', 'mécanicienne régleuse cnc', 'Meccanica attrezzista CNC', 'CNC-Einrichterin'],
+  ['opérateur-régleur cnc', 'opératrice-régleuse cnc', 'Operatrice attrezzista CNC', 'CNC-Bedienerin und Einrichterin'],
+  ['programmeur-régleur cnc', 'programmeuse-régleuse cnc', 'Programmatrice attrezzista CNC', 'CNC-Programmiererin und Einrichterin'],
+  ['mécanicien monteur', 'mécanicienne monteuse', 'Meccanica montatrice', 'Montagemechanikerin'],
+  ['horloger', 'horlogère', 'Orologiaia', 'Uhrmacherin', ['ère']],
+  ['opérateur en horlogerie', 'opératrice en horlogerie', 'Operatrice in orologeria', 'Mitarbeiterin Uhrenproduktion'],
+  ['contrôleur qualité', 'contrôleuse qualité', 'Controllora qualità', 'Qualitätsprüferin'],
+  ['contrôleur esthétique', 'contrôleuse esthétique', 'Controllora estetica', 'Sichtprüferin'],
+  ['électricien', 'électricienne', 'Elettricista', 'Elektrikerin', ['ne']],
+  ['installateur électricien', 'installatrice électricienne', 'Installatrice elettricista', 'Elektroinstallateurin'],
+  ['installateur-électricien', 'installatrice-électricienne', 'Installatrice elettricista', 'Elektroinstallateurin'],
+  ['monteur électricien', 'monteuse électricienne', 'Montatrice elettricista', 'Elektromonteurin'],
+  ['aide-électricien', 'aide-électricienne', 'Aiuto elettricista', 'Hilfselektrikerin', ['ne']],
+  ['planificateur électricien', 'planificatrice électricienne', 'Pianificatrice elettricista', 'Elektroplanerin'],
+  ['planificateur-électricien', 'planificatrice-électricienne', 'Pianificatrice elettricista', 'Elektroplanerin'],
+  ['électricien de réseau', 'électricienne de réseau', 'Elettricista per reti di distribuzione', 'Netzelektrikerin'],
+  ['automaticien', 'automaticienne', 'Operatrice in automazione', 'Automatikerin', ['ne']],
+  ['monteur en photovoltaïque', 'monteuse en photovoltaïque', 'Montatrice di impianti fotovoltaici', 'Solarmonteurin'],
+  ['agent de nettoyage', 'agente de nettoyage', 'Addetta alle pulizie', 'Reinigungskraft'],
+  ['vendeur', 'vendeuse', 'Addetta alla vendita', 'Verkäuferin', ['euse']],
+  ['infirmier', 'infirmière', 'Infermiera', 'Pflegefachperson', ['ère', 'ière']],
+  ['courtier immobilier', 'courtière immobilière', 'Mediatrice immobiliare', 'Immobilienmaklerin'],
+  ['conducteur de travaux', 'conductrice de travaux', 'Conduttrice di lavori edili', 'Bauführerin'],
+  ['directeur de travaux', 'directrice de travaux', 'Direttrice dei lavori', 'Bauleiterin'],
+  ['dessinateur en bâtiment', 'dessinatrice en bâtiment', 'Disegnatrice edile', 'Hochbauzeichnerin'],
+  ['magasinier', 'magasinière', 'Magazziniera', 'Lageristin', ['ère']],
+  ['logisticien', 'logisticienne', 'Impiegata in logistica', 'Logistikerin', ['ne']],
+]) {
+  const titles = FRENCH_ROLES.get(male);
+  FRENCH_ROLES.set(female, { it, en: en ?? titles.en, de });
+  FRENCH_GENDER_PAIRS.set(male + '/' + female, titles);
+  FRENCH_GENDER_PAIRS.set(female + '/' + male, titles);
+  for (const ending of compact) {
+    for (const separator of ['·', '.', ':', '/', '/-', '-']) {
+      FRENCH_GENDER_PAIRS.set(male + separator + ending, titles);
+    }
+    FRENCH_GENDER_PAIRS.set(male + '(' + ending + ')', titles);
+  }
+}
+for (const [alias, role] of [
+  ['installateur/-trice sanitaire', 'installateur sanitaire'],
+  ['installateur/trice sanitaire', 'installateur sanitaire'],
+  ['installateur/-trice-électricien', 'installateur-électricien'],
+  ['installateur/trice-électricien', 'installateur-électricien'],
+  ['planificateur/-trice-électricien', 'planificateur-électricien'],
+  ['planificateur/trice-électricien', 'planificateur-électricien'],
+  ['planificateur/trice-électricien/ne', 'planificateur-électricien'],
+  ['planificateur/trice-électricien(ne)', 'planificateur-électricien'],
+  ['planificateur/trice-electricien/ne', 'planificateur-électricien'],
+]) {
+  FRENCH_GENDER_PAIRS.set(alias, FRENCH_ROLES.get(role));
+}
+
 export const SECO_JOBROOM_KEY = 'seco-jobroom';
 
 export function originalSecoRoleTitles(title) {
@@ -51,9 +201,124 @@ function repairSecoRoleTitlesInPlace(job) {
   return changed;
 }
 
+// Keep the source order and meaning of each qualifier. Only peel off known
+// suffixes so any unrecognized specialization still blocks the exact lookup.
+const FRENCH_WORKLOAD = '(\\d{1,3}(?:\\s*%?\\s*[-–—]\\s*\\d{1,3})?\\s*%)';
+const FRENCH_GENDER_CODE = '((?:h\\s*/\\s*f|f\\s*/\\s*h)(?:\\s*/\\s*[dx])?)';
+const FRENCH_QUALIFICATION = '(cfc|afp|cdi|cdd)';
+const FRENCH_ROLE_SUFFIX = new RegExp(
+  '[\\s,;:–—-](?:à\\s+)?(?:\\(\\s*' + FRENCH_WORKLOAD + '\\s*\\)|' + FRENCH_WORKLOAD + ')$'
+  + '|[\\s,;:–—-](?:\\(\\s*' + FRENCH_QUALIFICATION + '\\s*\\)|' + FRENCH_QUALIFICATION + ')$'
+  + '|[\\s,;:–—-](?:\\(\\s*' + FRENCH_GENDER_CODE + '\\s*\\)|' + FRENCH_GENDER_CODE + ')$',
+  'u',
+);
+const FRENCH_GENDER_PREFIX = new RegExp(
+  '^(?:\\(\\s*' + FRENCH_GENDER_CODE + '\\s*\\)|' + FRENCH_GENDER_CODE + ')[\\s,;:–—-]+',
+  'u',
+);
+const FRENCH_QUALIFIERS = {
+  cfc: { it: 'AFC', en: 'CFC', de: 'EFZ' },
+  afp: { it: 'CFP', en: 'AFP', de: 'EBA' },
+  cdi: { it: 'a tempo indeterminato', en: 'permanent contract', de: 'unbefristet' },
+  cdd: { it: 'a tempo determinato', en: 'fixed-term contract', de: 'befristet' },
+};
+
+// Valid equivalents seen in existing slots. Keep these when they carry the
+// same qualifiers as the source title.
+const FRENCH_ROLE_EQUIVALENTS = {
+  'Carpentiere in legno': ['Carpentiere'],
+  'Joiner': ['Carpenter'],
+  'Joinery fitter': ['Installation carpenter'],
+  'Schreiner': ['Tischler'],
+  'Bricklayer': ['Mason'],
+  'Installatore di impianti sanitari': ['Idraulico'],
+  'Plumber': ['Plumbing installer'],
+  'Landscape gardener': ['Landscaper'],
+  'Kitchen assistant': ['Kitchen aid'],
+  'Macchinista di cantiere': ['Operatore di macchine da cantiere'],
+  'Construction machine operator': ['Construction equipment operator'],
+  'Tornitore su torni automatici': ['Tornitore su automatici'],
+  'Quality inspector': ['Quality controller'],
+  'Qualitätsprüfer': ['Qualitätskontrolleur'],
+  'Installatore elettricista': ['Installatore elettrico'],
+  'Assistente di studio medico': ['Assistente medica'],
+  'Medical practice assistant': ['Medical assistant'],
+  'Construction manager': ['Director of works'],
+  'Building draughtsperson': ['Building draftsperson'],
+};
+
+function formatFrenchRoleGender(gender) {
+  const extraGender = gender.slice(3);
+  const latinCode = '(M/F' + extraGender.toUpperCase() + ')';
+  return { it: latinCode, en: latinCode, de: '(m/w' + extraGender + ')' };
+}
+
+function normalizeFrenchRoleTranslation(title) {
+  return normalizeTitleForMatch(title)
+    .replace(/[()]/g, '')
+    .replace(/\s*%?\s*[-–—]\s*(?=\d)/g, '-')
+    .replace(/\s*%/g, '%')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function repairFrenchRoleTitlesInPlace(job) {
+  const original = job.originalTitle ?? job.title;
+  if (typeof original !== 'string') return 0;
+
+  // Trim only boundary punctuation. Keep internal punctuation (including
+  // compound-role separators) as part of the title's exact-match key.
+  let role = normalizeTitleForMatch(original).replace(/^[\s:;.,!?•]+|[\s:;.,!?•]+$/gu, '');
+  const qualifiers = [];
+  const prefix = role.match(FRENCH_GENDER_PREFIX);
+  if (prefix) role = role.slice(prefix[0].length);
+  let sourceGender = Boolean(prefix);
+  let match;
+  while ((match = role.match(FRENCH_ROLE_SUFFIX))) {
+    const [, parenthesizedWorkload, bareWorkload, parenthesizedQualification, qualification, parenthesizedGender, gender] = match;
+    const workload = parenthesizedWorkload || bareWorkload;
+    if (workload) {
+      const normalized = workload.replace(/\s/g, '').replace(/%?[-–—]/g, '-').replace('%', ' %');
+      qualifiers.unshift({ it: normalized, en: normalized, de: normalized });
+    } else if (parenthesizedQualification || qualification) {
+      qualifiers.unshift(FRENCH_QUALIFIERS[parenthesizedQualification || qualification]);
+    } else {
+      qualifiers.unshift(formatFrenchRoleGender((parenthesizedGender || gender).replace(/\s/g, '')));
+      sourceGender = true;
+    }
+    role = role.slice(0, match.index).replace(/[\s,;:–—-]+$/u, '');
+  }
+
+  role = role.replace(/\s*\/\s*/g, '/');
+  const pairedTitles = FRENCH_GENDER_PAIRS.get(role);
+  const titles = pairedTitles ?? FRENCH_ROLES.get(role);
+  if (!titles) return 0;
+  if (prefix) qualifiers.unshift(formatFrenchRoleGender((prefix[1] || prefix[2]).replace(/\s/g, '')));
+  if (pairedTitles && !sourceGender) qualifiers.push(formatFrenchRoleGender('h/f'));
+
+  const slots = job.titleByLocale ??= {};
+  if (typeof slots !== 'object' || Array.isArray(slots)) return 0;
+
+  let changed = 0;
+  for (const [locale, title] of Object.entries(titles)) {
+    const current = slots[locale];
+    if (current != null && typeof current !== 'string') continue;
+    const suffix = qualifiers.map((qualifier) => qualifier[locale]);
+    const translation = [title, ...suffix].join(' ');
+    const currentKey = normalizeFrenchRoleTranslation(current);
+    if (currentKey === normalizeFrenchRoleTranslation(translation)) continue;
+    if (FRENCH_ROLE_EQUIVALENTS[title]?.some((equivalent) =>
+      currentKey === normalizeFrenchRoleTranslation([equivalent, ...suffix].join(' ')))) continue;
+    slots[locale] = translation;
+    changed++;
+  }
+  return changed;
+}
+
 export function repairJobTitleSemanticsInPlace(job) {
   if (!job || typeof job !== 'object') return 0;
-  let changed = repairMigrosServiceCounterTitleInPlace(job) + repairSecoRoleTitlesInPlace(job);
+  let changed = repairMigrosServiceCounterTitleInPlace(job) + repairSecoRoleTitlesInPlace(job)
+    + repairFrenchRoleTitlesInPlace(job);
   // sourceLang describes the body; a borrowed source title may have a different
   // effective language. An original Crew must not be hidden by that locale slot.
   const originalTitle = String(job.title || '').trim();

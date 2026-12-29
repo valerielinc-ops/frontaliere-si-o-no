@@ -47,6 +47,58 @@ describe('SECO Job-Room occupational titles', () => {
   });
 });
 
+describe('source-backed French occupational titles', () => {
+  it.each([
+    ['H/F Polisseur', 'Ufficiale di polizia', 'Police officer', 'Polizist', 'Lucidatore (M/F)', 'Polisher (M/F)', 'Polierer (m/w)'],
+    ['Cuisinier CFC', 'Frigorifero', 'Cooker', 'Cuisinier CFC', 'Cuoco AFC', 'Cook CFC', 'Koch EFZ'],
+    ['Carreleur CFC à 100% (H/F/D)', 'Carrello', 'Carver', 'Carver', 'Piastrellista AFC 100 % (M/F/D)', 'Tiler CFC 100 % (M/F/D)', 'Plattenleger EFZ 100 % (m/w/d)'],
+    ['Plongeur', 'Subacqueo', 'Diver', 'Taucher', 'Lavapiatti', 'Dishwasher', 'Tellerwäscher'],
+    ['Décolleteur CNC (H/F)', 'Deflatore CNC', 'CNC deflator', 'CNC-Deflator', 'Tornitore su torni automatici CNC (M/F)', 'CNC bar turning operator (M/F)', 'CNC-Automatendreher (m/w)'],
+    ['Menuisier CFC (80 % – 100 %) CDI', 'Menuisier', 'Carpen', 'Zimmermann', 'Falegname AFC 80-100 % a tempo indeterminato', 'Joiner CFC 80-100 % permanent contract', 'Schreiner EFZ 80-100 % unbefristet'],
+    ['Installateur sanitaire / Installatrice sanitaire CFC', 'Facilità sanitaria', 'Sanitary facility', 'Sanitäreinrichtung', 'Installatore di impianti sanitari AFC (M/F)', 'Plumber CFC (M/F)', 'Sanitärinstallateur EFZ (m/w)'],
+    ['Planificateur/trice-électricien(ne) CFC', 'Power planner', 'Power planner', 'Leistungsplaner', 'Pianificatore elettricista AFC (M/F)', 'Electrical planner CFC (M/F)', 'Elektroplaner EFZ (m/w)'],
+    ['Cuisinière — AFP, CDD', 'Cuoco', 'Cooker', 'Koch', 'Cuoca CFP a tempo determinato', 'Cook AFP fixed-term contract', 'Köchin EBA befristet'],
+    ['Maçon·ne', 'Muratura', 'Masonry', 'Mauerwerk', 'Muratore (M/F)', 'Bricklayer (M/F)', 'Maurer (m/w)'],
+    ['Planificateur/-trice-électricien', 'Power planner', 'Power planner', 'Leistungsplaner', 'Pianificatore elettricista (M/F)', 'Electrical planner (M/F)', 'Elektroplaner (m/w)'],
+  ])('repairs %s independently of the body language and crawler', (title, it, en, de, expectedIt, expectedEn, expectedDe) => {
+    const job = {
+      ...fixture(), title, id: 'job-1', companyKey: 'other-crawler', sourceLang: 'de',
+      titleByLocale: { fr: title, it, en, de },
+    };
+    const original = structuredClone(job);
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job).toEqual({ ...original, titleByLocale: { fr: title, it: expectedIt, en: expectedEn, de: expectedDe } });
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+  });
+
+  it('requires the complete original role and preserves valid translations', () => {
+    for (const job of [
+      { title: 'Peintre en carrosserie', titleByLocale: { it: 'Verniciatore di carrozzeria' } },
+      { title: 'Menuisier / Ébéniste (H/F)', titleByLocale: { it: 'Falegname / ebanista' } },
+      { title: 'Décolleteur CNC - Metteur en train', titleByLocale: { it: 'Attrezzista CNC' } },
+      { title: 'Responsable d’atelier', company: 'Polisseur SA', titleByLocale: { fr: 'Polisseur' } },
+      { title: 'Lucidatore', originalTitle: 'Polisseur en horlogerie', titleByLocale: { fr: 'Polisseur' } },
+      { title: 'Menuisier (80-100%)', titleByLocale: { it: 'Falegname 80-100%', en: 'Carpenter 80 – 100 %', de: 'Tischler 80-100 %' } },
+    ]) {
+      const before = structuredClone(job);
+      expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+      expect(job).toEqual(before);
+    }
+  });
+
+  it('uses an explicit original title when present and leaves the French slot as provided', () => {
+    const job = {
+      title: 'Polizist', originalTitle: 'Polisseur', sourceLang: 'de',
+      titleByLocale: { fr: 'Polisseur H/F', de: 'Polizist' },
+    };
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job).toEqual({
+      title: 'Polizist', originalTitle: 'Polisseur', sourceLang: 'de',
+      titleByLocale: { fr: 'Polisseur H/F', de: 'Polierer', it: 'Lucidatore', en: 'Polisher' },
+    });
+  });
+});
+
 describe('source-backed restaurant Crew semantic repair', () => {
   it('repairs corruptions without moving canonical URLs or aliases and is idempotent', () => {
     const job = fixture();
