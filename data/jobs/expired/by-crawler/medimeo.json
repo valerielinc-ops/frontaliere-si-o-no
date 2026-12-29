@@ -2788,24 +2788,28 @@
     },
     "slugByLocale": {
       "it": "psichiatria-medico-senior-70-100-medimeo-ag-zurich",
-      "en": "senior-physician-psychiatry-70-100-medimeo-ag-zurich",
+      "en": "senior-physician-psychiatry-70-100-medimeo-ag-zurich-396a7a5e",
       "de": "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch",
-      "fr": "medecin-psychiatrie-70-100-medimeo-ag-zurich"
+      "fr": "medecin-psychiatrie-70-100-medimeo-ag-zurich-90e1ba9b"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-02T14:57:02.054Z",
     "previousSlugs": [
-      "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch"
+      "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch",
+      "senior-physician-psychiatry-70-100-medimeo-ag-zurich",
+      "medecin-psychiatrie-70-100-medimeo-ag-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
         "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch"
       ],
       "en": [
-        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch"
+        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch",
+        "senior-physician-psychiatry-70-100-medimeo-ag-zurich"
       ],
       "fr": [
-        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch"
+        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch",
+        "medecin-psychiatrie-70-100-medimeo-ag-zurich"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2813,10 +2817,12 @@
         "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch": "ZH"
       },
       "en": {
-        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch": "ZH"
+        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch": "ZH",
+        "senior-physician-psychiatry-70-100-medimeo-ag-zurich-396a7a5e": "ZH"
       },
       "fr": {
-        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch": "ZH"
+        "oberarzt-oberarztin-psychiatrie-70-100-region-zurich-medimeo-ch": "ZH",
+        "medecin-psychiatrie-70-100-medimeo-ag-zurich-90e1ba9b": "ZH"
       }
     },
     "postalCode": "8001",
