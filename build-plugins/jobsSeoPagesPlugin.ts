@@ -573,6 +573,7 @@ import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS
 import { freshLinksPercent, rotationLinksPercent } from './shared/freshLinksExperiment.mjs';
 import { similarTopGroup, similarTopPercent } from './shared/similarTopExperiment.mjs';
 import { renderSimilarTop } from './shared/similarTopSection';
+import { renderLocationFrontalierContext } from './shared/locationFrontalierContext';
 import { renderFreshJobsBlock, selectFreshJobLinks, selectRotationJobLinks } from './shared/freshJobsBlock';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
@@ -7172,137 +7173,6 @@ ${companyFollowHtml}
    );
  };
 
- /**
-  * Per-(city × type) frontalier context section. Same intent as the
-  * sector variant but tailored to the four type buckets:
-  * apprenticeship, internship, part-time, public-tender — each has a
-  * very different cross-border-worker context (regulated entry,
-  * residency rules, Italy-vs-Switzerland comparison nuances).
-  */
- const renderLocationTypeFrontalierContext = (args: {
-  locale: 'it' | 'en' | 'de' | 'fr';
-  typeKey: string;
-  typeLabel: string;
-  location: string;
-  jobsCount: number;
- }): string => {
-  const { locale: l, typeKey, typeLabel, location, jobsCount } = args;
-  // Context paragraphs are tailored per typeKey to keep copy page-relevant.
-  const isApprenticeship = typeKey === 'apprenticeship';
-  const isInternship = typeKey === 'internship';
-  const isPartTime = typeKey === 'partTime' || typeKey === 'part-time';
-  const isTender = typeKey === 'tender' || typeKey === 'public-tender' || typeKey === 'concorsi';
-  const baseUrl = BASE_URL;
-  const calcPath = l === 'it' ? '/calcola-stipendio/'
-    : l === 'de' ? '/de/gehalt-berechnen/'
-    : l === 'fr' ? '/fr/calculer-salaire/'
-    : '/en/calculate-salary/';
-  const copy: Record<typeof l, { h: string; p1: string; p2: string }> = {
-   it: {
-    h: `${typeLabel} a ${location} per frontalieri`,
-    p1: isApprenticeship
-      ? `Le ${jobsCount} posizioni di ${typeLabel.toLowerCase()} a ${location} sono una porta d'ingresso strutturata al mercato del lavoro ticinese: il sistema svizzero della formazione professionale duale (3-4 anni alternati tra azienda e scuola professionale) è riconosciuto a livello federale ed esita un Attestato Federale di Capacità (AFC). Per i giovani frontalieri italiani residenti in zona di frontiera (entro 20 km dalla Svizzera), candidarsi a un apprendistato in Ticino significa acquisire un titolo riconosciuto in tutta la Confederazione, una formazione retribuita (CHF 600-1'200 al mese il primo anno, fino a CHF 1'800 al quarto) e una rete di datori di lavoro locali. Il Permesso G viene emesso anche per gli apprendisti minorenni con consenso scritto dei genitori; la retribuzione è soggetta a imposta alla fonte ridotta per i minori.`
-      : isInternship
-      ? `Gli ${jobsCount} stage attivi a ${location} sono un canale frequente per i frontalieri italiani che vogliono sperimentare il mercato del lavoro svizzero senza un impegno contrattuale a tempo indeterminato. La durata tipica è 3-6 mesi, la retribuzione varia da CHF 1'500 (stage non qualificati pre-laurea) a CHF 4'500 (stage post-laurea o laureati specializzati). Per il frontaliere lo stage richiede comunque il Permesso G, ma la procedura è semplificata se il datore svizzero è una grande azienda con esperienza HR sui frontalieri. Lo stage retribuito viene generalmente convertito in un contratto a tempo determinato o indeterminato nel 35-50 % dei casi quando esiste una posizione aperta in linea con il profilo.`
-      : isPartTime
-      ? `Le ${jobsCount} posizioni part-time a ${location} sono interessanti per due profili di frontaliere: chi cerca un secondo lavoro complementare al principale e chi pendola da una distanza importante (Como/Varese verso il Sottoceneri) e vuole limitare il numero di giorni di trasferta settimanali. Il part-time svizzero è regolato a percentuale (50 %, 60 %, 80 %): a parità di ruolo, il netto di un 80 % è di solito più vantaggioso del 100 % rispetto al numero di giorni lavorati una volta detratti i costi di pendolarismo. La copertura LPP scatta sopra il 60 % di occupazione; al 50 % o inferiore va valutata l'opportunità di un piano di previdenza individuale.`
-      : isTender
-      ? `I ${jobsCount} concorsi pubblici aperti a ${location} sono accessibili anche ai frontalieri italiani con i titoli equivalenti, ma con regole di residenza più stringenti rispetto al settore privato. Per i ruoli nell'amministrazione cantonale del Ticino, alcune posizioni richiedono la residenza svizzera al momento dell'assunzione (impiegati di concetto, dirigenti); i ruoli operativi e tecnici sono di solito accessibili al frontaliere. Il riconoscimento del titolo italiano (laurea, diploma) presso SBFI/SEFRI richiede 3-6 mesi e va lanciato in parallelo all'invio del CV. Le selezioni pubbliche svizzere prevedono di solito una prova scritta + colloquio + assessment psicometrico, con tempi di chiusura di 4-8 settimane dalla scadenza.`
-      : `${jobsCount} ${typeLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Stipendio, pendolarismo e cosa controllare nei singoli annunci. Il netto reale di una posizione di ${typeLabel.toLowerCase()} a ${location} dipende dal CCL applicato, dal Nuovo Accordo fiscale Italia-Svizzera 2024 (ritenuta svizzera fino all'80 % dell'imposta ordinaria e credito italiano entro la quota di IRPEF proporzionale), dai contributi sociali (AVS-AI-IPG 5,3 %, disoccupazione 1,1 %, LPP variabile 7-18 % per età) e dal regime fiscale cantonale. La differenza lordo-netto tipica è 18-28 %. Apri ogni annuncio per leggere mansionario, requisiti, sede precisa e tipologia contrattuale, poi calcola il netto effettivo nel <a class="s-U9K6Vf" href="${baseUrl}${calcPath}">simulatore stipendio</a> tenendo conto anche dei costi di pendolarismo verso ${location} (carburante, usura veicolo, tempo perso ai valichi) per un confronto onesto con un'alternativa italiana.`,
-   },
-   en: {
-    h: `${typeLabel} jobs in ${location} for cross-border workers`,
-    p1: isApprenticeship
-      ? `The ${jobsCount} active ${typeLabel.toLowerCase()} positions in ${location} are a structured entry point into the Ticino labour market: the Swiss dual vocational training system (3-4 years alternating between company and trade school) is federally recognised and leads to a Federal Capacity Certificate (AFC). For young Italian cross-border workers resident in the border zone (within 20 km of Switzerland), applying to a Ticino apprenticeship means earning a Confederation-wide recognised qualification, paid training (CHF 600-1,200/month in the first year, up to CHF 1,800 in the fourth) and a local employer network. The G permit is issued even to minor apprentices with written parental consent; pay is taxed at the reduced minor rate.`
-      : isInternship
-      ? `The ${jobsCount} active internships in ${location} are a frequent channel for Italian cross-border workers who want to test the Swiss labour market without a permanent contract. Typical duration is 3-6 months; pay ranges from CHF 1,500 (unqualified pre-degree internships) to CHF 4,500 (post-graduate or specialised). For cross-border workers the internship still requires a G permit, but the procedure is faster when the Swiss employer is a large company with HR experience handling cross-border employees. Paid internships are converted to fixed-term or open-ended contracts in 35-50 % of cases when an aligned opening exists.`
-      : isPartTime
-      ? `The ${jobsCount} part-time positions in ${location} are interesting for two cross-border profiles: those looking for a complementary second job and those commuting long distances (Como/Varese to Sottoceneri) wanting to cap weekly trips. Swiss part-time is regulated as a percentage (50 %, 60 %, 80 %): for the same role, the take-home of an 80 % role is usually more advantageous than full-time relative to days worked once commute costs are factored in. LPP pension coverage kicks in above 60 % occupancy; at 50 % or below, evaluate an individual pension plan.`
-      : isTender
-      ? `The ${jobsCount} public tenders in ${location} are open to Italian cross-border workers with equivalent qualifications, but with stricter residence rules than the private sector. For Ticino cantonal administration roles, some senior positions require Swiss residence at hire (white-collar, executives); operational and technical roles are usually open to cross-border workers. Italian qualification recognition (degree, diploma) at SBFI/SEFRI takes 3-6 months and should be launched in parallel with applications. Swiss public selections typically include a written test + interview + psychometric assessment, with 4-8 week closing times after the deadline.`
-      : `${jobsCount} ${typeLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Salary, commute and what to read in each listing. The real take-home for a ${typeLabel.toLowerCase()} role in ${location} depends on the applicable collective agreement, the 2024 Italy-Switzerland fiscal agreement (Swiss withholding up to 80 % of the ordinary tax and an Italian credit limited to the proportional IRPEF share), social charges (AVS-AI-IPG 5.3 %, unemployment 1.1 %, LPP rising from 7 % to 18 % by age) and the cantonal tax regime. The typical gross-to-net gap is 18-28 %. Open each listing for the description, requirements, exact location and contract type, then run the actual net figure in the <a class="s-U9K6Vf" href="${baseUrl}${calcPath}">salary simulator</a>, factoring in commute costs to ${location} for an honest comparison with an Italian alternative.`,
-   },
-   de: {
-    h: `${typeLabel} in ${location} für Grenzgänger`,
-    p1: isApprenticeship
-      ? `Die ${jobsCount} aktiven ${typeLabel.toLowerCase()}-Stellen in ${location} sind ein strukturierter Einstieg in den Tessiner Arbeitsmarkt: das duale Berufsbildungssystem der Schweiz (3-4 Jahre abwechselnd zwischen Betrieb und Berufsschule) ist auf Bundesebene anerkannt und führt zu einem Eidgenössischen Fähigkeitszeugnis (EFZ). Für junge italienische Grenzgänger mit Wohnsitz in der Grenzzone (innerhalb von 20 km zur Schweiz) bedeutet eine Tessiner Lehrstelle einen schweizweit anerkannten Abschluss, eine bezahlte Ausbildung (CHF 600-1'200/Monat im ersten Jahr, bis CHF 1'800 im vierten) und ein lokales Arbeitgebernetzwerk. Die G-Bewilligung wird auch minderjährigen Lehrlingen mit schriftlicher Einwilligung der Eltern erteilt; der Lohn wird zum reduzierten Tarif für Minderjährige besteuert.`
-      : isInternship
-      ? `Die ${jobsCount} aktiven Praktika in ${location} sind ein häufiger Kanal für italienische Grenzgänger, die den Schweizer Arbeitsmarkt ohne unbefristeten Vertrag testen möchten. Die typische Dauer beträgt 3-6 Monate; der Lohn reicht von CHF 1'500 (unqualifizierte Vorabschluss-Praktika) bis CHF 4'500 (Postgraduierten- oder spezialisierte Praktika). Für Grenzgänger erfordert das Praktikum weiterhin eine G-Bewilligung, das Verfahren ist aber zügiger, wenn der Schweizer Arbeitgeber ein Grossunternehmen mit HR-Erfahrung für Grenzgänger ist. Bezahlte Praktika werden in 35-50 % der Fälle in befristete oder unbefristete Verträge umgewandelt, sofern eine passende Stelle existiert.`
-      : isPartTime
-      ? `Die ${jobsCount} Teilzeitstellen in ${location} sind für zwei Grenzgänger-Profile interessant: jene, die einen ergänzenden Zweitjob suchen, und jene, die aus grosser Entfernung pendeln (Como/Varese ins Sottoceneri) und die Anzahl wöchentlicher Fahrten reduzieren möchten. Schweizer Teilzeit ist als Prozentsatz geregelt (50 %, 60 %, 80 %): für dieselbe Rolle ist das Netto einer 80 %-Stelle oft vorteilhafter als Vollzeit, gemessen an Arbeitstagen und unter Berücksichtigung der Pendelkosten. Die BVG-Vorsorge greift oberhalb von 60 % Arbeitspensum; bei 50 % oder weniger ist eine private Vorsorge zu prüfen.`
-      : isTender
-      ? `Die ${jobsCount} öffentlichen Ausschreibungen in ${location} stehen italienischen Grenzgängern mit gleichwertigen Qualifikationen offen, aber mit strikteren Wohnsitzregeln als im Privatsektor. Bei der Tessiner Kantonsverwaltung erfordern einige Senior-Positionen den Schweizer Wohnsitz bei der Anstellung (Sachbearbeitende, Kader); operative und technische Rollen stehen Grenzgängern in der Regel offen. Die Anerkennung italienischer Titel (Studium, Diplom) beim SBFI/SEFRI dauert 3-6 Monate und sollte parallel zu den Bewerbungen gestartet werden. Schweizerische öffentliche Auswahlverfahren umfassen typischerweise eine schriftliche Prüfung, ein Vorstellungsgespräch und ein psychometrisches Assessment, mit Abschlusszeiten von 4-8 Wochen nach Bewerbungsfrist.`
-      : `${jobsCount} ${typeLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Lohn, Pendeln und worauf in den einzelnen Inseraten zu achten ist. Der reale Nettolohn einer ${typeLabel.toLowerCase()}-Rolle in ${location} hängt vom anwendbaren GAV, vom neuen Steuerabkommen Italien-Schweiz 2024 (Schweizer Quellensteuer bis 80 % der ordentlichen Steuer und italienische Anrechnung bis zum proportionalen IRPEF-Anteil), den Sozialabgaben (AHV-IV-EO 5,3 %, ALV 1,1 %, BVG variabel 7-18 % nach Alter) und der kantonalen Steuerregelung ab. Der typische Brutto-Netto-Abstand beträgt 18-28 %. Öffnen Sie jedes Inserat für die Stellenbeschreibung, die Anforderungen, den genauen Arbeitsort und die Vertragsart, berechnen Sie dann den exakten Nettowert im <a class="s-U9K6Vf" href="${baseUrl}${calcPath}">Lohnsimulator</a> und beziehen Sie auch die Pendelkosten nach ${location} ein.`,
-   },
-   fr: {
-    h: `${typeLabel} à ${location} pour les frontaliers`,
-    p1: isApprenticeship
-      ? `Les ${jobsCount} ${typeLabel.toLowerCase()} actifs à ${location} sont une porte d'entrée structurée sur le marché du travail tessinois : le système suisse de formation professionnelle duale (3-4 ans alternant entreprise et école professionnelle) est reconnu au niveau fédéral et débouche sur un certificat fédéral de capacité (CFC). Pour les jeunes frontaliers italiens résidant en zone frontalière (à 20 km de la Suisse), un apprentissage tessinois signifie un titre reconnu sur l'ensemble de la Confédération, une formation rémunérée (CHF 600-1'200/mois la première année, jusqu'à CHF 1'800 la quatrième) et un réseau d'employeurs locaux. Le permis G est délivré même aux apprentis mineurs avec consentement écrit des parents ; le salaire est imposé au taux réduit pour mineurs.`
-      : isInternship
-      ? `Les ${jobsCount} stages actifs à ${location} sont un canal fréquent pour les frontaliers italiens qui veulent tester le marché du travail suisse sans engagement à durée indéterminée. La durée typique est de 3-6 mois ; la rémunération varie de CHF 1'500 (stages non qualifiés pré-diplôme) à CHF 4'500 (stages post-diplôme ou spécialisés). Pour les frontaliers, le stage requiert toujours un permis G, mais la procédure est plus rapide lorsque l'employeur suisse est une grande entreprise avec une expérience RH des frontaliers. Les stages rémunérés sont convertis en contrats à durée déterminée ou indéterminée dans 35-50 % des cas lorsqu'une ouverture alignée existe.`
-      : isPartTime
-      ? `Les ${jobsCount} postes à temps partiel à ${location} intéressent deux profils de frontalier : ceux qui cherchent un deuxième emploi complémentaire et ceux qui pendulaient depuis une grande distance (Côme/Varèse vers le Sottoceneri) et veulent plafonner le nombre de trajets hebdomadaires. Le temps partiel suisse est réglementé en pourcentage (50 %, 60 %, 80 %) : pour le même poste, le net d'un 80 % est souvent plus avantageux que le temps plein rapporté aux jours travaillés une fois les coûts du trajet pris en compte. La couverture LPP s'enclenche au-dessus de 60 % d'occupation ; à 50 % ou moins, évaluer un plan de prévoyance individuelle.`
-      : isTender
-      ? `Les ${jobsCount} concours publics à ${location} sont accessibles aux frontaliers italiens disposant des titres équivalents, mais avec des règles de résidence plus strictes que dans le privé. Pour les rôles dans l'administration cantonale tessinoise, certains postes seniors exigent la résidence suisse à l'engagement (employés de concept, cadres) ; les rôles opérationnels et techniques sont généralement ouverts aux frontaliers. La reconnaissance du titre italien (diplôme, licence) auprès du SBFI/SEFRI prend 3 à 6 mois et doit être lancée en parallèle des candidatures. Les sélections publiques suisses comportent typiquement une épreuve écrite, un entretien et une évaluation psychométrique, avec des délais de clôture de 4-8 semaines après la date limite.`
-      : `${jobsCount} ${typeLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Salaire, trajet et points à vérifier dans chaque annonce. Le net réel d'un poste de ${typeLabel.toLowerCase()} à ${location} dépend de la convention collective applicable, du nouvel accord fiscal Italie-Suisse 2024 (retenue suisse jusqu'à 80 % de l'impôt ordinaire et crédit italien limité à la part d'IRPEF proportionnelle), des charges sociales (AVS-AI-APG 5,3 %, chômage 1,1 %, LPP variable 7-18 % selon l'âge) et du régime fiscal cantonal. L'écart brut-net typique est de 18-28 %. Ouvrez chaque annonce pour le descriptif, les exigences, le lieu et le type de contrat, puis calculez le net exact dans le <a class="s-U9K6Vf" href="${baseUrl}${calcPath}">simulateur de salaire</a> en tenant compte des coûts du trajet vers ${location}.`,
-   },
-  };
-  const c = copy[l] || copy.it;
-  return `<section class="s-KZc0LQ" aria-labelledby="locTypeFrontalier">
-   <h2 class="s-iEVPhz" id="locTypeFrontalier">${esc(c.h)}</h2>
-   <p class="s-KwuhOL">${c.p1}</p>
-   <p class="s-E7ZJqo">${c.p2}</p>
-  </section>`;
- };
-
- /**
-  * Per-(city × sector) frontalier context section. The 150+ search-/suche-/recherche-/ricerca-
-  * city×sector soft-landing pages had thin bodies (12 KB) versus heavy heads
-  * (preconnects + 4 hreflangs + JSON-LD), pushing them under the 10 % text/HTML
-  * Semrush gate. Adds 2 locale-aware paragraphs interpolating sector + location
-  * + jobsCount so Google sees substantive page-relevant copy, not template
-  * boilerplate.
-  */
- const renderLocationSectorFrontalierContext = (args: {
-  locale: 'it' | 'en' | 'de' | 'fr';
-  sectorLabel: string;
-  location: string;
-  jobsCount: number;
- }): string => {
-  const { locale: l, sectorLabel, location, jobsCount } = args;
-  const copy: Record<typeof l, { h: string; p1: string; p2: string }> = {
-   it: {
-    h: `Lavorare nel settore ${sectorLabel.toLowerCase()} a ${location} da frontaliere`,
-    p1: `${jobsCount} ${sectorLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Stipendio e cosa controllare nei singoli annunci. Le ${jobsCount} offerte di ${sectorLabel.toLowerCase()} a ${location} pubblicano la retribuzione come lordo annuo: il netto reale dipende dal CCL applicato, dal Nuovo Accordo fiscale Italia-Svizzera 2024 (ritenuta svizzera fino all'80 % dell'imposta ordinaria e credito italiano entro la quota di IRPEF proporzionale), dai contributi sociali (AVS-AI-IPG 5,3 %, disoccupazione 1,1 % fino a 148.200 CHF/anno, LPP variabile 7-18 % per età) e dal regime fiscale cantonale. La differenza lordo-netto tipica è 18-28 %. Apri ogni annuncio per leggere mansionario, requisiti, sede precisa e tipologia contrattuale, poi calcola il netto effettivo nel <a class="s-U9K6Vf" href="/calcola-stipendio/">simulatore stipendio</a> tenendo conto anche dei costi di pendolarismo verso ${location} (carburante, usura veicolo, tempo perso ai valichi) per un confronto onesto con un'alternativa italiana.`,
-   },
-   en: {
-    h: `Working in ${sectorLabel.toLowerCase()} in ${location} as a cross-border worker`,
-    p1: `${jobsCount} ${sectorLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Salary and what to read in each listing. The ${jobsCount} ${sectorLabel.toLowerCase()} openings in ${location} post compensation as gross annual figures: real take-home depends on the applicable collective agreement, the 2024 Italy-Switzerland fiscal agreement (Swiss withholding up to 80 % of the ordinary tax and an Italian credit limited to the proportional IRPEF share), social charges (AVS-AI-IPG 5.3 %, unemployment 1.1 % up to CHF 148,200/year, LPP rising from 7 % at 25 to 18 % over 55) and the cantonal tax regime. The typical gross-to-net gap is 18-28 %. Open each listing for the job description, requirements, exact location and contract type, then run the actual net figure in the <a class="s-U9K6Vf" href="/en/calculate-salary/">salary simulator</a>, factoring in commute costs to ${location} (fuel, vehicle wear, time lost at the border) for an honest comparison with an Italian alternative.`,
-   },
-   de: {
-    h: `Als Grenzgänger im Sektor ${sectorLabel.toLowerCase()} in ${location} arbeiten`,
-    p1: `${jobsCount} ${sectorLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Lohn und worauf in den einzelnen Inseraten zu achten ist. Die ${jobsCount} ${sectorLabel.toLowerCase()}-Stellen in ${location} geben Löhne als Bruttojahresgehalt an: der reale Nettolohn hängt vom anwendbaren GAV, vom neuen Steuerabkommen Italien-Schweiz 2024 (Schweizer Quellensteuer bis 80 % der ordentlichen Steuer und italienische Anrechnung bis zum proportionalen IRPEF-Anteil), den Sozialabgaben (AHV-IV-EO 5,3 %, ALV 1,1 % bis CHF 148'200/Jahr, BVG variabel von 7 % mit 25 Jahren bis 18 % über 55) und der kantonalen Steuerregelung ab. Der typische Brutto-Netto-Abstand beträgt 18-28 %. Öffnen Sie jedes Inserat für die Stellenbeschreibung, die Anforderungen, den genauen Arbeitsort und die Vertragsart, berechnen Sie dann den exakten Nettowert im <a class="s-U9K6Vf" href="/de/gehalt-berechnen/">Lohnsimulator</a> und beziehen Sie auch die Pendelkosten nach ${location} (Treibstoff, Fahrzeugverschleiss, Wartezeit an der Grenze) ein.`,
-   },
-   fr: {
-    h: `Travailler dans le secteur ${sectorLabel.toLowerCase()} à ${location} en tant que frontalier`,
-    p1: `${jobsCount} ${sectorLabel} — ${location}. ${G_PERMIT_FACTS[l]} SPOP: ${G_PERMIT_SOURCE}`,
-    p2: `Salaire et points à vérifier dans chaque annonce. Les ${jobsCount} offres ${sectorLabel.toLowerCase()} à ${location} publient les rémunérations en brut annuel : le net réel dépend de la convention collective applicable, du nouvel accord fiscal Italie-Suisse 2024 (retenue suisse jusqu'à 80 % de l'impôt ordinaire et crédit italien limité à la part d'IRPEF proportionnelle), des charges sociales (AVS-AI-APG 5,3 %, chômage 1,1 % jusqu'à CHF 148'200/an, LPP variable de 7 % à 25 ans à 18 % au-delà de 55 ans) et du régime fiscal cantonal. L'écart brut-net typique est de 18 à 28 %. Ouvrez chaque annonce pour le descriptif, les exigences, le lieu exact et le type de contrat, puis calculez le net exact dans le <a class="s-U9K6Vf" href="/fr/calculer-salaire/">simulateur de salaire</a> en tenant compte des coûts du trajet vers ${location} (carburant, usure du véhicule, temps perdu à la frontière).`,
-   },
-  };
-  const c = copy[l] || copy.it;
-  return `<section class="s-KZc0LQ" aria-labelledby="locSectorFrontalier">
-   <h2 class="s-iEVPhz" id="locSectorFrontalier">${esc(c.h)}</h2>
-   <p class="s-KwuhOL">${c.p1}</p>
-   <p class="s-E7ZJqo">${c.p2}</p>
-  </section>`;
- };
  const buildEditorialJsonLd = (options: {
  locale: typeof localeList[number];
  name: string;
@@ -7795,7 +7665,7 @@ ${staticAnalyticsHtml}
  ${renderJobList(model.latestJobs, locale, true)}
  </section>` : ''}
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
+ <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Häufige Fragen' : 'Questions fréquentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
  </section>
  ${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: getCantonDisplayLabel(DEFAULT_CANTON, locale), omitCommute: true }))}
@@ -7965,7 +7835,7 @@ ${staticAnalyticsHtml}
  ${renderJobList(model.latestJobs)}
  </section>` : ''}
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
+ <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Häufige Fragen' : 'Questions fréquentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
  </section>
  ${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: getCantonDisplayLabel(editorialCanton, locale), omitCommute: true, cantonDisplay: getCantonDisplayLabel(editorialCanton, locale), cantonSlot: 'editorial-nursing' }))}
@@ -8136,7 +8006,7 @@ ${staticAnalyticsHtml}
  ${renderJobList(model.latestJobs)}
  </section>` : ''}
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
+ <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Häufige Fragen' : 'Questions fréquentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
  </section>
  ${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: getCantonDisplayLabel(editorialCanton, locale), omitCommute: true, cantonDisplay: getCantonDisplayLabel(editorialCanton, locale), cantonSlot: 'editorial-part-time' }))}
@@ -8459,7 +8329,7 @@ ${staticAnalyticsHtml}
  ${renderJobList(model.latestJobs)}
  </section>` : ''}
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${esc(locale === 'it' ? 'Altri percorsi sanitari' : locale === 'en' ? 'Other care paths' : locale === 'de' ? 'Weitere Pflegepfade' : 'Autres parcours sante')}</h2>
+ <h2 class="s-iEVPhz">${esc(locale === 'it' ? 'Altre offerte nella sanità' : locale === 'en' ? 'Other health jobs' : locale === 'de' ? 'Weitere Stellen im Gesundheitswesen' : 'Autres offres dans la santé')}</h2>
  <div class="s-J2fKgL">${siblingLinks}</div>
  </section>
  ${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: getCantonDisplayLabel(editorialCanton, locale), omitCommute: true, sectorOrType: locale === 'it' ? 'sanità' : locale === 'en' ? 'healthcare' : locale === 'de' ? 'Gesundheitswesen' : 'santé', cantonDisplay: getCantonDisplayLabel(editorialCanton, locale), cantonSlot: 'editorial-clinics' }))}
@@ -8893,7 +8763,7 @@ ${staticAnalyticsHtml}
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
  </section>` : ''}
- ${renderLocationTypeFrontalierContext({ locale, typeKey, typeLabel: model.typeLabel, location, jobsCount: model.totalJobs })}
+ ${renderLocationFrontalierContext({ locale, typeKey, offers: model.feed.label, location })}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Altri tipi di lavoro a ${location}` : locale === 'en' ? `Other job types in ${location}` : locale === 'de' ? `Weitere Jobtypen in ${location}` : `Autres types d'emploi a ${location}`)}</h2>
  <div class="s-J2fKgL">${siblingLinks}</div>
@@ -9031,7 +8901,7 @@ ${staticAnalyticsHtml}
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
  </section>` : ''}
- ${renderLocationSectorFrontalierContext({ locale, sectorLabel: model.sectorLabel, location, jobsCount: model.totalJobs })}
+ ${renderLocationFrontalierContext({ locale, offers: model.feed.label, location })}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Altri settori a ${location}` : locale === 'en' ? `Other sectors in ${location}` : locale === 'de' ? `Weitere Branchen in ${location}` : `Autres secteurs a ${location}`)}</h2>
  <div class="s-J2fKgL">${siblingLinks}</div>
