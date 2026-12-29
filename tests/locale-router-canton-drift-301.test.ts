@@ -511,7 +511,7 @@ describe('locale-router canton-drift 301', () => {
   });
 
   it('coalesces an unavailable marker refresh and serves concurrent canonical GET and HEAD from origin', async () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
     const canonical = historicalRouteSeeds.routes[0].path;
     let markerAttempts = 0;
     const originMethods: string[] = [];
@@ -534,22 +534,23 @@ describe('locale-router canton-drift 301', () => {
     const request = (method: string) => worker.fetch(new Request(APEX + canonical, { method }), {}, ctx);
     const firstGet = request('GET');
     await markerStarted;
-    try {
-      const concurrent = await Promise.all([request('HEAD'), request('GET')]);
-      for (const response of concurrent) {
-        expect(response.status).toBe(200);
-        expect(response.headers.get('Location')).toBeNull();
-      }
-      expect(markerAttempts).toBe(1);
-      expect(originMethods).toEqual(expect.arrayContaining(['GET', 'HEAD']));
-    } finally {
-      releaseMarker(new Response(null, { status: 503 }));
+    const concurrent = Promise.all([request('HEAD'), request('GET')]);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(markerAttempts).toBe(1);
+    expect(originMethods).toEqual([]);
+    const failedAt = Date.now();
+    releaseMarker(new Response(null, { status: 503 }));
+    await vi.advanceTimersByTimeAsync(50);
+    for (const response of await concurrent) {
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Location')).toBeNull();
     }
+    expect(originMethods).toEqual(expect.arrayContaining(['GET', 'HEAD']));
     const first = await firstGet;
     expect(first.status).toBe(200);
     expect(first.headers.get('Location')).toBeNull();
 
-    vi.setSystemTime(Date.now() + 4999);
+    vi.setSystemTime(failedAt + 4999);
     const memoized = await request('HEAD');
     expect(memoized.status).toBe(200);
     expect(memoized.headers.get('Location')).toBeNull();
@@ -1146,7 +1147,7 @@ describe('locale-router job alias edge cache', () => {
     expect(cacheMatchCount).toBe(1);
     expect(fetchMock).toHaveBeenCalled();
     const fetches = fetchMock.mock.calls.map(([input]) => fetchUrl(input));
-    expect(fetches.every((url) => !url.includes('/v2/') && !url.includes(frTarget))).toBe(true);
+    expect(fetches.every((url) => !url.includes('/job-canon/') && !url.includes(frTarget))).toBe(true);
     if (method === 'HEAD') expect(await response.text()).toBe('');
   });
 
@@ -1205,7 +1206,7 @@ describe('locale-router job alias edge cache', () => {
     expect(cacheMatchCount).toBe(matchesBeforeSecond + 1);
     expect(fetchMock).toHaveBeenCalled();
     expect(fetchMock.mock.calls.map(([input]) => fetchUrl(input))
-      .every((url) => !url.includes('/v2/'))).toBe(true);
+      .every((url) => !url.includes('/job-canon/'))).toBe(true);
   });
 });
 
@@ -1264,6 +1265,7 @@ it('activates an exact historical redirect only once the CDN marker and current 
   const shard = JSON.stringify(entry);
   const spec = { bytes: Buffer.byteLength(shard), sha256: createHash('sha256').update(shard).digest('hex') };
   let marker = '1001';
+  let pauseMarker: (() => Promise<Response>) | undefined;
   let manifestValid = true;
   let shardAvailable = true;
   let targetState = 'missing';
@@ -1295,7 +1297,11 @@ it('activates an exact historical redirect only once the CDN marker and current 
   vi.stubGlobal('HTMLRewriter', FixtureRewriter);
   vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
     const { pathname } = new URL(fetchUrl(input));
-    if (pathname === '/cdn-build-id.txt') return new Response(marker);
+    if (pathname === '/cdn-build-id.txt') {
+      const pause = pauseMarker;
+      pauseMarker = undefined;
+      return pause ? pause() : new Response(marker);
+    }
     if (pathname === '/edge/expired-jobs/v1/it/manifest.json') return new Response(null, { status: 404 });
     if (pathname === '/job-canon/releases/1001/manifest.json') return Response.json({ schemaVersion: 3 });
     if (pathname === '/job-canon/releases/1002/manifest.json') {
@@ -1344,6 +1350,29 @@ it('activates an exact historical redirect only once the CDN marker and current 
     expect(response.status).toBe(301);
     expect(response.headers.get('location')).toBe(target + '?from=original');
     expect(sourceRequests).toBe(previousSourceRequests);
+
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    resetJobRecoveryMemosForTests();
+    const started = Promise.withResolvers<void>();
+    const refreshed = Promise.withResolvers<Response>();
+    pauseMarker = () => {
+      started.resolve();
+      return refreshed.promise;
+    };
+    const get = request(source + '?from=get');
+    await started.promise;
+    const head = worker.fetch(new Request(APEX + source + '?from=head', { method: 'HEAD' }), {}, ctx);
+    await vi.advanceTimersByTimeAsync(0);
+    refreshed.resolve(new Response(buildId));
+    await vi.advanceTimersByTimeAsync(50);
+    const [getResponse, headResponse] = await Promise.all([get, head]);
+    vi.useRealTimers();
+    expect(getResponse.status).toBe(301);
+    expect(getResponse.headers.get('location')).toBe(target + '?from=get');
+    expect(headResponse.status).toBe(301);
+    expect(headResponse.headers.get('location')).toBe(target + '?from=head');
+    expect(sourceRequests).toBe(previousSourceRequests);
+
     const beforeFuture = v2Requests;
     expect((await request(futureSource)).status).toBe(200);
     expect(v2Requests).toBe(beforeFuture);

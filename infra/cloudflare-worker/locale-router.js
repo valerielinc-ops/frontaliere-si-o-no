@@ -1200,25 +1200,36 @@ async function fetchJobCanonBuildId(outerSignal) {
 }
 const JOB_RECOVERY_MARKER_TTL_MS = 30_000;
 const JOB_RECOVERY_MARKER_FAILURE_TTL_MS = 5_000;
+const JOB_RECOVERY_MARKER_WAIT_STEP_MS = 50;
 let jobRecoveryMarkerMemo;
 let jobRecoveryMarkerRefresh;
 
 async function fetchJobRecoveryMarker(requestState) {
   const startedAt = Date.now();
   if (jobRecoveryMarkerMemo?.expiresAt > startedAt) return jobRecoveryMarkerMemo.marker;
-  // Keep I/O in the request that started it. An isolate-wide fetch promise
-  // can outlive its owner when Cloudflare cancels the request.
-  if (jobRecoveryMarkerRefresh?.expiresAt > startedAt) {
-    return { kind: 'unavailable', reason: 'refresh-in-progress' };
+  const pending = jobRecoveryMarkerRefresh;
+  if (pending?.expiresAt > startedAt) {
+    // Wait on a timer owned by this request, and share only the settled marker.
+    // Cloudflare can cancel the request context that owns the refresh fetch.
+    while (!pending.marker && jobRecoveryMarkerRefresh === pending && Date.now() < pending.waitUntil) {
+      const delay = Math.min(JOB_RECOVERY_MARKER_WAIT_STEP_MS, pending.waitUntil - Date.now());
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+    return pending.marker ?? { kind: 'unavailable', reason: 'refresh-in-progress' };
   }
   // The lease also expires if the owning request is cancelled before settling.
-  const refresh = { expiresAt: startedAt + JOB_RECOVERY_MARKER_FAILURE_TTL_MS };
+  const refresh = {
+    expiresAt: startedAt + JOB_RECOVERY_MARKER_FAILURE_TTL_MS,
+    waitUntil: startedAt + MAP_FETCH_TIMEOUT_MS + JOB_RECOVERY_MARKER_WAIT_STEP_MS,
+    marker: undefined,
+  };
   jobRecoveryMarkerRefresh = refresh;
   const marker = await fetchJobCanonBuildId();
   if (jobRecoveryMarkerRefresh === refresh) {
     const expiresAt = marker.kind === 'available'
       ? startedAt + JOB_RECOVERY_MARKER_TTL_MS
       : Date.now() + JOB_RECOVERY_MARKER_FAILURE_TTL_MS;
+    refresh.marker = marker;
     jobRecoveryMarkerMemo = { marker, expiresAt };
     if (marker.kind === 'unavailable') requestState.markerFailureMemo = jobRecoveryMarkerMemo;
     jobRecoveryMarkerRefresh = undefined;
