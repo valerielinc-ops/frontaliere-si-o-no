@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T16:26:50.940Z",
+  "updatedAt": "2026-12-29T16:28:26.984Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -988885,12 +988885,12 @@
     },
     "kobot-personal@gossau-sg": {
       "key": "kobot-personal@gossau-sg",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.559Z",
-      "updatedAt": "2026-12-28T15:12:17.107Z",
+      "updatedAt": "2026-12-29T16:28:26.902Z",
       "name": "Kobot Personal GmbH",
       "city": "Gossau SG",
       "zip": "9200",
@@ -989667,7 +989667,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "23864",
-      "promotionBranch": "prospector/promote-2026-12-28"
+      "promotionBranch": "prospector/promote-2026-12-28",
+      "promotedAt": "2026-12-28T18:42:46Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-29T10:54:23.649Z",
+      "firstCrawlerJobCount": 91
     },
     "kobot.ch": {
       "key": "kobot.ch",
@@ -1615599,7 +1615605,7 @@
         "web"
       ],
       "firstSeenAt": "2026-10-19T21:46:32.730Z",
-      "updatedAt": "2026-12-28T15:08:33.587Z",
+      "updatedAt": "2026-12-29T16:28:26.902Z",
       "name": "sintio",
       "domain": "sintio.ch",
       "careersUrl": "https://join.com/companies/sintio/16868238-technische-r-verkaufsberater-in-und-projektleiter-in-e-mobility",
@@ -1615820,7 +1615826,7 @@
       "firstCrawlerOutputStatus": "empty",
       "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": "2026-12-28T10:55:09.135Z",
+      "firstCrawlerOutputAt": "2026-12-29T10:54:37.797Z",
       "firstCrawlerJobCount": 0,
       "firstCrawlerOutputAttentionAt": "2026-11-04T13:55:58.168Z"
     },
@@ -1667885,12 +1667891,12 @@
     },
     "stellenprofis-zurich@zurich": {
       "key": "stellenprofis-zurich@zurich",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:25:27.644Z",
-      "updatedAt": "2026-12-28T15:12:17.108Z",
+      "updatedAt": "2026-12-29T16:28:26.903Z",
       "name": "Stellenprofis Zürich AG",
       "city": "Zürich",
       "zip": "8050",
@@ -1668593,7 +1668599,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "23864",
-      "promotionBranch": "prospector/promote-2026-12-28"
+      "promotionBranch": "prospector/promote-2026-12-28",
+      "promotedAt": "2026-12-28T18:42:46Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-29T10:48:19.287Z",
+      "firstCrawlerJobCount": 36
     },
     "stellentreff-winterthur@winterthur": {
       "key": "stellentreff-winterthur@winterthur",
@@ -2684185,12 +2684197,12 @@
     },
     "vistoria@dietikon": {
       "key": "vistoria@dietikon",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-19T09:24:38.980Z",
-      "updatedAt": "2026-12-28T15:12:17.108Z",
+      "updatedAt": "2026-12-29T16:28:26.903Z",
       "name": "Vistoria Group",
       "secoEmployerName": "Vistoria Group",
       "secoEmployerClassification": "direct",
@@ -2684475,7 +2684487,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "23864",
-      "promotionBranch": "prospector/promote-2026-12-28"
+      "promotionBranch": "prospector/promote-2026-12-28",
+      "promotedAt": "2026-12-28T18:42:46Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-29T10:36:13.194Z",
+      "firstCrawlerJobCount": 1
     },
     "rivero": {
       "key": "rivero",
