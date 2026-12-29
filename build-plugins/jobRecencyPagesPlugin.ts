@@ -223,6 +223,26 @@ const ADDED_JOBS_COPY: Record<JobLandingLocale, { heading: string; note: string 
   },
 };
 
+/** The same 72-hour list, for workplaces outside Ticino. */
+const ADDED_OTHER_CANTONS_COPY: Record<JobLandingLocale, { heading: string; note: string }> = {
+  it: {
+    heading: 'Aggiunti di recente in altri cantoni',
+    note: 'Annunci con luogo di lavoro fuori dal Ticino, trovati nelle ultime 72 ore.',
+  },
+  en: {
+    heading: 'Recently added in other cantons',
+    note: 'Openings located outside Ticino that we found in the last 72 hours.',
+  },
+  de: {
+    heading: 'Kürzlich in anderen Kantonen hinzugefügt',
+    note: 'Stellen mit Arbeitsort ausserhalb des Tessins, die wir in den letzten 72 Stunden gefunden haben.',
+  },
+  fr: {
+    heading: 'Récemment ajoutées dans d’autres cantons',
+    note: 'Offres situées hors du Tessin, trouvées ces 72 dernières heures.',
+  },
+};
+
 /** Heading and note of the separate list of window jobs located outside Ticino. */
 const OTHER_CANTONS_COPY: Record<JobLandingLocale, { heading: string; note: string }> = {
   it: {
@@ -476,6 +496,12 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             BASE_URL,
             { marker: 'data-recency-added-jobs', note: ADDED_JOBS_COPY[locale].note },
           );
+          const addedOtherCantonsHtml = renderRecencyCompactListHtml(
+            model.addedOtherCantonJobs,
+            ADDED_OTHER_CANTONS_COPY[locale].heading,
+            BASE_URL,
+            { marker: 'data-recency-added-other-cantons', note: ADDED_OTHER_CANTONS_COPY[locale].note },
+          );
 
           const otherCantonsHtml = renderRecencyCompactListHtml(
             model.otherCantonJobs,
@@ -573,7 +599,7 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
           // variant x locale combo emits regardless of job count, so the
           // robots tag must be computed per-render from the actual assembled
           // body content instead of assumed indexable.
-          const recencyBodyHtml = `${jobsHtml}${allJobsHtml}${addedJobsHtml}${otherCantonsHtml}${proseHtml}${faqHtml}${commuterContextHtml}`;
+          const recencyBodyHtml = `${jobsHtml}${allJobsHtml}${addedJobsHtml}${otherCantonsHtml}${addedOtherCantonsHtml}${proseHtml}${faqHtml}${commuterContextHtml}`;
           const recencyRobotsTag = robotsMetaEnhancedForContent(recencyBodyHtml);
 
           const html = `<!doctype html>
@@ -648,6 +674,7 @@ ${alternates}
       ${allJobsHtml}
       ${addedJobsHtml}
       ${otherCantonsHtml}
+      ${addedOtherCantonsHtml}
       ${proseHtml}
       ${faqHtml}
       ${commuterContextHtml}
