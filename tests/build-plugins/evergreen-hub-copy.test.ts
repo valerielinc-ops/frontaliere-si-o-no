@@ -30,7 +30,7 @@ it.each(buildDates)('emits evergreen comparison copy and retains source years on
       const html = readFileSync(path.join(root, 'dist', route, 'index.html'), 'utf8');
       const dom = new JSDOM(html);
       try {
-        const doc = dom.window.document;
+        const doc: Document = dom.window.document;
         const captions = Array.from(doc.querySelectorAll('caption'), (caption) => caption.textContent);
         expect(doc.title).not.toMatch(/202[67]/);
         expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).not.toMatch(/202[67]/);
