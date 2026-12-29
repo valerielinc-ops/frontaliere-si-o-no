@@ -2203,38 +2203,40 @@ export function filterAndDedupeCandidates(all: CandidateEntry[]): CandidateEntry
   return Array.from(bySlug.values());
 }
 
-const BRACKET_PAIRS = [['(', ')'], ['[', ']']] as const;
+const CLOSING_BRACKET: Readonly<Record<string, string>> = { '(': ')', '[': ']' };
 
 /**
  * Harvested terms are cut on token boundaries, so one in 65 starts or ends
  * inside a bracket: "Senior physician (80%", "Infirmière diplômée a)". Close
- * an opened bracket, drop an empty one and drop the orphan closing side.
+ * an opened bracket before the one around it closes, drop an empty one and
+ * drop the orphan closing side.
  */
 export function balanceBrackets(term: string): string {
-  let out = term;
-  for (const [open, close] of BRACKET_PAIRS) {
-    for (let at = unpairedBracket(out, open, close); at >= 0; at = unpairedBracket(out, open, close)) {
-      if (out[at] === close) {
-        out = `${out.slice(0, at).replace(/\s\p{L}{1,2}$/u, '')}${out.slice(at + 1)}`;
-        continue;
-      }
-      const inside = out.slice(at + 1);
-      out = !inside.trim() || /^\s/.test(inside)
-        ? `${out.slice(0, at)}${inside}`
-        : `${out}${close}`;
-    }
-  }
-  return out.replace(/\s+/g, ' ').trim();
-}
-
-/** Index of the first closing bracket without its opening one, else of the last opening one left open, else -1. */
-function unpairedBracket(text: string, open: string, close: string): number {
+  let out = '';
   const opened: number[] = [];
-  for (let i = 0; i < text.length; i += 1) {
-    if (text[i] === open) opened.push(i);
-    else if (text[i] === close && opened.pop() === undefined) return i;
+  const closeInnermost = (): void => {
+    const at = opened.pop()!;
+    const inside = out.slice(at + 1);
+    out = !inside.trim() || /^\s/.test(inside)
+      ? `${out.slice(0, at)}${inside}`
+      : `${out.trimEnd()}${CLOSING_BRACKET[out[at]]}`;
+  };
+  for (const char of term) {
+    if (CLOSING_BRACKET[char]) opened.push(out.length);
+    if (char !== ')' && char !== ']') {
+      out += char;
+      continue;
+    }
+    if (!opened.some((at) => CLOSING_BRACKET[out[at]] === char)) {
+      out = out.replace(/\s\p{L}{1,2}$/u, '');
+      continue;
+    }
+    while (CLOSING_BRACKET[out[opened.at(-1)!]] !== char) closeInnermost();
+    opened.pop();
+    out += char;
   }
-  return opened.at(-1) ?? -1;
+  while (opened.length) closeInnermost();
+  return out.replace(/\s+/g, ' ').trim();
 }
 
 /**

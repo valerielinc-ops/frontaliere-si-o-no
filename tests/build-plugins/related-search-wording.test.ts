@@ -54,6 +54,12 @@ describe('related search wording', () => {
     ['Pflegefachperson (HF) 80%) Bern', 'Pflegefachperson (HF) 80% Bern'],
     ['Cuoco) (stagione', 'Cuoco (stagione)'],
     ['Verkäufer (m/w (80%', 'Verkäufer (m/w (80%))'],
+    ['Role (80% [remote)', 'Role (80% [remote])'],
+    ['Role [80% (remote]', 'Role [80% (remote)]'],
+    ['Role (80% [remote', 'Role (80% [remote])'],
+    ['Role (80% [ )', 'Role (80% )'],
+    ['Role (team [A])', 'Role (team [A])'],
+    ['Role (team] 80%)', 'Role (team 80%)'],
     ['Data Center Technician', 'Data Center Technician'],
   ])('shows balanced brackets: %s', (raw, shown) => {
     expect(balanceBrackets(raw)).toBe(shown);
