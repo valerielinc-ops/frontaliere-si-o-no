@@ -14,7 +14,7 @@ const LEAFLET_LANGUAGE: Record<string, string> = { it: 'i', en: 'e', de: 'd', fr
 
 const SWISS_NOTES: Record<ParentalLeaveType, string[]> = {
  maternity: ['leave.ch.maternity.note1', 'leave.ch.maternity.note2', 'leave.ch.maternity.note3'],
- paternity: ['leave.ch.paternity.note1', 'leave.ch.paternity.note2'],
+ paternity: ['leave.ch.paternity.note1', 'leave.ch.paternity.note2', 'leave.ch.paternity.note3'],
 };
 const INPS_NOTES: Record<ParentalLeaveType, string[]> = {
  maternity: ['leave.inps.note1', 'leave.inps.note3', 'leave.inps.note2', 'leave.inps.note4'],

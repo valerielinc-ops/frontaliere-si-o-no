@@ -3276,15 +3276,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quale congedo maternità spetta a una frontaliera in Svizzera?": {
  en: {
  q: "What maternity leave is a female cross-border worker entitled to in Switzerland?",
- a: "With a Swiss contract you get 14 weeks of leave from the day of the birth and an allowance of 80% of your previous average income, at most 220 francs a day for 98 days. You reach the maximum with a gross income of 8,250 francs a month. You must have been insured with the AHV/AVS for the nine months before the birth and have worked for at least five of them: periods in Italy and other EU countries count too. Your contract or collective agreement may provide more."
+ a: "With a Swiss contract you get 14 weeks of leave from the day of the birth and an allowance of 80% of your previous average income, at most 220 francs a day for 98 days. You reach the maximum with a gross income of 8,250 francs a month. You must have been insured with the AHV/AVS for the nine months before the birth and have worked for at least five of them: periods in Italy and other EU countries count too. For a premature birth, 6 months of insurance are enough before the seventh month of pregnancy, 7 before the eighth and 8 before the ninth. Your contract or collective agreement may provide more."
  },
  de: {
  q: "Welchen Mutterschaftsurlaub hat eine Grenzgängerin in der Schweiz?",
- a: "Mit einem Schweizer Vertrag haben Sie ab dem Tag der Geburt 14 Wochen Urlaub und eine Entschädigung von 80 % des bisherigen Durchschnittseinkommens, höchstens 220 Franken pro Tag während 98 Tagen. Das Maximum erreichen Sie mit 8'250 Franken brutto im Monat. Sie müssen in den neun Monaten vor der Geburt bei der AHV versichert gewesen sein und davon mindestens fünf Monate gearbeitet haben: Zeiten in Italien und anderen EU-Staaten zählen mit. Vertrag oder GAV können mehr vorsehen."
+ a: "Mit einem Schweizer Vertrag haben Sie ab dem Tag der Geburt 14 Wochen Urlaub und eine Entschädigung von 80 % des bisherigen Durchschnittseinkommens, höchstens 220 Franken pro Tag während 98 Tagen. Das Maximum erreichen Sie mit 8'250 Franken brutto im Monat. Sie müssen in den neun Monaten vor der Geburt bei der AHV versichert gewesen sein und davon mindestens fünf Monate gearbeitet haben: Zeiten in Italien und anderen EU-Staaten zählen mit. Bei einer Frühgeburt genügen 6 Versicherungsmonate vor dem siebten Schwangerschaftsmonat, 7 vor dem achten und 8 vor dem neunten. Vertrag oder GAV können mehr vorsehen."
  },
  fr: {
  q: "À quel congé maternité une frontalière a-t-elle droit en Suisse ?",
- a: "Avec un contrat suisse, vous avez droit à 14 semaines de congé dès le jour de l'accouchement et à une allocation de 80 % du revenu moyen précédent, au plus 220 francs par jour pendant 98 jours. Le maximum est atteint avec 8 250 francs bruts par mois. Il faut avoir été assurée à l'AVS pendant les neuf mois avant l'accouchement et avoir travaillé au moins cinq de ces mois : les périodes en Italie et dans les autres États de l'UE comptent aussi. Le contrat ou la CCT peut prévoir davantage."
+ a: "Avec un contrat suisse, vous avez droit à 14 semaines de congé dès le jour de l'accouchement et à une allocation de 80 % du revenu moyen précédent, au plus 220 francs par jour pendant 98 jours. Le maximum est atteint avec 8 250 francs bruts par mois. Il faut avoir été assurée à l'AVS pendant les neuf mois avant l'accouchement et avoir travaillé au moins cinq de ces mois : les périodes en Italie et dans les autres États de l'UE comptent aussi. En cas d'accouchement prématuré, 6 mois d'assurance suffisent avant le septième mois de grossesse, 7 avant le huitième et 8 avant le neuvième. Le contrat ou la CCT peut prévoir davantage."
  }
  },
 
