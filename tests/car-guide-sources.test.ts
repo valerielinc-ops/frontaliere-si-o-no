@@ -41,7 +41,7 @@ describe('guida al trasferimento dell’auto: solo ciò che dicono le autorità'
     expect(html).toContain(`https://www.bazg.admin.ch/${locale}/`);
     expect(html).not.toMatch(/TODO|undefined/);
     // Cifre pubblicate in passato senza fonte.
-    expect(html).not.toMatch(/2[.,'’ ]?500|5[.,'’ ]?000|4\s?[–-]\s?8|1\s?[–-]\s?3/);
+    expect(html).not.toMatch(/2[.,'’ ]?500|5[.,'’ ]?000(?! km)|4\s?[–-]\s?8|1\s?[–-]\s?3/);
   });
 
   it.each(LOCALES)('%s: nessun tempo di attesa inventato per collaudo e targhe', (locale) => {
@@ -81,6 +81,14 @@ describe('guida al trasferimento dell’auto: solo ciò che dicono le autorità'
     const purchase = faqAnswer('trasporti-dogana-acquisto-auto-ch', locale);
     expect(purchase).toContain('1186/2009');
     expect(purchase).not.toMatch(/150\s?[–-]\s?800|6[.,'’  ]?000 km|AIRE/);
+  });
+
+  it.each(LOCALES)('%s: condizioni delle masserizie e attestato CO₂', (locale) => {
+    const text = renderCarTransferEditorial(locale).join('\n');
+    // Modulo 18.44: uso personale all'estero prima del trasferimento, che continua in Svizzera.
+    expect(text).toMatch({ it: /usata tu all’estero.*continuerai/, en: /yourself abroad.*keep using/, de: /im Ausland selbst benutzt.*weiter benutzen/, fr: /vous-même à l’étranger.*continuerez/ }[locale]);
+    // Sezione della circolazione: richiesto per le auto nuove o quasi nuove.
+    expect(text).toMatch(/5[,’]?000 km[^.]*CO₂/);
   });
 
   it.each(LOCALES)('%s: con il permesso G nessun «modulo 15.20»', (locale) => {

@@ -843,7 +843,7 @@ const frGuide: Record<string, string> = {
  'carTransfer.registration.mfk4': 'État général du véhicule, carrosserie et châssis',
  'carTransfer.registration.docsTitle': 'Documents nécessaires pour l\'immatriculation',
  'carTransfer.registration.doc1': 'Document douanier (formulaire 13.20A délivré par la douane)',
- 'carTransfer.registration.doc2': 'Carte grise italienne originale et certificat de conformité (COC)',
+ 'carTransfer.registration.doc2': 'Carte grise italienne originale et certificat de conformité (COC) ; pour une voiture neuve ou presque neuve, aussi l\'attestation des émissions de CO₂',
  'carTransfer.registration.doc3': 'Attestation d\'assurance RC suisse',
  'carTransfer.registration.doc4': 'Permis de séjour suisse (permis B)',
  'carTransfer.registration.doc5': 'Rapport d\'expertise MFK réussi',

@@ -843,7 +843,7 @@ const enGuide: Record<string, string> = {
  'carTransfer.registration.mfk4': 'Overall vehicle condition, bodywork and chassis',
  'carTransfer.registration.docsTitle': 'Documents required for registration',
  'carTransfer.registration.doc1': 'Customs document (form 13.20A issued by customs)',
- 'carTransfer.registration.doc2': 'Original Italian registration document and certificate of conformity (COC)',
+ 'carTransfer.registration.doc2': 'Original Italian registration document and certificate of conformity (COC); for a new or nearly new car also the CO₂ emissions attestation',
  'carTransfer.registration.doc3': 'Swiss liability insurance certificate',
  'carTransfer.registration.doc4': 'Swiss residence permit (B permit)',
  'carTransfer.registration.doc5': 'Passed MFK inspection report',

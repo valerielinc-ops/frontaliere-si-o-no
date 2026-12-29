@@ -866,7 +866,7 @@ const translations: Record<string, string> = {
  'carTransfer.registration.mfk4': 'Stato generale del veicolo, carrozzeria e telaio',
  'carTransfer.registration.docsTitle': 'Documenti necessari per l\'immatricolazione',
  'carTransfer.registration.doc1': 'Documento doganale (modulo 13.20A rilasciato dalla dogana)',
- 'carTransfer.registration.doc2': 'Carta di circolazione italiana originale e certificato di conformità (COC)',
+ 'carTransfer.registration.doc2': 'Carta di circolazione italiana originale e certificato di conformità (COC); per un\'auto nuova o quasi nuova anche l\'attestato sulle emissioni di CO₂',
  'carTransfer.registration.doc3': 'Attestato di assicurazione svizzera RC',
  'carTransfer.registration.doc4': 'Permesso di dimora svizzero (permesso B)',
  'carTransfer.registration.doc5': 'Rapporto di perizia MFK superato',

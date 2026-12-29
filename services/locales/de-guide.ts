@@ -843,7 +843,7 @@ const deGuide: Record<string, string> = {
  'carTransfer.registration.mfk4': 'Allgemeiner Fahrzeugzustand, Karosserie und Fahrgestell',
  'carTransfer.registration.docsTitle': 'Dokumente für die Immatrikulation',
  'carTransfer.registration.doc1': 'Zolldokument (Formular 13.20A vom Zoll)',
- 'carTransfer.registration.doc2': 'Italienischer Fahrzeugausweis im Original und Konformitätsbescheinigung (COC)',
+ 'carTransfer.registration.doc2': 'Italienischer Fahrzeugausweis im Original und Konformitätsbescheinigung (COC); bei einem neuen oder fast neuen Auto auch die Bescheinigung der CO₂-Emissionen',
  'carTransfer.registration.doc3': 'Schweizer Haftpflichtversicherungsbescheinigung',
  'carTransfer.registration.doc4': 'Schweizer Aufenthaltsbewilligung (Ausweis B)',
  'carTransfer.registration.doc5': 'Bestandene MFK-Prüfung',

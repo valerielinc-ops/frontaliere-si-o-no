@@ -5,7 +5,8 @@
  *
  * Read on 2026-12-29:
  *  - Swiss customs (UDSC/BAZG), use of an uncleared vehicle and household
- *    effects: forms 15.30 and 18.44, the six-month rule, the one-year plates
+ *    effects: forms 15.30 and 18.44 with its declaration of personal use, the
+ *    six-month rule, the one-year plates
  *    deadline;
  *  - Ticino road traffic office, importing a vehicle: steps, documents and the
  *    CHF 50 / 40 / 30 fees. It publishes no waiting time for the inspection;
@@ -53,8 +54,8 @@ const COPY: Record<Locale, Copy> = {
     moveTitle: 'Trasferisci la residenza in Ticino: i passaggi',
     steps: [
       ['Assicurazione', 'Chiedi a una compagnia svizzera l’attestato di responsabilità civile: vale 30 giorni dall’emissione.'],
-      ['Dogana', 'Dichiara l’auto al primo passaggio del confine. Se l’hai usata per almeno sei mesi puoi importarla come masserizia di trasloco con il modulo 18.44; altrimenti il modulo 15.30 permette di usarla senza sdoganarla per al massimo due anni dal trasferimento. La dogana rilascia il rapporto di perizia 13.20A.'],
-      ['Collaudo', 'È obbligatorio per ogni veicolo importato. Si chiede online quando hai il rapporto 13.20A, la decisione della dogana e il certificato di conformità (COC). La data dipende dai posti liberi: il Cantone non pubblica tempi di attesa.'],
+      ['Dogana', 'Dichiara l’auto al primo passaggio del confine. Puoi importarla come masserizia di trasloco, con il modulo 18.44, se prima del trasferimento l’hai usata tu all’estero per almeno sei mesi e continuerai a usarla in Svizzera; altrimenti il modulo 15.30 permette di usarla senza sdoganarla per al massimo due anni dal trasferimento. La dogana rilascia il rapporto di perizia 13.20A.'],
+      ['Collaudo', 'È obbligatorio per ogni veicolo importato. Si chiede online quando hai il rapporto 13.20A, la decisione della dogana e il certificato di conformità (COC). Se l’auto è nuova o è stata immatricolata per la prima volta da meno di sei mesi quando la sdogani, oppure da sei a dodici mesi e con meno di 5000 km, serve anche l’attestato sulle emissioni di CO₂. La data dipende dai posti liberi: il Cantone non pubblica tempi di attesa.'],
       ['Targhe', 'Superato il collaudo, porta allo sportello il permesso, l’attestato di assicurazione, il rapporto 13.20A, la bolla doganale, le targhe e il libretto italiani, che vengono ritirati. Le targhe svizzere vanno chieste entro un anno dal trasferimento.'],
       ['Patente', 'Converti la patente italiana entro 12 mesi dal trasferimento della residenza.'],
     ],
@@ -89,8 +90,8 @@ const COPY: Record<Locale, Copy> = {
     moveTitle: 'Moving your residence to Ticino: the steps',
     steps: [
       ['Insurance', 'Ask a Swiss insurer for the liability insurance certificate: it is valid for 30 days from issue.'],
-      ['Customs', 'Declare the car the first time you cross the border. If you have used it for at least six months you can import it as household effects with form 18.44; otherwise form 15.30 lets you use it uncleared for up to two years after the move. Customs issues the 13.20A assessment report.'],
-      ['Inspection', 'It is mandatory for every imported vehicle. You book it online once you have the 13.20A report, the customs decision and the certificate of conformity (COC). The date depends on free slots: the canton publishes no waiting times.'],
+      ['Customs', 'Declare the car the first time you cross the border. You can import it as household effects, with form 18.44, if you used it yourself abroad for at least six months before the move and will keep using it in Switzerland; otherwise form 15.30 lets you use it uncleared for up to two years after the move. Customs issues the 13.20A assessment report.'],
+      ['Inspection', 'It is mandatory for every imported vehicle. You book it online once you have the 13.20A report, the customs decision and the certificate of conformity (COC). If the car is new, or was first registered less than six months before customs clearance, or six to twelve months before with under 5,000 km, you also need the CO₂ emissions attestation. The date depends on free slots: the canton publishes no waiting times.'],
       ['Plates', 'After passing the inspection, take your permit, insurance certificate, 13.20A report, customs receipt and the Italian plates and registration document to the counter; the Italian ones are withdrawn. Swiss plates must be requested within one year of the move.'],
       ['Driving licence', 'Exchange your Italian licence within 12 months of moving your residence.'],
     ],
@@ -125,8 +126,8 @@ const COPY: Record<Locale, Copy> = {
     moveTitle: 'Umzug ins Tessin: die Schritte',
     steps: [
       ['Versicherung', 'Verlangen Sie bei einer Schweizer Gesellschaft den Nachweis der Haftpflichtversicherung: Er gilt 30 Tage ab Ausstellung.'],
-      ['Zoll', 'Melden Sie das Auto beim ersten Grenzübertritt an. Haben Sie es mindestens sechs Monate benutzt, können Sie es mit dem Formular 18.44 als Übersiedlungsgut einführen; sonst erlaubt das Formular 15.30 die unverzollte Benutzung während höchstens zwei Jahren nach dem Umzug. Der Zoll stellt den Prüfungsbericht 13.20A aus.'],
-      ['Fahrzeugprüfung', 'Sie ist für jedes eingeführte Fahrzeug Pflicht. Den Termin beantragen Sie online, sobald Sie den Bericht 13.20A, den Zollentscheid und die Übereinstimmungsbescheinigung (COC) haben. Das Datum hängt von den freien Plätzen ab: Der Kanton veröffentlicht keine Wartezeiten.'],
+      ['Zoll', 'Melden Sie das Auto beim ersten Grenzübertritt an. Als Übersiedlungsgut, mit dem Formular 18.44, können Sie es einführen, wenn Sie es vor dem Umzug mindestens sechs Monate im Ausland selbst benutzt haben und in der Schweiz weiter benutzen; sonst erlaubt das Formular 15.30 die unverzollte Benutzung während höchstens zwei Jahren nach dem Umzug. Der Zoll stellt den Prüfungsbericht 13.20A aus.'],
+      ['Fahrzeugprüfung', 'Sie ist für jedes eingeführte Fahrzeug Pflicht. Den Termin beantragen Sie online, sobald Sie den Bericht 13.20A, den Zollentscheid und die Übereinstimmungsbescheinigung (COC) haben. Ist das Auto neu oder wurde es weniger als sechs Monate vor der Verzollung erstmals zugelassen, oder sechs bis zwölf Monate davor mit weniger als 5000 km, braucht es auch die Bescheinigung der CO₂-Emissionen. Das Datum hängt von den freien Plätzen ab: Der Kanton veröffentlicht keine Wartezeiten.'],
       ['Kontrollschilder', 'Nach bestandener Prüfung bringen Sie Ausweis, Versicherungsnachweis, Bericht 13.20A und Zollquittung an den Schalter, dazu die italienischen Schilder und Papiere, die eingezogen werden. Schweizer Schilder sind innert eines Jahres nach dem Umzug zu beantragen.'],
       ['Führerausweis', 'Tauschen Sie den italienischen Führerausweis innert 12 Monaten nach dem Wohnsitzwechsel um.'],
     ],
@@ -161,8 +162,8 @@ const COPY: Record<Locale, Copy> = {
     moveTitle: 'Vous transférez votre domicile au Tessin : les étapes',
     steps: [
       ['Assurance', 'Demandez à une compagnie suisse l’attestation de responsabilité civile : elle est valable 30 jours dès son émission.'],
-      ['Douane', 'Déclarez la voiture au premier passage de la frontière. Si vous l’avez utilisée au moins six mois, vous pouvez l’importer comme effet de déménagement avec le formulaire 18.44 ; sinon, le formulaire 15.30 permet de l’utiliser sans la dédouaner pendant deux ans au plus après le déménagement. La douane délivre le rapport d’expertise 13.20A.'],
-      ['Expertise', 'Elle est obligatoire pour tout véhicule importé. Elle se demande en ligne dès que vous avez le rapport 13.20A, la décision de la douane et le certificat de conformité (COC). La date dépend des places libres : le canton ne publie pas de délais d’attente.'],
+      ['Douane', 'Déclarez la voiture au premier passage de la frontière. Vous pouvez l’importer comme effet de déménagement, avec le formulaire 18.44, si vous l’avez utilisée vous-même à l’étranger au moins six mois avant le déménagement et continuerez à l’utiliser en Suisse ; sinon, le formulaire 15.30 permet de l’utiliser sans la dédouaner pendant deux ans au plus après le déménagement. La douane délivre le rapport d’expertise 13.20A.'],
+      ['Expertise', 'Elle est obligatoire pour tout véhicule importé. Elle se demande en ligne dès que vous avez le rapport 13.20A, la décision de la douane et le certificat de conformité (COC). Si la voiture est neuve ou a été immatriculée pour la première fois moins de six mois avant le dédouanement, ou de six à douze mois avant avec moins de 5000 km, il faut aussi l’attestation des émissions de CO₂. La date dépend des places libres : le canton ne publie pas de délais d’attente.'],
       ['Plaques', 'Une fois l’expertise réussie, apportez au guichet votre permis, l’attestation d’assurance, le rapport 13.20A, la quittance de douane, ainsi que les plaques et la carte grise italiennes, qui sont retirées. Les plaques suisses se demandent dans l’année qui suit le déménagement.'],
       ['Permis de conduire', 'Échangez le permis italien dans les 12 mois qui suivent le transfert de domicile.'],
     ],
