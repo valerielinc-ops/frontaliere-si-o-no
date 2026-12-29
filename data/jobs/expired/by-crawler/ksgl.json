@@ -2030,7 +2030,8 @@
         "dipl-expertin-experte-nds-hf-notfallpflege-e-o-dipl-pflegefachfrau-mann-hf-notfall-kantonsspital-glarus-ksgl-d220b38f",
         "dipl-expertin-experte-nds-hf-notfallpflege-und-oder-dipl-pflegefachfrau-mann-hf-notfall-747e59dd",
         "dipl-expertin-experte-nds-hf-notfallpflege-e-o-dipl-pflegefachfrau-mann-hf-notfall-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expertin-experte-nds-hf-notfallpflege-und-oder-dipl-pflegefachfrau-mann-hf-notfall"
+        "dipl-expertin-experte-nds-hf-notfallpflege-und-oder-dipl-pflegefachfrau-mann-hf-notfall",
+        "esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl"
       ],
       "en": [
         "dipl-expertin-experte-nds-hf-notfallpflege-und-oder-dipl-pflegefachfrau-mann-hf-notfall-ee5da7dc",
@@ -2218,7 +2219,34 @@
         "dipl-expertin-experte-nds-hf-notfallpflege-und-oder-dipl-pflegefachfrau-mann-hf-notfall": "GL",
         "diplome-e-en-soins-infirmiers-d-urgence-nds-hf-et-ou-diplome-e-en-soins-infirmiers-hf-d-urgence-kantonsspital-glarus": "GL"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "path": "/cerca-lavoro-ticino/esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "path": "/en/find-jobs-glarus/esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "canton": "GL"
+      },
+      {
+        "locale": "de",
+        "slug": "esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "path": "/de/jobs-in-glarus/esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "canton": "GL"
+      },
+      {
+        "locale": "fr",
+        "slug": "esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "path": "/fr/trouver-emploi-glaris/esperto-a-diplomato-a-nds-hf-in-cure-d-urgenza-e-o-infermiere-a-sss-di-emergenza-urgenza-kantonsspital-glarus-ksgl",
+        "canton": "GL"
+      }
+    ],
+    "id": "ksgl-36c6c321cdd1"
   },
   {
     "slug": "capo-dipartimento-dei-servizi-medici-membro-del-consiglio-direttivo-kantonsspital-glarus-ksgl-glarus",

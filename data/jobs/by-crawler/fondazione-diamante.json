@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondazione-diamante",
-  "assembledAt": "2026-12-29T09:13:01.651Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-29T21:12:58.035Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "fondazione-diamante-cameriera-e-100-23",
@@ -19,7 +19,7 @@
       "companyDomain": "f-diamante.ch",
       "source": "Fondazione Diamante (candidature.f-diamante.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:58.201Z",
+      "crawledAt": "2026-12-29T21:12:54.719Z",
       "title": "CAMERIERA/E (100%)",
       "titleByLocale": {
         "it": "CAMERIERA/E (100%)",
@@ -59,10 +59,9 @@
       "postingDateSource": "reported",
       "validThrough": "2027-01-15T23:59:59.999Z",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T09:12:58.201Z",
       "salaryMin": 54500,
       "salaryMax": 87500,
       "salarySource": "estimated",
@@ -77,8 +76,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T09:12:58.201Z"
+      "validThroughSource": "source"
     }
   ]
 }
