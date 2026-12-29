@@ -15,13 +15,12 @@
     "https://cms-berit-klinik.deployco.de/api/media/file/ausbildungsstelle_zur_dipl._pflegefachperson_hf__verk_rzt__65e531cb61.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_lehrstelle_fachperson_hotellerie_hauswirtschaft_efz_a3e30da3c2.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_leitung_fakturierung_100__87c105f729.pdf",
-    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_pflege__100___93b16a583f.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_sachbearbeiter_in_buchhaltung_100__2a77d201ff.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_mitarbeiter_in_hotellerie_50__b3d5298cba.pdf"
   ],
   "notes": "Dedicated Berit Klinik crawler parses the Next.js careers page and extracts descriptions from CMS-hosted Stelleninserat PDFs.",
-  "updatedAt": "2026-12-28T21:11:59.399Z",
+  "updatedAt": "2026-12-29T09:11:28.328Z",
   "seedMetaByUrl": {
     "https://cms-berit-klinik.deployco.de/api/media/file/ausbildungsstelle_zur_dipl._pflegefachperson_hf_dbd1e8bae0.pdf": {
       "location": "Speicher",
@@ -64,14 +63,6 @@
       "postingDateSource": "unknown"
     },
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_leitung_fakturierung_100__87c105f729.pdf": {
-      "location": "Speicher",
-      "canton": "AR",
-      "company": "Berit Klinik",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown"
-    },
-    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf": {
       "location": "Speicher",
       "canton": "AR",
       "company": "Berit Klinik",

@@ -4433,13 +4433,19 @@
     "expiredAt": "2026-11-17T09:22:37.347Z",
     "previousSlugsByLocale": {
       "it": [
-        "electricien-f-h-ehc-vd-morges-424e48b4"
+        "electricien-f-h-ehc-vd-morges-424e48b4",
+        "elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01"
       ],
       "en": [
-        "electricien-f-h-ehc-vd-morges-424e48b4"
+        "electricien-f-h-ehc-vd-morges-424e48b4",
+        "electricien-f-h-ehc-vd-morges-7b513c68"
       ],
       "de": [
-        "electricien-f-h-ehc-vd-morges-424e48b4"
+        "electricien-f-h-ehc-vd-morges-424e48b4",
+        "electricien-f-h-ehc-vd-morges-7b513c68"
+      ],
+      "fr": [
+        "electricien-f-h-ehc-vd-morges-7b513c68"
       ]
     },
     "postalCode": "1110",
@@ -4469,17 +4475,47 @@
         "elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-a5f2e9ef": "VD"
       },
       "fr": {
-        "electricien-f-h-ehc-vd-morges-424e48b4": "VD"
+        "electricien-f-h-ehc-vd-morges-424e48b4": "VD",
+        "electricien-f-h-ehc-vd-morges-7b513c68": "VD"
       },
       "en": {
         "electricien-f-h-ehc-vd-morges-424e48b4": "VD",
-        "electrician-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-e9dcbf68": "VD"
+        "electrician-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-e9dcbf68": "VD",
+        "electricien-f-h-ehc-vd-morges-7b513c68": "VD"
       },
       "de": {
         "electricien-f-h-ehc-vd-morges-424e48b4": "VD",
-        "elektriker-m-w-ensemble-hospitalier-de-la-cote-ehc-morges-8141ee42": "VD"
+        "elektriker-m-w-ensemble-hospitalier-de-la-cote-ehc-morges-8141ee42": "VD",
+        "electricien-f-h-ehc-vd-morges-7b513c68": "VD"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "path": "/cerca-lavoro-ticino/elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "path": "/en/find-jobs-vaud/elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "path": "/de/jobs-in-der-waadt/elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "path": "/fr/trouver-emploi-vaud/elettricita-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-13104e4c01",
+        "canton": "VD"
+      }
+    ],
+    "id": "ehc-vd-7a29309090a3"
   },
   {
     "slug": "segretario-amministrativo-m-f-ems-beausobre-park-ensemble-hospitalier-de-la-cote-ehc-morges",

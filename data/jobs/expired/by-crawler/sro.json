@@ -30,9 +30,9 @@
     "expiredAt": "2026-12-28T09:10:33.429Z",
     "previousSlugs": [
       "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal-eeb0969a",
+      "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e",
       "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal",
       "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal",
-      "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e",
       "senior-physician-mobile-acute-care-70-100-sro-ag-spital-region-oberaargau-langenthal",
       "medecin-principal-soins-actifs-mobiles-70-100-sro-ag-spital-region-oberaargau-langenthal"
     ],
@@ -40,23 +40,29 @@
       "it": [
         "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e",
         "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal-eeb0969a",
+        "senior-physician-mobile-acute-care-70-100-sro-ag-spital-region-oberaargau-langenthal",
+        "medecin-principal-soins-actifs-mobiles-70-100-sro-ag-spital-region-oberaargau-langenthal",
         "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal",
         "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "en": [
         "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal-eeb0969a",
         "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e",
+        "medecin-principal-soins-actifs-mobiles-70-100-sro-ag-spital-region-oberaargau-langenthal",
         "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal",
         "senior-physician-mobile-acute-care-70-100-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "fr": [
         "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal-eeb0969a",
         "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e",
+        "senior-physician-mobile-acute-care-70-100-sro-ag-spital-region-oberaargau-langenthal",
         "leitende-arztin-leitenden-arzt-mobile-akutbehandlung-70-100-sro-langenthal",
         "medecin-principal-soins-actifs-mobiles-70-100-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "de": [
-        "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e"
+        "medico-senior-cura-acuta-70-100-sro-ag-spital-region-oberaargau-langenthal-faa88d7e",
+        "senior-physician-mobile-acute-care-70-100-sro-ag-spital-region-oberaargau-langenthal",
+        "medecin-principal-soins-actifs-mobiles-70-100-sro-ag-spital-region-oberaargau-langenthal"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2070,7 +2076,8 @@
       ],
       "fr": [
         "dipl-physiotherapeut-in-akutstation-und-ambulatorium-80-100-sro-langenthal"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {

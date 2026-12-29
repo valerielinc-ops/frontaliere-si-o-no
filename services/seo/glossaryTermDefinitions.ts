@@ -50,7 +50,7 @@ export const GLOSSARY_HUB_SEO: Readonly<Record<GlossaryLocale, { title: string; 
   },
   en: {
     title: 'Cross-Border Worker Glossary',
-    description: 'Glossary for cross-border workers: 52 tax, pension, insurance and legal terms explained simply, from AVS and LPP to LAMal and withholding tax. Updated 2026.',
+    description: 'Glossary for cross-border workers: 52 tax, pension, insurance and legal terms explained simply, from AVS and LPP to LAMal and withholding tax.',
   },
   de: {
     title: 'Grenzgänger-Glossar',

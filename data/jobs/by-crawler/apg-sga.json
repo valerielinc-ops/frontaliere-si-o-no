@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apg-sga",
-  "assembledAt": "2026-12-27T21:40:08.727Z",
-  "runId": "179840527129973421",
+  "assembledAt": "2026-12-29T09:21:08.392Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "apg-sga-56f878368d6b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.apgsga.ch/publication/enterprise-architect-zuerich/yj9l55bo1bdmcbmc4foykxsn2c4aqovopuo84egbfppubz3rpwfhcvw88mtwa2s6",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:39:58.387Z",
+      "crawledAt": "2026-12-29T09:20:57.057Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:39:58.387Z",
+      "validThrough": "2027-03-07T09:20:57.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -99,8 +99,8 @@
       "companyDomain": "apgsga.ch",
       "title": "Afficheur:in 60%, Luzern",
       "titleByLocale": {
-        "it": "Afficheur:in 60%, Luzern",
-        "en": "Afficheur:in 60%, Luzern",
+        "it": "Affissatore/trice 60%, Luzern",
+        "en": "Poster Installer 60%, Luzern",
         "de": "Afficheur:in 60%, Luzern",
         "fr": "Affiche : à 60 %, Lucerne"
       },
@@ -116,7 +116,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-luzern/d5ghm24fj85etmkmaa5y0gyyr3m8lmndl4jixwib32mmjpejmzq4qw717zzzm3vs",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:39:58.045Z",
+      "crawledAt": "2026-12-29T09:20:56.714Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -160,7 +160,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:39:58.045Z",
+      "validThrough": "2027-03-14T09:20:56.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -178,7 +178,7 @@
       "title": "Afficheur:in 60%, Bern",
       "titleByLocale": {
         "it": "Poster: al 60%, Berna",
-        "en": "Afficheur:in 60%, Bern",
+        "en": "Poster Installer 60%, Bern",
         "de": "Afficheur:in 60%, Bern",
         "fr": "Affiche : à 60 %, Berne"
       },
@@ -194,7 +194,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-bern/dh7sjqcmf68vaatpsxame0tybkc2pjjooxsvpw6p448dg04dhyulsth2g5fnjpzx",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:39:57.699Z",
+      "crawledAt": "2026-12-29T09:20:56.383Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -241,7 +241,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:39:57.699Z",
+      "validThrough": "2027-03-14T09:20:56.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +275,7 @@
       "url": "https://jobs.apgsga.ch/publication/business-engineer-in-zuerich/b1obn2krddkn3xy0qgzogtxv31fb5ea6togixmbdc3yvozell7nr12hoyoiqzqz3",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:39:57.351Z",
+      "crawledAt": "2026-12-29T09:20:56.049Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -321,7 +321,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:39:57.351Z",
+      "validThrough": "2027-03-16T09:20:56.049Z",
       "validThroughSource": "last-observed-window"
     }
   ]
