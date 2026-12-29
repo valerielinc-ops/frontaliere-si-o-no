@@ -48,6 +48,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { jobsArrayFromParsed } from './lib/read-large-json.mjs';
 import { baseCompanySlug } from '../build-plugins/shared/companyProfileSlug.mjs';
+import { canonicalEmployerInventory } from '../build-plugins/shared/weeklyEmployerIdentity.mjs';
 import {
   activeJobLivenessExclusionReason,
   selectLiveListingInventory,
@@ -157,7 +158,10 @@ const canonicalCompanySlug = baseCompanySlug;
  */
 function enumerateQualifyingPairs(jobs) {
   const pairs = [];
-  const activeJobs = uniqueActiveJobs(jobs, 'it');
+  const activeJobs = canonicalEmployerInventory({
+    jobs: uniqueActiveJobs(jobs, 'it'),
+    routeOwners: new Map(),
+  }).jobs;
   for (const city of COMPANY_CITY_LIST) {
     const counts = new Map();
     for (const job of activeJobs) {
