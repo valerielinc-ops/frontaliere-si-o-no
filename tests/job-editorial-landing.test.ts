@@ -154,6 +154,32 @@ describe('jobEditorialLanding', () => {
     }
   });
 
+  it('names each category with the noun phrase its language needs', () => {
+    const common = {
+      jobs: [
+        job({ slug: 'a', title: 'Apprendista cuoco' }),
+        job({ slug: 'b', title: 'Private Banker', category: 'finance' }),
+      ],
+      location: 'Lugano',
+      now: '2026-03-09T10:00:00.000+01:00',
+      localizedSlug: (item: { slug?: string }) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'jobs',
+      localePrefix: '',
+    };
+    const labels = (['it', 'en', 'de', 'fr'] as const).map((locale) => {
+      const type = buildJobLocationTypeLandingModel({ ...common, locale, typeKey: 'apprenticeship' });
+      const sector = buildJobLocationSectorLandingModel({ ...common, locale, sectorKey: 'finance' });
+      return [type.feed.label, type.latestLabel, sector.feed.label, sector.latestLabel];
+    });
+    expect(labels).toEqual([
+      ['Offerte di apprendistato a Lugano', 'Nuove offerte di apprendistato a Lugano negli ultimi 3 giorni', 'Offerte nella finanza a Lugano', 'Nuove offerte nella finanza a Lugano'],
+      ['Apprenticeships in Lugano', 'Newest apprenticeships in Lugano', 'Finance jobs in Lugano', 'Newest finance jobs in Lugano'],
+      ['Lehrstellen in Lugano', 'Neueste Lehrstellen in Lugano', 'Stellen im Finanzwesen in Lugano', 'Neueste Stellen im Finanzwesen in Lugano'],
+      ['Offres d’apprentissage à Lugano', 'Nouvelles offres d’apprentissage à Lugano', 'Offres dans la finance à Lugano', 'Nouvelles offres dans la finance à Lugano'],
+    ]);
+  });
+
   it('recognizes editorial landing slugs in all supported languages', () => {
     expect(isJobTodayLandingSlug('offerte-di-lavoro-ticino-oggi')).toBe(true);
     expect(isJobTodayLandingSlug('ticino-jobs-today')).toBe(true);
@@ -920,7 +946,7 @@ describe('jobEditorialLanding', () => {
     expect(model.kind).toBe('sector-region');
     expect(model.sectorKey).toBe('health');
     expect(model.totalJobs).toBe(2);
-    expect(model.heading).toContain('Sanita');
+    expect(model.heading).toContain('Sanità');
     expect(model.heading).toContain('Ticino');
     expect(model.siblingSectorLinks.every((l) => l.key !== 'health')).toBe(true);
     expect(model.siblingSectorLinks.find((l) => l.key === 'finance')).toBeTruthy();

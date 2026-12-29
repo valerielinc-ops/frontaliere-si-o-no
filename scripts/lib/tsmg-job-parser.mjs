@@ -141,8 +141,8 @@ export function localizeTsmgTitle(title = '', locale = 'en') {
   if (locale === 'fr') {
     return raw
       .replace(/^AI Speech Tester/i, 'Testeur vocal IA')
-      .replace(/^Driver\/Data Collector/i, 'Chauffeur / Collecteur de donnees')
-      .replace(/^Driver \/ Data Collector/i, 'Chauffeur / Collecteur de donnees');
+      .replace(/^Driver\/Data Collector/i, 'Chauffeur / Collecteur de données')
+      .replace(/^Driver \/ Data Collector/i, 'Chauffeur / Collecteur de données');
   }
   return raw;
 }
@@ -151,10 +151,10 @@ export function buildTsmgDescription(job = {}, locale = 'en') {
   const title = localizeTsmgTitle(job.text || '', locale);
   const location = normalizeSpace(job?.categories?.location || '');
   const introByLocale = {
-    it: `TSMG cerca ${title} per attivita operative sul territorio in ${location}. Di seguito trovi il testo integrale dell'annuncio Lever, con responsabilita, requisiti e dettagli pratici del progetto.`,
+    it: `TSMG cerca ${title} per attività operative sul territorio in ${location}. Di seguito trovi il testo integrale dell'annuncio Lever, con responsabilità, requisiti e dettagli pratici del progetto.`,
     en: `TSMG is hiring ${title} for field operations in ${location}. Below is the full Lever job description with responsibilities, requirements and practical project details.`,
-    de: `TSMG sucht ${title} fur operative Einsatze in ${location}. Unten findest du die vollstandige Lever-Stellenbeschreibung mit Aufgaben, Anforderungen und Projektinformationen.`,
-    fr: `TSMG recrute ${title} pour des activites terrain a ${location}. Ci-dessous tu trouves la description complete Lever avec responsabilites, exigences et details pratiques du projet.`,
+    de: `TSMG sucht ${title} für operative Einsätze in ${location}. Unten findest du die vollständige Lever-Stellenbeschreibung mit Aufgaben, Anforderungen und Projektinformationen.`,
+    fr: `TSMG recrute ${title} pour des activités de terrain à ${location}. Ci-dessous tu trouves la description complète publiée sur Lever, avec responsabilités, exigences et détails pratiques du projet.`,
   };
 
   const sections = [];
@@ -165,7 +165,7 @@ export function buildTsmgDescription(job = {}, locale = 'en') {
     locale === 'it'
       ? 'Panoramica del progetto'
       : locale === 'de'
-        ? 'Projektuberblick'
+        ? 'Projektüberblick'
         : locale === 'fr'
           ? "Vue d'ensemble du projet"
           : 'Project overview';
@@ -176,7 +176,7 @@ export function buildTsmgDescription(job = {}, locale = 'en') {
     if (md) sections.push(md);
   }
   if (additionalPlain) {
-    const label = locale === 'it' ? 'Informazioni aggiuntive' : locale === 'de' ? 'Zusatzliche Informationen' : locale === 'fr' ? 'Informations complementaires' : 'Additional information';
+    const label = locale === 'it' ? 'Informazioni aggiuntive' : locale === 'de' ? 'Zusätzliche Informationen' : locale === 'fr' ? 'Informations complémentaires' : 'Additional information';
     sections.push(`## ${label}\n\n${additionalPlain}`);
   }
   return [introByLocale[locale] || introByLocale.en, ...sections].filter(Boolean).join('\n\n').trim();

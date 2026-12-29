@@ -154,7 +154,7 @@ const STRINGS: Record<Locale, PageStrings> = {
     loadError: 'Gefolgte Unternehmen konnten nicht geladen werden. Bitte Seite neu laden.',
     saveError: 'Die Frequenz konnte nicht gespeichert werden. Bitte erneut versuchen.',
     unfollowAll: 'Allen nicht mehr folgen',
-    unfollowAllConfirm: 'Allen Unternehmen nicht mehr folgen? Du erhaeltst diese E-Mails dann nicht mehr.',
+    unfollowAllConfirm: 'Allen Unternehmen nicht mehr folgen? Du erhältst diese E-Mails dann nicht mehr.',
     suggestTitle: 'Weitere Unternehmen zum Folgen',
     suggestIntro: 'Aus jenen mit den meisten offenen Stellen, bevorzugt solche, die deinen gefolgten Unternehmen ähneln.',
     suggestIntroCold: 'Die Unternehmen mit den meisten offenen Stellen. Folge einem und du bekommst eine E-Mail zur nächsten Anzeige.',

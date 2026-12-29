@@ -95,6 +95,7 @@ import { formatUpdatedSentence } from './shared/humanDate';
 import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { getJobBoardSlugForCanton } from '../services/jobBoardSlugs';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import { frenchOf } from './shared/roleGrammar';
 import {
   buildProfessionJourneyAlertHref,
   buildProfessionJourneyNetHrefForLocale,
@@ -284,7 +285,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileFresh: 'Publiées (30 j)',
     employersHeading: (c) => `Qui recrute à ${c}`,
     employersLead: (r, c, list) => `Employeurs avec le plus d'offres actives pour ${r} à ${c} : ${list}.`,
-    moreOffers: (r, c) => `Chercher d’autres offres ${/^[aeioué]/i.test(r) ? 'd’' : 'de '}${r} à ${c}`,
+    moreOffers: (r, c) => `Chercher d’autres offres ${frenchOf(r)} à ${c}`,
     cta: (c) => `Voir toutes les offres à ${c}`,
     alertCta: (r, c) => `M’alerter pour ${r} à ${c}`,
     breadcrumbHome: 'Accueil',

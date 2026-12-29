@@ -38,7 +38,7 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 // equivalent) is specific enough that 4-digit postal codes (6500), years (2026)
 // and salary figures (7500) do not match.
 const SWISS_PHONE_RX =
-  /(?:\+41[\s./-]?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
+  /(?:\+41[\s./-]?(?:\(0\)[ \t]?)?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
 
 // A phone parenthetical: a telephone label with a number behind it, either a full
 // one (seven digits or more) or a short extension right after a «tel.» label.
@@ -302,7 +302,7 @@ const PHONE_PLACEHOLDER = {
   it: 'il numero di telefono indicato nell’annuncio originale',
 };
 const CONTACT_NAME = `${PERSON_WORD}[ \t]+${PERSON_WORD}`;
-const CONTACT_ROLE = '(?:Geschäftsleitung|Geschäftsführer(?:in)?|Leitung|Leiter(?:in)?|Teamleitung|Bereichsleitung|Pflegedienstleitung|Verantwortliche|HR|Personalverantwortliche|responsable|directeur|directrice|responsabile|[Mm]anager)';
+const CONTACT_ROLE = '(?:Geschäftsleitung|Geschäftsführer(?:in)?|Leitung|Leiter(?:in)?|Teamleitung|Bereichsleitung|Betriebsleitung|Pflegedienstleitung|Verantwortliche|HR|Personalverantwortliche|responsable|directeur|directrice|responsabile|[Mm]anager)';
 const CONTACT_INTRO = '(?:Frau|Herrn?|Mme|Monsieur|Madame|Signor[ae]?|Ms\\.?|Mr\\.?|[Kk]ontaktperson|[Aa]nsprechperson|[Aa]uskunft gibt|[Aa]uskünfte erteilt|[Ff]ragen beantwortet|[Vv]otre contact|[Cc]ontact person)';
 const CONTACT_SEPARATORS = '[ \t,;:()|/–-]{0,12}';
 const CONTACT_PHONE_LABEL = `(?:${PHONE_LABEL}|[Pp]hone|[Dd]irektwahl|[Mm]obil)(?!\\p{L})\\.?`;
@@ -312,7 +312,27 @@ const CONTACT_PHONE_PREFIX_RX = new RegExp(
     + `${CONTACT_SEPARATORS}(?:\\r?\\n[ \t]*)?${CONTACT_PHONE_LABEL}[ \t:.-]{0,8}$`,
   'u',
 );
-const ORGANIZATION_CUE_RX = /\b(?:Spitex|Stiftung|Verein|Zentrale|Empfang|Sekretariat|Geschäftsstelle|Büro|Accueil|Secrétariat|Reception|Office)\b/iu;
+// Swiss German contact clauses may put the person's role and the end
+// of the invitation between their name and the phone.
+const GERMAN_CONTACT_PERSON = `(?:(?:unsere[nr]?|Frau|Herr|Dr\\.)[ \\t]+)?${CONTACT_NAME}(?:[ \\t]+${PERSON_WORD})?`;
+const GERMAN_CONTACT_ROLE = '[ \\t]*,[ \\t]*[^.!?;:\\r\\n]{1,44}?';
+const GERMAN_CONTACT_OFFER = '(?:(?:bei[ \\t]+Fragen|gerne|direkt)[ \\t]+)*(?:zur[ \\t]+Verfügung|Auskunft)';
+const GERMAN_CONTACT_LABEL = `${CONTACT_PHONE_LABEL}[ \\t:.-]{0,8}`;
+const GERMAN_CONTACT_END = `[ \\t,.:()]*(?:${GERMAN_CONTACT_LABEL}(?:\\r?\\n[ \\t]*)?|`
+  + `(?:gerne[ \\t]+)?unter[ \\t]*(?:(?:der[ \\t]+)?(?:Nummer|Rufnummer|Telefonnummer|Telefon)[ \\t:]*|${GERMAN_CONTACT_LABEL})?(?:\\r?\\n[ \\t]*)?)`;
+const GERMAN_CONTACT_PHONE_RX = new RegExp(
+  `(?<![\\p{L}])(?:[Ss]teht[ \\t]+(?:dir|Ihnen)[ \\t]+(?<available>${GERMAN_CONTACT_PERSON})`
+    + `(?:${GERMAN_CONTACT_ROLE},?)?(?:[ \\t]+${GERMAN_CONTACT_OFFER})?|`
+    + `(?:[Bb]eantwortet|[Ee]rteilt)[ \\t]+(?:dir|Ihnen)[ \\t]+gerne[ \\t]+`
+    + `(?<answers>${GERMAN_CONTACT_PERSON})(?:${GERMAN_CONTACT_ROLE})?|`
+    + `(?<beforeVerb>${GERMAN_CONTACT_PERSON})(?:${GERMAN_CONTACT_ROLE},?)?[ \\t,]+`
+    + `(?:beantwortet[ \\t]+gerne[ \\t]+(?:deine|Ihre)[ \\t]+Fragen|`
+    + `(?:steht|gibt)[ \\t]+(?:dir|Ihnen)(?:[ \\t]+${GERMAN_CONTACT_OFFER})?))`
+    + `(?:[ \\t]*[.,:][ \\t]*\\r?\\n[ \\t]*|[ \\t]*)${GERMAN_CONTACT_END}$`,
+  'u',
+);
+const OFFICE_CUE_RX = /\b(?:Zentrale|Empfang|Sekretariat|Geschäftsstelle|Büro|Accueil|Secrétariat|Reception|Office)\b/iu;
+const ORGANIZATION_CUE_RX = /\b(?:Spitex|Stiftung|Verein)\b/iu;
 
 /** Replace only a phone immediately attributed to a named person. */
 export function stripPersonPhones(text, lang = 'de') {
@@ -325,10 +345,71 @@ function redactPersonPhones(text, placeholder) {
     // Inspect only the local contact clause. In particular a blank line
     // between a contact and a switchboard ends the attribution.
     const prefix = text.slice(Math.max(0, offset - 140), offset);
-    const contact = CONTACT_PHONE_PREFIX_RX.exec(prefix);
-    if (!contact || ORGANIZATION_CUE_RX.test(contact[0])) return phone;
+    if (!isPersonalPhonePrefix(prefix)) return phone;
     return /\s$/u.test(prefix) ? placeholder : ` ${placeholder}`;
   });
+}
+
+function isPersonalPhonePrefix(prefix) {
+  const direct = CONTACT_PHONE_PREFIX_RX.exec(prefix);
+  if (direct && !OFFICE_CUE_RX.test(direct[0]) && !ORGANIZATION_CUE_RX.test(direct[0])) return true;
+
+  const german = GERMAN_CONTACT_PHONE_RX.exec(prefix);
+  if (!german || OFFICE_CUE_RX.test(german[0])) return false;
+  const { available, answers, beforeVerb } = german.groups;
+  return !ORGANIZATION_CUE_RX.test(available || answers || beforeVerb);
+}
+
+function phoneKey(phone) {
+  return phone.replace(/\D/gu, '').replace(/^410?(?=\d{9}$)/u, '0');
+}
+
+function uniquePersonalPhones(text) {
+  const personal = new Set();
+  const seen = new Set();
+  const repeated = new Set();
+  for (const match of text.matchAll(SWISS_PHONE_RX)) {
+    const key = phoneKey(match[0]);
+    if (seen.has(key)) repeated.add(key);
+    seen.add(key);
+    if (isPersonalPhonePrefix(text.slice(Math.max(0, match.index - 140), match.index))) personal.add(key);
+  }
+  for (const key of repeated) personal.delete(key);
+  return personal;
+}
+
+const LOCAL_OFFICE_CUE_RX = /\b(?:centrale|centralino|reception|réception|secrétariat|segreteria|accueil|switchboard|front desk|office|zentrale|empfang|sekretariat|geschäftsstelle|büro)\b/iu;
+
+// A sentence stop separates contact clauses. Titles, initials and phone
+// labels can contain a period within a single clause.
+function localContactClause(prefix) {
+  const clause = prefix.split(/[!?;\n]/u).at(-1);
+  let start = 0;
+  for (const stop of clause.matchAll(/\.(?=[ \t]+\p{L})/gu)) {
+    if (/(?:^|[^\p{L}])(?:\p{Lu}|tel|dr|mr|mrs|ms|mme|prof|ext)$/iu.test(clause.slice(0, stop.index))) continue;
+    start = stop.index + 1;
+  }
+  return clause.slice(start);
+}
+
+function stripTranslatedPersonalPhones(text, phoneKeys, lang) {
+  if (phoneKeys.size === 0) return stripPersonalJobContacts(text, lang);
+  const counts = new Map();
+  for (const [phone] of text.matchAll(SWISS_PHONE_RX)) {
+    const key = phoneKey(phone);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const hasSourceBody = meetsSourceBodyFloor(text);
+  const placeholder = hasSourceBody ? PHONE_PLACEHOLDER[lang] || PHONE_PLACEHOLDER.de : '—';
+  const redacted = text.replace(SWISS_PHONE_RX, (phone, offset) => {
+    const prefix = text.slice(Math.max(0, offset - 140), offset);
+    const key = phoneKey(phone);
+    const fromSource = phoneKeys.has(key) && counts.get(key) === 1
+      && !LOCAL_OFFICE_CUE_RX.test(localContactClause(prefix));
+    if (!isPersonalPhonePrefix(prefix) && !fromSource) return phone;
+    return /\s$/u.test(prefix) ? placeholder : ` ${placeholder}`;
+  });
+  return hasSourceBody ? stripPersonEmails(redacted, lang) : redactPersonEmails(redacted, '—');
 }
 
 export function stripPersonalJobContacts(text, lang = 'de') {
@@ -347,6 +428,8 @@ export function stripStoredPersonalJobContacts(jobs) {
 function repairStoredPersonalJobContacts(job) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return false;
   let changed = false;
+  const primary = typeof job.description === 'string' && job.description.trim() ? job.description : job.descriptionByLocale?.de;
+  const personalPhones = typeof primary === 'string' ? uniquePersonalPhones(primary) : new Set();
   if (typeof job.description === 'string') {
     const description = stripPersonalJobContacts(job.description, job.sourceLang);
     changed = description !== job.description;
@@ -356,7 +439,7 @@ function repairStoredPersonalJobContacts(job) {
   if (!descriptions || typeof descriptions !== 'object') return changed;
   for (const [locale, text] of Object.entries(descriptions)) {
     if (typeof text !== 'string') continue;
-    const description = stripPersonalJobContacts(text, locale);
+    const description = stripTranslatedPersonalPhones(text, personalPhones, locale);
     if (description !== text) {
       job.descriptionByLocale[locale] = description;
       changed = true;

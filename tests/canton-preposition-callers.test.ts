@@ -115,8 +115,8 @@ describe('one preposition per canton, across the callers', () => {
     expect(wrongForms('le canton Vaud', 'Vaud', 'fr')).toEqual(['canton Vaud']);
     expect(wrongForms('dans le canton de Vaud', 'Vaud', 'fr')).toEqual([]);
     const headingFor = (canton: string) => editorial.buildJobNursesHubLandingModel({ ...jobsFor, locale: 'fr', canton }).heading;
-    expect(headingFor('VD')).toBe('Infirmiers et sante dans le canton de Vaud');
-    expect(headingFor('GE')).toBe('Infirmiers et sante dans le canton de Genève');
+    expect(headingFor('VD')).toBe('Infirmiers et santé dans le canton de Vaud');
+    expect(headingFor('GE')).toBe('Infirmiers et santé dans le canton de Genève');
     expect(cantonLocative('fr', 'GR')).toBe('aux Grisons');
     expect(cantonLocative('fr', 'APPENZELLO')).toBe("dans le canton d'Appenzell");
     expect(buildEmployerHubTitle({ locale: 'it', companyDisplay: 'Acme', location: 'Ticino', locationIsCanton: true, count: 3, year: 2026 }))

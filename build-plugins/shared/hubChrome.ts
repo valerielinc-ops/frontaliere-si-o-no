@@ -401,7 +401,7 @@ const HUB_LABELS: Record<HubLocale, HubLabels> = {
     calcResidency: 'Umzugssimulator',
     calcSalaryQuiz: 'Gehaltsquiz',
     taxReturnBase: 'Steuererklärung',
-    withholdingRates: 'Steuersaetze',
+    withholdingRates: 'Steuersätze',
     calendar: 'Steuerfristen',
     holidays: 'Feiertage Tessin 2026',
     ristorni: 'Ristorni',

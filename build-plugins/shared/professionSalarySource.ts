@@ -8,10 +8,20 @@ const ALL_SECTORS_LABEL: Record<ProfessionLocale, string> = {
   fr: 'tous les secteurs',
 };
 
+/** A fixed "nel settore X" turned the label of the overall median into "nel settore tutti i settori". */
+const SECTOR_PHRASE: Record<ProfessionLocale, { one: (label: string) => string; all: string }> = {
+  it: { one: (label) => `nel settore ${label}`, all: 'nell’insieme dei settori' },
+  en: { one: (label) => `in the ${label} sector`, all: 'across all sectors' },
+  de: { one: (label) => `im Sektor ${label}`, all: 'über alle Branchen' },
+  fr: { one: (label) => `dans le secteur ${label}`, all: 'tous secteurs confondus' },
+};
+
 export interface ProfessionSalarySource {
   readonly chf: number;
   readonly year: number;
   readonly sectorLabel: string;
+  /** The label inside a sentence: "nel settore Sanità", "tous secteurs confondus". */
+  readonly sectorPhrase: string;
   readonly division: string | null;
   readonly limited: boolean;
   readonly sourceUrl: string;
@@ -32,6 +42,7 @@ export function professionSalarySource(locale: ProfessionLocale, id: ProfessionI
     chf: sector?.chf ?? ticino.total,
     year: LSE_WAGES.year,
     sectorLabel: labels?.[locale] ?? ALL_SECTORS_LABEL[locale],
+    sectorPhrase: labels ? SECTOR_PHRASE[locale].one(labels[locale]) : SECTOR_PHRASE[locale].all,
     division,
     limited: division ? sector?.limited ?? false : false,
     sourceUrl: lseSourceUrl(locale).sectors,

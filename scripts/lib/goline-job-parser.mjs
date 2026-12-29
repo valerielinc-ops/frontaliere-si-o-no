@@ -155,11 +155,11 @@ export function buildGolineLocalizedContent(role) {
       title: 'Sviluppatore Web Full Stack (Backend e Frontend)',
       slug: slugify(`sviluppatore-web-full-stack-backend-e-frontend-goline-sa-${role.location}-ticino-svizzera`),
       description: [
-        `GOLINE SA cerca uno Sviluppatore Web Full Stack (backend e frontend) per la sede di ${role.location}, in Canton Ticino. Il ruolo e pensato per profili esperti che vogliono lavorare su applicazioni web, integrazioni e soluzioni digitali in un contesto tecnico molto operativo.`,
-        sectionToMarkdown('Responsabilita principali', [
+        `GOLINE SA cerca uno Sviluppatore Web Full Stack (backend e frontend) per la sede di ${role.location}, in Canton Ticino. Il ruolo è pensato per profili esperti che vogliono lavorare su applicazioni web, integrazioni e soluzioni digitali in un contesto tecnico molto operativo.`,
+        sectionToMarkdown('Responsabilità principali', [
           'Sviluppare e mantenere applicazioni web dinamiche lato frontend e backend.',
           'Realizzare siti, web application e API con attenzione a performance e sicurezza.',
-          'Tradurre mockup e layout in implementazioni HTML e CSS di qualita.',
+          'Tradurre mockup e layout in implementazioni HTML e CSS di qualità.',
           'Mantenere e ottimizzare soluzioni esistenti basate su Laravel, PHP e WordPress.',
           'Lavorare con REST API, SOAP e architetture database come MS SQL Server, MySQL e MariaDB.',
           'Collaborare con il team usando sistemi di versionamento come Git, SVN e TFS.',
@@ -186,14 +186,14 @@ export function buildGolineLocalizedContent(role) {
         sectionToMarkdown('Contesto di lavoro', [
           `Sede di lavoro: ${role.location}, Canton Ticino, Svizzera.`,
           'Contratto a tempo indeterminato.',
-          'Retribuzione commisurata all esperienza e definita in fase di colloquio.',
+          'Retribuzione commisurata all’esperienza e definita in fase di colloquio.',
         ]),
         sectionToMarkdown('Iter di selezione', [
           'Prima fase con questionario tecnico per valutare competenze e seniority.',
           'Seconda fase con colloquio insieme al team leader per i profili selezionati.',
         ]),
-        sectionToMarkdown('Perche candidarsi', [
-          'Possibilita di crescita professionale e innovazione continua.',
+        sectionToMarkdown('Perché candidarsi', [
+          'Possibilità di crescita professionale e innovazione continua.',
           'Esposizione a tecnologie moderne e progetti web concreti.',
           'Ambiente di lavoro dinamico e collaborativo.',
         ]),
@@ -204,14 +204,14 @@ export function buildGolineLocalizedContent(role) {
       title: 'Web Full Stack Entwickler/in (Backend und Frontend)',
       slug: slugify(`web-full-stack-entwickler-backend-und-frontend-goline-sa-${role.location}-tessin-schweiz`),
       description: [
-        `GOLINE SA sucht eine erfahrene Web-Full-Stack-Entwicklerin oder einen erfahrenen Web-Full-Stack-Entwickler fuer den Standort ${role.location} im Tessin. Die Rolle verbindet Backend, Frontend, Integrationen und operative Web-Projekte in einem technisch anspruchsvollen Umfeld.`,
+        `GOLINE SA sucht eine erfahrene Web-Full-Stack-Entwicklerin oder einen erfahrenen Web-Full-Stack-Entwickler für den Standort ${role.location} im Tessin. Die Rolle verbindet Backend, Frontend, Integrationen und operative Web-Projekte in einem technisch anspruchsvollen Umfeld.`,
         sectionToMarkdown('Hauptaufgaben', [
           'Dynamische Webanwendungen im Frontend und Backend entwickeln und pflegen.',
           'Websites, Webanwendungen und APIs erstellen.',
           'Mockups in saubere HTML- und CSS-Implementierungen umsetzen.',
-          'Bestehende Laravel-, PHP- und WordPress-Loesungen pflegen und optimieren.',
+          'Bestehende Laravel-, PHP- und WordPress-Lösungen pflegen und optimieren.',
           'Mit REST-, SOAP- und Datenbankarchitekturen wie MS SQL Server, MySQL und MariaDB arbeiten.',
-          'Eng mit dem Team ueber Git, SVN oder TFS zusammenarbeiten.',
+          'Eng mit dem Team über Git, SVN oder TFS zusammenarbeiten.',
         ]),
         sectionToMarkdown('Erforderliche Kenntnisse', [
           'Mindestens 5 Jahre Erfahrung mit JavaScript und PHP.',
@@ -219,7 +219,7 @@ export function buildGolineLocalizedContent(role) {
           'Kenntnisse in Bootstrap und mindestens einem der Frameworks Angular, React oder Vue.js.',
           'Mindestens 2 Jahre Erfahrung mit Versionsverwaltung.',
           'Sicherer Umgang mit Adobe-Tools wie Photoshop, Illustrator oder XD.',
-          'Sehr gutes Verstaendnis von Webarchitekturen sowie REST- und SOAP-Schnittstellen.',
+          'Sehr gutes Verständnis von Webarchitekturen sowie REST- und SOAP-Schnittstellen.',
           'Fliessendes Italienisch und Englisch mindestens auf Niveau B1.',
         ]),
         sectionToMarkdown('Von Vorteil', [
@@ -235,46 +235,46 @@ export function buildGolineLocalizedContent(role) {
         ]),
         sectionToMarkdown('Bewerbungsprozess', [
           'Erste Phase mit technischem Fragebogen.',
-          'Anschliessend Gespraech mit dem Team Lead fuer passende Kandidatinnen und Kandidaten.',
+          'Anschliessend Gespräch mit dem Team Lead für passende Kandidatinnen und Kandidaten.',
         ]),
         `Bewerbung: ${role.applyUrl}`,
       ].join('\n\n'),
     },
     fr: {
-      title: 'Developpeur Web Full Stack (Backend et Frontend)',
+      title: 'Développeur Web Full Stack (Backend et Frontend)',
       slug: slugify(`developpeur-web-full-stack-backend-et-frontend-goline-sa-${role.location}-tessin-suisse`),
       description: [
-        `GOLINE SA recherche un ou une Developpeur Web Full Stack experimente(e) pour son site de ${role.location}, au Tessin. Le poste couvre le frontend, le backend, les integrations et l evolution continue d applications web dans un environnement technique concret.`,
-        sectionToMarkdown('Responsabilites principales', [
-          'Developper et maintenir des applications web dynamiques en frontend et backend.',
-          'Creer des sites web, des applications web et des API.',
-          'Transformer des maquettes en implementations HTML et CSS solides.',
+        `GOLINE SA recherche un développeur ou une développeuse Web Full Stack avec expérience pour son site de ${role.location}, au Tessin. Le poste couvre le frontend, le backend, les intégrations et l’évolution continue d’applications web dans un environnement technique concret.`,
+        sectionToMarkdown('Responsabilités principales', [
+          'Développer et maintenir des applications web dynamiques en frontend et backend.',
+          'Créer des sites web, des applications web et des API.',
+          'Transformer des maquettes en implémentations HTML et CSS solides.',
           'Maintenir et optimiser des solutions Laravel, PHP et WordPress existantes.',
-          'Travailler avec des API REST, SOAP et des bases de donnees comme MS SQL Server, MySQL et MariaDB.',
-          'Collaborer avec l equipe via Git, SVN ou TFS.',
+          'Travailler avec des API REST, SOAP et des bases de données comme MS SQL Server, MySQL et MariaDB.',
+          'Collaborer avec l’équipe via Git, SVN ou TFS.',
         ]),
-        sectionToMarkdown('Competences requises', [
-          'Au moins 5 ans d experience en JavaScript et PHP.',
-          'Experience avec des frameworks MVC et des CMS.',
-          'Connaissance de Bootstrap et d au moins un framework parmi Angular, React ou Vue.js.',
-          'Au moins 2 ans d experience avec les outils de versioning.',
-          'Bonne maitrise des outils Adobe comme Photoshop, Illustrator ou XD.',
-          'Solide comprehension des architectures web et des integrations REST et SOAP.',
-          'Italien courant et anglais minimum niveau B1.',
+        sectionToMarkdown('Compétences requises', [
+          'Au moins 5 ans d’expérience en JavaScript et PHP.',
+          'Expérience avec des frameworks MVC et des CMS.',
+          'Connaissance de Bootstrap et d’au moins un framework parmi Angular, React ou Vue.js.',
+          'Au moins 2 ans d’expérience avec les outils de versioning.',
+          'Bonne maîtrise des outils Adobe comme Photoshop, Illustrator ou XD.',
+          'Solide compréhension des architectures web et des intégrations REST et SOAP.',
+          'Italien courant et anglais au moins de niveau B1.',
         ]),
-        sectionToMarkdown('Competences appreciees', [
+        sectionToMarkdown('Compétences appréciées', [
           'Connaissance de TypeScript, Angular et Node.js.',
-          'Experience en tests logiciels et frameworks associes.',
-          'Gestion de serveurs et d environnements Linux.',
-          'Notions de SEO et de reseaux sociaux.',
+          'Expérience en tests logiciels et frameworks associés.',
+          'Gestion de serveurs et d’environnements Linux.',
+          'Notions de SEO et de réseaux sociaux.',
         ]),
         sectionToMarkdown('Cadre de travail', [
           `Lieu de travail: ${role.location}, Tessin, Suisse.`,
-          'Contrat a duree indeterminee.',
-          'Salaire selon experience, a definir pendant le processus de recrutement.',
+          'Contrat à durée indéterminée.',
+          'Salaire selon expérience, à définir pendant le processus de recrutement.',
         ]),
         sectionToMarkdown('Processus de recrutement', [
-          'Premiere etape avec questionnaire technique.',
+          'Première étape avec questionnaire technique.',
           'Entretien avec le team leader pour les profils retenus.',
         ]),
         `Candidature: ${role.applyUrl}`,
