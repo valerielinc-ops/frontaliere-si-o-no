@@ -6,24 +6,21 @@ import { readJobsArrayStrict } from './shared/readJobsDatasetStrict';
  * Unlike `professionJobsAggregate` (clean per-mestiere title matching), the
  * career landings target topic-level concepts:
  *
- *   - agenzie-del-lavoro-lugano      → SECO-authorised staffing agencies
+ *   - agenzie-del-lavoro-lugano      → listings published by staffing agencies
  *   - concorsi-pubblici-lugano       → cantonal/communal/parastatale jobs
  *   - stage-lugano                   → internships in Lugano area
  *   - contratti-lavoro-frontalieri   → editorial (G-permit contracts)
  *
  * Each aggregator returns a shape that mirrors `ProfessionJobsSnapshot` so
  * the renderer can reuse the template-B primitives (stat tiles + featured
- * cards + employer grid). When a topic has no jobs in `data/jobs.json` (e.g.
- * staffing agencies aren't crawled), the aggregator returns a snapshot with
- * empty featured/employer fields — the renderer then either suppresses the
- * section or falls back to a curated authority list (SECO registry).
+ * cards + employer grid). When a topic has no matching jobs the snapshot has
+ * empty featured/employer fields and the renderer suppresses the section.
  *
  * Module-level cache keyed by `rootDir`. Read-only by design.
  */
 
-import * as fs from 'node:fs';
-import * as np from 'node:path';
 import { classifyTrainingRole } from '../scripts/lib/training-role.mjs';
+import { hasKnownStaffingBrandAlias } from '../scripts/lib/staffing-brand-aliases.mjs';
 import {
   CAREER_LOCALES,
   type CareerLocale,
@@ -111,7 +108,7 @@ export interface CareerFeaturedJob {
 
 export interface CareerEmployer {
   readonly name: string;
-  /** Live job count when sourced from jobs.json; null when from a curated registry. */
+  /** Live job count of the employer; null when unknown. */
   readonly count: number | null;
 }
 
@@ -127,7 +124,7 @@ export interface CareerJobsSnapshot {
   readonly featured: readonly CareerFeaturedJob[];
   /** Distinct employers behind `liveCount`, each counted once whatever name its ads carry. */
   readonly employerCount?: number;
-  /** Top 6 employers — sourced live or from a curated registry. */
+  /** Top 6 employers by open listings. */
   readonly topEmployers: readonly CareerEmployer[];
   /** Number of top cities (used by the contracts landing). */
   readonly topCities: readonly string[];
@@ -172,25 +169,16 @@ const INTERN_TITLE_REGEX =
   /\b(stage(?:\s|$|s)|stagiaire|stagista|tirocini|tirocinio|praktikum|praktikant|internship|intern(?:\s|$)|trainee|tirocinant)/i;
 
 /**
- * SECO-staffing brand matcher — kept for forward compatibility. If any crawler
- * starts ingesting jobs hosted by these aggregator brands, the staffing
- * snapshot uses them as the primary featured source. Today this matches 0
- * jobs in `data/jobs.json` (vendors post under the end-client brand), so the
- * snapshot falls back to a category-based proxy (see buildStaffingSnapshot).
+ * Staffing agencies are recognised by employer name: the shared brand aliases
+ * plus the national brands and the wordings that name the activity itself.
  */
-const SECO_STAFFING_COMPANY_REGEX =
-  /\b(adecco|manpower|randstad|kelly\s*services|interiman|sintex|axxon|trenkwalder|hays|michael\s*page|robert\s*half|page\s*personnel|gi\s*group)\b/i;
+const STAFFING_COMPANY_REGEX =
+  /\b(adecco|manpower|randstad|kelly\s*services|interiman|trenkwalder|robert\s*half|page\s*personnel|ok\s*job|opus\s*personal|interim|temporar\w*|personaldienst\w*|personalvermittlung|personalverleih)\b/i;
 
-/**
- * Staffing-typical category proxy — roles agencies most frequently place.
- * Matched against `category` first (canonical taxonomy), then `title` as a
- * broader catch-all (covers free-text job titles where category is empty).
- */
-const STAFFING_CATEGORY_REGEX =
-  /^(admin|finance|audit|consulting|tech|technology|engineering|sales|commerciale|vendita|sachbearbeiter|impiegat|it|staff)/i;
-
-const STAFFING_TITLE_REGEX =
-  /(admin|sachbearbeiter|impiegat|finance|audit|consultant|consulente|sales|commerciale|vendita|engineer|developer|sviluppatore|analyst|analista|specialist|specialista|operator|operatore|technician|tecnico|accountant|controller|hr\b|risorse\s+umane|recruiter|customer\s*service|back\s*office|reception)/i;
+function isStaffingAgencyJob(job: JobRecord): boolean {
+  const company = job.company ?? '';
+  return STAFFING_COMPANY_REGEX.test(company) || hasKnownStaffingBrandAlias(company);
+}
 
 // ── Cache + load ─────────────────────────────────────────────────────────────
 
@@ -205,32 +193,6 @@ let _cache: {
 function loadJobs(rootDir: string): readonly JobRecord[] {
   // Fail closed: an unreadable dataset aborts the build instead of yielding 0 jobs.
   return readJobsArrayStrict<JobRecord>(rootDir, 'career-aggregate');
-}
-
-interface SecoAgency {
-  name: string;
-  city: string;
-  type?: string;
-  notes?: string;
-}
-
-interface SecoRegistry {
-  source?: string;
-  sourceLabel?: string;
-  fetchedAt?: string;
-  count?: number;
-  agencies: readonly SecoAgency[];
-}
-
-function loadSecoRegistry(rootDir: string): SecoRegistry | null {
-  const p = np.join(rootDir, 'data', 'seco-staffing-registry.json');
-  if (!fs.existsSync(p)) return null;
-  try {
-    return JSON.parse(fs.readFileSync(p, 'utf-8')) as SecoRegistry;
-  } catch (err) {
-    console.warn('[career-aggregate] failed to read seco-staffing-registry.json:', err);
-    return null;
-  }
 }
 
 export interface CompetitionNotice {
@@ -351,73 +313,22 @@ function topCitiesFromJobs(matches: readonly JobRecord[], limit = 5): string[] {
 // ── Aggregators ──────────────────────────────────────────────────────────────
 
 /**
- * Agenzie del lavoro (staffing agencies) — Lugano.
+ * Agenzie del lavoro — Ticino.
  *
- * Vendor crawlers don't ingest staffing-agency jobs under the agency brand
- * (Adecco/Manpower/Randstad/Kelly etc. post each assignment under the end
- * client's name), so a SECO-company match against `data/jobs.json` returns ~0
- * results today. Strategy:
- *
- *   1. Primary — attempt a brand match (SECO_STAFFING_COMPANY_REGEX). Kept
- *      live so the snapshot upgrades automatically when a future crawler
- *      ingests aggregator-hosted offers.
- *   2. Fallback (when primary yields <3) — show "roles typically placed by
- *      staffing agencies in Lugano": Lugano-area jobs whose category or title
- *      matches the staffing-typical set (admin/finance/audit/IT/engineering/
- *      sales/sachbearbeiter/impiegat). These are NOT hosted by agencies, but
- *      they are the kind of role one approaches an agency to find — the
- *      renderer reframes the section title accordingly to keep that honest.
- *
- * `liveCount` keeps reflecting the authoritative SECO-registry agency count
- * (used by the stat tile); featured cards now have a real source.
+ * Counts and agencies come from the open Ticino listings an agency publishes
+ * under its own name. No hand-written list and no stand-in jobs: the official
+ * list of licensed agencies is the SECO register, linked by the page.
  */
-function buildStaffingSnapshot(
-  rootDir: string,
-  jobs: readonly JobRecord[],
-  now: number,
-): CareerJobsSnapshot {
-  const registry = loadSecoRegistry(rootDir);
-  const agencies = registry?.agencies ?? [];
-  const topEmployers: CareerEmployer[] = agencies
-    .slice(0, 6)
-    .map((a) => ({ name: a.name, count: null }));
-
-  // Primary: jobs hosted by a SECO staffing brand (today: 0; future-proof).
-  const primaryMatches: JobRecord[] = [];
-  for (const job of jobs) {
-    const company = `${job.company ?? ''} ${job.companyKey ?? ''}`;
-    if (SECO_STAFFING_COMPANY_REGEX.test(company)) primaryMatches.push(job);
-  }
-
-  let featured: CareerFeaturedJob[] = pickFeatured(primaryMatches, now, 3);
-
-  // Fallback: staffing-typical roles in Lugano area, when primary is thin.
-  if (featured.length < 3) {
-    const fallbackMatches: JobRecord[] = [];
-    for (const job of jobs) {
-      const city = jobCityString(job);
-      if (!LUGANO_AREA_REGEX.test(city)) continue;
-      const category = job.category ?? '';
-      const title = jobTitleHaystack(job);
-      const isStaffingTypical =
-        STAFFING_CATEGORY_REGEX.test(category) ||
-        STAFFING_TITLE_REGEX.test(title);
-      if (!isStaffingTypical) continue;
-      // Avoid double-counting primary matches in the fallback bucket.
-      if (job.id && primaryMatches.some((p) => p.id === job.id)) continue;
-      fallbackMatches.push(job);
-    }
-    const fallbackFeatured = pickFeatured(fallbackMatches, now, 3 - featured.length);
-    featured = [...featured, ...fallbackFeatured];
-  }
-
+function buildStaffingSnapshot(jobs: readonly JobRecord[], now: number): CareerJobsSnapshot {
+  const matches = jobs.filter(isStaffingAgencyJob);
   return {
-    liveCount: agencies.length,
-    fresh30Count: 0,
+    liveCount: matches.length,
+    fresh30Count: fresh30Count(matches, now),
     medianSalaryChf: null,
-    featured,
-    topEmployers,
-    topCities: ['Lugano'],
+    featured: pickFeatured(matches, now, 3),
+    employerCount: countEmployers(matches),
+    topEmployers: topEmployersByAds(matches, 6),
+    topCities: topCitiesFromJobs(matches, 5),
   };
 }
 
@@ -555,7 +466,7 @@ export function aggregateCareerLandings(
   // (counts, top employers, featured jobs) matches the editorial scope —
   // mirrors the fix in `aggregateProfessionJobs` / `aggregateNursingJobs`.
   const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
-  const staffing = buildStaffingSnapshot(rootDir, jobs, now);
+  const staffing = buildStaffingSnapshot(jobs, now);
   const publicSector = buildPublicSectorSnapshot(jobs, now);
   const internship = buildInternshipSnapshot(jobs, now);
   const frontaliereContract = buildFrontaliereContractSnapshot(jobs, now);

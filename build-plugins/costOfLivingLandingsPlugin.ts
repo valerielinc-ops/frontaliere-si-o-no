@@ -151,7 +151,7 @@ export interface CityCopyView {
   readonly featuredJobsTitle: string;
   readonly featuredJobsCtaAll: string;
   readonly featuredJobsEmpty: string;
-  readonly featuredFallbackBadge: string;
+  readonly featuredElsewhereTitle: string;
   readonly employerGridTitle: string;
   readonly approfondisciHeading: string;
   readonly jobPostedLabel: (daysAgo: number) => string;
@@ -165,13 +165,10 @@ export function renderFeaturedJobs(
   snapshot: CityJobsSnapshot,
   view: CityCopyView,
 ): string {
-  // Fall back garbato: only when zero featured jobs (strict city scope AND
-  // cantonal pool both empty) we show the empty-state card. With the cantonal
-  // fallback in cityJobsAggregate.ts, snapshot.featured will normally hit the
-  // 3-card target even for sparse cities (Chiasso, Bellinzona, Locarno on
-  // quiet weeks) — borrowed jobs render with a "Ticino" badge so the user
-  // knows they're outside the city perimeter.
-  const items = snapshot.featured.map((j) => ({
+  // The aggregate tops up sparse cities with listings from the rest of the
+  // canton. Those go under their own heading: the section title promises
+  // openings in the city, and a job elsewhere must not sit under it.
+  const toItem = (j: CityFeaturedJob) => ({
     job: {
       id: j.id,
       slug: j.slug,
@@ -194,24 +191,26 @@ export function renderFeaturedJobs(
       url: j.url ?? undefined,
     } satisfies JobCardJob,
     href: buildFeaturedJobUrl(j, locale),
-  }));
+  });
+  const inCity = snapshot.featured.filter((job) => !job.isCantonalFallback).map(toItem);
+  const elsewhere = snapshot.featured.filter((job) => job.isCantonalFallback).map(toItem);
   const allJobsHref = buildJobBoardUrl(locale);
   const emptyHtml = `<div class="s-card" style="display:flex;flex-direction:column;gap:10px">
     <p class="s-roj_d-">${esc(pickEmptyState(cityId, locale))}</p>
     <a href="${esc(allJobsHref)}" style="${LINK_ACCENT_STYLE};font-weight:700;font-size:15px">${esc(view.featuredJobsCtaAll)}</a>
   </div>`;
-  const listHtml = renderJobCardListHtml(items, {
-    locale,
-    emptyStateHtml: emptyHtml,
-  });
+  const listHtml = renderJobCardListHtml(inCity, { locale, emptyStateHtml: emptyHtml, hasFollowingItems: elsewhere.length > 0 })
+    + (elsewhere.length > 0
+      ? `<h3 class="s-8dKmAe" style="margin-top:18px">${esc(view.featuredElsewhereTitle)}</h3>${renderJobCardListHtml(elsewhere, { locale, positionOffset: inCity.length })}`
+      : '');
   const ctaHref = buildCityJobBoardUrl(locale, cityId);
-  const ctaLabel = snapshot.featured.length > 0 && snapshot.liveCount > 0
+  const ctaLabel = inCity.length > 0 && snapshot.liveCount > 0
     ? pickCtaAllJobs(cityId, locale, snapshot.liveCount)
     : view.featuredJobsCtaAll;
   return `<section class="s-KZc0LQ">
     <h2 class="s-8dKmAe">${esc(view.featuredJobsTitle)}</h2>
     ${listHtml}
-    ${snapshot.featured.length > 0 ? `<a href="${esc(ctaHref)}" style="${LINK_ACCENT_STYLE};font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:8px 0;margin-top:14px">${esc(ctaLabel)}</a>` : ''}
+    ${inCity.length > 0 ? `<a href="${esc(ctaHref)}" style="${LINK_ACCENT_STYLE};font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:8px 0;margin-top:14px">${esc(ctaLabel)}</a>` : ''}
   </section>`;
 }
 
@@ -465,7 +464,7 @@ function renderPage(opts: {
     featuredJobsTitle: L.featuredJobsTitle(cityName),
     featuredJobsCtaAll: L.featuredJobsCtaAll(cityName, snapshot.liveCount),
     featuredJobsEmpty: L.featuredJobsEmpty(cityName),
-    featuredFallbackBadge: L.featuredFallbackBadge,
+    featuredElsewhereTitle: L.featuredElsewhereTitle,
     employerGridTitle: L.employerGridTitle(cityName),
     approfondisciHeading: L.approfondisciHeading,
     jobPostedLabel: L.jobPostedLabel,

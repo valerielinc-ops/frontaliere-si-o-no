@@ -199,10 +199,10 @@ export const HERO_BADGES: Record<string, LandingHeroBadge> = {
       fr: 'Agences de placement · Lugano',
     },
     taglineTemplate: {
-      it: (v) => withSalary(`Agenzie attive a Lugano: ${v.openings} posti rapidi`, v, 'it'),
-      en: (v) => withSalary(`Active agencies in Lugano: ${v.openings} fast openings`, v, 'en'),
-      de: (v) => withSalary(`Aktive Agenturen in Lugano: ${v.openings} schnelle Stellen`, v, 'de'),
-      fr: (v) => withSalary(`Agences actives à Lugano: ${v.openings} postes rapides`, v, 'fr'),
+      it: (v) => withSalary(`Annunci di agenzie in Ticino: ${v.openings} aperti`, v, 'it'),
+      en: (v) => withSalary(`Agency listings in Ticino: ${v.openings} open`, v, 'en'),
+      de: (v) => withSalary(`Stellen von Personalvermittlern im Tessin: ${v.openings} offen`, v, 'de'),
+      fr: (v) => withSalary(`Annonces d’agences au Tessin : ${v.openings} ouvertes`, v, 'fr'),
     },
   },
   'concorsi-pubblici-lugano': {
@@ -229,10 +229,10 @@ export const HERO_BADGES: Record<string, LandingHeroBadge> = {
       fr: 'Stages · Lugano',
     },
     taglineTemplate: {
-      it: (v) => withSalary(`Tirocini retribuiti e curricolari: ${v.openings} aperti`, v, 'it'),
-      en: (v) => withSalary(`Paid & curricular internships: ${v.openings} open`, v, 'en'),
-      de: (v) => withSalary(`Bezahlte & Pflichtpraktika: ${v.openings} offen`, v, 'de'),
-      fr: (v) => withSalary(`Stages rémunérés et obligatoires: ${v.openings} ouverts`, v, 'fr'),
+      it: (v) => withSalary(`Stage e tirocini a Lugano: ${v.openings} aperti`, v, 'it'),
+      en: (v) => withSalary(`Internships in Lugano: ${v.openings} open`, v, 'en'),
+      de: (v) => withSalary(`Praktika in Lugano: ${v.openings} offen`, v, 'de'),
+      fr: (v) => withSalary(`Stages à Lugano : ${v.openings} ouverts`, v, 'fr'),
     },
   },
   'contratti-lavoro-frontalieri': {
@@ -244,10 +244,10 @@ export const HERO_BADGES: Record<string, LandingHeroBadge> = {
       fr: 'Contrats frontaliers · CCT & fiscal',
     },
     taglineTemplate: {
-      it: (v) => withSalary(`CCL, permesso G, fisco: ${v.openings} offerte conformi`, v, 'it'),
-      en: (v) => withSalary(`CCL, G permit, tax: ${v.openings} compliant offers`, v, 'en'),
-      de: (v) => withSalary(`GAV, G-Bewilligung, Steuer: ${v.openings} Angebote`, v, 'de'),
-      fr: (v) => withSalary(`CCT, permis G, fiscal: ${v.openings} offres conformes`, v, 'fr'),
+      it: (v) => withSalary(`Cosa controllare prima di firmare · offerte aperte in Ticino: ${v.openings}`, v, 'it'),
+      en: (v) => withSalary(`What to check before you sign · open jobs in Ticino: ${v.openings}`, v, 'en'),
+      de: (v) => withSalary(`Was vor der Unterschrift zu prüfen ist · offene Stellen im Tessin: ${v.openings}`, v, 'de'),
+      fr: (v) => withSalary(`Que vérifier avant de signer · offres ouvertes au Tessin : ${v.openings}`, v, 'fr'),
     },
   },
 

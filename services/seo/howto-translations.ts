@@ -287,7 +287,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Find a Swiss employer", text: "Secure an employment contract with an employer based in Switzerland: this is the basic requirement to apply for the G permit." },
  { name: "Check the residence requirement", text: "Make sure you reside in an EU/EFTA state and can guarantee a return home at least once a week. Border zones no longer apply to EU/EFTA citizens." },
- { name: "The employer submits the application", text: "The Swiss employer submits the G permit application to the cantonal Migration Office where the workplace is located." },
+ { name: "Submit the application", text: "The application goes to the canton where you will work: ask your employer which of you sends it. In Ticino it is made online only, after your identity document has been checked at a cantonal police station." },
  { name: "Receive the G permit", text: "Once approved, you receive the G permit: in Ticino it costs CHF 75 for EU/EFTA adults (CHF 40 for minors) and is valid for 5 years with an open-ended contract or one over a year, otherwise for the contract term." },
  { name: "Renew before expiry", text: "Check when your permit expires and apply for renewal under the procedure of your canton. Renewal is not automatic: in Ticino you must apply at least 14 days before it expires." }
  ]
@@ -298,7 +298,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Schweizer Arbeitgeber finden", text: "Sichern Sie sich einen Arbeitsvertrag mit einem Arbeitgeber mit Sitz in der Schweiz: das ist die Grundvoraussetzung für die G-Bewilligung." },
  { name: "Wohnsitzvoraussetzung prüfen", text: "Stellen Sie sicher, dass Sie in einem EU/EFTA-Staat wohnen und mindestens einmal pro Woche heimkehren können. Für EU/EFTA-Bürger gelten keine Grenzzonen mehr." },
- { name: "Arbeitgeber reicht den Antrag ein", text: "Der Schweizer Arbeitgeber reicht den Antrag auf die G-Bewilligung beim kantonalen Migrationsamt am Arbeitsort ein." },
+ { name: "Gesuch einreichen", text: "Das Gesuch geht an den Kanton, in dem Sie arbeiten werden: Klären Sie mit dem Arbeitgeber, wer es einreicht. Im Tessin geht das nur online, nachdem ein Posten der Kantonspolizei Ihr Ausweisdokument geprüft hat." },
  { name: "G-Bewilligung erhalten", text: "Nach Genehmigung erhalten Sie die G-Bewilligung: im Tessin kostet sie CHF 75 für Erwachsene aus EU/EFTA (CHF 40 für Minderjährige) und gilt 5 Jahre bei unbefristetem oder über einjährigem Vertrag, sonst für die Vertragsdauer." },
  { name: "Vor Ablauf verlängern", text: "Prüfen Sie das Ablaufdatum und beantragen Sie die Verlängerung nach dem Verfahren Ihres Kantons. Sie erfolgt nicht automatisch: Im Tessin muss sie mindestens 14 Tage vor Ablauf beantragt werden." }
  ]
@@ -309,7 +309,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Trouvez un employeur suisse", text: "Obtenez un contrat de travail auprès d'un employeur basé en Suisse : c'est la condition de base pour demander le permis G." },
  { name: "Vérifiez la condition de résidence", text: "Assurez-vous de résider dans un État UE/AELE et de pouvoir rentrer au moins une fois par semaine. Les zones frontalières ne s'appliquent plus aux citoyens UE/AELE." },
- { name: "L'employeur depose la demande", text: "L'employeur suisse dépose la demande de permis G auprès de l'Office cantonal des migrations du lieu de travail." },
+ { name: "Déposez la demande", text: "La demande va au canton où vous travaillerez : voyez avec l’employeur qui l’envoie. Au Tessin, elle se fait uniquement en ligne, après le contrôle de votre pièce d’identité dans un poste de gendarmerie." },
  { name: "Recevez le permis G", text: "Une fois approuvé, vous recevez le permis G : au Tessin il coûte CHF 75 pour les adultes UE/AELE (CHF 40 pour les mineurs) et vaut 5 ans avec un contrat à durée indéterminée ou de plus d'un an, sinon pour la durée du contrat." },
  { name: "Renouvelez avant l'échéance", text: "Vérifiez la date d'échéance et demandez le renouvellement selon la procédure de votre canton. Il n'est pas automatique : au Tessin, il faut le demander au moins 14 jours avant l'échéance." }
  ]

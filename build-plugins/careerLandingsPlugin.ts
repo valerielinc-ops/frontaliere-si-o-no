@@ -23,7 +23,7 @@
  *   /contratti-lavoro-frontalieri/      /en/cross-border-work-contracts/ …
  *
  * Live signal comes from `careerJobsAggregate` (build-time read of
- * `data/jobs.json` + `data/seco-staffing-registry.json`). The editorial copy in `careerLandingsCopy`
+ * `data/jobs.json`). The editorial copy in `careerLandingsCopy`
  * stays unchanged — the long-form prose just moves below the divider.
  *
  * JSON-LD: BreadcrumbList + FAQPage + Article (locale-tagged).
@@ -221,7 +221,7 @@ function renderStatTiles(
   agencyCount: number,
   concorsiCount: number,
 ): string {
-  // Tile 1 count source is id-deterministic — agenzie uses the SECO registry,
+  // Tile 1 count source is id-deterministic — agenzie the listings of staffing agencies,
   // concorsi the open public-body listings, the rest the live jobs aggregate.
   const tile1Count =
     id === 'agenzie-lavoro-lugano'
@@ -309,9 +309,11 @@ function renderFeaturedJobs(
     emptyStateHtml: emptyHtml,
   });
   const ctaHref = buildCareerAllJobsUrl(id, locale);
-  const ctaLabel = snapshot.featured.length > 0 && snapshot.liveCount > 0
+  // The agencies' own listings have no list page: the link opens the whole
+  // board, so it must not promise their count.
+  const ctaLabel = id !== 'agenzie-lavoro-lugano' && snapshot.featured.length > 0 && snapshot.liveCount > 0
     ? pickCtaAllJobs(id, locale, snapshot.liveCount)
-    : (shell.featuredJobsCtaAll(snapshot.liveCount) ?? 'Vedi tutti gli annunci →');
+    : shell.featuredJobsCtaAll(id === 'agenzie-lavoro-lugano' ? 0 : snapshot.liveCount);
   return `<section class="s-KZc0LQ">
     <h2 class="s-8dKmAe">${esc(title)}</h2>
     ${subtitleHtml}
