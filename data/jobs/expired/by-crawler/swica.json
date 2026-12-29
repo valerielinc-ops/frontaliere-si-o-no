@@ -3532,13 +3532,12 @@
     "slugByLocale": {
       "it": "responsabile-del-caso-sanitario-tutti-swica-gesundheitsorganisation-zurich",
       "en": "health-case-officer-all-swica-gesundheitsorganisation-zurich",
-      "de": "sachbearbeiter-gesundheit-alle-swica-zurich",
+      "de": "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7",
       "fr": "agent-de-sante-tous-swica-gesundheitsorganisation-zurich"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-11-05T21:48:56.126Z",
     "previousSlugs": [
-      "sachbearbeiter-gesundheit-alle-swica-zurich",
       "responsabile-del-caso-sanitario-tutti-swica-gesundheitsorganisation-zurich-32a1da",
       "sachbearbeiter-gesundheit-alle-swica-zurich-e87c6dce",
       "sachbearbeiter-gesundheit-alle-swica-zurich-2",
@@ -3548,11 +3547,12 @@
       "sachbearbeiter-gesundheit-alle-swica-zurich-710dec94",
       "sachbearbeiter-gesundheit-alle-swica-zurich-1b69e52e",
       "health-case-officer-all-swica-gesundheitsorganisation-zurich-32a1da",
-      "agent-de-sante-tous-swica-gesundheitsorganisation-zurich-32a1da"
+      "agent-de-sante-tous-swica-gesundheitsorganisation-zurich-32a1da",
+      "sachbearbeiter-gesundheit-alle-swica-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "sachbearbeiter-gesundheit-alle-swica-zurich",
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7",
         "responsabile-del-caso-sanitario-tutti-swica-gesundheitsorganisation-zurich-32a1da",
         "sachbearbeiter-gesundheit-alle-swica-zurich-e87c6dce",
         "sachbearbeiter-gesundheit-alle-swica-zurich-2",
@@ -3560,17 +3560,20 @@
         "sachbearbeiter-gesundheit-alle-swica-zurich-c1d726de",
         "sachbearbeiter-gesundheit-alle-swica-zurich-27b32f7a",
         "sachbearbeiter-gesundheit-alle-swica-zurich-710dec94",
-        "sachbearbeiter-gesundheit-alle-swica-zurich-1b69e52e"
+        "sachbearbeiter-gesundheit-alle-swica-zurich-1b69e52e",
+        "sachbearbeiter-gesundheit-alle-swica-zurich"
       ],
       "en": [
-        "sachbearbeiter-gesundheit-alle-swica-zurich",
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7",
         "health-case-officer-all-swica-gesundheitsorganisation-zurich-32a1da",
-        "sachbearbeiter-gesundheit-alle-swica-zurich-2"
+        "sachbearbeiter-gesundheit-alle-swica-zurich-2",
+        "sachbearbeiter-gesundheit-alle-swica-zurich"
       ],
       "fr": [
-        "sachbearbeiter-gesundheit-alle-swica-zurich",
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7",
         "agent-de-sante-tous-swica-gesundheitsorganisation-zurich-32a1da",
-        "sachbearbeiter-gesundheit-alle-swica-zurich-2"
+        "sachbearbeiter-gesundheit-alle-swica-zurich-2",
+        "sachbearbeiter-gesundheit-alle-swica-zurich"
       ],
       "de": [
         "sachbearbeiter-gesundheit-alle-swica-zurich-e87c6dce"
@@ -3609,13 +3612,16 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "sachbearbeiter-gesundheit-alle-swica-zurich": "ZH"
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7": "ZH"
       },
       "en": {
-        "sachbearbeiter-gesundheit-alle-swica-zurich": "ZH"
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7": "ZH"
       },
       "fr": {
-        "sachbearbeiter-gesundheit-alle-swica-zurich": "ZH"
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7": "ZH"
+      },
+      "de": {
+        "sachbearbeiter-gesundheit-alle-swica-zurich-5fe29ba7": "ZH"
       }
     }
   },
