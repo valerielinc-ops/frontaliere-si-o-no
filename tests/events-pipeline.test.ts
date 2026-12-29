@@ -776,7 +776,7 @@ describe('extractTioPrice + enrichEventsWithPrice (offers/JSON-LD gap, tio.ch "P
       address: { street: 'Via Chiosso 9', postalCode: '6948', locality: 'Porza' },
       venue: 'Tertianum Cornaredo',
       price: { amount: 0, currency: 'CHF', isFree: true },
-      performer: { name: 'Isabella Giampaolo' },
+      performer: { name: 'Isabella Giampaolo', credited: true },
     });
   });
 
@@ -797,7 +797,7 @@ describe('extractTioPrice + enrichEventsWithPrice (offers/JSON-LD gap, tio.ch "P
 
   it('keeps an explicitly labelled Tio contributor', () => {
     const html = '<div class="col-12 col-xl-8"><h1>Test</h1><p>Mitwirkende: Freude.</p></div>';
-    expect(extractTioDetailMetadata(html).performer).toEqual({ name: 'Freude' });
+    expect(extractTioDetailMetadata(html).performer).toEqual({ name: 'Freude', credited: true });
   });
 
   it('enrichEventsWithPrice attaches price from the injected fetch, never mutates the source array', async () => {
