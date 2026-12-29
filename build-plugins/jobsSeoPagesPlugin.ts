@@ -3293,6 +3293,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   ? planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs })
   : { active: [], rejected: [] };
  const cantonRoutes: CantonRelocationRoute[] = cantonRelocationPlan.active;
+ // The Italian mirror of a relocated vacancy can also be one of its previous
+ // slugs. The bridge plan then owns that path: the Worker redirects it, or the
+ // previous-slug pass writes its page. The plan is recorded here so that the
+ // relocation accepts it only for the same vacancy and the same target.
+ const cantonSources = new Set(cantonRoutes.map(({ source }) => source));
+ const plannedBridgesAtCantonSources = new Map<string, { ownerId: string; target: string; redirected: boolean }>();
  if (cantonRelocationPlan.rejected.length) {
   throw new Error(`[jobs-seo-pages] Canton relocation rejected: ${JSON.stringify(cantonRelocationPlan.rejected)}`);
  }
@@ -15527,6 +15533,13 @@ ${staticAnalyticsHtml}
   assertBridgePathClassificationCoverage(bridgePlan.bridgePaths, classification, workerEntries);
 
   for (const bridge of bridgePlan.bridgePaths) {
+   if (cantonSources.has(withSlash(bridge.path))) {
+    plannedBridgesAtCantonSources.set(withSlash(bridge.path), {
+     ownerId: bridge.sourceJobIdentifier ?? '',
+     target: withSlash(bridge.targetPath),
+     redirected: classification.removable.has(bridge.path),
+    });
+   }
    if (classification.removable.has(bridge.path)) {
     activeBridgeRedirectCounts[bridge.locale]++;
     activeBridgeRemovableByKind[bridge.kind]++;
@@ -18854,9 +18867,15 @@ ${staticAnalyticsHtml}
   if (blockedCantonOwners.has(ownerId) || skippedExpiredFiles.length || !renderedCantonTargets.has(target)) {
    throw new Error(`[jobs-seo-pages] Cannot prove canton relocation: ${source} → ${target}`);
   }
+  const planned = plannedBridgesAtCantonSources.get(source);
+  if (planned?.ownerId === ownerId && planned.target === target
+   && (planned.redirected || pathWasEmitted(np.join(distDir, source.slice(1), 'index.html')))) {
+   exactCantonRelocations++;
+   continue;
+  }
   const html = buildFlatBridgeFromSibling('', `${BASE_URL}${target}`);
   if (!writeSoftLandingPage(source.slice(1), html, false, locale)) {
-   throw new Error(`[jobs-seo-pages] Cannot emit canton relocation: ${source}`);
+   throw new Error(`[jobs-seo-pages] Cannot emit canton relocation: ${source}${planned ? ` (planned for ${planned.ownerId} → ${planned.target})` : ''}`);
   }
   exactCantonRelocations++;
  }
