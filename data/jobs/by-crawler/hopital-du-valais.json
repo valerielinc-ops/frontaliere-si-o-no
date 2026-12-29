@@ -4335,12 +4335,12 @@
     },
     {
       "id": "hopital-du-valais-c2edb0506bbe",
-      "slug": "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie",
+      "slug": "medico-medico-e-100-per-un-termine-fisso-per-il-servizio-radio-oncologia-a-sion-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie",
-        "it": "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie",
-        "en": "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie",
-        "de": "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie"
+        "it": "medico-medico-e-100-per-un-termine-fisso-per-il-servizio-radio-oncologia-a-sion-hopital-du-valais-sion",
+        "en": "medical-physicist-e-100-for-a-fixed-term-for-radio-oncology-service-in-sion-hopital-du-valais-sion",
+        "de": "medizinischer-physiker-e-100-fur-einen-festen-begriff-fur-radio-onkologie-service-in-sion-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -4405,7 +4405,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:30:04.562Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:30:04.562Z"
+      "firstSeenAt": "2026-12-28T22:30:04.562Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie"
+        ],
+        "en": [
+          "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie"
+        ],
+        "de": [
+          "physicien-ne-medical-e-a-100-pour-une-duree-determinee-pour-le-service-de-radio-oncologie"
+        ]
+      }
     }
   ]
 }

@@ -186,12 +186,12 @@
     },
     {
       "id": "rieter-996722f762fd",
-      "slug": "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
+      "slug": "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon",
       "slugByLocale": {
-        "it": "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
-        "en": "operational-employee-hardening-in-3-shift-operation-rieter-pfaffikon-zh",
+        "it": "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon",
+        "en": "operational-employee-hardening-in-3-shift-operation-rieter-pfaffikon",
         "de": "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
-        "fr": "employe-d-exploitation-hardening-en-3-postes-rieter-pfaffikon-zh"
+        "fr": "employe-d-exploitation-hardening-en-3-postes-rieter-pfaffikon"
       },
       "company": "Rieter",
       "companyKey": "rieter",
@@ -237,24 +237,33 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
         "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
-        "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
+        "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
+        "operational-employee-hardening-in-3-shift-operation-rieter-pfaffikon-zh",
+        "employe-d-exploitation-hardening-en-3-postes-rieter-pfaffikon-zh"
       ],
       "previousSlugsByLocale": {
         "it": [
           "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
-          "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon"
+          "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
+          "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh"
         ],
         "en": [
+          "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
           "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
-          "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
+          "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
+          "operational-employee-hardening-in-3-shift-operation-rieter-pfaffikon-zh"
         ],
         "de": [
+          "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
           "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon"
         ],
         "fr": [
+          "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
           "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
-          "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
+          "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
+          "employe-d-exploitation-hardening-en-3-postes-rieter-pfaffikon-zh"
         ]
       },
       "firstSeenAt": "2026-12-28T09:09:47.396Z",

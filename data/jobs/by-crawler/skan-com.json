@@ -1096,12 +1096,12 @@
     },
     {
       "id": "skan-com-4a39251b6658",
-      "slug": "group-information-cybersecurity-manager-allschwil-skan-com-ch",
+      "slug": "informazioni-di-gruppo-cybersecurity-manager-skan-ag-allschwil",
       "slugByLocale": {
         "en": "group-information-cybersecurity-manager-allschwil-skan-com-ch",
-        "it": "group-information-cybersecurity-manager-allschwil-skan-com-ch",
-        "de": "group-information-cybersecurity-manager-allschwil-skan-com-ch",
-        "fr": "group-information-cybersecurity-manager-allschwil-skan-com-ch"
+        "it": "informazioni-di-gruppo-cybersecurity-manager-skan-ag-allschwil",
+        "de": "manager-fur-gruppeninformation-und-cybersicherheit-skan-ag-allschwil",
+        "fr": "gestionnaire-d-information-et-de-cybersecurite-de-groupe-skan-ag-allschwil"
       },
       "company": "SKAN AG",
       "companyKey": "skan-com",
@@ -1177,7 +1177,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T23:05:45.849Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T23:05:45.849Z"
+      "firstSeenAt": "2026-12-28T23:05:45.849Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "group-information-cybersecurity-manager-allschwil-skan-com-ch"
+        ],
+        "de": [
+          "group-information-cybersecurity-manager-allschwil-skan-com-ch"
+        ],
+        "fr": [
+          "group-information-cybersecurity-manager-allschwil-skan-com-ch"
+        ]
+      }
     },
     {
       "id": "skan-com-332a1ca6dd77",

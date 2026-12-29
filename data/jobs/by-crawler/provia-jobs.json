@@ -1664,12 +1664,12 @@
     },
     {
       "id": "provia-jobs-4c622fcd86d4",
-      "slug": "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
+      "slug": "senior-risorse-umane-payroll-specialista-80-100-m-w-d-provia-executive-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
-        "it": "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
+        "it": "senior-risorse-umane-payroll-specialista-80-100-m-w-d-provia-executive-gmbh-zurich-zurich",
         "en": "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch",
-        "fr": "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch"
+        "fr": "senior-ressources-humaines-payroll-specialiste-80-100-m-w-d-provia-executive-gmbh-zurich-zurich"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -1731,7 +1731,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:58:33.929Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:58:33.929Z"
+      "firstSeenAt": "2026-12-28T22:58:33.929Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "senior-hr-payroll-specialist-80-100-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      }
     }
   ]
 }

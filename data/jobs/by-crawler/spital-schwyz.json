@@ -766,8 +766,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-abwaschkuche-100-spital-schwyz-schwyz",
         "it": "collaboratore-trice-abwaschkuche-100-spital-schwyz",
-        "en": "mitarbeiter-in-abwaschkuche-100-spital-schwyz-schwyz",
-        "fr": "mitarbeiter-in-abwaschkuche-100-spital-schwyz-schwyz"
+        "en": "dishwashing-kitchen-worker-100-spital-schwyz-schwyz",
+        "fr": "employe-e-de-plonge-100-spital-schwyz-schwyz"
       },
       "company": "Spital Schwyz",
       "companyKey": "spital-schwyz",
@@ -815,6 +815,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-abwaschkuche-100-spital-schwyz-schwyz"
+        ],
+        "en": [
+          "mitarbeiter-in-abwaschkuche-100-spital-schwyz-schwyz"
+        ],
+        "fr": [
           "mitarbeiter-in-abwaschkuche-100-spital-schwyz-schwyz"
         ]
       },

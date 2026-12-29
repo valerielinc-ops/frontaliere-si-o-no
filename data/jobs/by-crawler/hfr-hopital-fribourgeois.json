@@ -3089,12 +3089,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-e076e73c4e69",
-      "slug": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
+      "slug": "fisioterapia-hopital-fribourgeois-hfr-meyriez-switzerland",
       "slugByLocale": {
         "fr": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
-        "it": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
-        "en": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
-        "de": "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        "it": "fisioterapia-hopital-fribourgeois-hfr-meyriez-switzerland",
+        "en": "physiotherapy-hopital-fribourgeois-hfr-meyriez-switzerland",
+        "de": "physiotherapie-hopital-fribourgeois-hfr-meyriez-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -3158,7 +3158,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T21:48:19.011Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:48:19.011Z"
+      "firstSeenAt": "2026-12-28T21:48:19.011Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        ],
+        "en": [
+          "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        ],
+        "de": [
+          "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        ]
+      }
     }
   ]
 }

@@ -699,10 +699,10 @@
     },
     {
       "id": "planzer-2b41e913653b",
-      "slug": "chauffeur-kat-c-ce-m-w-d-planzer-dintikon",
+      "slug": "chauffeur-cat-c-ce-m-f-d-planzer-dintikon",
       "slugByLocale": {
         "de": "chauffeur-kat-c-ce-m-w-d-planzer-dintikon",
-        "it": "chauffeur-kat-c-ce-m-w-d-planzer-dintikon",
+        "it": "chauffeur-cat-c-ce-m-f-d-planzer-dintikon",
         "en": "chauffeur-kat-c-ce-m-w-d-planzer-dintikon",
         "fr": "chauffeur-kat-c-ce-m-w-d-planzer-dintikon"
       },
@@ -767,7 +767,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:24:20.050Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:24:20.050Z"
+      "firstSeenAt": "2026-12-28T22:24:20.050Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-c-ce-m-w-d-planzer-dintikon"
+        ]
+      }
     },
     {
       "id": "planzer-4b87c15879c0",

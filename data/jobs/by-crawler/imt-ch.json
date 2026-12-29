@@ -8,9 +8,9 @@
       "slug": "elektronikerin-cfc-2027-imt-information-management-technology-ag-buchs",
       "slugByLocale": {
         "it": "elektronikerin-cfc-2027-imt-information-management-technology-ag-buchs",
-        "en": "electronics-engineer-efz-2027-imt-information-management-technology-ag-buchs-sg",
+        "en": "electronics-engineer-efz-2027-imt-information-management-technology-ag-buchs",
         "de": "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch",
-        "fr": "ingenieur-en-electronique-efz-2027-imt-information-management-technology-ag-buchs-sg"
+        "fr": "ingenieur-en-electronique-efz-2027-imt-information-management-technology-ag-buchs"
       },
       "company": "IMT Information Management Technology AG",
       "companyKey": "imt-ch",
@@ -56,17 +56,21 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch"
+          "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch",
+          "electronics-engineer-efz-2027-imt-information-management-technology-ag-buchs-sg"
         ],
         "fr": [
-          "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch"
+          "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch",
+          "ingenieur-en-electronique-efz-2027-imt-information-management-technology-ag-buchs-sg"
         ],
         "it": [
           "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch"
         ]
       },
       "previousSlugs": [
-        "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch"
+        "elektronikerin-efz-40-2027-41-buchs-sg-imt-ch-ch",
+        "electronics-engineer-efz-2027-imt-information-management-technology-ag-buchs-sg",
+        "ingenieur-en-electronique-efz-2027-imt-information-management-technology-ag-buchs-sg"
       ],
       "firstSeenAt": "2026-12-28T10:46:33.282Z",
       "salaryMin": 65000,
@@ -91,9 +95,9 @@
       "slug": "impiegato-a-addetto-a-alla-gestione-delle-paghe-e-all-amministrazione-del-personale-40-60-imt-information-management",
       "slugByLocale": {
         "it": "impiegato-a-addetto-a-alla-gestione-delle-paghe-e-all-amministrazione-del-personale-40-60-imt-information-management",
-        "en": "payroll-accounting-hr-administration-clerk-40-60-imt-information-management-technology-ag-buchs-sg",
+        "en": "payroll-accounting-hr-administration-clerk-40-60-imt-information-management-technology-ag-buchs",
         "de": "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch",
-        "fr": "gestionnaire-de-paie-administration-du-personnel-40-60-imt-information-management-technology-ag-buchs-sg"
+        "fr": "gestionnaire-de-paie-administration-du-personnel-40-60-imt-information-management-technology-ag-buchs"
       },
       "company": "IMT Information Management Technology AG",
       "companyKey": "imt-ch",
@@ -142,14 +146,18 @@
           "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch"
         ],
         "en": [
-          "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch"
+          "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch",
+          "payroll-accounting-hr-administration-clerk-40-60-imt-information-management-technology-ag-buchs-sg"
         ],
         "fr": [
-          "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch"
+          "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch",
+          "gestionnaire-de-paie-administration-du-personnel-40-60-imt-information-management-technology-ag-buchs-sg"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch"
+        "sachbearbeiter-in-lohnbuchhaltung-personaladministration-40-60-buchs-sg-imt-ch-ch",
+        "payroll-accounting-hr-administration-clerk-40-60-imt-information-management-technology-ag-buchs-sg",
+        "gestionnaire-de-paie-administration-du-personnel-40-60-imt-information-management-technology-ag-buchs-sg"
       ],
       "firstSeenAt": "2026-12-28T10:46:33.281Z",
       "salaryMin": 34800,
@@ -171,12 +179,12 @@
     },
     {
       "id": "imt-ch-1e349acc251b",
-      "slug": "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg",
+      "slug": "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs",
       "slugByLocale": {
-        "it": "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg",
+        "it": "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs",
         "en": "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch",
         "de": "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch",
-        "fr": "gestionnaire-des-affaires-reglementaires-80-100-imt-information-management-technology-ag-buchs-sg"
+        "fr": "gestionnaire-des-affaires-reglementaires-80-100-imt-information-management-technology-ag-buchs"
       },
       "company": "IMT Information Management Technology AG",
       "companyKey": "imt-ch",
@@ -222,14 +230,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch"
+          "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch",
+          "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg"
         ],
         "fr": [
-          "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch"
+          "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg",
+          "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch",
+          "gestionnaire-des-affaires-reglementaires-80-100-imt-information-management-technology-ag-buchs-sg"
+        ],
+        "en": [
+          "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg"
+        ],
+        "de": [
+          "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg"
         ]
       },
       "previousSlugs": [
-        "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch"
+        "gestione-degli-affari-regolamentari-80-100-imt-information-management-technology-ag-buchs-sg",
+        "regulatory-affairs-manager-40-80-100-41-buchs-sg-imt-ch-ch",
+        "gestionnaire-des-affaires-reglementaires-80-100-imt-information-management-technology-ag-buchs-sg"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-28T10:46:33.278Z",
@@ -252,12 +271,12 @@
     },
     {
       "id": "imt-ch-715c1bf610c8",
-      "slug": "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg",
+      "slug": "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs",
       "slugByLocale": {
-        "it": "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg",
-        "en": "embedded-software-engineers-80-100-imt-information-management-technology-ag-buchs-sg",
+        "it": "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs",
+        "en": "embedded-software-engineers-80-100-imt-information-management-technology-ag-buchs",
         "de": "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch",
-        "fr": "ingenieurs-ingenieures-en-logiciels-embarques-80-100-imt-information-management-technology-ag-buchs-sg"
+        "fr": "ingenieurs-ingenieures-en-logiciels-embarques-80-100-imt-information-management-technology-ag-buchs"
       },
       "company": "IMT Information Management Technology AG",
       "companyKey": "imt-ch",
@@ -303,17 +322,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch"
+          "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch",
+          "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg"
         ],
         "en": [
-          "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch"
+          "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg",
+          "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch",
+          "embedded-software-engineers-80-100-imt-information-management-technology-ag-buchs-sg"
         ],
         "fr": [
-          "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch"
+          "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg",
+          "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch",
+          "ingenieurs-ingenieures-en-logiciels-embarques-80-100-imt-information-management-technology-ag-buchs-sg"
+        ],
+        "de": [
+          "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg"
         ]
       },
       "previousSlugs": [
-        "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch"
+        "ingegneri-e-del-software-embedded-80-100-imt-information-management-technology-ag-buchs-sg",
+        "embedded-softwareingenieure-innen-40-80-100-41-buchs-sg-imt-ch-ch",
+        "embedded-software-engineers-80-100-imt-information-management-technology-ag-buchs-sg",
+        "ingenieurs-ingenieures-en-logiciels-embarques-80-100-imt-information-management-technology-ag-buchs-sg"
       ],
       "firstSeenAt": "2026-12-28T10:46:33.277Z",
       "salaryMin": 71500,

@@ -840,10 +840,10 @@
     },
     {
       "id": "psgn-b2784d039a7c",
-      "slug": "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers",
+      "slug": "terapeuta-del-lavoro-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "ergotherapeutin-ergotherapeut-psgn-pfafers",
-        "it": "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers",
+        "it": "terapeuta-del-lavoro-psychiatrie-st-gallen-pfafers",
         "en": "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers",
         "fr": "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers"
       },
@@ -892,16 +892,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "ergotherapeutin-ergotherapeut-psgn-pfafers"
+          "ergotherapeutin-ergotherapeut-psgn-pfafers",
+          "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers"
         ],
         "en": [
           "ergotherapeutin-ergotherapeut-psgn-pfafers"
         ],
         "fr": [
           "ergotherapeutin-ergotherapeut-psgn-pfafers"
+        ],
+        "de": [
+          "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
+        "ergotherapeutin-ergotherapeut-psychiatrie-st-gallen-pfafers",
         "ergotherapeutin-ergotherapeut-psgn-pfafers"
       ],
       "salaryMin": 81000,

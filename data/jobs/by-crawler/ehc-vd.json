@@ -5450,12 +5450,12 @@
     },
     {
       "id": "ehc-vd-e9dc93b01dcc",
-      "slug": "infirmier-de-liaison-f-h-ehc-vd-aubonne",
+      "slug": "infermiera-di-collegamento-m-f-ensemble-hospitalier-de-la-cote-ehc-aubonne",
       "slugByLocale": {
         "fr": "infirmier-de-liaison-f-h-ehc-vd-aubonne",
-        "it": "infirmier-de-liaison-f-h-ehc-vd-aubonne",
-        "en": "infirmier-de-liaison-f-h-ehc-vd-aubonne",
-        "de": "infirmier-de-liaison-f-h-ehc-vd-aubonne"
+        "it": "infermiera-di-collegamento-m-f-ensemble-hospitalier-de-la-cote-ehc-aubonne",
+        "en": "liaison-nurse-m-f-ensemble-hospitalier-de-la-cote-ehc-aubonne",
+        "de": "liaison-krankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-aubonne"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -5517,7 +5517,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T21:11:11.968Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:11:11.968Z"
+      "firstSeenAt": "2026-12-28T21:11:11.968Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-de-liaison-f-h-ehc-vd-aubonne"
+        ],
+        "en": [
+          "infirmier-de-liaison-f-h-ehc-vd-aubonne"
+        ],
+        "de": [
+          "infirmier-de-liaison-f-h-ehc-vd-aubonne"
+        ]
+      }
     },
     {
       "id": "ehc-vd-1e2bc2008558",

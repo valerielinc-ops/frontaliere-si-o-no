@@ -370,12 +370,12 @@
     },
     {
       "id": "sonnweid-32ec5b1c0c68",
-      "slug": "kuchenhilfe-sonnweid-wetzikon",
+      "slug": "aiuto-di-cucina-pflegezentrum-sonnweid-wetzikon",
       "slugByLocale": {
         "de": "kuchenhilfe-sonnweid-wetzikon",
-        "it": "kuchenhilfe-sonnweid-wetzikon",
-        "en": "kuchenhilfe-sonnweid-wetzikon",
-        "fr": "kuchenhilfe-sonnweid-wetzikon"
+        "it": "aiuto-di-cucina-pflegezentrum-sonnweid-wetzikon",
+        "en": "kitchen-aid-pflegezentrum-sonnweid-wetzikon",
+        "fr": "aide-a-la-cuisine-pflegezentrum-sonnweid-wetzikon"
       },
       "company": "Pflegezentrum Sonnweid",
       "companyKey": "sonnweid",
@@ -437,7 +437,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:28:25.386Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:28:25.386Z"
+      "firstSeenAt": "2026-12-28T22:28:25.386Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kuchenhilfe-sonnweid-wetzikon"
+        ],
+        "en": [
+          "kuchenhilfe-sonnweid-wetzikon"
+        ],
+        "fr": [
+          "kuchenhilfe-sonnweid-wetzikon"
+        ]
+      }
     }
   ]
 }

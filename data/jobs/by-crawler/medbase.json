@@ -12042,12 +12042,12 @@
     },
     {
       "id": "medbase-d0a29ed15472",
-      "slug": "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten",
+      "slug": "medica-o-specialista-in-medicina-interna-generale-o-medica-o-pratico-a-a-80-100-medbase-kloten",
       "slugByLocale": {
         "de": "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
-        "it": "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten",
-        "en": "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
-        "fr": "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch"
+        "it": "medica-o-specialista-in-medicina-interna-generale-o-medica-o-pratico-a-a-80-100-medbase-kloten",
+        "en": "specialist-doctor-aim-or-practical-doctor-doctor-a-80-100-medbase-kloten",
+        "fr": "docteur-specialiste-aim-ou-medecin-doctorant-pratique-a-80-100-medbase-kloten"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12094,10 +12094,23 @@
       "jobReqId": "JR08349",
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch",
+          "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten"
+        ],
+        "en": [
+          "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten",
           "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten",
+          "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch"
+        ],
+        "de": [
+          "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten"
         ]
       },
       "previousSlugs": [
+        "facharztin-facharzt-aim-o-praktische-r-arztin-arzt-a-80-100-medbase-kloten",
         "facharztin-facharzt-aim-oder-praktische-r-arztin-arzt-a-80-100-medbase-ch"
       ],
       "salaryMin": 90500,

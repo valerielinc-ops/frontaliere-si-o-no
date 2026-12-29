@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "ksml-02741d95a5df",
-      "slug": "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
+      "slug": "ads-laboratorio-teatrale-4-6-classe-2-5l-alla-settimana-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
       "slugByLocale": {
         "de": "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
-        "it": "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
-        "en": "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
-        "fr": "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562"
+        "it": "ads-laboratorio-teatrale-4-6-classe-2-5l-alla-settimana-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
+        "en": "ads-theater-workshop-grades-4-6-2-5-lessons-per-week-schulzentrum-pestalozzi-gotthelf-burgdorf-52562",
+        "fr": "atelier-theatre-ads-4e-6e-annee-2-5l-par-semaine-schulzentrum-pestalozzi-gotthelf-burgdorf-52562"
       },
       "slugDisambiguator": "52562",
       "company": "Schulzentrum Pestalozzi-Gotthelf",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:49:26.635Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:49:26.635Z"
+      "firstSeenAt": "2026-12-28T22:49:26.635Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562"
+        ],
+        "en": [
+          "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562"
+        ],
+        "fr": [
+          "ads-theaterwerkstatt-4-6-kl-2-5l-pro-woche-schulzentrum-pestalozzi-gotthelf-burgdorf-52562"
+        ]
+      }
     },
     {
       "id": "ksml-0998171f266d",
@@ -81,8 +92,8 @@
       "slugByLocale": {
         "de": "stellenteilung-1-klasse-i-kreativ-aktiv-und-forschend-die-welt-entdecken-schule-altikofen-52560",
         "it": "stellenteilung-1-klasse-i-kreativ-aktiv-e-forschend-la-welt-entdecken-schule-altikofen-worblaufen",
-        "en": "stellenteilung-1-klasse-i-kreativ-aktiv-und-forschend-die-welt-entdecken-schule-altikofen-52560",
-        "fr": "stellenteilung-1-klasse-i-kreativ-aktiv-und-forschend-die-welt-entdecken-schule-altikofen-52560"
+        "en": "division-of-1st-class-i-creatively-actively-and-inquiringly-discover-the-world-schule-altikofen-worblaufen-52560",
+        "fr": "division-de-1ere-classe-i-creativement-activement-et-avec-interrogation-decouvrir-le-monde-schule-altikofen-52560"
       },
       "slugDisambiguator": "52560",
       "company": "Schule Altikofen",
@@ -132,6 +143,12 @@
       "previousSlugsByLocale": {
         "it": [
           "stellenteilung-1-klasse-i-kreativ-aktiv-und-forschend-die-welt-entdecken-schule-altikofen-52560"
+        ],
+        "en": [
+          "stellenteilung-1-klasse-i-kreativ-aktiv-und-forschend-die-welt-entdecken-schule-altikofen-52560"
+        ],
+        "fr": [
+          "stellenteilung-1-klasse-i-kreativ-aktiv-und-forschend-die-welt-entdecken-schule-altikofen-52560"
         ]
       },
       "previousSlugs": [
@@ -157,12 +174,12 @@
     },
     {
       "id": "ksml-bf7b5e3820f8",
-      "slug": "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558",
+      "slug": "insegnante-sportivo-a-livello-secondario-12-lezioni-technische-fachschule-bern-bern-52558",
       "slugByLocale": {
         "de": "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558",
-        "it": "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558",
-        "en": "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558",
-        "fr": "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558"
+        "it": "insegnante-sportivo-a-livello-secondario-12-lezioni-technische-fachschule-bern-bern-52558",
+        "en": "sports-teacher-at-secondary-level-12-lessons-technische-fachschule-bern-bern-52558",
+        "fr": "professeur-de-sport-au-niveau-secondaire-12-lecons-technische-fachschule-bern-bern-52558"
       },
       "slugDisambiguator": "52558",
       "company": "Technische Fachschule Bern",
@@ -225,16 +242,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:49:26.630Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:49:26.630Z"
+      "firstSeenAt": "2026-12-28T22:49:26.630Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558"
+        ],
+        "en": [
+          "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558"
+        ],
+        "fr": [
+          "sportlehrperson-sekundarstufe-ii-12-lektionen-technische-fachschule-bern-bern-52558"
+        ]
+      }
     },
     {
       "id": "ksml-7eae9a6eced5",
-      "slug": "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557",
+      "slug": "giocare-insieme-impara-insieme-i-divisione-posti-livello-di-base-circa-50-schule-altikofen-worblaufen-52557",
       "slugByLocale": {
         "de": "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557",
-        "it": "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557",
-        "en": "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557",
-        "fr": "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
+        "it": "giocare-insieme-impara-insieme-i-divisione-posti-livello-di-base-circa-50-schule-altikofen-worblaufen-52557",
+        "en": "playing-together-learn-together-here-begins-the-future-i-division-of-posts-basic-level-around-50-schule-altikofen-52557",
+        "fr": "jouer-ensemble-apprenez-ensemble-ici-commence-le-futur-i-division-des-postes-niveau-de-base-environ-50-schule-52557"
       },
       "slugDisambiguator": "52557",
       "company": "Schule Altikofen",
@@ -297,16 +325,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:49:26.625Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:49:26.625Z"
+      "firstSeenAt": "2026-12-28T22:49:26.625Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
+        ],
+        "en": [
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
+        ],
+        "fr": [
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
+        ]
+      }
     },
     {
       "id": "ksml-05881fe5cc79",
-      "slug": "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553",
+      "slug": "docente-di-classe-della-7-classe-con-sensibilita-artistica-80-100-musica-tedesco-francese-rzg-erg-bg-educazione-52553",
       "slugByLocale": {
         "de": "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553",
-        "it": "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553",
-        "en": "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553",
-        "fr": "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553"
+        "it": "docente-di-classe-della-7-classe-con-sensibilita-artistica-80-100-musica-tedesco-francese-rzg-erg-bg-educazione-52553",
+        "en": "class-teacher-7th-class-with-musical-flair-80-100-music-german-french-rzg-erg-bg-textiles-gestalten-ozo-meiringen-52553",
+        "fr": "professeur-de-classe-7eme-classe-avec-flair-musical-80-100-musique-allemand-francais-rzg-erg-bg-textiles-gestalten-52553"
       },
       "slugDisambiguator": "52553",
       "company": "OZO Meiringen",
@@ -369,7 +408,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T22:49:26.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:49:26.624Z"
+      "firstSeenAt": "2026-12-28T22:49:26.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553"
+        ],
+        "en": [
+          "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553"
+        ],
+        "fr": [
+          "klassenlehrperson-7-klasse-mit-musischem-flair-80-100-musik-deutsch-franzosisch-rzg-erg-bg-52553"
+        ]
+      }
     },
     {
       "id": "ksml-d8455ff0bc9c",
@@ -377,8 +427,8 @@
       "slugByLocale": {
         "de": "schulische-heilpadagogin-50-100-oder-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-52555",
         "it": "schulische-heilpadagogin-50-100-o-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-meiringen",
-        "en": "schulische-heilpadagogin-50-100-oder-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-52555",
-        "fr": "schulische-heilpadagogin-50-100-oder-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-52555"
+        "en": "school-curative-teacher-50-100-or-school-curative-teacher-in-education-about-50-ozo-meiringen-meiringen-52555",
+        "fr": "enseignant-curatif-de-l-ecole-50-100-ou-enseignant-curatif-de-l-ecole-dans-l-education-environ-50-ozo-meiringen-52555"
       },
       "slugDisambiguator": "52555",
       "company": "OZO Meiringen",
@@ -427,6 +477,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schulische-heilpadagogin-50-100-oder-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-52555"
+        ],
+        "en": [
+          "schulische-heilpadagogin-50-100-oder-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-52555"
+        ],
+        "fr": [
           "schulische-heilpadagogin-50-100-oder-schulische-heilpadagogin-in-ausbildung-ca-50-ozo-52555"
         ]
       },
@@ -2324,12 +2380,12 @@
     },
     {
       "id": "ksml-db73154cbf22",
-      "slug": "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525",
+      "slug": "insegnante-di-classe-5-6-classe-14-16-lezioni-incl-lezione-di-coaching-di-apprendimento-permanente-ufficio-di-52525",
       "slugByLocale": {
         "de": "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525",
-        "it": "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525",
-        "en": "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525",
-        "fr": "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525"
+        "it": "insegnante-di-classe-5-6-classe-14-16-lezioni-incl-lezione-di-coaching-di-apprendimento-permanente-ufficio-di-52525",
+        "en": "class-teacher-5-6-class-14-16-lessons-incl-learning-coaching-lesson-permanent-class-teacher-office-possible-in-52525",
+        "fr": "enseignant-de-classe-5-6-cours-14-16-lecons-y-compris-la-lecon-de-coaching-d-apprentissage-permanent-bureau-d-52525"
       },
       "slugDisambiguator": "52525",
       "company": "Schule Grentschel Lyss",
@@ -2392,7 +2448,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:49:26.522Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:49:26.522Z"
+      "firstSeenAt": "2026-12-28T22:49:26.522Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525"
+        ],
+        "en": [
+          "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525"
+        ],
+        "fr": [
+          "klassenlehrperson-5-6-klasse-14-16-lektionen-inkl-lerncoachinglektion-unbefristet-52525"
+        ]
+      }
     },
     {
       "id": "ksml-65b5c7a6ebd9",

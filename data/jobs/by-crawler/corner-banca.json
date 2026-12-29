@@ -1504,12 +1504,12 @@
     },
     {
       "id": "corner-banca-857923a33e7c",
-      "slug": "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano",
+      "slug": "responsabile-della-comunicazione-aziendale-e-copywriter-rif-1157-corner-banca-lugano",
       "slugByLocale": {
-        "it": "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano",
+        "it": "responsabile-della-comunicazione-aziendale-e-copywriter-rif-1157-corner-banca-lugano",
         "en": "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano",
-        "de": "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano",
-        "fr": "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano"
+        "de": "manager-fur-unternehmenskommunikation-werbetexter-ref-1157-corner-banca-lugano",
+        "fr": "gestionnaire-de-communication-et-redacteur-ref-1157-corner-banca-lugano"
       },
       "company": "Cornèr Banca",
       "companyKey": "corner-banca",
@@ -1607,7 +1607,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:30:29.430Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:30:29.430Z"
+      "firstSeenAt": "2026-12-28T22:30:29.430Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano"
+        ],
+        "de": [
+          "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano"
+        ],
+        "fr": [
+          "corporate-communication-manager-e-copywriter-ref-1157-corner-banca-lugano"
+        ]
+      }
     }
   ]
 }

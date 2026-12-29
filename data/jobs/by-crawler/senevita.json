@@ -597,9 +597,9 @@
       "slug": "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano",
       "slugByLocale": {
         "it": "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano",
-        "en": "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano",
-        "de": "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano",
-        "fr": "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano"
+        "en": "administrative-and-operational-co-operator-it-de-50-60-senevita-lugano",
+        "de": "administrativer-und-operativer-kooperationspartner-it-de-50-60-senevita-lugano",
+        "fr": "cooperateur-administratif-et-operationnel-it-de-50-a-60-senevita-lugano"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -661,7 +661,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T23:14:06.270Z"
+      "firstSeenAt": "2026-12-28T23:14:06.270Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano"
+        ],
+        "de": [
+          "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano"
+        ],
+        "fr": [
+          "collaboratore-trice-amministrativo-a-e-operativo-a-bilingue-it-de-50-60-senevita-lugano"
+        ]
+      }
     },
     {
       "id": "senevita-2eb136ccea1e",
@@ -12440,8 +12451,8 @@
       "slugByLocale": {
         "de": "mitarbeitende-administration-und-hr-im-stundenlohn-senevita-ebikon",
         "it": "mitarbeitende-administration-e-risorse-umane-im-stundenlohn-senevita-ebikon",
-        "en": "mitarbeitende-administration-und-hr-im-stundenlohn-senevita-ebikon",
-        "fr": "mitarbeitende-administration-und-hr-im-stundenlohn-senevita-ebikon"
+        "en": "employee-administration-and-hr-in-hourly-wages-senevita-ebikon",
+        "fr": "collaborateur-collaboratrice-en-administration-et-rh-remunere-e-a-l-heure-senevita-ebikon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -12489,6 +12500,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeitende-administration-und-hr-im-stundenlohn-senevita-ebikon"
+        ],
+        "en": [
+          "mitarbeitende-administration-und-hr-im-stundenlohn-senevita-ebikon"
+        ],
+        "fr": [
           "mitarbeitende-administration-und-hr-im-stundenlohn-senevita-ebikon"
         ]
       },
@@ -12606,12 +12623,12 @@
     },
     {
       "id": "senevita-2343ddc4b0a8",
-      "slug": "mitarbeitende-service-im-stundenlohn-senevita-ebikon",
+      "slug": "servizio-dei-dipendenti-su-base-oraria-senevita-ebikon",
       "slugByLocale": {
         "de": "mitarbeitende-service-im-stundenlohn-senevita-ebikon",
-        "it": "mitarbeitende-service-im-stundenlohn-senevita-ebikon",
-        "en": "mitarbeitende-service-im-stundenlohn-senevita-ebikon",
-        "fr": "mitarbeitende-service-im-stundenlohn-senevita-ebikon"
+        "it": "servizio-dei-dipendenti-su-base-oraria-senevita-ebikon",
+        "en": "employee-service-on-an-hourly-basis-senevita-ebikon",
+        "fr": "service-aux-employes-sur-une-base-horaire-senevita-ebikon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -12673,7 +12690,18 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T23:13:17.831Z"
+      "firstSeenAt": "2026-12-28T23:13:17.831Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-service-im-stundenlohn-senevita-ebikon"
+        ],
+        "en": [
+          "mitarbeitende-service-im-stundenlohn-senevita-ebikon"
+        ],
+        "fr": [
+          "mitarbeitende-service-im-stundenlohn-senevita-ebikon"
+        ]
+      }
     },
     {
       "id": "senevita-50c7ff21efa9",

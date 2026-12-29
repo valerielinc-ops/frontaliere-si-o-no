@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "vistoria-ch-2-3198e50ab129",
-      "slug": "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon",
+      "slug": "servizio-tecnico-hlk-m-f-100-zona-di-zurigo-vistoria-group-dietikon-zh",
       "slugByLocale": {
         "de": "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch",
-        "it": "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon",
-        "en": "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch",
-        "fr": "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch"
+        "it": "servizio-tecnico-hlk-m-f-100-zona-di-zurigo-vistoria-group-dietikon-zh",
+        "en": "service-technician-hlk-m-f-100-zurich-area-vistoria-group-dietikon-zh",
+        "fr": "technicien-de-service-hlk-h-f-100-zurich-vistoria-group-dietikon-zh"
       },
       "company": "Vistoria Group",
       "companyKey": "vistoria-ch-2",
@@ -58,10 +58,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch",
+          "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon"
+        ],
+        "en": [
+          "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon",
           "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch"
+        ],
+        "fr": [
+          "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon",
+          "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch"
+        ],
+        "de": [
+          "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon"
         ]
       },
       "previousSlugs": [
+        "servicetechniker-hlk-m-w-d-100-raum-zurich-vistoria-group-dietikon",
         "servicetechniker-hlk-w-m-100-raum-zurich-dietikon-zh-vistoria-ch-2-ch"
       ],
       "salaryMin": 79000,

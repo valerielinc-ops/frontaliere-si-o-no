@@ -11522,12 +11522,12 @@
     {
       "id": "kanton-bern-e611a549-da71-4c9b-8a54-75be20d6395b",
       "externalId": "e611a549-da71-4c9b-8a54-75be20d6395b",
-      "slug": "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593",
+      "slug": "educatore-trice-sociale-referente-nel-sistema-penitenziario-80-kanton-bern-krauchthal-7040b593",
       "slugByLocale": {
         "de": "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593",
-        "it": "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593",
-        "en": "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593",
-        "fr": "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593"
+        "it": "educatore-trice-sociale-referente-nel-sistema-penitenziario-80-kanton-bern-krauchthal-7040b593",
+        "en": "social-pedagogue-key-worker-in-corrections-80-kanton-bern-krauchthal-7040b593",
+        "fr": "educateur-trice-social-e-personne-de-reference-en-milieu-penitentiaire-80-kanton-bern-krauchthal-7040b593"
       },
       "slugDisambiguator": "7040b593",
       "company": "Kanton Bern",
@@ -11593,7 +11593,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T21:15:40.327Z"
+      "firstSeenAt": "2026-12-28T21:15:40.327Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593"
+        ],
+        "en": [
+          "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593"
+        ],
+        "fr": [
+          "sozialpadagoge-in-bezugsperson-im-justizvollzug-80-kanton-bern-krauchthal-7040b593"
+        ]
+      }
     },
     {
       "id": "kanton-bern-ed6645bc-3e15-4681-947a-cc33e98d8503",
@@ -11602,8 +11613,8 @@
       "slugByLocale": {
         "de": "pflegefachfrau-mann-hf-fh-oder-pflege-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91",
         "it": "pflegefachfrau-mann-hf-fh-o-pflege-psychiatrie-60-80-kanton-bern-burgdorf",
-        "en": "pflegefachfrau-mann-hf-fh-oder-pflege-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91",
-        "fr": "pflegefachfrau-mann-hf-fh-oder-pflege-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91"
+        "en": "registered-nurse-hf-fh-or-nursing-psychiatry-60-80-kanton-bern-burgdorf-69d65f91",
+        "fr": "infirmier-iere-es-hes-ou-soins-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91"
       },
       "slugDisambiguator": "69d65f91",
       "company": "Kanton Bern",
@@ -11656,6 +11667,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-mann-hf-fh-oder-pflege-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91"
+        ],
+        "en": [
+          "pflegefachfrau-mann-hf-fh-oder-pflege-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91"
+        ],
+        "fr": [
           "pflegefachfrau-mann-hf-fh-oder-pflege-psychiatrie-60-80-kanton-bern-burgdorf-69d65f91"
         ]
       },

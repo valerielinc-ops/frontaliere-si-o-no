@@ -6815,12 +6815,12 @@
     {
       "id": "stadt-winterthur-8280",
       "externalId": "8280",
-      "slug": "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14",
+      "slug": "giardiniere-a-per-la-manutenzione-del-giardino-100-stadt-winterthur-winterthur-98b63e14",
       "slugByLocale": {
         "de": "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14",
-        "it": "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14",
-        "en": "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14",
-        "fr": "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
+        "it": "giardiniere-a-per-la-manutenzione-del-giardino-100-stadt-winterthur-winterthur-98b63e14",
+        "en": "gardener-garden-maintenance-100-stadt-winterthur-winterthur-98b63e14",
+        "fr": "jardinier-ere-entretien-des-jardins-100-stadt-winterthur-winterthur-98b63e14"
       },
       "slugDisambiguator": "98b63e14",
       "company": "Stadt Winterthur",
@@ -6886,7 +6886,18 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T22:12:24.185Z"
+      "firstSeenAt": "2026-12-23T22:12:24.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
+        ],
+        "en": [
+          "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
+        ],
+        "fr": [
+          "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
+        ]
+      }
     }
   ]
 }

@@ -7744,9 +7744,9 @@
     },
     {
       "id": "vz-vermoegenszentrum-5ad59d2d62aa",
-      "slug": "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
+      "slug": "portfolio-analista-vz-vermogenszentrum-lausanne",
       "slugByLocale": {
-        "it": "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
+        "it": "portfolio-analista-vz-vermogenszentrum-lausanne",
         "en": "portfolio-analyst-vz-vermogenszentrum-lausanne",
         "de": "portfolioanalyst-vz-vermogenszentrum-lausanne-vaud",
         "fr": "portfolio-analyst-vz-vermogenszentrum-lausanne"
@@ -7805,22 +7805,27 @@
         ]
       },
       "previousSlugs": [
+        "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
         "portfolio-analyst-vz-vermogenszentrum-lausanne",
         "portfolio-analyst-vz-vermoegenszentrum-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "portfolio-analyst-vz-vermoegenszentrum-ch",
-          "portfolio-analyst-vz-vermogenszentrum-lausanne"
+          "portfolio-analyst-vz-vermogenszentrum-lausanne",
+          "portfolio-analista-vz-vermogenszentrum-lausanne-vaud"
         ],
         "en": [
+          "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
           "portfolio-analyst-vz-vermoegenszentrum-ch"
         ],
         "de": [
+          "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
           "portfolio-analyst-vz-vermogenszentrum-lausanne",
           "portfolio-analyst-vz-vermoegenszentrum-ch"
         ],
         "fr": [
+          "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
           "portfolio-analyst-vz-vermoegenszentrum-ch"
         ]
       },

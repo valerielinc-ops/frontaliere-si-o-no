@@ -1315,12 +1315,12 @@
     },
     {
       "id": "reha-bellikon-e4006737ac44",
-      "slug": "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon",
+      "slug": "ristorante-professionale-ristorante-professionale-rehaklinik-bellikon-bellikon",
       "slugByLocale": {
         "de": "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon",
-        "it": "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon",
-        "en": "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon",
-        "fr": "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon"
+        "it": "ristorante-professionale-ristorante-professionale-rehaklinik-bellikon-bellikon",
+        "en": "restaurant-professional-restaurant-professional-rehaklinik-bellikon-bellikon",
+        "fr": "restaurant-professionnel-restaurant-professionnel-rehaklinik-bellikon-bellikon"
       },
       "company": "Rehaklinik Bellikon",
       "companyKey": "reha-bellikon",
@@ -1372,16 +1372,23 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
-          "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon"
+          "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon",
+          "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon"
         ],
         "en": [
-          "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon"
+          "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon",
+          "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon"
         ],
         "fr": [
-          "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon"
+          "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon",
+          "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon"
+        ],
+        "de": [
+          "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon"
         ]
       },
       "previousSlugs": [
+        "restaurantfachfrau-restaurantfachmann-rehaklinik-bellikon-bellikon",
         "restaurantfachfrau-restaurantfachmann-reha-bellikon-bellikon"
       ],
       "salaryMin": 87500,

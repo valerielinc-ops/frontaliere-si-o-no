@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "kobot-ch-d44dcfdea29a",
-      "slug": "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch",
+      "slug": "strato-terra-m-f-d-ora-cercato-kobot-personal-gmbh-oberegg-ai",
       "slugByLocale": {
         "de": "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch",
-        "it": "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch",
-        "en": "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch",
-        "fr": "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch"
+        "it": "strato-terra-m-f-d-ora-cercato-kobot-personal-gmbh-oberegg-ai",
+        "en": "ground-layer-m-f-d-now-searched-kobot-personal-gmbh-oberegg-ai",
+        "fr": "couche-au-sol-h-f-d-maintenant-recherche-kobot-personal-gmbh-oberegg-ai"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:55:51.567Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.567Z"
+      "firstSeenAt": "2026-12-28T22:55:51.567Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch"
+        ],
+        "en": [
+          "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch"
+        ],
+        "fr": [
+          "bodenleger-m-w-d-ab-sofort-gesucht-oberegg-ai-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-858eb179b768",
-      "slug": "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch",
+      "slug": "testa-di-attrezzature-foremen-street-marking-m-f-d-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch",
-        "it": "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch",
-        "en": "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch",
-        "fr": "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch"
+        "it": "testa-di-attrezzature-foremen-street-marking-m-f-d-kobot-personal-gmbh-zurich-zh",
+        "en": "head-of-equipment-foremen-street-marking-m-f-d-kobot-personal-gmbh-zurich-zh",
+        "fr": "chef-de-materiel-foremen-street-marking-h-f-d-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -143,16 +154,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:55:51.567Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.567Z"
+      "firstSeenAt": "2026-12-28T22:55:51.567Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "equipenchef-vorarbeiter-strassenmarkierung-m-w-d-zurich-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-0d731c4217a6",
-      "slug": "zimmermann-100-zurich-zh-kobot-ch-ch",
+      "slug": "carpentiere-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "zimmermann-100-zurich-zh-kobot-ch-ch",
-        "it": "zimmermann-100-zurich-zh-kobot-ch-ch",
-        "en": "zimmermann-100-zurich-zh-kobot-ch-ch",
-        "fr": "zimmermann-100-zurich-zh-kobot-ch-ch"
+        "it": "carpentiere-100-kobot-personal-gmbh-zurich-zh",
+        "en": "carpenter-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "charpentier-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -214,16 +236,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:55:51.567Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.567Z"
+      "firstSeenAt": "2026-12-28T22:55:51.567Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-100-zurich-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "zimmermann-100-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "zimmermann-100-zurich-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-f2f9c799fb5f",
-      "slug": "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg",
+      "slug": "disegnatore-trice-edile-afc-indirizzo-architettura-kobot-personal-gmbh-wil-sg-sg",
       "slugByLocale": {
         "de": "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch",
-        "it": "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg",
-        "en": "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch",
-        "fr": "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch"
+        "it": "disegnatore-trice-edile-afc-indirizzo-architettura-kobot-personal-gmbh-wil-sg-sg",
+        "en": "building-drafter-efz-specialization-in-architecture-kobot-personal-gmbh-wil-sg-sg",
+        "fr": "dessinateur-trice-en-batiment-cfc-orientation-architecture-kobot-personal-gmbh-wil-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -271,10 +304,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch",
+          "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg"
+        ],
+        "en": [
+          "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg",
           "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg",
+          "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch"
+        ],
+        "de": [
+          "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg"
         ]
       },
       "previousSlugs": [
+        "hochbauzeichner-in-cfc-specializzazione-architektur-kobot-personal-gmbh-wil-sg",
         "hochbauzeichner-in-efz-fachrichtung-architektur-wil-sg-sg-kobot-ch-ch"
       ],
       "salaryMin": 65000,
@@ -297,12 +343,12 @@
     },
     {
       "id": "kobot-ch-9a6d5f005223",
-      "slug": "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden",
+      "slug": "copritetto-a-o-operaio-a-edile-esperto-a-tetti-a-falde-e-isolamento-100-kobot-personal-gmbh-weinfelden-tg",
       "slugByLocale": {
         "de": "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch",
-        "it": "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden",
-        "en": "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch",
-        "fr": "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch"
+        "it": "copritetto-a-o-operaio-a-edile-esperto-a-tetti-a-falde-e-isolamento-100-kobot-personal-gmbh-weinfelden-tg",
+        "en": "roofer-or-experienced-construction-worker-pitched-roofs-insulation-100-kobot-personal-gmbh-weinfelden-tg",
+        "fr": "couvreur-euse-ou-ouvrier-ere-experimente-e-du-batiment-toitures-en-pente-isolation-100-kobot-personal-gmbh-weinfelden-tg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -350,10 +396,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch",
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden"
+        ],
+        "en": [
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden",
           "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch"
+        ],
+        "fr": [
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden",
+          "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch"
+        ],
+        "de": [
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden"
         ]
       },
       "previousSlugs": [
+        "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-weinfelden",
         "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-weinfelden-tg-kobot-ch"
       ],
       "salaryMin": 65000,
@@ -376,12 +435,12 @@
     },
     {
       "id": "kobot-ch-809dede8bddf",
-      "slug": "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen",
+      "slug": "lattoniere-edile-o-idraulico-a-esperto-a-100-kobot-personal-gmbh-st-gallen-sg",
       "slugByLocale": {
         "de": "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch",
-        "it": "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen",
-        "en": "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch",
-        "fr": "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch"
+        "it": "lattoniere-edile-o-idraulico-a-esperto-a-100-kobot-personal-gmbh-st-gallen-sg",
+        "en": "building-sheet-metal-worker-or-experienced-plumber-100-kobot-personal-gmbh-st-gallen-sg",
+        "fr": "ferblantier-ere-en-batiment-ou-plombier-ere-experimente-e-100-kobot-personal-gmbh-st-gallen-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -429,10 +488,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch",
+          "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen"
+        ],
+        "en": [
+          "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen",
           "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen",
+          "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch"
+        ],
+        "de": [
+          "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen"
         ]
       },
       "previousSlugs": [
+        "bauspengler-in-o-erfahrene-r-klempner-in-100-kobot-personal-gmbh-st-gallen",
         "bauspengler-in-oder-erfahrene-r-klempner-in-100-st-gallen-sg-kobot-ch-ch"
       ],
       "salaryMin": 65000,
@@ -455,12 +527,12 @@
     },
     {
       "id": "kobot-ch-b29c7dcdbb79",
-      "slug": "zimmermann-100-st-gallen-sg-kobot-ch-ch",
+      "slug": "carpentiere-100-kobot-personal-gmbh-st-gallen-sg",
       "slugByLocale": {
         "de": "zimmermann-100-st-gallen-sg-kobot-ch-ch",
-        "it": "zimmermann-100-st-gallen-sg-kobot-ch-ch",
-        "en": "zimmermann-100-st-gallen-sg-kobot-ch-ch",
-        "fr": "zimmermann-100-st-gallen-sg-kobot-ch-ch"
+        "it": "carpentiere-100-kobot-personal-gmbh-st-gallen-sg",
+        "en": "carpenter-100-kobot-personal-gmbh-st-gallen-sg",
+        "fr": "charpentier-100-kobot-personal-gmbh-st-gallen-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -522,16 +594,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:55:51.566Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.566Z"
+      "firstSeenAt": "2026-12-28T22:55:51.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-100-st-gallen-sg-kobot-ch-ch"
+        ],
+        "en": [
+          "zimmermann-100-st-gallen-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "zimmermann-100-st-gallen-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-23c46aa4349a",
-      "slug": "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch",
+      "slug": "tecnico-installatore-di-schermature-solari-afc-m-f-d-opportunita-di-carriera-nel-canton-argovia-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch",
-        "it": "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch",
-        "en": "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch",
-        "fr": "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch"
+        "it": "tecnico-installatore-di-schermature-solari-afc-m-f-d-opportunita-di-carriera-nel-canton-argovia-kobot-personal-gmbh",
+        "en": "service-technician-for-blinds-and-awnings-efz-m-f-d-career-opportunity-in-the-canton-of-aargau-kobot-personal-gmbh",
+        "fr": "technicien-ne-de-service-en-stores-cfc-h-f-d-une-opportunite-de-carriere-dans-le-canton-d-argovie-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -593,16 +676,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:55:51.566Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.566Z"
+      "firstSeenAt": "2026-12-28T22:55:51.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch"
+        ],
+        "en": [
+          "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch"
+        ],
+        "fr": [
+          "servicemonteur-storen-efz-m-w-d-karrierechance-im-kanton-aargau-oberentfelden-ag-kobot-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-f6750415d7ca",
-      "slug": "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch",
+      "slug": "cercasi-montatore-di-schermature-solari-afc-canton-svitto-m-f-d-kobot-personal-gmbh-reichenburg-sz",
       "slugByLocale": {
         "de": "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch",
-        "it": "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch",
-        "en": "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch",
-        "fr": "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch"
+        "it": "cercasi-montatore-di-schermature-solari-afc-canton-svitto-m-f-d-kobot-personal-gmbh-reichenburg-sz",
+        "en": "storenmonteur-efz-sought-canton-of-schwyz-m-f-d-kobot-personal-gmbh-reichenburg-sz",
+        "fr": "storenmonteur-efz-recherche-canton-de-schwyz-h-f-d-kobot-personal-gmbh-reichenburg-sz"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -664,14 +758,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:55:51.566Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.566Z"
+      "firstSeenAt": "2026-12-28T22:55:51.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch"
+        ],
+        "en": [
+          "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch"
+        ],
+        "fr": [
+          "storenmonteur-efz-gesucht-kanton-schwyz-m-w-d-reichenburg-sz-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-509f1125e80c",
-      "slug": "zimmermann-efz-gesucht-m-w-d-100-st-gallen-sg-kobot-ch-ch",
+      "slug": "cercasi-carpentiere-afc-m-f-d-100-kobot-personal-gmbh-st-gallen-sg",
       "slugByLocale": {
         "de": "zimmermann-efz-gesucht-m-w-d-100-st-gallen-sg-kobot-ch-ch",
-        "it": "zimmermann-efz-gesucht-m-w-d-100-st-gallen-sg-kobot-ch-ch",
+        "it": "cercasi-carpentiere-afc-m-f-d-100-kobot-personal-gmbh-st-gallen-sg",
         "en": "zimmermann-efz-gesucht-m-w-d-100-st-gallen-sg-kobot-ch-ch",
         "fr": "zimmermann-efz-gesucht-m-w-d-100-st-gallen-sg-kobot-ch-ch"
       },
@@ -735,7 +840,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:55:51.566Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.566Z"
+      "firstSeenAt": "2026-12-28T22:55:51.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-efz-gesucht-m-w-d-100-st-gallen-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-8777503191d3",
@@ -810,12 +920,12 @@
     },
     {
       "id": "kobot-ch-c0d7b0d9bdf6",
-      "slug": "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich",
+      "slug": "cerchiamo-un-posatore-di-pavimenti-in-parquet-laminato-e-vinile-m-f-d-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch",
-        "it": "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich",
-        "en": "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch",
-        "fr": "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch"
+        "it": "cerchiamo-un-posatore-di-pavimenti-in-parquet-laminato-e-vinile-m-f-d-kobot-personal-gmbh-zurich-zh",
+        "en": "we-are-looking-for-you-flooring-for-parquet-laminate-and-vinyl-m-f-d-kobot-personal-gmbh-zurich-zh",
+        "fr": "nous-vous-recherchons-parquet-stratifie-et-vinyle-h-f-d-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -863,10 +973,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch",
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich"
+        ],
+        "en": [
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich",
           "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich",
+          "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-zurich",
         "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-zurich-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,
@@ -889,12 +1012,12 @@
     },
     {
       "id": "kobot-ch-7baa618335f3",
-      "slug": "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen",
+      "slug": "cerchiamo-un-posatore-di-pavimenti-in-parquet-laminato-e-vinile-m-f-d-kobot-personal-gmbh-st-gallen-sg",
       "slugByLocale": {
         "de": "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch",
-        "it": "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen",
-        "en": "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch",
-        "fr": "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch"
+        "it": "cerchiamo-un-posatore-di-pavimenti-in-parquet-laminato-e-vinile-m-f-d-kobot-personal-gmbh-st-gallen-sg",
+        "en": "we-are-looking-for-you-flooring-for-parquet-laminate-and-vinyl-m-f-d-kobot-personal-gmbh-st-gallen-sg",
+        "fr": "nous-vous-recherchons-parquet-stratifie-et-vinyle-h-f-d-kobot-personal-gmbh-st-gallen-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -942,10 +1065,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch",
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen"
+        ],
+        "en": [
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen",
           "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen",
+          "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch"
+        ],
+        "de": [
+          "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-dich-bodenleger-per-parkett-laminat-e-vinyl-m-w-d-kobot-personal-gmbh-st-gallen",
         "wir-suchen-dich-bodenleger-fur-parkett-laminat-und-vinyl-m-w-d-st-gallen-sg-kobot-ch-ch"
       ],
       "salaryMin": 65000,
@@ -968,12 +1104,12 @@
     },
     {
       "id": "kobot-ch-08d2d98b1393",
-      "slug": "isolierspengler-100-zurich-zh-kobot-ch-ch",
+      "slug": "passeggero-di-carico-isolato-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "isolierspengler-100-zurich-zh-kobot-ch-ch",
-        "it": "isolierspengler-100-zurich-zh-kobot-ch-ch",
-        "en": "isolierspengler-100-zurich-zh-kobot-ch-ch",
-        "fr": "isolierspengler-100-zurich-zh-kobot-ch-ch"
+        "it": "passeggero-di-carico-isolato-100-kobot-personal-gmbh-zurich-zh",
+        "en": "insulated-cargo-passenger-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "passager-de-fret-isole-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1035,16 +1171,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T22:55:51.565Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.565Z"
+      "firstSeenAt": "2026-12-28T22:55:51.565Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "isolierspengler-100-zurich-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "isolierspengler-100-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "isolierspengler-100-zurich-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-c91a3b538990",
-      "slug": "maler-in-st-gallen-sg-kobot-ch-ch",
+      "slug": "pittore-in-kobot-personal-gmbh-st-gallen-sg",
       "slugByLocale": {
         "de": "maler-in-st-gallen-sg-kobot-ch-ch",
-        "it": "maler-in-st-gallen-sg-kobot-ch-ch",
-        "en": "maler-in-st-gallen-sg-kobot-ch-ch",
-        "fr": "maler-in-st-gallen-sg-kobot-ch-ch"
+        "it": "pittore-in-kobot-personal-gmbh-st-gallen-sg",
+        "en": "painter-in-kobot-personal-gmbh-st-gallen-sg",
+        "fr": "peintre-en-kobot-personal-gmbh-st-gallen-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1106,16 +1253,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:55:51.565Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.565Z"
+      "firstSeenAt": "2026-12-28T22:55:51.565Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-st-gallen-sg-kobot-ch-ch"
+        ],
+        "en": [
+          "maler-in-st-gallen-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "maler-in-st-gallen-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-6941848a01ff",
-      "slug": "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern",
+      "slug": "cerchiamo-un-installatore-di-schermature-solari-afc-nei-cantoni-di-zurigo-e-svitto-100-con-impiego-a-tempo-indeterminato",
       "slugByLocale": {
         "de": "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung",
-        "it": "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern",
-        "en": "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung",
-        "fr": "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung"
+        "it": "cerchiamo-un-installatore-di-schermature-solari-afc-nei-cantoni-di-zurigo-e-svitto-100-con-impiego-a-tempo-indeterminato",
+        "en": "we-are-looking-for-a-store-fitter-efz-in-the-canton-of-zurich-and-schwyz-100-with-permanent-employment-kobot-personal",
+        "fr": "nous-recherchons-un-installateur-de-magasins-efz-dans-le-canton-de-zurich-et-schwyz-100-avec-un-emploi-permanent-kobot"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1163,10 +1321,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung",
+          "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern"
+        ],
+        "en": [
+          "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern",
           "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung"
+        ],
+        "fr": [
+          "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern",
+          "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung"
+        ],
+        "de": [
+          "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-einen-storenmonteur-cfc-im-kanton-zurich-e-schwyz-100-con-festanstellung-kobot-personal-gmbh-samstagern",
         "wir-suchen-einen-storenmonteur-efz-im-kanton-zurich-und-schwyz-100-mit-festanstellung"
       ],
       "salaryMin": 79000,
@@ -1193,8 +1364,8 @@
       "slugByLocale": {
         "de": "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-zurcher-oberland-gossau-zh-zh",
         "it": "storenmonteur-cfc-m-w-d-try-hire-o-festanstellung-im-zurcher-oberland-kobot-personal-gmbh-gossau-zh",
-        "en": "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-zurcher-oberland-gossau-zh-zh",
-        "fr": "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-zurcher-oberland-gossau-zh-zh"
+        "en": "storenmonteur-efz-m-f-d-try-hire-or-permanent-employment-in-the-zurich-oberland-kobot-personal-gmbh-gossau-zh-zh",
+        "fr": "storenmonteur-efz-h-f-d-essayer-d-embaucher-ou-d-occuper-un-emploi-permanent-dans-l-oberland-de-zurich-kobot-personal"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1243,6 +1414,12 @@
       "previousSlugsByLocale": {
         "it": [
           "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-zurcher-oberland-gossau-zh-zh"
+        ],
+        "en": [
+          "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-zurcher-oberland-gossau-zh-zh"
+        ],
+        "fr": [
+          "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-zurcher-oberland-gossau-zh-zh"
         ]
       },
       "previousSlugs": [
@@ -1272,8 +1449,8 @@
       "slugByLocale": {
         "de": "storenmonteur-efz-m-w-d-verstarken-sie-unser-montageteam-in-winterthur-elsau-zh-kobot-ch",
         "it": "storenmonteur-efz-m-w-d-verstarken-sie-unser-montageteam-in-winterthur-elsau-zh-kobot-ch",
-        "en": "storenmonteur-efz-m-w-d-verstarken-sie-unser-montageteam-in-winterthur-elsau-zh-kobot-ch",
-        "fr": "storenmonteur-efz-m-w-d-verstarken-sie-unser-montageteam-in-winterthur-elsau-zh-kobot-ch"
+        "en": "store-fitter-efz-m-f-d-reinforce-our-assembly-team-in-winterthur-kobot-personal-gmbh-elsau-zh",
+        "fr": "monteur-de-magasin-efz-h-f-d-renforcer-notre-equipe-d-assemblage-en-winterthur-kobot-personal-gmbh-elsau-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1335,7 +1512,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.564Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.564Z"
+      "firstSeenAt": "2026-12-28T22:55:51.564Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "storenmonteur-efz-m-w-d-verstarken-sie-unser-montageteam-in-winterthur-elsau-zh-kobot-ch"
+        ],
+        "fr": [
+          "storenmonteur-efz-m-w-d-verstarken-sie-unser-montageteam-in-winterthur-elsau-zh-kobot-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-e160b8126d10",
@@ -1410,12 +1595,12 @@
     },
     {
       "id": "kobot-ch-a36bc2bcdb92",
-      "slug": "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh",
+      "slug": "falegname-afc-m-f-d-metta-a-frutto-la-sua-arte-nella-regione-di-zurigo-kobot-personal-gmbh-wiesendangen-zh",
       "slugByLocale": {
         "de": "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh",
-        "it": "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh",
-        "en": "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh",
-        "fr": "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh"
+        "it": "falegname-afc-m-f-d-metta-a-frutto-la-sua-arte-nella-regione-di-zurigo-kobot-personal-gmbh-wiesendangen-zh",
+        "en": "carpenter-efz-m-f-d-put-your-craftsmanship-to-work-in-the-zurich-region-kobot-personal-gmbh-wiesendangen-zh",
+        "fr": "menuisier-ere-cfc-h-f-d-mettez-votre-savoir-faire-au-service-de-la-region-de-zurich-kobot-personal-gmbh-wiesendangen-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1477,16 +1662,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.563Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.563Z"
+      "firstSeenAt": "2026-12-28T22:55:51.563Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh"
+        ],
+        "en": [
+          "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh"
+        ],
+        "fr": [
+          "schreiner-efz-m-w-d-bringen-sie-ihr-handwerk-in-der-region-zurich-ein-wiesendangen-zh"
+        ]
+      }
     },
     {
       "id": "kobot-ch-fd0af6fc3a7e",
-      "slug": "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren",
+      "slug": "cercasi-falegname-e-montatore-di-cucine-afc-lavoro-di-montaggio-nel-canton-zurigo-kobot-personal-gmbh-schlieren-zh",
       "slugByLocale": {
         "de": "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch",
-        "it": "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren",
-        "en": "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch",
-        "fr": "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch"
+        "it": "cercasi-falegname-e-montatore-di-cucine-afc-lavoro-di-montaggio-nel-canton-zurigo-kobot-personal-gmbh-schlieren-zh",
+        "en": "wanted-carpenter-and-kitchen-fitter-efz-assembly-job-in-the-canton-of-zurich-kobot-personal-gmbh-schlieren-zh",
+        "fr": "charpentier-recherche-et-installateur-de-cuisine-efz-travail-d-assemblage-dans-le-canton-de-zurich-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1534,10 +1730,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch",
+          "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren"
+        ],
+        "en": [
+          "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren",
           "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch"
+        ],
+        "fr": [
+          "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren",
+          "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch"
+        ],
+        "de": [
+          "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren"
         ]
       },
       "previousSlugs": [
+        "schreiner-e-kuchenmonteur-cfc-gesucht-montagejob-im-kanton-zurich-kobot-personal-gmbh-schlieren",
         "schreiner-und-kuchenmonteur-efz-gesucht-montagejob-im-kanton-zurich-schlieren-zh-kobot-ch"
       ],
       "salaryMin": 79000,
@@ -1564,8 +1773,8 @@
       "slugByLocale": {
         "de": "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-kanton-schwyz-lachen-sz-sz-kobot",
         "it": "storenmonteur-cfc-m-w-d-try-hire-o-festanstellung-im-kanton-schwyz-kobot-personal-gmbh-lachen",
-        "en": "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-kanton-schwyz-lachen-sz-sz-kobot",
-        "fr": "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-kanton-schwyz-lachen-sz-sz-kobot"
+        "en": "storenmonteur-efz-m-f-d-try-hire-or-permanent-employment-in-the-canton-of-schwyz-kobot-personal-gmbh-lachen-sz-sz",
+        "fr": "storenmonteur-efz-h-f-d-essayer-d-embaucher-ou-d-occuper-un-emploi-permanent-dans-le-canton-de-schwyz-kobot-personal"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1614,6 +1823,12 @@
       "previousSlugsByLocale": {
         "it": [
           "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-kanton-schwyz-lachen-sz-sz-kobot"
+        ],
+        "en": [
+          "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-kanton-schwyz-lachen-sz-sz-kobot"
+        ],
+        "fr": [
+          "storenmonteur-efz-m-w-d-try-hire-oder-festanstellung-im-kanton-schwyz-lachen-sz-sz-kobot"
         ]
       },
       "previousSlugs": [
@@ -1639,12 +1854,12 @@
     },
     {
       "id": "kobot-ch-99648efeb4f5",
-      "slug": "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln",
+      "slug": "cercasi-operaio-edile-per-la-posa-di-condotte-senza-scavo-m-f-d-nel-canton-svitto-kobot-personal-gmbh-einsiedeln-sz",
       "slugByLocale": {
         "de": "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot",
-        "it": "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln",
-        "en": "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot",
-        "fr": "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot"
+        "it": "cercasi-operaio-edile-per-la-posa-di-condotte-senza-scavo-m-f-d-nel-canton-svitto-kobot-personal-gmbh-einsiedeln-sz",
+        "en": "deep-seaters-wanted-for-trenchless-pipeline-construction-m-f-d-in-the-canton-of-schwyz-kobot-personal-gmbh-einsiedeln-sz",
+        "fr": "des-places-profondes-recherchees-pour-la-construction-de-conduites-sans-tranchee-h-f-d-dans-le-canton-de-schwyz-kobot"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1692,10 +1907,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot",
+          "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln"
+        ],
+        "en": [
+          "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln",
           "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot"
+        ],
+        "fr": [
+          "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln",
+          "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot"
+        ],
+        "de": [
+          "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln"
         ]
       },
       "previousSlugs": [
+        "tiefbauer-per-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-kobot-personal-gmbh-einsiedeln",
         "tiefbauer-fur-grabenlosen-leitungsbau-m-w-d-im-kanton-schwyz-gesucht-einsiedeln-sz-kobot"
       ],
       "salaryMin": 75000,
@@ -1718,12 +1946,12 @@
     },
     {
       "id": "kobot-ch-cf466c56a800",
-      "slug": "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen",
+      "slug": "cerchiamo-un-carpentiere-afc-per-progetti-versatili-di-costruzione-in-legno-kobot-personal-gmbh-wiesendangen-zh",
       "slugByLocale": {
         "de": "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch",
-        "it": "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen",
-        "en": "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch",
-        "fr": "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch"
+        "it": "cerchiamo-un-carpentiere-afc-per-progetti-versatili-di-costruzione-in-legno-kobot-personal-gmbh-wiesendangen-zh",
+        "en": "zimmermann-efz-sought-for-versatile-timber-construction-projects-kobot-personal-gmbh-wiesendangen-zh",
+        "fr": "zimmermann-efz-a-cherche-pour-des-projets-de-construction-de-bois-polyvalents-kobot-personal-gmbh-wiesendangen-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1771,10 +1999,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch",
+          "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen"
+        ],
+        "en": [
+          "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen",
           "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen",
+          "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen"
         ]
       },
       "previousSlugs": [
+        "zimmermann-cfc-per-vielseitige-holzbauprojekte-gesucht-kobot-personal-gmbh-wiesendangen",
         "zimmermann-efz-fur-vielseitige-holzbauprojekte-gesucht-wiesendangen-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,
@@ -1797,12 +2038,12 @@
     },
     {
       "id": "kobot-ch-55da79704141",
-      "slug": "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch",
+      "slug": "carpentiere-afc-con-passione-per-le-costruzioni-in-legno-m-f-d-regione-dei-grigioni-kobot-personal-gmbh-davos-dorf-gr",
       "slugByLocale": {
         "de": "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch",
-        "it": "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch",
-        "en": "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch",
-        "fr": "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch"
+        "it": "carpentiere-afc-con-passione-per-le-costruzioni-in-legno-m-f-d-regione-dei-grigioni-kobot-personal-gmbh-davos-dorf-gr",
+        "en": "zimmermann-efz-with-pleasure-in-the-timber-construction-m-f-d-region-graubunden-kobot-personal-gmbh-davos-dorf-gr",
+        "fr": "zimmermann-efz-avec-plaisir-dans-la-construction-en-bois-h-f-d-region-graubunden-kobot-personal-gmbh-davos-dorf-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1864,16 +2105,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.562Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.562Z"
+      "firstSeenAt": "2026-12-28T22:55:51.562Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch"
+        ],
+        "en": [
+          "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-e1aec9c4e9f1",
-      "slug": "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch",
+      "slug": "in-alto-a-grigioni-operatore-di-gru-esperto-kat-b-cercato-kobot-personal-gmbh-domat-ems-gr",
       "slugByLocale": {
         "de": "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch",
-        "it": "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch",
-        "en": "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch",
-        "fr": "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch"
+        "it": "in-alto-a-grigioni-operatore-di-gru-esperto-kat-b-cercato-kobot-personal-gmbh-domat-ems-gr",
+        "en": "high-up-in-graubunden-experienced-crane-operator-kat-b-sought-kobot-personal-gmbh-domat-ems-gr",
+        "fr": "high-up-a-graubunden-operateur-de-grue-experimente-kat-b-cherche-kobot-personal-gmbh-domat-ems-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -1935,16 +2187,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.561Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.561Z"
+      "firstSeenAt": "2026-12-28T22:55:51.561Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch"
+        ],
+        "en": [
+          "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "hoch-hinaus-in-graubunden-erfahrener-kranfuhrer-kat-b-gesucht-domat-ems-gr-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-3f61da22f597",
-      "slug": "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch",
+      "slug": "alla-ricerca-di-un-escavatore-professionista-escavatori-pneu-crawler-chur-gr-kobot-personal-gmbh-haldenstein-gr",
       "slugByLocale": {
         "de": "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch",
-        "it": "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch",
-        "en": "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch",
-        "fr": "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch"
+        "it": "alla-ricerca-di-un-escavatore-professionista-escavatori-pneu-crawler-chur-gr-kobot-personal-gmbh-haldenstein-gr",
+        "en": "looking-for-a-professional-excavator-construction-engineer-pneu-crawler-excavators-chur-gr-kobot-personal-gmbh",
+        "fr": "recherche-d-une-pelle-professionnelle-ingenieur-de-construction-pneu-pelles-rampeuses-kobot-personal-gmbh-haldenstein-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2006,16 +2269,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.561Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.561Z"
+      "firstSeenAt": "2026-12-28T22:55:51.561Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch"
+        ],
+        "en": [
+          "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "profi-am-bagger-gesucht-baumaschinist-pneu-raupenbagger-chur-gr-haldenstein-gr-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-85e389bbc00b",
-      "slug": "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori",
+      "slug": "cercasi-esperto-di-metalli-costruttore-di-impianti-e-apparecchi-afc-canton-zurigo-kobot-personal-gmbh-hori-zh",
       "slugByLocale": {
         "de": "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch",
-        "it": "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori",
-        "en": "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch",
-        "fr": "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch"
+        "it": "cercasi-esperto-di-metalli-costruttore-di-impianti-e-apparecchi-afc-canton-zurigo-kobot-personal-gmbh-hori-zh",
+        "en": "metal-professional-sought-plant-and-apparatus-manufacturer-efz-canton-of-zurich-kobot-personal-gmbh-hori-zh",
+        "fr": "metaux-recherches-fabricant-d-usines-et-d-appareils-efz-kobot-personal-gmbh-hori-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2063,10 +2337,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch",
+          "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori"
+        ],
+        "en": [
+          "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori",
           "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori",
+          "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori"
         ]
       },
       "previousSlugs": [
+        "metallprofi-gesucht-anlagen-e-apparatebauer-cfc-kanton-zurich-kobot-personal-gmbh-hori",
         "metallprofi-gesucht-anlagen-und-apparatebauer-efz-kanton-zurich-hori-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,
@@ -2089,12 +2376,12 @@
     },
     {
       "id": "kobot-ch-ebb077bc29f2",
-      "slug": "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich",
+      "slug": "cercasi-installatore-elettrico-afc-a-zurigo-possibile-assunzione-a-tempo-indeterminato-a-lungo-termine-kobot-personal",
       "slugByLocale": {
         "de": "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh",
-        "it": "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich",
-        "en": "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh",
-        "fr": "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh"
+        "it": "cercasi-installatore-elettrico-afc-a-zurigo-possibile-assunzione-a-tempo-indeterminato-a-lungo-termine-kobot-personal",
+        "en": "electrical-installer-efz-sought-in-zurich-long-term-permanent-employment-possible-kobot-personal-gmbh-zurich-zh",
+        "fr": "installateur-electrique-efz-recherche-a-zurich-emploi-permanent-a-long-terme-possible-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2142,10 +2429,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh",
+          "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich",
           "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich",
+          "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-cfc-in-zurich-gesucht-langfristige-festanstellung-moglich-kobot-personal-gmbh-zurich",
         "elektroinstallateur-efz-in-zurich-gesucht-langfristige-festanstellung-moglich-zurich-zh"
       ],
       "salaryMin": 79000,
@@ -2168,12 +2468,12 @@
     },
     {
       "id": "kobot-ch-b2a5075a8112",
-      "slug": "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang",
+      "slug": "meccanico-di-macchine-agricole-afc-zurigo-assicurati-subito-un-posto-a-lungo-termine-kobot-personal-gmbh-rumlang-zh",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch",
-        "it": "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang",
-        "en": "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch",
-        "fr": "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch"
+        "it": "meccanico-di-macchine-agricole-afc-zurigo-assicurati-subito-un-posto-a-lungo-termine-kobot-personal-gmbh-rumlang-zh",
+        "en": "agricultural-machinery-mechanic-efz-zurich-now-secure-long-term-job-kobot-personal-gmbh-rumlang-zh",
+        "fr": "mecanicien-de-machines-agricoles-efz-zurich-maintenant-garantir-un-emploi-a-long-terme-kobot-personal-gmbh-rumlang-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2221,10 +2521,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch",
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang"
+        ],
+        "en": [
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang",
           "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch"
+        ],
+        "fr": [
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang",
+          "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch"
+        ],
+        "de": [
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang"
         ]
       },
       "previousSlugs": [
+        "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-rumlang",
         "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-rumlang-zh-kobot-ch"
       ],
       "salaryMin": 79000,
@@ -2247,12 +2560,12 @@
     },
     {
       "id": "kobot-ch-28d3e150f81b",
-      "slug": "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz",
+      "slug": "cerchiamo-uno-specialista-di-carrozzeria-afc-per-il-canton-svitto-kobot-personal-gmbh-wangen-sz-sz",
       "slugByLocale": {
         "de": "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch",
-        "it": "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz",
-        "en": "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch",
-        "fr": "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch"
+        "it": "cerchiamo-uno-specialista-di-carrozzeria-afc-per-il-canton-svitto-kobot-personal-gmbh-wangen-sz-sz",
+        "en": "we-are-looking-for-a-carrosserie-specialist-efz-for-the-canton-of-schwyz-kobot-personal-gmbh-wangen-sz-sz",
+        "fr": "nous-recherchons-un-specialiste-de-la-carrosserie-efz-pour-le-canton-de-schwyz-kobot-personal-gmbh-wangen-sz-sz"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2300,10 +2613,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch",
+          "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz"
+        ],
+        "en": [
+          "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz",
           "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz",
+          "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch"
+        ],
+        "de": [
+          "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-einen-carrosserie-fachkraft-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-wangen-sz",
         "wir-suchen-einen-carrosserie-fachkraft-efz-fur-den-kanton-schwyz-wangen-sz-sz-kobot-ch-ch"
       ],
       "salaryMin": 75000,
@@ -2326,12 +2652,12 @@
     },
     {
       "id": "kobot-ch-7aaf1ddb2fca",
-      "slug": "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil",
+      "slug": "meccatronico-d-automobili-afc-con-passione-per-la-tecnica-m-f-d-regione-di-lavoro-cantone-di-zurigo-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich",
-        "it": "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil",
-        "en": "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich",
-        "fr": "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich"
+        "it": "meccatronico-d-automobili-afc-con-passione-per-la-tecnica-m-f-d-regione-di-lavoro-cantone-di-zurigo-kobot-personal-gmbh",
+        "en": "automotive-mechatronics-specialist-efz-with-a-feel-for-technology-m-f-d-working-region-canton-of-zurich-kobot-personal",
+        "fr": "specialiste-en-mecatronique-automobile-efz-avec-une-touche-de-technologie-h-f-d-region-de-travail-canton-de-zurich-kobot"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2379,10 +2705,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich",
+          "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil"
+        ],
+        "en": [
+          "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil",
           "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich"
+        ],
+        "fr": [
+          "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil",
+          "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich"
+        ],
+        "de": [
+          "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil"
         ]
       },
       "previousSlugs": [
+        "automobil-mechatroniker-cfc-con-gespur-per-technik-m-w-d-arbeitsregion-kanton-zurich-kobot-personal-gmbh-wadenswil",
         "automobil-mechatroniker-efz-mit-gespur-fur-technik-m-w-d-arbeitsregion-kanton-zurich"
       ],
       "salaryMin": 79000,
@@ -2405,12 +2744,12 @@
     },
     {
       "id": "kobot-ch-2e61e93bab83",
-      "slug": "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot",
+      "slug": "cercasi-copritetto-afc-il-tuo-futuro-sui-tetti-del-lago-di-zurigo-100-kobot-personal-gmbh-lachen-sz-sz",
       "slugByLocale": {
         "de": "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot",
-        "it": "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot",
-        "en": "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot",
-        "fr": "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot"
+        "it": "cercasi-copritetto-afc-il-tuo-futuro-sui-tetti-del-lago-di-zurigo-100-kobot-personal-gmbh-lachen-sz-sz",
+        "en": "roofing-efz-sought-your-future-on-the-roofs-of-lake-zurich-100-kobot-personal-gmbh-lachen-sz-sz",
+        "fr": "toiture-recherchee-efz-votre-avenir-sur-les-toits-du-lac-de-zurich-100-kobot-personal-gmbh-lachen-sz-sz"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2472,16 +2811,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.560Z"
+      "firstSeenAt": "2026-12-28T22:55:51.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot"
+        ],
+        "en": [
+          "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot"
+        ],
+        "fr": [
+          "dachdecker-efz-gesucht-deine-zukunft-auf-den-dachern-am-zurichsee-100-lachen-sz-sz-kobot"
+        ]
+      }
     },
     {
       "id": "kobot-ch-db1b3175d0b5",
-      "slug": "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
+      "slug": "ingegnere-di-costruzione-m-f-d-regione-dei-grigioni-kobot-personal-gmbh-landquart-gr",
       "slugByLocale": {
         "de": "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
-        "it": "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
-        "en": "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
-        "fr": "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        "it": "ingegnere-di-costruzione-m-f-d-regione-dei-grigioni-kobot-personal-gmbh-landquart-gr",
+        "en": "construction-engineer-m-f-d-graubunden-region-kobot-personal-gmbh-landquart-gr",
+        "fr": "ingenieur-de-construction-h-f-d-region-des-grisons-kobot-personal-gmbh-landquart-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2543,16 +2893,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.560Z"
+      "firstSeenAt": "2026-12-28T22:55:51.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        ],
+        "en": [
+          "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "baumaschinist-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-9afa02c4ae77",
-      "slug": "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart",
+      "slug": "cercasi-direttore-dei-lavori-per-edilizia-stradale-e-genio-civile-m-f-d-regione-dei-grigioni-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
-        "it": "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart",
-        "en": "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
-        "fr": "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        "it": "cercasi-direttore-dei-lavori-per-edilizia-stradale-e-genio-civile-m-f-d-regione-dei-grigioni-kobot-personal-gmbh",
+        "en": "wanted-construction-guide-for-road-and-civil-engineering-m-f-d-graubunden-region-kobot-personal-gmbh-landquart-gr",
+        "fr": "guide-de-construction-recherche-pour-le-genie-routier-et-civil-h-f-d-region-des-grisons-kobot-personal-gmbh-landquart-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2600,10 +2961,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch",
+          "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart"
+        ],
+        "en": [
+          "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart",
           "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart",
+          "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
+        ],
+        "de": [
+          "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart"
         ]
       },
       "previousSlugs": [
+        "gesucht-baufuhrer-strassen-e-genio-civile-m-w-d-region-graubunden-kobot-personal-gmbh-landquart",
         "gesucht-baufuhrer-strassen-und-tiefbau-m-w-d-region-graubunden-landquart-gr-kobot-ch-ch"
       ],
       "salaryMin": 58000,
@@ -2626,12 +3000,12 @@
     },
     {
       "id": "kobot-ch-e27db36844f5",
-      "slug": "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil",
+      "slug": "cerchiamo-un-capocantiere-per-edilizia-stradale-e-genio-civile-m-f-d-guidi-il-tuo-team-verso-il-successo-kobot-personal",
       "slugByLocale": {
         "de": "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil",
-        "it": "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil",
-        "en": "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil",
-        "fr": "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil"
+        "it": "cerchiamo-un-capocantiere-per-edilizia-stradale-e-genio-civile-m-f-d-guidi-il-tuo-team-verso-il-successo-kobot-personal",
+        "en": "we-are-looking-for-a-polish-road-and-civil-engineering-m-f-d-lead-your-team-to-success-kobot-personal-gmbh-wattwil-sg",
+        "fr": "nous-sommes-a-la-recherche-d-une-route-polonaise-et-de-genie-civil-h-f-d-mener-votre-equipe-au-succes-kobot-personal"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2679,10 +3053,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil",
+          "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil"
+        ],
+        "en": [
+          "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil",
           "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil"
+        ],
+        "fr": [
+          "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil",
+          "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil"
+        ],
+        "de": [
+          "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-einen-polier-strassen-e-genio-civile-m-w-d-fuhren-sie-ihr-team-zum-erfolg-kobot-personal-gmbh-wattwil",
         "wir-suchen-einen-polier-strassen-und-tiefbau-m-w-d-fuhren-sie-ihr-team-zum-erfolg-wattwil"
       ],
       "salaryMin": 58000,
@@ -2705,12 +3092,12 @@
     },
     {
       "id": "kobot-ch-4c44d3527f07",
-      "slug": "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh",
+      "slug": "cercasi-esperto-in-riparazioni-di-veicoli-incidentati-a-zurigo-carrozziere-afc-kobot-personal-gmbh-ruti-zh-zh",
       "slugByLocale": {
         "de": "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot",
-        "it": "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh",
-        "en": "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot",
-        "fr": "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot"
+        "it": "cercasi-esperto-in-riparazioni-di-veicoli-incidentati-a-zurigo-carrozziere-afc-kobot-personal-gmbh-ruti-zh-zh",
+        "en": "professional-for-accident-repairs-wanted-in-zurich-automotive-body-repair-technician-efz-kobot-personal-gmbh-ruti-zh-zh",
+        "fr": "specialiste-des-reparations-apres-accident-recherche-a-zurich-carrossier-ere-tolier-ere-cfc-kobot-personal-gmbh-ruti-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2758,10 +3145,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot",
+          "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh"
+        ],
+        "en": [
+          "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh",
           "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot"
+        ],
+        "fr": [
+          "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh",
+          "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot"
+        ],
+        "de": [
+          "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh"
         ]
       },
       "previousSlugs": [
+        "profi-per-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-cfc-kobot-personal-gmbh-ruti-zh",
         "profi-fur-unfallreparaturen-in-zurich-gesucht-carrosseriespengler-in-efz-ruti-zh-zh-kobot"
       ],
       "salaryMin": 79000,
@@ -2788,8 +3188,8 @@
       "slugByLocale": {
         "de": "zurich-baumaschinenmechaniker-efz-ihre-neue-werkstattstelle-in-zurich-illnau-zh-kobot-ch",
         "it": "zurich-baumaschinenmechaniker-efz-ihre-neue-werkstattstelle-in-zurich-illnau-zh-kobot-ch",
-        "en": "zurich-baumaschinenmechaniker-efz-ihre-neue-werkstattstelle-in-zurich-illnau-zh-kobot-ch",
-        "fr": "zurich-baumaschinenmechaniker-efz-ihre-neue-werkstattstelle-in-zurich-illnau-zh-kobot-ch"
+        "en": "zurich-construction-mechanic-efz-your-new-workshop-in-zurich-kobot-personal-gmbh-illnau-zh",
+        "fr": "zurich-mecanicien-de-construction-efz-votre-nouvel-atelier-a-zurich-kobot-personal-gmbh-illnau-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2851,16 +3251,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.559Z"
+      "firstSeenAt": "2026-12-28T22:55:51.559Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "zurich-baumaschinenmechaniker-efz-ihre-neue-werkstattstelle-in-zurich-illnau-zh-kobot-ch"
+        ],
+        "fr": [
+          "zurich-baumaschinenmechaniker-efz-ihre-neue-werkstattstelle-in-zurich-illnau-zh-kobot-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-92a4377b4bb1",
-      "slug": "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil",
+      "slug": "cercasi-meccanico-di-macchine-edili-afc-interessante-posizione-nel-canton-zurigo-kobot-personal-gmbh-volketswil-zh",
       "slugByLocale": {
         "de": "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot",
-        "it": "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil",
-        "en": "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot",
-        "fr": "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot"
+        "it": "cercasi-meccanico-di-macchine-edili-afc-interessante-posizione-nel-canton-zurigo-kobot-personal-gmbh-volketswil-zh",
+        "en": "construction-machinery-mechanic-efz-sought-attractive-job-in-the-canton-of-zurich-kobot-personal-gmbh-volketswil-zh",
+        "fr": "mecanicien-de-la-construction-efz-recherche-travail-attrayant-dans-le-canton-de-zurich-kobot-personal-gmbh-volketswil-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -2908,10 +3316,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot",
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil"
+        ],
+        "en": [
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil",
           "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot"
+        ],
+        "fr": [
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil",
+          "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot"
+        ],
+        "de": [
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil"
         ]
       },
       "previousSlugs": [
+        "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-volketswil",
         "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-volketswil-zh-kobot"
       ],
       "salaryMin": 79000,
@@ -2938,8 +3359,8 @@
       "slugByLocale": {
         "de": "kanton-zurich-technik-ist-ihre-leidenschaft-landmaschinenmechaniker-efz-gesucht-regensdorf",
         "it": "kanton-zurich-technik-ist-ihre-leidenschaft-landmaschinenmechaniker-efz-gesucht-regensdorf",
-        "en": "kanton-zurich-technik-ist-ihre-leidenschaft-landmaschinenmechaniker-efz-gesucht-regensdorf",
-        "fr": "kanton-zurich-technik-ist-ihre-leidenschaft-landmaschinenmechaniker-efz-gesucht-regensdorf"
+        "en": "canton-of-zurich-technology-is-your-passion-agricultural-machinery-mechanic-efz-sought-kobot-personal-gmbh-regensdorf-zh",
+        "fr": "canton-de-zurich-la-technologie-est-votre-passion-mecanicien-agricole-efz-recherche-kobot-personal-gmbh-regensdorf-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3001,16 +3422,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.559Z"
+      "firstSeenAt": "2026-12-28T22:55:51.559Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "kanton-zurich-technik-ist-ihre-leidenschaft-landmaschinenmechaniker-efz-gesucht-regensdorf"
+        ],
+        "fr": [
+          "kanton-zurich-technik-ist-ihre-leidenschaft-landmaschinenmechaniker-efz-gesucht-regensdorf"
+        ]
+      }
     },
     {
       "id": "kobot-ch-3f5962fecbfe",
-      "slug": "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot",
+      "slug": "meccanico-di-manutenzione-per-automobili-afc-m-f-d-nuova-sfida-nella-regione-di-zurigo-kobot-personal-gmbh-dubendorf-zh",
       "slugByLocale": {
         "de": "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot",
-        "it": "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot",
-        "en": "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot",
-        "fr": "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot"
+        "it": "meccanico-di-manutenzione-per-automobili-afc-m-f-d-nuova-sfida-nella-regione-di-zurigo-kobot-personal-gmbh-dubendorf-zh",
+        "en": "automotive-specialist-efz-m-f-d-new-challenge-in-the-zurich-region-kobot-personal-gmbh-dubendorf-zh",
+        "fr": "specialiste-automobile-efz-h-f-d-nouveau-defi-dans-la-region-de-zurich-kobot-personal-gmbh-dubendorf-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3072,16 +3501,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.559Z"
+      "firstSeenAt": "2026-12-28T22:55:51.559Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot"
+        ],
+        "en": [
+          "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot"
+        ],
+        "fr": [
+          "automobilfachmann-efz-m-w-d-neue-herausforderung-in-der-region-zurich-dubendorf-zh-kobot"
+        ]
+      }
     },
     {
       "id": "kobot-ch-fa5a6fc95e6b",
-      "slug": "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang",
+      "slug": "meccanico-di-manutenzione-per-automobili-o-meccatronico-d-automobili-afc-un-officina-a-zurigo-cerca-rinforzi-kobot",
       "slugByLocale": {
         "de": "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung",
-        "it": "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang",
-        "en": "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung",
-        "fr": "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung"
+        "it": "meccanico-di-manutenzione-per-automobili-o-meccatronico-d-automobili-afc-un-officina-a-zurigo-cerca-rinforzi-kobot",
+        "en": "automotive-specialist-or-automotive-mechatronics-specialist-efz-garage-in-zurich-looking-for-reinforcement-kobot",
+        "fr": "specialiste-automobile-ou-mecatronique-automobile-efz-garage-a-zurich-a-la-recherche-de-renforts-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3129,10 +3569,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung",
+          "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang"
+        ],
+        "en": [
+          "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang",
           "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung"
+        ],
+        "fr": [
+          "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang",
+          "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung"
+        ],
+        "de": [
+          "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang"
         ]
       },
       "previousSlugs": [
+        "automobilfachmann-o-automobil-mechatroniker-cfc-garage-in-zurich-sucht-verstarkung-kobot-personal-gmbh-rumlang",
         "automobilfachmann-oder-automobil-mechatroniker-efz-garage-in-zurich-sucht-verstarkung"
       ],
       "salaryMin": 79000,
@@ -3159,8 +3612,8 @@
       "slugByLocale": {
         "de": "wir-suchen-dich-automobilfachmann-efz-m-w-d-in-zurich-schlieren-zh-kobot-ch-ch",
         "it": "wir-suchen-dich-automobilfachmann-efz-m-w-d-in-zurich-schlieren-zh-kobot-ch-ch",
-        "en": "wir-suchen-dich-automobilfachmann-efz-m-w-d-in-zurich-schlieren-zh-kobot-ch-ch",
-        "fr": "wir-suchen-dich-automobilfachmann-efz-m-w-d-in-zurich-schlieren-zh-kobot-ch-ch"
+        "en": "we-are-looking-for-you-automotive-specialist-efz-m-f-d-in-zurich-kobot-personal-gmbh-schlieren-zh",
+        "fr": "nous-vous-recherchons-specialiste-de-l-automobile-efz-h-f-d-en-zurich-kobot-personal-gmbh-schlieren-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3222,16 +3675,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.559Z"
+      "firstSeenAt": "2026-12-28T22:55:51.559Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "wir-suchen-dich-automobilfachmann-efz-m-w-d-in-zurich-schlieren-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-dich-automobilfachmann-efz-m-w-d-in-zurich-schlieren-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-56b64c1c9c53",
-      "slug": "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch",
+      "slug": "cercasi-meccanico-di-manutenzione-per-automobili-afc-cantone-di-zurigo-m-f-d-kobot-personal-gmbh-birmensdorf-zh-zh",
       "slugByLocale": {
         "de": "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch",
-        "it": "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch",
-        "en": "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch",
-        "fr": "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch"
+        "it": "cercasi-meccanico-di-manutenzione-per-automobili-afc-cantone-di-zurigo-m-f-d-kobot-personal-gmbh-birmensdorf-zh-zh",
+        "en": "automotive-specialist-sought-efz-canton-of-zurich-m-f-d-kobot-personal-gmbh-birmensdorf-zh-zh",
+        "fr": "specialiste-automobile-recherche-efz-canton-de-zurich-h-f-d-kobot-personal-gmbh-birmensdorf-zh-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3293,16 +3754,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.559Z"
+      "firstSeenAt": "2026-12-28T22:55:51.559Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "automobilfachmann-efz-gesucht-kanton-zurich-m-w-d-birmensdorf-zh-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-50cd5da1f4fa",
-      "slug": "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch",
+      "slug": "electroplating-rivestimenti-superficiali-alla-ricerca-regione-thurgau-kobot-personal-gmbh-aadorf-tg",
       "slugByLocale": {
         "de": "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch",
-        "it": "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch",
-        "en": "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch",
-        "fr": "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch"
+        "it": "electroplating-rivestimenti-superficiali-alla-ricerca-regione-thurgau-kobot-personal-gmbh-aadorf-tg",
+        "en": "electroplating-surface-coatings-in-search-region-thurgau-kobot-personal-gmbh-aadorf-tg",
+        "fr": "electroplastie-revetements-de-surface-a-la-recherche-region-thurgau-kobot-personal-gmbh-aadorf-tg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3364,16 +3836,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.558Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.558Z"
+      "firstSeenAt": "2026-12-28T22:55:51.558Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch"
+        ],
+        "en": [
+          "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch"
+        ],
+        "fr": [
+          "galvaniker-oberflachenbeschichte-in-gesucht-region-thurgau-aadorf-tg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-3940afceafa1",
-      "slug": "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch",
+      "slug": "specialista-galvanico-rivestimento-superficiale-cantone-di-zurigo-kobot-personal-gmbh-andelfingen-zh",
       "slugByLocale": {
         "de": "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch",
-        "it": "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch",
-        "en": "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch",
-        "fr": "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch"
+        "it": "specialista-galvanico-rivestimento-superficiale-cantone-di-zurigo-kobot-personal-gmbh-andelfingen-zh",
+        "en": "galvanic-specialist-surface-coating-canton-of-zurich-kobot-personal-gmbh-andelfingen-zh",
+        "fr": "specialiste-galvanique-revetement-de-surface-canton-de-zurich-kobot-personal-gmbh-andelfingen-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3435,16 +3918,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.558Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.558Z"
+      "firstSeenAt": "2026-12-28T22:55:51.558Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "fachperson-galvanik-oberflachenbeschichtung-kanton-zurich-andelfingen-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-67dc3b3df4df",
-      "slug": "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchi-afc-cantone-di-san-gallo-kobot-personal-gmbh-andwil-sg-sg",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch",
-        "it": "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg",
-        "en": "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch",
-        "fr": "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch"
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchi-afc-cantone-di-san-gallo-kobot-personal-gmbh-andwil-sg-sg",
+        "en": "plant-and-apparatus-engineer-efz-canton-of-st-gallen-kobot-personal-gmbh-andwil-sg-sg",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-cfc-canton-de-saint-gall-kobot-personal-gmbh-andwil-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3492,10 +3986,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch",
+          "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg",
           "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg",
+          "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg"
         ]
       },
       "previousSlugs": [
+        "anlagen-e-apparatebauer-in-cfc-kanton-st-gallen-kobot-personal-gmbh-andwil-sg",
         "anlagen-und-apparatebauer-in-efz-kanton-st-gallen-andwil-sg-sg-kobot-ch-ch"
       ],
       "salaryMin": 65000,
@@ -3518,12 +4025,12 @@
     },
     {
       "id": "kobot-ch-57728a70a193",
-      "slug": "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch",
+      "slug": "cerchiamo-costruttori-di-impianti-e-apparecchi-afc-m-f-d-100-kobot-personal-gmbh-waldkirch-sg",
       "slugByLocale": {
         "de": "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch",
-        "it": "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch",
-        "en": "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch",
-        "fr": "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch"
+        "it": "cerchiamo-costruttori-di-impianti-e-apparecchi-afc-m-f-d-100-kobot-personal-gmbh-waldkirch-sg",
+        "en": "we-are-looking-for-plant-and-equipment-manufacturer-efz-m-f-d-100-kobot-personal-gmbh-waldkirch-sg",
+        "fr": "nous-recherchons-fabricant-d-usines-et-d-equipements-efz-h-f-d-100-kobot-personal-gmbh-waldkirch-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3571,10 +4078,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch",
+          "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch"
+        ],
+        "en": [
+          "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch",
           "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch",
+          "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch"
+        ],
+        "de": [
+          "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-anlagen-e-apparatebauer-cfc-m-w-d-100-kobot-personal-gmbh-waldkirch",
         "wir-suchen-anlagen-und-apparatebauer-efz-m-w-d-100-waldkirch-sg-kobot-ch-ch"
       ],
       "salaryMin": 65000,
@@ -3597,12 +4117,12 @@
     },
     {
       "id": "kobot-ch-fa1d0fc2ffca",
-      "slug": "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-afc-per-la-produzione-e-i-lavori-di-saldatura-zurich-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh",
-        "it": "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh",
-        "en": "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh",
-        "fr": "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-afc-per-la-produzione-e-i-lavori-di-saldatura-zurich-kobot-personal-gmbh",
+        "en": "plant-and-apparatus-engineer-efz-for-manufacturing-and-welding-work-zurich-kobot-personal-gmbh-gossau-zh-zh",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-cfc-pour-la-fabrication-et-les-travaux-de-soudage-zurich-kobot"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3650,10 +4170,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh",
+          "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh",
           "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh",
+          "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh"
         ]
       },
       "previousSlugs": [
+        "anlagen-e-apparatebauer-in-cfc-per-fertigung-e-schweissarbeiten-zurich-kobot-personal-gmbh-gossau-zh",
         "anlagen-und-apparatebauer-in-efz-fur-fertigung-und-schweissarbeiten-zurich-gossau-zh-zh"
       ],
       "salaryMin": 79000,
@@ -3676,12 +4209,12 @@
     },
     {
       "id": "kobot-ch-c2162b117b8c",
-      "slug": "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu",
+      "slug": "meccanico-di-macchine-edili-afc-cercasi-esperto-di-tecnica-per-macchine-potenti-kobot-personal-gmbh-hasle-lu-lu",
       "slugByLocale": {
         "de": "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch",
-        "it": "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu",
-        "en": "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch",
-        "fr": "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch"
+        "it": "meccanico-di-macchine-edili-afc-cercasi-esperto-di-tecnica-per-macchine-potenti-kobot-personal-gmbh-hasle-lu-lu",
+        "en": "construction-machinery-mechanic-efz-technical-professional-sought-for-strong-machines-kobot-personal-gmbh-hasle-lu-lu",
+        "fr": "mecanicien-des-machines-de-construction-efz-professionnel-technique-recherche-pour-les-machines-fortes-kobot-personal"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3729,10 +4262,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch",
+          "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu"
+        ],
+        "en": [
+          "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu",
           "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch"
+        ],
+        "fr": [
+          "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu",
+          "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch"
+        ],
+        "de": [
+          "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu"
         ]
       },
       "previousSlugs": [
+        "baumaschinenmechaniker-cfc-technikprofi-per-starke-maschinen-gesucht-kobot-personal-gmbh-hasle-lu",
         "baumaschinenmechaniker-efz-technikprofi-fur-starke-maschinen-gesucht-hasle-lu-lu-kobot-ch"
       ],
       "salaryMin": 75000,
@@ -3755,12 +4301,12 @@
     },
     {
       "id": "kobot-ch-5a969a337b72",
-      "slug": "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch",
+      "slug": "meccanico-di-macchine-edili-afc-m-f-d-regione-di-lucerna-kobot-personal-gmbh-rain-lu",
       "slugByLocale": {
         "de": "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch",
-        "it": "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch",
-        "en": "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch",
-        "fr": "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch"
+        "it": "meccanico-di-macchine-edili-afc-m-f-d-regione-di-lucerna-kobot-personal-gmbh-rain-lu",
+        "en": "construction-machinery-mechanic-efz-m-f-d-lucerne-region-kobot-personal-gmbh-rain-lu",
+        "fr": "mecanicien-des-machines-de-construction-efz-h-f-d-region-de-lucerne-kobot-personal-gmbh-rain-lu"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3822,16 +4368,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.558Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.558Z"
+      "firstSeenAt": "2026-12-28T22:55:51.558Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch"
+        ],
+        "en": [
+          "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch"
+        ],
+        "fr": [
+          "baumaschinenmechaniker-efz-m-w-d-region-luzern-rain-lu-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-a05eebe0f88d",
-      "slug": "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch",
+      "slug": "galvanician-rivestimento-superficiale-in-cercato-cantone-di-san-gallo-kobot-personal-gmbh-oberriet-sg-sg",
       "slugByLocale": {
         "de": "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch",
-        "it": "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch",
-        "en": "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch",
-        "fr": "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch"
+        "it": "galvanician-rivestimento-superficiale-in-cercato-cantone-di-san-gallo-kobot-personal-gmbh-oberriet-sg-sg",
+        "en": "galvanician-surface-coater-in-searched-for-canton-of-st-gallen-kobot-personal-gmbh-oberriet-sg-sg",
+        "fr": "galvanicien-revetement-de-surface-in-recherche-canton-de-st-gallen-kobot-personal-gmbh-oberriet-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3893,16 +4450,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.557Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.557Z"
+      "firstSeenAt": "2026-12-28T22:55:51.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch"
+        ],
+        "en": [
+          "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "galvaniker-oberflachenbeschichter-in-gesucht-kanton-st-gallen-oberriet-sg-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-283a772e62c7",
-      "slug": "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w",
+      "slug": "la-tua-nuova-sfida-nella-verniciatura-auto-verniciatore-di-carrozzerie-afc-zurigo-m-f-kobot-personal-gmbh-adliswil-zh",
       "slugByLocale": {
         "de": "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w",
-        "it": "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w",
-        "en": "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w",
-        "fr": "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w"
+        "it": "la-tua-nuova-sfida-nella-verniciatura-auto-verniciatore-di-carrozzerie-afc-zurigo-m-f-kobot-personal-gmbh-adliswil-zh",
+        "en": "your-new-challenge-in-car-painting-body-painter-efz-zurich-m-f-kobot-personal-gmbh-adliswil-zh",
+        "fr": "votre-nouveau-defi-dans-la-peinture-automobile-bodypeintre-efz-zurich-h-f-kobot-personal-gmbh-adliswil-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -3964,16 +4532,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.557Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.557Z"
+      "firstSeenAt": "2026-12-28T22:55:51.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w"
+        ],
+        "en": [
+          "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w"
+        ],
+        "fr": [
+          "deine-neue-herausforderung-in-der-autolackierung-karosserielackierer-efz-zurich-m-w"
+        ]
+      }
     },
     {
       "id": "kobot-ch-9c3c92627263",
-      "slug": "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch",
+      "slug": "lavoratori-di-trapano-speciale-costruzione-esplorazione-trapano-m-f-d-grigioni-kobot-personal-gmbh-rhazuns-gr",
       "slugByLocale": {
         "de": "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch",
-        "it": "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch",
-        "en": "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch",
-        "fr": "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch"
+        "it": "lavoratori-di-trapano-speciale-costruzione-esplorazione-trapano-m-f-d-grigioni-kobot-personal-gmbh-rhazuns-gr",
+        "en": "drill-workers-special-foundation-construction-exploration-drilling-m-f-d-graubunden-kobot-personal-gmbh-rhazuns-gr",
+        "fr": "ouvriers-de-forage-construction-speciale-de-fondation-forage-d-exploration-h-f-d-graubunden-kobot-personal-gmbh-rhazuns"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4035,16 +4614,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.557Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.557Z"
+      "firstSeenAt": "2026-12-28T22:55:51.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch"
+        ],
+        "en": [
+          "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "bohrarbeiter-spezialtiefbau-erkundungsbohrungen-m-w-d-graubunden-rhazuns-gr-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-6d209cae2fda",
-      "slug": "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli",
+      "slug": "tecnologia-dei-veicoli-sotto-controllo-nuovo-lavoro-nel-cantone-di-zurigo-kobot-personal-gmbh-niederhasli-zh",
       "slugByLocale": {
         "de": "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch",
-        "it": "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli",
-        "en": "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch",
-        "fr": "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch"
+        "it": "tecnologia-dei-veicoli-sotto-controllo-nuovo-lavoro-nel-cantone-di-zurigo-kobot-personal-gmbh-niederhasli-zh",
+        "en": "vehicle-technology-under-control-new-job-in-the-canton-of-zurich-kobot-personal-gmbh-niederhasli-zh",
+        "fr": "technologie-du-vehicule-sous-controle-nouvel-emploi-dans-le-canton-de-zurich-kobot-personal-gmbh-niederhasli-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4092,10 +4682,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch",
+          "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli"
+        ],
+        "en": [
+          "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli",
           "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli",
+          "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli"
         ]
       },
       "previousSlugs": [
+        "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-kobot-personal-gmbh-niederhasli",
         "fahrzeugtechnik-im-griff-neue-stelle-im-kanton-zurich-niederhasli-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,
@@ -4118,12 +4721,12 @@
     },
     {
       "id": "kobot-ch-4a0fc18b482e",
-      "slug": "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart",
+      "slug": "operaio-edile-per-costruzione-stradale-e-opere-sotterranee-m-f-d-date-una-mano-nei-grigioni-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot",
-        "it": "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart",
-        "en": "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot",
-        "fr": "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot"
+        "it": "operaio-edile-per-costruzione-stradale-e-opere-sotterranee-m-f-d-date-una-mano-nei-grigioni-kobot-personal-gmbh",
+        "en": "construction-worker-street-and-civil-engineering-m-f-d-join-us-in-graubunden-kobot-personal-gmbh-landquart-gr",
+        "fr": "travailleur-de-la-construction-rue-et-genie-civil-h-f-d-rejoignez-nous-a-graubunden-kobot-personal-gmbh-landquart-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4171,10 +4774,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot",
+          "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart"
+        ],
+        "en": [
+          "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart",
           "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot"
+        ],
+        "fr": [
+          "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart",
+          "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot"
+        ],
+        "de": [
+          "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart"
         ]
       },
       "previousSlugs": [
+        "bauarbeiter-strassen-e-genio-civile-m-w-d-packen-sie-con-an-in-graubunden-kobot-personal-gmbh-landquart",
         "bauarbeiter-strassen-und-tiefbau-m-w-d-packen-sie-mit-an-in-graubunden-landquart-gr-kobot"
       ],
       "salaryMin": 65000,
@@ -4197,12 +4813,12 @@
     },
     {
       "id": "kobot-ch-746a24675147",
-      "slug": "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot",
+      "slug": "hai-la-tecnica-sotto-controllo-cercasi-responsabile-d-officina-meccanico-di-produzione-afc-m-f-d-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot",
-        "it": "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot",
-        "en": "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot",
-        "fr": "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot"
+        "it": "hai-la-tecnica-sotto-controllo-cercasi-responsabile-d-officina-meccanico-di-produzione-afc-m-f-d-kobot-personal-gmbh",
+        "en": "technology-under-control-workshop-manager-production-mechanic-efz-sought-m-f-d-kobot-personal-gmbh-wettswil-zh",
+        "fr": "la-technologie-sous-controle-directeur-d-atelier-mecanicien-de-production-efz-recherche-h-f-d-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4264,16 +4880,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:55:51.556Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.556Z"
+      "firstSeenAt": "2026-12-28T22:55:51.556Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot"
+        ],
+        "en": [
+          "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot"
+        ],
+        "fr": [
+          "technik-im-griff-werkstattleiter-produktionsmechaniker-efz-gesucht-m-w-d-wettswil-zh-kobot"
+        ]
+      }
     },
     {
       "id": "kobot-ch-329794d5e175",
-      "slug": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
+      "slug": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-        "it": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-        "en": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-        "fr": "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        "it": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
+        "en": "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4335,16 +4962,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.554Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.554Z"
+      "firstSeenAt": "2026-12-28T22:55:51.554Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-ae9cec418b78",
-      "slug": "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch",
+      "slug": "cercasi-meccatronico-d-automobili-afc-m-f-d-canton-zurigo-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch",
-        "it": "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch",
-        "en": "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch",
-        "fr": "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch"
+        "it": "cercasi-meccatronico-d-automobili-afc-m-f-d-canton-zurigo-kobot-personal-gmbh-zurich-zh",
+        "en": "wanted-automotive-mechatronics-specialist-efz-m-f-d-canton-of-zurich-kobot-personal-gmbh-zurich-zh",
+        "fr": "specialiste-de-mecatronique-automobile-recherche-efz-h-f-d-canton-de-zurich-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4406,16 +5044,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.554Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.554Z"
+      "firstSeenAt": "2026-12-28T22:55:51.554Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "gesucht-automobil-mechatroniker-efz-m-w-d-kanton-zurich-zurich-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-4cd721dc1871",
-      "slug": "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang",
+      "slug": "cercasi-meccanico-di-macchine-edili-afc-interessante-posizione-nel-canton-zurigo-kobot-personal-gmbh-rumlang-zh",
       "slugByLocale": {
         "de": "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch",
-        "it": "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang",
-        "en": "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch",
-        "fr": "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch"
+        "it": "cercasi-meccanico-di-macchine-edili-afc-interessante-posizione-nel-canton-zurigo-kobot-personal-gmbh-rumlang-zh",
+        "en": "construction-machinery-mechanic-efz-sought-attractive-job-in-the-canton-of-zurich-kobot-personal-gmbh-rumlang-zh",
+        "fr": "mecanicien-de-la-construction-efz-recherche-travail-attrayant-dans-le-canton-de-zurich-kobot-personal-gmbh-rumlang-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4463,10 +5112,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch",
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang"
+        ],
+        "en": [
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang",
           "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch"
+        ],
+        "fr": [
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang",
+          "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch"
+        ],
+        "de": [
+          "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang"
         ]
       },
       "previousSlugs": [
+        "baumaschinenmechaniker-cfc-gesucht-attraktive-stelle-im-kanton-zurich-kobot-personal-gmbh-rumlang",
         "baumaschinenmechaniker-efz-gesucht-attraktive-stelle-im-kanton-zurich-rumlang-zh-kobot-ch"
       ],
       "salaryMin": 79000,
@@ -4489,12 +5151,12 @@
     },
     {
       "id": "kobot-ch-96829e3c1cc3",
-      "slug": "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil",
+      "slug": "dalla-lamiera-nasce-la-precisione-cercasi-costruttore-costruttrice-di-impianti-e-apparecchi-per-il-canton-turgovia-kobot",
       "slugByLocale": {
         "de": "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg",
-        "it": "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil",
-        "en": "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg",
-        "fr": "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg"
+        "it": "dalla-lamiera-nasce-la-precisione-cercasi-costruttore-costruttrice-di-impianti-e-apparecchi-per-il-canton-turgovia-kobot",
+        "en": "precision-from-sheet-metal-plant-and-apparatus-builder-wanted-for-thurgau-kobot-personal-gmbh-amriswil-tg",
+        "fr": "de-la-tole-nait-la-precision-constructeur-trice-d-installations-et-d-appareils-recherche-e-pour-la-thurgovie-kobot"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4542,10 +5204,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg",
+          "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil"
+        ],
+        "en": [
+          "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil",
           "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg"
+        ],
+        "fr": [
+          "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil",
+          "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg"
+        ],
+        "de": [
+          "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil"
         ]
       },
       "previousSlugs": [
+        "aus-blech-wird-prazision-anlagen-e-apparatebauer-in-per-thurgau-gesucht-kobot-personal-gmbh-amriswil",
         "aus-blech-wird-prazision-anlagen-und-apparatebauer-in-fur-thurgau-gesucht-amriswil-tg"
       ],
       "salaryMin": 65000,
@@ -4639,12 +5314,12 @@
     },
     {
       "id": "kobot-ch-3e247d0a6180",
-      "slug": "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich",
+      "slug": "sotto-tensione-per-una-nuova-sfida-cercasi-installatore-elettrico-afc-a-zurigo-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich",
-        "it": "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich",
-        "en": "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich",
-        "fr": "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich"
+        "it": "sotto-tensione-per-una-nuova-sfida-cercasi-installatore-elettrico-afc-a-zurigo-kobot-personal-gmbh-zurich-zh",
+        "en": "under-electricity-for-a-new-challenge-electrical-installer-efz-in-zurich-sought-kobot-personal-gmbh-zurich-zh",
+        "fr": "sous-l-electricite-pour-un-nouveau-defi-installateur-electrique-efz-a-zurich-recherche-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4692,10 +5367,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich",
+          "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich"
+        ],
+        "en": [
+          "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich",
           "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich"
+        ],
+        "fr": [
+          "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich",
+          "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich"
+        ],
+        "de": [
+          "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "unter-strom-per-eine-neue-herausforderung-installatore-trice-elettrico-a-cfc-in-zurich-gesucht-kobot-personal-gmbh-zurich",
         "unter-strom-fur-eine-neue-herausforderung-elektroinstallateur-efz-in-zurich-gesucht-zurich"
       ],
       "salaryMin": 79000,
@@ -4718,12 +5406,12 @@
     },
     {
       "id": "kobot-ch-27382f2811e1",
-      "slug": "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg",
+      "slug": "esperto-a-in-meccanica-automobilistica-afc-cercasi-nel-canton-san-gallo-kobot-personal-gmbh-marbach-sg-sg",
       "slugByLocale": {
         "de": "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch",
-        "it": "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg",
-        "en": "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch",
-        "fr": "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch"
+        "it": "esperto-a-in-meccanica-automobilistica-afc-cercasi-nel-canton-san-gallo-kobot-personal-gmbh-marbach-sg-sg",
+        "en": "experienced-automotive-specialist-efz-wanted-in-the-canton-of-st-gallen-kobot-personal-gmbh-marbach-sg-sg",
+        "fr": "mecanicien-ne-automobile-experimente-e-cfc-recherche-e-dans-le-canton-de-saint-gall-kobot-personal-gmbh-marbach-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4771,10 +5459,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch",
+          "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg"
+        ],
+        "en": [
+          "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg",
           "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch"
+        ],
+        "fr": [
+          "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg",
+          "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch"
+        ],
+        "de": [
+          "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg"
         ]
       },
       "previousSlugs": [
+        "erfahrener-automobilfachmann-frau-cfc-im-kanton-st-gallen-gesucht-kobot-personal-gmbh-marbach-sg",
         "erfahrener-automobilfachmann-frau-efz-im-kanton-st-gallen-gesucht-marbach-sg-sg-kobot-ch"
       ],
       "salaryMin": 65000,
@@ -4797,12 +5498,12 @@
     },
     {
       "id": "kobot-ch-f75646667a5f",
-      "slug": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
+      "slug": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "it": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "en": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "fr": "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        "it": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
+        "en": "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4864,16 +5565,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.552Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.552Z"
+      "firstSeenAt": "2026-12-28T22:55:51.552Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        ],
+        "en": [
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-09069e86920d",
-      "slug": "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich",
+      "slug": "cercasi-collaboratore-nel-settore-della-perforazione-delle-opere-speciali-di-fondazione-m-f-d-nel-cantone-di-zurigo",
       "slugByLocale": {
         "de": "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch",
-        "it": "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich",
-        "en": "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch",
-        "fr": "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch"
+        "it": "cercasi-collaboratore-nel-settore-della-perforazione-delle-opere-speciali-di-fondazione-m-f-d-nel-cantone-di-zurigo",
+        "en": "employee-drilling-technology-special-civil-engineering-m-f-d-in-the-canton-of-zurich-kobot-personal-gmbh-zurich-zh",
+        "fr": "technologie-de-forage-des-employes-genie-civil-special-h-f-d-dans-le-canton-de-zurich-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -4921,10 +5633,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch",
+          "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich"
+        ],
+        "en": [
+          "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich",
           "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich",
+          "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch"
+        ],
+        "de": [
+          "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-kobot-personal-gmbh-zurich",
         "mitarbeiter-bohrtechnik-spezialtiefbau-m-w-d-im-kanton-zurich-gesucht-zurich-zh-kobot-ch"
       ],
       "salaryMin": 79000,
@@ -4947,12 +5672,12 @@
     },
     {
       "id": "kobot-ch-847a3401b228",
-      "slug": "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch",
+      "slug": "cercasi-copritetto-afc-appassionato-parti-alla-grande-in-argovia-100-kobot-personal-gmbh-wettingen-ag",
       "slugByLocale": {
         "de": "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch",
-        "it": "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch",
-        "en": "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch",
-        "fr": "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch"
+        "it": "cercasi-copritetto-afc-appassionato-parti-alla-grande-in-argovia-100-kobot-personal-gmbh-wettingen-ag",
+        "en": "roofing-efz-with-passion-sought-start-in-the-aargau-100-kobot-personal-gmbh-wettingen-ag",
+        "fr": "toiture-efz-avec-passion-recherchee-commencez-dans-l-argovie-100-kobot-personal-gmbh-wettingen-ag"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5014,16 +5739,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.551Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.551Z"
+      "firstSeenAt": "2026-12-28T22:55:51.551Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch"
+        ],
+        "en": [
+          "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch"
+        ],
+        "fr": [
+          "dachdecker-efz-mit-leidenschaft-gesucht-starte-im-aargau-durch-100-wettingen-ag-kobot-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-ca632814dbc3",
-      "slug": "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich",
+      "slug": "copritetto-a-o-operaio-a-edile-esperto-a-tetti-a-falde-e-isolamento-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch",
-        "it": "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich",
-        "en": "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch",
-        "fr": "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch"
+        "it": "copritetto-a-o-operaio-a-edile-esperto-a-tetti-a-falde-e-isolamento-100-kobot-personal-gmbh-zurich-zh",
+        "en": "roofer-or-experienced-construction-worker-pitched-roofs-insulation-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "couvreur-euse-ou-ouvrier-ere-experimente-e-du-batiment-toitures-en-pente-isolation-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5071,10 +5807,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch",
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich"
+        ],
+        "en": [
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich",
           "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich",
+          "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "dachdecker-in-o-erfahrene-r-bauarbeiter-in-steildach-dammung-100-kobot-personal-gmbh-zurich",
         "dachdecker-in-oder-erfahrene-r-bauarbeiter-in-steildach-dammung-100-zurich-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,
@@ -5097,12 +5846,12 @@
     },
     {
       "id": "kobot-ch-20d72f0748d7",
-      "slug": "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch",
+      "slug": "il-legno-e-il-tuo-mestiere-cercasi-carpentiere-afc-m-f-d-kobot-personal-gmbh-marstetten-tg",
       "slugByLocale": {
         "de": "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch",
-        "it": "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch",
-        "en": "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch",
-        "fr": "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch"
+        "it": "il-legno-e-il-tuo-mestiere-cercasi-carpentiere-afc-m-f-d-kobot-personal-gmbh-marstetten-tg",
+        "en": "your-craft-is-wood-zimmermann-efz-sought-m-f-d-kobot-personal-gmbh-marstetten-tg",
+        "fr": "votre-metier-est-en-bois-zimmermann-efz-recherche-h-f-d-kobot-personal-gmbh-marstetten-tg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5164,16 +5913,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.550Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.550Z"
+      "firstSeenAt": "2026-12-28T22:55:51.550Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch"
+        ],
+        "en": [
+          "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch"
+        ],
+        "fr": [
+          "dein-handwerk-ist-holz-zimmermann-efz-gesucht-m-w-d-marstetten-tg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-a0a4ec537c34",
-      "slug": "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis",
+      "slug": "aiutanti-perforatori-robusti-per-opere-speciali-di-fondazione-m-f-d-regione-di-wallensee-sg-kobot-personal-gmbh-schanis",
       "slugByLocale": {
         "de": "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch",
-        "it": "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis",
-        "en": "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch",
-        "fr": "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch"
+        "it": "aiutanti-perforatori-robusti-per-opere-speciali-di-fondazione-m-f-d-regione-di-wallensee-sg-kobot-personal-gmbh-schanis",
+        "en": "powerful-drilling-assistants-for-special-underground-construction-m-f-d-wallensee-region-sg-kobot-personal-gmbh-schanis",
+        "fr": "supports-de-forage-puissants-pour-la-construction-souterraine-speciale-h-f-d-wallensee-region-sg-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5221,10 +5981,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch",
+          "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis"
+        ],
+        "en": [
+          "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis",
           "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch"
+        ],
+        "fr": [
+          "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis",
+          "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch"
+        ],
+        "de": [
+          "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis"
         ]
       },
       "previousSlugs": [
+        "kraftige-bohrhelfer-per-den-spezialtiefbau-m-w-d-region-wallensee-sg-kobot-personal-gmbh-schanis",
         "kraftige-bohrhelfer-fur-den-spezialtiefbau-m-w-d-region-wallensee-sg-schanis-sg-kobot-ch"
       ],
       "salaryMin": 65000,
@@ -5247,12 +6020,12 @@
     },
     {
       "id": "kobot-ch-302987fc062a",
-      "slug": "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag",
+      "slug": "macchine-agricole-sotto-controllo-il-tuo-nuovo-lavoro-nel-canton-aargau-kobot-personal-gmbh-thalheim-ag-ag",
       "slugByLocale": {
         "de": "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch",
-        "it": "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag",
-        "en": "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch",
-        "fr": "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch"
+        "it": "macchine-agricole-sotto-controllo-il-tuo-nuovo-lavoro-nel-canton-aargau-kobot-personal-gmbh-thalheim-ag-ag",
+        "en": "agricultural-machinery-under-control-your-new-job-in-the-canton-of-aargau-kobot-personal-gmbh-thalheim-ag-ag",
+        "fr": "des-machines-agricoles-sous-controle-votre-nouveau-travail-dans-le-canton-d-argovie-kobot-personal-gmbh-thalheim-ag-ag"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5300,10 +6073,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch",
+          "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag"
+        ],
+        "en": [
+          "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag",
           "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch"
+        ],
+        "fr": [
+          "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag",
+          "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch"
+        ],
+        "de": [
+          "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag"
         ]
       },
       "previousSlugs": [
+        "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-kobot-personal-gmbh-thalheim-ag",
         "landmaschinen-im-griff-ihre-neue-stelle-im-kanton-aargau-thalheim-ag-ag-kobot-ch-ch"
       ],
       "salaryMin": 70000,
@@ -5326,12 +6112,12 @@
     },
     {
       "id": "kobot-ch-a53df8327fa8",
-      "slug": "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg",
+      "slug": "cerchiamo-te-operaio-perforatore-per-sondaggi-esplorativi-m-f-d-st-gallen-kobot-personal-gmbh-altstatten-sg-sg",
       "slugByLocale": {
         "de": "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg",
-        "it": "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg",
-        "en": "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg",
-        "fr": "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg"
+        "it": "cerchiamo-te-operaio-perforatore-per-sondaggi-esplorativi-m-f-d-st-gallen-kobot-personal-gmbh-altstatten-sg-sg",
+        "en": "we-are-looking-for-you-exploratory-drillers-m-f-d-st-gallen-kobot-personal-gmbh-altstatten-sg-sg",
+        "fr": "nous-vous-recherchons-foreuses-exploratoires-h-f-d-st-gallen-kobot-personal-gmbh-altstatten-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5379,10 +6165,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg",
+          "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg"
+        ],
+        "en": [
+          "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg",
           "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg"
+        ],
+        "fr": [
+          "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg",
+          "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg"
+        ],
+        "de": [
+          "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-dich-bohrarbeiter-per-erkundungsbohrungen-m-w-d-st-gallen-kobot-personal-gmbh-altstatten-sg",
         "wir-suchen-dich-bohrarbeiter-fur-erkundungsbohrungen-m-w-d-st-gallen-altstatten-sg-sg"
       ],
       "salaryMin": 65000,
@@ -5405,12 +6204,12 @@
     },
     {
       "id": "kobot-ch-a4f4be1a1beb",
-      "slug": "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch",
+      "slug": "montaggio-solare-m-f-100-kobot-personal-gmbh-st-gallen-sg",
       "slugByLocale": {
         "de": "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch",
-        "it": "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch",
-        "en": "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch",
-        "fr": "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch"
+        "it": "montaggio-solare-m-f-100-kobot-personal-gmbh-st-gallen-sg",
+        "en": "solar-assembly-m-f-100-kobot-personal-gmbh-st-gallen-sg",
+        "fr": "montage-solaire-h-f-100-kobot-personal-gmbh-st-gallen-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5472,16 +6271,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.548Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.548Z"
+      "firstSeenAt": "2026-12-28T22:55:51.548Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch"
+        ],
+        "en": [
+          "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "solarmonteur-m-w-100-st-gallen-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-dbee8afdd88d",
-      "slug": "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr",
+      "slug": "cerchiamo-un-installatore-di-tende-e-schermature-solari-afc-nel-cantone-dei-grigioni-al-100-con-un-impiego-a-tempo",
       "slugByLocale": {
         "de": "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr",
-        "it": "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr",
-        "en": "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr",
-        "fr": "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr"
+        "it": "cerchiamo-un-installatore-di-tende-e-schermature-solari-afc-nel-cantone-dei-grigioni-al-100-con-un-impiego-a-tempo",
+        "en": "we-are-looking-for-a-store-fitter-efz-in-the-canton-of-graubunden-100-with-permanent-employment-kobot-personal-gmbh-chur",
+        "fr": "nous-sommes-a-la-recherche-d-un-installateur-de-magasins-efz-dans-le-canton-des-grisons-100-avec-un-emploi-permanent"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5543,16 +6353,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.547Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.547Z"
+      "firstSeenAt": "2026-12-28T22:55:51.547Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr"
+        ],
+        "en": [
+          "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr"
+        ],
+        "fr": [
+          "wir-suchen-einen-storenmonteur-efz-im-kanton-graubunden-100-mit-festanstellung-chur-gr"
+        ]
+      }
     },
     {
       "id": "kobot-ch-f9839a1e3ff0",
-      "slug": "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch",
+      "slug": "leader-del-team-di-assemblaggio-solare-kobot-personal-gmbh-widnau-sg",
       "slugByLocale": {
         "de": "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch",
-        "it": "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch",
-        "en": "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch",
-        "fr": "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch"
+        "it": "leader-del-team-di-assemblaggio-solare-kobot-personal-gmbh-widnau-sg",
+        "en": "solar-assembly-team-leader-kobot-personal-gmbh-widnau-sg",
+        "fr": "chef-d-equipe-de-montage-solaire-kobot-personal-gmbh-widnau-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5614,16 +6435,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.547Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.547Z"
+      "firstSeenAt": "2026-12-28T22:55:51.547Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch"
+        ],
+        "en": [
+          "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "solarmonteur-teamleiter-widnau-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-6f04f1b7805a",
-      "slug": "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg",
+      "slug": "cercasi-rinforzi-montatore-trice-di-tende-da-sole-afc-nel-bellissimo-canton-zugo-m-f-d-da-subito-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg",
-        "it": "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg",
-        "en": "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg",
-        "fr": "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg"
+        "it": "cercasi-rinforzi-montatore-trice-di-tende-da-sole-afc-nel-bellissimo-canton-zugo-m-f-d-da-subito-kobot-personal-gmbh",
+        "en": "reinforcement-wanted-awning-installer-efz-in-the-beautiful-canton-of-zug-m-f-d-starting-immediately-kobot-personal-gmbh",
+        "fr": "renfort-recherche-monteur-euse-de-stores-cfc-dans-le-magnifique-canton-de-zoug-h-f-d-des-maintenant-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5685,7 +6517,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.546Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.546Z"
+      "firstSeenAt": "2026-12-28T22:55:51.546Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg"
+        ],
+        "en": [
+          "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg"
+        ],
+        "fr": [
+          "verstarkung-gesucht-storenmonteur-in-efz-im-schonen-kanton-zug-m-w-d-ab-sofort-baar-zg"
+        ]
+      }
     },
     {
       "id": "kobot-ch-ad72b83f0e0e",
@@ -5693,8 +6536,8 @@
       "slugByLocale": {
         "de": "bodenleger-efz-m-w-d-kanton-zug-gesucht-fur-langfristig-zug-zg-kobot-ch-ch",
         "it": "bodenleger-cfc-m-w-d-kanton-zug-gesucht-per-langfristig-kobot-personal-gmbh-zug",
-        "en": "bodenleger-efz-m-w-d-kanton-zug-gesucht-fur-langfristig-zug-zg-kobot-ch-ch",
-        "fr": "bodenleger-efz-m-w-d-kanton-zug-gesucht-fur-langfristig-zug-zg-kobot-ch-ch"
+        "en": "ground-layer-efz-m-f-d-canton-of-zug-sought-for-long-term-kobot-personal-gmbh-zug-zg",
+        "fr": "couche-au-sol-efz-h-f-d-canton-de-zug-recherche-pour-le-long-terme-kobot-personal-gmbh-zug-zg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5743,6 +6586,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bodenleger-efz-m-w-d-kanton-zug-gesucht-fur-langfristig-zug-zg-kobot-ch-ch"
+        ],
+        "en": [
+          "bodenleger-efz-m-w-d-kanton-zug-gesucht-fur-langfristig-zug-zg-kobot-ch-ch"
+        ],
+        "fr": [
+          "bodenleger-efz-m-w-d-kanton-zug-gesucht-fur-langfristig-zug-zg-kobot-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -5772,8 +6621,8 @@
       "slugByLocale": {
         "de": "aargau-schrauben-sie-an-ihrer-zukunft-baumaschinenmechaniker-efz-gesucht-merenschwand-ag",
         "it": "aargau-schrauben-sie-an-ihrer-zukunft-baumaschinenmechaniker-efz-gesucht-merenschwand-ag",
-        "en": "aargau-schrauben-sie-an-ihrer-zukunft-baumaschinenmechaniker-efz-gesucht-merenschwand-ag",
-        "fr": "aargau-schrauben-sie-an-ihrer-zukunft-baumaschinenmechaniker-efz-gesucht-merenschwand-ag"
+        "en": "aargau-screw-on-your-future-construction-machinery-mechanic-efz-sought-kobot-personal-gmbh-merenschwand-ag",
+        "fr": "aargau-vis-sur-votre-avenir-mecanicien-de-machines-de-construction-efz-recherche-kobot-personal-gmbh-merenschwand-ag"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5835,16 +6684,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.546Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.546Z"
+      "firstSeenAt": "2026-12-28T22:55:51.546Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "aargau-schrauben-sie-an-ihrer-zukunft-baumaschinenmechaniker-efz-gesucht-merenschwand-ag"
+        ],
+        "fr": [
+          "aargau-schrauben-sie-an-ihrer-zukunft-baumaschinenmechaniker-efz-gesucht-merenschwand-ag"
+        ]
+      }
     },
     {
       "id": "kobot-ch-0507ecfb8c53",
-      "slug": "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot",
+      "slug": "cercasi-montatore-di-tende-da-sole-motivato-con-patente-di-guida-regione-del-flumserland-m-f-d-kobot-personal-gmbh-mels",
       "slugByLocale": {
         "de": "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot",
-        "it": "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot",
-        "en": "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot",
-        "fr": "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot"
+        "it": "cercasi-montatore-di-tende-da-sole-motivato-con-patente-di-guida-regione-del-flumserland-m-f-d-kobot-personal-gmbh-mels",
+        "en": "motivated-store-fitter-with-a-ticket-sought-region-flumserland-m-f-d-kobot-personal-gmbh-mels-sg",
+        "fr": "monteur-de-magasin-motive-avec-billet-recherche-region-flumserland-h-f-d-kobot-personal-gmbh-mels-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5906,16 +6763,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.546Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.546Z"
+      "firstSeenAt": "2026-12-28T22:55:51.546Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot"
+        ],
+        "en": [
+          "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot"
+        ],
+        "fr": [
+          "motivierter-storenmonteur-mit-fahrausweis-gesucht-region-flumserland-m-w-d-mels-sg-kobot"
+        ]
+      }
     },
     {
       "id": "kobot-ch-45fd95ad9b83",
-      "slug": "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich",
+      "slug": "ti-cerchiamo-come-montatore-trice-di-tende-da-sole-nel-canton-zurigo-m-f-d-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch",
-        "it": "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich",
-        "en": "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch",
-        "fr": "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch"
+        "it": "ti-cerchiamo-come-montatore-trice-di-tende-da-sole-nel-canton-zurigo-m-f-d-kobot-personal-gmbh-zurich-zh",
+        "en": "we-re-looking-for-you-as-an-awning-installer-in-the-canton-of-zurich-m-f-d-kobot-personal-gmbh-zurich-zh",
+        "fr": "nous-recherchons-un-e-monteur-euse-de-stores-dans-le-canton-de-zurich-h-f-d-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5963,10 +6831,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch",
+          "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich"
+        ],
+        "en": [
+          "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich",
           "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich",
+          "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-dich-come-storenmonteur-in-im-kanton-zurich-m-w-d-kobot-personal-gmbh-zurich",
         "wir-suchen-dich-als-storenmonteur-in-im-kanton-zurich-m-w-d-zurich-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,
@@ -5989,12 +6870,12 @@
     },
     {
       "id": "kobot-ch-11cdfb061579",
-      "slug": "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen",
+      "slug": "talento-d-officina-afc-per-il-canton-svitto-kobot-personal-gmbh-lachen-sz-sz",
       "slugByLocale": {
         "de": "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch",
-        "it": "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen",
-        "en": "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch",
-        "fr": "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch"
+        "it": "talento-d-officina-afc-per-il-canton-svitto-kobot-personal-gmbh-lachen-sz-sz",
+        "en": "workshop-talent-efz-for-the-canton-of-schwyz-kobot-personal-gmbh-lachen-sz-sz",
+        "fr": "atelier-talent-efz-pour-le-canton-de-schwyz-kobot-personal-gmbh-lachen-sz-sz"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6042,10 +6923,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch",
+          "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen"
+        ],
+        "en": [
+          "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen",
           "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch"
+        ],
+        "fr": [
+          "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen",
+          "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch"
+        ],
+        "de": [
+          "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen"
         ]
       },
       "previousSlugs": [
+        "werkstatt-talent-cfc-per-den-kanton-schwyz-kobot-personal-gmbh-lachen",
         "werkstatt-talent-efz-fur-den-kanton-schwyz-lachen-sz-sz-kobot-ch-ch"
       ],
       "salaryMin": 75000,
@@ -6068,12 +6962,12 @@
     },
     {
       "id": "kobot-ch-9af66df3ff05",
-      "slug": "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch",
+      "slug": "cercasi-montatore-trice-di-tende-da-sole-la-sua-opportunita-nel-canton-san-gallo-m-f-d-kobot-personal-gmbh-buchs-sg-sg",
       "slugByLocale": {
         "de": "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch",
-        "it": "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch",
-        "en": "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch",
-        "fr": "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch"
+        "it": "cercasi-montatore-trice-di-tende-da-sole-la-sua-opportunita-nel-canton-san-gallo-m-f-d-kobot-personal-gmbh-buchs-sg-sg",
+        "en": "awning-installer-wanted-your-opportunity-in-the-canton-of-st-gallen-m-f-d-kobot-personal-gmbh-buchs-sg-sg",
+        "fr": "monteur-euse-de-stores-recherche-e-votre-chance-dans-le-canton-de-saint-gall-h-f-d-kobot-personal-gmbh-buchs-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6135,7 +7029,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.545Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.545Z"
+      "firstSeenAt": "2026-12-28T22:55:51.545Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch"
+        ],
+        "en": [
+          "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch"
+        ],
+        "fr": [
+          "storenmonteur-in-gesucht-ihre-chance-im-kanton-st-gallen-m-w-d-buchs-sg-sg-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-55f7996dc001",
@@ -6143,8 +7048,8 @@
       "slugByLocale": {
         "de": "dachdecker-efz-dein-konnen-ist-uber-den-dachern-von-zurich-gefragt-100-affoltern-am-albis",
         "it": "dachdecker-efz-dein-konnen-ist-uber-den-dachern-von-zurich-gefragt-100-affoltern-am-albis",
-        "en": "dachdecker-efz-dein-konnen-ist-uber-den-dachern-von-zurich-gefragt-100-affoltern-am-albis",
-        "fr": "dachdecker-efz-dein-konnen-ist-uber-den-dachern-von-zurich-gefragt-100-affoltern-am-albis"
+        "en": "roofing-efz-your-skills-are-in-demand-above-the-rooftops-of-zurich-100-kobot-personal-gmbh-affoltern-am-albis-zh",
+        "fr": "toiture-efz-vos-competences-sont-en-demande-au-dessus-des-toits-de-zurich-100-kobot-personal-gmbh-affoltern-am-albis-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6206,16 +7111,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.545Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.545Z"
+      "firstSeenAt": "2026-12-28T22:55:51.545Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dachdecker-efz-dein-konnen-ist-uber-den-dachern-von-zurich-gefragt-100-affoltern-am-albis"
+        ],
+        "fr": [
+          "dachdecker-efz-dein-konnen-ist-uber-den-dachern-von-zurich-gefragt-100-affoltern-am-albis"
+        ]
+      }
     },
     {
       "id": "kobot-ch-586fb30371f0",
-      "slug": "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld",
+      "slug": "se-preferisci-mettere-mano-ai-motori-invece-di-stare-fermo-meccatronico-d-automobili-afc-m-f-d-zona-di-lavoro-cantone-di",
       "slugByLocale": {
         "de": "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet",
-        "it": "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld",
-        "en": "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet",
-        "fr": "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet"
+        "it": "se-preferisci-mettere-mano-ai-motori-invece-di-stare-fermo-meccatronico-d-automobili-afc-m-f-d-zona-di-lavoro-cantone-di",
+        "en": "if-you-would-rather-screw-than-stand-still-automotive-mechatronics-engineer-efz-m-f-d-application-area-canton-thurgau",
+        "fr": "si-vous-preferez-visser-au-lieu-de-rester-immobile-ingenieur-mecatronique-automobile-efz-h-f-d-zone-d-application-canton"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6263,10 +7176,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet",
+          "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld"
+        ],
+        "en": [
+          "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld",
           "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet"
+        ],
+        "fr": [
+          "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld",
+          "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet"
+        ],
+        "de": [
+          "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld"
         ]
       },
       "previousSlugs": [
+        "wenn-du-lieber-schraubst-come-stillstehst-automobil-mechatroniker-cfc-m-w-d-einsatzgebiet-kanton-thurgau-kobot-personal-gmbh-frauenfeld",
         "wenn-du-lieber-schraubst-als-stillstehst-automobil-mechatroniker-efz-m-w-d-einsatzgebiet"
       ],
       "salaryMin": 65000,
@@ -6360,12 +7286,12 @@
     },
     {
       "id": "kobot-ch-f834e4113ae8",
-      "slug": "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg",
+      "slug": "cerchiamo-carrozziere-a-afc-le-tue-mani-riportano-le-auto-in-perfetta-forma-kobot-personal-gmbh-cham-zg",
       "slugByLocale": {
         "de": "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg",
-        "it": "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg",
-        "en": "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg",
-        "fr": "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg"
+        "it": "cerchiamo-carrozziere-a-afc-le-tue-mani-riportano-le-auto-in-perfetta-forma-kobot-personal-gmbh-cham-zg",
+        "en": "automotive-body-repair-technician-efz-wanted-your-hands-bring-cars-back-into-top-shape-kobot-personal-gmbh-cham-zg",
+        "fr": "carrossier-ere-tolier-ere-cfc-recherche-e-vos-mains-remettent-les-voitures-en-parfait-etat-kobot-personal-gmbh-cham-zg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6427,16 +7353,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.543Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.543Z"
+      "firstSeenAt": "2026-12-28T22:55:51.543Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg"
+        ],
+        "en": [
+          "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg"
+        ],
+        "fr": [
+          "gesucht-carrosseriespengler-in-efz-deine-hande-bringen-autos-wieder-in-bestform-cham-zg"
+        ]
+      }
     },
     {
       "id": "kobot-ch-7796b5d33355",
-      "slug": "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur",
+      "slug": "meccanico-di-macchine-agricole-afc-zurigo-assicurati-subito-un-posto-a-lungo-termine-kobot-personal-gmbh-winterthur-zh",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot",
-        "it": "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur",
-        "en": "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot",
-        "fr": "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot"
+        "it": "meccanico-di-macchine-agricole-afc-zurigo-assicurati-subito-un-posto-a-lungo-termine-kobot-personal-gmbh-winterthur-zh",
+        "en": "agricultural-machinery-mechanic-efz-zurich-now-secure-long-term-job-kobot-personal-gmbh-winterthur-zh",
+        "fr": "mecanicien-de-machines-agricoles-efz-zurich-maintenant-garantir-un-emploi-a-long-terme-kobot-personal-gmbh-winterthur-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6484,10 +7421,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot",
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur"
+        ],
+        "en": [
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur",
           "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot"
+        ],
+        "fr": [
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur",
+          "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot"
+        ],
+        "de": [
+          "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
+        "landmaschinenmechaniker-cfc-zurich-jetzt-langfristige-stelle-sichern-kobot-personal-gmbh-winterthur",
         "landmaschinenmechaniker-efz-zurich-jetzt-langfristige-stelle-sichern-winterthur-zh-kobot"
       ],
       "salaryMin": 79000,
@@ -6510,12 +7460,12 @@
     },
     {
       "id": "kobot-ch-8c3ecb66ec15",
-      "slug": "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot",
+      "slug": "esperto-di-costruzioni-in-legno-cercasi-carpentiere-afc-m-f-d-regione-di-lavoro-cantone-di-san-gallo-kobot-personal-gmbh",
       "slugByLocale": {
         "de": "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot",
-        "it": "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot",
-        "en": "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot",
-        "fr": "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot"
+        "it": "esperto-di-costruzioni-in-legno-cercasi-carpentiere-afc-m-f-d-regione-di-lavoro-cantone-di-san-gallo-kobot-personal-gmbh",
+        "en": "wood-construction-professional-wanted-zimmermann-efz-m-f-d-working-region-canton-of-st-gallen-kobot-personal-gmbh",
+        "fr": "un-professionnel-de-la-construction-en-bois-recherche-zimmermann-efz-h-f-d-region-de-travail-canton-de-st-gallen-kobot"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6577,7 +7527,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.540Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.540Z"
+      "firstSeenAt": "2026-12-28T22:55:51.540Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot"
+        ],
+        "en": [
+          "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot"
+        ],
+        "fr": [
+          "holzbauprofi-gesucht-zimmermann-efz-m-w-d-arbeitsregion-kanton-st-gallen-sennwald-sg-kobot"
+        ]
+      }
     },
     {
       "id": "kobot-ch-1d360dbbdd2f",
@@ -6585,8 +7546,8 @@
       "slugByLocale": {
         "de": "dachdecker-efz-arbeiten-mit-bergpanorama-in-graubunden-100-chur-gr-kobot-ch-ch",
         "it": "dachdecker-efz-arbeiten-mit-bergpanorama-in-graubunden-100-chur-gr-kobot-ch-ch",
-        "en": "dachdecker-efz-arbeiten-mit-bergpanorama-in-graubunden-100-chur-gr-kobot-ch-ch",
-        "fr": "dachdecker-efz-arbeiten-mit-bergpanorama-in-graubunden-100-chur-gr-kobot-ch-ch"
+        "en": "roofing-efz-working-with-mountain-panorama-in-graubunden-100-kobot-personal-gmbh-chur-gr",
+        "fr": "toiture-efz-travailler-avec-le-panorama-montagneux-a-graubunden-100-kobot-personal-gmbh-chur-gr"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6648,16 +7609,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.539Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.539Z"
+      "firstSeenAt": "2026-12-28T22:55:51.539Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dachdecker-efz-arbeiten-mit-bergpanorama-in-graubunden-100-chur-gr-kobot-ch-ch"
+        ],
+        "fr": [
+          "dachdecker-efz-arbeiten-mit-bergpanorama-in-graubunden-100-chur-gr-kobot-ch-ch"
+        ]
+      }
     },
     {
       "id": "kobot-ch-33d4cbd41ab9",
-      "slug": "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot",
+      "slug": "cerchiamo-un-falegname-afc-m-f-d-regione-di-san-gallo-impiego-fisso-kobot-personal-gmbh-kirchberg-sg-sg",
       "slugByLocale": {
         "de": "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot",
-        "it": "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot",
-        "en": "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot",
-        "fr": "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot"
+        "it": "cerchiamo-un-falegname-afc-m-f-d-regione-di-san-gallo-impiego-fisso-kobot-personal-gmbh-kirchberg-sg-sg",
+        "en": "we-are-looking-for-a-carpenter-efz-m-f-d-region-of-st-gallen-permanent-employment-kobot-personal-gmbh-kirchberg-sg-sg",
+        "fr": "nous-recherchons-un-charpentier-efz-h-f-d-region-de-st-gallen-emploi-permanent-kobot-personal-gmbh-kirchberg-sg-sg"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6719,16 +7688,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:55:51.539Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:55:51.539Z"
+      "firstSeenAt": "2026-12-28T22:55:51.539Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot"
+        ],
+        "en": [
+          "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot"
+        ],
+        "fr": [
+          "wir-suchen-einen-schreiner-efz-m-w-d-region-st-gallen-festanstellung-kirchberg-sg-sg-kobot"
+        ]
+      }
     },
     {
       "id": "kobot-ch-62d07e4d29eb",
-      "slug": "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil",
+      "slug": "cerchiamo-falegname-e-montatore-di-cucine-afc-nel-cantone-di-zurigo-kobot-personal-gmbh-volketswil-zh",
       "slugByLocale": {
         "de": "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch",
-        "it": "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil",
-        "en": "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch",
-        "fr": "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch"
+        "it": "cerchiamo-falegname-e-montatore-di-cucine-afc-nel-cantone-di-zurigo-kobot-personal-gmbh-volketswil-zh",
+        "en": "we-are-looking-for-carpenters-and-kitchen-assemblers-efz-in-the-canton-of-zurich-kobot-personal-gmbh-volketswil-zh",
+        "fr": "nous-recherchons-des-charpentiers-et-des-assembleurs-de-cuisine-efz-dans-le-canton-de-zurich-kobot-personal-gmbh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6776,10 +7756,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch",
+          "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil"
+        ],
+        "en": [
+          "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil",
           "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch"
+        ],
+        "fr": [
+          "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil",
+          "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch"
+        ],
+        "de": [
+          "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil"
         ]
       },
       "previousSlugs": [
+        "wir-suchen-schreiner-e-kuchenmonteur-cfc-im-kanton-zurich-kobot-personal-gmbh-volketswil",
         "wir-suchen-schreiner-und-kuchenmonteur-efz-im-kanton-zurich-volketswil-zh-kobot-ch-ch"
       ],
       "salaryMin": 79000,

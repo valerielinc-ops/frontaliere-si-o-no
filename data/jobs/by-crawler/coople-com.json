@@ -3601,8 +3601,8 @@
       "slugByLocale": {
         "de": "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-verkauf-in-der-delicatessa-zurich",
         "it": "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-vendita-in-der-delicatessa-coople-ag-zurich",
-        "en": "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-verkauf-in-der-delicatessa-zurich",
-        "fr": "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-verkauf-in-der-delicatessa-zurich"
+        "en": "christmas-temporary-help-butchery-charcuterie-merchandise-service-sales-in-the-delicatessa-coople-ag-zurich",
+        "fr": "auxiliaire-de-noel-boucherie-charcuterie-service-des-produits-et-vente-dans-la-delicatessa-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3651,6 +3651,12 @@
       "previousSlugsByLocale": {
         "it": [
           "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-verkauf-in-der-delicatessa-zurich"
+        ],
+        "en": [
+          "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-verkauf-in-der-delicatessa-zurich"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-metzgerei-charcuterie-warenservice-verkauf-in-der-delicatessa-zurich"
         ]
       },
       "previousSlugs": [
@@ -3676,12 +3682,12 @@
     },
     {
       "id": "coople-com-c1e350048b97",
-      "slug": "bankett-aushilfe-engelberg-coople-com-ch",
+      "slug": "contributo-coople-ag-engelberg",
       "slugByLocale": {
         "de": "bankett-aushilfe-engelberg-coople-com-ch",
-        "it": "bankett-aushilfe-engelberg-coople-com-ch",
-        "en": "bankett-aushilfe-engelberg-coople-com-ch",
-        "fr": "bankett-aushilfe-engelberg-coople-com-ch"
+        "it": "contributo-coople-ag-engelberg",
+        "en": "banqueting-assistance-coople-ag-engelberg",
+        "fr": "aide-aux-banques-coople-ag-engelberg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3743,7 +3749,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:13:23.805Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:13:23.805Z"
+      "firstSeenAt": "2026-12-28T22:13:23.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bankett-aushilfe-engelberg-coople-com-ch"
+        ],
+        "en": [
+          "bankett-aushilfe-engelberg-coople-com-ch"
+        ],
+        "fr": [
+          "bankett-aushilfe-engelberg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-73856802dd32",
@@ -3834,8 +3851,8 @@
       "slugByLocale": {
         "fr": "migros-vendeur-polyvalent-h-f-secteur-food-crissier-coople-com-ch",
         "it": "migros-vendeur-polyvalent-h-f-secteur-food-coople-ag-crissier",
-        "en": "migros-vendeur-polyvalent-h-f-secteur-food-crissier-coople-com-ch",
-        "de": "migros-vendeur-polyvalent-h-f-secteur-food-crissier-coople-com-ch"
+        "en": "migros-polyvalent-seller-h-f-food-sector-coople-ag-crissier",
+        "de": "migros-polyvalenter-verkaufer-h-f-lebensmittelsektor-coople-ag-crissier"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3884,6 +3901,12 @@
       "previousSlugsByLocale": {
         "it": [
           "migros-vendeur-polyvalent-h-f-secteur-food-crissier-coople-com-ch"
+        ],
+        "en": [
+          "migros-vendeur-polyvalent-h-f-secteur-food-crissier-coople-com-ch"
+        ],
+        "de": [
+          "migros-vendeur-polyvalent-h-f-secteur-food-crissier-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -3909,12 +3932,12 @@
     },
     {
       "id": "coople-com-7557a3bb0fd1",
-      "slug": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
+      "slug": "consulente-di-vendita-i-percentuale-d-impiego-i-coople-ag-bern",
       "slugByLocale": {
         "de": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
-        "it": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
-        "en": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
-        "fr": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        "it": "consulente-di-vendita-i-percentuale-d-impiego-i-coople-ag-bern",
+        "en": "sales-advisor-i-workload-i-coople-ag-bern",
+        "fr": "conseiller-ere-de-vente-i-taux-d-occupation-i-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3976,7 +3999,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:13:23.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.484Z"
+      "firstSeenAt": "2026-12-24T09:19:16.484Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-4f8bf611479a",
@@ -4060,12 +4094,12 @@
     },
     {
       "id": "coople-com-3a9b26964691",
-      "slug": "aushilfe-projekt-rfid-luterbach-coople-com-ch",
+      "slug": "progetto-rfid-coople-ag-luterbach",
       "slugByLocale": {
         "de": "aushilfe-projekt-rfid-luterbach-coople-com-ch",
-        "it": "aushilfe-projekt-rfid-luterbach-coople-com-ch",
-        "en": "aushilfe-projekt-rfid-luterbach-coople-com-ch",
-        "fr": "aushilfe-projekt-rfid-luterbach-coople-com-ch"
+        "it": "progetto-rfid-coople-ag-luterbach",
+        "en": "project-rfid-coople-ag-luterbach",
+        "fr": "projet-rfid-coople-ag-luterbach"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4127,16 +4161,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:13:23.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:13:23.804Z"
+      "firstSeenAt": "2026-12-28T22:13:23.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-projekt-rfid-luterbach-coople-com-ch"
+        ],
+        "en": [
+          "aushilfe-projekt-rfid-luterbach-coople-com-ch"
+        ],
+        "fr": [
+          "aushilfe-projekt-rfid-luterbach-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2959696d0337",
-      "slug": "panorama-pflegehelfer-in-srk-bern-coople-com-ch",
+      "slug": "panorama-ausiliario-a-alle-cure-crs-coople-ag-bern",
       "slugByLocale": {
         "de": "panorama-pflegehelfer-in-srk-bern-coople-com-ch",
-        "it": "panorama-pflegehelfer-in-srk-bern-coople-com-ch",
-        "en": "panorama-pflegehelfer-in-srk-bern-coople-com-ch",
-        "fr": "panorama-pflegehelfer-in-srk-bern-coople-com-ch"
+        "it": "panorama-ausiliario-a-alle-cure-crs-coople-ag-bern",
+        "en": "panorama-nursing-assistant-srk-coople-ag-bern",
+        "fr": "panorama-auxiliaire-de-sante-crs-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4198,16 +4243,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:13:23.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:13:23.803Z"
+      "firstSeenAt": "2026-12-28T22:13:23.803Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "panorama-pflegehelfer-in-srk-bern-coople-com-ch"
+        ],
+        "en": [
+          "panorama-pflegehelfer-in-srk-bern-coople-com-ch"
+        ],
+        "fr": [
+          "panorama-pflegehelfer-in-srk-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f7f2c0bc4fbc",
-      "slug": "sendungen-verpacken-winterthur-coople-com-ch",
+      "slug": "imballaggio-delle-spedizioni-coople-ag-winterthur",
       "slugByLocale": {
         "de": "sendungen-verpacken-winterthur-coople-com-ch",
-        "it": "sendungen-verpacken-winterthur-coople-com-ch",
-        "en": "sendungen-verpacken-winterthur-coople-com-ch",
-        "fr": "sendungen-verpacken-winterthur-coople-com-ch"
+        "it": "imballaggio-delle-spedizioni-coople-ag-winterthur",
+        "en": "packaging-of-consignments-coople-ag-winterthur",
+        "fr": "emballage-des-envois-coople-ag-winterthur"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4269,16 +4325,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:13:23.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:13:23.803Z"
+      "firstSeenAt": "2026-12-28T22:13:23.803Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sendungen-verpacken-winterthur-coople-com-ch"
+        ],
+        "en": [
+          "sendungen-verpacken-winterthur-coople-com-ch"
+        ],
+        "fr": [
+          "sendungen-verpacken-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-b186322a2364",
-      "slug": "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch",
+      "slug": "panorama-ausiliario-a-alle-cure-crs-servizio-g-coople-ag-bern",
       "slugByLocale": {
         "de": "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch",
-        "it": "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch",
-        "en": "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch",
-        "fr": "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch"
+        "it": "panorama-ausiliario-a-alle-cure-crs-servizio-g-coople-ag-bern",
+        "en": "panorama-nursing-assistant-srk-g-service-coople-ag-bern",
+        "fr": "panorama-aide-soignant-e-crs-service-g-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4340,7 +4407,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:13:23.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:13:23.802Z"
+      "firstSeenAt": "2026-12-28T22:13:23.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch"
+        ],
+        "en": [
+          "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch"
+        ],
+        "fr": [
+          "panorama-pflegehelfer-in-srk-g-dienst-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e95d2b5bcff1",
@@ -4348,8 +4426,8 @@
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch",
         "it": "fachmann-frau-gesundheit-cfc-coople-ag-tauffelen",
-        "en": "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch",
-        "fr": "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch"
+        "en": "healthcare-specialist-efz-coople-ag-tauffelen",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-coople-ag-tauffelen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4397,6 +4475,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch"
+        ],
+        "fr": [
           "fachmann-frau-gesundheit-efz-tauffelen-coople-com-ch"
         ]
       },
@@ -4513,12 +4597,12 @@
     },
     {
       "id": "coople-com-ce486cc499e8",
-      "slug": "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch",
+      "slug": "aiuto-preparazione-settore-fornaio-convenienza-gastronomia-coople-ag-martigny",
       "slugByLocale": {
         "fr": "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch",
-        "it": "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch",
-        "en": "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch",
-        "de": "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch"
+        "it": "aiuto-preparazione-settore-fornaio-convenienza-gastronomia-coople-ag-martigny",
+        "en": "help-preparation-sector-bakery-convenience-gastronomy-coople-ag-martigny",
+        "de": "hilfe-vorbereitung-sektor-backerei-komfort-gastronomie-coople-ag-martigny"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4580,7 +4664,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:13:23.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:13:23.795Z"
+      "firstSeenAt": "2026-12-28T22:13:23.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch"
+        ],
+        "en": [
+          "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch"
+        ],
+        "de": [
+          "aide-preparateur-secteur-boulangerie-convenience-gastronomie-martigny-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7d5e3f60bad6",
@@ -4588,8 +4683,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch",
         "it": "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg",
-        "en": "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch",
-        "fr": "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
+        "en": "employee-goods-handling-early-shift-m-f-d-coople-ag-rothenburg",
+        "fr": "manipulation-anticipee-des-marchandises-par-les-employes-h-f-d-coople-ag-rothenburg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4637,6 +4732,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
+        ],
+        "fr": [
           "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
         ]
       },

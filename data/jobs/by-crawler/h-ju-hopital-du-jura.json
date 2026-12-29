@@ -1015,11 +1015,11 @@
     },
     {
       "id": "h-ju-hopital-du-jura-b0645f5f738c",
-      "slug": "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont",
+      "slug": "capo-medico-hopital-du-jura-h-ju-delemont",
       "slugByLocale": {
         "fr": "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont",
-        "it": "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont",
-        "en": "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont",
+        "it": "capo-medico-hopital-du-jura-h-ju-delemont",
+        "en": "chief-medical-officer-hopital-du-jura-h-ju-delemont",
         "de": "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont"
       },
       "company": "Hôpital du Jura (H-JU)",
@@ -1083,7 +1083,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T23:07:41.235Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T23:07:41.235Z"
+      "firstSeenAt": "2026-12-28T23:07:41.235Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont"
+        ],
+        "en": [
+          "chef-fe-de-projets-medico-soignants-h-ju-hopital-du-jura-delemont"
+        ]
+      }
     },
     {
       "id": "h-ju-hopital-du-jura-1790b5832a75",

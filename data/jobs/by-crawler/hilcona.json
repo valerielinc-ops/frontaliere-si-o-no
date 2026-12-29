@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "hilcona-22122916b67d",
-      "slug": "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
+      "slug": "capo-della-testa-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
       "slugByLocale": {
         "de": "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen",
-        "it": "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
-        "en": "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen",
-        "fr": "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen"
+        "it": "capo-della-testa-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
+        "en": "deputy-head-of-pps-new-construction-oensingen-bell-schweiz-ag-oensingen",
+        "fr": "responsable-adjoint-responsable-adjointe-pps-pour-les-constructions-neuves-a-oensingen-bell-schweiz-ag-oensingen"
       },
       "company": "Bell Schweiz AG",
       "companyKey": "hilcona",
@@ -53,10 +53,23 @@
       "experienceLevel": "senior",
       "previousSlugsByLocale": {
         "it": [
+          "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen",
+          "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen"
+        ],
+        "en": [
+          "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
           "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen"
+        ],
+        "fr": [
+          "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
+          "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen"
+        ],
+        "de": [
+          "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen"
         ]
       },
       "previousSlugs": [
+        "stv-leiter-leiterin-pps-neubau-oensingen-bell-schweiz-ag-oensingen",
         "stv-leiter-leiterin-pps-neubau-oensingen-hilcona-oensingen"
       ],
       "salaryMin": 99500,

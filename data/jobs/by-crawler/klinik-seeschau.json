@@ -631,12 +631,12 @@
     },
     {
       "id": "klinik-seeschau-cb4cac1ca42e",
-      "slug": "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen",
+      "slug": "assistente-alle-cure-srk-klinik-seeschau-kreuzlingen",
       "slugByLocale": {
         "de": "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen",
-        "it": "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen",
-        "en": "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen",
-        "fr": "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen"
+        "it": "assistente-alle-cure-srk-klinik-seeschau-kreuzlingen",
+        "en": "nursing-assistant-srk-klinik-seeschau-kreuzlingen",
+        "fr": "assistant-e-en-soins-crs-klinik-seeschau-kreuzlingen"
       },
       "company": "Klinik Seeschau",
       "companyKey": "klinik-seeschau",
@@ -709,7 +709,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T22:24:45.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:24:45.956Z"
+      "firstSeenAt": "2026-12-28T22:24:45.956Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen"
+        ],
+        "en": [
+          "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen"
+        ],
+        "fr": [
+          "pflegeassistent-in-srk-klinik-seeschau-kreuzlingen"
+        ]
+      }
     }
   ]
 }

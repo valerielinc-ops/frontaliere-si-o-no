@@ -108,9 +108,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-cureglia",
-        "en": "idraulico-pemsa-cureglia",
-        "de": "idraulico-pemsa-cureglia",
-        "fr": "idraulico-pemsa-cureglia"
+        "en": "idraulation-pemsa-cureglia",
+        "de": "idraulierung-pemsa-cureglia",
+        "fr": "l-idraulation-pemsa-cureglia"
       },
       "id": "pemsa-5e6b3bdecedf",
       "salaryMin": 56000,
@@ -133,7 +133,18 @@
       "streetAddress": "Cureglia",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T21:12:44.178Z"
+      "firstSeenAt": "2026-12-28T21:12:44.178Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-cureglia"
+        ],
+        "de": [
+          "idraulico-pemsa-cureglia"
+        ],
+        "fr": [
+          "idraulico-pemsa-cureglia"
+        ]
+      }
     },
     {
       "title": "Idraulico (Per inizio 2027)",
@@ -174,9 +185,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-per-inizio-2027-pemsa-massagno",
-        "en": "idraulico-per-inizio-2027-pemsa-massagno",
-        "de": "idraulico-per-inizio-2027-pemsa-massagno",
-        "fr": "idraulico-per-inizio-2027-pemsa-massagno"
+        "en": "hydraulic-for-beginning-2027-pemsa-massagno",
+        "de": "hydraulisch-fur-anfang-2027-pemsa-massagno",
+        "fr": "hydraulique-pour-debut-2027-pemsa-massagno"
       },
       "id": "pemsa-1a724cab353f",
       "salaryMin": 56000,
@@ -199,7 +210,18 @@
       "streetAddress": "Massagno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T21:12:44.178Z"
+      "firstSeenAt": "2026-12-28T21:12:44.178Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-per-inizio-2027-pemsa-massagno"
+        ],
+        "de": [
+          "idraulico-per-inizio-2027-pemsa-massagno"
+        ],
+        "fr": [
+          "idraulico-per-inizio-2027-pemsa-massagno"
+        ]
+      }
     },
     {
       "title": "Idraulico impianti Sanitari (Per inizio 2027)",
@@ -240,9 +262,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio",
-        "en": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio",
-        "de": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio",
-        "fr": "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio"
+        "en": "hydraulic-health-plants-for-beginning-2027-pemsa-stabio",
+        "de": "hydraulische-heilpflanzen-fur-anfang-2027-pemsa-stabio",
+        "fr": "installations-de-sante-hydraulique-pour-debut-2027-pemsa-stabio"
       },
       "id": "pemsa-cbd3c8fbeb7e",
       "salaryMin": 56000,
@@ -265,7 +287,18 @@
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T21:12:44.178Z"
+      "firstSeenAt": "2026-12-28T21:12:44.178Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio"
+        ],
+        "de": [
+          "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio"
+        ],
+        "fr": [
+          "idraulico-impianti-sanitari-per-inizio-2027-pemsa-stabio"
+        ]
+      }
     },
     {
       "title": "Idraulico impianti Riscaldamento (Per inizio 2027)",
@@ -306,9 +339,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano-f192ba0a1d",
-        "en": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano",
-        "de": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano",
-        "fr": "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        "en": "hydraulic-heating-systems-for-start-2027-pemsa-lugano-65df65",
+        "de": "hydraulische-heizsysteme-zu-beginn-2027-pemsa-lugano-65df65",
+        "fr": "systemes-de-chauffage-hydraulique-pour-le-demarrage-2027-pemsa-lugano-65df65"
       },
       "id": "pemsa-404d4de1c818",
       "salaryMin": 56000,
@@ -337,6 +370,15 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        ],
+        "en": [
+          "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        ],
+        "de": [
+          "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
+        ],
+        "fr": [
           "idraulico-impianti-riscaldamento-per-inizio-2027-pemsa-lugano"
         ]
       }
@@ -446,9 +488,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso",
-        "en": "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso",
-        "de": "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso",
-        "fr": "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso"
+        "en": "implementation-of-health-and-restaurants-pemsa-chiasso",
+        "de": "durchfuhrung-von-gesundheit-und-restauranten-pemsa-chiasso",
+        "fr": "mise-en-uvre-de-la-sante-et-des-restaurants-pemsa-chiasso"
       },
       "id": "pemsa-f2499309fe3c",
       "salaryMin": 56000,
@@ -471,7 +513,18 @@
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T21:12:44.178Z"
+      "firstSeenAt": "2026-12-28T21:12:44.178Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso"
+        ],
+        "de": [
+          "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso"
+        ],
+        "fr": [
+          "idraulico-impianti-sanitari-e-riscaldamento-pemsa-chiasso"
+        ]
+      }
     },
     {
       "title": "Giardiniere AFC",

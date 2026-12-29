@@ -3112,12 +3112,12 @@
     },
     {
       "id": "css-versicherung-4a24a4cc59e2",
-      "slug": "process-amp-data-analyst-m-w-css-versicherung-luzern",
+      "slug": "process-data-analista-m-w-css-versicherung-luzern",
       "slugByLocale": {
         "de": "process-amp-data-analyst-m-w-css-versicherung-luzern",
-        "it": "process-amp-data-analyst-m-w-css-versicherung-luzern",
+        "it": "process-data-analista-m-w-css-versicherung-luzern",
         "en": "process-amp-data-analyst-m-w-css-versicherung-luzern",
-        "fr": "process-amp-data-analyst-m-w-css-versicherung-luzern"
+        "fr": "process-data-analyste-m-w-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -3179,16 +3179,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T21:06:54.467Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:06:54.467Z"
+      "firstSeenAt": "2026-12-28T21:06:54.467Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "process-amp-data-analyst-m-w-css-versicherung-luzern"
+        ],
+        "fr": [
+          "process-amp-data-analyst-m-w-css-versicherung-luzern"
+        ]
+      }
     },
     {
       "id": "css-versicherung-21ee00603e14",
-      "slug": "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid",
+      "slug": "specialista-nella-gestione-dei-processi-css-versicherung-luzern-hybrid",
       "slugByLocale": {
         "de": "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid",
-        "it": "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid",
-        "en": "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid",
-        "fr": "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid"
+        "it": "specialista-nella-gestione-dei-processi-css-versicherung-luzern-hybrid",
+        "en": "process-management-specialist-css-versicherung-luzern-hybrid",
+        "fr": "specialiste-en-gestion-des-processus-css-versicherung-luzern-hybrid"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -3250,7 +3258,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T21:06:54.076Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:06:54.076Z"
+      "firstSeenAt": "2026-12-28T21:06:54.076Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid"
+        ],
+        "en": [
+          "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid"
+        ],
+        "fr": [
+          "spezialist-in-prozessmanagement-css-versicherung-luzern-hybrid"
+        ]
+      }
     },
     {
       "id": "css-versicherung-574e81f47ddf",

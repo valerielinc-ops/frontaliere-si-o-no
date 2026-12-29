@@ -689,12 +689,12 @@
     },
     {
       "id": "jsafrasarasin-139a57aaa7c5",
-      "slug": "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
+      "slug": "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern",
       "slugByLocale": {
-        "it": "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
+        "it": "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern",
         "en": "client-relationship-manager-assistant-jsafrasarasin-ch",
         "de": "client-relationship-manager-assistant-j-safra-sarasin-bern",
-        "fr": "assistant-du-gestionnaire-des-relations-avec-la-clientele-j-safra-sarasin-bern-ch"
+        "fr": "assistant-du-gestionnaire-des-relations-avec-la-clientele-j-safra-sarasin-bern"
       },
       "company": "J. Safra Sarasin",
       "companyKey": "jsafrasarasin",
@@ -738,17 +738,26 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "client-relationship-manager-assistant-jsafrasarasin-ch"
+          "client-relationship-manager-assistant-jsafrasarasin-ch",
+          "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch"
         ],
         "de": [
+          "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
           "client-relationship-manager-assistant-jsafrasarasin-ch"
         ],
         "fr": [
-          "client-relationship-manager-assistant-jsafrasarasin-ch"
+          "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
+          "client-relationship-manager-assistant-jsafrasarasin-ch",
+          "assistant-du-gestionnaire-des-relations-avec-la-clientele-j-safra-sarasin-bern-ch"
+        ],
+        "en": [
+          "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch"
         ]
       },
       "previousSlugs": [
-        "client-relationship-manager-assistant-jsafrasarasin-ch"
+        "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
+        "client-relationship-manager-assistant-jsafrasarasin-ch",
+        "assistant-du-gestionnaire-des-relations-avec-la-clientele-j-safra-sarasin-bern-ch"
       ],
       "firstSeenAt": "2026-12-28T09:05:15.975Z",
       "salaryMin": 98500,

@@ -6890,12 +6890,12 @@
     },
     {
       "id": "zfv-unternehmungen-e15bc8db36a2",
-      "slug": "teamleiter-in-stammdaten-zfv-unternehmungen-zurich",
+      "slug": "responsabile-del-team-dei-dati-anagrafici-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "teamleiter-in-stammdaten-zfv-unternehmungen-zurich",
-        "it": "teamleiter-in-stammdaten-zfv-unternehmungen-zurich",
-        "en": "teamleiter-in-stammdaten-zfv-unternehmungen-zurich",
-        "fr": "teamleiter-in-stammdaten-zfv-unternehmungen-zurich"
+        "it": "responsabile-del-team-dei-dati-anagrafici-zfv-unternehmungen-zurich",
+        "en": "master-data-team-lead-zfv-unternehmungen-zurich",
+        "fr": "responsable-d-equipe-des-donnees-de-reference-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -6956,7 +6956,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:25:36.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:25:36.129Z"
+      "firstSeenAt": "2026-12-28T22:25:36.129Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-stammdaten-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "teamleiter-in-stammdaten-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "teamleiter-in-stammdaten-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-d2375cb5e23b",

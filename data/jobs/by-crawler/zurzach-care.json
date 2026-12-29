@@ -6834,12 +6834,12 @@
     },
     {
       "id": "zurzach-care-6c79b2ce263f",
-      "slug": "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren",
+      "slug": "medico-vocale-neurologia-logopaedica-40-100-zurzach-care-schlieren",
       "slugByLocale": {
         "de": "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren",
-        "it": "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren",
-        "en": "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren",
-        "fr": "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren"
+        "it": "medico-vocale-neurologia-logopaedica-40-100-zurzach-care-schlieren",
+        "en": "speech-doctor-logopaedic-neurology-40-100-zurzach-care-schlieren",
+        "fr": "orthophoniste-neurologie-logopedique-40-100-zurzach-care-schlieren"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6901,7 +6901,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T21:02:51.718Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:02:51.718Z"
+      "firstSeenAt": "2026-12-28T21:02:51.718Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren"
+        ],
+        "en": [
+          "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren"
+        ],
+        "fr": [
+          "logopadin-logopade-neurologie-40-100-zurzach-care-schlieren"
+        ]
+      }
     },
     {
       "id": "zurzach-care-3f99cfbcc166",

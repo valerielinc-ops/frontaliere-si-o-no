@@ -577,12 +577,12 @@
     },
     {
       "id": "schulthess-klinik-b48d9868002b",
-      "slug": "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
+      "slug": "addetta-addetto-alle-pulizie-schulthess-klinik-zurich-6baa04",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich",
-        "it": "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
-        "en": "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich",
-        "fr": "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
+        "it": "addetta-addetto-alle-pulizie-schulthess-klinik-zurich-6baa04",
+        "en": "employee-employee-cleaning-schulthess-klinik-zurich-6baa04",
+        "fr": "nettoyage-des-employes-schulthess-klinik-zurich-6baa04"
       },
       "company": "Schulthess Klinik",
       "companyKey": "schulthess-klinik",
@@ -630,10 +630,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich",
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
           "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
+          "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
         "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
       ],
       "salaryMin": 79000,

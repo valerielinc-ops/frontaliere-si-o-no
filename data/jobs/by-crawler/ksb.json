@@ -7938,12 +7938,12 @@
     },
     {
       "id": "ksb-eadd099850ac",
-      "slug": "mpa-fage-im-gefasszentrum-80-ksb-ch",
+      "slug": "mpa-fage-nel-centro-vascolare-80-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
         "de": "mpa-fage-im-gefasszentrum-80-ksb-ch",
-        "it": "mpa-fage-im-gefasszentrum-80-ksb-ch",
-        "en": "mpa-fage-im-gefasszentrum-80-ksb-ch",
-        "fr": "mpa-fage-im-gefasszentrum-80-ksb-ch"
+        "it": "mpa-fage-nel-centro-vascolare-80-kantonsspital-baden-ksb-baden",
+        "en": "mpa-fage-in-the-vascular-center-80-kantonsspital-baden-ksb-baden",
+        "fr": "mpa-fage-dans-le-centre-vasculaire-80-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -8005,7 +8005,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:49:33.750Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:49:33.750Z"
+      "firstSeenAt": "2026-12-28T22:49:33.750Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-fage-im-gefasszentrum-80-ksb-ch"
+        ],
+        "en": [
+          "mpa-fage-im-gefasszentrum-80-ksb-ch"
+        ],
+        "fr": [
+          "mpa-fage-im-gefasszentrum-80-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-da8a2c31ee96",

@@ -51117,12 +51117,12 @@
     },
     {
       "id": "stellentreff-4cc2ed49b724",
-      "slug": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "operaio-a-metalmeccanico-a-operaio-a-ausiliario-a-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
-        "en": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
+        "it": "operaio-a-metalmeccanico-a-operaio-a-ausiliario-a-stellentreff-ag-st-gallen-st-gallen",
+        "en": "metal-fabricator-helper-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "metallier-metalliere-ouvrier-ouvriere-auxiliaire-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -51173,15 +51173,18 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen"
+          "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen",
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
         ],
         "en": [
           "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen",
-          "metalworker-unskilled-worker-stellentreff-ag-st-gallen-st-gallen"
+          "metalworker-unskilled-worker-stellentreff-ag-st-gallen-st-gallen",
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
         ],
         "fr": [
           "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen",
-          "constructeur-constructrice-metallique-ouvrier-ouvriere-non-qualifie-e-stellentreff-ag-st-gallen-st-gallen"
+          "constructeur-constructrice-metallique-ouvrier-ouvriere-non-qualifie-e-stellentreff-ag-st-gallen-st-gallen",
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
         ],
         "de": [
           "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen"
@@ -65013,12 +65016,12 @@
     },
     {
       "id": "stellentreff-b31eaaefd90d",
-      "slug": "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf",
+      "slug": "carpentiere-a-per-lavori-di-costruzione-in-legno-stellentreff-ag-hochdorf-luzern",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch",
-        "it": "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf",
-        "en": "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch"
+        "it": "carpentiere-a-per-lavori-di-costruzione-in-legno-stellentreff-ag-hochdorf-luzern",
+        "en": "carpenter-for-timber-construction-work-stellentreff-ag-hochdorf-luzern",
+        "fr": "charpentier-charpentiere-pour-travaux-de-construction-en-bois-stellentreff-ag-hochdorf-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -65064,10 +65067,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch",
+          "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf"
+        ],
+        "en": [
+          "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf",
           "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf",
+          "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch"
+        ],
+        "de": [
+          "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-holzbauarbeiten-stellentreff-ag-hochdorf",
         "zimmermann-zimmerin-fur-holzbauarbeiten-hochdorf-luzern-stellentreff-ch"
       ],
       "salaryMin": 72000,
@@ -65089,7 +65105,7 @@
       "validThrough": "2027-03-28T21:12:24.392Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T21:12:24.392Z",
-      "translationHoldSince": "2026-12-28T21:12:53.472Z"
+      "translationHoldReleasedAt": "2026-12-29T03:14:08.388Z"
     },
     {
       "id": "stellentreff-d4b1f08c8b56",

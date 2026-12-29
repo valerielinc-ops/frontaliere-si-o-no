@@ -18016,12 +18016,12 @@
     },
     {
       "id": "usz-63df5c2df390",
-      "slug": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
+      "slug": "fellowship-clinica-in-microchirurgia-linfatica-robotica-e-biologia-lymfatica-80-100-universitatsspital-zurich-usz-0e1346",
       "slugByLocale": {
         "en": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
-        "it": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
+        "it": "fellowship-clinica-in-microchirurgia-linfatica-robotica-e-biologia-lymfatica-80-100-universitatsspital-zurich-usz-0e1346",
         "de": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
-        "fr": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
+        "fr": "bourse-clinique-en-microchirurgie-lymphatique-robotique-et-biologie-lymphatique-80-100-universitatsspital-zurich-0e1346"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18083,7 +18083,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T21:02:50.081Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T19:49:54.947Z"
+      "firstSeenAt": "2026-09-23T19:49:54.947Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
+        ],
+        "fr": [
+          "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-4d4ccb082b43",
@@ -18177,12 +18185,12 @@
     },
     {
       "id": "usz-5d3cce13b2e5",
-      "slug": "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "addetto-a-alla-logistica-di-approvvigionamento-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-versorgungslogistik-80-100-usz-ch",
-        "it": "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "mitarbeiter-in-versorgungslogistik-80-100-usz-ch",
-        "fr": "mitarbeiter-in-versorgungslogistik-80-100-usz-ch"
+        "it": "addetto-a-alla-logistica-di-approvvigionamento-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "supply-logistics-employee-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "collaborateur-collaboratrice-en-logistique-d-approvisionnement-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18229,10 +18237,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-versorgungslogistik-80-100-usz-ch",
+          "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich",
           "mitarbeiter-in-versorgungslogistik-80-100-usz-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich",
+          "mitarbeiter-in-versorgungslogistik-80-100-usz-ch"
+        ],
+        "de": [
+          "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-versorgungslogistik-80-100-universitatsspital-zurich-usz-zurich",
         "mitarbeiter-in-versorgungslogistik-80-100-usz-ch"
       ],
       "salaryMin": 76000,

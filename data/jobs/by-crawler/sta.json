@@ -135009,12 +135009,12 @@
     },
     {
       "id": "sta-6934163fcd3a",
-      "slug": "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern",
+      "slug": "carpentiere-a-metallico-a-per-il-montaggio-di-elementi-di-facciata-e-sottostrutture-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta",
-        "it": "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern",
-        "en": "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta",
-        "fr": "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta"
+        "it": "carpentiere-a-metallico-a-per-il-montaggio-di-elementi-di-facciata-e-sottostrutture-sta-personal-ag-luzern-luzern",
+        "en": "metalworker-for-installation-of-facade-elements-and-substructures-sta-personal-ag-luzern-luzern",
+        "fr": "constructeur-trice-metallique-pour-le-montage-d-elements-de-facade-et-de-sous-structures-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -135060,10 +135060,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta",
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern",
           "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta"
+        ],
+        "fr": [
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern",
+          "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta"
+        ],
+        "de": [
+          "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-montage-von-fassadenelementen-e-unterkonstruktionen-sta-personal-ag-luzern",
         "metallbauer-in-fur-montage-von-fassadenelementen-und-unterkonstruktionen-luzern-luzern-sta"
       ],
       "salaryMin": 72000,
@@ -135085,7 +135098,7 @@
       "validThrough": "2027-03-28T21:38:56.215Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T21:38:56.215Z",
-      "translationHoldSince": "2026-12-28T21:39:29.580Z"
+      "translationHoldReleasedAt": "2026-12-29T03:14:08.388Z"
     },
     {
       "id": "sta-bcbb7dd20e86",

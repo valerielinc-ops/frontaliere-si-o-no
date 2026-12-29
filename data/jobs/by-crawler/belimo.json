@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "belimo-db3548b81485",
-      "slug": "strategic-procurement-expert-belimo-hinwil",
+      "slug": "esperto-di-appalti-pubblici-belimo-hinwil",
       "slugByLocale": {
         "de": "strategic-procurement-expert-belimo-hinwil",
-        "it": "strategic-procurement-expert-belimo-hinwil",
+        "it": "esperto-di-appalti-pubblici-belimo-hinwil",
         "en": "strategic-procurement-expert-belimo-hinwil",
-        "fr": "strategic-procurement-expert-belimo-hinwil"
+        "fr": "expert-strategique-en-matiere-d-achats-belimo-hinwil"
       },
       "company": "Belimo",
       "companyKey": "belimo",
@@ -74,7 +74,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:33:15.918Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:33:15.918Z"
+      "firstSeenAt": "2026-12-28T22:33:15.918Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategic-procurement-expert-belimo-hinwil"
+        ],
+        "fr": [
+          "strategic-procurement-expert-belimo-hinwil"
+        ]
+      }
     },
     {
       "id": "belimo-53f227ebfaa7",

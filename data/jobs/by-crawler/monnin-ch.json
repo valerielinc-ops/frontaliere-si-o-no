@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "monnin-ch-07eeef1ae798",
-      "slug": "vedi-post-monnin-sa-2605-sonceboz-sombeval",
+      "slug": "vedi-post-monnin-sa-sonceboz-sombeval",
       "slugByLocale": {
-        "it": "vedi-post-monnin-sa-2605-sonceboz-sombeval",
-        "en": "see-post-monnin-sa-2605-sonceboz-sombeval",
-        "de": "siehe-posten-monnin-sa-2605-sonceboz-sombeval",
+        "it": "vedi-post-monnin-sa-sonceboz-sombeval",
+        "en": "see-post-monnin-sa-sonceboz-sombeval",
+        "de": "siehe-posten-monnin-sa-sonceboz-sombeval",
         "fr": "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch"
       },
       "company": "MONNIN SA",
@@ -56,17 +56,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch"
+          "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch",
+          "vedi-post-monnin-sa-2605-sonceboz-sombeval"
         ],
         "en": [
-          "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch"
+          "vedi-post-monnin-sa-2605-sonceboz-sombeval",
+          "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch",
+          "see-post-monnin-sa-2605-sonceboz-sombeval"
         ],
         "de": [
-          "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch"
+          "vedi-post-monnin-sa-2605-sonceboz-sombeval",
+          "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch",
+          "siehe-posten-monnin-sa-2605-sonceboz-sombeval"
+        ],
+        "fr": [
+          "vedi-post-monnin-sa-2605-sonceboz-sombeval"
         ]
       },
       "previousSlugs": [
-        "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch"
+        "vedi-post-monnin-sa-2605-sonceboz-sombeval",
+        "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch",
+        "see-post-monnin-sa-2605-sonceboz-sombeval",
+        "siehe-posten-monnin-sa-2605-sonceboz-sombeval"
       ],
       "firstSeenAt": "2026-12-28T10:54:16.154Z",
       "salaryMin": 73500,

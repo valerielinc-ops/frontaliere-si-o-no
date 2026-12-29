@@ -25,12 +25,12 @@
         "en": "Manager Manage Prosecution (m/f) 100% - Temporary 12 months",
         "de": "Manager Verwalten der Strafverfolgung (m/w) 100% - Temporäre 12 Monate"
       },
-      "slug": "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion",
+      "slug": "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
       "slugByLocale": {
         "fr": "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel",
-        "en": "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel",
-        "it": "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion",
-        "de": "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel"
+        "en": "manager-manage-prosecution-m-f-100-temporary-12-months-groupe-mutuel-sion",
+        "it": "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "de": "manager-verwalten-der-strafverfolgung-m-w-100-temporare-12-monate-groupe-mutuel-sion"
       },
       "category": "administration",
       "crawledAt": "2026-12-28T22:56:01.141Z",
@@ -50,10 +50,23 @@
       "id": "groupe-mutuel-f9e25089ca3d",
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel",
+          "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion"
+        ],
+        "en": [
+          "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion",
           "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel"
+        ],
+        "de": [
+          "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion",
+          "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel"
+        ],
+        "fr": [
+          "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion"
         ]
       },
       "previousSlugs": [
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion",
         "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel"
       ],
       "salaryMin": 61000,
@@ -101,11 +114,11 @@
         "en": "Insurance and pension advisor (m/f) 80-100 %",
         "fr": "Conseiller en assurance et retraite (h/f) 80-100 %"
       },
-      "slug": "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun",
+      "slug": "consulente-assicurativo-e-previdenziale-m-f-80-100-groupe-mutuel-thun",
       "slugByLocale": {
-        "fr": "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel",
-        "en": "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel",
-        "it": "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun",
+        "fr": "conseiller-en-assurance-et-retraite-h-f-80-100-groupe-mutuel-thun",
+        "en": "insurance-and-pension-advisor-m-f-80-100-groupe-mutuel-thun",
+        "it": "consulente-assicurativo-e-previdenziale-m-f-80-100-groupe-mutuel-thun",
         "de": "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel"
       },
       "category": "insurance",
@@ -126,10 +139,23 @@
       "id": "groupe-mutuel-ef9fbd9a66ec",
       "previousSlugsByLocale": {
         "it": [
+          "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel",
+          "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun"
+        ],
+        "en": [
+          "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun",
           "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel"
+        ],
+        "fr": [
+          "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun",
+          "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel"
+        ],
+        "de": [
+          "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun"
         ]
       },
       "previousSlugs": [
+        "versicherungs-e-vorsorgeberater-m-w-d-80-100-groupe-mutuel-thun",
         "versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel"
       ],
       "salaryMin": 79000,

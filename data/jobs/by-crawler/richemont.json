@@ -15426,12 +15426,12 @@
     },
     {
       "id": "richemont-bf8c67a0b24a",
-      "slug": "boutique-manager-richemont-lugano",
+      "slug": "responsabile-della-boutique-montblanc-lugano",
       "slugByLocale": {
         "en": "boutique-manager-richemont-lugano",
-        "it": "boutique-manager-richemont-lugano",
+        "it": "responsabile-della-boutique-montblanc-lugano",
         "de": "boutique-manager-richemont-lugano",
-        "fr": "boutique-manager-richemont-lugano"
+        "fr": "gestionnaire-de-boutiques-montblanc-lugano"
       },
       "company": "Montblanc",
       "companyKey": "richemont",
@@ -15495,7 +15495,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T21:10:35.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:10:35.110Z"
+      "firstSeenAt": "2026-12-28T21:10:35.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "boutique-manager-richemont-lugano"
+        ],
+        "fr": [
+          "boutique-manager-richemont-lugano"
+        ]
+      }
     },
     {
       "id": "richemont-8360380f9313",

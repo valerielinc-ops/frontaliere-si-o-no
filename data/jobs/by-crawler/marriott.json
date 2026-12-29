@@ -567,11 +567,11 @@
     },
     {
       "id": "marriott-95e448325be0",
-      "slug": "stagiaire-ressources-humaines-marriott-geneva",
+      "slug": "formazione-risorse-umane-marriott-international-geneva",
       "slugByLocale": {
         "fr": "stagiaire-ressources-humaines-marriott-geneva",
-        "it": "stagiaire-ressources-humaines-marriott-geneva",
-        "en": "stagiaire-ressources-humaines-marriott-geneva",
+        "it": "formazione-risorse-umane-marriott-international-geneva",
+        "en": "trainee-human-resources-marriott-international-geneva",
         "de": "stagiaire-ressources-humaines-marriott-geneva"
       },
       "company": "Marriott International",
@@ -642,7 +642,15 @@
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T21:51:49.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-ressources-humaines-marriott-geneva"
+        ],
+        "en": [
+          "stagiaire-ressources-humaines-marriott-geneva"
+        ]
+      }
     },
     {
       "id": "marriott-87d43eb2ebec",
@@ -1288,12 +1296,12 @@
     },
     {
       "id": "marriott-b6f1964929c7",
-      "slug": "coordinateur-ressources-humaines-h-f-marriott-geneva",
+      "slug": "coordinatore-risorse-umane-m-f-marriott-international-geneva",
       "slugByLocale": {
         "fr": "coordinateur-ressources-humaines-h-f-marriott-geneva",
-        "it": "coordinateur-ressources-humaines-h-f-marriott-geneva",
-        "en": "coordinateur-ressources-humaines-h-f-marriott-geneva",
-        "de": "coordinateur-ressources-humaines-h-f-marriott-geneva"
+        "it": "coordinatore-risorse-umane-m-f-marriott-international-geneva",
+        "en": "human-resources-coordinator-m-f-marriott-international-geneva",
+        "de": "personalkoordinator-m-w-marriott-international-geneva"
       },
       "company": "Marriott International",
       "companyKey": "marriott",
@@ -1364,7 +1372,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T21:51:49.949Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:51:49.949Z"
+      "firstSeenAt": "2026-12-28T21:51:49.949Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-ressources-humaines-h-f-marriott-geneva"
+        ],
+        "en": [
+          "coordinateur-ressources-humaines-h-f-marriott-geneva"
+        ],
+        "de": [
+          "coordinateur-ressources-humaines-h-f-marriott-geneva"
+        ]
+      }
     },
     {
       "id": "marriott-949e7a55c5f5",
@@ -1816,12 +1835,12 @@
     },
     {
       "id": "marriott-b69d5dbb9eae",
-      "slug": "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva",
+      "slug": "apprendistato-cfc-hotel-communication-specialist-marriott-international-geneva",
       "slugByLocale": {
         "fr": "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva",
-        "it": "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva",
-        "en": "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva",
-        "de": "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva"
+        "it": "apprendistato-cfc-hotel-communication-specialist-marriott-international-geneva",
+        "en": "apprenticeship-cfc-hotel-communication-specialist-marriott-international-geneva",
+        "de": "lehrling-cfc-hotel-communication-specialist-marriott-international-geneva"
       },
       "company": "Marriott International",
       "companyKey": "marriott",
@@ -1892,7 +1911,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T21:51:49.943Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:51:49.943Z"
+      "firstSeenAt": "2026-12-28T21:51:49.943Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva"
+        ],
+        "en": [
+          "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva"
+        ],
+        "de": [
+          "apprenti-cfc-specialiste-communication-hoteliere-marriott-geneva"
+        ]
+      }
     },
     {
       "id": "marriott-77405ae027e5",

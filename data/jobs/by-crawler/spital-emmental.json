@@ -5440,12 +5440,12 @@
     },
     {
       "id": "spital-emmental-7f0d6dee8d57",
-      "slug": "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf",
+      "slug": "assistente-alla-direzione-della-farmacia-ospedaliera-a-spital-emmental-burgdorf",
       "slugByLocale": {
         "de": "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf",
-        "it": "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf",
-        "en": "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf",
-        "fr": "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf"
+        "it": "assistente-alla-direzione-della-farmacia-ospedaliera-a-spital-emmental-burgdorf",
+        "en": "assistant-to-the-head-of-hospital-pharmacy-a-spital-emmental-burgdorf",
+        "fr": "assistant-e-de-direction-de-la-pharmacie-hospitaliere-a-spital-emmental-burgdorf"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5527,7 +5527,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-28T22:54:04.889Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T22:54:04.889Z"
+      "firstSeenAt": "2026-12-28T22:54:04.889Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "assistentin-assistenten-leitung-spitalapotheke-a-spital-emmental-burgdorf"
+        ]
+      }
     },
     {
       "id": "spital-emmental-12559b75cbe0",

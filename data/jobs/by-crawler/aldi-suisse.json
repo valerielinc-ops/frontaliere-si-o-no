@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "aldi-suisse-2f4c9e15209a",
-      "slug": "stellvertretender-filialleiter-m-w-d-aldi-suisse",
+      "slug": "direttore-di-filiale-aggiunto-m-f-d-aldi-suisse-buchs",
       "slugByLocale": {
         "de": "stellvertretender-filialleiter-m-w-d-aldi-suisse",
-        "it": "stellvertretender-filialleiter-m-w-d-aldi-suisse",
-        "en": "stellvertretender-filialleiter-m-w-d-aldi-suisse",
-        "fr": "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+        "it": "direttore-di-filiale-aggiunto-m-f-d-aldi-suisse-buchs",
+        "en": "deputy-branch-manager-m-f-d-aldi-suisse-buchs",
+        "fr": "directeur-adjoint-de-branche-h-f-d-aldi-suisse-buchs"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -107,16 +107,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T22:53:10.240Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-29T21:33:13.101Z"
+      "firstSeenAt": "2026-06-29T21:33:13.101Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+        ],
+        "en": [
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+        ],
+        "fr": [
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+        ]
+      }
     },
     {
       "id": "aldi-suisse-073ea08ebc8e",
-      "slug": "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
+      "slug": "direttore-di-filiale-aggiunto-m-f-d-aldi-suisse-altstatten",
       "slugByLocale": {
         "de": "stellvertretender-filialleiter-m-w-d-aldi-suisse-ihys74",
-        "it": "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
-        "en": "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
-        "fr": "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
+        "it": "direttore-di-filiale-aggiunto-m-f-d-aldi-suisse-altstatten",
+        "en": "deputy-branch-manager-m-f-d-aldi-suisse-altstatten",
+        "fr": "directeur-adjoint-de-branche-h-f-d-aldi-suisse-altstatten"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -216,19 +227,24 @@
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "previousSlugsByLocale": {
         "it": [
-          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse",
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
         ],
         "en": [
-          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse",
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
         ],
         "fr": [
-          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse",
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
         ],
         "de": [
-          "stellvertretender-filialleiter-m-w-d-aldi-suisse"
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse",
+          "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
         ]
       },
       "previousSlugs": [
+        "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
         "stellvertretender-filialleiter-m-w-d-aldi-suisse"
       ]
     },
