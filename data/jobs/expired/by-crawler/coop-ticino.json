@@ -45437,8 +45437,6 @@
       "seller-food-coop-genossenschaft-st-gallen-bd575d90",
       "verkaufer-in-food-coop-genossenschaft-st-gallen-de59c8e4",
       "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-6234d6e9",
-      "verkaufer-in-food-coop-genossenschaft-st-gallen",
-      "seller-food-coop-genossenschaft-st-gallen",
       "aliments-pour-vendeurs-coop-genossenschaft-st-gallen",
       "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-f0a539ce91",
       "verkaufer-in-food-coop-city-st-gallen-0kvy3t",
@@ -45454,20 +45452,22 @@
       "seller-food-coop-city-st-gallen-0kvy3t",
       "seller-food-coop-genossenschaft-st-gallen-b90f69",
       "aliments-pour-vendeurs-coop-city-st-gallen-0kvy3t",
-      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen",
       "verkaufer-in-food-coop-city-st-gallen-c3b84fe7",
       "verkaufer-in-food-coop-city-st-gallen-nf61lo",
       "seller-food-coop-city-st-gallen-nf61lo",
       "aliments-pour-vendeurs-coop-city-st-gallen-nf61lo",
-      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843"
+      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843",
+      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen",
+      "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720",
+      "seller-food-coop-genossenschaft-st-gallen-26f3d68e"
     ],
     "previousSlugsByLocale": {
       "it": [
         "verkaufer-in-food-coop-city-st-gallen-rk1mzi",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7",
-        "verkaufer-in-food-coop-genossenschaft-st-gallen",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720",
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3",
-        "seller-food-coop-genossenschaft-st-gallen",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen",
         "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-f0a539ce91",
         "verkaufer-in-food-coop-city-st-gallen-0kvy3t",
@@ -45490,7 +45490,7 @@
         "seller-food-coop-genossenschaft-st-gallen-c6lsk3",
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3",
         "seller-food-coop-city-st-gallen-c6lsk3",
-        "verkaufer-in-food-coop-genossenschaft-st-gallen",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720",
         "seller-food-coop-genossenschaft-st-gallen-184ccbd1",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen",
         "seller-food-coop-genossenschaft-st-gallen-cba4fe1b",
@@ -45547,7 +45547,7 @@
       "de": [
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3",
         "verkaufer-in-food-coop-city-st-gallen-rk1mzi",
-        "seller-food-coop-genossenschaft-st-gallen",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen",
         "verkaufer-in-food-coop-genossenschaft-st-gallen-de59c8e4",
         "verkaufer-in-food-coop-city-st-gallen-0kvy3t",
@@ -45564,9 +45564,9 @@
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-c6lsk3",
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3",
         "aliments-pour-vendeurs-coop-city-st-gallen-c6lsk3",
-        "verkaufer-in-food-coop-genossenschaft-st-gallen",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-55a25739",
-        "seller-food-coop-genossenschaft-st-gallen",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-c4e74468",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-c5f75b83",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-35f3566d",
@@ -45690,7 +45690,6 @@
         "seller-food-coop-genossenschaft-st-gallen-c6lsk3": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3": "SG",
         "seller-food-coop-city-st-gallen-c6lsk3": "SG",
-        "verkaufer-in-food-coop-genossenschaft-st-gallen": "SG",
         "seller-food-coop-genossenschaft-st-gallen-bd575d90": "SG",
         "seller-food-coop-genossenschaft-st-gallen-184ccbd1": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen": "SG",
@@ -45740,7 +45739,9 @@
         "verkaufer-in-food-coop-city-st-gallen-nf61lo": "SG",
         "seller-food-coop-city-st-gallen-nf61lo": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7": "SG",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720": "SG",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e": "SG"
       },
       "fr": {
         "verkaufer-in-food-coop-city-st-gallen-xa8nn8": "SG",
@@ -45748,10 +45749,8 @@
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-c6lsk3": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3": "SG",
         "aliments-pour-vendeurs-coop-city-st-gallen-c6lsk3": "SG",
-        "verkaufer-in-food-coop-genossenschaft-st-gallen": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-6234d6e9": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-55a25739": "SG",
-        "seller-food-coop-genossenschaft-st-gallen": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-c4e74468": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-c5f75b83": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-35f3566d": "SG",
@@ -45797,13 +45796,13 @@
         "verkaufer-in-food-coop-city-st-gallen-nf61lo": "SG",
         "aliments-pour-vendeurs-coop-city-st-gallen-nf61lo": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7": "SG",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720": "SG",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e": "SG"
       },
       "it": {
         "verkaufer-in-food-coop-city-st-gallen-rk1mzi": "SG",
-        "verkaufer-in-food-coop-genossenschaft-st-gallen": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3": "SG",
-        "seller-food-coop-genossenschaft-st-gallen": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen": "SG",
         "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-f0a539ce91": "SG",
         "verkaufer-in-food-coop-city-st-gallen-0kvy3t": "SG",
@@ -45819,13 +45818,14 @@
         "verkaufer-in-food-coop-st-gallen-fm0nxs": "SG",
         "verkaufer-in-food-coop-city-st-gallen-nf61lo": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7": "SG",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720": "SG",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e": "SG"
       },
       "de": {
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3": "SG",
         "verkaufer-in-food-coop-city-st-gallen-rk1mzi": "SG",
         "verkaufer-in-food-coop-genossenschaft-st-gallen-de59c8e4": "SG",
-        "seller-food-coop-genossenschaft-st-gallen": "SG",
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen": "SG",
         "verkaufer-in-food-coop-city-st-gallen-0kvy3t": "SG",
         "verkaufer-in-food-coop-st-gallen-pj9sk2": "SG",
@@ -45833,7 +45833,9 @@
         "verkaufer-in-food-coop-st-gallen-fm0nxs": "SG",
         "verkaufer-in-food-coop-city-st-gallen-nf61lo": "SG",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7": "SG",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843": "SG",
+        "seller-food-coop-genossenschaft-st-gallen-26f3d68e": "SG",
+        "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720": "SG"
       }
     },
     "canton": "SG",
@@ -50249,8 +50251,8 @@
       "seller-in-food-coop-genossenschaft-liestal-4p5gmf",
       "verkaufer-in-food-coop-genossenschaft-liestal",
       "verkaufer-in-food-coop-genossenschaft-liestal-6d3ddb6a",
-      "verkaufer-in-food-coop-liestal-2",
-      "verkaufer-in-food-coop-liestal-2-7030c824"
+      "verkaufer-in-food-coop-liestal-2-7030c824",
+      "verkaufer-in-food-coop-liestal-2"
     ],
     "sourceIdentityHistory": [
       {
@@ -74102,7 +74104,6 @@
       "collaborateur-trice-gastronomie-coop-landquart-efipqf",
       "collaborateur-trice-gastronomie-coop-landquart-48iqvi-c4f8392e",
       "collaboratore-trice-gastronomie-coop-genossenschaft-landquart-c1276ccc",
-      "mitarbeiter-in-gastronomie-coop-landquart-2",
       "mitarbeiter-in-gastronomie-coop-landquart-2-01cfa2a8"
     ],
     "previousSlugsByLocale": {
@@ -74179,8 +74180,7 @@
         "collaboratore-trice-gastronomie-coop-genossenschaft-landquart-c1276ccc",
         "collaboratore-trice-gastronomie-coop-landquart-efipqf",
         "collaboratore-trice-gastronomie-coop-landquart-48iqvi-622ee163",
-        "mitarbeiter-in-gastronomie-coop-landquart-2-01cfa2a8",
-        "mitarbeiter-in-gastronomie-coop-landquart-2"
+        "mitarbeiter-in-gastronomie-coop-landquart-2-01cfa2a8"
       ],
       "en": [
         "associate-gastronomie-coop-landquart-efipqf",
@@ -114349,8 +114349,6 @@
       "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-b1a66c2d",
       "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-c4dc40cb",
       "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-9afad3ee",
-      "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex",
-      "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex",
       "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-d02b2b35",
       "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-gg125d",
       "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd-93d77e8d",
@@ -114364,8 +114362,10 @@
       "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex-02b3fb16",
       "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex",
       "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-6f3f70bc",
+      "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f",
       "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex",
-      "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f"
+      "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e",
+      "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -114395,8 +114395,8 @@
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-a565a832",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-bf101657",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-7c457fd1",
-        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex",
-        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex",
+        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e",
+        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-3c6a1e94",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-0e29c539",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-c4041c04",
@@ -114516,7 +114516,7 @@
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-7c143153",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-4ff4c80d",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f",
-        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex",
+        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-01028335",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-2c978271",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-7913371c",
@@ -114594,7 +114594,7 @@
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-87c5b1a8",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-37fcd315",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f",
-        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex",
+        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-8cfc194c",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-f38b9e93",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-710fb0a2",
@@ -114651,8 +114651,8 @@
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-b9f90763",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-t45cl6",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f",
-        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex",
-        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex",
+        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e",
+        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4",
         "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex",
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-a1cc6537",
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-e641c6ec",
@@ -114762,8 +114762,6 @@
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-a565a832": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-bf101657": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-7c457fd1": "VD",
-        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex": "VD",
-        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-3c6a1e94": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-0e29c539": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-c4041c04": "VD",
@@ -114856,7 +114854,9 @@
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-2": "VD",
         "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd-93d77e8d": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-d02b2b35": "VD",
-        "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex-02b3fb16": "VD"
+        "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex-02b3fb16": "VD",
+        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e": "VD",
+        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4": "VD"
       },
       "en": {
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-icoyhb": "VD",
@@ -114882,7 +114882,6 @@
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-a63b39a3": "VD",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-7c143153": "VD",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-4ff4c80d": "VD",
-        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex": "VD",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-01028335": "VD",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-2c978271": "VD",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-7913371c": "VD",
@@ -114933,7 +114932,8 @@
         "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-vibmsd-611379af": "VD",
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-22efa6eb": "VD",
-        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f": "VD"
+        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f": "VD",
+        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4": "VD"
       },
       "de": {
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-icoyhb": "VD",
@@ -114959,7 +114959,6 @@
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-8b2b4097": "VD",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-87c5b1a8": "VD",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-37fcd315": "VD",
-        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex": "VD",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-8cfc194c": "VD",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-f38b9e93": "VD",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-710fb0a2": "VD",
@@ -115010,13 +115009,12 @@
         "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-vibmsd-611379af": "VD",
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-c44c50a7": "VD",
-        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f": "VD"
+        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f": "VD",
+        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e": "VD"
       },
       "fr": {
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-b9f90763": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-t45cl6": "VD",
-        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex": "VD",
-        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex": "VD",
         "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex": "VD",
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-a1cc6537": "VD",
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-e641c6ec": "VD",
@@ -115064,7 +115062,9 @@
         "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd": "VD",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-vibmsd-611379af": "VD",
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-6f3f70bc": "VD",
-        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f": "VD"
+        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f": "VD",
+        "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e": "VD",
+        "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4": "VD"
       }
     }
   },
@@ -116885,7 +116885,6 @@
       "franchising-partner-coop-pronto-without-gas-station-family-business-coop-pronto-region-basel-stadt-o7cyp4",
       "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-pronto-region-basel-stadt-o7cyp4",
       "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-region-basel-stadt-db7899aa",
-      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2",
       "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-region-basel-stadt",
       "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8"
     ],
@@ -116968,8 +116967,7 @@
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-maokqw",
         "franchising-partner-coop-pronto-without-gas-station-family-business-coop-pronto-region-basel-stadt-o7cyp4",
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-o7cyp4",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2"
+        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8"
       ],
       "de": [
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-8ipyyt",
@@ -117055,8 +117053,7 @@
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-region-basel-stadt-db7899aa",
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-maokqw",
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-o7cyp4",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2"
+        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8"
       ],
       "fr": [
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-8ipyyt",
@@ -117066,8 +117063,7 @@
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-maokqw",
         "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-pronto-region-basel-stadt-o7cyp4",
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-o7cyp4",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2"
+        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-region-basel-stadt-2-d3959bc8"
       ]
     },
     "salaryMin": 107000,
@@ -117464,7 +117460,6 @@
       "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen-81a846b8",
-      "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
     ],
@@ -117621,24 +117616,21 @@
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen-81a846b8",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
       ],
       "en": [
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
       ],
       "fr": [
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
       ]
     },
     "salaryMin": 107000,
@@ -188319,8 +188311,7 @@
       "kochin-koch-m-w-d-coop-winterthur-2",
       "chef-chef-m-f-d-coop-genossenschaft-winterthur-dgngjb",
       "chef-chef-h-f-d-coop-genossenschaft-winterthur-ac9739",
-      "chef-chef-h-f-d-coop-genossenschaft-winterthur-6747d9",
-      "kochin-koch-w-m-d-coop-genossenschaft-winterthur"
+      "chef-chef-h-f-d-coop-genossenschaft-winterthur-6747d9"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -188868,8 +188859,7 @@
         "chef-chef-h-f-d-coop-genossenschaft-winterthur-9fad5bdd",
         "kochin-koch-m-w-d-coop-winterthur-ltr4vn",
         "chef-chef-m-f-d-coop-genossenschaft-winterthur-dgngjb",
-        "kochin-koch-m-w-d-coop-winterthur-dgngjb",
-        "kochin-koch-w-m-d-coop-genossenschaft-winterthur"
+        "kochin-koch-m-w-d-coop-winterthur-dgngjb"
       ],
       "de": [
         "kochin-koch-m-w-d-coop-ristorante-winterthur-zurich-cpdlrl-88767a30",
@@ -289208,8 +289198,7 @@
       "deputy-head-head-of-department-products-convenience-boucherie-m-f-d-coop-genossenschaft-crissier-85dd8caf",
       "stellvertretender-leiter-abteilungsleiter-produkte-convenience-boucherie-m-w-d-coop-genossenschaft-crissier-e0d3e47f",
       "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier-0da15c24",
-      "capo-aggiunto-capo-dipartimento-prodotti-convenienza-boucherie-m-f-d-coop-genossenschaft-crissier",
-      "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier"
+      "capo-aggiunto-capo-dipartimento-prodotti-convenienza-boucherie-m-f-d-coop-genossenschaft-crissier"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -289472,8 +289461,7 @@
         "capo-aggiunto-capo-dipartimento-prodotti-convenienza-boucherie-m-f-d-coop-genossenschaft-crissier-b770038e",
         "capo-aggiunto-capo-dipartimento-prodotti-convenienza-boucherie-m-f-d-coop-genossenschaft-crissier-92238b6e",
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-m-w-d-coop-crissier-5616ad78",
-        "capo-aggiunto-capo-dipartimento-prodotti-convenienza-boucherie-m-f-d-coop-genossenschaft-crissier-d60e2f9e",
-        "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier"
+        "capo-aggiunto-capo-dipartimento-prodotti-convenienza-boucherie-m-f-d-coop-genossenschaft-crissier-d60e2f9e"
       ],
       "en": [
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-m-w-d-coop-crissier-qiatmm",
@@ -289626,8 +289614,7 @@
         "deputy-head-head-of-department-products-convenience-boucherie-m-f-d-coop-genossenschaft-crissier-46447360",
         "deputy-head-head-of-department-products-convenience-boucherie-m-f-d-coop-genossenschaft-crissier-a4a020ea",
         "deputy-head-head-of-department-products-convenience-boucherie-m-f-d-coop-genossenschaft-crissier-52319e0f",
-        "deputy-head-head-of-department-products-convenience-boucherie-m-f-d-coop-genossenschaft-crissier-85dd8caf",
-        "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier"
+        "deputy-head-head-of-department-products-convenience-boucherie-m-f-d-coop-genossenschaft-crissier-85dd8caf"
       ],
       "de": [
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-m-w-d-coop-crissier-qiatmm",
@@ -289780,8 +289767,7 @@
         "stellvertretender-leiter-abteilungsleiter-produkte-convenience-boucherie-m-w-d-coop-genossenschaft-crissier-7ee4df86",
         "stellvertretender-leiter-abteilungsleiter-produkte-convenience-boucherie-m-w-d-coop-genossenschaft-crissier-50f4c88c",
         "stellvertretender-leiter-abteilungsleiter-produkte-convenience-boucherie-m-w-d-coop-genossenschaft-crissier-43f888aa",
-        "stellvertretender-leiter-abteilungsleiter-produkte-convenience-boucherie-m-w-d-coop-genossenschaft-crissier-e0d3e47f",
-        "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier"
+        "stellvertretender-leiter-abteilungsleiter-produkte-convenience-boucherie-m-w-d-coop-genossenschaft-crissier-e0d3e47f"
       ],
       "fr": [
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-m-w-d-coop-crissier-qiatmm",
@@ -289904,7 +289890,7 @@
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier-40b9e572",
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier-5c632058",
         "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier-0da15c24",
-        "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier"
+        "adjoint-e-cheffe-chef-de-rayon-produits-convenience-boucherie-f-h-d-coop-genossenschaft-crissier-4d95e61e"
       ]
     },
     "postalCode": "1023",
@@ -441093,10 +441079,10 @@
       "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5",
       "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59",
       "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
-      "chauffeur-in-kat-ce-coop-gossau-2",
       "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93",
       "chauffeur-cat-ce-coop-genossenschaft-gossau",
-      "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d"
+      "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d",
+      "chauffeur-in-kat-ce-coop-gossau-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -444704,8 +444690,8 @@
       "verkaufer-in-kassen-services-coop-genossenschaft-winterthur",
       "seller-cash-register-services-coop-genossenschaft-winterthur",
       "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-winterthur",
-      "verkaufer-in-kassen-services-coop-dietlikon-2",
-      "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe"
+      "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe",
+      "verkaufer-in-kassen-services-coop-dietlikon-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -462073,7 +462059,6 @@
       "baker-confiseur-coop-genossenschaft-kussnacht-445069",
       "backer-in-konditor-in-coop-genossenschaft-kussnacht-a60503d4",
       "backer-in-konditor-in-coop-genossenschaft-schwyz",
-      "backer-in-konditor-in-coop-kussnacht-2",
       "backer-in-konditor-in-coop-kussnacht-2-e17bca56"
     ],
     "previousSlugsByLocale": {
@@ -462119,8 +462104,7 @@
         "baker-confiseur-coop-genossenschaft-kussnacht-6521c065",
         "boulangerie-en-cuisiniere-en-coop-genossenschaft-schwyz-y075fe",
         "backer-in-konditor-in-coop-kussnacht-2-e17bca56",
-        "backer-in-konditor-in-coop-genossenschaft-schwyz",
-        "backer-in-konditor-in-coop-kussnacht-2"
+        "backer-in-konditor-in-coop-genossenschaft-schwyz"
       ],
       "en": [
         "backer-in-konditor-in-coop-kussnacht-schwyz-krxdof",
@@ -462296,8 +462280,7 @@
         "backer-in-konditor-in-coop-kussnacht-ss0136",
         "backer-in-konditor-in-coop-kussnacht-vj6q63-a1555f1f",
         "backer-in-konditor-in-coop-kussnacht-2-e17bca56",
-        "backer-in-konditor-in-coop-genossenschaft-schwyz",
-        "backer-in-konditor-in-coop-kussnacht-2"
+        "backer-in-konditor-in-coop-genossenschaft-schwyz"
       ],
       "fr": [
         "backer-in-konditor-in-coop-kussnacht-schwyz-krxdof",
@@ -462472,8 +462455,7 @@
         "backer-in-konditor-in-coop-kussnacht-ss0136",
         "backer-in-konditor-in-coop-kussnacht-vj6q63-a1555f1f",
         "backer-in-konditor-in-coop-kussnacht-2-e17bca56",
-        "backer-in-konditor-in-coop-genossenschaft-schwyz",
-        "backer-in-konditor-in-coop-kussnacht-2"
+        "backer-in-konditor-in-coop-genossenschaft-schwyz"
       ],
       "de": [
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz-23vyy2-a1d26478",
@@ -462501,8 +462483,7 @@
         "backer-in-konditor-in-coop-kussnacht-ss0136",
         "backer-in-konditor-in-coop-kussnacht-46874q",
         "backer-in-konditor-in-coop-kussnacht-vj6q63-a1555f1f",
-        "backer-in-konditor-in-coop-kussnacht-2-e17bca56",
-        "backer-in-konditor-in-coop-kussnacht-2"
+        "backer-in-konditor-in-coop-kussnacht-2-e17bca56"
       ]
     },
     "postalCode": "6403",
