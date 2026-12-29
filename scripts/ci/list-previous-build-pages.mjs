@@ -45,7 +45,14 @@ export const PREVIOUS_BUILD_LOCALES = Object.freeze(['en', 'de', 'fr']);
 const SITE_ORIGIN = 'https://frontaliereticino.ch';
 /** Page manifests are kept 8 days (deploy.yml): an older run has none to read. */
 const RUN_WINDOW_DAYS = 7;
-const RUN_LIMIT = 40;
+/**
+ * Every run of the window, not the newest few: the queue checks (`schedule`) are
+ * green too, and enough of them would push the last real build off a short list.
+ * `gh` pages up to this limit, the most GitHub returns for a dated query.
+ */
+const RUN_LIMIT = 1000;
+/** One `gh` call: a stalled one must not hold the prep job. */
+const GH_TIMEOUT_MS = 180_000;
 
 export const pageManifestArtifactName = (locale, runId) => `sitemap-page-manifest-${locale}-${runId}`;
 
@@ -95,7 +102,7 @@ export function pathsMissingFromLedger(dir, paths) {
 }
 
 function gh(args) {
-  const result = spawnSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+  const result = spawnSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: GH_TIMEOUT_MS });
   if (result.status !== 0) {
     throw new Error(`gh ${args.slice(0, 2).join(' ')}: ${String(result.stderr || result.error?.message || '').trim().split('\n')[0]}`);
   }

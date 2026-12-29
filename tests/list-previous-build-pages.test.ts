@@ -88,7 +88,11 @@ function runScript({ runs, manifests }: { runs: unknown[]; manifests: Record<str
   }
   fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/bash
 here="$(dirname "$0")"
-if [ "$2" = list ]; then cat "$here/runs.json"; exit 0; fi
+if [ "$2" = list ]; then
+  while [ $# -gt 0 ]; do case "$1" in --limit) limit="$2"; shift ;; esac; shift; done
+  "$NODE" -e 'const [file, limit] = process.argv.slice(1); process.stdout.write(JSON.stringify(JSON.parse(require("fs").readFileSync(file, "utf8")).slice(0, Number(limit))))' "$here/runs.json" "$limit"
+  exit 0
+fi
 while [ $# -gt 0 ]; do case "$1" in --name) name="$2"; shift ;; --dir) dir="$2"; shift ;; esac; shift; done
 [ -f "$here/$name.json" ] || { echo "no artifact matches" >&2; exit 1; }
 mkdir -p "$dir" && cp "$here/$name.json" "$dir/\${name%-*}.json"
@@ -97,7 +101,7 @@ mkdir -p "$dir" && cp "$here/$name.json" "$dir/\${name%-*}.json"
   return spawnSync(process.execPath, [SCRIPT], {
     cwd: root,
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_REPOSITORY: 'owner/repo', GITHUB_RUN_ID: '9', RUNNER_TEMP: root },
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, NODE: process.execPath, GITHUB_REPOSITORY: 'owner/repo', GITHUB_RUN_ID: '9', RUNNER_TEMP: root },
   });
 }
 
@@ -121,6 +125,18 @@ describe('the script', () => {
     expect(Object.keys(listed)).toEqual(['/de/neu', '/en/new', '/fr/nouveau']);
     for (const date of Object.values(listed)) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(ledgerBytes()).toEqual(before);
+  });
+
+  it('finds the last real build behind a week of green queue checks', () => {
+    writeFirstSeenShards(ledgerDir(), []);
+    const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+    const queueChecks = Array.from({ length: 170 }, (_, index) => run(1000 - index, minutesAgo(index), { event: 'schedule' }));
+    const result = runScript({
+      runs: [...queueChecks, run(7, minutesAgo(200))],
+      manifests: Object.fromEntries(PREVIOUS_BUILD_LOCALES.map((locale) => [pageManifestArtifactName(locale, 7), [`/${locale}/new/`]])),
+    });
+    expect(result.stdout).toContain('[previous-build-pages] build 7 ');
+    expect(Object.keys(JSON.parse(fs.readFileSync(listFile(), 'utf8')))).toHaveLength(3);
   });
 
   it('warns and lets the build go on when a list is missing or there is no build', () => {
