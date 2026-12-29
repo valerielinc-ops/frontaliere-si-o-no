@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nsn-medical",
-  "assembledAt": "2026-12-28T10:17:50.165Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-29T10:30:19.258Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "nsn-medical-75557ee37143",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/750/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:37.562Z",
+      "crawledAt": "2026-12-29T10:30:03.642Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:17:37.562Z",
+      "validThrough": "2027-01-28T10:30:03.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/788/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:37.281Z",
+      "crawledAt": "2026-12-29T10:30:03.130Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -187,7 +187,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:17:37.281Z",
+      "validThrough": "2027-01-28T10:30:03.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +222,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/787/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:37.015Z",
+      "crawledAt": "2026-12-29T10:30:02.634Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -278,7 +278,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:17:37.015Z",
+      "validThrough": "2027-01-28T10:30:02.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +312,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/822/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:36.750Z",
+      "crawledAt": "2026-12-29T10:30:02.111Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -362,7 +362,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:17:36.750Z",
+      "validThrough": "2027-01-28T10:30:02.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -397,7 +397,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/828/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:36.468Z",
+      "crawledAt": "2026-12-29T10:30:01.824Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -499,7 +499,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:17:36.468Z",
+      "validThrough": "2027-01-28T10:30:01.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -533,7 +533,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/836/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:36.180Z",
+      "crawledAt": "2026-12-29T10:30:01.319Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -598,7 +598,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:17:36.180Z",
+      "validThrough": "2027-01-28T10:30:01.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,11 +620,11 @@
         "de": "Dipl. Pflegefachfrau/-mann HF (60-90%) Mo - Sa Mittag, mehrheitlich freie Feiertage",
         "fr": "Dipl. Infirmière HF / Dipl. professionnel de soins HF 60-90 %"
       },
-      "description": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (60-90%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Vielseitige und abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
+      "description": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (60-90%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Ausgleich der Umkleidezeit durch zwei zusätzliche freie Tage pro Jahr\n• Mobilitätspauschale für alle Mitarbeitenden.\n• Mehr Ferien nach Wunsch: Möglichkeit zum Kauf zusätzlicher Ferientage\n• Attraktive Verpflegungsvorteile: Verschiedene Vergünstigungen auf Verpflegungsangebote\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
       "descriptionByLocale": {
         "it": "Eccoci qui:\nIl Limmatklinik è una moderna clinica situata nell'emergente Zurigo Ovest con sponsorizzazione privata e ammissione alla lista ospedaliera di Zurigo. La gamma di operazioni comprende chirurgia plastica, oftalmica e orale, ORL, ortopedia, chirurgia generale e vascolare. Vuoi lavorare in un ambiente moderno dove il lavoro di squadra, l'apprezzamento e l'alta qualità della cura sono al centro? Allora non vediamo l'ora di incontrarvi!\nPer rafforzare il nostro team Limmat Care, ne cercheremo uno dal gennaio 2027 o su appuntamento\n\nDipl. Infermiera HF / Dipl. Professionista HF 60-90 %\n\nLa vostra missione con noi:\n\n• Cura e cura postoperatoria completa dei pazienti (adulti e bambini da 3 anni)\n• Attuazione del processo di cura dall'ingresso all'uscita, tenendo conto delle risorse del paziente\n• Raccolta, documentazione e fatturazione dei servizi di assistenza\n• Responsabilità per l'esecuzione professionale e tempestiva delle prescrizioni mediche\n• Identificare le situazioni di crisi e intraprendere azioni appropriate\n• Controllo della gestione dei turni della stazione\n• Uso corretto ed economico dei materiali di cura e delle attrezzature\n• Assistenza nella formazione di nuovi dipendenti e supporto per studenti, studenti e tirocinanti\n\nQuesto è ciò che portate con voi:\n\n• Diploma come Dipl. Infermieristica professionale HF/FH\n• Esperienza nella cura e la cura dei bambini così come in cooperazione all'interno del modello medico documentario desiderabile\n• Personalità empatica con abilità pedagogica e didattica\n• Alta affidabilità, senso di responsabilità e resilienza\n• Aspetto mantenuto così come la buona conoscenza del tedesco in parola e scrittura\n• Impegno flessibile e spirito di squadra\n\nQuesto è ciò che vi offriamo:\n\n• Ore lavorative da lunedì a sabato e occasionali servizi domenicali (circa 7 all'anno) in funzionamento a 3 turni con vacanze aziendali durante Natale / Capodanno\n• Attività versatile e variegata in un ambiente dinamico\n• Posto di lavoro moderno con un ottimo collegamento ai trasporti pubblici\n• Un team apprezzato e impegnato con una vera collaborazione a livello degli occhi",
         "en": "Here we are:\nThe Limmatklinik is a modern clinic located in the emerging Zurich West with private sponsorship and admission to the Zurich hospital list. The range of operations includes plastic, ophthalmic and oral surgery, ORL, orthopaedics, general and vascular surgery. Do you want to work in a modern environment where teamwork, appreciation and a high quality of care are the focus? Then we look forward to meeting you!\nTo strengthen our Limmat Care team, we will be looking for one from January 2027 or by appointment\n\nDipl. Nurse HF / Dipl. Care professional HF 60-90 %\n\nYour mission with us:\n\n• Comprehensive pre- and postoperative care and care of patients (adults and children from 3 years)\n• Implementation of the care process from entry to exit, taking into account patient resources\n• Collection, documentation and billing of care services\n• Responsibility for the professional and timely execution of medical prescriptions\n• Identifying crisis situations and taking appropriate action\n• Taking over the shift management of the station\n• Correct and economical use of care materials and equipment\n• Assistance in the training of new employees and support for learners, students and trainees\n\nThis is what you bring with you:\n\n• Diploma as Dipl. Nursing professional HF/FH\n• Experience in the care and care of children as well as in cooperation within the documentary doctor model desirable\n• Empathetic personality with pedagogical and didactic skill\n• High reliability, sense of responsibility and resilience\n• Maintained appearance as well as very good knowledge of German in word and writing\n• Flexible commitment and team spirit\n\nThis is what we offer you:\n\n• Working hours from Monday to Saturday as well as occasional Sunday services (about 7 per year) in 3-shift operation with company holidays over Christmas/New Year\n• Versatile and varied activity in a dynamic environment\n• Modern workplace with very good connection to public transport\n• An appreciative, committed team with real collaboration at eye level",
-        "de": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (60-90%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Vielseitige und abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
+        "de": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (60-90%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Ausgleich der Umkleidezeit durch zwei zusätzliche freie Tage pro Jahr\n• Mobilitätspauschale für alle Mitarbeitenden.\n• Mehr Ferien nach Wunsch: Möglichkeit zum Kauf zusätzlicher Ferientage\n• Attraktive Verpflegungsvorteile: Verschiedene Vergünstigungen auf Verpflegungsangebote\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
         "fr": "Nous voici :\nLe Limmatklinik est une clinique moderne située dans l'ouest de Zurich, avec un parrainage privé et l'admission à la liste des hôpitaux de Zurich. La gamme d'opérations comprend la chirurgie plastique, ophtalmique et orale, ORL, orthopédie, chirurgie générale et vasculaire. Voulez-vous travailler dans un environnement moderne où le travail d'équipe, l'appréciation et la qualité des soins sont au centre de vos préoccupations? Alors nous avons hâte de vous rencontrer!\nPour renforcer notre équipe Limmat Care, nous en chercherons une à partir de janvier 2027 ou sur rendez-vous\n\nDipl. Infirmière HF / Dipl. professionnel de soins HF 60-90 %\n\nVotre mission avec nous :\n\n• Soins pré- et post-opératoires complets et soins aux patients (adultes et enfants à partir de 3 ans)\n• Mise en œuvre du processus de soins de l'entrée à la sortie, en tenant compte des ressources des patients\n• Collecte, documentation et facturation des services de soins\n• Responsabilité de l'exécution professionnelle et en temps voulu des prescriptions médicales\n• Identifier les situations de crise et prendre les mesures appropriées\n• Prise en charge de la gestion du poste\n• Utilisation correcte et économique des matériaux et équipements de soins\n• Aide à la formation de nouveaux employés et soutien aux apprenants, étudiants et stagiaires\n\nVoici ce que vous apportez avec vous :\n\n• Diplôme de diplômé Professionnels des soins infirmiers HF/FH\n• Expérience de la prise en charge et de la prise en charge des enfants ainsi que de la coopération dans le cadre du modèle de médecin documentaire souhaitable\n• Personnalité empathique avec compétence pédagogique et didactique\n• Haute fiabilité, sens des responsabilités et résilience\n• Maintien de l'apparence et très bonne connaissance de l'allemand dans la parole et l'écriture\n• Engagement flexible et esprit d'équipe\n\nVoici ce que nous vous proposons :\n\n• Heures de travail du lundi au samedi ainsi que des services occasionnels du dimanche (environ 7 par an) dans l'exploitation en 3 équipes avec des vacances d'entreprise au cours de Noël / Nouvel An\n• Activité polyvalente et variée dans un environnement dynamique\n• Lieu de travail moderne avec très bonne connexion aux transports publics\n• Une équipe reconnaissante et engagée avec une véritable collaboration au niveau des yeux"
       },
       "needsRetranslation": false,
@@ -633,7 +633,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/843/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:35.892Z",
+      "crawledAt": "2026-12-29T10:30:00.840Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -690,7 +690,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:17:35.892Z",
+      "validThrough": "2027-01-28T10:30:00.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +724,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/844/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:35.609Z",
+      "crawledAt": "2026-12-29T10:30:00.353Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -774,7 +774,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T10:17:35.609Z",
+      "validThrough": "2027-02-18T10:30:00.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -796,19 +796,20 @@
         "de": "Dipl. Pflegefachfrau/-mann HF (40%) Mo - Sa Mittag, mehrheitlich freie Feiertage",
         "fr": "Infirmier/ère diplômé/e ES (40%) du lundi au samedi à midi, jours fériés majoritairement libres"
       },
-      "description": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (40%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Vielseitige und abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
+      "description": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (40%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Ausgleich der Umkleidezeit durch zwei zusätzliche freie Tage pro Jahr\n• Mobilitätspauschale für alle Mitarbeitenden.\n• Mehr Ferien nach Wunsch: Möglichkeit zum Kauf zusätzlicher Ferientage\n• Attraktive Verpflegungsvorteile: Verschiedene Vergünstigungen auf Verpflegungsangebote\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
       "descriptionByLocale": {
         "it": "Eccoci qui:\nIl Limmatklinik è una moderna clinica situata nell'emergente Zurigo Ovest con sponsorizzazione privata e ammissione alla lista ospedaliera di Zurigo. La gamma di operazioni comprende chirurgia plastica, oftalmica e orale, ORL, ortopedia, chirurgia generale e vascolare. Vuoi lavorare in un ambiente moderno dove il lavoro di squadra, l'apprezzamento e l'alta qualità della cura sono al centro? Allora non vediamo l'ora di incontrarvi!\nPer rafforzare il nostro team Limmat Care, ne cercheremo uno dal gennaio 2027 o su appuntamento\n\nDipl. Infermieristica professionale HF (40%) Mo - Sa mezzogiorno, per lo più vacanze gratuite\n\nLa vostra missione con noi:\n\n• Cura e cura postoperatoria completa dei pazienti (adulti e bambini da 3 anni)\n• Attuazione del processo di cura dall'ingresso all'uscita, tenendo conto delle risorse del paziente\n• Raccolta, documentazione e fatturazione dei servizi di assistenza\n• Responsabilità per l'esecuzione professionale e tempestiva delle prescrizioni mediche\n• Identificare le situazioni di crisi e intraprendere azioni appropriate\n• Controllo della gestione dei turni della stazione\n• Uso corretto ed economico dei materiali di cura e delle attrezzature\n• Assistenza nella formazione di nuovi dipendenti e supporto per studenti, studenti e tirocinanti\n\nQuesto è ciò che portate con voi:\n\n• Diploma come Dipl. Infermieristica professionale HF/FH\n• Esperienza nella cura e la cura dei bambini così come in cooperazione all'interno del modello medico documentario desiderabile\n• Personalità empatica con abilità pedagogica e didattica\n• Alta affidabilità, senso di responsabilità e resilienza\n• Aspetto mantenuto così come la buona conoscenza del tedesco in parola e scrittura\n• Impegno flessibile e spirito di squadra\n\nQuesto è ciò che vi offriamo:\n\n• Ore lavorative da lunedì a sabato e occasionali servizi domenicali in 3 turni di funzionamento con le vacanze aziendali durante Natale / Capodanno\n• Attività versatile e variegata in un ambiente dinamico\n• Posto di lavoro moderno con una buona connessione ai trasporti pubblici\n• Un team apprezzato e impegnato con una vera collaborazione a livello degli occhi",
         "en": "Here we are:\nThe Limmatklinik is a modern clinic located in the emerging Zurich West with private sponsorship and admission to the Zurich hospital list. The range of operations includes plastic, ophthalmic and oral surgery, ORL, orthopaedics, general and vascular surgery. Do you want to work in a modern environment where teamwork, appreciation and a high quality of care are the focus? Then we look forward to meeting you!\nTo strengthen our Limmat Care team, we will be looking for one from January 2027 or by appointment\n\nDipl. Nursing professional HF (40%) Mo - Sa noon, mostly free holidays\n\nYour mission with us:\n\n• Comprehensive pre- and postoperative care and care of patients (adults and children from 3 years)\n• Implementation of the care process from entry to exit, taking into account patient resources\n• Collection, documentation and billing of care services\n• Responsibility for the professional and timely execution of medical prescriptions\n• Identifying crisis situations and taking appropriate action\n• Taking over the shift management of the station\n• Correct and economical use of care materials and equipment\n• Assistance in the training of new employees and support for learners, students and trainees\n\nThis is what you bring with you:\n\n• Diploma as Dipl. Nursing professional HF/FH\n• Experience in the care and care of children as well as in cooperation within the documentary doctor model desirable\n• Empathetic personality with pedagogical and didactic skill\n• High reliability, sense of responsibility and resilience\n• Maintained appearance as well as very good knowledge of German in word and writing\n• Flexible commitment and team spirit\n\nThis is what we offer you:\n\n• Working hours from Monday to Saturday as well as occasional Sunday services in 3-shift operation with company holidays over Christmas/New Year\n• Versatile and varied activity in a dynamic environment\n• Modern workplace with very good connection to public transport\n• An appreciative, committed team with real collaboration at eye level",
-        "de": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (40%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Vielseitige und abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
+        "de": "Das sind wir:\nDie Limmatklinik ist eine moderne, im aufstrebenden Zürich West gelegene Klinik mit privater Trägerschaft und Zulassung zur Zürcher Spitalliste. Das Operations-spektrum umfasst u.a. Plastische-, Ophthalmo- und Kieferchirurgie, ORL, Orthopädie, Allgemein- und Gefässchirurgie. Du möchtest in einem modernen Umfeld arbeiten, in dem Teamwork, Wertschätzung und eine hohe Pflegequalität im Mittelpunkt stehen? Dann freuen wir uns darauf, dich kennenzulernen!\nZur Verstärkung unseres Limmat Care-Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/einen\n\nDipl. Pflegefachfrau/-mann HF (40%) Mo - Sa Mittag, mehrheitlich freie Feiertage\n\nDeine Mission bei uns:\n\n• Umfassende prä- und postoperative Pflege und Betreuung der Patienten (Erwachsene und Kinder ab 3 Jahren)\n• Durchführung des Pflegeprozesses vom Ein- bis zum Austritt unter Berücksichtigung der Ressourcen der Patienten\n• Erfassen, Dokumentieren und Abrechnen von Pflegeleistungen\n• Verantwortung über die fach- und termingerechte Ausführung ärztlicher Verordnungen\n• Erkennen von Krisensituationen und Einleitung angemessener Massnahmen\n• Übernahme der Schichtleitung der Station\n• Korrekte und wirtschaftliche Anwendung von Pflegematerialien und -geräten\n• Mithilfe bei der Einarbeitung neuer Mitarbeitenden und Begleitung der Lernenden, Studierenden und Praktikanten\n\nDas bringst du mit:\n\n• Diplom als Dipl. Pflegefachfrau/-mann HF/FH\n• Erfahrung in der Pflege und Betreuung von Kindern sowie in der Zusammenarbeit innerhalb des Belegarztmodells wünschenswert\n• Empathische Persönlichkeit mit pädagogisch und didaktischem Geschick\n• Hohe Zuverlässigkeit, Verantwortungsbewusstsein und Belastbarkeit\n• Gepflegtes Auftreten sowie sehr gute Deutschkenntnisse in Wort und Schrift\n• Flexible Einsatzbereitschaft und Teamgeist\n\nDas bieten wir dir:\n\n• Arbeitszeiten von Montag bis Samstag sowie gelegentliche Sonntagsdienste im 3-Schichtbetrieb mit Betriebsferien über Weihnachten/Neujahr\n• Ausgleich der Umkleidezeit durch zwei zusätzliche freie Tage pro Jahr\n• Mobilitätspauschale für alle Mitarbeitenden.\n• Mehr Ferien nach Wunsch: Möglichkeit zum Kauf zusätzlicher Ferientage\n• Attraktive Verpflegungsvorteile: Verschiedene Vergünstigungen auf Verpflegungsangebote\n• Moderner Arbeitsplatz mit sehr guter Anbindung an den ÖV\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe",
         "fr": "Nous voici :\nLe Limmatklinik est une clinique moderne située dans l'Ouest de Zurich émergente avec un parrainage privé et l'admission à la liste des hôpitaux de Zurich. La gamme d'opérations comprend la chirurgie plastique, ophtalmique et orale, ORL, orthopédie, chirurgie générale et vasculaire. Voulez-vous travailler dans un environnement moderne où le travail d'équipe, l'appréciation et la qualité des soins sont au centre des préoccupations? Alors nous avons hâte de vous rencontrer!\nPour renforcer notre équipe Limmat Care, nous en chercherons une à partir de janvier 2027 ou sur rendez-vous\n\nDipl. Soins infirmiers professionnels HF (40%) Mo - Sa midi, principalement des vacances gratuites\n\nVotre mission avec nous :\n\n• Soins pré- et post-opératoires complets et soins aux patients (adultes et enfants à partir de 3 ans)\n• Mise en œuvre du processus de soins de l'entrée à la sortie, en tenant compte des ressources des patients\n• Collecte, documentation et facturation des services de soins\n• Responsabilité de l'exécution professionnelle et en temps voulu des prescriptions médicales\n• Identifier les situations de crise et prendre les mesures appropriées\n• Prise en charge de la gestion du poste\n• Utilisation correcte et économique des matériaux et équipements de soins\n• Aide à la formation de nouveaux employés et soutien aux apprenants, étudiants et stagiaires\n\nVoici ce que vous apportez avec vous :\n\n• Diplôme de diplômé Professionnels des soins infirmiers HF/FH\n• Expérience de la prise en charge et de la prise en charge des enfants ainsi que de la coopération dans le cadre du modèle de médecin documentaire souhaitable\n• Personnalité empathique avec compétence pédagogique et didactique\n• Haute fiabilité, sens des responsabilités et résilience\n• Maintien de l'apparence et très bonne connaissance de l'allemand dans la parole et l'écriture\n• Engagement flexible et esprit d'équipe\n\nVoici ce que nous vous proposons :\n\n• Heures de travail du lundi au samedi ainsi que des services occasionnels le dimanche dans l'exploitation de 3 équipes avec des vacances d'entreprise sur Noël / Nouvel An\n• Activité polyvalente et variée dans un environnement dynamique\n• Lieu de travail moderne avec très bonne connexion aux transports publics\n• Une équipe reconnaissante et engagée avec une véritable collaboration au niveau des yeux"
       },
+      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/845/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:35.341Z",
+      "crawledAt": "2026-12-29T10:29:59.860Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -860,7 +861,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:17:35.341Z",
+      "validThrough": "2027-02-23T10:29:59.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -895,7 +896,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/848/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:35.059Z",
+      "crawledAt": "2026-12-29T10:29:59.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -945,7 +946,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:17:35.059Z",
+      "validThrough": "2027-03-16T10:29:59.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -979,7 +980,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/849/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:34.772Z",
+      "crawledAt": "2026-12-29T10:29:58.863Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1029,7 +1030,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:17:34.772Z",
+      "validThrough": "2027-03-18T10:29:58.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1065,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/827/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:17:34.480Z",
+      "crawledAt": "2026-12-29T10:29:58.341Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1114,8 +1115,89 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:17:34.480Z",
+      "validThrough": "2027-03-22T10:29:58.341Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nsn-medical-56aef5218d31",
+      "slug": "it-collaboratore-trice-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-group-zurich",
+      "slugByLocale": {
+        "de": "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich",
+        "it": "it-collaboratore-trice-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-group-zurich",
+        "en": "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich",
+        "fr": "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
+      },
+      "company": "NSN Medical Group",
+      "companyKey": "nsn-medical",
+      "companyDomain": "nsn.ch",
+      "title": "IT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027",
+      "titleByLocale": {
+        "de": "IT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027",
+        "it": "IT-Collaboratore/trice First Level Support (m/w/d) – befristet bis Ende August 2027",
+        "en": "IT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027",
+        "fr": "IT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027"
+      },
+      "description": "Du bist technikbegeistert, hilfsbereit und möchtest praktische Erfahrungen in der IT sammeln? Zur Verstärkung unseres IT-Teams suchen wir per sofort oder nach Vereinbarung eine motivierte und zuverlässige Persönlichkeit.\nDie NSN medical services AG ist ein Unternehmen der NSN medical Gruppe und erbringt kaufmännische Dienstleistungen für die gesamte Unternehmensgruppe. Die NSN medical Gruppe betreibt in der Schweiz erfolgreich verschiedene innovative Unternehmen im Gesundheitswesen, unter anderem die Limmatklinik in Zürich, das Zentrum für integrative Onkologie an diversen Standorten, sowie die schweizweit im Bereich der Anästhesie tätige narkose.ch.\n\nIT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027\n\nDeine Aufgaben:\n\n• Unterstützung der Mitarbeitenden im IT First Level Support\n• Entgegennahme, Erfassung und Bearbeitung von IT-Supportanfragen\n• Einrichtung, Installation und Konfiguration von IT-Arbeitsplätzen\n• Bereitstellung, Auslieferung und Austausch von Hardware (Notebooks, Monitore, etc.)\n• Unterstützung bei Hard- und Softwareproblemen\n• Weiterleitung komplexerer Störungen an den Second Level Support\n• Mitarbeit bei allgemeinen IT-Aufgaben und Projekten\n\nDein Profil:\n\n• Laufendes Studium, Ausbildung im IT-Bereich oder ausgeprägtes Interesse an Informatik\n• Gute Kenntnisse im Umgang mit Windows und Microsoft 365\n• Technisches Verständnis und Freude am Lösen von IT-Problemen\n• Selbstständige, zuverlässige und strukturierte Arbeitsweise\n• Freundliches und dienstleistungsorientiertes Auftreten\n• Gute Deutschkenntnisse\n\nWir bieten:\n\n• Wertvolle praktische Erfahrungen im IT-Support\n• Spannende IT-Projekte, in denen du wirklich mitgestalten kannst\n• Flexible Arbeitszeiten\n• Attraktive Sozialleistungen und viele weitere kleine und grosse Benefits, die dich überraschen werden\n\nDie Stelle eignet sich ideal für Studierende, Berufseinsteiger oder Personen in einem Zwischenjahr, die praktische Erfahrungen in der IT sammeln möchten.\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung",
+      "descriptionByLocale": {
+        "de": "Du bist technikbegeistert, hilfsbereit und möchtest praktische Erfahrungen in der IT sammeln? Zur Verstärkung unseres IT-Teams suchen wir per sofort oder nach Vereinbarung eine motivierte und zuverlässige Persönlichkeit.\nDie NSN medical services AG ist ein Unternehmen der NSN medical Gruppe und erbringt kaufmännische Dienstleistungen für die gesamte Unternehmensgruppe. Die NSN medical Gruppe betreibt in der Schweiz erfolgreich verschiedene innovative Unternehmen im Gesundheitswesen, unter anderem die Limmatklinik in Zürich, das Zentrum für integrative Onkologie an diversen Standorten, sowie die schweizweit im Bereich der Anästhesie tätige narkose.ch.\n\nIT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027\n\nDeine Aufgaben:\n\n• Unterstützung der Mitarbeitenden im IT First Level Support\n• Entgegennahme, Erfassung und Bearbeitung von IT-Supportanfragen\n• Einrichtung, Installation und Konfiguration von IT-Arbeitsplätzen\n• Bereitstellung, Auslieferung und Austausch von Hardware (Notebooks, Monitore, etc.)\n• Unterstützung bei Hard- und Softwareproblemen\n• Weiterleitung komplexerer Störungen an den Second Level Support\n• Mitarbeit bei allgemeinen IT-Aufgaben und Projekten\n\nDein Profil:\n\n• Laufendes Studium, Ausbildung im IT-Bereich oder ausgeprägtes Interesse an Informatik\n• Gute Kenntnisse im Umgang mit Windows und Microsoft 365\n• Technisches Verständnis und Freude am Lösen von IT-Problemen\n• Selbstständige, zuverlässige und strukturierte Arbeitsweise\n• Freundliches und dienstleistungsorientiertes Auftreten\n• Gute Deutschkenntnisse\n\nWir bieten:\n\n• Wertvolle praktische Erfahrungen im IT-Support\n• Spannende IT-Projekte, in denen du wirklich mitgestalten kannst\n• Flexible Arbeitszeiten\n• Attraktive Sozialleistungen und viele weitere kleine und grosse Benefits, die dich überraschen werden\n\nDie Stelle eignet sich ideal für Studierende, Berufseinsteiger oder Personen in einem Zwischenjahr, die praktische Erfahrungen in der IT sammeln möchten.\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung",
+        "it": "Du bist technikbegeistert, hilfsbereit und möchtest praktische Erfahrungen in der IT sammeln? Zur Verstärkung unseres IT-Teams suchen wir per sofort oder nach Vereinbarung eine motivierte und zuverlässige Persönlichkeit.\nDie NSN medical services AG ist ein Unternehmen der NSN medical Gruppe und erbringt kaufmännische Dienstleistungen für die gesamte Unternehmensgruppe. Die NSN medical Gruppe betreibt in der Schweiz erfolgreich verschiedene innovative Unternehmen im Gesundheitswesen, unter anderem die Limmatklinik in Zürich, das Zentrum für integrative Onkologie an diversen Standorten, sowie die schweizweit im Bereich der Anästhesie tätige narkose.ch.\n\nIT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027\n\nDeine Aufgaben:\n\n• Unterstützung der Mitarbeitenden im IT First Level Support\n• Entgegennahme, Erfassung und Bearbeitung von IT-Supportanfragen\n• Einrichtung, Installation und Konfiguration von IT-Arbeitsplätzen\n• Bereitstellung, Auslieferung und Austausch von Hardware (Notebooks, Monitore, etc.)\n• Unterstützung bei Hard- und Softwareproblemen\n• Weiterleitung komplexerer Störungen an den Second Level Support\n• Mitarbeit bei allgemeinen IT-Aufgaben und Projekten\n\nDein Profil:\n\n• Laufendes Studium, Ausbildung im IT-Bereich oder ausgeprägtes Interesse an Informatik\n• Gute Kenntnisse im Umgang mit Windows und Microsoft 365\n• Technisches Verständnis und Freude am Lösen von IT-Problemen\n• Selbstständige, zuverlässige und strukturierte Arbeitsweise\n• Freundliches und dienstleistungsorientiertes Auftreten\n• Gute Deutschkenntnisse\n\nWir bieten:\n\n• Wertvolle praktische Erfahrungen im IT-Support\n• Spannende IT-Projekte, in denen du wirklich mitgestalten kannst\n• Flexible Arbeitszeiten\n• Attraktive Sozialleistungen und viele weitere kleine und grosse Benefits, die dich überraschen werden\n\nDie Stelle eignet sich ideal für Studierende, Berufseinsteiger oder Personen in einem Zwischenjahr, die praktische Erfahrungen in der IT sammeln möchten.\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung",
+        "en": "Du bist technikbegeistert, hilfsbereit und möchtest praktische Erfahrungen in der IT sammeln? Zur Verstärkung unseres IT-Teams suchen wir per sofort oder nach Vereinbarung eine motivierte und zuverlässige Persönlichkeit.\nDie NSN medical services AG ist ein Unternehmen der NSN medical Gruppe und erbringt kaufmännische Dienstleistungen für die gesamte Unternehmensgruppe. Die NSN medical Gruppe betreibt in der Schweiz erfolgreich verschiedene innovative Unternehmen im Gesundheitswesen, unter anderem die Limmatklinik in Zürich, das Zentrum für integrative Onkologie an diversen Standorten, sowie die schweizweit im Bereich der Anästhesie tätige narkose.ch.\n\nIT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027\n\nDeine Aufgaben:\n\n• Unterstützung der Mitarbeitenden im IT First Level Support\n• Entgegennahme, Erfassung und Bearbeitung von IT-Supportanfragen\n• Einrichtung, Installation und Konfiguration von IT-Arbeitsplätzen\n• Bereitstellung, Auslieferung und Austausch von Hardware (Notebooks, Monitore, etc.)\n• Unterstützung bei Hard- und Softwareproblemen\n• Weiterleitung komplexerer Störungen an den Second Level Support\n• Mitarbeit bei allgemeinen IT-Aufgaben und Projekten\n\nDein Profil:\n\n• Laufendes Studium, Ausbildung im IT-Bereich oder ausgeprägtes Interesse an Informatik\n• Gute Kenntnisse im Umgang mit Windows und Microsoft 365\n• Technisches Verständnis und Freude am Lösen von IT-Problemen\n• Selbstständige, zuverlässige und strukturierte Arbeitsweise\n• Freundliches und dienstleistungsorientiertes Auftreten\n• Gute Deutschkenntnisse\n\nWir bieten:\n\n• Wertvolle praktische Erfahrungen im IT-Support\n• Spannende IT-Projekte, in denen du wirklich mitgestalten kannst\n• Flexible Arbeitszeiten\n• Attraktive Sozialleistungen und viele weitere kleine und grosse Benefits, die dich überraschen werden\n\nDie Stelle eignet sich ideal für Studierende, Berufseinsteiger oder Personen in einem Zwischenjahr, die praktische Erfahrungen in der IT sammeln möchten.\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung",
+        "fr": "Du bist technikbegeistert, hilfsbereit und möchtest praktische Erfahrungen in der IT sammeln? Zur Verstärkung unseres IT-Teams suchen wir per sofort oder nach Vereinbarung eine motivierte und zuverlässige Persönlichkeit.\nDie NSN medical services AG ist ein Unternehmen der NSN medical Gruppe und erbringt kaufmännische Dienstleistungen für die gesamte Unternehmensgruppe. Die NSN medical Gruppe betreibt in der Schweiz erfolgreich verschiedene innovative Unternehmen im Gesundheitswesen, unter anderem die Limmatklinik in Zürich, das Zentrum für integrative Onkologie an diversen Standorten, sowie die schweizweit im Bereich der Anästhesie tätige narkose.ch.\n\nIT-Mitarbeiter First Level Support (m/w/d) – befristet bis Ende August 2027\n\nDeine Aufgaben:\n\n• Unterstützung der Mitarbeitenden im IT First Level Support\n• Entgegennahme, Erfassung und Bearbeitung von IT-Supportanfragen\n• Einrichtung, Installation und Konfiguration von IT-Arbeitsplätzen\n• Bereitstellung, Auslieferung und Austausch von Hardware (Notebooks, Monitore, etc.)\n• Unterstützung bei Hard- und Softwareproblemen\n• Weiterleitung komplexerer Störungen an den Second Level Support\n• Mitarbeit bei allgemeinen IT-Aufgaben und Projekten\n\nDein Profil:\n\n• Laufendes Studium, Ausbildung im IT-Bereich oder ausgeprägtes Interesse an Informatik\n• Gute Kenntnisse im Umgang mit Windows und Microsoft 365\n• Technisches Verständnis und Freude am Lösen von IT-Problemen\n• Selbstständige, zuverlässige und strukturierte Arbeitsweise\n• Freundliches und dienstleistungsorientiertes Auftreten\n• Gute Deutschkenntnisse\n\nWir bieten:\n\n• Wertvolle praktische Erfahrungen im IT-Support\n• Spannende IT-Projekte, in denen du wirklich mitgestalten kannst\n• Flexible Arbeitszeiten\n• Attraktive Sozialleistungen und viele weitere kleine und grosse Benefits, die dich überraschen werden\n\nDie Stelle eignet sich ideal für Studierende, Berufseinsteiger oder Personen in einem Zwischenjahr, die praktische Erfahrungen in der IT sammeln möchten.\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2884.umantis.com/Vacancies/850/Description/1",
+      "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-29T10:29:57.846Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Tecnica",
+      "department": "Administration, Technik",
+      "contract": "temporary",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-29",
+      "postedDate": "2026-12-29",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2884.umantis.com/Vacancies/850/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "it-mitarbeiter-first-level-support-m-w-d-befristet-bis-ende-august-2027-nsn-medical-zurich"
+      ],
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T10:29:57.846Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-29T10:29:57.846Z"
     }
   ]
 }
