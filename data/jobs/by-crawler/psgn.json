@@ -183,7 +183,7 @@
       "id": "psgn-d9d2ff8ba597",
       "slug": "specialista-in-trasformazione-digitale-e-processi-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers",
+        "de": "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers",
         "it": "specialista-in-trasformazione-digitale-e-processi-psychiatrie-st-gallen-pfafers",
         "en": "specialist-digital-transformation-and-processes-psychiatrie-st-gallen-pfafers",
         "fr": "transformation-et-processus-numeriques-specialises-psychiatrie-st-gallen-pfafers"
@@ -247,7 +247,8 @@
           "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psychiatrie-st-gallen-pfafers"
         ],
         "de": [
-          "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers"
+          "fachspezialistin-fachspezialist-digitale-transformation-e-prozesse-psychiatrie-st-gallen-pfafers",
+          "fachspezialistin-fachspezialist-digitale-transformation-und-prozesse-psgn-pfafers"
         ]
       },
       "previousSlugs": [
@@ -276,10 +277,10 @@
     },
     {
       "id": "psgn-bf6a17cb0a5c",
-      "slug": "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
+      "slug": "addetta-addetto-ai-servizi-alberghieri-per-pazienti-psychiatrie-st-gallen-wil",
       "slugByLocale": {
-        "de": "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
-        "it": "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
+        "de": "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil",
+        "it": "addetta-addetto-ai-servizi-alberghieri-per-pazienti-psychiatrie-st-gallen-wil",
         "en": "employee-patient-hospitality-staff-psychiatrie-st-gallen-wil",
         "fr": "employe-personnel-d-accueil-des-patients-psychiatrie-st-gallen-wil"
       },
@@ -328,18 +329,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil"
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
+          "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil"
         ],
         "en": [
+          "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
           "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
           "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
         ],
         "fr": [
+          "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
           "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
           "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-patientenhotellerie-psychiatrie-st-gallen-wil",
         "mitarbeiterin-mitarbeiter-patientenhotellerie-psgn-wil",
         "mitarbeiterin-mitarbeiter-patientenhotellerie-psychiatrie-st-gallen-wil"
       ],
@@ -538,7 +547,7 @@
       "id": "psgn-498f29d54332",
       "slug": "il-segretariato-psychiatrie-st-gallen-wil",
       "slugByLocale": {
-        "de": "leitung-sekretariat-psgn-wil",
+        "de": "leitung-sekretariat-psychiatrie-st-gallen-wil",
         "it": "il-segretariato-psychiatrie-st-gallen-wil",
         "en": "the-secretariat-psychiatrie-st-gallen-wil",
         "fr": "le-secretariat-psychiatrie-st-gallen-wil"
@@ -613,8 +622,14 @@
         ],
         "fr": [
           "leitung-sekretariat-psgn-wil"
+        ],
+        "de": [
+          "leitung-sekretariat-psgn-wil"
         ]
-      }
+      },
+      "previousSlugs": [
+        "leitung-sekretariat-psgn-wil"
+      ]
     },
     {
       "id": "psgn-1098bbdae16a",

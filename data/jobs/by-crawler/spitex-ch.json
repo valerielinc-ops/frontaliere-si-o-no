@@ -1781,7 +1781,7 @@
       "slugByLocale": {
         "it": "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-ce2e015d61",
         "en": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "de": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf-veulhv",
+        "de": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
         "fr": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
@@ -1829,7 +1829,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
+        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf-veulhv"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1842,7 +1843,7 @@
         ],
         "de": [
           "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf-veulhv"
         ],
         "fr": [
           "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
@@ -1873,7 +1874,7 @@
       "slugByLocale": {
         "it": "fachperson-gesundheit-cfc-spitex-gesundheitszentrum-dielsdorf-regensdorf",
         "en": "health-professional-efz-spitex-gesundheitszentrum-dielsdorf-regensdorf-e19a62",
-        "de": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf-veulht",
+        "de": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
         "fr": "professionnels-de-la-sante-efz-spitex-gesundheitszentrum-dielsdorf-regensdorf-e19a62"
       },
       "company": "Gesundheitszentrum Dielsdorf",
@@ -1919,7 +1920,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
+        "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf-veulht"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1932,7 +1934,7 @@
           "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
         ],
         "de": [
-          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf-veulht"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:26.821Z",
