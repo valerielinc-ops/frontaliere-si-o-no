@@ -5,10 +5,7 @@ import { companyProfilesBySlug, renderCompanyProfile, type CompanyProfile } from
 import { DIVISION_LABELS, LSE_WAGES } from '@/build-plugins/shared/lseWages';
 import { jobSectorFamilyLabel } from '@/services/jobSectorFamily';
 
-/**
- * The profiles feed the company pages and the background of assisted
- * applications, so a wrong founding year or head office is repeated in both.
- */
+// The company pages render these verified employer facts.
 const SITE = resolve(__dirname, '../data/company-profiles.json');
 const FUNCTIONS = resolve(__dirname, '../functions/src/data/companies/company-profiles.json');
 const { _meta, ...profiles } = JSON.parse(readFileSync(SITE, 'utf8')) as Record<string, CompanyProfile & { sector?: string }>;
