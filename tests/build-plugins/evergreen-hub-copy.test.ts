@@ -68,6 +68,7 @@ it('emits evergreen calculator editorial and translated consulting metadata', as
   const salaryRoutes = ['/calcola-stipendio/', '/en/calculate-salary/', '/de/gehalt-berechnen/', '/fr/calculer-salaire/'];
   const salary = await emitStaticPages(salaryRoutes[0], salaryRoutes);
   expect(salary[salaryRoutes[1]]).toContain('uses Swiss and Italian tax and social security parameters');
+  expect(salary[salaryRoutes[1]]).toContain('The tools explain how the Switzerland–Italy tax agreement');
   expect(salary[salaryRoutes[2]]).toContain('Steuer- und Sozialversicherungsparameter der Schweiz und Italiens');
   expect(salary[salaryRoutes[3]]).toContain('paramètres fiscaux et de sécurité sociale de la Suisse');
 
