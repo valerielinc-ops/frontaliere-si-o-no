@@ -1493,8 +1493,8 @@ const SOURCE_CATEGORY_ALIASES: Record<string, string> = {
 // duplicate entry. Deliberately conservative: a handful of genuinely
 // ambiguous long-tail categories (e.g. "Contemplazione / Meditazione",
 // "Salute / Medicina", "Danza libera", "Assistanza nella vita quotidiana")
-// are NOT covered and fall through to the `altro` default below — same
-// "no confident signal, don't guess" policy as everywhere else in this file.
+// are NOT covered here: detail pages leave them out, cards use the generic
+// label (see `categoryLabel`).
 const CATEGORY_KEYWORD_RULES: Array<[RegExp, string]> = [
   [/teatro|theater|theatre|comm?edia|improvisazion|musical/, 'teatro'],
   [/cinema|\bfilm\b|kino/, 'cinema'],
@@ -1528,15 +1528,38 @@ export function normalizeCategoryKey(category: string | undefined): string | und
   return undefined;
 }
 
+/**
+ * Category shown on agenda and municipality cards. Source labels are machine
+ * Italian or French whatever the page language ("Altri musica", "Balade –
+ * Excursion"), so a card never prints one: it uses the exact detail groups,
+ * then the card-only rules below, then the generic label.
+ */
 export function categoryLabel(category: string | undefined, locale: Locale): string {
-  if (!category) return CATEGORY_LABEL.altro[locale];
-  const normalized = normalizeCategoryKey(category);
-  if (normalized) return CATEGORY_LABEL[normalized][locale];
-  return category.charAt(0).toUpperCase() + category.slice(1);
+  const key = category?.trim()
+    ? normalizeCategoryKey(category) ?? DETAIL_CATEGORY_KEYS.get(detailCategoryKey(category)) ?? cardCategoryKey(category)
+    : undefined;
+  return CATEGORY_LABEL[key ?? 'altro'][locale];
 }
 
-// Exact labels from the source feeds, resolved only on detail pages so the
-// agenda and municipality cards retain their existing taxonomy.
+// Long tail of the source feeds, checked in order. Card-only: a detail page
+// counts a mapped category as a fact about the event, and these are too coarse.
+const CARD_CATEGORY_RULES: Array<[RegExp, string]> = [
+  [/\bsci\b|bici|ciclis|\bvelo\b|\bbmx\b|calcio|hockey|pattinaggio|tennis|badminton|ginnastica|atletica|racchette|nuoto|canottaggio|snowboard|skateboard|telemark|trailrunning|alpinismo|arrampicata|bocce|autodifesa|balade|excursion|corsa|fitness|freestyle/, 'sport'],
+  [/congress|conference|poesia|seance d'information|\blecture\b|informazion|discussione|filosofi|scienz|\bcorso\b|podcast|expose|storia|stoira|tecnologia|intelligenza artificiale|psicologia/, 'conferenze'],
+  [/tango|\bball|dance|danza|flamenco|lindy|cha cha|breakdance/, 'appuntamenti'],
+  [/blues|klezmer|fisarmonica|new wave|\bcanto\b|jodel|boogie|swing|\bhouse\b|techno|percussion|steelband|rockabilly|schlager|partytunes|trance|\bdub\b|\bska\b|\borgano\b|\bpiano\b|\bdisco\b|alphorn|\barpa\b|tamburo|italopop|\bacid\b|minimal|tribal|folkmusic|karaoke|concert/, 'musica'],
+  [/spettacol|\bcirco\b|acrob|poetry slam|\bmagia\b|varieta|performance|operetta/, 'teatro'],
+  [/clubbing|\bclub\b|degustazione|carnevale|folclore|enologia/, 'feste'],
+  [/mercat|marche|fiera|\basta\b|inauguration|portes ouvertes|visita/, 'appuntamenti'],
+  [/pittura|scultura|design|fumetti|artista visivo|arti visive/, 'arte'],
+  [/fede |devozione|servizio|cristianesimo|ecumen|sostegno|associazion|comunita|assemblea|samaritani|pompieri|donazione/, 'sociale'],
+];
+const cardCategoryKey = (category: string): string | undefined => {
+  const normalized = normalizeText(category);
+  return CARD_CATEGORY_RULES.find(([rx]) => rx.test(normalized))?.[1];
+};
+
+// Exact labels from the source feeds. Detail pages stop here.
 const DETAIL_CATEGORY_GROUPS: Record<string, string[]> = {
   musica: [
     'Altri musica', 'Concert', 'Musica chorale', 'Canzone', 'Banda di ottoni', 'Soul', 'A cappella',
