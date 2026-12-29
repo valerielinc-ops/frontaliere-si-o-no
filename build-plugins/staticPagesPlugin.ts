@@ -74,6 +74,7 @@ import { PUBLIC_CONTACT_EMAIL } from '../services/publicContact';
 import { compareArticleSourceDates } from '../services/articleSourceDates';
 import { ticinoTariffRateForMonthly } from '../services/withholdingTariffTi';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
+import { PERMIT_YEAR } from './shared/permitBreakEven';
 import { fiscalTables2027Editorial, homepageTax2027Html, tables2027NoticeHtml } from './shared/tables2027Editorial';
 import {
  followsTariffYear,
@@ -3969,28 +3970,28 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // permit G vs B — within 20 km
  '/en/calculate-salary/permit-g-vs-b-comparison-within-20km': {
  title: 'Permit G vs B Comparison (within 20 km) | Frontaliere Ticino',
- desc: 'Side-by-side net-salary comparison for Permit G (cross-border commuter) vs Permit B (resident) within 20 km of the border, with 2026 Swiss-Italian tax tables and EUR/CHF conversion.',
+ desc: `Compare net pay for permits G and B within 20 km of the border, using ${PERMIT_YEAR} Swiss and Italian tax tables and EUR/CHF conversion.`,
  },
  '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-bis-20km': {
  title: 'Vergleich Bewilligung G vs B (bis 20 km) | Frontaliere Ticino',
- desc: 'Direkter Nettolohnvergleich für Bewilligung G (Grenzgänger) vs. Bewilligung B (Niedergelassene) mit Wohnsitz bis 20 km von der Grenze — schweizerisch-italienische Steuertabellen 2026 und EUR/CHF-Umrechnung.',
+ desc: `Nettolohn mit Bewilligung G oder B bei Wohnsitz bis 20 km von der Grenze vergleichen. Steuertabellen ${PERMIT_YEAR} für CH und IT, mit EUR/CHF-Umrechnung.`,
  },
  '/fr/calculer-salaire/comparaison-permis-g-vs-b-moins-20km': {
  title: 'Comparaison Permis G vs B (moins de 20 km) | Frontaliere Ticino',
- desc: 'Comparaison directe du salaire net pour Permis G (frontalier) vs Permis B (résident) à moins de 20 km de la frontière — barèmes fiscaux suisses-italiens 2026 et conversion EUR/CHF.',
+ desc: `Comparez le salaire net avec un permis G ou B à moins de 20 km de la frontière. Barèmes fiscaux suisses et italiens ${PERMIT_YEAR} et conversion EUR/CHF.`,
  },
  // permit G vs B — over 20 km
  '/en/calculate-salary/permit-g-vs-b-comparison-over-20km': {
  title: 'Permit G vs B Comparison (over 20 km) | Frontaliere Ticino',
- desc: 'Side-by-side net-salary comparison for Permit G (cross-border commuter) vs Permit B (resident) beyond 20 km of the border, with 2026 Swiss-Italian tax tables and EUR/CHF conversion.',
+ desc: `Compare net pay for permits G and B beyond 20 km of the border, using ${PERMIT_YEAR} Swiss and Italian tax tables and EUR/CHF conversion.`,
  },
  '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-ueber-20km': {
  title: 'Vergleich Bewilligung G vs B (über 20 km) | Frontaliere Ticino',
- desc: 'Direkter Nettolohnvergleich für Bewilligung G (Grenzgänger) vs. Bewilligung B (Niedergelassene) mit Wohnsitz über 20 km von der Grenze — schweizerisch-italienische Steuertabellen 2026 und EUR/CHF-Umrechnung.',
+ desc: `Nettolohn mit Bewilligung G oder B bei Wohnsitz über 20 km von der Grenze vergleichen. Steuertabellen ${PERMIT_YEAR} für CH und IT, mit EUR/CHF-Umrechnung.`,
  },
  '/fr/calculer-salaire/comparaison-permis-g-vs-b-plus-20km': {
  title: 'Comparaison Permis G vs B (plus de 20 km) | Frontaliere Ticino',
- desc: 'Comparaison directe du salaire net pour Permis G (frontalier) vs Permis B (résident) à plus de 20 km de la frontière — barèmes fiscaux suisses-italiens 2026 et conversion EUR/CHF.',
+ desc: `Comparez le salaire net avec un permis G ou B à plus de 20 km de la frontière. Barèmes fiscaux suisses et italiens ${PERMIT_YEAR} et conversion EUR/CHF.`,
  },
  };
  const overrideKey = locPath.replace(/\/+$/, '');
@@ -4614,7 +4615,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // Add prominent internal link from every scenario page with anchor "calcolatore stipendio netto".
  // See docs/seo-semrush-growth-plan.md Task A.3.
  editorialBlocks.push(
- `<p class="s-ZkNjVc"><strong>Vai al <a class="s-23va8X" href="/calcola-stipendio/">calcolatore stipendio netto</a></strong> per una simulazione personalizzata: inserisci lordo, stato civile, figli e tipo di frontaliere per ottenere il tuo netto mensile aggiornato al 2026.</p>`,
+ `<p class="s-ZkNjVc"><strong>Vai al <a class="s-23va8X" href="/calcola-stipendio/">calcolatore stipendio netto</a></strong> per una simulazione personalizzata: inserisci lordo, stato civile, figli e tipo di frontaliere per stimare il tuo netto mensile.</p>`,
  );
  } else if (canonicalPath.startsWith('/calcola-stipendio/') && !isCalcStipendioIndex) {
  editorialBlocks.push(
