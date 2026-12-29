@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
+import { loadHistoricalJobRouteSeeds, planHistoricalJobRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -32,6 +33,7 @@ import {
   type ActiveJobSlugMapRow,
   type JobCanonEntryLike,
 } from '../build-plugins/shared/jobCanonBridgePaths';
+import { buildJobPagesManifest } from '../build-plugins/shared/jobPagesManifest.mjs';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredRouteLedgerKey, expiredRoutePrefix } from '../build-plugins/shared/expiredArchiveRoute';
 import { getSafeDistPageTargets } from '../build-plugins/shared/distPathSafety';
@@ -2471,6 +2473,86 @@ describe('job canon bridge path planning and PR-B classification', () => {
       if (previousLocale === undefined) delete process.env.BUILD_LOCALE;
       else process.env.BUILD_LOCALE = previousLocale;
       _resetJobsSeoPagesSignalForTests();
+    }
+  });
+});
+
+describe('historical job routes', () => {
+  const owner = {
+    id: 'owner-claim', url: 'https://example.test/jobs/owner', canton: 'AG', slug: 'canton-sales-role',
+    historicalJobRoutes: [{
+      path: '/cerca-lavoro-giura/canton-sales-role/', locale: 'it',
+      ownerId: 'owner-claim', sourcePostingUrlHref: 'https://example.test/jobs/owner',
+    }],
+  };
+
+  it.each([
+    { canton: 'JU', expired: false },
+    { canton: 'AG', expired: false },
+    { canton: 'JU', expired: true },
+    { canton: 'AG', expired: true },
+  ])('rejects a foreign route owner at either end (%o)', ({ canton, expired }) => {
+    const rival = { id: 'foreign-owner', url: 'https://example.test/jobs/foreign', canton, slug: owner.slug };
+    expect(() => planHistoricalJobRoutes({
+      activeJobs: expired ? [owner] : [owner, rival],
+      archivedJobs: expired ? [rival] : [],
+    })).toThrow(/foreign (archived|active) claim/i);
+  });
+
+  it('publishes the 28 attested variants for four Limmattal postings in declared v2 shards', async () => {
+    const seeds = loadHistoricalJobRouteSeeds(process.cwd());
+    expect(seeds.size).toBe(4);
+    expect([...seeds.values()].map(routes => routes.length)).toEqual([7, 7, 7, 7]);
+    const policy = JSON.parse(fs.readFileSync('data/job-canton-relocations.json', 'utf8'));
+    const activeJobs = policy.map(move => ({
+      id: move.ownerId, url: move.sourcePostingUrl, canton: move.toCanton,
+      title: 'Collaboratore alle vendite', company: 'JYSK', location: 'Spreitenbach', crawledAt: daysAgo(0),
+      ...move.historicalSlugs,
+    }));
+    const routes = planHistoricalJobRoutes({ activeJobs, seedsByOwner: seeds });
+    expect(routes).toHaveLength(28);
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-historical-release-'));
+    const dist = path.join(root, 'dist');
+    const buildId = '1770000000001';
+    vi.stubEnv('DEPLOY_BUILD_ID', buildId);
+    vi.stubEnv('FAST_BUILD', '');
+    vi.stubEnv('FAST_BUILD', '');
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    _resetJobsSeoPagesSignalForTests();
+    try {
+      fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+      fs.copyFileSync('data/job-historical-routes.json', path.join(root, 'data', 'job-historical-routes.json'));
+      fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify(activeJobs));
+      const split = localeJobsSplitPlugin(root);
+      await (split.closeBundle as () => Promise<void>).call(split);
+      const pages = activeJobs.flatMap(job => Object.entries(job.slugByLocale).map(([locale, slug]) =>
+        buildCanonicalJobDetailPath(locale as 'it' | 'en' | 'de' | 'fr', job, String(slug), 'AG'),
+      ));
+      fs.writeFileSync(path.join(dist, 'job-pages-manifest.json'), JSON.stringify(buildJobPagesManifest({ paths: pages })));
+      registerJobsSeoPagesProducer({ activePageManifest: true });
+      resolveJobsSeoPagesFlushed();
+      const plugin = jobCanonRedirectMapPlugin(root);
+      await (plugin.closeBundle as () => Promise<void>).call(plugin);
+      const release = path.join(dist, 'job-canon');
+      const manifest = JSON.parse(fs.readFileSync(path.join(release, 'manifest.json'), 'utf8'));
+      const files = new Set();
+      for (const { source, locale, target, ownerId, sourcePostingUrlHref } of routes) {
+        const job = activeJobs.find(({ id }) => id === ownerId);
+        expect(job.url).toBe(sourcePostingUrlHref);
+        expect(target).toBe(buildCanonicalJobDetailPath(locale, job, job.slugByLocale[locale], 'AG'));
+        const slug = source.split('/').at(-2)!;
+        const filename = jobCanonV2ShardKey(slug) + '.json';
+        files.add(filename);
+        const bytes = fs.readFileSync(path.join(release, 'v2', filename));
+        expect(manifest.v2.files[filename].sha256).toBe(createHash('sha256').update(bytes).digest('hex'));
+        expect(JSON.parse(bytes.toString())[slug].exactRoutes[source]).toEqual({ target, locale, ownerId, sourcePostingUrlHref, buildId });
+      }
+      expect(manifest.exactRoutes).toEqual({ buildId, files: [...files].sort() });
+    } finally {
+      vi.unstubAllEnvs();
+      _resetJobsSeoPagesSignalForTests();
+      clearJobCanonOrderingFields();
+      fs.rmSync(root, { recursive: true, force: true });
     }
   });
 });

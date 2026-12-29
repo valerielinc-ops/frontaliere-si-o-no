@@ -1,3 +1,4 @@
+import { planHistoricalJobRoutes } from '../../scripts/lib/job-canton-relocation-plan.mjs';
 import type { JobCanonAliasAdmission } from './jobCanonActiveOwners';
 import {
   buildCanonicalJobDetailPath,
@@ -56,6 +57,8 @@ export interface ActiveJobSlugMapRow {
   id?: unknown;
   url?: unknown;
   sourceIdentity?: unknown;
+  sourcePostingUrlHref?: string;
+  historicalJobRoutes?: unknown;
   slug?: unknown;
   datePosted?: unknown;
   firstSeenAt?: unknown;
@@ -67,6 +70,25 @@ export interface ActiveJobSlugMapRow {
   canton?: string;
   previousSlugs?: unknown;
   previousSlugsByLocale?: Partial<Record<JobCanonLocale, unknown>> | null;
+}
+
+export function buildHistoricalJobCanonRoutes(
+  rows: Iterable<ActiveJobSlugMapRow>,
+  isActivePage: (pathname: string) => boolean,
+) {
+  const claims = planHistoricalJobRoutes({
+    activeJobs: {
+      *[Symbol.iterator]() {
+        for (const row of rows) yield { ...row, url: row.sourcePostingUrlHref };
+      },
+    },
+  });
+  for (const { source, target } of claims) {
+    if (!isActivePage(target) || isActivePage(source)) {
+      throw new Error('Historical job route has no exclusive canonical target: ' + source);
+    }
+  }
+  return claims;
 }
 
 /** Source-side admission shared by the HTML and streaming Worker planners. */

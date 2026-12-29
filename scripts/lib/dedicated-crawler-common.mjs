@@ -92,6 +92,7 @@ import { isSystemicRejection } from './source-record-quarantine.mjs';
 import { sourceChangedSinceSuppression } from './source-changed-since-suppression.mjs';
 import { normalizeCompanyKey, normalizeKey } from './company-key.mjs';
 import { buildStableJobIdentity, mcdoExactPostingIdentity } from './job-identity.mjs';
+import { mergeHistoricalJobRoutes } from './job-canton-relocation-plan.mjs';
 import { MINTED_SUFFIX_TAIL } from './job-slug-dedup.mjs';
 import { createAwaitingAdmissionCheck } from './translation-publication-hold.mjs';
 import { inferCantonFromJobEvidence } from './canton-evidence.mjs';
@@ -8842,6 +8843,9 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
     const k = matchKey(fresh);
     const old = (k && !ambiguousKeys.has(k)) ? existingByKey.get(k) : null;
     Object.assign(fresh, mergeSourcePostingDates(old || {}, fresh));
+    const history = mergeHistoricalJobRoutes(old, fresh);
+    if (history) fresh.historicalJobRoutes = history;
+    else delete fresh.historicalJobRoutes;
     if (!old) {
       const previous = sourceTitleBridge.get(fresh);
       if (previous) {

@@ -1,7 +1,7 @@
 import { transferSlugHistory } from './expired-jobs-archive.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
 import { jobDetailOwnershipRouteClaimsFor, jobDetailPathsFor } from './published-slug-stability.mjs';
-import { planJobCantonRelocations } from './job-canton-relocation-plan.mjs';
+import { mergeHistoricalJobRoutes, planJobCantonRelocations } from './job-canton-relocation-plan.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
 import { jobPostingDescriptionText } from './jsonld-jobposting.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -112,6 +112,9 @@ export async function reconcileJyskRequisitions({
       ...structuredClone(duplicate), id: owner.id, url: owner.url,
       firstSeenAt: priorOwner.firstSeenAt || owner.firstSeenAt || priorOwner.crawledAt,
     };
+    delete candidate.historicalJobRoutes;
+    const historicalJobRoutes = mergeHistoricalJobRoutes(priorOwner, candidate);
+    if (historicalJobRoutes) candidate.historicalJobRoutes = historicalJobRoutes;
     const priorDuplicate = exactRow(priorJobs, duplicateId, duplicateUrl);
     const originals = [...new Set([priorOwner, owner, duplicate, priorDuplicate].filter(Boolean))];
     const routeCensus = originals.map(publicRoutePaths);

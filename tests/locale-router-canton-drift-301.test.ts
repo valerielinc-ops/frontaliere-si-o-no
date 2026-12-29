@@ -13,6 +13,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { JSDOM } from 'jsdom';
 import { resolve } from 'node:path';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -1090,7 +1092,7 @@ describe('locale-router job alias edge cache', () => {
     expect(cacheMatchCount).toBe(1);
     expect(fetchMock).toHaveBeenCalled();
     const fetches = fetchMock.mock.calls.map(([input]) => fetchUrl(input));
-    expect(fetches.every((url) => !url.includes('/job-canon/') && !url.includes(frTarget))).toBe(true);
+    expect(fetches.every((url) => !url.includes('/v2/') && !url.includes(frTarget))).toBe(true);
     if (method === 'HEAD') expect(await response.text()).toBe('');
   });
 
@@ -1149,7 +1151,7 @@ describe('locale-router job alias edge cache', () => {
     expect(cacheMatchCount).toBe(matchesBeforeSecond + 1);
     expect(fetchMock).toHaveBeenCalled();
     expect(fetchMock.mock.calls.map(([input]) => fetchUrl(input))
-      .every((url) => !url.includes('/job-canon/'))).toBe(true);
+      .every((url) => !url.includes('/v2/'))).toBe(true);
   });
 });
 
@@ -1190,4 +1192,100 @@ it('requires exact vacancy custody for both slash forms despite an old legacy ca
   expect(targetRequests.filter((init) => init.cache === 'no-store')).toHaveLength(4);
   expect(targetRequests.filter((init) => init.cf?.cacheEverything === true)).toHaveLength(4);
   expect(cachePutCount).toBe(0);
+});
+
+it('activates an exact historical redirect only once the CDN marker and current target agree', async () => {
+  const slug = 'employment-listing';
+  const source = '/cerca-lavoro-giura/' + slug + '/';
+  const target = '/cerca-lavoro-argovia/' + slug + '/';
+  const ownerId = 'listing-owner';
+  const buildId = '1002';
+  const file = jobCanonV2ShardKey(slug) + '.json';
+  const entry = {
+    [slug]: { exactRoutes: {
+      [source]: { target, locale: 'it', buildId, ownerId, sourcePostingUrlHref: 'https://jobs.example.test/owner' },
+    } },
+  };
+  const shard = JSON.stringify(entry);
+  const spec = { bytes: Buffer.byteLength(shard), sha256: createHash('sha256').update(shard).digest('hex') };
+  let marker = '1001';
+  let manifestValid = true;
+  let shardAvailable = true;
+  let targetState = 'missing';
+  let sourceRequests = 0;
+  class FixtureRewriter {
+    handlers: Array<[string, { element?: (node) => void; text?: (node) => void }]> = [];
+    on(selector, handler) { this.handlers.push([selector, handler]); return this; }
+    transform(response: Response) {
+      const collectors = this.handlers;
+      const body = new ReadableStream({
+        async start(controller) {
+          const document = new JSDOM(await response.text()).window.document;
+          for (const [selector, handler] of collectors) {
+            for (const node of document.querySelectorAll(selector)) {
+              const end: Array<() => void> = [];
+              handler.element?.({ getAttribute: name => node.getAttribute(name), onEndTag: fn => end.push(fn) });
+              handler.text?.({ text: node.textContent });
+              end.forEach(fn => fn());
+            }
+          }
+          controller.close();
+        },
+      });
+      return new Response(body, { headers: response.headers });
+    }
+  }
+  vi.stubGlobal('HTMLRewriter', FixtureRewriter);
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
+    const { pathname } = new URL(fetchUrl(input));
+    if (pathname === '/cdn-build-id.txt') return new Response(marker);
+    if (pathname === '/job-canon/releases/1001/manifest.json') return Response.json({ schemaVersion: 3 });
+    if (pathname === '/job-canon/releases/1002/manifest.json') {
+      return Response.json({
+        schemaVersion: 3, exactRoutes: { buildId, files: [file] },
+        v2: { files: { [file]: manifestValid ? spec : { ...spec, sha256: '0'.repeat(64) } } },
+      });
+    }
+    if (pathname === '/job-canon/releases/1002/v2/' + file) {
+      return shardAvailable ? new Response(shard) : new Response(null, { status: 404 });
+    }
+    if (pathname.startsWith(target)) {
+      if (targetState === 'missing') return new Response(null, { status: 404 });
+      const pageGeneration = targetState === 'stale' ? '1001' : buildId;
+      const identifier = targetState === 'foreign' ? 'different-owner' : ownerId;
+      const canonical = APEX + target;
+      const posting = JSON.stringify({ '@type': 'JobPosting', identifier: { value: identifier }, url: canonical });
+      return new Response(`<!doctype html><html><head><meta name="ft-build-id" content="${pageGeneration}"><link rel="canonical" href="${canonical}"><script type="application/ld+json">${posting}</script></head><body><main class="static-job-page"></main></body></html>`, {
+        headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    if (pathname.startsWith(source)) sourceRequests += 1;
+    return new Response('generic origin landing', { headers: { 'Content-Type': 'text/plain' } });
+  });
+  const request = (pathname = source) => worker.fetch(new Request(APEX + pathname), {}, ctx);
+  try {
+    expect((await request()).status).toBe(200); // new release exists, old marker
+    marker = buildId;
+    resetJobRecoveryMemosForTests();
+    shardAvailable = false;
+    expect((await request()).status).toBe(200);
+    shardAvailable = true;
+    expect((await request()).status).toBe(200); // target has not propagated
+    targetState = 'stale';
+    expect((await request()).status).toBe(200);
+    targetState = 'foreign';
+    expect((await request()).status).toBe(200);
+    targetState = 'fresh';
+    const previousSourceRequests = sourceRequests;
+    const response = await request(source + '?from=original');
+    expect(response.status).toBe(301);
+    expect(response.headers.get('location')).toBe(target + '?from=original');
+    expect(sourceRequests).toBe(previousSourceRequests);
+    expect((await request('/cerca-lavoro-berna/' + slug + '/')).status).toBe(200);
+    manifestValid = false;
+    resetJobRecoveryMemosForTests();
+    expect((await request()).status).toBe(200);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

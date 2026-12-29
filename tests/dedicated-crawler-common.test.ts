@@ -2784,3 +2784,36 @@ describe('normalizeContract — source values and clear description sentences', 
     expect(normalizeContract('', 'Assistant', description)).toBe('full-time');
   });
 });
+
+describe('historical canton routes', () => {
+  const original = {
+    id: 'same-job',
+    url: 'https://example.test/vacancies/same-job',
+    slug: 'existing-sales-job',
+    slugByLocale: { de: 'bestehende-verkaufsstelle' },
+    canton: 'JU',
+  };
+
+  it('appends the outgoing canton across two moves, including unchanged slugs', () => {
+    const [ag] = mergePreserveLocaleData([original], [{ ...original, canton: 'AG' }]);
+    const [zh] = mergePreserveLocaleData([ag], [{
+      ...original, canton: 'ZH', slug: 'updated-sales-job', slugDisambiguator: 'new-suffix',
+    }]);
+    expect(zh.historicalJobRoutes).toEqual(expect.arrayContaining([
+      { path: '/cerca-lavoro-giura/existing-sales-job/', locale: 'it', ownerId: original.id, sourcePostingUrlHref: original.url },
+      { path: '/cerca-lavoro-argovia/existing-sales-job/', locale: 'it', ownerId: original.id, sourcePostingUrlHref: original.url },
+    ]));
+    expect(new Set(zh.historicalJobRoutes.map(({ path }) => path)).size).toBe(zh.historicalJobRoutes.length);
+  });
+
+  it.each([{ id: 'different-job' }, { url: 'https://example.test/vacancies/different-job' }])(
+    'keeps an unproven merge from inheriting historical route custody (%o)',
+    change => {
+      const [ag] = mergePreserveLocaleData([original], [{ ...original, canton: 'AG' }]);
+      const [next] = mergePreserveLocaleData([ag], [{ ...ag, ...change, canton: 'ZH', historicalJobRoutes: undefined }], {
+        matchKey: () => 'unsafe-generic-match',
+      });
+      expect(next.historicalJobRoutes).toBeUndefined();
+    },
+  );
+});

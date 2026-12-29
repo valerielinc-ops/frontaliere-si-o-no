@@ -1212,6 +1212,7 @@ async function fetchJobRecoveryMarker() {
 
 export function resetJobRecoveryMemosForTests() {
   jobRecoveryMarkerMemo = undefined;
+  historicalRouteManifestMemo = undefined;
   cantonRootMemo.clear();
 }
 
@@ -1672,6 +1673,86 @@ function exactJobCanonVacancyTarget(entry, sourcePath, slug, locale) {
     || COMPANY_PREFIX_RE.test(slug) || COMPANY_PREFIX_RE.test(targetMatch[1])
     || target !== sourceRoute.prefix + '/' + targetMatch[1] + '/') return null;
   return {...claim, source: sourcePath};
+}
+
+let historicalRouteManifestMemo;
+
+async function getHistoricalRouteManifest(buildId) {
+  if (historicalRouteManifestMemo?.buildId === buildId) return historicalRouteManifestMemo.files;
+  const marker = new URL(`/job-canon/releases/${buildId}/manifest.json`, CDN_BASE);
+  const response = await fetch(marker.href, {
+    signal: AbortSignal.timeout(MAP_FETCH_TIMEOUT_MS),
+    cf: publicOriginCacheOptions(JOB_CANON_CACHE_TTL),
+  });
+  if (!response.ok) return undefined;
+  const manifest = await response.json();
+  if (manifest?.schemaVersion !== 3) return undefined;
+  const exact = manifest.exactRoutes;
+  const files = new Map();
+  if (exact !== undefined) {
+    if (exact?.buildId !== buildId || !Array.isArray(exact.files) || exact.files.length === 0) return undefined;
+    for (const file of exact.files) {
+      const spec = manifest.v2?.files?.[file];
+      if (!/^[a-f0-9]{3}\.json$/.test(file) || files.has(file)
+        || !/^[a-f0-9]{64}$/.test(spec?.sha256 ?? '') || !Number.isSafeInteger(spec.bytes) || spec.bytes <= 0) return undefined;
+      files.set(file, { sha256: spec.sha256, bytes: spec.bytes });
+    }
+  }
+  historicalRouteManifestMemo = { buildId, files };
+  return files;
+}
+
+async function recoverHistoricalJobRoute(url, route, requestMap) {
+  const match = JOB_DETAIL_RE.exec(url.pathname);
+  if (!match || match[2] || !route || route.section === 'svizzera') return null;
+  const slug = match[1];
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || COMPANY_PREFIX_RE.test(slug)) return null;
+  const source = `${route.prefix}/${slug}/`;
+  if (url.pathname !== source) return null;
+  try {
+    const marker = await fetchJobRecoveryMarker();
+    requestMap.marker = marker;
+    if (marker.kind !== 'available') return null;
+    const { buildId } = marker;
+    const file = jobCanonV2ShardKey(slug) + '.json';
+    const spec = (await getHistoricalRouteManifest(buildId))?.get(file);
+    if (!spec) return null;
+    const endpoint = jobCanonMapUrl('/job-canon/v2/' + file, buildId);
+    const response = await fetch(endpoint.href, {
+      signal: AbortSignal.timeout(MAP_FETCH_TIMEOUT_MS),
+      cf: publicOriginCacheOptions(JOB_CANON_CACHE_TTL),
+    });
+    if (!response.ok) return null;
+    const bytes = await response.arrayBuffer();
+    if (bytes.byteLength !== spec.bytes) return null;
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    if (Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('') !== spec.sha256) return null;
+    const entry = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))?.[slug];
+    if (!isPlainObject(entry?.exactRoutes) || !Object.hasOwn(entry.exactRoutes, source)
+      || Object.hasOwn(entry.exactVacancyRedirects ?? {}, source)) return null;
+    const claim = entry.exactRoutes[source];
+    if (!isPlainObject(claim) || Object.keys(claim).length !== 5 || claim.buildId !== buildId
+      || claim.locale !== route.locale || typeof claim.ownerId !== 'string'
+      || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(claim.ownerId) || typeof claim.target !== 'string') return null;
+    const target = matchSection(claim.target);
+    const targetMatch = JOB_DETAIL_RE.exec(claim.target);
+    if (!target || target.locale !== route.locale || target.section === 'svizzera' || !targetMatch || targetMatch[2]
+      || claim.target === source || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(targetMatch[1]) || COMPANY_PREFIX_RE.test(targetMatch[1])
+      || claim.target !== `${target.prefix}/${targetMatch[1]}/`) return null;
+    const posting = new URL(claim.sourcePostingUrlHref);
+    if (!['http:', 'https:'].includes(posting.protocol) || posting.username || posting.password
+      || posting.href !== claim.sourcePostingUrlHref) return null;
+    const current = await verifyExactVacancyDestination({ destination: claim.target, ownerId: claim.ownerId }, url.search, buildId, {});
+    if (!current) return null;
+    const liveMarker = await fetchJobCanonBuildId();
+    if (liveMarker.kind !== 'available' || liveMarker.buildId !== buildId) return null;
+    return new Response(null, {
+      status: 301,
+      headers: { Location: claim.target + url.search + url.hash, 'Cache-Control': 'no-store' },
+    });
+  } catch {
+    return null;
+  }
 }
 
 async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, buildId, allowMissingBuildId = false) {
@@ -5328,6 +5409,12 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
 
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   const articleSection = EDITORIAL_SECTIONS.has(sectionRoute?.section);
+  // Share the marker and settled v2 reads across exact and ordinary recovery.
+  const jobCanonRequestMap = {};
+  if (isRead && !articleSection) {
+    const historical = await recoverHistoricalJobRoute(url, sectionRoute, jobCanonRequestMap);
+    if (historical) return historical;
+  }
   const upstream = documentOriginUrl(request.url);
   if (!articleSection) upstream.hostname = origin; // rewrite Host only; path preserved
 
@@ -5517,9 +5604,6 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
   let negativeAliasCacheCandidate = false;
   let jobAliasCacheKey = null;
   let jobCanonMarkerUnavailable = false;
-  // Owned by this request: the map read by the drift recovery is reused by the
-  // expired-slug check further down the same chain.
-  const jobCanonRequestMap = {};
   if ((request.method === 'GET' || request.method === 'HEAD') && resp.status === 404) {
     const queryRedirect = await recoverOrphanQueryAlias(url, origin);
     if (queryRedirect) return queryRedirect;
@@ -5532,7 +5616,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     // marker is distinct from a valid map miss: skip job-alias cache/map and
     // registry heuristics, then keep the localized 404 uncacheable.
     const jobCanonMarker = JOB_DETAIL_RE.test(url.pathname)
-      ? await fetchJobRecoveryMarker()
+      ? jobCanonRequestMap.marker ?? await fetchJobRecoveryMarker()
       : null;
     const jobCanonBuildId = jobCanonMarker?.kind === 'available' ? jobCanonMarker.buildId : null;
     if (jobCanonMarker?.kind === 'unavailable') {
