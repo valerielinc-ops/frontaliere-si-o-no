@@ -96,15 +96,15 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     title:
       `${TOTAL_FAQ_COUNT} domande frequenti dei frontalieri — risposte complete | Frontaliere Ticino`,
     description:
-      `${TOTAL_FAQ_COUNT} risposte dettagliate per frontalieri italiani in Ticino: fisco 2026, LAMal, permessi G/B, AVS/LPP, stipendi, trasporti, lavoro, famiglia, diritti. Fonti ufficiali AFC, UFAS, SEM, Agenzia Entrate, Fedlex.`,
+      `${TOTAL_FAQ_COUNT} risposte dettagliate per frontalieri italiani in Ticino: fisco, LAMal, permessi G/B, AVS/LPP, stipendi, trasporti, lavoro, famiglia, diritti. Fonti ufficiali AFC, UFAS, SEM, Agenzia Entrate, Fedlex.`,
     h1: `${TOTAL_FAQ_COUNT} domande frequenti dei frontalieri italiani in Ticino`,
     heroTitle: `Il tuo centro di riferimento: ${TOTAL_FAQ_COUNT} Q&A sul lavoro frontaliere`,
     heroSubtitle:
       `10 categorie, ${TOTAL_FAQ_COUNT} risposte, quattro lingue. Ogni risposta cita la fonte primaria (AFC, Fedlex, UFAS, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'In sintesi',
     tldrParagraphs: [
-      `Questo hub raccoglie ${TOTAL_FAQ_COUNT} risposte alle domande più ricorrenti dei frontalieri italiani che lavorano in Ticino, con attenzione alle regole applicate dal 2024 (Accordo CH-IT del 23/12/2020 ratificato dalla Legge italiana 83/2023) e alle scadenze fiscali 2026.`,
-      "Ogni risposta è lunga 80-180 parole, cita la norma applicabile (LAMal, LAVS, LPP, CO, LStrI, TUIR, dlgs 230/2021) e rinvia a fonti ufficiali Fedlex, AFC Ticino, UFAS, SEM, Agenzia Entrate, INPS. Il contenuto è aggiornato ai dati 2026 (aliquote, massimali, premi, minimi).",
+      `Questo hub raccoglie ${TOTAL_FAQ_COUNT} risposte alle domande più ricorrenti dei frontalieri italiani che lavorano in Ticino, con attenzione alle regole applicate dal 2024 (Accordo CH-IT del 23/12/2020 ratificato dalla Legge italiana 83/2023) e alle scadenze fiscali in Svizzera e in Italia.`,
+      "Ogni risposta è lunga 80-180 parole, cita la norma applicabile (LAMal, LAVS, LPP, CO, LStrI, TUIR, dlgs 230/2021) e rinvia a fonti ufficiali Fedlex, AFC Ticino, UFAS, SEM, Agenzia Entrate, INPS. Le risposte indicano l’anno di riferimento di aliquote, massimali, premi e salari minimi quando questi variano nel tempo.",
     ],
     tocTitle: 'Categorie trattate',
     breadcrumbHome: 'Home',
@@ -125,15 +125,15 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     title:
       `${TOTAL_FAQ_COUNT} FAQs for Italian workers in Ticino | Frontaliere Ticino`,
     description:
-      `${TOTAL_FAQ_COUNT} detailed answers for Italian cross-border workers in Ticino: 2026 tax, LAMal, G/B permits, AVS/LPP, salary, transport, work, family, rights. Primary sources: AFC, UFAS, SEM, Agenzia Entrate, Fedlex.`,
+      `${TOTAL_FAQ_COUNT} detailed answers for Italian cross-border workers in Ticino: tax, LAMal, G/B permits, AVS/LPP, salary, transport, work, family, rights. Primary sources: AFC, UFAS, SEM, Agenzia Entrate, Fedlex.`,
     h1: `${TOTAL_FAQ_COUNT} FAQs for Italian cross-border workers in Ticino`,
     heroTitle: `Your reference hub: ${TOTAL_FAQ_COUNT} Q&A on cross-border work`,
     heroSubtitle:
       `10 categories, ${TOTAL_FAQ_COUNT} answers, four languages. Every answer cites its primary source (AFC, Fedlex, UFAS, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'In a nutshell',
     tldrParagraphs: [
-      `This hub gathers ${TOTAL_FAQ_COUNT} answers to the most recurrent questions of Italian cross-border workers employed in Ticino, with focus on the rules applied since 2024 (CH-IT Agreement of 23/12/2020 ratified by Italian Law 83/2023) and the 2026 tax deadlines.`,
-      "Every answer is 80-180 words long, cites the applicable statute (LAMal, LAVS, LPP, CO, FNA, TUIR, dlgs 230/2021) and links to official sources on Fedlex, AFC Ticino, UFAS, SEM, Agenzia Entrate and INPS. Content is updated to 2026 data (rates, ceilings, premiums, minima).",
+      `This hub gathers ${TOTAL_FAQ_COUNT} answers to the most recurrent questions of Italian cross-border workers employed in Ticino, with focus on the rules applied since 2024 (CH-IT Agreement of 23/12/2020 ratified by Italian Law 83/2023) and tax deadlines in Switzerland and Italy.`,
+      "Every answer is 80-180 words long, cites the applicable statute (LAMal, LAVS, LPP, CO, FNA, TUIR, dlgs 230/2021) and links to official sources on Fedlex, AFC Ticino, UFAS, SEM, Agenzia Entrate and INPS. Where tax rates, ceilings, premiums and minimum wages vary over time, the answers identify the reference year.",
     ],
     tocTitle: 'Covered categories',
     breadcrumbHome: 'Home',
@@ -152,15 +152,15 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     title:
       `${TOTAL_FAQ_COUNT} Fragen für italienische Grenzgänger | Frontaliere Ticino`,
     description:
-      `${TOTAL_FAQ_COUNT} detaillierte Antworten für italienische Grenzgänger im Tessin: Steuern 2026, KVG, G/B-Bewilligung, AHV/BVG, Lohn, Verkehr, Arbeit, Familie, Rechte. Primärquellen: AFC, BSV, SEM, Agenzia Entrate, Fedlex.`,
+      `${TOTAL_FAQ_COUNT} detaillierte Antworten für italienische Grenzgänger im Tessin: Steuern, KVG, G/B-Bewilligung, AHV/BVG, Lohn, Verkehr, Arbeit, Familie, Rechte. Primärquellen: AFC, BSV, SEM, Agenzia Entrate, Fedlex.`,
     h1: `${TOTAL_FAQ_COUNT} häufige Fragen italienischer Grenzgänger im Tessin`,
     heroTitle: `Ihre Nachschlagebasis: ${TOTAL_FAQ_COUNT} Q&A zur Grenzgängerarbeit`,
     heroSubtitle:
       `10 Kategorien, ${TOTAL_FAQ_COUNT} Antworten, vier Sprachen. Jede Antwort nennt die Primärquelle (AFC, Fedlex, BSV, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'Kurz gefasst',
     tldrParagraphs: [
-      `Dieser Hub sammelt ${TOTAL_FAQ_COUNT} Antworten auf die häufigsten Fragen italienischer Grenzgänger im Tessin, mit Schwerpunkt auf den seit 2024 angewendeten Regeln (CH-IT-Abkommen vom 23.12.2020, ratifiziert durch das italienische Gesetz 83/2023) und den Steuerfristen 2026.`,
-      'Jede Antwort umfasst 80-180 Wörter, nennt die anwendbare Norm (KVG, AHVG, BVG, OR, AIG, TUIR, GD 230/2021) und verweist auf offizielle Quellen (Fedlex, AFC Tessin, BSV, SEM, Agenzia Entrate, INPS). Inhalte entsprechen dem Stand 2026 (Sätze, Obergrenzen, Prämien, Mindestlöhne).',
+      `Dieser Hub sammelt ${TOTAL_FAQ_COUNT} Antworten auf die häufigsten Fragen italienischer Grenzgänger im Tessin, mit Schwerpunkt auf den seit 2024 angewendeten Regeln (CH-IT-Abkommen vom 23.12.2020, ratifiziert durch das italienische Gesetz 83/2023) und den Steuerfristen in der Schweiz und in Italien.`,
+      'Jede Antwort umfasst 80-180 Wörter, nennt die anwendbare Norm (KVG, AHVG, BVG, OR, AIG, TUIR, GD 230/2021) und verweist auf offizielle Quellen (Fedlex, AFC Tessin, BSV, SEM, Agenzia Entrate, INPS). Bei zeitabhängigen Steuersätzen, Obergrenzen, Prämien und Mindestlöhnen nennen die Antworten das Bezugsjahr.',
     ],
     tocTitle: 'Behandelte Kategorien',
     breadcrumbHome: 'Startseite',
@@ -179,15 +179,15 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     title:
       `${TOTAL_FAQ_COUNT} questions fréquentes des frontaliers au Tessin — réponses | Frontaliere Ticino`,
     description:
-      `${TOTAL_FAQ_COUNT} réponses détaillées pour les frontaliers italiens au Tessin : impôts 2026, LAMal, permis G/B, AVS/LPP, salaire, transports, travail, famille, droits. Sources officielles : AFC, OFAS, SEM, Agenzia Entrate, Fedlex.`,
+      `${TOTAL_FAQ_COUNT} réponses détaillées pour les frontaliers italiens au Tessin : impôts, LAMal, permis G/B, AVS/LPP, salaire, transports, travail, famille, droits. Sources officielles : AFC, OFAS, SEM, Agenzia Entrate, Fedlex.`,
     h1: `${TOTAL_FAQ_COUNT} questions fréquentes des frontaliers italiens au Tessin`,
     heroTitle: `Votre centre de référence : ${TOTAL_FAQ_COUNT} Q&R sur le travail frontalier`,
     heroSubtitle:
       `10 catégories, ${TOTAL_FAQ_COUNT} réponses, quatre langues. Chaque réponse cite sa source primaire (AFC, Fedlex, OFAS, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'En bref',
     tldrParagraphs: [
-      `Ce hub rassemble ${TOTAL_FAQ_COUNT} réponses aux questions les plus fréquentes des frontaliers italiens employés au Tessin, avec un focus sur les règles appliquées depuis 2024 (Accord CH-IT du 23/12/2020 ratifié par la loi italienne 83/2023) et les échéances fiscales 2026.`,
-      "Chaque réponse compte 80-180 mots, cite la norme applicable (LAMal, LAVS, LPP, CO, LEI, TUIR, décret 230/2021) et renvoie aux sources officielles Fedlex, AFC Tessin, OFAS, SEM, Agenzia Entrate, INPS. Contenu à jour 2026 (taux, plafonds, primes, minima).",
+      `Ce hub rassemble ${TOTAL_FAQ_COUNT} réponses aux questions les plus fréquentes des frontaliers italiens employés au Tessin, avec un focus sur les règles appliquées depuis 2024 (Accord CH-IT du 23/12/2020 ratifié par la loi italienne 83/2023) et les échéances fiscales en Suisse et en Italie.`,
+      "Chaque réponse compte 80-180 mots, cite la norme applicable (LAMal, LAVS, LPP, CO, LEI, TUIR, décret 230/2021) et renvoie aux sources officielles Fedlex, AFC Tessin, OFAS, SEM, Agenzia Entrate, INPS. Pour les taux, les plafonds, les primes et les salaires minimaux qui évoluent, les réponses précisent l’année de référence.",
     ],
     tocTitle: 'Catégories traitées',
     breadcrumbHome: 'Accueil',

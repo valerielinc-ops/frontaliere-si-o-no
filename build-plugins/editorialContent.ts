@@ -889,17 +889,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  '/calcola-stipendio/confronta-stipendi': {
  en: [
  'The salary comparator compares net pay for the same role in Ticino (CHF) and in Lombardy/Piedmont (EUR), factoring in taxation, social contributions, and cost of living in both countries.',
- 'Reference data comes from real salary statistics by sector and experience level, integrated with the tax and contribution rates in force in Switzerland and Italy for 2026.',
+ 'Reference data comes from real salary statistics by sector and experience level, combined with Swiss and Italian tax and contribution rates to estimate net pay.',
  'The comparison includes indirect costs typical of cross-border workers (transport, health insurance, currency exchange) to give a complete picture of the net economic advantage of working in Switzerland versus an equivalent position in Italy.',
  ],
  de: [
  'Der Gehaltsvergleicher vergleicht das Nettogehalt für die gleiche Stelle im Tessin (CHF) und in der Lombardei/Piemont (EUR) unter Berücksichtigung von Besteuerung, Sozialabgaben und Lebenshaltungskosten in beiden Ländern.',
- 'Die Referenzdaten stammen aus realen Gehaltsstatistiken nach Branche und Erfahrungsstufe, integriert mit den 2026 geltenden Steuer- und Beitragssätzen in der Schweiz und Italien.',
+ 'Die Referenzdaten stammen aus realen Gehaltsstatistiken nach Branche und Erfahrungsstufe. Für die Nettoschätzung kommen Steuer- und Beitragssätze der Schweiz und Italiens hinzu.',
  'Der Vergleich umfasst indirekte Grenzgänger-Kosten (Transport, Krankenversicherung, Währungsumtausch) für ein vollständiges Bild des wirtschaftlichen Nettovorteils der Arbeit in der Schweiz.',
  ],
  fr: [
  'Le comparateur de salaires compare la rémunération nette pour le même poste au Tessin (CHF) et en Lombardie/Piémont (EUR), en tenant compte de la fiscalité, des cotisations sociales et du coût de la vie dans les deux pays.',
- 'Les données de référence proviennent de statistiques salariales réelles par secteur et niveau d\'expérience, intégrées avec les taux fiscaux et de cotisation en vigueur en Suisse et en Italie pour 2026.',
+ 'Les données de référence proviennent de statistiques salariales réelles par secteur et niveau d\'expérience, combinées aux taux d’imposition et de cotisation suisses et italiens pour estimer le salaire net.',
  'La comparaison inclut les coûts indirects typiques des frontaliers (transport, assurance maladie, change de devises) pour un tableau complet de l\'avantage économique net de travailler en Suisse.',
  ],
  },
@@ -919,19 +919,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  },
  '/calcola-stipendio/': {
  en: [
- 'The salary calculation tool uses the 2026 tax and social security parameters for Switzerland and Italy, applying the rules of the New Fiscal Agreement on cross-border worker taxation that entered into force in 2024.',
+ 'The salary calculation tool uses Swiss and Italian tax and social security parameters and applies the rules of the 2020 agreement on cross-border taxation, applicable since 2024.',
  'Results account for Canton Ticino specifics: withholding tax rates, tables for old (A, B, C, H) and new cross-border workers (R, S, T, U), dependent children and automatic CHF-EUR conversion at market rates.',
  'For a reliable estimate, enter your gross annual salary in Swiss francs: the system automatically applies AVS/AI/IPG, AC, LAA, IJM, and LPP contributions based on the age brackets defined by federal law.',
  '<p class="s-tTvoK-">Source: <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Federal Tax Administration (FTA)</a></p>',
  ],
  de: [
- 'Das Gehaltsberechnungstool verwendet die Steuer- und Sozialversicherungsparameter 2026 für die Schweiz und Italien und wendet die Regeln des Neuen Steuerabkommens über die Besteuerung von Grenzgängern an, das 2024 in Kraft trat.',
+ 'Das Gehaltsberechnungstool verwendet die Steuer- und Sozialversicherungsparameter der Schweiz und Italiens sowie die Regeln des Grenzgängerabkommens von 2020, das seit 2024 angewendet wird.',
  'Die Ergebnisse berücksichtigen Tessiner Besonderheiten: Quellensteuersätze, Tarife für alte (A, B, C, H) und neue Grenzgänger (R, S, T, U), Kinder und automatische CHF-EUR-Umrechnung zu Marktkursen.',
  'Für eine zuverlässige Schätzung geben Sie Ihr Bruttojahresgehalt in Schweizer Franken ein: Das System wendet automatisch AHV/IV/EO-, ALV-, UVG-, KTG- und BVG-Beiträge nach Altersgruppen des Bundesgesetzes an.',
  '<p class="s-tTvoK-">Quelle: <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Eidgenössische Steuerverwaltung (ESTV)</a></p>',
  ],
  fr: [
- 'L\'outil de calcul de salaire utilise les paramètres fiscaux et de sécurité sociale 2026 pour la Suisse et l\'Italie, en appliquant les règles du Nouvel Accord fiscal sur l\'imposition des frontaliers entré en vigueur en 2024.',
+ 'L\'outil de calcul de salaire utilise les paramètres fiscaux et de sécurité sociale de la Suisse et de l’Italie et applique les règles de l’accord de 2020 sur l’imposition des frontaliers, applicable depuis 2024.',
  'Les résultats tiennent compte des spécificités du Tessin : taux d\'impôt à la source, barèmes des anciens (A, B, C, H) et des nouveaux frontaliers (R, S, T, U), enfants à charge et conversion automatique CHF-EUR aux taux du marché.',
  'Pour une estimation fiable, saisissez votre salaire brut annuel en francs suisses : le système applique automatiquement les cotisations AVS/AI/APG, AC, LAA, IJM et LPP selon les tranches d\'âge prévues par la loi fédérale.',
  '<p class="s-tTvoK-">Source : <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Administration fédérale des contributions (AFC)</a></p>',
@@ -1172,19 +1172,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  en: [
  'This section covers the fiscal and pension aspects of cross-border work: Swiss withholding tax, Italian IRPEF, AVS/LPP contributions, and retirement planning.',
  'Information is updated to the 2020 Italy–Switzerland Agreement, applied since 2024, and accounts for Canton Ticino specifics regarding withholding tax and the transitional regime for old cross-border workers (who worked between 31 December 2018 and 17 July 2023).',
- 'Key tools include the pension planner for AVS/LPP retirement projections, the tax calendar with filing deadlines for both countries, the third pillar 3a simulator for tax-advantaged savings, and the tax credit calculator for optimising your Italian return. Each tool is tailored to cross-border worker regulations in force for 2026.',
+ 'Key tools include the pension planner for AVS/LPP retirement projections, the tax calendar with filing deadlines for both countries, the third pillar 3a simulator for tax-advantaged savings, and the tax credit calculator for optimising your Italian return. Each tool addresses a different part of cross-border taxation or retirement planning.',
  '<p class="s-tTvoK-">Source: <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Federal Tax Administration (FTA)</a> · <a class="s-OsohZU" href="https://www.bsv.admin.ch" rel="noopener">FSIO</a></p>',
  ],
  de: [
  'Dieser Bereich deckt die steuerlichen und vorsorgerechtlichen Aspekte der Grenzgängerarbeit ab: Schweizer Quellensteuer, italienische IRPEF, AHV/BVG-Beiträge und Altersvorsorgeplanung.',
  'Die Informationen sind auf dem Stand des Abkommens von 2020 zwischen Italien und der Schweiz, angewendet seit 2024, und berücksichtigen Tessiner Besonderheiten bei der Quellensteuer und die Übergangsregelung für alte Grenzgänger (Tätigkeit zwischen dem 31. Dezember 2018 und dem 17. Juli 2023).',
- 'Wichtige Tools sind der Vorsorgerechner für AHV/BVG-Prognosen, der Steuerkalender mit Fristen für beide Länder, der Säule-3a-Simulator für steuerbegünstigtes Sparen und der Steuergutschrift-Rechner zur Optimierung der italienischen Steuererklärung. Jedes Tool ist auf die geltenden Grenzgängerregelungen für 2026 zugeschnitten.',
+ 'Wichtige Tools sind der Vorsorgerechner für AHV/BVG-Prognosen, der Steuerkalender mit Fristen für beide Länder, der Säule-3a-Simulator für steuerbegünstigtes Sparen und der Steuergutschrift-Rechner zur Optimierung der italienischen Steuererklärung. Jedes Tool behandelt einen anderen Bereich der Grenzgängerbesteuerung oder Vorsorgeplanung.',
  '<p class="s-tTvoK-">Quelle: <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Eidgenössische Steuerverwaltung (ESTV)</a> · <a class="s-OsohZU" href="https://www.bsv.admin.ch" rel="noopener">BSV</a></p>',
  ],
  fr: [
  'Cette section couvre les aspects fiscaux et de prévoyance du travail frontalier : impôt à la source suisse, IRPEF italien, cotisations AVS/LPP et planification de la retraite.',
  'Les informations sont à jour de l\'Accord de 2020 entre l\'Italie et la Suisse, appliqué depuis 2024, et tiennent compte des spécificités du Tessin pour l\'impôt à la source et le régime transitoire des anciens frontaliers (ayant travaillé entre le 31 décembre 2018 et le 17 juillet 2023).',
- 'Les outils clés comprennent le planificateur de prévoyance pour les projections AVS/LPP, le calendrier fiscal avec les échéances des deux pays, le simulateur du troisième pilier 3a pour l\'épargne fiscalement avantageuse et le calculateur de crédit d\'impôt pour optimiser votre déclaration italienne. Chaque outil est adapté à la réglementation frontalière en vigueur pour 2026.',
+ 'Les outils clés comprennent le planificateur de prévoyance pour les projections AVS/LPP, le calendrier fiscal avec les échéances des deux pays, le simulateur du troisième pilier 3a pour l\'épargne fiscalement avantageuse et le calculateur de crédit d\'impôt pour optimiser votre déclaration italienne. Chaque outil couvre un aspect différent de la fiscalité ou de la prévoyance des frontaliers.',
  '<p class="s-tTvoK-">Source : <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Administration fédérale des contributions (AFC)</a> · <a class="s-OsohZU" href="https://www.bsv.admin.ch" rel="noopener">OFAS</a></p>',
  ],
  },
@@ -1772,17 +1772,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  // ───── Homepage (all locales) ─────────────────────────────────
  '/': {
  en: [
- 'Frontaliere Ticino is the reference platform for cross-border workers between Switzerland (Canton Ticino) and Italy: it offers tax simulators, service comparators, practical guides, and decision-making tools updated for 2026.',
+ 'Frontaliere Ticino is the reference platform for cross-border workers between Switzerland (Canton Ticino) and Italy: it offers tax simulators, service comparators, practical guides, and tools for comparing the costs of living and working on either side of the border.',
  'On the homepage you will find a quick summary of the most relevant news for cross-border workers, the data point of the week from official sources, and fast access to all the main simulators: net salary, payslip, permit comparison, bonuses, leave, and residence.',
  'The platform is designed for mobile-first consulting during commute times: every section has a precise goal, with concise entry points and complete deep-dives on dedicated pages.',
  ],
  de: [
- 'Frontaliere Ticino ist die Referenzplattform für Grenzgänger zwischen der Schweiz (Kanton Tessin) und Italien: Sie bietet Steuersimuloren, Dienstleistungsvergleiche, praktische Leitfäden und Entscheidungshilfen, aktualisiert für 2026.',
+ 'Frontaliere Ticino ist die Referenzplattform für Grenzgänger zwischen der Schweiz (Kanton Tessin) und Italien: Sie bietet Steuerrechner, Dienstleistungsvergleiche, praktische Leitfäden und Tools zum Vergleich der Kosten für das Leben und Arbeiten beiderseits der Grenze.',
  'Auf der Startseite finden Sie eine schnelle Zusammenfassung der relevantesten Nachrichten für Grenzgänger, den Datenpunkt der Woche aus offiziellen Quellen und schnellen Zugang zu allen Hauptsimulatoren: Nettogehalt, Lohnabrechnung, Bewilligungsvergleich, Boni, Urlaub und Wohnsitz.',
  'Die Plattform ist für die mobile Nutzung während der Pendelzeiten konzipiert: Jeder Abschnitt hat ein präzises Ziel, mit kompakten Einstiegspunkten und vollständigen Vertiefungen auf den jeweiligen Unterseiten.',
  ],
  fr: [
- 'Frontaliere Ticino est la plateforme de référence pour les travailleurs frontaliers entre la Suisse (Canton du Tessin) et l\'Italie : elle propose des simulateurs fiscaux, des comparateurs de services, des guides pratiques et des outils d\'aide à la décision mis à jour pour 2026.',
+ 'Frontaliere Ticino est la plateforme de référence pour les travailleurs frontaliers entre la Suisse (Canton du Tessin) et l\'Italie : elle propose des simulateurs fiscaux, des comparateurs de services, des guides pratiques et des outils pour comparer le coût de la vie et du travail de part et d’autre de la frontière.',
  'Sur la page d\'accueil, vous trouverez un résumé rapide des actualités les plus pertinentes pour les frontaliers, le chiffre de la semaine issu de sources officielles, et un accès rapide à tous les simulateurs principaux : salaire net, fiche de paie, comparaison de permis, bonus, congés et résidence.',
  'La plateforme est conçue pour une consultation mobile pendant les trajets : chaque section a un objectif précis, avec des points d\'entrée concis et des approfondissements complets sur les pages dédiées.',
  ],
@@ -2839,17 +2839,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  '/contattaci': {
  en: [
  'Frontaliere Ticino is available for questions about taxation, pensions, work permits, and daily life for cross-border workers between Switzerland and Italy. The team responds to practical queries about platform tools, calculator error reports, and suggestions for new features.',
- 'Responses are provided within 48 business hours and are not tax or legal advice: for complex tax questions about your own case (tax returns, tax credits, 2026 new cross-border worker regime), contact a licensed tax adviser or an Italian patronato.',
+ 'Responses are provided within 48 business hours and are not tax or legal advice: for complex tax questions about your own case (tax returns, tax credits, tax regime for new cross-border workers), contact a licensed tax adviser or an Italian patronato.',
  'The platform operates independently of banks, insurance companies, and employers: all information provided is impartial and based on official Swiss and Italian sources (FTA, Italian Revenue Agency, SECO, INPS).',
  ],
  de: [
  'Frontaliere Ticino steht für Fragen zu Besteuerung, Vorsorge, Arbeitsbewilligungen und Alltagsleben für Grenzgänger zwischen der Schweiz und Italien zur Verfügung. Das Team beantwortet praktische Anfragen zu den Plattform-Tools, meldet Rechenfehler und nimmt Vorschläge für neue Funktionen entgegen.',
- 'Antworten werden innerhalb von 48 Arbeitsstunden bereitgestellt und sind keine Steuer- oder Rechtsberatung: Wenden Sie sich bei komplexen Steuerfragen zu Ihrem eigenen Fall (Steuererklärung, Steuergutschriften, Regelung für neue Grenzgänger 2026) an einen zugelassenen Treuhänder oder ein italienisches Patronato.',
+ 'Antworten werden innerhalb von 48 Arbeitsstunden bereitgestellt und sind keine Steuer- oder Rechtsberatung: Wenden Sie sich bei komplexen Steuerfragen zu Ihrem eigenen Fall (Steuererklärung, Steuergutschriften, Steuerregelung für neue Grenzgänger) an einen zugelassenen Treuhänder oder ein italienisches Patronato.',
  'Die Plattform arbeitet unabhängig von Banken, Versicherungen und Arbeitgebern: Alle bereitgestellten Informationen sind unparteiisch und basieren auf offiziellen Schweizer und italienischen Quellen (ESTV, Agenzia delle Entrate, SECO, INPS).',
  ],
  fr: [
  'Frontaliere Ticino est disponible pour les questions sur la fiscalité, la prévoyance, les permis de travail et la vie quotidienne des travailleurs frontaliers entre la Suisse et l\'Italie. L\'équipe répond aux questions pratiques sur les outils de la plateforme, signalements d\'erreurs et suggestions de nouvelles fonctionnalités.',
- 'Les réponses sont fournies dans les 48 heures ouvrables et ne constituent pas un conseil fiscal ou juridique : pour les questions fiscales complexes sur votre situation (déclaration de revenus, crédits d\'impôt, régime des nouveaux frontaliers 2026), adressez-vous à un fiduciaire agréé ou à un patronato italien.',
+ 'Les réponses sont fournies dans les 48 heures ouvrables et ne constituent pas un conseil fiscal ou juridique : pour les questions fiscales complexes sur votre situation (déclaration de revenus, crédits d\'impôt, régime fiscal des nouveaux frontaliers), adressez-vous à un fiduciaire agréé ou à un patronato italien.',
  'La plateforme fonctionne indépendamment des banques, assurances et employeurs : toutes les informations fournies sont impartiales et basées sur des sources officielles suisses et italiennes (AFC, Agenzia delle Entrate, SECO, INPS).',
  ],
  },
@@ -3586,7 +3586,7 @@ export const LOCALE_EDITORIAL: Record<string, string[]> = {
  en: [
  'This page is part of Frontaliere Ticino, the reference platform for cross-border workers between Switzerland (Canton Ticino) and Italy. Find practical tools, updated data, and verified information.',
  'Content is designed to help cross-border workers make informed decisions about taxation, pensions, transportation, cost of living, and administrative procedures.',
- 'All tools and data are updated for the 2026 fiscal year, reflecting the New Bilateral Tax Agreement between Switzerland and Italy, current AVS/LPP contribution rates, and Canton Ticino withholding tax tables.',
+ 'The tools explain how the Switzerland–Italy tax agreement, AVS/LPP contributions and Canton Ticino withholding tax tables affect cross-border workers.',
  'The platform covers the complete cross-border worker lifecycle: from obtaining your G or B permit and opening a Swiss bank account, to filing your annual tax returns in both countries, planning your AVS and LPP pension, and comparing the cost of living on both sides of the border.',
  'All calculators and comparators use real, verifiable data from official Swiss and Italian sources — Federal Statistical Office, SECO, USTAT, INPS, and the Italian Revenue Agency — so you can trust the results to support real financial decisions.',
  'Cross-border workers benefit from Switzerland\'s high salaries while potentially maintaining a lower cost of living in Italy. The key financial factors include withholding tax rates, social security contributions, health insurance choices, and currency exchange rates — all of which vary based on your personal situation and work permit type.',
@@ -3596,7 +3596,7 @@ export const LOCALE_EDITORIAL: Record<string, string[]> = {
  de: [
  'Diese Seite ist Teil von Frontaliere Ticino, der Referenzplattform für Grenzgänger zwischen der Schweiz (Kanton Tessin) und Italien. Hier finden Sie praktische Tools, aktuelle Daten und verifizierte Informationen.',
  'Die Inhalte helfen Grenzgängern, fundierte Entscheidungen zu Besteuerung, Vorsorge, Transport, Lebenshaltungskosten und Verwaltungsverfahren zu treffen.',
- 'Alle Tools und Daten sind für das Steuerjahr 2026 aktualisiert und berücksichtigen das Neue Bilaterale Steuerabkommen zwischen der Schweiz und Italien, aktuelle AHV/BVG-Beitragssätze und Tessiner Quellensteuertabellen.',
+ 'Die Tools zeigen, was das Steuerabkommen zwischen der Schweiz und Italien, die AHV/BVG-Beiträge und die Tessiner Quellensteuertabellen für Grenzgänger bedeuten.',
  'Die Plattform deckt den vollständigen Grenzgänger-Lebenszyklus ab: von der Beantragung des G- oder B-Ausweises und der Eröffnung eines Schweizer Bankkontos bis zur jährlichen Steuererklärung in beiden Ländern, der AHV/BVG-Vorsorgeplanung und dem Lebenshaltungskostenvergleich beider Seiten.',
  'Alle Rechner und Vergleicher nutzen verifizierbare Daten aus offiziellen Schweizer und italienischen Quellen — BFS, SECO, USTAT, INPS und die italienische Steuerbehörde — damit Sie sich bei echten Finanzentscheidungen auf die Ergebnisse verlassen können.',
  'Grenzgänger profitieren von den hohen Schweizer Gehältern bei potenziell niedrigeren Lebenshaltungskosten in Italien. Die wichtigsten finanziellen Faktoren umfassen Quellensteuersätze, Sozialversicherungsbeiträge, Krankenversicherungswahl und Wechselkurse — die alle von Ihrer persönlichen Situation und Aufenthaltsgenehmigung abhängen.',
@@ -3606,7 +3606,7 @@ export const LOCALE_EDITORIAL: Record<string, string[]> = {
  fr: [
  'Cette page fait partie de Frontaliere Ticino, la plateforme de référence pour les travailleurs frontaliers entre la Suisse (Canton du Tessin) et l\'Italie. Trouvez des outils pratiques, des données actualisées et des informations vérifiées.',
  'Le contenu aide les frontaliers à prendre des décisions éclairées sur la fiscalité, la prévoyance, les transports, le coût de la vie et les procédures administratives.',
- 'Tous les outils et données sont mis à jour pour l\'année fiscale 2026, reflétant le Nouvel Accord Fiscal Bilatéral entre la Suisse et l\'Italie, les taux de cotisation AVS/LPP actuels et les barèmes d\'impôt à la source du Canton du Tessin.',
+ 'Les outils expliquent comment l’accord fiscal entre la Suisse et l’Italie, les cotisations AVS/LPP et les barèmes d’impôt à la source du Tessin concernent les frontaliers.',
  'La plateforme couvre le cycle de vie complet du frontalier : de l\'obtention du permis G ou B et l\'ouverture d\'un compte bancaire suisse, aux déclarations fiscales annuelles dans les deux pays, la planification de la retraite AVS/LPP, et la comparaison du coût de la vie des deux côtés de la frontière.',
  'Tous les calculateurs et comparateurs utilisent des données réelles et vérifiables de sources officielles suisses et italiennes — OFS, SECO, USTAT, INPS et l\'Agence des revenus italienne — pour des résultats dignes de confiance dans vos décisions financières.',
  'Les travailleurs frontaliers bénéficient des salaires élevés suisses tout en maintenant potentiellement un coût de la vie inférieur en Italie. Les facteurs financiers clés incluent les taux d\'impôt à la source, les cotisations sociales, le choix de l\'assurance maladie et les taux de change — qui varient selon votre situation personnelle et votre type de permis.',
