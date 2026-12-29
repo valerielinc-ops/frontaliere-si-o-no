@@ -140,16 +140,20 @@ describe('without the trial and in the half that stays as it is', () => {
     const shown: string[] = [];
     for (const group of [null, 'control'] as const) {
       await open(group, signedIn);
-      // The first mount of the file also loads the parts that come after the job:
-      // the page is compared only when it no longer changes.
+      // The first mount of the file also loads the parts that come after the job, and
+      // on a busy machine they come seconds later: the page is compared only when a
+      // run of checks has found it unchanged, with nothing still being saved.
       let html = '';
-      await waitFor(async () => {
+      let unchanged = 0;
+      await waitFor(() => {
         const before = html;
         html = document.body.innerHTML;
+        unchanged = html === before ? unchanged + 1 : 0;
         // Shown to a reader who has signed in, once the whole ad has arrived.
         if (signedIn) expect(document.body.textContent).toContain('CAP: 6850');
-        expect(html).toBe(before);
-      }, { ...LATE, interval: 100 });
+        expect(document.body.textContent).not.toContain('Salvataggio…');
+        expect(unchanged).toBeGreaterThanOrEqual(10);
+      }, { timeout: 20000, interval: 100 });
       expect(document.querySelector('.similar-top')).toBeNull();
       expect(box()).toBeNull();
       shown.push(html);
@@ -161,7 +165,7 @@ describe('without the trial and in the half that stays as it is', () => {
       .replace(/(?:_r_|:r)[0-9a-z]+(?:_|:)/g, 'id')
       .replace(/<p role="alert"[^>]*>[^<]*<\/p>/g, ''));
     expect(plain[1]).toBe(plain[0]);
-  });
+  }, 60000);
 
   it('keeps its own email invites', async () => {
     await open('control', true);
