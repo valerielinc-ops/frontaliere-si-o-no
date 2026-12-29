@@ -14,8 +14,12 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { renderJobBoardCommuterContext } from '../../build-plugins/shared/jobBoardCommuterContext';
-import { renderJobBoardListingDensityProse } from '../../build-plugins/shared/jobListingProse';
+import { renderJobBoardCommuterContext, renderSearchQueryIntro } from '../../build-plugins/shared/jobBoardCommuterContext';
+import {
+  renderJobBoardListingDensityProse,
+  renderListingPaginationProse,
+  renderRecencyHubProse,
+} from '../../build-plugins/shared/jobListingProse';
 
 /**
  * Strip HTML to its visible-text portion using the same heuristic Semrush
@@ -77,7 +81,7 @@ describe('renderJobBoardCommuterContext — text-to-HTML ratio', () => {
     expect(ratio(block)).toBeGreaterThan(RATIO_FLOOR_PCT);
   });
 
-  it('Locarno DE city landing: German locale carries city-specific commute data', () => {
+  it('Locarno DE city landing: German locale carries city-specific commute guidance', () => {
     const block = renderJobBoardCommuterContext({ locale: 'de', location: 'Locarno' });
     // German locale must surface methodology + commute paragraphs.
     expect(block).toContain('Locarno');
@@ -157,4 +161,48 @@ describe('renderJobBoardCommuterContext — text-to-HTML ratio', () => {
     expect(last).toContain('Azienda 30000 — Zug');
     expect(last).not.toBe(first);
   });
+});
+
+describe('listing prose factual claims', () => {
+  const unsupportedSources = /JobUp|JobScout24|Talentry|ServiceNow|BancaStato|\bBSI\b|\bATS\b/i;
+  const unsupportedFigures = /\b(?:2\s*[-–]\s*6|30\s*[-–]\s*45|5\s*[-–]\s*8)\b|\b(?:2|7(?:[.,]5)?|13|14)\s*%|\b0[.,]97\b|\b[23][’',. ](?:400|000)\b/i;
+  const unsupportedPromises = /saturi la posizione|saturates? the position|bevor die Stelle überlaufen|sature le poste|under 2 seconds|sotto i 2 secondi|unter 2 Sekunden|moins de 2 secondes|rinnovo (?:del )?permesso G (?:è )?gratuito|(?:G.permit )?renewal is free|Verlängerung ist kostenlos|renouvellement est gratuit|maggioranza dei datori|most employers|meisten Arbeitgeber|majorité des employeurs/i;
+
+  for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+    it(`uses supported copy across all listing angles and commuter scopes (${locale})`, () => {
+      const variants = [0, 1, 2].map((seed) => renderListingPaginationProse(locale, seed));
+      expect(new Set(variants).size).toBe(3);
+      for (const variant of variants) {
+        expect(extractVisibleText(variant).split(/\s+/).length).toBeGreaterThan(50);
+      }
+
+      const queryIntros = ['job0', 'job1', 'job2', 'job3', 'job6'].map((query) =>
+        renderSearchQueryIntro(locale, query, 3, [], [], 'svizzera').replaceAll(query, 'query'),
+      );
+      expect(new Set(queryIntros).size).toBe(3);
+      const blocks = [
+        ...variants,
+        renderRecencyHubProse(locale, 1),
+        renderRecencyHubProse(locale, 3),
+        renderJobBoardCommuterContext({ locale, location: 'Lugano' }),
+        renderJobBoardCommuterContext({ locale, location: 'Ticino' }),
+        renderJobBoardCommuterContext({ locale, location: 'Svizzera' }),
+        renderJobBoardListingDensityProse(locale, {
+          subject: 'Logistica',
+          location: 'Lugano',
+          resultCount: 30,
+          companyCount: 18,
+          locationCount: 7,
+        }),
+        ...queryIntros,
+      ];
+      for (const html of blocks) {
+        const copy = extractVisibleText(html);
+        expect(copy).not.toMatch(unsupportedSources);
+        expect(copy).not.toMatch(unsupportedFigures);
+        expect(copy).not.toMatch(unsupportedPromises);
+      }
+      expect(variants[0]).toContain('Job-Room');
+    });
+  }
 });

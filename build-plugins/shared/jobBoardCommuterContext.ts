@@ -14,19 +14,9 @@
  * sector- / type-specific frontaliere context, scenario walk-through, and
  * a 4-FAQ block — at the bottom of every heavy template.
  *
- * To avoid template duplication (Google penalty), the prose is parameterised
- * by city / sector / type and uses real commute data from the city table.
- * Pages that share the same city see slight variation by sector/type label
- * interpolation; pages that differ in city see different commute data and
- * different salary brackets. There is NO hidden text — all colour comes from
- * semantic tokens in `index.css` so it works in light + dark mode.
- *
- * Acceptable content kinds (per CLAUDE.md SEO playbook):
- *  - Methodology paragraph (how listings are sourced, refresh cadence)
- *  - Commuter context (city-specific TILO times, salary spread, Permit G)
- *  - FAQ block (3-5 Q&A relevant to the page)
- *  - Scenario walk-through with city-specific numbers
- *  - Cross-references to calculator / FX / health-insurance comparator
+ * The prose uses the city, sector or job type to frame practical checks.
+ * It covers listing sources, permits, tax, commuting costs and the site's
+ * calculators without assigning travel times or salaries to individual cities.
  */
 
 import {
@@ -36,94 +26,7 @@ import {
 
 export type CommuterLocale = 'it' | 'en' | 'de' | 'fr';
 
-interface CityCommuteRow {
-  /** Display name in the IT canonical form. */
-  display: string;
-  /** Distance in km from the nearest typical Italian feeder city. */
-  fromComoKm?: number;
-  fromVareseKm?: number;
-  /** TILO/auto travel time in minutes (off-peak). */
-  driveMinutes?: number;
-  trainMinutes?: number;
-  /** Indicative gross-annual CHF salary spread for skilled office roles. */
-  grossSpreadKChf?: [number, number];
-  /** Anchor industries for the city. */
-  anchors?: string[];
-  /** Italian crossings reachable in <30 min from the city. */
-  crossings?: string[];
-}
-
-const CITY_COMMUTE: Record<string, CityCommuteRow> = {
-  lugano: {
-    display: 'Lugano',
-    fromComoKm: 28,
-    fromVareseKm: 35,
-    driveMinutes: 30,
-    trainMinutes: 32,
-    grossSpreadKChf: [70, 130],
-    anchors: ['banche e wealth management', 'sanità EOC', 'università USI', 'fintech', 'farmaceutica'],
-    crossings: ['Brogeda', 'Gandria', 'Ponte Tresa'],
-  },
-  mendrisio: {
-    display: 'Mendrisio',
-    fromComoKm: 14,
-    fromVareseKm: 22,
-    driveMinutes: 15,
-    trainMinutes: 18,
-    grossSpreadKChf: [60, 105],
-    anchors: ['orologeria di lusso', 'meccanica di precisione', 'logistica e retail', 'farmaceutica'],
-    crossings: ['Chiasso-Brogeda', 'Stabio', 'Gaggiolo'],
-  },
-  chiasso: {
-    display: 'Chiasso',
-    fromComoKm: 5,
-    fromVareseKm: 28,
-    driveMinutes: 8,
-    trainMinutes: 10,
-    grossSpreadKChf: [55, 95],
-    anchors: ['logistica e dogane', 'banche', 'gestione patrimoni', 'retail'],
-    crossings: ['Chiasso-Strada', 'Brogeda', 'Pedrinate'],
-  },
-  bellinzona: {
-    display: 'Bellinzona',
-    fromComoKm: 60,
-    fromVareseKm: 70,
-    driveMinutes: 55,
-    trainMinutes: 50,
-    grossSpreadKChf: [65, 120],
-    anchors: ['amministrazione cantonale', 'sanità EOC', 'biotech IRB', 'edilizia e infrastrutture'],
-    crossings: ['Brogeda', 'Stabio'],
-  },
-  locarno: {
-    display: 'Locarno',
-    fromComoKm: 90,
-    fromVareseKm: 75,
-    driveMinutes: 75,
-    trainMinutes: 90,
-    grossSpreadKChf: [60, 110],
-    anchors: ['turismo e ospitalità', 'commercio al dettaglio', 'sanità', 'edilizia'],
-    crossings: ['Stabio', 'Ponte Tresa', 'Brogeda'],
-  },
-  stabio: {
-    display: 'Stabio',
-    fromComoKm: 22,
-    fromVareseKm: 8,
-    driveMinutes: 10,
-    trainMinutes: 14,
-    grossSpreadKChf: [60, 105],
-    anchors: ['orologeria', 'tessile e moda', 'meccanica', 'logistica'],
-    crossings: ['Stabio', 'Gaggiolo', 'Clivio'],
-  },
-};
-
-function resolveCommuteRow(location: string): CityCommuteRow | null {
-  if (!location) return null;
-  const key = location.toLowerCase().normalize('NFKD').replace(/[^a-z]/g, '');
-  for (const [k, v] of Object.entries(CITY_COMMUTE)) {
-    if (key.includes(k)) return v;
-  }
-  return null;
-}
+const TICINO_COMMUTER_CITIES = ['lugano', 'mendrisio', 'chiasso', 'bellinzona', 'locarno', 'stabio'];
 
 function escAttr(s: string): string {
   return s
@@ -152,44 +55,40 @@ interface CommuterCopy {
 
 const COPY: Record<CommuterLocale, CommuterCopy> = {
   it: {
-    methodologyH: 'Come raccogliamo le offerte e cosa garantisce questo elenco',
+    methodologyH: 'Come raccogliamo le offerte',
     commuterH: 'Vivere in Italia e lavorare in Ticino: la geografia del frontalierato',
     salaryH: 'Stipendio lordo CHF: come arrivare al netto reale',
     faqH: 'Domande frequenti dei lettori frontalieri',
     ctaH: 'Strumenti collegati per i frontalieri',
     exampleLabel: 'Esempio',
-    methodology:
-      'Le offerte di questa pagina arrivano da un crawler proprietario che ogni giorno interroga i principali ATS svizzeri (Smartrecruiters, Workday, ATS proprietari come Talentry e ServiceNow), il Job Center cantonale del Ticino, JobUp, JobScout24 e le pagine carriere dei datori di lavoro storici della piazza ticinese. Ogni annuncio passa una deduplicazione su <em>titolo normalizzato + azienda + comune</em> prima della pubblicazione, così la stessa offerta non compare due volte anche se l\'azienda la pubblica su tre portali diversi. La data visualizzata è quella di pubblicazione originale del datore di lavoro, non quella di scansione, così puoi giudicare la freschezza dell\'opportunità. Un\'offerta resta in elenco finché la troviamo aperta sul sito del datore; quando sparisce dalla fonte la togliamo.',
+    methodology: 'Raccogliamo le offerte dai siti e dalle pagine carriera dei datori di lavoro, da Job-Room della SECO e dal portale dei concorsi del Cantone Ticino. Prima di candidarti, controlla nella fonte il luogo effettivo di lavoro, la scadenza e i documenti richiesti. Se trovi offerte simili, confronta il nome del datore, il titolo e il riferimento della posizione.',
   },
   en: {
-    methodologyH: 'How we collect listings and what this page guarantees',
+    methodologyH: 'How we collect listings',
     commuterH: 'Living in Italy and working in Ticino: the cross-border geography',
     salaryH: 'CHF gross salary: how to land at real take-home',
     faqH: 'Frequent questions from cross-border readers',
     ctaH: 'Related tools for cross-border workers',
     exampleLabel: 'Example',
-    methodology:
-      'Listings on this page come from a proprietary crawler that polls the main Swiss ATS (Smartrecruiters, Workday, proprietary trackers like Talentry and ServiceNow) every day, plus the cantonal Ticino Job Center, JobUp, JobScout24 and the career pages of long-standing Ticino employers. Every listing passes a deduplication check on <em>normalised title + company + municipality</em> before publication, so the same role does not appear twice even when the employer posts it on three portals. The displayed date is the original publication date — not the crawl timestamp — so you can judge the freshness. A listing stays here for as long as we find it open on the employer\'s site; once it disappears from the source we delist it.',
+    methodology: 'We collect listings from employer websites and careers pages, SECO’s Job-Room and the Canton of Ticino’s public vacancies portal. Before applying, check the source for the actual workplace, deadline and documents required. If you find similar listings, compare the employer name, job title and vacancy reference.',
   },
   de: {
-    methodologyH: 'Wie wir Stellen sammeln und was diese Seite garantiert',
+    methodologyH: 'Wie wir Stellen sammeln',
     commuterH: 'In Italien wohnen und im Tessin arbeiten: die Grenzgänger-Geografie',
     salaryH: 'CHF-Bruttolohn: so landen Sie beim echten Netto',
     faqH: 'Häufige Fragen unserer Grenzgänger-Leser',
     ctaH: 'Verwandte Tools für Grenzgänger',
     exampleLabel: 'Beispiel',
-    methodology:
-      'Die Stellen dieser Seite stammen aus einem eigenen Crawler, der täglich die wichtigsten Schweizer ATS (Smartrecruiters, Workday, proprietäre wie Talentry und ServiceNow), das kantonale Tessiner Job Center, JobUp, JobScout24 und die Karriereseiten der etablierten Tessiner Arbeitgeber abfragt. Jeder Eintrag durchläuft eine Deduplizierung über <em>normalisierten Titel + Unternehmen + Gemeinde</em> vor der Veröffentlichung, sodass dieselbe Stelle nicht zweimal erscheint, auch wenn der Arbeitgeber sie auf drei Portalen einstellt. Das angezeigte Datum ist das Original-Veröffentlichungsdatum — nicht der Crawl-Zeitstempel — so erkennen Sie, wie aktuell die Stelle ist. Eine Stelle bleibt in der Liste, solange wir sie auf der Seite des Arbeitgebers offen finden; verschwindet sie dort, entfernen wir sie.',
+    methodology: 'Wir sammeln Stellen von Websites und Karriereseiten der Arbeitgeber, von Job-Room des SECO und vom Stellenportal des Kantons Tessin. Prüfen Sie vor der Bewerbung in der Quelle den tatsächlichen Arbeitsort, die Frist und die verlangten Unterlagen. Vergleichen Sie bei ähnlichen Inseraten Arbeitgeber, Stellenbezeichnung und Referenznummer.',
   },
   fr: {
-    methodologyH: 'Comment nous collectons les offres et ce que garantit cette page',
+    methodologyH: 'Comment nous collectons les offres',
     commuterH: 'Vivre en Italie et travailler au Tessin : la géographie du frontalier',
     salaryH: 'Salaire brut CHF : comment arriver au net réel',
     faqH: 'Questions fréquentes de nos lecteurs frontaliers',
     ctaH: 'Outils associés pour frontaliers',
     exampleLabel: 'Exemple',
-    methodology:
-      'Les offres listées proviennent d\'un crawler propriétaire qui interroge chaque jour les principaux ATS suisses (Smartrecruiters, Workday, ATS propriétaires comme Talentry et ServiceNow), le Job Center cantonal du Tessin, JobUp, JobScout24 et les pages carrières des employeurs historiques de la place tessinoise. Chaque annonce passe une déduplication sur <em>titre normalisé + entreprise + commune</em> avant publication, ainsi la même offre n\'apparaît pas deux fois même si l\'employeur la publie sur trois portails. La date affichée est la date de publication d\'origine — pas l\'horodatage du crawl — pour juger la fraîcheur. Une offre reste dans la liste tant que nous la trouvons ouverte sur le site de l\'employeur ; dès qu\'elle disparaît de la source, nous la retirons.',
+    methodology: 'Nous recueillons les offres sur les sites et les pages carrières des employeurs, sur Job-Room du SECO et sur le portail des postes mis au concours par le canton du Tessin. Avant de postuler, vérifiez à la source le lieu de travail, le délai et les pièces demandées. Si des offres se ressemblent, comparez l’employeur, l’intitulé et la référence du poste.',
   },
 };
 
@@ -202,64 +101,58 @@ const COPY: Record<CommuterLocale, CommuterCopy> = {
 export { CALC_HREF } from './calcHref';
 import { cantonAtPhrase, frenchTheCanton } from '../../services/cantonList';
 import { CALC_HREF } from './calcHref';
+import { G_PERMIT_APPLICATION_TICINO } from '../../services/crossBorderEmploymentFacts';
 // FX_HREF / HEALTH_HREF come from the shared comparatorHref SSOT (canonical,
 // curl-verified-200). Local copies had drifted to a dead orphan scheme (#1997).
 import { FX_HREF, HEALTH_HREF } from './comparatorHref';
 
-function buildMethodology(locale: CommuterLocale, nationalScope: boolean): string {
-  if (!nationalScope) return COPY[locale].methodology;
-  if (locale === 'it') return 'Le offerte di questa pagina arrivano da un crawler proprietario che ogni giorno interroga i principali ATS svizzeri (Smartrecruiters, Workday, ATS proprietari come Talentry e ServiceNow), JobUp, JobScout24 e le pagine carriere di datori di lavoro in diversi cantoni. Ogni annuncio passa una deduplicazione su <em>titolo normalizzato + azienda + comune</em> prima della pubblicazione, così la stessa offerta non compare due volte anche se l\'azienda la pubblica su più portali. La data visualizzata è quella di pubblicazione originale del datore di lavoro, non quella di scansione, e gli annunci vengono verificati periodicamente per rimuovere le posizioni chiuse.';
-  if (locale === 'en') return 'Listings on this page come from a proprietary crawler that polls the main Swiss ATS (Smartrecruiters, Workday, proprietary trackers such as Talentry and ServiceNow) every day, plus JobUp, JobScout24 and the career pages of employers across several cantons. Every listing passes a deduplication check on <em>normalised title + company + municipality</em> before publication, so the same role does not appear twice when an employer posts it on multiple portals. The displayed date is the employer\'s original publication date, not the crawl timestamp, and listings are checked periodically to remove closed positions.';
-  if (locale === 'de') return 'Die Stellen dieser Seite stammen aus einem eigenen Crawler, der täglich die wichtigsten Schweizer ATS (Smartrecruiters, Workday, proprietäre Systeme wie Talentry und ServiceNow), JobUp, JobScout24 und die Karriereseiten von Arbeitgebern in mehreren Kantonen abfragt. Jeder Eintrag durchläuft vor der Veröffentlichung eine Deduplizierung über <em>normalisierten Titel + Unternehmen + Gemeinde</em>, sodass dieselbe Stelle bei mehreren Portalen nicht doppelt erscheint. Das angezeigte Datum ist das Original-Veröffentlichungsdatum des Arbeitgebers und nicht der Crawl-Zeitstempel; geschlossene Stellen werden regelmässig entfernt.';
-  return 'Les offres de cette page proviennent d\'un crawler propriétaire qui interroge chaque jour les principaux ATS suisses (Smartrecruiters, Workday, systèmes propriétaires comme Talentry et ServiceNow), JobUp, JobScout24 et les pages carrières d\'employeurs de plusieurs cantons. Chaque annonce passe une déduplication sur <em>titre normalisé + entreprise + commune</em> avant publication, afin que la même offre n\'apparaisse pas plusieurs fois lorsqu\'un employeur la diffuse sur plusieurs portails. La date affichée est celle de publication d\'origine, pas l\'horodatage du crawl ; les postes fermés sont retirés lors des contrôles périodiques.';
+function buildMethodology(locale: CommuterLocale, includeTicinoPortal: boolean): string {
+  if (includeTicinoPortal) return COPY[locale].methodology;
+  if (locale === 'it') return 'Raccogliamo le offerte dai siti e dalle pagine carriera dei datori di lavoro in diversi cantoni e da Job-Room della SECO. Prima di candidarti, controlla nella fonte il luogo di lavoro, la scadenza e i documenti richiesti.';
+  if (locale === 'en') return 'We collect vacancies from employer websites and careers pages across several cantons and from SECO’s Job-Room. Before applying, check the source for the workplace, deadline and documents required.';
+  if (locale === 'de') return 'Wir sammeln Stellen von Websites und Karriereseiten der Arbeitgeber in mehreren Kantonen und von Job-Room des SECO. Prüfen Sie vor der Bewerbung in der Quelle den Arbeitsort, die Frist und die verlangten Unterlagen.';
+  return 'Nous recueillons les offres sur les sites et les pages carrières des employeurs de plusieurs cantons et sur Job-Room du SECO. Avant de postuler, vérifiez à la source le lieu de travail, le délai et les pièces demandées.';
 }
 
-function buildCommuterParagraph(locale: CommuterLocale, location: string, row: CityCommuteRow | null, cantonDisplay?: string | null): string {
+function buildCommuterParagraph(locale: CommuterLocale, location: string, knownCity: boolean, cantonDisplay?: string | null): string {
   const loc = location;
   const display = (cantonDisplay || '').trim();
   const isTicino = /^(ticino|tessin)$/i.test(display);
   if (display && !isTicino) {
-    if (locale === 'it') return `Chi abita in Italia e rientra almeno una volta a settimana ha bisogno del Permesso G per lavorare a ${loc}. Per i cittadini UE/AELS la distanza dal confine non conta. Dopo la firma del contratto, il datore svizzero presenta la domanda all'Ufficio della migrazione del Cantone ${display}. Procedura e tempi dipendono dal cantone, dalla categoria del richiedente e dalla documentazione. Il permesso dura cinque anni con un contratto a tempo indeterminato o superiore a un anno, altrimenti quanto il contratto. Il rinnovo non è automatico: va chiesto prima della scadenza.`;
-    if (locale === 'en') return `If you live in Italy and go home at least once a week, you need a G permit to work in ${loc}. For EU/EFTA citizens, distance from the border does not matter. After the contract is signed, the Swiss employer files the application with the migration office of the Canton of ${display}. Procedure and timing depend on the canton, applicant category and supporting documents. The permit lasts five years with an open-ended contract or one longer than a year, otherwise as long as the contract. Renewal is not automatic: you must apply before it expires.`;
-    if (locale === 'de') return `Wer in Italien wohnt und mindestens einmal pro Woche heimkehrt, braucht für eine Stelle in ${loc} die G-Bewilligung. Für EU/EFTA-Bürger spielt die Entfernung zur Grenze keine Rolle. Nach der Vertragsunterzeichnung reicht der Schweizer Arbeitgeber das Gesuch beim Migrationsamt des Kantons ${display} ein. Verfahren und Dauer hängen vom Kanton, der Kategorie der antragstellenden Person und den Unterlagen ab. Die Bewilligung gilt fünf Jahre bei unbefristetem oder über einjährigem Vertrag, sonst für die Vertragsdauer. Die Verlängerung erfolgt nicht automatisch: Sie muss vor Ablauf beantragt werden.`;
-    return `Si vous habitez en Italie et rentrez au moins une fois par semaine, il vous faut un permis G pour travailler à ${loc}. Pour les citoyens UE/AELE, la distance de la frontière ne compte pas. Après la signature du contrat, l'employeur suisse dépose la demande auprès de l'office des migrations ${cantonAtPhrase(display, 'fr')}. La procédure et les délais dépendent du canton, de la catégorie du demandeur et des documents fournis. Le permis dure cinq ans avec un contrat à durée indéterminée ou de plus d'un an, sinon autant que le contrat. Le renouvellement n'est pas automatique : il faut le demander avant l'échéance.`;
+    if (locale === 'it') return `Chi abita in Italia e rientra almeno una volta a settimana può chiedere il permesso G per lavorare a ${loc}. Per i cittadini UE/AELS può applicarsi la procedura di notifica per i contratti brevi. Se serve il permesso, dopo la firma del contratto il datore presenta la domanda all'Ufficio della migrazione del Cantone ${display}. Procedura e tempi dipendono dal cantone, dalla categoria del richiedente e dalla documentazione. Verifica durata e condizioni presso la <a href="https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri">Segreteria di Stato della migrazione</a>. Il rinnovo non è automatico: va chiesto prima della scadenza.`;
+    if (locale === 'en') return `If you live in Italy and go home at least once a week, you can apply for a G permit to work in ${loc}. For EU/EFTA citizens, short contracts may use the notification procedure. If a permit is required, the employer files the application after the contract is signed with the migration office of the Canton of ${display}. Procedure and timing depend on the canton, applicant category and supporting documents. Check the <a href="https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters">State Secretariat for Migration</a> for validity and requirements. Renewal is not automatic: you must apply before it expires.`;
+    if (locale === 'de') return `Wer in Italien wohnt und mindestens einmal pro Woche heimkehrt, kann für eine Stelle in ${loc} eine G-Bewilligung beantragen. Für EU/EFTA-Staatsangehörige kann bei kurzen Verträgen das Meldeverfahren gelten. Ist eine Bewilligung erforderlich, reicht der Arbeitgeber nach der Vertragsunterzeichnung das Gesuch beim Migrationsamt des Kantons ${display} ein. Verfahren und Dauer hängen vom Kanton, der Kategorie der antragstellenden Person und den Unterlagen ab. Prüfen Sie Gültigkeit und Voraussetzungen beim <a href="https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung">Staatssekretariat für Migration</a>. Die Verlängerung erfolgt nicht automatisch: Sie muss vor Ablauf beantragt werden.`;
+    return `Si vous habitez en Italie et rentrez au moins une fois par semaine, vous pouvez demander un permis G pour travailler à ${loc}. Pour les ressortissants UE/AELE, les contrats courts peuvent relever de la procédure d’annonce. Si un permis est nécessaire, l’employeur dépose la demande après la signature du contrat auprès de l'office des migrations ${cantonAtPhrase(display, 'fr')}. La procédure et les délais dépendent du canton, de la catégorie du demandeur et des documents fournis. Vérifiez les conditions et la durée auprès du <a href="https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere">Secrétariat d’État aux migrations</a>. Le renouvellement n'est pas automatique : il faut le demander avant l'échéance.`;
   }
-  if (!row) {
-    if (locale === 'it') return `Chi abita in Italia e rientra almeno una volta a settimana ha bisogno del Permesso G per lavorare a ${loc}. Per i cittadini UE/AELS la distanza dal confine non conta. La domanda parte dal datore svizzero, che presenta la richiesta all\'Ufficio della migrazione del Cantone Ticino dopo la firma del contratto: la prima emissione richiede 2-6 settimane. Il permesso dura cinque anni con un contratto a tempo indeterminato o superiore a un anno, altrimenti quanto il contratto. Il rinnovo non è automatico: va chiesto prima della scadenza.`;
-    if (locale === 'en') return `If you live in Italy and go home at least once a week, you need a G permit to work in ${loc}. For EU/EFTA citizens, distance from the border does not matter. The application is filed by the Swiss employer at the Ticino cantonal migration office after the contract is signed: first issuance takes 2-6 weeks. The permit lasts five years with an open-ended contract or one longer than a year, otherwise as long as the contract. Renewal is not automatic: you must apply before it expires.`;
-    if (locale === 'de') return `Wer in Italien wohnt und mindestens einmal pro Woche heimkehrt, braucht für eine Stelle in ${loc} die G-Bewilligung. Für EU/EFTA-Bürger spielt die Entfernung zur Grenze keine Rolle. Der Antrag wird vom Schweizer Arbeitgeber beim Migrationsamt des Kantons Tessin nach Vertragsunterzeichnung eingereicht: die Erstausstellung dauert 2-6 Wochen. Die Bewilligung gilt fünf Jahre bei unbefristetem oder über einjährigem Vertrag, sonst für die Vertragsdauer. Die Verlängerung erfolgt nicht automatisch: Sie muss vor Ablauf beantragt werden.`;
-    return `Si vous habitez en Italie et rentrez au moins une fois par semaine, il vous faut un permis G pour travailler à ${loc}. Pour les citoyens UE/AELE, la distance de la frontière ne compte pas. La demande est faite par l\'employeur suisse à l\'office cantonal des migrations du Tessin après la signature du contrat : la première délivrance prend 2-6 semaines. Le permis dure cinq ans avec un contrat à durée indéterminée ou de plus d\'un an, sinon autant que le contrat. Le renouvellement n\'est pas automatique : il faut le demander avant l\'échéance.`;
-  }
+  if (!knownCity) return buildOmitCommuteParagraph(locale, location, display || location);
 
-  const drive = row.driveMinutes ?? 30;
-  const train = row.trainMinutes ?? 35;
-  const fromComo = row.fromComoKm ?? 30;
-  const fromVarese = row.fromVareseKm ?? 35;
-  const crossings = (row.crossings ?? []).slice(0, 3).join(', ');
-  const anchorsList = (row.anchors ?? []).slice(0, 3).join(', ');
-
-  if (locale === 'it') {
-    return `${loc} dista ${fromComo} km da Como e ${fromVarese} km da Varese, con tempi di percorrenza in auto attorno a ${drive} minuti in fascia di morbida traffico (06:30-07:30 e 16:30-19:00 sono ore di punta) e ${train} minuti in TILO (linea Como-Chiasso-${row.display}). I valichi da considerare per chi pendola verso ${loc} sono ${crossings || 'Brogeda, Stabio, Ponte Tresa'}: l’attesa cambia da un’ora all’altra, quindi confronta l’ultima misura di ciascuno prima di partire. Il tessuto produttivo locale è ancorato a ${anchorsList || 'banche, sanità e servizi'}: chi lavora in questi settori a ${loc} si muove dentro un mercato denso, con ricambio frequente di posizioni e CCL settoriali ben strutturati. ${buildOmitCommuteParagraph(locale, 'Ticino')}`;
-  }
-  if (locale === 'en') {
-    return `${loc} is ${fromComo} km from Como and ${fromVarese} km from Varese, with off-peak driving time around ${drive} minutes (peaks 06:30-07:30 and 16:30-19:00) and ${train} minutes by TILO regional train (Como-Chiasso-${row.display} line). The crossings to consider for ${loc}-bound commuters are ${crossings || 'Brogeda, Stabio, Ponte Tresa'}: the wait changes from one hour to the next, so compare the latest reading of each before you leave. The local economy is anchored in ${anchorsList || 'banking, healthcare and services'}: workers in these sectors find a deep market with frequent role rotation and well-structured collective agreements. ${buildOmitCommuteParagraph(locale, 'Ticino')}`;
-  }
-  if (locale === 'de') {
-    return `${loc} liegt ${fromComo} km von Como und ${fromVarese} km von Varese entfernt, mit Fahrzeiten von rund ${drive} Minuten ausserhalb der Stosszeiten (Spitzen 06:30-07:30 und 16:30-19:00) und ${train} Minuten mit der TILO-Regionalbahn (Linie Como-Chiasso-${row.display}). Für Pendler nach ${loc} kommen folgende Übergänge infrage: ${crossings || 'Brogeda, Stabio, Ponte Tresa'}. Die Wartezeit ändert sich von Stunde zu Stunde, vergleichen Sie also vor der Abfahrt den letzten Messwert. Die lokale Wirtschaft ruht auf ${anchorsList || 'Banken, Gesundheitswesen und Dienstleistungen'}: in diesen Sektoren finden Beschäftigte einen dichten Markt mit häufiger Rollenrotation und gut strukturierten GAV. ${buildOmitCommuteParagraph(locale, 'Ticino')}`;
-  }
-  return `${loc} se trouve à ${fromComo} km de Côme et ${fromVarese} km de Varèse, avec un temps de trajet en voiture d\'environ ${drive} minutes hors pointe (pointes 06:30-07:30 et 16:30-19:00) et ${train} minutes en train régional TILO (ligne Côme-Chiasso-${row.display}). Les passages à envisager pour les frontaliers vers ${loc} sont ${crossings || 'Brogeda, Stabio, Ponte Tresa'} : l’attente change d’une heure à l’autre, comparez donc la dernière mesure de chacun avant de partir. L\'économie locale s\'appuie sur ${anchorsList || 'banques, santé et services'} : dans ces secteurs, les travailleurs trouvent un marché dense avec rotation fréquente et conventions collectives bien structurées. ${buildOmitCommuteParagraph(locale, 'Ticino')}`;
+  const commute: Record<CommuterLocale, string> = {
+    it: `Per un posto a ${escAttr(loc)}, chiedi l’indirizzo preciso prima di confrontare auto e mezzi pubblici. Controlla il percorso agli orari dei turni, compresi l’ultimo tratto a piedi e le possibilità di rientro. Se vai in auto, verifica parcheggio e valico lungo l’itinerario effettivo.`,
+    en: `For a job in ${escAttr(loc)}, ask for the exact address before comparing driving and public transport. Check the route at shift times, including the final walk and how you would get home. If you drive, check parking and the crossing on the route you would use.`,
+    de: `Fragen Sie bei einer Stelle in ${escAttr(loc)} nach der genauen Adresse, bevor Sie Auto und ÖV vergleichen. Prüfen Sie den Weg zu den Schichtzeiten, auch den letzten Fussweg und die Rückfahrt. Wenn Sie fahren, prüfen Sie Parkmöglichkeiten und Grenzübergang auf Ihrer tatsächlichen Route.`,
+    fr: `Pour un poste à ${escAttr(loc)}, demandez l’adresse exacte avant de comparer la voiture et les transports publics. Vérifiez le trajet aux horaires de travail, y compris le dernier tronçon à pied et les possibilités de retour. En voiture, vérifiez le stationnement et le passage à la frontière sur votre itinéraire.`,
+  };
+  return `${commute[locale]} ${buildOmitCommuteParagraph(locale, 'Ticino')}`;
 }
 
 /** Canton-wide listing context: permit rules and tax status are distinct. */
-function buildOmitCommuteParagraph(locale: CommuterLocale, location: string): string {
-  const isTicino = /^(ticino|tessin)$/i.test(location.trim());
+function buildOmitCommuteParagraph(locale: CommuterLocale, location: string, cantonDisplay = location): string {
+  const isTicino = /^(ticino|tessin)$/i.test(cantonDisplay.trim());
   const country = { it: 'Svizzera', en: 'Switzerland', de: 'Schweiz', fr: 'Suisse' };
-  const scope = escAttr(CH_REGION_NAMES.has(location.trim()) ? country[locale] : isTicino && locale === 'de' ? 'Tessin' : location.trim());
-  const source = '<a href="https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/">SPOP Ticino</a>';
-  if (locale === 'it') return `Le offerte riguardano ${scope}. Il permesso G consente di lavorare sul territorio svizzero mantenendo la residenza principale all’estero e rientrando almeno settimanalmente. La fascia dei 20 km è un requisito fiscale dell’accordo, non una condizione generale del permesso G UE/AELS. ${isTicino ? 'In Ticino rilascio e rinnovo per cittadini UE/AELS maggiorenni costano CHF 75; altre categorie e pratiche hanno tariffe diverse.' : 'Costi, procedura e scadenza dipendono dal cantone e dalla categoria del richiedente; il permesso non è generalmente gratuito.'} Presenta la domanda prima di iniziare l’attività e verifica la scadenza riportata sul permesso. Fonte per il Ticino: ${source}.`;
-  if (locale === 'en') return `These listings concern ${scope}. A G permit covers work in Switzerland while keeping a main residence abroad and returning at least weekly. The 20 km border zone is a treaty tax condition, not a general EU/EFTA G-permit requirement. ${isTicino ? 'In Ticino, issuance and renewal for adult EU/EFTA nationals cost CHF 75; other categories and procedures have different fees.' : 'Fees, procedures and expiry depend on the canton and applicant category; the permit is not generally free.'} Apply before starting work and check the expiry shown on the permit. Source for Ticino: ${source}.`;
-  if (locale === 'de') return `Die Angebote betreffen ${scope}. Die G-Bewilligung ermöglicht Arbeit in der Schweiz bei Hauptwohnsitz im Ausland und mindestens wöchentlicher Rückkehr. Die 20-km-Grenzzone ist eine steuerliche Abkommensbedingung, keine allgemeine Voraussetzung der G-Bewilligung EU/EFTA. ${isTicino ? 'Im Tessin kosten Erteilung und Verlängerung für volljährige EU/EFTA-Angehörige CHF 75; andere Kategorien und Verfahren haben andere Gebühren.' : 'Gebühren, Verfahren und Ablauf hängen vom Kanton und der Kategorie ab; die Bewilligung ist nicht generell kostenlos.'} Stellen Sie den Antrag vor Arbeitsbeginn und beachten Sie das Ablaufdatum. Quelle für das Tessin: ${source}.`;
-  return `Les offres concernent ${scope}. Le permis G permet de travailler en Suisse avec résidence principale à l’étranger et retour au moins hebdomadaire. La zone de 20 km est une condition fiscale de l’accord, non une condition générale du permis G UE/AELE. ${isTicino ? 'Au Tessin, délivrance et renouvellement pour majeurs UE/AELE coûtent CHF 75; les autres catégories et démarches ont des tarifs différents.' : 'Les frais, démarches et échéances dépendent du canton et de la catégorie; le permis n’est pas généralement gratuit.'} Déposez la demande avant de commencer l’activité et vérifiez l’échéance du permis. Source pour le Tessin: ${source}.`;
+  const scope = escAttr(CH_REGION_NAMES.has(location.trim()) ? country[locale] : TI_REGION_NAMES.has(location.trim()) && locale === 'de' ? 'Tessin' : location.trim());
+  const application = {
+    it: 'Per i contratti brevi UE/AELS può bastare la notifica. Se serve il permesso, segui la procedura cantonale.',
+    en: 'Short EU/EFTA contracts may qualify for notification. If you need a permit, follow the cantonal procedure.',
+    de: 'Für kurze Verträge von EU/EFTA-Angehörigen kann die Meldung genügen. Falls eine Bewilligung nötig ist, gilt das kantonale Verfahren.',
+    fr: 'Pour les contrats courts UE/AELE, une annonce peut suffire. Si un permis est requis, suivez la procédure cantonale.',
+  }[locale];
+  const ticinoApplication = isTicino
+    ? ` ${escAttr(G_PERMIT_APPLICATION_TICINO[locale])} <a href="https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/">SPOP Ticino</a>.`
+    : '';
+  if (locale === 'it') return `Le offerte riguardano ${scope}. Il permesso G consente di lavorare sul territorio svizzero mantenendo la residenza principale all’estero e rientrando almeno settimanalmente. La fascia dei 20 km è un requisito fiscale dell’accordo, non una condizione generale del permesso G UE/AELS. ${isTicino ? 'In Ticino rilascio e rinnovo per cittadini UE/AELS maggiorenni costano CHF 75; altre categorie e pratiche hanno tariffe diverse.' : 'Costi, procedura e scadenza dipendono dal cantone e dalla categoria del richiedente.'} ${application}${ticinoApplication}`;
+  if (locale === 'en') return `These listings concern ${scope}. A G permit covers work in Switzerland while keeping a main residence abroad and returning at least weekly. The 20 km border zone is a treaty tax condition, not a general EU/EFTA G-permit requirement. ${isTicino ? 'In Ticino, issuance and renewal for adult EU/EFTA nationals cost CHF 75; other categories and procedures have different fees.' : 'Fees, procedures and expiry depend on the canton and applicant category.'} ${application}${ticinoApplication}`;
+  if (locale === 'de') return `Die Angebote betreffen ${scope}. Die G-Bewilligung ermöglicht Arbeit in der Schweiz bei Hauptwohnsitz im Ausland und mindestens wöchentlicher Rückkehr. Die 20-km-Grenzzone ist eine steuerliche Abkommensbedingung, keine allgemeine Voraussetzung der G-Bewilligung EU/EFTA. ${isTicino ? 'Im Tessin kosten Erteilung und Verlängerung für volljährige EU/EFTA-Angehörige CHF 75; andere Kategorien und Verfahren haben andere Gebühren.' : 'Gebühren, Verfahren und Ablauf hängen vom Kanton und der Kategorie ab.'} ${application}${ticinoApplication}`;
+  return `Les offres concernent ${scope}. Le permis G permet de travailler en Suisse avec résidence principale à l’étranger et retour au moins hebdomadaire. La zone de 20 km est une condition fiscale de l’accord, non une condition générale du permis G UE/AELE. ${isTicino ? 'Au Tessin, délivrance et renouvellement pour majeurs UE/AELE coûtent CHF 75; les autres catégories et démarches ont des tarifs différents.' : 'Les frais, démarches et échéances dépendent du canton et de la catégorie.'} ${application}${ticinoApplication}`;
 }
 
 function buildSalaryParagraph(locale: CommuterLocale): string {
@@ -273,39 +166,14 @@ function buildSalaryParagraph(locale: CommuterLocale): string {
   return `${escAttr(copy[locale])} <a href="${source}">ESTV / AFC</a>`;
 }
 
-function buildScenarioCallout(locale: CommuterLocale, location: string, row: CityCommuteRow | null, nationalScope = false): string {
-  const grossK = row?.grossSpreadKChf ? Math.round((row.grossSpreadKChf[0] + row.grossSpreadKChf[1]) / 2) : 80;
-  const grossMonthly = Math.round((grossK * 1000) / 13);
-  const sourceTaxPct = 13;
-  const sourceTax = Math.round((grossMonthly * sourceTaxPct) / 100);
-  const avs = Math.round(grossMonthly * 0.053);
-  const lpp = Math.round(grossMonthly * 0.07);
-  const netCh = grossMonthly - sourceTax - avs - lpp;
-  const netEur = Math.round(netCh * 0.97);
-
-  const example = COPY[locale].exampleLabel;
-  if (nationalScope) {
-    if (locale === 'it') {
-      return `<strong>${example}</strong>: un candidato con un\'offerta in Svizzera di CHF ${grossMonthly.toLocaleString('it-CH')} lordi mensili (CHF ${grossK}\'000 lordi annui su 13 mensilità). In questa simulazione l\'imposta alla fonte è ipotizzata al ${sourceTaxPct} % (~CHF ${sourceTax.toLocaleString('it-CH')}), con AVS-AI-IPG 5,3 % (~CHF ${avs.toLocaleString('it-CH')}) e LPP ~7 % (~CHF ${lpp.toLocaleString('it-CH')}). Netto svizzero indicativo ~CHF ${netCh.toLocaleString('it-CH')}/mese, pari a ~EUR ${netEur.toLocaleString('it-CH')} con cambio 0,97. L\'aliquota effettiva e il calcolo italiano cambiano in base al cantone, al regime fiscale e ai dati personali: il calcolatore Frontaliere Ticino confronta questi scenari e mostra il netto stimato.`;
-    }
-    if (locale === 'en') {
-      return `<strong>${example}</strong>: a candidate with a CHF ${grossMonthly.toLocaleString('en-CH')} gross monthly offer in Switzerland (CHF ${grossK},000 gross/year over 13 months). This illustration assumes ${sourceTaxPct} % withholding tax (~CHF ${sourceTax.toLocaleString('en-CH')}), AVS-AI-IPG at 5.3 % (~CHF ${avs.toLocaleString('en-CH')}) and LPP at about 7 % (~CHF ${lpp.toLocaleString('en-CH')}). Indicative Swiss net: ~CHF ${netCh.toLocaleString('en-CH')}/month, or ~EUR ${netEur.toLocaleString('en-CH')} at 0.97. The effective rate and Italian calculation change with canton, tax regime and personal details; the Frontaliere Ticino calculator compares these scenarios and estimates take-home.`;
-    }
-    if (locale === 'de') {
-      return `<strong>${example}</strong>: eine Person mit einem Bruttoangebot von CHF ${grossMonthly.toLocaleString('de-CH')} pro Monat in der Schweiz (CHF ${grossK}\'000 Brutto/Jahr auf 13 Monatslöhnen). Diese Veranschaulichung nimmt ${sourceTaxPct} % Quellensteuer (~CHF ${sourceTax.toLocaleString('de-CH')}), AHV-IV-EO 5,3 % (~CHF ${avs.toLocaleString('de-CH')}) und BVG rund 7 % (~CHF ${lpp.toLocaleString('de-CH')}) an. Indikatives Schweizer Netto: ~CHF ${netCh.toLocaleString('de-CH')} pro Monat bzw. ~EUR ${netEur.toLocaleString('de-CH')} bei einem Kurs von 0,97. Der effektive Satz und die italienische Berechnung ändern sich je nach Kanton, Steuerregime und persönlichen Daten; der Frontaliere-Ticino-Rechner vergleicht diese Szenarien.`;
-    }
-    return `<strong>${example}</strong> : une personne avec une offre brute de CHF ${grossMonthly.toLocaleString('fr-CH')} par mois en Suisse (CHF ${grossK} 000 brut/an sur 13 mois). Cette illustration suppose ${sourceTaxPct} % d\'impôt à la source (~CHF ${sourceTax.toLocaleString('fr-CH')}), AVS-AI-APG 5,3 % (~CHF ${avs.toLocaleString('fr-CH')}) et LPP ~7 % (~CHF ${lpp.toLocaleString('fr-CH')}). Net suisse indicatif : ~CHF ${netCh.toLocaleString('fr-CH')}/mois, soit ~EUR ${netEur.toLocaleString('fr-CH')} au taux de 0,97. Le taux effectif et le calcul italien varient selon le canton, le régime fiscal et les données personnelles ; le calculateur Frontaliere Ticino compare ces scénarios.`;
-  }
-  if (locale === 'it') {
-    return `<strong>${example}</strong>: un quadro con offerta CHF ${grossMonthly.toLocaleString('it-CH')} lordi mensili a ${location} (CHF ${grossK}\'000 lordi annui su 13 mensilità). Imposta alla fonte ~${sourceTaxPct} % (~CHF ${sourceTax.toLocaleString('it-CH')}), AVS-AI-IPG 5,3 % (~CHF ${avs.toLocaleString('it-CH')}), LPP ~7 % (~CHF ${lpp.toLocaleString('it-CH')}). Netto svizzero ~CHF ${netCh.toLocaleString('it-CH')}/mese. Cambio EUR a 0,97 → ~EUR ${netEur.toLocaleString('it-CH')}. La compensazione fiscale tra Stati non è un rimborso al lavoratore; l’eventuale imposta italiana dipende dal regime applicabile. Il calcolatore Frontaliere Ticino integra entrambi i regimi (vecchio e nuovo accordo) e mostra il netto effettivo.`;
-  }
-  if (locale === 'en') {
-    return `<strong>${example}</strong>: a manager with a CHF ${grossMonthly.toLocaleString('en-CH')} gross monthly offer in ${location} (CHF ${grossK},000 gross/year over 13 months). Source tax ~${sourceTaxPct} % (~CHF ${sourceTax.toLocaleString('en-CH')}), AVS-AI-IPG 5.3 % (~CHF ${avs.toLocaleString('en-CH')}), LPP ~7 % (~CHF ${lpp.toLocaleString('en-CH')}). Swiss net ~CHF ${netCh.toLocaleString('en-CH')}/month. EUR rate at 0.97 → ~EUR ${netEur.toLocaleString('en-CH')}. The fiscal compensation between states is not a worker refund; any Italian tax depends on the applicable regime. The Frontaliere Ticino calculator handles both regimes (old + new agreement) and shows the effective net.`;
-  }
-  if (locale === 'de') {
-    return `<strong>${example}</strong>: eine Kaderstelle mit Bruttoangebot CHF ${grossMonthly.toLocaleString('de-CH')} pro Monat in ${location} (CHF ${grossK}\'000 Brutto/Jahr auf 13 Monatslöhnen). Quellensteuer ~${sourceTaxPct} % (~CHF ${sourceTax.toLocaleString('de-CH')}), AHV-IV-EO 5,3 % (~CHF ${avs.toLocaleString('de-CH')}), BVG ~7 % (~CHF ${lpp.toLocaleString('de-CH')}). Schweizer Netto ~CHF ${netCh.toLocaleString('de-CH')}/Monat. EUR-Kurs 0,97 → ~EUR ${netEur.toLocaleString('de-CH')}. Der staatliche Finanzausgleich ist keine Erstattung an Arbeitnehmer; eine italienische Steuer hängt vom geltenden Regime ab. Der Frontaliere-Ticino-Rechner deckt beide Regime ab (altes + neues Abkommen).`;
-  }
-  return `<strong>${example}</strong> : un cadre avec offre brute CHF ${grossMonthly.toLocaleString('fr-CH')} par mois à ${location} (CHF ${grossK} 000 brut/an sur 13 mois). Impôt à la source ~${sourceTaxPct} % (~CHF ${sourceTax.toLocaleString('fr-CH')}), AVS-AI-APG 5,3 % (~CHF ${avs.toLocaleString('fr-CH')}), LPP ~7 % (~CHF ${lpp.toLocaleString('fr-CH')}). Net suisse ~CHF ${netCh.toLocaleString('fr-CH')}/mois. Taux EUR à 0,97 → ~EUR ${netEur.toLocaleString('fr-CH')}. La compensation fiscale entre États n’est pas un remboursement au travailleur; l’impôt italien éventuel dépend du régime applicable. Le calculateur Frontaliere Ticino couvre les deux régimes (ancien + nouvel accord).`;
+function buildScenarioCallout(locale: CommuterLocale): string {
+  const copy: Record<CommuterLocale, string> = {
+    it: 'Se confronti un’offerta mensile con una annuale, chiedi a entrambi i datori il lordo annuo fisso e i giorni di presenza in sede. Usa il calcolatore per stimare il netto, poi confronta separatamente il costo effettivo di ogni tragitto. Se cambi franchi in euro per le spese in Italia, considera anche il tasso e le commissioni della conversione.',
+    en: 'If you are comparing a monthly offer with an annual one, ask both employers for fixed annual gross pay and the days you would work on site. Estimate take-home pay with the calculator, then compare actual travel costs separately. If you convert francs to euros for expenses in Italy, include the exchange rate and any conversion fees.',
+    de: 'Wenn Sie ein Monatsangebot mit einem Jahresangebot vergleichen, fragen Sie beide Arbeitgeber nach dem festen Jahresbrutto und den Präsenztagen. Schätzen Sie das Netto mit dem Rechner und vergleichen Sie die tatsächlichen Fahrtkosten separat. Wenn Sie Franken für Ausgaben in Italien in Euro wechseln, berücksichtigen Sie Wechselkurs und Gebühren.',
+    fr: 'Pour comparer un salaire mensuel et un salaire annuel, demandez aux deux employeurs le brut annuel fixe et les jours de présence. Estimez le net avec le calculateur, puis comparez séparément les frais de trajet réels. Si vous changez des francs en euros pour vos dépenses en Italie, tenez compte du taux de change et des frais.',
+  };
+  return `<strong>${COPY[locale].exampleLabel}</strong> ${copy[locale]}`;
 }
 
 // Region-scoped `location` values (whole canton / all of Switzerland).
@@ -332,7 +200,7 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
     return [
       {
         q: `Quanti giorni a settimana posso lavorare da remoto restando frontaliere?`,
-        a: `Per i frontalieri fiscali Italia–Svizzera, fino al 25% del tempo di lavoro da casa mantiene il trattamento fiscale previsto dall’accordo. La previdenza segue regole distinte: tra il 25% e il 49,9% la copertura svizzera può continuare se si applica la deroga multilaterale e il datore richiede il certificato A1. Concorda quota e adempimenti con HR. <a href="https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Regole fiscali</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">assicurazioni sociali</a>.`,
+        a: `Per i frontalieri fiscali Italia–Svizzera, fino al 25% del tempo di lavoro da casa mantiene il trattamento fiscale previsto dall’accordo. La previdenza segue regole distinte: tra il 25% e il 49,9% la copertura svizzera può continuare se si applica la deroga multilaterale e il datore richiede il certificato A1. Concorda quota e adempimenti con HR. <a href="https://www.sif.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Regole fiscali</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">assicurazioni sociali</a>.`,
       },
       {
         q: nationalScope ? 'La zona di frontiera è uguale in tutta la Svizzera?' : `Per ${location} esiste una zona di frontiera diversa rispetto al resto della Svizzera?`,
@@ -354,7 +222,7 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
     return [
       {
         q: `How many days a week can I work remotely while keeping cross-border status?`,
-        a: `For Italy–Switzerland tax frontier workers, home working up to 25% of working time preserves the agreement’s tax treatment. Social insurance has separate rules: between 25% and 49.9%, Swiss coverage may continue under the multilateral exemption if its conditions are met and the employer requests an A1 certificate. Agree the share and formalities with HR. <a href="https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Tax rules</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">social insurance</a>.`,
+        a: `For Italy–Switzerland tax frontier workers, home working up to 25% of working time preserves the agreement’s tax treatment. Social insurance has separate rules: between 25% and 49.9%, Swiss coverage may continue under the multilateral exemption if its conditions are met and the employer requests an A1 certificate. Agree the share and formalities with HR. <a href="https://www.sif.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Tax rules</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">social insurance</a>.`,
       },
       {
         q: nationalScope ? 'Is the border zone the same across Switzerland?' : `Does ${location} have a different border zone than the rest of Switzerland?`,
@@ -376,7 +244,7 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
     return [
       {
         q: `Wie viele Tage pro Woche kann ich als Grenzgänger im Homeoffice arbeiten?`,
-        a: `Für steuerliche Grenzgänger zwischen Italien und der Schweiz bleibt die Besteuerung nach dem Abkommen bei bis zu 25% Homeoffice erhalten. Für Sozialversicherungen gelten andere Regeln: Bei 25% bis 49,9% kann die Schweizer Versicherung unter den Voraussetzungen der multilateralen Ausnahme weitergelten; der Arbeitgeber muss eine A1-Bescheinigung beantragen. Anteil und Formalitäten mit HR klären. <a href="https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Steuerregeln</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">Sozialversicherungen</a>.`,
+        a: `Für steuerliche Grenzgänger zwischen Italien und der Schweiz bleibt die Besteuerung nach dem Abkommen bei bis zu 25% Homeoffice erhalten. Für Sozialversicherungen gelten andere Regeln: Bei 25% bis 49,9% kann die Schweizer Versicherung unter den Voraussetzungen der multilateralen Ausnahme weitergelten; der Arbeitgeber muss eine A1-Bescheinigung beantragen. Anteil und Formalitäten mit HR klären. <a href="https://www.sif.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Steuerregeln</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">Sozialversicherungen</a>.`,
       },
       {
         q: nationalScope ? 'Gilt die Grenzzone in der ganzen Schweiz gleich?' : `Hat ${location} eine andere Grenzzone als der Rest der Schweiz?`,
@@ -397,7 +265,7 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
   return [
     {
       q: `Combien de jours par semaine puis-je télétravailler en gardant le statut de frontalier ?`,
-      a: `Pour les frontaliers fiscaux Italie–Suisse, le télétravail à domicile jusqu’à 25% du temps de travail préserve le traitement fiscal de l’accord. Les assurances sociales suivent des règles distinctes : entre 25% et 49,9%, la couverture suisse peut continuer si les conditions de la dérogation multilatérale sont remplies et si l’employeur demande une attestation A1. Convenir de la part et des formalités avec les RH. <a href="https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Règles fiscales</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">assurances sociales</a>.`,
+      a: `Pour les frontaliers fiscaux Italie–Suisse, le télétravail à domicile jusqu’à 25% du temps de travail préserve le traitement fiscal de l’accord. Les assurances sociales suivent des règles distinctes : entre 25% et 49,9%, la couverture suisse peut continuer si les conditions de la dérogation multilatérale sont remplies et si l’employeur demande une attestation A1. Convenir de la part et des formalités avec les RH. <a href="https://www.sif.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">Règles fiscales</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">assurances sociales</a>.`,
     },
     {
       q: nationalScope ? 'La zone frontalière est-elle identique dans toute la Suisse ?' : `${location} a-t-il une zone frontalière différente du reste de la Suisse ?`,
@@ -616,7 +484,7 @@ export function renderJobBoardCommuterContext(
     cantonSlot = null,
     cantonEntityName = null,
   } = opts;
-  const row = omitCommute ? null : resolveCommuteRow(location);
+  const knownCity = !omitCommute && isKnownTicinoCommuterCity(location);
   const copy = COPY[locale];
   const nationalScope = isSwitzerlandLocation(location);
   const isTicinoCanton = /^(ticino|tessin)$/i.test((cantonDisplay || '').trim());
@@ -649,10 +517,10 @@ export function renderJobBoardCommuterContext(
     : copy.salaryH;
 
   const commuterParagraph = omitCommute
-    ? buildOmitCommuteParagraph(locale, location)
-    : buildCommuterParagraph(locale, location, row, cantonDisplay);
+    ? buildOmitCommuteParagraph(locale, location, cantonDisplay?.trim() || location)
+    : buildCommuterParagraph(locale, location, knownCity, cantonDisplay);
   const salaryParagraph = buildSalaryParagraph(locale);
-  const scenarioCallout = buildScenarioCallout(locale, location, row, nationalScope);
+  const scenarioCallout = buildScenarioCallout(locale);
   const faq = buildCantonAwareFaq(locale, location, sectorOrType, isRegionLocation(location, cantonDisplay), nationalScope, cantonDisplay);
   const crossLinks = buildCrossLinks(locale);
 
@@ -689,7 +557,7 @@ export function renderJobBoardCommuterContext(
 
   const html = `<section class="job-board-commuter-context s-A_RnbE">
   <h2 class="s-1kjxOy">${escAttr(copy.methodologyH)}</h2>
-  <p class="s-clIDbe">${buildMethodology(locale, nationalScope)}</p>
+  <p class="s-clIDbe">${buildMethodology(locale, !nationalScope && (!cantonDisplay?.trim() || isTicinoCanton))}</p>
   <h2 class="s-1kjxOy">${escAttr(commuterH)}</h2>
   <p class="s-clIDbe">${commuterParagraph}</p>
   <h2 class="s-1kjxOy">${escAttr(salaryH)}</h2>
@@ -707,12 +575,13 @@ ${cantonBlock}
 
 /**
  * Public lookup: does the helper recognise this location as a Ticino city
- * with commute data? Used by callers that want to choose between the
+ * with city-specific commute guidance? Used by callers that want to choose between the
  * city-aware path (`location: <City>`) and the general-Ticino fallback
  * (`location: 'Ticino', omitCommute: true`).
  */
 export function isKnownTicinoCommuterCity(location: string): boolean {
-  return resolveCommuteRow(location) !== null;
+  const key = location.toLowerCase().normalize('NFKD').replace(/[^a-z]/g, '');
+  return TICINO_COMMUTER_CITIES.some((city) => key.includes(city));
 }
 
 /**
@@ -764,58 +633,46 @@ export function renderSearchQueryIntro(
 
   if (locale === 'it') {
     const regIn = scope === 'svizzera' ? 'in Svizzera' : 'in Ticino';
-    const employersTail = scope === 'svizzera'
-      ? 'aziende svizzere e dai principali ATS attivi sul territorio nazionale'
-      : 'aziende ticinesi e dai principali ATS svizzeri attivi nel cantone';
     const intro = angle === 0
       ? `Questa pagina raccoglie le offerte attive ${regIn} legate alla ricerca <strong>"${escAttr(safeQ)}"</strong>: i ${matchCount} annunci qui sotto sono filtrati dal nostro indice di posizioni aperte e ordinati per data di pubblicazione, dalla più recente alla più vecchia.`
       : angle === 1
-      ? `Stai cercando <strong>"${escAttr(safeQ)}"</strong> ${regIn}. Abbiamo indicizzato ${matchCount} posizioni aperte che corrispondono a questa query, raccolte dai portali carriera delle ${employersTail}.`
-      : `Le ${matchCount} offerte raggruppate in questa pagina rispondono alla ricerca <strong>"${escAttr(safeQ)}"</strong>: sono filtrate dal nostro feed proprietario aggiornato ogni giorno e mostrano solo posizioni la cui scadenza non è ancora trascorsa.`;
+      ? `Stai cercando <strong>"${escAttr(safeQ)}"</strong> ${regIn}. Abbiamo indicizzato ${matchCount} posizioni aperte che corrispondono a questa query, raccolte anche dai siti e dalle pagine carriera dei datori di lavoro.`
+      : `Le ${matchCount} offerte raggruppate in questa pagina rispondono alla ricerca <strong>"${escAttr(safeQ)}"</strong>: verifica nella fonte indicata le istruzioni e la scadenza prima di candidarti.`;
     const context = `${hasCompanies ? `Tra i datori di lavoro che assumono per "${escAttr(safeQ)}" trovi ${topCompanies}. ` : ''}${hasLocations ? `Le località ricorrenti negli annunci sono ${topLocations}: tieni conto di tempi di pendolarismo e tipologia di valico (Brogeda, Stabio, Ponte Tresa) prima di scegliere un\'opportunità rispetto a un\'altra. ` : ''}${buildOmitCommuteParagraph(locale, scope === 'ticino' ? 'Ticino' : 'Svizzera')}`;
-    const valueProp = `Sotto ogni annuncio trovi un link diretto alla pagina ufficiale di candidatura: non chiediamo registrazione, non intermediamo CV. Se vuoi confrontare il lordo CHF con il netto reale per la tua situazione (zona di frontiera vs Permesso B, vecchio vs nuovo accordo fiscale Italia-Svizzera 2024, presenza di figli a carico, telelavoro fino al 25 %), apri il calcolatore Frontaliere Ticino dal menu in alto: in 30 secondi ottieni la cifra netta mensile in CHF e in EUR.`;
+    const valueProp = `Prima di candidarti, verifica la fonte e il luogo di lavoro. Per confrontare il lordo in CHF con una stima del netto per la tua situazione, apri il calcolatore Frontaliere Ticino.`;
     return `<p class="s-clIDbe">${intro}</p>\n<p class="s-clIDbe">${context}</p>\n<p class="s-clIDbe">${valueProp}</p>`;
   }
   if (locale === 'en') {
     const openings = scope === 'svizzera' ? 'openings across Switzerland' : 'Ticino openings';
     const regIn = scope === 'svizzera' ? 'across Switzerland' : 'in Ticino';
-    const employersTail = scope === 'svizzera'
-      ? 'Swiss employers\' career portals and the main Swiss ATS active nationwide'
-      : 'Ticino employers\' career portals and the main Swiss ATS active in the canton';
     const intro = angle === 0
       ? `This page lists active ${openings} tied to the search <strong>"${escAttr(safeQ)}"</strong>: the ${matchCount} listings below are filtered from our open-position index and sorted from newest to oldest.`
       : angle === 1
-      ? `You are looking for <strong>"${escAttr(safeQ)}"</strong> ${regIn}. We indexed ${matchCount} active positions matching this query, collected from ${employersTail}.`
-      : `The ${matchCount} listings grouped on this page answer the search <strong>"${escAttr(safeQ)}"</strong>: filtered from our proprietary feed updated every day, showing only positions whose deadline has not passed.`;
+      ? `You are looking for <strong>"${escAttr(safeQ)}"</strong> ${regIn}. We indexed ${matchCount} active positions matching this query, collected from sources including employer websites and careers pages.`
+      : `The ${matchCount} listings grouped on this page answer the search <strong>"${escAttr(safeQ)}"</strong>: check application instructions and deadlines at the listed source.`;
     const context = `${hasCompanies ? `Employers hiring for "${escAttr(safeQ)}" include ${topCompanies}. ` : ''}${hasLocations ? `Recurring locations are ${topLocations}: factor in commute time and crossing type (Brogeda, Stabio, Ponte Tresa) before picking one opportunity over another. ` : ''}${buildOmitCommuteParagraph(locale, scope === 'ticino' ? 'Ticino' : 'Svizzera')}`;
-    const valueProp = `Each listing links directly to the official application page: we never require registration and never intermediate CVs. To compare the CHF gross with real take-home for your specific situation (border zone vs Permit B, old vs new 2024 Italy-Switzerland fiscal agreement, dependent children, teleworking up to 25 %), open the Frontaliere Ticino calculator from the top menu: in 30 seconds you get the monthly net in CHF and EUR.`;
+    const valueProp = `Before applying, check the source and workplace. To compare gross pay in CHF with an estimate of your take-home pay, use the Frontaliere Ticino calculator.`;
     return `<p class="s-clIDbe">${intro}</p>\n<p class="s-clIDbe">${context}</p>\n<p class="s-clIDbe">${valueProp}</p>`;
   }
   if (locale === 'de') {
     const regIn = scope === 'svizzera' ? 'in der Schweiz' : 'im Tessin';
-    const employersTail = scope === 'svizzera'
-      ? 'Karriereportalen Schweizer Arbeitgeber und den wichtigsten landesweit aktiven Schweizer ATS'
-      : 'Karriereportalen der Tessiner Arbeitgeber und den wichtigsten Schweizer ATS im Kanton';
     const intro = angle === 0
       ? `Diese Seite sammelt aktive Stellen ${regIn} zur Suche <strong>"${escAttr(safeQ)}"</strong>: die ${matchCount} Anzeigen unten stammen aus unserem Index offener Positionen, sortiert nach Veröffentlichungsdatum von neu nach alt.`
       : angle === 1
-      ? `Sie suchen <strong>"${escAttr(safeQ)}"</strong> ${regIn}. Wir haben ${matchCount} aktive Stellen indexiert, die auf diese Anfrage passen — gesammelt aus den ${employersTail}.`
-      : `Die ${matchCount} Inserate auf dieser Seite beantworten die Suche <strong>"${escAttr(safeQ)}"</strong>: gefiltert aus unserem eigenen Feed, täglich aktualisiert, mit ausschliesslich noch offenen Bewerbungsfristen.`;
+      ? `Sie suchen <strong>"${escAttr(safeQ)}"</strong> ${regIn}. Wir haben ${matchCount} aktive Stellen indexiert, die auf diese Anfrage passen — unter anderem auf Websites und Karriereseiten der Arbeitgeber gefunden.`
+      : `Die ${matchCount} Inserate auf dieser Seite beantworten die Suche <strong>"${escAttr(safeQ)}"</strong>: prüfen Sie in der angegebenen Quelle die Hinweise und Fristen zur Bewerbung.`;
     const context = `${hasCompanies ? `Zu den Arbeitgebern, die für "${escAttr(safeQ)}" rekrutieren, gehören ${topCompanies}. ` : ''}${hasLocations ? `Häufige Standorte sind ${topLocations}: Pendelzeit und Grenzübergang (Brogeda, Stabio, Ponte Tresa) sollten in die Wahl einer Stelle gegenüber einer anderen einfliessen. ` : ''}${buildOmitCommuteParagraph(locale, scope === 'ticino' ? 'Ticino' : 'Svizzera')}`;
-    const valueProp = `Jedes Inserat führt direkt zur offiziellen Bewerbungsseite: wir verlangen keine Registrierung und vermitteln keine Lebensläufe. Um den CHF-Bruttolohn mit dem realen Netto für Ihre Situation zu vergleichen (Grenzzone vs. B-Bewilligung, altes vs. neues Steuerabkommen 2024, Kinderzulagen, Homeoffice bis 25 %), öffnen Sie den Frontaliere-Ticino-Rechner über das obere Menü: in 30 Sekunden erhalten Sie das Monatsnetto in CHF und EUR.`;
+    const valueProp = `Prüfen Sie vor der Bewerbung die Quelle und den Arbeitsort. Für einen Vergleich des Bruttolohns in CHF mit einer persönlichen Netto-Schätzung nutzen Sie den Rechner von Frontaliere Ticino.`;
     return `<p class="s-clIDbe">${intro}</p>\n<p class="s-clIDbe">${context}</p>\n<p class="s-clIDbe">${valueProp}</p>`;
   }
   const regIn = scope === 'svizzera' ? 'en Suisse' : 'au Tessin';
-  const employersTail = scope === 'svizzera'
-    ? 'portails carrière des employeurs suisses et les principaux ATS suisses présents au niveau national'
-    : 'portails carrière des employeurs tessinois et les principaux ATS suisses présents dans le canton';
   const intro = angle === 0
     ? `Cette page rassemble les offres actives ${regIn} liées à la recherche <strong>"${escAttr(safeQ)}"</strong> : les ${matchCount} annonces ci-dessous sont filtrées depuis notre index de postes ouverts et triées par date de publication, des plus récentes aux plus anciennes.`
     : angle === 1
-    ? `Vous cherchez <strong>"${escAttr(safeQ)}"</strong> ${regIn}. Nous avons indexé ${matchCount} postes actifs correspondant à cette requête, collectés depuis les ${employersTail}.`
-    : `Les ${matchCount} annonces regroupées sur cette page répondent à la recherche <strong>"${escAttr(safeQ)}"</strong> : filtrées depuis notre flux propriétaire actualisé chaque jour, ne montrant que les postes dont l\'échéance n\'est pas encore passée.`;
+    ? `Vous cherchez <strong>"${escAttr(safeQ)}"</strong> ${regIn}. Nous avons indexé ${matchCount} postes actifs correspondant à cette requête, recueillis notamment sur les sites et les pages carrières des employeurs.`
+    : `Les ${matchCount} annonces regroupées sur cette page répondent à la recherche <strong>"${escAttr(safeQ)}"</strong> : vérifiez à la source les consignes et le délai de candidature.`;
   const context = `${hasCompanies ? `Les employeurs qui recrutent pour "${escAttr(safeQ)}" incluent ${topCompanies}. ` : ''}${hasLocations ? `Les localités récurrentes sont ${topLocations} : prenez en compte le temps de trajet et le type de passage frontalier (Brogeda, Stabio, Ponte Tresa) avant de choisir une opportunité plutôt qu\'une autre. ` : ''}${buildOmitCommuteParagraph(locale, scope === 'ticino' ? 'Ticino' : 'Svizzera')}`;
-  const valueProp = `Chaque annonce renvoie directement à la page de candidature officielle : nous ne demandons aucune inscription et n\'intermédions aucun CV. Pour comparer le brut CHF avec le net réel pour votre situation (zone frontalière vs permis B, ancien vs nouvel accord fiscal 2024, enfants à charge, télétravail jusqu\'à 25 %), ouvrez le calculateur Frontaliere Ticino depuis le menu supérieur : en 30 secondes vous obtenez le net mensuel en CHF et en EUR.`;
+  const valueProp = `Avant de postuler, vérifiez la source et le lieu de travail. Pour comparer le brut en CHF à une estimation du net dans votre situation, utilisez le calculateur Frontaliere Ticino.`;
   return `<p class="s-clIDbe">${intro}</p>\n<p class="s-clIDbe">${context}</p>\n<p class="s-clIDbe">${valueProp}</p>`;
 }
 
