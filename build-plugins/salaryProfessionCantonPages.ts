@@ -77,7 +77,7 @@ import {
   buildSalaryProfessionCantonPath,
 } from './salaryProfessionCantonData';
 import { resolveSalaryProfessionCantonsFlushed } from './shared/buildSignals';
-import { frenchOf, withEnglishArticle } from './shared/roleGrammar';
+import { frenchOf, withEnglishArticle, withItalianArticle } from './shared/roleGrammar';
 import {
   H2_STYLE,
   BODY_STYLE,
@@ -214,6 +214,9 @@ function professionLabel(locale: ProfessionLocale, preset: MedianPreset | undefi
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** The labels start with a capital, for headings; inside a sentence only German keeps it. */
+const midSentence = (role: string): string => role.charAt(0).toLowerCase() + role.slice(1);
+
 interface Copy {
   eyebrow: string;
   h1: (role: string, canton: string) => string;
@@ -276,7 +279,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbSalary: 'Stipendi',
     metaTitle: (r, c, g) => `Stipendio ${r} Canton ${c} — lordo ${g} e netto`,
-    metaDesc: (r, c, g, n) => `Quanto guadagna ${r} nel Canton ${c}: stima lorda ${g}/anno, netto mensile stimato ${n}, confronto tra regioni e offerte attive. Fonti BFS ed ESTV.`,
+    metaDesc: (r, c, g, n) => `Quanto guadagna ${withItalianArticle(midSentence(r))} nel Canton ${c}: stima lorda ${g}/anno, netto mensile stimato ${n}, confronto tra regioni e offerte attive. Fonti BFS ed ESTV.`,
   },
   en: {
     eyebrow: 'Salary by profession and canton',
@@ -307,7 +310,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbSalary: 'Salaries',
     metaTitle: (r, c, g) => `${r} salary Canton ${c} — gross ${g} and net`,
-    metaDesc: (r, c, g, n) => `How much ${withEnglishArticle(r)} earns in Canton ${c}: estimated gross ${g}/year, estimated net ${n}/month, regional comparison and active openings. BFS and ESTV sources.`,
+    metaDesc: (r, c, g, n) => `How much ${withEnglishArticle(midSentence(r))} earns in Canton ${c}: estimated gross ${g}/year, estimated net ${n}/month, regional comparison and active openings. BFS and ESTV sources.`,
   },
   de: {
     eyebrow: 'Lohn nach Beruf und Kanton',
@@ -338,7 +341,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbSalary: 'Löhne',
     metaTitle: (r, c, g) => `${r}-Lohn Kanton ${c} — brutto ${g} und netto`,
-    metaDesc: (r, c, g, n) => `Wie viel ${r} im Kanton ${c} verdient: geschätzter Bruttolohn ${g}/Jahr, geschätztes Netto ${n}/Monat, Regionenvergleich und offene Stellen. Quellen BFS und ESTV.`,
+    metaDesc: (r, c, g, n) => `Lohn als ${r} im Kanton ${c}: geschätzt brutto ${g}/Jahr, netto ${n}/Monat, Regionenvergleich und offene Stellen. Quellen BFS und ESTV.`,
   },
   fr: {
     eyebrow: 'Salaire par métier et canton',
@@ -369,7 +372,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Accueil',
     breadcrumbSalary: 'Salaires',
     metaTitle: (r, c, g) => `Salaire ${r} canton ${c} — brut ${g} et net`,
-    metaDesc: (r, c, g, n) => `Combien gagne ${r} dans ${frenchTheCanton(c)} : brut estimé ${g}/an, net estimé ${n}/mois, comparaison régionale et offres actives. Sources OFS et ESTV.`,
+    metaDesc: (r, c, g, n) => `Salaire ${frenchOf(midSentence(r))} dans ${frenchTheCanton(c)} : brut estimé ${g}/an, net estimé ${n}/mois, comparaison régionale et offres actives. Sources OFS et ESTV.`,
   },
 };
 
