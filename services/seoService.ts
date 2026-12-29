@@ -1536,7 +1536,7 @@ function buildBreadcrumbs(section: string, route: AppRoute, locale: Locale, blog
  ];
 
  if (route.activeTab === 'blog') {
- const blogLabel = ({ it: 'Articoli Frontaliere', en: 'Frontier Articles', de: 'Grenzgaenger Artikel', fr: 'Articles Frontaliers' } as Record<Locale, string>)[locale] ?? 'Articoli Frontaliere';
+ const blogLabel = ({ it: 'Articoli Frontaliere', en: 'Frontier Articles', de: 'Artikel für Grenzgänger', fr: 'Articles Frontaliers' } as Record<Locale, string>)[locale] ?? 'Articoli Frontaliere';
  const blogPath = buildPath({ activeTab: 'blog' }, locale);
  crumbs.push({ name: blogLabel, path: blogPath });
 
@@ -2108,7 +2108,7 @@ export async function updateMetaTags(section: string): Promise<void> {
  const metaKeywords = jobSeo
  ? jobSeo.keywords
  : (isBlogArticle && locale !== 'it' && hasLocalizedTitle)
- ? `${metaOgTitle}, ${locale === 'fr' ? 'travailleurs frontaliers tessin, salaire net suisse, impots frontalier, cout de la vie lugano' : locale === 'de' ? 'grenzgaenger tessin, nettolohn schweiz, steuern grenzgaenger, lebenshaltungskosten lugano' : 'cross-border workers ticino, swiss net salary, cross-border taxes, cost of living lugano'}`
+ ? `${metaOgTitle}, ${locale === 'fr' ? 'travailleurs frontaliers tessin, salaire net suisse, impôts frontalier, coût de la vie lugano' : locale === 'de' ? 'grenzgänger tessin, nettolohn schweiz, steuern grenzgänger, lebenshaltungskosten lugano' : 'cross-border workers ticino, swiss net salary, cross-border taxes, cost of living lugano'}`
  : localizedSeoContent.keywords;
 
  lastSerpExposureContext = {
