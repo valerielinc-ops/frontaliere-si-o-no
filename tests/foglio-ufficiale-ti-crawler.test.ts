@@ -84,6 +84,65 @@ describe('Foglio ufficiale AI-TI20 parser', () => {
     },
   );
 
+  it('adds the reviewed Minusio form only for the exact electronic notice and source deadline', () => {
+    const publication = notice({
+      id: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      deadline: '22.01.2027',
+    });
+    publication.content.deliveryOfApplication.selectType = 'electronically';
+    publication.content.url = '';
+    const { job } = parseFoglioUfficialeTiPublication(publication, { now: NOW });
+    expect(job).toMatchObject({
+      externalId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      validThrough: '2027-01-22',
+      validThroughSource: 'source',
+      applyUrl: 'https://concorsi.minusio.ch/index.php?MasterId=g1_10615&id_item=10615&lng=1&node=617&rif=0c8a3fb56e',
+      officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+    });
+  });
+
+  it('keeps a source-provided application URL ahead of the registered override', () => {
+    const publication = notice({
+      id: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      deadline: '22.01.2027',
+    });
+    publication.content.deliveryOfApplication.selectType = 'electronically';
+    publication.content.url = 'https://applications.example.test/minusio-role';
+
+    const { job } = parseFoglioUfficialeTiPublication(publication, { now: NOW });
+
+    expect(job?.applyUrl).toBe('https://applications.example.test/minusio-role');
+    expect(job).not.toHaveProperty('officialApplicationEvidenceId');
+  });
+
+  it('keeps the reviewed Lugano general portal separate from applyUrl', () => {
+    const publication = notice({
+      id: '62c70723-4780-4a22-b949-a178c7e714b9',
+      deadline: '04.01.2027',
+    });
+    publication.content.deliveryOfApplication.selectType = 'electronically';
+    publication.content.url = '';
+    const { job } = parseFoglioUfficialeTiPublication(publication, { now: NOW });
+    expect(job).toMatchObject({
+      externalId: '62c70723-4780-4a22-b949-a178c7e714b9',
+      validThrough: '2027-01-04',
+      validThroughSource: 'source',
+      officialNoticeApplicationDelivery: 'electronically',
+    });
+    expect(job).not.toHaveProperty('applyUrl');
+  });
+
+  it('does not attach the Minusio destination when the source deadline differs', () => {
+    const publication = notice({
+      id: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      deadline: '23.01.2027',
+    });
+    publication.content.deliveryOfApplication.selectType = 'electronically';
+    publication.content.url = '';
+    const { job } = parseFoglioUfficialeTiPublication(publication, { now: NOW });
+    expect(job).not.toHaveProperty('applyUrl');
+  });
+
   it('uses the application deadline, never the portal publication expiry, and keeps the signed PDF URL', () => {
     const parsed = parseFoglioUfficialeTiPublication(notice(), { now: NOW });
 
@@ -107,6 +166,7 @@ describe('Foglio ufficiale AI-TI20 parser', () => {
     expect(parsed.job?.description).not.toContain('+41 91 555 01 02');
     expect(parsed.job?.description).not.toContain('Anna Rossi');
     expect(parsed.job?.officialNoticeApplicationDelivery).toBeUndefined();
+    expect(parsed.job?.officialApplicationEvidenceId).toBeUndefined();
     expect(isFoglioUfficialeTiJob(parsed.job)).toBe(true);
   });
 

@@ -57,8 +57,8 @@ describe('anonymous job description budget', () => {
     expect(source).not.toContain("'#job-auth-gate'");
     expect(source).not.toContain('buildBridgeThinHtml(');
     expect(source).toContain("const __slAction: 'full' = 'full';");
-    expect(source).toContain('const jobAction = resolveJobActionDestination(job, canonicalUrl);');
-    expect(source).toMatch(/const jobActionHref = jobAction\.kind === 'official-notice'\s*\? jobAction\.href\s*:\s*referralUrl\(jobAction\.href, job\);/);
+    expect(source).toContain('const jobAction = resolveJobActionDestination(job, canonicalUrl, jobsSeoReuseBuildNow);');
+    expect(source).toMatch(/const jobActionHref = jobAction\.kind === 'application'\s*\? referralUrl\(jobAction\.href, job\)\s*:\s*jobAction\.href;/);
     expect(source).toContain('href="${jobActionHref}" rel="noopener noreferrer" class="cta"');
     expect(source).toMatch(/renderMobileActionBlock\(\{[^\n]*\breferralUrl\b/);
   });

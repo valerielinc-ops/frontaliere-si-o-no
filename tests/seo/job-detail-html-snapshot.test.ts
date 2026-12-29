@@ -129,6 +129,35 @@ describe('Foglio official-notice action', () => {
     expect(html).toContain('data-job-action="official-notice"');
     expect(html).toContain('Read the official notice');
   });
+
+  it.each([
+    ['it', 'Apri il portale ufficiale'],
+    ['en', 'Open the official portal'],
+    ['de', 'Offizielles Portal öffnen'],
+    ['fr', 'Ouvrir le portail officiel'],
+  ] as const)('%s opens the exact Lugano portal without application referral tracking', (locale, label) => {
+    const html = renderMobileActionBlock({
+      ...buildCtx({
+        locale,
+        job: {
+          id: 'foglio-ufficiale-ti-62c70723-4780-4a22-b949-a178c7e714b9',
+          externalId: '62c70723-4780-4a22-b949-a178c7e714b9',
+          companyKey: 'foglio-ufficiale-ti',
+          officialNoticeApplicationDelivery: 'electronically',
+          validThrough: '2027-01-04T23:59:59.999Z',
+          validThroughSource: 'source',
+          url: 'https://www.amtsblattportal.ch/api/v1/publications/62c70723-4780-4a22-b949-a178c7e714b9/pdf',
+        },
+      }),
+      now: new Date('2026-12-28T12:00:00.000Z'),
+      referralUrl: (raw) => `${raw}?utm_source=frontaliereticino&utm_medium=referral`,
+    });
+
+    expect(html).toContain('href="https://egov.lugano.ch/it/services/3/candidatura-online"');
+    expect(html).not.toContain('utm_source=');
+    expect(html).toContain('data-job-action="official-portal"');
+    expect(html).toContain(label);
+  });
 });
 
 describe('jobDetailHtml emitters — output regression', () => {

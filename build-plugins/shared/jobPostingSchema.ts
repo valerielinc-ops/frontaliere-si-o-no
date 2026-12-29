@@ -126,6 +126,9 @@ export interface JobInput {
 
   readonly company?: string | null;
   readonly companyKey?: string | null;
+  readonly externalId?: string | null;
+  readonly officialApplicationEvidenceId?: string | null;
+  readonly officialNoticeApplicationDelivery?: string | null;
   readonly companySlug?: string | null;
   /** Website used for hiringOrganization.sameAs; kept separate from the raw ownership domain. */
   readonly companyWebsite?: string | null;
@@ -168,6 +171,7 @@ export interface JobInput {
   readonly scrapedAt?: string | null;
   readonly updatedAt?: string | null;
   readonly validThrough?: string | null;
+  readonly deadline?: string | null;
   /** Internal deadline provenance; never emitted in JSON-LD. */
   readonly validThroughSource?: string | null;
   readonly expiredAt?: string | null;

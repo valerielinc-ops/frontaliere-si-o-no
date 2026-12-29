@@ -19,6 +19,16 @@ export function withEnglishArticle(noun: string): string {
   return `${vowelSound ? 'an' : 'a'} ${noun}`;
 }
 
+/** Role names that are feminine whoever does the job; the others are written in the masculine. */
+const ITALIAN_FEMININE_ROLES = new Set(['ostetrica']);
+
+/** Italian indefinite article: "un autista", "uno psicologo", "un’ostetrica". */
+export function withItalianArticle(noun: string): string {
+  const vowel = /^[aeiouàèéìòù]/i.test(noun);
+  if (ITALIAN_FEMININE_ROLES.has(noun.toLowerCase())) return vowel ? `un’${noun}` : `una ${noun}`;
+  return /^(?:s[^aeiouàèéìòù]|z|ps|pn|gn|x|y|i[aeou])/i.test(noun) ? `uno ${noun}` : `un ${noun}`;
+}
+
 /** Drops the final full stop or ellipsis, for a stored sentence that continues in the template. */
 export function withoutFinalStop(sentence: string): string {
   return sentence.trimEnd().replace(/[.…]+$/, '');

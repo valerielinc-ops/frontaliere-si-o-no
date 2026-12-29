@@ -1,7 +1,17 @@
+import {
+  getFoglioOfficialApplicationEvidenceById,
+  getFoglioOfficialApplicationEvidenceByTargetUrl,
+  resolveFoglioOfficialApplicationEvidence,
+} from './foglioOfficialApplicationEvidence.mjs';
+
 export interface JobApplicationDestinationJob {
   id?: string;
   externalId?: string;
+  officialApplicationEvidenceId?: string;
   officialNoticeApplicationDelivery?: string;
+  validThrough?: string | null;
+  validThroughSource?: string | null;
+  deadline?: string | null;
   companyKey?: string;
   company?: string;
   url?: string;
@@ -10,7 +20,8 @@ export interface JobApplicationDestinationJob {
 
 export type JobActionDestination =
   | { kind: 'application'; href: string }
-  | { kind: 'official-notice'; href: string };
+  | { kind: 'official-notice'; href: string }
+  | { kind: 'official-portal'; href: string };
 
 const FOGLIO_UFFICIALE_TI_KEY = 'foglio-ufficiale-ti';
 const FOGLIO_UFFICIALE_TI_PDF_ORIGIN = 'https://www.amtsblattportal.ch';
@@ -22,6 +33,22 @@ function isFoglioOfficialPdfUrl(rawUrl: string): boolean {
       && /^\/api\/v1\/publications\/[A-Za-z0-9-]+\/pdf\/?$/i.test(url.pathname);
   } catch {
     return false;
+  }
+}
+
+function safeFoglioOfficialPdfHref(rawUrl: string): string {
+  try {
+    const url = new URL(String(rawUrl || '').trim());
+    return isFoglioOfficialPdfUrl(url.href)
+      && !url.username
+      && !url.password
+      && !url.port
+      && !url.search
+      && !url.hash
+      ? url.href
+      : '';
+  } catch {
+    return '';
   }
 }
 
@@ -185,12 +212,45 @@ export function resolveJobApplicationUrl(
 export function resolveJobActionDestination(
   job: JobApplicationDestinationJob = {},
   fallbackUrl = '',
+  now = new Date(),
 ): JobActionDestination {
+  const applicationUrl = String(job.applyUrl || '').trim();
+  const stagedEvidenceId = String(job.officialApplicationEvidenceId || '').trim();
+  const stagedEvidence = getFoglioOfficialApplicationEvidenceById(stagedEvidenceId)
+    || getFoglioOfficialApplicationEvidenceByTargetUrl(applicationUrl);
+  if (stagedEvidenceId || stagedEvidence) {
+    const currentEvidence = resolveFoglioOfficialApplicationEvidence(job, now);
+    if (currentEvidence?.kind === 'direct-posting'
+      && currentEvidence.externalId === stagedEvidence?.externalId
+      && applicationUrl === currentEvidence.targetUrl) {
+      return { kind: 'application', href: currentEvidence.targetUrl };
+    }
+
+    // An exact registered target remains identifiable after serialization even
+    // when its posting identity or source deadline has since changed. Do not
+    // let the generic application fallback revive that stale override.
+    const sourceUrl = String(job.url || '').trim();
+    const hasMatchingRegisteredIdentity = Boolean(stagedEvidence)
+      && job.companyKey === FOGLIO_UFFICIALE_TI_KEY
+      && job.id === `${FOGLIO_UFFICIALE_TI_KEY}-${stagedEvidence?.externalId}`
+      && (!job.externalId || job.externalId === stagedEvidence?.externalId);
+    const noticeHref = safeFoglioOfficialPdfHref(sourceUrl)
+      || (hasMatchingRegisteredIdentity ? stagedEvidence?.noticePdfUrl || '' : '');
+    return { kind: 'official-notice', href: noticeHref };
+  }
+
   if (isFoglioOfficialNoticePdf(job)) {
     if (job.officialNoticeApplicationDelivery === 'writing') {
       return { kind: 'official-notice', href: String(job.url).trim() };
     }
-    const applicationUrl = String(job.applyUrl || '').trim();
+    const officialEvidence = resolveFoglioOfficialApplicationEvidence(job, now);
+    if (officialEvidence?.kind === 'official-portal' && !applicationUrl) {
+      return { kind: 'official-portal', href: officialEvidence.targetUrl };
+    }
+    if (officialEvidence?.kind === 'direct-posting'
+      && applicationUrl === officialEvidence.targetUrl) {
+      return { kind: 'application', href: officialEvidence.targetUrl };
+    }
     try {
       const candidate = new URL(applicationUrl);
       const resolvedHref = resolveJobApplicationUrl(job, fallbackUrl);
@@ -216,19 +276,27 @@ export function resolveJobActionDestination(
   return { kind: 'application', href: resolveJobApplicationUrl(job, fallbackUrl) };
 }
 
-const OFFICIAL_NOTICE_ACTION_LABELS = {
-  it: 'Leggi l’avviso ufficiale',
-  en: 'Read the official notice',
-  de: 'Amtliche Bekanntmachung lesen',
-  fr: 'Lire l’avis officiel',
+const OFFICIAL_ACTION_LABELS = {
+  'official-notice': {
+    it: 'Leggi l’avviso ufficiale',
+    en: 'Read the official notice',
+    de: 'Amtliche Bekanntmachung lesen',
+    fr: 'Lire l’avis officiel',
+  },
+  'official-portal': {
+    it: 'Apri il portale ufficiale',
+    en: 'Open the official portal',
+    de: 'Offizielles Portal öffnen',
+    fr: 'Ouvrir le portail officiel',
+  },
 } as const;
 
-export type JobActionLocale = keyof typeof OFFICIAL_NOTICE_ACTION_LABELS;
+export type JobActionLocale = keyof typeof OFFICIAL_ACTION_LABELS['official-notice'];
 
 export function jobActionLabel(
   kind: JobActionDestination['kind'],
   locale: JobActionLocale,
   applicationLabel: string,
 ): string {
-  return kind === 'official-notice' ? OFFICIAL_NOTICE_ACTION_LABELS[locale] : applicationLabel;
+  return kind === 'application' ? applicationLabel : OFFICIAL_ACTION_LABELS[kind][locale];
 }

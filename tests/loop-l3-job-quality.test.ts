@@ -494,6 +494,87 @@ describe('L3 Job Quality → Apply', () => {
     expect(validate({}, 'other.json').snapshot.invalidJobs).toBe(1);
   });
 
+  it('accepts only a current exact registered Foglio direct target and rejects expired or portal targets', () => {
+    const key = 'foglio-ufficiale-ti';
+    const publicationId = 'a79965aa-d316-40f9-8e72-d7d4f634c483';
+    const pdf = `https://www.amtsblattportal.ch/api/v1/publications/${publicationId}/pdf`;
+    const directTarget = 'https://concorsi.minusio.ch/index.php?MasterId=g1_10615&id_item=10615&lng=1&node=617&rif=0c8a3fb56e';
+    const directJob = job({
+      id: `${key}-${publicationId}`,
+      companyKey: key,
+      externalId: publicationId,
+      url: pdf,
+      applyUrl: directTarget,
+      officialApplicationEvidenceId: publicationId,
+      officialNoticeApplicationDelivery: 'electronically',
+      deadline: '2027-01-22',
+      validThrough: '2027-01-22T23:59:59.999Z',
+      validThroughSource: 'source',
+    });
+    const validate = (posting, now = NOW) => {
+      const current = now.toISOString();
+      return validateJobSummaries([{
+        file: `${key}.json`,
+        data: {
+          ...summary({ key, generatedAt: current, newJobs: [posting] }).data,
+          generatedAt: current,
+        },
+      }], {
+        outcomes: outcomes({ generatedAt: current }),
+        now,
+      });
+    };
+
+    expect(validate(directJob).snapshot.invalidJobs).toBe(0);
+
+    const afterDeadline = new Date('2027-01-23T00:00:00.000Z');
+    const expired = {
+      ...directJob,
+      crawledAt: afterDeadline.toISOString(),
+      firstSeenAt: afterDeadline.toISOString(),
+    };
+    const expiredVerdict = validate(expired, afterDeadline);
+    expect(expiredVerdict.snapshot.invalidJobs).toBe(1);
+    expect(expiredVerdict.candidates[0].issueCodes).toContain(
+      'applyUrl registered direct evidence is stale or mismatched',
+    );
+    const legacyExpiredVerdict = validate({
+      ...expired,
+      officialApplicationEvidenceId: undefined,
+    }, afterDeadline);
+    expect(legacyExpiredVerdict.snapshot.invalidJobs).toBe(1);
+    expect(legacyExpiredVerdict.candidates[0].issueCodes).toContain(
+      'applyUrl registered direct evidence is stale or mismatched',
+    );
+
+    const portalJob = {
+      ...directJob,
+      id: 'foglio-ufficiale-ti-62c70723-4780-4a22-b949-a178c7e714b9',
+      externalId: '62c70723-4780-4a22-b949-a178c7e714b9',
+      url: 'https://www.amtsblattportal.ch/api/v1/publications/62c70723-4780-4a22-b949-a178c7e714b9/pdf',
+      applyUrl: 'https://egov.lugano.ch/it/services/3/candidatura-online',
+      officialApplicationEvidenceId: '62c70723-4780-4a22-b949-a178c7e714b9',
+      deadline: '2027-01-04',
+      validThrough: '2027-01-04T23:59:59.999Z',
+    };
+    const portalVerdict = validate(portalJob);
+    expect(portalVerdict.snapshot.invalidJobs).toBe(1);
+    expect(portalVerdict.candidates[0].issueCodes).toContain(
+      'applyUrl registered direct evidence is stale or mismatched',
+    );
+
+    // As the crawler writes it: the general portal is never copied into `applyUrl`.
+    const crawledPortal = { ...portalJob, applyUrl: undefined, officialApplicationEvidenceId: undefined };
+    expect(validate(crawledPortal).snapshot.invalidJobs).toBe(0);
+    const afterPortalDeadline = new Date('2027-01-05T00:00:00.000Z');
+    expect(validate({
+      ...crawledPortal,
+      crawledAt: afterPortalDeadline.toISOString(),
+      firstSeenAt: afterPortalDeadline.toISOString(),
+    }, afterPortalDeadline).candidates[0].issueCodes).toContain('applyUrl is missing or is not an HTTPS URL');
+    expect(validate({ ...crawledPortal, externalId: 'another-publication' }).snapshot.invalidJobs).toBe(1);
+  });
+
   it('rejects inconsistent crawler counts and duplicate identities', () => {
     const first = summary({ newJobs: [job(), job({ id: 'job-2', slug: 'job-2' })], newCount: 1 });
     const second = summary({ file: 'other.json', data: { ...summary().data, key: 'other', newJobs: [], newCount: 0, updatedJobs: [job()] } });

@@ -100,6 +100,27 @@ describe('Per-job detail seed (window.__JOB_SEED__)', () => {
       }
     });
 
+    it('persists exact Foglio application evidence through the detail seed', () => {
+      const seed = buildSlimSeed({
+        ...sampleJob,
+        id: 'foglio-ufficiale-ti-a79965aa-d316-40f9-8e72-d7d4f634c483',
+        externalId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+        companyKey: 'foglio-ufficiale-ti',
+        url: 'https://www.amtsblattportal.ch/api/v1/publications/a79965aa-d316-40f9-8e72-d7d4f634c483/pdf',
+        applyUrl: 'https://concorsi.minusio.ch/index.php?MasterId=g1_10615&id_item=10615&lng=1&node=617&rif=0c8a3fb56e',
+        officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+        officialNoticeApplicationDelivery: 'electronically',
+        validThrough: '2027-01-22T23:59:59.999Z',
+        validThroughSource: 'source',
+      }, 'it');
+
+      expect(seed).toMatchObject({
+        externalId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+        officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+        officialNoticeApplicationDelivery: 'electronically',
+      });
+    });
+
     it('buildLocaleJob and buildSlimSeed agree on the slim subset', () => {
       const full = buildLocaleJob(sampleJob, 'it');
       const seed = buildSlimSeed(sampleJob, 'it');

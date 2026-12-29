@@ -12,6 +12,7 @@ on:
       - 'data/job-apply-outcome-baseline.json'
       - 'data/loop-fleet/loop-registry.json'
       - 'scripts/ci/loop-l3-job-quality.mjs'
+      - 'services/foglioOfficialApplicationEvidence.mjs'
       - 'scripts/ci/export-loop-outcomes.mjs'
       - 'scripts/lib/l4-alert-delivery-contract.mjs'
       - 'scripts/ci/record-loop-fleet-evidence.mjs'
@@ -33,6 +34,7 @@ on:
       - 'data/job-apply-outcome-baseline.json'
       - 'data/loop-fleet/loop-registry.json'
       - 'scripts/ci/loop-l3-job-quality.mjs'
+      - 'services/foglioOfficialApplicationEvidence.mjs'
       - 'scripts/ci/export-loop-outcomes.mjs'
       - 'scripts/lib/l4-alert-delivery-contract.mjs'
       - 'scripts/ci/record-loop-fleet-evidence.mjs'
@@ -78,6 +80,7 @@ jobs:
             /data/job-apply-outcome-baseline.json
             /data/loop-fleet/loop-registry.json
             /scripts/ci/loop-l3-job-quality.mjs
+            /services/foglioOfficialApplicationEvidence.mjs
             /scripts/ci/export-loop-outcomes.mjs
             /scripts/lib/l4-alert-delivery-contract.mjs
             /scripts/ci/record-loop-fleet-evidence.mjs

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "purpose": "Verified employer facts for the company pages (build-plugins/shared/companyProfileFacts.ts) and for the background of assisted applications (functions/src/services/companyResearchService.js). The copy under functions/src/data/companies/ must stay identical.",
+    "purpose": "Verified employer facts for the company pages (build-plugins/shared/companyProfileFacts.ts). The copy under functions/src/data/companies/ must stay identical.",
     "rules": "Only facts read in the listed sources; no staff figure without its scope and year (or approx for an undated page); remove an employer that no longer exists. pageSlugs: other company-page slugs of the same employer.",
     "checkedOn": "2026-12-29",
     "schemaVersion": 2

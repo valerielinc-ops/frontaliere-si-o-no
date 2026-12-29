@@ -48,7 +48,8 @@ export const SLIM_INDEX_FIELDS: ReadonlySet<string> = new Set([
   'listingIdentityReliable',
   'title',
   'descriptionPreview',
-  'company', 'companyKey', 'companyLogoKey', 'companyDomain', 'url', 'applyUrl',
+  'company', 'companyKey', 'companyLogoKey', 'companyDomain', 'externalId', 'url', 'applyUrl',
+  'officialApplicationEvidenceId', 'officialNoticeApplicationDelivery',
   'location', 'canton',
   // addressRegion: read by newsletter location matching (matchJobsForSubscriber
   // in services/newsletter-content.mjs) which consumes the slim index — without
