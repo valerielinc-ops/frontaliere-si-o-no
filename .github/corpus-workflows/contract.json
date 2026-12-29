@@ -5,7 +5,7 @@
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
   "sourceCommit": "cf36910df976dd9359156bb11c999b13651b68e0",
-  "sourceCommitVerified": true,
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
@@ -1911,8 +1911,8 @@
     {
       "file": "translate-pending.yml",
       "sourceLogic": "translate-pending-logic.yml",
-      "sourceSha256": "f4efacd464e9ada831fc9537caa3c08cd262c1e86536532f3fe1f83ecd44759a",
-      "artifactSha256": "3e4e04d0b62e2e6e7c64c61a16b4482ddcc9820a0c3dd27cef508bc18475325c",
+      "sourceSha256": "5f0a830541663d007a35070de999242d15ecb9eb474601eefc18f7af9a0bc9c1",
+      "artifactSha256": "d0ab80b8dbca1e6478a849022b01ed08ce670b36e0c8bbd3a170bb77dac09b31",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": []
     }

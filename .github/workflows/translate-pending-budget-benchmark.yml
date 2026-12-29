@@ -194,9 +194,19 @@ jobs:
         run: node scripts/ci/translate-pending-budget-benchmark.mjs --record --stage slugs --report "$BENCHMARK_REPORT" -- node scripts/regenerate-slugs-by-locale.mjs
 
       - name: Commit locale slugs
+        id: commit_slug_regeneration
         env:
           SKIP_AI_TRANSLATION: '1'
-        run: node scripts/ci/translate-pending-budget-benchmark.mjs --record --stage slug-commit --report "$BENCHMARK_REPORT" -- bash scripts/lib/git-commit-data.sh --slice-only '🔗 Benchmark locale slug regeneration'
+        run: node scripts/ci/translate-pending-budget-benchmark.mjs --record --stage slug-commit --report "$BENCHMARK_REPORT" -- bash scripts/lib/git-commit-data.sh --slug-regeneration '🔗 Benchmark locale slug regeneration'
+
+      - name: Upload staged slug regeneration proof
+        if: always() && steps.commit_slug_regeneration.outputs.staged_slug_proof == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: staged-slug-regeneration-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/staged-slug-regeneration-proof.json
+          retention-days: 14
+          if-no-files-found: error
 
       - name: Complete translation deploy handoff
         run: |

@@ -43,6 +43,7 @@ import { cleanPreviousSlugsPerLocale, isSelfCanonicalPreviousSlug, pruneEmptyPre
 import { addPreviousSlugForLocale, promotePreviousSlugToLegacy } from './lib/dedicated-crawler-common.mjs';
 import { resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { withGuardOff } from './lib/slug-preservation-guard.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -209,6 +210,7 @@ export function decontaminateEntries(entries, {
   apply = APPLY,
   writeSlice = (filePath, slice) => writeJsonAtomic(filePath, slice),
   getSlugHash = stableSlugHash,
+  onTransfer,
 } = {}) {
   const validEntries = (Array.isArray(entries) ? entries : [])
     .filter((entry) => Array.isArray(entry?.slice?.jobs));
@@ -347,6 +349,23 @@ export function decontaminateEntries(entries, {
     !skippedEntries.has(entry)
     && (sourceChangedEntries.includes(entry) || crossFileTargets.has(entry))
   ));
+
+  if (apply && onTransfer) {
+    for (const plan of keptPlans) {
+      if (skippedEntries.has(plan.sourceEntry) || skippedEntries.has(plan.targetEntry)) continue;
+      const jobId = resolveJobDiffKey(plan.sourceJob);
+      const targetJobId = resolveJobDiffKey(plan.targetJob);
+      if (!jobId || !targetJobId) continue;
+      onTransfer({
+        filePath: plan.sourceEntry.filePath,
+        jobId,
+        locale: plan.locale,
+        slug: plan.slug,
+        targetFilePath: plan.targetEntry.filePath,
+        targetJobId,
+      });
+    }
+  }
 
   const affected = changedEntries.map((entry) => ({ filePath: entry.filePath, ...stats.get(entry) }));
   return {
