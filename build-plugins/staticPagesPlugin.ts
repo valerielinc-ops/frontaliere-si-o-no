@@ -5759,7 +5759,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Contatta Frontaliere Ticino</h2>`,
  `Frontaliere Ticino è a disposizione per domande su tassazione, previdenza, permessi di lavoro e vita quotidiana per i lavoratori transfrontalieri tra Svizzera e Italia. Il team risponde a quesiti pratici legati agli strumenti della piattaforma, segnalazioni di errori nei calcolatori e suggerimenti per nuove funzionalità.`,
  `<h2 class="s-o3IET6">Tempi di risposta e canali disponibili</h2>`,
- `Le risposte vengono fornite entro 48 ore lavorative e non sono una consulenza fiscale o legale: per domande fiscali complesse sul tuo caso (dichiarazione dei redditi, crediti d'imposta, regime nuovi frontalieri 2026) rivolgiti a un fiduciario o commercialista abilitato oppure a un patronato.`,
+ `Le risposte vengono fornite entro 48 ore lavorative e non sono una consulenza fiscale o legale: per domande fiscali complesse sul tuo caso (dichiarazione dei redditi, crediti d'imposta, regime fiscale dei nuovi frontalieri) rivolgiti a un fiduciario o commercialista abilitato oppure a un patronato.`,
  `La piattaforma è indipendente da banche, assicurazioni e datori di lavoro: le informazioni fornite sono imparziali e basate su fonti ufficiali svizzere e italiane (AFC, Agenzia delle Entrate, SECO, INPS).`,
  );
  } else if (canonicalPath === '/consulenza' || canonicalPath === '/consulenza/') {
