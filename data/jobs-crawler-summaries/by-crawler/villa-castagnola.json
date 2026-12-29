@@ -1,7 +1,7 @@
 {
   "key": "villa-castagnola",
   "label": "Grand Hotel Villa Castagnola",
-  "generatedAt": "2026-12-29T09:12:22.917Z",
+  "generatedAt": "2026-12-29T21:13:05.555Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,61 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 12058,
-  "avgDurationMs": 12058,
+  "durationMs": 12733,
+  "avgDurationMs": 12733,
   "durationHistory": [
-    12058
+    12733
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "villa-castagnola-9c099a1ceac5602e",
-      "slug": "concierge-notturno-night-auditor-50-villa-castagnola-lugano",
-      "company": "Grand Hotel Villa Castagnola",
-      "companyKey": "villa-castagnola",
-      "companyDomain": "villacastagnola.com",
-      "title": "Concierge notturno / Night Auditor 50%",
-      "location": "Lugano",
-      "canton": "TI",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "url": "https://www.villacastagnola.com/lavora-con-noi?jobid=cc822222db47349f#:~:text=Concierge%20notturno%20%2F%20Night%20Auditor%2050%25",
-      "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=cc822222db47349f#:~:text=Concierge%20notturno%20%2F%20Night%20Auditor%2050%25",
-      "source": "villa-castagnola-dedicated-crawler",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-27T21:12:42.062Z",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:12:42.062Z",
-      "firstSeenAt": "2026-12-20T09:17:33.695Z",
-      "category": "hospitality",
-      "experienceLevel": "junior",
-      "salaryMin": 27500,
-      "salaryMax": 34300,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "employmentType": "FULL_TIME",
-      "postalCode": "6900",
-      "addressLocality": "Lugano",
-      "streetAddress": "Lugano",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-28T10:10:50.521Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "villa-castagnola-0146f927e7f8633f",
@@ -87,11 +42,11 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=b2eebba30d42eb7b#:~:text=Estetista%20%2F%20Massaggiatrice",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:11.642Z",
+      "crawledAt": "2026-12-29T21:12:53.625Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-28T09:12:11.642Z",
+      "validThrough": "2027-03-27T21:12:53.625Z",
       "firstSeenAt": "2026-12-27T21:12:42.062Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
@@ -113,5 +68,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }

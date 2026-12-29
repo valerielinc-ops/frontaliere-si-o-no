@@ -1,7 +1,7 @@
 {
   "key": "scudo",
   "label": "SCuDo – Servizio cure a domicilio del Luganese",
-  "generatedAt": "2026-12-29T09:12:56.563Z",
+  "generatedAt": "2026-12-29T21:13:33.338Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 4,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 4,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 11658,
-  "avgDurationMs": 11658,
+  "durationMs": 11489,
+  "avgDurationMs": 11489,
   "durationHistory": [
-    11658
+    11489
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "scudo-operatori-assistenti-di-cura-socio-sanitari-acss",
       "externalId": "operatori-assistenti-di-cura-socio-sanitari-acss",
@@ -33,9 +34,8 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:52.326Z",
+      "crawledAt": "2026-12-29T21:13:29.189Z",
       "title": "Operatori Assistenti di Cura Socio Sanitari ACSS",
-      "needsRetranslation": true,
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-assistenti-di-cura-socio-sanitari-acss/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
       "location": "Viganello",
@@ -57,6 +57,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T09:12:52.326Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -64,14 +65,13 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:52.326Z",
+      "validThrough": "2027-03-29T21:13:29.189Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:52.326Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -85,9 +85,9 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:50.873Z",
+      "crawledAt": "2026-12-29T21:13:27.720Z",
       "title": "Operatori Socio Sanitari OSS",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-socio-sanitari-oss/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
       "location": "Viganello",
@@ -109,6 +109,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T09:12:50.873Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -116,14 +117,13 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:50.873Z",
+      "validThrough": "2027-03-29T21:13:27.720Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:50.873Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -137,7 +137,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:49.358Z",
+      "crawledAt": "2026-12-29T21:13:26.189Z",
       "title": "Infermieri e infermiere con specializzazioni DAS e MAS",
       "needsRetranslation": true,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-e-infermiere-con-specializzazioni-das-e-mas/",
@@ -161,6 +161,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T09:12:49.358Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -168,14 +169,13 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:49.358Z",
+      "validThrough": "2027-03-29T21:13:26.189Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:49.358Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -189,9 +189,9 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:48.045Z",
+      "crawledAt": "2026-12-29T21:13:24.803Z",
       "title": "Infermieri formazione base SSSCI o SUPSI",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-formazione-base-sssci-o-supsi/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
       "location": "Viganello",
@@ -213,6 +213,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T09:12:48.045Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -220,20 +221,18 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:48.045Z",
+      "validThrough": "2027-03-29T21:13:24.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:48.045Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
