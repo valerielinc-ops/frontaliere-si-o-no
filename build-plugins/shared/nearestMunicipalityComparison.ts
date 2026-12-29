@@ -283,7 +283,7 @@ export function buildComparisonProse<T extends ComparablePlace>(params: {
       it: `${current.name} sta a ${format(currentValue.value, locale)}: ${rank}° su ${group.length} partendo dal più basso${tie.it}.`,
       en: `${current.name} sits at ${format(currentValue.value, locale)}: ${rank} of ${group.length} counting from the lowest${tie.en}.`,
       de: `${current.name} liegt bei ${format(currentValue.value, locale)}: Platz ${rank} von ${group.length} vom niedrigsten Wert an${tie.de}.`,
-      fr: `${current.name} est à ${format(currentValue.value, locale)} : ${rank}ᵉ sur ${group.length} en partant du plus bas${tie.fr}.`,
+      fr: `${current.name} est à ${format(currentValue.value, locale)} : ${rank}${rank === 1 ? 'ʳᵉ' : 'ᵉ'} sur ${group.length} en partant du plus bas${tie.fr}.`,
     };
     sentences.push(position[locale]);
   }
