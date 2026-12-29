@@ -1,7 +1,7 @@
 {
   "key": "guggerbach",
   "label": "Bistro Guggerzyt",
-  "generatedAt": "2026-12-28T22:57:29.896Z",
+  "generatedAt": "2026-12-29T10:55:02.376Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -53,18 +53,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 16235,
-  "avgDurationMs": 16235,
+  "unchangedCount": 1,
+  "durationMs": 22233,
+  "avgDurationMs": 22233,
   "durationHistory": [
-    16235
+    22233
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "guggerbach-b74196236ac9",
       "slug": "apprendistato-come-esperto-salute-efz-bistro-guggerzyt-davos-platz",
@@ -77,7 +75,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:57:19.104Z",
+      "crawledAt": "2026-12-29T10:54:44.908Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -101,7 +99,7 @@
       "salaryMax": 99500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:57:19.104Z",
+      "validThrough": "2027-01-28T10:54:44.908Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -123,7 +121,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:57:19.103Z",
+      "crawledAt": "2026-12-29T10:54:44.907Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -147,7 +145,7 @@
       "salaryMax": 99500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:57:19.103Z",
+      "validThrough": "2027-01-28T10:54:44.907Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -156,7 +154,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "guggerbach-3cbc082eeb47",
       "slug": "assistente-infermieristico-srk-o-assistente-salute-e-social-eba-40-100-bistro-guggerzyt-davos-platz",
@@ -169,7 +170,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:57:19.102Z",
+      "crawledAt": "2026-12-29T10:54:44.902Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -192,7 +193,7 @@
       "salaryMax": 114500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:57:19.102Z",
+      "validThrough": "2027-01-28T10:54:44.902Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -203,5 +204,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }
