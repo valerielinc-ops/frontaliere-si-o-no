@@ -2230,15 +2230,6 @@ export function balanceBrackets(term: string): string {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-/** A title shortened inside a bracket ends before that bracket. */
-function dropUnclosedTail(title: string): string {
-  for (const [open, close] of BRACKET_PAIRS) {
-    const at = title.lastIndexOf(open);
-    if (at > 0 && !title.includes(close, at)) return truncateToClauseNonEmpty(title, at);
-  }
-  return title;
-}
-
 /**
  * Displayed keyword for a candidate: the harvested sample term with the
  * detected city and any leaked literal markdown stripped.
@@ -3799,7 +3790,7 @@ export function capForTitle(headline: string, max: number): string {
   // mid-word cut in a <title> (collapses SERP CTR), so this is the
   // data-quality signal `audit:title-length` is meant to surface, not
   // something to paper over here.
-  return dropUnclosedTail(best) || truncateToClauseNonEmpty(safe, 1);
+  return best || truncateToClauseNonEmpty(safe, 1);
 }
 
 /** Forward-framed copy when matching jobs is empty — avoids "0 jobs found"
