@@ -624,11 +624,11 @@ const MONTHLY_EURO = {
   fr: /(?:(?:€|EUR)\s?(\d[\d\s.'’]*)|(\d[\d\s.'’]*)\s?(?:euros?|€|EUR))\s+(?:par\s+mois|mensuels?)/gi,
 };
 
-/** Dal 2027 l'importo e' fisso: un totale annuo e' vero se la frase dice l'anno e sta nei limiti. */
+/** Dal 2027 l'importo e' fisso: un totale annuo e' vero se la frase dice un anno dal 2027 in poi e sta nei limiti. */
 function hasWrongYearlyAmount(sentence, locale) {
   const amounts = sentence.match(new RegExp(YEARLY_EURO[locale].source, 'gi')) ?? [];
   if (!amounts.length) return false;
-  if (!/\b2027\b/.test(sentence)) return true;
+  if (!/\b20(?:2[7-9]|[3-9]\d)\b/.test(sentence)) return true;
   return amounts.some((amount) => {
     const euro = Number(amount.replace(/\D/g, ''));
     return euro < 360 || euro > 1800;

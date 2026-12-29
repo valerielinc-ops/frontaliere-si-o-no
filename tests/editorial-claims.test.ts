@@ -221,11 +221,17 @@ describe('tassa salute', () => {
       ['en', 'From 2027 the health tax is at most 1,800 euros a year.'],
       ['de', 'Ab 2027 beträgt die Gesundheitssteuer höchstens 1.800 Euro pro Jahr.'],
       ['fr', 'Dès 2027, la taxe santé est au maximum de 1 800 euros par an.'],
+      ['it', "Nel 2028 la tassa salute è 360 EUR l'anno."],
+      ['de', 'Im Jahr 2030 beträgt die Gesundheitssteuer 600 Euro pro Jahr.'],
     ] as const) {
       expect(classes(sentence, locale), sentence).toEqual([]);
     }
     expect(classes("Dal 2027 la tassa sulla salute costa 2.400 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    expect(classes("Nel 2028 la tassa sulla salute costa 2.400 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    expect(classes("Nel 2026 la tassa sulla salute costa 1.800 euro all'anno.", 'it')).toEqual(['tassa-salute']);
     expect(classes("La tassa sulla salute costa 1.800 euro all'anno.", 'it')).toEqual(['tassa-salute']);
+    const valid = "Nel 2028 la tassa salute è 360 EUR l'anno.";
+    expect(repairEditorialClaims(valid, { locale: 'it' })).toEqual({ value: valid, changes: [] });
   });
 
   it('la sintesi dice le due regole e supera il proprio filtro', () => {

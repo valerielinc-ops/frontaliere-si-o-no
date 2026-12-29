@@ -98,6 +98,10 @@ describe('tabella degli otto esempi', () => {
     expect(main.join('')).not.toMatch(/<(?:aside|details)\b/);
     const out = injectCalculatorSeoContent('<html><body><main></main></body></html>', locale);
     expect(out).toContain('id="calc-seo-block"');
+    // Il limite dello scaglione cambia a Capodanno: il testo dà i due anni e non dipende dalla data della build.
+    const number = new Intl.NumberFormat(locale);
+    const limits = out.slice(out.indexOf('id="calc-seo-block"'));
+    expect(limits).toMatch(new RegExp(`${number.format(50_000)}[^)]{0,40}2026[^)]*${number.format(55_000)}[^)]{0,40}2027`));
     expect(out).not.toContain(renderFiscalExamplesTable(locale, { bare: true }));
     expect(out).not.toMatch(/A\/B\/C\/F/);
     expect(out).not.toMatch(/\bF \((?:frontaliere italiano|Italian cross-border|italienischer Grenzgänger|frontalier italien)/);
