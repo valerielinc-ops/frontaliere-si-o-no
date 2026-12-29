@@ -19,7 +19,10 @@ import {
   markFastPublishJobsPublished,
   recordFastPublishAdoptionMisses,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
-import { isSameFastJobPage } from "../scripts/publish-jobs-fast.mjs";
+import {
+  isSameFastJobPage,
+  selectProvenDryRunParitySample,
+} from "../scripts/publish-jobs-fast.mjs";
 import {
   AGENT_SEARCH_HEAD_HTML,
   articlesApiBaseScriptTag,
@@ -309,5 +312,33 @@ describe("the page comparison is the one of the dry-run parity check", () => {
     const stamped = live.replace("</head>", `<meta name="jobs-fast-generation" content="${"a".repeat(64)}"></head>`);
     expect(isSameFastJobPage(stamped, rendered, [])).toBe(true);
     expect(isSameFastJobPage(served(page("<p>Stipendio 60'000</p>")), rendered, [])).toBe(false);
+  });
+});
+
+describe("dry-run parity sampling follows adoption proof", () => {
+  const receipt = {
+    pages: [
+      ...["it", "en", "de", "fr"].map((locale) => ({ id: "different", locale })),
+      ...["it", "en", "de", "fr"].map((locale) => ({ id: "identical", locale })),
+    ],
+  };
+
+  it("selects only an offer proved identical in all four locales", () => {
+    expect(selectProvenDryRunParitySample(receipt, ["identical"])).toEqual({
+      id: "identical",
+    });
+  });
+
+  it("fails explicitly when adoption proved no complete four-locale sample", () => {
+    const partialReceipt = {
+      pages: [
+        { id: "partial", locale: "it" },
+        { id: "partial", locale: "en" },
+        { id: "partial", locale: "de" },
+      ],
+    };
+    expect(() => selectProvenDryRunParitySample(partialReceipt, ["partial"])).toThrow(
+      "[jobs-fast] dry-run adoption found no identical live offer for byte-parity sampling",
+    );
   });
 });
