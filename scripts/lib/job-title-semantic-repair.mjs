@@ -212,6 +212,8 @@ function repairSecoRoleTitlesInPlace(job) {
 
 // Keep the source order and meaning of each qualifier. Only peel off known
 // suffixes so any unrecognized specialization still blocks the exact lookup.
+// Decimal workloads deliberately do not match: without a lossless decimal
+// separator rule, leave the complete source title untouched.
 const FRENCH_WORKLOAD = '(\\d{1,3}(?:\\s*%?\\s*[-–—]\\s*\\d{1,3})?\\s*%)';
 const FRENCH_GENDER_CODE = '((?:h\\s*/\\s*f|f\\s*/\\s*h)(?:\\s*/\\s*[dx])?)';
 const FRENCH_QUALIFICATION = '(cfc|afp|cdi|cdd)';
@@ -263,19 +265,32 @@ function formatFrenchRoleGender(gender) {
 }
 
 function normalizeFrenchRoleTranslation(title) {
-  const genders = [];
+  const qualifiers = [];
   const normalized = normalizeTitleForMatch(title)
     .replace(/\(([^()]*)\)/gu, ' $1 ')
     .replace(/\b(m\s*\/\s*f|f\s*\/\s*m|m\s*\/\s*w|w\s*\/\s*m)(\s*\/\s*[dx])?\b/gu,
       (_, gender, extra = '') => {
-        genders.push((gender.includes('w') ? 'm/w' : 'm/f') + extra.replace(/\s/g, ''));
+        const axis = gender.includes('w') ? 'mw' : 'mf';
+        qualifiers.push('gender:' + axis + extra.replace(/\s|\//g, ''));
         return ' ';
       })
-    .replace(/\s*%?\s*[-–—]\s*(?=\d)/g, '-')
-    .replace(/\s*%/g, '%')
+    .replace(/\b\d{1,3}(?:\s*%?\s*[-–—]\s*\d{1,3})?\s*%/gu, (workload) => {
+      const value = workload.replace(/\s/g, '').replace(/%?[-–—]/g, '-').replace(/%/g, '');
+      qualifiers.push('workload:' + value + '%');
+      return ' ';
+    })
+    .replace(/\b(?:a tempo indeterminato|permanent contract|unbefristet|a tempo determinato|fixed-term contract|befristet)\b/gu,
+      (contract) => {
+        qualifiers.push('contract:' + contract);
+        return ' ';
+      })
+    .replace(/\b(?:afc|cfp|cfc|afp|efz|eba)\b/gu, (qualification) => {
+      qualifiers.push('qualification:' + qualification);
+      return ' ';
+    })
     .replace(/\s+/g, ' ')
     .trim();
-  return [normalized, ...genders].join(' ');
+  return JSON.stringify([normalized, qualifiers.sort()]);
 }
 
 // These French names can also refer to divers and computer servers. Use the

@@ -93,11 +93,49 @@ describe('source-backed French occupational titles', () => {
       { title: 'Serveur', description: '', titleByLocale: { it: 'Server', en: 'Server', de: 'Server' } },
       { title: 'Lucidatore', originalTitle: 'Polisseur en horlogerie', titleByLocale: { fr: 'Polisseur' } },
       { title: 'Menuisier (80-100%)', titleByLocale: { it: 'Falegname 80-100%', en: 'Carpenter 80 – 100 %', de: 'Tischler 80-100 %' } },
+      { title: 'Menuisier CFC 80,5%', titleByLocale: { it: 'Falegname AFC', en: 'Joiner CFC', de: 'Schreiner EFZ' } },
     ]) {
       const before = structuredClone(job);
       expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
       expect(job).toEqual(before);
     }
+  });
+
+  it('keeps equivalent translations when workload and qualification order differs', () => {
+    const job = {
+      title: 'Menuisier CFC 100%', originalTitle: 'Menuisier CFC 100%', sourceLang: 'fr',
+      titleByLocale: {
+        fr: 'Menuisier CFC 100%',
+        it: 'Falegname 100% AFC',
+        en: 'Joiner 100% CFC',
+        de: 'Schreiner 100% EFZ',
+      },
+    };
+    const before = structuredClone(job);
+
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+    expect(job).toEqual(before);
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+  });
+
+  it('still repairs mismatched qualifications, workloads, and D/X gender markers', () => {
+    const job = {
+      title: 'Menuisier CFC 100% (H/F/D)', originalTitle: 'Menuisier CFC 100% (H/F/D)',
+      titleByLocale: {
+        fr: 'Menuisier CFC 100% (H/F/D)',
+        it: 'Falegname 80% CFP (M/F/X)',
+        en: 'Joiner 100% CFC (M/F/X)',
+        de: 'Schreiner 100% EFZ (m/w/x)',
+      },
+    };
+
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job.titleByLocale).toEqual({
+      fr: 'Menuisier CFC 100% (H/F/D)',
+      it: 'Falegname AFC 100 % (M/F/D)',
+      en: 'Joiner CFC 100 % (M/F/D)',
+      de: 'Schreiner EFZ 100 % (m/w/d)',
+    });
   });
 
   it('uses the original French title ahead of the localized Italian display title', () => {
