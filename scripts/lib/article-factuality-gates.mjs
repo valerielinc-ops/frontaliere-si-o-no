@@ -184,6 +184,7 @@ function detectSemanticTruncation(text, referenceText, opts = {}) {
   const translatedWords = countTranslationWords(text);
   const referenceCharacters = referenceText.trim().length;
   const translatedCharacters = text.trim().length;
+  const lostParagraph = countParagraphs(text) < countParagraphs(referenceText);
   // Il floor protegge le sezioni brevi dalla varianza naturale fra lingue. Un
   // body senza ALCUNA parola («...», «…», «—») contro un italiano che ne ha non
   // e' varianza: e' una traduzione assente, e chiusa da un punto passava ogni
@@ -211,10 +212,14 @@ function detectSemanticTruncation(text, referenceText, opts = {}) {
     ), rule: 'character-ratio' }];
   }
 
-  if (!placeholder && referenceWords < MIN_TRANSLATION_REFERENCE_WORDS) return [];
+  // Keep the floor for ordinary short translations, but apply the existing
+  // paragraph-loss rule to a substantial section even when one unchanged long
+  // token keeps its character ratio above the critical fallback threshold.
+  const substantialParagraphLoss = referenceCharacters > MIN_TRANSLATION_REFERENCE_CHARACTERS
+    && lostParagraph;
+  if (!placeholder && referenceWords < MIN_TRANSLATION_REFERENCE_WORDS && !substantialParagraphLoss) return [];
 
   const ratio = translatedWords / referenceWords;
-  const lostParagraph = countParagraphs(text) < countParagraphs(referenceText);
   const threshold = lostParagraph
     ? TRANSLATION_PARAGRAPH_DROP_RATIO
     : TRANSLATION_RATIO_THRESHOLD;
