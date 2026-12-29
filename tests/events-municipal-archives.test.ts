@@ -28,6 +28,8 @@ const event = (id: string, comune = 'Lancy', offset = -30) => ({
 const entries = (count: number) => Array.from({ length: count }, (_, index) => ({ event: event(String(index)), canton: 'GE', comune: 'Lancy', slug: `programme-${index}` }));
 
 async function emitFixture(root: string) {
+  fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'data', 'swiss-stops.json'), '{"stops":[]}');
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   const plugin = eventsSeoPagesPlugin(root);
   const close = plugin.closeBundle;

@@ -1,5 +1,5 @@
-import cantonSlugFile from '../../data/canton-url-slugs.json';
-import municipalitiesFile from '../../data/canton-municipalities.json';
+import cantonSlugFile from '../../data/canton-url-slugs.json' with { type: 'json' };
+import municipalitiesFile from '../../data/canton-municipalities.json' with { type: 'json' };
 import {
   createCantonResolvers,
   AGGREGATE_KEY as CORE_AGGREGATE_KEY,

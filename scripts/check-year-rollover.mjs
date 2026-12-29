@@ -39,7 +39,6 @@ export const ROLLOVER_PATHS = [
   '/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/',
   '/guida-frontaliere/trasferire-auto-svizzera/',
   '/guida-frontaliere/primo-giorno-lavoro/',
-  '/vivere-in-ticino/aziende-svizzera-italiana/',
   '/calcola-stipendio/simula-busta-paga/',
   '/statistiche/premi-malattia-comuni/',
   // Its year is the start of the advertised apprenticeships, read from the ads.

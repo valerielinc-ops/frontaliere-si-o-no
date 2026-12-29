@@ -1,4 +1,5 @@
 import type { ProfessionLocale } from '../professionLandingsData';
+import { employerKey } from './employerCounts';
 
 /** The location/employer fields already exposed by each live profession job. */
 export interface ProfessionLocationJob {
@@ -81,13 +82,13 @@ function countJobsByLocation(jobs: readonly ProfessionLocationJob[]): LocationSu
 
     const employer = normalizedText(job.company);
     if (!employer) continue;
-    const employerKey = stableKey(firstNonEmpty(job.companyKey, employer));
-    const counted = location.employers.get(employerKey);
+    const key = employerKey({ company: employer, companyKey: normalizedText(job.companyKey) });
+    const counted = location.employers.get(key);
     if (counted) {
       counted.count += 1;
       if (compareNames(employer, counted.name) < 0) counted.name = employer;
     } else {
-      location.employers.set(employerKey, { name: employer, count: 1 });
+      location.employers.set(key, { name: employer, count: 1 });
     }
   }
 

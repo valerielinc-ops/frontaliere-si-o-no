@@ -882,18 +882,17 @@ export function attachItalianFrontierComuni(events) {
  * Fill an empty `canton` from `geo` with the canton whose official boundary
  * contains the point. Mutates `events` in place; returns how many events got
  * a canton. Never touches an event that already has one, and leaves `comune`
- * alone (a canton polygon says nothing about the municipality). `cantonAt` is
- * injectable for tests.
+ * alone (a canton polygon says nothing about the municipality). An event that
+ * stays without a canton gets '', never a missing field: that is the shape the
+ * dataset promises, and one source leaving it out stopped every new source on
+ * 28 December 2026. `cantonAt` is injectable for tests.
  */
 export function attachCantonFromGeo(events, cantonAt = cantonAtPoint) {
   let attached = 0;
   for (const ev of events) {
     if (typeof ev.canton === 'string' && ev.canton.trim()) continue;
-    if (!ev.geo) continue;
-    const canton = cantonAt(ev.geo);
-    if (!canton) continue;
-    ev.canton = canton;
-    attached += 1;
+    ev.canton = (ev.geo && cantonAt(ev.geo)) || '';
+    if (ev.canton) attached += 1;
   }
   return attached;
 }

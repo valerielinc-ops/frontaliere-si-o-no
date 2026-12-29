@@ -256,7 +256,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
    { "@type": "Question", "name": "Come si evita la doppia imposizione per i nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "L’Italia riconosce un credito per le imposte pagate in Svizzera sul reddito interessato. Il credito si determina secondo le regole fiscali italiane applicabili al caso concreto; non va confuso con un rimborso automatico dell’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "Il 2033 è la scadenza del regime dei vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "No. Il 2033 è l’ultimo anno fiscale per la compensazione finanziaria del 40% che i Cantoni svizzeri interessati versano all’Italia. Il documento ESTV non indica quella data come scadenza automatica dello status fiscale individuale. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "La fascia dei 20 km si misura dalla mia abitazione?", "acceptedAnswer": { "@type": "Answer", "text": "Ai fini dell’accordo conta la residenza fiscale in un comune incluso nell’elenco bilaterale ufficiale dei comuni della zona di 20 km, non una misura dal singolo indirizzo. La presenza nell’elenco, da sola, non basta: devono essere soddisfatte anche le altre condizioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
-   { "@type": "Question", "name": "Il permesso G e lo status fiscale di frontaliere sono la stessa cosa?", "acceptedAnswer": { "@type": "Answer", "text": "No. Per i cittadini UE/AELS il permesso G riguarda residenza all’estero, lavoro in Svizzera e rientro almeno settimanale; non prevede una zona di frontiera. La definizione fiscale dell’accordo Italia–Svizzera ha requisiti distinti, tra cui comune nell’elenco dei 20 km e rientro in linea di principio quotidiano. Fonti: https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
+   { "@type": "Question", "name": "Il permesso G e lo status fiscale di frontaliere sono la stessa cosa?", "acceptedAnswer": { "@type": "Answer", "text": "No. Per i cittadini UE/AELS il permesso G riguarda residenza all’estero, lavoro in Svizzera e rientro almeno settimanale; non prevede una zona di frontiera. La definizione fiscale dell’accordo Italia–Svizzera ha requisiti distinti, tra cui comune nell’elenco dei 20 km e rientro in linea di principio quotidiano. Fonti: https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "Quanti giorni posso non rientrare in Italia per lavoro?", "acceptedAnswer": { "@type": "Answer", "text": "Per la definizione fiscale dell’accordo è ammesso non rientrare ogni giorno per motivi professionali fino a 45 giorni per anno civile. Se il limite è superato, secondo l’ESTV si perde lo status di frontaliere ai sensi dell’accordo per quell’anno. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
    { "@type": "Question", "name": "Come si esercita il diritto di opzione tra LAMal e copertura italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Il diritto di opzione dipende da cittadinanza, residenza e situazione assicurativa. I frontalieri UE/AELS/UK con permesso G sono soggetti all’obbligo assicurativo svizzero dall’inizio del contratto; chi può assicurarsi nel Paese di residenza deve presentare una domanda formale di esenzione all’autorità del Cantone di lavoro entro tre mesi. L’esercizio tacito non è valido. Fonte UFSP/BAG: https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" } },
    { "@type": "Question", "name": "Dove verifico l’imposta alla fonte applicabile al mio caso?", "acceptedAnswer": { "@type": "Answer", "text": "Consulta le tabelle ufficiali dell’anno fiscale e del Cantone di lavoro. In Ticino le tariffe dipendono dalla categoria applicabile e dai dati personali; per lo status previsto dall’accordo verifica anche i requisiti fiscali. Il simulatore offre una stima e non sostituisce la decisione dell’autorità. Fonte Canton Ticino: https://www4.ti.ch/index.php?id=64917" } }
@@ -1680,7 +1680,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono i requisiti per ottenere il permesso G frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il permesso G UE/AELS riguarda chi risiede nell’UE/AELS, lavora in Svizzera e torna al domicilio estero almeno ogni settimana. Le zone di frontiera per questa autorizzazione sono abolite: il requisito fiscale dei 20 km è distinto. https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"
+ "text": "Il permesso G UE/AELS riguarda chi risiede nell’UE/AELS, lavora in Svizzera e torna al domicilio estero almeno ogni settimana. Le zone di frontiera per questa autorizzazione sono abolite: il requisito fiscale dei 20 km è distinto. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri"
  }
  },
  {
@@ -1688,7 +1688,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto dura il permesso G e come si rinnova?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per cittadini UE/AELS, il G vale cinque anni con contratto indeterminato o superiore a un anno; per contratti inferiori a un anno la validità segue il contratto. Le attività fino a tre mesi per anno civile seguono la procedura di notifica. Il rinnovo richiede la procedura cantonale e la verifica delle condizioni. https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"
+ "text": "Per cittadini UE/AELS, il G vale cinque anni con contratto indeterminato o superiore a un anno; per contratti inferiori a un anno la validità segue il contratto. Le attività fino a tre mesi per anno civile seguono la procedura di notifica. Il rinnovo richiede la procedura cantonale e la verifica delle condizioni. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri"
  }
  },
  {
@@ -1991,61 +1991,29 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  companies: {
- title: 'Aziende che Assumono in Ticino 2026: Lista Settori',
- h1: 'Aziende che assumono in Ticino 2026 — settori e stipendi',
- description: 'Aziende che assumono in Ticino 2026: lista per settore (banche, farmaceutico, industria, ICT) con sede Lugano/Mendrisio/Chiasso e stipendi medi frontalieri.',
- keywords: 'aziende che assumono in ticino, nomi ditte in svizzera che assumono, aziende canton ticino, aziende ticino lavoro, aziende che assumono svizzera italiana, settori lavoro ticino, opportunità lavoro frontalieri, carriere svizzera, stipendi ticino, lista aziende ticino',
- ogTitle: 'Aziende che Assumono in Ticino 2026 | Lista per Settore',
- ogDescription: '🏢 Aziende che assumono in Ticino nel 2026: lista per settore e città, sedi Lugano/Mendrisio/Chiasso e stipendi medi frontalieri.',
+ title: 'Aziende che assumono in Ticino: chi ha più annunci',
+ h1: 'Aziende che assumono in Ticino: i datori con più annunci aperti',
+ description: 'I 30 datori di lavoro con più annunci aperti in Ticino, con il numero e la città. Quante aziende ci sono per distretto e quanto pagano i settori.',
+ keywords: 'aziende che assumono in ticino, nomi ditte in svizzera che assumono, aziende canton ticino, aziende ticino lavoro, aziende che assumono svizzera italiana, lista aziende ticino, quante aziende in ticino, stipendi ticino per settore',
+ ogTitle: 'Aziende che assumono in Ticino: chi ha più annunci',
+ ogDescription: 'I 30 datori di lavoro con più annunci aperti in Ticino, con il numero e la città. Quante aziende ci sono per distretto e quanto pagano i settori.',
  canonicalPath: '/vivere-in-ticino/aziende-svizzera-italiana/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "CollectionPage",
- "name": "Aziende che Assumono in Ticino",
+ "name": "Aziende che assumono in Ticino",
  "url": `${BASE_URL}/vivere-in-ticino/aziende-svizzera-italiana/`,
- "description": "Principali aziende che assumono frontalieri nel Canton Ticino: settori tecnologia, finanza, farmaceutico, industria e servizi",
+ "description": "I datori di lavoro con più annunci aperti in Ticino, le aziende per distretto e gli stipendi per settore",
  "inLanguage": "it"
- },
- {
- "@context": "https://schema.org",
- "@type": "ItemList",
- "name": "Aziende principali in Ticino",
- "itemListElement": [
- {
- "@type": "ListItem",
- "position": 1,
- "item": { "@type": "Organization", "name": "UBS", "url": "https://www.ubs.com" }
- },
- {
- "@type": "ListItem",
- "position": 2,
- "item": { "@type": "Organization", "name": "Banca dello Stato del Canton Ticino", "url": "https://www.bancastato.ch" }
- },
- {
- "@type": "ListItem",
- "position": 3,
- "item": { "@type": "Organization", "name": "VF International", "url": "https://www.vfc.com" }
- },
- {
- "@type": "ListItem",
- "position": 4,
- "item": { "@type": "Organization", "name": "Helsinn", "url": "https://www.helsinn.com" }
- },
- {
- "@type": "ListItem",
- "position": 5,
- "item": { "@type": "Organization", "name": "IBSA Institut Biochimique", "url": "https://www.ibsa.ch" }
- }
- ]
  },
  {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quali sono i nomi delle ditte in Svizzera che assumono frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Nel 2026 le principali ditte in Svizzera italiana che assumono frontalieri sono concentrate in 5 settori: banche-finanza (UBS, BancaStato, Raiffeisen Svizzera italiana, EFG), farmaceutico/biotech (Helsinn a Lugano, IBSA a Lamone, Cosmo Pharmaceuticals a Lainate-Mendrisio, Cerbios-Pharma a Barbengo), industria medtech (Medacta International a Castel San Pietro, Dätwyler a Schattdorf-Altdorf con stabilimento in Ticino), ICT e servizi (PostFinance, SUPSI, Swisscom business, Rhenus logistica a Stabio), retail-lusso (VF International a Stabio, Gucci Logistica a Cadempino). Per l'elenco completo ufficiale delle aziende autorizzate ad assumere frontalieri consulta [SECO — Registro aziende prestatrici](https://www.sem.admin.ch/sem/it/home/themen/arbeit.html)." } },
- { "@type": "Question", "name": "Aziende in Canton Ticino: quante sono e dove cercarle nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Nel Canton Ticino sono registrate circa 36.700 aziende attive (fonte: [USTAT — Censimento aziende 2024](https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=temi.dati&proID=28)), di cui oltre 5.300 con almeno 10 dipendenti. Il 52% ha sede nel Distretto di Lugano, il 22% nel Mendrisiotto, l'11% nel Luganese-Malcantone e il 15% nel Bellinzonese-Locarnese. Per cercarle: Registro di Commercio (zefix.ch) per dati ufficiali, Orell-Füssli per bilanci, Moneyhouse per network aziendali, SUPSI Alumni per contatti diretti. Le offerte di lavoro aziendali sono raccolte su JobUp, JobScout24 e sul nostro aggregatore [Frontaliere Ticino — Job Board](/cerca-lavoro-ticino). I frontalieri italiani (circa 79.000 secondo USTAT) rappresentano circa il 32% della forza lavoro ticinese." } },
- { "@type": "Question", "name": "Come candidarsi alle aziende svizzero-italiane che assumono frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per candidarsi efficacemente alle aziende svizzero-italiane nel 2026 servono 4 documenti: CV in formato Europass o svizzero (1-2 pagine, foto-tessera, dettaglio scolastico EFZ/maturità, lingue con livello CEFR), lettera di motivazione personalizzata per la ditta, copia del permesso G in corso di validità (o dichiarazione di richiesta), casellario giudiziale italiano tradotto. I canali principali: pagine carriere corporate (UBS Careers, Medacta Careers, Helsinn Careers), LinkedIn con filtro 'Canton Ticino', JobUp/JobScout24, agenzie interinali SECO-autorizzate (Adecco, Manpower, Randstad, Kelly Services). Per i lavoratori OSS/infermieri la candidatura passa per MEBEKO con riconoscimento titolo. Tempo medio di selezione: 3-6 settimane. Fonte: [SECO — Orientamento al mercato del lavoro](https://www.sem.admin.ch/sem/it/home/themen/arbeit.html)." } }
+ { "@type": "Question", "name": "Quali sono i nomi delle ditte che assumono in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "La tabella di questa pagina elenca i 30 datori di lavoro con più annunci aperti in Ticino e si aggiorna con il sito. Ci sono agenzie di collocamento, come Adecco e Randstad, e datori diretti, come VF International a Stabio, Delvitech a Mendrisio, l'Amministrazione cantonale e l'Ente ospedaliero cantonale. Il numero indica gli annunci pubblicati, non le persone assunte." } },
+ { "@type": "Question", "name": "Quante aziende ci sono in Canton Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Nel 2023 in Ticino c'erano 40'669 aziende, agricoltura compresa: 19'397 nel distretto di Lugano, 6'989 in quello di Mendrisio, 6'639 in quello di Locarno, 4'861 in quello di Bellinzona e le altre nelle valli. Fonte: [USTAT, Annuario statistico ticinese 2026](https://www3.ti.ch/DFE/DR/USTAT/allegati/volume/tic_2026.pdf)." } },
+ { "@type": "Question", "name": "Come ci si candida a un'azienda ticinese da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Apri il datore dalla tabella: trovi i suoi annunci e, in ogni annuncio, il collegamento per candidarti. Chi ha la cittadinanza di un Paese UE o AELS può lavorare come frontaliere per un datore di qualunque cantone. Il permesso G vale cinque anni con un contratto a tempo indeterminato o di oltre un anno, altrimenti quanto il contratto. Fonte: [Segreteria di Stato della migrazione](https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri)." } }
  ]
  }
  ]
@@ -3216,7 +3184,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Ogni quanto va rinnovato il permesso G per frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per cittadini UE/AELS con contratto indeterminato o superiore a un anno il permesso G dura normalmente cinque anni; per contratti più brevi la validità segue la durata. Verifica la scadenza e segui la procedura cantonale di rinnovo: il rapporto di lavoro in corso non elimina gli adempimenti richiesti. https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html"
+ "text": "Per cittadini UE/AELS con contratto indeterminato o superiore a un anno il permesso G dura normalmente cinque anni; per contratti più brevi la validità segue la durata. Verifica la scadenza e segui la procedura cantonale di rinnovo: il rapporto di lavoro in corso non elimina gli adempimenti richiesti. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri"
  }
  }
  ]

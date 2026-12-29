@@ -5,6 +5,7 @@ const deComparatori: Record<string, string> = {
  'companies.totalEmployees': 'Mitarbeiter',
  'companies.search': 'Unternehmen, Stadt, Branche suchen...',
  'companies.minEmployees': 'Min. Mitarbeiter',
+ 'companies.sortJobs': 'Stellen im Tessin',
  'companies.sortName': 'Name',
  'companies.sortCity': 'Stadt',
  'companies.visitWebsite': 'Website besuchen',

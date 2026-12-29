@@ -51,12 +51,22 @@ export function parserFor(sourceKey) {
     : (body) => parseIcmsAnlaesseHtml(body, context);
 }
 
-function previousEvents(sourceKey) {
+function savedSlice(sourceKey) {
   try {
-    return JSON.parse(readFileSync(path.join(EVENTS_SLICE_DIR, `${sourceKey}.json`), 'utf8')).events || [];
+    return JSON.parse(readFileSync(path.join(EVENTS_SLICE_DIR, `${sourceKey}.json`), 'utf8'));
   } catch {
-    return []; // First run of a source: nothing is known yet.
+    return {}; // First run of a source: nothing is known yet.
   }
+}
+
+/**
+ * The event pages already read, only while the list was written with the very
+ * slice that holds their facts. The workflow can save the lists and stop before
+ * it saves the slices: trusting such a list would skip those pages for good and
+ * leave 300 events without the time and address already read (28 December 2026).
+ */
+export function readIdsOfSlice(cursor, slice) {
+  return slice?.assembledAt && cursor?.sliceAssembledAt === slice.assembledAt ? cursor.readIds || [] : [];
 }
 
 function sourceArg(argv) {
@@ -75,6 +85,7 @@ async function main() {
   const agenda = ICMS_AGENDAS[sourceKey];
   const parse = parserFor(sourceKey);
   const checkpoint = path.join(CHECKPOINT_DIR, `${sourceKey}-visti.json`);
+  const before = savedSlice(sourceKey);
   let readIds;
   const crawler = createAgendaCrawler({
     sourceKey,
@@ -82,8 +93,8 @@ async function main() {
     parseDayHtml: agenda.format === 'rss' ? parse : async (html) => {
       const detailed = await addIcmsEventDetails(parse(html), {
         sourceKey,
-        previousEvents: previousEvents(sourceKey),
-        readIds: loadGenericCursor(checkpoint, { readIds: [] }).readIds,
+        previousEvents: before.events || [],
+        readIds: readIdsOfSlice(loadGenericCursor(checkpoint, {}), before),
         fetchHtml: crawler.fetchHtml,
         text: agenda.detailText === true,
       });
@@ -96,7 +107,9 @@ async function main() {
   const dryRun = argv.includes('--dry-run');
   const result = await crawler.crawl({ dryRun });
   failIfSourceUnreachable(sourceKey, result);
-  if (result.written && readIds) saveGenericCursor(checkpoint, { readIds });
+  if (result.written && readIds) {
+    saveGenericCursor(checkpoint, { sliceAssembledAt: savedSlice(sourceKey).assembledAt, readIds });
+  }
   if (dryRun) console.log(JSON.stringify(result.events.slice(0, 3).map(sanitizeEventForPublication), null, 2));
 }
 

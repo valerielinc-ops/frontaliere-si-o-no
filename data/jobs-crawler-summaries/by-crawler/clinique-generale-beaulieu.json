@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-beaulieu",
   "label": "Clinique Générale-Beaulieu",
-  "generatedAt": "2026-12-28T11:06:11.723Z",
+  "generatedAt": "2026-12-28T22:53:50.772Z",
   "total": 3,
   "discovered": null,
   "parsed": 2,
@@ -13,32 +13,32 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 180909,
-  "avgDurationMs": 180909,
+  "durationMs": 86514,
+  "avgDurationMs": 86514,
   "durationHistory": [
-    180909
+    86514
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "clinique-generale-beaulieu-00d48a67197c",
-      "slug": "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu",
+      "slug": "infermiera-capo-unita-di-cura-palo-notturno-clinique-generale-beaulieu-geneve",
       "company": "Clinique Générale-Beaulieu",
       "companyKey": "clinique-generale-beaulieu",
       "companyDomain": "swissmedical.net",
       "hiringOrganizationName": "Swiss Medical Network",
       "title": "Infirmière Responsable d'Unité de Soins - pôle de nuit",
-      "needsRetranslation": true,
       "location": "Genève",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000169093350-infirmiere-responsable-d-unite-de-soins-pole-de-nuit-",
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000169093350-infirmiere-responsable-d-unite-de-soins-pole-de-nuit-",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:06:00.543Z",
+      "crawledAt": "2026-12-28T22:53:36.936Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -54,23 +54,22 @@
       "datePosted": "2026-12-28T09:43:59.045Z",
       "postedDate": "2026-12-28T09:43:59.045Z",
       "postingDateSource": "reported",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
+      "firstSeenAt": "2026-12-28T11:06:00.543Z",
+      "salaryMin": 115500,
+      "salaryMax": 164000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T11:06:00.543Z",
+      "validThrough": "2027-03-28T22:53:36.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:06:00.543Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -88,7 +87,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168743329-cuisinier-ere-",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:06:00.544Z",
+      "crawledAt": "2026-12-28T22:53:36.938Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -109,7 +108,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T11:06:00.544Z",
+      "validThrough": "2027-03-23T22:53:36.938Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -168,5 +167,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

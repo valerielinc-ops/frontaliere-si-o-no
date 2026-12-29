@@ -100,7 +100,7 @@ const SEGMENT_BASELINE: Record<string, number> = {
   'build-plugins/shared/employerLinks.ts': 1,
   'build-plugins/shared/relatedLinks.ts': 8,
   'build-plugins/shared/trafficEvidenceFilter.ts': 1,
-  'build-plugins/staticPagesPlugin.ts': 36,
+  'build-plugins/staticPagesPlugin.ts': 35,
   'build-plugins/weeklyEmployersPlugin.ts': 1,
   'components/shared/RelatedTools.tsx': 1,
   'components/tabs/CalcolatoreTabContent.tsx': 2,

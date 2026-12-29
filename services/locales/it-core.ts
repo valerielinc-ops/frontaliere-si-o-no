@@ -1,4 +1,5 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
+import { TICINO_EMPLOYERS_METADATA } from '../seo/ticinoEmployersMetadata.mjs';
 // Italian translations — core page chunk
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 const translations: Record<string, string> = {
@@ -3638,7 +3639,8 @@ Regole:
  'seo.borderMap.description': 'Mappa interattiva del confine Italia-Svizzera: 9 valichi del Ticino (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) con ultima attesa rilevata, webcam e comuni.',
  'seo.livingCH.description': 'Vivere in Svizzera da frontaliere: costo della vita, affitti in Ticino, sistema sanitario LAMal, scuole, trasporti, tasse e burocrazia in una guida pratica.',
  'seo.livingIT.description': 'Vivere in Italia lavorando in Svizzera: vantaggi e svantaggi, costi più bassi, detrazioni fiscali, sanità SSN, scuole italiane e qualità della vita.',
- 'seo.companies.description': 'Aziende che assumono in Ticino: elenco per settore (banche, farmaceutico, industria, ICT) con sedi a Lugano, Mendrisio e Chiasso e stipendi medi.',
+ 'seo.companies.title': TICINO_EMPLOYERS_METADATA.it.title,
+ 'seo.companies.description': TICINO_EMPLOYERS_METADATA.it.description,
  'seo.schools.description': 'Guida alle scuole del Canton Ticino per frontalieri: nido, infanzia, elementare, media e liceo, con costi, orari e vicinanza ai valichi di confine.',
  'seo.places.description': 'Cosa visitare in Canton Ticino: montagne, laghi, città, cultura, attività per famiglie e shopping, con consigli per i frontalieri che vivono in zona.',
  'seo.municipalities.description': 'I {borderMunicipalityCount} comuni italiani dell\'elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero: mappa con distanze e addizionale IRPEF.',
