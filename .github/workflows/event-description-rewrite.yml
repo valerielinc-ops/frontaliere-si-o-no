@@ -25,7 +25,7 @@ on:
       events_per_shard:
         description: 'Requested maximum events per shard (adaptive).'
         required: false
-        default: '40'
+        default: '80'
         type: string
       loop_clock:
         description: 'Opaque slot marker supplied by the external loop clock.'
@@ -67,7 +67,7 @@ jobs:
       admission_detail: ${{ steps.admission.outputs.admission_detail }}
     env:
       REQUESTED_SHARDS: ${{ inputs.shards || '3' }}
-      REQUESTED_EVENTS_PER_SHARD: ${{ inputs.events_per_shard || '40' }}
+      REQUESTED_EVENTS_PER_SHARD: ${{ inputs.events_per_shard || '80' }}
       DATA_PR_BRANCH: chore/event-description-rewrite
     steps:
       - name: Checkout
@@ -400,7 +400,7 @@ jobs:
         uses: ./.github/actions/setup-claude-haiku-fallback
         with:
           codex_auth_json: ${{ secrets.CODEX_AUTH_JSON }}
-          broker_max_concurrency: '1'
+          broker_max_concurrency: '2'
           broker_max_timeout_ms: '120000'
 
       - name: Require Codex Luna Max broker for event rewrite
@@ -423,8 +423,9 @@ jobs:
             --shard-index "$EVENT_DESCRIPTION_SHARD_INDEX"
             --batch-size 4
             --max-input-chars 50000
-            --max-total-input-chars 300000
+            --max-total-input-chars 1000000
             --max-attempts 3
+            --parallel-batches 2
             --timeout-ms 120000
             --circuit-breaker-threshold "$CIRCUIT_BREAKER_THRESHOLD"
             --output-cache "$RUNNER_TEMP/event-description-shard/cache.json"
