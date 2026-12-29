@@ -56,7 +56,7 @@ const enCore: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Tools',
  'nav.support': 'Help Us Improve',
- 'nav.subtitle': 'Tax Analysis 2026',
+ 'nav.subtitle': 'Tax Analysis',
  'comparators.exchange': 'Currency Exchange',
  'comparators.traffic': 'Border Traffic',
  'comparators.mobile': 'Mobile Plans',
@@ -3409,7 +3409,7 @@ Rules:
  'seoContent.fisco.check5': 'Tax credit calculation and estimate of Canton Ticino\'s ristorni to Italy',
 
  'seoContent.guida.title': 'Complete Guide for Swiss Cross-Border Workers',
- 'seoContent.guida.subtitle': 'From A to Z per SEM (State Secretariat for Migration, 2026): permits, first day, contracts, glossary and everything you need to work in Switzerland from Italy.',
+ 'seoContent.guida.subtitle': 'Permits, first day, contracts and glossary: what you need to work in Switzerland while living in Italy.',
  'seoContent.guida.feature1.title': 'Permit comparison',
  'seoContent.guida.feature1.desc': 'G Permit vs B Permit: which to choose and why.',
  'seoContent.guida.feature2.title': 'First day',

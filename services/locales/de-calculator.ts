@@ -558,9 +558,9 @@ const deCalculator: Record<string, string> = {
  'results.municipalTax.source': 'Quelle: Gemeindesteuerfüsse, Kanton Tessin {year}. Richtwert.',
  // E2 — Calculator paywall (soft paywall for PDF report)
  'calculator.paywall.title': 'Ihr kostenloser Italien-Schweiz-Vergleich als PDF',
- 'calculator.paywall.body': 'Sie erhalten das PDF mit Ihren Zahlen plus den Steuerleitfaden 2026 per E-Mail.',
+ 'calculator.paywall.body': 'Sie erhalten das PDF mit Ihren Zahlen per E-Mail.',
  'calculator.paywall.bullet1': 'Vollst\u00e4ndiges PDF mit Nettoeinkommen CH, IT und j\u00e4hrlicher Differenz',
- 'calculator.paywall.bullet2': 'Aktualisierter Steuerleitfaden 2026 f\u00fcr Grenzg\u00e4nger',
+ 'calculator.paywall.bullet2': 'Steuer-News f\u00fcr Grenzg\u00e4nger mit dem Newsletter',
  'calculator.paywall.emailPlaceholder': 'name@beispiel.ch',
  'calculator.paywall.submit': 'PDF erhalten',
  'calculator.paywall.submitting': 'Senden...',

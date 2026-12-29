@@ -291,6 +291,7 @@ import {
 } from './shared/pillarGuideHrefs';
 import { renderHubChromeSplit, type HubKey, type HubLocale } from './shared/hubChrome';
 import { renderLocaleVariantNavHtml } from './shared/seoPageShell';
+import { ticinoSectorWagesTableHtml } from './shared/ticinoSectorWagesTable';
 import { railGutters } from './shared/railGutters';
 import {
  buildJobBoardSeo,
@@ -866,7 +867,7 @@ const SALARY_LANDING_EDITORIAL: Record<string, string[]> = {
  `<h2 class="s-o3IET6">Stipendio netto con 120'000 CHF lordi: fascia dirigenziale</h2>`,
  `CHF 120'000 lordi annui collocano il frontaliere nella fascia dei profili dirigenziali e delle figure altamente specializzate: direttori di funzione, responsabili R&D, medici specialisti e consulenti senior. A questo livello le deduzioni sociali obbligatorie raggiungono circa ${tierSocialAnnual(120000)} annui a 30 anni, con il LPP che pesa di più con l'età: gli accrediti di vecchiaia sono il 15 % del salario coordinato dai 45 anni e il 18 % dai 55.`,
  `<h2 class="s-o3IET6">Da lordo a netto: gli scaglioni che contano a CHF 120'000</h2>`,
- `Il netto a CHF 120.000 dipende dalla categoria della tariffa, dai contributi, dalla situazione personale e dal regime fiscale documentato. Per i nuovi frontalieri fiscali che soddisfano la definizione dell'accordo si applica l'80% dell'aliquota ordinaria alla fonte e l'Italia tassa il reddito con credito per l'imposta svizzera; non si può dedurre un importo mensile fisso senza i dati del caso. Consulta le tabelle cantonali 2026 e verifica separatamente l'eventuale deduzione prevista dalla legge italiana. Il simulatore consente di confrontare i due regimi e di valutare l'impatto delle diverse tabelle di classificazione sulla tua busta paga effettiva.`,
+ `Il netto a CHF 120.000 dipende dalla categoria della tariffa, dai contributi, dalla situazione personale e dal regime fiscale documentato. Per i nuovi frontalieri fiscali che soddisfano la definizione dell'accordo si applica l'80% dell'aliquota ordinaria alla fonte e l'Italia tassa il reddito con credito per l'imposta svizzera; non si può dedurre un importo mensile fisso senza i dati del caso. Consulta le tabelle cantonali dell'anno e verifica separatamente l'eventuale deduzione prevista dalla legge italiana. Il simulatore consente di confrontare i due regimi e di valutare l'impatto delle diverse tabelle di classificazione sulla tua busta paga effettiva.`,
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="https://www.estv.admin.ch/it" rel="noopener">Amministrazione federale delle contribuzioni (AFC)</a></p>`,
  ],
 };
@@ -4076,9 +4077,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const title = `${readableTitle} | Frontaliere Ticino`;
 
  const GENERIC_DESC: Record<string, (t: string) => string> = {
- en: (t: string) => `${t} — free tools and expert guides for cross-border workers (frontalieri) between Switzerland and Italy. Compare salaries, tax, LAMal health insurance, pensions, and cost of living in Ticino. Updated 2026.`,
- de: (t: string) => `${t} — kostenlose Tools und Expertenratgeber für Grenzgänger zwischen der Schweiz und Italien. Gehalt, Steuern, KVG-Krankenversicherung, Rente und Lebenshaltungskosten im Tessin vergleichen. Aktualisiert 2026.`,
- fr: (t: string) => `${t} — outils gratuits et guides experts pour travailleurs frontaliers entre la Suisse et l'Italie. Comparez salaires, impôts, assurance LAMal, retraite et coût de la vie au Tessin. Mis à jour 2026.`,
+ en: (t: string) => `${t} — free tools and expert guides for cross-border workers (frontalieri) between Switzerland and Italy. Compare salaries, tax, LAMal health insurance, pensions, and cost of living in Ticino.`,
+ de: (t: string) => `${t} — kostenlose Tools und Expertenratgeber für Grenzgänger zwischen der Schweiz und Italien. Gehalt, Steuern, KVG-Krankenversicherung, Rente und Lebenshaltungskosten im Tessin vergleichen.`,
+ fr: (t: string) => `${t} — outils gratuits et guides experts pour travailleurs frontaliers entre la Suisse et l'Italie. Comparez salaires, impôts, assurance LAMal, retraite et coût de la vie au Tessin.`,
  };
  const desc = (GENERIC_DESC[locale]?.(readableTitle)) || italianSeo.desc;
 
@@ -4603,7 +4604,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Questa pagina confronta scenari di residenza fuori dai comuni della fascia fiscale dei 20 km. La distanza non rende automaticamente il lavoratore un nuovo frontaliere dell’accordo: occorre verificare il trattamento del reddito estero applicabile. Il calcolo deve distinguere imposta svizzera, credito italiano e requisiti della franchigia, senza utilizzare una presunta ripartizione 80/20 fra Stati. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>.`,
  `<h2 class="s-o3IET6">Confronto netto: entro 20 km vs oltre 20 km</h2>`,
  `La pagina raccoglie casi pratici su tre fasce di reddito e li mette accanto allo stesso caso entro i 20 km. Così vedi se la differenza riguarda il netto mensile, il saldo delle imposte in Italia o il lavoro per compilare la dichiarazione dei redditi.`,
- `Da qui puoi aprire anche gli altri strumenti del sito: il simulatore del netto, il confronto tra 2025 e 2026, la guida alla dichiarazione dei redditi e le aliquote dell'imposta alla fonte in Ticino nel 2026.`,
+ `Da qui puoi aprire anche gli altri strumenti del sito: il simulatore del netto, il confronto tra 2025 e 2026, la guida alla dichiarazione dei redditi e le aliquote dell'imposta alla fonte in Ticino.`,
  );
  } else if (canonicalPath.startsWith('/calcola-stipendio/confronta-retribuzione-ral')) {
  editorialBlocks.push(
@@ -4628,7 +4629,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (canonicalPath.startsWith('/calcola-stipendio/') && !isCalcStipendioIndex) {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Come calcolare lo stipendio netto in Svizzera</h2>`,
- `Lo strumento di calcolo utilizza i parametri fiscali e previdenziali aggiornati al 2026 per la Svizzera e l'Italia, applicando le regole del Nuovo Accordo sulla tassazione dei frontalieri entrato in vigore nel 2024.`,
+ `Lo strumento usa le aliquote e i contributi in vigore in Svizzera e in Italia e le regole del nuovo accordo sui frontalieri, applicato dal 2024.`,
  `<h2 class="s-o3IET6">Deduzioni obbligatorie per frontalieri</h2>`,
  `I risultati tengono conto delle specificità del Canton Ticino: aliquote dell'imposta alla fonte, tabelle per i vecchi (A, B, C, H) e per i nuovi frontalieri (R, S, T, U), figli a carico e conversione automatica CHF-EUR ai tassi di mercato.`,
  `Per ottenere una stima affidabile, inserisci lo stipendio lordo annuo in franchi svizzeri: il sistema applica automaticamente contributi AVS/AI/IPG, AC, LAA, IJM e LPP secondo le fasce d'età previste dalla legge federale.`,
@@ -4744,7 +4745,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (canonicalPath.startsWith('/tasse-e-pensione/quiz-fiscale')) {
  // H.5: Quiz fiscale — espansione 500+ parole con FAQ, esempi e fonti
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Come funziona il quiz fiscale frontalieri 2026</h2>`,
+ `<h2 class="s-o3IET6">Come funziona il quiz fiscale dei frontalieri</h2>`,
  `Il quiz fiscale settimanale propone 5 domande estratte da un insieme di 12, su quattro temi fiscali e pratici: tasse, previdenza, assicurazioni e permessi, più qualche domanda generale. Le domande restano le stesse per tutta la settimana e il quiz è gratuito.`,
  `<h2 class="s-o3IET6">Cosa imparerai — esempi di domande</h2>`,
  `Esempi: qual è il contributo AVS/AI/IPG a carico del lavoratore; a quanto ammonta la franchigia IRPEF dei nuovi frontalieri; quale tariffa dell'imposta alla fonte si applica a un vecchio frontaliere sposato, con coniuge che lavora e due figli; quanto si può versare al massimo nel pilastro 3a.`,
@@ -4795,7 +4796,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/')) {
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Tassazione frontalieri Ticino 2026</h2>`,
+ `<h2 class="s-o3IET6">Tassazione dei frontalieri in Ticino</h2>`,
  `Questa sezione copre gli aspetti fiscali e previdenziali del lavoro transfrontaliero: imposta alla fonte svizzera, IRPEF italiana, contributi AVS/LPP e pianificazione pensionistica.`,
  `<h2 class="s-o3IET6">Nuovo accordo fiscale Italia-Svizzera</h2>`,
  `Le informazioni sono aggiornate all'Accordo Italia-Svizzera del 2020, applicato dal 2024, e tengono conto delle specificità del Canton Ticino per l'imposta alla fonte e del regime transitorio dei vecchi frontalieri (chi ha lavorato tra il 31 dicembre 2018 e il 17 luglio 2023).`,
@@ -4817,7 +4818,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Consulta la procedura ufficiale del cantone per la lista dei documenti e conserva la prova del rapporto di lavoro e della residenza. In Ticino il rilascio e il rinnovo per cittadini UE/AELS maggiorenni costano CHF 75; altre categorie e pratiche hanno tariffe diverse. La tariffa del permesso e lo status fiscale sono questioni separate. <a href="https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/">Fonte SPOP Ticino</a>.`,
 
  // Block 3: Regime Fiscale (Accordo del 2020)
- `<h2>Regime fiscale 2026: vecchio e nuovo accordo a confronto</h2>`,
+ `<h2>Regime fiscale: vecchi e nuovi frontalieri a confronto</h2>`,
  `Il regime dei vecchi frontalieri dell’articolo 9 mantiene l’imposizione esclusiva in Svizzera sul salario interessato, senza scadenza automatica nel 2033 o 2034. Occorre avere lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e soddisfare i requisiti, fra cui il comune nella fascia di confine e il rientro in linea di principio quotidiano. Per i nuovi frontalieri fiscali la ritenuta svizzera è pari all’80% dell’aliquota ordinaria e l’Italia applica la propria imposizione con credito per l’imposta svizzera. Il 2033 è l’ultimo anno fiscale della compensazione del 40% versata dalla Svizzera all’Italia, non una scadenza dello status individuale. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>`,
  `I nuovi frontalieri fiscali soddisfano la definizione dell’accordo ma non rientrano nel regime dell’articolo 9: pagano in Svizzera l’80% dell’aliquota ordinaria e sono imponibili anche in Italia. La riduzione svizzera all’80% non si estende automaticamente a chi risiede fuori dalla fascia prevista dall’accordo. In Italia dichiarano il reddito svizzero nel Modello 730 o Redditi PF e pagano l'IRPEF, con due importanti agevolazioni: una franchigia di 10.000 EUR (i primi 10.000 EUR del reddito svizzero convertito sono esenti da IRPEF) e un credito d'imposta pari alle imposte già versate in Svizzera, fino a concorrenza dell'IRPEF dovuta sulla quota di reddito estero.`,
  `L'aliquota dell'imposta alla fonte in Ticino dipende dallo stipendio lordo del mese, dallo stato civile, dal reddito del coniuge e dai figli. Per i vecchi frontalieri le tabelle sono A (persona sola), B (sposato, lavora solo uno), C (sposati, lavorano entrambi) e H (genitore solo con figli). Per i nuovi sono R, S, T e U, pari all’80% della corrispondente imposta ordinaria: nel 2026 le tabelle A, B, C e H; dal 2027 il confronto è con le tabelle W, X, Y e Z. ${withholdingRateExamplesIt()} I figli a carico abbassano l'aliquota; di quanto dipende dal reddito e dalla tabella. In Italia un nuovo frontaliere calcola l'IRPEF dopo la franchigia e toglie il credito per l'imposta svizzera: se l'IRPEF è più alta del credito paga la differenza, se è più bassa non deve altro. Fonti: <a href="https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/informazioni-sullimposte-alla-fonte" rel="noopener">Cantone Ticino, imposta alla fonte</a>; Accordo tra Italia e Svizzera del 23.12.2020 (RS 0.642.045.43), artt. 3-4.`,
@@ -5307,10 +5308,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
  editorialBlocks.push(
- `La sezione statistiche stipendi confronta i salari lordi mediani e medi in 24 settori economici nel Canton Ticino (CHF) rispetto alle province italiane equivalenti di Como, Varese e Verbano-Cusio-Ossola (EUR), convertiti al tasso di cambio corrente per un confronto diretto del potere d'acquisto.`,
- `I dati provengono dall'indagine annuale sui salari dell'Ufficio federale di statistica (UST/BFS), dalle statistiche occupazionali ISTAT e dal Monitor del Mercato del Lavoro Cantonale SECO, offrendo un quadro statisticamente robusto del differenziale salariale transfrontaliero per ruolo, livello di esperienza e tipo di contratto nel 2026.`,
- `Il confronto è progettato per supportare decisioni reali di negoziazione: conoscere il salario mediano del proprio settore in Svizzera vs Italia fornisce dati oggettivi per le trattative salariali. Lo strumento calcola anche il vantaggio netto dopo le deduzioni sociali svizzere e l'imposta alla fonte cantonale versus il netto italiano dopo IRPEF e contributi INPS.`,
- `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${bfsHomeUrl}" rel="noopener">Ufficio federale di statistica (UST)</a> · <a class="s-OsohZU" href="${secoHomeUrl}" rel="noopener">SECO</a></p>`,
+ `Il confronto mette accanto gli stipendi lordi svizzeri e italiani di 90 professioni in 20 settori, per chi inizia, per chi ha esperienza e per chi ha un ruolo senior, e stima i due netti in euro al cambio del giorno.`,
+ `Per il Ticino partiamo dalla rilevazione dei salari 2024 pubblicata dall'Ufficio di statistica del Cantone e dai minimi dei contratti collettivi, per la Svizzera dalla rilevazione 2024 dell'Ufficio federale di statistica, per l'Italia dai dati INPS 2024 del Nord-Ovest. Le cifre per singola professione e livello sono stime nostre ricavate da queste basi, non valori ufficiali.`,
+ `In una trattativa parti dalle mediane ufficiali per settore nella tabella di questa pagina, poi calcola il tuo netto con il <a href="/calcola-stipendio/">simulatore dello stipendio</a>: due offerte con lo stesso lordo lasciano cifre diverse secondo età, famiglia, comune di residenza e regime fiscale.`,
+ `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${bfsHomeUrl}" rel="noopener">Ufficio federale di statistica (UST)</a> · <a class="s-OsohZU" href="https://www4.ti.ch/dfe/dr/ustat/" rel="noopener">Ufficio di statistica del Cantone Ticino (USTAT)</a> · <a class="s-OsohZU" href="https://www.inps.it/" rel="noopener">INPS</a></p>`,
  );
  } else if (canonicalPath.startsWith('/statistiche/migliori-comuni-frontiera')) {
  // H.5: Ranking migliori comuni frontiera — metodologia + caso studio Como-Varese
@@ -5336,7 +5337,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (isHomePage) {
  editorialBlocks.push(
- `Frontaliere Ticino è la piattaforma di riferimento per i lavoratori transfrontalieri tra Svizzera (Canton Ticino) e Italia: offre simulatori fiscali, comparatori di servizi, guide pratiche e strumenti decisionali aggiornati al 2026.`,
+ `Frontaliere Ticino è la piattaforma di riferimento per i lavoratori transfrontalieri tra Svizzera (Canton Ticino) e Italia: offre simulatori fiscali, comparatori di servizi, guide pratiche e annunci di lavoro.`,
  `Nella home trovi una sintesi immediata delle notizie più rilevanti per frontalieri, il dato della settimana con fonte ufficiale e accessi rapidi a tutti i simulatori principali: netto, busta paga, confronto permessi, bonus, congedi e residenza.`,
  `La piattaforma è pensata per essere consultata anche da mobile durante i tempi di viaggio: ogni blocco ha un obiettivo preciso, con contenuti sintetici in ingresso e approfondimenti completi nelle pagine dedicate.`,
  );
@@ -5751,7 +5752,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Come lavoriamo e uso dell'IA</h2>`,
  `${AI_USE_STATEMENT.it} Seguiamo le comunicazioni dell'Amministrazione federale delle contribuzioni (AFC/ESTV), dell'Agenzia delle Entrate, della SECO e dell'INPS e colleghiamo le fonti nei testi. Il processo e i suoi limiti sono descritti nella <a class="s-OsohZU" href="${DISCLOSURE_ROUTE_CONTRACT.it.methodology}">Metodologia</a>; gli errori corretti sono tracciati nel <a class="s-OsohZU" href="${DISCLOSURE_ROUTE_CONTRACT.it.corrections}">registro pubblico delle correzioni</a>.`,
  `<h2 class="s-o3IET6">La nostra missione</h2>`,
- `La missione di Frontaliere Ticino è rendere accessibili e comprensibili le complessità fiscali e amministrative del lavoro transfrontaliero. I nostri simulatori calcolano il netto in busta paga con i parametri reali delle tabelle fiscali svizzere e italiane 2026, i comparatori confrontano assicurazioni sanitarie LAMal, costi della vita e opzioni di trasporto, e il motore di ricerca lavoro aggrega ${activeJobsPhrase('it', jobBoardCounts.it)} dai siti dei datori di lavoro.`,
+ `La missione di Frontaliere Ticino è rendere accessibili e comprensibili le complessità fiscali e amministrative del lavoro transfrontaliero. I nostri simulatori calcolano il netto in busta paga con le tabelle fiscali svizzere e italiane, i comparatori confrontano assicurazioni sanitarie LAMal, costi della vita e opzioni di trasporto, e il motore di ricerca lavoro aggrega ${activeJobsPhrase('it', jobBoardCounts.it)} dai siti dei datori di lavoro.`,
  `<h2 class="s-o3IET6">Fonti e indipendenza</h2>`,
  `I calcolatori usano parametri tratti da fonti ufficiali: tabelle fiscali dell'AFC, parametri contributivi UFAS/BSV, dati statistici dell'Ufficio federale di statistica (UST/BFS), normative SECO e pubblicazioni dell'Agenzia delle Entrate. Le notizie possono basarsi anche su fonti giornalistiche o comunicati di organizzazioni, attribuiti e collegati nel testo. La piattaforma è indipendente da banche, assicurazioni e datori di lavoro.`,
  renderRevenueModelHtml('it'),
@@ -5786,7 +5787,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Frontaliere Ticino is an independent information platform for Italian cross-border workers employed in Canton Ticino, Switzerland, aiming to provide clear and impartial information on taxation, social security, work permits, and daily life.`,
  `${AI_USE_STATEMENT.en} We follow communications from the Federal Tax Administration (FTA/ESTV), the Italian Revenue Agency (Agenzia delle Entrate), SECO and INPS and, when external sources are used, link them in the text. The process and its limits are described in our <a href="${DISCLOSURE_ROUTE_CONTRACT.en.methodology}">methodology</a>; corrected errors are recorded in the <a href="${DISCLOSURE_ROUTE_CONTRACT.en.corrections}">public corrections log</a>.`,
  `<h2 class="s-o3IET6">Our Mission</h2>`,
- `Frontaliere Ticino's mission is to make the fiscal and administrative complexities of cross-border work accessible and understandable. Our simulators calculate net salary using actual 2026 Swiss and Italian tax tables, our comparators benchmark LAMal health insurance, cost of living, and transport options, and our job search engine aggregates ${activeJobsPhrase('en', jobBoardCounts.en)} from employers' websites.`,
+ `Frontaliere Ticino's mission is to make the fiscal and administrative complexities of cross-border work accessible and understandable. Our simulators calculate net salary using the Swiss and Italian tax tables, our comparators benchmark LAMal health insurance, cost of living, and transport options, and our job search engine aggregates ${activeJobsPhrase('en', jobBoardCounts.en)} from employers' websites.`,
  `<h2 class="s-o3IET6">Sources and Independence</h2>`,
  `Calculators use parameters from official sources: FTA tax tables, FSIO/BSV contribution parameters, FSO/BFS statistical data, SECO regulations, and Italian Revenue Agency publications. News may also rely on journalistic sources or statements from organisations, attributed and linked in the text. The platform is independent from banks, insurance companies, and employers.`,
  renderRevenueModelHtml('en'),
@@ -5857,7 +5858,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Come applicare queste informazioni alla tua situazione</h2>`,
  `Per un frontaliere italiano, il vantaggio economico del lavoro in Ticino dipende da quattro variabili che interagiscono fra loro: aliquota di imposta alla fonte (variabile per cantone, stato civile, figli e fascia di reddito), contributi sociali svizzeri (AVS/AI/IPG al 5,3 %, disoccupazione 1,1 %, infortunio non professionale, indennità giornaliera di malattia, LPP per fascia d'età), scelta dell'assicurazione malattia (LAMal, oppure servizio sanitario italiano con l'esenzione chiesta al Cantone di lavoro entro tre mesi dall'inizio del lavoro) e cambio CHF-EUR. Se un franco vale poco più di un euro, 5 centesimi in più o in meno sul cambio spostano il netto in euro di circa il 5 %.`,
  `Ai fini fiscali dell’accordo Italia–Svizzera occorrono residenza in un comune dell’elenco ufficiale entro 20 km dal confine, lavoro in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. Il rientro settimanale riguarda invece il permesso G UE/AELS. Il regime dei vecchi frontalieri richiede attività frontaliera qualificata tra il 31 dicembre 2018 e il 17 luglio 2023 e mantiene la tassazione esclusiva svizzera sul salario interessato. Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’imposta alla fonte ordinaria e l’Italia riconosce il credito per l’imposta svizzera: l’80% non è un tetto a quel credito. Il 2033 riguarda la fine della compensazione del 40% dalla Svizzera all’Italia, non la scadenza dello status individuale. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">ESTV / AFC</a>.`,
- `<p class="s-tTvoK-">Aggiornato secondo le tabelle <a class="s-OsohZU" href="https://www4.ti.ch/dfe/dc/divisione" rel="noopener">Divisione delle contribuzioni del Canton Ticino</a> per l'anno fiscale 2026.</p>`,
+ `<p class="s-tTvoK-">Tabelle dell'imposta alla fonte: <a class="s-OsohZU" href="https://www4.ti.ch/dfe/dc/divisione" rel="noopener">Divisione delle contribuzioni del Canton Ticino</a>.</p>`,
  );
  }
 
@@ -5962,8 +5963,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // client-side. AI crawlers (ChatGPT, Perplexity, Gemini) only see
  // static HTML, so we inject simplified comparison tables here.
  let comparisonTableHtml = '';
- if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Settore</th><th class="s-bgy2Ol">Stipendio Mediano Ticino (CHF)</th><th class="s-bgy2Ol">Stipendio Mediano Italia (EUR)</th></tr></thead><tbody><tr><td class="s-aVO1nD">IT / Software</td><td class="s-bgy2Ol">95.000</td><td class="s-bgy2Ol">35.000</td></tr><tr><td class="s-aVO1nD">Finanza / Banking</td><td class="s-bgy2Ol">110.000</td><td class="s-bgy2Ol">38.000</td></tr><tr><td class="s-aVO1nD">Pharma / Chimica</td><td class="s-bgy2Ol">105.000</td><td class="s-bgy2Ol">34.000</td></tr><tr><td class="s-aVO1nD">Ingegneria</td><td class="s-bgy2Ol">90.000</td><td class="s-bgy2Ol">32.000</td></tr><tr><td class="s-aVO1nD">Commercio / Retail</td><td class="s-bgy2Ol">55.000</td><td class="s-bgy2Ol">24.000</td></tr></tbody></table>';
+ if (italianPath.startsWith('/statistiche/confronta-stipendi')) {
+        comparisonTableHtml = ticinoSectorWagesTableHtml(locale as HpSeoLocale);
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {

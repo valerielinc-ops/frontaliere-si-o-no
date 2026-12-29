@@ -56,7 +56,7 @@ const frCore: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Outils',
  'nav.support': 'Aidez-nous',
- 'nav.subtitle': 'Analyse Fiscale 2026',
+ 'nav.subtitle': 'Analyse fiscale',
  'comparators.exchange': 'Change Devise',
  // CTA "Prova anche" labels — eager-loaded (sibling chunks comparatori/guide load post-paint via requestIdleCallback)
  'strumenti.permitCompare': 'G vs B',
@@ -3386,7 +3386,7 @@ Règles :
  'seoContent.fisco.check5': 'Calcul du crédit d\'impôt et estimation des ristorni du canton du Tessin',
 
  'seoContent.guida.title': 'Guide Complet pour Frontaliers Suisses',
- 'seoContent.guida.subtitle': 'De A à Z selon le SEM (Secrétariat d\'État aux migrations, 2026) : permis, premier jour, contrats, glossaire et tout ce qu\'il faut pour travailler en Suisse depuis l\'Italie.',
+ 'seoContent.guida.subtitle': 'Permis, premier jour, contrats et glossaire : ce qu\'il faut pour travailler en Suisse en habitant en Italie.',
  'seoContent.guida.feature1.title': 'Comparaison permis',
  'seoContent.guida.feature1.desc': 'Permis G vs B : lequel choisir et pourquoi.',
  'seoContent.guida.feature2.title': 'Premier jour',

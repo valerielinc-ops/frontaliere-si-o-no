@@ -367,7 +367,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
  mainEntity: [
- { '@type': 'Question', name: "Cos'è l'imposta alla fonte per i frontalieri in Ticino?", acceptedAnswer: { '@type': 'Answer', text: "L'imposta alla fonte (Quellensteuer) è la trattenuta fiscale che il datore di lavoro svizzero preleva ogni mese direttamente dallo stipendio lordo del frontaliere e versa al Canton Ticino. Sostituisce la dichiarazione dei redditi cantonale per chi non è residente e copre imposte federali, cantonali e comunali. Per il 2026, con il nuovo accordo Italia-Svizzera, i nuovi frontalieri pagano l'80% dell'aliquota ordinaria (riduzione del 20%)." } },
+ { '@type': 'Question', name: "Cos'è l'imposta alla fonte per i frontalieri in Ticino?", acceptedAnswer: { '@type': 'Answer', text: "L'imposta alla fonte (Quellensteuer) è la trattenuta fiscale che il datore di lavoro svizzero preleva ogni mese direttamente dallo stipendio lordo del frontaliere e versa al Canton Ticino. Sostituisce la dichiarazione dei redditi cantonale per chi non è residente e copre imposte federali, cantonali e comunali. Con il nuovo accordo Italia-Svizzera i nuovi frontalieri fiscali pagano l'80% dell'aliquota ordinaria." } },
  { '@type': 'Question', name: "Come si calcola l'imposta alla fonte in Canton Ticino?", acceptedAnswer: { '@type': 'Answer', text: "La tariffa dipende dalla categoria applicabile, dal reddito e dai dati personali. Consulta la tabella ufficiale cantonale dell'anno corrente; non attribuire una riduzione fissa in punti percentuali per figlio." } },
  { '@type': 'Question', name: "Qual è la differenza tra imposta alla fonte e IRPEF per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "L’imposta alla fonte svizzera è trattenuta dal datore sul salario; l’IRPEF è l’imposta italiana sul reddito. I nuovi frontalieri fiscali sono soggetti a entrambe, con credito italiano per le imposte svizzere. Sul salario coperto dall’articolo 9, i vecchi frontalieri qualificati sono invece tassati esclusivamente in Svizzera. La sola data dell’ultimo contratto non distingue i due regimi. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { '@type': 'Question', name: "Le tabelle dell'imposta alla fonte cambiano ogni anno?", acceptedAnswer: { '@type': 'Answer', text: "Per ogni anno fiscale va consultato il tariffario cantonale applicabile alla propria situazione. Per i nuovi frontalieri fiscali si applica l’80% dell’imposta alla fonte ordinaria: è una riduzione del 20%, non dell’80%. Verifica sul cedolino che il datore abbia usato la tariffa corretta per status e situazione familiare. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
@@ -382,7 +382,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'glossario-irpef': {
  title: 'IRPEF | Glossario Frontalieri',
  description: 'Definizione di IRPEF per frontalieri: base imponibile, scaglioni, addizionali e credito d\'imposta nel contesto Svizzera–Italia.',
- keywords: 'irpef frontalieri, scaglioni irpef 2026, addizionale regionale comunale, credito imposta',
+ keywords: 'irpef frontalieri, scaglioni irpef, addizionale regionale comunale, credito imposta',
  ogTitle: 'IRPEF — Glossario Frontalieri',
  ogDescription: 'Cos\'è l\'IRPEF e come si applica ai frontalieri con il nuovo accordo.',
  canonicalPath: '/glossario-frontaliere/irpef/',
@@ -431,7 +431,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'glossario-ristorni': {
  title: 'Ristorni | Glossario Frontalieri',
- description: 'Definizione di ristorni fiscali: cosa sono, come funzionano tra Svizzera e comuni italiani di confine e perché sono rilevanti nel dibattito 2026.',
+ description: 'Definizione di ristorni fiscali: cosa sono, come funzionano tra Svizzera e comuni italiani di confine e perché se ne discute.',
  keywords: 'ristorni frontalieri, comuni confine ticino, tassa salute ristorni',
  ogTitle: 'Ristorni — Glossario Frontalieri',
  ogDescription: 'Cosa sono i ristorni fiscali e perché contano per i frontalieri.',
@@ -698,7 +698,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Calcolo stipendio netto Svizzera 2026',
  h1: 'Simulatore stipendio netto per frontalieri 2026',
  description: 'Calcola lo stipendio netto da frontaliere: imposta alla fonte, AVS e LPP. La franchigia italiana di 10.000 € dipende dai requisiti di legge.',
- keywords: 'calcolo stipendio netto svizzera, calcolo stipendio frontaliere, simulatore stipendio netto, busta paga frontaliere, confronto ral svizzera italia, calcolatore imposte alla fonte 2026, etax ticino 2026, imposta alla fonte ticino, bonus frontaliere, congedo parentale frontaliere, permesso g vs b',
+ keywords: 'calcolo stipendio netto svizzera, calcolo stipendio frontaliere, simulatore stipendio netto, busta paga frontaliere, confronto ral svizzera italia, calcolatore imposte alla fonte, etax ticino, imposta alla fonte ticino, bonus frontaliere, congedo parentale frontaliere, permesso g vs b',
  ogTitle: 'Calcolo stipendio netto Svizzera 2026',
  ogDescription: 'Simula il reddito netto con imposta alla fonte, contributi e imposte italiane. La franchigia di 10.000 € dipende dai requisiti di legge.',
  canonicalPath: '/calcola-stipendio/',
@@ -868,7 +868,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  fisco: {
  title: 'Calcolatore Imposte alla Fonte 2026 | Frontalieri',
  description: "Calcolatore delle imposte alla fonte in Ticino: verifica la tariffa applicabile, lo status fiscale, l'eventuale IRPEF italiana e il credito d'imposta.",
- keywords: 'tasse frontalieri 2026, calcolatore imposte alla fonte 2026, etax ticino 2026, dichiarazione redditi frontaliere, ristorni fiscali ticino, pensione frontaliere avs lpp, terzo pilastro 3a frontaliere, scadenze fiscali frontaliere, imposta alla fonte ticino, calcolo stipendio netto svizzera',
+ keywords: 'tasse frontalieri, calcolatore imposte alla fonte, etax ticino, dichiarazione redditi frontaliere, ristorni fiscali ticino, pensione frontaliere avs lpp, terzo pilastro 3a frontaliere, scadenze fiscali frontaliere, imposta alla fonte ticino, calcolo stipendio netto svizzera',
  ogTitle: 'Calcolatore Imposte alla Fonte 2026 | Frontaliere Ticino',
  ogDescription: "Calcola una stima delle imposte alla fonte in Ticino e del trattamento italiano, tenendo conto dello status fiscale e dei requisiti applicabili.",
  canonicalPath: '/tasse-e-pensione/',
@@ -985,7 +985,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
  h1: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
  description: 'PDF ufficiali dell’imposta alla fonte Ticino 2026: A/B/C/H e R/S/T/U per i nuovi frontalieri. Gli esempi del simulatore sono stime.',
- keywords: 'tabelle imposta alla fonte 2026 ticino, tabella imposta alla fonte ticino 2026, tariffe ufficiali A B C H ticino, tariffe R S T U nuovi frontalieri, quellensteuer ticino 2026, imposta alla fonte frontalieri ticino',
+ keywords: 'tabelle imposta alla fonte ticino, tabella imposta alla fonte ticino, tariffe ufficiali A B C H ticino, tariffe R S T U nuovi frontalieri, quellensteuer ticino, imposta alla fonte frontalieri ticino',
  ogTitle: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
  ogDescription: 'PDF ufficiali dell’imposta alla fonte Ticino 2026: A/B/C/H e R/S/T/U per i nuovi frontalieri. Gli esempi del simulatore sono stime.',
  canonicalPath: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/',
@@ -1051,7 +1051,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Simulazione tasse nuovi frontalieri 2026: calcolo netto',
  h1: 'Simulazione tasse nuovi frontalieri 2026 — Accordo Italia-Svizzera',
  description: 'Simulazione tasse nuovi frontalieri 2026: imposta alla fonte Ticino, IRPEF con franchigia €10.000 e credito d\'imposta. Simulatore gratuito, no registrazione.',
- keywords: 'simulazione tasse nuovi frontalieri, calcolo tasse nuovi frontalieri 2026, imposta alla fonte nuovi frontalieri, IRPEF frontalieri franchigia 10000, nuovo accordo frontalieri tasse, doppia imposizione nuovi frontalieri, differenza vecchi nuovi frontalieri tasse, franchigia nuovi frontalieri',
+ keywords: 'simulazione tasse nuovi frontalieri, calcolo tasse nuovi frontalieri, imposta alla fonte nuovi frontalieri, IRPEF frontalieri franchigia 10000, nuovo accordo frontalieri tasse, doppia imposizione nuovi frontalieri, differenza vecchi nuovi frontalieri tasse, franchigia nuovi frontalieri',
  ogTitle: 'Simulazione tasse nuovi frontalieri 2026 — Calcolo netto',
  ogDescription: 'Simulazione tasse nuovi frontalieri 2026: imposta alla fonte CH + IRPEF Italia con franchigia €10.000 e credito d\'imposta. Calcolo gratuito, risultato in EUR.',
  canonicalPath: '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/',
@@ -1421,7 +1421,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  stats: {
  title: 'Statistiche Frontalieri e Lavoro Ticino | Frontaliere Ticino',
  description: 'Circa 79.000 frontalieri in Ticino (USTAT 2026) e le offerte aperte ogni giorno: aziende che assumono, località, settori in crescita e andamento.',
- keywords: 'statistiche frontalieri, lavoro ticino, offerte lavoro ticino, aziende che assumono ticino, trend offerte lavoro, bfs frontalieri, annunci lavoro svizzera italiana, statistiche lavoro ticino 2026',
+ keywords: 'statistiche frontalieri, lavoro ticino, offerte lavoro ticino, aziende che assumono ticino, trend offerte lavoro, bfs frontalieri, annunci lavoro svizzera italiana, statistiche lavoro ticino',
  ogTitle: 'Statistiche Frontalieri e Lavoro Ticino | BFS e Job Board',
  ogDescription: 'Circa 79.000 frontalieri in Ticino (USTAT 2026) e le offerte aperte ogni giorno: aziende che assumono, località, settori in crescita e andamento.',
  canonicalPath: '/statistiche/',
@@ -1429,7 +1429,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Statistiche frontalieri e osservatorio lavoro Ticino 2026",
+ "name": "Statistiche frontalieri e osservatorio lavoro Ticino",
  "url": `${BASE_URL}/statistiche/`,
  "description": "Dati statistici sui frontalieri e osservatorio del job board Ticino con aziende, località e trend delle offerte",
  "inLanguage": "it",
@@ -1545,7 +1545,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  calendar: {
  title: 'Scadenze Fiscali Frontalieri 2026 e 2027 | Canton Ticino',
  description: 'Scadenze fiscali frontalieri 2026 e 2027: tasse canton Ticino, imposta alla fonte, IRPEF, 730, Modello Redditi, AVS. Date, documenti e sanzioni.',
- keywords: 'scadenze fiscali frontalieri 2026, scadenze fiscali frontalieri 2027, calendario tasse frontaliere, 730 frontalieri, modello redditi frontaliere, quadro rw svizzera, imposta alla fonte scadenza, irpef frontalieri',
+ keywords: 'scadenze fiscali frontalieri, scadenze fiscali frontalieri 2027, calendario tasse frontaliere, 730 frontalieri, modello redditi frontaliere, quadro rw svizzera, imposta alla fonte scadenza, irpef frontalieri',
  ogTitle: 'Scadenze Tasse Frontalieri 2026 e 2027 | Ticino e Italia',
  ogDescription: '📅 Scadenze tasse frontaliero canton Ticino 2026 e 2027: IRPEF, 730, imposta alla fonte, AVS. Date e documenti necessari.',
  canonicalPath: '/tasse-e-pensione/scadenze-fiscali/',
@@ -2227,7 +2227,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  holidays: {
  title: 'Festività Ticino 2026: Calendario e Ponti Ufficiali',
  description: 'Festività Ticino 2026: calendario ufficiale dei 15 giorni festivi, ponti utili, lavoro festivo e confronto Italia-Svizzera per frontalieri.',
- keywords: 'festività ticino, festività ticino 2026, giorni festivi ticino 2026, festivi ticino 2026, feste ticino 2026, calendario festività ticino 2026, calendario ufficiale giorni festivi ticino, festività canton ticino, giorni festivi canton ticino, festività cantonali ticino, ponti ticino 2026, ferie svizzera frontalieri, festività svizzere 2026, giorni festivi svizzera italia confronto, 1 agosto ticino 2026, pasqua ticino 2026, natale ticino 2026, assunzione ticino festivo',
+ keywords: 'festività ticino, giorni festivi ticino, festivi ticino, feste ticino, calendario festività ticino, calendario ufficiale giorni festivi ticino, festività canton ticino, giorni festivi canton ticino, festività cantonali ticino, ponti ticino, ferie svizzera frontalieri, festività svizzere, giorni festivi svizzera italia confronto, 1 agosto ticino, pasqua ticino, natale ticino, assunzione ticino festivo',
  ogTitle: 'Festività Ticino 2026: Calendario e Ponti Ufficiali',
  ogDescription: '15 giorni festivi in Ticino, ponti utili, lavoro festivo e differenze con il calendario italiano.',
  h1: 'Festività Ticino 2026: il calendario ufficiale completo del Canton Ticino',
@@ -2296,7 +2296,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  holidaysDe: {
  title: 'Feiertage Tessin 2026: Offizieller Kalender Kanton Tessin',
  description: 'Feiertage Tessin 2026: offizieller Kalender der 15 Feiertage, beste Brückentage, GAV-Zuschläge und Vergleich Italien vs. Schweiz für Grenzgänger.',
- keywords: 'feiertage tessin, feiertage tessin 2026, kantonale feiertage tessin, feiertage kanton tessin 2026, kalender feiertage tessin, schweizer feiertage 2026, brückentage tessin 2026, 1 august tessin, ostern tessin 2026, weihnachten tessin 2026, mariä himmelfahrt tessin',
+ keywords: 'feiertage tessin, kantonale feiertage tessin, feiertage kanton tessin, kalender feiertage tessin, schweizer feiertage, brückentage tessin, 1 august tessin, ostern tessin, weihnachten tessin, mariä himmelfahrt tessin',
  ogTitle: 'Feiertage Tessin 2026: Offizieller Kalender und Brückentage für Grenzgänger',
  ogDescription: 'Offizieller Kalender der Tessiner Feiertage 2026: 15 Feiertage, Brückentage, GAV-Zuschläge bei Feiertagsarbeit und Auswirkungen auf den 13. Monatslohn der Grenzgänger.',
  h1: 'Feiertage Tessin 2026: der vollständige offizielle Kalender des Kantons Tessin',
@@ -2474,7 +2474,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa",
  "url": `${BASE_URL}/guida-frontaliere/mappa-confine/`,
  "abstract": "La mappa confine Svizzera-Italia è lo strumento di riferimento per frontalieri: 9 valichi ticinesi, comuni italiani entro 20 km, addizionali IRPEF e ristorni fiscali in un unico colpo d'occhio.",
- "description": "Mappa interattiva dei valichi Ticino-Italia (Chiasso-Brogeda, Chiasso Centro, Gaggiolo, Ponte Tresa, Bizzarone, Luino, Zenna, Maslianico, Chiasso Strada) con tempi d'attesa, webcam, orari, e lista dei comuni di frontiera con le addizionali IRPEF 2026.",
+ "description": "Mappa interattiva dei valichi Ticino-Italia (Chiasso-Brogeda, Chiasso Centro, Gaggiolo, Ponte Tresa, Bizzarone, Luino, Zenna, Maslianico, Chiasso Strada) con tempi d'attesa, webcam, orari, e lista dei comuni di frontiera con le addizionali IRPEF.",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
@@ -2758,7 +2758,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  payslip: {
  title: 'Calcolo Imposta alla Fonte 2026 | Busta Paga Frontaliere',
  description: 'Calcolatore imposta alla fonte 2026: busta paga frontaliere Svizzera con lordo, deduzioni AVS, AC, LPP e netto. Simulazione cedolino eTax per permesso G Ticino.',
- keywords: 'simulazione tasse nuovi frontalieri, busta paga svizzera, cedolino svizzera frontaliere, calcolo stipendio netto svizzera, deduzioni AVS AC LPP, imposta alla fonte calcolo, stipendio frontaliere dettaglio, calcolatore imposte alla fonte 2026, etax ticino, calcolo imposta fonte ticino, nuovo accordo frontalieri, calcolo tasse frontalieri oltre 20 km',
+ keywords: 'simulazione tasse nuovi frontalieri, busta paga svizzera, cedolino svizzera frontaliere, calcolo stipendio netto svizzera, deduzioni AVS AC LPP, imposta alla fonte calcolo, stipendio frontaliere dettaglio, calcolatore imposte alla fonte, etax ticino, calcolo imposta fonte ticino, nuovo accordo frontalieri, calcolo tasse frontalieri oltre 20 km',
  ogTitle: 'Calcolatore Imposta alla Fonte 2026 | Busta Paga Frontaliere',
  ogDescription: '📄 Calcolo imposta alla fonte 2026: busta paga frontaliere Svizzera con deduzioni AVS, LPP e netto in dettaglio.',
  canonicalPath: '/calcola-stipendio/simula-busta-paga/',
@@ -2779,7 +2779,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowTo",
  "name": "Come simulare la busta paga del nuovo frontaliere Svizzera-Italia",
  "url": `${BASE_URL}/calcola-stipendio/simula-busta-paga/`,
- "description": "Guida passo-passo per simulare la busta paga del nuovo frontaliere Svizzera-Italia 2026 con imposta alla fonte Ticino, deduzioni AVS/LPP e confronto netto CH vs IT.",
+ "description": "Guida passo-passo per simulare la busta paga del nuovo frontaliere Svizzera-Italia con imposta alla fonte Ticino, deduzioni AVS/LPP e confronto netto CH vs IT.",
  "totalTime": "PT3M",
  "step": [
  {
@@ -2817,7 +2817,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 6,
  "name": "Confronta il netto CHF con il netto in euro in Italia",
- "text": "Confronta il netto svizzero con quello italiano considerando IRPEF e credito d'imposta: questa è la cifra che effettivamente resta al nuovo frontaliere nel 2026.",
+ "text": "Confronta il netto svizzero con quello italiano considerando IRPEF e credito d'imposta: è una stima di quanto resta al nuovo frontaliere.",
  "url": `${BASE_URL}/`
  },
  {
@@ -3195,7 +3195,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  taxCredit: {
  title: 'Credito d\'Imposta Frontalieri 2026: Calcolo Doppia Imposizione',
  description: 'Credito d\'imposta frontalieri 2026: calcola quanto recuperi dalle imposte italiane per evitare la doppia tassazione Svizzera-Italia. Simulatore gratuito.',
- keywords: 'credito imposta frontalieri, doppia imposizione svizzera italia, imposta alla fonte credito, IRPEF frontaliere, tasse frontaliere 2026',
+ keywords: 'credito imposta frontalieri, doppia imposizione svizzera italia, imposta alla fonte credito, IRPEF frontaliere, tasse frontaliere',
  ogTitle: 'Credito d\'Imposta Doppia Imposizione | Frontaliere Ticino',
  ogDescription: 'Calcola il credito d\'imposta per evitare la doppia tassazione come frontaliere. Scopri quanto risparmi con il nostro calcolatore gratuito.',
  canonicalPath: '/tasse-e-pensione/credito-imposta/',
@@ -3263,7 +3263,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  jobboard: {
  title: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno',
  description: 'Cerca offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto, confronta le posizioni e candidati direttamente alle aziende.',
- keywords: 'offerte di lavoro ticino, lavoro ticino, offerte lavoro ticino, cerco lavoro ticino, lavoro in svizzera per italiani, posti vacanti ticino, offerte di lavoro frontalieri svizzera, lavoro frontaliere ticino 2026, impiego ticino, lavoro lugano, lavoro mendrisio, offerte lavoro ticino oggi, posti di lavoro ticino, lavoro ticino offerte, offerte di lavoro lugano, lavoro in ticino, offerte di lavoro ticino negli ultimi 3 giorni, lavoro ticino da ieri, lavoro ticino negli ultimi 3 giorni, case anziani ticino offerte di lavoro',
+ keywords: 'offerte di lavoro ticino, lavoro ticino, offerte lavoro ticino, cerco lavoro ticino, lavoro in svizzera per italiani, posti vacanti ticino, offerte di lavoro frontalieri svizzera, lavoro frontaliere ticino, impiego ticino, lavoro lugano, lavoro mendrisio, offerte lavoro ticino oggi, posti di lavoro ticino, lavoro ticino offerte, offerte di lavoro lugano, lavoro in ticino, offerte di lavoro ticino negli ultimi 3 giorni, lavoro ticino da ieri, lavoro ticino negli ultimi 3 giorni, case anziani ticino offerte di lavoro',
  ogTitle: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno',
  ogDescription: 'Offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto e candidati direttamente alle aziende.',
  canonicalPath: '/cerca-lavoro-ticino/',
@@ -3937,7 +3937,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'tax-return-italia': {
  title: 'Dichiarazione Redditi Italia Frontalieri | 730 e Redditi PF',
  description: 'Dichiarazione redditi Italia frontalieri 2026: Modello 730, Redditi PF, IRPEF con franchigia €10.000, credito d\'imposta nel rigo G4 o nel quadro CE.',
- keywords: 'dichiarazione redditi frontaliere italia, 730 frontaliere, redditi PF frontaliere, credito imposta svizzera, quadro CE, quadro RW, IRPEF frontaliere, franchigia 10000, scadenze fiscali italia 2026',
+ keywords: 'dichiarazione redditi frontaliere italia, 730 frontaliere, redditi PF frontaliere, credito imposta svizzera, quadro CE, quadro RW, IRPEF frontaliere, franchigia 10000, scadenze fiscali italia',
  ogTitle: 'Dichiarazione Redditi Italia Frontalieri | 730 e Redditi PF',
  ogDescription: 'Guida alla dichiarazione dei redditi in Italia per frontalieri: 730, Redditi PF, IRPEF, credito d\'imposta e scadenze 2026.',
  canonicalPath: '/tasse-e-pensione/dichiarazione-redditi-italia/',
@@ -4209,26 +4209,26 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // ─── Stats sub-tabs ───────────────────────────────────────────────────────,
 
  salaryCompare: {
- title: 'Stipendi Frontalieri Svizzera | 60 Professioni × 15 Settori',
- description: 'Stipendio medio frontaliere Svizzera 2026: confronta 60 professioni in 15 settori con range min-max. IT, finanza, pharma, ingegneria, sanità. Lordi, netti.',
- keywords: 'stipendio medio svizzera per settore, stipendi ticino 2026, salario informatica svizzera, confronto stipendi frontaliere, stipendio svizzera italia, salario settore ticino, stipendio frontaliere 2026, range salariale svizzera, professioni svizzera stipendi, sondaggio stipendi frontalieri',
- ogTitle: 'Stipendi Frontalieri Svizzera | 60 Professioni × 15 Settori',
- ogDescription: 'Confronta stipendi di 60 professioni in 15 settori tra Svizzera e Italia. Range salariali, netti e parità potere d\'acquisto 2026.',
+ title: 'Stipendi Frontalieri Svizzera | 90 Professioni × 20 Settori',
+ description: 'Stipendi dei frontalieri in Svizzera e in Italia: 90 professioni in 20 settori, lordo e netto. Informatica, finanza, farmaceutica, ingegneria e sanità.',
+ keywords: 'stipendio medio svizzera per settore, stipendi ticino, salario informatica svizzera, confronto stipendi frontaliere, stipendio svizzera italia, salario settore ticino, stipendio frontaliere, range salariale svizzera, professioni svizzera stipendi, sondaggio stipendi frontalieri',
+ ogTitle: 'Stipendi Frontalieri Svizzera | 90 Professioni × 20 Settori',
+ ogDescription: 'Confronta gli stipendi di 90 professioni in 20 settori tra Svizzera e Italia: minimo, mediana, massimo e netto stimato.',
  canonicalPath: '/statistiche/confronta-stipendi/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Dataset",
- "name": "Confronto Stipendi Frontalieri Svizzera-Italia 2026",
+ "name": "Confronto Stipendi Frontalieri Svizzera-Italia",
  "url": `${BASE_URL}/statistiche/confronta-stipendi/`,
- "description": "Database salariale con 60 professioni in 15 settori: range min-mediano-max per livello junior, mid e senior. Dati Svizzera (CHF) e Italia (EUR) per lavoratori frontalieri.",
+ "description": "Database salariale con 90 professioni in 20 settori: range min-mediano-max per livello junior, mid e senior. Dati Svizzera (CHF) e Italia (EUR) per lavoratori frontalieri.",
  "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
  "isBasedOn": [{ "@type": "CreativeWork", "name": "Ufficio di statistica del Cantone Ticino (USTAT), struttura dei salari", "url": "https://www4.ti.ch/dfe/dr/ustat/" }, { "@type": "CreativeWork", "name": "Ufficio federale di statistica (UST/BFS)", "url": "https://www.bfs.admin.ch/bfs/en/home/statistics/work-income.html" }, { "@type": "CreativeWork", "name": "INPS", "url": "https://www.inps.it/" }, { "@type": "CreativeWork", "name": "ISTAT", "url": "https://www.istat.it/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "temporalCoverage": "2023/2026",
+ "temporalCoverage": "2023/2025",
  "variableMeasured": [
  { "@type": "PropertyValue", "name": "Stipendio mediano", "value": "CHF per settore e livello" },
- { "@type": "PropertyValue", "name": "Settore economico", "value": "15 settori" },
+ { "@type": "PropertyValue", "name": "Settore economico", "value": "20 settori" },
  { "@type": "PropertyValue", "name": "Livello esperienza", "value": "Junior, Mid, Senior" },
  { "@type": "PropertyValue", "name": "Range salariale", "value": "Min-Mediano-Max in CHF e EUR" }
  ],
@@ -4240,7 +4240,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Qual è lo stipendio mediano in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Secondo la rilevazione della struttura dei salari 2024 dell'Ufficio federale di statistica, in Ticino la mediana lorda a tempo pieno è di CHF 5.708 al mese, tredicesima compresa per un dodicesimo (settore privato e pubblico). Per funzione va da CHF 5.254 senza funzione di quadro a CHF 9.132 per i quadri superiori e medi; per settore, tra quelli che seguiamo, da CHF 4.020 nell'elettronica, ottica e orologi a CHF 8.565 in banche e servizi finanziari." } },
  { "@type": "Question", "name": "Quanto guadagna un informatico frontaliere in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La rilevazione UST non pubblica una mediana per la sola professione di sviluppatore né per anni di esperienza. Per i servizi informatici in Ticino la mediana lorda 2024 a tempo pieno è di CHF 7.083 al mese, tredicesima compresa per un dodicesimo: comprende ruoli e livelli diversi." } },
- { "@type": "Question", "name": "Conviene fare il frontaliere dal punto di vista economico?", "acceptedAnswer": { "@type": "Answer", "text": "Nella maggior parte dei settori, il frontaliere guadagna dal 100% al 200% in più rispetto all'Italia, anche considerando i costi di trasporto. Con la PPP, il vantaggio si riduce al 30-80%." } },
+ { "@type": "Question", "name": "Conviene fare il frontaliere dal punto di vista economico?", "acceptedAnswer": { "@type": "Answer", "text": "Di solito lo stipendio svizzero è più alto di quello italiano per lo stesso lavoro, ma il vantaggio vero dipende da imposte, tragitto e cassa malati. Un nuovo frontaliere dichiara lo stipendio anche in Italia: a parità di lordo gli resta meno che a un vecchio. Confronta i due netti con i tuoi dati prima di decidere." } },
  { "@type": "Question", "name": "Come vengono tassati gli stipendi dei frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il permesso G non determina da solo il regime fiscale. I nuovi frontalieri che soddisfano la definizione dell'accordo pagano in Svizzera l'80% dell'aliquota ordinaria alla fonte e sono tassati in Italia con credito per l'imposta svizzera; gli altri casi seguono le regole pertinenti." } },
  { "@type": "Question", "name": "Quali settori pagano di più in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Nella rilevazione UST 2024, tra i settori che seguiamo le mediane lorde mensili a tempo pieno più alte in Ticino sono: banche e servizi finanziari CHF 8.565, istruzione CHF 8.368 (valore con affidabilità statistica limitata), assicurazioni CHF 7.582, amministrazione pubblica CHF 7.234 e servizi informatici CHF 7.083." } }
  ]
@@ -6199,7 +6199,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  guidaCompleta: {
  title: 'Lavoro frontaliere Svizzera 2026: permesso G, tasse e netto',
  description: 'Guida lavoro frontaliere Svizzera-Italia 2026: permesso G, Nuovo Accordo, netto, AVS/LPP, LAMal e dichiarazione dei redditi.',
- keywords: 'lavoro frontaliere svizzera 2026, guida completa frontaliere, permesso G svizzera, nuovo accordo frontalieri, imposta alla fonte ticino, frontaliere italia svizzera, lavorare in svizzera dall italia, tassazione frontalieri 2026, assicurazione LAMal frontalieri, pendolare svizzera italia',
+ keywords: 'lavoro frontaliere svizzera, guida completa frontaliere, permesso G svizzera, nuovo accordo frontalieri, imposta alla fonte ticino, frontaliere italia svizzera, lavorare in svizzera dall italia, tassazione frontalieri, assicurazione LAMal frontalieri, pendolare svizzera italia',
  ogTitle: 'Guida Completa al Lavoro Frontaliere in Svizzera 2026',
  ogDescription: 'La guida definitiva per frontalieri Svizzera-Italia: permessi, tasse, previdenza, sanità, trasporti e dichiarazione dei redditi. Aggiornata 2026.',
  canonicalPath: '/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/',
@@ -6346,7 +6346,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'tassazione-hub': {
  title: 'Tassazione Frontalieri Svizzera 2026: Guida Completa',
  description: 'Tassazione frontalieri Italia-Svizzera 2026: nuovo accordo, doppia imposizione, aliquote Ticino, deduzioni, permesso G/B e dichiarazione redditi.',
- keywords: 'tassazione svizzera, tassazione frontalieri svizzera, doppia tassazione svizzera, permesso g, nuovo accordo frontalieri, tassazione nuovi frontalieri 2023, aliquote imposta alla fonte ticino 2026, franchigia 10000 euro frontalieri, credito imposta frontalieri, irpef frontalieri',
+ keywords: 'tassazione svizzera, tassazione frontalieri svizzera, doppia tassazione svizzera, permesso g, nuovo accordo frontalieri, tassazione nuovi frontalieri 2023, aliquote imposta alla fonte ticino, franchigia 10000 euro frontalieri, credito imposta frontalieri, irpef frontalieri',
  ogTitle: 'Tassazione Frontalieri Svizzera 2026 — Guida Completa',
  ogDescription: 'Tutto sulla tassazione dei frontalieri nel 2026: nuovo accordo Italia-Svizzera, doppia imposizione, permesso G vs B, aliquote Ticino, deduzioni fiscali e dichiarazione redditi.',
  canonicalPath: '/guida-tassazione-frontalieri-2026/',
@@ -6355,7 +6355,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "Tassazione Frontalieri Svizzera 2026: Guida Completa",
- "description": "Guida esaustiva alla tassazione dei frontalieri Italia-Svizzera nel 2026: Nuovo Accordo del 17 luglio 2023, doppia imposizione, confronto permesso G vs B, aliquote d'imposta alla fonte Ticino, deduzioni fiscali, casi particolari e dichiarazione dei redditi.",
+ "description": "Guida esaustiva alla tassazione dei frontalieri Italia-Svizzera: nuovo accordo del 17 luglio 2023, doppia imposizione, confronto permesso G vs B, aliquote d'imposta alla fonte Ticino, deduzioni fiscali, casi particolari e dichiarazione dei redditi.",
  "url": `${BASE_URL}/guida-tassazione-frontalieri-2026/`,
  "datePublished": "2026-04-22T08:00:00+02:00",
  "dateModified": "2026-04-22T08:00:00+02:00",
@@ -7063,7 +7063,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Ponti 2026 Ticino: Calendario Festivi e Chiusure Frontiera',
  h1: 'Ponti 2026 in Ticino — calendario completo festività, long weekend e chiusure dogana',
  description: 'Calendario ponti 2026 in Ticino per frontalieri: date ufficiali festività svizzere e italiane, long weekend, ferie scolastiche, giorni di chiusura dogana e pagamento.',
- keywords: 'ponti 2026 ticino, festività 2026 ticino, calendario frontalieri 2026, ponti svizzera 2026, giorni rossi ticino, long weekend 2026, vacanze frontalieri 2026',
+ keywords: 'ponti ticino, festività ticino, calendario frontalieri, ponti svizzera, giorni rossi ticino, long weekend, vacanze frontalieri',
  ogTitle: 'Ponti 2026 Ticino — Calendario Festività + Chiusure Frontiera',
  ogDescription: '📅 Calendario ponti 2026 per frontalieri: festività svizzere e italiane, long weekend, chiusure dogana e info utili per pianificare ferie e rientri.',
  canonicalPath: '/vita-in-ticino/ponti-2026-ticino/',
@@ -7088,7 +7088,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Calendario scolastico Ticino 2026/27: vacanze 2027 DECS',
  h1: 'Vacanze scolastiche Ticino 2026-2027 — calendario ufficiale DECS, ferie, carnevale, estate',
  description: 'Vacanze scolastiche Ticino 2026/27 (DECS): Natale 24.12–6.1, Carnevale 6–14 febbraio 2027, Pasqua 26.3–4.4.2027, fine scuola mercoledì 16 giugno 2027.',
- keywords: 'calendario scolastico ticino 2026, calendario scolastico ticino 2026/27, calendario scolastico ticino 2027, vacanze scolastiche ticino 2026, vacanze scolastiche ticino 2027, fine scuola ticino 2026, DECS ticino, carnevale ticino 2027, estate scuole ticino, vacanze pasqua ticino',
+ keywords: 'calendario scolastico ticino, calendario scolastico ticino/27, calendario scolastico ticino 2027, vacanze scolastiche ticino, vacanze scolastiche ticino 2027, fine scuola ticino, DECS ticino, carnevale ticino 2027, estate scuole ticino, vacanze pasqua ticino',
  ogTitle: 'Calendario scolastico Ticino 2026/27: vacanze 2027 DECS',
  ogDescription: 'Date ufficiali DECS: inizio e fine scuola, vacanze di Carnevale, Pasqua, estate, autunno e Natale per famiglie frontaliere.',
  canonicalPath: '/vita-in-ticino/vacanze-scolastiche-ticino-2026/',
@@ -7125,7 +7125,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Ticino school calendar 2026/27: holidays and DECS dates',
  h1: 'Ticino school holidays 2026/27 — official DECS calendar',
  description: 'Ticino school holidays 2026/27 (DECS): Christmas 24.12–6.1, Carnival 6–14 February 2027, Easter 26.3–4.4.2027, last day of school Wednesday 16 June 2027.',
- keywords: 'ticino school calendar 2026/27, ticino school holidays 2026, ticino school holidays 2027, DECS school calendar, carnival holidays ticino 2027, easter holidays ticino 2027, cross-border families ticino',
+ keywords: 'ticino school calendar/27, ticino school holidays, ticino school holidays 2027, DECS school calendar, carnival holidays ticino 2027, easter holidays ticino 2027, cross-border families ticino',
  ogTitle: 'Ticino school calendar 2026/27: holidays and DECS dates',
  ogDescription: 'Official DECS dates for Canton Ticino schools: first and last day, autumn, Christmas, Carnival and Easter holidays for cross-border families.',
  canonicalPath: '/en/living-in-ticino/school-holidays-ticino-2026/',
@@ -7159,7 +7159,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Schulkalender Tessin 2026/27: Schulferien und DECS-Daten',
  h1: 'Schulferien Tessin 2026/27 — offizieller DECS-Kalender',
  description: 'Schulferien Tessin 2026/27 (DECS): Weihnachten 24.12.–6.1., Fasnacht 6.–14. Februar 2027, Ostern 26.3.–4.4.2027, letzter Schultag Mittwoch, 16. Juni 2027.',
- keywords: 'Schulkalender Tessin 2026/27, Schulferien Tessin 2026, Schulferien Tessin 2027, DECS Schulkalender, Fasnachtsferien Tessin 2027, Osterferien Tessin 2027, Grenzgänger Familien Tessin',
+ keywords: 'Schulkalender Tessin/27, Schulferien Tessin, Schulferien Tessin 2027, DECS Schulkalender, Fasnachtsferien Tessin 2027, Osterferien Tessin 2027, Grenzgänger Familien Tessin',
  ogTitle: 'Schulkalender Tessin 2026/27: Schulferien und DECS-Daten',
  ogDescription: 'Offizielle DECS-Daten für die Schulen im Kanton Tessin: Schulbeginn, Schulende, Herbst-, Weihnachts-, Fasnachts- und Osterferien für Grenzgängerfamilien.',
  canonicalPath: '/de/leben-im-tessin/schulferien-tessin-2026/',
@@ -7193,7 +7193,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Calendrier scolaire Tessin 2026/27 : vacances et dates DECS',
  h1: 'Vacances scolaires Tessin 2026/27 — calendrier officiel du DECS',
  description: 'Vacances scolaires Tessin 2026/27 (DECS) : Noël 24.12–6.1, Carnaval 6–14 février 2027, Pâques 26.3–4.4.2027, dernier jour d’école mercredi 16 juin 2027.',
- keywords: 'calendrier scolaire Tessin 2026/27, vacances scolaires Tessin 2026, vacances scolaires Tessin 2027, calendrier scolaire DECS, vacances de Carnaval Tessin 2027, vacances de Pâques Tessin 2027, familles frontalières Tessin',
+ keywords: 'calendrier scolaire Tessin/27, vacances scolaires Tessin, vacances scolaires Tessin 2027, calendrier scolaire DECS, vacances de Carnaval Tessin 2027, vacances de Pâques Tessin 2027, familles frontalières Tessin',
  ogTitle: 'Calendrier scolaire Tessin 2026/27 : vacances et dates DECS',
  ogDescription: 'Dates officielles du DECS pour les écoles du Canton du Tessin : rentrée, fin d’année, vacances d’automne, de Noël, de Carnaval et de Pâques pour les familles frontalières.',
  canonicalPath: '/fr/vivre-au-tessin/vacances-scolaires-tessin-2026/',
@@ -7235,7 +7235,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Tasse Svizzere Frontalieri 2026: Aliquote e Credito d'Imposta",
+ "headline": "Tasse Svizzere Frontalieri: Aliquote e Credito d'Imposta",
  "description": "Guida completa alle tasse svizzere per frontalieri italiani: imposta alla fonte, Accordo fiscale Italia-Svizzera del 2020, dichiarazione in Italia, credito d'imposta.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
@@ -7273,7 +7273,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Lavoro a Lugano per Frontalieri 2026 — Offerte, Stipendi e Settori",
+ "headline": "Lavoro a Lugano per Frontalieri: Offerte, Stipendi e Settori",
  "description": "Guida completa al mercato del lavoro di Lugano per frontalieri italiani: settori che assumono, stipendi medi, aziende principali, logistica del pendolarismo.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
@@ -7303,7 +7303,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  pillarNuovaLegge2026: {
  title: 'Regime fiscale frontalieri 2026: cosa cambia e impatti',
  description: "Regime fiscale frontalieri nel 2026 secondo l'accordo Italia-Svizzera del 2020, requisiti dei regimi nuovo e transitorio, imposizione e credito d'imposta.",
- keywords: 'regime fiscale frontalieri nel 2026, nuovo accordo frontalieri, accordo italia svizzera 2020, tasse frontalieri 2026, nuovi frontalieri 2023, vecchi frontalieri, franchigia 10000',
+ keywords: 'regime fiscale frontalieri nel, nuovo accordo frontalieri, accordo italia svizzera 2020, tasse frontalieri, nuovi frontalieri 2023, vecchi frontalieri, franchigia 10000',
  ogTitle: "Regime fiscale frontalieri nel 2026 — Guida all'accordo Italia-Svizzera",
  ogDescription: 'Accordo fiscale Italia-Svizzera del 2020: regole applicate nel 2026, chi è nuovo e chi è vecchio frontaliere, tabelle IRPEF, impatto sul netto mensile.',
  canonicalPath: '/tasse-e-pensione/nuova-legge-frontalieri-2026/',
@@ -7349,7 +7349,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "OSS in Svizzera 2026 — Guida a Stipendi, Riconoscimento Titolo e Offerte",
+ "headline": "OSS in Svizzera: Guida a Stipendi, Riconoscimento del Titolo e Offerte",
  "description": "Lavorare come OSS in Svizzera: equivalenza titoli, procedura SRK, stipendi per fascia di esperienza, aziende sanitarie che assumono frontalieri.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
@@ -7387,7 +7387,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Stipendi Svizzera vs Italia 2026 — confrontare il netto",
+ "headline": "Stipendi Svizzera e Italia: confrontare il netto",
  "description": "Come confrontare retribuzioni nette e costo della vita tra Svizzera e Italia: imposte, contributi e indice Eurostat 2025, con i limiti del confronto nazionale.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },

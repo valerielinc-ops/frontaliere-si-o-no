@@ -44,11 +44,11 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return': {
       title: 'Tax Return Guide',
-      description: 'Tax return guide for cross-border workers: IRPEF, tax credit, Form CE and 2026 fiscal deadlines.',
+      description: 'Tax return guide for cross-border workers: IRPEF, tax credit, Form CE and filing deadlines.',
     },
     'tax-return-italia': {
       title: 'Italian Tax Return',
-      description: 'Italian tax return for cross-border workers: Form 730, Redditi PF, the 10,000-euro exemption, foreign tax credit and 2026 filing deadlines.',
+      description: 'Italian tax return for cross-border workers: Form 730, Redditi PF, the 10,000-euro exemption, foreign tax credit and filing deadlines.',
     },
     'tax-return-svizzera': {
       title: 'Swiss Tax Return Guide',
@@ -99,11 +99,11 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return': {
       title: 'Leitfaden zur Steuererklärung',
-      description: 'Steuererklärung für Grenzgänger: IRPEF, Steuergutschrift, Formulare und Fristen 2026.',
+      description: 'Steuererklärung für Grenzgänger: IRPEF, Steuergutschrift, Formulare und Fristen.',
     },
     'tax-return-italia': {
       title: 'Steuererklärung in Italien',
-      description: 'Italienische Steuererklärung für Grenzgänger: Formular 730, Redditi PF, 10.000-Euro-Freibetrag, ausländische Steuern und Fristen 2026.',
+      description: 'Italienische Steuererklärung für Grenzgänger: Formular 730, Redditi PF, 10.000-Euro-Freibetrag, ausländische Steuern und Fristen.',
     },
     'tax-return-svizzera': {
       title: 'Schweizer Steuererklärung',
@@ -115,7 +115,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     holidays: {
       title: 'Feiertage Tessin 2026',
-      description: 'Feiertage im Kanton Tessin 2026 für Grenzgänger: offizielle und fakultative Feiertage, Brückentage und Vergleich mit Italien.',
+      description: 'Feiertage im Kanton Tessin für Grenzgänger: offizielle und fakultative Feiertage, Brückentage und Vergleich mit Italien.',
     },
     ristorni: {
       title: 'Steuerrückerstattungen für Italien',
@@ -154,7 +154,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return': {
       title: 'Guide de la déclaration fiscale',
-      description: "Guide déclaration d'impôts pour frontaliers : IRPEF, crédit d'impôt, formulaires et échéances fiscales 2026.",
+      description: "Guide déclaration d'impôts pour frontaliers : IRPEF, crédit d'impôt, formulaires et échéances fiscales.",
     },
     'tax-return-italia': {
       title: 'Déclaration de revenus en Italie',

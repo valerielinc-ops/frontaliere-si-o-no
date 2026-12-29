@@ -44,7 +44,7 @@ const criticalTranslations: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Tools',
  'nav.support': 'Help Us Improve',
- 'nav.subtitle': 'Tax Analysis 2026',
+ 'nav.subtitle': 'Tax Analysis',
  'common.loading': 'Loading...',
  'common.error': 'Error',
  'common.save': 'Save',

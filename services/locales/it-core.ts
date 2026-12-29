@@ -62,7 +62,7 @@ const translations: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Strumenti',
  'nav.support': 'Aiutaci a Migliorare',
- 'nav.subtitle': 'Analisi Fiscale 2026',
+ 'nav.subtitle': 'Analisi Fiscale',
  
  // Comparator sub-tabs
  'comparators.exchange': 'Cambio Valuta',
@@ -3498,7 +3498,7 @@ Regole:
  'seoContent.fisco.check5': 'Calcolo del credito d\'imposta e stima dei ristorni del Canton Ticino',
 
  'seoContent.guida.title': 'Guida Completa per Frontalieri Svizzera',
- 'seoContent.guida.subtitle': 'Dalla A alla Z secondo la SEM (Segreteria di Stato della migrazione, 2026): permessi, primo giorno, contratti, glossario e tutto quello che serve per lavorare in Svizzera dall\'Italia.',
+ 'seoContent.guida.subtitle': 'Permessi, primo giorno, contratti e glossario: quello che serve per lavorare in Svizzera abitando in Italia.',
  'seoContent.guida.feature1.title': 'Confronto permessi',
  'seoContent.guida.feature1.desc': 'Permesso G vs B: quale scegliere e perché.',
  'seoContent.guida.feature2.title': 'Primo giorno',

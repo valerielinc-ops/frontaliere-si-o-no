@@ -104,8 +104,8 @@ const translations: Record<string, string> = {
  // Newsletter
  'pillar3.investmentComparison': 'Come Investire il 3° Pilastro',
  'pillar3.investmentDesc': 'Il 3° pilastro può essere investito in diverse modalità. Ecco un confronto.',
- 'pillar3.topProviders': 'Migliori Fornitori 3a Digitali (2026)',
- 'pillar3.investmentAdvice': '💡 Consiglio: Per massimizzare il rendimento, scegli un fornitore digitale con bassi costi di gestione (TER < 0.5%) e un buon track record.',
+ 'pillar3.topProviders': 'Quanto costano tre fornitori 3a digitali',
+ 'pillar3.investmentAdvice': 'Un conto 3a costa poco ma rende poco; un fondo può rendere di più e può anche perdere. Guarda quota in azioni, costo totale e quanti anni mancano al prelievo.',
  
  // Input Card
  'pillar3.pillarType': 'Tipo di Pilastro',
@@ -176,14 +176,12 @@ const translations: Record<string, string> = {
  'pillar3.exampleFunds': 'Esempio: VIAC, frankly (ZKB), finpension, Selma',
  'pillar3.exampleInsurance': 'Esempio: Swiss Life, AXA, Helvetia, Zurich',
  'pillar3.provider': 'Fornitore',
- 'pillar3.type': 'Tipo',
- 'pillar3.costs': 'Costi (TER)',
- 'pillar3.historicalReturn': 'Rend. storico',
- 'pillar3.minInvestment': 'Min. investimento',
- 'pillar3.rating': 'Valutazione',
+ 'pillar3.costs': 'Costo annuo dichiarato',
+ 'pillar3.cost.viac': '0,52 % sulla parte investita, con un tetto dello 0,40 % sul totale',
+ 'pillar3.cost.finpension': '0,39 % sul totale',
+ 'pillar3.cost.frankly': '0,43 % tutto compreso',
+ 'pillar3.costsNote': 'Costi letti sui siti dei fornitori il 29 dicembre 2026. Non è una classifica né un consiglio: controlla sempre il prospetto aggiornato.',
  'pillar3.indexFunds': 'Fondi indice',
- 'pillar3.mixedFunds': 'Fondi misti',
- 'pillar3.savingsAccount': 'Conto risparmio',
 
  // Footer
  'calendar.nextDeadline': 'Prossima scadenza',
@@ -679,7 +677,7 @@ const translations: Record<string, string> = {
  'fisco.landing.tool.taxReturn.desc': 'Compila la dichiarazione dei redditi Italia e Svizzera passo per passo',
  'fisco.landing.tool.withholdingRates.desc': 'Aliquote dell\'imposta alla fonte per cantone, stato civile e fascia salariale',
  'fisco.landing.tool.calendar.desc': 'Non perdere nessuna scadenza fiscale con il calendario interattivo',
- 'fisco.landing.tool.holidays.desc': 'Giorni festivi del Canton Ticino 2026: festività ufficiali e ponti',
+ 'fisco.landing.tool.holidays.desc': 'Giorni festivi del Canton Ticino: festività ufficiali e ponti',
  'fisco.landing.tool.ristorni.desc': 'Stima quanto il Cantone versa all\'Italia sull\'imposta di un vecchio frontaliere',
  'fisco.landing.tool.pension.desc': 'Pianifica la pensione con AVS, LPP e previsioni personalizzate',
  'fisco.landing.tool.pillar3.desc': 'Simula il capitale del pilastro 3a e il possibile risparmio fiscale',
