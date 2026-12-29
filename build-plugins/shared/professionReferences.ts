@@ -9,7 +9,13 @@ import { PROFESSION_FACTS, type ProfessionId, type ProfessionLocale } from '../p
  */
 type Localized = Readonly<Record<ProfessionLocale, string>>;
 
-const SECO_AGREEMENTS_URL = 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione/';
+/** SECO's list of generally binding agreements. It has no English version. */
+export const SECO_AGREEMENTS_URL: Localized = {
+  it: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione/',
+  en: 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione/',
+  de: 'https://www.seco.admin.ch/de/gesamtarbeitsvertraege-bund/',
+  fr: 'https://www.seco.admin.ch/fr/convention-collectives-de-travail-confederation/',
+};
 
 const SRK: Localized = {
   it: 'CRS (Croce Rossa Svizzera)',
@@ -220,6 +226,6 @@ export function professionReferences(locale: ProfessionLocale, id: ProfessionId)
     agreement,
     noAgreement: `${NO_AGREEMENT[locale]}${NO_AGREEMENT_NOTE[id]?.[locale] ?? ''}`,
     agreementSource: ownAgreementSite ? 'L-GAV' : SECO_LABEL[locale],
-    agreementUrl: ownAgreementSite ? facts.cclUrl : SECO_AGREEMENTS_URL,
+    agreementUrl: ownAgreementSite ? facts.cclUrl : SECO_AGREEMENTS_URL[locale],
   };
 }

@@ -24,16 +24,22 @@ describe('grammar helpers for profession names', () => {
     expect(frenchOf('serveur')).toBe('de serveur');
     expect(frenchOf('infirmier/infirmière')).toBe('d’infirmier/infirmière');
     expect(frenchOf('éducateur social')).toBe('d’éducateur social');
+    expect(frenchOf('horloger')).toBe('d’horloger');
+    expect(frenchOf('habilleur')).toBe('d’habilleur');
+    expect(frenchOf('harpiste')).toBe('de harpiste');
   });
 
   it('picks the English article', () => {
     expect(withEnglishArticle('nurse')).toBe('a nurse');
     expect(withEnglishArticle('electrician')).toBe('an electrician');
+    expect(withEnglishArticle('hourly worker')).toBe('an hourly worker');
+    expect(withEnglishArticle('university lecturer')).toBe('a university lecturer');
   });
 
   it('drops only the final full stop', () => {
     expect(withoutFinalStop('Uno. Due.')).toBe('Uno. Due');
     expect(withoutFinalStop('Uno')).toBe('Uno');
+    expect(withoutFinalStop('Uno…')).toBe('Uno');
   });
 });
 

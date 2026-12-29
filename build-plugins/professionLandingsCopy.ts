@@ -31,7 +31,7 @@ import type { ProfessionLocale, ProfessionId } from './professionLandingsData';
 import type { ProfessionEmployerEvidence } from './professionJobsAggregate';
 import { PROFESSION_FACTS } from './professionLandingsData';
 import { PROFESSION_FLOOR_GRACE_DAYS } from './shared/professionJobsFloor';
-import { professionReferences } from './shared/professionReferences';
+import { professionReferences, SECO_AGREEMENTS_URL } from './shared/professionReferences';
 import { professionSalarySource } from './shared/professionSalarySource';
 import { frenchOf, withEnglishArticle, withoutFinalStop } from './shared/roleGrammar';
 
@@ -1214,7 +1214,6 @@ const FEDLEX_OAC = 'https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/it/';
 const TICINO_FOREIGN_LICENCE = 'https://www4.ti.ch/di/sc/conducenti/licenza-di-condurre-estera/';
 const ESTI_FOREIGN_QUALIFICATIONS = 'https://www.esti.admin.ch/it/temi/riconoscimento-di-qualifiche-professionali-straniere-in-elettrotecnica/';
 const FEDLEX_OIBT = 'https://www.fedlex.admin.ch/eli/cc/2002/22/it/';
-const SECO_GENERAL_SCOPE_CLAS = 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione/';
 const SECO_PRIVATE_LAW_FAQ: Record<ProfessionLocale, string> = {
   it: 'https://www.seco.admin.ch/it/faq-fonti-del-diritto-del-lavoro-privato/',
   en: 'https://www.seco.admin.ch/it/faq-fonti-del-diritto-del-lavoro-privato/',
@@ -1236,7 +1235,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Prima di presentare una pratica, chiedi al datore e all’autorità competente in Ticino quale categoria corrisponde alla posizione concreta. La lista SEFRI segnala il perimetro, mentre l’autorità conferma i requisiti applicabili al singolo posto.',
       ],
       collectiveAgreementParagraphs: [
-        `Il titolo di educatore sociale non basta per stabilire quale CCL si applichi: il campo può dipendere dal tipo di istituto, dall’attività principale dell’ente e dalla posizione. Non attribuire quindi un unico CCL a tutte le strutture. [Fonte: SECO — CCL dichiarati d’obbligatorietà generale](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Il titolo di educatore sociale non basta per stabilire quale CCL si applichi: il campo può dipendere dal tipo di istituto, dall’attività principale dell’ente e dalla posizione. Non attribuire quindi un unico CCL a tutte le strutture. [Fonte: SECO — CCL dichiarati d’obbligatorietà generale](${SECO_AGREEMENTS_URL.it}).`,
         `Per i rapporti di lavoro privati, la SECO spiega che ogni CCL definisce il proprio campo materiale e personale e si applica ai rapporti che vi rientrano; in un’impresa con attività diverse possono inoltre valere accordi differenti per sezioni separate. [Fonte: SECO — fonti del diritto del lavoro privato](${SECO_PRIVATE_LAW_FAQ.it}).`,
         'Per una posizione concreta controlla il contratto, la natura dell’istituto e il campo d’applicazione dell’accordo; se resta un dubbio, chiedi al datore o alla commissione paritetica competente. La pagina SECO elenca gli accordi federali dichiarati generalmente obbligatori.',
       ],
@@ -1250,7 +1249,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Before filing an application, ask the employer and the competent Ticino authority which category matches the actual position. The SERI list helps define the scope; the competent authority confirms the requirements for the specific job.',
       ],
       collectiveAgreementParagraphs: [
-        `The title “social educator” alone does not determine which collective agreement applies. Coverage can depend on the institution, the employer’s main activity and the position, so one agreement should not be attributed to every setting. [Source: SECO list of generally binding collective agreements](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `The title “social educator” alone does not determine which collective agreement applies. Coverage can depend on the institution, the employer’s main activity and the position, so one agreement should not be attributed to every setting. [Source: SECO list of generally binding collective agreements](${SECO_AGREEMENTS_URL.en}).`,
         `For private employment, SECO explains that each agreement defines its material and personal scope and applies to employment relationships within that scope. Different agreements may apply to separate business units with different activities. [Source: SECO — private employment-law FAQ (Italian)](${SECO_PRIVATE_LAW_FAQ.en}).`,
         'For a specific vacancy, check the employment contract, the institution’s activity and the agreement’s scope; ask the employer or competent joint commission if anything is unclear. SECO lists federal agreements declared generally binding.',
       ],
@@ -1264,7 +1263,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Klären Sie vor einem Gesuch mit dem Arbeitgeber und der zuständigen Tessiner Behörde, welche Kategorie auf die konkrete Stelle zutrifft. Die SBFI-Liste zeigt den Rahmen; die Behörde bestätigt die Anforderungen für die einzelne Stelle.',
       ],
       collectiveAgreementParagraphs: [
-        `Aus der Berufsbezeichnung Sozialpädagoge lässt sich nicht allein ableiten, welcher GAV gilt. Die Unterstellung kann von der Einrichtung, der Haupttätigkeit des Arbeitgebers und der Stelle abhängen; ein GAV sollte daher nicht pauschal allen Einrichtungen zugeordnet werden. [Quelle: SECO — allgemeinverbindliche Gesamtarbeitsverträge](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Aus der Berufsbezeichnung Sozialpädagoge lässt sich nicht allein ableiten, welcher GAV gilt. Die Unterstellung kann von der Einrichtung, der Haupttätigkeit des Arbeitgebers und der Stelle abhängen; ein GAV sollte daher nicht pauschal allen Einrichtungen zugeordnet werden. [Quelle: SECO — allgemeinverbindliche Gesamtarbeitsverträge](${SECO_AGREEMENTS_URL.de}).`,
         `Für privatrechtliche Arbeitsverhältnisse erklärt das SECO, dass jeder GAV seinen sachlichen und persönlichen Geltungsbereich festlegt und nur innerhalb dieses Bereichs gilt. Bei getrennten Betriebsteilen mit unterschiedlichen Tätigkeiten können verschiedene GAV gelten. [Quelle: SECO — Rechtsquellen des privaten Arbeitsrechts](${SECO_PRIVATE_LAW_FAQ.de}).`,
         'Prüfen Sie bei einer konkreten Stelle den Arbeitsvertrag, die Tätigkeit der Einrichtung und den Geltungsbereich des GAV. Bei offenen Fragen wenden Sie sich an den Arbeitgeber oder die zuständige paritätische Kommission. SECO führt die eidgenössisch allgemeinverbindlichen GAV auf.',
       ],
@@ -1278,7 +1277,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Avant de déposer un dossier, demandez à l’employeur et à l’autorité tessinoise compétente quelle catégorie correspond au poste concret. La liste du SEFRI aide à définir le périmètre ; l’autorité confirme les exigences applicables au poste.',
       ],
       collectiveAgreementParagraphs: [
-        `Le titre d’éducateur social ne suffit pas à déterminer quelle CCT s’applique. Le champ dépend de l’établissement, de l’activité principale de l’employeur et du poste ; il ne faut donc pas attribuer une CCT unique à tous les contextes. [Source : SECO — CCT déclarées de force obligatoire](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Le titre d’éducateur social ne suffit pas à déterminer quelle CCT s’applique. Le champ dépend de l’établissement, de l’activité principale de l’employeur et du poste ; il ne faut donc pas attribuer une CCT unique à tous les contextes. [Source : SECO — CCT déclarées de force obligatoire](${SECO_AGREEMENTS_URL.fr}).`,
         `Pour les rapports de travail de droit privé, le SECO précise que chaque CCT définit son champ matériel et personnel et ne s’applique qu’aux rapports qui y entrent. Des accords différents peuvent s’appliquer à des unités séparées exerçant des activités distinctes. [Source : SECO — droit privé du travail](${SECO_PRIVATE_LAW_FAQ.fr}).`,
         'Pour un poste précis, vérifiez le contrat de travail, l’activité de l’établissement et le champ de la CCT ; en cas de doute, adressez-vous à l’employeur ou à la commission paritaire compétente. Le SECO répertorie les CCT fédérales déclarées de force obligatoire.',
       ],
@@ -1294,7 +1293,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Valuta domicilio, Stato che ha rilasciato la patente, categoria, tipo di trasporto e immatricolazione. Chiedi alla Sezione della circolazione ticinese quale attestato o licenza si applica; non dedurre una scadenza dal primo impiego in Svizzera.',
       ],
       collectiveAgreementParagraphs: [
-        `Non si può dedurre un CCL valido per tutti gli autisti dal solo titolo: contano l’attività dell’impresa e il campo materiale e personale dell’accordo. [Fonte: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Non si può dedurre un CCL valido per tutti gli autisti dal solo titolo: contano l’attività dell’impresa e il campo materiale e personale dell’accordo. [Fonte: SECO](${SECO_AGREEMENTS_URL.it}).`,
         `Per i rapporti di lavoro privati, la SECO precisa che un CCL vincola solo i rapporti compresi nel suo campo; possono applicarsi accordi diversi a settori o unità aziendali distinti. [Fonte: SECO — fonti del diritto del lavoro privato](${SECO_PRIVATE_LAW_FAQ.it}).`,
         'Per l’offerta concreta verifica il settore del datore, le mansioni e il contratto indicato. Consulta l’elenco SECO e chiedi alla commissione paritetica competente se il perimetro non è chiaro.',
       ],
@@ -1308,7 +1307,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Check residence, licence-issuing country, category, transport type and vehicle registration with the Ticino road traffic office. Do not infer an exchange deadline from the first Swiss job.',
       ],
       collectiveAgreementParagraphs: [
-        `A collective agreement cannot be inferred for every driver from the job title. Coverage depends on the company’s activity and the agreement’s material and personal scope. [Source: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `A collective agreement cannot be inferred for every driver from the job title. Coverage depends on the company’s activity and the agreement’s material and personal scope. [Source: SECO](${SECO_AGREEMENTS_URL.en}).`,
         `For private employment, SECO says an agreement binds employment relationships within its defined scope; separate sectors or business units may have different agreements. [Source: SECO — private employment-law FAQ (Italian)](${SECO_PRIVATE_LAW_FAQ.en}).`,
         'For a vacancy, check the employer’s sector, duties and stated contract. Consult the SECO list and ask the competent joint commission if the scope is unclear.',
       ],
@@ -1322,7 +1321,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Prüfen Sie Wohnsitz, Ausstellerstaat, Kategorie, Transportart und Fahrzeugzulassung beim Tessiner Strassenverkehrsamt. Leiten Sie keine Umtauschfrist aus dem ersten Schweizer Arbeitsverhältnis ab.',
       ],
       collectiveAgreementParagraphs: [
-        `Aus der Berufsbezeichnung Fahrer lässt sich kein GAV für alle Stellen ableiten. Entscheidend sind Tätigkeit des Betriebs und sachlicher sowie persönlicher Geltungsbereich. [Quelle: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Aus der Berufsbezeichnung Fahrer lässt sich kein GAV für alle Stellen ableiten. Entscheidend sind Tätigkeit des Betriebs und sachlicher sowie persönlicher Geltungsbereich. [Quelle: SECO](${SECO_AGREEMENTS_URL.de}).`,
         `Für privatrechtliche Arbeitsverhältnisse bindet laut SECO ein GAV nur innerhalb seines Geltungsbereichs; getrennte Branchen oder Betriebsteile können verschiedenen Verträgen unterstehen. [Quelle: SECO — Rechtsquellen des privaten Arbeitsrechts](${SECO_PRIVATE_LAW_FAQ.de}).`,
         'Prüfen Sie Branche, Aufgaben und genannten Vertrag. Nutzen Sie die SECO-Liste und fragen Sie bei Unklarheit die zuständige paritätische Kommission.',
       ],
@@ -1336,7 +1335,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Vérifiez domicile, pays de délivrance, catégorie, transport et immatriculation auprès du service tessinois de la circulation. Ne déduisez pas de délai d’échange de la date du premier emploi suisse.',
       ],
       collectiveAgreementParagraphs: [
-        `Le titre de chauffeur ne permet pas de conclure qu’une CCT s’applique à tous les postes. Le champ dépend de l’activité de l’entreprise et de l’accord. [Source : SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Le titre de chauffeur ne permet pas de conclure qu’une CCT s’applique à tous les postes. Le champ dépend de l’activité de l’entreprise et de l’accord. [Source : SECO](${SECO_AGREEMENTS_URL.fr}).`,
         `Pour les rapports de travail de droit privé, le SECO précise qu’une CCT ne lie que les rapports compris dans son champ défini ; des secteurs ou unités distincts peuvent relever d’accords différents. [Source : SECO — droit privé du travail](${SECO_PRIVATE_LAW_FAQ.fr}).`,
         'Pour une offre, vérifiez le secteur de l’employeur, les tâches et le contrat indiqué. Consultez la liste du SECO et demandez à la commission paritaire si le champ est incertain.',
       ],
@@ -1352,7 +1351,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Documenta qualifica ed esperienza e separa il riconoscimento del titolo dagli attestati di sicurezza o dai permessi richiesti per attrezzature e mansioni specifiche. La procedura si determina in base alle attività effettive del posto.',
       ],
       collectiveAgreementParagraphs: [
-        `Il CNM dell’edilizia e del genio civile ha portata nazionale, ma l’obbligatorietà generale vale nel suo campo d’applicazione e prevede eccezioni per alcuni rami nei Cantoni Ginevra e Vaud. [Fonte: SECO, elenco aggiornato](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Il CNM dell’edilizia e del genio civile ha portata nazionale, ma l’obbligatorietà generale vale nel suo campo d’applicazione e prevede eccezioni per alcuni rami nei Cantoni Ginevra e Vaud. [Fonte: SECO, elenco aggiornato](${SECO_AGREEMENTS_URL.it}).`,
         `Il decreto delimita l’applicazione in base all’attività principale dell’impresa e alle categorie di lavoratori comprese; non stabilisce che ogni mansione edilizia ricada sempre nel CNM. [Decreto CNM del 4 novembre 2025](${CNM_DECREE}).`,
         'Per verificare una posizione controlla attività principale del datore, mansioni e campo personale del CNM. In Ticino l’ambito va accertato sul contratto e sul decreto applicabile, senza dedurre “nessuna deroga” dal solo titolo di muratore.',
       ],
@@ -1366,7 +1365,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Document your qualification and experience separately from safety certificates or permits required for particular equipment and duties. The applicable procedure depends on the actual work in the vacancy.',
       ],
       collectiveAgreementParagraphs: [
-        `The main-construction collective agreement (CNM) has nationwide territorial scope, but its generally binding provisions apply within its defined scope and have exceptions for some branches in Geneva and Vaud. [Source: current SECO list](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `The main-construction collective agreement (CNM) has nationwide territorial scope, but its generally binding provisions apply within its defined scope and have exceptions for some branches in Geneva and Vaud. [Source: current SECO list](${SECO_AGREEMENTS_URL.en}).`,
         `The decree defines coverage by the company’s main activity and the workers included; it does not say every construction task is always covered. [CNM decree of 4 November 2025](${CNM_DECREE}).`,
         'For a vacancy, check the employer’s main activity, duties and the CNM’s personal scope. Verify the specific contract and decree; the job title “mason” does not establish that there are no exceptions.',
       ],
@@ -1380,7 +1379,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Dokumentieren Sie Abschluss und Erfahrung getrennt von Sicherheitsnachweisen oder Bewilligungen für bestimmte Geräte und Aufgaben. Das Verfahren richtet sich nach der konkreten Tätigkeit der Stelle.',
       ],
       collectiveAgreementParagraphs: [
-        `Der LMV/CNM des Bauhauptgewerbes gilt territorial in der ganzen Schweiz. Seine allgemeinverbindlichen Bestimmungen gelten jedoch innerhalb des definierten Geltungsbereichs; für einige Branchen in Genf und Waadt bestehen Ausnahmen. [Quelle: aktuelle SECO-Liste](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Der LMV/CNM des Bauhauptgewerbes gilt territorial in der ganzen Schweiz. Seine allgemeinverbindlichen Bestimmungen gelten jedoch innerhalb des definierten Geltungsbereichs; für einige Branchen in Genf und Waadt bestehen Ausnahmen. [Quelle: aktuelle SECO-Liste](${SECO_AGREEMENTS_URL.de}).`,
         `Das Dekret bestimmt die Unterstellung nach der Haupttätigkeit des Betriebs und den einbezogenen Arbeitnehmern; nicht jede Bautätigkeit fällt automatisch darunter. [CNM-Dekret vom 4. November 2025](${CNM_DECREE}).`,
         'Prüfen Sie bei einer Stelle die Haupttätigkeit des Arbeitgebers, die Aufgaben und den persönlichen Geltungsbereich des LMV. Vertrag und Dekret sind massgeblich; aus der Bezeichnung Maurer folgt nicht «ohne Ausnahmen».',
       ],
@@ -1394,7 +1393,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Documentez la qualification et l’expérience séparément des attestations de sécurité ou permis liés à des équipements et tâches particuliers. La procédure dépend du travail réellement demandé.',
       ],
       collectiveAgreementParagraphs: [
-        `La CNM du gros œuvre a une portée territoriale nationale, mais ses dispositions déclarées de force obligatoire s’appliquent dans son champ défini et certaines branches des cantons de Genève et Vaud font exception. [Source : liste SECO actuelle](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `La CNM du gros œuvre a une portée territoriale nationale, mais ses dispositions déclarées de force obligatoire s’appliquent dans son champ défini et certaines branches des cantons de Genève et Vaud font exception. [Source : liste SECO actuelle](${SECO_AGREEMENTS_URL.fr}).`,
         `Le décret délimite la couverture selon l’activité principale de l’entreprise et les travailleurs concernés ; il ne rend pas chaque tâche de construction automatiquement assujettie. [Décret CNM du 4 novembre 2025](${CNM_DECREE}).`,
         'Pour une offre, vérifiez l’activité principale de l’employeur, les tâches et le champ personnel de la CNM. Consultez le contrat et le décret applicable ; le titre de maçon ne permet pas de conclure à l’absence de toute exception.',
       ],
@@ -1410,7 +1409,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Prima di presentare la domanda, confronta responsabilità e compiti dell’offerta con il tipo di autorizzazione OIBT. Per il caso individuale, verifica con ESTI se serve il riconoscimento del titolo, una licenza d’installazione o un’autorizzazione limitata.',
       ],
       collectiveAgreementParagraphs: [
-        `Il titolo di elettricista non determina da solo quale CCL copra la posizione: occorre verificare attività dell’impresa e campo definito dal contratto. [Fonte: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Il titolo di elettricista non determina da solo quale CCL copra la posizione: occorre verificare attività dell’impresa e campo definito dal contratto. [Fonte: SECO](${SECO_AGREEMENTS_URL.it}).`,
         `Per i rapporti di lavoro privati, un CCL si applica ai rapporti compresi nel suo campo materiale e personale; per attività o unità aziendali distinte possono valere accordi differenti. [Fonte: SECO — fonti del diritto del lavoro privato](${SECO_PRIVATE_LAW_FAQ.it}).`,
         'Controlla nel contratto quale accordo è richiamato e confronta le mansioni con il campo d’applicazione pubblicato. Per dubbi, chiedi al datore o alla commissione paritetica competente.',
       ],
@@ -1424,7 +1423,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Before applying, compare the vacancy’s duties and responsibility with the relevant OIBT authorisation. Ask ESTI whether the specific case requires diploma recognition, an installation licence or a limited authorisation.',
       ],
       collectiveAgreementParagraphs: [
-        `The title “electrician” alone does not determine which collective agreement covers a job. Check the company’s activity and the agreement’s defined scope. [Source: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `The title “electrician” alone does not determine which collective agreement covers a job. Check the company’s activity and the agreement’s defined scope. [Source: SECO](${SECO_AGREEMENTS_URL.en}).`,
         `For private employment, an agreement applies to employment relationships within its material and personal scope; separate activities or business units may have different agreements. [Source: SECO — private employment-law FAQ (Italian)](${SECO_PRIVATE_LAW_FAQ.en}).`,
         'Check which agreement the contract refers to and compare the duties with its published scope. Ask the employer or competent joint commission if needed.',
       ],
@@ -1438,7 +1437,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Vergleichen Sie vor einem Gesuch Aufgaben und Verantwortung der Stelle mit der nötigen NIV-Bewilligung. Klären Sie mit dem ESTI, ob Anerkennung des Abschlusses, Installationsbewilligung oder eine eingeschränkte Bewilligung erforderlich ist.',
       ],
       collectiveAgreementParagraphs: [
-        `Aus der Berufsbezeichnung Elektriker lässt sich nicht allein ableiten, welcher GAV gilt. Entscheidend sind die Tätigkeit des Betriebs und der definierte Vertragsgeltungsbereich. [Quelle: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Aus der Berufsbezeichnung Elektriker lässt sich nicht allein ableiten, welcher GAV gilt. Entscheidend sind die Tätigkeit des Betriebs und der definierte Vertragsgeltungsbereich. [Quelle: SECO](${SECO_AGREEMENTS_URL.de}).`,
         `Für privatrechtliche Arbeitsverhältnisse gilt ein GAV innerhalb seines sachlichen und persönlichen Geltungsbereichs; für getrennte Tätigkeiten oder Betriebsteile können andere Verträge gelten. [Quelle: SECO — Rechtsquellen des privaten Arbeitsrechts](${SECO_PRIVATE_LAW_FAQ.de}).`,
         'Prüfen Sie den im Vertrag genannten GAV und vergleichen Sie die Aufgaben mit dessen veröffentlichtem Geltungsbereich. Fragen Sie bei Bedarf den Arbeitgeber oder die zuständige paritätische Kommission.',
       ],
@@ -1452,7 +1451,7 @@ const PROFESSION_SPECIFIC_RULE_COPY: Partial<
         'Avant une demande, comparez les tâches et responsabilités du poste à l’autorisation OIBT concernée. Vérifiez auprès de l’ESTI si le cas exige la reconnaissance du diplôme, une autorisation d’installation ou une autorisation limitée.',
       ],
       collectiveAgreementParagraphs: [
-        `Le titre d’électricien ne permet pas, à lui seul, de déterminer quelle CCT couvre un poste. Vérifiez l’activité de l’entreprise et le champ défini par l’accord. [Source : SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Le titre d’électricien ne permet pas, à lui seul, de déterminer quelle CCT couvre un poste. Vérifiez l’activité de l’entreprise et le champ défini par l’accord. [Source : SECO](${SECO_AGREEMENTS_URL.fr}).`,
         `Pour les rapports de travail de droit privé, une CCT s’applique aux rapports compris dans son champ matériel et personnel ; des activités ou unités distinctes peuvent relever d’accords différents. [Source : SECO — droit privé du travail](${SECO_PRIVATE_LAW_FAQ.fr}).`,
         'Vérifiez la CCT mentionnée dans le contrat et comparez les tâches à son champ publié. En cas de doute, demandez à l’employeur ou à la commission paritaire compétente.',
       ],
