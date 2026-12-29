@@ -96,7 +96,6 @@ const SEGMENT_BASELINE: Record<string, number> = {
   'build-plugins/selfCertificationFormsPlugin.ts': 1,
   'build-plugins/seoHubsData.ts': 9,
   'build-plugins/seoHubsPlugin.ts': 5,
-  'build-plugins/shared/companyHubFrontalierContext.ts': 1,
   'build-plugins/shared/employerLinks.ts': 1,
   'build-plugins/shared/relatedLinks.ts': 8,
   'build-plugins/shared/trafficEvidenceFilter.ts': 1,

@@ -104,7 +104,10 @@ import {
   isActiveJobDetailLocaleRouteOwner,
   selectActiveJobDetailInventoryWithRouteOwners,
 } from './shared/activeJobDetailInventory.mjs';
+import { reportedAnnualChfSalaryRange } from '../scripts/lib/reported-salary.mjs';
 import { compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import { COMPANY_CITY_COPY, type CompanyCityCopy } from './shared/companyCityCopy';
+import { WEEKLY_EMPLOYERS_PROSE } from './shared/weeklyEmployersCopy';
 import {
   hasReliableListingIdentity,
   listingInventoryId,
@@ -1104,8 +1107,10 @@ export interface CompanyCityStats {
   previousCount: number;
   /** Top 3 role "families" (first 3 words, lowercased) for editorial copy. */
   topRoles: Array<{ role: string; count: number }>;
-  /** Average advertised salary in CHF (rounded) when jobs expose a baseSalary. */
+  /** Average yearly CHF salary stated by the ads themselves; estimates are left out. */
   avgSalary?: number;
+  /** Number of ads behind `avgSalary`. */
+  reportedSalaryCount?: number;
   /** Company domain (e.g. "lonza.com") for favicon-based logo fallback. */
   companyDomain?: string;
   /** Employer-scoped key for multi-employer sources such as SECO/job-room. */
@@ -1183,20 +1188,6 @@ function resolveEmploymentType(job: WeeklyCountableJob): string {
   const contract = String(job.contract || '').trim().toLowerCase();
   if (contract && EMPLOYMENT_TYPE_MAP[contract]) return EMPLOYMENT_TYPE_MAP[contract];
   return 'FULL_TIME';
-}
-
-function extractSalaryMidpoint(job: WeeklyCountableJob): number | null {
-  const j = job as JobBaseSalaryLike;
-  const min = j.baseSalary?.value?.minValue ?? j.salaryMin;
-  const max = j.baseSalary?.value?.maxValue ?? j.salaryMax;
-  if (typeof min === 'number' && typeof max === 'number' && min > 0 && max > 0) {
-    return Math.round((min + max) / 2);
-  }
-  const single = j.baseSalary?.value?.value;
-  if (typeof single === 'number' && single > 0) return single;
-  if (typeof min === 'number' && min > 0) return min;
-  if (typeof max === 'number' && max > 0) return max;
-  return null;
 }
 
 /**
@@ -1360,11 +1351,11 @@ export function buildCompanyCityStats(opts: {
     .sort((a, b) => b.count - a.count)
     .slice(0, 3);
 
-  // Salary average.
+  // Salary average: only what the source declares, because the page says so.
   const salaries: number[] = [];
   for (const j of withoutTrainingRoles(matching)) {
-    const mid = extractSalaryMidpoint(j);
-    if (mid !== null) salaries.push(mid);
+    const range = reportedAnnualChfSalaryRange(j);
+    if (range) salaries.push(Math.round((range.min + range.max) / 2));
   }
   const avgSalary =
     salaries.length > 0
@@ -1383,6 +1374,7 @@ export function buildCompanyCityStats(opts: {
     previousCount,
     topRoles,
     avgSalary,
+    reportedSalaryCount: salaries.length,
     companyDomain: String(matching[0]?.companyDomain || '').trim() || undefined,
     companyLogoKey: companyLogoKeyForJob(matching[0]) || undefined,
   };
@@ -1670,38 +1662,23 @@ export interface WeeklyCopy {
     city: string;
     jobsCount: number;
   }) => string;
-  companyCityIntro: (args: {
-    employer: string;
-    city: string;
-    topRoles: string[];
-    avgSalary?: number;
-  }) => string;
+  companyCityIntro: CompanyCityCopy['intro'];
   companyCityJobsHeading: (employer: string, city: string) => string;
   companyCityApplyCta: string;
   companyCityBrandHubLabel: (employer: string) => string;
   companyCityParentHubLabel: (city: string) => string;
   companyCityCityHubLabel: (city: string) => string;
   companyCitySiblingLabel: (employer: string, city: string) => string;
-  companyCityEditorial: (args: {
-    employer: string;
-    city: string;
-    jobsCount: number;
-    topRoles: string[];
-  }) => string;
+  companyCityEditorial: CompanyCityCopy['editorial'];
   companyCityFaqWhyQ: (employer: string) => string;
   companyCityFaqWhyA: (employer: string, city: string) => string;
   companyCityFaqHowApplyQ: string;
   companyCityFaqHowApplyA: (employer: string) => string;
   companyCityFaqUpdateQ: string;
   companyCityFaqUpdateA: string;
-  /**
-   * Telework FAQ — frontaliere-specific, references the 25 % home-office
-   * limit from the 2024 Italy-Switzerland fiscal agreement. Parameterized
-   * by employer + city so duplicate-content detectors do not collapse
-   * sibling pages.
-   */
+  /** Telework FAQ: the employer decides; the 25 % limit is the tax rule. */
   companyCityFaqTeleworkQ: (employer: string) => string;
-  companyCityFaqTeleworkA: (employer: string, city: string) => string;
+  companyCityFaqTeleworkA: CompanyCityCopy['teleworkAnswer'];
   /**
    * Title-equivalence FAQ — answers the SBFI/SEFRI procedure question that
    * regulated-role candidates (nurses, teachers, finance, security) must
@@ -1710,25 +1687,12 @@ export interface WeeklyCopy {
    */
   companyCityFaqEquivalenceQ: string;
   companyCityFaqEquivalenceA: (employer: string) => string;
-  /**
-   * Commute methodology paragraph — explains how the weekly delta is
-   * computed and how to read it as a frontaliere targeting {employer} in
-   * {city}. Adds a third editorial section (after `companyCityEditorial`
-   * and `companyCityFrontalier`) so company×city pages with very few job
-   * cards still clear the Semrush 10 % text/HTML threshold.
-   */
+  /** What the count includes and how to read the weekly difference. */
   companyCityMethodologyTitle: string;
-  companyCityMethodology: (args: { employer: string; city: string; jobsCount: number; delta: number; hasHistoricalDelta: boolean }) => string;
-  /**
-   * Per-company × city frontalier context section. Two paragraphs covering
-   * permit + commute reality from typical Lombardy origins to {city}, and
-   * the gross-to-net mechanics that determine whether a {employer} offer
-   * in {city} pays off vs an Italian alternative. Adds substantive
-   * page-relevant text — fixes the Semrush text/HTML ratio gate without
-   * filler.
-   */
+  companyCityMethodology: CompanyCityCopy['methodology'];
+  /** Permit, pay and contract rules: see companyCityCopy.ts for what may be said. */
   companyCityFrontalierTitle: (employer: string, city: string) => string;
-  companyCityFrontalier: (args: { employer: string; city: string; jobsCount: number }) => string[];
+  companyCityFrontalier: CompanyCityCopy['frontalier'];
 }
 
 export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
@@ -1777,10 +1741,8 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Ogni azienda porta alle sue offerte pubblicate sulla nostra bacheca, dove puoi candidarti direttamente o aprire il sito ufficiale dell\'azienda.',
     archiveNoindexNote: 'Archivio storico — mantenuto per continuità, non più aggiornato.',
     updatedLabel: 'Aggiornamento',
-    editorialBlock: (place) =>
-      `La fotografia settimanale delle aziende che assumono ${place} è utile a più profili: frontalieri italiani che cercano il primo ingaggio, lavoratori già in Ticino che vogliono cambiare ruolo, residenti svizzeri che valutano offerte più competitive. Monitorare i picchi di pubblicazione aiuta a individuare i datori di lavoro che stanno espandendo l\'organico — e quindi quelli più aperti a candidature spontanee anche se al momento non c\'è una posizione esattamente in linea con il profilo.`,
-    methodologyBlock:
-      'Metodologia: ogni lunedì mattina alle 06:00 UTC confrontiamo in automatico l’elenco delle offerte attive con quello della settimana precedente e calcoliamo un delta per azienda. Aziende con delta positivo salgono in classifica. Le aziende "nuove" sono quelle mai viste nelle rilevazioni delle ultime 12 settimane. Il breakdown dei ruoli è costruito raggruppando le prime 3 parole del titolo offerta, con piccola tolleranza per varianti di formattazione.',
+    editorialBlock: WEEKLY_EMPLOYERS_PROSE.it.editorial,
+    methodologyBlock: WEEKLY_EMPLOYERS_PROSE.it.methodology,
     companyCityH1Current: (e, c) =>
       `Aziende che assumono — ${e} a ${c}, settimana corrente`,
     companyCityH1Archive: (e, c, w, y) =>
@@ -1794,17 +1756,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
         : `Questa settimana ${employer} ha ${jobsCount} offerte aperte a ${city} — invariato rispetto alla settimana scorsa.`,
     companyCityHeroNoDelta: ({ employer, city, jobsCount }) =>
       `Questa settimana ${employer} ha ${jobsCount} offerte aperte a ${city}. Dati iniziali — il delta settimanale sarà disponibile dalla prossima rilevazione.`,
-    companyCityIntro: ({ employer, city, topRoles, avgSalary }) => {
-      const rolesText =
-        topRoles.length > 0
-          ? `I ruoli principali offerti da ${employer} a ${city} questa settimana sono: ${topRoles.slice(0, 3).join(', ')}.`
-          : `Le posizioni aperte coprono diversi profili professionali a ${city}, da ruoli operativi (assistenza, magazzino, manutenzione) a funzioni specialistiche (amministrazione, IT, contabilità, gestione progetti) — apri ciascun annuncio in elenco per vedere mansionario completo, requisiti formali (titolo di studio, anni di esperienza, lingue richieste), tipo di contratto (tempo indeterminato, determinato, apprendistato) e il canale di candidatura ufficiale gestito direttamente da ${employer}.`;
-      const salaryText =
-        typeof avgSalary === 'number'
-          ? ` La retribuzione lorda media indicata nelle offerte di questa settimana è di circa CHF ${avgSalary.toLocaleString('it-CH')} all'anno — utile come riferimento per valutare la competitività delle proposte ricevute.`
-          : ` Quando ${employer} non pubblica le fasce salariali nelle proprie offerte, fai riferimento all'indagine cantonale Salarium 2024 (USTAT) per la fascia di settore + qualifica + età; per la maggioranza dei profili a Ticino la mediana annua si colloca tra CHF 60.000 e CHF 90.000 lordi a seconda di esperienza e responsabilità, con premi del 5-15 % per cittadini di lingua tedesca e profili senior con esperienza estera.`;
-      return `Elenco aggiornato delle offerte attive di ${employer} a ${city}, con link diretto ad ogni annuncio pubblicato sul nostro job-board. Aggiornato ogni settimana per aiutarti a capire come stanno evolvendo le assunzioni dell'azienda nella città e a individuare ruoli coerenti con il tuo profilo prima della concorrenza. ${rolesText}${salaryText}`;
-    },
+    companyCityIntro: COMPANY_CITY_COPY.it.intro,
     companyCityJobsHeading: (e, c) =>
       `Offerte aperte di ${e} a ${c} questa settimana`,
     companyCityApplyCta: 'Apri l\'offerta',
@@ -1813,55 +1765,24 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Tutte le aziende che assumono a ${c} questa settimana`,
     companyCityCityHubLabel: (c) => `Tutte le offerte di lavoro a ${c}`,
     companyCitySiblingLabel: (e, c) => `${e} a ${c}`,
-    companyCityEditorial: ({ employer, city, jobsCount, topRoles }) => {
-      const roles =
-        topRoles.length > 0
-          ? topRoles.slice(0, 3).join(', ')
-          : 'ruoli operativi e specialistici';
-      const lowVolumeNote =
-        jobsCount <= 3
-          ? ` Anche con un volume contenuto di offerte (${jobsCount} questa settimana), un'azienda strutturata come ${employer} valuta normalmente più candidature in parallelo per ogni posizione: aprire la scheda azienda e candidarsi rapidamente alle posizioni in elenco fa la differenza in shortlist.`
-          : '';
-      const noRolesNote =
-        topRoles.length === 0
-          ? ` Quando i ruoli non sono ancora classificati nelle nostre rilevazioni — capita per aziende con titoli di offerta poco standardizzati o piccoli settori di nicchia — la classificazione testuale del job-board completa il quadro automaticamente entro 7-14 giorni dalla prima rilevazione.`
-          : '';
-      return `La scheda settimanale dedicata a ${employer} a ${city} serve a chi sta valutando l'azienda come potenziale datore di lavoro: permette di vedere in un colpo d'occhio quante posizioni sono effettivamente aperte oggi (${jobsCount}), quali famiglie di ruoli sono più rappresentate (${roles}) e come cambia la dimensione del piano assunzioni da una settimana all'altra. È utile soprattutto per chi punta alla candidatura spontanea: un incremento del numero di offerte è spesso il segnale che l'azienda sta espandendo l'organico e valuta con più attenzione i profili inviati fuori da una posizione specifica.${lowVolumeNote}${noRolesNote} Questa pagina è rigenerata automaticamente ogni lunedì mattina: il contenuto riflette lo stato delle offerte al momento della generazione. Per candidarti, apri il singolo annuncio e segui le istruzioni dell'azienda — oppure usa la scheda employer brand (quando disponibile) per un quadro completo di benefit, sedi e FAQ.`;
-    },
+    companyCityEditorial: COMPANY_CITY_COPY.it.editorial,
     companyCityFaqWhyQ: (e) => `Perché una pagina dedicata a ${e}?`,
     companyCityFaqWhyA: (e, c) =>
       `${e} è tra le aziende con più offerte attive a ${c} questa settimana: una pagina dedicata permette di seguire le posizioni aperte in città senza dover filtrare manualmente il job-board e di confrontare settimana dopo settimana l'evoluzione del piano assunzioni.`,
     companyCityFaqHowApplyQ: 'Come ci si candida a queste offerte?',
     companyCityFaqHowApplyA: (e) =>
-      `Ogni offerta in elenco porta alla pagina dettaglio sul nostro job-board, da cui si apre il link ufficiale ai canali di candidatura gestiti direttamente da ${e}. Non raccogliamo CV — la candidatura avviene sempre sul sito dell'azienda.`,
+      `Ogni offerta in elenco porta alla pagina dettaglio sul nostro job-board, da cui si apre il link ufficiale ai canali di candidatura gestiti direttamente da ${e}.`,
     companyCityFaqUpdateQ: 'Quando viene aggiornata questa pagina?',
-    companyCityFaqUpdateA:
-      'Ogni lunedì mattina rifacciamo in automatico l’elenco delle offerte attive e aggiorna delta, classifica e testo editoriale. Puoi tornare settimanalmente per vedere come evolve il quadro assunzioni.',
+    companyCityFaqUpdateA: COMPANY_CITY_COPY.it.updateAnswer,
     companyCityFaqTeleworkQ: (e) => `${e} consente il telelavoro per i frontalieri?`,
-    companyCityFaqTeleworkA: (e, c) =>
-      `La regola fiscale è chiara: dal 1° gennaio 2024 un frontaliere assunto a ${c} può lavorare da casa fino al 25 % dell'orario senza perdere lo status fiscale di frontaliere (circa 1 giorno a settimana su 5). La regola operativa di ${e} dipende invece dalla policy interna del singolo team: è una clausola da chiarire in fase di contratto, prima della firma, perché poche aziende ticinesi accettano di rinegoziarla a posteriori. Per ruoli desk-based (IT, contabilità, ufficio acquisti) il telelavoro 1 gg/settimana è standard; per ruoli operativi (produzione, sanità, magazzino) è raramente concesso. Verifica anche la richiesta del datore: alcune società richiedono che la postazione di telelavoro sia in Italia, altre la accettano solo in Svizzera per ragioni di privacy dati.`,
+    companyCityFaqTeleworkA: COMPANY_CITY_COPY.it.teleworkAnswer,
     companyCityFaqEquivalenceQ: 'I miei titoli italiani sono validi per lavorare a Ticino?',
     companyCityFaqEquivalenceA: (e) =>
       `Per i ruoli non regolamentati (per esempio IT, marketing, vendite, amministrazione, logistica) il titolo italiano lo valuta il datore insieme al CV. Per le professioni regolamentate serve un riconoscimento prima di esercitare, e l\'ente dipende dal mestiere: Croce Rossa Svizzera (CRS) per molte professioni sanitarie, MEBEKO per medici, dentisti e farmacisti, CDPE per l\'insegnamento, SEFRI per le altre di sua competenza. Tariffe pubblicate, consultate a dicembre 2026: SEFRI CHF 550; CRS da CHF 550 a CHF 1.000, più CHF 130 per l\'eventuale registrazione; MEBEKO da CHF 800 a CHF 1.000. Avvia la pratica in parallelo all\'invio del CV a ${e}, non dopo l\'offerta: un diniego o un ritardo può far saltare l\'assunzione.`,
     companyCityMethodologyTitle: 'Come è costruita questa pagina',
-    companyCityMethodology: ({ employer, city, jobsCount, delta, hasHistoricalDelta }) => {
-      const deltaText = !hasHistoricalDelta
-        ? `Per questa azienda il delta non è ancora disponibile (prima settimana di rilevazione): vedrai la variazione settimana su settimana dalla prossima generazione.`
-        : delta > 0
-        ? `Questa settimana il delta è di +${delta} offerte rispetto alla rilevazione precedente — segnale di una fase attiva di reclutamento.`
-        : delta < 0
-        ? `Questa settimana il delta è di ${delta} offerte rispetto alla rilevazione precedente — l'azienda potrebbe aver chiuso alcune posizioni o aver completato ricerche aperte da settimane.`
-        : `Questa settimana il delta è zero: stesso numero di offerte rispetto alla rilevazione precedente, segnale di un piano di assunzione stabile e non urgente.`;
-      return `Aggreghiamo le offerte pubblicate da ${employer} con controlli automatici su portali aziendali, piattaforme ATS (Workday, SuccessFactors, SmartRecruiters, Greenhouse) e API pubbliche dei principali job-board attivi sul mercato ticinese. Ogni lunedì mattina alle 06:00 UTC confrontiamo l’elenco del giorno con quello della settimana precedente: il delta che vedi accanto al numero di offerte (${jobsCount} questa settimana a ${city}) è la differenza vs i sette giorni precedenti. ${deltaText} Per costruire questa scheda abbiamo filtrato le offerte attive di ${employer} che indicano ${city} come sede di lavoro o un comune limitrofo nel raggio del bacino di pendolarismo (Massagno, Paradiso, Pregassona, Vezia, Mendrisio per il Sottoceneri; Locarno, Ascona, Tenero per il Sopraceneri). Le offerte chiuse o riempite scompaiono dalla rilevazione successiva, mantenendo questo elenco sempre aggiornato senza bisogno di intervento manuale.`;
-    },
+    companyCityMethodology: COMPANY_CITY_COPY.it.methodology,
     companyCityFrontalierTitle: (e, c) => `Lavorare per ${e} a ${c} da frontaliere`,
-    companyCityFrontalier: ({ employer, city, jobsCount }) => [
-      `Permesso e tragitto. Per candidarsi a una delle ${jobsCount} posizioni aperte di ${employer} a ${city} come frontaliere servono la residenza in uno Stato UE/AELS e il rientro al domicilio almeno una volta a settimana: per i cittadini UE/AELS non c'è più una zona di frontiera. Il Permesso G viene richiesto dal datore dopo la firma del contratto: la prima emissione richiede 2-6 settimane e vale cinque anni con contratto superiore a un anno, altrimenti per la durata del contratto. Da Como il tragitto verso ${city} passa tipicamente dal valico di Brogeda (autostrada A2) o Chiasso-strada con 25-50 minuti in ora di punta a seconda delle code; da Varese o Luino i valichi di Stabio o Gaggiolo offrono alternative. Verifica i tempi di attesa in tempo reale sulla mappa dei valichi prima di stimare l'orario di arrivo per il colloquio o il primo giorno di lavoro.`,
-      `Stipendio netto e cosa controllare nelle offerte. ${employer} pubblica le retribuzioni come lordo annuo: per un frontaliere assunto nel ${city} dopo il 1° gennaio 2024 il netto reale dipende dal Nuovo Accordo fiscale Italia-Svizzera (ritenuta svizzera fino all'80 % dell'imposta ordinaria e credito italiano entro la quota di IRPEF proporzionale), dai contributi sociali (AVS-AI-IPG 5,3 %, disoccupazione 1,1 % fino a 148.200 CHF/anno, LPP variabile 7-18 % a seconda dell'età) e dal regime fiscale del cantone. La differenza lordo-netto tipica è 18-28 %. Confronta la retribuzione media di queste ${jobsCount} offerte con i parametri della tua busta paga attuale italiana, calcola il netto effettivo nel <a href="/calcola-stipendio/">simulatore stipendio</a> e ricorda di considerare anche i costi del pendolarismo (carburante, usura veicolo, tempo perso) per un confronto onesto.`,
-      `Benefit, telelavoro e prospettive di carriera. Oltre allo stipendio lordo, valuta sempre i benefit non monetari quando ${employer} chiama per un colloquio a ${city}: contributo LPP sopra il minimo legale (8-12 % del lordo è il benchmark per ruoli qualificati), 13ª e 14ª mensilità, bonus annuale legato a obiettivi (5-15 % del lordo), giorni di vacanza oltre le 4 settimane di legge (le aziende competitive offrono 5-6 settimane), formazione continua (CHF 1'500-3'500/anno per ruoli senior), copertura assicurativa LCA integrativa e flessibilità di telelavoro. Quest'ultimo punto è critico per i frontalieri: dal 1° gennaio 2024 si può lavorare da casa fino al 25 % del tempo senza perdere lo status fiscale, ma il datore deve esplicitarlo nel contratto. Per ${employer} a ${city} questo significa potenzialmente 1 giorno di telelavoro a settimana — un risparmio reale su carburante, tempo di viaggio e usura del veicolo che cambia il calcolo costo-beneficio del pendolarismo. Verifica il regime concreto in fase di trattativa contrattuale, non dopo la firma.`,
-      `Candidatura spontanea e tempi del processo di selezione. Quando questa scheda mostra ${jobsCount} posizioni aperte da ${employer} a ${city}, è un segnale che l'azienda è in fase attiva di assunzione: aggiungere il proprio CV ad una candidatura spontanea — anche fuori dalle posizioni esattamente in linea — ha più probabilità di esito positivo rispetto a un periodo di hiring freeze. Il processo tipico per un frontaliere assunto da ${employer} a ${city} prevede 3-5 step: screening del CV (1-2 settimane), primo colloquio HR telefonico o video (45-60 minuti), 1-2 colloqui tecnici con il futuro responsabile (90-120 minuti ciascuno), eventuale assessment psicometrico o caso pratico, offerta scritta. Tempi totali dalla candidatura all'offerta: 4-8 settimane per le PMI ticinesi, 6-12 settimane per le multinazionali con HR centralizzato. Conta poi 2-6 settimane per l'emissione del Permesso G una volta firmato il contratto. Per i ruoli regolamentati avvia in parallelo il riconoscimento del titolo italiano presso l’ente competente (Croce Rossa Svizzera per molte professioni sanitarie, CDPE per l’insegnamento, SEFRI per le altre di sua competenza): può richiedere mesi.`,
-      `Cosa controllare nel contratto prima della firma. Quando ${employer} formula l'offerta scritta per una posizione a ${city}, leggi con attenzione cinque clausole che pesano sulla retribuzione effettiva e sulla mobilità futura: (1) Periodo di prova — in Svizzera può essere fino a 3 mesi con preavviso di 7 giorni; verifica la durata e le condizioni di disdetta. (2) Preavviso post-prova — di norma 1 mese il primo anno, poi 2-3 mesi: incide sulla velocità di un cambio lavoro. (3) Patto di non concorrenza — può vincolare fino a 3 anni in Svizzera (massimo 2 in Lombardia se applicabile); negozia geografia (Ticino o anche Lombardia confinante) e indennità di compensazione. (4) Clausola di telelavoro — deve esplicitare giorni/settimana e luogo (Italia o Svizzera) per non perdere lo status fiscale frontaliere. (5) Indennità di trasferta e rimborso pendolarismo — alcuni datori offrono CHF 100-200/mese di rimborso carburante o abbonamento ferroviario per il tragitto Como/Varese-${city}, altri no: chiedi esplicitamente in fase di trattativa, non solo al momento del rimborso spese. Tutte queste clausole sono normate dal Codice delle Obbligazioni svizzero (CO art. 319-362) e dal CCL di settore quando applicabile.`,
-    ],
+    companyCityFrontalier: COMPANY_CITY_COPY.it.frontalier,
   },
   en: {
     sectionLabel: 'Companies hiring',
@@ -1907,10 +1828,8 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Each company links to its active openings on our job board, where you can apply directly or open the company\'s official page.',
     archiveNoindexNote: 'Historical archive — kept for continuity, no longer updated.',
     updatedLabel: 'Updated',
-    editorialBlock: (place) =>
-      `The weekly list of companies hiring ${place} is useful for multiple profiles: Italian cross-border workers looking for their first role, workers already in Ticino aiming to switch positions, and Swiss residents evaluating more competitive offers. Tracking publication spikes helps spot employers actively growing their workforce — and therefore those most open to spontaneous applications even when there is no posting that perfectly matches the profile.`,
-    methodologyBlock:
-      'Methodology: every Monday morning at 06:00 UTC we automatically compare the list of active openings with the previous week\'s and compute a per-company delta. Companies with a positive delta move up the leaderboard. "New" companies are those never seen in the last 12 weekly lists. The role breakdown groups the first 3 words of the job title, with small tolerance for formatting variants.',
+    editorialBlock: WEEKLY_EMPLOYERS_PROSE.en.editorial,
+    methodologyBlock: WEEKLY_EMPLOYERS_PROSE.en.methodology,
     companyCityH1Current: (e, c) => `Companies hiring — ${e} in ${c}, current week`,
     companyCityH1Archive: (e, c, w, y) =>
       `Companies hiring — ${e} in ${c}, week ${w} ${y}`,
@@ -1923,72 +1842,31 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
         : `This week ${employer} has ${jobsCount} open positions in ${city} — unchanged vs last week.`,
     companyCityHeroNoDelta: ({ employer, city, jobsCount }) =>
       `This week ${employer} has ${jobsCount} open positions in ${city}. Baseline data — the weekly delta will appear from the next update.`,
-    companyCityIntro: ({ employer, city, topRoles, avgSalary }) => {
-      const rolesText =
-        topRoles.length > 0
-          ? `The most common roles ${employer} is hiring for in ${city} this week are: ${topRoles.slice(0, 3).join(', ')}.`
-          : `The open positions span a range of profiles in ${city}, from operational roles (assistance, warehouse, maintenance) to specialist functions (administration, IT, accounting, project management) — open each listing to see the full job description, formal requirements (degree, years of experience, language skills), contract type (permanent, fixed-term, apprenticeship) and the official application channel managed directly by ${employer}.`;
-      const salaryText =
-        typeof avgSalary === 'number'
-          ? ` The average gross salary quoted in this week's listings is about CHF ${avgSalary.toLocaleString('en-US')} per year — useful as a benchmark to evaluate any offer you receive.`
-          : ` When ${employer} doesn't disclose salary bands in its listings, fall back on the cantonal Salarium 2024 survey (USTAT) for the matching sector + qualification + age cohort; for most Ticino profiles the annual median sits between CHF 60,000 and CHF 90,000 gross depending on experience and responsibility, with a 5-15 % premium for German-speakers and senior profiles with foreign experience.`;
-      return `Up-to-date list of active ${employer} openings in ${city}, each linked to the individual listing on our job board. Refreshed weekly so you can see how the company's hiring plan evolves in the city and spot the roles that fit your profile before the competition. ${rolesText}${salaryText}`;
-    },
+    companyCityIntro: COMPANY_CITY_COPY.en.intro,
     companyCityJobsHeading: (e, c) => `Open positions at ${e} in ${c} this week`,
     companyCityApplyCta: 'View posting',
     companyCityBrandHubLabel: (e) => `Employer page: ${e}`,
     companyCityParentHubLabel: (c) => `All companies hiring in ${c} this week`,
     companyCityCityHubLabel: (c) => `All jobs in ${c}`,
     companyCitySiblingLabel: (e, c) => `${e} in ${c}`,
-    companyCityEditorial: ({ employer, city, jobsCount, topRoles }) => {
-      const roles =
-        topRoles.length > 0
-          ? topRoles.slice(0, 3).join(', ')
-          : 'operational and specialist roles';
-      const lowVolumeNote =
-        jobsCount <= 3
-          ? ` Even with a small volume of openings (${jobsCount} this week), a structured employer like ${employer} typically reviews several applications per role in parallel: opening the company hub and applying quickly to listed positions makes the difference at the shortlist stage.`
-          : '';
-      const noRolesNote =
-        topRoles.length === 0
-          ? ` When roles aren’t yet classified in our data — common for employers with non-standard listing titles or small niche sectors — the job-board's text classifier completes the picture automatically within 7-14 days of the first observation.`
-          : '';
-      return `This weekly overview of ${employer} in ${city} is aimed at anyone evaluating the company as a potential employer: it shows at a glance how many positions are actually open today (${jobsCount}), which role families are most represented (${roles}), and how the hiring plan shifts from one week to the next. It's especially useful if you're targeting a spontaneous application: a rise in open positions often signals the company is growing its headcount and will take a closer look at profiles sent outside a specific posting.${lowVolumeNote}${noRolesNote} The page is regenerated automatically every Monday morning — the content reflects the state of the openings at generation time. To apply, open the individual listing and follow the company's instructions, or use the employer brand page (when available) for a full overview of benefits, locations and FAQ.`;
-    },
+    companyCityEditorial: COMPANY_CITY_COPY.en.editorial,
     companyCityFaqWhyQ: (e) => `Why a dedicated page for ${e}?`,
     companyCityFaqWhyA: (e, c) =>
       `${e} is among the companies with the most active openings in ${c} this week: a dedicated page makes it easy to track the open positions in the city without filtering the job board manually, and to compare how the hiring plan evolves week after week.`,
     companyCityFaqHowApplyQ: 'How do I apply to these openings?',
     companyCityFaqHowApplyA: (e) =>
-      `Every listing here links to the detail page on our job board, which in turn links to the official application channel managed by ${e}. We don't collect résumés — the application always happens on the company's website.`,
+      `Every listing here links to the detail page on our job board, which in turn links to the official application channel managed by ${e}.`,
     companyCityFaqUpdateQ: 'How often is this page updated?',
-    companyCityFaqUpdateA:
-      'Every Monday morning the list of active openings is rebuilt automatically and updates the delta, ranking and editorial copy. Check back weekly to see how the hiring outlook shifts.',
+    companyCityFaqUpdateA: COMPANY_CITY_COPY.en.updateAnswer,
     companyCityFaqTeleworkQ: (e) => `Does ${e} allow remote work for cross-border workers?`,
-    companyCityFaqTeleworkA: (e, c) =>
-      `The fiscal rule is clear: from 1 January 2024 a cross-border worker hired in ${c} can work remotely up to 25 % of their hours without losing their cross-border tax status (about 1 day per week out of 5). The operational rule at ${e} depends on the team's internal policy: it's a clause to clarify during the contract phase, before signing, because few Ticino employers will renegotiate it after the fact. For desk-based roles (IT, accounting, purchasing) one remote day per week is now standard; for operational roles (manufacturing, healthcare, warehouse) it is rarely granted. Also check the employer's location requirement: some companies require the home-office workstation to be in Italy, others accept only Switzerland for data-privacy reasons.`,
+    companyCityFaqTeleworkA: COMPANY_CITY_COPY.en.teleworkAnswer,
     companyCityFaqEquivalenceQ: 'Are my Italian qualifications valid for working in Ticino?',
     companyCityFaqEquivalenceA: (e) =>
       `For non-regulated roles (for example IT, marketing, sales, administration, logistics) the employer assesses the Italian qualification together with your CV. Regulated professions need recognition before you can practise, and the body depends on the job: the Swiss Red Cross (SRK) for many health professions, MEBEKO for doctors, dentists and pharmacists, EDK for teaching, SERI for the others under its remit. Published fees, checked in December 2026: SERI CHF 550; Red Cross from CHF 550 to CHF 1,000, plus CHF 130 for any registration; MEBEKO from CHF 800 to CHF 1,000. Start the procedure while you send your CV to ${e}, not after the offer: a refusal or a delay can derail the hire.`,
     companyCityMethodologyTitle: 'How this page is built',
-    companyCityMethodology: ({ employer, city, jobsCount, delta, hasHistoricalDelta }) => {
-      const deltaText = !hasHistoricalDelta
-        ? `For this company the delta is not yet available (first observation week): you'll see the week-over-week change starting next generation.`
-        : delta > 0
-        ? `This week the delta is +${delta} openings vs the previous count — a signal of an active recruitment phase.`
-        : delta < 0
-        ? `This week the delta is ${delta} openings vs the previous count — the company may have closed some positions or completed long-running searches.`
-        : `This week the delta is zero: same number of openings as the previous count, signalling a stable, non-urgent hiring plan.`;
-      return `We aggregate ${employer}'s listings with automatic checks on company career pages, ATS platforms (Workday, SuccessFactors, SmartRecruiters, Greenhouse) and the public APIs of the main job boards active on the Ticino market. Every Monday morning at 06:00 UTC we compare today’s list with the previous week’s: the delta you see next to the openings count (${jobsCount} this week in ${city}) is the difference vs the prior seven days. ${deltaText} To build this page we filtered ${employer}'s active openings whose work location is ${city} or a neighbouring municipality within the typical commuter belt (Massagno, Paradiso, Pregassona, Vezia, Mendrisio for the Sottoceneri; Locarno, Ascona, Tenero for the Sopraceneri). Closed or filled openings drop out of the next update, so this list stays current without any manual intervention.`;
-    },
+    companyCityMethodology: COMPANY_CITY_COPY.en.methodology,
     companyCityFrontalierTitle: (e, c) => `Working for ${e} in ${c} as a cross-border worker`,
-    companyCityFrontalier: ({ employer, city, jobsCount }) => [
-      `Permit and commute. To apply to one of the ${jobsCount} active positions at ${employer} in ${city} as a cross-border worker you need residence in an EU/EFTA state and a return home at least once a week: border zones no longer apply to EU/EFTA citizens. The G permit is requested by the employer at the cantonal migration office after the contract is signed: first issuance takes 2-6 weeks and lasts five years with a contract over a year, otherwise for the contract term. From Como the commute to ${city} typically goes through the Brogeda crossing (A2 motorway) or Chiasso-strada, with 25-50 minutes at peak times depending on the queue. From Varese or Luino, the Stabio or Gaggiolo crossings offer alternatives. Check the live border-wait map before sizing the arrival time for an interview or your first day on site.`,
-      `Net salary and what to read in the listings. ${employer} posts compensation as gross annual figures: for a cross-border worker hired in ${city} on or after 1 January 2024, the real take-home depends on the Italy-Switzerland fiscal agreement (Swiss withholding up to 80 % of the ordinary tax and an Italian credit limited to the proportional IRPEF share), social charges (AVS-AI-IPG 5.3 %, unemployment 1.1 % up to CHF 148,200/year, LPP rising from 7 % at 25 to 18 % over 55) and the cantonal tax regime. The typical gross-to-net gap is 18-28 %. Benchmark the average salary across these ${jobsCount} listings against your current Italian payslip, run the actual net figure in the <a href="/en/calculate-salary/">salary simulator</a>, and factor in commute costs (fuel, vehicle wear, time lost at the border) for an honest comparison.`,
-      `Benefits, remote work and career outlook. Beyond the gross salary, always evaluate non-cash benefits when ${employer} invites you to interview in ${city}: pension (LPP) contribution above the legal minimum (8-12 % of gross is the benchmark for skilled roles), 13th and 14th-month payments, annual bonus tied to targets (5-15 % of gross), holiday entitlement beyond the legal 4-week minimum (competitive employers offer 5-6 weeks), continuous training (CHF 1,500-3,500/year budget for senior roles), supplementary LCA health insurance and remote-work flexibility. The latter is critical for cross-border workers: since 1 January 2024 you can work remotely up to 25 % of the time without losing fiscal status, but the employer must explicitly include it in the contract. For ${employer} in ${city} this potentially means one remote day per week — a real saving on fuel, travel time and vehicle wear that changes the cost-benefit math of commuting. Confirm the actual policy during contract negotiation, not after signing.`,
-      `Speculative applications and selection-process timing. When this list shows ${jobsCount} open positions at ${employer} in ${city}, that's a signal the company is actively hiring: adding your CV through a speculative application — even outside an exactly aligned opening — has a much better hit rate than during a hiring freeze. The typical process for a cross-border worker hired by ${employer} in ${city} runs 3-5 steps: CV screening (1-2 weeks), first HR phone or video interview (45-60 minutes), 1-2 technical interviews with the future manager (90-120 minutes each), optional psychometric assessment or take-home case, written offer. Total time from application to offer: 4-8 weeks for Ticino SMEs, 6-12 weeks for multinationals with centralised HR. Add 2-6 weeks for G permit issuance once the contract is signed. For regulated roles start the recognition of your Italian title with the competent body in parallel (Swiss Red Cross for many health professions, EDK for teaching, SERI for the others under its remit): it can take months.`,
-      `Contract clauses to verify before signing. When ${employer} produces the written offer for a position in ${city}, read five clauses carefully — they affect take-home pay and future mobility: (1) Probation period — Switzerland allows up to 3 months with 7 days' notice; check the duration and termination conditions. (2) Notice period after probation — typically 1 month in the first year, then 2-3 months: this affects how fast you can change jobs later. (3) Non-compete clause — can bind for up to 3 years in Switzerland (max 2 in Lombardy if applicable); negotiate the geographic scope (Ticino only, or also bordering Lombardy) and the compensation owed. (4) Telework clause — must explicitly state days per week and location (Italy or Switzerland) so you don't lose cross-border tax status. (5) Travel allowance and commute reimbursement — some employers offer CHF 100-200/month towards fuel or rail subscription for the Como/Varese-${city} commute, others don't: ask explicitly during salary negotiation, not later when filing expenses. All these clauses are governed by the Swiss Code of Obligations (CO arts. 319-362) and the sector-specific collective agreement (CCL) when applicable.`,
-    ],
+    companyCityFrontalier: COMPANY_CITY_COPY.en.frontalier,
   },
   de: {
     sectionLabel: 'Unternehmen mit offenen Stellen',
@@ -2035,10 +1913,8 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Jedes Unternehmen verlinkt auf seine aktiven Stellen auf unserem Job-Board, wo Sie sich direkt bewerben oder die offizielle Firmenseite öffnen können.',
     archiveNoindexNote: 'Historisches Archiv — zur Kontinuität aufbewahrt, nicht mehr aktualisiert.',
     updatedLabel: 'Aktualisiert',
-    editorialBlock: (place) =>
-      `Die wöchentliche Aufnahme der Unternehmen, die ${place} einstellen, ist für mehrere Zielgruppen nützlich: italienische Grenzgänger auf Jobsuche, Personen mit Arbeitsplatz im Tessin, die wechseln möchten, und Schweizer Einheimische, die attraktivere Angebote prüfen. Publikationsspitzen helfen dabei, Arbeitgeber zu erkennen, die gerade ihre Belegschaft ausbauen — und daher offener für Initiativbewerbungen sind, auch wenn aktuell keine exakt passende Stelle ausgeschrieben ist.`,
-    methodologyBlock:
-      'Methodik: Jeden Montagmorgen um 06:00 UTC vergleichen wir automatisch die Liste der aktiven Stellen mit jener der Vorwoche und berechnen eine firmenspezifische Veränderung. Unternehmen mit positiver Veränderung steigen in der Rangliste. "Neue" Unternehmen sind solche, die in den letzten 12 Wochenlisten nie vorkamen. Die Rollenaufteilung gruppiert die ersten drei Wörter des Stellentitels mit geringer Toleranz für Formatvarianten.',
+    editorialBlock: WEEKLY_EMPLOYERS_PROSE.de.editorial,
+    methodologyBlock: WEEKLY_EMPLOYERS_PROSE.de.methodology,
     companyCityH1Current: (e, c) =>
       `Unternehmen mit offenen Stellen — ${e} in ${c}, aktuelle Woche`,
     companyCityH1Archive: (e, c, w, y) =>
@@ -2052,17 +1928,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
         : `Diese Woche hat ${employer} ${jobsCount} offene Stellen in ${city} — unverändert gegenüber letzter Woche.`,
     companyCityHeroNoDelta: ({ employer, city, jobsCount }) =>
       `Diese Woche hat ${employer} ${jobsCount} offene Stellen in ${city}. Basisdaten — die Wochenveränderung ist ab der nächsten Erhebung verfügbar.`,
-    companyCityIntro: ({ employer, city, topRoles, avgSalary }) => {
-      const rolesText =
-        topRoles.length > 0
-          ? `Die häufigsten Rollen, für die ${employer} in ${city} diese Woche sucht: ${topRoles.slice(0, 3).join(', ')}.`
-          : `Die offenen Stellen decken eine Bandbreite an Profilen in ${city} ab — von operativen Funktionen (Assistenz, Lager, Wartung) bis zu Fachpositionen (Administration, IT, Buchhaltung, Projektmanagement). Öffnen Sie jede Ausschreibung für die vollständige Stellenbeschreibung, formale Anforderungen (Abschluss, Berufserfahrung, Sprachkenntnisse), Vertragsart (unbefristet, befristet, Lehre) und den offiziellen Bewerbungskanal von ${employer}.`;
-      const salaryText =
-        typeof avgSalary === 'number'
-          ? ` Das durchschnittliche Bruttogehalt in den Ausschreibungen dieser Woche liegt bei rund CHF ${avgSalary.toLocaleString('de-CH')} pro Jahr — nützlich als Orientierung, um ein Angebot einzuordnen.`
-          : ` Wenn ${employer} keine Lohnbänder in seinen Ausschreibungen veröffentlicht, orientieren Sie sich an der kantonalen Salarium-2024-Erhebung (USTAT) für die Kombination Branche + Qualifikation + Altersgruppe; für die meisten Tessiner Profile liegt der Jahresmedian je nach Erfahrung und Verantwortung zwischen CHF 60'000 und CHF 90'000 brutto, mit einem Aufschlag von 5-15 % für Deutschsprachige und Senior-Profile mit Auslandserfahrung.`;
-      return `Aktuelle Liste der offenen Stellen bei ${employer} in ${city} mit direktem Link zu jeder Ausschreibung auf unserem Job-Board. Wöchentlich aktualisiert, damit Sie nachvollziehen können, wie sich der Personalplan des Unternehmens in der Stadt entwickelt und Rollen finden, die zu Ihrem Profil passen, bevor die Konkurrenz zuschlägt. ${rolesText}${salaryText}`;
-    },
+    companyCityIntro: COMPANY_CITY_COPY.de.intro,
     companyCityJobsHeading: (e, c) =>
       `Offene Stellen bei ${e} in ${c} diese Woche`,
     companyCityApplyCta: 'Stelle ansehen',
@@ -2071,55 +1937,24 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Alle Unternehmen mit offenen Stellen in ${c} diese Woche`,
     companyCityCityHubLabel: (c) => `Alle Stellen in ${c}`,
     companyCitySiblingLabel: (e, c) => `${e} in ${c}`,
-    companyCityEditorial: ({ employer, city, jobsCount, topRoles }) => {
-      const roles =
-        topRoles.length > 0
-          ? topRoles.slice(0, 3).join(', ')
-          : 'operative und Fachrollen';
-      const lowVolumeNote =
-        jobsCount <= 3
-          ? ` Auch bei einem geringen Stellenvolumen (${jobsCount} diese Woche) prüft ein strukturiertes Unternehmen wie ${employer} typischerweise mehrere Bewerbungen pro Position parallel: Wer den Firmen-Hub öffnet und sich rasch auf die gelisteten Stellen bewirbt, gewinnt im Shortlist-Schritt.`
-          : '';
-      const noRolesNote =
-        topRoles.length === 0
-          ? ` Wenn die Rollen in unseren Daten noch nicht klassifiziert sind — was bei Arbeitgebern mit unkonventionellen Stellentiteln oder kleinen Nischenbranchen vorkommt — schliesst der Textklassifikator des Job-Boards die Lücke automatisch innerhalb von 7-14 Tagen nach der ersten Beobachtung.`
-          : '';
-      return `Die wöchentliche Übersicht zu ${employer} in ${city} richtet sich an alle, die das Unternehmen als möglichen Arbeitgeber prüfen: Sie sehen auf einen Blick, wie viele Stellen aktuell offen sind (${jobsCount}), welche Rollenfamilien am stärksten vertreten sind (${roles}) und wie sich der Personalplan von Woche zu Woche verändert. Besonders hilfreich ist das für Initiativbewerbungen: Steigt die Zahl der Ausschreibungen, wächst meist der Personalbestand — und die Firma prüft Profile, die außerhalb einer konkreten Ausschreibung eingehen, genauer.${lowVolumeNote}${noRolesNote} Die Seite wird jeden Montagmorgen automatisch neu erstellt; der Inhalt spiegelt den Stand der Stellen zum Zeitpunkt der Erzeugung wider. Für eine Bewerbung die jeweilige Ausschreibung öffnen und den Anweisungen des Unternehmens folgen — oder die Arbeitgeberseite (sofern verfügbar) für einen Überblick zu Benefits, Standorten und FAQ nutzen.`;
-    },
+    companyCityEditorial: COMPANY_CITY_COPY.de.editorial,
     companyCityFaqWhyQ: (e) => `Warum eine eigene Seite für ${e}?`,
     companyCityFaqWhyA: (e, c) =>
       `${e} zählt zu den Unternehmen mit den meisten offenen Stellen in ${c} diese Woche: Eine eigene Seite erlaubt es, die offenen Positionen in der Stadt ohne manuelles Filtern des Job-Boards zu verfolgen und den Personalplan Woche für Woche zu vergleichen.`,
     companyCityFaqHowApplyQ: 'Wie bewerbe ich mich auf diese Stellen?',
     companyCityFaqHowApplyA: (e) =>
-      `Jede Ausschreibung verlinkt auf die Detailseite auf unserem Job-Board, die wiederum auf den offiziellen Bewerbungskanal von ${e} führt. Wir sammeln keine Lebensläufe — die Bewerbung läuft immer über die Unternehmenswebsite.`,
+      `Jede Ausschreibung verlinkt auf die Detailseite auf unserem Job-Board, die wiederum auf den offiziellen Bewerbungskanal von ${e} führt.`,
     companyCityFaqUpdateQ: 'Wie oft wird diese Seite aktualisiert?',
-    companyCityFaqUpdateA:
-      'Jeden Montagmorgen wird die Liste der offenen Stellen automatisch neu erstellt, samt Veränderung, Rangliste und redaktionellen Text. Schauen Sie wöchentlich vorbei, um die Entwicklung zu verfolgen.',
+    companyCityFaqUpdateA: COMPANY_CITY_COPY.de.updateAnswer,
     companyCityFaqTeleworkQ: (e) => `Erlaubt ${e} Telearbeit für Grenzgänger?`,
-    companyCityFaqTeleworkA: (e, c) =>
-      `Die steuerliche Regelung ist eindeutig: Seit dem 1. Januar 2024 darf ein in ${c} angestellter Grenzgänger bis zu 25 % der Arbeitszeit von zu Hause aus arbeiten, ohne den Grenzgängerstatus zu verlieren (rund ein Tag pro Woche bei Vollzeit). Die operative Regelung bei ${e} hängt jedoch von der internen Team-Policy ab: Diese Klausel ist vor Vertragsunterzeichnung zu klären, da nur wenige Tessiner Arbeitgeber bereit sind, sie nachträglich neu zu verhandeln. Für Bürorollen (IT, Buchhaltung, Einkauf) ist Homeoffice 1 Tag pro Woche heute Standard; für operative Rollen (Produktion, Pflege, Lager) wird es selten gewährt. Prüfen Sie zudem die Standortvorgabe des Arbeitgebers: Manche Unternehmen verlangen, dass der Homeoffice-Arbeitsplatz in Italien liegt, andere lassen ihn aus Datenschutzgründen nur in der Schweiz zu.`,
+    companyCityFaqTeleworkA: COMPANY_CITY_COPY.de.teleworkAnswer,
     companyCityFaqEquivalenceQ: 'Sind meine italienischen Abschlüsse für eine Tätigkeit im Tessin gültig?',
     companyCityFaqEquivalenceA: (e) =>
       `Bei nicht reglementierten Funktionen (etwa IT, Marketing, Vertrieb, Verwaltung, Logistik) beurteilt der Arbeitgeber den italienischen Abschluss zusammen mit dem Lebenslauf. Reglementierte Berufe brauchen vor der Ausübung eine Anerkennung, und die Stelle hängt vom Beruf ab: Schweizerisches Rotes Kreuz (SRK) für viele Gesundheitsberufe, MEBEKO für Ärzte, Zahnärzte und Apotheker, EDK für Lehrberufe, SBFI für die übrigen in seiner Zuständigkeit. Veröffentlichte Gebühren, Stand Dezember 2026: SBFI CHF 550; SRK CHF 550 bis CHF 1.000, plus CHF 130 für eine allfällige Registrierung; MEBEKO CHF 800 bis CHF 1.000. Starten Sie das Verfahren parallel zur Bewerbung bei ${e}, nicht erst nach der Offerte: Eine Ablehnung oder Verzögerung kann die Anstellung gefährden.`,
     companyCityMethodologyTitle: 'Wie diese Seite aufgebaut ist',
-    companyCityMethodology: ({ employer, city, jobsCount, delta, hasHistoricalDelta }) => {
-      const deltaText = !hasHistoricalDelta
-        ? `Für dieses Unternehmen ist die Veränderung noch nicht verfügbar (erste Beobachtungswoche): Die Veränderung Woche zu Woche sehen Sie ab der nächsten Generierung.`
-        : delta > 0
-        ? `Diese Woche beträgt die Veränderung +${delta} Stellen gegenüber der vorherigen Erhebung — ein Signal für eine aktive Rekrutierungsphase.`
-        : delta < 0
-        ? `Diese Woche beträgt die Veränderung ${delta} Stellen gegenüber der vorherigen Erhebung — das Unternehmen hat möglicherweise einige Stellen geschlossen oder lange laufende Suchen abgeschlossen.`
-        : `Diese Woche beträgt die Veränderung null: gleiche Anzahl offener Stellen wie in der vorherigen Erhebung, ein Zeichen für einen stabilen, nicht eiligen Personalplan.`;
-      return `Wir aggregieren die Stellen von ${employer} mit automatischen Abfragen von Karriereseiten, ATS-Plattformen (Workday, SuccessFactors, SmartRecruiters, Greenhouse) und den öffentlichen APIs der wichtigsten im Tessiner Markt aktiven Job-Portale. Jeden Montagmorgen um 06:00 UTC vergleichen wir die Liste des Tages mit jener der Vorwoche: Die Veränderung neben der Stellenanzahl (${jobsCount} diese Woche in ${city}) ist die Differenz zu den vorangegangenen sieben Tagen. ${deltaText} Für diese Seite haben wir die aktiven Stellen von ${employer} gefiltert, deren Arbeitsort ${city} oder eine Nachbargemeinde im typischen Pendlereinzugsgebiet ist (Massagno, Paradiso, Pregassona, Vezia, Mendrisio im Sottoceneri; Locarno, Ascona, Tenero im Sopraceneri). Geschlossene oder besetzte Stellen verschwinden in der nächsten Erhebung, sodass diese Liste ohne manuellen Eingriff stets aktuell bleibt.`;
-    },
+    companyCityMethodology: COMPANY_CITY_COPY.de.methodology,
     companyCityFrontalierTitle: (e, c) => `Als Grenzgänger für ${e} in ${c} arbeiten`,
-    companyCityFrontalier: ({ employer, city, jobsCount }) => [
-      `Bewilligung und Pendelweg. Um sich auf eine der ${jobsCount} aktiven Stellen bei ${employer} in ${city} als Grenzgänger zu bewerben, brauchen Sie einen Wohnsitz in einem EU/EFTA-Staat und müssen mindestens einmal pro Woche heimkehren: Für EU/EFTA-Bürger gelten keine Grenzzonen mehr. Die G-Bewilligung wird vom Arbeitgeber nach Vertragsunterzeichnung beim kantonalen Migrationsamt beantragt: die erste Ausstellung dauert 2-6 Wochen und gilt fünf Jahre bei einem Vertrag über einem Jahr, sonst für die Vertragsdauer. Von Como führt der Weg nach ${city} typischerweise über den Grenzübergang Brogeda (Autobahn A2) oder Chiasso-Strasse, mit 25-50 Minuten in Stosszeiten je nach Wartezeit. Von Varese oder Luino bieten Stabio oder Gaggiolo Alternativen. Prüfen Sie die Live-Wartezeitenkarte, bevor Sie die Ankunftszeit für ein Vorstellungsgespräch oder den ersten Arbeitstag berechnen.`,
-      `Nettolohn und worauf in den Inseraten zu achten ist. ${employer} gibt Löhne als Bruttojahresgehalt an: Für einen ab dem 1. Januar 2024 in ${city} angestellten Grenzgänger hängt der reale Nettolohn vom neuen Steuerabkommen Italien-Schweiz (Schweizer Quellensteuer bis 80 % der ordentlichen Steuer und italienische Anrechnung bis zum proportionalen IRPEF-Anteil), den Sozialabgaben (AHV-IV-EO 5,3 %, ALV 1,1 % bis CHF 148'200/Jahr, BVG variabel von 7 % mit 25 Jahren bis 18 % über 55) und der kantonalen Steuerregelung ab. Der typische Brutto-Netto-Abstand beträgt 18-28 %. Vergleichen Sie den Durchschnittslohn dieser ${jobsCount} Inserate mit Ihrer aktuellen italienischen Lohnabrechnung, berechnen Sie den exakten Nettowert im <a href="/de/gehalt-berechnen/">Lohnsimulator</a> und beziehen Sie auch die Pendelkosten (Treibstoff, Fahrzeugverschleiss, Zeitverlust an der Grenze) für einen ehrlichen Vergleich mit ein.`,
-      `Zusatzleistungen, Telearbeit und Karriereperspektiven. Über das Bruttogehalt hinaus prüfen Sie bei einer Einladung von ${employer} zum Vorstellungsgespräch in ${city} stets die nicht monetären Leistungen: BVG-Beitrag über dem gesetzlichen Minimum (8-12 % des Brutto sind der Benchmark für qualifizierte Rollen), 13. und 14. Monatslohn, an Zielvereinbarungen gekoppelter Bonus (5-15 % des Brutto), Ferienanspruch über den gesetzlichen 4 Wochen (kompetitive Arbeitgeber bieten 5-6 Wochen), Weiterbildung (CHF 1'500-3'500/Jahr für Senior-Rollen), ergänzende LCA-Krankenversicherung und Telearbeit-Flexibilität. Letzteres ist für Grenzgänger entscheidend: seit dem 1. Januar 2024 dürfen Sie bis zu 25 % der Zeit im Homeoffice arbeiten, ohne den Steuerstatus zu verlieren — der Arbeitgeber muss dies aber im Vertrag explizit regeln. Für ${employer} in ${city} bedeutet das potenziell einen Homeoffice-Tag pro Woche — eine reale Ersparnis bei Treibstoff, Reisezeit und Fahrzeugverschleiss, die die Kosten-Nutzen-Rechnung des Pendelns verändert. Bestätigen Sie die konkrete Regelung in der Vertragsverhandlung, nicht erst nach der Unterzeichnung.`,
-      `Initiativbewerbung und Zeitablauf des Auswahlverfahrens. Wenn diese Übersicht ${jobsCount} offene Stellen bei ${employer} in ${city} zeigt, ist das ein Signal, dass das Unternehmen aktiv einstellt: das Hinzufügen Ihres Lebenslaufs als Initiativbewerbung — auch ausserhalb einer exakt passenden Stelle — hat deutlich bessere Chancen als in Phasen eines Einstellungsstopps. Der typische Ablauf für einen bei ${employer} in ${city} angestellten Grenzgänger umfasst 3-5 Schritte: CV-Screening (1-2 Wochen), erstes HR-Telefon- oder Videogespräch (45-60 Minuten), 1-2 Fachgespräche mit dem zukünftigen Vorgesetzten (je 90-120 Minuten), optionaler psychometrischer Test oder Case Study, schriftliches Angebot. Gesamtdauer von der Bewerbung bis zum Angebot: 4-8 Wochen bei Tessiner KMU, 6-12 Wochen bei Multinationals mit zentralisierter HR. Plus 2-6 Wochen für die Ausstellung der G-Bewilligung nach Vertragsunterzeichnung. Für regulierte Rollen starten Sie parallel die Anerkennung Ihres italienischen Titels bei der zuständigen Stelle (SRK für viele Gesundheitsberufe, EDK für Lehrberufe, SBFI für die übrigen in seiner Zuständigkeit): Das kann Monate dauern.`,
-      `Vertragsklauseln, die vor Unterzeichnung zu prüfen sind. Wenn ${employer} das schriftliche Angebot für eine Stelle in ${city} formuliert, lesen Sie fünf Klauseln aufmerksam — sie wirken sich auf das Nettoeinkommen und die spätere Mobilität aus: (1) Probezeit — in der Schweiz bis zu 3 Monate mit 7 Tagen Kündigungsfrist; prüfen Sie Dauer und Beendigungsbedingungen. (2) Kündigungsfrist nach Probezeit — in der Regel 1 Monat im ersten Jahr, danach 2-3 Monate: bestimmt, wie schnell ein Stellenwechsel möglich ist. (3) Konkurrenzverbot — in der Schweiz bis zu 3 Jahre möglich (in Lombardei höchstens 2, falls anwendbar); verhandeln Sie geografischen Geltungsbereich (nur Tessin oder auch grenznahe Lombardei) und Karenzentschädigung. (4) Telearbeitsklausel — muss Tage/Woche und Standort (Italien oder Schweiz) ausdrücklich nennen, sonst geht der Grenzgängerstatus verloren. (5) Spesenpauschale und Pendelkostenerstattung — manche Arbeitgeber zahlen CHF 100-200/Monat für Treibstoff oder ein Bahnabonnement auf der Strecke Como/Varese-${city}, andere nicht: Fragen Sie ausdrücklich in der Lohnverhandlung, nicht erst bei der Spesenabrechnung. All diese Klauseln werden durch das schweizerische Obligationenrecht (OR Art. 319-362) und den massgeblichen Branchen-GAV (sofern anwendbar) geregelt.`,
-    ],
+    companyCityFrontalier: COMPANY_CITY_COPY.de.frontalier,
   },
   fr: {
     sectionLabel: 'Entreprises qui recrutent',
@@ -2165,10 +2000,8 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Chaque entreprise renvoie vers ses offres actives sur notre tableau, où vous pouvez postuler directement ou ouvrir le site officiel de l\'entreprise.',
     archiveNoindexNote: 'Archive historique — conservée pour continuité, non mise à jour.',
     updatedLabel: 'Mis à jour',
-    editorialBlock: (place) =>
-      `L\'image hebdomadaire des entreprises qui recrutent ${place} est utile à plusieurs profils : frontaliers italiens en recherche de premier poste, personnes déjà installées au Tessin souhaitant changer de poste, et résidents suisses évaluant des offres plus compétitives. Surveiller les pics de publication aide à repérer les employeurs qui étoffent leurs équipes — et donc ceux qui sont les plus ouverts aux candidatures spontanées même lorsqu\'aucun poste ne correspond exactement au profil.`,
-    methodologyBlock:
-      'Méthodologie : chaque lundi matin à 06:00 UTC, nous comparons automatiquement la liste des offres actives avec celle de la semaine précédente et calculons une variation par entreprise. Les entreprises avec une variation positive montent dans le classement. Les "nouvelles" entreprises sont celles jamais observées dans les 12 derniers relevés hebdomadaires. La répartition par rôle regroupe les trois premiers mots du titre de l\'offre, avec une petite tolérance aux variantes de formatage.',
+    editorialBlock: WEEKLY_EMPLOYERS_PROSE.fr.editorial,
+    methodologyBlock: WEEKLY_EMPLOYERS_PROSE.fr.methodology,
     companyCityH1Current: (e, c) =>
       `Entreprises qui recrutent — ${e} à ${c}, semaine courante`,
     companyCityH1Archive: (e, c, w, y) =>
@@ -2182,17 +2015,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
         : `Cette semaine ${employer} a ${jobsCount} offres ouvertes à ${city} — inchangé par rapport à la semaine dernière.`,
     companyCityHeroNoDelta: ({ employer, city, jobsCount }) =>
       `Cette semaine ${employer} a ${jobsCount} offres ouvertes à ${city}. Données initiales — la variation hebdomadaire apparaîtra dès le prochain relevé.`,
-    companyCityIntro: ({ employer, city, topRoles, avgSalary }) => {
-      const rolesText =
-        topRoles.length > 0
-          ? `Les rôles les plus recherchés par ${employer} à ${city} cette semaine : ${topRoles.slice(0, 3).join(', ')}.`
-          : `Les postes ouverts couvrent plusieurs profils à ${city}, du soutien opérationnel (assistance, magasin, maintenance) aux fonctions spécialisées (administration, IT, comptabilité, gestion de projets) — ouvrez chaque annonce pour voir le descriptif complet, les exigences formelles (diplôme, années d'expérience, compétences linguistiques), le type de contrat (CDI, CDD, apprentissage) et le canal de candidature officiel géré directement par ${employer}.`;
-      const salaryText =
-        typeof avgSalary === 'number'
-          ? ` Le salaire brut moyen affiché dans les offres de cette semaine est d'environ CHF ${avgSalary.toLocaleString('fr-CH')} par an — un repère utile pour évaluer une proposition.`
-          : ` Quand ${employer} ne publie pas les fourchettes salariales dans ses offres, appuyez-vous sur l'enquête cantonale Salarium 2024 (USTAT) pour la combinaison secteur + qualification + cohorte d'âge ; pour la plupart des profils tessinois, la médiane annuelle se situe entre CHF 60'000 et CHF 90'000 bruts selon l'expérience et la responsabilité, avec une prime de 5-15 % pour les germanophones et les profils seniors avec expérience à l'étranger.`;
-      return `Liste à jour des offres actives de ${employer} à ${city}, avec un lien direct vers chaque annonce sur notre tableau d'offres. Actualisée chaque semaine pour suivre l'évolution du plan de recrutement de l'entreprise dans la ville et repérer les rôles qui correspondent à votre profil avant la concurrence. ${rolesText}${salaryText}`;
-    },
+    companyCityIntro: COMPANY_CITY_COPY.fr.intro,
     companyCityJobsHeading: (e, c) =>
       `Offres ouvertes chez ${e} à ${c} cette semaine`,
     companyCityApplyCta: 'Voir l\'offre',
@@ -2201,55 +2024,24 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Toutes les entreprises qui recrutent à ${c} cette semaine`,
     companyCityCityHubLabel: (c) => `Toutes les offres à ${c}`,
     companyCitySiblingLabel: (e, c) => `${e} à ${c}`,
-    companyCityEditorial: ({ employer, city, jobsCount, topRoles }) => {
-      const roles =
-        topRoles.length > 0
-          ? topRoles.slice(0, 3).join(', ')
-          : 'rôles opérationnels et spécialisés';
-      const lowVolumeNote =
-        jobsCount <= 3
-          ? ` Même avec un volume d'offres limité (${jobsCount} cette semaine), un employeur structuré comme ${employer} examine généralement plusieurs candidatures par poste en parallèle : ouvrir la fiche entreprise et postuler rapidement aux postes listés fait la différence à l'étape de la shortlist.`
-          : '';
-      const noRolesNote =
-        topRoles.length === 0
-          ? ` Lorsque les rôles ne sont pas encore classés dans nos données — fréquent pour des employeurs aux titres d'offres atypiques ou de petits secteurs de niche — le classifieur textuel du tableau d'offres complète le tableau automatiquement dans les 7 à 14 jours suivant la première observation.`
-          : '';
-      return `Cette fiche hebdomadaire consacrée à ${employer} à ${city} s'adresse à celles et ceux qui évaluent l'entreprise comme employeur potentiel : elle montre d'un coup d'œil combien de postes sont réellement ouverts aujourd'hui (${jobsCount}), quelles familles de rôles sont les plus représentées (${roles}) et comment le plan de recrutement évolue d'une semaine à l'autre. Particulièrement utile pour les candidatures spontanées : une hausse du nombre d'offres signale souvent que l'entreprise accroît ses effectifs et examine avec plus d'attention les profils envoyés en dehors d'un poste précis.${lowVolumeNote}${noRolesNote} La page est régénérée automatiquement chaque lundi matin ; le contenu reflète l'état des offres au moment de la génération. Pour postuler, ouvrez l'annonce individuelle et suivez les instructions de l'entreprise — ou utilisez la page employeur (si disponible) pour un aperçu complet des avantages, des sites et de la FAQ.`;
-    },
+    companyCityEditorial: COMPANY_CITY_COPY.fr.editorial,
     companyCityFaqWhyQ: (e) => `Pourquoi une page dédiée à ${e} ?`,
     companyCityFaqWhyA: (e, c) =>
       `${e} fait partie des entreprises avec le plus d'offres actives à ${c} cette semaine : une page dédiée permet de suivre les postes ouverts dans la ville sans filtrer manuellement le tableau d'offres, et de comparer l'évolution du plan de recrutement semaine après semaine.`,
     companyCityFaqHowApplyQ: 'Comment postuler à ces offres ?',
     companyCityFaqHowApplyA: (e) =>
-      `Chaque annonce listée renvoie vers la page détail sur notre tableau d'offres, qui mène au canal de candidature officiel géré par ${e}. Nous ne collectons pas les CV — la candidature se fait toujours sur le site de l'entreprise.`,
+      `Chaque annonce listée renvoie vers la page détail sur notre tableau d'offres, qui mène au canal de candidature officiel géré par ${e}.`,
     companyCityFaqUpdateQ: 'À quelle fréquence cette page est-elle mise à jour ?',
-    companyCityFaqUpdateA:
-      'Chaque lundi matin, la liste des offres actives est refaite automatiquement, avec la variation, le classement et le texte éditorial. Revenez chaque semaine pour voir comment évolue le plan d\'embauche.',
+    companyCityFaqUpdateA: COMPANY_CITY_COPY.fr.updateAnswer,
     companyCityFaqTeleworkQ: (e) => `${e} permet-il le télétravail aux frontaliers ?`,
-    companyCityFaqTeleworkA: (e, c) =>
-      `La règle fiscale est claire : depuis le 1er janvier 2024, un frontalier engagé à ${c} peut télétravailler jusqu'à 25 % du temps de travail sans perdre son statut fiscal de frontalier (environ 1 jour par semaine sur 5). La règle opérationnelle chez ${e} dépend en revanche de la politique interne de l'équipe : c'est une clause à clarifier au moment de la négociation contractuelle, avant la signature, car peu d'employeurs tessinois acceptent de la renégocier après coup. Pour les rôles de bureau (IT, comptabilité, achats), le télétravail 1 j/semaine est aujourd'hui la norme ; pour les rôles opérationnels (production, soins, magasin), il est rarement accordé. Vérifiez aussi l'exigence de localisation de l'employeur : certaines sociétés exigent que le poste de télétravail soit en Italie, d'autres ne l'acceptent qu'en Suisse pour des raisons de protection des données.`,
+    companyCityFaqTeleworkA: COMPANY_CITY_COPY.fr.teleworkAnswer,
     companyCityFaqEquivalenceQ: 'Mes diplômes italiens sont-ils valables pour travailler au Tessin ?',
     companyCityFaqEquivalenceA: (e) =>
       `Pour les rôles non réglementés (IT, marketing, vente, administration, logistique par exemple), l\'employeur évalue le diplôme italien avec le CV. Les professions réglementées exigent une reconnaissance avant d\'exercer, et l\'organisme dépend du métier : Croix-Rouge suisse (CRS) pour de nombreuses professions de santé, MEBEKO pour les médecins, dentistes et pharmaciens, CDIP pour l\'enseignement, SEFRI pour les autres de sa compétence. Tarifs publiés, consultés en décembre 2026 : SEFRI CHF 550 ; Croix-Rouge de CHF 550 à CHF 1 000, plus CHF 130 pour un éventuel enregistrement ; MEBEKO de CHF 800 à CHF 1 000. Lancez la procédure en parallèle de l\'envoi du CV à ${e}, pas après l\'offre : un refus ou un retard peut faire échouer l\'embauche.`,
     companyCityMethodologyTitle: 'Comment cette page est construite',
-    companyCityMethodology: ({ employer, city, jobsCount, delta, hasHistoricalDelta }) => {
-      const deltaText = !hasHistoricalDelta
-        ? `Pour cette entreprise, la variation n'est pas encore disponible (première semaine d'observation) : la variation hebdomadaire apparaîtra dès la prochaine génération.`
-        : delta > 0
-        ? `Cette semaine, la variation est de +${delta} offres par rapport au relevé précédent — un signal de phase active de recrutement.`
-        : delta < 0
-        ? `Cette semaine, la variation est de ${delta} offres par rapport au relevé précédent — l'entreprise a peut-être fermé certaines positions ou clôturé des recherches en cours depuis plusieurs semaines.`
-        : `Cette semaine, la variation est nulle : même nombre d'offres que dans le relevé précédent, signe d'un plan d'embauche stable et non urgent.`;
-      return `Nous agrégeons les offres de ${employer} au moyen de contrôles automatiques sur les pages carrière des entreprises, les plateformes ATS (Workday, SuccessFactors, SmartRecruiters, Greenhouse) et les API publiques des principaux sites d'offres actifs sur le marché tessinois. Chaque lundi matin à 06:00 UTC, nous comparons la liste du jour à celle de la semaine précédente : la variation affichée à côté du nombre d'offres (${jobsCount} cette semaine à ${city}) est la différence par rapport aux sept jours précédents. ${deltaText} Pour cette page, nous avons filtré les offres actives de ${employer} dont le lieu de travail est ${city} ou une commune voisine située dans le bassin de pendularité (Massagno, Paradiso, Pregassona, Vezia, Mendrisio pour le Sottoceneri ; Locarno, Ascona, Tenero pour le Sopraceneri). Les offres clôturées ou pourvues disparaissent du relevé suivant, si bien que cette liste reste à jour sans intervention manuelle.`;
-    },
+    companyCityMethodology: COMPANY_CITY_COPY.fr.methodology,
     companyCityFrontalierTitle: (e, c) => `Travailler pour ${e} à ${c} en tant que frontalier`,
-    companyCityFrontalier: ({ employer, city, jobsCount }) => [
-      `Permis et trajet. Pour postuler à l'un des ${jobsCount} postes ouverts chez ${employer} à ${city} en tant que frontalier, vous devez résider dans un État UE/AELE et rentrer chez vous au moins une fois par semaine : les zones frontalières ne s'appliquent plus aux citoyens UE/AELE. Le permis G est demandé par l'employeur à l'office cantonal des migrations après la signature du contrat : la première délivrance prend 2 à 6 semaines et vaut cinq ans avec un contrat de plus d'un an, sinon pour la durée du contrat. Depuis Côme, le trajet vers ${city} passe en général par le poste-frontière de Brogeda (autoroute A2) ou par Chiasso-route, en 25-50 minutes aux heures de pointe selon la file. Depuis Varèse ou Luino, les passages de Stabio ou Gaggiolo offrent des alternatives. Vérifiez la carte des temps d'attente en direct avant d'estimer l'heure d'arrivée pour un entretien ou le premier jour de travail.`,
-      `Salaire net et points à vérifier dans les offres. ${employer} publie les rémunérations en brut annuel : pour un frontalier engagé à ${city} à partir du 1er janvier 2024, le net réel dépend du nouvel accord fiscal Italie-Suisse (retenue suisse jusqu'à 80 % de l'impôt ordinaire et crédit italien limité à la part d'IRPEF proportionnelle), des charges sociales (AVS-AI-APG 5,3 %, chômage 1,1 % jusqu'à CHF 148'200/an, LPP variable de 7 % à 25 ans à 18 % au-delà de 55 ans) et du régime fiscal cantonal. L'écart brut-net typique est de 18 à 28 %. Comparez le salaire moyen de ces ${jobsCount} offres à votre fiche de paie italienne actuelle, calculez le net exact dans le <a href="/fr/calculer-salaire/">simulateur de salaire</a> et tenez compte des coûts du trajet (carburant, usure du véhicule, temps perdu à la frontière) pour une comparaison honnête.`,
-      `Avantages, télétravail et perspectives de carrière. Au-delà du salaire brut, évaluez toujours les avantages non monétaires lorsque ${employer} vous invite à un entretien à ${city} : cotisation LPP au-delà du minimum légal (8-12 % du brut est le benchmark pour les postes qualifiés), 13e et 14e mois, bonus annuel indexé sur des objectifs (5-15 % du brut), congés au-delà du minimum légal de 4 semaines (les employeurs compétitifs offrent 5-6 semaines), formation continue (budget CHF 1'500-3'500/an pour les postes seniors), assurance maladie complémentaire LCA et flexibilité du télétravail. Ce dernier point est critique pour les frontaliers : depuis le 1er janvier 2024, vous pouvez télétravailler jusqu'à 25 % du temps sans perdre votre statut fiscal, mais l'employeur doit l'inscrire explicitement dans le contrat. Pour ${employer} à ${city}, cela représente potentiellement un jour de télétravail par semaine — une économie réelle sur le carburant, le temps de trajet et l'usure du véhicule qui modifie le calcul coût-bénéfice du pendulariat. Confirmez le régime concret au moment de la négociation contractuelle, pas après la signature.`,
-      `Candidature spontanée et délais du processus de sélection. Lorsque ce panorama indique ${jobsCount} postes ouverts chez ${employer} à ${city}, c'est un signal que l'entreprise est en phase active de recrutement : ajouter votre CV via une candidature spontanée — même hors d'une offre parfaitement alignée — a un taux de succès bien supérieur à une phase de gel des embauches. Le processus typique pour un frontalier engagé par ${employer} à ${city} comporte 3 à 5 étapes : sélection du CV (1-2 semaines), premier entretien RH téléphonique ou vidéo (45-60 minutes), 1 à 2 entretiens techniques avec le futur responsable (90-120 minutes chacun), évaluation psychométrique ou étude de cas en option, offre écrite. Délais totaux de la candidature à l'offre : 4-8 semaines pour les PME tessinoises, 6-12 semaines pour les multinationales à RH centralisée. Comptez ensuite 2-6 semaines pour la délivrance du permis G après signature du contrat. Pour les rôles réglementés, lancez en parallèle la reconnaissance de votre titre italien auprès de l’organisme compétent (Croix-Rouge suisse pour de nombreuses professions de santé, CDIP pour l’enseignement, SEFRI pour les autres de sa compétence) : cela peut prendre des mois.`,
-      `Clauses contractuelles à vérifier avant la signature. Lorsque ${employer} formule l'offre écrite pour un poste à ${city}, lisez attentivement cinq clauses qui pèsent sur la rémunération nette et la mobilité future : (1) Période d'essai — en Suisse jusqu'à 3 mois avec préavis de 7 jours ; vérifiez la durée et les conditions de résiliation. (2) Préavis après essai — en règle générale 1 mois la première année, puis 2-3 mois : détermine la rapidité d'un changement d'emploi. (3) Clause de non-concurrence — peut lier jusqu'à 3 ans en Suisse (maximum 2 en Lombardie le cas échéant) ; négociez la portée géographique (Tessin uniquement ou aussi Lombardie limitrophe) et l'indemnité compensatrice. (4) Clause de télétravail — doit préciser explicitement les jours/semaine et le lieu (Italie ou Suisse) sous peine de perdre le statut fiscal frontalier. (5) Indemnité de déplacement et remboursement des trajets — certains employeurs proposent CHF 100-200/mois pour le carburant ou un abonnement ferroviaire sur le trajet Côme/Varèse-${city}, d'autres non : demandez explicitement durant la négociation salariale, pas au moment des notes de frais. Toutes ces clauses sont régies par le Code des obligations suisse (CO art. 319-362) et la convention collective de branche (CCT) lorsqu'elle s'applique.`,
-    ],
+    companyCityFrontalier: COMPANY_CITY_COPY.fr.frontalier,
   },
 };
 
@@ -2713,30 +2505,6 @@ export function renderTopHubPage(inp: TopHubPageInputs): string {
 
   const ledeText = buildTopHubLede(locale, jobsCount, companiesCount);
 
-  // Per-locale methodology paragraph — explains how the city pages are
-  // computed and how to read them as a frontaliere. Real page-relevant text,
-  // not filler: it answers the question every visitor has on first arrival.
-  const methodology: Record<WeeklyEmployersLocale, string> = {
-    it: `Come funziona. Ogni lunedì mattina alle 06:00 UTC confrontiamo in automatico l’elenco delle offerte attive in Ticino con quello della settimana precedente e calcoliamo, per ciascuna azienda e ciascuna città, il numero di posizioni nuove (delta positivo) o chiuse (delta negativo). I sei centri principali del cantone — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — più la pagina aggregata Ticino-wide hanno una scheda dedicata. Per il frontaliere italiano questo è il segnale operativo più rapido: un delta positivo per due settimane consecutive su una stessa azienda è il momento migliore per inviare una candidatura, anche fuori da una posizione esattamente in linea, perché HR e responsabili stanno valutando profili attivamente. Le sei città sono ordinate per visibilità GSC sulle query "aziende che assumono a {città}", e ciascuna apre la lista completa dei datori di lavoro con almeno tre offerte aperte.`,
-    en: `How it works. Every Monday at 06:00 UTC we automatically compare the list of active jobs in Ticino with the previous week's and compute, for each company and each city, the count of new openings (positive delta) and closed openings (negative delta). The canton's six main centres — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus the Ticino-wide aggregated page each get a dedicated card. For Italian cross-border workers this is the fastest operational signal: a positive delta for two consecutive weeks on the same company is the best moment to send an application, even outside an exactly aligned opening, because HR and line managers are actively assessing profiles. The six cities are ordered by GSC visibility on "companies hiring in {city}" queries, and each opens the full list of employers with at least three live openings.`,
-    de: `So funktioniert es. Jeden Montag um 06:00 UTC vergleichen wir automatisch die Liste der aktiven Stellen im Tessin mit der Liste der Vorwoche und berechnen je Unternehmen und Stadt die Zahl der neuen Stellen (positives Delta) und der geschlossenen Stellen (negatives Delta). Die sechs Hauptzentren des Kantons — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus die Tessin-weite Aggregat-Seite haben jeweils eine eigene Karte. Für italienische Grenzgänger ist das das schnellste operative Signal: ein positives Delta über zwei aufeinanderfolgende Wochen bei demselben Unternehmen ist der beste Moment, eine Bewerbung zu senden — auch ausserhalb einer exakt passenden Stelle, weil HR und Linienvorgesetzte aktiv Profile prüfen. Die sechs Städte sind nach GSC-Sichtbarkeit für "Unternehmen, die in {Stadt} einstellen" sortiert, und jede öffnet die vollständige Liste der Arbeitgeber mit mindestens drei aktiven Stellen.`,
-    fr: `Comment ça marche. Chaque lundi à 06:00 UTC nous comparons automatiquement le panorama des offres actives au Tessin avec celui de la semaine précédente et calculons, pour chaque entreprise et chaque ville, le nombre de nouvelles offres (delta positif) et d'offres fermées (delta négatif). Les six centres principaux du canton — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus la page Tessin-wide ont chacun une fiche dédiée. Pour les frontaliers italiens c'est le signal opérationnel le plus rapide : un delta positif sur deux semaines consécutives chez la même entreprise est le meilleur moment pour envoyer une candidature, même hors d'une offre exactement alignée, car les RH et les responsables hiérarchiques évaluent activement des profils. Les six villes sont triées par visibilité GSC sur les requêtes "entreprises qui recrutent à {ville}", et chacune ouvre la liste complète des employeurs avec au moins trois postes ouverts.`,
-  };
-
-  // Per-locale frontaliere commute-context paragraph. Three of the six city
-  // hubs (Lugano, Mendrisio, Chiasso) sit on the TILO S10/S40/S50 lines from
-  // the Italian border; reading commute zones alongside the per-employer
-  // pages lets a candidate filter against transport time + Permit G zone
-  // overlap before clicking through. This block answers the second question
-  // every frontaliere has on the page (after "what is this index?"): how do
-  // I use the city × employer split to plan my actual commute?
-  const commuteContext: Record<WeeklyEmployersLocale, string> = {
-    it: `Come usare l'indice da frontaliere. Le sei città mostrate qui non sono equidistanti dal confine italiano: Chiasso e Mendrisio sono raggiungibili in meno di 15 minuti dal valico di Brogeda con la TILO S10/S50, Lugano richiede 25-30 minuti dalla stessa linea, mentre Bellinzona e Locarno aggiungono un cambio a Lugano e portano il tragitto totale verso 60-75 minuti. Quando apri la scheda città vedi il delta settimanale per ogni datore di lavoro: incrociandolo con la zona di commuting in cui ti senti sostenibile (per costo abbonamento Arcobaleno e tempo porta-a-porta) ottieni una shortlist operativa di aziende su cui concentrare candidature spontanee. La scheda per-azienda × città è poi il livello più granulare: ti dice se lo stesso gruppo industriale ha un piano assunzioni concentrato a Lugano oppure distribuito anche su Mendrisio e Chiasso, così puoi scegliere la sede con il commuting più favorevole prima ancora di leggere la job description.`,
-    en: `How to use the index as a cross-border worker. The six cities shown here are not equidistant from the Italian border: Chiasso and Mendrisio are reachable in under 15 minutes from the Brogeda crossing on the TILO S10/S50 lines, Lugano takes 25-30 minutes on the same line, while Bellinzona and Locarno add a Lugano transfer and push the door-to-door journey to 60-75 minutes. When you open a city card you see the weekly delta per employer: cross-referencing it with the commute zone you find sustainable (by Arcobaleno season-ticket cost and total travel time) gives you a shortlist of companies to focus spontaneous applications on. The per-company × city card is then the most granular level: it tells you whether the same industrial group concentrates hiring in Lugano or spreads it across Mendrisio and Chiasso, so you can pick the location with the better commute even before reading the job description.`,
-    de: `Wie der Index für Grenzgänger genutzt wird. Die sechs hier gezeigten Städte sind nicht gleich weit von der italienischen Grenze entfernt: Chiasso und Mendrisio sind vom Übergang Brogeda mit der TILO S10/S50 in weniger als 15 Minuten erreichbar, Lugano benötigt auf derselben Linie 25-30 Minuten, während Bellinzona und Locarno einen Umstieg in Lugano hinzufügen und die Tür-zu-Tür-Fahrt auf 60-75 Minuten verlängern. Beim Öffnen einer Stadt-Karte sehen Sie das Wochendelta je Arbeitgeber: in Kombination mit der für Sie tragbaren Pendelzone (nach Arcobaleno-Abonnementpreis und Gesamtreisezeit) ergibt sich eine operative Shortlist von Unternehmen, auf die Sie Initiativbewerbungen konzentrieren können. Die Per-Unternehmen-x-Stadt-Karte ist die granularste Ebene: sie zeigt, ob dieselbe Industriegruppe ihre Einstellungen in Lugano konzentriert oder auf Mendrisio und Chiasso verteilt, sodass Sie den Standort mit dem besseren Pendel auswählen können, bevor Sie überhaupt die Stellenbeschreibung lesen.`,
-    fr: `Comment utiliser l'index quand on est frontalier. Les six villes affichées ici ne sont pas équidistantes de la frontière italienne : Chiasso et Mendrisio sont accessibles en moins de 15 minutes depuis le passage de Brogeda via la TILO S10/S50, Lugano demande 25-30 minutes sur la même ligne, tandis que Bellinzona et Locarno ajoutent un changement à Lugano et portent le trajet porte-à-porte à 60-75 minutes. Lorsque vous ouvrez une fiche ville, vous voyez le delta hebdomadaire par employeur : en le croisant avec la zone de pendularité que vous jugez soutenable (selon le coût de l'abonnement Arcobaleno et le temps de trajet total), vous obtenez une shortlist opérationnelle d'entreprises sur lesquelles concentrer des candidatures spontanées. La fiche par entreprise × ville est ensuite le niveau le plus granulaire : elle indique si le même groupe industriel concentre son recrutement à Lugano ou le répartit sur Mendrisio et Chiasso, pour que vous puissiez choisir le site avec le meilleur trajet avant même de lire la description du poste.`,
-  };
-
   // Per-locale FAQ — three Q&A pairs reused from the per-city/per-employer
   // COPY (frequency, delta meaning, how to apply) so the top hub answers the
   // same operational questions as the leaf pages without restating the index.
@@ -2927,11 +2695,11 @@ export function renderTopHubPage(inp: TopHubPageInputs): string {
   <section class="s-KZc0LQ" aria-labelledby="weTopMethodology">
     <h2 id="weTopMethodology" style="${H2_STYLE}">${esc(LINKING_COPY[locale].cityHubsTitle)} — ${esc(copy.kickerCurrent)}</h2>
     <p class="s-KwuhOL">${esc(ledeText)}</p>
-    <p class="s-E7ZJqo">${esc(methodology[locale])}</p>
+    <p class="s-E7ZJqo">${esc(WEEKLY_EMPLOYERS_PROSE[locale].indexMethodology)}</p>
   </section>
   <section class="s-KZc0LQ" aria-labelledby="weTopCommute">
     <h2 id="weTopCommute" style="${H2_STYLE}">${esc(commuteHeading[locale])}</h2>
-    <p class="s-E7ZJqo">${esc(commuteContext[locale])}</p>
+    <p class="s-E7ZJqo">${esc(WEEKLY_EMPLOYERS_PROSE[locale].indexUse)}</p>
   </section>
   <section class="s-KZc0LQ" aria-labelledby="weTopFaq">
     <h2 id="weTopFaq" style="${H2_STYLE}">${esc(copy.faqTitle)}</h2>
@@ -3045,33 +2813,7 @@ function renderWeeklyEmployersFrontalierContext(args: {
   companiesCount: number;
 }): string {
   const { locale, cityDisplay, isRegional, jobsCount, companiesCount } = args;
-  const where = isRegional ? '' : ` a ${cityDisplay}`;
-  const whereEn = isRegional ? '' : ` in ${cityDisplay}`;
-  const whereDe = isRegional ? '' : ` in ${cityDisplay}`;
-  const whereFr = isRegional ? '' : ` à ${cityDisplay}`;
-  const copy: Record<WeeklyEmployersLocale, { h: string; p1: string; p2: string }> = {
-    it: {
-      h: `Come leggere la rilevazione settimanale${where} da frontaliere`,
-      p1: `Le ${jobsCount} posizioni aperte distribuite su ${companiesCount} aziende${where} fotografate sopra non sono un valore statico: il delta settimanale (la differenza rispetto alla rilevazione di sette giorni fa) è il segnale più informativo per chi cerca lavoro come frontaliere. Un delta positivo significa che l'azienda sta crescendo l'organico — è la finestra temporale ottimale per inviare un CV, anche fuori dalle posizioni esattamente in linea, perché HR e responsabili di linea stanno valutando profili attivamente. Un delta zero o negativo segnala saturazione: in questi periodi conviene puntare alle multinazionali con HR centralizzato (Lonza, Helsinn, Medacta, BancaStato) che fanno hiring continuativo, mentre le PMI ticinesi assumono in modo più discontinuo. Confronta sempre il delta con i picchi storici: marzo-aprile e settembre-ottobre concentrano il 40-55 % delle assunzioni annuali nel Sottoceneri.`,
-      p2: `Per ottimizzare la candidatura usa questo elenco come "lista calda" e affianca tre azioni in parallelo: (1) apri la pagina hub di ogni top employer per leggere la sezione "Informazioni per frontalieri" (Permesso G, canton di ritenuta fonte, contributi sociali) e calcola il netto reale del lordo dichiarato nel <a class="s-IjpSYt" href="/calcola-stipendio/">simulatore stipendio</a>; (2) verifica i tempi di attesa sui valichi vicini (Brogeda, Chiasso, Stabio, Gaggiolo) per stimare l'orario di arrivo a ${cityDisplay} per il colloquio o il primo giorno di lavoro; (3) per ruoli regolamentati avvia presto il riconoscimento del titolo italiano presso l’ente competente per la professione: può richiedere mesi. Quando il delta settimanale di un'azienda passa da zero a positivo per due settimane consecutive, è il segnale più forte di una fase di crescita strutturale: il momento giusto per la candidatura spontanea, non solo per le offerte pubblicate.`,
-    },
-    en: {
-      h: `How to read the weekly figures${whereEn} as a cross-border worker`,
-      p1: `The ${jobsCount} open positions across ${companiesCount} companies${whereEn} captured above are not static numbers: the weekly delta (the difference vs the figure seven days ago) is the most informative signal for cross-border job seekers. A positive delta means the company is growing headcount — that's the optimal window to send a CV, even outside exactly aligned openings, because HR and line managers are actively assessing profiles. A zero or negative delta signals saturation: in those periods focus on multinationals with centralised HR (Lonza, Helsinn, Medacta, BancaStato) that hire continuously, while Ticino SMEs hire in bursts. Always benchmark the delta against historical peaks: March-April and September-October concentrate 40-55 % of annual hires in Sottoceneri.`,
-      p2: `To optimise your application use this list as a "hot list" and run three parallel actions: (1) open each top employer's hub page for the "Information for cross-border workers" section (G permit, withholding canton, social charges) and run the actual net of the advertised gross in the <a class="s-IjpSYt" href="/en/calculate-salary/">salary simulator</a>; (2) check live wait times at nearby crossings (Brogeda, Chiasso, Stabio, Gaggiolo) to size the arrival time at ${cityDisplay} for the interview or first day on site; (3) for regulated roles start the recognition of your Italian title early with the body competent for the profession: it can take months. When a company's weekly delta flips from zero to positive for two consecutive weeks, that's the strongest signal of a structural growth phase: the right moment for a speculative application, not just posted openings.`,
-    },
-    de: {
-      h: `Wie die Wochenzahlen${whereDe} als Grenzgänger zu lesen ist`,
-      p1: `Die ${jobsCount} offenen Stellen verteilt auf ${companiesCount} Unternehmen${whereDe}, die oben abgebildet sind, sind keine statischen Werte: das wöchentliche Delta (der Unterschied zum Stand vor sieben Tagen) ist das aussagekräftigste Signal für stellensuchende Grenzgänger. Ein positives Delta bedeutet, dass das Unternehmen den Personalbestand ausbaut — das ist das optimale Zeitfenster für eine Bewerbung, auch ausserhalb exakt passender Stellen, weil HR und Linienvorgesetzte aktiv Profile prüfen. Ein null oder negatives Delta signalisiert Sättigung: in diesen Phasen fokussieren Sie sich auf Multinationals mit zentralisierter HR (Lonza, Helsinn, Medacta, BancaStato), die kontinuierlich einstellen, während Tessiner KMU schubweise einstellen. Vergleichen Sie das Delta immer mit historischen Spitzen: März-April und September-Oktober konzentrieren 40-55 % der jährlichen Anstellungen im Sottoceneri.`,
-      p2: `Um die Bewerbung zu optimieren, nutzen Sie diese Liste als "Hot List" und führen Sie drei Aktionen parallel aus: (1) öffnen Sie die Hub-Seite jedes Top-Arbeitgebers für den Abschnitt "Informationen für Grenzgänger" (G-Bewilligung, Quellenkanton, Sozialabgaben) und berechnen Sie das reale Netto des angegebenen Brutto im <a class="s-IjpSYt" href="/de/gehalt-berechnen/">Lohnsimulator</a>; (2) prüfen Sie die Live-Wartezeiten an den nahen Grenzübergängen (Brogeda, Chiasso, Stabio, Gaggiolo) zur Schätzung der Ankunftszeit in ${cityDisplay} für das Vorstellungsgespräch oder den ersten Arbeitstag; (3) für regulierte Rollen starten Sie die Anerkennung Ihres italienischen Titels früh bei der für den Beruf zuständigen Stelle: Das kann Monate dauern. Wenn das Wochen-Delta eines Unternehmens zwei aufeinanderfolgende Wochen von null auf positiv springt, ist das das stärkste Signal einer strukturellen Wachstumsphase: der richtige Moment für eine Initiativbewerbung, nicht nur für ausgeschriebene Stellen.`,
-    },
-    fr: {
-      h: `Comment lire le panorama hebdomadaire${whereFr} en tant que frontalier`,
-      p1: `Les ${jobsCount} postes ouverts répartis sur ${companiesCount} entreprises${whereFr} capturés ci-dessus ne sont pas des valeurs statiques : le delta hebdomadaire (la différence par rapport au panorama d'il y a sept jours) est le signal le plus informatif pour les frontaliers en recherche d'emploi. Un delta positif signifie que l'entreprise étoffe ses effectifs — c'est la fenêtre optimale pour envoyer un CV, même en dehors d'offres parfaitement alignées, car les RH et les responsables hiérarchiques évaluent activement des profils. Un delta nul ou négatif signale la saturation : dans ces périodes, concentrez-vous sur les multinationales à RH centralisée (Lonza, Helsinn, Medacta, BancaStato) qui recrutent en continu, tandis que les PME tessinoises recrutent par à-coups. Comparez toujours le delta aux pics historiques : mars-avril et septembre-octobre concentrent 40-55 % des embauches annuelles dans le Sottoceneri.`,
-      p2: `Pour optimiser la candidature, utilisez cette liste comme "liste chaude" et menez trois actions en parallèle : (1) ouvrez la page hub de chaque top employeur pour la section "Informations pour les frontaliers" (permis G, canton de retenue, charges sociales) et calculez le net réel du brut affiché dans le <a class="s-IjpSYt" href="/fr/calculer-salaire/">simulateur de salaire</a> ; (2) vérifiez les temps d'attente en direct aux passages voisins (Brogeda, Chiasso, Stabio, Gaggiolo) pour estimer l'heure d'arrivée à ${cityDisplay} pour l'entretien ou le premier jour de travail ; (3) pour les rôles réglementés, lancez tôt la reconnaissance de votre titre italien auprès de l’organisme compétent pour la profession : cela peut prendre des mois. Lorsque le delta hebdomadaire d'une entreprise passe de zéro à positif pendant deux semaines consécutives, c'est le signal le plus fort d'une phase de croissance structurelle : le bon moment pour une candidature spontanée, pas seulement pour les offres publiées.`,
-    },
-  };
-  const c = copy[locale] || copy.it;
+  const c = WEEKLY_EMPLOYERS_PROSE[locale].context({ city: cityDisplay, isRegional, jobsCount, companiesCount });
   return `<section class="s-KZc0LQ" aria-labelledby="weeklyEmpFrontalier">
     <h2 id="weeklyEmpFrontalier" style="${H2_STYLE}">${esc(c.h)}</h2>
     <p class="s-KwuhOL">${c.p1}</p>
@@ -3774,12 +3516,12 @@ export function renderCompanyCityPage(inp: CompanyCityPageInputs): string {
     city: cityDisplay,
     topRoles: topRoleLabels,
     avgSalary: stats.avgSalary,
+    reportedSalaryCount: stats.reportedSalaryCount,
   });
   const editorial = copy.companyCityEditorial({
     employer,
     city: cityDisplay,
     jobsCount: stats.activeJobsCount,
-    topRoles: topRoleLabels,
   });
 
   // hreflang alternates to the same (city, companySlug, variant) in other locales.
@@ -3997,7 +3739,7 @@ export function renderCompanyCityPage(inp: CompanyCityPageInputs): string {
         name: copy.companyCityFaqTeleworkQ(employer),
         acceptedAnswer: {
           '@type': 'Answer',
-          text: copy.companyCityFaqTeleworkA(employer, cityDisplay),
+          text: copy.companyCityFaqTeleworkA(employer),
         },
       },
       {
@@ -4188,7 +3930,7 @@ export function renderCompanyCityPage(inp: CompanyCityPageInputs): string {
     </details>
     <details class="s-card" style="margin-bottom:8px">
       <summary class="s-HBR0NM">${esc(copy.companyCityFaqTeleworkQ(employer))}</summary>
-      <p class="s-OCic8j">${esc(copy.companyCityFaqTeleworkA(employer, cityDisplay))}</p>
+      <p class="s-OCic8j">${esc(copy.companyCityFaqTeleworkA(employer))}</p>
     </details>
     <details class="s-card" style="margin-bottom:8px">
       <summary class="s-HBR0NM">${esc(copy.companyCityFaqEquivalenceQ)}</summary>
