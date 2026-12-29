@@ -8,6 +8,8 @@
  * HTML). Keep the copy in one leaf module so the two renderers cannot drift.
  */
 
+import { BORDER_MUNICIPALITY_COUNT } from '../../services/borderMunicipalityCount';
+
 export type GuideSeoLocale = 'en' | 'de' | 'fr';
 
 export type GuideSeoSection =
@@ -20,7 +22,8 @@ export type GuideSeoSection =
   | 'car-cost'
   | 'permit-compare'
   | 'border-map'
-  | 'tassa-salute-frontalieri';
+  | 'tassa-salute-frontalieri'
+  | 'municipalities';
 
 export interface GuideLocaleSeo {
   title: string;
@@ -29,6 +32,10 @@ export interface GuideLocaleSeo {
 
 const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLocaleSeo>> = {
   en: {
+    municipalities: {
+      title: `${BORDER_MUNICIPALITY_COUNT} Italian Border Municipalities: Map and List`,
+      description: `The ${BORDER_MUNICIPALITY_COUNT} Italian municipalities on the official border list, wholly or partly within 20 km of Switzerland: distance and nearest crossing.`,
+    },
     'tassa-salute-frontalieri': {
       title: 'Italy’s Health Contribution for Cross-Border Workers',
       description: 'Italy’s health contribution for cross-border workers: who pays, how much, from when, the published decree and the proposed changes in the 2027 budget.',
@@ -71,6 +78,10 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
   },
   de: {
+    municipalities: {
+      title: `${BORDER_MUNICIPALITY_COUNT} italienische Grenzgemeinden: Karte und Liste`,
+      description: `Die ${BORDER_MUNICIPALITY_COUNT} italienischen Gemeinden der offiziellen Liste, ganz oder teilweise bis 20 km ab der Schweizer Grenze: Distanz und nächster Übergang.`,
+    },
     'tassa-salute-frontalieri': {
       title: 'Italienische Gesundheitsabgabe für Grenzgänger',
       description: 'Italienische Gesundheitsabgabe für Grenzgänger: wer zahlt, wie viel, ab wann, veröffentlichtes Dekret und Vorschlag im Haushaltsentwurf 2027.',
@@ -113,6 +124,10 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
   },
   fr: {
+    municipalities: {
+      title: `${BORDER_MUNICIPALITY_COUNT} communes frontalières italiennes : la liste`,
+      description: `Les ${BORDER_MUNICIPALITY_COUNT} communes italiennes de la liste officielle, en tout ou partie à 20 km au plus de la Suisse : distance et douane la plus proche.`,
+    },
     'tassa-salute-frontalieri': {
       title: 'Contribution santé italienne des frontaliers',
       description: 'Contribution santé italienne des frontaliers : qui paie, combien, dès quand, décret publié et changements proposés dans le budget 2027.',
@@ -167,6 +182,7 @@ const GUIDE_SOURCE_PATH_TO_SECTION: Record<string, GuideSeoSection> = {
   '/guida-frontaliere/confronta-permesso-g-vs-b/': 'permit-compare',
   '/guida-frontaliere/mappa-confine/': 'border-map',
   '/guida-frontaliere/tassa-salute-frontalieri/': 'tassa-salute-frontalieri',
+  '/vivere-in-ticino/comuni-di-frontiera/': 'municipalities',
 };
 
 export function resolveGuideLocaleSeo(section: string, locale: string): GuideLocaleSeo | null {

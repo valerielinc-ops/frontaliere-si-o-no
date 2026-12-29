@@ -3723,7 +3723,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  'simulateur-hypothetique': 'Simulateur Hypothétique', 'change-devises': 'Change de Devises',
  'assurance-maladie': 'Assurance Maladie', 'comparaison-banques': 'Comparaison Banques',
  'planificateur-retraite': 'Planificateur Retraite', 'calendrier-fiscal': 'Calendrier Fiscal',
- 'temps-attente-douane': 'Temps d\'Attente Douane', 'premier-jour-travail': 'Premier Jour de Travail',
+ 'communes-frontiere': 'Communes frontalières', 'temps-attente-douane': 'Temps d\'Attente Douane', 'premier-jour-travail': 'Premier Jour de Travail',
  'permis-de-travail': 'Permis de Travail', 'quiz-permis-b-ou-g': 'Quiz Permis B ou G',
  'cout-de-la-vie': 'Coût de la Vie', 'comparaison-salaires': 'Comparaison Salaires',
  'calculateur-cout-auto': 'Calculateur Coût Auto', 'quiz-salaire': 'Quiz Salaire',

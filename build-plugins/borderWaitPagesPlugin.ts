@@ -93,6 +93,7 @@ import { BORDER_WAIT_TONE_COLORS, borderWaitTone, type BorderWaitTone } from './
 import { borderCrossings, type BorderCrossing, type WebcamRef } from '../data/borderCrossings';
 import { slugifyCrossingName } from '../services/borderCrossingSlug';
 import { typicalWaitLabel } from '../services/borderWaitBand';
+import { officialTrafficSourceNames } from '../services/officialTrafficSourceNames';
 import {
   getBorderComparisonCandidates,
   renderBorderWaitComparison,
@@ -2096,6 +2097,8 @@ function renderLeafPage(inp: LeafInputs): string {
   // replaces this badge only with the reading for this crossing.
   const snapshotBadgeText = observationBadge(snapshot?.lastUpdate, locale, today);
 
+  const officialNotice = snapshot?.officialBulletin || officialTrafficSourceNames(snapshot?.officialSources);
+
   const currentCardHtml = `<section class="s-ziawP1" aria-labelledby="currentStatus" data-bw-crossing="${esc(crossing)}" data-bw-data-state="${readingState}" data-bw-observed-at="${observedAt ? Date.parse(observedAt) : ''}">
     <h2 id="currentStatus" style="${H2_STYLE}">${esc(freshnessCopy.status)} <span class="s-k7sbVR" data-bw-live-badge data-bw-badge-crossing="${esc(crossing)}" data-bw-observed-at="${observedAt ? Date.parse(observedAt) : ''}">${esc(snapshotBadgeText)}</span></h2>
     ${staticBannerHtml}
@@ -2111,7 +2114,7 @@ function renderLeafPage(inp: LeafInputs): string {
       <div class="s-Zv0TZw">
         <div class="s-QHHL-d">${esc(freshnessCopy.observed)}</div>
         <div class="s-54GADM" data-bw-field="lastUpdate">${esc(formatSourceDate(snapshot?.lastUpdate, locale, today) ?? freshnessCopy.missing)}</div>
-        <div data-bw-field="officialNotice" data-bw-official-label="${esc(copy.sourceOfficial)}"${snapshot?.officialBulletin || snapshot?.officialSources ? '' : ' hidden'}>${esc(snapshot?.officialBulletin ? `${copy.sourceOfficial} · ${snapshot.officialBulletin}` : snapshot?.officialSources ? `${copy.sourceOfficial} · ${snapshot.officialSources}` : '')}</div>
+        <div data-bw-field="officialNotice" data-bw-official-label="${esc(copy.sourceOfficial)}"${officialNotice ? '' : ' hidden'}>${esc(officialNotice ? `${copy.sourceOfficial} · ${officialNotice}` : '')}</div>
       </div>
     </div>
   </section>`;

@@ -173,6 +173,19 @@ describe('border-wait hydration — present-tense blocks follow the live reading
     expect(tile?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe('non disponibile');
     expect(tile?.querySelector('[data-bw-field="officialNotice"]')?.textContent).toContain('Avviso federale');
   });
+  it('names the official source instead of printing its stored id', async () => {
+    const path = buildOggiPath('it', 'chiasso-brogeda');
+    const signal = liveDoc('chiasso-brogeda', 3);
+    const noticeAfter = async (officialSources: string) => {
+      await hydrate(pages[path], [{ ...signal, fields: { ...signal.fields, officialSources: { stringValue: officialSources } } }]);
+      return document.querySelector<HTMLElement>('[data-bw-crossing="chiasso-brogeda"] [data-bw-field="officialNotice"]');
+    };
+
+    expect((await noticeAfter('it-autostrade-a9,it-cciss'))?.textContent).toBe('Segnale ufficiale viabilità · Autostrade per l’Italia, CCISS');
+    const unknown = await noticeAfter('xx-new-source');
+    expect(unknown?.hidden).toBe(true);
+    expect(unknown?.textContent).toBe('');
+  });
   it('keeps an expired observation visible without using it as the fastest current crossing', async () => {
     const stale = liveDoc('chiasso-brogeda', 1);
     stale.fields.lastUpdate.timestampValue = new Date(Date.now() - BORDER_READING_MAX_AGE_MS - 60_000).toISOString();
