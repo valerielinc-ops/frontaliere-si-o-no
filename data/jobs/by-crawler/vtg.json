@@ -166,6 +166,8 @@
         "business-owner-logistikbasis-kommando-ausbildung-armeestab-doktrin-professional-swiss-armed-forces-vtg-bern-a1x4le",
         "business-owner-logistics-base-formazione-comando-personale-militare-dottrina-professional-swiss-armed-forces-vtg-bern"
       ],
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -185,9 +187,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:53:14.474Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
-      "salaryMin": 70500,
-      "salaryMax": 105500
+      "needsRetranslation": true
     },
     {
       "id": "company-rdso1z",
@@ -262,6 +262,8 @@
         "business-owner-kommando-operationen-doktrin-professional-swiss-armed-forces-vtg-bern-rdso1z",
         "operazioni-di-comando-del-proprietario-di-affari-dottrina-professional-swiss-armed-forces-vtg-bern"
       ],
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -281,9 +283,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:53:14.474Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
-      "salaryMin": 70500,
-      "salaryMax": 105500
+      "needsRetranslation": true
     },
     {
       "id": "company-cump86",
@@ -363,6 +363,8 @@
         "assistent-in-des-kommandanten-der-territorialdivision-1-swiss-armed-forces-vtg-morges-cump86",
         "assistente-del-comandante-della-divisione-territoriale-1-swiss-armed-forces-vtg-morges"
       ],
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -377,9 +379,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T09:53:14.474Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 61000,
-      "salaryMax": 91000
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-vsdow",

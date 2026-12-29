@@ -752,9 +752,10 @@
       },
       "slug": "project-manager-security-operations-resilience-focus-area-100-f-m-d-julius-baer",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich",
         "en": "project-manager-security-operations-resilience-focus-area-100-f-m-d-julius-baer",
-        "fr": "gestionnaire-de-projet-securite-et-resilience-100-h-f-d-julius-baer-zurich"
+        "it": "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich",
+        "fr": "gestionnaire-de-projet-securite-et-resilience-100-h-f-d-julius-baer-zurich",
+        "de": "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich"
       },
       "category": "operations",
       "datePosted": "2026-12-28",
@@ -769,23 +770,6 @@
         "canton": "ZH",
         "location": "Zurich"
       },
-      "previousSlugsByLocale": {
-        "de": [
-          "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich"
-        ],
-        "fr": [
-          "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich",
-          "project-manager-security-operations-resilience-focus-area-100-f-m-d-julius-baer"
-        ],
-        "en": [
-          "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "project-manager-security-operations-resilience-focus-area-100-f-m-d-julius-baer",
-        "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich"
-      ],
-      "firstSeenAt": "2026-12-28T22:22:49.985Z",
       "crawledAt": "2026-12-29T10:16:04.443Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:16:04.443Z",
@@ -803,7 +787,21 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "firstSeenAt": "2026-12-28T22:22:49.985Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich",
+          "project-manager-security-operations-resilience-focus-area-100-f-m-d-julius-baer"
+        ],
+        "en": [
+          "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "project-manager-security-operations-resilience-focus-area-100-f-m-d-julius-baer",
+        "responsabile-di-progetto-area-di-specializzazione-operazioni-di-sicurezza-e-resilienza-100-m-f-d-julius-baer-zurich"
+      ]
     },
     {
       "url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/External/job/Zurich/Senior-Project-Manager--Infrastructure-Security-Focus-Area--100---f-m-d-_r-20745-1",
@@ -1681,7 +1679,6 @@
           "compliance-officer-global-sanctions-advisory-100-f-m-d-julius-baer"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T22:00:52.851Z",
       "crawledAt": "2026-12-29T10:16:04.443Z",
       "streetAddressSource": "to-enrich",
