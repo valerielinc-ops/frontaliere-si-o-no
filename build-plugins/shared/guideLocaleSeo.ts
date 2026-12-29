@@ -38,7 +38,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     'tassa-salute-frontalieri': {
       title: 'Italy’s Health Contribution for Cross-Border Workers',
-      description: 'Italy’s health contribution for cross-border workers: who pays, how much, from when, the published decree and the proposed changes in the 2027 budget.',
+      description: 'Italy’s health contribution for cross-border workers: from 2027 a fixed €30 to €150 a month set by the region. Who pays, who does not and from when.',
     },
     guide: {
       title: 'Complete Cross-Border Guide',
@@ -84,7 +84,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     'tassa-salute-frontalieri': {
       title: 'Italienische Gesundheitsabgabe für Grenzgänger',
-      description: 'Italienische Gesundheitsabgabe für Grenzgänger: wer zahlt, wie viel, ab wann, veröffentlichtes Dekret und Vorschlag im Haushaltsentwurf 2027.',
+      description: 'Italienische Gesundheitsabgabe für Grenzgänger: ab 2027 fest 30 bis 150 Euro im Monat, von der Region bestimmt. Wer zahlt und ab wann.',
     },
     guide: {
       title: 'Vollständiger Grenzgänger-Leitfaden',
@@ -130,7 +130,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     'tassa-salute-frontalieri': {
       title: 'Contribution santé italienne des frontaliers',
-      description: 'Contribution santé italienne des frontaliers : qui paie, combien, dès quand, décret publié et changements proposés dans le budget 2027.',
+      description: 'Contribution santé italienne des frontaliers : dès 2027 un montant fixe de 30 à 150 euros par mois, décidé par la région. Qui paie et dès quand.',
     },
     guide: {
       title: 'Guide complet du frontalier',

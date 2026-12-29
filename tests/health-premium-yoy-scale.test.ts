@@ -166,10 +166,10 @@ describe('dati pubblicati', () => {
     }
     // Contributo sanitario: al 23.12.2026 non risulta attuato dalle Regioni e la manovra non e' legge.
     for (const [path, claim] of [
-      ['/premi-cassa-malati/', 'non risulta ancora attuato dalle Regioni'],
-      ['/en/health-insurance-premiums/', 'had not yet implemented the health contribution'],
-      ['/de/krankenkassenpraemien/', 'noch nicht umgesetzt'],
-      ['/fr/primes-assurance-maladie/', 'n’avaient pas encore mis en œuvre'],
+      ['/premi-cassa-malati/', 'importo fisso, deciso dalla Regione tra 30 e 150 euro al mese'],
+      ['/en/health-insurance-premiums/', 'set by the region at between €30 and €150 a month'],
+      ['/de/krankenkassenpraemien/', 'zwischen 30 und 150 Euro pro Monat festlegt'],
+      ['/fr/primes-assurance-maladie/', 'décidé par la région entre 30 et 150 euros par mois'],
     ]) expect(visible(pages[path]), path).toContain(claim);
     // Un aumento a doppia cifra dei minorenni era il sintomo del confronto sbagliato.
     for (const [path, html] of entries.filter(([p]) => p.endsWith('/bambini-0-18/'))) {

@@ -103,9 +103,9 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
       await closeBundle();
 
       const descriptions = {
-        en: /Italy’s.+published decree.+proposed changes.+2027/,
-        de: /Italienische.+veröffentlichtes Dekret.+Vorschlag.+2027/,
-        fr: /italienne.+décret publié.+changements proposés.+2027/,
+        en: /Italy’s.+from 2027 a fixed €30 to €150 a month/,
+        de: /Italienische.+ab 2027 fest 30 bis 150 Euro im Monat/,
+        fr: /italienne.+dès 2027 un montant fixe de 30 à 150 euros par mois/,
       };
       for (const locale of ['en', 'de', 'fr'] as const) {
         const canonical = urlBlock!.match(new RegExp(`hreflang="${locale}" href="([^"]+)"`))?.[1];

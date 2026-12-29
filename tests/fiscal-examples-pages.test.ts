@@ -175,10 +175,11 @@ describe('FAQ della simulazione nuovi frontalieri', () => {
     expect(buildSimulationFaq(locale)[0].a).toMatch(/illustrativo fisso|fixed illustrative|fester Beispielkurs|illustratif fixe/);
   });
 
-  it('il 2027 distingue la legge dalle proposte', () => {
+  it('il 2027 riporta la legge di bilancio approvata, non più una proposta', () => {
     const text = buildSimulationFaq('it')[3].a;
-    expect(text).toMatch(/proposta/);
-    expect(text).toMatch(/non legge/);
+    expect(text).toMatch(/approvata in via definitiva il 29 dicembre 2026/);
+    expect(text).toMatch(/per il solo 2027 il secondo scaglione IRPEF \(33%\) fino a 55\.000 €/);
+    expect(text).not.toMatch(/proposta|non legge/);
     expect(text).toMatch(/tariffa ticinese 2027 .* è pubblicata \(AFC, 10 dicembre 2026\)/);
   });
 

@@ -3,8 +3,8 @@ import type { SimulationInputs } from '@/types';
 
 /** L. 213/2023, art. 1, commi 201-300 (contiene i commi 237 e 238). */
 const LAW_URL = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-12-30;213';
-/** Dossier della Camera sul bilancio 2027: il contributo non è stato attuato dalle Regioni (commi 386-387). */
-const BUDGET_DOSSIER_URL = 'https://documenti.camera.it/leg19/dossier/pdf/ID0016e.pdf';
+/** Dossier della Camera sulla legge di bilancio 2027, volume II, commi 386-387: importo fisso dal 2027, finora nessuna Regione l'ha attuato. */
+const BUDGET_DOSSIER_URL = 'https://documenti.camera.it/leg19/dossier/Pdf/ID0016fvol2.pdf';
 
 /**
  * Il netto del «vecchio» frontaliere non contiene il contributo al Servizio
