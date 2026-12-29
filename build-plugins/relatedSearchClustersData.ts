@@ -67,9 +67,10 @@ export interface RelatedSearchClusterSummaryEntry {
 }
 
 export interface RelatedSearchClustersSummaryFile {
-  version: 2;
+  version: 3;
   candidateCount: number;
   jobCount: number;
+  jobInventoryDigest: string;
   entries: RelatedSearchClusterSummaryEntry[];
   skippedKeys: string[];
 }

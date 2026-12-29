@@ -1012,6 +1012,26 @@ function loadJobs(rootDir: string): RawJob[] {
 
 type RelatedSearchClusterSummaryIndex = ReadonlyMap<string, RelatedSearchClusterSummaryEntry | null>;
 
+/** Bind positional matches to the ordered, liveness-filtered inventory. */
+export function relatedSearchJobInventoryDigest(jobs: ReadonlyArray<RawJob>): string {
+  const hash = crypto.createHash('sha256');
+  for (const job of jobs) hash.update(JSON.stringify(job)).update('\n');
+  return hash.digest('hex');
+}
+
+function validFloorFillMatchIndexes(
+  entry: RelatedSearchClusterSummaryEntry,
+  needsFloorFill: boolean,
+  jobCount: number,
+): boolean {
+  const indexes = entry.floorFillMatchIndexes;
+  if (!needsFloorFill) return indexes === undefined;
+  return Array.isArray(indexes)
+    && indexes.length === entry.matchingJobCount
+    && new Set(indexes).size === indexes.length
+    && indexes.every((index) => Number.isInteger(index) && index >= 0 && index < jobCount);
+}
+
 /**
  * Read the authoritative all-locale matching summary produced by the shared
  * prep job. A shard uses it only for foreign locales; the owning locale still
@@ -1021,7 +1041,7 @@ type RelatedSearchClusterSummaryIndex = ReadonlyMap<string, RelatedSearchCluster
  * partial summary must fall back to the exact matcher, never silently change
  * sitemap, hreflang or legacy-mirror decisions.
  */
-function loadRelatedSearchClusterSummary(
+export function loadRelatedSearchClusterSummary(
   rootDir: string,
   candidates: ReadonlyArray<CandidateEntry>,
   jobs: ReadonlyArray<RawJob>,
@@ -1038,9 +1058,10 @@ function loadRelatedSearchClusterSummary(
   }
 
   if (
-    raw?.version !== 2
+    raw?.version !== 3
     || raw.candidateCount !== candidates.length
     || raw.jobCount !== jobs.length
+    || raw.jobInventoryDigest !== relatedSearchJobInventoryDigest(jobs)
     || !Array.isArray(raw.entries)
     || !Array.isArray(raw.skippedKeys)
   ) {
@@ -1064,10 +1085,11 @@ function loadRelatedSearchClusterSummary(
       || entry.matchingJobCount < 0
       || !Number.isInteger(entry.floorFillJobCount)
       || entry.floorFillJobCount < 0
-      || (floorFillKeys.has(entry.key) && entry.matchingJobCount < RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS
-        && (!Array.isArray(entry.floorFillMatchIndexes)
-          || entry.floorFillMatchIndexes.length !== entry.matchingJobCount
-          || !entry.floorFillMatchIndexes.every((index) => Number.isInteger(index) && index >= 0 && index < jobs.length)))
+      || !validFloorFillMatchIndexes(
+        entry,
+        floorFillKeys.has(entry.key) && entry.matchingJobCount < RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS,
+        jobs.length,
+      )
       || typeof entry.legacyCantonGroup !== 'string'
       || index.has(entry.key)
     ) {
@@ -2434,7 +2456,10 @@ export function buildClusterContextFromSummary(
 
   // Prep has the shared job inventory but does not run jobsSeo. Recompute only
   // floor-fill rows using the real all-locale registry once it is available.
-  const floorFillJobCount = floorFillSource && summary.floorFillMatchIndexes
+  const needsFloorFill = summary.matchingJobCount < RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS
+    && getRelatedSearchClusterFloorFillSector(candidate.locale, candidate.slug) !== null;
+  if (floorFillSource && !validFloorFillMatchIndexes(summary, needsFloorFill, floorFillSource.jobs.length)) return null;
+  const floorFillJobCount = floorFillSource && needsFloorFill && summary.floorFillMatchIndexes
     ? selectClusterFloorFillJobs(
         candidate,
         summary.floorFillMatchIndexes.map((index) => floorFillSource.jobs[index]),
@@ -2482,9 +2507,10 @@ function writeRelatedSearchClusterSummary(
   }
 
   const summary: RelatedSearchClustersSummaryFile = {
-    version: 2,
+    version: 3,
     candidateCount: candidates.length,
     jobCount: jobs.length,
+    jobInventoryDigest: relatedSearchJobInventoryDigest(jobs),
     entries,
     skippedKeys: candidates
       .map((candidate) => `${candidate.locale}::${candidate.slug}`)
@@ -2514,9 +2540,10 @@ export function parseSummaryScope(raw: string | undefined): ReadonlySet<Locale> 
 }
 
 export interface RelatedSearchSummaryPartial {
-  version: 2;
+  version: 3;
   candidateCount: number;
   jobCount: number;
+  jobInventoryDigest: string;
   entries: Array<{ index: number; entry: RelatedSearchClusterSummaryEntry }>;
   skipped: Array<{ index: number; key: string }>;
 }
@@ -2566,9 +2593,10 @@ function writeRelatedSearchClusterSummaryPartial(
     if (!contextKeys.has(key)) skipped.push({ index, key });
   });
   const partial: RelatedSearchSummaryPartial = {
-    version: 2,
+    version: 3,
     candidateCount: candidates.length,
     jobCount: jobs.length,
+    jobInventoryDigest: relatedSearchJobInventoryDigest(jobs),
     entries,
     skipped,
   };
@@ -2586,9 +2614,10 @@ export function mergeRelatedSearchSummaryPartials(
   partials: ReadonlyArray<RelatedSearchSummaryPartial>,
 ): RelatedSearchClustersSummaryFile {
   if (partials.length === 0) throw new Error('no related-search summary partials to merge');
-  const { candidateCount, jobCount } = partials[0];
+  const { candidateCount, jobCount, jobInventoryDigest } = partials[0];
   for (const partial of partials) {
-    if (partial.version !== 2 || partial.candidateCount !== candidateCount || partial.jobCount !== jobCount) {
+    if (partial.version !== 3 || partial.candidateCount !== candidateCount
+      || partial.jobCount !== jobCount || partial.jobInventoryDigest !== jobInventoryDigest) {
       throw new Error('related-search summary partials were computed on different inputs');
     }
   }
@@ -2617,9 +2646,10 @@ export function mergeRelatedSearchSummaryPartials(
     );
   }
   return {
-    version: 2,
+    version: 3,
     candidateCount,
     jobCount,
+    jobInventoryDigest,
     entries: entries.map(({ entry }) => entry),
     skippedKeys: skipped.map(({ key }) => key),
   };
