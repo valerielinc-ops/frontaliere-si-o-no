@@ -129,7 +129,7 @@ const translations: Record<string, string> = {
  'carCost.importVatBaseNote': 'Inserisci le spese di trasporto o assicurazione note nel campo sopra: aumentano la base IVA. Se non le conosci, lascia 0. L\'UDSC determina i costi e il valore imponibile effettivi.',
  'carCost.movingEffects': 'Il veicolo può beneficiare dell\'esenzione per masserizie di trasloco',
  'carCost.movingEffectsConditions': 'Se trasferisci il domicilio in Svizzera, hai usato personalmente il veicolo per almeno 6 mesi prima del trasloco e continuerai a usarlo dopo l\'importazione. L\'esenzione deve essere confermata dall\'UDSC.',
- 'carCost.disclaimer': 'Stime basate su medie di mercato 2026. I costi effettivi variano per assicuratore, comune e profilo conducente.',
+ 'carCost.disclaimer': 'Stime indicative basate sui valori di riferimento del calcolatore. I costi effettivi variano per assicuratore, comune e profilo del conducente.',
  'carCost.switchPlates': 'Conviene cambiare targhe?',
 
  // PermitCompare
@@ -283,7 +283,7 @@ const translations: Record<string, string> = {
  'salaryCompare.methodologyText2': 'Per l\'Italia, i dati sono tratti da ISTAT, Glassdoor e Indeed, con focus sulle regioni di frontiera (Lombardia, Piemonte, Liguria). I calcoli netti includono le deduzioni sociali svizzere (AVS/AI/IPG 5.3%, AD 1.1%, AINF 0.7%, IJM 0.8%, LPP media), l\'imposta alla fonte ticinese e per l\'Italia IRPEF 2026, addizionali regionali e contributi INPS.',
  'salaryCompare.methodologyText3': 'I range salariali (minimo-mediano-massimo) riflettono la variabilità legata a dimensione dell\'azienda, esperienza specifica, certificazioni e capacità negoziali. La parità di potere d\'acquisto (PPP) è calcolata con fattore 0.65, considerando il costo della vita significativamente più alto in Svizzera rispetto all\'Italia.',
  'salaryCompare.faqTitle': 'Domande Frequenti sugli Stipendi',
- 'salaryCompare.faq1Q': 'Quali sono gli stipendi medi in Ticino nel 2026?',
+ 'salaryCompare.faq1Q': 'Qual è lo stipendio mediano in Ticino?',
  'salaryCompare.faq1A': 'Nel 2024 il salario mediano in Ticino era di CHF 5\'708 lordi al mese per un posto a tempo pieno, contro CHF 7\'024 in tutta la Svizzera: è il più basso tra le grandi regioni (fonte: UST). Le cifre per ruolo di questa pagina sono stime nostre e cambiano con settore, esperienza e contratto.',
  'salaryCompare.faq2Q': 'Quanto guadagna un informatico frontaliere in Svizzera?',
  'salaryCompare.faq2A': 'Secondo le nostre stime uno sviluppatore software in Ticino prende circa CHF 72.000 lordi l\'anno all\'inizio, CHF 95.000 con 3-7 anni di esperienza e CHF 125.000 o più dopo. Il netto cambia molto tra vecchio e nuovo frontaliere: calcolalo con il nostro simulatore.',
