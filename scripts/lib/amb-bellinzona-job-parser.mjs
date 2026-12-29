@@ -54,6 +54,13 @@ function sectionsOf(html) {
   return [...main.querySelectorAll('section')].filter((section) => !section.parentElement?.closest('section'));
 }
 
+/** A link to a page below the vacancies section, not to the section itself. */
+function isPostLink(link) {
+  const url = new URL(link.getAttribute('href'), AMB_BELLINZONA_LISTING_URL);
+  return url.origin === ORIGIN && url.pathname.startsWith(SECTION_PATH) && url.pathname !== SECTION_PATH
+    && url.pathname !== new URL(AMB_BELLINZONA_LISTING_URL).pathname;
+}
+
 export function parseAmbBellinzonaListing(html = '') {
   const sections = sectionsOf(html);
   if (!sections.some((section) => /^posizioni vacanti$/i.test(cleanText(section.querySelector('h1')?.textContent)))) {
@@ -83,8 +90,16 @@ export function parseAmbBellinzonaListing(html = '') {
     }
     if (title) throw failure(`a vacancy has no link (${title})`);
   }
-  if (!entries.length && !NO_VACANCY_RX.test(blocks.map((block) => cleanText(block.textContent)).join(' '))) {
-    throw failure('the page lists no vacancy and does not say there is none');
+  if (!entries.length) {
+    // An empty board removes the stored posts, so only the block under the page
+    // heading can prove it, and only when no link to a post was left unread.
+    const list = sections[sections.findIndex((section) => section.querySelector('h1')) + 1];
+    if (!NO_VACANCY_RX.test(cleanText(list?.textContent))) {
+      throw failure('the page lists no vacancy and does not say there is none');
+    }
+    if (blocks.some((block) => [...block.querySelectorAll('a[href]')].some(isPostLink))) {
+      throw failure('the page links a post in a format that was not read');
+    }
   }
   return entries;
 }

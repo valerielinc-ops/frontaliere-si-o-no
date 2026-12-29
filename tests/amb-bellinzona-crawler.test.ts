@@ -58,6 +58,15 @@ describe('AMB Bellinzona job parser', () => {
     expect(() => parseAmbBellinzonaListing(listing('<p>AMB forma giovani.</p>'))).toThrow(/does not say there is none/);
   });
 
+  it('does not take an empty board from elsewhere on the page', () => {
+    const none = 'Al momento non ci sono posizioni vacanti.';
+    const elsewhere = (body: string) => listing(body).replace('</main>', `<section><p>${none}</p></section></main>`);
+    expect(() => parseAmbBellinzonaListing(elsewhere('<p>AMB forma giovani.</p>'))).toThrow(/does not say there is none/);
+    const card = `<div class="card"><a href="${PATH}">Montatore elettricista</a></div>`;
+    expect(() => parseAmbBellinzonaListing(elsewhere(card))).toThrow(/does not say there is none/);
+    expect(() => parseAmbBellinzonaListing(listing(`<p>${none}</p>${card}`))).toThrow(/format that was not read/);
+  });
+
   it('fails on a page or a post in another format', () => {
     expect(() => parseAmbBellinzonaListing('<main><section><h1>Benvenuti</h1></section></main>')).toThrow(/heading is missing/);
     expect(() => parseAmbBellinzonaListing(listing('<h4>Montatore elettricista</h4><p>Scrivere a AMB.</p>'))).toThrow(/has no link/);
