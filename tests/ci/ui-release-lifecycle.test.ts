@@ -41,7 +41,14 @@ const put = (from, to, name) => {
   if (flags['--use-json-log']) console.log(JSON.stringify({ level: 'info', msg: 'Copied (new)', object: name }));
 };
 const [command, source, target] = args;
-if (command === 'cat') { if (!fs.existsSync(local(source))) process.exit(3); process.stdout.write(fs.readFileSync(local(source))); }
+if (command === 'cat') {
+  const keys = fs.readFileSync(0, 'utf8').trimEnd().split('\\n');
+  if (!source.endsWith('/') || flags['--files-from-raw'] !== '-' || !flags['--no-traverse'] || keys.length !== 1) {
+    throw new Error('bucket reads must request one exact object without traversing the prefix');
+  }
+  const file = path.join(local(source), keys[0]);
+  if (fs.existsSync(file)) process.stdout.write(fs.readFileSync(file));
+}
 else if (command === 'copyto') { if (fs.existsSync(local(source))) put(local(source), local(target), path.basename(target)); }
 else if (command === 'copy') {
   if (fs.existsSync(source)) for (const entry of fs.readdirSync(source, { recursive: true, withFileTypes: true })) {

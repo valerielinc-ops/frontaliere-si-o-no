@@ -414,6 +414,8 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
   // `public/data/fuel-prices.json` (traccia del 2026-10-03: senza quel file il
   // modulo non si importa nemmeno).
   { file: 'tests/weekly-employers.test.ts', roots: ['public/data/'], transitive: true },
+  // Stesso plugin, stesso import di `public/data/fuel-prices.json`: gli annunci sono inventati.
+  { file: 'tests/weekly-employer-identity.test.ts', roots: ['public/data/'], transitive: true },
 
   // ══════════════════════════════════════════════════════════════════════
   // CENSIMENTO 2026-09-19 — misurato, non dedotto.
@@ -582,6 +584,13 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     since: '2026-12-23',
     evidence: 'review',
     reason: 'the services/locales/ paths are strings handed to scanSource and siteTextPaths, which only label or filter them; the one file the script opens is written by the test under mkdtemp, and the FAQ hub it imports is hand-written source',
+  },
+  {
+    file: 'tests/translated-copy-accents.test.ts',
+    roots: ['services/locales/'],
+    since: '2026-12-29',
+    evidence: 'review',
+    reason: 'it reads two hand-written UI copy modules, fr-core.ts and fr-fisco.ts, whose spelling is the subject of the test; no crawler or publisher writes them and it never opens blog-meta or blog-body',
   },
   {
     file: 'tests/fiscal-facts-forbidden-phrases.test.ts',

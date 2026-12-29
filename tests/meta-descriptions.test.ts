@@ -250,6 +250,24 @@ describe('buildEmployerHubMeta — employer hub', () => {
       }
     }
   });
+
+  it('says what the listings show and invents no field of work', () => {
+    expect(buildEmployerHubMeta({ locale: 'it', companyDisplay: 'BancaStato', count: 7 }))
+      .toMatch(/^Lavora con BancaStato in Ticino: 7 posizioni aperte oggi, con sede/u);
+    for (const locale of LOCALES) {
+      for (const count of SAMPLE_COUNTS) {
+        expect(buildEmployerHubMeta({ locale, companyDisplay: 'BancaStato', count }))
+          .not.toMatch(/sanità|commercio|healthcare|retail|Pflege|Handel|santé|commerce/u);
+      }
+    }
+  });
+
+  it('counts one job in the singular', () => {
+    const one = { it: '1 posizione aperta oggi', en: '1 open role today', de: 'heute 1 offene Stelle,', fr: "1 poste ouvert aujourd'hui" };
+    for (const locale of LOCALES) {
+      expect(buildEmployerHubMeta({ locale, companyDisplay: 'Fondazione Diamante', count: 1 })).toContain(one[locale]);
+    }
+  });
 });
 
 describe('buildRecencyHubMeta — recency hub', () => {

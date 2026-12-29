@@ -130,8 +130,8 @@ const COPY: Record<BorderWaitLocale, A9Copy> = {
     },
     direction: { chiasso: 'en direction de Chiasso', lainate: 'en direction de Lainate', both: 'dans les deux sens' },
     cause: { works: 'travaux', 'accident-repair': 'réparations après un accident', 'oversize-transport': 'convoi exceptionnel' },
-    continuous: (from, to) => `De ${from} à ${to}`,
-    daily: (firstDay, lastDay, from, to) => `De ${from} à ${to}, tous les jours, de ${firstDay} à ${lastDay}`,
+    continuous: (from, to) => `Du ${from} au ${to}`,
+    daily: (firstDay, lastDay, from, to) => `De ${from} à ${to}, tous les jours, du ${firstDay} au ${lastDay}`,
   },
 };
 

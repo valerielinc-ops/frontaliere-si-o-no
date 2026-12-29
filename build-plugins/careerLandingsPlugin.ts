@@ -23,7 +23,7 @@
  *   /contratti-lavoro-frontalieri/      /en/cross-border-work-contracts/ …
  *
  * Live signal comes from `careerJobsAggregate` (build-time read of
- * `data/jobs.json` + `data/seco-staffing-registry.json`). The editorial copy in `careerLandingsCopy`
+ * `data/jobs.json`). The editorial copy in `careerLandingsCopy`
  * stays unchanged — the long-form prose just moves below the divider.
  *
  * JSON-LD: BreadcrumbList + FAQPage + Article (locale-tagged).
@@ -67,6 +67,7 @@ import {
   type CareerLandingId,
 } from './careerLandingsData';
 import { JOB_OFFICIAL_GAZETTE_LANDING_SLUGS } from './jobEditorialLanding';
+import { buildSectorHubPath } from './shared/jobSectorPaths';
 import {
   SCHOOL_COMPETITIONS_COPY, SCHOOL_COMPETITIONS_DEADLINE, SCHOOL_COMPETITIONS_OFFICIAL,
   SCHOOL_COMPETITIONS_FULL_NOTICE, SCHOOL_COMPETITIONS_PDF,
@@ -220,7 +221,7 @@ function renderStatTiles(
   agencyCount: number,
   concorsiCount: number,
 ): string {
-  // Tile 1 count source is id-deterministic — agenzie uses the SECO registry,
+  // Tile 1 count source is id-deterministic — agenzie the listings of staffing agencies,
   // concorsi the open public-body listings, the rest the live jobs aggregate.
   const tile1Count =
     id === 'agenzie-lavoro-lugano'
@@ -252,6 +253,18 @@ function renderStatTiles(
   </div>`;
 
   return `<div class="s-XENO3U">${tile1}${tile2}${tile3}</div>`;
+}
+
+const ALL_INTERNSHIPS_LABEL: Record<CareerLocale, string> = {
+  it: 'Tutte le offerte di stage in Ticino',
+  en: 'All internships in Ticino',
+  de: 'Alle Praktika im Tessin',
+  fr: 'Tous les stages au Tessin',
+};
+
+/** «See all ads»: the hub that lists them when there is one, else the job board. */
+function buildCareerAllJobsUrl(id: CareerLandingId, locale: CareerLocale): string {
+  return id === 'stage-lugano' ? buildSectorHubPath(locale, 'stage') : buildCareerJobBoardUrl(locale);
 }
 
 function renderFeaturedJobs(
@@ -295,10 +308,12 @@ function renderFeaturedJobs(
     locale,
     emptyStateHtml: emptyHtml,
   });
-  const ctaHref = buildCareerJobBoardUrl(locale);
-  const ctaLabel = snapshot.featured.length > 0 && snapshot.liveCount > 0
+  const ctaHref = buildCareerAllJobsUrl(id, locale);
+  // The agencies' own listings have no list page: the link opens the whole
+  // board, so it must not promise their count.
+  const ctaLabel = id !== 'agenzie-lavoro-lugano' && snapshot.featured.length > 0 && snapshot.liveCount > 0
     ? pickCtaAllJobs(id, locale, snapshot.liveCount)
-    : (shell.featuredJobsCtaAll(snapshot.liveCount) ?? 'Vedi tutti gli annunci →');
+    : shell.featuredJobsCtaAll(id === 'agenzie-lavoro-lugano' ? 0 : snapshot.liveCount);
   return `<section class="s-KZc0LQ">
     <h2 class="s-8dKmAe">${esc(title)}</h2>
     ${subtitleHtml}
@@ -410,10 +425,15 @@ function renderRelevantArticles(locale: CareerLocale, id: CareerRouteId): string
   }, esc);
 }
 
+/** First related link of the two landings that share a topic with another page. */
+const TOPIC_LINK: Partial<Record<CareerLandingId, (locale: CareerLocale) => { href: string; label: string }>> = {
+  'concorsi-pubblici-lugano': schoolCompetitionsLink,
+  'stage-lugano': (locale) => ({ href: buildCareerAllJobsUrl('stage-lugano', locale), label: ALL_INTERNSHIPS_LABEL[locale] }),
+};
+
 function renderRelatedLinks(locale: CareerLocale, label: string, id: CareerLandingId): string {
-  const links = id === 'concorsi-pubblici-lugano'
-    ? [schoolCompetitionsLink(locale), ...RELATED_LINKS[locale]]
-    : RELATED_LINKS[locale];
+  const topicLink = TOPIC_LINK[id]?.(locale);
+  const links = topicLink ? [topicLink, ...RELATED_LINKS[locale]] : RELATED_LINKS[locale];
   const items = links
     .map(
       (l) =>

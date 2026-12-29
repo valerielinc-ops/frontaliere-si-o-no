@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T17:59:33.304Z",
+  "generatedAt": "2026-12-29T12:49:41.677Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,19 +9,10 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:58:43.817Z",
+      "fetchedAt": "2026-12-29T12:48:53.430Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "Coop Vitality Mendrisio",
-          "city": "Mendrisio",
-          "coverageName": "Mendrisiotto",
-          "dutyType": "day",
-          "startsAt": "2026-12-26T07:00:00.000Z",
-          "endsAt": "2026-12-29T07:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
-        },
         {
           "pharmacy": "Farmacia Victoria Lac",
           "city": "Lugano",
@@ -37,7 +28,7 @@
           "coverageName": "Biasca e Valli",
           "dutyType": "day",
           "startsAt": "2026-12-26T17:00:00.000Z",
-          "endsAt": "2027-01-01T17:00:00.000Z",
+          "endsAt": "2026-12-31T17:00:00.000Z",
           "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
         },
         {
@@ -77,6 +68,15 @@
           "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
         },
         {
+          "pharmacy": "delle Alpi",
+          "city": "Faido",
+          "coverageName": "Biasca e Valli",
+          "dutyType": "day",
+          "startsAt": "2027-01-01T17:00:00.000Z",
+          "endsAt": "2027-01-05T17:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
+        },
+        {
           "pharmacy": "S. Gottardo",
           "city": "Bellinzona",
           "coverageName": "Bellinzonese",
@@ -104,15 +104,6 @@
           "sourceUrl": "https://www.ofct.ch/luganese/"
         },
         {
-          "pharmacy": "delle Alpi",
-          "city": "Faido",
-          "coverageName": "Biasca e Valli",
-          "dutyType": "day",
-          "startsAt": "2027-01-02T17:00:00.000Z",
-          "endsAt": "2027-01-05T17:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
-        },
-        {
           "pharmacy": "MGM Azione",
           "city": "Bellinzona",
           "coverageName": "Bellinzonese",
@@ -120,6 +111,24 @@
           "startsAt": "2027-01-03T17:30:00.000Z",
           "endsAt": "2027-01-05T17:30:00.000Z",
           "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Farmacia Ticinese",
+          "city": "Lugano",
+          "coverageName": "Luganese",
+          "dutyType": "day",
+          "startsAt": "2027-01-05T07:00:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/luganese/"
+        },
+        {
+          "pharmacy": "Pestoni",
+          "city": "Stabio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2027-01-05T07:00:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
         }
       ],
       "unresolvedDuties": 4
@@ -129,19 +138,10 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:59:32.135Z",
+      "fetchedAt": "2026-12-29T12:49:40.434Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "pharma24",
-          "city": "Genève",
-          "coverageName": "Genève",
-          "dutyType": "24h",
-          "startsAt": "2026-12-27T23:00:00.000Z",
-          "endsAt": "2026-12-28T23:00:00.000Z",
-          "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/"
-        },
         {
           "pharmacy": "pharma24",
           "city": "Genève",
@@ -188,19 +188,10 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:59:33.304Z",
+      "fetchedAt": "2026-12-29T12:49:41.677Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "24 Stunden Apotheke Basel AG",
-          "city": "Basel",
-          "coverageName": "Basilea Città",
-          "dutyType": "24h",
-          "startsAt": "2026-12-27T23:00:00.000Z",
-          "endsAt": "2026-12-28T23:00:00.000Z",
-          "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt"
-        },
         {
           "pharmacy": "24 Stunden Apotheke Basel AG",
           "city": "Basel",
@@ -236,19 +227,10 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-28T17:59:33.304Z",
+      "fetchedAt": "2026-12-29T12:49:41.677Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "Bellevue Apotheke",
-          "city": "Zürich",
-          "coverageName": "Zurigo",
-          "dutyType": "24h",
-          "startsAt": "2026-12-27T23:00:00.000Z",
-          "endsAt": "2026-12-28T23:00:00.000Z",
-          "sourceUrl": "https://www.avkz.ch/notfalldienst"
-        },
         {
           "pharmacy": "Bellevue Apotheke",
           "city": "Zürich",

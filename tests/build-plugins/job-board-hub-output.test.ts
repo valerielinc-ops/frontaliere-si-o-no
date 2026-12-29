@@ -12,7 +12,8 @@ import { buildJobLocationLandingModel } from '../../build-plugins/jobEditorialLa
 import { employerProfilePagesPlugin } from '../../build-plugins/employerProfilePagesPlugin';
 import { localeJobsSplitPlugin } from '../../build-plugins/localeJobsSplitPlugin';
 import { getActiveJobCountsByLocale } from '../../build-plugins/jobBoardSeo';
-import { AGGREGATE_KEY, resolveCantonSection as buildCantonAwareSection } from '../../build-plugins/shared/cantonSection';
+import { AGGREGATE_KEY, ALL_CANTON_CODES, resolveCantonSection as buildCantonAwareSection } from '../../build-plugins/shared/cantonSection';
+import { SWISS_CANTON_DETAIL_NAV_SLOT_MARKER } from '../../build-plugins/shared/hubDemandLinks';
 import { GSC_DEMAND_MIN_IMPRESSED_PATHS } from '../../build-plugins/shared/trafficEvidenceFilter';
 import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 import { EXPIRED_JOB_EDGE_DATASET_PREFIX, expiredJobEdgeShardId } from '../../scripts/lib/expired-job-edge-dataset.mjs';
@@ -201,6 +202,29 @@ describe('job-board emitted output', () => {
     for (const href of links) {
       expect(fs.existsSync(path.join(root, 'dist', href.slice(1), 'index.html')), href).toBe(true);
     }
+  });
+
+  it.each(locales)('keeps every canton one hop from the national hub and reserves the detailed block there for BFS in %s', (locale) => {
+    const document = htmlDoc(hubPath(locale, AGGREGATE_KEY));
+    const cantonListLabel = {
+      it: 'Cerca per cantone',
+      en: 'Browse by canton',
+      de: 'Nach Kanton suchen',
+      fr: 'Rechercher par canton',
+    }[locale];
+    const cantonList = [...document.querySelectorAll('section')]
+      .find((section) => section.querySelector('h2')?.textContent?.trim() === cantonListLabel);
+    expect(cantonList).toBeDefined();
+
+    const cantonPaths = [...(cantonList?.querySelectorAll('a[href]') ?? [])]
+      .map((anchor) => new URL(anchor.getAttribute('href')!, 'https://frontaliereticino.ch').pathname);
+    expect(cantonPaths).toHaveLength(ALL_CANTON_CODES.length);
+    expect(new Set(cantonPaths).size).toBe(ALL_CANTON_CODES.length);
+    for (const canton of ALL_CANTON_CODES) expect(cantonPaths).toContain(hubPath(locale, canton));
+
+    expect(cantonList?.nextElementSibling?.hasAttribute(SWISS_CANTON_DETAIL_NAV_SLOT_MARKER)).toBe(true);
+    expect(document.querySelectorAll(`[${SWISS_CANTON_DETAIL_NAV_SLOT_MARKER}]`)).toHaveLength(1);
+    expect(htmlDoc(hubPath(locale, 'ZH')).querySelector(`[${SWISS_CANTON_DETAIL_NAV_SLOT_MARKER}]`)).toBeNull();
   });
 
   it.each(locales)('emits full active, expired and previous-slug details with complete SEO in %s', (locale) => {

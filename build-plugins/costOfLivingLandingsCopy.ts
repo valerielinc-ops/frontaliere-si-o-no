@@ -227,12 +227,8 @@ interface LocaleStrings {
   readonly featuredJobsTitle: (city: string) => string;
   readonly featuredJobsCtaAll: (city: string, n: number) => string;
   readonly featuredJobsEmpty: (city: string) => string;
-  /**
-   * Inline badge text shown on featured-job cards that were borrowed from the
-   * wider cantonal pool (city had fewer than the target strict matches). Kept
-   * short — toponym variant per locale.
-   */
-  readonly featuredFallbackBadge: string;
+  /** Heading of the listings taken from the rest of the canton when the city has too few. */
+  readonly featuredElsewhereTitle: string;
   readonly employerGridTitle: (city: string) => string;
   readonly approfondisciHeading: string;
   readonly jobPostedLabel: (daysAgo: number) => string;
@@ -303,14 +299,14 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Offerte aperte',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('it-CH')}/anno` : 'CHF — dati in arrivo'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('it-CH')}/mese`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} offerte` : 'Nessuna offerta'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'offerta' : 'offerte'}` : 'Nessuna offerta'),
     primaryCtaLabel: (city) => `Calcola netto come frontaliere a ${city}`,
     featuredJobsTitle: (city) => `Offerte in evidenza a ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `Vedi tutte le ${n} offerte a ${city} →` : `Vedi job board completo →`,
+      n > 0 ? `${n === 1 ? 'Vedi l’offerta' : `Vedi tutte le ${n} offerte`} a ${city} →` : `Vedi job board completo →`,
     featuredJobsEmpty: (city) =>
       `Nessuna offerta indicizzata per ${city} in questo momento — controlla il job board completo per la Svizzera italiana.`,
-    featuredFallbackBadge: 'Cantone Ticino',
+    featuredElsewhereTitle: 'Altre offerte nel resto del Ticino',
     employerGridTitle: (city) => `Chi assume a ${city}`,
     approfondisciHeading: 'Approfondisci: costo vita, fonti, confronto',
     jobPostedLabel: (d) =>
@@ -381,14 +377,14 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Open positions',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('en-CH')}/year` : 'CHF — data pending'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('en-CH')}/month`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} openings` : 'No openings'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'opening' : 'openings'}` : 'No openings'),
     primaryCtaLabel: (city) => `Calculate your cross-border net in ${city}`,
     featuredJobsTitle: (city) => `Featured openings in ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `See all ${n} openings in ${city} →` : `Browse the full job board →`,
+      n > 0 ? `${n === 1 ? 'See the opening' : `See all ${n} openings`} in ${city} →` : `Browse the full job board →`,
     featuredJobsEmpty: (city) =>
       `No indexed openings in ${city} right now — check the full Swiss-Italian job board.`,
-    featuredFallbackBadge: 'Canton Ticino',
+    featuredElsewhereTitle: 'More openings elsewhere in Ticino',
     employerGridTitle: (city) => `Who is hiring in ${city}`,
     approfondisciHeading: 'Dig deeper: cost of living, sources, comparison',
     jobPostedLabel: (d) =>
@@ -459,14 +455,14 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Offene Stellen',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('de-CH')}/Jahr` : 'CHF — Daten folgen'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('de-CH')}/Monat`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} Stellen` : 'Keine Stellen'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'Stelle' : 'Stellen'}` : 'Keine Stellen'),
     primaryCtaLabel: (city) => `Grenzgänger-Nettolohn für ${city} berechnen`,
     featuredJobsTitle: (city) => `Empfohlene Stellen in ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `Alle ${n} Stellen in ${city} ansehen →` : `Vollständige Stellenbörse →`,
+      n > 0 ? `${n === 1 ? 'Die Stelle' : `Alle ${n} Stellen`} in ${city} ansehen →` : `Vollständige Stellenbörse →`,
     featuredJobsEmpty: (city) =>
       `Derzeit keine indexierten Stellen in ${city} — siehe vollständige Stellenbörse für die italienische Schweiz.`,
-    featuredFallbackBadge: 'Kanton Tessin',
+    featuredElsewhereTitle: 'Weitere Stellen im übrigen Tessin',
     employerGridTitle: (city) => `Wer in ${city} einstellt`,
     approfondisciHeading: 'Vertiefen: Lebenshaltungskosten, Quellen, Vergleich',
     jobPostedLabel: (d) =>
@@ -537,14 +533,14 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Offres ouvertes',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('fr-CH')}/an` : 'CHF — données à venir'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('fr-CH')}/mois`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} offres` : 'Aucune offre'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'offre' : 'offres'}` : 'Aucune offre'),
     primaryCtaLabel: (city) => `Calculer votre net frontalier à ${city}`,
     featuredJobsTitle: (city) => `Offres mises en avant à ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `Voir les ${n} offres à ${city} →` : `Voir la bourse complète →`,
+      n > 0 ? `${n === 1 ? 'Voir l’offre' : `Voir les ${n} offres`} à ${city} →` : `Voir la bourse complète →`,
     featuredJobsEmpty: (city) =>
       `Aucune offre indexée à ${city} actuellement — consultez la bourse complète pour la Suisse italienne.`,
-    featuredFallbackBadge: 'Canton du Tessin',
+    featuredElsewhereTitle: 'Autres offres ailleurs au Tessin',
     employerGridTitle: (city) => `Qui recrute à ${city}`,
     approfondisciHeading: 'Aller plus loin : coût de la vie, sources, comparaison',
     jobPostedLabel: (d) =>
@@ -735,13 +731,13 @@ export function buildCitySections(
   const frontaliereHtml = (() => {
     switch (locale) {
       case 'it':
-        return `<p>Il vantaggio del frontaliere non si riduce alla sola differenza salariale. Lavorando a ${cityName} e risiedendo in provincia di ${province}, si paga il salario svizzero (${citeFso('FSO — Indice des salaires')}) ma si sostiene il costo della vita italiano: affitto, spesa alimentare, assicurazione sanitaria (SSN invece di LAMal), scuola pubblica e cura anziani sono tutti ancorati ai prezzi ${citeIstat('ISTAT')} della provincia. Il delta su un bilocale è del 30–45% rispetto a ${cityName}; sulla spesa Migros/Coop vs Esselunga/Conad la forbice supera il 40% per il paniere base. Vanno però sottratti i costi di pendolarismo: abbonamento TILO o auto + pedaggio autostradale (${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/mese per un pendolare da ${province}) e tempi di viaggio (30–75 min a tratta a seconda del valico).</p><p>Dal 2026 si applica il <strong>Nuovo Accordo fiscale Italia-Svizzera</strong>: i frontalieri assunti dopo il 17 luglio 2023 sono tassati sia in Svizzera (ritenuta alla fonte cantonale 6,5% netto per Ticino) sia in Italia (IRPEF con franchigia 10.000 € e detrazioni frontaliere). Chi era già frontaliere al 2023 mantiene il regime convenzionale (solo tassazione CH). Il costo fiscale ha impatto significativo sul risparmio netto — il simulatore in fondo pagina tiene conto di entrambi i regimi.</p>`;
+        return `<p>Il vantaggio del frontaliere non si riduce alla sola differenza salariale. Lavorando a ${cityName} e risiedendo in provincia di ${province}, si paga il salario svizzero (${citeFso('FSO — Indice des salaires')}) ma si sostiene il costo della vita italiano: affitto, spesa alimentare, assicurazione sanitaria (SSN invece di LAMal), scuola pubblica e cura anziani sono tutti ancorati ai prezzi ${citeIstat('ISTAT')} della provincia. Il delta su un bilocale è del 30–45% rispetto a ${cityName}; sulla spesa Migros/Coop vs Esselunga/Conad la forbice supera il 40% per il paniere base. Vanno però sottratti i costi di pendolarismo: abbonamento TILO o auto + pedaggio autostradale (${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/mese per un pendolare da ${province}) e tempi di viaggio (30–75 min a tratta a seconda del valico).</p><p>Dal 2024 si applica l’<strong>Accordo fiscale Italia-Svizzera del 2020</strong>: i frontalieri assunti dopo il 17 luglio 2023 sono tassati sia in Svizzera (ritenuta alla fonte cantonale 6,5% netto per Ticino) sia in Italia (IRPEF con franchigia 10.000 € e detrazioni frontaliere). Chi era già frontaliere al 2023 mantiene il regime convenzionale (solo tassazione CH). Il costo fiscale ha impatto significativo sul risparmio netto — il simulatore in fondo pagina tiene conto di entrambi i regimi.</p>`;
       case 'en':
-        return `<p>The cross-border edge is not just the salary delta. Working in ${cityName} while living in ${province} province means Swiss pay (${citeFso('FSO salary index')}) against Italian living costs: rent, groceries, healthcare (SSN instead of LAMal), public school and elderly care are all priced at ${citeIstat('ISTAT')} provincial levels. A 2.5-room flat runs 30–45% cheaper than in ${cityName}; the Migros/Coop vs Esselunga/Conad gap exceeds 40% on the staple basket. Commuting offsets apply: a TILO pass or car + highway toll runs ${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/month for a ${province}-based commuter, plus 30–75 min each way depending on crossing.</p><p>Since 2026 the <strong>New Italy-Switzerland tax agreement</strong> applies: workers hired after 17 July 2023 are taxed in both jurisdictions (Swiss cantonal withholding ~6.5% net for Ticino, plus Italian IRPEF with 10,000 € exemption and cross-border deductions). Workers already commuting in 2023 keep the old convention-only Swiss regime. The net-saving calculator below accounts for both.</p>`;
+        return `<p>The cross-border edge is not just the salary delta. Working in ${cityName} while living in ${province} province means Swiss pay (${citeFso('FSO salary index')}) against Italian living costs: rent, groceries, healthcare (SSN instead of LAMal), public school and elderly care are all priced at ${citeIstat('ISTAT')} provincial levels. A 2.5-room flat runs 30–45% cheaper than in ${cityName}; the Migros/Coop vs Esselunga/Conad gap exceeds 40% on the staple basket. Commuting offsets apply: a TILO pass or car + highway toll runs ${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/month for a ${province}-based commuter, plus 30–75 min each way depending on crossing.</p><p>Since 2024 the <strong>2020 Italy-Switzerland tax agreement</strong> applies: workers hired after 17 July 2023 are taxed in both jurisdictions (Swiss cantonal withholding ~6.5% net for Ticino, plus Italian IRPEF with 10,000 € exemption and cross-border deductions). Workers already commuting in 2023 keep the old convention-only Swiss regime. The net-saving calculator below accounts for both.</p>`;
       case 'de':
-        return `<p>Der Grenzgänger-Vorteil geht über die reine Lohndifferenz hinaus. Wer in ${cityName} arbeitet und in der Provinz ${province} wohnt, verdient schweizerisch (${citeFso('BFS — Lohnindex')}), lebt aber zu italienischen Kosten: Miete, Einkauf, Krankenversicherung (SSN statt LAMal), öffentliche Schule und Altenpflege bleiben auf ${citeIstat('ISTAT')}-Provinzniveau. Eine 2,5-Zi-Wohnung ist 30–45% günstiger; der Warenkorb Migros/Coop vs Esselunga/Conad unterscheidet sich um über 40%. Davon abzuziehen: Pendelkosten ${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/Monat (TILO-Abo oder Auto + Autobahnmaut) und 30–75 min Fahrzeit je Richtung.</p><p>Seit 2026 gilt das <strong>neue Steuerabkommen Italien-Schweiz</strong>: Nach dem 17. Juli 2023 eingestellte Grenzgänger werden in beiden Staaten besteuert (CH kantonale Quellensteuer ~6,5% netto für Tessin + IT IRPEF mit Freibetrag 10.000 €). Wer 2023 bereits pendelte, behält das bisherige reine CH-Regime.</p>`;
+        return `<p>Der Grenzgänger-Vorteil geht über die reine Lohndifferenz hinaus. Wer in ${cityName} arbeitet und in der Provinz ${province} wohnt, verdient schweizerisch (${citeFso('BFS — Lohnindex')}), lebt aber zu italienischen Kosten: Miete, Einkauf, Krankenversicherung (SSN statt LAMal), öffentliche Schule und Altenpflege bleiben auf ${citeIstat('ISTAT')}-Provinzniveau. Eine 2,5-Zi-Wohnung ist 30–45% günstiger; der Warenkorb Migros/Coop vs Esselunga/Conad unterscheidet sich um über 40%. Davon abzuziehen: Pendelkosten ${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/Monat (TILO-Abo oder Auto + Autobahnmaut) und 30–75 min Fahrzeit je Richtung.</p><p>Seit 2024 gilt das <strong>Steuerabkommen Italien-Schweiz von 2020</strong>: Nach dem 17. Juli 2023 eingestellte Grenzgänger werden in beiden Staaten besteuert (CH kantonale Quellensteuer ~6,5% netto für Tessin + IT IRPEF mit Freibetrag 10.000 €). Wer 2023 bereits pendelte, behält das bisherige reine CH-Regime.</p>`;
       case 'fr':
-        return `<p>L'avantage frontalier ne se limite pas à l'écart salarial. En travaillant à ${cityName} et en résidant en province de ${province}, on perçoit le salaire suisse (${citeFso('OFS — Indice des salaires')}) mais on supporte le coût de la vie italien : loyer, courses, santé (SSN au lieu de LAMal), école publique et dépendance sont tous alignés sur les prix ${citeIstat('ISTAT')} provinciaux. Un 2,5 pièces coûte 30–45% de moins qu'à ${cityName} ; l'écart Migros/Coop vs Esselunga/Conad dépasse 40% sur le panier de base. À déduire : les frais de navettage (abonnement TILO ou voiture + péage ${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/mois depuis ${province}) et 30–75 min de trajet par sens.</p><p>Depuis 2026, le <strong>nouvel accord fiscal Italie-Suisse</strong> s'applique : les frontaliers embauchés après le 17 juillet 2023 sont imposés dans les deux pays (retenue à la source cantonale CH ~6,5% net pour Tessin + IRPEF IT avec franchise 10 000 €). Les frontaliers en poste avant 2023 gardent l'ancien régime purement suisse.</p>`;
+        return `<p>L'avantage frontalier ne se limite pas à l'écart salarial. En travaillant à ${cityName} et en résidant en province de ${province}, on perçoit le salaire suisse (${citeFso('OFS — Indice des salaires')}) mais on supporte le coût de la vie italien : loyer, courses, santé (SSN au lieu de LAMal), école publique et dépendance sont tous alignés sur les prix ${citeIstat('ISTAT')} provinciaux. Un 2,5 pièces coûte 30–45% de moins qu'à ${cityName} ; l'écart Migros/Coop vs Esselunga/Conad dépasse 40% sur le panier de base. À déduire : les frais de navettage (abonnement TILO ou voiture + péage ${rtFmtEur(istat.transport_monthly_pass_eur * 2)}–${rtFmtEur(istat.transport_monthly_pass_eur * 3)}/mois depuis ${province}) et 30–75 min de trajet par sens.</p><p>Depuis 2024, le <strong>nouvel accord fiscal Italie-Suisse de 2020</strong> s’applique : les frontaliers embauchés après le 17 juillet 2023 sont imposés dans les deux pays (retenue à la source cantonale CH ~6,5% net pour Tessin + IRPEF IT avec franchise 10 000 €). Les frontaliers en poste avant 2023 gardent l'ancien régime purement suisse.</p>`;
     }
   })();
 

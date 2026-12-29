@@ -1,21 +1,21 @@
 {
   "key": "goline",
   "label": "GOLINE SA",
-  "generatedAt": "2026-12-28T21:47:37.357Z",
+  "generatedAt": "2026-12-29T09:49:47.557Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1369,
-  "avgDurationMs": 1369,
+  "durationMs": 8420,
+  "avgDurationMs": 8420,
   "durationHistory": [
-    1369
+    8420
   ],
   "newJobs": [],
   "updatedJobs": [
     {
-      "title": "Sviluppatore Web Full Stack (Backend e Frontend)",
+      "title": "Web Full Stack Developer (Backend & Frontend)",
       "slug": "sviluppatore-web-full-stack-backend-e-frontend-goline-sa-stabio-ticino-svizzera",
       "url": "https://www.goline.ch/opportunities/",
       "applyUrl": "https://www.goline.ch/self-application/?position=Web%20Full%20Stack%20Developer#application-form",
@@ -37,7 +37,7 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-27T21:47:36.718Z",
+      "validThrough": "2027-01-28T09:49:46.952Z",
       "id": "goline-d98f0d9c911f",
       "firstSeenAt": "2026-04-13T21:46:49.616Z",
       "needsRetranslation": true,
@@ -46,7 +46,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6855",
-      "crawledAt": "2026-12-28T21:47:36.718Z",
+      "crawledAt": "2026-12-29T09:49:46.952Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -62,10 +62,10 @@
       "streetAddress": "Via Croce Campagna 2",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
+      "_qualityScore": 76,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 24,
+        "richness": 3,
         "translation": 25,
         "completeness": 23
       }
@@ -73,5 +73,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

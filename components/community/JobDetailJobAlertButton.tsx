@@ -32,6 +32,8 @@ export interface JobDetailJobAlertButtonProps {
   sourceJobTitle?: string | null;
   /** Optional label override for the generic post-apply placement. */
   label?: string;
+  /** What replaces the button once an alert that is not about this one ad is on. */
+  successLabel?: string;
   /** Called on a successful create (analytics / gating side-effects). */
   onSubscribed?: (alert: JobAlert) => void;
   /** Called once on a direct one-tap action, before the create request starts. */
@@ -55,6 +57,7 @@ export default function JobDetailJobAlertButton({
   sourceJobUrl,
   sourceJobTitle,
   label,
+  successLabel,
   onSubscribed,
   onAccepted,
   onErrored,
@@ -120,7 +123,7 @@ export default function JobDetailJobAlertButton({
       <div ref={impressionRef} className="mt-3">
         <p className="inline-flex items-center gap-2 text-sm font-semibold text-success">
           <Check className="w-4 h-4" aria-hidden="true" />
-          {t('jobAlert.jobDetailButton.success', 'Ti avviseremo su questo annuncio ✓')}
+          {successLabel || t('jobAlert.jobDetailButton.success', 'Ti avviseremo su questo annuncio ✓')}
         </p>
       </div>
     );

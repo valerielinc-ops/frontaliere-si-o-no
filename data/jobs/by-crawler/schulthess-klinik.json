@@ -1,7 +1,7 @@
 {
   "crawlerKey": "schulthess-klinik",
-  "assembledAt": "2026-12-28T23:07:16.167Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T11:00:18.056Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "schulthess-klinik-06b4cf38c426",
@@ -35,7 +35,7 @@
       "url": "https://job.schulthess-klinik.ch/job-vacancies/director-of-research/cb21f8f4-78f5-4eb2-bd59-fb63262a7b67",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:06:57.913Z",
+      "crawledAt": "2026-12-29T11:00:05.949Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T23:06:57.913Z",
+      "validThrough": "2027-01-28T11:00:05.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +136,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/mitarbeiterin-mitarbeiter-reinigung/7d85d010-0c0a-40a4-93b1-10283e169b11",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.912Z",
+      "crawledAt": "2026-12-29T11:00:05.948Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -187,7 +187,90 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:06:57.912Z",
+      "validThrough": "2027-02-02T11:00:05.948Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "schulthess-klinik-ebe82e9440d4",
+      "slug": "segretario-medico-segretario-medico-fusschirurgie-schulthess-klinik-zurich",
+      "slugByLocale": {
+        "it": "segretario-medico-segretario-medico-fusschirurgie-schulthess-klinik-zurich",
+        "en": "medical-secretary-medical-secretary-fusschirurgie-schulthess-klinik-zurich",
+        "de": "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich",
+        "fr": "secretaire-medical-secretaire-medical-fusschirurgie-schulthess-klinik-zurich"
+      },
+      "company": "Schulthess Klinik",
+      "companyKey": "schulthess-klinik",
+      "companyDomain": "schulthess-klinik.ch",
+      "title": "Arztsekretärin / Arztsekretär Fusschirurgie",
+      "titleByLocale": {
+        "it": "Segretario medico / Segretario medico Fusschirurgie",
+        "en": "Medical Secretary / Medical Secretary Fusschirurgie",
+        "de": "Arztsekretärin / Arztsekretär Fusschirurgie",
+        "fr": "Secrétaire médical / Secrétaire médical Fusschirurgie"
+      },
+      "description": "Aufgaben:\n• Freundlicher und kompetenter Empfang unserer Patienten\n\n• Terminierung und Planung der Sprechstunden\n\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Hohe Dienstleistungsorientierung und Freude am direkten Patientenkontakt\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Selbstständige, exakte und effiziente Arbeitsweise sowie schnelle Auffassungsgabe\n\n• Vertrauensvolle, belastbare und freundliche Persönlichkeit\n\n• Sicherer Umgang mit einer hohen Patientenfrequenz und hektischen Situationen\n\n• Versierte Informatikeranwenderkenntnisse\n\n• Sehr gute und stilsichere Deutsch- sowie gute Englischkenntnisse, Kenntnisse in Italienisch oder Französisch von Vorteil\n\nWir bieten:\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Teamspirit\n\n• Günstige Verpflegung im Personalrestaurant\n\n• ZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
+      "descriptionByLocale": {
+        "it": "Compiti:\n• Accoglienza amichevole e competente dei nostri pazienti\n\n• Programmazione e pianificazione delle ore di ufficio\n\n• Organizzazione, coordinamento e preparazione delle ore di consultazione\n\n• Ordine di immagini e file di raggi X mancanti dei pazienti da chiedere\n\n• Scrivere consultazioni, uscite, operazioni e rapporti assicurativi da Diktaphon e registrare i dati nel sistema\n\n• Completamento delle richieste di posta e di telefono in entrata\n\n• stretta collaborazione con il team medico e la persona di contatto per i loro pazienti\n\nRequisiti\n• Formazione come MPA e/o formazione aggiuntiva come assistente ospedaliero e medico con esperienza professionale in una posizione paragonabile\n\n• Alto orientamento del servizio e godimento del contatto diretto del paziente\n\n• Gioia di scrittura e applicazione sicura della terminologia medica\n\n• Metodo di lavoro indipendente, preciso ed efficiente e rapida comprensione\n\n• Personalità affidabile, resiliente e amichevole\n\n• Gestione sicura di un'alta frequenza dei pazienti e situazioni frenetiche\n\n• Scienza informatica\n\n• Molto buono ed elegante tedesco così come buone abilità inglesi, la conoscenza in italiano o francese è vantaggioso\n\nOffriamo:\n• 40 settimana oraria\n\n• Prestazioni sociali interessanti e numerosi vantaggi\n\n• Spirito di squadra\n\n• Cibo economico nel ristorante del personale\n\n• ZVV BonusPass / ZVV BonusPass Flex\n\nLa Schulthes Clinic di Zurigo è una delle principali cliniche ortopediche in Europa con oltre 1.100 dipendenti. La nostra preoccupazione centrale è quella di liberare le persone dal loro dolore e ripristinare la loro mobilità. Come clinica specializzata, ci concentriamo su ortopedia chirurgica, neurologia, reumatologia e medicina sportiva. La clinica Schulthess è il centro medico olimpico svizzero.",
+        "en": "Tasks:\n• Friendly and competent reception of our patients\n\n• Scheduling and planning of office hours\n\n• Organisation, coordination and preparation of consultation hours\n\n• Order of missing X-ray images and files of the patients to be asked\n\n• Writing consultation, exit, operation and insurance reports from Diktaphon and recording the data in the system\n\n• Completion of incoming mail and telephone requests\n\n• Close cooperation with the medical team and contact person for their patients\n\nRequirements\n• Training as MPA and/or additional training as hospital and medical secretary with professional experience in a comparable position\n\n• High service orientation and enjoyment of direct patient contact\n\n• Joy of writing and safe application of medical terminology\n\n• Independent, exact and efficient working method and quick comprehension\n\n• Trustworthy, resilient and friendly personality\n\n• Safe handling of a high patient frequency and hectic situations\n\n• Computer science user skills\n\n• Very good and stylish German as well as good English skills, knowledge in Italian or French is advantageous\n\nWe offer:\n• 40 hourly week\n\n• Attractive social benefits and numerous benefits\n\n• Team spirit\n\n• Cheap food in the staff restaurant\n\n• ZVV BonusPass / ZVV BonusPass Flex\n\nThe Schulthess Clinic in Zurich is one of the leading orthopaedic clinics in Europe with over 1,100 employees. Our central concern is to free people from their pain and restore their mobility. As a specialist clinic, we focus on surgical orthopedics, neurology, rheumatology and sports medicine. Schulthess Clinic is Swiss Olympic Medical Center.",
+        "de": "Aufgaben:\n• Freundlicher und kompetenter Empfang unserer Patienten\n\n• Terminierung und Planung der Sprechstunden\n\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Hohe Dienstleistungsorientierung und Freude am direkten Patientenkontakt\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Selbstständige, exakte und effiziente Arbeitsweise sowie schnelle Auffassungsgabe\n\n• Vertrauensvolle, belastbare und freundliche Persönlichkeit\n\n• Sicherer Umgang mit einer hohen Patientenfrequenz und hektischen Situationen\n\n• Versierte Informatikeranwenderkenntnisse\n\n• Sehr gute und stilsichere Deutsch- sowie gute Englischkenntnisse, Kenntnisse in Italienisch oder Französisch von Vorteil\n\nWir bieten:\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Teamspirit\n\n• Günstige Verpflegung im Personalrestaurant\n\n• ZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
+        "fr": "Tâches :\n• Réception amicale et compétente de nos patients\n\n• Calendrier et planification des heures de bureau\n\n• Organisation, coordination et préparation des heures de consultation\n\n• Ordre des images et fichiers radio manquants des patients à demander\n\n• Rédaction de rapports de consultation, de sortie, d'exploitation et d'assurance de Diktaphon et enregistrement des données dans le système\n\n• Traitement des demandes de courrier et de téléphone reçues\n\n• Coopération étroite avec l'équipe médicale et la personne de contact pour leurs patients\n\nExigences\n• Formation en tant que député et/ou formation supplémentaire en tant que secrétaire hospitalier et médical ayant une expérience professionnelle dans un poste comparable\n\n• Orientation et plaisir d'un contact direct avec le patient\n\n• Joy de rédaction et application sûre de la terminologie médicale\n\n• Méthode de travail indépendante, exacte et efficace et compréhension rapide\n\n• Personnalité fiable, résiliente et amicale\n\n• Gestion sécuritaire d'une fréquence élevée de patients et de situations agitées\n\n• Compétences des utilisateurs en informatique\n\n• Très bon et élégant allemand ainsi que de bonnes compétences en anglais, connaissance en italien ou en français est avantageux\n\nNous offrons:\n• 40 semaines horaires\n\n• Prestations sociales attractives et nombreuses prestations\n\n• Esprit d'équipe\n\n• Nourriture bon marché dans le restaurant du personnel\n\n• ZVV BonusPass / ZVV BonusPass Flex\n\nLa clinique Schulthess de Zurich est l'une des principales cliniques orthopédiques en Europe avec plus de 1 100 employés. Notre principale préoccupation est de libérer les gens de leur douleur et de rétablir leur mobilité. En tant que clinique spécialisée, nous nous concentrons sur l'orthopédie chirurgicale, la neurologie, la rhumatologie et la médecine sportive. La clinique Schulthess est le centre médical olympique suisse."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://job.schulthess-klinik.ch/offene-stellen/arztsekretaerin-arztsekretaer-fusschirurgie/8ba193d3-1b92-42ed-80b5-928b89316a62",
+      "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-29T11:00:05.947Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Lengghalde 2",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://job.schulthess-klinik.ch/successfactors/EMEA_ROT/SchulthessK/de/apply?id=2152",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-12-04T09:18:06.199Z",
+      "salaryMin": 90500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 90500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-04T11:00:05.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +305,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/mitarbeiterin-mitarbeiter-op-und-bettendisposition/6f3b26ac-8b78-43f9-b858-1bf6fef3998c",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.911Z",
+      "crawledAt": "2026-12-29T11:00:05.946Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -275,90 +358,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T23:06:57.911Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "schulthess-klinik-ebe82e9440d4",
-      "slug": "segretario-medico-segretario-medico-fusschirurgie-schulthess-klinik-zurich",
-      "slugByLocale": {
-        "it": "segretario-medico-segretario-medico-fusschirurgie-schulthess-klinik-zurich",
-        "en": "medical-secretary-medical-secretary-fusschirurgie-schulthess-klinik-zurich",
-        "de": "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich",
-        "fr": "secretaire-medical-secretaire-medical-fusschirurgie-schulthess-klinik-zurich"
-      },
-      "company": "Schulthess Klinik",
-      "companyKey": "schulthess-klinik",
-      "companyDomain": "schulthess-klinik.ch",
-      "title": "Arztsekretärin / Arztsekretär Fusschirurgie",
-      "titleByLocale": {
-        "it": "Segretario medico / Segretario medico Fusschirurgie",
-        "en": "Medical Secretary / Medical Secretary Fusschirurgie",
-        "de": "Arztsekretärin / Arztsekretär Fusschirurgie",
-        "fr": "Secrétaire médical / Secrétaire médical Fusschirurgie"
-      },
-      "description": "Aufgaben:\n• Freundlicher und kompetenter Empfang unserer Patienten\n\n• Terminierung und Planung der Sprechstunden\n\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Hohe Dienstleistungsorientierung und Freude am direkten Patientenkontakt\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Selbstständige, exakte und effiziente Arbeitsweise sowie schnelle Auffassungsgabe\n\n• Vertrauensvolle, belastbare und freundliche Persönlichkeit\n\n• Sicherer Umgang mit einer hohen Patientenfrequenz und hektischen Situationen\n\n• Versierte Informatikeranwenderkenntnisse\n\n• Sehr gute und stilsichere Deutsch- sowie gute Englischkenntnisse, Kenntnisse in Italienisch oder Französisch von Vorteil\n\nWir bieten:\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Teamspirit\n\n• Günstige Verpflegung im Personalrestaurant\n\n• ZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
-      "descriptionByLocale": {
-        "it": "Compiti:\n• Accoglienza amichevole e competente dei nostri pazienti\n\n• Programmazione e pianificazione delle ore di ufficio\n\n• Organizzazione, coordinamento e preparazione delle ore di consultazione\n\n• Ordine di immagini e file di raggi X mancanti dei pazienti da chiedere\n\n• Scrivere consultazioni, uscite, operazioni e rapporti assicurativi da Diktaphon e registrare i dati nel sistema\n\n• Completamento delle richieste di posta e di telefono in entrata\n\n• stretta collaborazione con il team medico e la persona di contatto per i loro pazienti\n\nRequisiti\n• Formazione come MPA e/o formazione aggiuntiva come assistente ospedaliero e medico con esperienza professionale in una posizione paragonabile\n\n• Alto orientamento del servizio e godimento del contatto diretto del paziente\n\n• Gioia di scrittura e applicazione sicura della terminologia medica\n\n• Metodo di lavoro indipendente, preciso ed efficiente e rapida comprensione\n\n• Personalità affidabile, resiliente e amichevole\n\n• Gestione sicura di un'alta frequenza dei pazienti e situazioni frenetiche\n\n• Scienza informatica\n\n• Molto buono ed elegante tedesco così come buone abilità inglesi, la conoscenza in italiano o francese è vantaggioso\n\nOffriamo:\n• 40 settimana oraria\n\n• Prestazioni sociali interessanti e numerosi vantaggi\n\n• Spirito di squadra\n\n• Cibo economico nel ristorante del personale\n\n• ZVV BonusPass / ZVV BonusPass Flex\n\nLa Schulthes Clinic di Zurigo è una delle principali cliniche ortopediche in Europa con oltre 1.100 dipendenti. La nostra preoccupazione centrale è quella di liberare le persone dal loro dolore e ripristinare la loro mobilità. Come clinica specializzata, ci concentriamo su ortopedia chirurgica, neurologia, reumatologia e medicina sportiva. La clinica Schulthess è il centro medico olimpico svizzero.",
-        "en": "Tasks:\n• Friendly and competent reception of our patients\n\n• Scheduling and planning of office hours\n\n• Organisation, coordination and preparation of consultation hours\n\n• Order of missing X-ray images and files of the patients to be asked\n\n• Writing consultation, exit, operation and insurance reports from Diktaphon and recording the data in the system\n\n• Completion of incoming mail and telephone requests\n\n• Close cooperation with the medical team and contact person for their patients\n\nRequirements\n• Training as MPA and/or additional training as hospital and medical secretary with professional experience in a comparable position\n\n• High service orientation and enjoyment of direct patient contact\n\n• Joy of writing and safe application of medical terminology\n\n• Independent, exact and efficient working method and quick comprehension\n\n• Trustworthy, resilient and friendly personality\n\n• Safe handling of a high patient frequency and hectic situations\n\n• Computer science user skills\n\n• Very good and stylish German as well as good English skills, knowledge in Italian or French is advantageous\n\nWe offer:\n• 40 hourly week\n\n• Attractive social benefits and numerous benefits\n\n• Team spirit\n\n• Cheap food in the staff restaurant\n\n• ZVV BonusPass / ZVV BonusPass Flex\n\nThe Schulthess Clinic in Zurich is one of the leading orthopaedic clinics in Europe with over 1,100 employees. Our central concern is to free people from their pain and restore their mobility. As a specialist clinic, we focus on surgical orthopedics, neurology, rheumatology and sports medicine. Schulthess Clinic is Swiss Olympic Medical Center.",
-        "de": "Aufgaben:\n• Freundlicher und kompetenter Empfang unserer Patienten\n\n• Terminierung und Planung der Sprechstunden\n\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Hohe Dienstleistungsorientierung und Freude am direkten Patientenkontakt\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Selbstständige, exakte und effiziente Arbeitsweise sowie schnelle Auffassungsgabe\n\n• Vertrauensvolle, belastbare und freundliche Persönlichkeit\n\n• Sicherer Umgang mit einer hohen Patientenfrequenz und hektischen Situationen\n\n• Versierte Informatikeranwenderkenntnisse\n\n• Sehr gute und stilsichere Deutsch- sowie gute Englischkenntnisse, Kenntnisse in Italienisch oder Französisch von Vorteil\n\nWir bieten:\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Teamspirit\n\n• Günstige Verpflegung im Personalrestaurant\n\n• ZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
-        "fr": "Tâches :\n• Réception amicale et compétente de nos patients\n\n• Calendrier et planification des heures de bureau\n\n• Organisation, coordination et préparation des heures de consultation\n\n• Ordre des images et fichiers radio manquants des patients à demander\n\n• Rédaction de rapports de consultation, de sortie, d'exploitation et d'assurance de Diktaphon et enregistrement des données dans le système\n\n• Traitement des demandes de courrier et de téléphone reçues\n\n• Coopération étroite avec l'équipe médicale et la personne de contact pour leurs patients\n\nExigences\n• Formation en tant que député et/ou formation supplémentaire en tant que secrétaire hospitalier et médical ayant une expérience professionnelle dans un poste comparable\n\n• Orientation et plaisir d'un contact direct avec le patient\n\n• Joy de rédaction et application sûre de la terminologie médicale\n\n• Méthode de travail indépendante, exacte et efficace et compréhension rapide\n\n• Personnalité fiable, résiliente et amicale\n\n• Gestion sécuritaire d'une fréquence élevée de patients et de situations agitées\n\n• Compétences des utilisateurs en informatique\n\n• Très bon et élégant allemand ainsi que de bonnes compétences en anglais, connaissance en italien ou en français est avantageux\n\nNous offrons:\n• 40 semaines horaires\n\n• Prestations sociales attractives et nombreuses prestations\n\n• Esprit d'équipe\n\n• Nourriture bon marché dans le restaurant du personnel\n\n• ZVV BonusPass / ZVV BonusPass Flex\n\nLa clinique Schulthess de Zurich est l'une des principales cliniques orthopédiques en Europe avec plus de 1 100 employés. Notre principale préoccupation est de libérer les gens de leur douleur et de rétablir leur mobilité. En tant que clinique spécialisée, nous nous concentrons sur l'orthopédie chirurgicale, la neurologie, la rhumatologie et la médecine sportive. La clinique Schulthess est le centre médical olympique suisse."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://job.schulthess-klinik.ch/offene-stellen/arztsekretaerin-arztsekretaer-fusschirurgie/8ba193d3-1b92-42ed-80b5-928b89316a62",
-      "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.911Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Lengghalde 2",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://job.schulthess-klinik.ch/successfactors/EMEA_ROT/SchulthessK/de/apply?id=2152",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-        ],
-        "en": [
-          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-        ],
-        "fr": [
-          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T09:18:06.199Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:06:57.911Z",
+      "validThrough": "2027-01-28T11:00:05.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/stv-abteilungsleitung-room-service/2e811fc0-bab9-4c2b-b761-a8b380edc609",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.910Z",
+      "crawledAt": "2026-12-29T11:00:05.943Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -470,7 +470,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:06:57.910Z",
+      "validThrough": "2027-03-16T11:00:05.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -505,7 +505,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/pflegefachperson-hf-fh-im-bereich-intermediate-care-imc/d9d8c1f7-ee38-416b-a598-9af75af4337a",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.909Z",
+      "crawledAt": "2026-12-29T11:00:05.942Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -572,42 +572,42 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T23:06:57.909Z",
+      "validThrough": "2027-01-28T11:00:05.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "schulthess-klinik-b48d9868002b",
-      "slug": "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
+      "slug": "addetta-addetto-alle-pulizie-schulthess-klinik-zurich-6baa04",
       "slugByLocale": {
+        "it": "addetta-addetto-alle-pulizie-schulthess-klinik-zurich-6baa04",
+        "en": "employee-employee-cleaning-schulthess-klinik-zurich-6baa04",
         "de": "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich",
-        "it": "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
-        "en": "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich",
-        "fr": "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
+        "fr": "nettoyage-des-employes-schulthess-klinik-zurich-6baa04"
       },
       "company": "Schulthess Klinik",
       "companyKey": "schulthess-klinik",
       "companyDomain": "schulthess-klinik.ch",
       "title": "Mitarbeiterin / Mitarbeiter Reinigung",
       "titleByLocale": {
+        "it": "Addetta / Addetto alle pulizie",
+        "en": "Employee / Employee cleaning",
         "de": "Mitarbeiterin / Mitarbeiter Reinigung",
-        "it": "Mitarbeiterin / Collaboratore/trice Reinigung",
-        "en": "Mitarbeiterin / Mitarbeiter Reinigung",
-        "fr": "Mitarbeiterin / Mitarbeiter Reinigung"
+        "fr": "Nettoyage des employés"
       },
       "description": "Aufgaben:\n• Reinigung von\n\n• Sanitärräumen wie Toiletten, Duschen und Garderoben\n\n• öffentlichen Bereichen\n\n• Büroräumlichkeiten\n\n• Arztpraxen etc\n\n• Einsätze im OP Bereich möglich\n\n• Flexibel einsetzbar von Montag bis Freitag im Abenddienst von 18.00 - 22.30 Uhr\n\n• Wochenendienst an ca 2 Wochenenden pro Monat, von 08.00 - 12.00 Uhr\n\nAnforderungen:\n• Mehrjährige Berufserfahrung in der Reinigung erwünscht\n\n• Erfahrung im Gesundheitswesen von Vorteil\n\n• Hohe Einsatzbereitschaft und Belastbarkeit\n\n• Flexibel, teamfähig, verantwortungsvoll, rasche Auffassungsgabe\n\n• Sehr gute Deutschkenntnisse\n\nWir bieten:\n• Planbarkeit der Arbeitszeiten und Schichten\n\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Bezahlte oder kompensierbare Umkleidezeit (15 Min./Tag / 6.5 Freitage/Jahr)\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
       "descriptionByLocale": {
+        "it": "Compiti:\n• pulizia di\n\n• Strutture sanitarie come servizi igienici, docce e armadi\n\n• Settore pubblico\n\n• Uffici\n\n• Pratiche mediche, ecc.\n\n• Operazioni possibili nell'area OR\n\n• Flessibile da utilizzare dal lunedì al venerdì nel servizio serale dalle 18.00 alle 22.30\n\n• Servizio settimanale su circa 2 fine settimana al mese, dalle 08.00 alle 12.00\n\nRequisiti\n• Diversi anni di esperienza professionale nella pulizia desiderata\n\n• L'esperienza sanitaria è benefica\n\n• Alta disponibilità operativa e resilienza\n\n• Flessibile, capace di lavorare di squadra, responsabile, rapida comprensione\n\n• Molto buona conoscenza del tedesco\n\nOffriamo:\n• Pianificabilità delle ore di lavoro e dei turni\n\n• 40 settimana oraria\n\n• Prestazioni sociali interessanti e numerosi vantaggi\n\n• Tempo di cambio pagato o compensabile (15 min./giorno / 6.5 Venerdì/anno)\n\nLa clinica Schulthess di Zurigo è una delle principali cliniche ortopediche in Europa con oltre 1.100 dipendenti. La nostra preoccupazione centrale è quella di liberare le persone dal loro dolore e ripristinare la loro mobilità. Come clinica specializzata, ci concentriamo su ortopedia chirurgica, neurologia, reumatologia e medicina sportiva. La clinica Schulthess è il centro medico olimpico svizzero.",
+        "en": "Tasks:\n• cleaning of\n\n• Sanitary facilities such as toilets, showers and wardrobes\n\n• Public sector\n\n• Offices\n\n• Medical practices etc.\n\n• Operations possible in the OR area\n\n• Flexible to use from Monday to Friday in the evening service from 18.00 - 22.30\n\n• Weekly service on about 2 weekends per month, from 08.00 - 12.00\n\nRequirements\n• Several years of professional experience in cleaning desired\n\n• Healthcare experience is beneficial\n\n• High operational readiness and resilience\n\n• Flexible, capable of teamwork, responsible, quick comprehension\n\n• Very good knowledge of German\n\nWe offer:\n• Plannability of working hours and shifts\n\n• 40 hourly week\n\n• Attractive social benefits and numerous benefits\n\n• Paid or compensable changing time (15 min./day / 6.5 Fridays/year)\n\nThe Schulthess Clinic in Zurich is one of the leading orthopaedic clinics in Europe with over 1,100 employees. Our central concern is to free people from their pain and restore their mobility. As a specialist clinic, we focus on surgical orthopedics, neurology, rheumatology and sports medicine. Schulthess Clinic is Swiss Olympic Medical Center.",
         "de": "Aufgaben:\n• Reinigung von\n\n• Sanitärräumen wie Toiletten, Duschen und Garderoben\n\n• öffentlichen Bereichen\n\n• Büroräumlichkeiten\n\n• Arztpraxen etc\n\n• Einsätze im OP Bereich möglich\n\n• Flexibel einsetzbar von Montag bis Freitag im Abenddienst von 18.00 - 22.30 Uhr\n\n• Wochenendienst an ca 2 Wochenenden pro Monat, von 08.00 - 12.00 Uhr\n\nAnforderungen:\n• Mehrjährige Berufserfahrung in der Reinigung erwünscht\n\n• Erfahrung im Gesundheitswesen von Vorteil\n\n• Hohe Einsatzbereitschaft und Belastbarkeit\n\n• Flexibel, teamfähig, verantwortungsvoll, rasche Auffassungsgabe\n\n• Sehr gute Deutschkenntnisse\n\nWir bieten:\n• Planbarkeit der Arbeitszeiten und Schichten\n\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Bezahlte oder kompensierbare Umkleidezeit (15 Min./Tag / 6.5 Freitage/Jahr)\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
-        "it": "Aufgaben:\n• Reinigung von\n\n• Sanitärräumen wie Toiletten, Duschen und Garderoben\n\n• öffentlichen Bereichen\n\n• Büroräumlichkeiten\n\n• Arztpraxen etc\n\n• Einsätze im OP Bereich möglich\n\n• Flexibel einsetzbar von Montag bis Freitag im Abenddienst von 18.00 - 22.30 Uhr\n\n• Wochenendienst an ca 2 Wochenenden pro Monat, von 08.00 - 12.00 Uhr\n\nAnforderungen:\n• Mehrjährige Berufserfahrung in der Reinigung erwünscht\n\n• Erfahrung im Gesundheitswesen von Vorteil\n\n• Hohe Einsatzbereitschaft und Belastbarkeit\n\n• Flexibel, teamfähig, verantwortungsvoll, rasche Auffassungsgabe\n\n• Sehr gute Deutschkenntnisse\n\nWir bieten:\n• Planbarkeit der Arbeitszeiten und Schichten\n\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Bezahlte oder kompensierbare Umkleidezeit (15 Min./Tag / 6.5 Freitage/Jahr)\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
-        "en": "Aufgaben:\n• Reinigung von\n\n• Sanitärräumen wie Toiletten, Duschen und Garderoben\n\n• öffentlichen Bereichen\n\n• Büroräumlichkeiten\n\n• Arztpraxen etc\n\n• Einsätze im OP Bereich möglich\n\n• Flexibel einsetzbar von Montag bis Freitag im Abenddienst von 18.00 - 22.30 Uhr\n\n• Wochenendienst an ca 2 Wochenenden pro Monat, von 08.00 - 12.00 Uhr\n\nAnforderungen:\n• Mehrjährige Berufserfahrung in der Reinigung erwünscht\n\n• Erfahrung im Gesundheitswesen von Vorteil\n\n• Hohe Einsatzbereitschaft und Belastbarkeit\n\n• Flexibel, teamfähig, verantwortungsvoll, rasche Auffassungsgabe\n\n• Sehr gute Deutschkenntnisse\n\nWir bieten:\n• Planbarkeit der Arbeitszeiten und Schichten\n\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Bezahlte oder kompensierbare Umkleidezeit (15 Min./Tag / 6.5 Freitage/Jahr)\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
-        "fr": "Aufgaben:\n• Reinigung von\n\n• Sanitärräumen wie Toiletten, Duschen und Garderoben\n\n• öffentlichen Bereichen\n\n• Büroräumlichkeiten\n\n• Arztpraxen etc\n\n• Einsätze im OP Bereich möglich\n\n• Flexibel einsetzbar von Montag bis Freitag im Abenddienst von 18.00 - 22.30 Uhr\n\n• Wochenendienst an ca 2 Wochenenden pro Monat, von 08.00 - 12.00 Uhr\n\nAnforderungen:\n• Mehrjährige Berufserfahrung in der Reinigung erwünscht\n\n• Erfahrung im Gesundheitswesen von Vorteil\n\n• Hohe Einsatzbereitschaft und Belastbarkeit\n\n• Flexibel, teamfähig, verantwortungsvoll, rasche Auffassungsgabe\n\n• Sehr gute Deutschkenntnisse\n\nWir bieten:\n• Planbarkeit der Arbeitszeiten und Schichten\n\n• 40 Stundenwoche\n\n• Attraktive Sozialleistungen und zahlreiche Benefits\n\n• Bezahlte oder kompensierbare Umkleidezeit (15 Min./Tag / 6.5 Freitage/Jahr)\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center."
+        "fr": "Tâches :\n• nettoyage des\n\n• Services sanitaires tels que toilettes, douches et armoires\n\n• Secteur public\n\n• Bureaux\n\n• Pratiques médicales, etc.\n\n• Opérations possibles dans la zone RUP\n\n• Flexible à utiliser du lundi au vendredi en soirée de 18h00 à 22h30\n\n• Service hebdomadaire sur environ 2 week-ends par mois, de 08.00 à 12.00\n\nExigences\n• Plusieurs années d'expérience professionnelle dans le nettoyage souhaité\n\n• L'expérience en soins de santé est bénéfique\n\n• Capacité opérationnelle et résilience élevées\n\n• Flexible, capable de travailler en équipe, responsable, compréhension rapide\n\n• Très bonne connaissance de l'allemand\n\nNous offrons:\n• Plannibilité des heures de travail et des postes\n\n• 40 semaines horaires\n\n• Prestations sociales attractives et nombreuses prestations\n\n• Temps de changement payé ou indemnisable (15 min./jour / 6,5 vendredis/année)\n\nLa clinique Schulthess de Zurich est l'une des principales cliniques orthopédiques en Europe avec plus de 1 100 employés. Notre principale préoccupation est de libérer les gens de leur douleur et de rétablir leur mobilité. En tant que clinique spécialisée, nous nous concentrons sur l'orthopédie chirurgicale, la neurologie, la rhumatologie et la médecine sportive. La clinique Schulthess est le centre médical olympique suisse."
       },
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://job.schulthess-klinik.ch/offene-stellen/mitarbeiterin-mitarbeiter-reinigung/7e90bfa9-02db-44c3-8d5a-2c8a4d4890ba",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.907Z",
+      "crawledAt": "2026-12-29T11:00:05.941Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -626,17 +626,29 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://job.schulthess-klinik.ch/successfactors/EMEA_ROT/SchulthessK/de/apply?id=2161",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
+        "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich",
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
+          "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schulthess-klinik-zurich",
           "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-reinigung-schulthess-klinik-zurich"
-      ],
+      "firstSeenAt": "2026-11-04T09:18:57.392Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -651,9 +663,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:06:57.907Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-04T09:18:57.392Z"
+      "validThrough": "2027-02-02T11:00:05.941Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "schulthess-klinik-5152aec15ec5",
@@ -687,7 +698,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/pflegefachperson-hf-fh-fuer-die-bettenstationen/42e9bd45-980a-4207-a839-215c8029bd9b",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.906Z",
+      "crawledAt": "2026-12-29T11:00:05.940Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -736,7 +747,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:06:57.906Z",
+      "validThrough": "2027-02-03T11:00:05.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -771,7 +782,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/arztsekretaerin-arztsekretaer-schulter-und-ellbogenchirurgie/c1396c3a-542a-4ee7-afa8-ed2d3c876d17",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:06:57.900Z",
+      "crawledAt": "2026-12-29T11:00:05.934Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -829,7 +840,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T23:06:57.900Z",
+      "validThrough": "2027-01-28T11:00:05.934Z",
       "validThroughSource": "last-observed-window"
     },
     {

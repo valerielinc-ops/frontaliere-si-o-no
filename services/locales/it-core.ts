@@ -62,7 +62,7 @@ const translations: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Strumenti',
  'nav.support': 'Aiutaci a Migliorare',
- 'nav.subtitle': 'Analisi Fiscale 2026',
+ 'nav.subtitle': 'Analisi Fiscale',
  
  // Comparator sub-tabs
  'comparators.exchange': 'Cambio Valuta',
@@ -129,7 +129,7 @@ const translations: Record<string, string> = {
  'carCost.importVatBaseNote': 'Inserisci le spese di trasporto o assicurazione note nel campo sopra: aumentano la base IVA. Se non le conosci, lascia 0. L\'UDSC determina i costi e il valore imponibile effettivi.',
  'carCost.movingEffects': 'Il veicolo può beneficiare dell\'esenzione per masserizie di trasloco',
  'carCost.movingEffectsConditions': 'Se trasferisci il domicilio in Svizzera, hai usato personalmente il veicolo per almeno 6 mesi prima del trasloco e continuerai a usarlo dopo l\'importazione. L\'esenzione deve essere confermata dall\'UDSC.',
- 'carCost.disclaimer': 'Stime basate su medie di mercato 2026. I costi effettivi variano per assicuratore, comune e profilo conducente.',
+ 'carCost.disclaimer': 'Stime indicative basate sui valori di riferimento del calcolatore. I costi effettivi variano per assicuratore, comune e profilo del conducente.',
  'carCost.switchPlates': 'Conviene cambiare targhe?',
 
  // PermitCompare
@@ -280,10 +280,10 @@ const translations: Record<string, string> = {
  'salaryCompare.totalProfessions': 'professioni analizzate',
  'salaryCompare.methodology': 'Metodologia e Fonti Dati',
  'salaryCompare.methodologyText1': 'I dati salariali presentati sono basati sulla Rilevazione svizzera della struttura dei salari (LSE) dell\'Ufficio federale di statistica (UST), integrati con dati SECO, portali di lavoro (jobs.ch, Michael Page) e stime di mercato 2024-2025. I salari svizzeri sono specificamente adattati per il Canton Ticino, che presenta mediamente retribuzioni del 10-15% inferiori alla media nazionale.',
- 'salaryCompare.methodologyText2': 'Per l\'Italia, i dati sono tratti da ISTAT, Glassdoor e Indeed, con focus sulle regioni di frontiera (Lombardia, Piemonte, Liguria). I calcoli netti includono le deduzioni sociali svizzere (AVS/AI/IPG 5.3%, AD 1.1%, AINF 0.7%, IJM 0.8%, LPP media), l\'imposta alla fonte ticinese e per l\'Italia IRPEF 2026, addizionali regionali e contributi INPS.',
+ 'salaryCompare.methodologyText2': 'Per l\'Italia, i dati sono tratti da ISTAT, Glassdoor e Indeed, con focus sulle regioni di frontiera (Lombardia, Piemonte, Liguria). I calcoli netti includono le deduzioni sociali svizzere (AVS/AI/IPG 5.3%, AD 1.1%, AINF 0.7%, IJM 0.8%, LPP media), l\'imposta alla fonte ticinese e per l\'Italia IRPEF {year}, addizionali regionali e contributi INPS.',
  'salaryCompare.methodologyText3': 'I range salariali (minimo-mediano-massimo) riflettono la variabilità legata a dimensione dell\'azienda, esperienza specifica, certificazioni e capacità negoziali. La parità di potere d\'acquisto (PPP) è calcolata con fattore 0.65, considerando il costo della vita significativamente più alto in Svizzera rispetto all\'Italia.',
  'salaryCompare.faqTitle': 'Domande Frequenti sugli Stipendi',
- 'salaryCompare.faq1Q': 'Quali sono gli stipendi medi in Ticino nel 2026?',
+ 'salaryCompare.faq1Q': 'Qual è lo stipendio mediano in Ticino?',
  'salaryCompare.faq1A': 'Nel 2024 il salario mediano in Ticino era di CHF 5\'708 lordi al mese per un posto a tempo pieno, contro CHF 7\'024 in tutta la Svizzera: è il più basso tra le grandi regioni (fonte: UST). Le cifre per ruolo di questa pagina sono stime nostre e cambiano con settore, esperienza e contratto.',
  'salaryCompare.faq2Q': 'Quanto guadagna un informatico frontaliere in Svizzera?',
  'salaryCompare.faq2A': 'Secondo le nostre stime uno sviluppatore software in Ticino prende circa CHF 72.000 lordi l\'anno all\'inizio, CHF 95.000 con 3-7 anni di esperienza e CHF 125.000 o più dopo. Il netto cambia molto tra vecchio e nuovo frontaliere: calcolalo con il nostro simulatore.',
@@ -592,7 +592,7 @@ const translations: Record<string, string> = {
  'stats.tabMortgage': 'Mutui',
  'stats.tabFuelPrices': 'Carburanti',
  'stats.tabHealthPremiums': 'Premi Malattia',
- 'healthPremiums.subtitle': 'Confronta i premi dell\'assicurazione malattia per comune in Svizzera: scopri le variazioni cantonali e trova il comune piu conveniente per la tua fascia d\'eta.',
+ 'healthPremiums.subtitle': 'Confronta i premi dell\'assicurazione malattia per comune in Svizzera: scopri le variazioni cantonali e trova il comune più conveniente per la tua fascia d\'età.',
  'stats.jobsObservatory.subtitle': 'Offerte attive in Ticino, stipendi dichiarati negli annunci e stime del portale.',
  'fuelPrices.subtitle': 'Confronta i prezzi campione della benzina nei comuni italiani e nelle stazioni svizzere vicine. Il confronto manuale considera i costi del percorso che inserisci.',
  'fuelPrices.dieselSubtitle': 'Confronta i prezzi campione del diesel nei comuni italiani e nelle stazioni svizzere vicine. Il confronto manuale considera i costi del percorso che inserisci.',
@@ -1840,6 +1840,9 @@ const translations: Record<string, string> = {
  'jobBoard.publishDescription': 'Inseriamo offerte mirate per frontalieri in {canton} con pagina SEO dedicata.',
  'jobBoard.publishCta': 'Richiedi pubblicazione',
  'jobBoard.relatedTitle': 'Annunci correlati',
+ 'jobBoard.similarTop.invite': 'Vuoi ricevere per email altri annunci come questo?',
+ 'jobBoard.similarTop.cta': 'Avvisami per email',
+ 'jobBoard.similarTop.success': 'Fatto: ti scriviamo quando escono annunci simili ✓',
  'jobBoard.relatedArticlesTitle': 'Articoli correlati',
  'jobBoard.allJobsCta': 'Tutte le offerte di lavoro in {canton}',
  'jobBoard.cta.title': 'Sei un\'azienda in {canton}?',
@@ -2383,7 +2386,7 @@ const translations: Record<string, string> = {
  'ral.swissDetails': 'Dettaglio Svizzera',
  'ral.taxableIncome': 'Reddito imponibile',
  'ral.deductions': 'Deduzioni sociali',
- 'ral.disclaimer': 'Calcolo indicativo: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}, IRPEF 2026. Non sostituisce la consulenza fiscale professionale.',
+ 'ral.disclaimer': 'Calcolo indicativo: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}, IRPEF {year}. Non sostituisce la consulenza fiscale professionale.',
 
  // ── Parental Leave ──
  'comparators.parentalLeave': 'Congedo Genitoriale',
@@ -2684,7 +2687,7 @@ const translations: Record<string, string> = {
  'faq.questions.permits.q5': 'Posso passare da Permesso G a Permesso B?',
  'faq.questions.permits.a5': 'Sì, trasferendo la residenza in Svizzera. Comporta cambiamenti fiscali significativi (tassazione ordinaria vs imposta alla fonte).',
  'faq.questions.permits.q6': 'Quanto tempo serve per ottenere il Permesso G?',
- 'faq.questions.permits.a6': 'Generalmente 2-4 settimane dalla richiesta del datore di lavoro. Serve: contratto di lavoro firmato, documento d\'identità valido, foto formato passaporto. Il datore avvia la procedura presso l\'Ufficio della Migrazione del Cantone.',
+ 'faq.questions.permits.a6': 'Il Canton Ticino non indica un tempo di rilascio. La domanda si presenta online, dopo il controllo del documento d’identità in un posto di Gendarmeria; foto e firma si prendono all’appuntamento comunicato per e-mail. Un cittadino UE/AELS può iniziare a lavorare appena la domanda è stata inviata.',
 
  // ── Salary Quiz ──
  'salaryQuiz.badge': 'Quiz Virale',
@@ -3324,7 +3327,7 @@ Regole:
  'jobBoard.salaryRangeFilter.active': 'Filtrato per fascia salariale: CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Rimuovi filtro',
  'results.methodology.title': 'Metodologia di calcolo:',
- 'results.methodology.description': 'Imposta alla fonte: tariffa ufficiale {year} del Canton Ticino (AFC), già all\'80% per i nuovi frontalieri entro 20 km. Contributi sociali {parametersYear}: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% (fonte: UFAS). IRPEF: scaglioni 2026 (Agenzia delle Entrate), con franchigia di 10.000 euro per i nuovi frontalieri.',
+ 'results.methodology.description': 'Imposta alla fonte: tariffa ufficiale {year} del Canton Ticino (AFC), già all\'80% per i nuovi frontalieri entro 20 km. Contributi sociali {parametersYear}: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% (fonte: UFAS). IRPEF: scaglioni {year} (Agenzia delle Entrate), con franchigia di 10.000 euro per i nuovi frontalieri.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Crea card condivisibile',
@@ -3475,7 +3478,7 @@ Regole:
  'seoContent.confronti.check1': 'LAMal: 14 casse malati a confronto, premi UFSP 2027 per adulti da 26 anni residenti in Italia, senza infortuni, da CHF 306.90/mese',
  'seoContent.confronti.check2': 'Tasso di cambio CHF-EUR in tempo reale via API',
  'seoContent.confronti.check3': 'Confronto costo vita tra 50+ città Svizzera e Italia',
- 'seoContent.confronti.check4': 'Oltre 4.000 offerte di lavoro in {canton} aggiornate settimanalmente',
+ 'seoContent.confronti.check4': 'Offerte di lavoro in {canton} aggiornate ogni giorno',
  'seoContent.confronti.check5': 'Comparazione conti bancari e tassi ipotecari per frontalieri',
 
  'seoContent.fisco.title': 'Fisco e Tasse per Frontalieri Svizzera-Italia',
@@ -3495,7 +3498,7 @@ Regole:
  'seoContent.fisco.check5': 'Calcolo del credito d\'imposta e stima dei ristorni del Canton Ticino',
 
  'seoContent.guida.title': 'Guida Completa per Frontalieri Svizzera',
- 'seoContent.guida.subtitle': 'Dalla A alla Z secondo la SEM (Segreteria di Stato della migrazione, 2026): permessi, primo giorno, contratti, glossario e tutto quello che serve per lavorare in Svizzera dall\'Italia.',
+ 'seoContent.guida.subtitle': 'Permessi, primo giorno, contratti e glossario: quello che serve per lavorare in Svizzera abitando in Italia.',
  'seoContent.guida.feature1.title': 'Confronto permessi',
  'seoContent.guida.feature1.desc': 'Permesso G vs B: quale scegliere e perché.',
  'seoContent.guida.feature2.title': 'Primo giorno',
@@ -3535,7 +3538,7 @@ Regole:
  'seoContent.stats.feature3.title': 'Andamento cambio',
  'seoContent.stats.feature3.desc': 'Storico e trend del tasso di cambio CHF-EUR.',
  'seoContent.stats.check1': '79.000 frontalieri quotidiani monitorati (UST, IV trim. 2025)',
- 'seoContent.stats.check2': 'Oltre 4.000 offerte di lavoro in {canton} tracciate ogni settimana',
+ 'seoContent.stats.check2': 'Offerte di lavoro in {canton} contate ogni giorno',
  'seoContent.stats.check3': 'Statistiche salariali per settore e cantone',
  'seoContent.stats.check4': 'Andamento storico cambio CHF-EUR e dati comunità frontaliera',
 
@@ -3625,7 +3628,7 @@ Regole:
  'seo.whatif.description': 'Simulatore what-if per frontalieri: scopri come cambiano imposta alla fonte e netto al variare di stipendio, figli, stato civile e comune di residenza.',
  'seo.ral.description': 'Confronta la RAL netta tra Svizzera e Italia per frontalieri: imposta alla fonte, IRPEF, contributi AVS e INPS messi a confronto in una simulazione 2026.',
  'seo.bonus.description': 'Come viene tassato il bonus dei frontalieri tra Svizzera e Italia: calcolo dell\'imposta alla fonte, dichiarazione in Italia ed effetto sul netto annuale.',
- 'seo.parentalLeave.description': 'Congedo maternità e paternità per frontalieri: IPG svizzera (14 settimane, 80%) e indennità INPS italiana a confronto, con importi, durata e documenti.',
+ 'seo.parentalLeave.description': 'Congedo maternità e paternità per frontalieri: calcola l’indennità svizzera (80%, massimo 220 franchi al giorno) e guarda quando c’entra l’INPS.',
  'seo.salaryQuiz.description': 'Quiz interattivo per frontalieri: scopri quanto guadagneresti in Svizzera con una stima del netto basata su professione, esperienza e settore. Gratis.',
  'seo.jobs.description': 'Confronta fino a 4 offerte di lavoro in Svizzera per frontalieri: netto reale al netto di tasse, trasporti, tempo di viaggio, home office e benefit aziendali.',
  'seo.taxReturnItalia.description': 'Dichiarazione dei redditi in Italia per frontalieri: Modello 730 e Redditi PF, franchigia di 10.000 euro, credito d\'imposta e scadenze fiscali 2026.',

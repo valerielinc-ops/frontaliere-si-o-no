@@ -1,7 +1,7 @@
 [
   {
     "id": "vz-vermoegenszentrum-de4b484accde",
-    "slug": "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich",
+    "slug": "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich-b370df05",
     "title": "Assistant im Bereich Ehe-/Erbrecht",
     "titleByLocale": {
       "it": "Assistente nel diritto matrimoniale/ereditario",
@@ -27,16 +27,13 @@
     "expiredAt": "2026-12-26T09:18:44.958Z",
     "previousSlugsByLocale": {
       "it": [
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a",
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch"
+        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a"
       ],
       "en": [
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a",
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch"
+        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a"
       ],
       "fr": [
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a",
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch"
+        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a"
       ]
     },
     "postalCode": "8001",
@@ -50,20 +47,21 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich",
-        "path": "/cerca-lavoro-ticino/assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich",
+        "slug": "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich-b370df05",
+        "path": "/cerca-lavoro-ticino/assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich-b370df05",
         "canton": "TI"
       },
       {
         "locale": "de",
-        "slug": "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich",
-        "path": "/de/jobs-in-zurich/assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich",
+        "slug": "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich-b370df05",
+        "path": "/de/jobs-in-zurich/assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich-b370df05",
         "canton": "ZH"
       }
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a": "ZH"
+        "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a": "ZH",
+        "assistant-im-bereich-ehe-erbrecht-vz-vermogenszentrum-zurich-b370df05": "ZH"
       },
       "en": {
         "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a": "ZH"
@@ -74,10 +72,7 @@
       "fr": {
         "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch-dca8f22a": "ZH"
       }
-    },
-    "previousSlugs": [
-      "assistant-im-bereich-ehe-erbrecht-vz-vermoegenszentrum-ch"
-    ]
+    }
   },
   {
     "id": "vz-vermoegenszentrum-d1a62b5effff",
@@ -182,7 +177,8 @@
       ],
       "fr": [
         "einstieg-ins-financial-consulting-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {

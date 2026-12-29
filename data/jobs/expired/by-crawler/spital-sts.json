@@ -1216,7 +1216,7 @@
     "slugByLocale": {
       "it": "infermiere-a-diplomato-a-in-gastroenterologia-spital-sts-thun",
       "en": "diploma-nurse-gastroenterology-spital-sts-thun",
-      "de": "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun",
+      "de": "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a",
       "fr": "infirmier-iere-diplome-e-en-gastroenterologie-spital-sts-thun"
     },
     "sector": "Sanità / Ospedali",
@@ -1230,13 +1230,16 @@
     "previousSlugsByLocale": {
       "it": [
         "infermiera-diplomata-infermiere-diplomato-in-gastroenterologia-spital-sts-thun",
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a",
         "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun"
       ],
       "en": [
-        "diploma-qualified-nursing-specialist-in-gastroenterology-spital-sts-thun"
+        "diploma-qualified-nursing-specialist-in-gastroenterology-spital-sts-thun",
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a"
       ],
       "fr": [
-        "infirmier-infirmiere-diplome-e-en-gastroenterologie-spital-sts-thun"
+        "infirmier-infirmiere-diplome-e-en-gastroenterologie-spital-sts-thun",
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a"
       ]
     },
     "postalCode": "3600",
@@ -1251,13 +1254,18 @@
     "previousSlugCantonByLocale": {
       "it": {
         "infermiera-diplomata-infermiere-diplomato-in-gastroenterologia-spital-sts-thun": "BE",
-        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun": "BE"
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a": "BE"
       },
       "en": {
-        "diploma-qualified-nursing-specialist-in-gastroenterology-spital-sts-thun": "BE"
+        "diploma-qualified-nursing-specialist-in-gastroenterology-spital-sts-thun": "BE",
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a": "BE"
       },
       "fr": {
-        "infirmier-infirmiere-diplome-e-en-gastroenterologie-spital-sts-thun": "BE"
+        "infirmier-infirmiere-diplome-e-en-gastroenterologie-spital-sts-thun": "BE",
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a": "BE"
+      },
+      "de": {
+        "dipl-pflegefachfrau-mann-gastroenterologie-spital-sts-thun-1335b50a": "BE"
       }
     }
   },

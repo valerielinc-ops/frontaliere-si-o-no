@@ -112,13 +112,13 @@ export interface ComparisonsHubCopy {
 // ─────────────────────────────────────────────────────────────────
 
 const IT: ComparisonsHubCopy = {
-  title: 'Confronti Svizzera-Italia per frontalieri 2026',
+  title: 'Confronti Svizzera-Italia per frontalieri',
   description:
-    'Confronti dettagliati Svizzera vs Italia per frontalieri: stipendi per settore, tassazione, LAMal vs SSN, contributi sociali, costo della vita. Dati 2026 con fonti ufficiali.',
-  h1: 'Confronti Svizzera vs Italia per frontalieri (2026)',
+    'Confronti dettagliati Svizzera vs Italia per frontalieri: stipendi per settore, tassazione, LAMal vs SSN, contributi sociali, costo della vita. Le tabelle indicano fonti e periodi di riferimento.',
+  h1: 'Confronti Svizzera vs Italia per frontalieri',
   heroTitle: 'Confronti Svizzera vs Italia',
   heroSubtitle:
-    'Tabelle dense con dati 2026 su stipendi, tasse, LAMal, contributi e costo della vita — una sola pagina, tutte le fonti ufficiali.',
+    'Tabelle su stipendi, tasse, LAMal, contributi e costo della vita con fonti e periodi di riferimento.',
   updatedLabel: 'Aggiornato',
   tldrTitle: 'In sintesi',
   tldrParagraphs: [
@@ -157,7 +157,7 @@ const IT: ComparisonsHubCopy = {
   tHealthFooter:
     "Fonte: [UFSP/Priminfo](https://www.priminfo.admin.ch/it/praemien). Calcolo della mediana delle tariffe osservate per assicuratore e regione: adulti da 26 anni, modello standard, franchigia CHF 300, senza infortuni. Importi arrotondati; non è una media ponderata per assicurati né un preventivo personale.",
   tHealthContext:
-    "Per chi risiede in Italia valgono i premi UE del Paese di domicilio, non questa tabella cantonale. Il diritto di opzione SSN richiede, per gli aventi diritto, domanda formale al Cantone di lavoro entro tre mesi. Il contributo sanitario delle categorie previste dalla legge 213/2023 è distinto dai premi LAMal e dall’iscrizione volontaria SSN: 3–6% del salario netto svizzero, minimo 30 e massimo 200 EUR per mese lavorato, versati alla Regione secondo i provvedimenti applicabili. Verificare requisiti, aliquota e scadenze. [Decreto 14 novembre 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
+    "Per chi risiede in Italia valgono i premi UE del Paese di domicilio, non questa tabella cantonale. Il diritto di opzione SSN richiede, per gli aventi diritto, domanda formale al Cantone di lavoro entro tre mesi. Il contributo sanitario delle categorie previste dalla legge 213/2023 è distinto dai premi LAMal e dall’iscrizione volontaria SSN: dal 1° gennaio 2027 un importo fisso di 30–150 EUR al mese deciso dalla Regione, al posto del 3–6% del salario netto svizzero (30–200 EUR al mese) previsto per il 2026. Si versa quando la Regione pubblica il provvedimento: verificare requisiti, importo e scadenze. [Decreto 14 novembre 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
 
   tBenefitsCaption: 'Tabella 4 — Prestazioni sociali obbligatorie: CH (AVS/LPP/AD/LAINF) vs IT (INPS/INAIL)',
   tBenefitsColArea: 'Prestazione',
@@ -222,7 +222,7 @@ const IT: ComparisonsHubCopy = {
         "Il rientro in Italia prima del pensionamento non rende automaticamente prelevabile tutto il 2° pilastro. In caso di assicurazione obbligatoria italiana per vecchiaia, invalidità e superstiti, la parte LPP obbligatoria resta vincolata in Svizzera. La parte sovraobbligatoria segue regole distinte: la cassa pensione verifica le condizioni del pagamento. Non è un divieto generale delle prestazioni al pensionamento. [Fonte: AVS/AI, Lasciare la Svizzera](https://www.ahv-iv.ch/p/880.i).",
     },
     {
-      question: 'Come si calcola il prelievo fiscale totale del nuovo frontaliere 2026?',
+      question: 'Come si calcola il prelievo fiscale totale di un nuovo frontaliere?',
       answer: `Individua lo status fiscale e applica la tariffa alla fonte svizzera al profilo familiare e reddituale. Per i nuovi frontalieri qualificati calcola poi IRPEF e addizionali italiane considerando deduzioni e franchigia se spettanti, e sottrai il credito applicabile per l’imposta svizzera. Considera anche contributi e costi personali prima di confrontare il netto. Usa il simulatore con tutti i parametri del tuo caso.`,
     },
   ],
@@ -237,13 +237,13 @@ const IT: ComparisonsHubCopy = {
 // ─────────────────────────────────────────────────────────────────
 
 const EN: ComparisonsHubCopy = {
-  title: 'Switzerland vs Italy: cross-border worker comparison tables 2026',
+  title: 'Switzerland vs Italy: cross-border worker comparison tables',
   description:
-    'Dense 2026 comparison tables for Italian cross-border workers in Switzerland: sector salaries, tax burden, LAMal vs Italian NHS, social contributions, cost of living. Official sources cited inline.',
-  h1: 'Switzerland vs Italy: cross-border worker comparisons (2026)',
+    'Comparison tables for Italian cross-border workers in Switzerland: sector salaries, tax burden, LAMal vs Italian NHS, social contributions, cost of living. Sources and reference periods are listed in the tables.',
+  h1: 'Switzerland vs Italy: cross-border worker comparisons',
   heroTitle: 'Switzerland vs Italy comparisons',
   heroSubtitle:
-    'Compact 2026 tables on salaries, taxes, LAMal, social benefits and cost of living — one page, every source cited.',
+    'Compare salaries, taxes, LAMal, social benefits and cost of living with sources and reference periods for the data.',
   updatedLabel: 'Updated',
   tldrTitle: 'TL;DR',
   tldrParagraphs: [
@@ -282,7 +282,7 @@ const EN: ComparisonsHubCopy = {
   tHealthFooter:
     "Source: [FOPH/Priminfo](https://www.priminfo.admin.ch/de/praemien). Median of observed insurer/region tariffs: adults aged 26+, standard model, CHF 300 deductible, without accident cover. Rounded amounts; neither an insured-population weighted average nor a personal quote.",
   tHealthContext:
-    "Italian residents use country-of-residence EU premiums, not this canton table. Eligible workers opting for the SSN must formally request exemption from their canton of employment within three months. The health contribution for the categories covered by Law 213/2023 differs from LAMal premiums and voluntary SSN registration: 3–6% of net Swiss salary, EUR 30–200 per worked month, paid to the Region under applicable measures. Check eligibility, rate and deadlines. [Decree of 14 November 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
+    "Italian residents use country-of-residence EU premiums, not this canton table. Eligible workers opting for the SSN must formally request exemption from their canton of employment within three months. The health contribution for the categories covered by Law 213/2023 differs from LAMal premiums and voluntary SSN registration: from 1 January 2027 a fixed EUR 30–150 a month set by the Region, replacing the 3–6% of net Swiss salary (EUR 30–200 a month) provided for 2026. It is due once the Region publishes its measure: check eligibility, amount and deadlines. [Decree of 14 November 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
 
   tBenefitsCaption: 'Table 4 — Mandatory social benefits: CH (AVS/LPP/AD/LAINF) vs IT (INPS/INAIL)',
   tBenefitsColArea: 'Benefit',
@@ -347,7 +347,7 @@ const EN: ComparisonsHubCopy = {
         "Returning to Italy before retirement does not automatically make the entire occupational pension withdrawable. If compulsory Italian old-age, disability and survivors insurance applies, the mandatory pension portion remains vested in Switzerland. The extra-mandatory portion follows separate rules: the pension fund checks the payment conditions. This is not a general restriction on normal retirement benefits. [Source: OASI/DI, Leaving Switzerland](https://www.ahv-iv.ch/p/880.i).",
     },
     {
-      question: 'How do I compute the total tax burden of a 2026 new cross-border worker?',
+      question: 'How do I compute the total tax burden as a new cross-border worker?',
       answer: `Identify fiscal status and apply the Swiss withholding tariff for the income and family profile. For qualifying new cross-border workers, then calculate Italian IRPEF and local surcharges, allowing applicable deductions and allowances, and subtract the permitted Swiss-tax credit. Include contributions and personal costs before comparing net income. Use the calculator with all individual inputs.`,
     },
   ],
@@ -362,13 +362,13 @@ const EN: ComparisonsHubCopy = {
 // ─────────────────────────────────────────────────────────────────
 
 const DE: ComparisonsHubCopy = {
-  title: 'Schweiz vs Italien: Vergleichstabellen für Grenzgänger 2026',
+  title: 'Schweiz vs Italien: Vergleichstabellen für Grenzgänger',
   description:
-    'Kompakte 2026-Vergleichstabellen für italienische Grenzgänger in der Schweiz: Branchenlöhne, Steuerlast, KVG vs italienisches Gesundheitssystem, Sozialabgaben, Lebenshaltungskosten. Quellen inline zitiert.',
-  h1: 'Schweiz vs Italien: Grenzgänger-Vergleiche (2026)',
+    'Vergleichstabellen für italienische Grenzgänger in der Schweiz: Branchenlöhne, Steuerlast, KVG vs italienisches Gesundheitssystem, Sozialabgaben, Lebenshaltungskosten. Quellen und Bezugszeiträume stehen in den Tabellen.',
+  h1: 'Schweiz vs Italien: Grenzgänger-Vergleiche',
   heroTitle: 'Vergleich Schweiz vs Italien',
   heroSubtitle:
-    'Kompakte 2026-Tabellen zu Löhnen, Steuern, KVG, Sozialleistungen und Lebenshaltungskosten — eine Seite, alle Quellen.',
+    'Tabellen zu Löhnen, Steuern, KVG, Sozialleistungen und Lebenshaltungskosten mit Quellen und Bezugszeiträumen.',
   updatedLabel: 'Aktualisiert',
   tldrTitle: 'Zusammenfassung',
   tldrParagraphs: [
@@ -407,7 +407,7 @@ const DE: ComparisonsHubCopy = {
   tHealthFooter:
     "Quelle: [BAG/Priminfo](https://www.priminfo.admin.ch/de/praemien). Median beobachteter Versicherer-/Regionstarife: Erwachsene ab 26, Standardmodell, Franchise CHF 300, ohne Unfall. Gerundete Beträge; kein nach Versicherten gewichteter Durchschnitt und keine persönliche Offerte.",
   tHealthContext:
-    "Bei Wohnsitz in Italien gelten EU-Prämien des Wohnsitzlands, nicht diese Kantonstabelle. Berechtigte müssen die SSN-Option binnen drei Monaten formell beim Arbeitskanton beantragen. Der Gesundheitsbeitrag für Kategorien nach Gesetz 213/2023 ist von KVG-Prämien und freiwilliger SSN-Einschreibung zu unterscheiden: 3–6% des Schweizer Nettolohns, 30–200 EUR je gearbeitetem Monat, gemäss regionalen Bestimmungen an die Region bezahlt. Voraussetzungen, Satz und Fristen prüfen. [Dekret vom 14. November 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
+    "Bei Wohnsitz in Italien gelten EU-Prämien des Wohnsitzlands, nicht diese Kantonstabelle. Berechtigte müssen die SSN-Option binnen drei Monaten formell beim Arbeitskanton beantragen. Der Gesundheitsbeitrag für Kategorien nach Gesetz 213/2023 ist von KVG-Prämien und freiwilliger SSN-Einschreibung zu unterscheiden: ab dem 1. Januar 2027 ein fester Betrag von 30–150 EUR pro Monat, den die Region festlegt, statt der für 2026 vorgesehenen 3–6% des Schweizer Nettolohns (30–200 EUR pro Monat). Geschuldet ist er erst mit dem Beschluss der Region: Voraussetzungen, Betrag und Fristen prüfen. [Dekret vom 14. November 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
 
   tBenefitsCaption: 'Tabelle 4 — Obligatorische Sozialleistungen: CH (AHV/BVG/ALV/UVG) vs IT (INPS/INAIL)',
   tBenefitsColArea: 'Leistung',
@@ -472,7 +472,7 @@ const DE: ComparisonsHubCopy = {
         "Die Rückkehr nach Italien vor der Pensionierung ermöglicht nicht automatisch den Bezug des gesamten BVG-Guthabens. Bei obligatorischer Versicherung für Alter, Invalidität und Hinterlassene in Italien bleibt der obligatorische Anteil in der Schweiz gebunden. Für den überobligatorischen Anteil gelten andere Regeln; die Pensionskasse prüft die Auszahlungsvoraussetzungen. Das ist kein allgemeines Verbot regulärer Altersleistungen. [Quelle: AHV/IV, Die Schweiz verlassen](https://www.ahv-iv.ch/p/880.i).",
     },
     {
-      question: 'Wie berechne ich die Gesamtsteuerlast eines neuen Grenzgängers 2026?',
+      question: 'Wie berechne ich die Gesamtsteuerlast als neuer Grenzgänger?',
       answer: `Bestimmen Sie den steuerlichen Status und wenden Sie den Schweizer Quellensteuertarif auf Einkommen und Familienprofil an. Bei qualifizierten neuen Grenzgängern berechnen Sie danach italienische IRPEF und Zuschläge mit anwendbaren Abzügen und Freibeträgen sowie der zulässigen Anrechnung der Schweizer Steuer. Berücksichtigen Sie Beiträge und persönliche Kosten vor dem Nettovergleich. Nutzen Sie den Rechner mit allen individuellen Angaben.`,
     },
   ],
@@ -487,13 +487,13 @@ const DE: ComparisonsHubCopy = {
 // ─────────────────────────────────────────────────────────────────
 
 const FR: ComparisonsHubCopy = {
-  title: 'Suisse vs Italie : tableaux de comparaison frontaliers 2026',
+  title: 'Suisse vs Italie : tableaux de comparaison pour les frontaliers',
   description:
-    'Tableaux compacts 2026 pour les frontaliers italiens en Suisse : salaires par secteur, pression fiscale, LAMal vs SSN italien, cotisations sociales, coût de la vie. Sources officielles citées inline.',
-  h1: 'Suisse vs Italie : comparaisons frontalières (2026)',
+    'Tableaux comparatifs pour les frontaliers italiens en Suisse : salaires par secteur, pression fiscale, LAMal vs SSN italien, cotisations sociales, coût de la vie. Les tableaux précisent les sources et les périodes de référence.',
+  h1: 'Suisse vs Italie : comparaisons frontalières',
   heroTitle: 'Comparaisons Suisse vs Italie',
   heroSubtitle:
-    'Tableaux compacts 2026 sur salaires, impôts, LAMal, prestations sociales et coût de la vie — une seule page, toutes les sources.',
+    'Tableaux sur les salaires, les impôts, la LAMal, les prestations sociales et le coût de la vie, avec sources et périodes de référence.',
   updatedLabel: 'Mis à jour',
   tldrTitle: 'Résumé',
   tldrParagraphs: [
@@ -532,7 +532,7 @@ const FR: ComparisonsHubCopy = {
   tHealthFooter:
     "Source : [OFSP/Priminfo](https://www.priminfo.admin.ch/fr/praemien). Médiane des tarifs observés par assureur et région : adultes dès 26 ans, modèle standard, franchise CHF 300, sans accidents. Montants arrondis ; ni moyenne pondérée par assurés ni devis personnel.",
   tHealthContext:
-    "Les résidents italiens utilisent les primes UE du pays de domicile, et non ce tableau cantonal. Les ayants droit choisissant le SSN doivent demander formellement une exemption au canton de travail dans les trois mois. La contribution des catégories visées par la loi 213/2023 se distingue des primes LAMal et de l’inscription volontaire au SSN : 3–6% du salaire suisse net, 30–200 EUR par mois travaillé, versés à la Région selon les mesures applicables. Vérifier conditions, taux et délais. [Décret du 14 novembre 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
+    "Les résidents italiens utilisent les primes UE du pays de domicile, et non ce tableau cantonal. Les ayants droit choisissant le SSN doivent demander formellement une exemption au canton de travail dans les trois mois. La contribution des catégories visées par la loi 213/2023 se distingue des primes LAMal et de l’inscription volontaire au SSN : dès le 1er janvier 2027, un montant fixe de 30–150 EUR par mois décidé par la Région, à la place des 3–6% du salaire suisse net (30–200 EUR par mois) prévus pour 2026. Elle est due lorsque la Région publie sa décision : vérifier conditions, montant et délais. [Décret du 14 novembre 2025](https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg).",
 
   tBenefitsCaption: 'Tableau 4 — Prestations sociales obligatoires : CH (AVS/LPP/AC/LAA) vs IT (INPS/INAIL)',
   tBenefitsColArea: 'Prestation',
@@ -597,7 +597,7 @@ const FR: ComparisonsHubCopy = {
         "Le retour en Italie avant la retraite ne permet pas automatiquement de retirer tout le 2e pilier. En cas d’assurance obligatoire en Italie pour la vieillesse, l’invalidité et les survivants, la part LPP obligatoire reste liée en Suisse. La part surobligatoire suit des règles distinctes : la caisse de pension vérifie les conditions du paiement. Ce n’est pas une interdiction générale des prestations normales de retraite. [Source : AVS/AI, Quitter la Suisse](https://www.ahv-iv.ch/p/880.i).",
     },
     {
-      question: 'Comment calculer la pression totale d\'un nouveau frontalier 2026 ?',
+      question: 'Comment calculer la charge fiscale totale d’un nouveau frontalier ?',
       answer: `Déterminez le statut fiscal et appliquez le barème suisse à la source au revenu et au profil familial. Pour les nouveaux frontaliers qualifiés, calculez ensuite IRPEF et surtaxes italiennes avec déductions et franchise applicables, puis soustrayez le crédit autorisé pour l’impôt suisse. Intégrez cotisations et frais personnels avant de comparer le net. Utilisez le simulateur avec tous les paramètres individuels.`,
     },
   ],

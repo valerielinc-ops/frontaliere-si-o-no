@@ -3,6 +3,7 @@ import { JSDOM } from 'jsdom';
 import { inferAnyCanton, isTargetSwissLocation } from './target-swiss-locations.mjs';
 import { isTargetCanton } from './crawler-location-config.mjs';
 import { isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
+import { functionWordLanguage, leadingFunctionWordLanguage } from './function-word-language.mjs';
 import { fetchIdentifiedPostingPublication, identifiedPostingPublication } from './identified-posting-publication.mjs';
 
 /** Read only the title-matched employer date from a TSMG Lever detail page. */
@@ -141,42 +142,62 @@ export function localizeTsmgTitle(title = '', locale = 'en') {
   if (locale === 'fr') {
     return raw
       .replace(/^AI Speech Tester/i, 'Testeur vocal IA')
-      .replace(/^Driver\/Data Collector/i, 'Chauffeur / Collecteur de donnees')
-      .replace(/^Driver \/ Data Collector/i, 'Chauffeur / Collecteur de donnees');
+      .replace(/^Driver\/Data Collector/i, 'Chauffeur / Collecteur de données')
+      .replace(/^Driver \/ Data Collector/i, 'Chauffeur / Collecteur de données');
   }
   return raw;
+}
+
+/** The texts the employer wrote in Lever, without our intro and headings. */
+function leverTexts(job = {}) {
+  return {
+    descriptionPlain: normalizeSpace(job.descriptionPlain || stripHtml(job.description || '')),
+    openingPlain: normalizeSpace(job.openingPlain || stripHtml(job.opening || '')),
+    listSections: (Array.isArray(job.lists) ? job.lists : []).map(sectionToMarkdown).filter(Boolean),
+    additionalPlain: normalizeSpace(job.additionalPlain || stripHtml(job.additional || '')),
+  };
+}
+
+/**
+ * The language a posting is written in. Lever declares none, and the title says
+ * nothing about it: German and French ads carry an English role title. A body
+ * `functionWordLanguage` abstains on goes by the language that leads in it. English,
+ * the language of most postings, is left for a text with no leading language.
+ *
+ * @param {object} job Lever posting
+ * @returns {'it'|'en'|'de'|'fr'}
+ */
+export function resolveTsmgAdLanguage(job = {}) {
+  const { descriptionPlain, openingPlain, listSections, additionalPlain } = leverTexts(job);
+  const text = [descriptionPlain, openingPlain, ...listSections, additionalPlain].join('\n');
+  return functionWordLanguage(text) || leadingFunctionWordLanguage(text) || 'en';
 }
 
 export function buildTsmgDescription(job = {}, locale = 'en') {
   const title = localizeTsmgTitle(job.text || '', locale);
   const location = normalizeSpace(job?.categories?.location || '');
   const introByLocale = {
-    it: `TSMG cerca ${title} per attivita operative sul territorio in ${location}. Di seguito trovi il testo integrale dell'annuncio Lever, con responsabilita, requisiti e dettagli pratici del progetto.`,
+    it: `TSMG cerca ${title} per attività operative sul territorio in ${location}. Di seguito trovi il testo integrale dell'annuncio Lever, con responsabilità, requisiti e dettagli pratici del progetto.`,
     en: `TSMG is hiring ${title} for field operations in ${location}. Below is the full Lever job description with responsibilities, requirements and practical project details.`,
-    de: `TSMG sucht ${title} fur operative Einsatze in ${location}. Unten findest du die vollstandige Lever-Stellenbeschreibung mit Aufgaben, Anforderungen und Projektinformationen.`,
-    fr: `TSMG recrute ${title} pour des activites terrain a ${location}. Ci-dessous tu trouves la description complete Lever avec responsabilites, exigences et details pratiques du projet.`,
+    de: `TSMG sucht ${title} für operative Einsätze in ${location}. Unten findest du die vollständige Lever-Stellenbeschreibung mit Aufgaben, Anforderungen und Projektinformationen.`,
+    fr: `TSMG recrute ${title} pour des activités de terrain à ${location}. Ci-dessous tu trouves la description complète publiée sur Lever, avec responsabilités, exigences et détails pratiques du projet.`,
   };
 
   const sections = [];
-  const descriptionPlain = normalizeSpace(job.descriptionPlain || stripHtml(job.description || ''));
-  const openingPlain = normalizeSpace(job.openingPlain || stripHtml(job.opening || ''));
-  const additionalPlain = normalizeSpace(job.additionalPlain || stripHtml(job.additional || ''));
+  const { descriptionPlain, openingPlain, listSections, additionalPlain } = leverTexts(job);
   const projectOverviewHeading =
     locale === 'it'
       ? 'Panoramica del progetto'
       : locale === 'de'
-        ? 'Projektuberblick'
+        ? 'Projektüberblick'
         : locale === 'fr'
           ? "Vue d'ensemble du projet"
           : 'Project overview';
   if (descriptionPlain) sections.push(descriptionPlain);
   if (openingPlain) sections.push(`## ${projectOverviewHeading}\n\n${openingPlain}`);
-  for (const section of Array.isArray(job.lists) ? job.lists : []) {
-    const md = sectionToMarkdown(section);
-    if (md) sections.push(md);
-  }
+  sections.push(...listSections);
   if (additionalPlain) {
-    const label = locale === 'it' ? 'Informazioni aggiuntive' : locale === 'de' ? 'Zusatzliche Informationen' : locale === 'fr' ? 'Informations complementaires' : 'Additional information';
+    const label = locale === 'it' ? 'Informazioni aggiuntive' : locale === 'de' ? 'Zusätzliche Informationen' : locale === 'fr' ? 'Informations complémentaires' : 'Additional information';
     sections.push(`## ${label}\n\n${additionalPlain}`);
   }
   return [introByLocale[locale] || introByLocale.en, ...sections].filter(Boolean).join('\n\n').trim();

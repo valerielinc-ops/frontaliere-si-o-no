@@ -1,0 +1,26 @@
+{
+  "companyKey": "habisreutinger-swiss",
+  "companyName": "Habisreutinger Gebäudehülle GmbH",
+  "companyHost": "habisreutinger.swiss",
+  "verifiedEmployerDomain": "habisreutinger.swiss",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.habisreutinger.swiss/karriere/arbeitgeber"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Spengler EFZ (m/w/d)",
+    "Dachdecker EFZ (m/w/d)",
+    "Zimmermann EFZ (m/w/d)",
+    "Bauleiter / Bauführer (m/w/d)"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-29T14:53:32.876Z",
+  "candidateKey": "habisreutinger-gebaudehulle@huttwil"
+}

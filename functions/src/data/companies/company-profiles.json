@@ -1,266 +1,346 @@
 {
   "_meta": {
-    "purpose": "Per-company enrichment data for company landing pages (Phase 3B). Used by build-plugins/jobsSeoPagesPlugin.ts to add a 'company-profile' prose section above the job list when the company has 3+ active jobs. Companies absent from this map fall back to the generic enrichment derived from job data. Keys are canonical company slugs (output of canonicalCompanySlugBuild).",
-    "schemaVersion": 1
+    "purpose": "Verified employer facts for the company pages (build-plugins/shared/companyProfileFacts.ts) and for the background of assisted applications (functions/src/services/companyResearchService.js). The copy under functions/src/data/companies/ must stay identical.",
+    "rules": "Only facts read in the listed sources; no staff figure without its scope and year (or approx for an undated page); remove an employer that no longer exists. pageSlugs: other company-page slugs of the same employer.",
+    "checkedOn": "2026-12-29",
+    "schemaVersion": 2
   },
   "eoc": {
     "name": "Ente Ospedaliero Cantonale",
-    "founded": 2003,
-    "size": "5500+",
-    "sector": "Sanita pubblica",
+    "pageSlugs": [
+      "eoc-ente-ospedaliero-cantonale"
+    ],
+    "founded": 1982,
+    "sector": "Sanità pubblica",
+    "sectorFamily": "health",
+    "nogaDivision": "86",
+    "employees": {
+      "value": 6845,
+      "scope": "company",
+      "year": 2025
+    },
     "headquarters": "Bellinzona",
     "description": {
-      "it": "Ente Ospedaliero Cantonale (EOC) e la rete ospedaliera pubblica del Canton Ticino, che riunisce sette ospedali multisito tra cui Lugano, Bellinzona, Locarno e Mendrisio. Con oltre 5.500 collaboratori e' il principale datore di lavoro sanitario del Cantone, fortemente orientato all'assunzione di frontalieri qualificati per cure infermieristiche, medicina, riabilitazione e servizi tecnici.",
-      "en": "The Cantonal Hospital Authority (EOC) is the public hospital network of Canton Ticino, grouping seven multi-site hospitals including Lugano, Bellinzona, Locarno and Mendrisio. With over 5,500 staff it is the Canton's largest healthcare employer and actively hires qualified cross-border workers for nursing, medical, rehabilitation and technical roles.",
-      "de": "Die Kantonsspitalbehoerde (EOC) ist das oeffentliche Spitalnetz des Kantons Tessin und umfasst sieben Mehrstandortspitaeler in Lugano, Bellinzona, Locarno und Mendrisio. Mit ueber 5.500 Mitarbeitenden ist sie der groesste Gesundheitsarbeitgeber des Kantons und stellt aktiv qualifizierte Grenzgaenger in Pflege, Medizin, Reha und Technik ein.",
-      "fr": "L'Autorite hospitaliere cantonale (EOC) est le reseau hospitalier public du Canton du Tessin, regroupant sept hopitaux multi-sites a Lugano, Bellinzona, Locarno et Mendrisio. Avec plus de 5.500 collaborateurs, c'est le plus grand employeur de sante du Canton et il recrute activement des frontaliers qualifies en soins, medecine, reeducation et technique."
-    }
+      "it": "L’Ente Ospedaliero Cantonale (EOC) gestisce la rete ospedaliera pubblica del Ticino: gli ospedali regionali di Lugano, di Bellinzona e Valli, di Mendrisio e di Locarno, le cliniche di riabilitazione di Faido e Novaggio e l’Istituto Cardiocentro Ticino. È un’azienda cantonale di diritto pubblico, istituita nel 1982.",
+      "en": "Ente Ospedaliero Cantonale (EOC) runs the public hospital network of Ticino: the regional hospitals of Lugano, Bellinzona e Valli, Mendrisio and Locarno, the rehabilitation clinics in Faido and Novaggio and the Istituto Cardiocentro Ticino. It is a cantonal body under public law, set up in 1982.",
+      "de": "Der Ente Ospedaliero Cantonale (EOC) betreibt das öffentliche Spitalnetz des Tessins: die Regionalspitäler Lugano, Bellinzona e Valli, Mendrisio und Locarno, die Rehabilitationskliniken in Faido und Novaggio und das Istituto Cardiocentro Ticino. Er ist ein kantonaler Betrieb des öffentlichen Rechts und wurde 1982 gegründet.",
+      "fr": "L’Ente Ospedaliero Cantonale (EOC) gère le réseau hospitalier public du Tessin : les hôpitaux régionaux de Lugano, de Bellinzona e Valli, de Mendrisio et de Locarno, les cliniques de réadaptation de Faido et de Novaggio et l’Istituto Cardiocentro Ticino. C’est un établissement cantonal de droit public, créé en 1982."
+    },
+    "sources": [
+      "https://www.eoc.ch/dam/jcr:efe6d920-72ee-42b1-8675-8331a7906fe5/RA2025_DEF_WEB.pdf",
+      "https://www.eoc.ch/en/who-we-are/ente-ospedaliero-cantonale/history.html"
+    ]
   },
   "lidl": {
     "name": "Lidl Svizzera",
-    "founded": 2009,
-    "size": "4500+",
-    "sector": "Grande distribuzione",
+    "founded": 2003,
+    "sector": "Commercio al dettaglio",
+    "sectorFamily": "retail",
+    "nogaDivision": "47",
+    "employees": {
+      "value": 5000,
+      "scope": "switzerland",
+      "approx": true
+    },
     "headquarters": "Weinfelden",
     "description": {
-      "it": "Lidl Svizzera e la filiale elvetica del gruppo Lidl, con oltre 175 punti vendita nel Paese e diversi negozi attivi in Ticino tra cui Mendrisio, Bellinzona e Lugano. L'azienda assume regolarmente frontalieri italiani per ruoli di vendita, magazzino e logistica.",
-      "en": "Lidl Switzerland is the Swiss subsidiary of the Lidl group, with over 175 stores nationwide and several outlets in Ticino including Mendrisio, Bellinzona and Lugano. The company regularly hires Italian cross-border workers for sales, warehouse and logistics roles.",
-      "de": "Lidl Schweiz ist die Schweizer Tochter der Lidl-Gruppe, mit ueber 175 Filialen schweizweit und mehreren Standorten im Tessin (Mendrisio, Bellinzona, Lugano). Das Unternehmen stellt regelmaessig italienische Grenzgaenger fuer Verkauf, Lager und Logistik ein.",
-      "fr": "Lidl Suisse est la filiale suisse du groupe Lidl, avec plus de 175 magasins dans tout le pays et plusieurs implantations au Tessin (Mendrisio, Bellinzona, Lugano). L'entreprise recrute regulierement des frontaliers italiens pour la vente, l'entrepot et la logistique."
-    }
+      "it": "Lidl Svizzera è nata a fine 2003 e ha aperto le prime filiali nel marzo 2009. Oggi indica più di 190 filiali in Svizzera. A dicembre 2026 l’elenco ufficiale ne riporta 13 in Ticino: Arbedo, Ascona, Balerna, Biasca, Giubiasco, Gravesano, Locarno, Lugano, Minusio, Riazzino, Sant’Antonino, Sorengo e Viganello.",
+      "en": "Lidl Switzerland was founded at the end of 2003 and opened its first stores in March 2009. It now reports more than 190 stores in Switzerland. In December 2026 the official list shows 13 in Ticino: Arbedo, Ascona, Balerna, Biasca, Giubiasco, Gravesano, Locarno, Lugano, Minusio, Riazzino, Sant’Antonino, Sorengo and Viganello.",
+      "de": "Lidl Schweiz wurde Ende 2003 gegründet und eröffnete im März 2009 die ersten Filialen. Heute nennt das Unternehmen mehr als 190 Filialen in der Schweiz. Im Dezember 2026 führt die offizielle Liste 13 im Tessin auf: Arbedo, Ascona, Balerna, Biasca, Giubiasco, Gravesano, Locarno, Lugano, Minusio, Riazzino, Sant’Antonino, Sorengo und Viganello.",
+      "fr": "Lidl Suisse a été fondée fin 2003 et a ouvert ses premières succursales en mars 2009. L’entreprise indique aujourd’hui plus de 190 succursales en Suisse. En décembre 2026, la liste officielle en compte 13 au Tessin : Arbedo, Ascona, Balerna, Biasca, Giubiasco, Gravesano, Locarno, Lugano, Minusio, Riazzino, Sant’Antonino, Sorengo et Viganello."
+    },
+    "sources": [
+      "https://team.lidl.ch/it/lidl-come-datore-di-lavoro/storia",
+      "https://team.lidl.ch/it/lidl-come-datore-di-lavoro/sedi",
+      "https://corporate.lidl.ch/it/informazioni-su-lidl-svizzera",
+      "https://www.lidl.ch/c/de-CH/filialauflistung/s10056209"
+    ]
   },
   "migros": {
-    "name": "Migros Ticino",
+    "name": "Cooperativa Migros Ticino",
     "founded": 1933,
-    "size": "1800+",
-    "sector": "Grande distribuzione",
-    "headquarters": "S. Antonino",
+    "sector": "Commercio al dettaglio",
+    "sectorFamily": "retail",
+    "nogaDivision": "47",
+    "employees": {
+      "value": 1093,
+      "scope": "company",
+      "year": 2025
+    },
+    "headquarters": "Sant’Antonino",
     "description": {
-      "it": "Migros Ticino e la cooperativa cantonale del piu grande gruppo di distribuzione svizzero, con sede a S. Antonino e oltre 1.800 collaboratori in Ticino. Gestisce supermercati, ristoranti, negozi specializzati e una rete di scuole-club. Assume frequentemente frontalieri per vendita, ristorazione e logistica.",
-      "en": "Migros Ticino is the cantonal cooperative of Switzerland's largest retail group, headquartered in S. Antonino with over 1,800 staff in Ticino. It runs supermarkets, restaurants, specialty stores and a network of adult-education clubs. It frequently hires cross-border workers for retail, food service and logistics.",
-      "de": "Migros Tessin ist die Kantonalgenossenschaft des groessten Detailhandelskonzerns der Schweiz mit Sitz in S. Antonino und ueber 1.800 Mitarbeitenden im Tessin. Sie betreibt Supermaerkte, Restaurants, Fachgeschaefte und ein Netz von Klubschulen und stellt haeufig Grenzgaenger im Verkauf, in der Gastronomie und in der Logistik ein.",
-      "fr": "Migros Tessin est la cooperative cantonale du plus grand groupe de distribution suisse, basee a S. Antonino avec plus de 1.800 collaborateurs au Tessin. Elle exploite des supermarches, restaurants, magasins specialises et un reseau d'ecoles-clubs et recrute frequemment des frontaliers pour la vente, la restauration et la logistique."
-    }
+      "it": "La Cooperativa Migros Ticino è stata fondata nel 1933 e ha sede e centrale di distribuzione a Sant’Antonino. Nel 2025 gestiva 33 supermercati e tre ristoranti; il numero di dipendenti non comprende i centri ACTIV FITNESS e le enoteche VINARTE. Il Gruppo Migros vuole unire le cooperative regionali in una sola: i soci votano a metà 2027.",
+      "en": "The Migros Ticino cooperative was founded in 1933 and has its head office and distribution centre in Sant’Antonino. In 2025 it ran 33 supermarkets and three restaurants; the employee figure leaves out the ACTIV FITNESS centres and the VINARTE wine shops. The Migros Group plans to merge the regional cooperatives into one: members vote in mid-2027.",
+      "de": "Die Genossenschaft Migros Tessin wurde 1933 gegründet und hat Hauptsitz und Verteilzentrum in Sant’Antonino. 2025 betrieb sie 33 Supermärkte und drei Restaurants; die Zahl der Mitarbeitenden umfasst die ACTIV-FITNESS-Zentren und die VINARTE-Weinhandlungen nicht. Die Migros-Gruppe will die regionalen Genossenschaften zu einer einzigen zusammenschliessen: Die Mitglieder stimmen Mitte 2027 ab.",
+      "fr": "La coopérative Migros Tessin a été fondée en 1933 et a son siège et sa centrale de distribution à Sant’Antonino. En 2025, elle exploitait 33 supermarchés et trois restaurants ; l’effectif ne comprend pas les centres ACTIV FITNESS ni les magasins de vin VINARTE. Le Groupe Migros veut réunir les coopératives régionales en une seule : les sociétaires votent à la mi-2027."
+    },
+    "sources": [
+      "https://www.migrosticino.ch/wp-content/uploads/2026/05/Key-Facts-CMT-2025.pdf",
+      "https://www.migrosticino.ch/chi-siamo/storia/",
+      "https://corporate.migros.ch/it/chi-siamo/cooperativa-di-gruppo"
+    ]
   },
   "coop": {
     "name": "Coop",
-    "founded": 1969,
-    "size": "1500+",
-    "sector": "Grande distribuzione",
+    "founded": 1890,
+    "sector": "Commercio al dettaglio e all’ingrosso",
+    "sectorFamily": "retail",
+    "nogaDivision": "47",
+    "employees": {
+      "value": 61804,
+      "scope": "switzerland",
+      "year": 2025
+    },
     "headquarters": "Basel",
     "description": {
-      "it": "Coop e il secondo gruppo svizzero di distribuzione al dettaglio, con oltre 90 punti vendita in Ticino tra supermercati, ristoranti e negozi specializzati. Assume frequentemente frontalieri italiani per ruoli di vendita, magazzino, panetteria e cucina.",
-      "en": "Coop is Switzerland's second-largest retail group, with over 90 outlets in Ticino across supermarkets, restaurants and specialty stores. It frequently hires Italian cross-border workers for sales, warehouse, bakery and kitchen roles.",
-      "de": "Coop ist die zweitgroesste Detailhandelsgruppe der Schweiz mit ueber 90 Filialen im Tessin (Supermaerkte, Restaurants, Fachgeschaefte). Sie stellt haeufig italienische Grenzgaenger im Verkauf, Lager, in der Baeckerei und Kueche ein.",
-      "fr": "Coop est le deuxieme groupe de distribution suisse, avec plus de 90 implantations au Tessin (supermarches, restaurants, magasins specialises). Il recrute frequemment des frontaliers italiens pour la vente, l'entrepot, la boulangerie et la cuisine."
-    }
+      "it": "Coop è una cooperativa che risale all’Unione svizzera delle cooperative di consumo, fondata nel 1890. Il gruppo lavora nel commercio al dettaglio, nel commercio all’ingrosso e nella produzione. Il Ticino è una delle sei regioni della cooperativa.",
+      "en": "Coop is a cooperative that goes back to the Union of Swiss Consumer Cooperatives, founded in 1890. The group works in retail, wholesale and production. Ticino is one of the six regions of the cooperative.",
+      "de": "Coop ist eine Genossenschaft und geht auf den 1890 gegründeten Verband Schweizerischer Konsumvereine zurück. Die Gruppe ist im Detailhandel, im Grosshandel und in der Produktion tätig. Das Tessin ist eine der sechs Regionen der Genossenschaft.",
+      "fr": "Coop est une coopérative issue de l’Union suisse des coopératives de consommation, fondée en 1890. Le groupe est actif dans le commerce de détail, le commerce de gros et la production. Le Tessin est l’une des six régions de la coopérative."
+    },
+    "sources": [
+      "https://report.coop.ch/pdfs/Coop_GB_25_DE_4312933ee5.pdf",
+      "https://report.coop.ch/pdfs/Sustainability_report_2025_en_1afb980b3b.pdf",
+      "https://hls-dhs-dss.ch/fr/articles/041888/"
+    ]
   },
   "manor": {
     "name": "Manor",
+    "pageSlugs": [
+      "manor-ag"
+    ],
     "founded": 1902,
-    "size": "1200+",
     "sector": "Grandi magazzini",
+    "sectorFamily": "retail",
+    "nogaDivision": "47",
+    "employees": {
+      "value": 6800,
+      "scope": "switzerland",
+      "approx": true
+    },
     "headquarters": "Basel",
     "description": {
-      "it": "Manor e la principale catena di grandi magazzini svizzera, con punti vendita a Lugano, Mendrisio e Bellinzona. Offre opportunita di carriera in vendita, moda, profumeria, cucina e direzione di reparto.",
-      "en": "Manor is Switzerland's leading department store chain, with stores in Lugano, Mendrisio and Bellinzona. It offers career opportunities in sales, fashion, beauty, kitchen and department management.",
-      "de": "Manor ist die fuehrende Warenhauskette der Schweiz mit Filialen in Lugano, Mendrisio und Bellinzona. Sie bietet Karrieremoeglichkeiten in Verkauf, Mode, Beauty, Gastronomie und Abteilungsleitung.",
-      "fr": "Manor est la principale chaine de grands magasins de Suisse, avec des implantations a Lugano, Mendrisio et Bellinzona. Elle offre des opportunites de carriere dans la vente, la mode, la beaute, la restauration et la direction de rayon."
-    }
+      "it": "Manor nasce dal grande magazzino aperto a Lucerna nel 1902 dalle famiglie Maus e Nordmann; il nome Manor è del 1965. A dicembre 2026 il sito elenca in Ticino i punti vendita di Ascona, Bellinzona, Biasca, Grancia (outlet), Locarno, Lugano e Vezia.",
+      "en": "Manor grew out of the department store opened in Lucerne in 1902 by the Maus and Nordmann families; the name Manor dates from 1965. In December 2026 its website lists these Ticino stores: Ascona, Bellinzona, Biasca, Grancia (outlet), Locarno, Lugano and Vezia.",
+      "de": "Manor geht auf das Warenhaus zurück, das die Familien Maus und Nordmann 1902 in Luzern eröffneten; den Namen Manor gibt es seit 1965. Im Dezember 2026 nennt die Website im Tessin die Standorte Ascona, Bellinzona, Biasca, Grancia (Outlet), Locarno, Lugano und Vezia.",
+      "fr": "Manor est issu du grand magasin ouvert à Lucerne en 1902 par les familles Maus et Nordmann ; le nom Manor date de 1965. En décembre 2026, son site indique au Tessin les magasins d’Ascona, Bellinzona, Biasca, Grancia (outlet), Locarno, Lugano et Vezia."
+    },
+    "sources": [
+      "https://www.manor.ch/fr/u/facts",
+      "https://www.manor.ch/fr/u/facts-geschichte",
+      "https://www.manor.ch/it/store-finder"
+    ]
   },
   "ubs": {
     "name": "UBS",
     "founded": 1998,
-    "size": "1200+",
-    "sector": "Banca",
-    "headquarters": "Zurich/Basel",
+    "sector": "Banca e servizi finanziari",
+    "sectorFamily": "finance",
+    "nogaDivision": "64",
+    "employees": {
+      "value": 105236,
+      "scope": "group",
+      "year": 2025
+    },
+    "headquarters": "Zürich",
     "description": {
-      "it": "UBS e la principale banca svizzera, con presenza significativa in Ticino tramite filiali e centri di gestione patrimoniale a Lugano. Offre carriere in private banking, asset management, IT, compliance e operations.",
-      "en": "UBS is Switzerland's leading bank, with a significant Ticino presence through branches and wealth-management centres in Lugano. It offers careers in private banking, asset management, IT, compliance and operations.",
-      "de": "UBS ist die fuehrende Schweizer Bank mit bedeutender Tessiner Praesenz durch Filialen und Vermoegensverwaltungszentren in Lugano. Sie bietet Karrieren in Private Banking, Asset Management, IT, Compliance und Operations.",
-      "fr": "UBS est la principale banque suisse, avec une presence significative au Tessin via des succursales et des centres de gestion de fortune a Lugano. Elle offre des carrieres en private banking, asset management, IT, compliance et operations."
-    }
-  },
-  "bsi": {
-    "name": "BSI Banca",
-    "founded": 1873,
-    "size": "200+",
-    "sector": "Banca",
-    "headquarters": "Lugano",
-    "description": {
-      "it": "BSI e una banca privata storica con sede a Lugano, focalizzata su gestione patrimoniale per clientela internazionale. Assume profili in private banking, compliance, finance e middle office.",
-      "en": "BSI is a historic private bank headquartered in Lugano, focused on wealth management for international clients. It hires for private banking, compliance, finance and middle-office roles.",
-      "de": "BSI ist eine traditionsreiche Privatbank mit Sitz in Lugano, fokussiert auf Vermoegensverwaltung fuer internationale Kunden. Sie stellt Profile in Private Banking, Compliance, Finance und Middle Office ein.",
-      "fr": "BSI est une banque privee historique basee a Lugano, axee sur la gestion de fortune pour clientele internationale. Elle recrute en private banking, compliance, finance et middle office."
-    }
-  },
-  "abb": {
-    "name": "ABB Svizzera",
-    "founded": 1883,
-    "size": "800+",
-    "sector": "Industria elettrotecnica",
-    "headquarters": "Zurich",
-    "description": {
-      "it": "ABB e una multinazionale leader nell'elettrificazione, automazione e robotica. La sede ticinese coordina attivita per il Canton Ticino e Italia. Offre opportunita per ingegneri, tecnici, project manager e profili commerciali.",
-      "en": "ABB is a multinational leader in electrification, automation and robotics. Its Ticino office coordinates activities for the Canton and Italy. It offers opportunities for engineers, technicians, project managers and sales profiles.",
-      "de": "ABB ist ein Weltmarktfuehrer in Elektrifizierung, Automation und Robotik. Der Tessiner Standort koordiniert Aktivitaeten fuer den Kanton und Italien und bietet Chancen fuer Ingenieure, Techniker, Projektmanager und Verkaufsprofile.",
-      "fr": "ABB est un leader mondial de l'electrification, de l'automation et de la robotique. Le bureau tessinois coordonne les activites pour le Canton et l'Italie et offre des opportunites pour ingenieurs, techniciens, chefs de projet et profils commerciaux."
-    }
+      "it": "UBS è nata nel 1998 dalla fusione tra Unione di Banche Svizzere e Società di Banca Svizzera. Un terzo circa dei dipendenti del gruppo lavora in Svizzera. In Ticino ha agenzie, tra l’altro, a Lugano, Bellinzona, Locarno, Chiasso e Mendrisio.",
+      "en": "UBS was formed in 1998 by the merger of Union Bank of Switzerland and Swiss Bank Corporation. About a third of the group’s employees work in Switzerland. In Ticino it has branches in Lugano, Bellinzona, Locarno, Chiasso and Mendrisio, among others.",
+      "de": "UBS entstand 1998 aus der Fusion der Schweizerischen Bankgesellschaft und des Schweizerischen Bankvereins. Rund ein Drittel der Mitarbeitenden des Konzerns arbeitet in der Schweiz. Im Tessin hat sie unter anderem Geschäftsstellen in Lugano, Bellinzona, Locarno, Chiasso und Mendrisio.",
+      "fr": "UBS est née en 1998 de la fusion de l’Union de Banques Suisses et de la Société de Banque Suisse. Environ un tiers du personnel du groupe travaille en Suisse. Au Tessin, elle a notamment des agences à Lugano, Bellinzona, Locarno, Chiasso et Mendrisio."
+    },
+    "sources": [
+      "https://www.ubs.com/content/dam/assets/cc/investor-relations/annual-report/2025/annual-report-ubs-group-2025.pdf",
+      "https://www.ubs.com/content/dam/assets/cc/investor-relations/annual-report/2025/annual-report-ubs-ag-2025.pdf",
+      "https://www.ubs.com/ch/it/services/digital-banking/digital-workshop-signup.html"
+    ]
   },
   "swisscom": {
     "name": "Swisscom",
     "founded": 1998,
-    "size": "300+",
-    "sector": "Telecomunicazioni",
-    "headquarters": "Bern",
+    "sector": "Telecomunicazioni e servizi informatici",
+    "sectorFamily": "tech",
+    "headquarters": "Ittigen",
     "description": {
-      "it": "Swisscom e il principale operatore telco svizzero. In Ticino opera tramite uffici e shop a Lugano, Bellinzona e Locarno. Assume profili tecnici, di vendita e customer-care.",
-      "en": "Swisscom is Switzerland's leading telecom operator. In Ticino it runs offices and shops in Lugano, Bellinzona and Locarno, hiring technical, sales and customer-care profiles.",
-      "de": "Swisscom ist der fuehrende Schweizer Telekomanbieter. Im Tessin betreibt sie Bueros und Shops in Lugano, Bellinzona und Locarno und stellt technische, Verkaufs- und Kundendienst-Profile ein.",
-      "fr": "Swisscom est le principal operateur telecom suisse. Au Tessin il exploite des bureaux et boutiques a Lugano, Bellinzona et Locarno et recrute des profils techniques, commerciaux et service client."
-    }
-  },
-  "credit-suisse": {
-    "name": "Credit Suisse / UBS Wealth Management",
-    "founded": 1856,
-    "size": "400+",
-    "sector": "Banca",
-    "headquarters": "Zurich",
-    "description": {
-      "it": "Credit Suisse, ora integrato in UBS, mantiene una forte presenza a Lugano nella gestione patrimoniale. Offre carriere in private banking, finance e operations bancarie.",
-      "en": "Credit Suisse, now integrated into UBS, retains a strong Lugano presence in wealth management. It offers careers in private banking, finance and bank operations.",
-      "de": "Credit Suisse, nun in die UBS integriert, behaelt eine starke Praesenz in Lugano in der Vermoegensverwaltung und bietet Karrieren in Private Banking, Finance und Bank Operations.",
-      "fr": "Credit Suisse, desormais integre a UBS, conserve une forte presence a Lugano en gestion de fortune et offre des carrieres en private banking, finance et operations bancaires."
-    }
-  },
-  "spitex": {
-    "name": "Spitex Ticino",
-    "founded": 1985,
-    "size": "900+",
-    "sector": "Cure a domicilio",
-    "headquarters": "Bellinzona",
-    "description": {
-      "it": "Spitex Ticino e la rete cantonale di servizi di cure e aiuto a domicilio (SACD). Impiega oltre 900 professionisti tra infermieri, ausiliari, OSS e personale amministrativo. Forte richiesta di personale frontaliero per turni e zone periferiche.",
-      "en": "Spitex Ticino is the cantonal home-care services network (SACD), employing over 900 professionals across nurses, aides, social-health workers and admin staff. There is strong demand for cross-border staff for shift work and outlying districts.",
-      "de": "Spitex Tessin ist das kantonale Netzwerk fuer Spitex-Dienste (SACD) mit ueber 900 Fachleuten in Pflege, Hilfsdiensten, OSS und Administration. Hohe Nachfrage nach Grenzgaengern fuer Schichten und Randregionen.",
-      "fr": "Spitex Tessin est le reseau cantonal des soins et aide a domicile (SACD) avec plus de 900 professionnels (infirmiers, auxiliaires, OSS, administratifs). Forte demande de personnel frontalier pour les horaires en equipes et les zones peripheriques."
-    }
-  },
-  "fart": {
-    "name": "FART - Ferrovie Autolinee Regionali Ticinesi",
-    "founded": 1923,
-    "size": "300+",
-    "sector": "Trasporti",
-    "headquarters": "Locarno",
-    "description": {
-      "it": "FART gestisce le ferrovie e autolinee regionali del Locarnese, inclusa la storica Centovallina. Assume autisti, controllori, tecnici di manutenzione e profili amministrativi.",
-      "en": "FART operates the regional railways and bus lines of the Locarno area, including the historic Centovalli line. It hires drivers, conductors, maintenance technicians and admin profiles.",
-      "de": "FART betreibt die Regionalbahnen und Busse der Locarno-Region, einschliesslich der historischen Centovalli-Bahn. Sie stellt Fahrer, Kontrolleure, Wartungstechniker und Administration ein.",
-      "fr": "FART exploite les chemins de fer et lignes de bus regionaux du Locarnais, dont l'historique Centovalli. Elle recrute conducteurs, controleurs, techniciens de maintenance et profils administratifs."
-    }
-  },
-  "tpl": {
-    "name": "TPL - Trasporti Pubblici Luganesi",
-    "founded": 1908,
-    "size": "350+",
-    "sector": "Trasporti",
-    "headquarters": "Lugano",
-    "description": {
-      "it": "TPL gestisce il trasporto pubblico urbano della citta di Lugano (autobus, filobus, funicolare). Assume autisti, tecnici, ingegneri e personale di customer-service.",
-      "en": "TPL runs urban public transport in Lugano (buses, trolleybuses, funicular). It hires drivers, technicians, engineers and customer-service staff.",
-      "de": "TPL betreibt den Stadtverkehr von Lugano (Busse, Trolleybusse, Standseilbahn) und stellt Fahrer, Techniker, Ingenieure und Kundendienstpersonal ein.",
-      "fr": "TPL exploite les transports publics urbains de Lugano (bus, trolleybus, funiculaire). Il recrute conducteurs, techniciens, ingenieurs et personnel de service client."
-    }
+      "it": "Swisscom è la società di telecomunicazioni nata nel 1998 dalla trasformazione delle PTT e ha sede a Ittigen, nel Canton Berna. A fine 2025 aveva in Svizzera 12.935 posti a tempo pieno. In Ticino ha i negozi Swisscom Shop di Bellinzona, Lugano, Grancia, Sant’Antonino, Locarno e Balerna.",
+      "en": "Swisscom is the telecoms company created in 1998 from the former PTT; its head office is in Ittigen, in the Canton of Bern. At the end of 2025 it had 12,935 full-time equivalent jobs in Switzerland. In Ticino it runs Swisscom Shops in Bellinzona, Lugano, Grancia, Sant’Antonino, Locarno and Balerna.",
+      "de": "Swisscom ist das Telekommunikationsunternehmen, das 1998 aus den PTT hervorging; der Hauptsitz ist in Ittigen im Kanton Bern. Ende 2025 zählte es in der Schweiz 12’935 Vollzeitstellen. Im Tessin gibt es Swisscom Shops in Bellinzona, Lugano, Grancia, Sant’Antonino, Locarno und Balerna.",
+      "fr": "Swisscom est l’entreprise de télécommunications issue des PTT en 1998 ; son siège est à Ittigen, dans le canton de Berne. Fin 2025, elle comptait en Suisse 12 935 postes à plein temps. Au Tessin, elle a des Swisscom Shops à Bellinzona, Lugano, Grancia, Sant’Antonino, Locarno et Balerna."
+    },
+    "sources": [
+      "https://reports.swisscom.ch/download/2025/en/swisscom_geschaeftsbericht_gesamt_2025_en.pdf",
+      "https://hls-dhs-dss.ch/de/articles/046527/2012-07-26/",
+      "https://swisscomshops.swisscom.ch/en/ticino"
+    ]
   },
   "raiffeisen": {
     "name": "Raiffeisen",
-    "founded": 1900,
-    "size": "200+",
+    "founded": 1902,
     "sector": "Banca",
+    "sectorFamily": "finance",
+    "nogaDivision": "64",
+    "employees": {
+      "value": 12997,
+      "scope": "group",
+      "year": 2025
+    },
     "headquarters": "St. Gallen",
     "description": {
-      "it": "Raiffeisen e il terzo gruppo bancario svizzero, con presenza capillare in Ticino tramite oltre 20 filiali cooperative. Offre carriere in retail banking, mutui, financial advisory e back office.",
-      "en": "Raiffeisen is Switzerland's third-largest banking group, with a dense Ticino presence through 20+ cooperative branches. It offers careers in retail banking, mortgages, financial advisory and back office.",
-      "de": "Raiffeisen ist die drittgroesste Bankengruppe der Schweiz mit dichtem Tessiner Netz von ueber 20 Genossenschaftsfilialen und bietet Karrieren in Retail Banking, Hypotheken, Financial Advisory und Back Office.",
-      "fr": "Raiffeisen est le troisieme groupe bancaire suisse, avec une presence dense au Tessin via plus de 20 succursales cooperatives. Il offre des carrieres en banque de detail, hypotheques, conseil financier et back office."
-    }
+      "it": "Il Gruppo Raiffeisen riunisce banche cooperative indipendenti e Raiffeisen Svizzera, nata dall’unione delle casse fondata nel 1902. A fine 2025 in Ticino c’erano 15 Banche Raiffeisen con 54 sedi, ognuna una cooperativa autonoma.",
+      "en": "The Raiffeisen Group brings together independent cooperative banks and Raiffeisen Switzerland, which goes back to the union founded in 1902. At the end of 2025 there were 15 Raiffeisen banks with 54 branches in Ticino, each an independent cooperative.",
+      "de": "Die Raiffeisen Gruppe umfasst selbstständige Genossenschaftsbanken und Raiffeisen Schweiz, die auf den 1902 gegründeten Verband zurückgeht. Ende 2025 gab es im Tessin 15 Raiffeisenbanken mit 54 Standorten, jede davon eine selbstständige Genossenschaft.",
+      "fr": "Le Groupe Raiffeisen réunit des banques coopératives indépendantes et Raiffeisen Suisse, issue de l’union fondée en 1902. Fin 2025, le Tessin comptait 15 Banques Raiffeisen avec 54 agences, chacune étant une coopérative autonome."
+    },
+    "sources": [
+      "https://www.raiffeisen.ch/content/dam/www/rch/ueber-uns/raiffeisen-gruppe/geschaeftsberichte/2025/geschaeftsbericht-2025-raiffeisen-gruppe.pdf",
+      "https://www.raiffeisen.ch/rch/it/chi-siamo/novita/rch/120-anniversario-banca-raiffeisen-am-bichelsee.html"
+    ]
+  },
+  "abb": {
+    "name": "ABB Svizzera",
+    "pageSlugs": [
+      "abb-svizzera-sede-ticino"
+    ],
+    "sector": "Industria elettrotecnica",
+    "sectorFamily": "industry",
+    "headquarters": "Baden",
+    "description": {
+      "it": "ABB Svizzera produce impianti e apparecchi per la distribuzione elettrica e l’automazione; la sede svizzera è a Baden, quella del gruppo a Zurigo. In Ticino ha lo stabilimento di Quartino, che costruisce sistemi di alimentazione per centri dati: a novembre 2026 contava circa 450 dipendenti, contro i 150 del 2021.",
+      "en": "ABB Switzerland makes equipment for power distribution and automation; the Swiss company is based in Baden, the group in Zurich. In Ticino it has the Quartino plant, which builds power supply systems for data centres: in November 2026 it had about 450 employees, up from 150 in 2021.",
+      "de": "ABB Schweiz stellt Anlagen und Geräte für die Stromverteilung und die Automation her; die Schweizer Gesellschaft hat ihren Sitz in Baden, der Konzern in Zürich. Im Tessin gehört das Werk Quartino dazu, das Stromversorgungen für Rechenzentren baut: Im November 2026 zählte es rund 450 Mitarbeitende, 2021 waren es 150.",
+      "fr": "ABB Suisse fabrique des équipements pour la distribution électrique et l’automatisation ; la société suisse a son siège à Baden, le groupe à Zurich. Au Tessin, elle exploite l’usine de Quartino, qui construit des systèmes d’alimentation pour centres de données : en novembre 2026, celle-ci comptait environ 450 personnes, contre 150 en 2021."
+    },
+    "sources": [
+      "https://new.abb.com/news/detail/140320/abb-expands-quartino-facility-to-meet-demand-from-data-centers-and-advanced-industries",
+      "https://register.ld.admin.ch/zefix/company/329381"
+    ]
+  },
+  "fart": {
+    "name": "FART – Ferrovie Autolinee Regionali Ticinesi",
+    "founded": 1909,
+    "sector": "Trasporto pubblico",
+    "sectorFamily": "logistics",
+    "nogaDivision": "49",
+    "employees": {
+      "value": 277,
+      "scope": "company",
+      "year": 2025
+    },
+    "headquarters": "Locarno",
+    "description": {
+      "it": "FART gestisce la parte svizzera della Centovallina, la ferrovia tra Locarno e Domodossola, insieme alla società italiana SSIF, e dieci linee di autobus nel Locarnese. L’azienda risale alle Ferrovie Regionali Ticinesi del 1909; la linea per Domodossola è stata inaugurata nel 1923.",
+      "en": "FART runs the Swiss section of the Centovalli railway between Locarno and Domodossola, together with the Italian company SSIF, and ten bus lines in the Locarno area. The company goes back to the Ferrovie Regionali Ticinesi of 1909; the line to Domodossola opened in 1923.",
+      "de": "Die FART betreibt den Schweizer Abschnitt der Centovallibahn zwischen Locarno und Domodossola, gemeinsam mit der italienischen SSIF, sowie zehn Buslinien im Raum Locarno. Das Unternehmen geht auf die Ferrovie Regionali Ticinesi von 1909 zurück; die Strecke nach Domodossola wurde 1923 eröffnet.",
+      "fr": "La FART exploite la partie suisse du chemin de fer des Centovalli entre Locarno et Domodossola, avec la société italienne SSIF, et dix lignes de bus dans la région de Locarno. L’entreprise remonte aux Ferrovie Regionali Ticinesi de 1909 ; la ligne vers Domodossola a été inaugurée en 1923."
+    },
+    "sources": [
+      "http://fartiamo.ch/wp-content/uploads/2026/06/FART_rapporto_gestione_2025-WEB.pdf",
+      "http://fartiamo.ch/wp-content/uploads/2026/08/FART_profilo_2026.pdf",
+      "https://fartiamo.ch/azienda/"
+    ]
+  },
+  "tpl": {
+    "name": "TPL – Trasporti Pubblici Luganesi",
+    "pageSlugs": [
+      "trasporti-pubblici-luganesi",
+      "trasporti-pubblici-luganesi-sa"
+    ],
+    "founded": 2000,
+    "sector": "Trasporto pubblico",
+    "sectorFamily": "logistics",
+    "nogaDivision": "49",
+    "employees": {
+      "value": 256,
+      "scope": "company",
+      "year": 2025
+    },
+    "headquarters": "Lugano",
+    "description": {
+      "it": "TPL gestisce il trasporto pubblico di Lugano: a ottobre 2025 aveva 83 autobus, 15 linee e una funicolare. È una società anonima dal 2000; prima il servizio era dell’azienda comunale dei trasporti.",
+      "en": "TPL runs public transport in Lugano: in October 2025 it had 83 buses, 15 lines and a funicular. It has been a limited company since 2000; before that the service was run by the municipal transport company.",
+      "de": "Die TPL betreibt den öffentlichen Verkehr in Lugano: Im Oktober 2025 hatte sie 83 Busse, 15 Linien und eine Standseilbahn. Sie ist seit 2000 eine Aktiengesellschaft; zuvor führte der städtische Verkehrsbetrieb die Linien.",
+      "fr": "La TPL exploite les transports publics de Lugano : en octobre 2025, elle comptait 83 bus, 15 lignes et un funiculaire. C’est une société anonyme depuis 2000 ; auparavant, le service relevait de l’entreprise communale de transport."
+    },
+    "sources": [
+      "https://www.tplsa.ch/repository/pdf/77462419-CS_TPL_25annieannuncioelettrificazione.pdf",
+      "https://www.tplsa.ch/repository/pdf/465427185-CS_Assembleaazionisti2026_TPL.pdf"
+    ]
   },
   "fidinam": {
     "name": "Fidinam",
     "founded": 1960,
-    "size": "300+",
-    "sector": "Fiduciaria",
+    "sector": "Consulenza fiscale e aziendale",
+    "sectorFamily": "consulting",
+    "employees": {
+      "value": 350,
+      "scope": "group",
+      "approx": true
+    },
     "headquarters": "Lugano",
     "description": {
-      "it": "Fidinam e una delle principali societa fiduciarie svizzere con sede a Lugano. Offre servizi di consulenza fiscale, contabile, M&A e wealth structuring per clientela internazionale.",
-      "en": "Fidinam is one of Switzerland's leading fiduciary firms, headquartered in Lugano. It provides tax, accounting, M&A and wealth-structuring services to international clients.",
-      "de": "Fidinam ist eines der fuehrenden Schweizer Treuhandbueros mit Sitz in Lugano. Es bietet Steuer-, Buchhaltungs-, M&A- und Wealth-Structuring-Dienste fuer internationale Kunden.",
-      "fr": "Fidinam est l'un des principaux cabinets fiduciaires suisses, base a Lugano. Il offre des services de conseil fiscal, comptable, M&A et de structuration patrimoniale pour clientele internationale."
-    }
+      "it": "Fidinam è un gruppo di consulenza fiscale, aziendale, immobiliare e digitale fondato a Lugano nel 1960. La sede è ancora a Lugano; in Ticino ha uffici anche a Mendrisio e Bellinzona.",
+      "en": "Fidinam is a tax, business, real estate and digital consulting group founded in Lugano in 1960. Its head office is still in Lugano; in Ticino it also has offices in Mendrisio and Bellinzona.",
+      "de": "Fidinam ist eine 1960 in Lugano gegründete Gruppe für Steuer-, Unternehmens-, Immobilien- und Digitalberatung. Der Hauptsitz ist weiterhin in Lugano; im Tessin gibt es auch Büros in Mendrisio und Bellinzona.",
+      "fr": "Fidinam est un groupe de conseil fiscal, d’entreprise, immobilier et numérique fondé à Lugano en 1960. Son siège est toujours à Lugano ; au Tessin, il a aussi des bureaux à Mendrisio et à Bellinzona."
+    },
+    "sources": [
+      "https://www.fidinam.com/chi-siamo?hsLang=en",
+      "https://www.fidinam.com/en/our-presence-in-switzerland"
+    ]
   },
   "amag": {
     "name": "AMAG",
+    "pageSlugs": [
+      "amag-group"
+    ],
     "founded": 1945,
-    "size": "150+",
-    "sector": "Automotive",
+    "sector": "Commercio e assistenza di automobili",
+    "sectorFamily": "retail",
+    "employees": {
+      "value": 7500,
+      "scope": "group",
+      "year": 2025,
+      "approx": true
+    },
     "headquarters": "Cham",
     "description": {
-      "it": "AMAG e il principale importatore svizzero di veicoli VW, Audi, Skoda, Seat e Porsche. In Ticino gestisce concessionarie e officine a Lugano, Bellinzona e Mendrisio. Assume meccatronici, consulenti vendita, magazzinieri e ricambisti.",
-      "en": "AMAG is Switzerland's leading importer of VW, Audi, Skoda, Seat and Porsche vehicles. In Ticino it runs dealerships and workshops in Lugano, Bellinzona and Mendrisio, hiring mechatronics technicians, sales advisors, warehouse staff and parts specialists.",
-      "de": "AMAG ist der fuehrende Schweizer Importeur von VW, Audi, Skoda, Seat und Porsche. Im Tessin betreibt sie Vertretungen und Werkstaetten in Lugano, Bellinzona und Mendrisio und stellt Mechatroniker, Verkaufsberater, Lageristen und Ersatzteilspezialisten ein.",
-      "fr": "AMAG est le principal importateur suisse de vehicules VW, Audi, Skoda, Seat et Porsche. Au Tessin il exploite des concessions et ateliers a Lugano, Bellinzona et Mendrisio et recrute mecatroniciens, conseillers vente, magasiniers et specialistes pieces."
-    }
+      "it": "AMAG importa, vende e ripara automobili in Svizzera; il gruppo ha sede a Cham. In Ticino ha garage a Lugano, Bellinzona e Mendrisio.",
+      "en": "AMAG imports, sells and repairs cars in Switzerland; the group is based in Cham. In Ticino it has garages in Lugano, Bellinzona and Mendrisio.",
+      "de": "AMAG importiert, verkauft und repariert Autos in der Schweiz; die Gruppe hat ihren Sitz in Cham. Im Tessin hat sie Garagen in Lugano, Bellinzona und Mendrisio.",
+      "fr": "AMAG importe, vend et répare des voitures en Suisse ; le groupe a son siège à Cham. Au Tessin, il a des garages à Lugano, Bellinzona et Mendrisio."
+    },
+    "sources": [
+      "https://www.amag-group.ch/it/riguardo_a_noi.html",
+      "https://www.amag.ch/en/car-dealers/car-dealer-lugano.html",
+      "https://www.amag.ch/en/car-dealers/car-dealer-bellinzona.html",
+      "https://www.amag.ch/en/car-dealers/car-dealer-mendrisio.html"
+    ]
   },
-  "alptransit": {
-    "name": "AlpTransit Gottardo",
-    "founded": 1998,
-    "size": "100+",
-    "sector": "Costruzioni infrastrutturali",
-    "headquarters": "Lucerna",
-    "description": {
-      "it": "AlpTransit Gottardo gestisce le grandi opere ferroviarie alpine (Gottardo, Ceneri). In Ticino mantiene cantieri e uffici tecnici. Assume ingegneri, geologi, tecnici di sicurezza e profili specializzati in costruzioni sotterranee.",
-      "en": "AlpTransit Gottardo manages major Alpine railway works (Gotthard, Ceneri tunnels). It maintains sites and technical offices in Ticino, hiring engineers, geologists, safety technicians and underground-construction specialists.",
-      "de": "AlpTransit Gotthard verantwortet die grossen Alpenbahnvorhaben (Gotthard, Ceneri). Im Tessin unterhaelt sie Baustellen und technische Bueros und stellt Ingenieure, Geologen, Sicherheitstechniker und Untertagebau-Spezialisten ein.",
-      "fr": "AlpTransit Gottardo gere les grands ouvrages ferroviaires alpins (Gothard, Ceneri). Au Tessin elle maintient des chantiers et bureaux techniques et recrute ingenieurs, geologues, techniciens securite et specialistes des travaux souterrains."
-    }
-  },
-  "casagrande": {
-    "name": "Casagrande SA",
-    "founded": 1947,
-    "size": "200+",
-    "sector": "Costruzioni",
-    "headquarters": "Mendrisio",
-    "description": {
-      "it": "Casagrande SA e una delle principali imprese edili del Mendrisiotto. Realizza opere civili, industriali e residenziali. Assume muratori, carpentieri, capocantieri e tecnici di cantiere.",
-      "en": "Casagrande SA is one of the main construction companies in the Mendrisiotto. It builds civil, industrial and residential projects, hiring masons, carpenters, foremen and site technicians.",
-      "de": "Casagrande SA ist eines der wichtigsten Bauunternehmen im Mendrisiotto. Es realisiert Tief-, Industrie- und Wohnbauten und stellt Maurer, Zimmerleute, Vorarbeiter und Bautechniker ein.",
-      "fr": "Casagrande SA est l'une des principales entreprises de construction du Mendrisiotto. Elle realise des ouvrages civils, industriels et residentiels et recrute macons, charpentiers, chefs d'equipe et techniciens de chantier."
-    }
-  },
-  "comano": {
-    "name": "Clinica Luganese Moncucco",
-    "founded": 1972,
-    "size": "750+",
-    "sector": "Sanita privata",
+  "clinica-luganese-moncucco": {
+    "name": "Gruppo Ospedaliero Moncucco",
+    "pageSlugs": [
+      "gruppo-ospedaliero-moncucco"
+    ],
+    "founded": 1900,
+    "sector": "Sanità privata",
+    "sectorFamily": "health",
+    "nogaDivision": "86",
+    "employees": {
+      "value": 1022,
+      "scope": "company",
+      "year": 2023
+    },
     "headquarters": "Lugano",
     "description": {
-      "it": "La Clinica Luganese Moncucco e il principale ospedale privato del Cantone, parte della rete ente ospedaliero. Assume medici, infermieri, fisioterapisti, OSS e profili amministrativi e tecnici.",
-      "en": "Clinica Luganese Moncucco is the Canton's leading private hospital, part of the cantonal hospital network. It hires doctors, nurses, physiotherapists, social-health workers and administrative/technical profiles.",
-      "de": "Die Clinica Luganese Moncucco ist das fuehrende Privatspital des Kantons und Teil des Spitalnetzes. Sie stellt Aerzte, Pflegefachpersonen, Physiotherapeuten, OSS sowie Verwaltungs- und Technikprofile ein.",
-      "fr": "La Clinica Luganese Moncucco est le principal hopital prive du Canton, integre au reseau hospitalier cantonal. Elle recrute medecins, infirmiers, physiotherapeutes, OSS et profils administratifs et techniques."
-    }
-  },
-  "fmh": {
-    "name": "FMH Care",
-    "founded": 1989,
-    "size": "200+",
-    "sector": "Cure a domicilio",
-    "headquarters": "Bellinzona",
-    "description": {
-      "it": "FMH Care offre servizi infermieristici e assistenziali a domicilio in Ticino. Assume infermieri SSS, OSS, ausiliari sanitari e operatori socio-assistenziali con orari flessibili adatti ai frontalieri.",
-      "en": "FMH Care provides nursing and home-care services in Ticino. It hires SSS-qualified nurses, OSS, healthcare aides and social-care assistants with flexible schedules suited to cross-border workers.",
-      "de": "FMH Care bietet Pflege- und Betreuungsdienste zu Hause im Tessin und stellt SSS-Pflegefachpersonen, OSS, Pflegehelfer und Sozialbetreuer mit grenzgaengertauglichen flexiblen Arbeitszeiten ein.",
-      "fr": "FMH Care offre des services infirmiers et d'aide a domicile au Tessin et recrute infirmiers SSS, OSS, auxiliaires de sante et auxiliaires sociaux avec des horaires flexibles adaptes aux frontaliers."
-    }
+      "it": "Il Gruppo Ospedaliero Moncucco gestisce la Clinica Moncucco e la Clinica Viarnetto a Lugano e la Clinica Santa Chiara a Locarno. È privato, appartiene a due fondazioni e non fa parte dell’Ente Ospedaliero Cantonale. La prima struttura di cura risale al 1900; il numero di dipendenti non comprende le persone in formazione.",
+      "en": "Gruppo Ospedaliero Moncucco runs Clinica Moncucco and Clinica Viarnetto in Lugano and Clinica Santa Chiara in Locarno. It is private, belongs to two foundations and is not part of the public hospital network EOC. Its first care home dates from 1900; the employee figure leaves out people in training.",
+      "de": "Die Gruppe Moncucco betreibt die Clinica Moncucco und die Clinica Viarnetto in Lugano sowie die Clinica Santa Chiara in Locarno. Sie ist privat, gehört zwei Stiftungen und ist nicht Teil des öffentlichen Spitalnetzes EOC. Die erste Pflegeeinrichtung stammt von 1900; die Zahl der Mitarbeitenden umfasst Personen in Ausbildung nicht.",
+      "fr": "Le groupe hospitalier Moncucco exploite la Clinica Moncucco et la Clinica Viarnetto à Lugano et la Clinica Santa Chiara à Locarno. Il est privé, appartient à deux fondations et ne fait pas partie du réseau hospitalier public EOC. Le premier établissement de soins date de 1900 ; l’effectif ne comprend pas les personnes en formation."
+    },
+    "sources": [
+      "https://www.moncucco.ch/clinica-moncucco.php",
+      "https://www.moncucco.ch/gruppo-ospedaliero-moncucco.php",
+      "https://www.moncucco.ch/2025_positivo_per_il_gruppo_ospedaliero_moncucco.jsp"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "key": "constellium",
   "label": "Constellium Valais",
-  "generatedAt": "2026-12-28T22:52:22.763Z",
+  "generatedAt": "2026-12-29T10:53:40.688Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 20579,
-  "avgDurationMs": 20579,
+  "durationMs": 13776,
+  "avgDurationMs": 13776,
   "durationHistory": [
-    20579
+    13776
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://jobs.constellium.com/job/Steg-Automatikerin-Elektrikerin-%28100-%29-1-Vala-3940/1447487733/",
       "source": "Constellium Valais Dedicated Parser (Jobs2Web)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:52:05.435Z",
+      "crawledAt": "2026-12-29T10:53:30.146Z",
       "firstSeenAt": "2026-10-15T21:29:08.357Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -61,7 +61,7 @@
       "addressRegion": "VS",
       "streetAddress": "Steg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:05.435Z",
+      "validThrough": "2027-01-28T10:53:30.146Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

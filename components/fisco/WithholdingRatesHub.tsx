@@ -105,7 +105,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faqTitle: 'FAQ sulle aliquote 2026',
  faq: [
  {
- question: 'Qual e la differenza tra tabella A, B, C e H?',
+ question: 'Qual è la differenza tra tabella A, B, C e H?',
  answer: 'La A si usa di norma per persone sole senza figli. La B per coniugati con un solo reddito. La C per coniugati con due redditi. La H per genitori soli con figli a carico.',
  },
  {
@@ -113,12 +113,12 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  answer: 'Il Comune di residenza può contribuire a determinare lo status di frontaliere fiscale. All’interno del gruppo applicabile, il codice dipende dalla situazione familiare.',
  },
  {
- question: 'Perche il mio cedolino mostra una percentuale diversa dal simulatore?',
- answer: 'Di solito dipende da tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato dal payroll.',
+ question: 'Perché il mio cedolino mostra una percentuale diversa dal simulatore?',
+ answer: 'Di solito dipende da tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato per la busta paga.',
  },
  {
  question: 'Se ho figli posso pagare meno imposta alla fonte?',
- answer: 'Spesso si, ma dipende dalla tabella applicata e dalla composizione del nucleo. Nel simulatore puoi vedere subito come cambia il netto nei diversi scenari.',
+ answer: 'Spesso sì, ma dipende dalla tabella applicata e dalla composizione del nucleo. Nel simulatore puoi vedere subito come cambia il netto nei diversi scenari.',
  },
  {
  question: 'I nuovi frontalieri devono guardare solo la tabella svizzera?',
@@ -134,17 +134,17 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  B: {
  title: 'Tabella B',
  who: 'Coniugato con un solo reddito',
- detail: 'Di solito piu favorevole della A a parita di lordo, perche tiene conto del nucleo con un solo reddito principale.',
+ detail: 'Di solito più favorevole della A a parità di lordo, perché tiene conto del nucleo con un solo reddito principale.',
  },
  C: {
  title: 'Tabella C',
  who: 'Coniugato con due redditi',
- detail: 'Conta quando anche il coniuge lavora. E una delle situazioni dove gli errori di classificazione payroll si notano di piu sul netto.',
+ detail: 'Conta quando anche il coniuge lavora. È una delle situazioni in cui un codice sbagliato in busta paga si nota di più sul netto.',
  },
  H: {
  title: 'Tabella H',
  who: 'Genitore solo con figli a carico',
- detail: 'Pensata per nuclei monoparentali. Se non e caricata correttamente, il netto puo risultare molto piu basso del dovuto.',
+ detail: 'Pensata per nuclei monoparentali. Se in busta paga non è applicata, il netto può risultare molto più basso del dovuto.',
  },
  },
  ctas: [
@@ -300,7 +300,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  disclaimer: 'Die Beispielwerte sind Schätzungen des Rechners. Prüfen Sie für den Lohnabzug das offizielle PDF, das zu Ihrem Steuerregime und Ihrer Familiensituation passt.',
  cardsTitle: 'Die Tabellen A, B, C und H in den Beispielen',
  matrixTitle: 'Richtwerte 2026 für die Tabellen A, B, C und H',
- matrixIntro: 'Schneller Vergleich fuer Alleinstehende, Ehepaare mit einem Einkommen, Ehepaare mit zwei Einkommen und Alleinerziehende.',
+ matrixIntro: 'Schneller Vergleich für Alleinstehende, Ehepaare mit einem Einkommen, Ehepaare mit zwei Einkommen und Alleinerziehende.',
  matrixColumns: {
  scenario: 'Tabelle',
  who: 'Szenario',
@@ -313,18 +313,18 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  notesTitle: 'Schnellchecks vor der ersten Lohnabrechnung',
  notes: [
  'Prüfen Sie, ob der Tarifcode auf Ihrer Lohnabrechnung zu Ihrem Steuerregime und Ihrer Familiensituation passt.',
- 'Melden Sie Kinder, Heirat, Trennung oder Aenderungen beim Einkommen des Ehepartners sofort.',
+ 'Melden Sie Kinder, Heirat, Trennung oder Änderungen beim Einkommen des Ehepartners sofort.',
  'Vergleichen Sie, ob Simulator und Payroll dieselbe Jahreslohn-Basis verwenden.',
- 'Bei Unstimmigkeiten Lohnabrechnung, Nettolohn-Simulator und Steuerleitfaden gemeinsam pruefen.',
+ 'Bei Unstimmigkeiten Lohnabrechnung, Nettolohn-Simulator und Steuerleitfaden gemeinsam prüfen.',
  ],
  deepLinksTitle: 'Direkt zu den passenden Tools',
  deepLinksIntro: 'Von der allgemeinen Tabelle direkt zur eigenen Situation: Nettolohn, Lohnabrechnung und Steuergutschrift.',
- openLabel: 'Oeffnen',
+ openLabel: 'Öffnen',
  faqTitle: 'FAQ zur Quellensteuer 2026',
  faq: [
  {
  question: 'Worin unterscheiden sich die Tabellen A, B, C und H?',
- answer: 'A gilt meist fuer Alleinstehende ohne Kinder. B fuer Verheiratete mit einem Einkommen. C fuer Verheiratete mit zwei Einkommen. H fuer Alleinerziehende mit unterhaltspflichtigen Kindern.',
+ answer: 'A gilt meist für Alleinstehende ohne Kinder. B für Verheiratete mit einem Einkommen. C für Verheiratete mit zwei Einkommen. H für Alleinerziehende mit unterhaltspflichtigen Kindern.',
  },
  {
  question: 'Bestimmt die italienische Wohngemeinde die Schweizer Tabelle?',
@@ -332,14 +332,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Warum weicht der Prozentsatz auf meiner Lohnabrechnung vom Simulator ab?',
- answer: 'Hauefige Gruende sind eine falsche Tabelle, nicht erfasste Kinder, Bonus- oder 13.-Monatslohn-Effekte, Payroll-Zeitpunkte oder unterschiedliche Brutto-Basis.',
+ answer: 'Hauefige Gründe sind eine falsche Tabelle, nicht erfasste Kinder, Bonus- oder 13.-Monatslohn-Effekte, Payroll-Zeitpunkte oder unterschiedliche Brutto-Basis.',
  },
  {
  question: 'Kann die Quellensteuer mit Kindern tiefer sein?',
- answer: 'Oft ja, aber das haengt von der angewendeten Tabelle und der Familiensituation ab. Der Simulator zeigt die Unterschiede schnell.',
+ answer: 'Oft ja, aber das hängt von der angewendeten Tabelle und der Familiensituation ab. Der Simulator zeigt die Unterschiede schnell.',
  },
  {
- question: 'Muessen neue Grenzgaenger nur die Schweizer Tabelle ansehen?',
+ question: 'Müssen neue Grenzgänger nur die Schweizer Tabelle ansehen?',
  answer: 'Nein. Die Tessiner Quellensteuer bleibt zentral, muss aber zusammen mit italienischer IRPEF, Freibetrag und Steuergutschrift gelesen werden.',
  },
  ],
@@ -352,7 +352,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  B: {
  title: 'Tabelle B',
  who: 'Verheiratet, ein Einkommen',
- detail: 'Meist guenstiger als A bei gleichem Bruttolohn, weil sie einen Haushalt mit einem Haupteinkommen widerspiegelt.',
+ detail: 'Meist günstiger als A bei gleichem Bruttolohn, weil sie einen Haushalt mit einem Haupteinkommen widerspiegelt.',
  },
  C: {
  title: 'Tabelle C',
@@ -362,7 +362,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  H: {
  title: 'Tabelle H',
  who: 'Alleinerziehend mit Kindern',
- detail: 'Fuer Einelternhaushalte gedacht. Eine falsche Einstufung kann den Nettolohn deutlich verschlechtern.',
+ detail: 'Für Einelternhaushalte gedacht. Eine falsche Einstufung kann den Nettolohn deutlich verschlechtern.',
  },
  },
  ctas: [
@@ -372,18 +372,18 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  route: { activeTab: 'calculator' },
  },
  {
- title: 'Lohnabrechnung pruefen',
- body: 'Vergleichen Sie Quellensteuer, AVS, LPP und weitere Abzuege Zeile fuer Zeile.',
+ title: 'Lohnabrechnung prüfen',
+ body: 'Vergleichen Sie Quellensteuer, AVS, LPP und weitere Abzüge Zeile für Zeile.',
  route: { activeTab: 'calculator', calcolatoreSubTab: 'payslip' },
  },
  {
  title: 'Steuergutschrift berechnen',
- body: 'Fuer neue Grenzgaenger: Schweizer Quellensteuer und italienische IRPEF zusammen betrachten.',
+ body: 'Für neue Grenzgänger: Schweizer Quellensteuer und italienische IRPEF zusammen betrachten.',
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-credit' },
  },
  {
  title: 'Schweizer Steuerleitfaden',
- body: 'Mehr zu Berichtigung, ordentlicher Veranlagung und Tarifpruefung.',
+ body: 'Mehr zu Berichtigung, ordentlicher Veranlagung und Tarifprüfung.',
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-return', taxReturnCountry: 'svizzera' },
  },
  ],
@@ -409,90 +409,90 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  disclaimer: 'Les taux et montants indiqués dans les exemples sont des estimations. Pour la retenue sur le salaire, vérifiez le PDF officiel qui correspond à votre régime fiscal et à votre situation familiale.',
  cardsTitle: 'Les barèmes A, B, C et H dans les exemples',
  matrixTitle: 'Taux indicatifs 2026 pour les barèmes A, B, C et H',
- matrixIntro: 'Comparaison rapide pour une personne seule, un couple a un revenu, un couple a deux revenus et un parent seul.',
+ matrixIntro: 'Comparaison rapide pour une personne seule, un couple à un revenu, un couple à deux revenus et un parent seul.',
  matrixColumns: {
- scenario: 'Bareme',
+ scenario: 'Barème',
  who: 'Situation',
  low: 'CHF 50 000',
  medium: 'CHF 80 000',
  high: 'CHF 100 000',
  },
- fitTitle: 'Comment identifier le bon bareme',
+ fitTitle: 'Comment identifier le bon barème',
  fitIntro: 'Le régime fiscal détermine le groupe de barèmes. Dans ce groupe, le code dépend de la situation familiale.',
- notesTitle: 'Verifications rapides avant la premiere fiche de paie',
+ notesTitle: 'Vérifications rapides avant la première fiche de paie',
  notes: [
  'Vérifiez que le code sur votre fiche de paie correspond à votre régime fiscal et à votre situation familiale.',
- 'Signalez rapidement enfants, mariage, separation ou changement de revenu du conjoint.',
- 'Assurez-vous que le simulateur et la paie utilisent la meme base de salaire brut annuel.',
- 'En cas d ecart, comparez la fiche de paie, le simulateur net et le guide fiscal suisse.',
+ 'Signalez rapidement enfants, mariage, séparation ou changement de revenu du conjoint.',
+ 'Assurez-vous que le simulateur et la paie utilisent la même base de salaire brut annuel.',
+ 'En cas d\'écart, comparez la fiche de paie, le simulateur net et le guide fiscal suisse.',
  ],
  deepLinksTitle: 'Accedez directement aux bons outils',
- deepLinksIntro: 'Passez du cadre general a votre situation reelle avec les outils net, fiche de paie et credit d impot.',
+ deepLinksIntro: 'Passez du cadre général à votre situation réelle avec les outils net, fiche de paie et crédit d\'impôt.',
  openLabel: 'Ouvrir',
- faqTitle: 'FAQ sur les baremes 2026',
+ faqTitle: 'FAQ sur les barèmes 2026',
  faq: [
  {
- question: 'Quelle est la difference entre les baremes A, B, C et H?',
- answer: 'Le A s applique generalement aux personnes seules sans enfant. Le B aux couples maries avec un seul revenu. Le C aux couples maries avec deux revenus. Le H aux parents seuls avec enfants a charge.',
+ question: 'Quelle est la différence entre les barèmes A, B, C et H?',
+ answer: 'Le A s applique généralement aux personnes seules sans enfant. Le B aux couples mariés avec un seul revenu. Le C aux couples mariés avec deux revenus. Le H aux parents seuls avec enfants à charge.',
  },
  {
- question: 'La commune italienne de residence decide-t-elle du bareme suisse?',
+ question: 'La commune italienne de résidence décide-t-elle du barème suisse?',
  answer: 'La commune de résidence peut contribuer à déterminer le statut de frontalier fiscal. Dans le groupe applicable, le code dépend de la situation familiale.',
  },
  {
  question: 'Pourquoi le pourcentage de ma fiche de paie differe-t-il du simulateur?',
- answer: 'Les raisons les plus frequentes sont un mauvais bareme, des enfants non enregistres, un bonus, un 13e salaire, le calendrier de paie ou une base brute differente.',
+ answer: 'Les raisons les plus fréquentes sont un mauvais barème, des enfants non enregistrés, un bonus, un 13e salaire, le calendrier de paie ou une base brute différente.',
  },
  {
- question: 'Avec des enfants, puis-je payer moins d impot a la source?',
- answer: 'Souvent oui, mais cela depend du bareme applique et de la situation du foyer. Le simulateur permet de comparer rapidement les cas.',
+ question: 'Avec des enfants, puis-je payer moins d\'impôt à la source?',
+ answer: 'Souvent oui, mais cela dépend du barème appliqué et de la situation du foyer. Le simulateur permet de comparer rapidement les cas.',
  },
  {
- question: 'Les nouveaux frontaliers doivent-ils regarder uniquement le bareme suisse?',
- answer: 'Non. L impot a la source tessinois reste central, mais il doit etre lu avec l IRPEF italienne, la franchise et le credit d impot.',
+ question: 'Les nouveaux frontaliers doivent-ils regarder uniquement le barème suisse?',
+ answer: 'Non. L\'impôt à la source tessinois reste central, mais il doit être lu avec l\'IRPEF italienne, la franchise et le crédit d\'impôt.',
  },
  ],
  cards: {
  A: {
- title: 'Bareme A',
- who: 'Celibataire ou divorce, sans enfant a charge',
+ title: 'Barème A',
+ who: 'Célibataire ou divorcé, sans enfant à charge',
  detail: 'Cet exemple correspond à un barème du régime ordinaire.',
  },
  B: {
- title: 'Bareme B',
+ title: 'Barème B',
  who: 'Marie, un seul revenu',
- detail: 'Souvent plus favorable que le A a salaire brut egal, car il reflète un foyer avec un seul revenu principal.',
+ detail: 'Souvent plus favorable que le A à salaire brut égal, car il reflète un foyer avec un seul revenu principal.',
  },
  C: {
- title: 'Bareme C',
+ title: 'Barème C',
  who: 'Marie, deux revenus',
  detail: 'Important si les deux conjoints travaillent. C est aussi un cas ou les erreurs de paie se voient vite sur le net.',
  },
  H: {
- title: 'Bareme H',
+ title: 'Barème H',
  who: 'Parent seul avec enfants a charge',
- detail: 'Prevue pour les familles monoparentales. Si elle est mal appliquee, le net peut etre nettement plus bas que prevu.',
+ detail: 'Prévue pour les familles monoparentales. Si elle est mal appliquée, le net peut être nettement plus bas que prévu.',
  },
  },
  ctas: [
  {
  title: 'Simuler le net 2026',
- body: 'Voyez tout de suite comment votre bareme et votre salaire modifient le net.',
+ body: 'Voyez tout de suite comment votre barème et votre salaire modifient le net.',
  route: { activeTab: 'calculator' },
  },
  {
- title: 'Verifier la fiche de paie',
- body: 'Comparez impot a la source, AVS, LPP et autres retenues ligne par ligne.',
+ title: 'Vérifier la fiche de paie',
+ body: 'Comparez impôt à la source, AVS, LPP et autres retenues ligne par ligne.',
  route: { activeTab: 'calculator', calcolatoreSubTab: 'payslip' },
  },
  {
- title: 'Calculer le credit d impot',
+ title: 'Calculer le crédit d\'impôt',
  body: 'Pour les nouveaux frontaliers, croisez retenue suisse et IRPEF italienne.',
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-credit' },
  },
  {
  title: 'Guide fiscal suisse',
- body: 'Approfondissez correction, taxation ordinaire et verification du bareme applique.',
+ body: 'Approfondissez correction, taxation ordinaire et vérification du barème appliqué.',
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-return', taxReturnCountry: 'svizzera' },
  },
  ],
@@ -500,14 +500,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  officialSourcesIntro: 'La Division des contributions du Tessin publie un PDF pour chaque code de barème. Les valeurs du simulateur présentées ici restent des estimations.',
  officialLinks: [
  {
- label: 'Baremes impot a la source – Canton du Tessin',
+ label: 'Barèmes impôt à la source – Canton du Tessin',
  url: OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
  detail: 'Index officiel du Tessin avec les tables de calcul et les années publiées.',
  },
  {
- label: 'Impot a la source – AFC (Confederation)',
+ label: 'Impôt à la source – AFC (Confédération)',
  url: 'https://www.estv.admin.ch/fr/impot-a-la-source',
- detail: 'Cadre federal de l impot a la source, reglements et circulaires a jour.',
+ detail: 'Cadre fédéral de l\'impôt à la source, règlements et circulaires à jour.',
  },
  ],
  },

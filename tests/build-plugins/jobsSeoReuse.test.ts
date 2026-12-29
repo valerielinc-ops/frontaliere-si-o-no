@@ -47,6 +47,7 @@ const FINGERPRINT_ENV_KEYS = [
   'KILL_JOBLIST_INFEED_EXPERIMENT',
   'ASSET_CDN',
   'FAST_BUILD',
+  'JOB_SIMILAR_TOP_PERCENT',
 ];
 const envBefore = Object.fromEntries([
   'JOBS_SEO_REUSE',
@@ -1292,6 +1293,23 @@ describe('jobs SEO disk HTML reuse', () => {
     }
   });
 
+  it('rebuilds the pages when the similar-offers trial goes on, not for a value it does not know', () => {
+    const rootDir = fingerprintFixtureRoot();
+    try {
+      clearFingerprintEnv();
+      const fingerprint = (percent: string) => {
+        process.env.JOB_SIMILAR_TOP_PERCENT = percent;
+        return computeJobsSeoEmitterFingerprints(rootDir)['active-job'];
+      };
+      const off = computeJobsSeoEmitterFingerprints(rootDir)['active-job'];
+      expect(fingerprint('0')).toBe(off);
+      expect(fingerprint('100')).toBe(off);
+      expect(fingerprint('50')).not.toBe(off);
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
   it('changes the emitter fingerprint when a referenced asset changes', () => {
     const rootDir = fingerprintFixtureRoot();
     try {
@@ -1555,6 +1573,9 @@ describe('jobs SEO disk HTML reuse', () => {
     expect(Object.keys(JOBS_SEO_FINGERPRINT_INERT_MODULES).sort()).toEqual([
       'build-plugins/batchWrite.ts',
       'build-plugins/shared/buildMemLog.ts',
+      'build-plugins/shared/companyHubFacts.ts',
+      'build-plugins/shared/companyHubFrontalierContext.ts',
+      'build-plugins/shared/companyProfileFacts.ts',
       'build-plugins/shared/forceGc.ts',
       'build-plugins/shared/incrementalHtmlReuse.mjs',
       'build-plugins/shared/incrementalManifest.mjs',
@@ -1563,6 +1584,23 @@ describe('jobs SEO disk HTML reuse', () => {
       'data/border-wait-averages.json',
       'scripts/lib/free-translate.mjs',
     ]);
+  });
+
+  it('prints the company-hub prose only where the plugin builds the hubs', () => {
+    // These modules are inert for job pages because each renderer has one call
+    // site, between the start of the hub loop and the write of the hub page.
+    const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+    const plugin = fs.readFileSync(path.join(repoRoot, 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
+    const hubs = plugin.slice(
+      plugin.indexOf('const companyProfile: CompanyProfile | undefined = companyProfiles[cSlug];'),
+      plugin.indexOf('const companyHtml = buildSeoPageHtml({'),
+    );
+    for (const renderer of [
+      'renderCompanyHubAbout(', 'renderCompanyHubFrontalierFacts(', 'renderCompanyHubFrontalierContext(', 'renderCompanyProfile(',
+    ]) {
+      expect(plugin.split(renderer), renderer).toHaveLength(2);
+      expect(hubs, renderer).toContain(renderer);
+    }
   });
 
   it('keeps the deploy I/O and telemetry modules out of the real render graph', () => {
@@ -1616,12 +1654,16 @@ describe('jobs SEO disk HTML reuse', () => {
       'build-plugins/batchWrite.ts',
       'build-plugins/contentHash.ts',
       'build-plugins/shared/buildMemLog.ts',
+      'build-plugins/shared/companyHubFacts.ts',
+      'build-plugins/shared/companyHubFrontalierContext.ts',
+      'build-plugins/shared/companyProfileFacts.ts',
       'build-plugins/shared/forceGc.ts',
       'build-plugins/shared/incrementalHtmlReuse.mjs',
       'build-plugins/shared/incrementalManifest.mjs',
       'build-plugins/shared/jobsSeoProfiler.ts',
       'build-plugins/shared/postWalkDerivedDigest.ts',
       'build-plugins/sharedWriteRegistry.ts',
+      'build-plugins/shared/salaryLandingShell.ts',
       'scripts/lib/html-attr.mjs',
     ]) {
       expect(graph).not.toContain(inert);

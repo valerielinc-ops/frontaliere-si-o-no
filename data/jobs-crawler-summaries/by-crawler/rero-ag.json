@@ -1,7 +1,7 @@
 {
   "key": "rero-ag",
   "label": "RERO AG",
-  "generatedAt": "2026-12-28T22:54:00.743Z",
+  "generatedAt": "2026-12-29T10:52:26.390Z",
   "total": 6,
   "discovered": 6,
   "parsed": 6,
@@ -74,10 +74,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 28056,
-  "avgDurationMs": 28056,
+  "durationMs": 29120,
+  "avgDurationMs": 29120,
   "durationHistory": [
-    28056
+    29120
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -95,7 +95,7 @@
       "url": "https://www.rero-ag.ch/karriere/lehrstelle-unterhalt",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:53:45.035Z",
+      "crawledAt": "2026-12-29T10:52:08.839Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -118,7 +118,7 @@
       "salaryMax": 15600,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:53:45.035Z",
+      "validThrough": "2027-03-27T10:52:08.839Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -140,7 +140,7 @@
       "url": "https://www.rero-ag.ch/karriere/praktikum",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:53:45.031Z",
+      "crawledAt": "2026-12-29T10:52:08.838Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:53:45.031Z",
+      "validThrough": "2027-03-27T10:52:08.838Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -185,7 +185,7 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-efz",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:53:45.031Z",
+      "crawledAt": "2026-12-29T10:52:08.838Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -208,7 +208,7 @@
       "salaryMax": 13200,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:53:45.031Z",
+      "validThrough": "2027-03-27T10:52:08.838Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -230,7 +230,7 @@
       "url": "https://www.rero-ag.ch/karriere/kv-ausbildung",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:53:45.030Z",
+      "crawledAt": "2026-12-29T10:52:08.837Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       "salaryMax": 18200,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:53:45.030Z",
+      "validThrough": "2027-03-27T10:52:08.837Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -275,7 +275,7 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:53:45.029Z",
+      "crawledAt": "2026-12-29T10:52:08.836Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -298,7 +298,7 @@
       "salaryMax": 8400,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:53:45.029Z",
+      "validThrough": "2027-03-27T10:52:08.836Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -320,7 +320,7 @@
       "url": "https://www.rero-ag.ch/karriere/betriebsmitarbeiter-produktion-galvanik",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:53:45.027Z",
+      "crawledAt": "2026-12-29T10:52:08.835Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -343,7 +343,7 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T22:53:45.027Z",
+      "validThrough": "2027-03-27T10:52:08.835Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -354,5 +354,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

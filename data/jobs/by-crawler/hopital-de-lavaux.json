@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-de-lavaux",
-  "assembledAt": "2026-12-28T22:25:21.948Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:20:02.415Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "hopital-de-lavaux-ad04818d8654",
@@ -34,7 +34,7 @@
       "url": "https://app.beehire.com/invite/A7b1Yo_iU",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.497Z",
+      "crawledAt": "2026-12-29T10:19:52.141Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:25:10.497Z",
+      "validThrough": "2027-02-03T10:19:52.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://app.beehire.com/invite/6fUTqfx6X",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.497Z",
+      "crawledAt": "2026-12-29T10:19:52.142Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -187,7 +187,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:25:10.497Z",
+      "validThrough": "2027-02-19T10:19:52.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "url": "https://app.beehire.com/invite/GFUnCnSo4",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.497Z",
+      "crawledAt": "2026-12-29T10:19:52.142Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -277,7 +277,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:25:10.497Z",
+      "validThrough": "2027-01-28T10:19:52.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://app.beehire.com/invite/rHUWKYdON",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.496Z",
+      "crawledAt": "2026-12-29T10:19:52.141Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -371,7 +371,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:25:10.496Z",
+      "validThrough": "2027-02-23T10:19:52.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +464,9 @@
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:25:10.496Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T10:19:52.149Z"
     },
     {
       "id": "hopital-de-lavaux-ae409e3fc146",
@@ -497,7 +499,7 @@
       "url": "https://app.beehire.com/invite/OBdmFGA_H",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.495Z",
+      "crawledAt": "2026-12-29T10:19:52.141Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -554,7 +556,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:25:10.495Z",
+      "validThrough": "2027-03-03T10:19:52.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -589,7 +591,7 @@
       "url": "https://app.beehire.com/invite/XokeHuuqc",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.494Z",
+      "crawledAt": "2026-12-29T10:19:52.140Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -639,7 +641,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:25:10.494Z",
+      "validThrough": "2027-02-01T10:19:52.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +676,7 @@
       "url": "https://app.beehire.com/invite/3YdmOI_Mh",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.494Z",
+      "crawledAt": "2026-12-29T10:19:52.140Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -731,7 +733,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:25:10.494Z",
+      "validThrough": "2027-03-08T10:19:52.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -765,7 +767,7 @@
       "url": "https://app.beehire.com/invite/CQMfIE0Fx",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.493Z",
+      "crawledAt": "2026-12-29T10:19:52.139Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -821,7 +823,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:10.493Z",
+      "validThrough": "2027-03-18T10:19:52.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +858,7 @@
       "url": "https://app.beehire.com/invite/Q8F5V_vDr",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.493Z",
+      "crawledAt": "2026-12-29T10:19:52.139Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -906,7 +908,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:10.493Z",
+      "validThrough": "2027-03-18T10:19:52.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +942,7 @@
       "url": "https://app.beehire.com/invite/QouTKi_wl",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.492Z",
+      "crawledAt": "2026-12-29T10:19:52.138Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -997,7 +999,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:10.492Z",
+      "validThrough": "2027-03-18T10:19:52.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1032,7 +1034,7 @@
       "url": "https://app.beehire.com/invite/FA-m8RlDF",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.491Z",
+      "crawledAt": "2026-12-29T10:19:52.137Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1082,7 +1084,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:25:10.491Z",
+      "validThrough": "2027-02-02T10:19:52.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1117,7 +1119,7 @@
       "url": "https://app.beehire.com/invite/y_v-HVCp9",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.491Z",
+      "crawledAt": "2026-12-29T10:19:52.137Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1173,7 +1175,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:25:10.491Z",
+      "validThrough": "2027-03-19T10:19:52.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1190,9 +1192,9 @@
       "companyDomain": "hopitaldelavaux.ch",
       "title": "Aide de cuisine – 100 %",
       "titleByLocale": {
-        "it": "Aiuto cucina – 100%",
-        "en": "Kitchen aid – 100%",
-        "de": "Küchenhilfe – 100%",
+        "it": "Aiuto cucina 100 %",
+        "en": "Kitchen assistant 100 %",
+        "de": "Küchenhilfe 100 %",
         "fr": "Aide de cuisine – 100 %"
       },
       "description": "L’Hôpital de Lavaux est une Fondation privée reconnue d’intérêt public, membre de la Fédération des Hôpitaux Vaudois. Situé à Cully (Bourg-en-Lavaux), au cœur des vignes et à proximité des transports publics, de l’école et de la garderie de Lavaux.\n Au sein du service de la Restauration, la cuisine joue un rôle essentiel dans la prise en charge des patients et des résidents de l’EMS. Elle assure la préparation et la distribution de repas adaptés aux besoins de chacun, dans le respect des exigences de qualité, d'hygiène et de sécurité alimentaire.\n Dans ce cadre, nous recherchons :\n Aide de cuisine – 100 %\n Mission\n\n• Participer à la réception, au contrôle et au rangement des denrées alimentaires dans le respect des règles de stockage et de rotation des marchandises (FIFO).\n\n• Assurer la mise en place et la préparation du petit-déjeuner.\n\n• Préparer des mets simples, chauds et froids, selon les consignes de l'équipe de cuisine.\n\n• Participer au dressage des repas destinés aux patients et aux résidents.\n\n• Assurer le dressage et la distribution du petit-déjeuner ainsi que la distribution des chariots de repas.\n\n• Effectuer le débarrassage des chariots de repas et de débarrassage avec soin.\n\n• Assurer le nettoyage, le contrôle et le rangement de la vaisselle, des ustensiles, des équipements et du matériel de cuisine.\n\n• Veiller au nettoyage et à l'entretien des chariots de repas, échelles et autres équipements utilisés.\n\n• Préparer et distribuer les commandes des économats destinées aux différents services de l'institution.\n\n• Participer au suivi des contrôles HACCP et appliquer les règles d'hygiène et de sécurité alimentaire.\n\n• Utiliser les denrées alimentaires et les produits de nettoyage de manière responsable, économique et respectueuse de l'environnement.\n\n• Collaborer avec l'équipe de cuisine et les différents services de l'institution afin de garantir la qualité des prestations.\n Profil recherché\n Compétences techniques\n\n• AFP d'employé de cuisine ou formation jugée équivalente.\n\n• Expérience professionnelle dans une cuisine, idéalement dans un environnement de restauration collective ou institutionnelle.\n\n• Bonnes connaissances des règles d'hygiène et de sécurité alimentaire, notamment des normes HACCP.\n\n• Connaissance des méthodes de stockage et de conservation des denrées alimentaires.\n\n• Maîtrise du français parlé et écrit.\n\n• Connaissance des outils informatiques usuels (Outlook, Excel, Word).\n Compétences humaines\n\n• Rigueur, soin et sens de l'organisation.\n\n• Bonne capacité à travailler en équipe et à collaborer avec différents interlocuteurs.\n\n• Disponibilité et flexibilité.\n\n• Endurance et capacité à maintenir un rythme de travail soutenu.\n\n• Autonomie et sens des responsabilités.\n\n• Ouverture au changement et capacité d'adaptation.\n Nous offrons\n\n• Un poste au sein d'une institution à taille humaine, reconnue pour la qualité de ses prestations.\n\n• Un environnement de travail stimulant favorisant la proximité, l'autonomie et le travail en équipe.\n\n• Des possibilités de formation continue et de développement professionnel.\n\n• Des conditions de travail régies par la Convention collective de travail du secteur sanitaire parapublic vaudois (CCT San Vaud).\n Date d'entrée : avril 2027\n\nHôpital de Lavaux — Fondation privée reconnue d'intérêt public, Cully (Bourg-en-Lavaux, VD).",
@@ -1208,7 +1210,7 @@
       "url": "https://app.beehire.com/invite/8R2oY6Cj0",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.490Z",
+      "crawledAt": "2026-12-29T10:19:52.135Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1258,7 +1260,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.490Z",
+      "validThrough": "2027-03-23T10:19:52.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1293,7 +1295,7 @@
       "url": "https://app.beehire.com/invite/FiiTO5CUb",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.490Z",
+      "crawledAt": "2026-12-29T10:19:52.136Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1340,7 +1342,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.490Z",
+      "validThrough": "2027-03-22T10:19:52.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1374,7 +1376,7 @@
       "url": "https://app.beehire.com/invite/f45pR6p7a",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.489Z",
+      "crawledAt": "2026-12-29T10:19:52.135Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1424,7 +1426,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.489Z",
+      "validThrough": "2027-03-23T10:19:52.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1459,7 +1461,7 @@
       "url": "https://app.beehire.com/invite/gLVpPJK-7",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.488Z",
+      "crawledAt": "2026-12-29T10:19:52.134Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1503,7 +1505,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.488Z",
+      "validThrough": "2027-03-23T10:19:52.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1538,7 +1540,7 @@
       "url": "https://app.beehire.com/invite/dQlWrIK1S",
       "source": "Hôpital de Lavaux Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:25:10.486Z",
+      "crawledAt": "2026-12-29T10:19:52.133Z",
       "addressLocality": "Bourg-en-Lavaux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1588,7 +1590,7 @@
       },
       "streetAddress": "Bourg-en-Lavaux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:25:10.486Z",
+      "validThrough": "2027-03-23T10:19:52.133Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -12,6 +12,7 @@ import {
   normalizeManifestPath,
   templateVersionForKind,
 } from './incrementalManifest.mjs';
+import { similarTopPercent } from './similarTopExperiment.mjs';
 
 export const JOBS_SEO_REUSE_ENV = 'JOBS_SEO_REUSE';
 export const JOBS_SEO_REUSE_VERIFY_ENV = 'JOBS_SEO_REUSE_VERIFY';
@@ -219,6 +220,13 @@ export const JOBS_SEO_FINGERPRINT_INERT_MODULES = Object.freeze({
     'build-plugins/jobsSeoPagesPlugin.ts',
     'build-plugins/shared/incrementalHtmlReuse.mjs',
   ]),
+  // Prose of the company hubs. The plugin renders those pages on every build
+  // and never reuses them, so their text and what only it imports (salary
+  // calculator, pension and withholding tables, exchange rate) are not inputs
+  // of the job pages. A job page that prints one of them must drop the entry.
+  'build-plugins/shared/companyHubFacts.ts': Object.freeze(['build-plugins/jobsSeoPagesPlugin.ts']),
+  'build-plugins/shared/companyHubFrontalierContext.ts': Object.freeze(['build-plugins/jobsSeoPagesPlugin.ts']),
+  'build-plugins/shared/companyProfileFacts.ts': Object.freeze(['build-plugins/jobsSeoPagesPlugin.ts']),
 });
 
 function sha256(value) {
@@ -310,7 +318,8 @@ function walkSourceGraph(rootDir, entryFiles, prunedFiles = new Set()) {
   return { files, importers };
 }
 
-export function collectSourceModuleFiles(rootDir, entryFiles, inertModules = {}) {
+/** The import graph without the inert modules and what only they import. */
+function walkRenderGraph(rootDir, entryFiles, inertModules) {
   const toRelative = (file) => path.relative(rootDir, file).replaceAll(path.sep, '/');
   const full = walkSourceGraph(rootDir, entryFiles);
   const pruned = new Set();
@@ -336,7 +345,12 @@ export function collectSourceModuleFiles(rootDir, entryFiles, inertModules = {})
       }
     }
   }
-  const { files } = pruned.size > 0 ? walkSourceGraph(rootDir, entryFiles, pruned) : full;
+  return pruned.size > 0 ? walkSourceGraph(rootDir, entryFiles, pruned) : full;
+}
+
+export function collectSourceModuleFiles(rootDir, entryFiles, inertModules = {}) {
+  const toRelative = (file) => path.relative(rootDir, file).replaceAll(path.sep, '/');
+  const { files } = walkRenderGraph(rootDir, entryFiles, inertModules);
   return [...files].map(toRelative).sort((left, right) => left < right ? -1 : left > right ? 1 : 0);
 }
 
@@ -376,7 +390,7 @@ function hashStaticShellAssetManifest(rootDir) {
 /**
  * JSON modules of the render graph that `computeJobsSeoRenderDataDigest` may
  * leave out, with the only modules allowed to import them (fail-closed: any
- * other importer puts the file back in the digest). All three move several
+ * other importer puts the file back in the digest). Both move several
  * times a week, so digesting them whole would forbid reuse altogether.
  */
 export const JOBS_SEO_RENDER_DATA_EXEMPTIONS = Object.freeze({
@@ -386,17 +400,15 @@ export const JOBS_SEO_RENDER_DATA_EXEMPTIONS = Object.freeze({
   // Defaults of the salary simulator. No other module of the render graph
   // reads them, so no job page prints the exchange rate.
   'data/exchange-rate-snapshot.json': Object.freeze(['constants.ts']),
-  // Company hubs only, which are not reusable pages.
-  'public/data/fuel-prices.json': Object.freeze(['build-plugins/shared/companyHubFrontalierContext.ts']),
 });
 
 /** JSON data modules that job pages may print without a per-page input. */
 export function collectJobsSeoRenderDataFiles(rootDir) {
   const toRelative = (file) => path.relative(rootDir, file).replaceAll(path.sep, '/');
-  const { files, importers } = walkSourceGraph(rootDir, [JOBS_SEO_RENDER_ENTRY]);
+  const { files, importers } = walkRenderGraph(rootDir, [JOBS_SEO_RENDER_ENTRY], JOBS_SEO_FINGERPRINT_INERT_MODULES);
   return [...files].filter((file) => file.endsWith('.json')).filter((file) => {
     const relativeFile = toRelative(file);
-    const allowed = JOBS_SEO_RENDER_DATA_EXEMPTIONS[relativeFile] || JOBS_SEO_FINGERPRINT_INERT_MODULES[relativeFile];
+    const allowed = JOBS_SEO_RENDER_DATA_EXEMPTIONS[relativeFile];
     return !allowed || [...(importers.get(file) || [])].some((importer) => !allowed.includes(toRelative(importer)));
   }).map(toRelative).sort();
 }
@@ -424,6 +436,7 @@ export function computeJobsSeoEmitterFingerprints(rootDir) {
     INFEED_AD_EXPERIMENT_ACTIVE: process.env.KILL_JOBLIST_INFEED_EXPERIMENT?.trim().toLowerCase() !== 'true',
     ASSET_CDN: (process.env.ASSET_CDN || '').trim().replace(/\/+$/, ''),
     FAST_BUILD: Boolean(process.env.FAST_BUILD),
+    JOB_SIMILAR_TOP_PERCENT: similarTopPercent(),
   };
   return Object.fromEntries(JOBS_SEO_EMITTER_KINDS.map((kind) => [
     kind,

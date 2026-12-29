@@ -48,11 +48,18 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applySlugRegistryCorrections, pruneSourceCopySlots } from './lib/dedicated-crawler-common.mjs';
+import {
+  applySlugRegistryCorrections,
+  fingerprintJob,
+  pruneSourceCopySlots,
+  registerJobSlug,
+} from './lib/dedicated-crawler-common.mjs';
+import { SLUG_REGISTRY_CORRECTIONS, sourcePostingSlugCorrection } from './lib/slug-registry-corrections.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REGISTRY_PATH = path.resolve(__dirname, '..', 'data', 'slug-registry.json');
+const DEFAULT_SLICES_DIR = path.resolve(__dirname, '..', 'data', 'jobs', 'by-crawler');
 const SAMPLE_LIMIT = 10;
 
 function resolveRegistryPath() {
@@ -99,6 +106,51 @@ export function cleanRegistrySourceCopies(registry) {
   return stats;
 }
 
+// The grouped crawler delivers per-crawler slices. This serial writer owns
+// the shared registry and can reconcile an already-published, attested pin.
+function reconcileAttestedPins(registry, slicesDir) {
+  let inserted = 0;
+  let conflicts = 0;
+  for (const correction of SLUG_REGISTRY_CORRECTIONS) {
+    const { key, sourcePosting, locales } = correction;
+    const owner = sourcePosting?.restoreDenylist;
+    if (!owner || Object.hasOwn(registry, key)) continue;
+
+    const slicePath = path.join(slicesDir, owner.file);
+    if (!fs.existsSync(slicePath)) continue;
+    const { jobs } = JSON.parse(fs.readFileSync(slicePath, 'utf8'));
+    const matches = jobs.filter((job) => fingerprintJob(job) === key);
+    if (matches.length !== 1) continue;
+    const [job] = matches;
+    if (job.id !== owner.jobId || sourcePostingSlugCorrection(job) !== correction) continue;
+    const expectedRoutes = Object.entries(locales);
+    if (job.slug !== locales.it?.to || !expectedRoutes.every(([locale, { to }]) =>
+      job.slugByLocale?.[locale] === to)) continue;
+
+    const claimsRoute = (entry, canonical) => canonical === job.slug
+      || entry.slugByLocale?.it === job.slug
+      || Object.entries(job.slugByLocale).some(([locale, slug]) => slug && entry.slugByLocale?.[locale] === slug);
+    const overlapsCanton = (value) => {
+      const canton = String(value || '').trim().toUpperCase();
+      return !canton || canton === sourcePosting.canton;
+    };
+    const registryConflict = Object.values(registry).some((entry) => entry
+      && overlapsCanton(entry.canton)
+      && claimsRoute(entry, entry.canonicalSlug));
+    const sliceConflict = jobs.some((other) => other !== job
+      && overlapsCanton(other.canton)
+      && claimsRoute(other, other.slug));
+    if (registryConflict || sliceConflict) {
+      conflicts += 1;
+      continue;
+    }
+
+    registerJobSlug(job, registry);
+    if (Object.hasOwn(registry, key)) inserted += 1;
+  }
+  return { inserted, conflicts };
+}
+
 function main() {
   const apply = process.argv.includes('--apply');
   const registryPath = resolveRegistryPath();
@@ -119,10 +171,14 @@ function main() {
   // slug corrections loadSlugRegistry would have applied.
   const corrected = applySlugRegistryCorrections(registry);
   const stats = cleanRegistrySourceCopies(registry);
+  const slicesDir = process.env.SLUG_REGISTRY_SLICES_DIR_OVERRIDE || DEFAULT_SLICES_DIR;
+  const { inserted, conflicts } = reconcileAttestedPins(registry, slicesDir);
 
   console.log(`Slug-registry source-copy bonifica ${apply ? '(APPLY)' : '(dry-run)'} — ${registryPath}`);
   console.log(`  Entries scanned:                 ${stats.entriesScanned}`);
   console.log(`  Slug corrections applied:        ${corrected}`);
+  console.log(`  Attested pins added:             ${inserted}`);
+  console.log(`  Attested pin conflicts:          ${conflicts}`);
   console.log(`  Poisoned entries (slots pruned): ${stats.poisonedEntries}`);
   console.log(`  Locale slots removed:            ${stats.slotsRemoved}`);
   console.log(`  Ambiguous entries skipped:       ${stats.ambiguousEntriesSkipped}`);

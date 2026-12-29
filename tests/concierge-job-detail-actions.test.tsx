@@ -38,6 +38,7 @@ function renderBranch(expression: string, active: boolean, applyMode: string, la
     handleApply, t: (key: string) => key, renderApplicationIntentConsent: () => null,
     rewardedCtaDisclosure: null,
     warmAssistedCheckout: () => {},
+    selectedJobActionIsNotice: false, selectedJobActionLabel: labelKey,
   };
   const compiled = ts.transpileModule(`return (${expression});`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React, module: ts.ModuleKind.None },

@@ -8,14 +8,23 @@ import { CANTON_TO_GROSSREGION } from './cantonSalaryIndex';
 
 const SEPARATOR: Record<LseLocale, string> = { it: '.', en: ',', de: '.', fr: ' ' };
 
+export function groupThousands(value: number, locale: LseLocale): string {
+  return String(value).replace(/\B(?=(\d{3})+$)/g, SEPARATOR[locale]);
+}
+
 function chf(value: number, locale: LseLocale): string {
-  return `CHF ${String(value).replace(/\B(?=(\d{3})+$)/g, SEPARATOR[locale])}`;
+  return `CHF ${groupThousands(value, locale)}`;
 }
 
 /** Ticino gross monthly full-time median of a NOGA division, or of all industries ('total'). */
-export function ticinoSectorMedian(division: string, locale: LseLocale): string {
+export function ticinoSectorMedianChf(division: string): number {
   const ticino = LSE_WAGES.regions.ticino;
-  return chf(division === 'total' ? ticino.total : ticino.sectors[division].chf, locale);
+  return division === 'total' ? ticino.total : ticino.sectors[division].chf;
+}
+
+/** The same median, written for running copy. */
+export function ticinoSectorMedian(division: string, locale: LseLocale): string {
+  return chf(ticinoSectorMedianChf(division), locale);
 }
 
 /** Ticino median by professional position: '0' upper management … '5' no management function. */

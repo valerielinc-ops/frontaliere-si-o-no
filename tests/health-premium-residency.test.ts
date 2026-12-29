@@ -106,10 +106,12 @@ describe('translated health FAQs', () => {
       for (const locale of ['en', 'de', 'fr'] as const) {
         const answer = FAQ_TRANSLATIONS[question][locale].a;
         expect(answer).not.toMatch(/200–600|7[.,]5\s?%/);
-        expect(answer).toContain('3–6');
-        expect(answer).toContain('30–200');
+        // Fixed regional amount from 1 January 2027 (2027 budget law, art. 1(386)).
+        expect(answer).toContain('2027');
+        expect(answer).toContain('30–150');
+        expect(answer).not.toContain('30–200');
         expect(answer).toMatch(/voluntary|freiwilligen|volontaire/);
-        expect(answer).toMatch(/r[eé]gional/);
+        expect(answer).toMatch(/r[eé]gion/i);
       }
     }
   });

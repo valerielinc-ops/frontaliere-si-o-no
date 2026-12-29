@@ -44,7 +44,7 @@ const amounts = (text: string): number[] =>
 describe('FAQ sugli stipendi: le cifre vengono dalla rilevazione UST o dalle scale dei contratti collettivi', () => {
   it.each<[string, number[]]>([
     ['Quali sono i vantaggi di lavorare come frontaliere in Svizzera?', [ticino.total]],
-    ['Quali sono gli stipendi medi in Ticino nel 2026?', [ticino.total, position('5'), position('0'), sector('26'), sector('64')]],
+    ['Qual è lo stipendio mediano in Ticino?', [ticino.total, position('5'), position('0'), sector('26'), sector('64')]],
     ['Quanto guadagna un informatico frontaliere in Svizzera?', [sector('62')]],
     ['Quali settori pagano di più in Ticino?', [sector('64'), sector('85'), sector('65'), sector('84'), sector('62')]],
     ['Quanti frontalieri lavorano in Canton Ticino e quanto guadagnano?', [ticino.total]],
@@ -62,7 +62,7 @@ describe('FAQ sugli stipendi: le cifre vengono dalla rilevazione UST o dalle sca
     const highest = Object.values(ticino.sectors).map((cell) => cell.chf).sort((a, b) => b - a).slice(0, 5);
     expect(amounts(italian('Quali settori pagano di più in Ticino?'))).toEqual(highest);
     const lowest = Math.min(...Object.values(ticino.sectors).map((cell) => cell.chf));
-    expect(amounts(italian('Quali sono gli stipendi medi in Ticino nel 2026?'))).toContain(lowest);
+    expect(amounts(italian('Qual è lo stipendio mediano in Ticino?'))).toContain(lowest);
   });
 
   it('le traduzioni di una risposta senza cifre non ne aggiungono', () => {

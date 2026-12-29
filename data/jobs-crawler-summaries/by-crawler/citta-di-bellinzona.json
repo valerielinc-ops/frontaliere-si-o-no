@@ -1,23 +1,21 @@
 {
   "key": "citta-di-bellinzona",
   "label": "Bellinzona",
-  "generatedAt": "2026-12-28T23:08:34.211Z",
+  "generatedAt": "2026-12-29T11:01:37.938Z",
   "total": 1,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3733,
-  "avgDurationMs": 3733,
+  "unchangedCount": 0,
+  "durationMs": 3849,
+  "avgDurationMs": 3849,
   "durationHistory": [
-    3733
+    3849
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "citta-di-bellinzona-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona-sport-bellinzona",
       "slug": "ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona-sport-bellinzona",
@@ -45,10 +43,10 @@
       "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=d977eb76-6a2c-4871-85e0-12a34215abe2,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Bellinzona Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T23:08:30.880Z",
+      "crawledAt": "2026-12-29T11:01:34.613Z",
       "firstSeenAt": "2026-12-07T21:15:56.840Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:08:30.880Z",
+      "validThrough": "2027-03-07T11:01:34.613Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 54500,
       "salaryMax": 87500,
@@ -62,5 +60,7 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

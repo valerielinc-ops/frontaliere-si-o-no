@@ -48,7 +48,14 @@ it('emits and serves exact neutral pages for a held source through the SSG and W
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     fs.writeFileSync(path.join(dist, 'index.html'),
       '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
-    writeAllKnownJobSlugs({}, root);
+    // As in production: the published routes of the held vacancy stay in the
+    // slug registry, so the expired sweep also has a page for each of them.
+    const registry: Record<string, Record<string, string>> = {};
+    for (const { locale, path: route } of routes) {
+      const slug = route.split('/').filter(Boolean).at(-1)!;
+      (registry[slug] ??= {})[locale] = route.replace(/\/$/, '');
+    }
+    writeAllKnownJobSlugs(registry, root);
     vi.stubEnv('BUILD_LOCALE', '');
     const { employerProfilePagesPlugin } = await import('../build-plugins/employerProfilePagesPlugin');
     const { localeJobsSplitPlugin } = await import('../build-plugins/localeJobsSplitPlugin');

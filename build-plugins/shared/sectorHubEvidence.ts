@@ -29,6 +29,8 @@ export interface SectorHubEvidence {
   readonly latestDay: string | null;
   /** A card shows a later day than `latestDay` (a job without a stated date). */
   readonly newerUndated?: boolean;
+  /** Apprenticeships only: the year most dated ads start in (`apprenticeshipStartYear`). */
+  readonly startYear?: number;
 }
 
 /** Case-insensitive ranking that keeps the most common spelling; ties are alphabetical, never input-ordered. */
@@ -62,6 +64,33 @@ export function sectorHubEvidence(jobs: ReadonlyArray<EvidenceJob>): SectorHubEv
     latestDay,
     ...(showsLaterUndatedDay(jobs, latestDay) ? { newerUndated: true } : {}),
   };
+}
+
+/** Fewer dated ads than this say nothing about a whole hub. */
+const MIN_DATED_ADS = 3;
+
+/**
+ * Year in which the advertised apprenticeships start, read from the titles
+ * («AFC 2027», «dal 30 agosto 2027 al 29 agosto 2030»: the first year is the
+ * start). A Swiss apprenticeship is advertised up to a year ahead, so the
+ * calendar year would be wrong from autumn to December. Returns undefined
+ * unless more than half of the dated ads agree: the page then shows no year.
+ */
+export function apprenticeshipStartYear(
+  jobs: ReadonlyArray<{ readonly title?: string }>,
+  currentYear: number,
+): number | undefined {
+  const years = new Map<number, number>();
+  let dated = 0;
+  for (const job of jobs) {
+    const year = Number(/(?<!\d)20\d\d(?!\d)/.exec(String(job.title ?? ''))?.[0]);
+    // An ad for a past start is stale; a year far ahead is a typo or a code.
+    if (!(year >= currentYear && year <= currentYear + 2)) continue;
+    dated += 1;
+    years.set(year, (years.get(year) ?? 0) + 1);
+  }
+  if (dated < MIN_DATED_ADS) return undefined;
+  return [...years].find(([, count]) => count * 2 > dated)?.[0];
 }
 
 function joinNames(names: readonly string[], conjunction: string): string {

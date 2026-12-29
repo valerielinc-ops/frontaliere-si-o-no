@@ -73,7 +73,6 @@ import {
   PROFESSION_LOCALES,
   PROFESSION_IDS,
   buildProfessionLandingPath,
-  PROFESSION_FACTS,
   type ProfessionLocale,
   type ProfessionId,
 } from './professionLandingsData';
@@ -121,6 +120,7 @@ import {
 import { employerProfileHref, loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { renderProfessionJobsLocationSummary } from './shared/professionJobsLocationSummary';
 import { renderProfessionJobOfferInsights } from './shared/professionJobOfferInsights';
+import { professionReferences } from './shared/professionReferences';
 import {
   buildProfessionJourneyAlertHref,
   buildProfessionJourneyNetHref,
@@ -147,8 +147,8 @@ import {
  */
 const PROFESSION_SECTOR_HUB: Partial<Record<ProfessionId, SectorHubKey>> = {
   infermiere: 'infermieri',
-  operaio: 'industria',
-  impiegato: 'commercio',
+  operaio: 'operai',
+  impiegato: 'impiegati',
   ingegnere: 'ingegneri',
   educatore: 'educatori',
   autista: 'autisti',
@@ -478,16 +478,23 @@ function renderFaqBlock(faqs: Array<{ question: string; answer: string }>): stri
     .join('');
 }
 
-function renderSourcesBlock(id: ProfessionId, label: string): string {
-  const facts = PROFESSION_FACTS[id];
+const TAX_AND_PERMIT_SOURCES: Record<ProfessionLocale, { tax: string; permits: string }> = {
+  it: { tax: 'AFC — Imposta alla fonte', permits: 'SEM — Permessi di lavoro' },
+  en: { tax: 'FTA — Withholding tax', permits: 'SEM — Work permits' },
+  de: { tax: 'ESTV — Quellensteuer', permits: 'SEM — Arbeitsbewilligungen' },
+  fr: { tax: 'AFC — Impôt à la source', permits: 'SEM — Permis de travail' },
+};
+
+function renderSourcesBlock(locale: ProfessionLocale, id: ProfessionId, label: string): string {
+  const refs = professionReferences(locale, id);
   const items: Array<{ url: string; label: string }> = [
-    { url: facts.recognitionAuthorityUrl, label: `${facts.recognitionAuthority}` },
-    { url: facts.cclUrl, label: `${facts.cclReference} (SECO)` },
+    { url: refs.authorityUrl, label: refs.authoritySource },
+    { url: refs.agreementUrl, label: refs.agreementSource },
     {
       url: 'https://www.estv.admin.ch/it/imposta-alla-fonte',
-      label: 'AFC — Imposta alla fonte',
+      label: TAX_AND_PERMIT_SOURCES[locale].tax,
     },
-    { url: 'https://www.sem.admin.ch', label: 'SEM — Permessi di lavoro' },
+    { url: 'https://www.sem.admin.ch', label: TAX_AND_PERMIT_SOURCES[locale].permits },
   ];
   const lis = items
     .map(
@@ -705,7 +712,7 @@ function renderPage(opts: {
   );
   const faqHtml = renderFaqBlock(faqs);
   const relatedHtml = renderRelevantArticles(locale, id) + renderRelatedLinks(locale, copy.relatedLabel);
-  const sourcesHtml = renderSourcesBlock(id, copy.sourcesLabel);
+  const sourcesHtml = renderSourcesBlock(locale, id, copy.sourcesLabel);
   const reportedGrossChf = snapshot.reportedSalary?.medianChf ?? null;
   const roleLabel = buildProfessionRoleLabel(locale, id);
   const alertKeyword = roleLabel.replace(/\/[\-\wÀ-ÿ]+/g, '').replace(/\s+/g, ' ').trim();

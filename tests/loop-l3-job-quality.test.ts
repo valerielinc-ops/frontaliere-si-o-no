@@ -562,6 +562,17 @@ describe('L3 Job Quality → Apply', () => {
     expect(portalVerdict.candidates[0].issueCodes).toContain(
       'applyUrl registered direct evidence is stale or mismatched',
     );
+
+    // As the crawler writes it: the general portal is never copied into `applyUrl`.
+    const crawledPortal = { ...portalJob, applyUrl: undefined, officialApplicationEvidenceId: undefined };
+    expect(validate(crawledPortal).snapshot.invalidJobs).toBe(0);
+    const afterPortalDeadline = new Date('2027-01-05T00:00:00.000Z');
+    expect(validate({
+      ...crawledPortal,
+      crawledAt: afterPortalDeadline.toISOString(),
+      firstSeenAt: afterPortalDeadline.toISOString(),
+    }, afterPortalDeadline).candidates[0].issueCodes).toContain('applyUrl is missing or is not an HTTPS URL');
+    expect(validate({ ...crawledPortal, externalId: 'another-publication' }).snapshot.invalidJobs).toBe(1);
   });
 
   it('rejects inconsistent crawler counts and duplicate identities', () => {

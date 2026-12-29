@@ -1,7 +1,7 @@
 {
   "key": "csl-immobilien-ag",
   "label": "CSL Immobilien AG",
-  "generatedAt": "2026-12-28T23:03:35.699Z",
+  "generatedAt": "2026-12-29T10:53:57.880Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -42,10 +42,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 14320,
-  "avgDurationMs": 14320,
+  "durationMs": 14439,
+  "avgDurationMs": 14439,
   "durationHistory": [
-    14320
+    14439
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -63,7 +63,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/5219fa3e-4986-cce5-0ea1-7900b1d7a7c0?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:03:24.930Z",
+      "crawledAt": "2026-12-29T10:53:45.785Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       "salaryMax": 209500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:03:24.930Z",
+      "validThrough": "2027-03-18T10:53:45.785Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -97,5 +97,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

@@ -25,7 +25,7 @@ describe('SECO Job-Room occupational titles', () => {
     ['Infermiere', { it: ' INFERIORE ', de: 'Infermiere', en: 'Inferred', fr: 'Infe\u0301re\u0301' },
       { it: 'Infermiere', de: 'Pflegefachperson', en: 'Nurse', fr: 'Infirmier' }],
   ] as const)('repairs persisted %s slots without changing route identity', async (title, slots, expected) => {
-    const job = { ...fixture(), title, companyKey: 'seco-jobroom', sourceLang: 'de', titleByLocale: { ...slots } };
+    const job = { ...fixture(), title, originalTitle: '', companyKey: 'seco-jobroom', sourceLang: 'de', titleByLocale: { ...slots } };
     const urls = structuredClone([job.slug, job.slugByLocale, job.previousSlugs]);
     const enriched = await enrichJobLocalesDCC(job, { aiLocalizationEnabled: false }, {});
     expect(enriched.titleByLocale).toEqual(expected);
@@ -44,6 +44,123 @@ describe('SECO Job-Room occupational titles', () => {
       expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
       expect(job).toEqual(original);
     }
+  });
+});
+
+describe('source-backed French occupational titles', () => {
+  it.each([
+    ['H/F Polisseur', 'Ufficiale di polizia', 'Police officer', 'Polizist', 'Lucidatore (M/F)', 'Polisher (M/F)', 'Polierer (m/w)'],
+    ['Cuisinier CFC', 'Frigorifero', 'Cooker', 'Cuisinier CFC', 'Cuoco AFC', 'Cook CFC', 'Koch EFZ'],
+    ['Carreleur CFC à 100% (H/F/D)', 'Carrello', 'Carver', 'Carver', 'Piastrellista AFC 100 % (M/F/D)', 'Tiler CFC 100 % (M/F/D)', 'Plattenleger EFZ 100 % (m/w/d)'],
+    ['Plongeur', 'Subacqueo', 'Diver', 'Taucher', 'Lavapiatti', 'Dishwasher', 'Tellerwäscher'],
+    ['Décolleteur CNC (H/F)', 'Deflatore CNC', 'CNC deflator', 'CNC-Deflator', 'Tornitore su torni automatici CNC (M/F)', 'CNC bar turning operator (M/F)', 'CNC-Automatendreher (m/w)'],
+    ['Menuisier CFC (80 % – 100 %) CDI', 'Menuisier', 'Carpen', 'Zimmermann', 'Falegname AFC 80-100 % a tempo indeterminato', 'Joiner CFC 80-100 % permanent contract', 'Schreiner EFZ 80-100 % unbefristet'],
+    ['Installateur sanitaire / Installatrice sanitaire CFC', 'Facilità sanitaria', 'Sanitary facility', 'Sanitäreinrichtung', 'Installatore di impianti sanitari AFC (M/F)', 'Plumber CFC (M/F)', 'Sanitärinstallateur EFZ (m/w)'],
+    ['Planificateur/trice-électricien(ne) CFC', 'Power planner', 'Power planner', 'Leistungsplaner', 'Pianificatore elettricista AFC (M/F)', 'Electrical planner CFC (M/F)', 'Elektroplaner EFZ (m/w)'],
+    ['Cuisinière — AFP, CDD', 'Cuoco', 'Cooker', 'Koch', 'Cuoca CFP a tempo determinato', 'Cook AFP fixed-term contract', 'Köchin EBA befristet'],
+    ['Polisseur(H/F)', 'Polizia', 'Policeman', 'Polizist', 'Lucidatore (M/F)', 'Polisher (M/F)', 'Polierer (m/w)'],
+    ['Menuisier (CFC, 80-100%, H/F)', 'Menuisier', 'Carpen', 'Zimmermann', 'Falegname AFC 80-100 % (M/F)', 'Joiner CFC 80-100 % (M/F)', 'Schreiner EFZ 80-100 % (m/w)'],
+    ['Installateur·trice sanitaire', 'Facilità sanitaria', 'Sanitary facility', 'Sanitäreinrichtung', 'Installatore di impianti sanitari (M/F)', 'Plumber (M/F)', 'Sanitärinstallateur (m/w)'],
+    ['Électricien·ne de réseau', 'Elettricità', 'Electricity', 'Elektrizität', 'Elettricista per reti di distribuzione (M/F)', 'Power network electrician (M/F)', 'Netzelektriker (m/w)'],
+    ['Serveur', 'Server', 'Server', 'Server', 'Cameriere', 'Waiter', 'Servicemitarbeiter'],
+    ['Agent·e de nettoyage', 'Agente di manutenzione', 'Maintenance worker', 'Instandhaltung', 'Addetto alle pulizie (M/F)', 'Cleaner (M/F)', 'Reinigungskraft (m/w)'],
+    ['Maçon·ne', 'Muratura', 'Masonry', 'Mauerwerk', 'Muratore (M/F)', 'Bricklayer (M/F)', 'Maurer (m/w)'],
+    ['Planificateur/-trice-électricien', 'Power planner', 'Power planner', 'Leistungsplaner', 'Pianificatore elettricista (M/F)', 'Electrical planner (M/F)', 'Elektroplaner (m/w)'],
+  ])('repairs %s independently of the body language and crawler', (title, it, en, de, expectedIt, expectedEn, expectedDe) => {
+    const job = {
+      ...fixture(), title, description: 'Préparation de la salle et plonge en cuisine de restaurant.', id: 'job-1', companyKey: 'other-crawler', sourceLang: 'de',
+      titleByLocale: { fr: title, it, en, de },
+    };
+    const original = structuredClone(job);
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job).toEqual({ ...original, titleByLocale: { fr: title, it: expectedIt, en: expectedEn, de: expectedDe } });
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+  });
+
+  it('requires the complete original role and preserves valid translations', () => {
+    for (const job of [
+      { title: 'Peintre en carrosserie', titleByLocale: { it: 'Verniciatore di carrozzeria' } },
+      { title: 'Menuisier / Ébéniste (H/F)', titleByLocale: { it: 'Falegname / ebanista' } },
+      { title: 'Décolleteur CNC - Metteur en train', titleByLocale: { it: 'Attrezzista CNC' } },
+      { title: 'Responsable d’atelier', company: 'Polisseur SA', titleByLocale: { fr: 'Polisseur' } },
+      { title: 'Menuisier (CFC, attrezzista)', titleByLocale: { it: 'Falegname AFC attrezzista' } },
+      { title: 'Cuisinier', titleByLocale: { it: 'Cuoco', en: 'Chef', de: 'Küchenkoch' } },
+      { title: 'Carreleur (H/F) 100%', titleByLocale: { it: 'Piastrellista 100% (M/F)', en: 'Tiler 100% (M/F)', de: 'Plattenleger 100 % (m/w)' } },
+      { title: 'Plongeur', description: 'Missions de plongée', titleByLocale: { it: 'Subacqueo', en: 'Diver', de: 'Taucher' } },
+      { title: 'Plongeur', description: 'Missions de plongée. Accès au restaurant.', titleByLocale: { it: 'Subacqueo', en: 'Diver', de: 'Taucher' } },
+      { title: 'Serveur', description: 'Linux et virtualisation. Accès au restaurant.', titleByLocale: { it: 'Server', en: 'Server', de: 'Server' } },
+      { title: 'Serveur', category: 'IT', description: 'Accès au restaurant.', titleByLocale: { it: 'Server', en: 'Server', de: 'Server' } },
+      { title: 'Serveur', description: '', titleByLocale: { it: 'Server', en: 'Server', de: 'Server' } },
+      { title: 'Lucidatore', originalTitle: 'Polisseur en horlogerie', titleByLocale: { fr: 'Polisseur' } },
+      { title: 'Menuisier (80-100%)', titleByLocale: { it: 'Falegname 80-100%', en: 'Carpenter 80 – 100 %', de: 'Tischler 80-100 %' } },
+      { title: 'Menuisier CFC 80,5%', titleByLocale: { it: 'Falegname AFC', en: 'Joiner CFC', de: 'Schreiner EFZ' } },
+    ]) {
+      const before = structuredClone(job);
+      expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+      expect(job).toEqual(before);
+    }
+  });
+
+  it('keeps equivalent translations when workload and qualification order differs', () => {
+    const job = {
+      title: 'Menuisier CFC 100%', originalTitle: 'Menuisier CFC 100%', sourceLang: 'fr',
+      titleByLocale: {
+        fr: 'Menuisier CFC 100%',
+        it: 'Falegname 100% AFC',
+        en: 'Joiner 100% CFC',
+        de: 'Schreiner 100% EFZ',
+      },
+    };
+    const before = structuredClone(job);
+
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+    expect(job).toEqual(before);
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+  });
+
+  it('still repairs mismatched qualifications, workloads, and D/X gender markers', () => {
+    const job = {
+      title: 'Menuisier CFC 100% (H/F/D)', originalTitle: 'Menuisier CFC 100% (H/F/D)',
+      titleByLocale: {
+        fr: 'Menuisier CFC 100% (H/F/D)',
+        it: 'Falegname 80% CFP (M/F/X)',
+        en: 'Joiner 100% CFC (M/F/X)',
+        de: 'Schreiner 100% EFZ (m/w/x)',
+      },
+    };
+
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job.titleByLocale).toEqual({
+      fr: 'Menuisier CFC 100% (H/F/D)',
+      it: 'Falegname AFC 100 % (M/F/D)',
+      en: 'Joiner CFC 100 % (M/F/D)',
+      de: 'Schreiner EFZ 100 % (m/w/d)',
+    });
+  });
+
+  it('uses the original French title ahead of the localized Italian display title', () => {
+    const job = {
+      title: 'Cuoco', originalTitle: 'Cuisinier CFC', companyKey: 'seco-jobroom', sourceLang: 'de',
+      titleByLocale: { fr: 'Cuo', it: 'Kaley Cuoco', en: 'Cooker', de: 'Cuisinier' },
+    };
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job).toMatchObject({
+      title: 'Cuoco', originalTitle: 'Cuisinier CFC',
+      titleByLocale: { fr: 'Cuo', it: 'Cuoco AFC', en: 'Cook CFC', de: 'Koch EFZ' },
+    });
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+  });
+
+  it('uses an explicit original title when present and leaves the French slot as provided', () => {
+    const job = {
+      title: 'Polizist', originalTitle: 'Polisseur', sourceLang: 'de',
+      titleByLocale: { fr: 'Polisseur H/F', de: 'Polizist' },
+    };
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(3);
+    expect(job).toEqual({
+      title: 'Polizist', originalTitle: 'Polisseur', sourceLang: 'de',
+      titleByLocale: { fr: 'Polisseur H/F', de: 'Polierer', it: 'Lucidatore', en: 'Polisher' },
+    });
   });
 });
 

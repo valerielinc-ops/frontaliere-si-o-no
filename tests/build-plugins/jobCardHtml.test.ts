@@ -500,3 +500,16 @@ describe('jobCardHtml — per-item application deadline', () => {
     expect(html).toBe(previousMarkup);
   });
 });
+
+describe('optional recency card links', () => {
+  it('keeps the default HTML and allows sibling links with a nofollow primary link', () => {
+    const row = { job: { title: 'Offerta', company: 'Datore', location: 'Lugano' }, href: '/x/' };
+    const options = { locale: 'it' as const };
+    const plain = renderJobCardListHtml([row], options);
+    expect(renderJobCardListHtml([{ ...row, nofollow: false, afterCardHtml: '' }], options)).toBe(plain);
+    const sibling = '<a href="/de/x/" hreflang="de">DE</a>';
+    expect(renderJobCardListHtml([{ ...row, nofollow: true, afterCardHtml: sibling }], options))
+      .toBe(plain.replace('class="jc-link"', 'class="jc-link" rel="nofollow"')
+        .replace('</article></li>', `</article>${sibling}</li>`));
+  });
+});

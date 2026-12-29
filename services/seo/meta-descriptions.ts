@@ -21,6 +21,7 @@
 
 import { cantonAtPhrase, cantonPlacePhrase } from '../cantonList';
 import type { JobPageLocale } from './job-board-titles';
+import { jobNoun } from './singleJobCopy';
 import { cityAtPhrase, cityNamesItsCanton } from '../../build-plugins/shared/cityPhrases';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
 
@@ -397,39 +398,49 @@ export function buildRoleHubMeta({ locale, roleDisplay, count }: RoleHubArgs): s
 // Employer hub
 // ────────────────────────────────────────────────────────────────
 
+/** What every listing of an employer shows, longest first (the employer itself goes without saying). */
+const EMPLOYER_HUB_DETAILS: Record<JobPageLocale, readonly string[]> = {
+  it: ['con sede, contratto, requisiti e data di pubblicazione', 'con sede, requisiti e data di pubblicazione', 'con sede, contratto, requisiti e data', 'con sede, contratto e requisiti', 'con sede, requisiti e data', 'con sede e requisiti', 'con sede e data', 'con sede'],
+  en: ['with workplace, contract, requirements and posting date', 'with workplace, requirements and posting date', 'with workplace, contract and requirements', 'with workplace, requirements and date', 'with workplace and requirements', 'with workplace and date', 'with workplace', 'with date'],
+  de: ['mit Arbeitsort, Vertrag, Anforderungen und Datum', 'mit Arbeitsort, Anforderungen und Datum', 'mit Arbeitsort und Anforderungen', 'mit Ort und Anforderungen', 'mit Arbeitsort und Datum', 'mit Ort und Datum', 'mit Arbeitsort', 'mit Ort'],
+  fr: ['avec lieu, contrat, critères et date de publication', 'avec lieu, critères et date de publication', 'avec lieu, contrat, critères et date', 'avec lieu, contrat et critères', 'avec lieu, critères et date', 'avec lieu et critères', 'avec lieu et date', 'avec lieu'],
+};
+
 interface EmployerHubArgs {
   locale: JobPageLocale;
   companyDisplay: string;
   count: number;
 }
 
-export function buildEmployerHubMeta({ locale, companyDisplay, count }: EmployerHubArgs): string {
+/**
+ * What the hub shows for the employer. It names no field of work: the caller
+ * only knows the count, and «sanità, commercio» on a bank's page is made up.
+ */
+export function buildEmployerHubMeta({ locale, companyDisplay: co, count }: EmployerHubArgs): string {
   const n = safeCount(count);
-  const co = companyDisplay;
-  let base: string;
-  switch (locale) {
-    case 'it':
-      base = n > 0
-        ? `Lavora con ${co} in Ticino: ${n} posizioni aperte oggi in sanità, amministrazione, tecnica, commercio.`
-        : `Lavora con ${co} in Ticino: candidature aperte oggi in sanità, amministrazione, tecnica, commercio.`;
-      break;
-    case 'en':
-      base = n > 0
-        ? `Work with ${co} in Ticino, Switzerland: ${n} open roles today in healthcare, admin, tech, retail.`
-        : `Work with ${co} in Ticino, Switzerland: open roles updated daily in healthcare, admin, tech, retail.`;
-      break;
-    case 'de':
-      base = n > 0
-        ? `Arbeite bei ${co} im Tessin, Schweiz: ${n} offene Stellen heute in Pflege, Verwaltung, Technik, Handel.`
-        : `Arbeite bei ${co} im Tessin, Schweiz: offene Stellen täglich aktuell in Pflege, Verwaltung, Technik, Handel.`;
-      break;
-    case 'fr':
-      base = n > 0
-        ? `Travaillez chez ${co} au Tessin, Suisse : ${n} postes ouverts aujourd'hui en santé, administration, tech, commerce.`
-        : `Travaillez chez ${co} au Tessin, Suisse : postes ouverts mis à jour chaque jour en santé, administration, tech, commerce.`;
-      break;
-  }
-  return finalizeJobHubMeta(base, locale);
+  const subject = n === 0
+    ? {
+        it: `Lavorare da ${co} in Ticino: gli annunci del datore`,
+        en: `Work at ${co} in Ticino, Switzerland: the employer's job listings`,
+        de: `Arbeiten bei ${co} im Tessin: die Stellenanzeigen des Arbeitgebers`,
+        fr: `Travailler chez ${co} au Tessin : les annonces de l'employeur`,
+      }[locale]
+    : {
+        it: `Lavora con ${co} in Ticino: ${n} ${jobNoun('posizioni aperte', n, 'it')} oggi`,
+        en: `Work with ${co} in Ticino, Switzerland: ${n} ${jobNoun('open roles', n, 'en')} today`,
+        de: `Arbeite bei ${co} im Tessin: heute ${n} ${jobNoun('offene Stellen', n, 'de')}`,
+        fr: `Travaillez chez ${co} au Tessin : ${n} ${jobNoun('postes ouverts', n, 'fr')} aujourd'hui`,
+      }[locale];
+  // Every step says something the listings really show; the first that lands in
+  // the usual length wins, and a name too long for all of them gets the cut.
+  const whole = [...EMPLOYER_HUB_DETAILS[locale].map((details) => `, ${details}`), '']
+    .map((ending) => `${subject}${ending}.`)
+    .map((base) => [base, finalizeJobHubMeta(base, locale, n === 0)] as const)
+    .filter(([base, description]) => description.startsWith(base))
+    .map(([, description]) => description);
+  return whole.find(isValidMetaLength)
+    ?? whole.sort((a, b) => visibleLength(b) - visibleLength(a))[0]
+    ?? finalizeJobHubMeta(`${subject}.`, locale, n === 0);
 }
 
 // ────────────────────────────────────────────────────────────────

@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import YAML from 'yaml';
 import {
+  classifyLogDownload,
+  downloadJobPeakRss,
   evaluateCompletedRun,
   evaluatePrimaryDeadline,
   lastNoonDay,
@@ -113,4 +115,59 @@ it('wires a read-only Actions observer with a dedicated issue reporter', () => {
   expect(workflow.jobs.observe.if).toContain('head_repository.full_name == github.repository');
   expect(workflow.jobs.observe.steps[0].with.ref).toBeUndefined();
   expect(workflow.jobs.observe.steps.at(-1).if).toBe("steps.alerts.outputs.alarms != ''");
+});
+
+describe('Actions log download diagnostics', () => {
+  it('sanitizes HTTP and transport errors from CLI stderr', () => {
+    expect(classifyLogDownload('gh: Forbidden with sensitive details (HTTP 403)\n'))
+      .toEqual({ reason: 'http-access', status: 403 });
+    expect(classifyLogDownload('Get "https://example.test/private-token": i/o timeout\n'))
+      .toEqual({ reason: 'transport-transient', status: null });
+    expect(classifyLogDownload('gh: Bad Gateway (HTTP 502)\n'))
+      .toEqual({ reason: 'http-transient', status: 502 });
+    expect(classifyLogDownload('opaque diagnostics'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+  });
+
+  it('uses only the terminal CLI diagnostic when stderr is multiline', () => {
+    expect(classifyLogDownload('gh: unavailable (HTTP 503)\nactual forbidden (HTTP 403)\n'))
+      .toEqual({ reason: 'http-access', status: 403 });
+    expect(classifyLogDownload('gh: unavailable (HTTP 503)\ngh: Forbidden (HTTP 403)\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+    expect(classifyLogDownload('Get "https://example.test": i/o timeout\nopaque footer\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+    expect(classifyLogDownload('server message mentions a connection reset by peer\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+    expect(classifyLogDownload('context (HTTP 503)\n'))
+      .toEqual({ reason: 'exit-nonzero', status: null });
+  });
+
+  it('retries one explicit transient by calling the original endpoint again', async () => {
+    const failure = { reason: 'http-transient', status: 503 };
+    const attempt = vi.fn().mockResolvedValue(failure);
+    const wait = vi.fn();
+    expect(await downloadJobPeakRss('job-logs', { attempt, wait })).toBeNull();
+    expect(attempt.mock.calls).toEqual([['job-logs'], ['job-logs']]);
+    expect(wait).toHaveBeenCalledExactlyOnceWith(2000);
+  });
+
+  it.each([
+    { reason: 'http-access', status: 403 },
+    { reason: 'no-sample', status: null, peakRssMiB: null },
+    { reason: 'spawn-error', status: null },
+  ])('records $reason without retrying or printing untrusted details', async (result) => {
+    const attempt = vi.fn().mockResolvedValue({ ...result, detail: 'private-token' });
+    const wait = vi.fn();
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      expect(await downloadJobPeakRss('private-url', { attempt, wait })).toBeNull();
+      expect(attempt).toHaveBeenCalledTimes(1);
+      expect(wait).not.toHaveBeenCalled();
+      expect(log.mock.calls).toEqual([[
+        `Job alerts: log download attempt=1 result=${result.reason} http=${result.status ?? 'unknown'}`,
+      ]]);
+    } finally {
+      log.mockRestore();
+    }
+  });
 });

@@ -91,7 +91,9 @@ export const SECTOR_HUB_SIBLINGS: Partial<Record<SectorHubKey, readonly SectorHu
   meccanici: ['elettricisti', 'tecnici', 'industria'],
   edilizia: ['idraulici', 'elettricisti', 'falegnami', 'architetti'],
   falegnami: ['edilizia', 'meccanici'],
-  industria: ['meccanici', 'magazzino', 'logistica'],
+  industria: ['meccanici', 'magazzino', 'logistica', 'operai'],
+  operai: ['industria', 'magazzino', 'meccanici', 'edilizia'],
+  giardinieri: ['agricoltura', 'edilizia', 'operai'],
 
   // ── Transport / logistics cluster ────────────────────────────────────
   autisti: ['logistica', 'trasporti', 'magazzino'],
@@ -106,8 +108,13 @@ export const SECTOR_HUB_SIBLINGS: Partial<Record<SectorHubKey, readonly SectorHu
   hotel: ['ristorazione', 'camerieri', 'pulizie'],
 
   // ── Business / finance cluster ───────────────────────────────────────
-  contabili: ['banca', 'consulenza', 'assicurazioni'],
+  contabili: ['banca', 'consulenza', 'assicurazioni', 'impiegati'],
   banca: ['contabili', 'assicurazioni', 'consulenza'],
   assicurazioni: ['banca', 'contabili', 'consulenza'],
   consulenza: ['contabili', 'banca', 'project-manager'],
+  impiegati: ['contabili', 'banca', 'assicurazioni', 'apprendistato'],
+
+  // ── First job cluster ────────────────────────────────────────────────
+  apprendistato: ['stage', 'scuola', 'educatori'],
+  stage: ['apprendistato', 'marketing', 'impiegati'],
 };

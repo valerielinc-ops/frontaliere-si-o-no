@@ -12,6 +12,7 @@ import {
  type TrafficStatus,
 } from '../../services/trafficService';
 import { slugifyCrossingName } from '../../services/borderCrossingSlug';
+import { officialTrafficSourceNames } from '../../services/officialTrafficSourceNames';
 import { Analytics } from '../../services/analytics';
 import { borderCrossings as centralizedCrossings } from '../../data/borderCrossings';
 import { useTranslation } from '@/services/i18n';
@@ -326,8 +327,8 @@ const TrafficAlerts: React.FC<TrafficAlertsProps> = ({ initialCrossingId }) => {
  </div>
  </div>
 
- {traffic && (traffic.officialBulletin || traffic.officialSources) && (
- <p className="mt-2 text-xs text-muted">{traffic.officialBulletin ?? traffic.officialSources}</p>
+ {traffic && (traffic.officialBulletin || officialTrafficSourceNames(traffic.officialSources)) && (
+ <p className="mt-2 text-xs text-muted">{traffic.officialBulletin || officialTrafficSourceNames(traffic.officialSources)}</p>
  )}
  {isSelected && (
  <div className="mt-3 pt-3 border-t border-edge space-y-1.5 text-sm">

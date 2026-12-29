@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:c124f22b8bcc45c286003d83c0850a90",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:2aca7c8d26da40c69f5691946563a28f",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:6953aedaff1b4c9c8909de9a3fe98d95",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
       "id": "myswitzerland:9d9f135318fb4e179725b5d1f734f8b3",
       "viaDigest": "weekend-digest-GR-2026-12-19",
       "postedAt": "2026-12-18T20:54:37.271Z"
@@ -5096,6 +5081,57 @@
       "id": "myswitzerland:0bc9ed98f5614f309e7465877ac1a2ea",
       "viaDigest": "weekend-digest-VS-2026-12-26",
       "postedAt": "2026-12-25T21:42:08.991Z"
+    },
+    {
+      "id": "myswitzerland:9c7e4b6e17a941c4ac41f35246aa282d",
+      "url": "https://frontaliereticino.ch/eventi/basilea/liestal/",
+      "postId": "951226518080080_122135304405272498",
+      "postedAt": "2026-12-29T16:52:31.044Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:f80b6253d35e481999474e6149fcc622",
+      "url": "https://frontaliereticino.ch/eventi/basilea/liestal/",
+      "postId": "951226518080080_122135304435272498",
+      "postedAt": "2026-12-29T16:52:35.706Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-cinema",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
+      "copyCta": "Scopri i dettagli dell’appuntamento."
+    },
+    {
+      "id": "myswitzerland:4b77adc62f74400fac375bc8412b1c5f",
+      "url": "https://frontaliereticino.ch/eventi/turgovia/frauenfeld/",
+      "postId": "951226518080080_122135304489272498",
+      "postedAt": "2026-12-29T16:52:41.781Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
     }
   ]
 }

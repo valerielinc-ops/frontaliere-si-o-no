@@ -1,7 +1,7 @@
 {
   "crawlerKey": "daler-hopital",
-  "assembledAt": "2026-12-28T23:01:29.052Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T10:46:18.463Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "daler-hopital-f47975cfc241",
@@ -35,7 +35,7 @@
       "url": "https://daler.ch/emplois#offer/4529/apprentissage-cuisinierere-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:01:15.974Z",
+      "crawledAt": "2026-12-29T10:46:08.377Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:01:15.974Z",
+      "validThrough": "2027-01-28T10:46:08.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://daler.ch/emplois#offer/4528/apprentissage-gestionnaire-en-hotellerie-intendance-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:01:15.512Z",
+      "crawledAt": "2026-12-29T10:46:07.914Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -174,7 +174,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:01:15.512Z",
+      "validThrough": "2027-01-28T10:46:07.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://daler.ch/emplois#offer/4526/apprentissage-agente-dexploitation-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:01:15.051Z",
+      "crawledAt": "2026-12-29T10:46:07.414Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -260,7 +260,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:01:15.051Z",
+      "validThrough": "2027-01-28T10:46:07.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +295,7 @@
       "url": "https://daler.ch/emplois#offer/4990/technicienne-en-salle-doperation-tso",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:01:14.571Z",
+      "crawledAt": "2026-12-29T10:46:06.933Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -345,7 +345,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:14.571Z",
+      "validThrough": "2027-03-03T10:46:06.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +379,7 @@
       "url": "https://daler.ch/emplois#offer/4231/gestionnaire-en-intendance",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:01:14.112Z",
+      "crawledAt": "2026-12-29T10:46:06.460Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -431,42 +431,42 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:01:14.112Z",
+      "validThrough": "2027-01-28T10:46:06.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "daler-hopital-6dc31af3d22a",
-      "slug": "controleur-euse-de-gestion-daler-hopital-fribourg",
+      "slug": "controller-hopital-daler-fribourg",
       "slugByLocale": {
-        "fr": "controleur-euse-de-gestion-daler-hopital-fribourg",
-        "it": "controleur-euse-de-gestion-daler-hopital-fribourg",
-        "en": "controleur-euse-de-gestion-daler-hopital-fribourg",
-        "de": "controleur-euse-de-gestion-daler-hopital-fribourg"
+        "it": "controller-hopital-daler-fribourg",
+        "en": "controller-hopital-daler-fribourg",
+        "de": "regler-hopital-daler-fribourg",
+        "fr": "controleur-euse-de-gestion-daler-hopital-fribourg"
       },
       "company": "Hôpital Daler",
       "companyKey": "daler-hopital",
       "companyDomain": "daler.ch",
       "title": "Contrôleur·euse de gestion",
       "titleByLocale": {
-        "fr": "Contrôleur·euse de gestion",
-        "it": "Contrôleur·euse de gestion",
-        "en": "Contrôleur·euse de gestion",
-        "de": "Contrôleur·euse de gestion"
+        "it": "Controller",
+        "en": "Controller",
+        "de": "Regler",
+        "fr": "Contrôleur·euse de gestion"
       },
       "description": "Pour compléter notre organisation financière, nous recherchons pour le 1er avril 2027 ou une date à convenir un·e\n\nVos tâches principales :\n • ·        Élaborer et suivre les budgets, les prévisions financières et les résultats, analyser les écarts et proposer des mesures correctives.\n • ·        Développer et actualiser les tableaux de bord et les indicateurs de gestion.\n • ·        Structurer et assurer le suivi de la comptabilité analytique conformément aux exigences REKOLE®.\n • ·        Piloter les travaux préparatoires à la certification REKOLE®.\n • ·        Garantir la fiabilité des données relatives aux coûts et aux prestations par centre de charges.\n • ·        Monitorer les prestations réalisées et leur conformité par rapport aux mandats de prestations.\n • ·        Analyser la rentabilité des activités médicales et médico-techniques.\n • ·        Accompagner les responsables de services dans le suivi et le pilotage de leurs activités et identifier les potentiels d'optimisation.\n\nVotre profil :\n • ·        Formation supérieure en finance, contrôle de gestion ou économie d’entreprise (HES, universitaire ou titre jugé équivalent).\n • ·        Expérience confirmée dans une fonction similaire en milieu hospitalier.\n • ·        Maîtrise du logiciel OPALE et d’Excel pour l'exploitation et l'analyse des données, un avantage.\n • ·        Très bonne connaissance de la comptabilité analytique hospitalière et du référentiel REKOLE®, une expérience dans sa mise en œuvre ou sa certification constitue un atout.\n • ·        Bonne compréhension des mécanismes de financement hospitalier et des systèmes de tarification des prestations ambulatoires et stationnaires.\n • ·        Excellentes capacités d'analyse, de synthèse et de conceptualisation.\n • ·        Aisance relationnelle et capacité à collaborer avec des interlocuteurs issus de différents domaines professionnels.\n\nNous vous offrons :\n • ·        Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·        Les avantages liés à un établissement à taille humaine.\n • ·        Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable Finances & Administration, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement.",
       "descriptionByLocale": {
-        "fr": "Pour compléter notre organisation financière, nous recherchons pour le 1er avril 2027 ou une date à convenir un·e\n\nVos tâches principales :\n • ·        Élaborer et suivre les budgets, les prévisions financières et les résultats, analyser les écarts et proposer des mesures correctives.\n • ·        Développer et actualiser les tableaux de bord et les indicateurs de gestion.\n • ·        Structurer et assurer le suivi de la comptabilité analytique conformément aux exigences REKOLE®.\n • ·        Piloter les travaux préparatoires à la certification REKOLE®.\n • ·        Garantir la fiabilité des données relatives aux coûts et aux prestations par centre de charges.\n • ·        Monitorer les prestations réalisées et leur conformité par rapport aux mandats de prestations.\n • ·        Analyser la rentabilité des activités médicales et médico-techniques.\n • ·        Accompagner les responsables de services dans le suivi et le pilotage de leurs activités et identifier les potentiels d'optimisation.\n\nVotre profil :\n • ·        Formation supérieure en finance, contrôle de gestion ou économie d’entreprise (HES, universitaire ou titre jugé équivalent).\n • ·        Expérience confirmée dans une fonction similaire en milieu hospitalier.\n • ·        Maîtrise du logiciel OPALE et d’Excel pour l'exploitation et l'analyse des données, un avantage.\n • ·        Très bonne connaissance de la comptabilité analytique hospitalière et du référentiel REKOLE®, une expérience dans sa mise en œuvre ou sa certification constitue un atout.\n • ·        Bonne compréhension des mécanismes de financement hospitalier et des systèmes de tarification des prestations ambulatoires et stationnaires.\n • ·        Excellentes capacités d'analyse, de synthèse et de conceptualisation.\n • ·        Aisance relationnelle et capacité à collaborer avec des interlocuteurs issus de différents domaines professionnels.\n\nNous vous offrons :\n • ·        Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·        Les avantages liés à un établissement à taille humaine.\n • ·        Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable Finances & Administration, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement.",
-        "it": "Pour compléter notre organisation financière, nous recherchons pour le 1er avril 2027 ou une date à convenir un·e\n\nVos tâches principales :\n • ·        Élaborer et suivre les budgets, les prévisions financières et les résultats, analyser les écarts et proposer des mesures correctives.\n • ·        Développer et actualiser les tableaux de bord et les indicateurs de gestion.\n • ·        Structurer et assurer le suivi de la comptabilité analytique conformément aux exigences REKOLE®.\n • ·        Piloter les travaux préparatoires à la certification REKOLE®.\n • ·        Garantir la fiabilité des données relatives aux coûts et aux prestations par centre de charges.\n • ·        Monitorer les prestations réalisées et leur conformité par rapport aux mandats de prestations.\n • ·        Analyser la rentabilité des activités médicales et médico-techniques.\n • ·        Accompagner les responsables de services dans le suivi et le pilotage de leurs activités et identifier les potentiels d'optimisation.\n\nVotre profil :\n • ·        Formation supérieure en finance, contrôle de gestion ou économie d’entreprise (HES, universitaire ou titre jugé équivalent).\n • ·        Expérience confirmée dans une fonction similaire en milieu hospitalier.\n • ·        Maîtrise du logiciel OPALE et d’Excel pour l'exploitation et l'analyse des données, un avantage.\n • ·        Très bonne connaissance de la comptabilité analytique hospitalière et du référentiel REKOLE®, une expérience dans sa mise en œuvre ou sa certification constitue un atout.\n • ·        Bonne compréhension des mécanismes de financement hospitalier et des systèmes de tarification des prestations ambulatoires et stationnaires.\n • ·        Excellentes capacités d'analyse, de synthèse et de conceptualisation.\n • ·        Aisance relationnelle et capacité à collaborer avec des interlocuteurs issus de différents domaines professionnels.\n\nNous vous offrons :\n • ·        Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·        Les avantages liés à un établissement à taille humaine.\n • ·        Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable Finances & Administration, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement.",
-        "en": "Pour compléter notre organisation financière, nous recherchons pour le 1er avril 2027 ou une date à convenir un·e\n\nVos tâches principales :\n • ·        Élaborer et suivre les budgets, les prévisions financières et les résultats, analyser les écarts et proposer des mesures correctives.\n • ·        Développer et actualiser les tableaux de bord et les indicateurs de gestion.\n • ·        Structurer et assurer le suivi de la comptabilité analytique conformément aux exigences REKOLE®.\n • ·        Piloter les travaux préparatoires à la certification REKOLE®.\n • ·        Garantir la fiabilité des données relatives aux coûts et aux prestations par centre de charges.\n • ·        Monitorer les prestations réalisées et leur conformité par rapport aux mandats de prestations.\n • ·        Analyser la rentabilité des activités médicales et médico-techniques.\n • ·        Accompagner les responsables de services dans le suivi et le pilotage de leurs activités et identifier les potentiels d'optimisation.\n\nVotre profil :\n • ·        Formation supérieure en finance, contrôle de gestion ou économie d’entreprise (HES, universitaire ou titre jugé équivalent).\n • ·        Expérience confirmée dans une fonction similaire en milieu hospitalier.\n • ·        Maîtrise du logiciel OPALE et d’Excel pour l'exploitation et l'analyse des données, un avantage.\n • ·        Très bonne connaissance de la comptabilité analytique hospitalière et du référentiel REKOLE®, une expérience dans sa mise en œuvre ou sa certification constitue un atout.\n • ·        Bonne compréhension des mécanismes de financement hospitalier et des systèmes de tarification des prestations ambulatoires et stationnaires.\n • ·        Excellentes capacités d'analyse, de synthèse et de conceptualisation.\n • ·        Aisance relationnelle et capacité à collaborer avec des interlocuteurs issus de différents domaines professionnels.\n\nNous vous offrons :\n • ·        Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·        Les avantages liés à un établissement à taille humaine.\n • ·        Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable Finances & Administration, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement.",
-        "de": "Pour compléter notre organisation financière, nous recherchons pour le 1er avril 2027 ou une date à convenir un·e\n\nVos tâches principales :\n • ·        Élaborer et suivre les budgets, les prévisions financières et les résultats, analyser les écarts et proposer des mesures correctives.\n • ·        Développer et actualiser les tableaux de bord et les indicateurs de gestion.\n • ·        Structurer et assurer le suivi de la comptabilité analytique conformément aux exigences REKOLE®.\n • ·        Piloter les travaux préparatoires à la certification REKOLE®.\n • ·        Garantir la fiabilité des données relatives aux coûts et aux prestations par centre de charges.\n • ·        Monitorer les prestations réalisées et leur conformité par rapport aux mandats de prestations.\n • ·        Analyser la rentabilité des activités médicales et médico-techniques.\n • ·        Accompagner les responsables de services dans le suivi et le pilotage de leurs activités et identifier les potentiels d'optimisation.\n\nVotre profil :\n • ·        Formation supérieure en finance, contrôle de gestion ou économie d’entreprise (HES, universitaire ou titre jugé équivalent).\n • ·        Expérience confirmée dans une fonction similaire en milieu hospitalier.\n • ·        Maîtrise du logiciel OPALE et d’Excel pour l'exploitation et l'analyse des données, un avantage.\n • ·        Très bonne connaissance de la comptabilité analytique hospitalière et du référentiel REKOLE®, une expérience dans sa mise en œuvre ou sa certification constitue un atout.\n • ·        Bonne compréhension des mécanismes de financement hospitalier et des systèmes de tarification des prestations ambulatoires et stationnaires.\n • ·        Excellentes capacités d'analyse, de synthèse et de conceptualisation.\n • ·        Aisance relationnelle et capacité à collaborer avec des interlocuteurs issus de différents domaines professionnels.\n\nNous vous offrons :\n • ·        Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·        Les avantages liés à un établissement à taille humaine.\n • ·        Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable Finances & Administration, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement."
+        "it": "Per completare la nostra organizzazione finanziaria, stiamo cercando una data del 1 aprile 2027 o una data da concordare.\n\nI vostri compiti principali:\n• · Sviluppare e monitorare budget, previsioni finanziarie e risultati, analizzare le variazioni e proporre azioni correttive.\n• · Sviluppare e aggiornare i tabelloni e gli indicatori di gestione.\n• · Struttura e monitoraggio della contabilità analitica secondo i requisiti REKOLE®.\n• · Lavoro preparatorio pilota per la certificazione REKOLE®.\n• · Assicurare l'affidabilità dei dati sui costi e sui benefici tramite il centro di carico.\n• · Monitorare le prestazioni e il rispetto dei mandati di beneficio.\n• · Analizzare il costo-efficacia delle attività mediche e medico-tecniche.\n• · Assistere i service manager nel monitoraggio e nella gestione delle loro attività e identificare le potenzialità di ottimizzazione.\n\nIl tuo profilo:\n• · Formazione avanzata in finanza, controllo di gestione o economia aziendale (HES, università o equivalente).\n• · Esperienza confermata in una funzione simile in ospedale.\n• · Mastery di software OPALE e d-Excel per lo sfruttamento e l'analisi dei dati, un vantaggio.\n• · Una buona conoscenza della contabilità dei costi ospedalieri e REKOLE®, esperienza nella sua implementazione o certificazione è un bene.\n• · Buona comprensione dei meccanismi di finanziamento ospedaliero e dei sistemi di prezzi per i servizi ambulatoriale e stazionario.\n• · Eccellente capacità di analisi, sintesi e concettualizzazione.\n• · Rapporto forza e capacità di collaborare con gli interlocutori di diversi campi professionali.\n\nVi offriamo:\n• · Un lavoro vario e motivante in un ospedale multidisciplinare.\n• · Vantaggi di una struttura di dimensioni umane.\n• · Un ambiente di lavoro dinamico che favorisce la prossimità e la collaborazione.\n\nGérard Fischer, Finance & Administration Manager, è a vostra disposizione per ulteriori informazioni a 026 429 92 06.\n\nNon vediamo l'ora di ricevere la tua applicazione completa attraverso la nostra piattaforma di reclutamento.",
+        "en": "To complete our financial organization, we are looking for a date of April 1, 2027 or a date to be agreed upon.\n\nYour main tasks:\n• · Develop and monitor budgets, financial forecasts and results, analyze variances and propose corrective actions.\n• · Develop and update scoreboards and management indicators.\n• · Structure and monitor analytical accounting in accordance with REKOLE® requirements.\n• · Pilot preparatory work for REKOLE® certification.\n• · Ensure reliability of cost and benefit data by load centre.\n• · Monitor performance and compliance with benefit mandates.\n• · Analyse the cost-effectiveness of medical and medico-technical activities.\n• · Assist service managers in monitoring and managing their activities and identify optimization potentials.\n\nYour profile:\n• · Advanced training in finance, management control or business economy (HES, university or equivalent).\n• · Experience confirmed in a similar function in hospital.\n• · Mastery of OPALE and d-Excel software for data exploitation and analysis, an advantage.\n• · A very good knowledge of hospital cost accounting and REKOLE®, experience in its implementation or certification is an asset.\n• · Good understanding of hospital funding mechanisms and pricing systems for outpatient and stationary services.\n• · Excellent analytical, synthesis and conceptualization capabilities.\n• · Relationship strength and ability to collaborate with interlocutors from different professional fields.\n\nWe offer you:\n• · A varied and motivating work in a multidisciplinary hospital.\n• · Benefits of a human-sized facility.\n• · A dynamic working environment conducive to proximity and collaboration.\n\nGérard Fischer, Finance & Administration Manager, is at your disposal for more information at 026 429 92 06.\n\nWe look forward to receiving your full application through our recruitment platform.",
+        "de": "Um unsere Finanzorganisation abzuschließen, suchen wir ein Datum vom 1. April 2027 oder ein Datum, das vereinbart werden muss.\n\nIhre Hauptaufgaben:\n• · Budgets, Finanzprognosen und Ergebnisse entwickeln und überwachen, Varianzen analysieren und Korrekturmaßnahmen vorschlagen.\n• · Entwicklung und Aktualisierung von Anzeigetafeln und Managementindikatoren.\n• · Strukturierung und Überwachung der analytischen Buchhaltung gemäß den REKOLE®-Anforderungen.\n• · Pilotvorarbeiten für die REKOLE®-Zertifizierung.\n• · Gewährleistung der Zuverlässigkeit der Kosten-Nutzen-Daten durch die Ladezentrale.\n• · Überwachung der Leistung und Einhaltung der Leistungsmandate.\n• · Analyse der Kosteneffizienz von medizinischen und medizinisch-technischen Aktivitäten.\n• · Servicemanager bei der Überwachung und Verwaltung ihrer Aktivitäten unterstützen und Optimierungspotenziale identifizieren.\n\nIhr Profil:\n• Fortgeschrittene Ausbildung in Finanzen, Managementkontrolle oder Betriebswirtschaft (HES, Universität oder gleichwertig).\n• · Erfahrung bestätigt in einer ähnlichen Funktion im Krankenhaus.\n• · Beherrschung der OPALE- und d-Excel-Software für die Datenauswertung und -analyse, ein Vorteil.\n• · Eine sehr gute Kenntnis der Krankenhauskostenrechnung und REKOLE®, Erfahrung in der Umsetzung oder Zertifizierung ist ein Gewinn.\n• · Gutes Verständnis der Krankenhausfinanzierungsmechanismen und Preissysteme für ambulante und stationäre Dienstleistungen.\n• · Ausgezeichnete Analyse-, Synthese- und Konzeptionsfähigkeiten.\n• · Beziehungsstärke und Fähigkeit zur Zusammenarbeit mit Gesprächspartnern aus verschiedenen Berufsfeldern.\n\nWir bieten Ihnen:\n• · Eine abwechslungsreiche und motivierende Arbeit in einem multidisziplinären Krankenhaus.\n• · Vorteile einer Einrichtung in menschlicher Größe.\n• · Ein dynamisches Arbeitsumfeld, das Nähe und Zusammenarbeit fördert.\n\nGérard Fischer, Leiter Finanzen & Verwaltung, steht Ihnen für weitere Informationen unter 026 429 92 06 zur Verfügung.\n\nWir freuen uns auf Ihre vollständige Bewerbung über unsere Rekrutierungsplattform.",
+        "fr": "Pour compléter notre organisation financière, nous recherchons pour le 1er avril 2027 ou une date à convenir un·e\n\nVos tâches principales :\n• · Élaborer et suivre les budgets, les prévisions financières et les résultats, analyser les écarts et proposer des mesures correctives.\n• · Développer et actualiser les tableaux de bord et les indicateurs de gestion.\n• · Structurer et assurer le suivi de la comptabilité analytique conformément aux exigences REKOLE®.\n• · Piloter les travaux préparatoires à la certification REKOLE®.\n• · Garantir la fiabilité des données relatives aux coûts et aux prestations par centre de charges.\n• · Monitorer les prestations réalisées et leur conformité par rapport aux mandats de prestations.\n• · Analyser la rentabilité des activités médicales et médico-techniques.\n• · Accompagner les responsables de services dans le suivi et le pilotage de leurs activités et identifier les potentiels d'optimisation.\n\nVotre profil :\n• · Formation supérieure en finance, contrôle de gestion ou économie d’entreprise (HES, universitaire ou titre jugé équivalent).\n• · Expérience confirmée dans une fonction similaire en milieu hospitalier.\n• · Maîtrise du logiciel OPALE et d’Excel pour l'exploitation et l'analyse des données, un avantage.\n• · Très bonne connaissance de la comptabilité analytique hospitalière et du référentiel REKOLE®, une expérience dans sa mise en œuvre ou sa certification constitue un atout.\n• · Bonne compréhension des mécanismes de financement hospitalier et des systèmes de tarification des prestations ambulatoires et stationnaires.\n• · Excellentes capacités d'analyse, de synthèse et de conceptualisation.\n• · Aisance relationnelle et capacité à collaborer avec des interlocuteurs issus de différents domaines professionnels.\n\nNous vous offrons :\n• · Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n• · Les avantages liés à un établissement à taille humaine.\n• · Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable Finances & Administration, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement."
       },
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Fribourg",
       "canton": "FR",
       "url": "https://daler.ch/emplois#offer/5096/controleureuse-de-gestion",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T23:01:13.652Z",
+      "crawledAt": "2026-12-29T10:46:05.954Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -484,10 +484,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://daler.ch/emplois#offer/5096/controleureuse-de-gestion",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "externalId": "5096",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-euse-de-gestion-daler-hopital-fribourg"
+        ],
+        "de": [
+          "controleur-euse-de-gestion-daler-hopital-fribourg"
+        ],
+        "en": [
+          "controleur-euse-de-gestion-daler-hopital-fribourg"
+        ]
+      },
+      "previousSlugs": [
+        "controleur-euse-de-gestion-daler-hopital-fribourg"
+      ],
+      "firstSeenAt": "2026-12-28T23:01:13.652Z",
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -503,9 +516,8 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T23:01:13.652Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T23:01:13.652Z"
+      "validThrough": "2027-03-28T10:46:05.954Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "daler-hopital-3a0f37c8204e",

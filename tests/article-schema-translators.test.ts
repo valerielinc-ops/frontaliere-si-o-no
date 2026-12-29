@@ -78,9 +78,9 @@ describe('translateArticleSchema', () => {
  const schema = buildArticleSchema('Article', KNOWN_ITALIAN_HEADLINE);
  translateArticleSchema(schema, 'de');
  expect(schema.headline).toBe(
- 'Schweizer Arbeitsbewilligungen G, B, C, L - Vollstaendiger Leitfaden 2026'
+ 'Schweizer Arbeitsbewilligungen G, B, C, L - Vollständiger Leitfaden 2026'
  );
- expect(schema.description).toContain('Grenzgaenger');
+ expect(schema.description).toContain('Grenzgänger');
  expect(schema.inLanguage).toBe('de');
  });
 

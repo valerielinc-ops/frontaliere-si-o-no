@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { functionWordLanguage } from '../scripts/lib/function-word-language.mjs';
@@ -8,9 +12,10 @@ import {
   refreshWorkerFailures,
   storedRefreshAttempts,
 } from '../scripts/lib/language-refresh-attempts.mjs';
-import { languageRefreshSlots, writtenSourceLang } from '../scripts/lib/translation-language-refresh.mjs';
+import { languageRefreshSlots, trackLanguageRefreshCohort, writtenSourceLang } from '../scripts/lib/translation-language-refresh.mjs';
 import { isIncomplete } from '../scripts/lib/translation-incomplete.mjs';
-import { classifyMopupStructure, queueLanguageRefresh } from '../scripts/local-mt-mopup.mjs';
+import { createSemanticRolloutFromEnv } from '../scripts/lib/local-mt-semantic-rollout.mjs';
+import { classifyMopupStructure, queueLanguageRefresh, runMopup } from '../scripts/local-mt-mopup.mjs';
 
 // Invented texts in the shape of the pages seen live on 24-12-2026: an Italian
 // body with a French or English second voice, which the confidence threshold of
@@ -233,4 +238,108 @@ describe('counts of ads that are gone', () => {
     expect(prune(true).pruned).toBe(1);
     expect(Object.keys(cache.attempts!)).toEqual([live]);
   });
+});
+
+describe('persisted refresh cohort', () => {
+  it('counts the original slots across runs and distinguishes missing fields and scan gaps', () => {
+    const original = job({ descriptionByLocale: { en: IT, fr: IT } });
+    const removed = job({ id: 'removed', descriptionByLocale: { en: IT } });
+    const baseline = trackLanguageRefreshCohort(null);
+    baseline.start(
+      [original, removed].map((job) => ({ job, slots: languageRefreshSlots(job) })),
+      new Date().toISOString(), 'baseline',
+    );
+    baseline.mark({ job: original, field: 'description', locale: 'en' }, 'attempted');
+    baseline.mark({ job: original, field: 'description', locale: 'en' }, 'accepted');
+    expect(baseline.report(true).locales.en).toMatchObject({ candidates: 2, wrong: 2 });
+    const followup = trackLanguageRefreshCohort(JSON.parse(JSON.stringify(baseline.state)));
+    const newcomer = job({ id: 'new', descriptionByLocale: { en: IT } });
+    followup.start([{ job: newcomer, slots: languageRefreshSlots(newcomer) }], new Date().toISOString(), 'later');
+    followup.observe(newcomer);
+    followup.observe(job({ descriptionByLocale: { en: EN, fr: IT } }));
+    expect(followup.report(true)).toMatchObject({
+      runId: 'baseline',
+      locales: {
+        en: { candidates: 2, attempted: 1, accepted: 1, wrong: 0, correct: 1, missing: 1 },
+        fr: { candidates: 1, attempted: 0, accepted: 0, wrong: 1, correct: 0, missing: 0 },
+      },
+    });
+    expect(followup.report(false).locales.en).toMatchObject({ missing: 0, unknown: 1 });
+  });
+});
+
+it('keeps the same baseline in the mop-up cache across complete scans', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'language-refresh-cohort-'));
+  try {
+    const cachePath = join(dir, 'negative-cache.bin');
+    const slicePath = join(dir, 'cohort.json');
+    const run = () => runMopup({
+      dryRun: false,
+      maxJobs: 1,
+      rollout: createSemanticRolloutFromEnv({}, { overwritesEnabled: false }),
+      sliceDir: dir,
+      cachePath,
+    });
+    writeFileSync(slicePath, JSON.stringify({ jobs: [
+      job({ descriptionByLocale: { it: IT, en: EN, de: DE, fr: MOSTLY_IT } }),
+    ] }));
+    await run();
+    const baseline = JSON.parse(readFileSync(cachePath, 'utf8')).refreshCohort;
+    expect(Object.values(baseline.baselines[Object.keys(baseline.baselines)[0]].slots)).toEqual([{ jobId: 'sample-1', field: 'description', locale: 'fr' }]);
+    writeFileSync(slicePath, JSON.stringify({ jobs: [
+      job(),
+      job({ id: 'new', descriptionByLocale: { it: IT, en: EN, de: DE, fr: MOSTLY_IT } }),
+    ] }));
+    await run();
+    expect(JSON.parse(readFileSync(cachePath, 'utf8')).refreshCohort).toEqual(baseline);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('keeps competing baselines distinct and merges slot progress with the production JSON merge', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'refresh-cohort-merge-'));
+  try {
+    const [basePath, remotePath, localPath, mergedPath] = ['base', 'remote', 'local', 'merged'].map(
+      name => join(dir, `${name}.json`),
+    );
+    const shell = readFileSync(join(import.meta.dirname, '../scripts/lib/git-commit-data.sh'), 'utf8');
+    const merge = shell.match(/^merge_json_3way\(\) \{[\s\S]*?^NODE\n\}/m)?.[0];
+    if (!merge) throw new Error('Cannot locate the production JSON merge function');
+    function mergeSnapshots(base: unknown, remote: unknown, local: unknown) {
+      writeFileSync(basePath, JSON.stringify({ refreshCohort: base }));
+      writeFileSync(remotePath, JSON.stringify({ refreshCohort: remote }));
+      writeFileSync(localPath, JSON.stringify({ refreshCohort: local }));
+      execFileSync('bash', ['-c', `${merge}\nmerge_json_3way "$@"`, 'cohort-merge',
+        basePath, remotePath, localPath, mergedPath, '', 'data/local-mt-negative-cache.json',
+      ]);
+      return JSON.parse(readFileSync(mergedPath, 'utf8')).refreshCohort;
+    }
+    const now = Date.now();
+    const firstJob = job({ descriptionByLocale: { en: IT, fr: IT } });
+    const laterJob = job({ id: 'later', descriptionByLocale: { de: IT } });
+    const first = trackLanguageRefreshCohort(null);
+    first.start([{ job: firstJob, slots: languageRefreshSlots(firstJob) }], new Date(now).toISOString(), 'first');
+    const later = trackLanguageRefreshCohort(null);
+    later.start([{ job: laterJob, slots: languageRefreshSlots(laterJob) }], new Date(now + 1).toISOString(), 'later');
+    const initial = mergeSnapshots(undefined, first.state, later.state);
+    expect(Object.keys(initial.baselines)).toHaveLength(2);
+    const remote = trackLanguageRefreshCohort(structuredClone(initial));
+    const local = trackLanguageRefreshCohort(structuredClone(initial));
+    remote.mark({ job: firstJob, field: 'description', locale: 'en' }, 'attempted');
+    local.mark({ job: firstJob, field: 'description', locale: 'en' }, 'attempted');
+    local.mark({ job: firstJob, field: 'description', locale: 'en' }, 'accepted');
+    remote.mark({ job: firstJob, field: 'description', locale: 'fr' }, 'attempted');
+    const final = trackLanguageRefreshCohort(mergeSnapshots(initial, remote.state, local.state));
+    expect(final.report(true)).toMatchObject({
+      runId: 'first',
+      locales: {
+        en: { candidates: 1, attempted: 1, accepted: 1 },
+        fr: { candidates: 1, attempted: 1, accepted: 0 },
+        de: { candidates: 0 },
+      },
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

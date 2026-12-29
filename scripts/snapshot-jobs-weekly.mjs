@@ -7,7 +7,7 @@
  *   `data/jobs-snapshots-history/{YYYY-WW}.json`
  *
  * Each row in the snapshot keeps just the fields needed by the build plugin:
- *   { slug, employer, employerKey?, city, role?, postingDateSource?, firstSeenAt?, postedAt? }
+ *   { slug, employer, employerKey?, city, canton?, role?, postingDateSource?, firstSeenAt?, postedAt? }
  *
  * The snapshot file name uses the ISO 8601 week + ISO-week-year of the
  * moment the script runs. Running multiple times in the same ISO week
@@ -83,6 +83,8 @@ function main() {
       employer,
       employerKey: j.companyKey || normEmployerKey(employer),
       city: String(j.addressLocality || j.location || '').trim(),
+      // Without it, a reader has to guess the canton from the town.
+      canton: String(j.canton || '').trim() || undefined,
       role: String(j.title || '').trim() || undefined,
       postingDateSource: j.postingDateSource,
       firstSeenAt: j.firstSeenAt,

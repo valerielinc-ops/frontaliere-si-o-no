@@ -816,10 +816,14 @@ describe('jobSectorLanding — sector match regex', () => {
     expect(jobMatchesSector({ title: 'Responsabile marketing digitale' }, 'magazzino')).toBe(false);
   });
 
-  it('matches apprenticeship/internship keywords across locales', () => {
+  it('matches apprenticeships across locales, and sends internships to their own hub', () => {
     expect(jobMatchesSector({ title: 'Apprendista cuoco AFC' }, 'apprendistato')).toBe(true);
-    expect(jobMatchesSector({ title: 'Tirocinio formativo bancario' }, 'apprendistato')).toBe(true);
-    expect(jobMatchesSector({ title: 'Software Engineering Intern' }, 'apprendistato')).toBe(true);
+    // In Ticino a «tirocinio» that leads to an AFC or CFP is the apprenticeship itself.
+    expect(jobMatchesSector({ title: 'Contratto di tirocinio cuoco AFC' }, 'apprendistato')).toBe(true);
+    for (const title of ['Tirocinio formativo bancario', 'Software Engineering Intern']) {
+      expect(jobMatchesSector({ title }, 'stage')).toBe(true);
+      expect(jobMatchesSector({ title }, 'apprendistato')).toBe(false);
+    }
     expect(jobMatchesSector({ title: 'Lehrstelle Informatiker EFZ' }, 'apprendistato')).toBe(true);
     expect(jobMatchesSector({ title: 'Lehrling Kaufmann' }, 'apprendistato')).toBe(true);
     expect(jobMatchesSector({ title: 'Apprenti boucher CFC' }, 'apprendistato')).toBe(true);

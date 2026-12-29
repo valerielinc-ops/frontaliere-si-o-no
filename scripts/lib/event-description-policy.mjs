@@ -8,6 +8,7 @@ import {
   EVENT_DESCRIPTION_REWRITE_MODEL,
 } from './event-description-empty-shard.mjs';
 import { hasConfidentPrice, isFromEventPrice } from './events-utils.mjs';
+import { withoutContactPeople } from './event-people-evidence.mjs';
 
 export const EVENT_DESCRIPTION_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export {
@@ -381,7 +382,7 @@ export function appendPrivateEventDescriptionSources(events, targetPath = proces
   return records.length;
 }
 
-/** Remove every acquired description before a slice or dataset can be written. */
+/** Remove acquired descriptions and personal contacts before a slice or dataset can be written. */
 export function sanitizeEventForPublication(event) {
   if (!event || typeof event !== 'object') return event;
   // A dataset event may already carry our rewritten prose. In that case the
@@ -398,7 +399,7 @@ export function sanitizeEventForPublication(event) {
     sourceDescription: _sourceDescription,
     sourceDescriptionByLocale: _sourceDescriptionByLocale,
     ...withoutSourceText
-  } = event;
+  } = withoutContactPeople(event);
   return hash ? { ...withoutSourceText, sourceDescriptionHash: hash } : withoutSourceText;
 }
 

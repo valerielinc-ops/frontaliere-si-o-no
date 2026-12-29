@@ -37,6 +37,8 @@ describe('2027 withholding table links', () => {
 
   it.each(['it', 'en', 'de', 'fr'] as const)('ends the %s calculator transition copy at the change of year', locale => {
     const transition = tables2027Notice(locale, 2026).transition!;
+    expect(homepageTax2027Html(locale, 2026)).toContain('data-tables-2027-notice');
+    expect(homepageTax2027Html(locale, 2027)).toContain('data-tables-2027-notice');
     expect(transition).toContain('2026');
     for (const render of [homepageTax2027Html, tables2027NoticeHtml]) {
       expect(render(locale, 2026)).toContain(transition);

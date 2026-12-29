@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T14:55:42.698Z",
+  "updatedAt": "2026-12-29T14:01:35.154Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -23354,85 +23354,6 @@
         ]
       }
     },
-    "teamtailor:axpo-group-588c32c5b574:fc131d12e619": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-588c32c5b574",
-      "jobSlug": "network-architect-m-f-d-axpo-systems-ag-lupfig",
-      "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d/applications/new",
-        "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d",
-        "checkedAt": "2026-12-21T13:40:09.877Z",
-        "stage": "Diese Website verwendet Cookies, um Ihnen das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Bewirbst du dich aufgrund einer Empfehlung eines Mitarbeiters der Axpo Gruppe? Wenn du mit \"Ja\" antwortest, senden wir dir eine Email mit Anweisungen zum weiteren Ablauf unseres Empfehlungsprozesses.",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "ja",
-              "nein"
-            ]
-          },
-          {
-            "label": "Nenne uns deine jährliche Salärerwartung in CHF für ein 100% Pensum inkl. allfälligen Bonuszahlungen",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Motivationsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Mit dem Absenden meiner Bewerbung bestätige ich, dass ich die Datenschutzerklärung gelesen habe. Weiterhin bestätige ich, dass Axpo Systems AG meine personenbezogenen Daten zum Zweck der Bearbeitung meiner Bewerbung speichern darf.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ja, Axpo Systems AG kann mich direkt über bestimmte zukünftige Stellen informieren.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
     "workable:guess-europe-2d652c3a8d95:7a3f2a2cada6": {
       "provider": "workable",
       "jobId": "guess-europe-2d652c3a8d95",
@@ -24722,228 +24643,6 @@
             "label": "Where are you currently located? (City, Country)",
             "type": "text",
             "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Anything else you want to share?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
-    "greenhouse:proton-99576e543104:5d2adb45af1f": {
-      "provider": "greenhouse",
-      "jobId": "proton-99576e543104",
-      "jobSlug": "product-ingegnere-linux-proton-geneva",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
-        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
-        "checkedAt": "2026-12-26T12:00:28.046Z",
-        "stage": "Product Engineer (Linux)",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Preferred First Name",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Where are you currently located? Please state the country.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Anything else you want to share?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
-    "greenhouse:proton-e4bf8d27fb2c:310b6f457200": {
-      "provider": "greenhouse",
-      "jobId": "proton-e4bf8d27fb2c",
-      "jobSlug": "product-ingegnere-windows-proton-geneva",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
-        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
-        "checkedAt": "2026-12-26T12:00:30.944Z",
-        "stage": "Product Engineer (Windows)",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Preferred First Name",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Where are you currently located? Please state the country.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
-            "type": "textarea",
-            "required": true,
             "kind": "question"
           },
           {
@@ -39275,6 +38974,279 @@
           }
         ]
       }
+    },
+    "workable:guess-europe-5023ac1dece4:e96ae998c439": {
+      "provider": "workable",
+      "jobId": "guess-europe-5023ac1dece4",
+      "jobSlug": "visual-merchandiser-guess-europe-sagl-bioggio-switzerland",
+      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/0637741925/apply",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/0637741925/apply/",
+        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/0637741925/apply/",
+        "checkedAt": "2026-12-29T14:01:34.791Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
+      "provider": "greenhouse",
+      "jobId": "proton-3a2ccc9e229d",
+      "jobSlug": "senior-marketing-data-analista-proton-geneva",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+        "checkedAt": "2026-12-29T14:01:34.810Z",
+        "stage": "Senior Marketing Data Analyst",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Which Proton office are you applying for?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Geneva",
+              "Barcelona"
+            ]
+          },
+          {
+            "label": "Do you have a work permit or eligibility to work at the office location you're applying for? If yes, please specify.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Where are you currently located? Please state the country.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Anything else you want to share?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2891111:3d7b36246288": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2891111",
+      "jobSlug": "operative-einkaufer-ict-solutions-befristet-auf-6-monate-brack-alltron-ag-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/operative-einkaufer-ict-solutions-befristet-auf-6-monate/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/operative-einkaufer-ict-solutions-befristet-auf-6-monate/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/operative-einkaufer-ict-solutions-befristet-auf-6-monate/c/new",
+        "checkedAt": "2026-12-29T14:01:34.808Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Wie lang ist deine Kündigungsfrist und ab wann könntest du bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welche Erfahrungen bringst du im operativen Einkauf, in der Planung oder Disposition mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Berufserfahrung in diesen Bereichen",
+              "Erste Berührungspunkte mit Bestellprozessen, Warenbewirtschaftung oder Disposition",
+              "Mindestens 1 Jahr praktische Erfahrung im operativen Einkauf, in der Planung oder Disposition"
+            ]
+          },
+          {
+            "label": "Welche Erfahrungen hast du im Umgang mit ERP-Systemen gesammelt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung mit ERP-Systemen",
+              "Erste praktische Erfahrung mit ERP-Systemen (z. B. SAP, Dynamics oder vergleichbare Systeme)",
+              "Fundierte Erfahrung mit ERP-Systemen im Bestellwesen oder in der Warenbewirtschaftung, idealerweise Navision"
+            ]
+          },
+          {
+            "label": "Welche Erfahrungen bringst du in der Zusammenarbeit mit Herstellern oder Lieferanten mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung in der Zusammenarbeit mit Herstellern oder Lieferanten",
+              "Erste Erfahrung im Lieferantenkontakt, beispielsweise bei Bestellungen oder Lieferterminabklärungen",
+              "Regelmässige Zusammenarbeit mit Lieferanten inklusive Bestellabwicklung, Lieferterminüberwachung und Klärung von Lieferproblemen"
+            ]
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -40933,14 +40905,6 @@
       "attemptCount": 2,
       "outcome": "captured"
     },
-    "teamtailor:axpo-group-588c32c5b574:fc131d12e619": {
-      "provider": "teamtailor",
-      "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8743968-netzwerk-architekt-in-w-m-d",
-      "attemptedAt": "2026-12-21T13:40:09.877Z",
-      "nextAttemptAt": "2027-01-20T13:40:12.217Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "workable:guess-europe-2d652c3a8d95:7a3f2a2cada6": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/37E3AB3E36/apply",
@@ -41010,22 +40974,6 @@
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4823205101",
       "attemptedAt": "2026-12-26T12:00:28.042Z",
       "nextAttemptAt": "2027-01-25T12:00:30.954Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "greenhouse:proton-99576e543104:5d2adb45af1f": {
-      "provider": "greenhouse",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
-      "attemptedAt": "2026-12-26T12:00:28.046Z",
-      "nextAttemptAt": "2027-01-25T12:00:30.954Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "greenhouse:proton-e4bf8d27fb2c:310b6f457200": {
-      "provider": "greenhouse",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
-      "attemptedAt": "2026-12-26T12:00:30.944Z",
-      "nextAttemptAt": "2027-01-25T12:00:31.044Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -42034,6 +41982,30 @@
       "jobUrl": "https://careers.mkspamp.com/jobs/8932875-procurement-category-manager",
       "attemptedAt": "2026-12-28T14:55:39.733Z",
       "nextAttemptAt": "2027-01-27T14:55:42.113Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:guess-europe-5023ac1dece4:e96ae998c439": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/0637741925/apply",
+      "attemptedAt": "2026-12-29T14:01:34.791Z",
+      "nextAttemptAt": "2027-01-28T14:01:34.979Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+      "attemptedAt": "2026-12-29T14:01:34.810Z",
+      "nextAttemptAt": "2027-01-28T14:01:34.996Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2891111:3d7b36246288": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/operative-einkaufer-ict-solutions-befristet-auf-6-monate/c/new",
+      "attemptedAt": "2026-12-29T14:01:34.808Z",
+      "nextAttemptAt": "2027-01-28T14:01:35.151Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

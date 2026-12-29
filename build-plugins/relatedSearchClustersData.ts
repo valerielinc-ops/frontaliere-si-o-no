@@ -61,13 +61,16 @@ export interface RelatedSearchClusterSummaryEntry {
   city: string | null;
   matchingJobCount: number;
   floorFillJobCount: number;
+  /** Positions in the shared live inventory, only for candidates that need floor fill. */
+  floorFillMatchIndexes?: number[];
   legacyCantonGroup: string;
 }
 
 export interface RelatedSearchClustersSummaryFile {
-  version: 2;
+  version: 3;
   candidateCount: number;
   jobCount: number;
+  jobInventoryDigest: string;
   entries: RelatedSearchClusterSummaryEntry[];
   skippedKeys: string[];
 }
@@ -125,7 +128,8 @@ export interface LocaleCopy {
   jobsBreadcrumb: string;
   searchBreadcrumb: string;
   taglineSingular: (n: number, kw: string, city: string | null) => string;
-  jobsHeading: string;
+  /** "1 offerta aperta" / "12 offene Stellen": the count shown in the H1. */
+  openCount: (n: number) => string;
   introSummary: string;
   faqSummary: string;
   relatedHeading: string;
@@ -155,6 +159,8 @@ export interface LocaleCopy {
   };
 }
 
+const countNoun = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+
 export const COPY: Record<Locale, LocaleCopy> = {
   it: {
     homeBreadcrumb: 'Home',
@@ -162,9 +168,9 @@ export const COPY: Record<Locale, LocaleCopy> = {
     searchBreadcrumb: 'Ricerche',
     taglineSingular: (n, kw, city) =>
       city
-        ? `${n} offerte di lavoro per "${kw}" a ${city}, aggiornate ogni giorno.`
-        : `${n} offerte di lavoro per "${kw}", aggiornate ogni giorno.`,
-    jobsHeading: 'Offerte aperte',
+        ? `${countNoun(n, 'offerta di lavoro', 'offerte di lavoro')} per "${kw}" a ${city}, ${n === 1 ? 'aggiornata' : 'aggiornate'} ogni giorno.`
+        : `${countNoun(n, 'offerta di lavoro', 'offerte di lavoro')} per "${kw}", ${n === 1 ? 'aggiornata' : 'aggiornate'} ogni giorno.`,
+    openCount: (n) => (n === 1 ? '1 offerta aperta' : `${n} offerte aperte`),
     introSummary: 'Cosa cercare per questa posizione',
     faqSummary: 'Domande frequenti',
     relatedHeading: 'Ricerche correlate',
@@ -180,12 +186,12 @@ export const COPY: Record<Locale, LocaleCopy> = {
     alertCta: 'alert quotidiano nuove offerte',
     publicTender: {
       headline: (city) => `Concorsi pubblici a ${city}`,
-      h1: (city, count) => `Concorsi pubblici a ${city} — ${count} annunci di enti pubblici`,
-      description: (city, count) => `${count} annunci selezionati da enti pubblici a ${city}. Consulta bandi, requisiti e scadenze sul portale ufficiale del Canton Ticino.`,
-      intro: (city, count) => `La selezione comprende ${count} annunci pubblicati da enti pubblici con sede a ${city}. Per il testo integrale dei bandi, i requisiti e le scadenze fa fede il portale ufficiale del Canton Ticino. Le schede ufficiali riportano il grado di occupazione, la classe salariale e le modalità di candidatura: verifica le condizioni del singolo annuncio prima di inviare la domanda.`,
+      h1: (city, count) => `Concorsi pubblici a ${city} — ${countNoun(count, 'annuncio', 'annunci')} di enti pubblici`,
+      description: (city, count) => `${countNoun(count, 'annuncio selezionato', 'annunci selezionati')} da enti pubblici a ${city}. Consulta bandi, requisiti e scadenze sul portale ufficiale del Canton Ticino.`,
+      intro: (city, count) => `La selezione comprende ${countNoun(count, 'annuncio pubblicato', 'annunci pubblicati')} da enti pubblici con sede a ${city}. Per il testo integrale dei bandi, i requisiti e le scadenze fa fede il portale ufficiale del Canton Ticino. Le schede ufficiali riportano il grado di occupazione, la classe salariale e le modalità di candidatura: verifica le condizioni del singolo annuncio prima di inviare la domanda.`,
       bridgeTitle: (city) => `Concorsi pubblici a ${city} | Frontaliere Ticino`,
-      bridgeDescription: (city, count) => `La selezione per ${city} mostra ${count} annunci di enti pubblici. Consulta bandi, requisiti e scadenze sul portale ufficiale del Canton Ticino.`,
-      bridgeBody: (city, count) => `La selezione locale per ${city} comprende ${count} annunci di enti pubblici. Consulta il portale ufficiale per i bandi, i requisiti e le scadenze aggiornate.`,
+      bridgeDescription: (city, count) => `La selezione per ${city} mostra ${countNoun(count, 'annuncio', 'annunci')} di enti pubblici. Consulta bandi, requisiti e scadenze sul portale ufficiale del Canton Ticino.`,
+      bridgeBody: (city, count) => `La selezione locale per ${city} comprende ${countNoun(count, 'annuncio', 'annunci')} di enti pubblici. Consulta il portale ufficiale per i bandi, i requisiti e le scadenze aggiornate.`,
       bridgeCta: 'Apri la pagina dei concorsi pubblici in Ticino',
       portalLabel: 'Portale ufficiale concorsi.ti.ch',
     },
@@ -196,9 +202,9 @@ export const COPY: Record<Locale, LocaleCopy> = {
     searchBreadcrumb: 'Searches',
     taglineSingular: (n, kw, city) =>
       city
-        ? `${n} jobs matching "${kw}" in ${city}, updated daily.`
-        : `${n} jobs matching "${kw}", updated daily.`,
-    jobsHeading: 'Open positions',
+        ? `${countNoun(n, 'job', 'jobs')} matching "${kw}" in ${city}, updated daily.`
+        : `${countNoun(n, 'job', 'jobs')} matching "${kw}", updated daily.`,
+    openCount: (n) => (n === 1 ? '1 open position' : `${n} open positions`),
     introSummary: 'About these jobs',
     faqSummary: 'Frequently asked questions',
     relatedHeading: 'Related searches',
@@ -214,12 +220,12 @@ export const COPY: Record<Locale, LocaleCopy> = {
     alertCta: 'daily alert for new openings',
     publicTender: {
       headline: (city) => `Public sector jobs in ${city}`,
-      h1: (city, count) => `Public sector jobs in ${city} — ${count} public listings`,
-      description: (city, count) => `${count} listings selected from public employers in ${city}. Check the official Canton Ticino portal for competition details, requirements and deadlines.`,
-      intro: (city, count) => `This selection includes ${count} listings from public employers based in ${city}. The official Canton Ticino portal is the source for full competition notices, requirements and deadlines. Official notices also state workload, salary class and application steps. These job-board listings do not replace the official notice for each competition; verify its current terms before applying.`,
+      h1: (city, count) => `Public sector jobs in ${city} — ${countNoun(count, 'public listing', 'public listings')}`,
+      description: (city, count) => `${countNoun(count, 'listing', 'listings')} selected from public employers in ${city}. Check the official Canton Ticino portal for competition details, requirements and deadlines.`,
+      intro: (city, count) => `This selection includes ${countNoun(count, 'listing', 'listings')} from public employers based in ${city}. The official Canton Ticino portal is the source for full competition notices, requirements and deadlines. Official notices also state workload, salary class and application steps. These job-board listings do not replace the official notice for each competition; verify its current terms before applying.`,
       bridgeTitle: (city) => `Public sector jobs in ${city} | Frontaliere Ticino`,
-      bridgeDescription: (city, count) => `The selection for ${city} shows ${count} public employer listings. Check the official Canton Ticino portal for notices, requirements and deadlines.`,
-      bridgeBody: (city, count) => `The local selection for ${city} contains ${count} listings from public employers. Check the official portal for competition notices, requirements and current deadlines.`,
+      bridgeDescription: (city, count) => `The selection for ${city} shows ${countNoun(count, 'public employer listing', 'public employer listings')}. Check the official Canton Ticino portal for notices, requirements and deadlines.`,
+      bridgeBody: (city, count) => `The local selection for ${city} contains ${countNoun(count, 'listing', 'listings')} from public employers. Check the official portal for competition notices, requirements and current deadlines.`,
       bridgeCta: 'Open the public sector jobs page for Ticino',
       portalLabel: 'Official concorsi.ti.ch portal',
     },
@@ -230,9 +236,9 @@ export const COPY: Record<Locale, LocaleCopy> = {
     searchBreadcrumb: 'Suchen',
     taglineSingular: (n, kw, city) =>
       city
-        ? `${n} Stellen für "${kw}" in ${city}, täglich aktualisiert.`
-        : `${n} Stellen für "${kw}", täglich aktualisiert.`,
-    jobsHeading: 'Offene Stellen',
+        ? `${countNoun(n, 'Stelle', 'Stellen')} für "${kw}" in ${city}, täglich aktualisiert.`
+        : `${countNoun(n, 'Stelle', 'Stellen')} für "${kw}", täglich aktualisiert.`,
+    openCount: (n) => (n === 1 ? '1 offene Stelle' : `${n} offene Stellen`),
     introSummary: 'Über diese Stellen',
     faqSummary: 'Häufige Fragen',
     relatedHeading: 'Verwandte Suchen',
@@ -248,12 +254,12 @@ export const COPY: Record<Locale, LocaleCopy> = {
     alertCta: 'täglicher Alert für neue Inserate',
     publicTender: {
       headline: (city) => `Öffentliche Stellen in ${city}`,
-      h1: (city, count) => `Öffentliche Stellen in ${city} — ${count} Inserate öffentlicher Arbeitgeber`,
-      description: (city, count) => `${count} ausgewählte Inserate öffentlicher Arbeitgeber in ${city}. Ausschreibungen, Anforderungen und Fristen stehen im offiziellen Portal des Kantons Tessin.`,
-      intro: (city, count) => `Diese Auswahl umfasst ${count} Inserate öffentlicher Arbeitgeber am Standort ${city}. Für vollständige Ausschreibungen, Anforderungen und Fristen ist das offizielle Portal des Kantons Tessin maßgeblich. Offizielle Ausschreibungen nennen auch Beschäftigungsgrad, Lohnklasse und Bewerbungsverfahren. Diese Jobboard-Einträge ersetzen den offiziellen Ausschreibungstext nicht; prüfe vor der Bewerbung immer die aktuellen Bedingungen der jeweiligen Stelle im offiziellen Text.`,
+      h1: (city, count) => `Öffentliche Stellen in ${city} — ${countNoun(count, 'Inserat', 'Inserate')} öffentlicher Arbeitgeber`,
+      description: (city, count) => `${countNoun(count, 'ausgewähltes Inserat', 'ausgewählte Inserate')} öffentlicher Arbeitgeber in ${city}. Ausschreibungen, Anforderungen und Fristen stehen im offiziellen Portal des Kantons Tessin.`,
+      intro: (city, count) => `Diese Auswahl umfasst ${countNoun(count, 'Inserat', 'Inserate')} öffentlicher Arbeitgeber am Standort ${city}. Für vollständige Ausschreibungen, Anforderungen und Fristen ist das offizielle Portal des Kantons Tessin maßgeblich. Offizielle Ausschreibungen nennen auch Beschäftigungsgrad, Lohnklasse und Bewerbungsverfahren. Diese Jobboard-Einträge ersetzen den offiziellen Ausschreibungstext nicht; prüfe vor der Bewerbung immer die aktuellen Bedingungen der jeweiligen Stelle im offiziellen Text.`,
       bridgeTitle: (city) => `Öffentliche Stellen in ${city} | Frontaliere Ticino`,
-      bridgeDescription: (city, count) => `Die Auswahl für ${city} zeigt ${count} Inserate öffentlicher Arbeitgeber. Ausschreibungen, Anforderungen und Fristen finden Sie im offiziellen Portal des Kantons Tessin.`,
-      bridgeBody: (city, count) => `Die lokale Auswahl für ${city} umfasst ${count} Inserate öffentlicher Arbeitgeber. Im offiziellen Portal finden Sie Ausschreibungen, Anforderungen und aktuelle Fristen.`,
+      bridgeDescription: (city, count) => `Die Auswahl für ${city} zeigt ${countNoun(count, 'Inserat', 'Inserate')} öffentlicher Arbeitgeber. Ausschreibungen, Anforderungen und Fristen finden Sie im offiziellen Portal des Kantons Tessin.`,
+      bridgeBody: (city, count) => `Die lokale Auswahl für ${city} umfasst ${countNoun(count, 'Inserat', 'Inserate')} öffentlicher Arbeitgeber. Im offiziellen Portal finden Sie Ausschreibungen, Anforderungen und aktuelle Fristen.`,
       bridgeCta: 'Öffentliche Stellen im Tessin öffnen',
       portalLabel: 'Offizielles Portal concorsi.ti.ch',
     },
@@ -264,9 +270,9 @@ export const COPY: Record<Locale, LocaleCopy> = {
     searchBreadcrumb: 'Recherches',
     taglineSingular: (n, kw, city) =>
       city
-        ? `${n} offres pour "${kw}" à ${city}, mises à jour quotidiennement.`
-        : `${n} offres pour "${kw}", mises à jour quotidiennement.`,
-    jobsHeading: 'Postes ouverts',
+        ? `${countNoun(n, 'offre', 'offres')} pour "${kw}" à ${city}, ${n === 1 ? 'mise' : 'mises'} à jour quotidiennement.`
+        : `${countNoun(n, 'offre', 'offres')} pour "${kw}", ${n === 1 ? 'mise' : 'mises'} à jour quotidiennement.`,
+    openCount: (n) => (n === 1 ? '1 poste ouvert' : `${n} postes ouverts`),
     introSummary: 'À propos de ces offres',
     faqSummary: 'Questions fréquentes',
     relatedHeading: 'Recherches associées',
@@ -282,12 +288,12 @@ export const COPY: Record<Locale, LocaleCopy> = {
     alertCta: 'alerte quotidienne pour nouvelles offres',
     publicTender: {
       headline: (city) => `Emplois publics à ${city}`,
-      h1: (city, count) => `Emplois publics à ${city} — ${count} annonces d’employeurs publics`,
-      description: (city, count) => `${count} annonces sélectionnées auprès d’employeurs publics à ${city}. Consultez le portail officiel du canton du Tessin pour les concours, conditions et délais.`,
-      intro: (city, count) => `Cette sélection comprend ${count} annonces d’employeurs publics établis à ${city}. Le portail officiel du canton du Tessin fait foi pour le texte complet des concours, les conditions et les délais. Les fiches officielles indiquent aussi le taux d’activité, la classe salariale et les modalités de candidature. Ces annonces ne remplacent pas le texte officiel du concours ; vérifiez les conditions de chaque poste avant d’envoyer votre dossier.`,
+      h1: (city, count) => `Emplois publics à ${city} — ${countNoun(count, 'annonce', 'annonces')} d’employeurs publics`,
+      description: (city, count) => `${countNoun(count, 'annonce sélectionnée', 'annonces sélectionnées')} auprès d’employeurs publics à ${city}. Consultez le portail officiel du canton du Tessin pour les concours, conditions et délais.`,
+      intro: (city, count) => `Cette sélection comprend ${countNoun(count, 'annonce', 'annonces')} d’employeurs publics établis à ${city}. Le portail officiel du canton du Tessin fait foi pour le texte complet des concours, les conditions et les délais. Les fiches officielles indiquent aussi le taux d’activité, la classe salariale et les modalités de candidature. Ces annonces ne remplacent pas le texte officiel du concours ; vérifiez les conditions de chaque poste avant d’envoyer votre dossier.`,
       bridgeTitle: (city) => `Emplois publics à ${city} | Frontaliere Ticino`,
-      bridgeDescription: (city, count) => `La sélection pour ${city} montre ${count} annonces d’employeurs publics. Consultez le portail officiel du canton du Tessin pour les concours et les délais.`,
-      bridgeBody: (city, count) => `La sélection locale pour ${city} comprend ${count} annonces d’employeurs publics. Consultez le portail officiel pour les concours, les conditions et les délais à jour.`,
+      bridgeDescription: (city, count) => `La sélection pour ${city} montre ${countNoun(count, 'annonce', 'annonces')} d’employeurs publics. Consultez le portail officiel du canton du Tessin pour les concours et les délais.`,
+      bridgeBody: (city, count) => `La sélection locale pour ${city} comprend ${countNoun(count, 'annonce', 'annonces')} d’employeurs publics. Consultez le portail officiel pour les concours, les conditions et les délais à jour.`,
       bridgeCta: 'Voir les emplois publics au Tessin',
       portalLabel: 'Portail officiel concorsi.ti.ch',
     },
@@ -303,7 +309,7 @@ export function buildTemplateIntro(opts: {
   topCompanies: ReadonlyArray<string>;
 }): string {
   const { locale, jobCount, keyword, city, topCompanies } = opts;
-  const citySuffix = city ? ` ${locale === 'it' || locale === 'fr' ? 'a' : 'in'} ${city}` : '';
+  const citySuffix = city ? ` ${locale === 'it' ? 'a' : locale === 'fr' ? 'à' : 'in'} ${city}` : '';
   const top3 = topCompanies.length > 0 ? topCompanies.join(', ') : '';
 
   // Template intro is ~140-160 words to ensure visible-text/total-HTML ratio
@@ -316,20 +322,20 @@ export function buildTemplateIntro(opts: {
   if (locale === 'it') {
     const companyPart = top3 ? ` Le aziende che assumono di più in questo momento sono ${top3}.` : '';
     const cityClause = city ? `a ${city}` : 'in tutta la Svizzera italofona';
-    return `In questa pagina trovi ${jobCount} offerte di lavoro per ${keyword}${citySuffix}. Le posizioni sono aggiornate ogni giorno e includono opportunità sia per chi vive in Svizzera sia per i lavoratori frontalieri residenti in Italia. Per ciascun annuncio puoi consultare il salario indicativo (quando disponibile), il tipo di contratto e la sede esatta.${companyPart} Per i frontalieri, una posizione ${cityClause} comporta valutazioni specifiche su permesso G, tassazione dell’accordo bilaterale, contributi previdenziali AVS/LPP e assicurazione malattia LAMal. Il salario lordo svizzero in CHF, una volta convertito in EUR e dedotti i contributi obbligatori, va confrontato con il costo della vita italiano e con i tempi di pendolarismo dal proprio comune di residenza. Visita le pagine dei singoli annunci per i dettagli completi su mansioni e requisiti, oppure usa il calcolatore di stipendio netto per stimare il guadagno reale e confrontare residenza B vs frontaliere G.`;
+    return `In questa pagina trovi ${countNoun(jobCount, 'offerta di lavoro', 'offerte di lavoro')} per ${keyword}${citySuffix}. Le posizioni sono aggiornate ogni giorno e includono opportunità sia per chi vive in Svizzera sia per i lavoratori frontalieri residenti in Italia. Per ciascun annuncio puoi consultare il salario indicativo (quando disponibile), il tipo di contratto e la sede esatta.${companyPart} Per i frontalieri, una posizione ${cityClause} comporta valutazioni specifiche su permesso G, tassazione dell’accordo bilaterale, contributi previdenziali AVS/LPP e assicurazione malattia LAMal. Il salario lordo svizzero in CHF, una volta convertito in EUR e dedotti i contributi obbligatori, va confrontato con il costo della vita italiano e con i tempi di pendolarismo dal proprio comune di residenza. Visita le pagine dei singoli annunci per i dettagli completi su mansioni e requisiti, oppure usa il calcolatore di stipendio netto per stimare il guadagno reale e confrontare residenza B vs frontaliere G.`;
   }
   if (locale === 'en') {
     const companyPart = top3 ? ` Top hiring employers right now: ${top3}.` : '';
     const cityClause = city ? `in ${city}` : 'across Italian-speaking Switzerland';
-    return `This page lists ${jobCount} open positions for ${keyword}${citySuffix}. Listings refresh every day and cover both Swiss residents and Italian cross-border workers. Each ad shows the salary range (when available), contract type, and exact location.${companyPart} For cross-border workers ("frontalieri"), a role ${cityClause} comes with specific considerations: G permit eligibility, taxation under the new bilateral agreement, AVS/LPP pension contributions, and LAMal/Italian health-insurance interplay. The gross CHF salary, once converted to EUR and net of mandatory contributions, should be weighed against Italian cost of living and the daily commute time from your home municipality. Open individual listings for full details on duties and requirements, or use the net-salary calculator to estimate real take-home pay and compare a Swiss B residence vs an Italian G frontaliere setup.`;
+    return `This page lists ${countNoun(jobCount, 'open position', 'open positions')} for ${keyword}${citySuffix}. Listings refresh every day and cover both Swiss residents and Italian cross-border workers. Each ad shows the salary range (when available), contract type, and exact location.${companyPart} For cross-border workers ("frontalieri"), a role ${cityClause} comes with specific considerations: G permit eligibility, taxation under the new bilateral agreement, AVS/LPP pension contributions, and LAMal/Italian health-insurance interplay. The gross CHF salary, once converted to EUR and net of mandatory contributions, should be weighed against Italian cost of living and the daily commute time from your home municipality. Open individual listings for full details on duties and requirements, or use the net-salary calculator to estimate real take-home pay and compare a Swiss B residence vs an Italian G frontaliere setup.`;
   }
   if (locale === 'de') {
     const companyPart = top3 ? ` Die wichtigsten Arbeitgeber, die aktuell einstellen: ${top3}.` : '';
     const cityClause = city ? `in ${city}` : 'im italienischsprachigen Teil der Schweiz';
-    return `Auf dieser Seite finden Sie ${jobCount} offene Stellen für ${keyword}${citySuffix}. Die Inserate werden täglich aktualisiert und decken sowohl in der Schweiz wohnhafte als auch italienische Grenzgängerinnen und Grenzgänger ab. Jedes Inserat zeigt Lohnspanne (sofern verfügbar), Vertragsart und Arbeitsort.${companyPart} Für Grenzgänger ("frontalieri") bringt eine Stelle ${cityClause} spezifische Überlegungen mit sich: Bewilligung G, Besteuerung nach dem neuen Abkommen, AHV-/BVG-Beiträge sowie das Zusammenspiel von LAMal-Krankenversicherung und italienischem Gesundheitssystem. Der Schweizer Bruttolohn in CHF, umgerechnet in EUR und nach Abzug der Pflichtbeiträge, ist gegen die italienischen Lebenshaltungskosten und die Pendelzeit ab Ihrem Wohnort abzuwägen. Öffnen Sie die einzelnen Inserate für vollständige Angaben zu Aufgaben und Anforderungen oder nutzen Sie den Nettolohnrechner, um den realen Verdienst zu schätzen und Aufenthalt B mit Grenzgänger G zu vergleichen.`;
+    return `Auf dieser Seite finden Sie ${countNoun(jobCount, 'offene Stelle', 'offene Stellen')} für ${keyword}${citySuffix}. Die Inserate werden täglich aktualisiert und decken sowohl in der Schweiz wohnhafte als auch italienische Grenzgängerinnen und Grenzgänger ab. Jedes Inserat zeigt Lohnspanne (sofern verfügbar), Vertragsart und Arbeitsort.${companyPart} Für Grenzgänger ("frontalieri") bringt eine Stelle ${cityClause} spezifische Überlegungen mit sich: Bewilligung G, Besteuerung nach dem neuen Abkommen, AHV-/BVG-Beiträge sowie das Zusammenspiel von LAMal-Krankenversicherung und italienischem Gesundheitssystem. Der Schweizer Bruttolohn in CHF, umgerechnet in EUR und nach Abzug der Pflichtbeiträge, ist gegen die italienischen Lebenshaltungskosten und die Pendelzeit ab Ihrem Wohnort abzuwägen. Öffnen Sie die einzelnen Inserate für vollständige Angaben zu Aufgaben und Anforderungen oder nutzen Sie den Nettolohnrechner, um den realen Verdienst zu schätzen und Aufenthalt B mit Grenzgänger G zu vergleichen.`;
   }
   // fr
   const companyPart = top3 ? ` Les principaux employeurs qui recrutent actuellement : ${top3}.` : '';
   const cityClause = city ? `à ${city}` : 'dans toute la Suisse italophone';
-  return `Cette page liste ${jobCount} offres d'emploi pour ${keyword}${citySuffix}. Les annonces sont mises à jour chaque jour et concernent aussi bien les résidents suisses que les frontaliers italiens. Chaque annonce indique la fourchette de salaire (lorsqu'elle est disponible), le type de contrat et la localisation exacte.${companyPart} Pour les travailleurs frontaliers ("frontalieri"), un poste ${cityClause} implique des considérations spécifiques : permis G, fiscalité selon le nouvel accord bilatéral, cotisations AVS/LPP et articulation entre l'assurance-maladie LAMal suisse et le système italien. Le salaire brut suisse en CHF, converti en EUR et net des cotisations obligatoires, doit être mis en perspective avec le coût de la vie italien et le temps de trajet quotidien depuis votre commune de résidence. Consultez les annonces individuelles pour le détail des missions et des prérequis, ou utilisez le calculateur de salaire net pour estimer le revenu réel et comparer un séjour B avec un statut frontalier G.`;
+  return `Cette page liste ${countNoun(jobCount, "offre d'emploi", "offres d'emploi")} pour ${keyword}${citySuffix}. Les annonces sont mises à jour chaque jour et concernent aussi bien les résidents suisses que les frontaliers italiens. Chaque annonce indique la fourchette de salaire (lorsqu'elle est disponible), le type de contrat et la localisation exacte.${companyPart} Pour les travailleurs frontaliers ("frontalieri"), un poste ${cityClause} implique des considérations spécifiques : permis G, fiscalité selon le nouvel accord bilatéral, cotisations AVS/LPP et articulation entre l'assurance-maladie LAMal suisse et le système italien. Le salaire brut suisse en CHF, converti en EUR et net des cotisations obligatoires, doit être mis en perspective avec le coût de la vie italien et le temps de trajet quotidien depuis votre commune de résidence. Consultez les annonces individuelles pour le détail des missions et des prérequis, ou utilisez le calculateur de salaire net pour estimer le revenu réel et comparer un séjour B avec un statut frontalier G.`;
 }

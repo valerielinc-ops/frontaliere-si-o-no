@@ -131,6 +131,18 @@ describe('ogni calcolatore passa l\'anno', () => {
     const missing = callers.filter((file) => !fs.readFileSync(file, 'utf8').includes(yearFromProps[file] ?? 'defaultTicinoCalculatorTaxYear()'));
     expect(missing).toEqual([]);
   });
+
+  it('nessun calcolatore applica gli scaglioni IRPEF senza dire l\'anno', () => {
+    const files = [...walk('components'), ...walk('hooks'), 'services/offerComparison.ts'];
+    const calls = files.flatMap((file) => {
+      const source = fs.readFileSync(file, 'utf8');
+      const gross = source.match(/\b(?:calculateIrpefGross|irpefMarginalRate)\([^;]*/g) ?? [];
+      const full = [...source.matchAll(/\bcalculateItalianFrontierTax\(\{[\s\S]*?\n\s*\}\)/g)].map(([call]) => call);
+      return [...gross.map((call) => [file, /Year\(\)|, year\)/.test(call)] as const), ...full.map((call) => [file, /\btaxYear\b/.test(call)] as const)];
+    });
+    expect(calls.length).toBeGreaterThan(6);
+    expect(calls.filter(([, passesYear]) => !passesYear)).toEqual([]);
+  });
 });
 
 describe('testi e cifre dello stesso anno', () => {

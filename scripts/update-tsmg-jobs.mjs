@@ -41,7 +41,9 @@ import {
   inferTsmgCategory,
   buildTsmgLocalizedContent,
   fetchTsmgPostingPublication,
+  resolveTsmgAdLanguage,
 } from './lib/tsmg-job-parser.mjs';
+import { withoutForeignLanguageSlots } from './lib/source-locale-slots.mjs';
 import { classifyCountryValue } from './lib/prospector/country-inventory.mjs';
 import { isSystemicRejection, systemicRatio } from './lib/source-record-quarantine.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
@@ -254,6 +256,8 @@ function isTrustedDomain(rawUrl = '') {
 
 function buildJob(job) {
   const localized = buildTsmgLocalizedContent(job);
+  const sourceLang = resolveTsmgAdLanguage(job);
+  const source = localized[sourceLang];
   const location = String(job?.categories?.location || '').trim();
   const region = inferTsmgRegion(location);
   // slugDisambiguator: first 8 hex chars of Lever UUID — deterministic per job,
@@ -262,7 +266,7 @@ function buildJob(job) {
   const disambiguator = String(job.id || '').trim().slice(0, 8).toLowerCase() || '';
   const slug = appendSlugDisambiguator(localized.it.slug, disambiguator);
   return {
-    title: localized.it.title,
+    title: source.title,
     slug,
     slugDisambiguator: disambiguator || undefined,
     url: String(job.hostedUrl || '').trim(),
@@ -279,26 +283,21 @@ function buildJob(job) {
     category: inferTsmgCategory(job.text || ''),
     sector: 'Tecnologia & IT',
     source: 'tsmg-dedicated-crawler',
-    sourceLang: 'en',
+    sourceLang,
     // Lever createdAt is record creation, not proof of first publication.
     ...sourcePostingDateFields(''),
     crawledAt: new Date().toISOString(),
     employmentType: normalize(job?.categories?.commitment || '').includes('part') ? 'part-time' : 'full-time',
     contractType: normalize(job?.categories?.commitment || '').includes('part') ? 'part-time' : 'full-time',
     validThrough: '',
-    description: localized.it.description,
-    titleByLocale: {
-      it: localized.it.title,
-      en: localized.en.title,
-      de: localized.de.title,
-      fr: localized.fr.title,
-    },
-    descriptionByLocale: {
-      it: localized.it.description,
-      en: localized.en.description,
-      de: localized.de.description,
-      fr: localized.fr.description,
-    },
+    description: source.description,
+    // The text goes under the language it is written in, nowhere else: a copy
+    // in the other slots hides the ad from the translation queue. The titles
+    // `localizeTsmgTitle` knows are translated in all four.
+    titleByLocale: localized.it.title === localized.en.title
+      ? { [sourceLang]: source.title }
+      : Object.fromEntries(LOCALES.map((locale) => [locale, localized[locale].title])),
+    descriptionByLocale: { [sourceLang]: source.description },
     slugByLocale: {
       it: appendSlugDisambiguator(localized.it.slug, disambiguator),
       en: appendSlugDisambiguator(localized.en.slug, disambiguator),
@@ -325,6 +324,21 @@ function jobMatchKey(job = {}) {
   return extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
 }
 
+/** One stored job and its fresh posting. Slugs already published always win. */
+function mergeTsmgJob(stored, job) {
+  const prev = withoutForeignLanguageSlots(stored);
+  const merged = {
+    ...prev,
+    ...job,
+    ...mergeSourcePostingDates(prev, job),
+    titleByLocale: mergeLocaleTextMap(prev.titleByLocale, job.titleByLocale, 3, job.sourceLang),
+    descriptionByLocale: mergeLocaleTextMap(prev.descriptionByLocale, job.descriptionByLocale, 30, job.sourceLang),
+    slugByLocale: mergeLocaleTextMap(prev.slugByLocale, job.slugByLocale, 3),
+  };
+  captureLostSlugs(merged, prev.slugByLocale, prev.slug, 20);
+  return merged;
+}
+
 function mergeJobs(discoveredJobs) {
   const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
   const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
@@ -341,16 +355,7 @@ function mergeJobs(discoveredJobs) {
       return job;
     }
     updated += 1;
-    const merged = {
-      ...prev,
-      ...job,
-      ...mergeSourcePostingDates(prev, job),
-      titleByLocale: mergeLocaleTextMap(prev.titleByLocale, job.titleByLocale, 3),
-      descriptionByLocale: mergeLocaleTextMap(prev.descriptionByLocale, job.descriptionByLocale, 30, job.sourceLang),
-      slugByLocale: mergeLocaleTextMap(prev.slugByLocale, job.slugByLocale, 3),
-    };
-    captureLostSlugs(merged, prev.slugByLocale, prev.slug, 20);
-    return merged;
+    return mergeTsmgJob(prev, job);
   });
 
   const allJobs = [...nonTargetJobs, ...mergedTarget];
@@ -497,4 +502,4 @@ if (isInvokedDirectly(import.meta.url)) {
   main().catch((err) => exitCrawlerOnError(err, 'TSMG'));
 }
 
-export { assertCompleteTsmgSourceSnapshot, isTsmgSwissPosting, normalizeTsmgCountry };
+export { assertCompleteTsmgSourceSnapshot, buildJob, isTsmgSwissPosting, mergeTsmgJob, normalizeTsmgCountry };

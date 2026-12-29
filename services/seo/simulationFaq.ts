@@ -22,7 +22,9 @@ const ESTV_TARIFFS = 'https://www.estv.admin.ch/de/quellensteuertarife-import-in
 const UFAS_SOURCE_TAX = 'https://sozialversicherungen.admin.ch/it/d/6423/download';
 const LAW_83_2023 = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-06-13;83';
 const DLGS_117_2026 = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117';
-const DOSSIER_BUDGET = 'https://documenti.camera.it/leg19/dossier/Pdf/ID0016vol1.pdf';
+/** Volume I: scaglioni IRPEF. Volume II (commi 386-387): contributo SSN. */
+const DOSSIER_BUDGET_TAX = 'https://documenti.camera.it/leg19/dossier/Pdf/ID0016fvol1.pdf';
+const DOSSIER_BUDGET_HEALTH = 'https://documenti.camera.it/leg19/dossier/Pdf/ID0016fvol2.pdf';
 
 /** Migliaia come nelle tabelle delle pagine statiche. */
 export function formatInteger(value: number, locale: SimulationFaqLocale): string {
@@ -65,7 +67,7 @@ export function buildSimulationFaq(locale: SimulationFaqLocale): SimulationFaqEn
       },
       {
         q: 'What changes in 2027 for the taxation of new cross-border workers?',
-        a: `From 1 January 2027 the new Italian consolidated income tax code applies (Legislative Decree 117/2026, art. 377); the EUR 10,000 allowance moves to art. 217. A budget-bill proposal (A.C. 3174-bis, art. 9) would set the second IRPEF bracket at 33% up to EUR 55,000 and a flat health contribution of EUR 30-150 a month: these are proposals, not law. Ticino's 2027 tax-at-source tariff has been published (FTA, 10 December 2026). The simulator uses the tariff for the year shown next to the result. From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it. Its contributions and IRPEF brackets are those of 2026. Sources: ${DLGS_117_2026} and ${DOSSIER_BUDGET}`,
+        a: `From 1 January 2027 the new Italian consolidated income tax code applies (Legislative Decree 117/2026, art. 377); the EUR 10,000 allowance moves to art. 217. The 2027 budget law, finally approved on 29 December 2026, extends the second IRPEF bracket (33%) up to EUR 55,000 for 2027 only and sets the health contribution of old cross-border workers in the Italian health service at EUR 30-150 a month, decided by the region. Ticino's 2027 tax-at-source tariff has been published (FTA, 10 December 2026). The simulator uses the tariff for the year shown next to the result. The simulator uses the IRPEF brackets of that same year. From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it. Contributions depend on the inputs, and the LPP coordinated salary limits follow the applicable edition of the pension parameters. Sources: ${DLGS_117_2026}, ${DOSSIER_BUDGET_TAX} and ${DOSSIER_BUDGET_HEALTH}`,
       },
       {
         q: 'What is the 25% substitute tax option for cross-border workers?',
@@ -90,7 +92,7 @@ export function buildSimulationFaq(locale: SimulationFaqLocale): SimulationFaqEn
       },
       {
         q: 'Was ändert sich 2027 bei der Besteuerung neuer Grenzgänger?',
-        a: `Ab dem 1. Januar 2027 gilt das neue italienische Einkommensteuer-Einheitsgesetz (gesetzesvertretendes Dekret 117/2026, Art. 377); der Freibetrag von 10.000 € rückt in Art. 217. Ein Vorschlag im Haushaltsgesetz (A.C. 3174-bis, Art. 9) würde den zweiten IRPEF-Satz von 33 % bis 55.000 € setzen und einen festen Gesundheitsbeitrag von 30-150 € pro Monat einführen: Es sind Vorschläge, kein Gesetz. Der Tessiner Quellensteuertarif 2027 ist veröffentlicht (ESTV, 10. Dezember 2026). Der Simulator rechnet mit dem Tarif des Jahres, das beim Ergebnis steht. Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn. Bei Beiträgen und IRPEF-Stufen rechnet er mit den Werten 2026. Quellen: ${DLGS_117_2026} und ${DOSSIER_BUDGET}`,
+        a: `Ab dem 1. Januar 2027 gilt das neue italienische Einkommensteuer-Einheitsgesetz (gesetzesvertretendes Dekret 117/2026, Art. 377); der Freibetrag von 10.000 € rückt in Art. 217. Das am 29. Dezember 2026 endgültig verabschiedete Haushaltsgesetz 2027 dehnt die zweite IRPEF-Stufe (33 %) nur für 2027 bis 55.000 € aus und legt den Gesundheitsbeitrag alter Grenzgänger im italienischen Gesundheitsdienst auf 30-150 € pro Monat fest, die Region bestimmt den Betrag. Der Tessiner Quellensteuertarif 2027 ist veröffentlicht (ESTV, 10. Dezember 2026). Der Simulator rechnet mit dem Tarif des Jahres, das beim Ergebnis steht. Der Simulator verwendet die IRPEF-Tarifstufen desselben Jahres. Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn. Die Beiträge hängen von den Eingaben ab. Für die Grenzen des koordinierten BVG-Lohns gelten die Vorsorgeparameter der jeweils anwendbaren Ausgabe. Quellen: ${DLGS_117_2026}, ${DOSSIER_BUDGET_TAX} und ${DOSSIER_BUDGET_HEALTH}`,
       },
       {
         q: 'Was ist die Ersatzsteuer von 25 % für Grenzgänger?',
@@ -115,7 +117,7 @@ export function buildSimulationFaq(locale: SimulationFaqLocale): SimulationFaqEn
       },
       {
         q: 'Que change 2027 pour l\'imposition des nouveaux frontaliers ?',
-        a: `Dès le 1er janvier 2027 s'applique le nouveau texte unique italien des impôts sur le revenu (décret législatif 117/2026, art. 377) ; la franchise de 10 000 € passe à l'art. 217. Une proposition de la loi de finances (A.C. 3174-bis, art. 9) fixerait la deuxième tranche de l'IRPEF à 33 % jusqu'à 55 000 € et une cotisation santé forfaitaire de 30 à 150 € par mois : ce sont des propositions, pas la loi. Le barème tessinois 2027 de l'impôt à la source est publié (AFC, 10 décembre 2026). Le simulateur applique le barème de l'année indiquée à côté du résultat. Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Ses cotisations et ses tranches de l'IRPEF sont celles de 2026. Sources : ${DLGS_117_2026} et ${DOSSIER_BUDGET}`,
+        a: `Dès le 1er janvier 2027 s'applique le nouveau texte unique italien des impôts sur le revenu (décret législatif 117/2026, art. 377) ; la franchise de 10 000 € passe à l'art. 217. La loi de finances 2027, adoptée définitivement le 29 décembre 2026, étend la deuxième tranche de l'IRPEF (33 %) jusqu'à 55 000 € pour la seule année 2027 et fixe la contribution santé des anciens frontaliers affiliés au service de santé italien à 30-150 € par mois, selon la décision de la région. Le barème tessinois 2027 de l'impôt à la source est publié (AFC, 10 décembre 2026). Le simulateur applique le barème de l'année indiquée à côté du résultat. Le simulateur utilise les tranches de l’IRPEF de cette même année. Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Les cotisations dépendent des données saisies et les limites du salaire coordonné LPP suivent l’édition applicable des paramètres de prévoyance. Sources : ${DLGS_117_2026}, ${DOSSIER_BUDGET_TAX} et ${DOSSIER_BUDGET_HEALTH}`,
       },
       {
         q: 'Qu\'est-ce que l\'impôt substitutif de 25 % pour les frontaliers ?',
@@ -139,7 +141,7 @@ export function buildSimulationFaq(locale: SimulationFaqLocale): SimulationFaqEn
     },
     {
       q: 'Cosa cambia nel 2027 per la tassazione dei nuovi frontalieri?',
-      a: `Dal 1° gennaio 2027 si applica il nuovo testo unico italiano delle imposte sui redditi (D.Lgs. 117/2026, art. 377); la franchigia di 10.000 € passa all'art. 217. Una proposta della legge di bilancio (A.C. 3174-bis, art. 9) porterebbe il secondo scaglione IRPEF al 33% fino a 55.000 € e una tassa salute fissa di 30-150 € al mese: sono proposte, non legge. La tariffa ticinese 2027 dell'imposta alla fonte è pubblicata (AFC, 10 dicembre 2026). Il simulatore usa la tariffa dell'anno scritto accanto al risultato. Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Contributi e scaglioni IRPEF del simulatore sono quelli del 2026. Fonti: ${DLGS_117_2026} e ${DOSSIER_BUDGET}`,
+      a: `Dal 1° gennaio 2027 si applica il nuovo testo unico italiano delle imposte sui redditi (D.Lgs. 117/2026, art. 377); la franchigia di 10.000 € passa all'art. 217. La legge di bilancio 2027, approvata in via definitiva il 29 dicembre 2026, porta per il solo 2027 il secondo scaglione IRPEF (33%) fino a 55.000 € e fissa la tassa salute dei vecchi frontalieri nel servizio sanitario italiano in 30-150 € al mese, decisi dalla Regione. La tariffa ticinese 2027 dell'imposta alla fonte è pubblicata (AFC, 10 dicembre 2026). Il simulatore usa la tariffa dell'anno scritto accanto al risultato. Il simulatore calcola l'IRPEF con gli scaglioni dello stesso anno. Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. I contributi dipendono dai dati inseriti e i limiti del salario coordinato LPP seguono l'edizione applicabile dei parametri previdenziali. Fonti: ${DLGS_117_2026}, ${DOSSIER_BUDGET_TAX} e ${DOSSIER_BUDGET_HEALTH}`,
     },
     {
       q: 'Cos\'è l\'imposta sostitutiva al 25% per i frontalieri?',

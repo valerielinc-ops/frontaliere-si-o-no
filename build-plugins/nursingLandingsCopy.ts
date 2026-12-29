@@ -86,7 +86,7 @@ const IT_SHELL: NursingLandingShell = {
   eyebrow: 'Sanità · Ticino',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('it-CH')} posizioni sanitarie indicizzate in Ticino`;
-    const freshPart = `${fresh30} nuove negli ultimi 30 giorni`;
+    const freshPart = `${fresh30} ${fresh30 === 1 ? 'nuova' : 'nuove'} negli ultimi 30 giorni`;
     const medianPart = median
       ? `mediana delle fasce dichiarate CHF ${median.toLocaleString('it-CH')} lordi all'anno`
       : 'campione salariale insufficiente';
@@ -96,7 +96,7 @@ const IT_SHELL: NursingLandingShell = {
   statTileSalaryLabel: 'Mediana delle fasce dichiarate',
   statTileFreshLabel: 'Nuove (30 gg)',
   statSalaryValueFmt: (n) => (n ? `CHF ${n.toLocaleString('it-CH')}/anno` : 'Campione insufficiente'),
-  statFreshValueFmt: (n) => `${n} nuove`,
+  statFreshValueFmt: (n) => `${n} ${n === 1 ? 'nuova' : 'nuove'}`,
   statLiveValueFmt: (n) => n.toLocaleString('it-CH'),
   primaryCtaLabel: 'Calcola il tuo netto come frontaliere',
   featuredJobsTitle: 'Offerte in evidenza',
@@ -185,7 +185,7 @@ const FR_SHELL: NursingLandingShell = {
   eyebrow: 'Santé · Tessin',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('fr-CH')} postes santé indexés au Tessin`;
-    const freshPart = `${fresh30} nouveaux ces 30 derniers jours`;
+    const freshPart = `${fresh30} ${fresh30 === 1 ? 'nouveau' : 'nouveaux'} ces 30 derniers jours`;
     const medianPart = median
       ? `médiane des fourchettes déclarées CHF ${median.toLocaleString('fr-CH')} brut par an`
       : 'Échantillon salarial insuffisant';
@@ -195,7 +195,7 @@ const FR_SHELL: NursingLandingShell = {
   statTileSalaryLabel: 'Médiane des fourchettes déclarées',
   statTileFreshLabel: 'Nouveaux (30 j)',
   statSalaryValueFmt: (n) => (n ? `CHF ${n.toLocaleString('fr-CH')}/an` : 'Échantillon insuffisant'),
-  statFreshValueFmt: (n) => `${n} nouveaux`,
+  statFreshValueFmt: (n) => `${n} ${n === 1 ? 'nouveau' : 'nouveaux'}`,
   statLiveValueFmt: (n) => n.toLocaleString('fr-CH'),
   primaryCtaLabel: 'Calculer votre net frontalier',
   featuredJobsTitle: 'Offres mises en avant',
@@ -278,7 +278,7 @@ export function buildNursingLandingCopy(
 const IT_NURSES: NursingLandingCopy = {
   title: 'Lavoro infermiere in Svizzera: stipendi, CCL, concorsi | Frontaliere Ticino',
   description:
-    'Lavoro da infermiere in Svizzera per frontalieri e residenti: contratti collettivi ticinesi, stipendi dalle scale ufficiali, riconoscimento CRS del titolo italiano, permesso G e B, concorsi EOC e cliniche private. Aggiornato 2026.',
+    'Lavoro da infermiere in Svizzera per frontalieri e residenti: contratti collettivi ticinesi, stipendi dalle scale ufficiali, riconoscimento CRS del titolo italiano, permesso G e B, concorsi EOC e cliniche private.',
   h1: 'Lavoro infermiere in Svizzera: guida per frontalieri',
   lede: 'In Ticino gli infermieri lavorano negli ospedali dell’EOC, nelle cliniche private, nelle case per anziani e nei servizi di cura a domicilio. Questa guida spiega quali contratti si applicano, quanto prevedono le scale salariali pubblicate, come far riconoscere il titolo italiano alla Croce Rossa Svizzera e che cosa cambia tra permesso G e permesso B.',
   updatedLabel: 'Aggiornato',
@@ -358,7 +358,7 @@ const IT_NURSES: NursingLandingCopy = {
         'Sì, dopo il riconoscimento della Croce Rossa Svizzera (CRS). Si parte dal PreCheck online gratuito (risposta entro quattro settimane) e dalla domanda completa la prima decisione arriva entro quattro mesi. Se la CRS chiede misure di compensazione i tempi si allungano.',
     },
     {
-      question: 'Quanto guadagna un infermiere in Ticino nel 2026?',
+      question: 'Quanto guadagna un infermiere in Ticino?',
       answer:
         `Secondo le scale pubblicate, al 100% e con la tredicesima: nelle case per anziani (CCL ROCA) da ${formatChf(ROCA.nurse.min, 'it')} a ${formatChf(ROCA.nurse.max, 'it')} CHF lordi all’anno; nelle cliniche private (classe 12A, stipendi 2023) da ${formatChf(CLINICS.nurse.min, 'it')} a ${formatChf(CLINICS.nurse.max, 'it')} CHF. L’EOC applica la propria scala.`,
     },
@@ -476,7 +476,7 @@ const IT_OSS: NursingLandingCopy = {
         'Non automaticamente. La Croce Rossa Svizzera (CRS) confronta la tua formazione con quella svizzera dopo un PreCheck gratuito: l’esito può essere il riconoscimento, misure di compensazione o un rifiuto.',
     },
     {
-      question: 'Quanto guadagna un OSS in Ticino nel 2026?',
+      question: 'Quanto guadagna un OSS in Ticino?',
       answer:
         `Nelle case per anziani (CCL ROCA) l’operatore sociosanitario va da ${formatChf(ROCA.oss.min, 'it')} a ${formatChf(ROCA.oss.max, 'it')} CHF lordi all’anno, tredicesima compresa. Nelle cliniche private (classe 9A, stipendi 2023) da ${formatChf(CLINICS.oss.min, 'it')} a ${formatChf(CLINICS.oss.max, 'it')} CHF. L’ausiliario di cura non diplomato parte da ${formatChf(ROCA.auxiliary.min, 'it')} CHF.`,
     },
@@ -691,7 +691,7 @@ const EN_NURSES: NursingLandingCopy = {
         'Yes, after recognition by the Swiss Red Cross (SRK): free PreCheck within four weeks, then a first decision within four months of a complete application. Compensation measures, if required, take longer.',
     },
     {
-      question: 'How much does a nurse earn in Ticino in 2026?',
+      question: 'How much does a nurse earn in Ticino?',
       answer:
         `Published scales, full time with 13th salary: ROCA nursing homes CHF ${formatChf(ROCA.nurse.min, 'en')} to ${formatChf(ROCA.nurse.max, 'en')}; private clinics (class 12A, 2023 salaries) CHF ${formatChf(CLINICS.nurse.min, 'en')} to ${formatChf(CLINICS.nurse.max, 'en')}. EOC has its own scale.`,
     },
@@ -792,7 +792,7 @@ const EN_OSS: NursingLandingCopy = {
         'Not automatically. The Swiss Red Cross compares it with the Swiss training after a free PreCheck; the result can be recognition, compensation measures or refusal.',
     },
     {
-      question: 'How much does an OSS earn in Ticino in 2026?',
+      question: 'How much does an OSS earn in Ticino?',
       answer:
         `ROCA nursing homes: CHF ${formatChf(ROCA.oss.min, 'en')} to ${formatChf(ROCA.oss.max, 'en')} a year for a healthcare assistant. Private clinics (class 9A, 2023 salaries): CHF ${formatChf(CLINICS.oss.min, 'en')} to ${formatChf(CLINICS.oss.max, 'en')}. Untrained auxiliaries start at CHF ${formatChf(ROCA.auxiliary.min, 'en')}.`,
     },
@@ -909,7 +909,7 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       question: 'Can I work as a cross-border worker in a Ticino healthcare facility?',
       answer:
-        'Yes with a G permit, returning to Italy at least once a week. The employer and the cantonal migration office handle the permit application. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
+        'Yes with a G permit, returning to Italy at least once a week. The application goes to the canton before you start: ask the employer which of you sends it. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
     },
   ],
 };
@@ -983,7 +983,7 @@ const DE_NURSES: NursingLandingCopy = {
         'Ja, nach Anerkennung durch das SRK: PreCheck innert vier Wochen, erster Entscheid innert vier Monaten nach vollständigem Gesuch. Ausgleichsmassnahmen verlängern das Verfahren.',
     },
     {
-      question: 'Wie viel verdient eine Pflegefachperson im Tessin 2026?',
+      question: 'Wie viel verdient eine Pflegefachperson im Tessin?',
       answer:
         `Veröffentlichte Skalen mit 13. Monatslohn: ROCA-Pflegeheime ${formatChf(ROCA.nurse.min, 'de')} bis ${formatChf(ROCA.nurse.max, 'de')} CHF, Privatkliniken (Klasse 12A, Löhne 2023) ${formatChf(CLINICS.nurse.min, 'de')} bis ${formatChf(CLINICS.nurse.max, 'de')} CHF. Das EOC hat eine eigene Skala.`,
     },
@@ -1084,7 +1084,7 @@ const DE_OSS: NursingLandingCopy = {
         'Nicht automatisch. Das SRK vergleicht die Ausbildung nach einem kostenlosen PreCheck; möglich sind Anerkennung, Ausgleichsmassnahmen oder Ablehnung.',
     },
     {
-      question: 'Wie viel verdient eine FaGe im Tessin 2026?',
+      question: 'Wie viel verdient eine FaGe im Tessin?',
       answer:
         `ROCA-Pflegeheime: ${formatChf(ROCA.oss.min, 'de')} bis ${formatChf(ROCA.oss.max, 'de')} CHF im Jahr. Privatkliniken (Klasse 9A, Löhne 2023): ${formatChf(CLINICS.oss.min, 'de')} bis ${formatChf(CLINICS.oss.max, 'de')} CHF. Nicht diplomierte Pflegehilfen ab ${formatChf(ROCA.auxiliary.min, 'de')} CHF.`,
     },
@@ -1275,7 +1275,7 @@ const FR_NURSES: NursingLandingCopy = {
         'Oui, après reconnaissance par la CRS: PreCheck en quatre semaines, première décision dans les quatre mois après un dossier complet. Des mesures de compensation allongent la procédure.',
     },
     {
-      question: 'Quel salaire infirmier au Tessin en 2026?',
+      question: 'Quel salaire infirmier au Tessin?',
       answer:
         `Grilles publiées avec 13e salaire: EMS ROCA de ${formatChf(ROCA.nurse.min, 'fr')} à ${formatChf(ROCA.nurse.max, 'fr')} CHF, cliniques privées (classe 12A, salaires 2023) de ${formatChf(CLINICS.nurse.min, 'fr')} à ${formatChf(CLINICS.nurse.max, 'fr')} CHF. L’EOC a sa propre grille.`,
     },
@@ -1376,7 +1376,7 @@ const FR_OSS: NursingLandingCopy = {
         'Pas automatiquement. La CRS compare la formation après un PreCheck gratuit; résultat possible: reconnaissance, mesures de compensation ou refus.',
     },
     {
-      question: 'Quel salaire ASSC au Tessin en 2026?',
+      question: 'Quel salaire ASSC au Tessin?',
       answer:
         `EMS ROCA: de ${formatChf(ROCA.oss.min, 'fr')} à ${formatChf(ROCA.oss.max, 'fr')} CHF par an. Cliniques privées (classe 9A, salaires 2023): de ${formatChf(CLINICS.oss.min, 'fr')} à ${formatChf(CLINICS.oss.max, 'fr')} CHF. Auxiliaire non diplômé dès ${formatChf(ROCA.auxiliary.min, 'fr')} CHF.`,
     },

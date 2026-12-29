@@ -43,6 +43,8 @@ export interface JobBoardFilterAlertCtaProps {
   keywordLabel: string;
   /** Whether the active filter is a category, sector, or free-text search. */
   context?: JobBoardFilterAlertCtaContext;
+  /** Replaces the label that `context` picks. */
+  label?: string;
   /** 2-letter canton code from the current board route, or null (all cantons). */
   cantonCode?: string | null;
   /** Called on a successful create (analytics / gating side-effects). */
@@ -94,6 +96,7 @@ export default function JobBoardFilterAlertCta({
   locale,
   keywordLabel,
   context = 'search',
+  label,
   cantonCode,
   onSubscribed,
   onAccepted,
@@ -197,11 +200,11 @@ export default function JobBoardFilterAlertCta({
         ) : (
           <BellRing className="w-4 h-4" aria-hidden="true" />
         )}
-        {context === 'category'
+        {label || (context === 'category'
           ? t('jobAlert.boardFilterCta.category', 'Segui questa categoria')
           : context === 'sector'
           ? t('jobAlert.boardFilterCta.sector', 'Segui questo settore')
-          : t('jobAlert.boardFilterCta.cta', 'Avvisami per questa ricerca')}
+          : t('jobAlert.boardFilterCta.cta', 'Avvisami per questa ricerca'))}
       </button>
       {status === 'error' && (
         <p className="mt-2 text-xs text-danger">

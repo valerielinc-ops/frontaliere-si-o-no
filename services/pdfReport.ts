@@ -215,17 +215,21 @@ export interface LamalSsnSnapshot {
   premiumYear?: number;
   residenceCountry?: string;
   premiumSourceUrl?: string;
-  /** Annual frontier-worker SSN contribution range, after EUR limits (DM 14 November 2025). */
+  /** Annual frontier-worker SSN contribution range, after EUR limits (DM 14 November 2025; fixed amount from 2027). */
   ssnMinCHF: number;
   ssnMaxCHF: number;
   /** Regional SSN rate (%) at which LAMal and SSN cost the same. */
   breakevenPct: number | null;
+  /** Dal 2027: importo mensile regionale (EUR) a cui i due costi si equivalgono. */
+  breakevenMonthlyEUR?: number | null;
+  /** Vero dal 2027, quando il contributo e' un importo fisso e non una quota del salario. */
+  fixedSsn?: boolean;
   verdict: 'lamal' | 'ssn' | 'depends';
   generatedAt?: Date;
 }
 
-const LAMAL_SSN_DISCLAIMER =
-  'Report generato automaticamente a scopo informativo. Stime basate sui premi UFSP/BAG (modello standard, senza infortuni) e sul contributo SSN, dovuto dai soli vecchi frontalieri (i nuovi non lo pagano), 3-6% del netto con limiti di 30-200 EUR/mese, su 12 mesi (DM 14 novembre 2025). Non e iscrizione volontaria SSN: verificare requisiti e attuazione regionale. Non costituisce consulenza. Opzione SSN: domanda formale al Cantone entro tre mesi per gli aventi diritto. Un nuovo esercizio, ad esempio dopo nascita di un figlio per chi aveva LAMal, va verificato con Cantone e ASL.';
+const lamalSsnDisclaimer = (fixedSsn: boolean) =>
+  `Report generato automaticamente a scopo informativo. Stime basate sui premi UFSP/BAG (modello standard, senza infortuni) e sul contributo SSN, dovuto dai soli vecchi frontalieri (i nuovi non lo pagano), ${fixedSsn ? 'dal 2027 importo fisso di 30-150 EUR/mese deciso dalla Regione, su 12 mesi e senza la quota per i familiari a carico (legge di bilancio 2027)' : '3-6% del netto con limiti di 30-200 EUR/mese, su 12 mesi (DM 14 novembre 2025)'}. Non e iscrizione volontaria SSN: verificare requisiti e attuazione regionale. Non costituisce consulenza. Opzione SSN: domanda formale al Cantone entro tre mesi per gli aventi diritto. Un nuovo esercizio, ad esempio dopo nascita di un figlio per chi aveva LAMal, va verificato con Cantone e ASL.`;
 
 /**
  * Generate a Blob containing the LAMal-vs-SSN breakeven PDF report.
@@ -269,24 +273,29 @@ export async function generateLamalSsnPdfReport(
     doc.textWithLink('Fonte premi: UFSP / Priminfo UE/AELS/UK', 14, 58, { url: snapshot.premiumSourceUrl });
   }
 
+  const fixedSsn = snapshot.fixedSsn ?? false;
+  const breakeven = fixedSsn
+    ? snapshot.breakevenMonthlyEUR == null ? null : `${Math.round(snapshot.breakevenMonthlyEUR)} EUR/mese`
+    : snapshot.breakevenPct === null ? null : formatPercent(snapshot.breakevenPct);
+  const breakevenLabel = breakeven ?? 'Nessun cambio di convenienza nel range previsto';
   const verdictLabel =
     snapshot.verdict === 'lamal'
       ? 'LAMal: costo non superiore al SSN stimato'
       : snapshot.verdict === 'ssn'
         ? 'SSN: costo non superiore alla LAMal stimata'
-        : `Dipende dall'aliquota regionale (break-even: ${snapshot.breakevenPct === null ? 'Nessun cambio di convenienza nel range previsto' : formatPercent(snapshot.breakevenPct)})`;
+        : `Dipende ${fixedSsn ? "dall'importo regionale" : "dall'aliquota regionale"} (break-even: ${breakevenLabel})`;
 
   const body = [
     ...(snapshot.residenceCountry ? [['Paese di residenza', snapshot.residenceCountry]] : []),
     ...(snapshot.premiumYear ? [['Anno premi UFSP', String(snapshot.premiumYear)]] : []),
     ['Reddito annuo netto', formatCHF(snapshot.incomeCHF)],
-    ['Eta', String(Math.round(snapshot.age))],
+    ['Età', String(Math.round(snapshot.age))],
     ['Franchigia LAMal', formatCHF(snapshot.franchiseCHF)],
-    [`Premio LAMal piu economico (${snapshot.cheapestInsurer})`, `${formatCHF(snapshot.lamalMonthlyCHF)}/mese`],
+    [`Premio LAMal più economico (${snapshot.cheapestInsurer})`, `${formatCHF(snapshot.lamalMonthlyCHF)}/mese`],
     ['Costo LAMal annuo stimato', formatCHF(snapshot.lamalAnnualCHF)],
-    ['Contributo SSN minimo dopo limiti', formatCHF(snapshot.ssnMinCHF)],
-    ['Contributo SSN massimo dopo limiti', formatCHF(snapshot.ssnMaxCHF)],
-    ['Aliquota di break-even', snapshot.breakevenPct === null ? 'Nessun cambio di convenienza nel range previsto' : formatPercent(snapshot.breakevenPct)],
+    [fixedSsn ? 'Contributo SSN minimo (30 EUR/mese)' : 'Contributo SSN minimo dopo limiti', formatCHF(snapshot.ssnMinCHF)],
+    [fixedSsn ? 'Contributo SSN massimo (150 EUR/mese)' : 'Contributo SSN massimo dopo limiti', formatCHF(snapshot.ssnMaxCHF)],
+    [fixedSsn ? 'Importo di break-even' : 'Aliquota di break-even', breakevenLabel],
     ['Verdetto', verdictLabel],
   ];
 
@@ -313,7 +322,7 @@ export async function generateLamalSsnPdfReport(
   // Footer disclaimer
   doc.setFontSize(9);
   doc.setTextColor(100, 116, 139);
-  doc.text(LAMAL_SSN_DISCLAIMER, 14, 276, { maxWidth: 180 });
+  doc.text(lamalSsnDisclaimer(fixedSsn), 14, 276, { maxWidth: 180 });
 
   return doc.output('blob');
 }

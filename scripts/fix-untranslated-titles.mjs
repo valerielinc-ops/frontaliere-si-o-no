@@ -27,6 +27,8 @@
  *     FREE_TRANSLATE_CODEX_BATCH_MAX_TEXTS and is clamped to a safe maximum.
  *   UNTRANSLATED_TITLE_FIX_FALLBACK_CONCURRENCY — cap used after Codex is
  *     absent or its per-run budget is spent (default 2).
+ *   UNTRANSLATED_TITLE_FIX_REVIEW_MAX — Job-Room titles reviewed per process
+ *     after the repair queue (default 600, 0 switches the review off).
  */
 
 import { createHash } from 'node:crypto';
@@ -39,7 +41,7 @@ import { installCodexReserveReport } from './lib/codex-reserve-report.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { isTitleSourceCopy, titleContainsLlmReasoning } from './lib/job-locale-utils.mjs';
 import { fillUnsupportedSourceTitleSlots } from './lib/dedicated-crawler-common.mjs';
-import { repairJobTitleSemanticsInPlace } from './lib/job-title-semantic-repair.mjs';
+import { SECO_JOBROOM_KEY, hasVocabularyJobTitle, repairJobTitleSemanticsInPlace } from './lib/job-title-semantic-repair.mjs';
 import {
   isTitleRepairQueueVerdict,
   titleRepairDetectorVerdict,
@@ -103,6 +105,61 @@ export function isTitleFixBackedOff(entry, sourceTitle, nowMs = Date.now()) {
   const maxDays = entry?.source ? TITLE_FIX_BACKOFF_MAX_DAYS : TITLE_FIX_LEGACY_BACKOFF_MAX_DAYS;
   const waitDays = Math.min(2 ** (attempts - 1), maxDays);
   return nowMs - last < waitDays * DAY_MS;
+}
+
+/**
+ * Review of machine-translated Job-Room titles.
+ *
+ * Argos fills a missing title first and the detectors above only see text left
+ * in the source language. A wrong word in the right language is invisible to
+ * them: on 2026-12-29 «Echafaudeur CFC» (scaffolder) was live in Italian as
+ * «truffatore» (swindler) and «Maçon A» in German as «Freimaurer A»
+ * (Freemason), and 1935 of the 2494 Job-Room ads in another language had an
+ * Italian title that no attempt of this lane had ever read.
+ *
+ * So Codex reads each of those titles once. The ledger records the text it
+ * accepted (`result`): the slot returns to the review only if its source title
+ * or its text changes, and a failed review follows the retry backoff above.
+ */
+export const TITLE_REVIEW_REASON = 'machine-title-review';
+const TITLE_REVIEW_MAX_DEFAULT = 600;
+const TITLE_REVIEW_MAX_LIMIT = 3000;
+// Italian first: it is the language most visitors read.
+const TITLE_REVIEW_LOCALES = ['it', 'de', 'en', 'fr'];
+
+export function isTitleReviewed(entry, sourceTitle, title) {
+  return entry?.rung === 'codex'
+    && entry.source === titleFixSourceHash(sourceTitle)
+    && entry.result === titleFixSourceHash(title);
+}
+
+/** Filled target slots of a Job-Room title that Codex has not read yet. */
+export function titleReviewLocales(job, isReviewed) {
+  if (job?.companyKey !== SECO_JOBROOM_KEY) return [];
+  const sourceTitle = titleRepairSourceTitle(job);
+  if (!sourceTitle || hasVocabularyJobTitle(job)) return [];
+  const sourceLang = titleRepairSourceLang(job);
+  return TITLE_REVIEW_LOCALES.filter((locale) => {
+    const title = String(job.titleByLocale?.[locale] || '').trim();
+    return locale !== sourceLang && title !== '' && !isReviewed(locale, sourceTitle, title);
+  });
+}
+
+/** Repairs keep their order; reviews follow, never-tried and Italian first. */
+export function orderTitleFixCandidates(candidates, reviewMax = TITLE_REVIEW_MAX_DEFAULT) {
+  const repairs = candidates.filter(({ reason }) => reason !== TITLE_REVIEW_REASON);
+  const reviews = candidates.filter(({ reason }) => reason === TITLE_REVIEW_REASON);
+  const byAgeAndPlace = (a, b) =>
+    dateMs(a.firstSeenAt) - dateMs(b.firstSeenAt)
+    || a.file.localeCompare(b.file)
+    || a.jobIdx - b.jobIdx
+    || a.locale.localeCompare(b.locale);
+  const tried = ({ attempts }) => (attempts === 0 ? 0 : 1);
+  repairs.sort((a, b) => tried(a) - tried(b) || byAgeAndPlace(a, b));
+  reviews.sort((a, b) => tried(a) - tried(b)
+    || TITLE_REVIEW_LOCALES.indexOf(a.locale) - TITLE_REVIEW_LOCALES.indexOf(b.locale)
+    || byAgeAndPlace(a, b));
+  return [...repairs, ...reviews.slice(0, reviewMax)];
 }
 
 function readAttemptState() {
@@ -236,6 +293,7 @@ export function runTitleFixCandidatePool({
   let totalFixed = 0;
   let totalNoop = 0;
   let totalFailed = 0;
+  let totalReviewed = 0;
   const titleTranslationMemo = new Map();
 
   const memoizedTranslate = (options) => {
@@ -274,8 +332,9 @@ export function runTitleFixCandidatePool({
     const existing = String(table[candidate.locale] || '').trim();
     if (!sourceTitle || !existing) return;
 
+    const isReview = candidate.reason === TITLE_REVIEW_REASON;
     const currentVerdict = titleRepairDetectorVerdict({ job, locale: candidate.locale, title: existing });
-    if (!isTitleRepairQueueVerdict(currentVerdict)) return;
+    if (!isReview && !isTitleRepairQueueVerdict(currentVerdict)) return;
 
     let translation = { text: '', rung: 'unattributed' };
     try {
@@ -306,12 +365,17 @@ export function runTitleFixCandidatePool({
       };
       stateChanged = true;
     }
+    const recordResult = (title) => {
+      if (!dryRun) attemptState.attempts[candidate.key].result = titleFixSourceHash(title);
+    };
 
-    if (!translated) {
+    // A review replaces a complete title, so only Codex may write it.
+    if (!translated || (isReview && translation.rung !== 'codex')) {
       totalFailed++;
       return;
     }
     if (isTitleSourceCopy(translated, existing)) {
+      recordResult(existing);
       totalNoop++;
       return;
     }
@@ -334,7 +398,9 @@ export function runTitleFixCandidatePool({
       job.titleByLocale = latestTable;
       changedFiles.add(candidate.file);
     }
+    recordResult(translated);
     totalFixed++;
+    if (isReview) totalReviewed++;
   };
 
   return new Promise((resolve, reject) => {
@@ -347,6 +413,7 @@ export function runTitleFixCandidatePool({
         totalFixed,
         totalNoop,
         totalFailed,
+        totalReviewed,
         deadlineReached,
         changedFiles,
         stateChanged,
@@ -367,7 +434,14 @@ export function runTitleFixCandidatePool({
           deadlineReached = true;
           break;
         }
-        const candidate = candidates[nextIndex++];
+        const candidate = candidates[nextIndex];
+        // Reviews close the queue and are worth nothing without Codex: leave
+        // them for the next run instead of spending the free providers.
+        if (candidate.reason === TITLE_REVIEW_REASON && !codexCanAcceptMoreWork(getCodexTierStats)) {
+          nextIndex = candidates.length;
+          break;
+        }
+        nextIndex++;
         active++;
         Promise.resolve()
           .then(() => processCandidate(candidate))
@@ -417,6 +491,7 @@ async function main() {
   let fallbackFilled = 0;
   let semanticTitleFixes = 0;
   let backedOff = 0;
+  const reviewMax = boundedEnvInteger('UNTRANSLATED_TITLE_FIX_REVIEW_MAX', TITLE_REVIEW_MAX_DEFAULT, 0, TITLE_REVIEW_MAX_LIMIT);
   const sliceCache = new Map();
   const budgetOk = () => (Date.now() - RUN_START_MS) < TITLE_FIX_DEADLINE_MS;
   let collectionDeadlineReached = false;
@@ -454,7 +529,16 @@ async function main() {
       // Same source-title fallback and admission predicate as the Argos
       // handoff (`shouldQueueArgosSlot`): a slot Argos leaves to this lane must
       // become a candidate here.
-      for (const { locale, reason } of titleRepairQueueLocales(job, LOCALES)) {
+      const queued = titleRepairQueueLocales(job, LOCALES);
+      if (reviewMax > 0) {
+        const repairLocales = new Set(queued.map(({ locale }) => locale));
+        const reviews = titleReviewLocales(job, (locale, sourceTitle, title) =>
+          isTitleReviewed(attemptState.attempts[titleFixAttemptKey(file, job, jobIdx, locale)], sourceTitle, title));
+        for (const locale of reviews) {
+          if (!repairLocales.has(locale)) queued.push({ locale, reason: TITLE_REVIEW_REASON });
+        }
+      }
+      for (const { locale, reason } of queued) {
         const key = titleFixAttemptKey(file, job, jobIdx, locale);
         if (isTitleFixBackedOff(attemptState.attempts[key], titleRepairSourceTitle(job), discoveryNowMs)) {
           backedOff++;
@@ -472,19 +556,17 @@ async function main() {
       }
     }
   }
-  candidates.sort((a, b) =>
-    (a.attempts === 0 ? 0 : 1) - (b.attempts === 0 ? 0 : 1)
-    || dateMs(a.firstSeenAt) - dateMs(b.firstSeenAt)
-    || a.file.localeCompare(b.file)
-    || a.jobIdx - b.jobIdx
-    || a.locale.localeCompare(b.locale));
+  const queue = orderTitleFixCandidates(candidates, reviewMax);
+  const isReviewCandidate = ({ reason }) => reason === TITLE_REVIEW_REASON;
+  const reviewsNow = queue.filter(isReviewCandidate).length;
 
-  console.log(`🔧 Fixing title repair candidates across ${files.length} slices (${candidates.length} slots)...`);
+  console.log(`🔧 Fixing title repair candidates across ${files.length} slices (${queue.length - reviewsNow} slots)...`);
+  console.log(`   🔎 ${reviewsNow} of ${candidates.filter(isReviewCandidate).length} machine-translated Job-Room title slot(s) up for review.`);
   if (backedOff > 0) console.log(`   ⏸️  ${backedOff} slot(s) waiting for their retry backoff (already tried 2+ times on the same source title).`);
   if (DRY_RUN) console.log('   (DRY RUN — no files will be modified)\n');
 
   const result = await runTitleFixCandidatePool({
-    candidates,
+    candidates: queue,
     sliceCache,
     attemptState,
     dryRun: DRY_RUN,
@@ -510,6 +592,7 @@ async function main() {
   }
 
   console.log(`\n📊 Title fix complete: ${result.totalFixed} translated, ${result.totalNoop} no-op, ${result.totalFailed} failed`);
+  console.log(`   🔎 ${result.totalReviewed} machine-translated title(s) rewritten by the review`);
   console.log(`   ${slicesChanged} slices modified`);
   logCascadeSummary();
 }

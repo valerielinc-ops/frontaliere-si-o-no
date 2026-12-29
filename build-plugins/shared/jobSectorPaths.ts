@@ -73,7 +73,11 @@ export type SectorHubKey =
   | 'agricoltura'
   | 'energia'
   | 'media'
-  | 'tecnici';
+  | 'tecnici'
+  | 'impiegati'
+  | 'stage'
+  | 'operai'
+  | 'giardinieri';
 
 export const SECTOR_HUB_KEYS: readonly SectorHubKey[] = [
   'infermieri',
@@ -127,6 +131,11 @@ export const SECTOR_HUB_KEYS: readonly SectorHubKey[] = [
   'energia',
   'media',
   'tecnici',
+  // Broad roles stay last: first-match consumers must meet the specific hubs before them.
+  'impiegati',
+  'stage',
+  'operai',
+  'giardinieri',
 ] as const;
 
 /** Typed facade over the runtime-neutral table used by Node and the browser. */

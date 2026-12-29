@@ -55,9 +55,21 @@ const USER_AGENT = 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino
 const REQUEST_DELAY_MS = 1000;
 const CHUV_ACCESS_BLOCKED = 'CHUV_ACCESS_BLOCKED';
 const ACCESS_CHALLENGE_RX = /(?:cf-chl-|challenge-platform|cf-turnstile|checking your browser|verify you are (?:a )?human|robot check|unusual traffic|access denied)/i;
-const DIRECT_CONTACT_LINE_RX = /^\s*(?:personnes?\s+(?:de\s+)?contact|contact(?:\s+(?:person|personne))?|votre\s+contact|kontakt(?:person)?|ansprechperson|t[eé]l(?:[eé]phone)?|courriel|e[- ]?mail|fax|phone|email)\s*[:：]\s*\S.*$/i;
-const FUNCTION_CONTACT_LINE_RX = /^\s*informations?\s+sur\s+la\s+fonction\b(?=.*\b(?:monsieur|madame|m\.|mme)\b)(?=.*(?:\bt[eé]l(?:[eé]phone)?\b|\bcourriel\b|\be[- ]?mail\b|@)).*$/i;
-const NAMED_CONTACT_WITH_DETAILS_RX = /^\s*(?:Pour\s+(?:tout|plus de)\s+renseignements?\s*,?\s*)?(?:contacter|Contacter|contactez|Contactez|appeler|Appeler|t[eé]léphoner|T[eé]léphoner)(?:\s+à)?\s+(?:(?:Monsieur|Madame|M\.|Mme)\s+)?[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]+(?:\s+[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]+){1,2}\b(?=.*(?:\bt[eé]l(?:[eé]phone)?\b|\bcourriel\b|\be[- ]?mail\b|@|\+41|\b0\d{2}\b)).*$/u;
+/*
+ * Contacts in a vacancy. The pages close with a block of named people («Contact
+ * pour informations sur la fonction : …»), each with a phone or a mailbox, next
+ * to the recruitment unit, which is an office and stays. The text is read one
+ * sentence at a time: the published body has no paragraphs left. An address that
+ * was already replaced («… dans l’annonce d’origine») still follows a name.
+ */
+const CONTACT_DETAIL_RX = /(?:\+41|0041|(?<!\d)0)[\s./()-]*(?:0\))?[\s./()-]*\d{2}[\s./()-]*\d{3}[\s./()-]*\d{2}[\s./()-]*\d{2}(?!\d)|[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+\.[\p{L}\p{N}.-]+|dans\s+l[’']annonce\s+d[’']origine/u;
+const CONTACT_LABEL_RX = /^(?:contact\s+(?:pour\s+(?:informations?|renseignements?)|person\b)|(?:informations?|renseignements?)\s+sur\s+(?:la\s+|le\s+|l['’])?(?:fonction|poste|proc[eé]dure|stage)[^.]{0,80}:|personnes?\s+(?:de\s+)?contact|votre\s+contact|(?:contact|kontakt(?:person)?|ansprechperson|t[eé]l(?:[eé]phone)?|courriel|e[- ]?mail|fax|phone)\s*[:：])/iu;
+const RECRUITMENT_OFFICE_RX = /unit[eé]\s+(?:de\s+|du\s+)?recrutement|recruitment\s+(?:team|unit|office)|(?<![\p{L}\p{N}._-])(?:e\.)?recrutement@/iu;
+/** Where a sentence starts, but not after «M.», «Prof.» or an initial. */
+const SENTENCE_START_RX = /(?<=[.!?;)])(?<!(?<!\p{L})(?:MM?|Mmes?|Mlle|Mr|Mrs|Ms|Drs?|Dre|Dresse|Profs?|PD|\p{Lu})\.)\s+(?=[\p{Lu}«])/u;
+/** Sentences the portal puts around the names, written without a full stop before them. */
+const CONTACT_BLOCK_START_RX = /\s+(?=(?:Contact\s+(?:pour\s|person\s|et\s+envoi)|Renseignements\s+sur\s|Pour\s+tout\s+renseignement|Dans\s+la\s+mesure\s+où|Dans\s+le\s+cadre\s+du\s+processus|En\s+cas\s+de\s+difficulté|Si\s+pour\s+des\s+raisons|Le\s+CHUV\s+applique|INFORMATIONS\s+IMPORTANTES|Secrétariat\s+(?:du|de\s+la)\s|Site\s+internet\s*:|All\s+of\s+our\s+applications\s))/u;
+const SECTION_TITLE_RX = /^(Contact\s+et\s+envoi\s+de\s+candidature)\s+(?=\S)/u;
 
 /* ── Postal code map for CHUV locations (mostly VD) ────────── */
 
@@ -252,20 +264,42 @@ export function extractChuvDetailDescription(html = '') {
     .replace(/<h1\b[\s\S]*?<\/h1>/gi, ' ')
     .replace(/<div[^>]*\bclass="job_classifications"[\s\S]*?(?=<h2\b)/i, ' ')
     .replace(/<div[^>]*\bclass="[^"]*\bbottomlinks\b[\s\S]*$/i, ' ');
-  const contactSafeBody = stripChuvDirectContactBlocks(body);
-  return normalizeSpace(stripPersonalJobContacts(htmlToText(contactSafeBody), 'fr'));
+  return normalizeSpace(stripPersonalJobContacts(stripChuvContacts(htmlToText(body)), 'fr'));
 }
 
-/** Remove explicit personal-contact paragraphs while retaining generic application copy. */
-function stripChuvDirectContactBlocks(html = '') {
-  return html.replace(/<p\b[^>]*>[\s\S]*?<\/p\s*>/gi, (paragraph) => {
-    const text = normalizeSpace(htmlToText(paragraph));
-    return DIRECT_CONTACT_LINE_RX.test(text)
-      || FUNCTION_CONTACT_LINE_RX.test(text)
-      || NAMED_CONTACT_WITH_DETAILS_RX.test(text)
-      ? ' '
-      : paragraph;
-  });
+/** Drops the sentences that name a person to call or write to; the recruitment unit stays. */
+export function stripChuvContacts(text = '') {
+  return String(text || '').split('\n').map((rawLine) => {
+    const line = rawLine.trim();
+    if (!CONTACT_DETAIL_RX.test(line) && !CONTACT_LABEL_RX.test(line)) return rawLine;
+    return line
+      .split(CONTACT_BLOCK_START_RX)
+      .flatMap((block) => block.replace(SECTION_TITLE_RX, '$1\n').split('\n'))
+      .flatMap((block) => block.split(SENTENCE_START_RX))
+      .filter((sentence) => RECRUITMENT_OFFICE_RX.test(sentence)
+        || !(CONTACT_DETAIL_RX.test(sentence) || CONTACT_LABEL_RX.test(sentence)))
+      .join(' ');
+  }).join('\n');
+}
+
+/**
+ * Cleans the stored vacancies: the merge carries their other languages into
+ * every later run. A copy of the French text is cleaned like it; a translation
+ * made from a text with names is dropped and made again from the clean one.
+ */
+export function stripStoredChuvContacts(jobs) {
+  for (const job of jobs) {
+    const source = job?.descriptionByLocale?.[job.sourceLang] || job?.description;
+    if (typeof source !== 'string') continue;
+    const clean = stripChuvContacts(source);
+    if (clean === source) continue;
+    if (typeof job.description === 'string') job.description = stripChuvContacts(job.description);
+    for (const [locale, text] of Object.entries(job.descriptionByLocale || {})) {
+      if (locale === job.sourceLang || text === source) job.descriptionByLocale[locale] = clean;
+      else delete job.descriptionByLocale[locale];
+    }
+  }
+  return jobs;
 }
 
 /**

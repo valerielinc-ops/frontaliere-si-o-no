@@ -1,0 +1,23 @@
+{
+  "companyKey": "holenstein-transport-ch",
+  "companyName": "Holenstein AG, Transporte/Logistik",
+  "companyHost": "app.jobportal.abaservices.ch",
+  "verifiedEmployerDomain": "holenstein-transport.ch",
+  "platform": "abaservices.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://app.jobportal.abaservices.ch/application-process/38420a3a-a42f-4fce-b7a3-68a6c8df66d5/c442cde0-c01a-a3d9-2c55-10b62879cfb5?jp=ABACUS"
+  ],
+  "detailTemplate": "/application-process/38420a3a-a42f-4fce-b7a3-68a6c8df66d5/c442cde0-c01a-a3d9-2c55-10b62879cfb5",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Initiativbewerbungen"
+  ],
+  "canton": "SG",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-29T14:42:45.026Z",
+  "candidateKey": "holenstein-transporte-logistik@wil-sg"
+}

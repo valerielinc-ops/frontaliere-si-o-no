@@ -5,6 +5,7 @@ import {
   isLivingCircleTargetRole,
   resolveLivingCircleCanton,
 } from '../scripts/lib/living-circle-job-parser.mjs';
+import { buildJob } from '../scripts/update-livingcircle-jobs.mjs';
 
 const FEED = {
   dataFeedElement: [
@@ -110,5 +111,23 @@ describe('living-circle-job-parser', () => {
     expect(de.description).toContain('## Über dich\n- Du verfügst über Berufserfahrung im Bar- oder Gastronomiebereich');
     expect(de.description).toContain('## BIST DU UNSER ZUKÜNFTIGES TALENT?\n- Lebenslauf mit Foto');
     expect(itLocale.description).toContain('## Chi siamo');
+  });
+
+  it('files the feed text only under the language it is written in (issue 24007)', () => {
+    const role = parseLivingCircleFeed(FEED)[0];
+    const german = buildJob(role);
+    expect(german.sourceLang).toBe('de');
+    expect(Object.keys(german.descriptionByLocale)).toEqual(['de']);
+    expect(german.description).toContain('The Living Circle sucht');
+    expect(Object.keys(german.slugByLocale)).toEqual(['it', 'en', 'de', 'fr']);
+
+    const french = buildJob({
+      ...role,
+      title: 'Femme de chambre',
+      descriptionText: 'Nous cherchons une personne pour les chambres de notre maison. Vous travaillez avec une équipe qui aime les hôtes, dans un château au milieu de la nature.',
+    });
+    expect(french.sourceLang).toBe('fr');
+    expect(Object.keys(french.titleByLocale)).toEqual(['fr']);
+    expect(french.description).toContain('The Living Circle recrute');
   });
 });

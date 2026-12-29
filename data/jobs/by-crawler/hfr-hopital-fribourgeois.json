@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-28T21:48:46.619Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T09:51:01.848Z",
+  "runId": "179853486729975581",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:33.676Z",
+      "crawledAt": "2026-12-29T09:50:47.790Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:48:33.676Z",
+      "validThrough": "2027-01-28T09:50:47.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:33.226Z",
+      "crawledAt": "2026-12-29T09:50:47.363Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:48:33.226Z",
+      "validThrough": "2027-01-28T09:50:47.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:32.671Z",
+      "crawledAt": "2026-12-29T09:50:46.962Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -276,7 +276,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:48:32.671Z",
+      "validThrough": "2027-01-28T09:50:46.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:32.237Z",
+      "crawledAt": "2026-12-29T09:50:46.550Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -371,7 +371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:48:32.237Z",
+      "validThrough": "2027-01-28T09:50:46.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:31.758Z",
+      "crawledAt": "2026-12-29T09:50:46.094Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:48:31.758Z",
+      "validThrough": "2027-01-28T09:50:46.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:31.184Z",
+      "crawledAt": "2026-12-29T09:50:45.613Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -577,7 +577,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:48:31.184Z",
+      "validThrough": "2027-02-03T09:50:45.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -594,9 +594,9 @@
       "companyDomain": "h-fr.ch",
       "title": "Infirmier-ère",
       "titleByLocale": {
-        "it": "Infermiera",
-        "en": "Nurse",
-        "de": "Krankenschwester",
+        "it": "Infermiere (M/F)",
+        "en": "Nurse (M/F)",
+        "de": "Pflegefachperson (m/w)",
         "fr": "Infirmier-ère"
       },
       "description": "Au sein de l'HFR Tafers, hôpital de proximité ancré dans sa région, vous évoluez dans un environnement à taille humaine, favorisant la collaboration et la proximité avec les patients.\n\nLa Direction des soins recherche, pour le service de médecine interne de l’HFR Tafers, composé de deux unités de 24 et 30 lits accueillant une patientèle germanophone et francophone un/e\n\n• prodiguer des soins de qualité en partenariat avec le ou la patient-e et son entourage, dans le respect de la philosophie de soins en vigueur et dans un souci d’amélioration continue\n\n• favoriser la collaboration interdisciplinaire et y participer activement, tant au niveau de l’équipe que de l’hôpital\n\n• évaluez vos prestations et les adapter dans une optique d’amélioration continue de la qualité\n\n• contribuer au développement du service, tout en assurant des horaires de 8h24\n\n• encadrer, soutenir et conseiller les nouveaux collaborateurs-trices ainsi que les apprenants et étudiants\n\n• diplôme d’infirmier-ère en soins généraux, niveau ES ou HES, ou formation jugée équivalente\n\n• expérience professionnelle en soins aigus constitue un atout\n\n• Maîtrise de l’allemand (courant, min. B2) ou volonté de l’apprendre, des connaissances en français sont un avantage\n\n• maîtrise des outils informatiques courants\n\n• attitude dynamique et constructive\n\n• compétences sociales, esprit d’équipe et d’aisance en communication\n\n• en cas d’intérêt, possibilité d’exercer comme formateur/trice pratique et maître d’apprentissage ou de suivre la formation correspondante",
@@ -611,7 +611,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:30.666Z",
+      "crawledAt": "2026-12-29T09:50:45.186Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -662,7 +662,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:48:30.666Z",
+      "validThrough": "2027-02-03T09:50:45.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -697,7 +697,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:30.267Z",
+      "crawledAt": "2026-12-29T09:50:44.769Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -748,7 +748,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:48:30.267Z",
+      "validThrough": "2027-02-03T09:50:44.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -782,7 +782,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:29.847Z",
+      "crawledAt": "2026-12-29T09:50:44.261Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -830,7 +830,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:48:29.847Z",
+      "validThrough": "2027-02-03T09:50:44.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -865,7 +865,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:29.453Z",
+      "crawledAt": "2026-12-29T09:50:43.793Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -916,7 +916,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:48:29.453Z",
+      "validThrough": "2027-02-04T09:50:43.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -950,7 +950,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:29.057Z",
+      "crawledAt": "2026-12-29T09:50:43.350Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1001,7 +1001,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:48:29.057Z",
+      "validThrough": "2027-02-04T09:50:43.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1036,7 +1036,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:28.649Z",
+      "crawledAt": "2026-12-29T09:50:42.907Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1087,7 +1087,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:48:28.649Z",
+      "validThrough": "2027-02-09T09:50:42.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1121,7 +1121,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:28.222Z",
+      "crawledAt": "2026-12-29T09:50:42.446Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1180,7 +1180,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:48:28.222Z",
+      "validThrough": "2027-02-12T09:50:42.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1215,7 +1215,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:27.753Z",
+      "crawledAt": "2026-12-29T09:50:42.015Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1280,7 +1280,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:48:27.753Z",
+      "validThrough": "2027-02-12T09:50:42.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1315,7 +1315,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:27.343Z",
+      "crawledAt": "2026-12-29T09:50:41.609Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1371,7 +1371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:48:27.343Z",
+      "validThrough": "2027-02-16T09:50:41.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1405,7 +1405,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:26.944Z",
+      "crawledAt": "2026-12-29T09:50:41.036Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1465,7 +1465,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:48:26.944Z",
+      "validThrough": "2027-02-22T09:50:41.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1500,7 +1500,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:26.527Z",
+      "crawledAt": "2026-12-29T09:50:40.570Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1551,7 +1551,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:48:26.527Z",
+      "validThrough": "2027-02-28T09:50:40.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1585,7 +1585,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:26.117Z",
+      "crawledAt": "2026-12-29T09:50:40.064Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1636,7 +1636,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:48:26.117Z",
+      "validThrough": "2027-02-28T09:50:40.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1671,7 +1671,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:25.726Z",
+      "crawledAt": "2026-12-29T09:50:39.645Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1722,7 +1722,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:48:25.726Z",
+      "validThrough": "2027-03-02T09:50:39.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1757,7 +1757,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:25.289Z",
+      "crawledAt": "2026-12-29T09:50:39.215Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1794,7 +1794,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:48:25.289Z",
+      "validThrough": "2027-03-03T09:50:39.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1829,7 +1829,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:24.882Z",
+      "crawledAt": "2026-12-29T09:50:38.800Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1880,7 +1880,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:48:24.882Z",
+      "validThrough": "2027-03-04T09:50:38.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1914,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:24.450Z",
+      "crawledAt": "2026-12-29T09:50:38.377Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1967,7 +1967,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:48:24.450Z",
+      "validThrough": "2027-03-08T09:50:38.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2001,7 +2001,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1668",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:24.025Z",
+      "crawledAt": "2026-12-29T09:50:37.932Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2089,7 +2089,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:48:24.025Z",
+      "validThrough": "2027-03-10T09:50:37.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2124,7 +2124,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:23.568Z",
+      "crawledAt": "2026-12-29T09:50:37.361Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2180,7 +2180,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:48:23.568Z",
+      "validThrough": "2027-03-10T09:50:37.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2214,7 +2214,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:23.125Z",
+      "crawledAt": "2026-12-29T09:50:36.761Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2270,7 +2270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:48:23.125Z",
+      "validThrough": "2027-03-11T09:50:36.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2304,7 +2304,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1694",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:22.708Z",
+      "crawledAt": "2026-12-29T09:50:36.288Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2386,7 +2386,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:48:22.708Z",
+      "validThrough": "2027-03-12T09:50:36.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2420,7 +2420,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1679",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:22.285Z",
+      "crawledAt": "2026-12-29T09:50:35.834Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2504,7 +2504,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:48:22.285Z",
+      "validThrough": "2027-03-12T09:50:35.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2538,7 +2538,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1693",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:21.823Z",
+      "crawledAt": "2026-12-29T09:50:33.629Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2622,7 +2622,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:48:21.823Z",
+      "validThrough": "2027-03-15T09:50:33.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2656,7 +2656,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1672",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:21.391Z",
+      "crawledAt": "2026-12-29T09:50:33.156Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2742,7 +2742,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:48:21.391Z",
+      "validThrough": "2027-03-15T09:50:33.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2776,7 +2776,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1685",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:20.823Z",
+      "crawledAt": "2026-12-29T09:50:32.682Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2827,7 +2827,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:48:20.823Z",
+      "validThrough": "2027-03-16T09:50:32.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2861,7 +2861,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1677",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:20.369Z",
+      "crawledAt": "2026-12-29T09:50:32.219Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2912,7 +2912,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:48:20.369Z",
+      "validThrough": "2027-03-16T09:50:32.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2947,7 +2947,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1722",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:19.911Z",
+      "crawledAt": "2026-12-29T09:50:31.788Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2998,7 +2998,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:48:19.911Z",
+      "validThrough": "2027-03-17T09:50:31.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3033,7 +3033,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:19.454Z",
+      "crawledAt": "2026-12-29T09:50:31.335Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -3084,42 +3084,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:48:19.454Z",
+      "validThrough": "2027-03-22T09:50:31.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-e076e73c4e69",
-      "slug": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
+      "slug": "fisioterapia-hopital-fribourgeois-hfr-meyriez-switzerland",
       "slugByLocale": {
-        "fr": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
-        "it": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
-        "en": "physiotherapeute-hfr-hopital-fribourgeois-meyriez",
-        "de": "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        "it": "fisioterapia-hopital-fribourgeois-hfr-meyriez-switzerland",
+        "en": "physiotherapy-hopital-fribourgeois-hfr-meyriez-switzerland",
+        "de": "physiotherapie-hopital-fribourgeois-hfr-meyriez-switzerland",
+        "fr": "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
       "companyDomain": "h-fr.ch",
       "title": "Physiothérapeute",
       "titleByLocale": {
-        "fr": "Physiothérapeute",
-        "it": "Physiothérapeute",
-        "en": "Physiothérapeute",
-        "de": "Physiothérapeute"
+        "it": "Fisioterapia",
+        "en": "Physiotherapy",
+        "de": "Physiotherapie",
+        "fr": "Physiothérapeute"
       },
       "description": "Afin de compléter son équipe, la direction des soins recherche pour le service d’ergothérapie / physiothérapie de l’ HFR Meyriez-Murten , un-e\n\n• dispenser des traitements de physiothérapie personnalisés selon les options thérapeutiques du service dans le cadre des activités de neuroréadaptation  (avec possibilité de supporter les autres filières) ainsi que dans le cadre de l’activité ambulatoire\n\n• établir un programme thérapeutique sur la base de la prescription médicale et appliquer les moyens thérapeutiques appropriés pour les patient-e-s\n\n• instruire les patient-e-s et leur entourage sur les gestes spécifiques à effectuer\n\n• conduire et animer des groupes de traitements\n\n• instaurer une disponibilité et une collaboration interdisciplinaire avec tous les services de l’hôpital\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme de physiothérapeute reconnu au niveau suisse\n\n• expérience en neuroréadaptation, un atout\n\n• maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• bonnes connaissances en informatique\n\n• sens des responsabilités et d’organisation\n\n• motivation pour le travail en équipe",
       "descriptionByLocale": {
-        "fr": "Afin de compléter son équipe, la direction des soins recherche pour le service d’ergothérapie / physiothérapie de l’ HFR Meyriez-Murten , un-e\n\n• dispenser des traitements de physiothérapie personnalisés selon les options thérapeutiques du service dans le cadre des activités de neuroréadaptation  (avec possibilité de supporter les autres filières) ainsi que dans le cadre de l’activité ambulatoire\n\n• établir un programme thérapeutique sur la base de la prescription médicale et appliquer les moyens thérapeutiques appropriés pour les patient-e-s\n\n• instruire les patient-e-s et leur entourage sur les gestes spécifiques à effectuer\n\n• conduire et animer des groupes de traitements\n\n• instaurer une disponibilité et une collaboration interdisciplinaire avec tous les services de l’hôpital\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme de physiothérapeute reconnu au niveau suisse\n\n• expérience en neuroréadaptation, un atout\n\n• maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• bonnes connaissances en informatique\n\n• sens des responsabilités et d’organisation\n\n• motivation pour le travail en équipe",
-        "it": "Afin de compléter son équipe, la direction des soins recherche pour le service d’ergothérapie / physiothérapie de l’ HFR Meyriez-Murten , un-e\n\n• dispenser des traitements de physiothérapie personnalisés selon les options thérapeutiques du service dans le cadre des activités de neuroréadaptation  (avec possibilité de supporter les autres filières) ainsi que dans le cadre de l’activité ambulatoire\n\n• établir un programme thérapeutique sur la base de la prescription médicale et appliquer les moyens thérapeutiques appropriés pour les patient-e-s\n\n• instruire les patient-e-s et leur entourage sur les gestes spécifiques à effectuer\n\n• conduire et animer des groupes de traitements\n\n• instaurer une disponibilité et une collaboration interdisciplinaire avec tous les services de l’hôpital\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme de physiothérapeute reconnu au niveau suisse\n\n• expérience en neuroréadaptation, un atout\n\n• maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• bonnes connaissances en informatique\n\n• sens des responsabilités et d’organisation\n\n• motivation pour le travail en équipe",
-        "en": "Afin de compléter son équipe, la direction des soins recherche pour le service d’ergothérapie / physiothérapie de l’ HFR Meyriez-Murten , un-e\n\n• dispenser des traitements de physiothérapie personnalisés selon les options thérapeutiques du service dans le cadre des activités de neuroréadaptation  (avec possibilité de supporter les autres filières) ainsi que dans le cadre de l’activité ambulatoire\n\n• établir un programme thérapeutique sur la base de la prescription médicale et appliquer les moyens thérapeutiques appropriés pour les patient-e-s\n\n• instruire les patient-e-s et leur entourage sur les gestes spécifiques à effectuer\n\n• conduire et animer des groupes de traitements\n\n• instaurer une disponibilité et une collaboration interdisciplinaire avec tous les services de l’hôpital\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme de physiothérapeute reconnu au niveau suisse\n\n• expérience en neuroréadaptation, un atout\n\n• maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• bonnes connaissances en informatique\n\n• sens des responsabilités et d’organisation\n\n• motivation pour le travail en équipe",
-        "de": "Afin de compléter son équipe, la direction des soins recherche pour le service d’ergothérapie / physiothérapie de l’ HFR Meyriez-Murten , un-e\n\n• dispenser des traitements de physiothérapie personnalisés selon les options thérapeutiques du service dans le cadre des activités de neuroréadaptation  (avec possibilité de supporter les autres filières) ainsi que dans le cadre de l’activité ambulatoire\n\n• établir un programme thérapeutique sur la base de la prescription médicale et appliquer les moyens thérapeutiques appropriés pour les patient-e-s\n\n• instruire les patient-e-s et leur entourage sur les gestes spécifiques à effectuer\n\n• conduire et animer des groupes de traitements\n\n• instaurer une disponibilité et une collaboration interdisciplinaire avec tous les services de l’hôpital\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme de physiothérapeute reconnu au niveau suisse\n\n• expérience en neuroréadaptation, un atout\n\n• maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• bonnes connaissances en informatique\n\n• sens des responsabilités et d’organisation\n\n• motivation pour le travail en équipe"
+        "it": "Al fine di completare il suo team, il dipartimento di ricerca sulla cura per il servizio di terapia/fisioterapia del HFR Meyriez-Murten, un\n\n• fornire trattamenti di fisioterapia personalizzati secondo le opzioni terapeutiche del servizio nel contesto delle attività di neuroriabilitazione (con la possibilità di sostenere altri canali) e nel contesto di attività ambulatoriale\n\n• stabilire un programma terapeutico basato sulla prescrizione medica e applicare i mezzi terapeutici appropriati per i pazienti\n\n• istruire i pazienti e il loro entourage su azioni specifiche da intraprendere\n\n• gruppi di trattamento leader e leader\n\n• stabilire disponibilità interdisciplinare e collaborazione con tutti i servizi ospedalieri\n\n• contribuire al cambiamento proponendo miglioramenti\n\n• contribuire alla promozione della professione\n\n• diploma in fisioterapista riconosciuto a livello svizzero\n\n• esperienza nella neuroreadaptation, un bene\n\n• padronanza della lingua francese o tedesca con buona conoscenza dell'altra lingua\n\n• buone competenze informatiche\n\n• responsabilità e organizzazione\n\n• motivazione per il lavoro di squadra",
+        "en": "In order to complete its team, the department of care research for the occupational therapy/physiotherapy service of the HFR Meyriez-Murten, a\n\n• provide personalized physiotherapy treatments according to the therapeutic options of the service in the context of neurorehabilitation activities (with the possibility of supporting other channels) and in the context of outpatient activity\n\n• establish a therapeutic programme based on medical prescription and apply appropriate therapeutic means for patients\n\n• instruct patients and their entourage on specific actions to be taken\n\n• leading and leading treatment groups\n\n• establishing interdisciplinary availability and collaboration with all hospital services\n\n• contribute to change by proposing improvements\n\n• contribute to the promotion of the profession\n\n• diploma in physiotherapist recognized at Swiss level\n\n• experience in neuroreadaptation, an asset\n\n• mastery of the French or German language with good knowledge of the other language\n\n• good computer skills\n\n• responsibility and organization\n\n• motivation for teamwork",
+        "de": "Um sein Team zu vervollständigen, ist die Abteilung für Pflegeforschung für die Ergotherapie / Physiotherapie-Service der HFR Meyriez-Murten, eine\n\n• Bereitstellung personalisierter Physiotherapie-Behandlungen entsprechend den therapeutischen Optionen des Dienstes im Rahmen von Neurorehabilitationsaktivitäten (mit der Möglichkeit, andere Kanäle zu unterstützen) und im Rahmen ambulanter Aktivitäten\n\n• Einführung eines therapeutischen Programms auf der Grundlage einer ärztlichen Verschreibung und Anwendung geeigneter therapeutischer Mittel für Patienten\n\n• Instruieren Sie Patienten und ihr Umfeld über spezifische Maßnahmen\n\n• führende und führende Behandlungsgruppen\n\n• Aufbau einer interdisziplinären Verfügbarkeit und Zusammenarbeit mit allen Krankenhausleistungen\n\n• Beitrag zum Wandel durch Verbesserungsvorschläge\n\n• Beitrag zur Förderung des Berufs\n\n• Diplom in Physiotherapeut auf Schweizer Ebene anerkannt\n\n• Erfahrung in Neuroreadaptation, ein Asset\n\n• Beherrschung der französischen oder deutschen Sprache mit guten Kenntnissen der anderen Sprache\n\n• gute Computerkenntnisse\n\n• Verantwortung und Organisation\n\n• Motivation für Teamwork",
+        "fr": "Afin de compléter son équipe, la direction des soins recherche pour le service d’ergothérapie / physiothérapie de l’ HFR Meyriez-Murten , un-e\n\n• dispenser des traitements de physiothérapie personnalisés selon les options thérapeutiques du service dans le cadre des activités de neuroréadaptation (avec possibilité de supporter les autres filières) ainsi que dans le cadre de l’activité ambulatoire\n\n• établir un programme thérapeutique sur la base de la prescription médicale et appliquer les moyens thérapeutiques appropriés pour les patient-e-s\n\n• instruire les patient-e-s et leur entourage sur les gestes spécifiques à effectuer\n\n• conduire et animer des groupes de traitements\n\n• instaurer une disponibilité et une collaboration interdisciplinaire avec tous les services de l’hôpital\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme de physiothérapeute reconnu au niveau suisse\n\n• expérience en neuroréadaptation, un atout\n\n• maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• bonnes connaissances en informatique\n\n• sens des responsabilités et d’organisation\n\n• motivation pour le travail en équipe"
       },
-      "needsRetranslation": true,
       "location": "Meyriez, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1675",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T21:48:19.011Z",
+      "crawledAt": "2026-12-29T09:50:30.818Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -3140,6 +3139,91 @@
       "jobReqId": "1675",
       "externalId": "1675",
       "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        ],
+        "en": [
+          "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        ],
+        "de": [
+          "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeute-hfr-hopital-fribourgeois-meyriez"
+      ],
+      "firstSeenAt": "2026-12-28T21:48:19.011Z",
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-29T09:50:30.818Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-98ec4206622a",
+      "slug": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
+      "slugByLocale": {
+        "fr": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
+        "it": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
+        "en": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg",
+        "de": "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Médecin associé-e",
+      "titleByLocale": {
+        "fr": "Médecin associé-e",
+        "it": "Medico associato",
+        "en": "Associate physician",
+        "de": "Assoziierter Arzt"
+      },
+      "description": "Le Service de chirurgie orthopédique et de traumatologie de l’HFR, reconnu par l’Institut suisse pour la formation médicale postgraduée et continue (ISFM) comme établissement de formation de catégorie A, poursuit le développement de ses activités cliniques, académiques et de recherche, en étroite collaboration avec l’Université de Fribourg.\n Rattachée au Service de chirurgie orthopédique et de traumatologie, l’Unité spinale réunit trois médecins cadres, quatre chefs de clinique ainsi que des médecins assistants. Elle associe les expertises de la chirurgie orthopédique et de la neurochirurgie dans une approche multidisciplinaire des pathologies de la colonne vertébrale.\n L’unité propose une prise en charge conservatrice et chirurgicale couvrant un large éventail de pathologies rachidiennes, notamment les affections dégénératives, traumatiques, tumorales et infectieuses, ainsi que les chirurgies complexes et de révision. Elle développe également une activité spécialisée en chirurgie mini-invasive, en chirurgie endoscopique et en neuromodulation pour le traitement des douleurs chroniques.\n Reconnue depuis 2022 comme centre de formation pour la formation approfondie interdisciplinaire en chirurgie de la colonne vertébrale, l’unité bénéficie également, depuis novembre 2025, de la certification européenne EUROSPINE – Surgical Spine Centre of Excellence (SSCoE), qui distingue la qualité de ses prestations et son expertise dans la prise en charge des pathologies rachidiennes complexes.\n Dans le cadre du développement de ses activités et du renforcement de son équipe médicale, le Service de chirurgie orthopédique et de traumatologie recherche un·e\n\nEn qualité de médecin cadre en chirurgie du rachis et neuromodulation , vous contribuez activement au développement clinique, organisationnel et académique de l’Unité spinale. Vous exercez une activité autonome en chirurgie du rachis et assumez une responsabilité particulière dans la prise en charge et le développement de l’activité de neuromodulation.\n\n• Activité opératoire et clinique :\n• Assurer les consultations spécialisées, les interventions chirurgicales programmées et urgentes ainsi que le suivi ambulatoire et hospitalier des patients.\n\n• Participer à la prise en charge conservatrice et chirurgicale des pathologies rachidiennes, y compris les cas complexes et les chirurgies de revision\n\n• Assurer et développer l’activité de neuromodulation au sein de l’Unité spinale, en étroite collaboration avec les équipes spécialisées dans le traitement de la douleur.\n\n• Contribuer au développement des techniques de chirurgie mini-invasive et endoscopique du rachis.\n\n• Participer aux discussions interdisciplinaires des indications thérapeutiques et à la coordination des prises en charge complexes\n\n• Encadrement : Participer activement à la formation clinique, théorique et pratique des médecins assistants et chefs de clinique.\n\n• Gardes : Participer au système de garde et de piquet de la spécialité.\n\n• Projets et recherche : Collaborer au développement de projets cliniques, de recherche académique ou d’amélioration de la qualité des soins au sein de l’unité.\n\n• Diplômes :   Vous êtes titulaire d’un diplôme de médecin et d’un titre de spécialiste FMH en neurochirurgie ou en chirurgie orthopédique et traumatologie de l’appareil locomoteur, ou de titres équivalents reconnus par la MEBEKO.\n\n• Chirurgie du rachis – Vous disposez d’une expérience clinique et opératoire confirmée en chirurgie de la colonne vertébrale. Un fellowship en chirurgie spinale ainsi qu’un titre de formation approfondie interdisciplinaire en chirurgie de la colonne vertébrale (Schwerpunkt), obtenus ou en cours d’obtention, constituent des atouts importants. Une expérience en chirurgie mini-invasive et endoscopique du rachis est particulièrement appréciée.\n\n• Neuromodulation – Une expérience clinique et chirurgicale spécifique en neuromodulation pour le traitement des douleurs chroniques est fortement souhaitée.\n\n• Enseignement et recherche – Vous manifestez un intérêt marqué pour la transmission des connaissances, la formation de la relève médicale et le développement de projets de recherche clinique.\n\n• Compétences personnelles – Vous faites preuve d’autonomie, de leadership, d’esprit d’initiative et d’un sens aigu des responsabilités. Vos qualités relationnelles et votre capacité à fédérer les équipes favorisent une collaboration interdisciplinaire de qualité.\n\n• Langues – Vous maîtrisez le français (niveau C1 minimum). La connaissance de l’allemand et/ou de l’anglais constitue un atout.",
+      "descriptionByLocale": {
+        "fr": "Le Service de chirurgie orthopédique et de traumatologie de l’HFR, reconnu par l’Institut suisse pour la formation médicale postgraduée et continue (ISFM) comme établissement de formation de catégorie A, poursuit le développement de ses activités cliniques, académiques et de recherche, en étroite collaboration avec l’Université de Fribourg.\n Rattachée au Service de chirurgie orthopédique et de traumatologie, l’Unité spinale réunit trois médecins cadres, quatre chefs de clinique ainsi que des médecins assistants. Elle associe les expertises de la chirurgie orthopédique et de la neurochirurgie dans une approche multidisciplinaire des pathologies de la colonne vertébrale.\n L’unité propose une prise en charge conservatrice et chirurgicale couvrant un large éventail de pathologies rachidiennes, notamment les affections dégénératives, traumatiques, tumorales et infectieuses, ainsi que les chirurgies complexes et de révision. Elle développe également une activité spécialisée en chirurgie mini-invasive, en chirurgie endoscopique et en neuromodulation pour le traitement des douleurs chroniques.\n Reconnue depuis 2022 comme centre de formation pour la formation approfondie interdisciplinaire en chirurgie de la colonne vertébrale, l’unité bénéficie également, depuis novembre 2025, de la certification européenne EUROSPINE – Surgical Spine Centre of Excellence (SSCoE), qui distingue la qualité de ses prestations et son expertise dans la prise en charge des pathologies rachidiennes complexes.\n Dans le cadre du développement de ses activités et du renforcement de son équipe médicale, le Service de chirurgie orthopédique et de traumatologie recherche un·e\n\nEn qualité de médecin cadre en chirurgie du rachis et neuromodulation , vous contribuez activement au développement clinique, organisationnel et académique de l’Unité spinale. Vous exercez une activité autonome en chirurgie du rachis et assumez une responsabilité particulière dans la prise en charge et le développement de l’activité de neuromodulation.\n\n• Activité opératoire et clinique :\n• Assurer les consultations spécialisées, les interventions chirurgicales programmées et urgentes ainsi que le suivi ambulatoire et hospitalier des patients.\n\n• Participer à la prise en charge conservatrice et chirurgicale des pathologies rachidiennes, y compris les cas complexes et les chirurgies de revision\n\n• Assurer et développer l’activité de neuromodulation au sein de l’Unité spinale, en étroite collaboration avec les équipes spécialisées dans le traitement de la douleur.\n\n• Contribuer au développement des techniques de chirurgie mini-invasive et endoscopique du rachis.\n\n• Participer aux discussions interdisciplinaires des indications thérapeutiques et à la coordination des prises en charge complexes\n\n• Encadrement : Participer activement à la formation clinique, théorique et pratique des médecins assistants et chefs de clinique.\n\n• Gardes : Participer au système de garde et de piquet de la spécialité.\n\n• Projets et recherche : Collaborer au développement de projets cliniques, de recherche académique ou d’amélioration de la qualité des soins au sein de l’unité.\n\n• Diplômes :   Vous êtes titulaire d’un diplôme de médecin et d’un titre de spécialiste FMH en neurochirurgie ou en chirurgie orthopédique et traumatologie de l’appareil locomoteur, ou de titres équivalents reconnus par la MEBEKO.\n\n• Chirurgie du rachis – Vous disposez d’une expérience clinique et opératoire confirmée en chirurgie de la colonne vertébrale. Un fellowship en chirurgie spinale ainsi qu’un titre de formation approfondie interdisciplinaire en chirurgie de la colonne vertébrale (Schwerpunkt), obtenus ou en cours d’obtention, constituent des atouts importants. Une expérience en chirurgie mini-invasive et endoscopique du rachis est particulièrement appréciée.\n\n• Neuromodulation – Une expérience clinique et chirurgicale spécifique en neuromodulation pour le traitement des douleurs chroniques est fortement souhaitée.\n\n• Enseignement et recherche – Vous manifestez un intérêt marqué pour la transmission des connaissances, la formation de la relève médicale et le développement de projets de recherche clinique.\n\n• Compétences personnelles – Vous faites preuve d’autonomie, de leadership, d’esprit d’initiative et d’un sens aigu des responsabilités. Vos qualités relationnelles et votre capacité à fédérer les équipes favorisent une collaboration interdisciplinaire de qualité.\n\n• Langues – Vous maîtrisez le français (niveau C1 minimum). La connaissance de l’allemand et/ou de l’anglais constitue un atout.",
+        "it": "Il Servizio di Chirurgia e Traumatologia Ortopedia dell'HFR, riconosciuto dall'Istituto svizzero per la formazione post-laurea e continua (ISFM) come istituto di formazione di categoria A, continua a sviluppare le sue attività cliniche, accademiche e di ricerca in stretta collaborazione con l'Università di Friburgo.\n In allegato al Servizio di Chirurgia Ortopedia e Traumatologia, l'Unità Spinale riunisce tre medici senior, quattro capi clinici e medici assistenti. Combina chirurgia ortopedica e esperienza neurochirurgia in un approccio multidisciplinare alle patologie spinali.\n L'unità offre una gestione conservatrice e chirurgica che copre una vasta gamma di patologie spinali, tra cui malattie degenerative, traumatiche, tumorali e infettive, oltre a chirurgia e revisione complesse. Sviluppa anche un'attività specializzata in chirurgia mini-invasiva, chirurgia endoscopica e neuromodulazione per il trattamento del dolore cronico.\n Riconosciuto dal 2022 come centro di formazione interdisciplinare per la formazione interdisciplinare nella chirurgia spinale, l'unità è stata premiata, dal novembre 2025, dall'European EUROSPINE – Surgical Spine Centre of Excellence (SSCoE), che distingue la qualità dei suoi servizi e la sua competenza nella gestione di complesse patologie spinali.\n Nell'ambito dello sviluppo delle sue attività e del rafforzamento del suo team medico, il Servizio di Chirurgia e Traumatologia ortopedica sta cercando un\n\nCome medico esecutivo nella chirurgia della colonna vertebrale e neuromodulazione, si contribuisce attivamente allo sviluppo clinico, organizzativo e accademico dell'unità spinale. Lei è autonomo nella chirurgia rachis e si assume responsabilità speciale per la gestione e lo sviluppo dell'attività di neuromodulazione.\n\n• Attività operativa e clinica:\n• Fornire consultazioni specializzate, procedure chirurgiche programmate e urgenti, e il follow-up ambulatorio e ospedaliero.\n\n• Partecipa alla gestione conservatrice e chirurgica delle patologie spinali, inclusi casi complessi e interventi di revisione\n\n• Assicurare e sviluppare attività di neuromodulazione all'interno dell'unità spinale, in stretta collaborazione con i team specializzati nel trattamento del dolore.\n\n• Contribuisci allo sviluppo di tecniche di chirurgia mini-invasiva ed endoscopica della colonna vertebrale.\n\n• Partecipazione a discussioni interdisciplinari di indicazioni terapeutiche e coordinamento della gestione complessa\n\n• Guida: Partecipa attivamente alla formazione clinica, teorica e pratica dei medici assistenti e dei leader clinici.\n\n• Guardie: Participate nel sistema di protezione e picket speciali.\n\n• Progetti e ricerca: Collaborare nello sviluppo di progetti clinici, ricerca accademica o miglioramento della qualità della cura all'interno dell'unità.\n\n• Diplomi: Hai una laurea in medicina e una laurea in neurochirurgia o chirurgia ortopedica e traumatologia del sistema locomotore, o qualifiche equivalenti riconosciute da MEBEKO.\n\n• Chirurgia Rachi – Hai un'esperienza clinica e chirurgica confermata nella chirurgia spinale. Una borsa di studio in chirurgia spinale e una formazione interdisciplinare interdisciplinare in chirurgia spinale (Schwerpunkt), ottenuta o in corso, sono beni importanti. Un'esperienza nella chirurgia minimamente invasiva ed endoscopica della colonna vertebrale è particolarmente apprezzata.\n\n• Neuromodulazione – Una specifica esperienza clinica e chirurgica nella neuromodulazione per il trattamento del dolore cronico è fortemente desiderato.\n\n• Istruzione e ricerca – Hai un forte interesse per il trasferimento della conoscenza, la formazione di successione medica e lo sviluppo della ricerca clinica.\n\n• Capacità personali – Hai autonomia, leadership, iniziativa e un forte senso di responsabilità. Le tue qualità relazionali e la tua capacità di unire i team favoriscono la collaborazione interdisciplinare di qualità.\n\n• Lingue – Lei è fluente in francese (livello minimo C1). La conoscenza del tedesco e/o dell'inglese è un bene.",
+        "en": "The Orthopaedic Surgery and Traumatology Service of the HFR, recognized by the Swiss Institute for Postgraduate and Continuing Medical Training (ISFM) as a Category A training institution, continues to develop its clinical, academic and research activities in close collaboration with the University of Fribourg.\n Attached to the Orthopaedic Surgery and Traumatology Service, the Spinal Unit brings together three senior doctors, four clinical chiefs and assistant doctors. It combines orthopaedic surgery and neurosurgery expertise in a multidisciplinary approach to spinal pathologies.\n The unit offers conservative and surgical management covering a wide range of spinal pathologies, including degenerative, traumatic, tumour and infectious diseases, as well as complex surgery and revision. She also develops an activity specialized in mini-invasive surgery, endoscopic surgery and neuromodulation for the treatment of chronic pain.\n Recognized since 2022 as a training centre for interdisciplinary interdisciplinary training in spinal surgery, the unit has also been awarded, since November 2025, the European EUROSPINE – Surgical Spine Centre of Excellence (SSCoE), which distinguishes the quality of its services and its expertise in the management of complex spinal pathologies.\n As part of the development of its activities and the strengthening of its medical team, the Orthopaedic Surgery and Traumatology Service is seeking a\n\nAs an executive physician in spine surgery and neuromodulation, you actively contribute to the clinical, organizational and academic development of the Spinal Unit. You are self-employed in rachis surgery and assume special responsibility for the management and development of neuromodulation activity.\n\n• Operational and clinical activity:\n• Provide specialized consultations, scheduled and urgent surgical procedures, and outpatient and hospital follow-up.\n\n• Participate in the conservative and surgical management of spinal pathologies, including complex cases and revision surgery\n\n• Ensure and develop neuromodulation activity within the Spinal Unit, in close collaboration with the teams specialized in pain treatment.\n\n• Contribute to the development of mini-invasive and endoscopic spine surgery techniques.\n\n• Participate in interdisciplinary discussions of therapeutic indications and coordination of complex management\n\n• Guidance: Actively participate in clinical, theoretical and practical training of assistant physicians and clinical leaders.\n\n• Guards: Participate in the specialty guard and picket system.\n\n• Projects and research: Collaborate in the development of clinical projects, academic research or improvement of the quality of care within the unit.\n\n• Diplomas: You have a medical degree and an FMH degree in neurosurgery or orthopaedic surgery and traumatology of the locomotor system, or equivalent qualifications recognised by MEBEKO.\n\n• Rachi surgery – You have a confirmed clinical and surgical experience in spinal surgery. A fellowship in spinal surgery and an interdisciplinary interdisciplinary training in spinal surgery (Schwerpunkt), obtained or under way, are important assets. An experience in minimally invasive and endoscopic surgery of the spine is particularly appreciated.\n\n• Neuromodulation – A specific clinical and surgical experience in neuromodulation for the treatment of chronic pain is strongly desired.\n\n• Education and research – You have a strong interest in knowledge transfer, medical succession training and clinical research development.\n\n• Personal skills – You have autonomy, leadership, initiative and a strong sense of responsibility. Your relational qualities and your ability to unite teams foster quality interdisciplinary collaboration.\n\n• Languages – You are fluent in French (minimum level C1). Knowledge of German and/or English is an asset.",
+        "de": "Der Orthopädische Chirurgie- und Traumatologie-Service der HFR, der vom Schweizerischen Institut für postgraduale und weiterführende medizinische Ausbildung (ISFM) als Ausbildungseinrichtung der Kategorie A anerkannt ist, entwickelt seine klinischen, akademischen und Forschungsaktivitäten in enger Zusammenarbeit mit der Universität Freiburg weiter.\n An den Orthopädischen Chirurgie- und Traumatologie-Service angeschlossen, bringt die Wirbelsäuleneinheit drei leitende Ärzte, vier klinische Chefs und Assistenzärzte zusammen. Es kombiniert orthopädische Chirurgie und neurochirurgische Expertise in einem multidisziplinären Ansatz für Wirbelsäulenerkrankungen.\n Die Einheit bietet ein konservatives und chirurgisches Management, das eine breite Palette von Wirbelsäulenerkrankungen abdeckt, einschließlich degenerativer, traumatischer, Tumor- und Infektionskrankheiten sowie komplexer Operationen und Revisionen. Sie entwickelt auch eine Aktivität, spezialisiert auf Mini-invasive Chirurgie, endoskopische Chirurgie und Neuromodulation für die Behandlung von chronischen Schmerzen.\n Seit 2022 als Ausbildungszentrum für interdisziplinäre interdisziplinäre Ausbildung in der Wirbelsäulenchirurgie anerkannt, wird die Einheit seit November 2025 auch mit dem European EUROSPINE – Surgical Spine Centre of Excellence (SSCoE) ausgezeichnet, das die Qualität seiner Dienstleistungen und seine Expertise im Management komplexer Wirbelsäulenerkrankungen auszeichnet.\n Im Rahmen der Entwicklung seiner Aktivitäten und der Stärkung seines medizinischen Teams sucht der Orthopädische Chirurgie- und Traumatologie-Service eine\n\nAls leitender Arzt in Wirbelsäulenchirurgie und Neuromodulation tragen Sie aktiv zur klinischen, organisatorischen und akademischen Entwicklung der Wirbelsäuleneinheit bei. Sie sind selbstständig in der Rachischirurgie und übernehmen besondere Verantwortung für das Management und die Entwicklung der Neuromodulationsaktivität.\n\n• Operationelle und klinische Tätigkeit:\n• Bieten Sie spezialisierte Konsultationen, geplante und dringende chirurgische Verfahren und ambulante und Krankenhaus-Follow-up.\n\n• Beteiligen Sie sich an der konservativen und chirurgischen Behandlung von Wirbelsäulenerkrankungen, einschließlich komplexer Fälle und Revisionschirurgie\n\n• Sicherstellung und Entwicklung der Neuromodulationsaktivität innerhalb der Wirbelsäuleneinheit in enger Zusammenarbeit mit den auf die Schmerzbehandlung spezialisierten Teams.\n\n• Beitrag zur Entwicklung von mini-invasiven und endoskopischen Wirbelsäulenchirurgietechniken.\n\n• Teilnahme an interdisziplinären Diskussionen über therapeutische Indikationen und Koordination des komplexen Managements\n\n• Anleitung: Aktiv an der klinischen, theoretischen und praktischen Ausbildung von Assistenzärzten und klinischen Führungskräften teilnehmen.\n\n• Wachen: Beteiligen Sie sich am Spezialschutz- und Streikpostensystem.\n\n• Projekte und Forschung: Zusammenarbeit bei der Entwicklung von klinischen Projekten, akademische Forschung oder Verbesserung der Qualität der Versorgung innerhalb der Einheit.\n\n• Diplome: Sie haben einen medizinischen Abschluss und einen FMH-Abschluss in Neurochirurgie oder orthopädischer Chirurgie und Traumatologie des Bewegungsapparats oder gleichwertige Qualifikationen, die von MEBEKO anerkannt sind.\n\n• Rachi Chirurgie – Sie haben eine bestätigte klinische und chirurgische Erfahrung in der Wirbelsäulenchirurgie. Ein Stipendium in der Wirbelsäulenchirurgie und eine interdisziplinäre interdisziplinäre Ausbildung in der Wirbelsäulenchirurgie (Schwerpunkt), erworben oder im Gange, sind wichtige Assets. Eine Erfahrung in der minimalinvasiven und endoskopischen Chirurgie der Wirbelsäule wird besonders geschätzt.\n\n• Neuromodulation - Eine spezifische klinische und chirurgische Erfahrung in der Neuromodulation für die Behandlung von chronischen Schmerzen ist dringend erwünscht.\n\n• Bildung und Forschung – Sie haben ein starkes Interesse an Wissenstransfer, medizinischer Nachfolgeausbildung und klinischer Forschungsentwicklung.\n\n• Persönliche Fähigkeiten – Sie haben Autonomie, Führung, Initiative und ein starkes Verantwortungsbewusstsein. Ihre Beziehungsqualitäten und Ihre Fähigkeit, Teams zu vereinen, fördern eine qualitativ hochwertige interdisziplinäre Zusammenarbeit.\n\n• Sprachen – Sie sprechen fließend Französisch (Mindestniveau C1). Deutsch- und/oder Englischkenntnisse sind ein Gewinn."
+      },
+      "location": "Fribourg, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1621",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T09:50:30.332Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "streetAddress": "Fribourg",
+      "postalCode": "1700",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-29T08:25:06+00:00",
+      "postedDate": "2026-12-29T08:25:06+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1621",
+      "jobReqId": "1621",
+      "externalId": "1621",
+      "requirements": [],
       "requirementsByLocale": {
         "fr": []
       },
@@ -3157,9 +3241,9 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:48:19.011Z",
+      "validThrough": "2027-03-29T09:50:30.332Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T21:48:19.011Z"
+      "firstSeenAt": "2026-12-29T09:50:30.332Z"
     }
   ]
 }

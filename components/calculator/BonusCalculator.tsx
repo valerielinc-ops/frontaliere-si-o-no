@@ -8,7 +8,7 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
 import { calculateEmployeeDeduction, calculateProportionalTaxCredit, calculateIrpefGross, irpefMarginalRate, getTicinoTaxRate } from '@/services/calculationService';
-import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
+import { defaultTicinoCalculatorTaxYear, irpefSecondBracketLimitEUR, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
 import { clampBonusInteger, clampBonusNumber, BONUS_CHILDREN_MAX } from '@/services/bonusCalculatorInput';
 import { DEFAULT_EXCHANGE_RATE, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { parseProfileChildren } from './bonusProfilePrefill';
@@ -70,17 +70,18 @@ const IJM_RATE = 0.008;
 const TOTAL_SOCIAL = AVS_RATE + AC_RATE + AANP_RATE + IJM_RATE;
 
 /** Calculate progressive IRPEF tax (not just marginal rate) */
-const calculateIrpefTax = (taxableIncome: number): number => calculateIrpefGross(taxableIncome);
+const calculateIrpefTax = (taxableIncome: number): number => calculateIrpefGross(taxableIncome, defaultTicinoCalculatorTaxYear());
 
-// Italian IRPEF brackets 2026 come from calculationService (single source of truth).
-const calculateIrpefMarginalRate = (annualIncome: number): number => irpefMarginalRate(annualIncome);
+// Italian IRPEF brackets come from calculationService (single source of truth), for the current tax year.
+const calculateIrpefMarginalRate = (annualIncome: number): number => irpefMarginalRate(annualIncome, defaultTicinoCalculatorTaxYear());
 
-/** Get IRPEF bracket label for a given income, derived from the 2026 brackets */
+/** Get IRPEF bracket label for a given income, derived from the brackets of the current tax year */
 const getIrpefBracketLabel = (annualIncome: number): string => {
- const pct = `${Math.round(irpefMarginalRate(annualIncome) * 100)}%`;
+ const pct = `${Math.round(calculateIrpefMarginalRate(annualIncome) * 100)}%`;
+ const limitEUR = irpefSecondBracketLimitEUR(defaultTicinoCalculatorTaxYear());
  if (annualIncome <= 28000) return `${pct} (≤€28k)`;
- if (annualIncome <= 50000) return `${pct} (€28k-50k)`;
- return `${pct} (>€50k)`;
+ if (annualIncome <= limitEUR) return `${pct} (€28k-${limitEUR / 1000}k)`;
+ return `${pct} (>€${limitEUR / 1000}k)`;
 };
 
 // Swiss withholding rate from the official AFC Ticino tariff (via the shared engine):

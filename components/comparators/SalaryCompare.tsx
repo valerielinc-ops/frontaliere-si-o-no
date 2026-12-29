@@ -16,6 +16,7 @@ import { cantonGrossScale, cantonTaxBurdenPct, SALARY_CANTON_CODES, NATIONAL_CAN
 import { getCantonLabel, type CantonLocale } from '@/services/cantonList';
 import { buildPath } from '@/services/router';
 import { calculateIrpefGross } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { CH_SOCIAL_RATE } from '@/constants';
 
 const SalarySurvey = lazyRetry(() => import('@/components/community/SalarySurvey'));
@@ -32,7 +33,7 @@ function chWithholding(gross: number, canton?: string | null): number {
 function itIrpef(gross: number): number {
  const taxable = gross * 0.85;
  if (taxable <= 0) return 0;
- return calculateIrpefGross(taxable) + gross * 0.0919 + taxable * 0.025;
+ return calculateIrpefGross(taxable, defaultTicinoCalculatorTaxYear()) + gross * 0.0919 + taxable * 0.025;
 }
 
 function calcNetCH(gross: number, canton?: string | null): number {
@@ -957,7 +958,7 @@ export default function SalaryCompare() {
  </div>
  <div className="text-sm text-subtle space-y-3">
  <p>{t('salaryCompare.methodologyText1')}</p>
- <p>{t('salaryCompare.methodologyText2')}</p>
+ <p>{t('salaryCompare.methodologyText2', { year: defaultTicinoCalculatorTaxYear() })}</p>
  <p>{t('salaryCompare.methodologyText3')}</p>
  </div>
  </div>

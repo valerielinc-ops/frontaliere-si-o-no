@@ -260,8 +260,16 @@ function exportRcloneEnv() {
 // 3 and 4 are rclone's "directory/file not found": an absent key reads as ''.
 const rcloneRead = (args, timeoutMs) => run('rclone', args, { timeoutMs, okStatus: [0, 3, 4] });
 
+// Passing a file path directly to cat lists its parent prefix, which can
+// require many pages. An exact filter with no traversal uses a HEAD and a GET.
+function readBucketObject(bucket, key, timeoutMs) {
+  return run('rclone', ['cat', `:s3:${bucket}/`, '--files-from-raw', '-', '--no-traverse'], {
+    input: `${key}\n`, timeoutMs, okStatus: [0, 3, 4],
+  });
+}
+
 function readProtectedKeys(bucket) {
-  return Object.fromEntries(PROTECTED_KEYS.map((key) => [key, rcloneRead(['cat', `:s3:${bucket}/${key}`], 60_000)]));
+  return Object.fromEntries(PROTECTED_KEYS.map((key) => [key, readBucketObject(bucket, key, 60_000)]));
 }
 
 function setOutputs(values) {
@@ -343,7 +351,7 @@ function bucketStore(bucket) {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-swap-'));
   return {
     // Two of these fit between the last write of a swap and its restore deadline.
-    read: (key) => rcloneRead(['cat', `:s3:${bucket}/${key}`], 25_000),
+    read: (key) => readBucketObject(bucket, key, 25_000),
     // A file, not `rcat`: rclone streams stdin in parts, and a multipart object
     // has no plain MD5 ETag for the deploy's --checksum copy to compare.
     write: (key, content) => {

@@ -11,7 +11,7 @@ import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { buildCityHubPath, buildCityHubSeo, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS } from './cityJobsHub';
-import { cantonPlacePhrase } from '../services/cantonList';
+import { cantonPlacePhrase, capitalizeFirst } from '../services/cantonList';
 import { CANTON_DISPLAY } from './shared/cantonDisplay';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { schoolCompetitionsLink } from './careerLandingsData';
@@ -541,7 +541,6 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  internalLinks: [string, string, string];
 }> {
  const cd = CANTON_DISPLAY_LOCALE[cantonCode] || CANTON_DISPLAY_LOCALE['TI'];
- const cities = (EDITORIAL_LOCATIONS_BY_CANTON[cantonCode] || EDITORIAL_LOCATIONS_BY_CANTON['TI']).join(', ');
  return {
  it: {
  // Title kept ≤66 chars (audit:title-length cap). Shortened from
@@ -549,10 +548,10 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  // "24 ore + 3 giorni" tail to absorb long canton names like Grigioni.
  title: `Offerte di lavoro ${cd.it} oggi | 24 ore + 3 giorni`,
  heading: `Offerte di lavoro ${cd.it} oggi`,
- description: `Scopri le offerte di lavoro ${italianCantonPrep(cd.it)} pubblicate oggi o negli ultimi 3 giorni, con blocchi dedicati a ultime 24 ore, part-time e città come ${cities}.`,
- intro: `Questa landing editoriale raccoglie gli annunci più freschi del nostro job board ${cd.it} e li organizza in blocchi utili per chi cerca lavoro ${italianCantonPrep(cd.it)} e vuole capire subito dove si sta muovendo il mercato.`,
+ description: `Offerte di lavoro ${italianCantonPrep(cd.it)} pubblicate oggi o negli ultimi 3 giorni: ultime 24 ore, part-time e annunci per città.`,
+ intro: `Qui trovi gli annunci più recenti ${italianCantonPrep(cd.it)}, divisi per giorno di pubblicazione, part-time e città. La data è quella indicata alla fonte, quando c’è.`,
  updatedLabel: 'Aggiornamento',
- countsLabel: 'annunci attivi monitorati',
+ countsLabel: 'annunci attivi',
  fresh24h: 'Ultime 24 ore',
  fresh3d: 'Ultimi 3 giorni',
  partTime: `Part-time ${italianCantonPrep(cd.it)}`,
@@ -563,10 +562,10 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  en: {
  title: `${cd.en} jobs today | last 24h + 3 days`,
  heading: `${cd.en} jobs today`,
- description: `Browse ${cd.en} jobs published today or in the last 3 days, with dedicated blocks for the last 24 hours, part-time roles and key cities such as ${cities}.`,
- intro: `This editorial landing page groups the freshest jobs from our ${cd.en} job board and makes it easier to scan where employers are actively hiring.`,
+ description: `${cd.en} jobs published today or in the last 3 days: the last 24 hours, part-time roles and listings by city.`,
+ intro: `Here are the latest listings in ${cd.en}, grouped by publication day, part-time work and city. The date is the one given by the source, when there is one.`,
  updatedLabel: 'Updated',
- countsLabel: 'active jobs tracked',
+ countsLabel: 'active jobs',
  fresh24h: 'New jobs in the last 24 hours',
  fresh3d: 'Jobs from the last 3 days',
  partTime: `Part-time jobs in ${cd.en}`,
@@ -577,10 +576,10 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  de: {
  title: `Jobs ${germanCantonPrep(cd.de)} heute | letzte 24h + 3 Tage`,
  heading: `Jobs ${germanCantonPrep(cd.de)} heute`,
- description: `Entdecken Sie Jobs ${germanCantonPrep(cd.de)}, die heute oder in den letzten 3 Tagen veroffentlicht wurden, mit Bereichen fur 24h, Teilzeit und Stadte.`,
- intro: `Diese Landingpage bundelt die frischesten Stellen aus unserem Job Board ${cd.de} und ordnet sie in nutzliche Blocke fur eine schnelle Orientierung.`,
+ description: `Entdecken Sie Jobs ${germanCantonPrep(cd.de)}, die heute oder in den letzten 3 Tagen veröffentlicht wurden, mit Bereichen für 24h, Teilzeit und Städte.`,
+ intro: `Hier finden Sie die neusten Inserate ${germanCantonPrep(cd.de)}, geordnet nach Veröffentlichungstag, Teilzeit und Ort. Das Datum stammt aus der Quelle, sofern sie eines angibt.`,
  updatedLabel: 'Aktualisiert',
- countsLabel: 'aktive Jobs im Monitoring',
+ countsLabel: 'aktive Jobs',
  fresh24h: 'Neue Jobs in den letzten 24 Stunden',
  fresh3d: 'Jobs der letzten 3 Tage',
  partTime: `Teilzeitjobs ${germanCantonPrep(cd.de)}`,
@@ -591,16 +590,16 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  fr: {
  title: `Emplois ${frenchCantonPrep(cd.fr)} aujourd'hui | 24h + 3 jours`,
  heading: `Offres d'emploi ${frenchCantonPrep(cd.fr)} aujourd'hui`,
- description: `Consultez les offres d'emploi ${frenchCantonPrep(cd.fr)} publiees aujourd'hui ou ces 3 derniers jours, avec blocs 24h, temps partiel et villes.`,
- intro: `Cette landing page regroupe les offres les plus recentes de notre job board ${frenchCantonPrep(cd.fr)} et les organise en blocs utiles pour lire rapidement le marche.`,
- updatedLabel: 'Mis a jour',
- countsLabel: 'offres actives suivies',
- fresh24h: 'Nouvelles offres des dernieres 24 heures',
+ description: `Consultez les offres d'emploi ${frenchCantonPrep(cd.fr)} publiées aujourd'hui ou ces 3 derniers jours, avec blocs 24h, temps partiel et villes.`,
+ intro: `Voici les annonces les plus récentes ${frenchCantonPrep(cd.fr)}, classées par jour de publication, temps partiel et ville. La date est celle indiquée par la source, quand elle existe.`,
+ updatedLabel: 'Mis à jour',
+ countsLabel: 'offres actives',
+ fresh24h: 'Nouvelles offres des dernières 24 heures',
  fresh3d: 'Offres des 3 derniers jours',
  partTime: `Temps partiel ${frenchCantonPrep(cd.fr)}`,
  cityHub: 'Par ville',
  openAll: `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
- internalLinks: ['Dernieres 24 heures', '3 derniers jours', `Temps partiel ${frenchCantonPrep(cd.fr)}`],
+ internalLinks: ['Dernières 24 heures', '3 derniers jours', `Temps partiel ${frenchCantonPrep(cd.fr)}`],
  },
  };
 }
@@ -626,10 +625,10 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  it: {
  title: 'Foglio ufficiale lavoro Ticino | Concorsi pubblici',
  heading: 'Foglio ufficiale offerte di lavoro Ticino',
- description: (count) => `Consulta ${count} concorsi pubblici e offerte dal Foglio ufficiale del Ticino indicizzati da Frontaliere Ticino, con spiegazione su concorsi, job board e fonti.`,
- intro: 'Questa pagina ti aiuta a distinguere tra concorsi pubblici, annunci del nostro job board e fonti ufficiali cantonali. Qui trovi soprattutto concorsi pubblici indicizzati da fonti ufficiali come concorsi.ti.ch, con link interni alle schede gia pulite e leggibili.',
+ description: (count) => `Consulta ${count} concorsi pubblici e offerte dal Foglio ufficiale del Ticino: requisiti, scadenze e collegamento al bando originale.`,
+ intro: 'Qui trovi i concorsi pubblici del Ticino letti da fonti ufficiali come concorsi.ti.ch. Ogni bando ha una scheda facile da leggere; per i documenti e la candidatura vale il testo pubblicato dall’ente.',
  updatedLabel: 'Aggiornamento',
- countsLabel: 'concorsi pubblici indicizzati',
+ countsLabel: 'concorsi pubblici in elenco',
  feedLabel: 'Concorsi pubblici e offerte dal Foglio ufficiale',
  latestLabel: 'Nuovi concorsi negli ultimi 3 giorni',
  openAll: 'Vedi tutte le offerte in Ticino',
@@ -641,8 +640,8 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  body: 'Sono bandi per enti pubblici o amministrazioni. Hanno requisiti formali, documenti obbligatori, scadenze precise e procedure di candidatura rigidamente definite.',
  },
  {
- title: 'Job board aggregato',
- body: 'Il nostro job board unisce aziende private, enti pubblici e concorsi ufficiali in un unico posto. Serve per confrontare più opportunità, non sostituisce la fonte originaria.',
+ title: 'Il nostro elenco di offerte',
+ body: 'Il nostro elenco unisce gli annunci di aziende private ed enti pubblici e i concorsi ufficiali. Serve a confrontare più posti, non sostituisce la fonte originale.',
  },
  {
  title: 'Fonti ufficiali',
@@ -652,8 +651,8 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  internalLinks: ['Ultimi concorsi pubblici', 'Tutte le offerte in Ticino'],
  faq: [
  {
- question: 'Che differenza c e tra Foglio ufficiale e job board?',
- answer: 'Il Foglio ufficiale pubblica concorsi pubblici e bandi istituzionali. Il job board di Frontaliere Ticino raccoglie sia queste fonti ufficiali sia annunci di aziende private.',
+ question: 'Che differenza c’è tra il Foglio ufficiale e il vostro elenco di offerte?',
+ answer: 'Il Foglio ufficiale pubblica i concorsi e i bandi degli enti pubblici. Il nostro elenco raccoglie questi bandi e anche gli annunci delle aziende private.',
  },
  {
  question: 'Queste offerte sostituiscono la fonte ufficiale?',
@@ -661,17 +660,17 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  },
  {
  question: 'Trovo solo concorsi pubblici?',
- answer: 'In questa pagina il focus e sui concorsi pubblici e sulle offerte da fonti ufficiali cantonali gia indicizzate da noi.',
+ answer: 'Sì, qui ci sono solo i concorsi pubblici e le offerte che leggiamo da fonti ufficiali cantonali. Gli annunci delle aziende private sono nell’elenco completo delle offerte in Ticino.',
  },
  ],
  },
  en: {
  title: 'Official Gazette Ticino jobs | Public competitions',
  heading: 'Official Gazette jobs in Ticino',
- description: (count) => `Browse ${count} public competitions and jobs from the Ticino Official Gazette indexed by Frontaliere Ticino, with public vs job board vs official sources explained.`,
- intro: 'This page helps you understand the difference between public competitions, our broader job board and official canton sources. It focuses on public-sector listings already indexed from official sources such as concorsi.ti.ch.',
+ description: (count) => `Browse ${count} public competitions and jobs from the Ticino Official Gazette: requirements, deadlines and a link to the original notice.`,
+ intro: 'Here are the public competitions in Ticino that we read from official sources such as concorsi.ti.ch. Each notice has an easy-to-read page; for documents and applications, the text published by the institution applies.',
  updatedLabel: 'Updated',
- countsLabel: 'indexed public competitions',
+ countsLabel: 'public competitions listed',
  feedLabel: 'Public competitions and Official Gazette jobs',
  latestLabel: 'Newest public competitions in the last 3 days',
  openAll: 'See all jobs in Ticino',
@@ -683,8 +682,8 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  body: 'These are formal openings for public institutions or government bodies. They usually include strict deadlines, required documents and a defined hiring process.',
  },
  {
- title: 'Aggregated job board',
- body: 'Our job board combines private employers, public institutions and official competitions in one place so you can compare opportunities faster.',
+ title: 'Our job listings',
+ body: 'Our list brings together listings from private employers and public institutions and the official competitions. Use it to compare positions; it does not replace the original source.',
  },
  {
  title: 'Official sources',
@@ -694,8 +693,8 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  internalLinks: ['Latest public competitions', 'All jobs in Ticino'],
  faq: [
  {
- question: 'What is the difference between the Official Gazette and a job board?',
- answer: 'The Official Gazette publishes public competitions and institutional openings. Frontaliere Ticino also includes private-company openings in its job board.',
+ question: 'What is the difference between the Official Gazette and your job listings?',
+ answer: 'The Official Gazette publishes the competitions and notices of public institutions. Our list includes these notices and also the listings of private companies.',
  },
  {
  question: 'Does this page replace the official source?',
@@ -703,59 +702,59 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  },
  {
  question: 'Does this page only include public-sector roles?',
- answer: 'This page focuses on public competitions and openings indexed from official canton sources.',
+ answer: 'Yes, this page only has public competitions and openings we read from official canton sources. Listings from private companies are in the full list of jobs in Ticino.',
  },
  ],
  },
  de: {
- title: 'Amtsblatt Stellen Tessin | Offentliche Ausschreibungen',
+ title: 'Amtsblatt Stellen Tessin | Öffentliche Ausschreibungen',
  heading: 'Amtsblatt-Stellen im Tessin',
- description: (count) => `Entdecken Sie ${count} offentliche Ausschreibungen aus offiziellen Tessiner Quellen, indexiert von Frontaliere Ticino, mit Erklarung zu Wettbewerb und Quellen.`,
- intro: 'Diese Seite hilft bei der Unterscheidung zwischen offentlichen Ausschreibungen, unserem umfassenderen Job Board und offiziellen kantonalen Quellen. Im Fokus stehen bereits indexierte Ausschreibungen aus offiziellen Quellen wie concorsi.ti.ch.',
+ description: (count) => `Entdecken Sie ${count} öffentliche Ausschreibungen aus offiziellen Tessiner Quellen: Anforderungen, Fristen und Link zur Originalausschreibung.`,
+ intro: 'Hier finden Sie die öffentlichen Ausschreibungen im Tessin, die wir aus offiziellen Quellen wie concorsi.ti.ch lesen. Zu jeder Ausschreibung gibt es eine gut lesbare Seite; für Unterlagen und Bewerbung gilt der Text der ausschreibenden Stelle.',
  updatedLabel: 'Aktualisiert',
- countsLabel: 'indexierte offentliche Ausschreibungen',
- feedLabel: 'Offentliche Ausschreibungen und Stellen aus dem Amtsblatt',
- latestLabel: 'Neueste offentliche Ausschreibungen der letzten 3 Tage',
+ countsLabel: 'öffentliche Ausschreibungen in der Liste',
+ feedLabel: 'Öffentliche Ausschreibungen und Stellen aus dem Amtsblatt',
+ latestLabel: 'Neueste öffentliche Ausschreibungen der letzten 3 Tage',
  openAll: 'Alle Jobs im Tessin ansehen',
  officialSourceLabel: 'Offizielle Kantonsquelle',
  explainerTitle: 'So lesen Sie Amtsblatt-Stellen im Tessin',
  explainerCards: [
  {
- title: 'Offentliche Ausschreibungen',
- body: 'Das sind formelle Verfahren fur offentliche Stellen oder Verwaltungen. Sie enthalten meist feste Fristen, Pflichtdokumente und klar definierte Bewerbungsregeln.',
+ title: 'Öffentliche Ausschreibungen',
+ body: 'Das sind formelle Verfahren für öffentliche Stellen oder Verwaltungen. Sie enthalten meist feste Fristen, Pflichtdokumente und klar definierte Bewerbungsregeln.',
  },
  {
- title: 'Aggregiertes Job Board',
- body: 'Unser Job Board kombiniert private Arbeitgeber, offentliche Einrichtungen und offizielle Ausschreibungen an einem Ort, damit Sie Angebote schneller vergleichen konnen.',
+ title: 'Unsere Stellenliste',
+ body: 'Unsere Stellenliste vereint private Arbeitgeber, öffentliche Einrichtungen und offizielle Ausschreibungen an einem Ort, damit Sie Angebote schneller vergleichen können.',
  },
  {
  title: 'Offizielle Quellen',
- body: 'Offizielle Quellen wie concorsi.ti.ch bleiben massgeblich fur Volltext, Anhange und die endgultigen Bewerbungsregeln. Wir machen sie leichter auffindbar.',
+ body: 'Offizielle Quellen wie concorsi.ti.ch bleiben massgeblich für Volltext, Anhänge und die endgültigen Bewerbungsregeln. Wir machen sie leichter auffindbar.',
  },
  ],
- internalLinks: ['Neueste offentliche Ausschreibungen', 'Alle Jobs im Tessin'],
+ internalLinks: ['Neueste öffentliche Ausschreibungen', 'Alle Jobs im Tessin'],
  faq: [
  {
- question: 'Was ist der Unterschied zwischen Amtsblatt und Job Board?',
- answer: 'Im Amtsblatt erscheinen offentliche Ausschreibungen und institutionelle Stellen. Das Job Board von Frontaliere Ticino umfasst zusatzlich private Arbeitgeber.',
+ question: 'Was ist der Unterschied zwischen dem Amtsblatt und Ihrer Stellenliste?',
+ answer: 'Im Amtsblatt erscheinen die Ausschreibungen öffentlicher Stellen. Unsere Stellenliste enthält diese Ausschreibungen und zusätzlich die Inserate privater Arbeitgeber.',
  },
  {
  question: 'Ersetzt diese Seite die offizielle Quelle?',
- answer: 'Nein. Die offizielle Quelle bleibt massgeblich fur den vollstandigen Text, die Unterlagen und den finalen Bewerbungsprozess.',
+ answer: 'Nein. Die offizielle Quelle bleibt massgeblich für den vollständigen Text, die Unterlagen und den finalen Bewerbungsprozess.',
  },
  {
- question: 'Sind hier nur offentliche Stellen enthalten?',
- answer: 'Diese Seite fokussiert sich auf offentliche Ausschreibungen und Stellen aus offiziellen kantonalen Quellen.',
+ question: 'Sind hier nur öffentliche Stellen enthalten?',
+ answer: 'Ja, hier stehen nur öffentliche Ausschreibungen und Stellen aus offiziellen kantonalen Quellen. Inserate privater Unternehmen finden Sie in der vollständigen Stellenliste für das Tessin.',
  },
  ],
  },
  fr: {
  title: "Feuille officielle emplois Tessin | Concours publics",
  heading: "Emplois de la Feuille officielle au Tessin",
- description: (count) => `Consultez ${count} concours publics et offres de sources officielles du Tessin indexes par Frontaliere Ticino, avec explication concours, job board et sources.`,
- intro: "Cette page vous aide a distinguer les concours publics, notre job board plus large et les sources officielles cantonales. Elle se concentre sur les offres publiques deja indexees depuis des sources officielles comme concorsi.ti.ch.",
- updatedLabel: 'Mis a jour',
- countsLabel: 'concours publics indexes',
+ description: (count) => `Consultez ${count} concours publics et offres de sources officielles du Tessin : exigences, délais et lien vers l'avis original.`,
+ intro: "Voici les concours publics du Tessin que nous lisons sur des sources officielles comme concorsi.ti.ch. Chaque avis a une fiche facile à lire ; pour les documents et la candidature, c'est le texte publié par l'organisme qui fait foi.",
+ updatedLabel: 'Mis à jour',
+ countsLabel: 'concours publics dans la liste',
  feedLabel: "Concours publics et offres de la Feuille officielle",
  latestLabel: 'Nouveaux concours publics des 3 derniers jours',
  openAll: 'Voir toutes les offres au Tessin',
@@ -764,30 +763,30 @@ const OFFICIAL_GAZETTE_COPY: Record<JobLandingLocale, {
  explainerCards: [
  {
  title: 'Concours publics',
- body: "Il s'agit d'ouvertures formelles pour des administrations ou organismes publics. Elles comportent souvent des delais stricts, des documents obligatoires et une procedure precise.",
+ body: "Il s'agit d'ouvertures formelles pour des administrations ou organismes publics. Elles comportent souvent des délais stricts, des documents obligatoires et une procédure précise.",
  },
  {
- title: 'Job board agrege',
- body: "Notre job board regroupe entreprises privees, institutions publiques et concours officiels au meme endroit pour comparer les opportunites plus vite.",
+ title: 'Notre liste d’offres',
+ body: "Notre liste regroupe entreprises privées, institutions publiques et concours officiels au même endroit pour comparer les opportunités plus vite.",
  },
  {
  title: 'Sources officielles',
- body: 'Les sources officielles comme concorsi.ti.ch restent la reference pour le texte complet, les pieces jointes et les regles finales de candidature. Nous les rendons plus faciles a trouver.',
+ body: 'Les sources officielles comme concorsi.ti.ch restent la référence pour le texte complet, les pièces jointes et les règles finales de candidature. Nous les rendons plus faciles à trouver.',
  },
  ],
  internalLinks: ['Derniers concours publics', 'Toutes les offres au Tessin'],
  faq: [
  {
- question: "Quelle difference entre la Feuille officielle et un job board ?",
- answer: "La Feuille officielle publie des concours publics et des offres institutionnelles. Le job board de Frontaliere Ticino inclut aussi des offres d'entreprises privees.",
+ question: "Quelle différence entre la Feuille officielle et votre liste d'offres ?",
+ answer: "La Feuille officielle publie les concours et les avis des organismes publics. Notre liste reprend ces avis et ajoute les annonces des entreprises privées.",
  },
  {
  question: 'Cette page remplace-t-elle la source officielle ?',
- answer: "Non. La source officielle reste la reference pour le texte integral du concours, les documents demandes et la procedure finale de candidature.",
+ answer: "Non. La source officielle reste la référence pour le texte intégral du concours, les documents demandés et la procédure finale de candidature.",
  },
  {
  question: 'Cette page contient-elle seulement des offres publiques ?',
- answer: 'Cette page se concentre sur les concours publics et les offres indexees depuis des sources cantonales officielles.',
+ answer: 'Oui, cette page ne contient que des concours publics et des offres lus sur des sources cantonales officielles. Les annonces des entreprises privées sont dans la liste complète des offres au Tessin.',
  },
  ],
  },
@@ -813,92 +812,92 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  it: {
  title: `Infermieri ${italianCantonPrep(cd.it)} | Cliniche, case anziani e OSS`,
  heading: `Infermieri e sanità ${italianCantonPrep(cd.it)}`,
- description: (count) => `Scopri ${count} offerte per infermieri, OSS, educatori e ruoli nelle cliniche o case anziani ${italianCantonPrep(cd.it)}, con pagine dedicate ai cluster che convertono meglio.`,
- intro: `Questo hub raccoglie i lavori sanità e care che intercettano più domanda: infermieri, OSS, educatori, cliniche private e case anziani. Serve per trovare più velocemente le opportunità davvero vicine al tuo profilo.`,
+ description: (count) => `${count} offerte per infermieri, operatori sociosanitari ed educatori ${italianCantonPrep(cd.it)}: ospedali, cliniche e case anziani.`,
+ intro: 'Qui trovi insieme gli annunci per infermieri, operatori sociosanitari (OSS) ed educatori, in ospedali, cliniche e case anziani. Se sai già quale lavoro cerchi, apri la pagina del tuo mestiere.',
  updatedLabel: 'Aggiornamento',
- countsLabel: 'offerte sanità e care',
+ countsLabel: 'offerte nella sanità',
  feedLabel: `Offerte per infermieri e sanità ${italianCantonPrep(cd.it)}`,
  nearbyRolesLabel: 'Ruoli vicini',
  latestLabel: 'Nuove offerte sanità negli ultimi 3 giorni',
- variantTitle: 'Percorsi più cercati nel cluster sanità',
+ variantTitle: 'Cerca per mestiere o struttura',
  explainerCards: [
- { title: 'Cliniche', body: 'Ruoli in cliniche private, ospedali e strutture sanitarie dove il volume di candidature e alto ma la domanda resta costante.' },
- { title: 'Case anziani', body: 'Annunci in RSA, geriatria, strutture assistenziali e cure a lungo termine, utili per chi cerca continuita e turni stabili.' },
- { title: 'OSS ed educatori', body: 'Sottocluster ad alta conversione per operatori sociosanitari, socioassistenziali ed educatori attivi in scuole, centri e strutture sociali.' },
+ { title: 'Cliniche', body: 'Annunci di cliniche private, ospedali e ambulatori. Contratto, turni e scala salariale cambiano da una struttura all’altra.' },
+ { title: 'Case anziani', body: 'Annunci di case per anziani e strutture di lunga degenza. Al colloquio chiedi come sono organizzati i turni, le notti e i fine settimana.' },
+ { title: 'OSS ed educatori', body: 'Annunci per operatori sociosanitari e socioassistenziali e per educatori in scuole, centri diurni e strutture sociali.' },
  ],
  faq: [
- { question: 'Qui trovo solo infermieri?', answer: `No. L’hub include anche OSS, educatori, case anziani e cliniche, cioè i cluster care che generano più interesse e candidature ${italianCantonPrep(cd.it)}.` },
- { question: 'Le offerte arrivano da strutture pubbliche e private?', answer: 'Si. Il feed include annunci da ospedali, cliniche, enti pubblici, case anziani e altri datori di lavoro gia indicizzati nel nostro job board.' },
- { question: 'Come conviene usare questa pagina?', answer: 'Parti dal cluster più vicino al tuo profilo, poi apri le pagine dedicate per affinare la ricerca tra cliniche, case anziani, OSS o educatori.' },
+ { question: 'Qui trovo solo infermieri?', answer: `No. Trovi anche gli annunci per operatori sociosanitari ed educatori, e quelli di case anziani e cliniche ${italianCantonPrep(cd.it)}.` },
+ { question: 'Le offerte arrivano da strutture pubbliche e private?', answer: 'Sì: ospedali, cliniche, enti pubblici, case anziani e altri datori di lavoro. Il nome del datore è scritto in ogni annuncio.' },
+ { question: 'Come conviene usare questa pagina?', answer: 'Scegli il mestiere o il tipo di struttura che ti interessa, poi apri gli annunci e controlla il titolo di studio richiesto: per le professioni sanitarie regolamentate un diploma estero va prima riconosciuto.' },
  ],
  openAll: `Vedi tutte le offerte ${italianCantonPrep(cd.it)}`,
  },
  en: {
  title: `Nurses in ${cd.en} | Clinics, care homes and OSS`,
  heading: `Nurses and healthcare jobs in ${cd.en}`,
- description: (count) => `Browse ${count} nursing, healthcare assistant, educator and clinic or care home jobs in ${cd.en}, with dedicated pages for top converting clusters.`,
- intro: 'This hub groups together the healthcare and care jobs that attract the strongest demand: nurses, healthcare assistants, educators, private clinics and care homes.',
+ description: (count) => `Browse ${count} jobs for nurses, healthcare assistants and educators in ${cd.en}: hospitals, clinics and care homes.`,
+ intro: 'Here are the listings for nurses, healthcare assistants and educators in hospitals, clinics and care homes. If you already know which job you want, open the page for your occupation.',
  updatedLabel: 'Updated',
- countsLabel: 'healthcare and care jobs',
+ countsLabel: 'healthcare jobs',
  feedLabel: `Nursing and healthcare jobs in ${cd.en}`,
  nearbyRolesLabel: 'Nearby roles',
  latestLabel: 'Newest healthcare jobs in the last 3 days',
- variantTitle: 'Most searched healthcare paths',
+ variantTitle: 'Search by occupation or workplace',
  explainerCards: [
- { title: 'Clinics', body: 'Roles in private clinics, hospitals and medical facilities where hiring demand stays consistently high.' },
- { title: 'Care homes', body: 'Openings in elderly care, geriatrics and long-term care facilities for candidates looking for stable healthcare roles.' },
- { title: 'Healthcare assistants and educators', body: 'High-intent subclusters for OSS-style roles, socio-assistance and educators active in care or social settings.' },
+ { title: 'Clinics', body: 'Listings from private clinics, hospitals and outpatient centres. Contract, shifts and pay scale differ from one employer to the next.' },
+ { title: 'Care homes', body: 'Listings from care homes and long-term care facilities. At the interview, ask how shifts, nights and weekends are organised.' },
+ { title: 'Healthcare assistants and educators', body: 'Listings for healthcare and social-care assistants, and for educators in schools, day centres and social institutions.' },
  ],
  faq: [
- { question: 'Does this hub only cover nurses?', answer: `No. It also includes healthcare assistants, educators, care-home roles and clinic jobs across ${cd.en}.` },
- { question: 'Are these jobs public or private?', answer: 'Both. The feed can include hospitals, clinics, public institutions, care homes and other employers already indexed in our job board.' },
- { question: 'How should I use this page?', answer: 'Start from the subcluster closest to your profile, then open the dedicated pages to narrow the search.' },
+ { question: 'Is this page only for nurses?', answer: `No. It also includes healthcare assistants, educators, care-home roles and clinic jobs across ${cd.en}.` },
+ { question: 'Are these jobs public or private?', answer: 'Both: hospitals, clinics, public institutions, care homes and other employers. Each listing names the employer.' },
+ { question: 'How should I use this page?', answer: 'Choose the occupation or type of workplace that interests you, then open the listings and check the qualification required: for regulated healthcare professions a foreign diploma must be recognised first.' },
  ],
  openAll: `See all jobs in ${cd.en}`,
  },
  de: {
  title: `Pflege Jobs ${germanCantonPrep(cd.de)} | Kliniken & OSS`,
  heading: `Pflege- und Gesundheitsjobs ${germanCantonPrep(cd.de)}`,
- description: (count) => `Entdecken Sie ${count} Pflege-, OSS-, Erzieher- und Klinikstellen ${germanCantonPrep(cd.de)}, mit eigenen Seiten fur die relevantesten Cluster.`,
- intro: 'Dieser Hub bundelt die Gesundheits- und Care-Jobs mit hoher Nachfrage: Pflege, Betreuung, Erziehung, Kliniken und Altersheime.',
+ description: (count) => `Entdecken Sie ${count} Stellen in Pflege, Betreuung und Erziehung ${germanCantonPrep(cd.de)}: Spitäler, Kliniken und Altersheime.`,
+ intro: 'Hier finden Sie die Inserate für Pflege, Betreuung und Erziehung in Spitälern, Kliniken und Altersheimen. Wissen Sie schon, welche Arbeit Sie suchen, öffnen Sie die Seite Ihres Berufs.',
  updatedLabel: 'Aktualisiert',
- countsLabel: 'Pflege- und Care-Jobs',
+ countsLabel: 'Stellen im Gesundheitswesen',
  feedLabel: `Pflege- und Gesundheitsjobs ${germanCantonPrep(cd.de)}`,
  nearbyRolesLabel: 'Weitere passende Berufe',
  latestLabel: 'Neue Gesundheitsjobs der letzten 3 Tage',
- variantTitle: 'Meistgesuchte Wege im Gesundheitsbereich',
+ variantTitle: 'Nach Beruf oder Einrichtung suchen',
  explainerCards: [
- { title: 'Kliniken', body: 'Rollen in Privatkliniken, Spitalern und medizinischen Einrichtungen mit konstantem Bedarf.' },
- { title: 'Altersheime', body: 'Angebote in Geriatrie, Langzeitpflege und betreuten Einrichtungen fur Kandidaten mit Fokus auf Kontinuitat.' },
- { title: 'OSS und Erzieher', body: 'Wichtige Untercluster fur sozio-sanitarische Assistenz und padagogische Rollen in sozialen Strukturen.' },
+ { title: 'Kliniken', body: 'Inserate von Privatkliniken, Spitälern und Ambulatorien. Vertrag, Schichten und Lohnskala unterscheiden sich je nach Haus.' },
+ { title: 'Altersheime', body: 'Inserate von Altersheimen und Einrichtungen der Langzeitpflege. Fragen Sie im Gespräch, wie Schichten, Nächte und Wochenenden organisiert sind.' },
+ { title: 'Fachpersonen Gesundheit und Erziehung', body: 'Inserate für Fachpersonen Gesundheit und Betreuung sowie für pädagogische Berufe in Schulen, Tagesstätten und sozialen Einrichtungen.' },
  ],
  faq: [
- { question: 'Geht es hier nur um Pflegefachpersonen?', answer: `Nein. Der Hub umfasst auch OSS-nahe Rollen, Erzieher, Altersheime und Kliniken ${germanCantonPrep(cd.de)}.` },
- { question: 'Sind die Stellen offentlich oder privat?', answer: 'Beides. Der Feed kann Stellen aus Kliniken, Spitalern, offentlichen Einrichtungen und Pflegeheimen enthalten.' },
- { question: 'Wie nutzt man diese Seite am besten?', answer: 'Starten Sie mit dem passendsten Untercluster und gehen Sie dann in die jeweilige Spezialseite.' },
+ { question: 'Geht es hier nur um Pflegefachpersonen?', answer: `Nein. Sie finden auch Inserate für Fachpersonen Gesundheit und Erziehung sowie jene von Altersheimen und Kliniken ${germanCantonPrep(cd.de)}.` },
+ { question: 'Sind die Stellen öffentlich oder privat?', answer: 'Beides: Spitäler, Kliniken, öffentliche Einrichtungen, Altersheime und weitere Arbeitgeber. Der Name des Arbeitgebers steht in jedem Inserat.' },
+ { question: 'Wie nutzt man diese Seite am besten?', answer: 'Wählen Sie den Beruf oder die Art der Einrichtung, öffnen Sie dann die Inserate und prüfen Sie den verlangten Abschluss: Bei reglementierten Gesundheitsberufen muss ein ausländisches Diplom zuerst anerkannt werden.' },
  ],
  openAll: `Alle Jobs ${germanCantonPrep(cd.de)} ansehen`,
  },
  fr: {
  title: `Infirmiers ${frenchCantonPrep(cd.fr)} | Cliniques & EMS`,
- heading: `Infirmiers et sante ${frenchCantonPrep(cd.fr)}`,
- description: (count) => `Consultez ${count} offres infirmiers, OSS, educateurs et cliniques ou EMS ${frenchCantonPrep(cd.fr)}, avec pages dediees aux sous-clusters performants.`,
- intro: `Ce hub regroupe les offres sante et care qui attirent le plus de demande: infirmiers, OSS, educateurs, cliniques privees et maisons de retraite.`,
- updatedLabel: 'Mis a jour',
- countsLabel: 'offres sante et care',
- feedLabel: `Offres infirmiers et sante ${frenchCantonPrep(cd.fr)}`,
+ heading: `Infirmiers et santé ${frenchCantonPrep(cd.fr)}`,
+ description: (count) => `Consultez ${count} offres pour infirmiers, soignants et éducateurs ${frenchCantonPrep(cd.fr)} : hôpitaux, cliniques et EMS.`,
+ intro: 'Voici les annonces pour infirmiers, aides-soignants et éducateurs dans les hôpitaux, les cliniques et les EMS. Si vous savez déjà quel travail vous cherchez, ouvrez la page de votre métier.',
+ updatedLabel: 'Mis à jour',
+ countsLabel: 'offres dans la santé',
+ feedLabel: `Offres infirmiers et santé ${frenchCantonPrep(cd.fr)}`,
  nearbyRolesLabel: 'Métiers proches',
- latestLabel: 'Nouvelles offres sante des 3 derniers jours',
- variantTitle: 'Parcours les plus recherches en sante',
+ latestLabel: 'Nouvelles offres santé des 3 derniers jours',
+ variantTitle: 'Chercher par métier ou établissement',
  explainerCards: [
- { title: 'Cliniques', body: 'Postes en cliniques privees, hopitaux et structures medicales ou la demande reste constante.' },
- { title: 'Maisons de retraite', body: 'Offres en geriatrie, soins de longue duree et structures medico-sociales pour des profils cherchant de la stabilite.' },
- { title: 'OSS et educateurs', body: 'Sous-clusters a forte intention pour les roles socio-sanitaires, socio-educatifs et pedagogiques.' },
+ { title: 'Cliniques', body: 'Annonces de cliniques privées, d’hôpitaux et de centres ambulatoires. Contrat, horaires et grille salariale changent d’un établissement à l’autre.' },
+ { title: 'Maisons de retraite', body: 'Annonces d’EMS et d’établissements de soins de longue durée. À l’entretien, demandez comment sont organisés les horaires, les nuits et les week-ends.' },
+ { title: 'Aides-soignants et éducateurs', body: 'Annonces pour les métiers des soins et de l’accompagnement, et pour les éducateurs dans les écoles, les centres de jour et les institutions sociales.' },
  ],
  faq: [
- { question: 'Ce hub parle-t-il seulement des infirmiers ?', answer: `Non. Il inclut aussi les OSS, les educateurs, les maisons de retraite et les cliniques ${frenchCantonPrep(cd.fr)}.` },
- { question: 'Les offres viennent-elles du public et du prive ?', answer: 'Oui. Le feed peut inclure hopitaux, cliniques, institutions publiques, EMS et autres employeurs deja indexes.' },
- { question: 'Comment utiliser cette page ?', answer: 'Commencez par le sous-cluster le plus proche de votre profil puis ouvrez la page dediee pour affiner la recherche.' },
+ { question: 'Cette page concerne-t-elle seulement les infirmiers ?', answer: `Non. Vous y trouvez aussi les annonces pour aides-soignants et éducateurs, et celles des EMS et des cliniques ${frenchCantonPrep(cd.fr)}.` },
+ { question: 'Les offres viennent-elles du public et du privé ?', answer: 'Oui : hôpitaux, cliniques, institutions publiques, EMS et autres employeurs. Le nom de l’employeur figure dans chaque annonce.' },
+ { question: 'Comment utiliser cette page ?', answer: 'Choisissez le métier ou le type d’établissement qui vous intéresse, puis ouvrez les annonces et vérifiez le diplôme demandé : pour les professions de santé réglementées, un diplôme étranger doit d’abord être reconnu.' },
  ],
  openAll: `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
  },
@@ -937,7 +936,7 @@ function careClusterLabel(key: JobCareClusterKey, cantonCode: string, locale: Jo
  clinics: { it: `Cliniche ${italianCantonPrep(cd)}`, en: `Clinics in ${cd}`, de: `Kliniken ${germanCantonPrep(cd)}`, fr: `Cliniques ${frenchCantonPrep(cd)}` },
  careHomes: { it: `Case anziani ${italianCantonPrep(cd)}`, en: `Care homes in ${cd}`, de: `Altersheime ${germanCantonPrep(cd)}`, fr: `Maisons de retraite ${frenchCantonPrep(cd)}` },
  oss: { it: `OSS ${italianCantonPrep(cd)}`, en: `Healthcare assistants in ${cd}`, de: `Pflegeassistenz ${germanCantonPrep(cd)}`, fr: `OSS ${frenchCantonPrep(cd)}` },
- educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Padagogen ${germanCantonPrep(cd)}`, fr: `Educateurs ${frenchCantonPrep(cd)}` },
+ educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Padagogen ${germanCantonPrep(cd)}`, fr: `Éducateurs ${frenchCantonPrep(cd)}` },
  };
  return base[key][locale];
 }
@@ -1001,7 +1000,7 @@ const LOCATION_COPY: Record<JobLandingLocale, {
  heading: (location) => `Lavoro a ${location} in Ticino`,
  title: (location) => `Offerte di lavoro a ${location} in Ticino | Lavoro ${location} aggiornato`,
  description: (location, count) => `Scopri ${count} offerte di lavoro a ${location} in Ticino con annunci aggiornati, aziende che assumono, nuovi annunci degli ultimi 3 giorni e link alle candidature.`,
- intro: (location) => `Questa pagina raccoglie in un solo punto gli annunci con sede a ${location}, così puoi capire subito quali aziende stanno assumendo davvero in città e quali profili compaiono più spesso.`,
+ intro: (location) => `Questa pagina raccoglie in un solo punto gli annunci con sede a ${location}, così vedi subito quali aziende cercano personale in città e per quali lavori.`,
  countsLabel: 'annunci attivi in città',
  updatedLabel: 'Aggiornamento',
  feedLabel: (location) => `Offerte attive a ${location}`,
@@ -1012,7 +1011,7 @@ const LOCATION_COPY: Record<JobLandingLocale, {
  heading: (location) => `Jobs in ${location}, Ticino`,
  title: (location) => `Jobs in ${location}, Ticino | Updated job listings and employers`,
  description: (location, count) => `Browse ${count} jobs in ${location}, Ticino, with updated job listings, active employers, roles from the last 3 days and direct links to the original application pages.`,
- intro: (location) => `This page groups together jobs based in ${location}, so you can quickly see which employers are hiring locally and which roles appear most often.`,
+ intro: (location) => `This page groups together jobs based in ${location}, so you can quickly see which employers are hiring locally and for which jobs.`,
  countsLabel: 'active local jobs',
  updatedLabel: 'Updated',
  feedLabel: (location) => `Active jobs in ${location}`,
@@ -1023,7 +1022,7 @@ const LOCATION_COPY: Record<JobLandingLocale, {
  heading: (location) => `Jobs in ${location}, Tessin`,
  title: (location) => `Jobs in ${location}, Tessin | Aktuelle Stellenangebote und Arbeitgeber`,
  description: (location, count) => `Entdecken Sie ${count} Jobs in ${location} im Tessin mit aktuellen Angeboten, aktiven Arbeitgebern, neuen Inseraten der letzten 3 Tage und Bewerbungslinks.`,
- intro: (location) => `Diese Seite bundelt Stellen mit Arbeitsort ${location}, damit Sie sofort sehen, welche Arbeitgeber vor Ort einstellen und welche Profile besonders gefragt sind.`,
+ intro: (location) => `Diese Seite bündelt Stellen mit Arbeitsort ${location}, damit Sie sofort sehen, welche Arbeitgeber vor Ort einstellen und für welche Arbeiten.`,
  countsLabel: 'aktive lokale Jobs',
  updatedLabel: 'Aktualisiert',
  feedLabel: (location) => `Aktive Jobs in ${location}`,
@@ -1031,14 +1030,14 @@ const LOCATION_COPY: Record<JobLandingLocale, {
  openAll: 'Alle Jobs im Tessin ansehen',
  },
  fr: {
- heading: (location) => `Emploi a ${location}, Tessin`,
- title: (location) => `Offres d'emploi a ${location}, Tessin | Emploi local a jour`,
- description: (location, count) => `Consultez ${count} offres d'emploi a ${location} au Tessin avec annonces a jour, employeurs actifs, offres des 3 derniers jours et liens vers la candidature.`,
- intro: (location) => `Cette page regroupe les offres basees a ${location} afin de voir rapidement quelles entreprises recrutent localement et quels profils reviennent le plus souvent.`,
+ heading: (location) => `Emploi à ${location}, Tessin`,
+ title: (location) => `Offres d'emploi à ${location}, Tessin | Emploi local à jour`,
+ description: (location, count) => `Consultez ${count} offres d'emploi à ${location} au Tessin avec annonces à jour, employeurs actifs, offres des 3 derniers jours et liens vers la candidature.`,
+ intro: (location) => `Cette page regroupe les offres basées à ${location} afin de voir rapidement quelles entreprises recrutent sur place et pour quels postes.`,
  countsLabel: 'offres locales actives',
- updatedLabel: 'Mis a jour',
- feedLabel: (location) => `Offres actives a ${location}`,
- latestLabel: (location) => `Nouvelles offres a ${location} sur 3 jours`,
+ updatedLabel: 'Mis à jour',
+ feedLabel: (location) => `Offres actives à ${location}`,
+ latestLabel: (location) => `Nouvelles offres à ${location} sur 3 jours`,
  openAll: 'Voir toutes les offres au Tessin',
  },
 };
@@ -1059,7 +1058,7 @@ const LANDING_TITLE_SHORT_SUFFIX: Record<JobLandingLocale, string> = {
   it: 'Offerte aggiornate',
   en: 'Updated jobs',
   de: 'Aktuelle Stellen',
-  fr: 'Offres a jour',
+  fr: 'Offres à jour',
 };
 
 /**
@@ -1091,59 +1090,77 @@ function composeLandingTitle(
   );
 }
 
+/** Each category as the plural noun phrase its sentences need ("offres d’apprentissage", "Stellen im Vertrieb"). */
+const TYPE_OFFERS: Record<JobLandingTypeKey, Record<JobLandingLocale, string>> = {
+  apprenticeship: { it: 'offerte di apprendistato', en: 'apprenticeships', de: 'Lehrstellen', fr: 'offres d’apprentissage' },
+  internship: { it: 'offerte di stage', en: 'internships', de: 'Praktikumsstellen', fr: 'offres de stage' },
+  partTime: { it: 'offerte part-time', en: 'part-time jobs', de: 'Teilzeitstellen', fr: 'offres à temps partiel' },
+};
+const SECTOR_OFFERS: Record<JobLandingSectorKey, Record<JobLandingLocale, string>> = {
+  health: { it: 'offerte nella sanità', en: 'health jobs', de: 'Stellen im Gesundheitswesen', fr: 'offres dans la santé' },
+  finance: { it: 'offerte nella finanza', en: 'finance jobs', de: 'Stellen im Finanzwesen', fr: 'offres dans la finance' },
+  tech: { it: 'offerte nella tecnologia', en: 'tech jobs', de: 'Stellen im Bereich Technik', fr: 'offres dans la tech' },
+  engineering: { it: 'offerte nell’ingegneria', en: 'engineering jobs', de: 'Stellen im Ingenieurwesen', fr: 'offres dans l’ingénierie' },
+  admin: { it: 'offerte nell’amministrazione', en: 'admin jobs', de: 'Stellen in der Verwaltung', fr: 'offres dans l’administration' },
+  hospitality: { it: 'offerte nella ristorazione e negli hotel', en: 'hospitality jobs', de: 'Stellen im Gastgewerbe', fr: 'offres dans l’hôtellerie et la restauration' },
+  sales: { it: 'offerte nelle vendite', en: 'sales jobs', de: 'Stellen im Vertrieb', fr: 'offres dans la vente' },
+};
+/** "Lehrstellen in Lugano", "Santé à Lugano". */
+const IN_PLACE: Record<JobLandingLocale, string> = { it: 'a', en: 'in', de: 'in', fr: 'à' };
+
 const LOCATION_TYPE_COPY: Record<JobLandingLocale, {
  heading: (label: string, location: string) => string;
  title: (label: string, location: string) => string;
- description: (label: string, location: string, count: number) => string;
- intro: (label: string, location: string) => string;
+ description: (offers: string, location: string, count: number) => string;
+ intro: (offers: string, location: string) => string;
  countsLabel: string;
  updatedLabel: string;
- feedLabel: (label: string, location: string) => string;
- latestLabel: (label: string, location: string) => string;
+ feedLabel: (offers: string, location: string) => string;
+ latestLabel: (offers: string, location: string) => string;
  openAll: string;
 }> = {
  it: {
  heading: (label, location) => `${label} a ${location} in Ticino`,
  title: (label, location) => `${label} a ${location} in Ticino | Offerte di lavoro aggiornate`,
- description: (label, location, count) => `Scopri ${count} offerte di ${label.toLowerCase()} a ${location} in Ticino, con annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link diretti alle candidature ufficiali.`,
- intro: (label, location) => `Questa pagina raccoglie le offerte di ${label.toLowerCase()} con sede a ${location}, utile per chi cerca un ingresso nel mercato locale o un percorso più compatibile con studio e formazione.`,
+ description: (offers, location, count) => `Scopri ${count} ${offers} a ${location} in Ticino, con annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link diretti alle candidature ufficiali.`,
+ intro: (offers, location) => `Questa pagina raccoglie le ${offers} con sede a ${location}. In ogni annuncio controlla durata, percentuale di lavoro e requisiti prima di candidarti.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label, location) => `Offerte di ${label.toLowerCase()} a ${location}`,
- latestLabel: (label, location) => `Nuovi ${label.toLowerCase()} a ${location} negli ultimi 3 giorni`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} a ${location}`,
+ latestLabel: (offers, location) => `Nuove ${offers} a ${location} negli ultimi 3 giorni`,
  openAll: 'Vedi tutte le offerte in Ticino',
  },
  en: {
  heading: (label, location) => `${label} jobs in ${location}, Ticino`,
  title: (label, location) => `${label} jobs in ${location}, Ticino | Updated job offers`,
- description: (label, location, count) => `Browse ${count} ${label.toLowerCase()} jobs in ${location}, Ticino, with updated job listings, roles from the last 3 days and direct links to official applications.`,
- intro: (label, location) => `This page focuses on ${label.toLowerCase()} opportunities based in ${location}, useful if you want a more specific local job feed rather than a generic filtered list.`,
+ description: (offers, location, count) => `Browse ${count} ${offers} in ${location}, Ticino, with updated job listings, roles from the last 3 days and direct links to official applications.`,
+ intro: (offers, location) => `This page focuses on ${offers} based in ${location}, so check the duration, workload and requirements in each listing before applying.`,
  countsLabel: 'active listings',
  updatedLabel: 'Updated',
- feedLabel: (label, location) => `${label} roles in ${location}`,
- latestLabel: (label, location) => `Newest ${label.toLowerCase()} jobs in ${location}`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} in ${location}`,
+ latestLabel: (offers, location) => `Newest ${offers} in ${location}`,
  openAll: 'See all jobs in Ticino',
  },
  de: {
  heading: (label, location) => `${label} in ${location}, Tessin`,
  title: (label, location) => `${label} in ${location}, Tessin | Aktuelle Jobangebote`,
- description: (label, location, count) => `Entdecken Sie ${count} Stellen fur ${label.toLowerCase()} in ${location} im Tessin mit aktuellen Stellenangeboten, Inseraten der letzten 3 Tage und direkten Links zur offiziellen Bewerbung.`,
- intro: (label, location) => `Diese Seite sammelt ${label.toLowerCase()}-Angebote mit Arbeitsort ${location} und bietet damit eine gezieltere lokale Auswahl statt nur einer gefilterten Liste.`,
+ description: (offers, location, count) => `Entdecken Sie ${count} ${offers} in ${location} im Tessin mit aktuellen Stellenangeboten, Inseraten der letzten 3 Tage und direkten Links zur offiziellen Bewerbung.`,
+ intro: (offers, location) => `Diese Seite sammelt ${offers} mit Arbeitsort ${location}. Prüfen Sie in jedem Inserat Dauer, Pensum und Anforderungen, bevor Sie sich bewerben.`,
  countsLabel: 'aktive Inserate',
  updatedLabel: 'Aktualisiert',
- feedLabel: (label, location) => `${label}-Jobs in ${location}`,
- latestLabel: (label, location) => `Neueste ${label.toLowerCase()} in ${location}`,
+ feedLabel: (offers, location) => `${offers} in ${location}`,
+ latestLabel: (offers, location) => `Neueste ${offers} in ${location}`,
  openAll: 'Alle Jobs im Tessin ansehen',
  },
  fr: {
- heading: (label, location) => `${label} a ${location}, Tessin`,
- title: (label, location) => `${label} a ${location}, Tessin | Offres d'emploi a jour`,
- description: (label, location, count) => `Consultez ${count} offres de ${label.toLowerCase()} a ${location} au Tessin, avec annonces a jour, nouvelles offres des 3 derniers jours et liens directs vers la candidature officielle.`,
- intro: (label, location) => `Cette page regroupe les offres de ${label.toLowerCase()} basees a ${location}, afin d'offrir un flux local plus utile qu'une simple liste filtree.`,
+ heading: (label, location) => `${label} à ${location}, Tessin`,
+ title: (label, location) => `${label} à ${location}, Tessin | Offres d'emploi à jour`,
+ description: (offers, location, count) => `Consultez ${count} ${offers} à ${location} au Tessin, avec annonces à jour, nouvelles offres des 3 derniers jours et liens directs vers la candidature officielle.`,
+ intro: (offers, location) => `Cette page regroupe les ${offers} basées à ${location}. Dans chaque annonce, vérifiez la durée, le taux d'activité et les exigences avant de postuler.`,
  countsLabel: 'offres actives',
- updatedLabel: 'Mis a jour',
- feedLabel: (label, location) => `Offres ${label.toLowerCase()} a ${location}`,
- latestLabel: (label, location) => `Nouveaux ${label.toLowerCase()} a ${location}`,
+ updatedLabel: 'Mis à jour',
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} à ${location}`,
+ latestLabel: (offers, location) => `Nouvelles ${offers} à ${location}`,
  openAll: 'Voir toutes les offres au Tessin',
  },
 };
@@ -1151,56 +1168,56 @@ const LOCATION_TYPE_COPY: Record<JobLandingLocale, {
 const LOCATION_SECTOR_COPY: Record<JobLandingLocale, {
  heading: (label: string, location: string) => string;
  title: (label: string, location: string) => string;
- description: (label: string, location: string, count: number) => string;
- intro: (label: string, location: string) => string;
+ description: (offers: string, location: string, count: number) => string;
+ intro: (offers: string, location: string) => string;
  countsLabel: string;
  updatedLabel: string;
- feedLabel: (label: string, location: string) => string;
- latestLabel: (label: string, location: string) => string;
+ feedLabel: (offers: string, location: string) => string;
+ latestLabel: (offers: string, location: string) => string;
  openAll: string;
 }> = {
  it: {
  heading: (label, location) => `${label} a ${location} in Ticino`,
  title: (label, location) => `${label} a ${location} in Ticino | Offerte di lavoro aggiornate`,
- description: (label, location, count) => `Scopri ${count} offerte ${label.toLowerCase()} a ${location} in Ticino con aziende attive, annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link alle candidature.`,
- intro: (label, location) => `Questa pagina raccoglie le offerte di ${label.toLowerCase()} con sede a ${location}, utile per capire subito quali aziende cercano profili di questo settore nella zona.`,
+ description: (offers, location, count) => `Scopri ${count} ${offers} a ${location} in Ticino con aziende attive, annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link alle candidature.`,
+ intro: (offers, location) => `Questa pagina raccoglie le ${offers} con sede a ${location}, così vedi quali aziende della zona cercano personale in questo settore.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label, location) => `${label} attivi a ${location}`,
- latestLabel: (label, location) => `Nuovi annunci ${label.toLowerCase()} a ${location}`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} a ${location}`,
+ latestLabel: (offers, location) => `Nuove ${offers} a ${location}`,
  openAll: 'Vedi tutte le offerte in Ticino',
  },
  en: {
  heading: (label, location) => `${label} jobs in ${location}, Ticino`,
  title: (label, location) => `${label} jobs in ${location}, Ticino | Updated job offers`,
- description: (label, location, count) => `Browse ${count} ${label.toLowerCase()} jobs in ${location}, Ticino, with active employers, fresh job listings, roles from the last 3 days and direct links to official application pages.`,
- intro: (label, location) => `This page groups ${label.toLowerCase()} opportunities based in ${location}, so you can focus on a local sector instead of a generic listing.`,
+ description: (offers, location, count) => `Browse ${count} ${offers} in ${location}, Ticino, with active employers, fresh job listings, roles from the last 3 days and direct links to official application pages.`,
+ intro: (offers, location) => `This page groups ${offers} based in ${location}, so you can see which local employers are hiring in this sector.`,
  countsLabel: 'active listings',
  updatedLabel: 'Updated',
- feedLabel: (label, location) => `${label} jobs in ${location}`,
- latestLabel: (label, location) => `Newest ${label.toLowerCase()} jobs in ${location}`,
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} in ${location}`,
+ latestLabel: (offers, location) => `Newest ${offers} in ${location}`,
  openAll: 'See all jobs in Ticino',
  },
  de: {
  heading: (label, location) => `${label} in ${location}, Tessin`,
  title: (label, location) => `${label} in ${location}, Tessin | Aktuelle Jobangebote`,
- description: (label, location, count) => `Entdecken Sie ${count} ${label.toLowerCase()}-Stellen in ${location} im Tessin mit aktiven Arbeitgebern, aktuellen Angeboten und direkten Bewerbungslinks.`,
- intro: (label, location) => `Diese Seite bundelt ${label.toLowerCase()}-Stellen mit Arbeitsort ${location}, damit Sie einen lokalen Sektor gezielt durchsuchen konnen.`,
+ description: (offers, location, count) => `Entdecken Sie ${count} ${offers} in ${location} im Tessin mit aktiven Arbeitgebern, aktuellen Angeboten und direkten Bewerbungslinks.`,
+ intro: (offers, location) => `Diese Seite bündelt ${offers} mit Arbeitsort ${location}, damit Sie sehen, welche Arbeitgeber vor Ort in dieser Branche Personal suchen.`,
  countsLabel: 'aktive Inserate',
  updatedLabel: 'Aktualisiert',
- feedLabel: (label, location) => `${label} in ${location}`,
- latestLabel: (label, location) => `Neueste ${label.toLowerCase()} in ${location}`,
+ feedLabel: (offers, location) => `${offers} in ${location}`,
+ latestLabel: (offers, location) => `Neueste ${offers} in ${location}`,
  openAll: 'Alle Jobs im Tessin ansehen',
  },
  fr: {
- heading: (label, location) => `${label} a ${location}, Tessin`,
- title: (label, location) => `${label} a ${location}, Tessin | Offres d'emploi a jour`,
- description: (label, location, count) => `Consultez ${count} offres ${label.toLowerCase()} a ${location} au Tessin avec employeurs actifs, annonces a jour et liens directs vers la candidature.`,
- intro: (label, location) => `Cette page rassemble les offres de ${label.toLowerCase()} basees a ${location}, afin de suivre un secteur local de maniere plus utile qu'une liste generaliste.`,
+ heading: (label, location) => `${label} à ${location}, Tessin`,
+ title: (label, location) => `${label} à ${location}, Tessin | Offres d'emploi à jour`,
+ description: (offers, location, count) => `Consultez ${count} ${offers} à ${location} au Tessin avec employeurs actifs, annonces à jour et liens directs vers la candidature.`,
+ intro: (offers, location) => `Cette page rassemble les ${offers} basées à ${location}, afin de voir quels employeurs de la région recrutent dans ce secteur.`,
  countsLabel: 'offres actives',
- updatedLabel: 'Mis a jour',
- feedLabel: (label, location) => `${label} a ${location}`,
- latestLabel: (label, location) => `Nouvelles offres ${label.toLowerCase()} a ${location}`,
+ updatedLabel: 'Mis à jour',
+ feedLabel: (offers, location) => `${capitalizeFirst(offers)} à ${location}`,
+ latestLabel: (offers, location) => `Nouvelles ${offers} à ${location}`,
  openAll: 'Voir toutes les offres au Tessin',
  },
 };
@@ -1234,7 +1251,7 @@ const JOB_SECTOR_DEFS: Record<JobLandingSectorKey, {
 }> = {
  health: {
  slug: { it: 'sanita', en: 'health', de: 'gesundheit', fr: 'sante' },
- label: { it: 'Sanita', en: 'Health', de: 'Gesundheit', fr: 'Sante' },
+ label: { it: 'Sanità', en: 'Health', de: 'Gesundheit', fr: 'Santé' },
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
   // Category labels can be broad, and descriptions can mention unrelated
@@ -1264,7 +1281,7 @@ const JOB_SECTOR_DEFS: Record<JobLandingSectorKey, {
  },
  engineering: {
  slug: { it: 'ingegneria', en: 'engineering', de: 'ingenieurwesen', fr: 'ingenierie' },
- label: { it: 'Ingegneria', en: 'Engineering', de: 'Ingenieurwesen', fr: 'Ingenierie' },
+ label: { it: 'Ingegneria', en: 'Engineering', de: 'Ingenieurwesen', fr: 'Ingénierie' },
  matcher: (job) => normalizeSpace(job.category || '').toLowerCase() === 'engineering' || /\b(engineer|mechanic|mechanical|electrical|elettric|production|impianti|construction|project manager)\b/i.test(normalizeSpace(`${job.title || ''} ${job.description || ''}`)),
  },
  admin: {
@@ -1283,7 +1300,7 @@ const JOB_SECTOR_DEFS: Record<JobLandingSectorKey, {
  },
  hospitality: {
  slug: { it: 'ristorazione-hotel', en: 'hospitality', de: 'gastgewerbe', fr: 'hotellerie-restauration' },
- label: { it: 'Ristorazione e hotel', en: 'Hospitality', de: 'Gastgewerbe', fr: 'Hotellerie et restauration' },
+ label: { it: 'Ristorazione e hotel', en: 'Hospitality', de: 'Gastgewerbe', fr: 'Hôtellerie et restauration' },
  matcher: (job) => normalizeSpace(job.category || '').toLowerCase() === 'hospitality' || HOSPITALITY_CHEF_TITLE.test(job.title || '') || /\b(hotel|restaurant|ristor|bar|kitchen|manora|waiter|service)\b/i.test(normalizeSpace(`${job.title || ''} ${job.description || ''}`)),
  },
  sales: {
@@ -1698,7 +1715,7 @@ function buildLocationTypeLinks(options: {
  : locationJobs!.filter((job) => typeDef.matcher(job)).length;
  return {
  key: typeKey,
- label: `${typeDef.label[options.locale]} a ${options.location}`,
+ label: `${typeDef.label[options.locale]} ${IN_PLACE[options.locale]} ${options.location}`,
  href: ensureTrailingSlash(`${options.baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationTypeSlug(options.locale, options.location, typeKey)}`.replace(/\/+/g, '/')}`),
  count,
  };
@@ -1731,7 +1748,7 @@ function buildLocationSectorLinks(options: {
  : locationJobs!.filter((job) => sectorDef.matcher(job)).length;
  return {
  key: sectorKey,
- label: `${sectorDef.label[options.locale]} a ${options.location}`,
+ label: `${sectorDef.label[options.locale]} ${IN_PLACE[options.locale]} ${options.location}`,
  href: ensureTrailingSlash(`${options.baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSectorSlug(options.locale, options.location, sectorKey)}`.replace(/\/+/g, '/')}`),
  count,
  };
@@ -2128,7 +2145,7 @@ export function buildJobCareVariantLandingModel(options: {
  ? `${label} | Updated job offers`
  : locale === 'de'
  ? `${label} | Aktuelle Jobangebote`
- : `${label} | Offres a jour`;
+ : `${label} | Offres à jour`;
  const description = locale === 'it'
  ? isEducators
  ? `Concorso educatore ${cd.it}: ${matches.length} offerte di lavoro per educatori dell'infanzia, educatrici e pedagoghi con candidature dirette.`
@@ -2136,15 +2153,15 @@ export function buildJobCareVariantLandingModel(options: {
  : locale === 'en'
  ? `Browse ${matches.length} ${labelLower} job offers in ${cd.en}, with updated listings, jobs from the last 3 days and direct links to official applications.`
  : locale === 'de'
- ? `Entdecken Sie ${matches.length} Jobangebote fur ${labelLower} ${germanCantonPrep(cd.de)} mit aktuellen Inseraten der letzten 3 Tage und direkten Bewerbungslinks.`
- : `Consultez ${matches.length} offres pour ${labelLower} ${frenchCantonPrep(cd.fr)}, avec annonces a jour, offres des 3 derniers jours et liens directs vers la candidature officielle.`;
+ ? `Entdecken Sie ${matches.length} Jobangebote für ${labelLower} ${germanCantonPrep(cd.de)} mit aktuellen Inseraten der letzten 3 Tage und direkten Bewerbungslinks.`
+ : `Consultez ${matches.length} offres pour ${labelLower} ${frenchCantonPrep(cd.fr)}, avec annonces à jour, offres des 3 derniers jours et liens directs vers la candidature officielle.`;
  const intro = locale === 'it'
- ? `Questa pagina restringe il cluster sanità ai profili ${labelLower}, così puoi leggere solo gli annunci davvero pertinenti senza passare da una lista troppo ampia.`
+ ? `Questa pagina mostra solo gli annunci della voce «${label}», scelti tra tutte le offerte di lavoro nella sanità.`
  : locale === 'en'
- ? `This page narrows the healthcare hub down to ${labelLower} roles, so you can focus on the most relevant listings without scanning a broad generic feed.`
+ ? `This page shows only the listings under “${label}”, picked from all our healthcare jobs.`
  : locale === 'de'
- ? `Diese Seite fokussiert den Gesundheits-Hub auf ${labelLower}, damit Sie die relevantesten Stellen schneller sehen.`
- : `Cette page resserre le hub sante sur les roles ${labelLower} pour aller directement aux offres les plus pertinentes.`;
+ ? `Diese Seite zeigt nur die Inserate zu «${label}», ausgewählt aus allen Stellen im Gesundheitswesen.`
+ : `Cette page montre uniquement les annonces de la rubrique « ${label} », choisies parmi toutes les offres de la santé.`;
  const siblingLinks = buildCareVariantLinks({ jobs: options.jobs, locale, now, baseUrl, localePrefix: options.localePrefix, sectionSlug: options.sectionSlug, partition: options.partition, canton: cantonCode }).filter((entry) => entry.key !== clusterKey);
  const feedJobs = toLinkedJobs(matches, now, locale, { ...options, baseUrl }, 18);
  const latestJobsLinked = dedupeAgainst(toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12), feedJobs);
@@ -2156,7 +2173,7 @@ export function buildJobCareVariantLandingModel(options: {
  heading: label,
  description,
  intro,
- updatedLabel: locale === 'it' ? 'Aggiornamento' : locale === 'en' ? 'Updated' : locale === 'de' ? 'Aktualisiert' : 'Mis a jour',
+ updatedLabel: locale === 'it' ? 'Aggiornamento' : locale === 'en' ? 'Updated' : locale === 'de' ? 'Aktualisiert' : 'Mis à jour',
  countsLabel: locale === 'it' ? 'offerte attive' : locale === 'en' ? 'active job offers' : locale === 'de' ? 'aktive Angebote' : 'offres actives',
  totalJobs: matches.length,
  feed: {
@@ -2341,6 +2358,7 @@ export function buildJobLocationTypeLandingModel(options: {
  const typeKey = options.typeKey;
  const typeDef = getTypeDef(typeKey);
  const label = typeDef.label[locale];
+ const offers = TYPE_OFFERS[typeKey][locale];
  const copy = LOCATION_TYPE_COPY[locale];
  const now = options.now instanceof Date ? options.now : new Date(options.now || new Date().toISOString());
  const baseUrl = options.baseUrl.replace(/\/+$/, '');
@@ -2360,13 +2378,13 @@ export function buildJobLocationTypeLandingModel(options: {
  typeLabel: label,
  title: composeLandingTitle(locale, copy.title(label, location), copy.heading(label, location)),
  heading: copy.heading(label, location),
- description: copy.description(label, location, matches.length),
- intro: copy.intro(label, location),
+ description: copy.description(offers, location, matches.length),
+ intro: copy.intro(offers, location),
  updatedLabel: copy.updatedLabel,
  countsLabel: copy.countsLabel,
  totalJobs: matches.length,
- feed: { label: copy.feedLabel(label, location), jobs: feedJobsLocType },
- latestLabel: copy.latestLabel(label, location),
+ feed: { label: copy.feedLabel(offers, location), jobs: feedJobsLocType },
+ latestLabel: copy.latestLabel(offers, location),
  latestCount: latestJobs.length,
  latestJobs: latestJobsLocType,
  parentLocationHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSlug(locale, location)}`.replace(/\/+/g, '/')}`),
@@ -2392,6 +2410,7 @@ export function buildJobLocationSectorLandingModel(options: {
  const sectorKey = options.sectorKey;
  const sectorDef = getSectorDef(sectorKey);
  const label = sectorDef.label[locale];
+ const offers = SECTOR_OFFERS[sectorKey][locale];
  const copy = LOCATION_SECTOR_COPY[locale];
  const now = options.now instanceof Date ? options.now : new Date(options.now || new Date().toISOString());
  const baseUrl = options.baseUrl.replace(/\/+$/, '');
@@ -2411,13 +2430,13 @@ export function buildJobLocationSectorLandingModel(options: {
  sectorLabel: label,
  title: composeLandingTitle(locale, copy.title(label, location), copy.heading(label, location)),
  heading: copy.heading(label, location),
- description: copy.description(label, location, matches.length),
- intro: copy.intro(label, location),
+ description: copy.description(offers, location, matches.length),
+ intro: copy.intro(offers, location),
  updatedLabel: copy.updatedLabel,
  countsLabel: copy.countsLabel,
  totalJobs: matches.length,
- feed: { label: copy.feedLabel(label, location), jobs: feedJobsLocSector },
- latestLabel: copy.latestLabel(label, location),
+ feed: { label: copy.feedLabel(offers, location), jobs: feedJobsLocSector },
+ latestLabel: copy.latestLabel(offers, location),
  latestCount: latestJobs.length,
  latestJobs: latestJobsLocSector,
  parentLocationHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSlug(locale, location)}`.replace(/\/+/g, '/')}`),
@@ -2446,8 +2465,8 @@ function makeSectorRegionCopy(cantonCode: string): Record<JobLandingLocale, {
  intro: (label) => `Tutte le offerte nel settore ${label.toLowerCase()} disponibili nel Canton ${cd.it}, ideale per chi cerca lavoro come frontaliere.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label) => `${label} attivi ${italianCantonPrep(cd.it)}`,
- latestLabel: (label) => `Nuovi annunci ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
+ feedLabel: (label) => `Annunci nel settore ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
+ latestLabel: (label) => `Nuovi annunci nel settore ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
  openAll: `Vedi tutte le offerte ${italianCantonPrep(cd.it)}`,
  },
  en: {
@@ -2464,8 +2483,8 @@ function makeSectorRegionCopy(cantonCode: string): Record<JobLandingLocale, {
  de: {
  heading: (label) => `${label}-Jobs ${germanCantonPrep(cd.de)}`,
  title: (label) => `${label}-Jobs ${germanCantonPrep(cd.de)} | Aktuelle Stellenangebote`,
- description: (label, count) => `Entdecken Sie ${count} offene Stellen im Bereich ${label} ${germanCantonPrep(cd.de)}. Taglich aktualisiert fur Grenzganger.`,
- intro: (label) => `Alle Stellenangebote im Bereich ${label} im Kanton ${cd.de} fur Grenzganger.`,
+ description: (label, count) => `Entdecken Sie ${count} offene Stellen im Bereich ${label} ${germanCantonPrep(cd.de)}. Täglich aktualisiert für Grenzgänger.`,
+ intro: (label) => `Alle Stellenangebote im Bereich ${label} im Kanton ${cd.de} für Grenzgänger.`,
  countsLabel: 'aktive Inserate',
  updatedLabel: 'Aktualisiert',
  feedLabel: (label) => `${label}-Stellen ${germanCantonPrep(cd.de)}`,
@@ -2475,10 +2494,10 @@ function makeSectorRegionCopy(cantonCode: string): Record<JobLandingLocale, {
  fr: {
  heading: (label) => `Emplois ${label} ${frenchCantonPrep(cd.fr)}`,
  title: (label) => `Emplois ${label} ${frenchCantonPrep(cd.fr)}`,
- description: (label, count) => `Decouvrez ${count} offres d'emploi dans le secteur ${label.toLowerCase()} ${frenchCantonPrep(cd.fr)}. Mises a jour quotidiennement pour les frontaliers.`,
+ description: (label, count) => `Découvrez ${count} offres d'emploi dans le secteur ${label.toLowerCase()} ${frenchCantonPrep(cd.fr)}. Mises à jour quotidiennement pour les frontaliers.`,
  intro: (label) => `Toutes les offres dans le secteur ${label.toLowerCase()} disponibles ${frenchCantonPrep(cd.fr)} pour les frontaliers.`,
  countsLabel: 'annonces actives',
- updatedLabel: 'Mis a jour',
+ updatedLabel: 'Mis à jour',
  feedLabel: (label) => `Emplois ${label} ${frenchCantonPrep(cd.fr)}`,
  latestLabel: (label) => `Derniers emplois ${label.toLowerCase()} ${frenchCantonPrep(cd.fr)}`,
  openAll: `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
@@ -2570,7 +2589,7 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  title: `Lavoro part-time ${cd.it} | Posti flessibili frontalieri`,
  heading: `Lavoro part-time ${italianCantonPrep(cd.it)}`,
  description: (count) => `Scopri ${count} offerte part-time ${italianCantonPrep(cd.it)} per frontalieri. Posizioni a tempo parziale aggiornate da aziende svizzere, con filtri per città e settore.`,
- intro: `Questa landing raccoglie tutte le offerte a tempo parziale disponibili nel Canton ${cd.it}, ideale per chi cerca flessibilità lavorativa come frontaliere. Le posizioni spaziano da contratti al 20% fino al 80% e coprono tutti i principali settori.`,
+ intro: `Qui trovi le offerte a tempo parziale nel Canton ${cd.it}, anche per chi lavora da frontaliere. La percentuale di lavoro è scritta in ogni annuncio, quando il datore la indica.`,
  updatedLabel: 'Aggiornamento',
  countsLabel: 'annunci part-time attivi',
  feedLabel: `Offerte part-time ${italianCantonPrep(cd.it)}`,
@@ -2580,11 +2599,11 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  faq: [
  {
  question: 'Cosa si intende per lavoro part-time in Svizzera?',
- answer: 'In Svizzera il lavoro part-time indica qualsiasi contratto con un grado di occupazione inferiore al 100%. Puo essere espresso in percentuale (es. 60%, 80%) o in ore settimanali. Anche contratti al 90% sono considerati part-time.',
+ answer: 'In Svizzera il lavoro part-time indica qualsiasi contratto con un grado di occupazione inferiore al 100%. Può essere espresso in percentuale (es. 60%, 80%) o in ore settimanali. Anche contratti al 90% sono considerati part-time.',
  },
  {
- question: 'Un frontaliere puo lavorare part-time con il permesso G?',
- answer: "Si, il permesso G consente anche contratti a tempo parziale. L'importante e che il rapporto di lavoro sia regolare e dichiarato. Il part-time non influisce sulla validità del permesso.",
+ question: 'Un frontaliere può lavorare part-time con il permesso G?',
+ answer: "Sì, il permesso G consente anche contratti a tempo parziale. L'importante è che il rapporto di lavoro sia regolare e dichiarato. Il part-time non influisce sulla validità del permesso.",
  },
  {
  question: 'Come vengono filtrate le offerte part-time?',
@@ -2596,7 +2615,7 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  title: `Part-time jobs in ${cd.en} | Flexible cross-border roles`,
  heading: `Part-time jobs in ${cd.en}`,
  description: (count) => `Browse ${count} part-time jobs in ${cd.en} for cross-border workers. Flexible positions updated daily, filterable by city, sector and employment percentage.`,
- intro: `This page collects all part-time positions available in Canton ${cd.en}, ideal for cross-border workers seeking flexibility. Roles range from 20% to 80% contracts across all major sectors.`,
+ intro: `Here are the part-time jobs in Canton ${cd.en}, including for cross-border workers. Each listing gives the workload, when the employer states it.`,
  updatedLabel: 'Updated',
  countsLabel: 'active part-time jobs',
  feedLabel: `Part-time jobs in ${cd.en}`,
@@ -2621,8 +2640,8 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  de: {
  title: `Teilzeitjobs ${germanCantonPrep(cd.de)} | Flexible Stellen`,
  heading: `Teilzeitjobs ${germanCantonPrep(cd.de)}`,
- description: (count) => `Entdecken Sie ${count} Teilzeitstellen ${germanCantonPrep(cd.de)} fur Grenzganger. Flexible Positionen taglich aktualisiert, filterbar nach Stadt und Branche.`,
- intro: `Diese Seite sammelt alle Teilzeitstellen im Kanton ${cd.de}, ideal fur Grenzganger auf der Suche nach flexibler Arbeit. Die Positionen reichen von 20%- bis 80%-Vertragen in allen wichtigen Branchen.`,
+ description: (count) => `Entdecken Sie ${count} Teilzeitstellen ${germanCantonPrep(cd.de)} für Grenzgänger. Flexible Positionen täglich aktualisiert, filterbar nach Stadt und Branche.`,
+ intro: `Hier finden Sie die Teilzeitstellen im Kanton ${cd.de}, auch für Grenzgänger. Das Pensum steht in jedem Inserat, sofern der Arbeitgeber es angibt.`,
  updatedLabel: 'Aktualisiert',
  countsLabel: 'aktive Teilzeitstellen',
  feedLabel: `Teilzeitstellen ${germanCantonPrep(cd.de)}`,
@@ -2632,41 +2651,41 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  faq: [
  {
  question: 'Was gilt in der Schweiz als Teilzeitarbeit?',
- answer: 'In der Schweiz bezeichnet Teilzeitarbeit jeden Vertrag mit einem Beschaftigungsgrad unter 100%. Er kann als Prozentsatz (z. B. 60%, 80%) oder in Wochenstunden angegeben werden. Auch 90%-Vertrage gelten als Teilzeit.',
+ answer: 'In der Schweiz bezeichnet Teilzeitarbeit jeden Vertrag mit einem Beschäftigungsgrad unter 100%. Er kann als Prozentsatz (z. B. 60%, 80%) oder in Wochenstunden angegeben werden. Auch 90%-Verträge gelten als Teilzeit.',
  },
  {
- question: 'Darf ein Grenzganger mit G-Bewilligung Teilzeit arbeiten?',
- answer: 'Ja, die G-Bewilligung erlaubt auch Teilzeitvertrage. Wichtig ist, dass das Arbeitsverhaltnis regulaer und gemeldet ist. Der Teilzeitstatus beeinflusst die Gultigkeit der Bewilligung nicht.',
+ question: 'Darf ein Grenzgänger mit G-Bewilligung Teilzeit arbeiten?',
+ answer: 'Ja, die G-Bewilligung erlaubt auch Teilzeitverträge. Wichtig ist, dass das Arbeitsverhältnis regulär und gemeldet ist. Der Teilzeitstatus beeinflusst die Gültigkeit der Bewilligung nicht.',
  },
  {
  question: 'Wie werden Teilzeitstellen erkannt?',
- answer: 'Unser System erkennt Teilzeitstellen anhand von Titel, Vertragsart und angegebenem Beschaftigungsgrad. Positionen mit einem Pensum zwischen 1% und 99% werden automatisch als Teilzeit klassifiziert.',
+ answer: 'Unser System erkennt Teilzeitstellen anhand von Titel, Vertragsart und angegebenem Beschäftigungsgrad. Positionen mit einem Pensum zwischen 1% und 99% werden automatisch als Teilzeit klassifiziert.',
  },
  ],
  },
  fr: {
  title: `Temps partiel ${frenchCantonPrep(cd.fr)} | Postes flexibles`,
  heading: `Emploi temps partiel ${frenchCantonPrep(cd.fr)}`,
- description: (count) => `Consultez ${count} offres a temps partiel ${frenchCantonPrep(cd.fr)} pour frontaliers. Postes flexibles mis a jour quotidiennement, filtrables par ville et secteur.`,
- intro: `Cette page regroupe toutes les offres a temps partiel disponibles ${frenchCantonPrep(cd.fr)}, ideales pour les frontaliers a la recherche de flexibilite. Les postes vont de contrats a 20% jusqu'a 80% dans tous les secteurs majeurs.`,
- updatedLabel: 'Mis a jour',
+ description: (count) => `Consultez ${count} offres à temps partiel ${frenchCantonPrep(cd.fr)} pour frontaliers. Postes flexibles mis à jour quotidiennement, filtrables par ville et secteur.`,
+ intro: `Voici les offres à temps partiel ${frenchCantonPrep(cd.fr)}, y compris pour les frontaliers. Le taux d'activité figure dans chaque annonce, quand l'employeur l'indique.`,
+ updatedLabel: 'Mis à jour',
  countsLabel: 'offres temps partiel actives',
- feedLabel: `Offres a temps partiel ${frenchCantonPrep(cd.fr)}`,
+ feedLabel: `Offres à temps partiel ${frenchCantonPrep(cd.fr)}`,
  latestLabel: 'Nouvelles offres temps partiel des 3 derniers jours',
  cityHub: 'Temps partiel par ville',
  openAll: `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
  faq: [
  {
  question: "Qu'est-ce que le temps partiel en Suisse ?",
- answer: "En Suisse, le temps partiel designe tout contrat avec un taux d'occupation inferieur a 100%. Il peut etre exprime en pourcentage (ex. 60%, 80%) ou en heures hebdomadaires. Meme les contrats a 90% sont consideres comme du temps partiel.",
+ answer: "En Suisse, le temps partiel désigne tout contrat avec un taux d'occupation inférieur à 100%. Il peut être exprimé en pourcentage (ex. 60%, 80%) ou en heures hebdomadaires. Même les contrats à 90% sont considérés comme du temps partiel.",
  },
  {
- question: "Un frontalier peut-il travailler a temps partiel avec un permis G ?",
- answer: "Oui, le permis G autorise egalement les contrats a temps partiel. L'essentiel est que la relation de travail soit reguliere et declaree. Le statut a temps partiel n'affecte pas la validite du permis.",
+ question: "Un frontalier peut-il travailler à temps partiel avec un permis G ?",
+ answer: "Oui, le permis G autorise également les contrats à temps partiel. L'essentiel est que la relation de travail soit régulière et déclarée. Le statut à temps partiel n'affecte pas la validité du permis.",
  },
  {
- question: "Comment les offres a temps partiel sont-elles identifiees ?",
- answer: "Notre systeme identifie les offres a temps partiel en analysant le titre, le type de contrat et le taux d'occupation indique dans l'annonce. Les postes avec un taux entre 1% et 99% sont automatiquement classes comme temps partiel.",
+ question: "Comment les offres à temps partiel sont-elles identifiées ?",
+ answer: "Notre système identifie les offres à temps partiel en analysant le titre, le type de contrat et le taux d'occupation indiqué dans l'annonce. Les postes avec un taux entre 1% et 99% sont automatiquement classés comme temps partiel.",
  },
  ],
  },

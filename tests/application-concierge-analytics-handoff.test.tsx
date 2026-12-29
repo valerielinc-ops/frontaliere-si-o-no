@@ -198,6 +198,9 @@ describe('real concierge analytics acknowledgement before Stripe navigation', ()
     });
     render(<ApplicationConciergePortal serviceId="service-test" authUser={owner} />);
     await vi.waitFor(() => expect(mocks.checkout).toHaveBeenCalledOnce());
+    // Checkout and SDK initialization are independent async paths: on a loaded
+    // machine the API started first and the batch was still empty at 4 seconds.
+    await vi.waitFor(() => expect(queued).toHaveLength(2));
     await act(async () => { await vi.advanceTimersByTimeAsync(apiStartedAt + 4000 - Date.now()); });
     expect(sent).toEqual([]);
     await act(async () => { finishCheckout(stripeResult); });

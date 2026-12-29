@@ -328,6 +328,15 @@ function sourcePostingKey(url) {
 const sourcePostingSlugRepairs = new Map(SLUG_REGISTRY_CORRECTIONS.flatMap((correction) =>
   correction.sourcePosting ? [[sourcePostingKey(correction.sourcePosting.url), correction]] : []));
 
+/** Return the registry correction attested for this exact source posting. */
+export function sourcePostingSlugCorrection(job) {
+  if (!job?.url) return null;
+  const correction = sourcePostingSlugRepairs.get(sourcePostingKey(job.url));
+  if (!correction?.sourcePosting ||
+      String(job.canton || '').toUpperCase() !== correction.sourcePosting.canton) return null;
+  return correction;
+}
+
 /**
  * Repair only the attested job; never bank a different posting's slugs as
  * its aliases. Also runs after the three-way commit union, which preserves
@@ -335,10 +344,6 @@ const sourcePostingSlugRepairs = new Map(SLUG_REGISTRY_CORRECTIONS.flatMap((corr
  * @param {Record<string, any>} job
  */
 export function repairSourcePostingSlugOwnership(job) {
-  if (!job?.url) return false;
-  const correction = sourcePostingSlugRepairs.get(sourcePostingKey(job.url));
-  if (!correction?.sourcePosting ||
-      String(job.canton || '').toUpperCase() !== correction.sourcePosting.canton) return false;
-
-  return applyAttestedSlugOwnershipCorrection(job, correction);
+  const correction = sourcePostingSlugCorrection(job);
+  return correction ? applyAttestedSlugOwnershipCorrection(job, correction) : false;
 }

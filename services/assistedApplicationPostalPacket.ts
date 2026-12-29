@@ -35,16 +35,16 @@ const LOCAL_INDEX_COPY = {
     signedOriginalNote: 'printable copy included; keep and attach the original separately if the posting requires digital signature verification',
   },
   de: {
-    title: 'Verzeichnis der Dateien auf diesem Geraet - DIESE SEITE NICHT VERSENDEN',
-    merged: 'Die unten aufgefuehrten Dateien wurden lokal im Browser in dieses PDF eingefuegt.',
-    signature: 'Druckbare Kopien digital signierter PDFs sind enthalten, die digitale Signatur bleibt jedoch nicht erhalten. Bewahre das Original auf und beachte die Ausschreibung, falls eine digitale Pruefung erforderlich ist.',
-    signedOriginalNote: 'druckbare Kopie enthalten; Original separat aufbewahren und beilegen, falls die Ausschreibung eine digitale Signaturpruefung verlangt',
+    title: 'Verzeichnis der Dateien auf diesem Gerät - DIESE SEITE NICHT VERSENDEN',
+    merged: 'Die unten aufgeführten Dateien wurden lokal im Browser in dieses PDF eingefügt.',
+    signature: 'Druckbare Kopien digital signierter PDFs sind enthalten, die digitale Signatur bleibt jedoch nicht erhalten. Bewahre das Original auf und beachte die Ausschreibung, falls eine digitale Prüfung erforderlich ist.',
+    signedOriginalNote: 'druckbare Kopie enthalten; Original separat aufbewahren und beilegen, falls die Ausschreibung eine digitale Signaturprüfung verlangt',
   },
   fr: {
     title: 'Index des fichiers ajoutes sur cet appareil - NE PAS ENVOYER CETTE PAGE',
-    merged: 'Les fichiers listes ci-dessous ont ete fusionnes dans ce PDF localement dans votre navigateur.',
-    signature: 'Les copies imprimables des PDF signes numeriquement sont incluses, mais la signature numerique n’est pas conservee. Gardez l’original et suivez l’annonce si une verification numerique est requise.',
-    signedOriginalNote: 'copie imprimable incluse ; conservez et joignez separement l’original si l’annonce exige la verification de la signature numerique',
+    merged: 'Les fichiers listés ci-dessous ont été fusionnés dans ce PDF localement dans votre navigateur.',
+    signature: 'Les copies imprimables des PDF signés numériquement sont incluses, mais la signature numérique n’est pas conservée. Gardez l’original et suivez l’annonce si une vérification numérique est requise.',
+    signedOriginalNote: 'copie imprimable incluse ; conservez et joignez séparément l’original si l’annonce exige la vérification de la signature numérique',
   },
 } as const;
 

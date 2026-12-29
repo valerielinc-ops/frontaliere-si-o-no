@@ -141,6 +141,17 @@ describe('one company-slug normalisation (#5012, Non-Negotiable #6)', () => {
     expect(scoreJobForAlert(unrelatedJob, profile)).toBe(0);
   });
 
+  it.each([
+    ['raiffeisen-schweiz', 'Raiffeisen'],
+    ['lonza-ag', 'Lonza'],
+    ['pwc-schweiz', 'PwC Switzerland'],
+  ])('matches a follow saved as %s before the employer pages were joined', (storedKey, company) => {
+    // The stored key is never rewritten: the sender folds it when it matches.
+    const profile = buildAlertProfile({ specificCompanyKey: storedKey });
+    const job = { company, companyKey: '', title: 'Role', titleByLocale: {}, description: '' };
+    expect(scoreJobForAlert(job, profile)).toBeGreaterThan(0);
+  });
+
   it('never promotes a shared crawler key to a pinned employer identity', () => {
     const pinnedKey = canonicalCompanyProfileSlug('Acme International');
     const profile = buildAlertProfile({ specificCompanyKey: pinnedKey });

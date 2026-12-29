@@ -145,8 +145,10 @@ import { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { EDITORIAL_TEAM_ID, ORGANIZATION_LD } from './seo/organizationLd';
 import { withoutShardArticleNodes } from './seo/blogArticleRuntimeLd';
 import { BORDER_MUNICIPALITY_COUNT } from './borderMunicipalityCount';
+import { isServedStaticPage } from './servedStaticPage';
 import {
  headlineYear,
+ isItalianEvergreenArticlePath,
  serpYearForTitle,
  seoEntryForTariffYear,
  usesFullHeadlineMetadata,
@@ -357,7 +359,7 @@ function localizedJobKeywords(locale: Locale, title: string, company: string, lo
  const baseByLocale: Record<Locale, string> = {
  it: 'lavoro ticino, offerte lavoro frontalieri, lavoro svizzera frontalieri, impiego ticino, carriera svizzera',
  en: 'jobs ticino, cross-border jobs switzerland italy, job offers ticino, work in ticino',
- de: 'jobs tessin, stellenangebote grenzgaenger, arbeit im tessin, stellen schweiz italien',
+ de: 'jobs tessin, stellenangebote grenzgänger, arbeit im tessin, stellen schweiz italien',
  fr: 'emplois tessin, offres frontaliers, travail tessin, emploi suisse italie',
  };
  return `${role}, ${org}, ${loc}, ${baseByLocale[locale]}`;
@@ -737,7 +739,7 @@ export function getSerpIntentLabel(path: string, locale: Locale): string | null 
  pension: 'cross-border pension',
  },
  de: {
- over20: 'ueber 20km',
+ over20: 'über 20km',
  within20: 'innerhalb 20km',
  exchange: 'CHF EUR wechsel',
  pension: 'grenzgaenger rente',
@@ -1536,7 +1538,7 @@ function buildBreadcrumbs(section: string, route: AppRoute, locale: Locale, blog
  ];
 
  if (route.activeTab === 'blog') {
- const blogLabel = ({ it: 'Articoli Frontaliere', en: 'Frontier Articles', de: 'Grenzgaenger Artikel', fr: 'Articles Frontaliers' } as Record<Locale, string>)[locale] ?? 'Articoli Frontaliere';
+ const blogLabel = ({ it: 'Articoli Frontaliere', en: 'Frontier Articles', de: 'Artikel für Grenzgänger', fr: 'Articles Frontaliers' } as Record<Locale, string>)[locale] ?? 'Articoli Frontaliere';
  const blogPath = buildPath({ activeTab: 'blog' }, locale);
  crumbs.push({ name: blogLabel, path: blogPath });
 
@@ -1866,7 +1868,10 @@ export async function updateMetaTags(section: string): Promise<void> {
  // hydration. Preserve the server-rendered head while its SEO content is in
  // the document; this also covers direct visits to static landings whose
  // route-specific slug is not represented in AppRoute.
- if (route.staticOverlay && document.querySelector('main.seo-static-content')) {
+ const servedEvergreenArticle = isItalianEvergreenArticlePath(pathnameSnapshot)
+  && isServedStaticPage(pathnameSnapshot)
+  && document.querySelector('link[rel="canonical"]')?.getAttribute('href') === BASE_URL + pathnameSnapshot;
+ if (servedEvergreenArticle || (route.staticOverlay && document.querySelector('main.seo-static-content'))) {
   if (document.documentElement.lang !== pathLocale) {
    document.documentElement.lang = pathLocale;
   }
@@ -2108,7 +2113,7 @@ export async function updateMetaTags(section: string): Promise<void> {
  const metaKeywords = jobSeo
  ? jobSeo.keywords
  : (isBlogArticle && locale !== 'it' && hasLocalizedTitle)
- ? `${metaOgTitle}, ${locale === 'fr' ? 'travailleurs frontaliers tessin, salaire net suisse, impots frontalier, cout de la vie lugano' : locale === 'de' ? 'grenzgaenger tessin, nettolohn schweiz, steuern grenzgaenger, lebenshaltungskosten lugano' : 'cross-border workers ticino, swiss net salary, cross-border taxes, cost of living lugano'}`
+ ? `${metaOgTitle}, ${locale === 'fr' ? 'travailleurs frontaliers tessin, salaire net suisse, impôts frontalier, coût de la vie lugano' : locale === 'de' ? 'grenzgänger tessin, nettolohn schweiz, steuern grenzgänger, lebenshaltungskosten lugano' : 'cross-border workers ticino, swiss net salary, cross-border taxes, cost of living lugano'}`
  : localizedSeoContent.keywords;
 
  lastSerpExposureContext = {

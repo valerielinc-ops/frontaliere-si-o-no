@@ -35,6 +35,8 @@ import { isStealthBrowser, launchStealthOrChromium } from './lib/stealth-browser
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
+import { withoutForeignLanguageSlots } from './lib/source-locale-slots.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -187,7 +189,9 @@ function buildJob(role) {
   const localized = buildGolineLocalizedContent(role);
   const slug = localized.it.slug;
   return {
-    title: localized.it.title,
+    // The page is in English: title and description are the ones of `sourceLang`.
+    // With the Italian text here the locale hardening copied it over the English slot.
+    title: localized.en.title,
     slug,
     url: CAREERS_URL,
     applyUrl: role.applyUrl,
@@ -208,7 +212,7 @@ function buildJob(role) {
     employmentType: 'full-time',
     contractType: 'full-time',
     validThrough: '',
-    description: localized.it.description,
+    description: localized.en.description,
     titleByLocale: {
       it: localized.it.title,
       en: localized.en.title,
@@ -236,7 +240,7 @@ function mergeJobs(discoveredJobs) {
   const targetExisting = existing.filter(isTargetJob);
   const beforeSnapshot = snapshotJobSlugs(targetExisting);
 
-  const mergedTarget = mergePreserveLocaleData(targetExisting, discoveredJobs);
+  const mergedTarget = mergePreserveLocaleData(targetExisting.map((job) => withoutForeignLanguageSlots(job)), discoveredJobs);
   const allJobs = [...nonTargetJobs, ...mergedTarget];
   writeJson(DATA_JOBS, allJobs);
   writeJson(PUBLIC_JOBS, allJobs);
@@ -352,4 +356,8 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((err) => exitCrawlerOnError(err, 'GOLINE'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => exitCrawlerOnError(err, 'GOLINE'));
+}
+
+export { buildJob };

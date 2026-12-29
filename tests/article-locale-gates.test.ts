@@ -33,6 +33,9 @@ import {
 } from '../scripts/lib/article-factuality-gates.mjs';
 
 const codes = (issues: any[]) => issues.map((i) => i.code);
+const repeatedTextEndingInPeriod = (length: number, character: string) => (
+  `${character.repeat(length - 1)}.`
+);
 
 describe('canonicalNumeric', () => {
   // The corpus mixes conventions INSIDE a locale — translations routinely keep
@@ -453,6 +456,60 @@ describe('runFactualityGates on a translation', () => {
     });
     expect(result.issues).toEqual([]);
     expect(result.passed).toBe(true);
+  });
+
+  it('uses the character fallback only above 400 reference characters', () => {
+    const result = runFactualityGates({
+      sections: { body1: repeatedTextEndingInPeriod(100, 'b') },
+      locale: 'en',
+      italianSections: { body1: repeatedTextEndingInPeriod(400, 'a') },
+    });
+    expect(codes(result.issues)).not.toContain('translation-semantic-truncation');
+  });
+
+  it('accepts a present section at exactly 45% of the Italian character length', () => {
+    const result = runFactualityGates({
+      sections: { body1: repeatedTextEndingInPeriod(189, 'b') },
+      locale: 'en',
+      italianSections: { body1: repeatedTextEndingInPeriod(420, 'a') },
+    });
+    expect(codes(result.issues)).not.toContain('translation-semantic-truncation');
+  });
+
+  it('blocks a present section under 45% when the Italian body exceeds 400 characters', () => {
+    const result = runFactualityGates({
+      sections: { body1: repeatedTextEndingInPeriod(188, 'b') },
+      locale: 'en',
+      italianSections: { body1: repeatedTextEndingInPeriod(420, 'a') },
+    });
+    const truncation = result.blocking.find((finding: any) => (
+      finding.code === 'translation-semantic-truncation'
+    ));
+    expect(truncation?.severity).toBe('critical');
+    expect(truncation?.rule).toBe('character-ratio');
+  });
+
+  it('keeps the existing word-ratio check for longer translations', () => {
+    const italian = Array.from({ length: 50 }, () => 'origine').join(' ');
+    const english = `${Array.from({ length: 30 }, () => 'translation').join(' ')}.`;
+    const result = runFactualityGates({
+      sections: { body1: english },
+      locale: 'en',
+      italianSections: { body1: italian },
+    });
+    const truncation = result.issues.find((finding: any) => (
+      finding.code === 'translation-semantic-truncation'
+    ));
+    expect(truncation?.rule).toBe('word-ratio');
+  });
+
+  it('keeps absent sections on the existing missing-section check', () => {
+    const result = runFactualityGates({
+      sections: {},
+      locale: 'en',
+      italianSections: { body1: repeatedTextEndingInPeriod(420, 'a') },
+    });
+    expect(codes(result.blocking)).toContain('translation-section-missing');
   });
 
   it('skips the Italian-only gates on a translation', () => {

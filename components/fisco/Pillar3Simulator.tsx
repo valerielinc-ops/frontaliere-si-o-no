@@ -1,5 +1,5 @@
 import React, { useState, useMemo, Suspense } from 'react';
-import { Shield, TrendingUp, Calculator, Info, AlertCircle, Landmark, PiggyBank, Percent, Clock, Star, Building, Banknote, BarChart3, CheckCircle2, XCircle } from 'lucide-react';
+import { Shield, TrendingUp, Calculator, Info, AlertCircle, Landmark, PiggyBank, Percent, Clock, Building, Banknote, BarChart3, CheckCircle2, XCircle } from 'lucide-react';
 import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
@@ -24,6 +24,13 @@ interface Pillar3Inputs {
 // Massimali 3a dal dataset ufficiale (services/pensionParameters.ts).
 const MAX_3A_2026 = PILLAR_3A_MAX_WITH_LPP_CHF; // Max per dipendenti con 2° pilastro
 const MAX_3A_NO_LPP = PILLAR_3A_MAX_WITHOUT_LPP_CHF; // Max per autonomi senza 2° pilastro
+
+/** Costs read on each provider's own page on 2026-12-29 (see `pillar3.costsNote`). */
+const PROVIDER_COSTS = [
+  { name: 'VIAC', url: 'https://viac.ch/en/pillar-3a/', costKey: 'pillar3.cost.viac' },
+  { name: 'finpension', url: 'https://finpension.ch/en/3a/', costKey: 'pillar3.cost.finpension' },
+  { name: 'frankly (ZKB)', url: 'https://www.frankly.ch/en/home.html', costKey: 'pillar3.cost.frankly' },
+] as const;
 
 const Pillar3Simulator: React.FC = () => {
  const { t } = useTranslation();
@@ -414,66 +421,28 @@ const Pillar3Simulator: React.FC = () => {
  </div>
  </div>
 
- {/* Provider comparison table */}
+ {/* Stated costs, provider by provider */}
  <div className="mt-6 overflow-x-auto">
- <h4 className="font-bold text-strong mb-3 flex items-center gap-2">
- <Star size={16} className="text-warning" />
- {t('pillar3.topProviders')}
- </h4>
- <table className="w-full text-sm">
- <thead>
- <tr className="border-b-2 border-edge">
- <th className="text-left py-2 text-subtle">{t('pillar3.provider')}</th>
- <th className="text-center py-2 text-subtle">{t('pillar3.type')}</th>
- <th className="text-center py-2 text-subtle">{t('pillar3.costs')}</th>
- <th className="text-center py-2 text-subtle">{t('pillar3.historicalReturn')}</th>
- <th className="text-center py-2 text-subtle">{t('pillar3.minInvestment')}</th>
- <th className="text-center py-2 text-subtle">{t('pillar3.rating')}</th>
- </tr>
- </thead>
- <tbody className="text-body">
- <tr className="border-b border-edge">
- <td className="py-2.5 font-bold">VIAC</td>
- <td className="text-center py-2.5">{t('pillar3.indexFunds')}</td>
- <td className="text-center py-2.5 font-bold text-success">0.44%</td>
- <td className="text-center py-2.5">~4-6%</td>
- <td className="text-center py-2.5">CHF 0</td>
- <td className="text-center py-2.5">⭐⭐⭐⭐⭐</td>
- </tr>
- <tr className="border-b border-edge">
- <td className="py-2.5 font-bold">finpension</td>
- <td className="text-center py-2.5">{t('pillar3.indexFunds')}</td>
- <td className="text-center py-2.5 font-bold text-success">0.39%</td>
- <td className="text-center py-2.5">~4-6%</td>
- <td className="text-center py-2.5">CHF 0</td>
- <td className="text-center py-2.5">⭐⭐⭐⭐⭐</td>
- </tr>
- <tr className="border-b border-edge">
- <td className="py-2.5 font-bold">frankly (ZKB)</td>
- <td className="text-center py-2.5">{t('pillar3.mixedFunds')}</td>
- <td className="text-center py-2.5">0.45%</td>
- <td className="text-center py-2.5">~3-5%</td>
- <td className="text-center py-2.5">CHF 0</td>
- <td className="text-center py-2.5">⭐⭐⭐⭐</td>
- </tr>
- <tr className="border-b border-edge">
- <td className="py-2.5 font-bold">Selma Finance</td>
- <td className="text-center py-2.5">Robo-advisor</td>
- <td className="text-center py-2.5">0.68%</td>
- <td className="text-center py-2.5">~3-5%</td>
- <td className="text-center py-2.5">CHF 2'000</td>
- <td className="text-center py-2.5">⭐⭐⭐⭐</td>
- </tr>
- <tr>
- <td className="py-2.5 font-bold">Banca tradizionale</td>
- <td className="text-center py-2.5">{t('pillar3.savingsAccount')}</td>
- <td className="text-center py-2.5 text-danger">0.00%</td>
- <td className="text-center py-2.5">~0.5-1%</td>
- <td className="text-center py-2.5">CHF 0</td>
- <td className="text-center py-2.5">⭐⭐</td>
- </tr>
- </tbody>
- </table>
+   <h4 className="font-bold text-strong mb-3">{t('pillar3.topProviders')}</h4>
+   <table className="w-full text-sm">
+     <thead>
+       <tr className="border-b-2 border-edge">
+         <th className="text-left py-2 text-subtle">{t('pillar3.provider')}</th>
+         <th className="text-left py-2 text-subtle">{t('pillar3.costs')}</th>
+       </tr>
+     </thead>
+     <tbody className="text-body">
+       {PROVIDER_COSTS.map((provider) => (
+         <tr key={provider.name} className="border-b border-edge">
+           <td className="py-2.5 pr-3 font-bold">
+             <a href={provider.url} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">{provider.name}</a>
+           </td>
+           <td className="py-2.5">{t(provider.costKey)}</td>
+         </tr>
+       ))}
+     </tbody>
+   </table>
+   <p className="mt-2 text-xs text-muted">{t('pillar3.costsNote')}</p>
  </div>
 
  <div className="mt-4 p-4 bg-success-subtle rounded-xl border border-success-border">

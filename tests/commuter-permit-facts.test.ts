@@ -1,3 +1,4 @@
+import { G_PERMIT_APPLICATION_TICINO } from '../services/crossBorderEmploymentFacts';
 import { aggregateCityJobs, _resetCityJobsAggregateCache } from '../build-plugins/cityJobsAggregate';
 import { aggregateHealthFacilityJobs, _resetHealthFacilityJobsAggregateCache } from '../build-plugins/healthFacilitiesJobsAggregate';
 import { aggregateNursingJobs, _resetNursingJobsAggregateCache } from '../build-plugins/nursingJobsAggregate';
@@ -32,6 +33,13 @@ describe('permit information in job landing pages', () => {
     it(`qualifies Ticino fees and links the cantonal source (${locale})`, () => {
       const html = renderJobBoardCommuterContext({ locale, location: 'Ticino', omitCommute: true });
       expect(html).toContain('CHF 75');
+      expect(html.split(G_PERMIT_APPLICATION_TICINO[locale])).toHaveLength(2);
+      expect(renderJobBoardCommuterContext({
+        locale, location: 'Lugano', cantonDisplay: 'Ticino', omitCommute: true,
+      })).toContain(G_PERMIT_APPLICATION_TICINO[locale]);
+      expect(renderJobBoardCommuterContext({
+        locale, location: 'Brig', cantonDisplay: 'Valais', omitCommute: true,
+      })).not.toContain(G_PERMIT_APPLICATION_TICINO[locale]);
       expect(html).toContain('A1');
       expect(html).toMatch(/49[,.]9%/);
       expect(html).toContain('href="https://www.bsv.admin.ch/it/telelavoro"');

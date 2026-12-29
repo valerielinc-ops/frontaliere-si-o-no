@@ -10,6 +10,7 @@ import { readExpiredSlice } from './lib/expired-jobs-archive.mjs';
 import recovery from '../data/seco-jobroom-recovery-2026-12-04.json' with { type: 'json' };
 import {
   fetchAllSecoJobroomJobs,
+  resyncStoredSecoLanguages,
   validateReconciledSecoSnapshot,
   isSecoJobroomJob,
   isTrustedDomain,
@@ -33,6 +34,7 @@ runStandardCrawlerPipeline({
   validateAuthoritativeSnapshot: validateReconciledSecoSnapshot,
   isCompanyJob: isSecoJobroomJob,
   isTrustedDomain,
+  prepareExistingJobs: resyncStoredSecoLanguages,
   defaultSourceLang: 'de',
 }).catch((err) => {
   console.error(`❌ ${SECO_JOBROOM_COMPANY_NAME} crawler failed: ${err?.message || err}`);

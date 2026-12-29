@@ -1,7 +1,7 @@
 {
   "key": "artificialy",
   "label": "Artificialy",
-  "generatedAt": "2026-12-28T22:48:07.335Z",
+  "generatedAt": "2026-12-29T10:25:21.824Z",
   "total": 7,
   "discovered": 4,
   "parsed": 4,
@@ -130,16 +130,18 @@
   "jazzHrRetirementEvidence": [],
   "abortKind": null,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 6,
-  "durationMs": 60805,
-  "avgDurationMs": 60805,
+  "unchangedCount": 7,
+  "durationMs": 53077,
+  "avgDurationMs": 53077,
   "durationHistory": [
-    60805
+    53077
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "artificialy-jazzhr-6b1fd525a068ad73",
       "title": "Administrative & Accounting Specialist",
@@ -170,7 +172,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-28T22:48:06.136Z",
+      "crawledAt": "2026-12-29T10:25:20.612Z",
       "companyRegisteredAddress": {
         "status": "matched",
         "source": "zefix-lindas",
@@ -196,10 +198,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "artificialy-jazzhr-6cd7ee2f758dd03c",
       "title": "Chief Financial Officer",
@@ -230,7 +229,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-28T22:48:06.136Z",
+      "crawledAt": "2026-12-29T10:25:20.612Z",
       "companyRegisteredAddress": {
         "status": "matched",
         "source": "zefix-lindas",
@@ -551,5 +550,5 @@
       }
     }
   ],
-  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
+  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
 }

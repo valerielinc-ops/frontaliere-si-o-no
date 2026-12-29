@@ -25,6 +25,8 @@ import { buildCanonicalJobDetailPath, type CanonicalJobDetailJob } from './share
 export type JobRecencyVariant = 'last-3-days' | 'since-yesterday';
 
 export interface RecencyJobLink {
+  alt?: RecencyCompactJobLink['alt'];
+  nofollow?: boolean;
   id?: string;
   slug?: string;
   category?: string;
@@ -98,6 +100,11 @@ export interface JobRecencyLandingModel {
    * feeds `datePosted`, `totalJobs`, the title/description counts or JSON-LD.
    */
   addedJobs: RecencyCompactJobLink[];
+  /**
+   * The part of the same 72-hour list whose workplace is outside `scopeCanton`.
+   * Kept apart so that a reader of the Ticino page meets the Ticino rows first.
+   */
+  addedOtherCantonJobs: RecencyCompactJobLink[];
   /**
    * Window jobs of OTHER cantons than the one the hub is about (only when the
    * builder got `scopeCanton`). They are not part of `totalJobs`, the title,
@@ -563,6 +570,9 @@ export function buildJobRecencyLandingModel(options: {
   scopeCanton?: string;
   /** Cap of `otherCantonJobs`. Default 0 = none. */
   maxOtherCantonJobs?: number;
+  /** Budget consumed by the original compact rows in their rendered section order. */
+  maxLanguageLinks?: number;
+  isStaffingAgency?: (company: string) => boolean;
 }): JobRecencyLandingModel {
   const { locale, variant } = options;
   const copy = COPY[variant][locale];
@@ -587,11 +597,11 @@ export function buildJobRecencyLandingModel(options: {
     }
     return href;
   };
-  const compactLinkFor = (job: JobLike): RecencyCompactJobLink => {
+  const compactLinkFor = (job: JobLike, includeLinkAttributes = true): RecencyCompactJobLink => {
     const j = job as Record<string, unknown>;
     const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
-    const alt = options.altHrefsFor?.(job);
-    const nofollow = options.isNofollow?.(job);
+    const alt = includeLinkAttributes ? options.altHrefsFor?.(job) : undefined;
+    const nofollow = includeLinkAttributes && options.isNofollow?.(job);
     return {
       title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
       company: normalizeSpace(j.company),
@@ -619,10 +629,97 @@ export function buildJobRecencyLandingModel(options: {
     seenHrefs.add(href);
     return true;
   });
-  const sorted = sortedAll.slice(0, maxJobs);
+  const visibleJobs = sortedAll.slice(0, maxLinkedJobs);
   const count = sortedAll.length;
 
-  const jobs: RecencyJobLink[] = sorted.map((job) => {
+  // Assign the experiment's link attributes in the original presentation
+  // order, before a posting can move between cards and compact rows.
+  let remainingLanguageLinks = options.maxLanguageLinks ?? Infinity;
+  const budgetRow = (row: RecencyCompactJobLink): RecencyCompactJobLink => {
+    if (!row.alt?.length) return row;
+    const alt = row.alt.slice(0, remainingLanguageLinks);
+    remainingLanguageLinks -= alt.length;
+    if (alt.length === row.alt.length) return row;
+    const capped = { ...row };
+    if (alt.length) capped.alt = alt;
+    else delete capped.alt;
+    return capped;
+  };
+  const originalCompactRows = new Map(visibleJobs.slice(maxJobs).map((job) => {
+    const row = budgetRow(compactLinkFor(job));
+    return [row.href, row] as const;
+  }));
+  const linkAttributes = (href: string) => {
+    const row = originalCompactRows.get(href);
+    return {
+      ...(row?.alt ? { alt: row.alt } : {}),
+      ...(row?.nofollow ? { nofollow: true } : {}),
+    };
+  };
+
+  // "Recently added to the site": decided on `firstSeenAt` ALONE, after (and
+  // disjoint from) the freshness-by-reported-date lists. Admission gate and
+  // URL dedupe are the same as above, so it only links canonical, indexable
+  // pages and never repeats a URL the hub already shows.
+  const maxAddedJobs = Math.max(0, options.maxAddedJobs ?? 0);
+  const addedJobs: RecencyCompactJobLink[] = [];
+  const addedOtherCantonJobs: RecencyCompactJobLink[] = [];
+  // Fail closed: without an admission gate nothing proves a candidate is a
+  // canonical, indexable page, so the section stays empty.
+  if (maxAddedJobs > 0 && options.isLinkable) {
+    const nowMs = now.getTime();
+    const linkedHrefs = new Set<string>(visibleJobs.map((job) => hrefFor(job)));
+    const candidates: Array<{ job: JobLike; ms: number; href: string }> = [];
+    for (const job of options.jobs as ReadonlyArray<JobLike>) {
+      const iso = newJobFirstSeenIso(job, nowMs);
+      if (!iso) continue;
+      const href = hrefFor(job);
+      if (linkedHrefs.has(href)) continue;
+      if (!options.isLinkable(job as Record<string, unknown>, href)) continue;
+      candidates.push({ job, ms: Date.parse(iso), href });
+    }
+    // Newest first; equal moments fall back to the canonical URL so the page
+    // is deterministic whatever the dataset order.
+    candidates.sort((a, b) => b.ms - a.ms || a.href.localeCompare(b.href));
+    for (const { job, href } of candidates) {
+      if (addedJobs.length + addedOtherCantonJobs.length >= maxAddedJobs) break;
+      if (linkedHrefs.has(href)) continue;
+      linkedHrefs.add(href);
+      // One newest-first pass over both lists: cap and language links stay as they were.
+      (inScope(job) ? addedJobs : addedOtherCantonJobs).push(budgetRow(compactLinkFor(job)));
+    }
+  }
+
+  // Other cantons of the same window: separate link-only list, after the
+  // scoped lists and disjoint from them (same admission gate, one link per URL).
+  const maxOtherCantonJobs = scopeMembers ? Math.max(0, options.maxOtherCantonJobs ?? 0) : 0;
+  const otherCantonJobs: RecencyCompactJobLink[] = [];
+  if (maxOtherCantonJobs > 0) {
+    const others = sortByFreshness(
+      windowAdmitted.filter((job) => !inScope(job as JobLike)) as JobLike[],
+      now,
+    );
+    for (const job of others) {
+      if (otherCantonJobs.length >= maxOtherCantonJobs) break;
+      const href = hrefFor(job);
+      if (seenHrefs.has(href)) continue;
+      seenHrefs.add(href);
+      otherCantonJobs.push(budgetRow(compactLinkFor(job)));
+    }
+  }
+
+  const isStaffingAgency = options.isStaffingAgency;
+  if (variant === 'last-3-days' && isStaffingAgency) {
+    const ranked = visibleJobs.map((job) => ({
+      job,
+      day: Math.floor((getJobFreshnessDate(job, now)?.getTime() ?? 0) / 86_400_000),
+      agency: Number(isStaffingAgency(normalizeSpace(job.company))),
+    }));
+    ranked.sort((a, b) => b.day - a.day || a.agency - b.agency);
+    visibleJobs.splice(0, visibleJobs.length, ...ranked.map(({ job }) => job));
+  }
+
+  const jobs: RecencyJobLink[] = visibleJobs.slice(0, maxJobs).map((job) => {
     const j = job as Record<string, unknown>;
     const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
     const localized = String(titleByLocale[locale] || j.title || 'Offerta lavoro');
@@ -636,6 +733,7 @@ export function buildJobRecencyLandingModel(options: {
       company: normalizeSpace(j.company),
       location: normalizeSpace(j.location),
       href,
+      ...linkAttributes(href),
       datePosted: posted ? posted.toISOString() : undefined,
       postingDateSource: typeof job.postingDateSource === 'string' ? job.postingDateSource : undefined,
       titleByLocale: titleByLocaleTyped,
@@ -656,56 +754,9 @@ export function buildJobRecencyLandingModel(options: {
     };
   });
 
-  const moreJobs: RecencyCompactJobLink[] = sortedAll.slice(maxJobs, maxLinkedJobs).map(compactLinkFor);
-
-  // "Recently added to the site": decided on `firstSeenAt` ALONE, after (and
-  // disjoint from) the freshness-by-reported-date lists. Admission gate and
-  // URL dedupe are the same as above, so it only links canonical, indexable
-  // pages and never repeats a URL the hub already shows.
-  const maxAddedJobs = Math.max(0, options.maxAddedJobs ?? 0);
-  const addedJobs: RecencyCompactJobLink[] = [];
-  // Fail closed: without an admission gate nothing proves a candidate is a
-  // canonical, indexable page, so the section stays empty.
-  if (maxAddedJobs > 0 && options.isLinkable) {
-    const nowMs = now.getTime();
-    const linkedHrefs = new Set<string>([...sorted, ...sortedAll.slice(maxJobs, maxLinkedJobs)].map((job) => hrefFor(job)));
-    const candidates: Array<{ job: JobLike; ms: number; href: string }> = [];
-    for (const job of options.jobs as ReadonlyArray<JobLike>) {
-      const iso = newJobFirstSeenIso(job, nowMs);
-      if (!iso) continue;
-      const href = hrefFor(job);
-      if (linkedHrefs.has(href)) continue;
-      if (!options.isLinkable(job as Record<string, unknown>, href)) continue;
-      candidates.push({ job, ms: Date.parse(iso), href });
-    }
-    // Newest first; equal moments fall back to the canonical URL so the page
-    // is deterministic whatever the dataset order.
-    candidates.sort((a, b) => b.ms - a.ms || a.href.localeCompare(b.href));
-    for (const { job, href } of candidates) {
-      if (addedJobs.length >= maxAddedJobs) break;
-      if (linkedHrefs.has(href)) continue;
-      linkedHrefs.add(href);
-      addedJobs.push(compactLinkFor(job));
-    }
-  }
-
-  // Other cantons of the same window: separate link-only list, after the
-  // scoped lists and disjoint from them (same admission gate, one link per URL).
-  const maxOtherCantonJobs = scopeMembers ? Math.max(0, options.maxOtherCantonJobs ?? 0) : 0;
-  const otherCantonJobs: RecencyCompactJobLink[] = [];
-  if (maxOtherCantonJobs > 0) {
-    const others = sortByFreshness(
-      windowAdmitted.filter((job) => !inScope(job as JobLike)) as JobLike[],
-      now,
-    );
-    for (const job of others) {
-      if (otherCantonJobs.length >= maxOtherCantonJobs) break;
-      const href = hrefFor(job);
-      if (seenHrefs.has(href)) continue;
-      seenHrefs.add(href);
-      otherCantonJobs.push(compactLinkFor(job));
-    }
-  }
+  const moreJobs = visibleJobs.slice(maxJobs).map((job) =>
+    originalCompactRows.get(hrefFor(job)) ?? compactLinkFor(job, false),
+  );
 
   const sisterSlug = JOB_RECENCY_LANDING_SLUGS[otherVariant(variant)][locale];
   const sisterLinkHref = buildRecencyHref(baseUrl, options.localePrefix, options.sectionSlug, sisterSlug);
@@ -743,6 +794,7 @@ export function buildJobRecencyLandingModel(options: {
     jobs,
     moreJobs,
     addedJobs,
+    addedOtherCantonJobs,
     otherCantonJobs,
     faq: copy.faq,
   };

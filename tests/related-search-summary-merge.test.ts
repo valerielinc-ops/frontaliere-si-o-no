@@ -1,6 +1,13 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-
-import { mergeRelatedSearchSummaryPartials, parseSummaryScope } from '../build-plugins/relatedSearchClustersPlugin';
+import {
+  loadRelatedSearchClusterSummary,
+  mergeRelatedSearchSummaryPartials,
+  parseSummaryScope,
+  relatedSearchJobInventoryDigest,
+} from '../build-plugins/relatedSearchClustersPlugin';
 
 /**
  * Il summary parallelo (un processo per locale) deve ricomporsi byte per byte
@@ -14,17 +21,19 @@ describe('mergeRelatedSearchSummaryPartials', () => {
   const skip = new Set(['it::b', 'de::a']);
 
   const sequential = {
-    version: 2 as const,
+    version: 3 as const,
     candidateCount: keys.length,
     jobCount: 99,
+    jobInventoryDigest: 'test-inventory',
     entries: keys.filter((k) => !skip.has(k)).map((k, i) => entry(k, i)),
     skippedKeys: keys.filter((k) => skip.has(k)),
   };
   const index = (k: string) => keys.indexOf(k);
   const partialFor = (locale: string) => ({
-    version: 2 as const,
+    version: 3 as const,
     candidateCount: keys.length,
     jobCount: 99,
+    jobInventoryDigest: 'test-inventory',
     entries: sequential.entries.filter((e) => e.key.startsWith(`${locale}::`)).map((e) => ({ index: index(e.key), entry: e })),
     skipped: sequential.skippedKeys.filter((k) => k.startsWith(`${locale}::`)).map((k) => ({ index: index(k), key: k })),
   });
@@ -54,6 +63,8 @@ describe('mergeRelatedSearchSummaryPartials', () => {
     const a = partialFor('it');
     const b = { ...partialFor('en'), jobCount: 100 };
     expect(() => mergeRelatedSearchSummaryPartials([a, b])).toThrow(/different inputs/);
+    expect(() => mergeRelatedSearchSummaryPartials([a, { ...partialFor('en'), jobInventoryDigest: 'different' }]))
+      .toThrow(/different inputs/);
     expect(() => mergeRelatedSearchSummaryPartials([])).toThrow();
   });
 });
@@ -65,5 +76,44 @@ describe('parseSummaryScope', () => {
     expect([...(parseSummaryScope('de, it') as Set<string>)].sort()).toEqual(['de', 'it']);
     expect(() => parseSummaryScope('xx')).toThrow(/unsupported/);
     expect(() => parseSummaryScope('it,xx')).toThrow(/unsupported/);
+  });
+});
+
+describe('serialized summary inventory binding', () => {
+  const candidate = { locale: 'en' as const, slug: 'search-radiology-specialist-in-breast-imaging', jobCount: 1, editorialCollision: null };
+  const jobs = [{ id: 'a', title: 'Radiology specialist' }, { id: 'b', title: 'Doctor' }];
+  const entry = {
+    key: 'en::search-radiology-specialist-in-breast-imaging', keyword: 'Radiology specialist', city: null,
+    matchingJobCount: 1, floorFillJobCount: 0, floorFillMatchIndexes: [0], legacyCantonGroup: 'TI',
+  };
+  const summary = {
+    version: 3, candidateCount: 1, jobCount: jobs.length,
+    jobInventoryDigest: relatedSearchJobInventoryDigest(jobs), entries: [entry], skippedKeys: [],
+  };
+
+  function load(value: unknown, inventory = jobs, candidates = [candidate]) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'related-search-summary-'));
+    try {
+      fs.mkdirSync(path.join(root, 'data'));
+      fs.writeFileSync(path.join(root, 'data', 'related-search-clusters-summary.json'), JSON.stringify(value));
+      return loadRelatedSearchClusterSummary(root, candidates, inventory);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  it('falls back to exact matching for reordered or changed jobs at the same count', () => {
+    expect(load(summary)?.get(entry.key)).toEqual(entry);
+    expect(load(summary, [...jobs].reverse())).toBeNull();
+    expect(load(summary, [{ ...jobs[0], title: 'Unrelated role' }, jobs[1]])).toBeNull();
+    expect(load({ ...summary, version: 2 })).toBeNull();
+  });
+
+  it('rejects truthy malformed indexes on any entry', () => {
+    const unrelated = { ...candidate, slug: 'search-doctor' };
+    const malformed = { ...entry, floorFillMatchIndexes: '0' };
+    expect(load({ ...summary, entries: [{ ...malformed, key: 'en::search-doctor' }] }, jobs, [unrelated])).toBeNull();
+    expect(load({ ...summary, entries: [{ ...malformed, matchingJobCount: 5 }] })).toBeNull();
+    expect(load({ ...summary, entries: [malformed] })).toBeNull();
   });
 });

@@ -154,17 +154,17 @@ type FaqEntry = { q: string; a: string };
  * (employer, city, or editorial topic) instead.
  */
 const CROSS_BORDER_FISCAL_CONTEXT: Record<CantonSeoLocale, string> = {
-  "it": "Il regime dei vecchi frontalieri dell’articolo 9 mantiene l’imposizione esclusiva in Svizzera sul salario interessato, senza scadenza automatica nel 2033 o 2034. Occorre avere lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e soddisfare i requisiti, fra cui il comune nella fascia di confine e il rientro in linea di principio quotidiano. Per i nuovi frontalieri fiscali la ritenuta svizzera è pari all’80% dell’aliquota ordinaria e l’Italia applica la propria imposizione con credito per l’imposta svizzera. Il 2033 è l’ultimo anno fiscale della compensazione del 40% versata dalla Svizzera all’Italia, non una scadenza dello status individuale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf",
-  "en": "Article 9 preserves exclusive Swiss taxation of the covered salary for old cross-border workers, with no automatic expiry in 2033 or 2034. Eligibility requires qualifying cross-border employment in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023 and the applicable conditions, including residence in a border-zone municipality and return home in principle daily. New fiscal cross-border workers pay Swiss withholding at 80% of the ordinary rate and Italian tax with a credit for Swiss tax. The 40% compensation paid by Switzerland to Italy ends with tax year 2033; this is not an expiry of individual tax status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf",
-  "de": "Artikel 9 erhält die ausschliessliche Schweizer Besteuerung des erfassten Lohns für alte Grenzgänger ohne automatisches Ende 2033 oder 2034. Voraussetzung ist eine steuerlich anerkannte Grenzgängertätigkeit im Tessin, in Graubünden oder im Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 sowie die einschlägigen Bedingungen, darunter Wohnsitz in einer Grenzgemeinde und grundsätzlich tägliche Heimkehr. Neue steuerliche Grenzgänger zahlen Schweizer Quellensteuer zu 80% des ordentlichen Tarifs und italienische Steuer mit Anrechnung der Schweizer Steuer. Der Ausgleich von 40% an Italien endet mit dem Steuerjahr 2033, nicht der individuelle Steuerstatus. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf",
-  "fr": "L’article 9 maintient l’imposition exclusivement suisse du salaire concerné des anciens frontaliers, sans échéance automatique en 2033 ou 2034. Il faut avoir exercé une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023 et remplir les conditions applicables, notamment la résidence dans une commune de la zone frontalière et le retour en principe quotidien. Les nouveaux frontaliers fiscaux paient l’impôt suisse à 80% du taux ordinaire et l’impôt italien avec crédit pour l’impôt suisse. La compensation de 40% versée à l’Italie prend fin après l’année fiscale 2033, sans extinction du statut fiscal individuel. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+  "it": "Il regime dei vecchi frontalieri dell’articolo 9 mantiene l’imposizione esclusiva in Svizzera sul salario interessato, senza scadenza automatica nel 2033 o 2034. Occorre avere lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e soddisfare i requisiti, fra cui il comune nella fascia di confine e il rientro in linea di principio quotidiano. Per i nuovi frontalieri fiscali la ritenuta svizzera è pari all’80% dell’aliquota ordinaria e l’Italia applica la propria imposizione con credito per l’imposta svizzera. Il 2033 è l’ultimo anno fiscale della compensazione del 40% versata dalla Svizzera all’Italia, non una scadenza dello status individuale. [Fonte: AFC](https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf).",
+  "en": "Article 9 preserves exclusive Swiss taxation of the covered salary for old cross-border workers, with no automatic expiry in 2033 or 2034. Eligibility requires qualifying cross-border employment in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023 and the applicable conditions, including residence in a border-zone municipality and return home in principle daily. New fiscal cross-border workers pay Swiss withholding at 80% of the ordinary rate and Italian tax with a credit for Swiss tax. The 40% compensation paid by Switzerland to Italy ends with tax year 2033; this is not an expiry of individual tax status. [Source: Federal Tax Administration](https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf).",
+  "de": "Artikel 9 erhält die ausschliessliche Schweizer Besteuerung des erfassten Lohns für alte Grenzgänger ohne automatisches Ende 2033 oder 2034. Voraussetzung ist eine steuerlich anerkannte Grenzgängertätigkeit im Tessin, in Graubünden oder im Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 sowie die einschlägigen Bedingungen, darunter Wohnsitz in einer Grenzgemeinde und grundsätzlich tägliche Heimkehr. Neue steuerliche Grenzgänger zahlen Schweizer Quellensteuer zu 80% des ordentlichen Tarifs und italienische Steuer mit Anrechnung der Schweizer Steuer. Der Ausgleich von 40% an Italien endet mit dem Steuerjahr 2033, nicht der individuelle Steuerstatus. [Quelle: ESTV](https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf).",
+  "fr": "L’article 9 maintient l’imposition exclusivement suisse du salaire concerné des anciens frontaliers, sans échéance automatique en 2033 ou 2034. Il faut avoir exercé une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023 et remplir les conditions applicables, notamment la résidence dans une commune de la zone frontalière et le retour en principe quotidien. Les nouveaux frontaliers fiscaux paient l’impôt suisse à 80% du taux ordinaire et l’impôt italien avec crédit pour l’impôt suisse. La compensation de 40% versée à l’Italie prend fin après l’année fiscale 2033, sans extinction du statut fiscal individuel. [Source : AFC](https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf)."
 };
 
 const EU_EFTA_PERMIT_CONTEXT: Record<CantonSeoLocale, string> = {
-  "it": "Il permesso G UE/AELS riguarda chi risiede nell’UE/AELS, lavora in Svizzera e torna al domicilio estero almeno ogni settimana. Le zone di frontiera per questa autorizzazione sono abolite: il requisito fiscale dei 20 km è distinto. https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri",
-  "en": "The EU/EFTA G permit covers residents of the EU/EFTA working in Switzerland who return to their foreign home at least weekly. Border zones for this permit have been abolished; the fiscal 20 km condition is separate. https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters",
-  "de": "Die G-Bewilligung EU/EFTA betrifft Personen mit Wohnsitz in der EU/EFTA, die in der Schweiz arbeiten und mindestens wöchentlich heimkehren. Grenzzonen für diese Bewilligung sind aufgehoben; die steuerliche 20-km-Regel ist davon getrennt. https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung",
-  "fr": "Le permis G UE/AELE concerne les résidents de l’UE/AELE travaillant en Suisse et rentrant au domicile étranger au moins chaque semaine. Les zones frontalières pour ce permis sont abolies ; la condition fiscale des 20 km est distincte. https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere"
+  "it": "Il permesso G UE/AELS riguarda chi risiede nell’UE/AELS, lavora in Svizzera e torna al domicilio estero almeno ogni settimana. Le zone di frontiera per questa autorizzazione sono abolite: il requisito fiscale dei 20 km è distinto. [Fonte: SEM](https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri).",
+  "en": "The EU/EFTA G permit covers residents of the EU/EFTA working in Switzerland who return to their foreign home at least weekly. Border zones for this permit have been abolished; the fiscal 20 km condition is separate. [Source: SEM](https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters).",
+  "de": "Die G-Bewilligung EU/EFTA betrifft Personen mit Wohnsitz in der EU/EFTA, die in der Schweiz arbeiten und mindestens wöchentlich heimkehren. Grenzzonen für diese Bewilligung sind aufgehoben; die steuerliche 20-km-Regel ist davon getrennt. [Quelle: SEM](https://www.sem.admin.ch/de/ausweis-g-eu-efta-grenzgaengerbewilligung).",
+  "fr": "Le permis G UE/AELE concerne les résidents de l’UE/AELE travaillant en Suisse et rentrant au domicile étranger au moins chaque semaine. Les zones frontalières pour ce permis sont abolies ; la condition fiscale des 20 km est distincte. [Source : SEM](https://www.sem.admin.ch/fr/permis-g-ue-aele-autorisation-frontaliere)."
 };
 
 const CANTON_TELEWORK_FACTS: Record<CantonSeoLocale, string> = {
@@ -189,10 +189,10 @@ const CANTON_RECOGNITION_FACTS: Record<CantonSeoLocale, string> = {
 };
 
 const CANTON_SALARY_METHOD: Record<CantonSeoLocale, string> = {
-  "it": "Per confrontare un’offerta svizzera con una italiana parti dal lordo contrattuale, dal grado di occupazione e dalle mensilità effettive. Servono età, situazione familiare, residenza, luogo di lavoro, regime fiscale verificato e trattenute previdenziali applicabili. Aggiungi eventuale imposizione italiana con credito ammesso, cambio CHF/EUR, premi sanitari e costi documentati di viaggio o alloggio. Confronta importi riferiti allo stesso periodo e grado di lavoro: il solo nome del cantone non determina un netto tipico. Il simulatore fornisce una stima in base agli input, da confrontare con il cedolino e le istruzioni delle autorità.",
-  "en": "To compare a Swiss and an Italian offer, start with contractual gross pay, workload and actual salary instalments. The calculation needs age, family circumstances, residence, workplace, verified tax status and applicable pension deductions. Include any Italian tax with the permitted credit, CHF/EUR conversion, health premiums and documented travel or accommodation costs. Compare the same period and workload: a canton name alone does not determine typical net pay. The calculator provides an input-based estimate to check against the payslip and official guidance.",
-  "de": "Vergleichen Sie ein Schweizer und ein italienisches Angebot anhand des vertraglichen Bruttolohns, des Pensums und der tatsächlichen Lohnzahlungen. Benötigt werden Alter, Familiensituation, Wohnsitz, Arbeitsort, überprüfter Steuerstatus und anwendbare Vorsorgeabzüge. Berücksichtigen Sie italienische Steuern mit zulässiger Anrechnung, CHF/EUR-Wechselkurs, Krankenversicherungsprämien und belegte Reise- oder Unterkunftskosten. Zeitraum und Pensum müssen vergleichbar sein; der Kantonsname allein ergibt keinen typischen Nettolohn. Der Rechner liefert eine Schätzung anhand der Eingaben, die mit Lohnabrechnung und amtlichen Vorgaben abzugleichen ist.",
-  "fr": "Pour comparer une offre suisse et une offre italienne, partez du brut contractuel, du taux d’activité et des mensualités réellement prévues. Le calcul nécessite âge, situation familiale, domicile, lieu de travail, statut fiscal vérifié et cotisations de prévoyance applicables. Ajoutez l’éventuelle imposition italienne avec le crédit admis, le change CHF/EUR, les primes maladie et les frais documentés de transport ou logement. Comparez une même période et un même taux d’activité : le nom du canton ne détermine pas un net typique. Le simulateur donne une estimation selon les paramètres, à confronter au bulletin de salaire et aux instructions officielles."
+  "it": "Per confrontare un’offerta svizzera con una italiana parti dallo stipendio lordo scritto nel contratto, dalla percentuale di lavoro e dal numero di mensilità. Per arrivare al netto servono anche età, situazione familiare, comune di residenza, luogo di lavoro, regime fiscale e trattenute della cassa pensioni. Se paghi le imposte anche in Italia, conta il credito per quelle svizzere. Aggiungi il cambio CHF/EUR, la cassa malati e le spese di viaggio o di alloggio. Il nome del cantone, da solo, non dice quanto ti resta. Il simulatore dà una stima con i dati che inserisci: confrontala con il foglio paga e con le indicazioni delle autorità.",
+  "en": "To compare a Swiss offer with an Italian one, start from the gross salary in the contract, the workload and the number of monthly payments. To work out the net you also need your age, family situation, municipality of residence, workplace, tax status and pension-fund deductions. If you also pay tax in Italy, count the credit for Swiss tax. Add the CHF/EUR exchange rate, health insurance and travel or accommodation costs. The name of the canton alone does not tell you how much you keep. The calculator gives an estimate from the details you enter: check it against your payslip and the authorities’ guidance.",
+  "de": "Wenn Sie ein Schweizer Angebot mit einem italienischen vergleichen, gehen Sie vom Bruttolohn im Vertrag, vom Pensum und von der Zahl der Monatslöhne aus. Für den Nettolohn brauchen Sie ausserdem Alter, Familiensituation, Wohngemeinde, Arbeitsort, Steuerstatus und die Abzüge der Pensionskasse. Zahlen Sie auch in Italien Steuern, zählt die Anrechnung der Schweizer Steuer. Rechnen Sie Wechselkurs CHF/EUR, Krankenkasse und Kosten für Fahrt oder Unterkunft dazu. Der Kantonsname allein sagt nicht, wie viel Ihnen bleibt. Der Rechner liefert eine Schätzung mit Ihren Angaben: Vergleichen Sie sie mit der Lohnabrechnung und den Vorgaben der Behörden.",
+  "fr": "Pour comparer une offre suisse à une offre italienne, partez du salaire brut inscrit dans le contrat, du taux d’activité et du nombre de salaires mensuels. Pour arriver au net, il faut aussi l’âge, la situation familiale, la commune de domicile, le lieu de travail, le statut fiscal et les retenues de la caisse de pension. Si vous payez aussi l’impôt en Italie, comptez le crédit pour l’impôt suisse. Ajoutez le change CHF/EUR, l’assurance maladie et les frais de trajet ou de logement. Le nom du canton ne dit pas, à lui seul, combien il vous reste. Le simulateur donne une estimation avec les données que vous saisissez : comparez-la au bulletin de salaire et aux indications des autorités."
 };
 
 const CANTON_COMMUTE_METHOD: Record<CantonSeoLocale, string> = {
@@ -202,8 +202,31 @@ const CANTON_COMMUTE_METHOD: Record<CantonSeoLocale, string> = {
   "fr": "Évaluez le trajet domicile–travail selon les horaires réels : dernier train, solution en cas de retard, stationnement, péages et devis de logement éventuel. Comparez des frais documentés sur une même période. Le retour hebdomadaire du permis G diffère du retour en principe quotidien du statut fiscal ; un week-end par mois ne remplit pas une obligation hebdomadaire."
 };
 
-function teleworkFacts(locale: CantonSeoLocale): string {
+/** Tax and social-security rules on telework, as HTML with its BSV sources. */
+export function teleworkFacts(locale: CantonSeoLocale): string {
   return `${esc(CANTON_TELEWORK_FACTS[locale])} <a href="https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0">BSV</a>; <a href="https://www.bsv.admin.ch/it/telelavoro">BSV: A1</a>.`; // locale-segment-ok: fixed verified external authority URL, not a site locale route
+}
+
+// Nursing diplomas have their own authority; same facts and source as the
+// Ticino nursing guide (nursingLandingsCopy.ts).
+const NURSE_RECOGNITION_FACTS: Record<CantonSeoLocale, string> = {
+  it: 'Per i diplomi di infermiere decide la Croce Rossa Svizzera (CRS), per conto della Confederazione. Si comincia dal PreCheck online, gratuito, con risposta entro quattro settimane. Quando la domanda è completa la prima decisione arriva entro quattro mesi; se la CRS chiede misure di compensazione, i tempi si allungano.',
+  en: 'Nursing diplomas are recognised by the Swiss Red Cross (SRC) on behalf of the Confederation. You start with the free online PreCheck, answered within four weeks. Once the application is complete, the first decision follows within four months; if the SRC asks for compensation measures, it takes longer.',
+  de: 'Für Pflegediplome ist das Schweizerische Rote Kreuz (SRK) im Auftrag des Bundes zuständig. Am Anfang steht der kostenlose Online-PreCheck mit Antwort innert vier Wochen. Ist das Gesuch vollständig, folgt der erste Entscheid innert vier Monaten; verlangt das SRK Ausgleichsmassnahmen, dauert es länger.',
+  fr: 'Pour les diplômes infirmiers, c’est la Croix-Rouge suisse (CRS) qui décide, sur mandat de la Confédération. On commence par le PreCheck en ligne, gratuit, avec une réponse sous quatre semaines. Une fois la demande complète, la première décision arrive dans les quatre mois ; si la CRS exige des mesures de compensation, c’est plus long.',
+};
+
+// locale-segment-ok: fixed verified external authority URLs, not site locale routes
+const NURSE_RECOGNITION_SOURCE: Record<CantonSeoLocale, { label: string; href: string }> = {
+  it: { label: 'Croce Rossa Svizzera', href: 'https://www.redcross.ch/it/la-nostra-offerta/professioni-sanitarie-riconoscimento-e-registrazione/riconoscimento-dei-diplomi-esteri' }, // locale-segment-ok: external
+  en: { label: 'Swiss Red Cross', href: 'https://www.redcross.ch/en/our-services/healthcare-professions-recognition-and-registration/recognition-of-foreign-qualifications' }, // locale-segment-ok: external
+  de: { label: 'Schweizerisches Rotes Kreuz', href: 'https://www.redcross.ch/de/unser-angebot/gesundheitsberufe-anerkennung-und-registrierung/anerkennung-auslaendischer-diplome' }, // locale-segment-ok: external
+  fr: { label: 'Croix-Rouge suisse', href: 'https://www.redcross.ch/fr/notre-offre/professions-de-la-sante-reconnaissance-et-enregistrement/reconnaissance-de-diplomes-etrangers' }, // locale-segment-ok: external
+};
+
+function nurseRecognitionFacts(locale: CantonSeoLocale): string {
+  const source = NURSE_RECOGNITION_SOURCE[locale];
+  return `${esc(NURSE_RECOGNITION_FACTS[locale])} <a href="${source.href}">${esc(source.label)}</a>.`
 }
 
 function recognitionFacts(locale: CantonSeoLocale): string {
@@ -216,23 +239,23 @@ const FOURTH_FAQ: Record<
 > = {
   it: {
     'company-landing': (canton, entity) => ({
-      q: `Come faccio a candidarmi direttamente a ${entity || 'questo datore di lavoro'} nel Canton ${canton}?`,
-      a: `Le offerte di ${entity || 'questo datore di lavoro'} elencate qui rimandano al canale di candidatura ufficiale dell'azienda (portale carriera diretto, non un form terzo), così la candidatura arriva senza intermediazione. Prima di candidarti verifica che l'annuncio sia ancora attivo (aggiorniamo ogni giorno) e prepara un CV in formato svizzero: ${entity || "l'azienda"} nel Canton ${canton} valuta evidenze quantificate più del titolo di studio da solo. Se non trovi un ruolo aperto in linea con il tuo profilo, una candidatura spontanea al reparto HR resta comunque efficace per le aziende con più posizioni attive contemporaneamente.`,
+      q: `Come mi candido a ${entity || 'questo datore di lavoro'} nel Canton ${canton}?`,
+      a: `Apri un annuncio di ${entity || 'questo datore di lavoro'} e usa il collegamento per candidarti: porta alla pagina dove il posto è pubblicato. Prima controlla che l'annuncio sia ancora aperto e prepara i documenti nella lingua del testo. Se nel Canton ${canton} non trovi un posto adatto, guarda sul sito ${entity ? `di ${entity}` : 'del datore di lavoro'} se sono accettate candidature spontanee.`,
     }),
     'city-landing': (canton, entity) => ({
-      q: `Perché cercare lavoro specificamente ${entity ? `a ${entity}` : cantonPlacePhrase(canton, 'it')} invece che nell'intero Canton ${canton}?`,
-      a: `Restringere la ricerca ${entity ? `a ${entity}` : cantonPlacePhrase(canton, 'it')} ha senso quando il tempo di pendolarismo è il vincolo principale: la sede esatta del datore, non solo il canton, determina l'orario reale porta-a-porta. Le offerte qui aggregate indicano sempre il comune di lavoro, non solo il canton, così puoi scartare a colpo d'occhio le posizioni fuori dalla tua zona di pendolarismo sostenibile e concentrare il CV sulle aziende davvero raggiungibili da ${entity || canton}.`,
+      q: `Conviene cercare solo ${entity ? `a ${entity}` : cantonPlacePhrase(canton, 'it')} o in tutto il Canton ${canton}?`,
+      a: `Parti dal tragitto: conta quanto impieghi da casa a ${entity || canton} negli orari del turno, non solo la distanza. Se il viaggio è sostenibile, guarda anche i comuni vicini, dove un posto adatto può essere a pochi minuti in più. Se invece hai orari rigidi o usi i mezzi pubblici, resta sulla zona che riesci a raggiungere ogni giorno.`,
     }),
     'editorial-today': (canton) => ({
-      q: `Con che frequenza si aggiornano le offerte pubblicate "oggi" nel Canton ${canton}?`,
-      a: `Il crawler dedicato scansiona le fonti aziendali e le bacheche cantonali ogni giorno; una nuova offerta compare in questa pagina dopo la prima raccolta che la trova. La data mostrata è sempre quella di pubblicazione del datore, mai la data di scansione — se vedi un annuncio datato oggi puoi candidarti sapendo di essere tra i primi a vederlo, un vantaggio reale per i ruoli con alto volume di candidature.`,
+      q: `Con che frequenza si aggiornano gli annunci nel Canton ${canton}?`,
+      a: `Rileggiamo le fonti ogni giorno. Un annuncio nuovo compare in questa pagina quando ripubblichiamo il sito. La data accanto all'annuncio è quella di pubblicazione indicata alla fonte, non quella in cui lo abbiamo trovato noi.`,
     }),
     'editorial-nursing': (canton) => ({
-      q: `Quanto dura davvero il riconoscimento del titolo per infermieri nel Canton ${canton}?`,
-      a: recognitionFacts('it'),
+      q: `Quanto dura il riconoscimento del titolo per infermieri nel Canton ${canton}?`,
+      a: nurseRecognitionFacts('it'),
     }),
     'editorial-clinics': (canton) => ({
-      q: `Conviene candidarsi a una clinica pubblica (EOC/cantonale) o privata nel Canton ${canton}?`,
+      q: `Meglio candidarsi a un ospedale pubblico o a una clinica privata nel Canton ${canton}?`,
       a: "Confronta contratto collettivo applicabile, scala salariale, turni e condizioni della singola struttura. Per il riconoscimento del titolo conta la professione esercitata, non la sola distinzione pubblico/privato." + ` <a href="https://www.recognition.swiss/en/">recognition.swiss</a>.`, // locale-segment-ok: fixed verified external recognition portal, independent of site locale
     }),
     'editorial-part-time': (canton) => ({
@@ -242,23 +265,23 @@ const FOURTH_FAQ: Record<
   },
   en: {
     'company-landing': (canton, entity) => ({
-      q: `How do I apply directly to ${entity || 'this employer'} in Canton ${canton}?`,
-      a: `Listings from ${entity || 'this employer'} here link to the company's official application channel — a direct careers-portal link, not a third-party form — so your application reaches HR without intermediaries. Before applying, check the listing is still live (we update every day) and prepare a Swiss-format CV: ${entity || 'the employer'} in Canton ${canton} weighs quantified evidence more than the diploma alone. If nothing open matches your profile, a speculative application to the HR department still works well for employers running several open roles at once.`,
+      q: `How do I apply to ${entity || 'this employer'} in Canton ${canton}?`,
+      a: `Open a listing from ${entity || 'this employer'} and use the link to apply: it takes you to the page where the job is published. First check that the listing is still open and prepare your documents in the language of the text. If you find nothing suitable in Canton ${canton}, look on ${entity ? `the ${entity} website` : "the employer's website"} to see whether speculative applications are accepted.`,
     }),
     'city-landing': (canton, entity) => ({
-      q: `Why search specifically in ${entity || canton} instead of the whole Canton ${canton}?`,
-      a: `Narrowing the search to ${entity || canton} matters when commute time is the binding constraint: the employer's exact municipality, not just the canton, sets the real door-to-door schedule. Every listing here states the work municipality, not only the canton, so you can filter out roles outside your sustainable commute zone at a glance and focus applications on employers actually reachable from ${entity || canton}.`,
+      q: `Should I search only in ${entity || canton} or across Canton ${canton}?`,
+      a: `Start from the journey: count how long it takes from home to ${entity || canton} at the hours of your shift, not just the distance. If the trip is manageable, look at the neighbouring municipalities too, where a suitable job may be only a few minutes further. If your hours are fixed or you use public transport, stay within the area you can reach every day.`,
     }),
     'editorial-today': (canton) => ({
-      q: `How often do "today" listings in Canton ${canton} actually refresh?`,
-      a: `The dedicated crawler scans employer sources and cantonal job boards every day; a new opening appears on this page after the first collection that finds it. The date shown is always the employer's publication date, never the crawl timestamp — if you see a listing dated today, you're among the first applicants, a real edge for high-volume roles.`,
+      q: `How often are the listings in Canton ${canton} updated?`,
+      a: `We read the sources again every day. A new listing appears on this page when we republish the site. The date next to a listing is the publication date given by the source, not the day we found it.`,
     }),
     'editorial-nursing': (canton) => ({
       q: `How long does qualification recognition take for nurses in Canton ${canton}?`,
-      a: recognitionFacts('en'),
+      a: nurseRecognitionFacts('en'),
     }),
     'editorial-clinics': (canton) => ({
-      q: `Is a public (cantonal/EOC-style) or private clinic the better target in Canton ${canton}?`,
+      q: `Is a public hospital or a private clinic the better choice in Canton ${canton}?`,
       a: "Compare the applicable collective agreement, salary scale, shifts and conditions of each employer. Qualification recognition depends on the profession practised, not simply whether the employer is public or private." + ` <a href="https://www.recognition.swiss/en/">recognition.swiss</a>.`, // locale-segment-ok: fixed verified external recognition portal, independent of site locale
     }),
     'editorial-part-time': (canton) => ({
@@ -268,23 +291,23 @@ const FOURTH_FAQ: Record<
   },
   de: {
     'company-landing': (canton, entity) => ({
-      q: `Wie bewerbe ich mich direkt bei ${entity || 'diesem Arbeitgeber'} im Kanton ${canton}?`,
-      a: `Die hier gelisteten Stellen von ${entity || 'diesem Arbeitgeber'} verlinken auf den offiziellen Bewerbungskanal des Unternehmens — direkt zum Karriereportal, nicht zu einem Drittanbieter-Formular — sodass Ihre Bewerbung ohne Umwege ankommt. Prüfen Sie vor der Bewerbung, ob das Inserat noch aktiv ist (wir aktualisieren täglich), und bereiten Sie einen Lebenslauf im Schweizer Format vor: ${entity || 'der Arbeitgeber'} im Kanton ${canton} gewichtet quantifizierte Nachweise stärker als den Abschluss allein. Passt keine offene Stelle zu Ihrem Profil, funktioniert eine Initiativbewerbung an die HR-Abteilung bei Arbeitgebern mit mehreren gleichzeitig offenen Stellen weiterhin gut.`,
+      q: `Wie bewerbe ich mich bei ${entity || 'diesem Arbeitgeber'} im Kanton ${canton}?`,
+      a: `Öffnen Sie ein Inserat von ${entity || 'diesem Arbeitgeber'} und nutzen Sie den Link zur Bewerbung: Er führt zur Seite, auf der die Stelle ausgeschrieben ist. Prüfen Sie zuerst, ob das Inserat noch offen ist, und bereiten Sie die Unterlagen in der Sprache des Textes vor. Finden Sie im Kanton ${canton} nichts Passendes, schauen Sie auf der Website ${entity ? `von ${entity}` : 'des Arbeitgebers'}, ob Initiativbewerbungen angenommen werden.`,
     }),
     'city-landing': (canton, entity) => ({
-      q: `Warum gezielt ${entity ? `in ${entity}` : cantonPlacePhrase(canton, 'de')} statt im gesamten Kanton ${canton} suchen?`,
-      a: `Die Suche auf ${entity || canton} einzugrenzen lohnt sich, wenn die Pendelzeit die entscheidende Grenze ist: Die genaue Gemeinde des Arbeitgebers, nicht nur der Kanton, bestimmt den realen Tür-zu-Tür-Fahrplan. Jede Stelle hier nennt die Arbeitsgemeinde, nicht nur den Kanton, sodass Sie Positionen ausserhalb Ihrer tragbaren Pendelzone auf einen Blick ausschliessen und sich auf tatsächlich von ${entity || canton} aus erreichbare Arbeitgeber konzentrieren können.`,
+      q: `Soll ich nur ${entity ? `in ${entity}` : cantonPlacePhrase(canton, 'de')} oder im ganzen Kanton ${canton} suchen?`,
+      a: `Beginnen Sie beim Arbeitsweg: Entscheidend ist, wie lange Sie von zu Hause nach ${entity || canton} zu den Schichtzeiten brauchen, nicht nur die Distanz. Ist der Weg machbar, schauen Sie auch in den Nachbargemeinden, wo eine passende Stelle nur wenige Minuten weiter liegen kann. Haben Sie feste Zeiten oder nutzen Sie den öffentlichen Verkehr, bleiben Sie in dem Gebiet, das Sie jeden Tag erreichen.`,
     }),
     'editorial-today': (canton) => ({
-      q: `Wie oft werden "heute"-Stellen im Kanton ${canton} tatsächlich aktualisiert?`,
-      a: `Der dedizierte Crawler durchsucht Arbeitgeberquellen und kantonale Stellenportale täglich; eine neue Stelle erscheint auf dieser Seite nach dem ersten Durchlauf, der sie findet. Das angezeigte Datum ist immer das Veröffentlichungsdatum des Arbeitgebers, nie der Crawl-Zeitstempel — bei einem heute datierten Inserat gehören Sie zu den ersten Bewerbern, ein echter Vorteil bei Rollen mit hohem Bewerbungsvolumen.`,
+      q: `Wie oft werden die Inserate im Kanton ${canton} aktualisiert?`,
+      a: `Wir lesen die Quellen jeden Tag neu. Ein neues Inserat erscheint auf dieser Seite, wenn wir die Website neu veröffentlichen. Das Datum beim Inserat ist das Publikationsdatum der Quelle, nicht der Tag, an dem wir es gefunden haben.`,
     }),
     'editorial-nursing': (canton) => ({
-      q: `Wie lange dauert die Anerkennung des Abschlusses für Pflegefachkräfte im Kanton ${canton} wirklich?`,
-      a: recognitionFacts('de'),
+      q: `Wie lange dauert die Anerkennung des Abschlusses für Pflegefachpersonen im Kanton ${canton}?`,
+      a: nurseRecognitionFacts('de'),
     }),
     'editorial-clinics': (canton) => ({
-      q: `Öffentliche (kantonale/EOC-artige) oder private Klinik im Kanton ${canton} — was ist die bessere Wahl?`,
+      q: `Öffentliches Spital oder Privatklinik im Kanton ${canton}: Was ist die bessere Wahl?`,
       a: "Vergleichen Sie anwendbaren Gesamtarbeitsvertrag, Lohnskala, Schichten und Bedingungen des einzelnen Arbeitgebers. Die Anerkennung hängt vom ausgeübten Beruf ab, nicht allein vom öffentlichen oder privaten Arbeitgeber." + ` <a href="https://www.recognition.swiss/en/">recognition.swiss</a>.`, // locale-segment-ok: fixed verified external recognition portal, independent of site locale
     }),
     'editorial-part-time': (canton) => ({
@@ -294,23 +317,23 @@ const FOURTH_FAQ: Record<
   },
   fr: {
     'company-landing': (canton, entity) => ({
-      q: `Comment postuler directement chez ${entity || 'cet employeur'} ${cantonPlacePhrase(canton, 'fr')} ?`,
-      a: `Les offres de ${entity || 'cet employeur'} listées ici renvoient vers le canal de candidature officiel de l'entreprise — un lien direct vers le portail carrière, pas un formulaire tiers — pour que votre candidature arrive sans intermédiaire. Avant de postuler, vérifiez que l'annonce est toujours active (nous actualisons chaque jour) et préparez un CV au format suisse : ${entity || "l'employeur"} ${cantonPlacePhrase(canton, 'fr')} valorise les preuves quantifiées plus que le diplôme seul. Si aucun poste ouvert ne correspond à votre profil, une candidature spontanée au service RH reste efficace pour les employeurs avec plusieurs postes ouverts simultanément.`,
+      q: `Comment postuler chez ${entity || 'cet employeur'} ${cantonPlacePhrase(canton, 'fr')} ?`,
+      a: `Ouvrez une annonce publiée par ${entity || 'cet employeur'} et utilisez le lien pour postuler : il mène à la page où le poste est publié. Vérifiez d'abord que l'annonce est encore ouverte et préparez vos documents dans la langue du texte. Si vous ne trouvez rien d'adapté ${cantonPlacePhrase(canton, 'fr')}, regardez sur le site ${entity ? `« ${entity} »` : "de l'employeur"} si les candidatures spontanées sont acceptées.`,
     }),
     'city-landing': (canton, entity) => ({
-      q: `Pourquoi cibler spécifiquement ${entity || canton} plutôt que tout ${frenchTheCanton(canton)} ?`,
-      a: `Restreindre la recherche ${entity ? `à ${entity}` : cantonPlacePhrase(canton, 'fr')} a du sens quand le temps de trajet est la contrainte principale : la commune exacte de l'employeur, pas seulement le canton, détermine l'horaire réel porte-à-porte. Chaque offre ici indique la commune de travail, pas seulement le canton, ce qui permet d'écarter en un coup d'œil les postes hors de votre zone de trajet viable et de concentrer vos candidatures sur les employeurs réellement accessibles depuis ${entity || canton}.`,
+      q: `Faut-il chercher seulement ${entity ? `à ${entity}` : cantonPlacePhrase(canton, 'fr')} ou dans tout ${frenchTheCanton(canton)} ?`,
+      a: `Partez du trajet : comptez le temps nécessaire entre votre domicile et ${entity || canton} aux heures de votre service, pas seulement la distance. Si le trajet est supportable, regardez aussi les communes voisines, où un poste adapté peut se trouver à quelques minutes de plus. Si vos horaires sont fixes ou si vous utilisez les transports publics, restez dans la zone que vous pouvez rejoindre chaque jour.`,
     }),
     'editorial-today': (canton) => ({
-      q: `À quelle fréquence les offres « aujourd'hui » du ${frenchCantonNoun(canton)} sont-elles vraiment mises à jour ?`,
-      a: `Le crawler dédié scanne les sources employeurs et les bourses cantonales chaque jour ; une nouvelle offre apparaît sur cette page après la première collecte qui la trouve. La date affichée est toujours celle de publication de l'employeur, jamais l'horodatage du crawl — une annonce datée d'aujourd'hui signifie que vous comptez parmi les premiers candidats, un avantage réel pour les postes à fort volume de candidatures.`,
+      q: `À quelle fréquence les annonces sont-elles mises à jour ${cantonPlacePhrase(canton, 'fr')} ?`,
+      a: `Nous relisons les sources chaque jour. Une nouvelle annonce apparaît sur cette page quand nous republions le site. La date indiquée à côté de l'annonce est la date de publication donnée par la source, pas le jour où nous l'avons trouvée.`,
     }),
     'editorial-nursing': (canton) => ({
-      q: `Combien de temps prend vraiment la reconnaissance du titre pour le personnel infirmier ${cantonPlacePhrase(canton, 'fr')} ?`,
-      a: recognitionFacts('fr'),
+      q: `Combien de temps prend la reconnaissance du diplôme pour le personnel infirmier ${cantonPlacePhrase(canton, 'fr')} ?`,
+      a: nurseRecognitionFacts('fr'),
     }),
     'editorial-clinics': (canton) => ({
-      q: `Clinique publique (type EOC/cantonale) ou privée ${cantonPlacePhrase(canton, 'fr')} — quel est le meilleur choix ?`,
+      q: `Hôpital public ou clinique privée ${cantonPlacePhrase(canton, 'fr')} : que choisir ?`,
       a: "Comparez convention collective applicable, grille salariale, horaires et conditions de chaque établissement. La reconnaissance dépend de la profession exercée, pas simplement du caractère public ou privé de l’employeur." + ` <a href="https://www.recognition.swiss/en/">recognition.swiss</a>.`, // locale-segment-ok: fixed verified external recognition portal, independent of site locale
     }),
     'editorial-part-time': (canton) => ({
@@ -320,35 +343,77 @@ const FOURTH_FAQ: Record<
   },
 };
 
+const COUNT_NUMBER_LOCALE: Record<CantonSeoLocale, string> = { it: 'it-CH', en: 'en-US', de: 'de-CH', fr: 'fr-CH' };
+
+/**
+ * One sentence with the caller's `countHint`, followed by a space, or ''.
+ *
+ * The unit depends on the slot: the employer hubs pass the number of employers
+ * and the sector hub the number of sectors, so a single "N openings" wording
+ * published an employer count as a job count.
+ */
+function countSentence(
+  locale: CantonSeoLocale,
+  slot: CantonSeoSlot,
+  countHint: number | null | undefined,
+  role: string,
+): string {
+  if (countHint == null || countHint <= 0) return '';
+  const n = countHint.toLocaleString(COUNT_NUMBER_LOCALE[locale]);
+  const one = countHint === 1;
+  if (slot === 'sectors-hub') {
+    if (one) return '';
+    return {
+      it: `L'elenco comprende ${n} settori. `,
+      en: `The list has ${n} sectors. `,
+      de: `Die Liste umfasst ${n} Branchen. `,
+      fr: `La liste compte ${n} secteurs. `,
+    }[locale];
+  }
+  if (slot === 'companies-hub') {
+    return {
+      it: one ? "All'ultimo aggiornamento c'era un datore con annunci aperti. " : `All'ultimo aggiornamento i datori con annunci aperti erano ${n}. `,
+      en: one ? 'At the last update there was one employer with open listings. ' : `At the last update there were ${n} employers with open listings. `,
+      de: one ? 'Bei der letzten Aktualisierung gab es einen Arbeitgeber mit offenen Inseraten. ' : `Bei der letzten Aktualisierung gab es ${n} Arbeitgeber mit offenen Inseraten. `,
+      fr: one ? 'Lors de la dernière mise à jour, il y avait un employeur avec des annonces ouvertes. ' : `Lors de la dernière mise à jour, il y avait ${n} employeurs avec des annonces ouvertes. `,
+    }[locale];
+  }
+  const forRole = role
+    ? { it: ` per «${role}»`, en: ` for “${role}”`, de: ` für «${role}»`, fr: ` pour « ${role} »` }[locale]
+    : '';
+  return {
+    it: one ? `All'ultimo aggiornamento c'era un annuncio aperto${forRole}. ` : `All'ultimo aggiornamento gli annunci aperti${forRole} erano ${n}. `,
+    en: one ? `At the last update there was one open listing${forRole}. ` : `At the last update there were ${n} open listings${forRole}. `,
+    de: one ? `Bei der letzten Aktualisierung gab es ein offenes Inserat${forRole}. ` : `Bei der letzten Aktualisierung gab es ${n} offene Inserate${forRole}. `,
+    fr: one ? `Lors de la dernière mise à jour, il y avait une annonce ouverte${forRole}. ` : `Lors de la dernière mise à jour, il y avait ${n} annonces ouvertes${forRole}. `,
+  }[locale];
+}
+
 function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
   const { locale, cantonDisplay, slot, entityName, countHint } = opts;
   const canton = cantonDisplay;
   const entity = entityName?.trim() || '';
-  const countText = (() => {
-    if (countHint == null || countHint <= 0) return '';
-    if (locale === 'it') return `${countHint.toLocaleString('it-CH')} offerte attualmente attive`;
-    if (locale === 'en') return `${countHint.toLocaleString('en-US')} openings currently active`;
-    if (locale === 'de') return `${countHint.toLocaleString('de-CH')} aktive Stellen aktuell`;
-    return `${countHint.toLocaleString('fr-CH')} offres actuellement actives`;
-  })();
+  const count = countSentence(locale, slot, countHint, slot === 'canton-hub' ? entity : '');
+  // EOC is the public hospital group of Ticino only.
+  const isTicino = /^(?:ticino|tessin)$/i.test(canton.trim());
 
   if (locale === 'it') {
     const slotIntro: Record<CantonSeoSlot, string> = {
-      'canton-hub': `Questa pagina aggrega gli annunci attivi nel Canton ${canton} per chi pendola dall'Italia (Permesso G) o vive in Svizzera con Permesso B. ${countText ? `${countText} oggi nel canton ${canton}: ` : ''}sotto il listing trovi metodologia, contesto frontaliere e FAQ specifiche.`,
-      'sectors-hub': `L'indice settoriale del Canton ${canton} raggruppa le offerte in macro-aree (sanità, finanza, IT, ingegneria, ristorazione, edilizia, amministrazione) così la stessa mansione pubblicata con sinonimi diversi finisce nella stessa categoria. Per un frontaliere italiano questo è il filtro più rapido per leggere la dimensione effettiva della domanda nel canton ${canton}.`,
-      'companies-hub': `L'elenco aziende ${canton} mostra i datori con almeno un'offerta attiva oggi, ordinati per numero di posizioni aperte. Per il frontaliere italiano le aziende con delta settimanale positivo sono particolarmente interessanti: ${countText ? `${countText} ` : ''}ricevono CV anche fuori dalle posizioni specifiche e spesso aprono un colloquio esplorativo.`,
-      'company-landing': `Le offerte attive di ${entity || 'questo datore di lavoro'} nel Canton ${canton} vengono aggregate qui da fonti aziendali ufficiali. ${countText ? `${countText} per ${entity || 'l\'azienda'}: ` : ''}l'elenco è aggiornato ogni giorno e indica sede esatta, retribuzione lorda quando dichiarata e canale di candidatura diretto al sito dell'azienda.`,
-      'city-landing': `Le offerte attive ${entity ? `a ${entity}` : cantonPlacePhrase(canton, 'it')} nel Canton ${canton} sono raccolte qui per chi cerca lavoro nella zona di pendolarismo. ${countText ? `${countText}: ` : ''}sotto la lista trovi il contesto Permesso G, il calcolo lordo-netto svizzero e le FAQ tipiche del frontaliere italiano.`,
-      'editorial-today': `Le offerte di lavoro pubblicate oggi nel Canton ${canton} sono raggruppate qui per chi cerca opportunità freschissime. ${countText ? `${countText}: ` : ''}sotto la lista trovi metodologia di pubblicazione, frequenza di aggiornamento e contesto frontaliere.`,
-      'editorial-nursing': `Le offerte per infermieri e personale sanitario nel Canton ${canton} sono raccolte qui da EOC, cliniche private, case anziani e altri datori di lavoro. ${countText ? `${countText} nel settore sanità ${cantonPlacePhrase(canton, 'it')}: ` : ''}sotto la lista trovi normativa di riconoscimento titoli, salari mediani e FAQ Permesso G specifiche per il personale sanitario.`,
-      'editorial-clinics': `Le offerte di cliniche e ospedali nel Canton ${canton} sono raccolte qui — strutture pubbliche (EOC, ospedali cantonali), cliniche private e centri specialistici. ${countText ? `${countText}: ` : ''}sotto la lista trovi metodologia, contesto frontaliere sanità e FAQ sul riconoscimento dei titoli.`,
-      'editorial-part-time': `Le offerte part-time nel Canton ${canton} (gradi 40-80 %) sono raccolte qui per chi cerca un equilibrio tra orario svizzero e tempo di pendolarismo. ${countText ? `${countText}: ` : ''}sotto la lista trovi contesto Permesso G, calcolo netto su gradi parziali e FAQ su fiscalità e previdenza del telelavoro.`,
-      'editorial-intent': `Questa pagina raccoglie gli annunci del Canton ${canton} che corrispondono a un'intenzione di ricerca concreta. ${countText ? `${countText}: ` : ''}usa i requisiti della singola offerta per verificare lingua, esperienza, sede e modalità di candidatura.`,
+      'canton-hub': `Le indicazioni qui sotto valgono per chi cerca lavoro nel Canton ${canton}, sia da frontaliere con il permesso G sia trasferendosi in Svizzera. Spiegano da dove arrivano gli annunci, quali regole valgono per permesso e imposte e come confrontare uno stipendio svizzero con uno italiano. ${count}`,
+      'sectors-hub': `Un settore mette insieme annunci simili anche quando i datori usano titoli diversi per lo stesso lavoro. ${count}Se nel tuo settore trovi pochi annunci nel Canton ${canton}, prova la ricerca per mestiere oppure guarda i cantoni vicini.`,
+      'companies-hub': `L'elenco riporta i datori con almeno un annuncio aperto nel Canton ${canton}. ${count}Molti posti aperti non dicono com'è lavorare in quell'azienda: prima di candidarti apri gli annunci e controlla sede, contratto e lingua richiesta.`,
+      'company-landing': `Qui raccogliamo gli annunci di ${entity || 'questo datore di lavoro'} nel Canton ${canton}. ${count}Per ogni annuncio trovi il luogo di lavoro, lo stipendio quando il datore lo indica e il collegamento per candidarti. Se non vedi annunci aperti, l'azienda può cercare personale in altri cantoni o pubblicare un posto più avanti.`,
+      'city-landing': `Qui raccogliamo gli annunci con sede ${entity ? `a ${entity}, nel Canton ${canton}` : cantonPlacePhrase(canton, 'it')}. ${count}Se pendoli, guarda il comune indicato in ogni annuncio: il posto può trovarsi in un paese vicino e cambiarti il tragitto.`,
+      'editorial-today': `Qui trovi gli annunci più recenti nel Canton ${canton}. ${count}Alcuni datori chiudono l'annuncio appena trovano la persona giusta: se un posto ti interessa, leggi bene i requisiti e non aspettare troppo.`,
+      'editorial-nursing': `Qui trovi gli annunci per infermieri e altro personale sanitario nel Canton ${canton}: ospedali${isTicino ? " come quelli dell'EOC" : ''}, cliniche private, case anziani e altre strutture di cura. ${count}Per esercitare una professione sanitaria regolamentata con un titolo estero serve il riconoscimento: le domande più sotto spiegano a chi rivolgersi.`,
+      'editorial-clinics': `Qui trovi gli annunci di ospedali, cliniche e centri specialistici nel Canton ${canton}. ${count}Contratto collettivo, turni e scala salariale cambiano da una struttura all'altra: chiedili prima di accettare.`,
+      'editorial-part-time': `Qui trovi gli annunci a tempo parziale nel Canton ${canton}. ${count}Lo stipendio indicato può riferirsi al tempo pieno: chiedi sempre per quale percentuale vale. Per un frontaliere la percentuale cambia anche il conto dei giorni di telelavoro, come spiegano le domande più sotto.`,
+      'editorial-intent': `Qui trovi gli annunci del Canton ${canton} che corrispondono a questa ricerca. ${count}In ogni annuncio controlla lingua, esperienza richiesta, sede e modo di candidarsi.`,
     };
     return {
-      blockHeading: slotIntro[slot] ? `Come leggere questa pagina · ${canton}` : 'Contesto frontaliere',
+      blockHeading: `Cercare lavoro nel Canton ${canton}: che cosa sapere`,
       intro: slotIntro[slot] || slotIntro['canton-hub'],
-      methodology: `Gli annunci aggregati provengono da oltre 80 crawler dedicati ai principali datori di lavoro svizzeri (Workday, Smartrecruiters, ATS proprietari, portali carriera ufficiali) e dalle bacheche cantonali. Ogni offerta passa una deduplicazione su titolo normalizzato, azienda e comune prima della pubblicazione; la data visualizzata è quella di pubblicazione originale del datore, non quella di scansione, così puoi giudicare la freschezza. Un'offerta resta in elenco finché la troviamo aperta sul sito del datore; quando sparisce dalla fonte la togliamo.`,
+      methodology: `Leggiamo gli annunci sui siti dei datori di lavoro e sui loro portali di candidatura e, per alcuni cantoni, su Job-Room, il portale del servizio pubblico di collocamento. Se lo stesso posto compare due volte, cerchiamo di mostrarlo una volta sola. La data è quella di pubblicazione indicata alla fonte, quando c'è. Un annuncio resta in elenco finché lo troviamo aperto; quando sparisce dalla fonte lo togliamo.`,
       permitContext: `${renderPlainTextLinks(EU_EFTA_PERMIT_CONTEXT[locale])} ${renderPlainTextLinks(CROSS_BORDER_FISCAL_CONTEXT[locale])}`,
       faqHeading: `Domande frequenti sulla ricerca lavoro nel Canton ${canton}`,
       faqs: [
@@ -361,10 +426,10 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
           a: recognitionFacts(locale),
         },
         {
-          q: `Lo stipendio netto ${cantonPlacePhrase(canton, 'it')} vale la pena rispetto al lordo italiano?`,
-          a: "Confronta il netto disponibile delle due offerte sullo stesso periodo e grado di occupazione. Usa il lordo reale e lo status fiscale verificato; considera anche cambio, assicurazione, trasporti e alloggio. Il metodo sotto indica gli input necessari.",
+          q: `Conviene un lavoro ${cantonPlacePhrase(canton, 'it')} rispetto a uno in Italia?`,
+          a: "Confronta quanto ti resta con le due offerte nello stesso periodo e con la stessa percentuale di lavoro. Parti dal lordo scritto nei contratti, poi togli contributi e imposte e conta cambio, cassa malati, viaggio e alloggio. Più sotto trovi i dati che servono per il calcolo.",
         },
-        FOURTH_FAQ.it[slot]?.(canton, entity) ?? {
+        (slot === 'city-landing' && !entity ? undefined : FOURTH_FAQ.it[slot]?.(canton, entity)) ?? {
           q: `Come si confronta il mercato del Canton ${canton} con altri cantoni svizzeri per i frontalieri?`,
           a: "Confronta posti attivi, requisiti linguistici, sedi e tragitti delle offerte nei cantoni che ti interessano. Per la parte economica usa le condizioni reali di ciascun contratto: il cantone da solo non dimostra un vantaggio netto o fiscale.",
         },
@@ -375,21 +440,21 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
 
   if (locale === 'en') {
     const slotIntro: Record<CantonSeoSlot, string> = {
-      'canton-hub': `This page aggregates active openings in Canton ${canton} for Italian-Swiss cross-border workers (G permit) and Swiss residents (B permit). ${countText ? `${countText} today in canton ${canton}: ` : ''}below the listing you'll find methodology, cross-border context and FAQs.`,
-      'sectors-hub': `The sector index for Canton ${canton} groups openings into macro-areas (healthcare, finance, IT, engineering, hospitality, construction, administration) so the same role published with different keywords ends up in the same category. For Italian cross-border applicants this is the fastest filter to read real demand in canton ${canton}.`,
-      'companies-hub': `The ${canton} employer list shows companies with at least one active opening today, sorted by open positions. For Italian cross-border applicants, employers with a positive weekly delta are particularly worth noting: ${countText ? `${countText} ` : ''}they often accept speculative CVs and open exploratory interviews.`,
-      'company-landing': `Active openings at ${entity || 'this employer'} in Canton ${canton} are aggregated here from official corporate sources. ${countText ? `${countText} at ${entity || 'the employer'}: ` : ''}the list is updated every day and shows precise location, declared gross pay where available and a direct apply link to the company's career portal.`,
-      'city-landing': `Active openings in ${entity || canton} (Canton ${canton}) are collected here for applicants targeting the local commute zone. ${countText ? `${countText}: ` : ''}below the list you'll find G-permit context, Swiss gross-to-net calculation and the usual cross-border FAQs.`,
-      'editorial-today': `Job openings published today in Canton ${canton} are grouped here for applicants chasing the freshest opportunities. ${countText ? `${countText}: ` : ''}below the list you'll find publication methodology, refresh frequency and cross-border context.`,
-      'editorial-nursing': `Nursing and healthcare openings in Canton ${canton} are collected here from cantonal hospitals, private clinics, care homes and other employers. ${countText ? `${countText} in ${canton} healthcare: ` : ''}below the list you'll find diploma-recognition rules, median salaries and G-permit FAQs specific to healthcare.`,
-      'editorial-clinics': `Clinic and hospital openings in Canton ${canton} are aggregated here — public structures, private clinics and specialist centres. ${countText ? `${countText}: ` : ''}below the list you'll find methodology, cross-border healthcare context and qualification-recognition FAQs.`,
-      'editorial-part-time': `Part-time openings in Canton ${canton} (40-80 % grade) are grouped here for applicants seeking work-life balance with cross-border commute. ${countText ? `${countText}: ` : ''}below the list you'll find G-permit context, partial-grade net pay calculation and telework tax and social-security FAQs.`,
-      'editorial-intent': `This page groups active Canton ${canton} listings around a concrete search intent. ${countText ? `${countText}: ` : ''}use each listing's requirements to verify language, experience, location and application route.`,
+      'canton-hub': `The notes below are for anyone looking for work in Canton ${canton}, whether as a cross-border worker with a G permit or by moving to Switzerland. They explain where the listings come from, which permit and tax rules apply and how to compare a Swiss salary with an Italian one. ${count}`,
+      'sectors-hub': `A sector groups similar listings even when employers use different titles for the same job. ${count}If your sector has few listings in Canton ${canton}, try searching by occupation or look at the neighbouring cantons.`,
+      'companies-hub': `The list shows the employers with at least one open listing in Canton ${canton}. ${count}A high number of openings does not tell you what it is like to work there: before applying, open the listings and check the workplace, the contract and the language required.`,
+      'company-landing': `Here we collect the listings from ${entity || 'this employer'} in Canton ${canton}. ${count}Each one shows the workplace, the pay when the employer states it and the link to apply. If you see no open listing, the employer may be hiring in other cantons or may publish a job later.`,
+      'city-landing': `Here we collect the listings based in ${entity ? `${entity}, Canton ${canton}` : canton}. ${count}If you commute, check the municipality named in each listing: the job may be in a nearby town, and that changes your journey.`,
+      'editorial-today': `Here are the most recent listings in Canton ${canton}. ${count}Some employers close a listing as soon as they find the right person: if a job interests you, read the requirements carefully and do not wait too long.`,
+      'editorial-nursing': `Here are the listings for nurses and other healthcare staff in Canton ${canton}: hospitals${isTicino ? ' such as those of the EOC' : ''}, private clinics, care homes and other care providers. ${count}To practise a regulated healthcare profession with a foreign qualification you need recognition: the questions below explain who to contact.`,
+      'editorial-clinics': `Here are the listings from hospitals, clinics and specialist centres in Canton ${canton}. ${count}The collective agreement, the shifts and the pay scale differ from one employer to the next: ask about them before accepting.`,
+      'editorial-part-time': `Here are the part-time listings in Canton ${canton}. ${count}The pay shown may refer to full-time work: always ask which percentage it applies to. For a cross-border worker the percentage also changes how telework days are counted, as the questions below explain.`,
+      'editorial-intent': `Here are the listings in Canton ${canton} that match this search. ${count}In each listing check the language, the experience required, the workplace and how to apply.`,
     };
     return {
-      blockHeading: `How to read this ${canton} page`,
+      blockHeading: `Looking for work in Canton ${canton}: what to know`,
       intro: slotIntro[slot] || slotIntro['canton-hub'],
-      methodology: `Aggregated listings come from 80+ crawlers tracking the main Swiss employer ATS (Workday, Smartrecruiters, proprietary trackers) and cantonal job centres. Every listing passes a deduplication check on normalised title, company and municipality before publication; the displayed date is the original publication date — not the crawl timestamp — so you can judge the freshness. A listing stays here for as long as we find it open on the employer's site; once it disappears from the source we delist it.`,
+      methodology: `We read the listings on employers' websites and application portals and, for some cantons, on Job-Room, the portal of the public employment service. If the same job appears twice, we try to show it only once. The date is the publication date given by the source, when there is one. A listing stays here for as long as we find it open; once it disappears from the source, we remove it.`,
       permitContext: `${renderPlainTextLinks(EU_EFTA_PERMIT_CONTEXT[locale])} ${renderPlainTextLinks(CROSS_BORDER_FISCAL_CONTEXT[locale])}`,
       faqHeading: `Frequently asked questions about working in Canton ${canton}`,
       faqs: [
@@ -402,10 +467,10 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
           a: recognitionFacts(locale),
         },
         {
-          q: `Is the net salary in ${canton} worth it compared with the Italian gross?`,
-          a: "Compare disposable net pay for both offers over the same period and workload. Use actual gross pay and verified tax status, including exchange, insurance, travel and accommodation costs. The method below lists the required inputs.",
+          q: `Is a job in ${canton} worth it compared with one in Italy?`,
+          a: "Compare what you are left with under each offer over the same period and at the same workload. Start from the gross pay in the contracts, then take off contributions and tax and count the exchange rate, health insurance, travel and accommodation. The details needed for the calculation are listed below.",
         },
-        FOURTH_FAQ.en[slot]?.(canton, entity) ?? {
+        (slot === 'city-landing' && !entity ? undefined : FOURTH_FAQ.en[slot]?.(canton, entity)) ?? {
           q: `How does Canton ${canton} compare with other Swiss cantons for cross-border workers?`,
           a: "Compare active jobs, language requirements, locations and journeys across the cantons you are considering. For the financial comparison use each contract’s actual terms: the canton alone does not establish a net-pay or tax advantage.",
         },
@@ -416,21 +481,21 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
 
   if (locale === 'de') {
     const slotIntro: Record<CantonSeoSlot, string> = {
-      'canton-hub': `Diese Seite sammelt aktive Stellen im Kanton ${canton} für italienisch-schweizerische Grenzgänger (G-Bewilligung) und Schweizer Einwohner (B-Bewilligung). ${countText ? `${countText} heute im Kanton ${canton}: ` : ''}unter der Liste finden Sie Methodik, Grenzgänger-Kontext und FAQ.`,
-      'sectors-hub': `Der Branchenindex für den Kanton ${canton} fasst Stellen in Makrobereichen zusammen (Gesundheit, Finanzen, IT, Ingenieurwesen, Gastgewerbe, Bau, Verwaltung), so dass die gleiche Rolle unter verschiedenen Stichwörtern in derselben Kategorie landet. Für italienische Grenzgänger ist dies der schnellste Filter, um die tatsächliche Nachfrage im Kanton ${canton} zu lesen.`,
-      'companies-hub': `Die Arbeitgeberliste ${canton} zeigt Unternehmen mit mindestens einer aktiven Stelle heute, sortiert nach offenen Positionen. Für italienische Grenzgänger sind Arbeitgeber mit positivem Wochendelta besonders interessant: ${countText ? `${countText} ` : ''}sie akzeptieren oft Initiativbewerbungen und öffnen exploratives Gespräch.`,
-      'company-landing': `Aktive Stellen bei ${entity || 'diesem Arbeitgeber'} im Kanton ${canton} werden hier aus offiziellen Unternehmensquellen aggregiert. ${countText ? `${countText} bei ${entity || 'dem Arbeitgeber'}: ` : ''}die Liste wird täglich aktualisiert und zeigt den genauen Standort, das deklarierte Bruttoeinkommen, wo verfügbar, sowie den direkten Bewerbungslink zum Karriereportal des Unternehmens.`,
-      'city-landing': `Aktive Stellen ${entity ? `in ${entity}` : cantonPlacePhrase(canton, 'de')} (Kanton ${canton}) werden hier für Bewerber gesammelt, die die lokale Pendelzone anvisieren. ${countText ? `${countText}: ` : ''}unter der Liste finden Sie G-Bewilligung-Kontext, schweizerische Brutto-Netto-Berechnung und übliche Grenzgänger-FAQ.`,
-      'editorial-today': `Heute veröffentlichte Stellen im Kanton ${canton} sind hier für Bewerber gruppiert, die die frischesten Chancen suchen. ${countText ? `${countText}: ` : ''}unter der Liste finden Sie Publikationsmethodik, Aktualisierungsfrequenz und Grenzgänger-Kontext.`,
-      'editorial-nursing': `Pflege- und Gesundheitsstellen im Kanton ${canton} werden hier von kantonalen Spitälern, Privatkliniken, Altersheimen und anderen Arbeitgebern gesammelt. ${countText ? `${countText} im Gesundheitswesen ${cantonPlacePhrase(canton, 'de')}: ` : ''}unter der Liste finden Sie Diplom-Anerkennungsregeln, Medianlöhne und Grenzgänger-FAQ speziell für das Gesundheitswesen.`,
-      'editorial-clinics': `Kliniken- und Spitäler-Stellen im Kanton ${canton} sind hier aggregiert — öffentliche Strukturen, Privatkliniken und Fachzentren. ${countText ? `${countText}: ` : ''}unter der Liste finden Sie Methodik, Grenzgänger-Gesundheitskontext und recognition.swiss-Titelanerkennungs-FAQ.`,
-      'editorial-part-time': `Teilzeitstellen im Kanton ${canton} (40-80 %) sind hier für Bewerber gruppiert, die Work-Life-Balance mit Pendlerwegen suchen. ${countText ? `${countText}: ` : ''}unter der Liste finden Sie G-Bewilligung-Kontext, Teil-Pensum-Nettoberechnung und Homeoffice-bis-25%-FAQ.`,
-      'editorial-intent': `Diese Seite bündelt aktive Stellen im Kanton ${canton} nach einer konkreten Suchabsicht. ${countText ? `${countText}: ` : ''}prüfen Sie in jedem Inserat Sprache, Erfahrung, Arbeitsort und Bewerbungskanal.`,
+      'canton-hub': `Die folgenden Hinweise gelten für alle, die im Kanton ${canton} Arbeit suchen, ob als Grenzgänger mit G-Bewilligung oder mit Umzug in die Schweiz. Sie erklären, woher die Inserate stammen, welche Regeln für Bewilligung und Steuern gelten und wie sich ein Schweizer Lohn mit einem italienischen vergleichen lässt. ${count}`,
+      'sectors-hub': `Eine Branche fasst ähnliche Inserate zusammen, auch wenn Arbeitgeber für dieselbe Arbeit verschiedene Titel verwenden. ${count}Gibt es in Ihrer Branche im Kanton ${canton} nur wenige Inserate, suchen Sie nach dem Beruf oder schauen Sie in den Nachbarkantonen.`,
+      'companies-hub': `Die Liste zeigt die Arbeitgeber mit mindestens einem offenen Inserat im Kanton ${canton}. ${count}Viele offene Stellen sagen nichts darüber aus, wie es sich dort arbeitet: Öffnen Sie vor der Bewerbung die Inserate und prüfen Sie Arbeitsort, Vertrag und verlangte Sprache.`,
+      'company-landing': `Hier sammeln wir die Inserate von ${entity || 'diesem Arbeitgeber'} im Kanton ${canton}. ${count}Zu jedem Inserat finden Sie den Arbeitsort, den Lohn, wenn der Arbeitgeber ihn angibt, und den Link zur Bewerbung. Sehen Sie kein offenes Inserat, sucht der Arbeitgeber vielleicht in anderen Kantonen oder schreibt später eine Stelle aus.`,
+      'city-landing': `Hier sammeln wir die Inserate mit Arbeitsort ${entity ? `${entity} im Kanton ${canton}` : `im Kanton ${canton}`}. ${count}Wenn Sie pendeln, achten Sie auf die Gemeinde im Inserat: Die Stelle kann in einem Nachbarort liegen, und das ändert Ihren Weg.`,
+      'editorial-today': `Hier finden Sie die neuesten Inserate im Kanton ${canton}. ${count}Manche Arbeitgeber schliessen ein Inserat, sobald sie die passende Person gefunden haben: Interessiert Sie eine Stelle, lesen Sie die Anforderungen genau und warten Sie nicht zu lange.`,
+      'editorial-nursing': `Hier finden Sie Inserate für Pflegefachpersonen und weiteres Gesundheitspersonal im Kanton ${canton}: Spitäler${isTicino ? ' wie jene des EOC' : ''}, Privatkliniken, Alters- und Pflegeheime und weitere Einrichtungen. ${count}Wer einen reglementierten Gesundheitsberuf mit ausländischem Abschluss ausüben will, braucht eine Anerkennung: Die Fragen weiter unten erklären, wer dafür zuständig ist.`,
+      'editorial-clinics': `Hier finden Sie Inserate von Spitälern, Kliniken und Fachzentren im Kanton ${canton}. ${count}Gesamtarbeitsvertrag, Schichten und Lohnskala unterscheiden sich je nach Haus: Fragen Sie danach, bevor Sie zusagen.`,
+      'editorial-part-time': `Hier finden Sie die Teilzeitstellen im Kanton ${canton}. ${count}Der angegebene Lohn kann sich auf ein Vollzeitpensum beziehen: Fragen Sie immer, für welches Pensum er gilt. Für Grenzgänger ändert das Pensum auch die Rechnung bei den Homeoffice-Tagen, wie die Fragen weiter unten zeigen.`,
+      'editorial-intent': `Hier finden Sie die Inserate im Kanton ${canton}, die zu dieser Suche passen. ${count}Prüfen Sie in jedem Inserat Sprache, verlangte Erfahrung, Arbeitsort und Bewerbungsweg.`,
     };
     return {
-      blockHeading: `Wie diese ${canton}-Seite zu lesen ist`,
+      blockHeading: `Arbeit suchen im Kanton ${canton}: das Wichtigste`,
       intro: slotIntro[slot] || slotIntro['canton-hub'],
-      methodology: `Die aggregierten Inserate stammen von über 80 Crawlern, die die wichtigsten Schweizer Arbeitgeber-ATS (Workday, Smartrecruiters, proprietäre Tracker) und kantonale Job-Center abfragen. Jedes Inserat durchläuft eine Deduplizierung über normalisierten Titel, Unternehmen und Gemeinde vor der Veröffentlichung; das angezeigte Datum ist das Original-Veröffentlichungsdatum — nicht der Crawl-Zeitstempel — so erkennen Sie, wie aktuell die Stelle ist. Eine Stelle bleibt in der Liste, solange wir sie auf der Seite des Arbeitgebers offen finden; verschwindet sie dort, entfernen wir sie.`,
+      methodology: `Wir lesen die Inserate auf den Websites und Bewerbungsportalen der Arbeitgeber und für einige Kantone auf Job-Room, dem Portal der öffentlichen Arbeitsvermittlung. Erscheint dieselbe Stelle zweimal, versuchen wir, sie nur einmal zu zeigen. Das Datum ist das Publikationsdatum der Quelle, sofern sie eines angibt. Ein Inserat bleibt in der Liste, solange wir es offen finden; verschwindet es an der Quelle, entfernen wir es.`,
       permitContext: `${renderPlainTextLinks(EU_EFTA_PERMIT_CONTEXT[locale])} ${renderPlainTextLinks(CROSS_BORDER_FISCAL_CONTEXT[locale])}`,
       faqHeading: `Häufige Fragen zur Arbeit im Kanton ${canton}`,
       faqs: [
@@ -443,10 +508,10 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
           a: recognitionFacts(locale),
         },
         {
-          q: `Lohnt sich der Nettolohn im Kanton ${canton} verglichen mit dem italienischen Brutto?`,
-          a: "Vergleichen Sie verfügbaren Nettolohn bei gleichem Zeitraum und Pensum. Nutzen Sie den tatsächlichen Bruttolohn und geprüften Steuerstatus samt Wechselkurs, Versicherung, Reise und Unterkunft. Die Methode unten nennt die nötigen Angaben.",
+          q: `Lohnt sich eine Stelle im Kanton ${canton} im Vergleich zu einer in Italien?`,
+          a: "Vergleichen Sie, was Ihnen bei beiden Angeboten im gleichen Zeitraum und beim gleichen Pensum bleibt. Gehen Sie vom Bruttolohn in den Verträgen aus, ziehen Sie Beiträge und Steuern ab und rechnen Sie Wechselkurs, Krankenkasse, Fahrt und Unterkunft ein. Welche Angaben Sie dafür brauchen, steht weiter unten.",
         },
-        FOURTH_FAQ.de[slot]?.(canton, entity) ?? {
+        (slot === 'city-landing' && !entity ? undefined : FOURTH_FAQ.de[slot]?.(canton, entity)) ?? {
           q: `Wie vergleicht sich der Kanton ${canton} mit anderen Schweizer Kantonen für Grenzgänger?`,
           a: "Vergleichen Sie aktive Stellen, Sprachkenntnisse, Arbeitsorte und Wege in den interessierenden Kantonen. Finanziell zählen die tatsächlichen Vertragsbedingungen: Der Kanton allein belegt keinen Netto- oder Steuervorteil.",
         },
@@ -457,21 +522,21 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
 
   // FR
   const slotIntro: Record<CantonSeoSlot, string> = {
-    'canton-hub': `Cette page rassemble les offres actives ${cantonPlacePhrase(canton, 'fr')} pour les frontaliers italo-suisses (permis G) et résidents suisses (permis B). ${countText ? `${countText} aujourd'hui ${cantonPlacePhrase(canton, 'fr')} : ` : ''}sous la liste vous trouverez la méthodologie, le contexte frontalier et les FAQ.`,
-    'sectors-hub': `L'index sectoriel du ${frenchCantonNoun(canton)} regroupe les offres en macro-domaines (santé, finance, IT, ingénierie, restauration, construction, administration) afin que le même rôle publié avec différents mots-clés se retrouve dans la même catégorie. Pour les frontaliers italiens c'est le filtre le plus rapide pour lire la demande réelle ${cantonPlacePhrase(canton, 'fr')}.`,
-    'companies-hub': `La liste des employeurs du ${frenchCantonNoun(canton)} montre les entreprises avec au moins une offre active aujourd'hui, classées par nombre de postes ouverts. Pour les frontaliers italiens, les employeurs avec un delta hebdomadaire positif sont particulièrement intéressants : ${countText ? `${countText} ` : ''}ils acceptent souvent les candidatures spontanées et ouvrent un entretien exploratoire.`,
-    'company-landing': `Les offres actives chez ${entity || 'cet employeur'} ${cantonPlacePhrase(canton, 'fr')} sont agrégées ici depuis des sources d'entreprise officielles. ${countText ? `${countText} chez ${entity || 'l\'employeur'} : ` : ''}la liste est mise à jour chaque jour et indique le lieu précis, le salaire brut déclaré et un lien de candidature direct vers le portail de carrière de l'entreprise.`,
-    'city-landing': `Les offres actives ${entity ? `à ${entity}` : cantonPlacePhrase(canton, 'fr')} (${frenchCantonNoun(canton)}) sont rassemblées ici pour les candidats ciblant la zone de pendulaire locale. ${countText ? `${countText} : ` : ''}sous la liste vous trouverez le contexte permis G, le calcul brut-net suisse et les FAQ habituelles du frontalier.`,
-    'editorial-today': `Les offres d'emploi publiées aujourd'hui ${cantonPlacePhrase(canton, 'fr')} sont regroupées ici pour les candidats à la recherche des opportunités les plus fraîches. ${countText ? `${countText} : ` : ''}sous la liste vous trouverez la méthodologie de publication, la fréquence de rafraîchissement et le contexte frontalier.`,
-    'editorial-nursing': `Les offres infirmières et de personnel soignant ${cantonPlacePhrase(canton, 'fr')} sont collectées ici depuis les hôpitaux cantonaux, cliniques privées, EMS et autres employeurs. ${countText ? `${countText} dans la santé ${cantonPlacePhrase(canton, 'fr')} : ` : ''}sous la liste vous trouverez les règles de reconnaissance des diplômes, les salaires médians et les FAQ permis G spécifiques au secteur santé.`,
-    'editorial-clinics': `Les offres de cliniques et hôpitaux ${cantonPlacePhrase(canton, 'fr')} sont agrégées ici — structures publiques, cliniques privées et centres spécialisés. ${countText ? `${countText} : ` : ''}sous la liste vous trouverez la méthodologie, le contexte frontalier santé et les FAQ reconnaissance recognition.swiss.`,
-    'editorial-part-time': `Les offres à temps partiel ${cantonPlacePhrase(canton, 'fr')} (40-80 %) sont regroupées ici pour les candidats cherchant l'équilibre vie-pro-vie-perso avec un trajet frontalier. ${countText ? `${countText} : ` : ''}sous la liste vous trouverez le contexte permis G, le calcul du net sur degré partiel et les FAQ sur fiscalité et sécurité sociale du télétravail.`,
-    'editorial-intent': `Cette page regroupe les offres actives du ${frenchCantonNoun(canton)} autour d'une intention de recherche concrète. ${countText ? `${countText} : ` : ''}vérifiez dans chaque annonce la langue, l'expérience, le lieu et le canal de candidature.`,
+    'canton-hub': `Les indications ci-dessous s'adressent à toute personne qui cherche un emploi ${cantonPlacePhrase(canton, 'fr')}, comme frontalier avec un permis G ou en s'installant en Suisse. Elles expliquent d'où viennent les annonces, quelles règles valent pour le permis et les impôts et comment comparer un salaire suisse à un salaire italien. ${count}`,
+    'sectors-hub': `Un secteur réunit des annonces proches, même quand les employeurs donnent des titres différents au même travail. ${count}Si votre secteur compte peu d'annonces ${cantonPlacePhrase(canton, 'fr')}, cherchez par métier ou regardez les cantons voisins.`,
+    'companies-hub': `La liste montre les employeurs qui ont au moins une annonce ouverte ${cantonPlacePhrase(canton, 'fr')}. ${count}Un grand nombre de postes ne dit rien des conditions de travail : avant de postuler, ouvrez les annonces et vérifiez le lieu, le contrat et la langue demandée.`,
+    'company-landing': `Les annonces publiées par ${entity || 'cet employeur'} ${cantonPlacePhrase(canton, 'fr')} sont réunies ici. ${count}Chacune indique le lieu de travail, le salaire quand l'employeur le donne et le lien pour postuler. Si vous ne voyez aucune annonce ouverte, l'employeur recrute peut-être dans d'autres cantons ou publiera un poste plus tard.`,
+    'city-landing': `Nous réunissons ici les annonces dont le lieu de travail est ${entity ? `${entity} (${frenchCantonNoun(canton)})` : `situé ${cantonPlacePhrase(canton, 'fr')}`}. ${count}Si vous faites la navette, regardez la commune indiquée dans chaque annonce : le poste peut se trouver dans une localité voisine, et cela change votre trajet.`,
+    'editorial-today': `Voici les annonces les plus récentes ${cantonPlacePhrase(canton, 'fr')}. ${count}Certains employeurs ferment l'annonce dès qu'ils ont trouvé la bonne personne : si un poste vous intéresse, lisez bien les exigences et n'attendez pas trop.`,
+    'editorial-nursing': `Voici les annonces pour le personnel infirmier et soignant ${cantonPlacePhrase(canton, 'fr')} : hôpitaux${isTicino ? " comme ceux de l'EOC" : ''}, cliniques privées, EMS et autres établissements de soins. ${count}Pour exercer une profession de santé réglementée avec un diplôme étranger, il faut une reconnaissance : les questions plus bas expliquent à qui s'adresser.`,
+    'editorial-clinics': `Voici les annonces des hôpitaux, cliniques et centres spécialisés ${cantonPlacePhrase(canton, 'fr')}. ${count}Convention collective, horaires et grille salariale changent d'un établissement à l'autre : renseignez-vous avant d'accepter.`,
+    'editorial-part-time': `Voici les annonces à temps partiel ${cantonPlacePhrase(canton, 'fr')}. ${count}Le salaire indiqué peut correspondre à un plein temps : demandez toujours à quel taux il s'applique. Pour un frontalier, le taux change aussi le calcul des jours de télétravail, comme l'expliquent les questions plus bas.`,
+    'editorial-intent': `Voici les annonces ${cantonPlacePhrase(canton, 'fr')} qui correspondent à cette recherche. ${count}Dans chaque annonce, vérifiez la langue, l'expérience demandée, le lieu et la manière de postuler.`,
   };
   return {
-    blockHeading: `Comment lire cette page ${canton}`,
+    blockHeading: `Chercher un emploi ${cantonPlacePhrase(canton, 'fr')} : l'essentiel`,
     intro: slotIntro[slot] || slotIntro['canton-hub'],
-    methodology: `Les offres agrégées proviennent de plus de 80 crawlers dédiés aux principaux ATS des employeurs suisses (Workday, Smartrecruiters, ATS propriétaires) et aux job-centers cantonaux. Chaque annonce passe une déduplication sur titre normalisé, entreprise et commune avant publication ; la date affichée est la date de publication d'origine — pas l'horodatage du crawl — pour juger la fraîcheur. Une offre reste dans la liste tant que nous la trouvons ouverte sur le site de l'employeur ; dès qu'elle disparaît de la source, nous la retirons.`,
+    methodology: `Nous lisons les annonces sur les sites et les portails de candidature des employeurs et, pour certains cantons, sur Job-Room, le portail du service public de l'emploi. Si le même poste apparaît deux fois, nous essayons de ne le montrer qu'une fois. La date est la date de publication donnée par la source, quand elle existe. Une annonce reste dans la liste tant que nous la trouvons ouverte ; quand elle disparaît de la source, nous la retirons.`,
     permitContext: `${renderPlainTextLinks(EU_EFTA_PERMIT_CONTEXT[locale])} ${renderPlainTextLinks(CROSS_BORDER_FISCAL_CONTEXT[locale])}`,
     faqHeading: `Questions fréquentes sur le travail ${cantonPlacePhrase(canton, 'fr')}`,
     faqs: [
@@ -484,10 +549,10 @@ function buildSlotCopy(opts: CantonSeoProseOpts): SlotCopy {
         a: recognitionFacts(locale),
       },
       {
-        q: `Le salaire net ${cantonPlacePhrase(canton, 'fr')} vaut-il la peine comparé au brut italien ?`,
-        a: "Comparez le net disponible des deux offres sur la même période et au même taux d’activité. Utilisez le brut réel et le statut fiscal vérifié, avec change, assurance, transport et logement. La méthode ci-dessous indique les paramètres nécessaires.",
+        q: `Un emploi ${cantonPlacePhrase(canton, 'fr')} vaut-il la peine par rapport à un poste en Italie ?`,
+        a: "Comparez ce qui vous reste avec chaque offre, sur la même période et au même taux d’activité. Partez du brut inscrit dans les contrats, retirez cotisations et impôts, puis comptez le change, l’assurance maladie, le trajet et le logement. Les données nécessaires au calcul sont indiquées plus bas.",
       },
-      FOURTH_FAQ.fr[slot]?.(canton, entity) ?? {
+      (slot === 'city-landing' && !entity ? undefined : FOURTH_FAQ.fr[slot]?.(canton, entity)) ?? {
         q: `Comment ${frenchTheCanton(canton)} se compare-t-il aux autres cantons suisses pour les frontaliers ?`,
         a: "Comparez offres actives, langues requises, lieux de travail et trajets dans les cantons envisagés. Pour le volet financier, utilisez les conditions réelles des contrats : le canton seul ne démontre aucun avantage net ou fiscal.",
       },
@@ -522,13 +587,13 @@ export function renderCantonSeoProse(opts: CantonSeoProseOpts): string {
 
   return `<section class="canton-seo-prose s-A_RnbE" data-slot="${esc(opts.slot)}" data-canton="${esc(opts.cantonDisplay)}">
   <h2 class="s-WaVHtT">${esc(copy.blockHeading)}</h2>
-  <p class="s-clIDbe">${copy.intro}</p>
-  <p class="s-D6KDw8"><strong>${esc(locale === 'it' ? 'Metodologia.' : locale === 'en' ? 'Methodology.' : locale === 'de' ? 'Methodik.' : 'Méthodologie.')}</strong> ${copy.methodology}</p>
-  <p class="s-D6KDw8"><strong>${esc(locale === 'it' ? 'Permesso G + fiscalità.' : locale === 'en' ? 'G permit + tax context.' : locale === 'de' ? 'G-Bewilligung + Steuern.' : 'Permis G + fiscalité.')}</strong> ${copy.permitContext}</p>
+  <p class="s-clIDbe">${esc(copy.intro)}</p>
+  <p class="s-D6KDw8"><strong>${esc(locale === 'it' ? 'Da dove arrivano gli annunci.' : locale === 'en' ? 'Where the listings come from.' : locale === 'de' ? 'Woher die Inserate stammen.' : "D'où viennent les annonces.")}</strong> ${copy.methodology}</p>
+  <p class="s-D6KDw8"><strong>${esc(locale === 'it' ? 'Permesso G e imposte.' : locale === 'en' ? 'G permit and tax.' : locale === 'de' ? 'G-Bewilligung und Steuern.' : 'Permis G et impôts.')}</strong> ${copy.permitContext}</p>
   <h3 class="s-XD0S4S">${esc(copy.faqHeading)}</h3>
   ${faqHtml}
   ${deepDive}
-  <p class="s-tw3E7n"><strong>${esc(locale === 'it' ? 'Strumenti collegati.' : locale === 'en' ? 'Related tools.' : locale === 'de' ? 'Verwandte Tools.' : 'Outils associés.')}</strong> ${copy.crossLinks}</p>
+  <p class="s-tw3E7n"><strong>${esc(locale === 'it' ? 'Strumenti utili.' : locale === 'en' ? 'Useful tools.' : locale === 'de' ? 'Nützliche Rechner.' : 'Outils utiles.')}</strong> ${copy.crossLinks}</p>
   ${cta}
 </section>`;
 }
@@ -550,37 +615,37 @@ function buildDeepDiveBlock(opts: CantonSeoProseOpts): string {
   const headings = (() => {
     if (locale === 'it') {
       return {
-        section: `Strategie pratiche per candidarsi nel Canton ${canton}`,
-        playbook: 'Playbook di candidatura passo dopo passo',
-        commute: 'Pendolarismo e logistica settimanale',
-        sectors: 'Settori che assumono e mercato del lavoro',
-        netpay: 'Lordo CHF, netto reale e confronto con l\'Italia',
+        section: `Candidarsi nel Canton ${canton}: i passi`,
+        playbook: 'Preparare la candidatura',
+        commute: 'Tragitto e rientro a casa',
+        sectors: 'Confrontare gli annunci',
+        netpay: 'Dal lordo in franchi al netto',
       };
     }
     if (locale === 'en') {
       return {
-        section: `Practical strategies for applying in Canton ${canton}`,
-        playbook: 'Step-by-step application playbook',
-        commute: 'Commute and weekly logistics',
-        sectors: 'Sectors hiring and labour-market picture',
-        netpay: 'CHF gross, real net and Italian comparison',
+        section: `Applying in Canton ${canton}: the steps`,
+        playbook: 'Preparing your application',
+        commute: 'Journey and return home',
+        sectors: 'Comparing listings',
+        netpay: 'From gross francs to net pay',
       };
     }
     if (locale === 'de') {
       return {
-        section: `Praktische Strategien für eine Bewerbung im Kanton ${canton}`,
-        playbook: 'Bewerbungs-Playbook Schritt für Schritt',
-        commute: 'Pendeln und Wochenlogistik',
-        sectors: 'Stark einstellende Branchen und Arbeitsmarkt',
-        netpay: 'CHF-Brutto, reales Netto und Vergleich mit Italien',
+        section: `Bewerben im Kanton ${canton}: die Schritte`,
+        playbook: 'Bewerbung vorbereiten',
+        commute: 'Arbeitsweg und Heimkehr',
+        sectors: 'Inserate vergleichen',
+        netpay: 'Vom Bruttolohn in Franken zum Netto',
       };
     }
     return {
-      section: `Stratégies pratiques pour candidater ${cantonPlacePhrase(canton, 'fr')}`,
-      playbook: 'Playbook de candidature pas à pas',
-      commute: 'Trajet et logistique hebdomadaire',
-      sectors: 'Secteurs qui recrutent et marché du travail',
-      netpay: 'Brut CHF, net réel et comparaison italienne',
+      section: `Postuler ${cantonPlacePhrase(canton, 'fr')} : les étapes`,
+      playbook: 'Préparer la candidature',
+      commute: 'Trajet et retour au domicile',
+      sectors: 'Comparer les annonces',
+      netpay: 'Du brut en francs au net',
     };
   })();
 
@@ -598,10 +663,10 @@ function buildDeepDiveBlock(opts: CantonSeoProseOpts): string {
   const commuteP = `${esc(CANTON_COMMUTE_METHOD[locale])}`;
 
   const vacancyChecks: Record<CantonSeoLocale, string> = {
-    "it": "Usa le offerte pubblicate in questa pagina per confrontare attività, esperienza richiesta, lingue, grado di occupazione e sede. Il nome del settore non dimostra da solo che un posto sia adatto al tuo profilo: apri la fonte del datore e verifica requisiti, validità dell’annuncio e modalità di candidatura.",
-    "en": "Use the listings on this page to compare duties, required experience, languages, workload and workplace. A sector label alone does not establish suitability: open the employer’s source and check requirements, whether the vacancy is still open and how to apply.",
-    "de": "Vergleichen Sie anhand der Inserate auf dieser Seite Aufgaben, Erfahrung, Sprachen, Pensum und Arbeitsort. Eine Branchenbezeichnung allein belegt keine Eignung: Prüfen Sie an der Quelle des Arbeitgebers Anforderungen, Verfügbarkeit der Stelle und Bewerbungsweg.",
-    "fr": "Utilisez les annonces de cette page pour comparer missions, expérience, langues, taux d’activité et lieu de travail. Un secteur ne prouve pas à lui seul l’adéquation au profil : consultez la source de l’employeur pour vérifier exigences, disponibilité du poste et procédure de candidature."
+    "it": "Per scegliere tra più annunci confronta attività, esperienza richiesta, lingue, grado di occupazione e sede. Il nome del settore non basta a dire se un posto è adatto a te: apri la pagina del datore e controlla i requisiti, se l’annuncio è ancora valido e come candidarti.",
+    "en": "To choose between listings, compare duties, required experience, languages, workload and workplace. The name of the sector is not enough to tell whether a job suits you: open the employer’s page and check the requirements, whether the listing is still open and how to apply.",
+    "de": "Vergleichen Sie bei mehreren Inseraten Aufgaben, verlangte Erfahrung, Sprachen, Pensum und Arbeitsort. Der Name der Branche sagt noch nicht, ob eine Stelle zu Ihnen passt: Prüfen Sie auf der Seite des Arbeitgebers die Anforderungen, ob das Inserat noch offen ist und wie man sich bewirbt.",
+    "fr": "Pour choisir entre plusieurs annonces, comparez missions, expérience demandée, langues, taux d’activité et lieu de travail. Le nom du secteur ne suffit pas à dire si un poste vous convient : ouvrez la page de l’employeur et vérifiez les exigences, si l’annonce est encore ouverte et comment postuler."
 };
   const sectorsP = esc(vacancyChecks[locale]);
 

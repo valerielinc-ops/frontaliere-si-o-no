@@ -269,6 +269,26 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
     expect(backward.addedJobs).toEqual(forward.addedJobs);
   });
 
+  it('with a scope canton the rows of the other cantons go to their own list, under one shared cap', () => {
+    const jobs = [
+      observed('davos', 1, { canton: 'GR', location: 'Davos' }),
+      observed('lugano', 2),
+      observed('sion', 3, { canton: 'VS', location: 'Sion' }),
+      observed('locarno', 4, { location: 'Locarno' }),
+    ];
+    const build = (maxAddedJobs: number) => buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs, scopeCanton: 'TI', ...ADMIT_ALL }));
+    const model = build(10);
+    expect(model.addedJobs.map((j) => j.href)).toEqual(['lugano', 'locarno'].map((s) => hrefOf('it', s)));
+    expect(model.addedOtherCantonJobs).toHaveLength(2);
+    expect(model.addedOtherCantonJobs.map((j) => j.location)).toEqual(['Davos', 'Sion']);
+    // Newest first across both lists: the cap keeps the same postings as before the split.
+    const capped = build(3);
+    expect([...capped.addedJobs, ...capped.addedOtherCantonJobs].map((j) => j.location).sort()).toEqual(['Davos', 'Lugano', 'Sion']);
+    const unscoped = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    expect(unscoped.addedJobs).toHaveLength(4);
+    expect(unscoped.addedOtherCantonJobs).toEqual([]);
+  });
+
   it('does not feed the publication surfaces: count, title, description and datePosted are unchanged', () => {
     const base = [job('riportato', 2), job('altro', 10)];
     const withObserved = [...base, observed('visto-1', 1), observed('visto-2', 2)];
@@ -565,28 +585,111 @@ describe('static rendering of the recency hubs', () => {
     expect(row).not.toContain('hreflang=');
   });
 
-  it('caps 3000 synthetic jobs at 6000 language links without dropping any posting row', async () => {
-    const jobs = Array.from({ length: 3000 }, (_, index) =>
-      job(`cap-${index}`, (index % 70) + 1, { id: `job-${index}` }),
+  it('keeps the capped link allocation when a SECO agency and direct employer cross the card boundary', async () => {
+    const agency = 'Alpe Quarzo SA';
+    const date = new Date();
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - 1);
+    const jobs = Array.from({ length: 3001 }, (_, index) =>
+      job(`cap-${index}`, 1, {
+        id: `job-${index}`,
+        company: index === 29 ? agency : 'Falegnameria Betulla',
+        datePosted: new Date(date.getTime() + 3001 - index).toISOString(),
+      }),
     );
-    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '100');
+    vi.stubEnv('PROSPECTOR_DATA_ROOT', path.join(fixture.root, 'data'));
+    vi.resetModules();
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const signals = await import('../build-plugins/shared/buildSignals');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
     fixture.writeJobs(jobs);
-    setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
-    setJobSitemapAllowlist(new Set(jobs.flatMap((candidate) =>
+    signals.setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
+    signals.setJobSitemapAllowlist(new Set(jobs.flatMap((candidate) =>
       (['fr', 'de', 'en'] as const).map((locale) => localizedJobHref(candidate, locale)),
     )));
+    const render = async () => {
+      registry.reset();
+      await (fresh.jobRecencyPagesPlugin(fixture.root) as unknown as {
+        closeBundle(this: unknown): Promise<void>;
+      }).closeBundle.call({});
+      return read('it', 'ultimi-3-giorni');
+    };
+    const cards = (html: string) =>
+      [...html.matchAll(/<a href="([^"]+)" class="jc-link"/g)].map((match) => match[1]);
+    const languageLinks = (html: string) =>
+      [...html.matchAll(/<a href="([^"]+)" hreflang="(?:fr|de|en)"/g)].map((match) => match[1]).sort();
 
-    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    try {
+      const missingRegistry = await render();
+      expect(cards(missingRegistry)).toHaveLength(30);
+      expect(cards(missingRegistry).at(-1)).toBe('/cerca-lavoro-ticino/cap-29/');
+      const missingCompact = compactSection(missingRegistry, 'data-recency-all-jobs');
+      expect(compactRowForSlug(missingCompact, 'cap-30')).toContain('hreflang="fr"');
+      expect(languageLinks(missingRegistry)).toHaveLength(6000);
 
-    const html = read('it', 'ultimi-3-giorni');
-    const section = compactSection(html, 'data-recency-all-jobs');
-    const compactRows = section.match(/<li\b/g) ?? [];
-    const languageLinks = section.match(/hreflang="(?:fr|de|en)"/g) ?? [];
-    const richCards = html.match(/class="jc-link"/g) ?? [];
-    expect(compactRows).toHaveLength(2970);
-    expect(languageLinks).toHaveLength(6000);
-    expect(richCards).toHaveLength(30);
-    expect(compactRows.length + richCards.length).toBe(3000);
+      fs.writeFileSync(path.join(fixture.root, 'data/seco-staffing-registry.json'),
+        JSON.stringify({ agencies: [{ name: agency }] }));
+      const classified = await render();
+      expect(cards(classified)).toHaveLength(30);
+      expect(cards(classified).at(-1)).toBe('/cerca-lavoro-ticino/cap-30/');
+      const classifiedCompact = compactSection(classified, 'data-recency-all-jobs');
+      const demoted = compactRowForSlug(classifiedCompact, 'cap-29');
+      expect(demoted).toContain('/cap-29/');
+      expect(demoted).not.toContain('hreflang=');
+      expect(classified.split('data-recency-all-jobs')[0]).toContain('/fr/trouver-emploi-tessin/cap-30/" hreflang="fr"');
+      expect(languageLinks(classified)).toEqual(languageLinks(missingRegistry));
+      expect(classifiedCompact.match(/<li\b/g)).toHaveLength(2970);
+      expect(classified).not.toContain('/cap-3000/');
+    } finally {
+      signals.setActiveJobSitemapLocs(null);
+      signals.setJobSitemapAllowlist(null);
+      registry.reset();
+    }
+  });
+
+  it('preserves nofollow on a French holdout promoted from the compact list at 80 percent', async () => {
+    const agency = 'Alpe Quarzo SA';
+    const date = new Date();
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - 1);
+    const jobs = Array.from({ length: 31 }, (_, index) =>
+      job(`fr-boundary-${index}`, 1, {
+        id: index === 30 ? 'svar-spitalverbund-ar-07411f3f4838' : `fr-boundary-${index}`,
+        company: index === 29 ? agency : 'Falegnameria Betulla',
+        datePosted: new Date(date.getTime() + 31 - index).toISOString(),
+      }),
+    );
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    vi.stubEnv('PROSPECTOR_DATA_ROOT', path.join(fixture.root, 'data'));
+    vi.resetModules();
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
+    fixture.writeJobs(jobs);
+    const render = async () => {
+      registry.reset();
+      await (fresh.jobRecencyPagesPlugin(fixture.root) as unknown as {
+        closeBundle(this: unknown): Promise<void>;
+      }).closeBundle.call({});
+      return read('fr', 'derniers-3-jours');
+    };
+    const holdoutHref = '/fr/trouver-emploi-tessin/fr-boundary-30/';
+    try {
+      const original = await render();
+      expect(original).toContain('<a href="/fr/trouver-emploi-tessin/fr-boundary-29/" class="jc-link"');
+      expect(compactRowForSlug(compactSection(original, 'data-recency-all-jobs'), 'fr-boundary-30'))
+        .toContain(`<a href="${holdoutHref}" rel="nofollow">`);
+
+      fs.writeFileSync(path.join(fixture.root, 'data/seco-staffing-registry.json'),
+        JSON.stringify({ agencies: [{ name: agency }] }));
+      const classified = await render();
+      expect(classified).toContain(`<a href="${holdoutHref}" class="jc-link" rel="nofollow">`);
+      const compact = compactSection(classified, 'data-recency-all-jobs');
+      expect(compactRowForSlug(compact, 'fr-boundary-29')).toContain('/fr-boundary-29/');
+      expect(compact).not.toContain(holdoutHref);
+    } finally {
+      registry.reset();
+    }
   });
 
   it('derives title, counts, cards and ItemList from live stable-ID route owners', async () => {
@@ -713,6 +816,23 @@ describe('static rendering of the recency hubs', () => {
     // The observed posting stays out of the structured data.
     const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
     expect(jsonLd).not.toContain('visto-ok');
+  });
+
+  it.each(LOCALES)('%s: a posting added outside Ticino is listed after the Ticino ones, under its own heading', async (locale) => {
+    const seen = [observed('visto-coira', 1, { canton: 'GR', location: 'Chur' }), observed('visto-lugano', 2)];
+    fixture.writeJobs([job('riportato', 1), ...seen]);
+    setActiveJobSitemapLocs({ has: () => true } as unknown as Set<string>);
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
+    const html = read(locale, variantSlug);
+    const section = (marker: string) => new RegExp(`<section[^>]*${marker}[^>]*>[\\s\\S]*?</section>`).exec(html)?.[0] ?? '';
+    const ticino = section('data-recency-added-jobs');
+    const others = section('data-recency-added-other-cantons');
+    expect(ticino).toContain('visto-lugano');
+    expect(ticino).not.toContain('visto-coira');
+    expect(others).toContain('visto-coira');
+    expect(others).toContain({ it: 'Aggiunti di recente in altri cantoni', en: 'Recently added in other cantons', de: 'Kürzlich in anderen Kantonen hinzugefügt', fr: 'Récemment ajoutées dans d’autres cantons' }[locale]);
+    expect(html.indexOf(ticino)).toBeLessThan(html.indexOf(others));
   });
 
   it('with no registry (no admission gate) no first-seen posting is linked from any hub', async () => {

@@ -32,6 +32,7 @@ import {
   compareActiveRouteCoverage,
   compareSlugBridgeCoverage,
   createSlugRegenerationProof,
+  indexSlugTransfers,
   missingRouteReferences,
   snapshotSlugCorpus,
 } from './lib/slug-regeneration-proof.mjs';
@@ -50,6 +51,7 @@ import {
   cleanPreviousSlugsPerLocale,
   repairPlaceholderArtifactsInPlace,
   getRegisteredSlugForWrite,
+  getPreviousSlugsForLocale,
   loadSlugRegistry,
   replaceActiveLocaleSlug,
   replaceItalianMasterSlug,
@@ -69,7 +71,7 @@ import {
 import { applyDeclaredBrandRelabel, declaredBrandLabels } from './lib/crawler-brand-relabel.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { GUARD_LEGACY_CAP, GUARD_LEGACY_HARD_CAP, denylistKey, flatHardCapEvictions, loadGuardDenylist } from './lib/slug-preservation-guard.mjs';
-import { hasUsableJobId } from './lib/job-match-key.mjs';
+import { hasUsableJobId, resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { decontaminateSliceDirectory } from './decontaminate-prev-slugs.mjs';
 import { localeTitleDropsSourceWords, losslessSlugTitle } from './lib/job-title-identity.mjs';
 import { localizedActiveJobSlug } from '../build-plugins/shared/activeJobPageSelection.ts';
@@ -416,7 +418,7 @@ export function flatLengthReport({ flatLengths }) {
  * additive and exact: a locale route returns to its locale history, a flat one
  * to the flat history that serves it under every locale. No cap applies. The
  * caller must run the unchanged proof again afterwards; a route whose job is
- * gone, or has no usable id, is reported as unresolved and still fails it. So
+ * gone, or has no stable record key, is reported as unresolved and still fails it. So
  * does a slug on the restore denylist, which the guard does not bring back
  * either. Above MAX_ROUTE_REPAIRS_PER_RUN nothing is repaired or written.
  */
@@ -427,8 +429,9 @@ export function repairMissingRoutes({
   write = writeJson,
   denylist = null,
   declaredEvictions = [],
+  transfers = new Map(),
 }) {
-  const missing = missingRouteReferences(before, after, declaredEvictions);
+  const missing = missingRouteReferences(before, after, declaredEvictions, transfers);
   if (missing.length === 0) return { repaired: [], unresolved: [], overLimit: false };
   const distinct = new Set(missing.map((ref) => JSON.stringify([ref.filePath, ref.jobId, ref.locale ?? null, ref.slug])));
   if (distinct.size > MAX_ROUTE_REPAIRS_PER_RUN) return { repaired: [], unresolved: missing, overLimit: true };
@@ -446,8 +449,9 @@ export function repairMissingRoutes({
     const jobs = Array.isArray(payload?.jobs) ? payload.jobs : [];
     const holders = new Map();
     for (const job of jobs) {
-      if (!hasUsableJobId(job)) continue;
-      holders.set(job.id, holders.has(job.id) ? null : job);
+      const jobId = resolveJobDiffKey(job);
+      if (!jobId) continue;
+      holders.set(jobId, holders.has(jobId) ? null : job);
     }
     let changed = false;
     // Locale routes first: a slug that had a bucket was served by it alone, so
@@ -461,8 +465,16 @@ export function repairMissingRoutes({
       if (ref.kind === 'locale') {
         addPreviousSlugForLocale(job, ref.locale, ref.slug, Number.MAX_SAFE_INTEGER, source, { syncLegacy: false });
       } else {
-        if (LOCALES.some((locale) => job.previousSlugsByLocale?.[locale]?.includes(ref.slug))) continue;
-        restoreFlatOnlyRoute(job, ref.slug, source);
+        const heldAsActive = (locale) => activeJobEmittedRouteSlugsForLocale(job, locale)
+          .some(({ slug }) => slug === ref.slug) || (locale === 'it' && job.slug === ref.slug);
+        if (LOCALES.some(heldAsActive) || LOCALES.some((locale) => job.previousSlugsByLocale?.[locale]?.includes(ref.slug))) {
+          for (const locale of LOCALES) {
+            if (heldAsActive(locale) || getPreviousSlugsForLocale(job, locale).includes(ref.slug)) continue;
+            addPreviousSlugForLocale(job, locale, ref.slug, Number.MAX_SAFE_INTEGER, source, { syncLegacy: false });
+          }
+        } else {
+          restoreFlatOnlyRoute(job, ref.slug, source);
+        }
       }
       repaired.push(ref);
       changed = true;
@@ -939,7 +951,12 @@ async function main() {
     // workflow. Slug regeneration can capture a bridge while it changes the
     // active slug, so perform the same fleet-wide ownership pass before its
     // phase is committed.
-    const ownership = decontaminateSliceDirectory(BY_CRAWLER_DIR, { apply: true });
+    const declaredTransfers = [];
+    const ownership = decontaminateSliceDirectory(BY_CRAWLER_DIR, {
+      apply: true,
+      onTransfer: (transfer) => declaredTransfers.push(transfer),
+    });
+    const transfers = indexSlugTransfers(declaredTransfers);
     if (ownership.moved > 0 || ownership.emptyLocaleBucketsPruned > 0) {
       console.log(`🧭 prev-slug ownership: redirected ${ownership.moved} slug(s), pruned ${ownership.emptyLocaleBucketsPruned} empty locale bucket(s) across ${ownership.affected.length} slice(s).`);
     }
@@ -953,6 +970,7 @@ async function main() {
       before: beforeSnapshot,
       after: afterSnapshot,
       declaredEvictions: flatHardCapEvictions(),
+      transfers,
     });
     if (overLimit) {
       console.error(`[slug-proof] ${unresolved.length} missing route reference(s), more than ${MAX_ROUTE_REPAIRS_PER_RUN} distinct routes: no repair, the writer has to be fixed`);
@@ -977,6 +995,7 @@ async function main() {
         after: afterSnapshot,
         ownership: residualOwnership,
         declaredEvictions,
+        transfers,
       });
     } catch (error) {
       try {
@@ -1002,6 +1021,8 @@ async function main() {
         before: beforeSnapshot,
         after: afterSnapshot,
         verification,
+        declaredEvictions,
+        transfers: declaredTransfers,
       }));
       console.log(`🧾 Slug regeneration proof: ${path.basename(proofPath)} (${generationToken})`);
     }

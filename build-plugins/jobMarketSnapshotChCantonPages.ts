@@ -574,8 +574,8 @@ const BRIDGE_COPY: Record<Locale, BridgeCopy> = {
   },
   de: {
     title: (c) => `Arbeitsmarkt-Snapshot — Kanton ${c}`,
-    body: (c) => `Im Kanton ${c} gibt es derzeit nicht genug aktive Stellen fur einen eigenen Snapshot. Lohn- und Arbeitsmarktdaten fur den Kanton ${c} ansehen.`,
-    cta: (c) => `Zu den Daten fur Kanton ${c}`,
+    body: (c) => `Im Kanton ${c} gibt es derzeit nicht genug aktive Stellen für einen eigenen Snapshot. Lohn- und Arbeitsmarktdaten für den Kanton ${c} ansehen.`,
+    cta: (c) => `Zu den Daten für Kanton ${c}`,
   },
   fr: {
     title: (c) => `Aperçu marché de l'emploi — canton ${c}`,

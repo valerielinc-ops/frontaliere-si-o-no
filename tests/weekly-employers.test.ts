@@ -653,7 +653,7 @@ describe('renderWeeklyEmployersPage', () => {
       today: new Date('2026-04-20T12:00:00Z'),
       indexable: true,
     });
-    expect(html).toMatch(/Dati iniziali/);
+    expect(html).toMatch(/È la prima rilevazione/);
     expect(html).toContain('max-image-preview:large');
     expect(html).not.toContain('noindex');
   });

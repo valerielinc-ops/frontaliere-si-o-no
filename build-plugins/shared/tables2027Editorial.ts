@@ -21,7 +21,7 @@ export function homepageTax2027Html(locale: WithholdingTableLocale, calculatorYe
   const copy = homepageTax2027Copy(locale);
   const notice = tables2027Notice(locale, calculatorYear);
   const transition = notice.transition ? ` ${esc(notice.transition)}` : '';
-  return `<section id="hp-tax-2027" class="mx-auto max-w-5xl px-5 py-6" aria-labelledby="hp-tax-2027-title"><h2 id="hp-tax-2027-title" class="font-display text-xl font-bold text-heading">${esc(copy.title)}</h2><p class="mt-3 text-body">${esc(notice.effective)} ${esc(copy.example)}${transition}</p><p class="mt-3"><a class="font-semibold text-link underline" href="${notice.href}">${esc(notice.label)}</a> · <a class="font-semibold text-link underline" href="${NEW_FRONTIER_TAX_SIM_HREF[locale]}">${esc(copy.simulation)}</a></p></section>`;
+  return `<section id="hp-tax-2027" class="mx-auto max-w-5xl px-5 py-6" aria-labelledby="hp-tax-2027-title"><h2 id="hp-tax-2027-title" class="font-display text-xl font-bold text-heading">${esc(copy.title)}</h2><p class="mt-3 text-body" data-tables-2027-notice>${esc(notice.effective)} ${esc(copy.example)}${transition}</p><p class="mt-3"><a class="font-semibold text-link underline" href="${notice.href}">${esc(notice.label)}</a> · <a class="font-semibold text-link underline" href="${NEW_FRONTIER_TAX_SIM_HREF[locale]}">${esc(copy.simulation)}</a></p></section>`;
 }
 
 function s2WithholdingComparisonHtml(locale: WithholdingTableLocale): string {

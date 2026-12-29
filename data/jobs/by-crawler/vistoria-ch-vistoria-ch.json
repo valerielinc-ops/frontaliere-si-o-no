@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "vistoria-ch-vistoria-ch-84c6d003c179",
-      "slug": "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh",
+      "slug": "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich",
       "slugByLocale": {
-        "it": "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh",
-        "en": "insurance-benefits-officer-vistoria-group-zurich-zh",
+        "it": "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich",
+        "en": "insurance-benefits-officer-vistoria-group-zurich",
         "de": "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch",
-        "fr": "gestionnaire-des-prestations-d-assurance-vistoria-group-zurich-zh"
+        "fr": "gestionnaire-des-prestations-d-assurance-vistoria-group-zurich"
       },
       "company": "Vistoria Group",
       "companyKey": "vistoria-ch-vistoria-ch",
@@ -56,17 +56,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch"
+          "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch",
+          "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh"
         ],
         "en": [
-          "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch"
+          "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh",
+          "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch",
+          "insurance-benefits-officer-vistoria-group-zurich-zh"
         ],
         "fr": [
-          "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch"
+          "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh",
+          "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch",
+          "gestionnaire-des-prestations-d-assurance-vistoria-group-zurich-zh"
+        ],
+        "de": [
+          "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch"
+        "addetto-a-alla-gestione-delle-prestazioni-assicurative-vistoria-group-zurich-zh",
+        "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch",
+        "insurance-benefits-officer-vistoria-group-zurich-zh",
+        "gestionnaire-des-prestations-d-assurance-vistoria-group-zurich-zh"
       ],
       "firstSeenAt": "2026-12-28T10:35:34.573Z",
       "salaryMin": 106000,

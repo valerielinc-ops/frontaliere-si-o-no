@@ -12,8 +12,11 @@ function deferred(): { promise: Promise<void>; resolve: () => void } {
 
 async function blockRealProvidersAndTelemetry(page: Page): Promise<string[]> {
   const telemetryPayloads: string[] = [];
+  // The consent dialog is blocked too: in a fresh profile it covers the page and
+  // receives the tap meant for the recovery buttons. Someone returning from
+  // LinkedIn has already answered it on the page they left.
   await page.route(
-    /(?:linkedin\.com|google-analytics\.com|googletagmanager\.com|posthog|t\.frontaliereticino\.ch|clarity\.ms|identitytoolkit\.googleapis\.com|securetoken\.googleapis\.com)/i,
+    /(?:linkedin\.com|google-analytics\.com|googletagmanager\.com|posthog|t\.frontaliereticino\.ch|clarity\.ms|identitytoolkit\.googleapis\.com|securetoken\.googleapis\.com|fundingchoicesmessages\.google\.com)/i,
     async (route) => {
       const request = route.request();
       if (/(?:google-analytics\.com|googletagmanager\.com|posthog|t\.frontaliereticino\.ch|clarity\.ms)/i.test(request.url())) {

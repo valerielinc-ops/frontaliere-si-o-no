@@ -225,7 +225,11 @@ function jobIssues(job, prefix, now, summaryKey, file) {
       issues.push('applyUrl registered direct evidence is stale or mismatched');
     }
   } else if (officialNotice && isFoglioNoticePdfUrl(job.applyUrl)) issues.push('applyUrl points to an official notice PDF');
-  else if (!writtenNotice && !httpsUrl(job.applyUrl)) issues.push('applyUrl is missing or is not an HTTPS URL');
+  else if (!writtenNotice && !httpsUrl(job.applyUrl)
+    // A current general portal is a reviewed destination: the page links to it, and `applyUrl` stays empty on purpose.
+    && !(officialNotice && !job.applyUrl && resolveFoglioOfficialApplicationEvidence(job, now)?.kind === 'official-portal')) {
+    issues.push('applyUrl is missing or is not an HTTPS URL');
+  }
   if (!text(job.title)) issues.push('title is missing');
   if (!text(job.company) && !text(job.companyKey)) issues.push('company identity is missing');
   if (!text(job.source)) issues.push('source is missing');

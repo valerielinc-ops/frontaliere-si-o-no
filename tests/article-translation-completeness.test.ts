@@ -81,6 +81,35 @@ describe('translation semantic completeness', () => {
     expect(issues.map((issue) => issue.code)).not.toContain('translation-semantic-truncation');
   });
 
+  it('detects prose lost after a long unchanged token in a substantial section', () => {
+    const unchangedIdentifier = 'X'.repeat(401);
+    const omittedProse = Array.from({ length: 20 }, (_, index) => `detail${index}`).join(' ');
+    const referenceText = `${unchangedIdentifier}\n\n${omittedProse}.`;
+    const issues = detectTruncation(unchangedIdentifier, {
+      label: 'en/body1', locale: 'en', referenceText,
+    });
+    const truncation = issues.find((issue) => issue.code === 'translation-semantic-truncation');
+
+    expect(unchangedIdentifier.length / referenceText.length).toBeGreaterThan(0.45);
+    expect(truncation?.severity).toBe('critical');
+    expect(truncation?.rule).toBe('word-ratio');
+    expect(truncation?.evidence).toContain('paragrafi: 2 → 1');
+  });
+
+  it('detects prose lost after a long token when paragraphs use CRLF boundaries', () => {
+    const unchangedIdentifier = 'A'.repeat(401);
+    const referenceText = `${unchangedIdentifier}\r\n\r\nparola testo.`;
+    const issues = detectTruncation(unchangedIdentifier, {
+      label: 'en/body1', locale: 'en', referenceText,
+    });
+    const truncations = issues.filter((issue) => issue.code === 'translation-semantic-truncation');
+
+    expect(unchangedIdentifier.length / referenceText.length).toBeGreaterThan(0.45);
+    expect(truncations).toHaveLength(1);
+    expect(truncations[0].severity).toBe('critical');
+    expect(truncations[0].evidence).toContain('paragrafi: 2 → 1');
+  });
+
   it('reports a whole body section missing from the translation', () => {
     const result = runFactualityGates({
       sections: { body1: 'The first section remains available and ends correctly.' },

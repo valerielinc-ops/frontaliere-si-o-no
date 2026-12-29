@@ -43,6 +43,18 @@ export const EVERGREEN_HEADLINE = [
 const EVERGREEN_FULL_PATHS = new Set<string>(EVERGREEN_FULL);
 const EVERGREEN_HEADLINE_PATHS = new Set<string>(EVERGREEN_HEADLINE);
 
+// Only these Italian pages have a verified primary Article identified by mainEntityOfPage.
+const ITALIAN_EVERGREEN_ARTICLE_PATHS = new Set([
+  '/tasse-e-pensione/tasse-svizzere-frontalieri/',
+  '/vita-in-ticino/lavoro-a-lugano/',
+  '/vita-in-ticino/oss-svizzera/',
+  '/statistiche/stipendi-svizzera-vs-italia/',
+]);
+
+export function isItalianEvergreenArticlePath(path: string): boolean {
+  return ITALIAN_EVERGREEN_ARTICLE_PATHS.has(path);
+}
+
 /**
  * Year used by page headlines. Until a later published tariff is selected,
  * headline copy stays at 2027 instead of claiming an unpublished tax year.

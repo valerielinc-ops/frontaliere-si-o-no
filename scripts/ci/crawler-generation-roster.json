@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 806,
+  "crawlerCount": 812,
   "groups": {
     "10": [
       "atec-personal",
@@ -512,6 +512,7 @@
       "ofible",
       "pantr-ch",
       "pflegeleben-ch",
+      "philip-morris",
       "physioswiss",
       "pianorm",
       "posta-svizzera-centro-regionale",
@@ -697,6 +698,7 @@
       "h-ju-hopital-du-jura",
       "ipersonal",
       "klinik-schuetzen",
+      "merck",
       "monnin-ch",
       "nefrocure",
       "neoproconseils",
@@ -717,6 +719,7 @@
       "croix-rouge-fribourgeoise",
       "denner",
       "ehnv",
+      "eldora",
       "epi-stiftung",
       "fincons-group",
       "gmo",
@@ -751,6 +754,7 @@
     "07": [
       "anker-swiss",
       "asutto",
+      "bcge",
       "citta-di-locarno",
       "citta-di-lugano",
       "clinica-varini",
@@ -810,6 +814,7 @@
       "ritterschumacher-com",
       "ruag-ag",
       "salina-reha",
+      "scudo",
       "skyguide-sa",
       "smg-swiss-marketplace-group",
       "soh-solothurner-spitaeler",
@@ -824,6 +829,7 @@
     ],
     "09": [
       "air-zermatt",
+      "amb-bellinzona",
       "apple-retail-switzerland",
       "bcv",
       "benu",
@@ -888,6 +894,7 @@
     "alten-switzerland": "data/jobs/by-crawler/alten-switzerland.json",
     "alvad": "data/jobs/by-crawler/alvad.json",
     "amag-group": "data/jobs/by-crawler/amag-group.json",
+    "amb-bellinzona": "data/jobs/by-crawler/amb-bellinzona.json",
     "ameos-ch": "data/jobs/by-crawler/ameos-ch.json",
     "amina-bank": "data/jobs/by-crawler/amina-bank.json",
     "amministrazione-cantonale-ti": "data/jobs/by-crawler/amministrazione-cantonale-ti.json",
@@ -936,6 +943,7 @@
     "baronie": "data/jobs/by-crawler/baronie.json",
     "barry-callebaut": "data/jobs/by-crawler/barry-callebaut.json",
     "bb-trading-werbeartikel-ag": "data/jobs/by-crawler/bb-trading-werbeartikel-ag.json",
+    "bcge": "data/jobs/by-crawler/bcge.json",
     "bcv": "data/jobs/by-crawler/bcv.json",
     "bcvs": "data/jobs/by-crawler/bcvs.json",
     "beekeeper": "data/jobs/by-crawler/beekeeper.json",
@@ -1076,6 +1084,7 @@
     "efg-international": "data/jobs/by-crawler/efg-international.json",
     "ehc-vd": "data/jobs/by-crawler/ehc-vd.json",
     "ehnv": "data/jobs/by-crawler/ehnv.json",
+    "eldora": "data/jobs/by-crawler/eldora.json",
     "elektriker-elektromonteur-jobs-ch": "data/jobs/by-crawler/elektriker-elektromonteur-jobs-ch.json",
     "elettra-1938": "data/jobs/by-crawler/elettra-1938.json",
     "elite-interim": "data/jobs/by-crawler/elite-interim.json",
@@ -1339,6 +1348,7 @@
     "medimeo": "data/jobs/by-crawler/medimeo.json",
     "medtronic": "data/jobs/by-crawler/medtronic.json",
     "mein-wab-kurs-ch": "data/jobs/by-crawler/mein-wab-kurs-ch.json",
+    "merck": "data/jobs/by-crawler/merck.json",
     "merian-iselin": "data/jobs/by-crawler/merian-iselin.json",
     "michaelpage": "data/jobs/by-crawler/michaelpage.json",
     "michel-gruppe-ag": "data/jobs/by-crawler/michel-gruppe-ag.json",
@@ -1406,6 +1416,7 @@
     "pemsa": "data/jobs/by-crawler/pemsa.json",
     "pfister": "data/jobs/by-crawler/pfister.json",
     "pflegeleben-ch": "data/jobs/by-crawler/pflegeleben-ch.json",
+    "philip-morris": "data/jobs/by-crawler/philip-morris.json",
     "physioswiss": "data/jobs/by-crawler/physioswiss.json",
     "pianorm": "data/jobs/by-crawler/pianorm.json",
     "pictet": "data/jobs/by-crawler/pictet.json",
@@ -1483,6 +1494,7 @@
     "schindler": "data/jobs/by-crawler/schindler.json",
     "schulthess-klinik": "data/jobs/by-crawler/schulthess-klinik.json",
     "schweizerhof-flims": "data/jobs/by-crawler/schweizerhof-flims.json",
+    "scudo": "data/jobs/by-crawler/scudo.json",
     "seco-jobroom": "data/jobs/by-crawler/seco-jobroom.json",
     "see-spital": "data/jobs/by-crawler/see-spital.json",
     "seiro": "data/jobs/by-crawler/seiro.json",
@@ -1668,5 +1680,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:651040361c9cf7cb82b25fce9ee48459899aed9e9b029643213020409e278c58"
+  "digest": "sha256:fdf45983ebd25aa478e0fbdefc44bf50dd23cef01ac4ab39f32f30f9d634d673"
 }

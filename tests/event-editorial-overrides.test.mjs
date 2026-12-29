@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyEditorialOverride } from './event-editorial-overrides.mjs';
+import { applyEditorialOverride } from '../scripts/lib/event-editorial-overrides.mjs';
 
 test('applies a reviewed category and localized copy correction by stable id', () => {
   const event = { id: 'guidle:ADZbG4C', category: 'Metal / Hardcore', description: 'old copy' };

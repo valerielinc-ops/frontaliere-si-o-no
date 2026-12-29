@@ -15,6 +15,7 @@ import {
   REJECTION_MEMORY_SCHEMA_VERSION,
 } from '../lib/event-description-throughput.mjs';
 import { loadEventsDataset } from '../lib/events-utils.mjs';
+import { applyEditorialOverride, loadEditorialOverrides } from '../lib/event-editorial-overrides.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const DATASET_PATHS = [
@@ -22,6 +23,7 @@ const DATASET_PATHS = [
   path.join(ROOT, 'public', 'data', 'events.json'),
 ];
 const CACHE_PATH = path.join(ROOT, 'data', 'events-description-rewrites.json');
+const EDITORIAL_OVERRIDES_PATH = path.join(ROOT, 'data', 'event-editorial-overrides.json');
 const TRANSLATION_CACHE_PATH = path.join(ROOT, 'data', 'events-translation-cache.json');
 const RAW_FIELDS = ['description', 'descriptionByLocale', 'sourceDescription', 'sourceDescriptionByLocale'];
 const RAW_SOURCE_FIELDS = ['sourceDescription', 'sourceDescriptionByLocale'];
@@ -74,10 +76,15 @@ function validateCachedEntryMemo(validByKey, entry, key, id, hash) {
 
 function checkDatasets(cache, validByKey) {
   const errors = [];
+  // The build re-applies the reviewed corrections to the stored dataset, so the
+  // gate reads the same record: a correction merged between two assemblies must
+  // not fail every pull request until the next crawl.
+  const overrides = loadEditorialOverrides(EDITORIAL_OVERRIDES_PATH);
   for (const filePath of DATASET_PATHS) {
     if (!existsSync(filePath)) continue;
     const dataset = filePath === DATASET_PATHS[0] ? loadEventsDataset(filePath) : readJson(filePath);
-    for (const event of dataset.events || []) {
+    for (const storedEvent of dataset.events || []) {
+      const event = applyEditorialOverride(storedEvent, overrides);
       if (event.sourceDescription || event.sourceDescriptionByLocale) {
         errors.push(fail('raw-source-description-in-dataset', { file: path.relative(ROOT, filePath), id: event.id }));
       }

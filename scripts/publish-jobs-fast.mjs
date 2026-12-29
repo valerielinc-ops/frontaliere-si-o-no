@@ -1082,6 +1082,43 @@ export function isSameFastJobPage(live, rendered, expectedRelatedHrefs) {
   return comparison.relatedMatchesPlan && comparison.live === comparison.rendered;
 }
 
+export function dryRunParityStrategy(dryRun, adoptionEnabled) {
+  if (!dryRun) return "off";
+  return adoptionEnabled ? "adoption-proof" : "live-sample";
+}
+
+const dryRunParityPageKey = ({ locale, path }) => JSON.stringify([locale, path]);
+
+export function hasCompleteDryRunAdoptionProof(expectedPages, renderedPages, identicalPages) {
+  if (!expectedPages.length || expectedPages.length !== renderedPages.length) return false;
+  const expectedKeys = new Set(expectedPages.map(dryRunParityPageKey));
+  const renderedKeys = new Set(renderedPages.map(dryRunParityPageKey));
+  const identicalKeys = new Set(identicalPages.map(dryRunParityPageKey));
+  return expectedKeys.size === expectedPages.length &&
+    renderedKeys.size === renderedPages.length &&
+    identicalKeys.size === identicalPages.length &&
+    expectedKeys.size === renderedKeys.size &&
+    [...expectedKeys].every((key) => renderedKeys.has(key)) &&
+    renderedKeys.size === identicalKeys.size &&
+    [...renderedKeys].every((key) => identicalKeys.has(key)) &&
+    LOCALES.every((locale) =>
+      expectedPages.some((page) => page.locale === locale) &&
+      renderedPages.some((page) => page.locale === locale));
+}
+
+/** Select only an offer whose every locale page was already proved identical by adoption. */
+export function selectProvenDryRunParitySample(receipt, provenIds) {
+  for (const id of provenIds) {
+    if (LOCALES.every((locale) =>
+      receipt.pages.some((page) => page.id === id && page.locale === locale))) {
+      return { id };
+    }
+  }
+  throw new Error(
+    "[jobs-fast] dry-run adoption found no identical live offer for byte-parity sampling",
+  );
+}
+
 function describeFastJobPageDifference(live, rendered, expectedRelatedHrefs) {
   const comparison = normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs);
   let at = 0;
@@ -1458,11 +1495,11 @@ function hasHeldWorkplaceHubCard(html, workplaceHeldPaths) {
   });
 }
 
-export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, fetchLive, write }) {
+export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, readHub, write }) {
   const written = [];
   const deferred = [];
   for (const update of updates) {
-    const live = await fetchLive(update.path);
+    const live = await readHub(update.path);
     if (workplaceHeldPaths.size && hasHeldWorkplaceHubCard(live, workplaceHeldPaths)) {
       console.log(`[jobs-fast] Held job card stays in the live hub until full publish: ${update.path}`);
       deferred.push(update);
@@ -1475,7 +1512,7 @@ export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, f
 }
 
 /**
- * The served hub with the list of this run. The clean-up does not depend on the
+ * The published hub with the list of this run. The clean-up does not depend on the
  * list: a hub that stored edge additions is rewritten even if its list is the same.
  */
 export async function patchLiveHubPage(update, live) {
@@ -2120,19 +2157,36 @@ export async function holdUnpublishedRouteChanges(receipt, candidates, {
   return selectFastLaneWritableBatch(receipt, new Set(), scopeForRoute, waiting.keys());
 }
 
-async function readFastShardHistory({ section, locale }, request = fetch) {
+function shardRepoReader({ section, locale }, what, request, accept = "application/vnd.github+json") {
   // Job sections all use the owner verified by assertPublishPrerequisites.
   const base = `https://api.github.com/repos/valerielinc-ops/frontaliere-${section}-${locale}`;
-  const headers = { Accept: "application/vnd.github+json" };
+  const headers = { Accept: accept };
   if (process.env.GITHUB_PAT) headers.Authorization = `Bearer ${process.env.GITHUB_PAT}`;
-  const read = async (endpoint) => {
+  return async (endpoint) => {
     const response = await request(base + endpoint, {
       headers, redirect: "error", signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok)
-      throw new Error(`[jobs-fast] shard history unavailable for ${section}-${locale}: HTTP ${response.status}`);
+      throw new Error(`[jobs-fast] ${what} unavailable for ${section}-${locale}: HTTP ${response.status}`);
     return response;
   };
+}
+
+/**
+ * A hub as its shard holds it, not as the edge serves it. After a full publish
+ * the edge keeps the previous copy until its purge: patching that copy would
+ * put the old page back over the one just pushed. The caller owns the shard
+ * writer lease, so nobody moves `main` between this read and our push.
+ */
+export async function readShardHubPage(route, scope, request = fetch) {
+  const read = shardRepoReader(scope, `hub ${route}`, request, "application/vnd.github.raw+json");
+  // A hub is the index of its section: the hash layout never moves it.
+  const response = await read(`/contents${route}index.html?ref=main`);
+  return response.text();
+}
+
+async function readFastShardHistory({ section, locale }, request = fetch) {
+  const read = shardRepoReader({ section, locale }, "shard history", request);
   const commits = await read("/commits?sha=main&per_page=1");
   const links = commits.headers.get("link") || "";
   const last = links.match(/<([^>]+)>; rel="last"/u);
@@ -2647,8 +2701,10 @@ export async function runJobsFastPublish({
     routesForCandidate: fastLaneOfferRoutes(discoveredPagePlan),
   });
   discovered.length = 0;
+  const adoptionMode = liveAdoptionMode(process.env, { dryRun });
+  const parityStrategy = dryRunParityStrategy(dryRun, adoptionMode.enabled);
   let paritySample = null;
-  if (dryRun) {
+  if (parityStrategy === "live-sample") {
     paritySample = await selectLiveParitySample(
       validJobs,
       new Set([...pendingIds, ...waitingForCantonHandoff]),
@@ -2681,13 +2737,21 @@ export async function runJobsFastPublish({
       candidates.push(sample);
     }
   }
+  const adoptionCandidates = adoptionMode.enabled
+    ? selectAdoptionCandidates(ready, {
+        excludeIds: new Set(candidates.map((candidate) => candidate.id)),
+        pathsForId: (id) => (discoveredPagePlan.pagesById.get(id) || []).map((page) => page.path),
+      })
+    : [];
 
   const sitemapOnly = candidates.length === 0;
-  if (sitemapOnly && dryRun) {
+  if (sitemapOnly && parityStrategy === "adoption-proof" && adoptionCandidates.length === 0) {
     console.log(
-      `[jobs-fast] no pending active offers; candidates=${discoveredCount} dry_run=${dryRun}`,
+      `[jobs-fast] dry-run adoption has no candidate available to prove byte parity; candidates=${discoveredCount}`,
     );
-    return { outcome: "empty", offers: 0, pages: 0 };
+    throw new Error(
+      "[jobs-fast] dry-run adoption found no identical live offer for byte-parity sampling",
+    );
   }
   if (sitemapOnly) {
     console.log(
@@ -2721,13 +2785,8 @@ export async function runJobsFastPublish({
       });
     },
   });
-  const adoptionMode = liveAdoptionMode(process.env, { dryRun });
-  const adoptionCandidates = adoptionMode.enabled
-    ? selectAdoptionCandidates(ready, {
-        excludeIds: new Set(candidates.map((candidate) => candidate.id)),
-        pathsForId: (id) => (discoveredPagePlan.pagesById.get(id) || []).map((page) => page.path),
-      })
-    : [];
+  let dryRunAdoptionParity = null;
+  let finishDryRunAdoptionParityProof = null;
   const batchIds = candidates.map((candidate) => candidate.id);
   const heldResult = (outcome) => ({
     outcome, offers: 0, pages: 0,
@@ -2912,8 +2971,25 @@ export async function runJobsFastPublish({
             const offloaded = prepareOffloadedPages(rootDir, rendered.pages, adoptDist, path.join(tempDir, "adopt-stage"));
             const listed = extractSitemapUrls(listedJobsXml);
             const pagesById = Map.groupBy(rendered.pages, ({ id }) => id);
+            const identicalPagesById = new Map();
             // A few examples per run: without them a low match rate cannot be explained.
             let examples = 0;
+            const renderedForParity = { receipt: rendered, offloadedDist: offloaded };
+            finishDryRunAdoptionParityProof = () => {
+              const provenIds = adoptionCandidates
+                .filter(({ id }) => {
+                  const expectedPages = discoveredPagePlan.pagesById.get(id) || [];
+                  const renderedPages = pagesById.get(id) || [];
+                  const identicalPages = identicalPagesById.get(id) || [];
+                  return hasCompleteDryRunAdoptionProof(
+                    expectedPages,
+                    renderedPages,
+                    identicalPages,
+                  );
+                })
+                .map(({ id }) => id);
+              return { ...renderedForParity, provenIds };
+            };
             return {
               // All the pages a publish would write, or none.
               pagesForId: (id) => {
@@ -2933,6 +3009,11 @@ export async function runJobsFastPublish({
               samePage: (live, page) => {
                 const expected = fs.readFileSync(routeToDistFile(offloaded, page.path), "utf8");
                 const same = isSameFastJobPage(live, expected, page.relatedHrefs);
+                if (same) {
+                  const matchedPages = identicalPagesById.get(page.id) || [];
+                  matchedPages.push({ locale: page.locale, path: page.path });
+                  identicalPagesById.set(page.id, matchedPages);
+                }
                 if (!same && examples < 5) {
                   examples += 1;
                   console.log(`[jobs-fast] adoption differs path=${page.path} ${describeFastJobPageDifference(live, expected, page.relatedHrefs)}`);
@@ -2943,6 +3024,9 @@ export async function runJobsFastPublish({
             };
           },
         });
+        if (parityStrategy === "adoption-proof" && finishDryRunAdoptionParityProof) {
+          dryRunAdoptionParity = finishDryRunAdoptionParityProof();
+        }
         return adoption?.recorded || 0;
       } catch (error) {
         console.warn(`[jobs-fast] adoption pass failed: ${error?.message || error}`);
@@ -2966,9 +3050,9 @@ export async function runJobsFastPublish({
     const prepareHubUpdates = async (heartbeat = null) => {
       const { written, deferred } = await prepareFastLaneHubUpdates(receipt.hubUpdates || [], {
         workplaceHeldPaths,
-        fetchLive: (route) => {
+        readHub: (route) => {
           heartbeat?.assertHealthy();
-          return fetchLiveText(`${BASE_URL}${route}`);
+          return readShardHubPage(route, scopeForRoute(route));
         },
         write: async (update, live) => {
           heartbeat?.assertHealthy();
@@ -3011,7 +3095,26 @@ export async function runJobsFastPublish({
       await prepareHubUpdates();
       stampScopePages();
       await adoptLivePages();
-      await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
+      if (parityStrategy === "adoption-proof") {
+        if (!dryRunAdoptionParity) {
+          throw new Error(
+            "[jobs-fast] dry-run adoption produced no parity evidence; refusing byte-parity verification",
+          );
+        }
+        paritySample = selectProvenDryRunParitySample(
+          dryRunAdoptionParity.receipt,
+          dryRunAdoptionParity.provenIds,
+        );
+        await verifyDryRunParity(
+          dryRunAdoptionParity.receipt,
+          [paritySample.id],
+          paritySample,
+          dryRunAdoptionParity.offloadedDist,
+          tempDir,
+        );
+      } else {
+        await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
+      }
       console.log(
         `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
       );

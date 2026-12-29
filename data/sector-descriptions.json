@@ -332,5 +332,115 @@
       "salaryRange": "Le salaire est mensuel et brut et augmente chaque année d'apprentissage. Au Tessin, les minimums vont par exemple de CHF 650 à CHF 1 100 dans le commerce de détail, de CHF 800-900 à CHF 1 300-1 450 en logistique, de CHF 1 020 à CHF 1 550 en cuisine et de CHF 1 372 à CHF 1 572 pour les assistants en soins. (Source : canton du Tessin, division de la formation professionnelle, octobre 2026)",
       "requirements": "Il faut avoir terminé l'école obligatoire ; certaines professions demandent aussi un test pratique ou un stage de découverte. Le contrat d'apprentissage est écrit et doit être approuvé par l'autorité cantonale. Qui habite en Italie a besoin du permis G aussi comme apprenti. Un bon italien est nécessaire pour suivre les cours."
     }
+  },
+  "commercio": {
+    "it": {
+      "intro": "Commessa e commesso, venditrice e venditore, cassiera e cassiere: sono i ruoli dei negozi e dei supermercati. Chi ha una formazione svizzera trova anche annunci per impiegato del commercio al dettaglio AFC o assistente CFP. Le schede indicano il punto vendita, il reparto e la percentuale di lavoro quando la fonte li riporta.",
+      "salaryRange": "Lo stipendio dipende da mansione, esperienza, percentuale di lavoro ed eventuale contratto collettivo dell'azienda. Quando l'annuncio indica uno stipendio lo mostriamo nella scheda; quando manca mostriamo una stima e la segnaliamo come tale. Per un posto a tempo parziale controlla se la cifra vale per la percentuale indicata o per il tempo pieno.",
+      "requirements": "Leggi in ogni annuncio l'esperienza nella vendita, le lingue, gli orari e il lavoro al sabato. Alcuni posti chiedono il diploma AFC o CFP, altri no. Se hai un diploma italiano, chiedi al datore se basta o se serve un riconoscimento."
+    },
+    "en": {
+      "intro": "Shop assistants, sales associates and cashiers are the usual jobs in shops and supermarkets. People with Swiss training also find ads for retail employees (AFC) and retail assistants (CFP). Each listing shows the shop, the department and the working percentage when the source states them.",
+      "salaryRange": "Pay depends on the role, experience, working percentage and any collective labour agreement of the company. When an ad states the pay we show it; when it does not, we show an estimate and label it as such. For a part-time job, check whether the figure refers to the stated percentage or to full time.",
+      "requirements": "Read in each ad what it says about sales experience, languages, working hours and Saturday work. Some jobs ask for the AFC or CFP certificate, others do not. If you have an Italian diploma, ask the employer whether it is enough or needs recognition."
+    },
+    "de": {
+      "intro": "Verkäuferinnen und Verkäufer sowie Kassenpersonal arbeiten in Läden und Supermärkten. Mit einer Schweizer Ausbildung gibt es auch Stellen als Detailhandelsfachfrau oder Detailhandelsfachmann EFZ und als Detailhandelsassistentin oder Detailhandelsassistent EBA. Die Inserate zeigen Filiale, Abteilung und Pensum, wenn die Quelle sie nennt.",
+      "salaryRange": "Der Lohn hängt von Aufgabe, Erfahrung, Pensum und einem allfälligen Gesamtarbeitsvertrag des Unternehmens ab. Nennt das Inserat einen Lohn, zeigen wir ihn; fehlt er, zeigen wir eine Schätzung und kennzeichnen sie als solche. Prüfen Sie bei Teilzeitstellen, ob der Betrag für das genannte Pensum oder für Vollzeit gilt.",
+      "requirements": "Prüfen Sie in jedem Inserat die verlangte Verkaufserfahrung, die Sprachen, die Arbeitszeiten und die Arbeit am Samstag. Einige Stellen verlangen ein EFZ oder EBA, andere nicht. Mit einem italienischen Diplom fragen Sie den Arbeitgeber, ob es genügt oder eine Anerkennung nötig ist."
+    },
+    "fr": {
+      "intro": "Vendeuse et vendeur, caissière et caissier : ce sont les métiers des magasins et des supermarchés. Avec une formation suisse, on trouve aussi des annonces de gestionnaire du commerce de détail CFC ou d'assistant AFP. Chaque annonce indique le magasin, le rayon et le taux d'activité lorsque la source les précise.",
+      "salaryRange": "Le salaire dépend de la fonction, de l'expérience, du taux d'activité et d'une éventuelle convention collective de l'entreprise. Lorsque l'annonce indique un salaire, nous l'affichons ; sinon, nous affichons une estimation signalée comme telle. Pour un temps partiel, vérifiez si le montant vaut pour le taux indiqué ou pour un plein temps.",
+      "requirements": "Vérifiez dans chaque annonce l'expérience de vente demandée, les langues, les horaires et le travail le samedi. Certains postes exigent un CFC ou une AFP, d'autres non. Si vous avez un diplôme italien, demandez à l'employeur s'il suffit ou s'il faut une reconnaissance."
+    }
+  },
+  "impiegati": {
+    "it": {
+      "intro": "Il lavoro d'ufficio comprende amministrazione, segretariato, assistenza di direzione, back office e gestione dei clienti. In Svizzera la formazione di riferimento è quella di impiegato di commercio AFC. Contabili, bancari e assicuratori hanno le loro pagine: qui trovi i posti in cui il titolo parla di ufficio o di segretariato.",
+      "salaryRange": "Lo stipendio dipende da compiti, esperienza, lingue e percentuale di lavoro. Quando l'annuncio indica uno stipendio lo mostriamo nella scheda; quando manca mostriamo una stima e la segnaliamo come tale. Controlla anche il numero di mensilità previste dal contratto.",
+      "requirements": "Leggi in ogni annuncio il diploma chiesto, i programmi da conoscere e le lingue. L'italiano è la lingua di lavoro in Ticino; tedesco, francese o inglese servono quando l'azienda lavora con altri cantoni o con l'estero. Se hai un diploma italiano di ragioneria o amministrazione, indica nel curriculum le materie e gli strumenti usati."
+    },
+    "en": {
+      "intro": "Office work covers administration, secretarial work, management assistance, back office and customer administration. In Switzerland the reference training is the commercial employee certificate (AFC). Accounting, banking and insurance have their own pages: here you find jobs whose title is about office or secretarial work.",
+      "salaryRange": "Pay depends on duties, experience, languages and working percentage. When an ad states the pay we show it; when it does not, we show an estimate and label it as such. Check the number of salary instalments in the contract as well.",
+      "requirements": "Read in each ad the diploma required, the software to know and the languages. Italian is the working language in Ticino; German, French or English are needed when the company works with other cantons or abroad. If you have an Italian diploma in accounting or administration, list in your CV the subjects and the tools you have used."
+    },
+    "de": {
+      "intro": "Zur Büroarbeit gehören Administration, Sekretariat, Direktionsassistenz, Backoffice und Kundenadministration. Die übliche Ausbildung ist in der Schweiz Kauffrau oder Kaufmann EFZ. Buchhaltung, Banken und Versicherungen haben eigene Seiten: Hier finden Sie Stellen, deren Titel Büro oder Sekretariat nennt.",
+      "salaryRange": "Der Lohn hängt von Aufgaben, Erfahrung, Sprachen und Pensum ab. Nennt das Inserat einen Lohn, zeigen wir ihn; fehlt er, zeigen wir eine Schätzung und kennzeichnen sie als solche. Prüfen Sie auch die Anzahl Monatslöhne im Vertrag.",
+      "requirements": "Prüfen Sie in jedem Inserat den verlangten Abschluss, die Programme und die Sprachen. Italienisch ist die Arbeitssprache im Tessin; Deutsch, Französisch oder Englisch braucht es, wenn das Unternehmen mit anderen Kantonen oder dem Ausland arbeitet. Mit einem italienischen Diplom in Rechnungswesen oder Verwaltung nennen Sie im Lebenslauf die Fächer und die verwendeten Programme."
+    },
+    "fr": {
+      "intro": "Le travail de bureau comprend l'administration, le secrétariat, l'assistance de direction, le back-office et la gestion des clients. En Suisse, la formation de référence est celle d'employé de commerce CFC. La comptabilité, la banque et l'assurance ont leurs propres pages : vous trouvez ici les postes dont le titre parle de bureau ou de secrétariat.",
+      "salaryRange": "Le salaire dépend des tâches, de l'expérience, des langues et du taux d'activité. Lorsque l'annonce indique un salaire, nous l'affichons ; sinon, nous affichons une estimation signalée comme telle. Vérifiez aussi le nombre de salaires mensuels prévus au contrat.",
+      "requirements": "Vérifiez dans chaque annonce le diplôme demandé, les logiciels à connaître et les langues. L'italien est la langue de travail au Tessin ; l'allemand, le français ou l'anglais sont nécessaires quand l'entreprise travaille avec d'autres cantons ou à l'étranger. Avec un diplôme italien de comptabilité ou d'administration, indiquez dans le CV les matières et les outils utilisés."
+    }
+  },
+  "stage": {
+    "it": {
+      "intro": "Uno stage è un periodo di pratica a termine in un'azienda, in un ente pubblico o in un istituto di ricerca. In questa pagina ci sono solo annunci che si presentano come stage: per imparare un mestiere con AFC o CFP esiste l'apprendistato, che ha una pagina sua. In Ticino la parola «tirocinio» indica spesso l'apprendistato: leggi bene il titolo.",
+      "salaryRange": "Non tutti gli stage sono pagati allo stesso modo: controlla se l'annuncio parla di stipendio, di indennità o di nessun compenso. Quando l'annuncio indica uno stipendio lo mostriamo nella scheda; quando manca mostriamo una stima e la segnaliamo come tale.",
+      "requirements": "Leggi in ogni annuncio la durata, la data di inizio, la formazione chiesta e le lingue. Alcuni stage sono riservati a chi studia o ha appena finito gli studi, oppure servono per ottenere un diploma. Se lo stage è previsto dal tuo corso, chiedi alla scuola quali documenti servono prima di firmare."
+    },
+    "en": {
+      "intro": "An internship is a fixed period of practice in a company, a public body or a research institute. This page contains only ads that present themselves as internships: to learn a trade with an AFC or CFP certificate there is the apprenticeship, which has its own page. In Ticino the word «tirocinio» often means apprenticeship: read the title carefully.",
+      "salaryRange": "Internships are not all paid in the same way: check whether the ad mentions a salary, an allowance or no pay at all. When an ad states the pay we show it; when it does not, we show an estimate and label it as such.",
+      "requirements": "Read in each ad the duration, the start date, the education required and the languages. Some internships are reserved for students or recent graduates, or are needed to obtain a diploma. If your course includes the internship, ask your school which documents are needed before you sign."
+    },
+    "de": {
+      "intro": "Ein Praktikum ist ein befristeter Einsatz in einem Unternehmen, bei einem öffentlichen Arbeitgeber oder in einem Forschungsinstitut. Diese Seite enthält nur Inserate, die sich als Praktikum bezeichnen: Wer einen Beruf mit EFZ oder EBA lernen will, macht eine Lehre; sie hat eine eigene Seite. Im Tessin bedeutet das Wort «tirocinio» oft Lehre: Lesen Sie den Titel genau.",
+      "salaryRange": "Nicht alle Praktika sind gleich bezahlt: Prüfen Sie, ob das Inserat einen Lohn, eine Entschädigung oder keine Bezahlung nennt. Nennt das Inserat einen Lohn, zeigen wir ihn; fehlt er, zeigen wir eine Schätzung und kennzeichnen sie als solche.",
+      "requirements": "Prüfen Sie in jedem Inserat Dauer, Beginn, verlangte Ausbildung und Sprachen. Einige Praktika sind Studierenden oder Personen mit frischem Abschluss vorbehalten oder gehören zu einem Diplom. Ist das Praktikum Teil Ihrer Ausbildung, fragen Sie die Schule vor der Unterschrift nach den nötigen Unterlagen."
+    },
+    "fr": {
+      "intro": "Un stage est une période de pratique à durée limitée dans une entreprise, un organisme public ou un institut de recherche. Cette page contient uniquement des annonces qui se présentent comme des stages : pour apprendre un métier avec un CFC ou une AFP, il y a l'apprentissage, qui a sa propre page. Au Tessin, le mot « tirocinio » désigne souvent l'apprentissage : lisez bien le titre.",
+      "salaryRange": "Les stages ne sont pas tous payés de la même façon : vérifiez si l'annonce parle d'un salaire, d'une indemnité ou d'aucune rémunération. Lorsque l'annonce indique un salaire, nous l'affichons ; sinon, nous affichons une estimation signalée comme telle.",
+      "requirements": "Vérifiez dans chaque annonce la durée, la date de début, la formation demandée et les langues. Certains stages sont réservés aux étudiants ou aux jeunes diplômés, ou servent à obtenir un diplôme. Si le stage fait partie de votre formation, demandez à l'école quels documents sont nécessaires avant de signer."
+    }
+  },
+  "operai": {
+    "it": {
+      "intro": "In questa pagina ci sono i posti per operaie e operai di produzione: lavoro su linea, assemblaggio, confezionamento e aiuto nei reparti. Ci sono anche gli annunci per operaio generico. Meccanici, magazzinieri ed elettricisti hanno le loro pagine, così come i mestieri dell'edilizia.",
+      "salaryRange": "Lo stipendio dipende da mansione, esperienza, turni ed eventuale contratto collettivo del ramo. Quando l'annuncio indica uno stipendio lo mostriamo nella scheda; quando manca mostriamo una stima e la segnaliamo come tale. Se il lavoro è a turni, chiedi come sono pagati la notte e il fine settimana.",
+      "requirements": "Leggi in ogni annuncio i turni, il tipo di contratto e l'esperienza chiesta sulle macchine o nel reparto. Quando il posto è pubblicato da un'agenzia di collocamento, controlla la durata della missione e il nome dell'azienda in cui si lavora, se è indicato. Verifica anche come raggiungere la fabbrica negli orari del turno."
+    },
+    "en": {
+      "intro": "This page contains jobs for production workers: line work, assembly, packaging and help in the departments. It also contains ads for general workers. Mechanics, warehouse staff and electricians have their own pages, and so do the building trades.",
+      "salaryRange": "Pay depends on the role, experience, shifts and any collective labour agreement of the branch. When an ad states the pay we show it; when it does not, we show an estimate and label it as such. If the job involves shifts, ask how nights and weekends are paid.",
+      "requirements": "Read in each ad the shifts, the type of contract and the experience required on the machines or in the department. When the job is published by a staffing agency, check the length of the assignment and the name of the company where you will work, if it is stated. Check as well how you can reach the factory at the times of your shift."
+    },
+    "de": {
+      "intro": "Diese Seite enthält Stellen für Arbeiterinnen und Arbeiter in der Produktion: Linienarbeit, Montage, Verpackung und Mithilfe in den Abteilungen. Dazu kommen Inserate für Hilfskräfte ohne festes Fachgebiet. Mechaniker, Lagermitarbeitende und Elektriker haben eigene Seiten, ebenso die Bauberufe.",
+      "salaryRange": "Der Lohn hängt von Aufgabe, Erfahrung, Schichten und einem allfälligen Gesamtarbeitsvertrag der Branche ab. Nennt das Inserat einen Lohn, zeigen wir ihn; fehlt er, zeigen wir eine Schätzung und kennzeichnen sie als solche. Fragen Sie bei Schichtarbeit, wie Nacht- und Wochenendeinsätze bezahlt werden.",
+      "requirements": "Prüfen Sie in jedem Inserat die Schichten, die Art des Vertrags und die verlangte Erfahrung an Maschinen oder in der Abteilung. Schreibt eine Personalvermittlung die Stelle aus, prüfen Sie die Dauer des Einsatzes und den Namen des Einsatzbetriebs, wenn er genannt ist. Klären Sie auch, wie Sie die Fabrik zu den Schichtzeiten erreichen."
+    },
+    "fr": {
+      "intro": "Cette page contient les postes pour ouvrières et ouvriers de production : travail à la chaîne, assemblage, conditionnement et aide dans les ateliers. Elle contient aussi les annonces d'ouvrier général. Les mécaniciens, les magasiniers et les électriciens ont leurs propres pages, tout comme les métiers du bâtiment.",
+      "salaryRange": "Le salaire dépend de la fonction, de l'expérience, des équipes et d'une éventuelle convention collective de la branche. Lorsque l'annonce indique un salaire, nous l'affichons ; sinon, nous affichons une estimation signalée comme telle. Pour un travail en équipe, demandez comment la nuit et le week-end sont payés.",
+      "requirements": "Vérifiez dans chaque annonce les horaires d'équipe, le type de contrat et l'expérience demandée sur les machines ou dans l'atelier. Lorsque le poste est publié par une agence de placement, vérifiez la durée de la mission et le nom de l'entreprise où l'on travaille, s'il est indiqué. Vérifiez aussi comment rejoindre l'usine aux heures de l'équipe."
+    }
+  },
+  "giardinieri": {
+    "it": {
+      "intro": "Giardinieri e paesaggisti curano parchi, giardini privati, alberghi e aree pubbliche. Tra gli annunci ci sono posti da giardiniere qualificato, da aiuto giardiniere e, quando un'azienda forma, posti di apprendistato. Altri lavori all'aperto, nei campi e nelle vigne, sono nella pagina dell'agricoltura.",
+      "salaryRange": "Lo stipendio dipende da qualifica, esperienza, durata del contratto ed eventuale contratto collettivo. Quando l'annuncio indica uno stipendio lo mostriamo nella scheda; quando manca mostriamo una stima e la segnaliamo come tale. Per un lavoro stagionale chiedi quanti mesi dura e quante ore si lavorano nei mesi di punta.",
+      "requirements": "Leggi in ogni annuncio se serve l'attestato AFC di giardiniere, la patente e l'esperienza con le macchine da giardino o con la potatura. Il lavoro si fa all'aperto con ogni tempo e chiede forza fisica. Se hai un diploma italiano del settore verde, indica nel curriculum i cantieri e le macchine che hai usato."
+    },
+    "en": {
+      "intro": "Gardeners and landscapers look after parks, private gardens, hotels and public areas. The ads include jobs for qualified gardeners, for gardening assistants and, when a company offers training, apprenticeship places. Other outdoor work, in fields and vineyards, is on the agriculture page.",
+      "salaryRange": "Pay depends on qualification, experience, length of the contract and any collective labour agreement. When an ad states the pay we show it; when it does not, we show an estimate and label it as such. For seasonal work, ask how many months it lasts and how many hours are worked in the busy months.",
+      "requirements": "Read in each ad whether you need the AFC certificate as a gardener, a driving licence and experience with garden machines or pruning. The work is outdoors in all weather and is physically demanding. If you have an Italian qualification in gardening, list in your CV the sites and the machines you have worked with."
+    },
+    "de": {
+      "intro": "Gärtnerinnen, Gärtner und Landschaftsgärtner pflegen Parks, Privatgärten, Hotelanlagen und öffentliche Flächen. Zu den Inseraten gehören Stellen für gelernte Fachleute, für Hilfskräfte und, wenn ein Betrieb ausbildet, auch Lehrstellen. Andere Arbeiten im Freien, auf Feldern und in Reben, stehen auf der Seite Landwirtschaft.",
+      "salaryRange": "Der Lohn hängt von Abschluss, Erfahrung, Vertragsdauer und einem allfälligen Gesamtarbeitsvertrag ab. Nennt das Inserat einen Lohn, zeigen wir ihn; fehlt er, zeigen wir eine Schätzung und kennzeichnen sie als solche. Fragen Sie bei Saisonstellen, wie viele Monate sie dauern und wie viele Stunden in der Hochsaison anfallen.",
+      "requirements": "Prüfen Sie in jedem Inserat, ob ein EFZ als Gärtnerin oder Gärtner, ein Führerausweis und Erfahrung mit Gartenmaschinen oder Baumschnitt verlangt sind. Die Arbeit findet bei jedem Wetter im Freien statt und ist körperlich anstrengend. Mit einem italienischen Abschluss im Gartenbau nennen Sie im Lebenslauf die Baustellen und Maschinen, mit denen Sie gearbeitet haben."
+    },
+    "fr": {
+      "intro": "Les jardiniers et les paysagistes entretiennent des parcs, des jardins privés, des hôtels et des espaces publics. Les annonces comprennent des postes de jardinier qualifié, d'aide-jardinier et, lorsqu'une entreprise forme, des places d'apprentissage. Les autres travaux en plein air, dans les champs et les vignes, sont sur la page de l'agriculture.",
+      "salaryRange": "Le salaire dépend de la qualification, de l'expérience, de la durée du contrat et d'une éventuelle convention collective. Lorsque l'annonce indique un salaire, nous l'affichons ; sinon, nous affichons une estimation signalée comme telle. Pour un travail saisonnier, demandez combien de mois il dure et combien d'heures on travaille en haute saison.",
+      "requirements": "Vérifiez dans chaque annonce s'il faut un CFC de jardinier, un permis de conduire et de l'expérience avec les machines de jardin ou la taille. Le travail se fait dehors par tous les temps et demande de la force physique. Avec un diplôme italien du secteur, indiquez dans le CV les chantiers et les machines que vous avez utilisés."
+    }
   }
 }

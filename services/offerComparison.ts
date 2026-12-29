@@ -56,7 +56,7 @@ const INPS_EMPLOYEE_RATE = 0.0919;
 const INPS_FIRST_BAND_EUR = 56_224;
 const INPS_CAP_EUR = 122_295;
 
-function italianAnnualNet(salary: number, profile: OfferTaxProfile): number {
+function italianAnnualNet(salary: number, profile: OfferTaxProfile, taxYear: TicinoWithholdingTaxYear): number {
   const pensionable = Math.min(salary, INPS_CAP_EUR);
   const contributions = pensionable * INPS_EMPLOYEE_RATE + Math.max(0, pensionable - INPS_FIRST_BAND_EUR) * 0.01;
   const taxable = salary - contributions;
@@ -66,6 +66,7 @@ function italianAnnualNet(salary: number, profile: OfferTaxProfile): number {
     paidSourceTaxEUR: 0,
     grossForeignIncomeEUR: 0,
     addizionaleEUR: taxable * profile.itAddizionaleRate,
+    taxYear,
   });
   // Legge 207/2024, art. 1 c. 4–5: somma esente per dipendenti con reddito fino a 20.000 €.
   const credit = taxable <= 8_500 ? 0.071 : taxable <= 15_000 ? 0.053 : taxable <= 20_000 ? 0.048 : 0;
@@ -90,7 +91,7 @@ export function compareJob(
   let allowancePending = false;
   if (!unsupportedCanton) {
     if (job.salary === 0) netEUR = 0;
-    else if (job.country === 'IT') netEUR = italianAnnualNet(job.salary, profile) / 12;
+    else if (job.country === 'IT') netEUR = italianAnnualNet(job.salary, profile, taxYear) / 12;
     else {
       const inputs = withOtherParentDefault<SimulationInputs>({
         ...DEFAULT_INPUTS,

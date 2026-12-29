@@ -2,6 +2,7 @@ import { getCantonLabel } from '../../services/cantonList.ts';
 import { cleanEventText, parsePriceText, withEventPriceSource } from './events-utils.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from './schema-org-values.mjs';
 import { scanMarkupStartTags } from './html-attr.mjs';
+import { hasContactDetails } from './event-people-evidence.mjs';
 
 /**
  * Small normalizers for optional schema.org Event metadata.
@@ -258,7 +259,8 @@ export function firstEventImageUrl(value, baseUrl) {
  * Normalize schema.org organizer/performer values while preserving the source
  * entity type and URL when present. A singular source value stays singular;
  * arrays stay arrays so the dataset does not invent cardinality. The event
- * page URL is discarded when an older crawl persisted it as an entity URL.
+ * page URL is discarded when an older crawl persisted it as an entity URL. An
+ * entry with an email address or a phone number is a contact, not a name.
  */
 export function normalizeEventPeople(value, baseUrl, eventPageUrl) {
   if (value === undefined || value === null) return undefined;
@@ -271,7 +273,7 @@ export function normalizeEventPeople(value, baseUrl, eventPageUrl) {
   for (const entry of entries) {
     const rawName = typeof entry === 'string' ? entry : entry?.name;
     const name = typeof rawName === 'string' ? rawName.replace(/\s+/g, ' ').trim() : '';
-    if (!name) continue;
+    if (!name || hasContactDetails(name)) continue;
     const sourceUrl = absoluteHttpUrl(typeof entry === 'object' ? entry?.url : undefined, baseUrl);
     const url = sourceUrl && pageUrlIdentity(sourceUrl, baseUrl) !== eventPageIdentity ? sourceUrl : undefined;
     const key = `${name.toLowerCase()}|${url || ''}`;
@@ -282,6 +284,7 @@ export function normalizeEventPeople(value, baseUrl, eventPageUrl) {
       ...(type ? { '@type': type } : {}),
       name,
       ...(url ? { url } : {}),
+      ...(entry?.credited === true ? { credited: true } : {}),
     });
   }
 
@@ -563,15 +566,16 @@ function collectCapturedNames(text, patterns) {
   return [...unique.values()];
 }
 
-function performerEntities(names, forceGroup = false) {
+function performerEntities(names, forceGroup = false, credited = new Set()) {
   return names.map((name) => ({
     ...((forceGroup || PERFORMER_GROUP_NAME_RE.test(name)) ? { '@type': 'PerformingGroup' } : {}),
     name,
+    ...(credited.has(name) ? { credited: true } : {}),
   }));
 }
 
-function performerValue(names, forceGroup = false) {
-  const entities = performerEntities(names, forceGroup);
+function performerValue(names, forceGroup = false, credited = undefined) {
+  const entities = performerEntities(names, forceGroup, credited);
   if (!entities.length) return undefined;
   return entities.length === 1 ? entities[0] : entities;
 }
@@ -583,12 +587,17 @@ const ORGANIZER_PATTERNS = [
   /\b(?:veranstalter(?:in)?|organizzatore|organisateur(?:rice)?|organizer|organiser)\s*:\s*(.+?)(?=[.!?](?:\s|$)|$)/iu,
 ];
 
-const PERFORMER_PATTERNS = [
-  /\b(?:mit|con|avec|with|featuring|feat\.?)\s+[«“„"']([^.!?«„"']{1,120}?)(?:[»”"']|(?=[.!?](?:\s|$)|$))/iu,
+/** The source introduces these names itself, so they need no other evidence. */
+const CREDITED_PERFORMER_PATTERNS = [
   /(?:Mitwirkende(?:\s+und\s+Zusatzinformationen)?|\bInterpreti)\s*:\s*([^.!?]+?)(?=$|[.!?](?:\s|$)|\b(?:Treffpunkt|Ort|Location|Lieu|Luogo)\s*:)/iu,
   /\bGestaltet\s+wird\s+(?:der|die|das)\s+.+?\s+von\s+([^.!?]+?)(?=[.!?](?:\s|$)|$)/iu,
   /\bvon\s+und\s+mit\s+([^.!?]+?)(?=[.!?](?:\s|$)|$)/iu,
   /\b(?:di\s+e\s+con|de\s+et\s+avec)\s+([A-ZÀ-ÖØ-Þ][^.!?]{1,120}?)(?=[.!?](?:\s|$)|$)/iu,
+];
+
+const PERFORMER_PATTERNS = [
+  /\b(?:mit|con|avec|with|featuring|feat\.?)\s+[«“„"']([^.!?«„"']{1,120}?)(?:[»”"']|(?=[.!?](?:\s|$)|$))/iu,
+  ...CREDITED_PERFORMER_PATTERNS,
   new RegExp(String.raw`\b(${PERFORMER_NAME}(?:\s+(?:und|and|e|et)\s+${PERFORMER_NAME}){1,3})\s+(?:greifen|spielen|musizieren|singen|performen|adattano|adapts?|play(?:s|ed|ing)?|perform(?:s|ed|ing)?|sing(?:s|ing)?|joue(?:nt)?|suon(?:a|ano)|interpret(?:a|ano|an))\b`, 'gu'),
   new RegExp(String.raw`\b(?:[Tt]rio|[Qq]uartet|[Qq]uartett|[Qq]uartetto|[Ee]nsemble|[Bb]and|[Oo]rchestra|[Oo]rchester)\b[^.!?]{0,80}?\b(?:[Bb]rings\s+together|[Ii]s\s+made\s+up\s+of|[Cc]onsists\s+of|[Cc]omprises|[Ii]ncludes|[Gg]athers|[Bb]esteht\s+aus|[Bb]ringt\s+.+?\s+zusammen|[Rr]éunit|[Rr]eunit|[Rr]iunisce|[Cc]omprend|[Cc]omprende)\s+(${PERFORMER_NAME}(?:\s*,\s*${PERFORMER_NAME})*(?:\s+(?:and|und|e|et)\s+${PERFORMER_NAME}){0,3})`, 'gu'),
   new RegExp(String.raw`\b(?:[Mm]usic(?:al)?|[Mm]usik|[Mm]usique|[Mm]usica|[Pp]op|[Jj]azz|[Rr]ock|[Cc]oncert|[Kk]onzert|[Cc]abaret|[Kk]abarett|[Ee]vent|[Ee]vento|[Aa]ppuntamento|[Vv]eranstaltung|[Éé]vénement|[Ee]venement|[Rr]endez-vous)[\p{L}\p{M}\s-]{0,48}?\b(?:[Pp]resents|[Pp]resented|[Ff]eatures|[Pp]räsentiert|[Pp]resentiert|[Pp]resenta|[Pp]résente)\s+(${PERFORMER_NAME})\b`, 'gu'),
@@ -620,9 +629,10 @@ export function extractEventPeopleFromText(value, options = {}) {
       ? PERFORMER_PATTERNS.slice(0, -1)
       : PERFORMER_PATTERNS;
   const performerNames = collectCapturedNames(text, performerPatterns);
+  const credited = new Set(performerPatterns.length ? collectCapturedNames(text, CREDITED_PERFORMER_PATTERNS) : []);
   return {
     ...(organizerName ? { organizer: { '@type': 'Organization', name: organizerName } } : {}),
-    ...(performerNames.length ? { performer: performerValue(performerNames) } : {}),
+    ...(performerNames.length ? { performer: performerValue(performerNames, false, credited) } : {}),
   };
 }
 
