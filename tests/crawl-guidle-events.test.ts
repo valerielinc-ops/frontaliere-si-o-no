@@ -31,6 +31,8 @@ import {
   guidleRefreshCanPersist,
   persistGuidleRefreshBatch,
   collectGuidleRefreshBatch,
+  planGuidleDiscoveries,
+  swissPlaceOfNewGuidleEvent,
 } from '../scripts/crawl-guidle-events.mjs';
 import { applyDetailFailureReuse } from '../scripts/lib/detail-failure-reuse-policy.mjs';
 
@@ -202,142 +204,147 @@ describe('Guidle known-event refresh', () => {
     expect(batch.noDescriptionRemaining).toBe(0);
   });
 
-  it('discovers a sitemap-listed code absent from the slice and sends it through the accepted writer', async () => {
-    const sitemap = `<urlset>
-      <url><loc>https://www.guidle.com/de/events/invented-event_NEW0001</loc><lastmod>2026-12-22</lastmod></url>
-      <url><loc>https://www.guidle.com/it/eventi/evento-inventato_NEXT001</loc><lastmod>2026-12-23</lastmod></url>
-    </urlset>`;
-    const catalog = extractEventUrlsFromSitemapXml(sitemap);
-    const date = dayOffset(4);
-    const calls: string[] = [];
-    const batch = await collectGuidleRefreshBatch({
-      sitemapComplete: true,
-      catalogo: catalog,
-      nostri: [],
-      archivio: { generatedAt: new Date().toISOString(), events: [] },
-      discoverNew: true,
-      discoveryCursor: 0,
-      maxVisits: 1,
-      fetchLocale: async (pathSuffix, locale) => {
-        calls.push(`${pathSuffix}:${locale}`);
-        return { status: 200, undated: false, data: makeLocaleData(locale, date) };
-      },
-      crawledAt: new Date().toISOString(),
-    });
-
-    const accepted: unknown[] = [];
-    expect(catalog.map((entry) => entry.code)).toEqual(['NEW0001', 'NEXT001']);
-    expect(calls.map((call) => call.split(':').at(-1))).toEqual(['it', 'en', 'de', 'fr']);
-    expect(batch.discoveredCount).toBe(1);
-    expect(batch.updatedEvents.map((event) => event.id)).toEqual(['guidle:NEW0001']);
-    expect(batch.discoveryCursorNextIndex).toBe(1);
-    expect(batch.discoveryCursorChanged).toBe(true);
-    expect(persistGuidleRefreshBatch(batch, (value) => accepted.push(value.updatedEvents[0]))).toBe(true);
-    expect(accepted).toHaveLength(1);
-    expect(accepted[0]).toMatchObject({ id: 'guidle:NEW0001', comune: 'Lugano', canton: 'TI' });
+  const newEntry = (code: string, overrides: Record<string, unknown> = {}) => ({
+    code, pathSuffix: `/veranstaltungen/musik/lugano/neu_${code}`, locale: 'de', lastmod: '2026-12-22', ...overrides,
+  });
+  const discover = (options: Record<string, unknown>) => collectGuidleRefreshBatch({
+    sitemapComplete: true,
+    nostri: [],
+    archivio: { generatedAt: new Date().toISOString(), events: [] },
+    discoverNew: true,
+    crawledAt: new Date().toISOString(),
+    ...options,
   });
 
-  it('gives known refreshes four slots per discovery and advances their independent checkpoints', async () => {
+  it('queues only events, newest change first, and leaves films, museums, fixtures and other countries out', () => {
+    const catalog = [
+      newEntry('OLD0001', { lastmod: '2026-11-01' }),
+      newEntry('NEW0001', { lastmod: '2026-12-28' }),
+      newEntry('FILM001', { pathSuffix: '/kino-nach-film/lugano/film_FILM001' }),
+      newEntry('MUSEUM1', { pathSuffix: '/museen/lugano/museum_MUSEUM1' }),
+      newEntry('SPORT01', { pathSuffix: '/sportkalender/lugano/spiel_SPORT01' }),
+      newEntry('ABROAD1', { pathSuffix: '/veranstaltungen/deutschland/hamburg/konzert_ABROAD1' }),
+      newEntry('ABROAD2', { pathSuffix: '/events/berlin/berlin-friedrichshain/concert_ABROAD2' }),
+      // The title may name any place, and a Swiss village may start like a foreign city.
+      newEntry('WIEN001', { pathSuffix: '/veranstaltungen/musik/wienacht-tobel/ein-abend-in-wien_WIEN001', lastmod: '2026-12-27' }),
+      newEntry('LANG001', { pathSuffix: '/evenements/musique/neuchatel/concert_LANG001', locale: 'cs', lastmod: '2026-12-26' }),
+      newEntry('KNOWN01'),
+      newEntry('READ001', { lastmod: '2026-12-20' }),
+      newEntry('CHANGED', { lastmod: '2026-12-25' }),
+    ];
+    const queue = planGuidleDiscoveries(catalog, new Set(['KNOWN01']), { READ001: '2026-12-20', CHANGED: '2026-12-01' });
+    expect(queue.map((entry) => entry.code)).toEqual(['NEW0001', 'WIEN001', 'LANG001', 'CHANGED', 'OLD0001']);
+    expect(queue.find((entry) => entry.code === 'LANG001')?.locale).toBe('fr');
+  });
+
+  it('adds a new event from one page and never asks for it again until the source changes it', async () => {
+    const calls: string[] = [];
+    const options = {
+      catalogo: extractEventUrlsFromSitemapXml(`<urlset>
+        <url><loc>https://www.guidle.com/de/events/invented-event_NEW0001</loc><lastmod>2026-12-22</lastmod></url>
+      </urlset>`),
+      fetchLocale: async (pathSuffix: string, locale: string) => {
+        calls.push(`${pathSuffix}:${locale}`);
+        return { status: 200, undated: false, data: makeLocaleData(locale, dayOffset(4)) };
+      },
+    };
+    const batch = await discover(options);
+    const accepted: unknown[] = [];
+    expect(calls).toEqual(['/events/invented-event_NEW0001:de']);
+    expect(batch.discoveredCount).toBe(1);
+    expect(batch.visited).toEqual({ NEW0001: '2026-12-22' });
+    expect(persistGuidleRefreshBatch(batch, (value) => accepted.push(value.updatedEvents[0]))).toBe(true);
+    expect(accepted[0]).toMatchObject({ id: 'guidle:NEW0001', comune: 'Lugano', canton: 'TI', titleByLocale: { de: 'Nuovo titolo della fonte de' } });
+
+    const again = await discover({ ...options, visti: batch.visited });
+    expect(calls).toHaveLength(1);
+    expect(guidleRefreshCanPersist(again)).toBe(false);
+  });
+
+  it('gives known refreshes four visits per new event, then the whole queue', async () => {
     const knownCodes = ['KNOWN01', 'KNOWN02', 'KNOWN03', 'KNOWN04', 'KNOWN05'];
     const known = knownCodes.map((code, index) => makeCurrentEvent(code, dayOffset(index + 2)));
-    const catalog = [
-      { code: 'NEW0001', pathSuffix: '/events/new_NEW0001', locale: 'de', lastmod: '2026-12-22' },
-      { code: 'NEXT001', pathSuffix: '/events/next_NEXT001', locale: 'it', lastmod: '2026-12-23' },
-      ...knownCodes.map((code) => ({
-        code,
-        pathSuffix: `/events/known_${code}`,
-        locale: 'it',
-        lastmod: '2026-12-24',
-      })),
-    ];
     const calls: string[] = [];
-    const batch = await collectGuidleRefreshBatch({
-      sitemapComplete: true,
-      catalogo: catalog,
+    const options = {
+      catalogo: [
+        newEntry('NEW0001', { lastmod: '2026-12-23' }),
+        newEntry('NEW0002'),
+        ...knownCodes.map((code) => ({ code, pathSuffix: `/events/known_${code}`, locale: 'it', lastmod: '2026-12-24' })),
+      ],
       nostri: known,
-      archivio: { generatedAt: new Date().toISOString(), events: [] },
-      discoverNew: true,
-      discoveryCursor: 0,
-      maxVisits: 6,
-      fetchLocale: async (pathSuffix, locale) => {
-        calls.push(`${pathSuffix}:${locale}`);
-        const code = /_([A-Z0-9]{7})$/u.exec(pathSuffix)?.[1] || 'NEW0001';
+      fetchLocale: async (pathSuffix: string, locale: string) => {
+        const code = pathSuffix.split('_').at(-1) as string;
+        calls.push(code);
         const date = known.find((event) => event.id === `guidle:${code}`)?.startDate || dayOffset(4);
         return { status: 200, undated: false, data: makeLocaleData(locale, date) };
       },
-      crawledAt: new Date().toISOString(),
-    });
-
-    const firstPathByVisit = [...new Set(calls.map((call) => call.slice(0, call.lastIndexOf(':'))))];
-    expect(firstPathByVisit).toEqual([
-      '/events/known_KNOWN01',
-      '/events/known_KNOWN02',
-      '/events/known_KNOWN03',
-      '/events/known_KNOWN04',
-      '/events/new_NEW0001',
-      '/events/known_KNOWN05',
-    ]);
+    };
+    const batch = await discover(options);
+    expect(calls).toEqual(['KNOWN01', 'KNOWN02', 'KNOWN03', 'KNOWN04', 'NEW0001', 'KNOWN05', 'NEW0002']);
     expect(batch.knownVisitedCount).toBe(5);
-    expect(batch.discoveryVisitedCount).toBe(1);
+    expect(batch.discoveryVisitedCount).toBe(2);
     expect(batch.visited).toMatchObject(Object.fromEntries(knownCodes.map((code) => [code, '2026-12-24'])));
-    expect(batch.discoveryCursorNextIndex).toBe(1);
-    expect(batch.discoveredCount).toBe(1);
+
+    const short = await discover({ ...options, maxVisits: 4 });
+    expect(short.discoveryVisitedCount).toBe(0);
+    expect(short.visited).not.toHaveProperty('NEW0001');
   });
 
-  it('does not advance discovery past a candidate that was not reached within the shared visit budget', async () => {
-    const codes = ['KNOWN01', 'KNOWN02', 'KNOWN03', 'KNOWN04'];
-    const known = codes.map((code, index) => makeCurrentEvent(code, dayOffset(index + 2)));
-    const catalog = [
-      { code: 'NEW0001', pathSuffix: '/events/new_NEW0001', locale: 'it', lastmod: '2026-12-22' },
-      ...codes.map((code) => ({ code, pathSuffix: `/events/known_${code}`, locale: 'it', lastmod: '2026-12-24' })),
-    ];
-    const batch = await collectGuidleRefreshBatch({
-      sitemapComplete: true,
-      catalogo: catalog,
-      nostri: known,
-      archivio: { generatedAt: new Date().toISOString(), events: [] },
-      discoverNew: true,
-      discoveryCursor: 0,
-      maxVisits: 4,
-      fetchLocale: async (_pathSuffix, locale) => ({
-        status: 200,
-        undated: false,
-        data: makeLocaleData(locale, dayOffset(5)),
-      }),
-      crawledAt: new Date().toISOString(),
+  it('remembers an event abroad, over, gone or undated without adding it', async () => {
+    const pages: Record<string, { status: number; undated?: boolean; data: unknown }> = {
+      ABROAD1: { status: 200, data: { ...makeLocaleData('de', dayOffset(4)), canton: undefined, geo: { lat: 47.679, lng: 9.163 } } },
+      NOPLACE: { status: 200, data: { ...makeLocaleData('de', dayOffset(4)), canton: undefined, geo: undefined } },
+      ENDED01: { status: 200, data: makeLocaleData('de', dayOffset(-3)) },
+      GONE001: { status: 404, data: null },
+      UNDATED: { status: 200, undated: true, data: null },
+      BYPOINT: { status: 200, data: { ...makeLocaleData('de', dayOffset(4)), canton: undefined, geo: { lat: 46.0037, lng: 8.9511 } } },
+    };
+    const batch = await discover({
+      catalogo: Object.keys(pages).map((code) => newEntry(code)),
+      fetchLocale: async (pathSuffix: string) => ({ undated: false, ...pages[pathSuffix.split('_').at(-1) as string] }),
     });
-
-    expect(batch.knownVisitedCount).toBe(4);
-    expect(batch.discoveryVisitedCount).toBe(0);
-    expect(batch.discoveryCursorNextIndex).toBe(0);
-    expect(batch.discoveryCursorChanged).toBe(false);
-  });
-
-  it('confirms a new-code 404 or 410 across four locales before advancing discovery', async () => {
-    const calls: string[] = [];
-    const batch = await collectGuidleRefreshBatch({
-      sitemapComplete: true,
-      catalogo: [
-        { code: 'GONE001', pathSuffix: '/events/gone_GONE001', locale: 'it', lastmod: '2026-12-22' },
-        { code: 'NEXT001', pathSuffix: '/events/next_NEXT001', locale: 'de', lastmod: '2026-12-23' },
-      ],
-      nostri: [],
-      archivio: { generatedAt: new Date().toISOString(), events: [] },
-      discoverNew: true,
-      discoveryCursor: 0,
-      maxVisits: 1,
-      fetchLocale: async (_pathSuffix, locale) => {
-        calls.push(locale);
-        return { status: locale === 'fr' ? 410 : 404, htmlOk: false, undated: false, data: null };
-      },
-      crawledAt: new Date().toISOString(),
-    });
-
-    expect(calls).toHaveLength(4);
-    expect(batch.goneCount).toBe(1);
-    expect(batch.detailFailures).toBe(0);
-    expect(batch.discoveryCursorNextIndex).toBe(1);
+    expect(batch.updatedEvents.map((event) => [event.id, event.canton, event.comune])).toEqual([['guidle:BYPOINT', 'TI', 'Lugano']]);
+    expect(batch).toMatchObject({ abroadCount: 2, endedCount: 1, goneCount: 1, undatedCount: 1, detailFailures: 0 });
+    expect(Object.keys(batch.visited).sort()).toEqual(Object.keys(pages).sort());
     expect(guidleRefreshCanPersist(batch)).toBe(true);
+  });
+
+  it('asks again a page that never answered, not one it could not read', async () => {
+    const batch = await discover({
+      catalogo: [newEntry('SILENT1'), newEntry('DRIFT01'), ...Array.from({ length: 18 }, (_, index) => newEntry(`GOOD0${String(index).padStart(2, '0')}`))],
+      fetchLocale: async (pathSuffix: string, locale: string) => {
+        if (pathSuffix.endsWith('SILENT1')) return { status: 0, undated: false, data: null };
+        if (pathSuffix.endsWith('DRIFT01')) return { status: 200, undated: false, data: null };
+        return { status: 200, undated: false, data: makeLocaleData(locale, dayOffset(4)) };
+      },
+    });
+    expect(batch.detailFailureIds.sort()).toEqual(['guidle:DRIFT01', 'guidle:SILENT1']);
+    expect(batch.unreadableCount).toBe(1);
+    expect(batch.visited).toHaveProperty('DRIFT01');
+    expect(batch.visited).not.toHaveProperty('SILENT1');
+    expect(guidleRefreshCanPersist(batch)).toBe(true);
+  });
+
+  it('never rereads as new an event that only the archive still holds, and stops at the row cap', async () => {
+    const fetchLocale = vi.fn(async (_pathSuffix: string, locale: string) => ({ status: 200, undated: false, data: makeLocaleData(locale, dayOffset(4)) }));
+    const batch = await discover({
+      catalogo: [newEntry('ARCHIVE'), newEntry('NEW0001'), newEntry('NEW0002'), newEntry('NEW0003')],
+      archivio: { generatedAt: new Date().toISOString(), events: [makeCurrentEvent('ARCHIVE', dayOffset(-40))] },
+      maxNewEvents: 2,
+      fetchLocale,
+    });
+    expect(batch.updatedEvents.map((event) => event.id)).toEqual(['guidle:NEW0001', 'guidle:NEW0002']);
+    expect(fetchLocale).toHaveBeenCalledTimes(2);
+  });
+
+  it('places a new event by the canton of the page, then by the city of its path', () => {
+    const mapped = (venue: string, cantonHint?: string) => ({ event: { title: 'Serata inventata', venue }, cantonHint });
+    expect(swissPlaceOfNewGuidleEvent(mapped('Halle', 'SG'), '/veranstaltungen/musik/wil-sg/abend_AAAAAAA')).toEqual({ canton: 'SG', comune: 'Wil (SG)' });
+    expect(swissPlaceOfNewGuidleEvent(mapped('Halle', 'ZH'), '/veranstaltungen/musik/duebendorf/abend_AAAAAAA')).toEqual({ canton: 'ZH', comune: 'Dübendorf' });
+    // A municipality of another canton in the text is not where the event is.
+    expect(swissPlaceOfNewGuidleEvent(mapped('Zürich Saal', 'GR'), '/veranstaltungen/musik/laax-murschetg/abend_AAAAAAA')).toEqual({ canton: 'GR', comune: undefined });
+    // Lindau in Bavaria shares its name with a municipality near Zurich.
+    expect(swissPlaceOfNewGuidleEvent(mapped('Lindau (Bodensee)'), '/veranstaltungen/musik/lindau-bodensee/abend_AAAAAAA')).toBeNull();
   });
 
   it.each([403, 429])('stops discovery after HTTP %s without another locale request', async (status) => {

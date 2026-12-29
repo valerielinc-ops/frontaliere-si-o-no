@@ -76,11 +76,13 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
  * (`unreachable`: network error, WAF, 5xx, rate limit) stay failures.
  *
  * Automated refreshes prioritize known future events that lack a usable
- * published description or whose sitemap `lastmod` changed, then reserve a
- * bounded legacy discovery slot for catalog codes absent from the source
- * slice. Known-event visits live at data/events/checkpoints/guidle-visti.json;
- * discovery resumes from the legacy data/events/checkpoints/guidle.json
- * cursor. The source slice remains available for explicit `--ids` refreshes.
+ * published description or whose sitemap `lastmod` changed. One visit in five,
+ * and every visit once that queue is empty, goes to an event of the catalog we
+ * do not have (`planGuidleDiscoveries`): one page each, newest `lastmod` first,
+ * published only when the page places it in a Swiss canton. Every visit, an
+ * event that turned out to be abroad included, is remembered with its `lastmod`
+ * in data/events/checkpoints/guidle-visti.json.
+ * The source slice remains available for explicit `--ids` refreshes.
  * A run is bounded by GUIDLE_CRAWL_BUDGET_MS and writes only after sitemap and
  * detail-failure checks pass.
  *
@@ -114,6 +116,7 @@ import {
   EVENT_DESCRIPTION_REWRITE_CACHE_PATH,
   loadEventsDataset,
   eventStableId,
+  loadCantonComuni,
   resolveComuneNationwide,
   mirrorEventImage,
   isEventImageSourceAllowed,
@@ -122,7 +125,9 @@ import {
   hasParsedPrice,
   withEventPriceSource,
 } from './lib/events-utils.mjs';
-import { loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
+import { loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
+import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
+import { growingEventsBlobBytes, newRowsFittingEventsJson } from './lib/event-data-json.mjs';
 import {
   loadEventDescriptionRewriteCache,
 } from './lib/event-description-policy.mjs';
@@ -968,19 +973,87 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   return [...noDescription, ...changed];
 }
 
-function findNextGuidleDiscoveryEntry(catalogo, startIndex, knownCodes, attemptedCodes) {
-  const entries = Array.isArray(catalogo) ? catalogo : [];
-  if (entries.length === 0) return null;
-  const normalizedStart = Number.isInteger(startIndex) && startIndex >= 0
-    ? startIndex % entries.length
-    : 0;
-  for (let offset = 0; offset < entries.length; offset += 1) {
-    const index = (normalizedStart + offset) % entries.length;
-    const entry = normalizeGuidleCatalogEntry(entries[index]);
-    if (!entry?.code || !entry.pathSuffix || knownCodes.has(entry.code) || attemptedCodes.has(entry.code)) continue;
-    return { entry, index };
+/** First path segment of the event sections, with the language it is written in. */
+const GUIDLE_EVENT_SECTIONS = Object.freeze({ veranstaltungen: 'de', events: 'en', evenements: 'fr', eventi: 'it' });
+/** Words that place a listing abroad when they stand in its path, before the title. */
+const FOREIGN_PATH_WORDS = new Set([
+  'deutschland', 'germany', 'allemagne', 'germania', 'bayern', 'berlin', 'hamburg', 'muenchen',
+  'oesterreich', 'austria', 'autriche', 'wien', 'salzburg', 'tirol', 'vorarlberg',
+  'italien', 'italia', 'france', 'frankreich', 'liechtenstein', 'ceska',
+]);
+
+/** Path of a listing without its title, which may name any place. */
+function guidlePlaceSegments(pathSuffix) {
+  return String(pathSuffix || '').toLowerCase().split('/').filter(Boolean).slice(0, -1);
+}
+
+/**
+ * Events of the catalog we have never read, or whose `lastmod` changed since we
+ * read them and left them out: newest change first. The catalog also lists more
+ * than 100,000 films, museums, restaurants and youth sports fixtures: only the
+ * event sections enter, and only when their path does not name another country.
+ *
+ * @param {unknown[]} catalogo
+ * @param {Set<string>} knownCodes codes already in the slice or in the archive
+ * @param {Record<string, string|null>} visti
+ */
+export function planGuidleDiscoveries(catalogo, knownCodes, visti) {
+  const seen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
+  const queue = new Map();
+  for (const rawEntry of Array.isArray(catalogo) ? catalogo : []) {
+    const entry = normalizeGuidleCatalogEntry(rawEntry);
+    if (!entry?.code || !entry.pathSuffix || knownCodes.has(entry.code) || queue.has(entry.code)) continue;
+    const segments = guidlePlaceSegments(entry.pathSuffix);
+    const sectionLocale = Object.hasOwn(GUIDLE_EVENT_SECTIONS, segments[0] ?? '') ? GUIDLE_EVENT_SECTIONS[segments[0]] : null;
+    if (!sectionLocale) continue;
+    if (segments.some((segment) => segment.split('-').some((word) => FOREIGN_PATH_WORDS.has(word)))) continue;
+    if (Object.hasOwn(seen, entry.code) && seen[entry.code] === entry.lastmod) continue;
+    queue.set(entry.code, { ...entry, locale: LOCALES.includes(entry.locale) ? entry.locale : sectionLocale });
+  }
+  return [...queue.values()].sort((left, right) => sitemapEntryTimestamp(right) - sitemapEntryTimestamp(left)
+    || left.code.localeCompare(right.code));
+}
+
+function guidlePlaceSlug(value) {
+  return String(value).toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+    .normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/** Municipality of `canton` named by the path (`…/musik/wil-sg/<title>`), or null. */
+function comuneFromGuidlePath(pathSuffix, canton) {
+  const bySlug = new Map(loadCantonComuni(canton).map((name) => [guidlePlaceSlug(name), name]));
+  const cantonSuffix = `-${canton.toLowerCase()}`;
+  for (const segment of guidlePlaceSegments(pathSuffix).slice(1).reverse()) {
+    const hit = bySlug.get(segment)
+      ?? (segment.endsWith(cantonSuffix) ? bySlug.get(segment.slice(0, -cantonSuffix.length)) : undefined);
+    if (hit) return hit;
   }
   return null;
+}
+
+/**
+ * Where a new event takes place, or null when nothing places it in Switzerland.
+ * The canton is the one the page declares, else the one its coordinates fall in:
+ * a municipality name in the text proves nothing (Lindau is a town in Bavaria
+ * and a municipality near Zurich). The municipality must belong to that canton.
+ *
+ * @param {{ event: object, addressLocality?: string, cantonHint?: string }} mapped
+ * @param {string} pathSuffix
+ * @returns {{ canton: string, comune: string|undefined }|null}
+ */
+export function swissPlaceOfNewGuidleEvent(mapped, pathSuffix) {
+  const declared = String(mapped?.cantonHint || '').toUpperCase();
+  const canton = declared && loadCantonComuni(declared).length > 0 ? declared : cantonAtPoint(mapped?.event?.geo);
+  if (!canton) return null;
+  const inText = resolveComuneNationwide(
+    { venue: [mapped.event.venue, mapped.addressLocality].filter(Boolean).join(' '), title: mapped.event.title, region: undefined },
+    canton,
+  );
+  const comune = comuneFromGuidlePath(pathSuffix, canton) || (inText.canton === canton ? inText.comune : null);
+  return { canton, comune: comune || undefined };
 }
 
 function normalizedComparisonValue(value) {
@@ -1069,45 +1142,20 @@ export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadl
 }
 
 /**
- * Keep the legacy discovery read: new catalog codes are read in all four main
- * locales before they can enter the source slice.
+ * Read a new event from the one page the catalog lists. There is nothing of
+ * ours to protect yet, so a 404 in that language needs no second opinion.
  */
-async function readGuidleDiscoveryEvent(entry, fetchLocale, { deadline = Number.POSITIVE_INFINITY } = {}) {
-  const localeResults = {};
-  const pageResults = [];
-  for (const locale of LOCALES) {
-    if (Date.now() >= deadline) {
-      return {
-        mapped: null,
-        budgetInterrupted: true,
-        localeFetches: pageResults.length,
-        successfulDetailFetches: 0,
-        detailAttempts: 0,
-        detailFailures: 0,
-        pageResults,
-      };
-    }
-    const result = await fetchLocale(entry.pathSuffix, locale);
-    localeResults[locale] = result.data;
-    pageResults.push(result);
-  }
-
-  const mapped = mapGuidleEvent(entry.code, localeResults);
-  const outcome = mapped
-    ? 'mapped'
-    : classifyUnmappedGuidleDetail(
-      pageResults.map((result) => result?.status),
-      pageResults.map((result) => result?.undated === true),
-    );
+async function readGuidleDiscoveryEvent(entry, fetchLocale) {
+  const page = await fetchLocale(entry.pathSuffix, entry.locale);
+  const mapped = mapGuidleEvent(entry.code, { [entry.locale]: page.data });
+  const outcome = mapped ? 'mapped' : classifyUnmappedGuidleDetail([page?.status], [page?.undated === true]);
   const accounting = guidleDetailFailureAccounting([{ id: eventStableId(SOURCE.key, entry.code), kind: outcome }]);
   return {
     mapped,
     outcome,
-    localeFetches: pageResults.length,
-    successfulDetailFetches: pageResults.filter((result) => result?.status >= 200 && result.status < 300).length,
+    successfulDetailFetches: page?.status >= 200 && page.status < 300 ? 1 : 0,
     detailAttempts: accounting.detailAttemptCount,
     detailFailures: accounting.detailFailureIds.length,
-    pageResults,
   };
 }
 
@@ -1154,7 +1202,7 @@ export function guidleRefreshCanPersist(batch) {
     || !Number.isFinite(batch.detailAttempts) || batch.detailAttempts < 0
     || !Number.isFinite(batch.detailFailures) || batch.detailFailures < 0) return false;
   if (batch.detailFailures > 0 && !isDetailFailureWithinGrace(batch.detailFailures, batch.detailAttempts)) return false;
-  return batch.updatedEvents.length > 0 || batch.visitedChanged || batch.discoveryCursorChanged === true;
+  return batch.updatedEvents.length > 0 || batch.visitedChanged;
 }
 
 /** Avoid every disk/private-cache write until sitemap and failure checks pass. */
@@ -1175,7 +1223,7 @@ export async function collectGuidleRefreshBatch({
   crawledAt,
   maxVisits,
   discoverNew = false,
-  discoveryCursor = 0,
+  maxNewEvents = Number.POSITIVE_INFINITY,
   deadline = Number.POSITIVE_INFINITY,
 }) {
   const initialSeen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
@@ -1191,10 +1239,11 @@ export async function collectGuidleRefreshBatch({
     noDescriptionRemaining: null,
     knownVisitedCount: 0,
     discoveryVisitedCount: 0,
+    discoveryPlanned: 0,
     discoveredCount: 0,
-    discoveryCursorStartIndex: 0,
-    discoveryCursorNextIndex: 0,
-    discoveryCursorChanged: false,
+    abroadCount: 0,
+    endedCount: 0,
+    unreadableCount: 0,
     visitedCount: 0,
     detailAttempts: 0,
     detailFailures: 0,
@@ -1210,84 +1259,75 @@ export async function collectGuidleRefreshBatch({
   const plan = planGuidleVisits(catalogo, nostri, archivio, initialSeen);
   batch.plannedCount = plan.length;
   batch.noDescriptionPlanned = plan.filter((visit) => visit.needsDescription).length;
-  const catalog = Array.isArray(catalogo) ? catalogo : [];
-  const startCursor = catalog.length > 0 && Number.isInteger(discoveryCursor) && discoveryCursor >= 0
-    ? discoveryCursor % catalog.length
-    : 0;
-  let nextCursor = startCursor;
-  batch.discoveryCursorStartIndex = startCursor;
-  batch.discoveryCursorNextIndex = startCursor;
-  const knownCodes = new Set(eventList(nostri)
+  // Archive ids too: an event already published keeps its title and address.
+  const knownCodes = new Set([...eventList(nostri), ...eventList(archivio)]
     .map((event) => sourceCodeFromEventId(event?.id))
     .filter(Boolean));
-  const attemptedDiscoveryCodes = new Set();
+  const discoveries = discoverNew === true ? planGuidleDiscoveries(catalogo, knownCodes, initialSeen) : [];
+  batch.discoveryPlanned = discoveries.length;
+  const today = String(crawledAt || '').slice(0, 10);
+  let discoveryIndex = 0;
   let knownIndex = 0;
   let knownSinceDiscovery = 0;
-  let discoveryExhausted = discoverNew !== true || catalog.length === 0;
+  const discoveryOpen = () => discoveryIndex < discoveries.length && batch.discoveredCount < maxNewEvents;
   const maxCompleted = Number.isFinite(maxVisits) && maxVisits > 0 ? Math.floor(maxVisits) : Number.POSITIVE_INFINITY;
 
-  while (batch.visitedCount < maxCompleted && (knownIndex < plan.length || !discoveryExhausted)) {
+  while (batch.visitedCount < maxCompleted && (knownIndex < plan.length || discoveryOpen())) {
     if (Date.now() >= deadline) {
       batch.timeBudgetReached = true;
       break;
     }
 
-    if (!discoveryExhausted
-      && (knownIndex >= plan.length || knownSinceDiscovery >= KNOWN_REFRESHES_PER_DISCOVERY)) {
-      const candidate = findNextGuidleDiscoveryEntry(catalog, nextCursor, knownCodes, attemptedDiscoveryCodes);
-      if (!candidate) {
-        discoveryExhausted = true;
-        continue;
-      }
-      const result = await readGuidleDiscoveryEvent(candidate.entry, fetchLocale, { deadline });
-      if (result.budgetInterrupted) {
-        batch.timeBudgetReached = true;
-        break;
-      }
-      attemptedDiscoveryCodes.add(candidate.entry.code);
-      nextCursor = (candidate.index + 1) % catalog.length;
-      batch.discoveryCursorNextIndex = nextCursor;
-      batch.discoveryCursorChanged = nextCursor !== startCursor;
+    if (discoveryOpen() && (knownIndex >= plan.length || knownSinceDiscovery >= KNOWN_REFRESHES_PER_DISCOVERY)) {
+      const entry = discoveries[discoveryIndex];
+      discoveryIndex += 1;
+      const result = await readGuidleDiscoveryEvent(entry, fetchLocale);
       batch.detailAttempts += result.detailAttempts;
       batch.detailFailures += result.detailFailures;
-      if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, candidate.entry.code));
+      if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, entry.code));
       batch.successfulDetailFetches += result.successfulDetailFetches;
       if (result.outcome === 'gone') batch.goneCount += 1;
       if (result.outcome === 'undated') batch.undatedCount += 1;
       batch.visitedCount += 1;
       batch.discoveryVisitedCount += 1;
       knownSinceDiscovery = 0;
+      // A page that never answered is asked again on the next run. Every other
+      // answer is final until the source changes the event, a page we could not
+      // read included: it counts as a failure here, but asked again every day
+      // such pages would pile up until they alone passed the failure threshold.
+      if (result.outcome === 'unreachable') continue;
+      nextSeen[entry.code] = normalizedLastmod(entry.lastmod);
+      if (result.outcome === 'drift') batch.unreadableCount += 1;
+      if (!result.mapped) continue;
 
-      if (result.mapped && result.detailFailures === 0) {
-        const selectedSourceText = pickSourceText({
-          id: result.mapped.event.id,
-          short: {
-            description: result.mapped.event.description,
-            descriptionByLocale: result.mapped.event.descriptionByLocale,
-          },
-          long: result.mapped.longDescription,
-          cache: descriptionRewriteCache,
-          event: result.mapped.event,
-        });
-        const resolved = resolveComuneNationwide(
-          {
-            venue: [result.mapped.event.venue, result.mapped.addressLocality].filter(Boolean).join(' '),
-            title: result.mapped.event.title,
-            region: undefined,
-          },
-          result.mapped.cantonHint,
-        );
-        const discovered = {
-          ...result.mapped.event,
-          description: selectedSourceText.description,
-          descriptionByLocale: selectedSourceText.descriptionByLocale,
-          comune: resolved.comune || undefined,
-          canton: resolved.canton || '',
-          crawledAt,
-        };
-        batch.updatedEvents.push(discovered);
-        batch.discoveredCount += 1;
+      if ((result.mapped.event.endDate || result.mapped.event.startDate) < today) {
+        batch.endedCount += 1;
+        continue;
       }
+      const place = swissPlaceOfNewGuidleEvent(result.mapped, entry.pathSuffix);
+      if (!place) {
+        batch.abroadCount += 1;
+        continue;
+      }
+      const selectedSourceText = pickSourceText({
+        id: result.mapped.event.id,
+        short: {
+          description: result.mapped.event.description,
+          descriptionByLocale: result.mapped.event.descriptionByLocale,
+        },
+        long: result.mapped.longDescription,
+        cache: descriptionRewriteCache,
+        event: result.mapped.event,
+      });
+      batch.updatedEvents.push({
+        ...result.mapped.event,
+        description: selectedSourceText.description,
+        descriptionByLocale: selectedSourceText.descriptionByLocale,
+        comune: place.comune,
+        canton: place.canton,
+        crawledAt,
+      });
+      batch.discoveredCount += 1;
       continue;
     }
 
@@ -1337,8 +1377,6 @@ export async function collectGuidleRefreshBatch({
     }
   }
   batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);
-  batch.discoveryCursorNextIndex = nextCursor;
-  batch.discoveryCursorChanged = nextCursor !== startCursor;
   batch.noDescriptionRemaining = planGuidleVisits(catalogo, nostri, archivio, nextSeen)
     .filter((visit) => visit.needsDescription).length;
   return batch;
@@ -1391,7 +1429,8 @@ async function main() {
   if (ids) {
     for (const code of ids) delete initialVisited[code];
   }
-  const discoveryCursor = !ids && !limit ? loadCursor(SOURCE.key) : 0;
+  const publishedBytes = growingEventsBlobBytes({ datasetPath: archivePath, slicePath });
+  const maxNewEvents = newRowsFittingEventsJson(publishedBytes);
   const descriptionRewriteCache = loadEventDescriptionRewriteCache(EVENT_DESCRIPTION_REWRITE_CACHE_PATH);
   const cachedRewrites = Object.keys(descriptionRewriteCache.entries || {}).length;
   console.log(`[guidle] ${cachedRewrites} rewritten description(s) available to keep`);
@@ -1407,7 +1446,7 @@ async function main() {
     crawledAt,
     maxVisits: limit,
     discoverNew: !ids,
-    discoveryCursor,
+    maxNewEvents,
     deadline,
   });
   console.log(
@@ -1417,6 +1456,14 @@ async function main() {
       `no-description queue: before ${batch.noDescriptionPlanned}, visited ${batch.noDescriptionVisited}, ` +
       `projected residual ${batch.noDescriptionRemaining}`,
   );
+  console.log(
+    `[guidle] new events: ${batch.discoveryPlanned} in queue, read ${batch.discoveryVisitedCount}, added ${batch.discoveredCount} ` +
+      `(${batch.abroadCount} outside Switzerland, ${batch.endedCount} already over, ${batch.goneCount} gone, ` +
+      `${batch.undatedCount} undated, ${batch.unreadableCount} unreadable)`,
+  );
+  if (batch.discoveredCount >= maxNewEvents) {
+    console.warn(`[guidle] the largest events file is ${publishedBytes ?? 'unknown'} bytes: at most ${maxNewEvents} new event(s) this run`);
+  }
   if (batch.timeBudgetReached) {
     console.log(`[guidle] time budget (${RUN_BUDGET_MS}ms) reached; unvisited codes remain queued`);
   }
@@ -1486,9 +1533,6 @@ async function main() {
       );
     }
     if (accepted.visitedChanged) saveGenericCursor(checkpointPath, accepted.visited);
-    if (accepted.discoveryCursorChanged && !ids && !limit) {
-      saveCursor(SOURCE.key, accepted.discoveryCursorNextIndex, crawledAt);
-    }
   });
   if (!persisted) console.error('[guidle] accepted batch changed before persistence; no writes performed');
   else console.log(`[guidle] nostri senza testo: ${batch.noDescriptionRemaining} in coda dopo il checkpoint`);

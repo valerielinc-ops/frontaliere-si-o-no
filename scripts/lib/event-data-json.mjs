@@ -1,3 +1,6 @@
+import { readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+
 function serializeDocument(document, compactFields) {
   const fields = Object.entries(document).map(([key, value]) => {
     const formatted = Object.hasOwn(compactFields, key)
@@ -38,4 +41,35 @@ export function assertEventDataGitSize(json, label) {
   if (bytes >= 80_000_000) {
     console.warn(`[event-data] ${label} is ${bytes} bytes (80 MB warning threshold)`);
   }
+}
+
+// GitHub rejects blobs of 100 MB: past that the whole events workflow stops
+// publishing. The crawlers add no new row past the ceiling below, whatever their
+// own caps say.
+export const EVENTS_JSON_CEILING_BYTES = 85_000_000;
+// Measured 2026-12-28: 2.75 kB per MySwitzerland row in data/events.json.
+export const EVENTS_JSON_BYTES_PER_NEW_ROW = 3_000;
+
+/**
+ * Size of the heaviest single file that new rows still grow. With one
+ * data/events.json that is the dataset itself; once it is an index, its parts
+ * are split at a fixed size by the assembler and two files are left without a
+ * cap: the source slice and the public copy. Undefined when the dataset or the
+ * slice cannot be measured.
+ */
+export function growingEventsBlobBytes({ datasetPath, slicePath }) {
+  const bytesOf = (file) => statSync(file, { throwIfNoEntry: false })?.size;
+  const datasetBytes = bytesOf(datasetPath);
+  if (datasetBytes === undefined) return undefined;
+  if (!Array.isArray(JSON.parse(readFileSync(datasetPath, 'utf8'))?.parts)) return datasetBytes;
+  const sliceBytes = bytesOf(slicePath);
+  if (sliceBytes === undefined) return undefined;
+  const publicBytes = bytesOf(path.join(path.dirname(datasetPath), '..', 'public', 'data', 'events.json')) ?? 0;
+  return Math.max(datasetBytes, sliceBytes, publicBytes);
+}
+
+/** New rows that still fit in that file; none when its size is unknown. */
+export function newRowsFittingEventsJson(publishedBytes) {
+  if (!Number.isFinite(publishedBytes)) return 0;
+  return Math.max(0, Math.floor((EVENTS_JSON_CEILING_BYTES - publishedBytes) / EVENTS_JSON_BYTES_PER_NEW_ROW));
 }

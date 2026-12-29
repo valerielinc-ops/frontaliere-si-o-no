@@ -3,7 +3,7 @@
  * only — no live network calls here (see scripts/crawl-myswitzerland-events.mjs
  * header for the live Algolia + detail-page research this is built from).
  */
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
@@ -30,14 +30,12 @@ import {
   selectMySwitzerlandIndexFallbackRecords,
   buildMySwitzerlandIndexFallbackEvents,
   retainGeoResolvedIndexFallbackEvents,
-  EVENTS_JSON_CEILING_BYTES,
   capMySwitzerlandIndexFallbackEvents,
-  growingEventsBlobBytes,
-  newRowsFittingEventsJson,
   parseMySwitzerlandArgs,
   selectMySwitzerlandRecords,
   targetedMySwitzerlandResumeIndex,
 } from '../scripts/crawl-myswitzerland-events.mjs';
+import { EVENTS_JSON_CEILING_BYTES, growingEventsBlobBytes, newRowsFittingEventsJson } from '../scripts/lib/event-data-json.mjs';
 import {
   extractDetailContactName,
   extractEventPeopleFromText,
@@ -1509,6 +1507,13 @@ describe('MySwitzerland index-only fallback', () => {
       const slice = JSON.stringify({ events: [{ id: 'myswitzerland:1', title: 'y'.repeat(900) }] });
       writeFileSync(slicePath, slice);
       expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBe(slice.length);
+      // So does the public copy, which stays one file.
+      const indexed = path.join(dir, 'repo', 'data', 'events.json');
+      const publicPath = path.join(dir, 'repo', 'public', 'data', 'events.json');
+      for (const file of [indexed, publicPath]) mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(indexed, JSON.stringify({ totalEvents: 0, parts: [] }));
+      writeFileSync(publicPath, 'z'.repeat(2_000));
+      expect(growingEventsBlobBytes({ datasetPath: indexed, slicePath })).toBe(2_000);
       rmSync(slicePath);
       expect(newRowsFittingEventsJson(growingEventsBlobBytes({ datasetPath, slicePath }))).toBe(0);
     } finally {
