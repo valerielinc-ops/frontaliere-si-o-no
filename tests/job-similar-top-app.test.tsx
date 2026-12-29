@@ -145,8 +145,11 @@ describe('without the trial and in the half that stays as it is', () => {
       shown.push(document.body.innerHTML);
       cleanup();
     }
-    // React numbers the ids of each mount.
-    const plain = shown.map((html) => html.replace(/(?:_r_|:r)[0-9a-z]+(?:_|:)/g, 'id'));
+    // React numbers the ids of each mount. The profile has no server here, and the
+    // notice that says so comes late: it can show in one mount and not in the other.
+    const plain = shown.map((html) => html
+      .replace(/(?:_r_|:r)[0-9a-z]+(?:_|:)/g, 'id')
+      .replace(/<p role="alert"[^>]*>[^<]*<\/p>/g, ''));
     expect(plain[1]).toBe(plain[0]);
   });
 
