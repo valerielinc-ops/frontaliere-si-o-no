@@ -57,6 +57,18 @@ describe('riepilogo annunci per località', () => {
     );
   });
 
+  it('conta ogni datore col proprio nome quando gli annunci vengono da una bacheca comune', () => {
+    const html = renderProfessionJobsLocationSummary('it', [
+      job('Chiasso', 'Agenzia Zeta', 'seco-jobroom'),
+      job('Chiasso', 'Azienda Alfa', 'seco-jobroom'),
+      job('Chiasso', 'Azienda Alfa', 'seco-jobroom'),
+      // Lo stesso datore, letto anche dal suo sito.
+      job('Chiasso', 'Azienda Alfa', 'azienda-alfa'),
+    ]);
+
+    expect(html).toContain('A Chiasso risultano 4 annunci attivi: Azienda Alfa (3) e Agenzia Zeta (1).');
+  });
+
   it('non promette un riepilogo se le schede non hanno una località leggibile', () => {
     expect(
       renderProfessionJobsLocationSummary('it', [
