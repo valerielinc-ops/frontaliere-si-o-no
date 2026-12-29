@@ -838,7 +838,7 @@ const CATEGORY_SECTOR_HUBS = new Map<string, SectorHubKey>([
 // Elderly-care words also turn up in ads of hospitals, home-care services and
 // suppliers, next to "we also run" or "you will visit".
 const CARE_HOME_RESIDENTS = /bewohn(?:er|end)|(?<!\p{L})(?:r[ée]sident[·.-]?e?[·.-]?s|residenti)(?!\p{L})/iu;
-const HOSPITAL_EMPLOYER = /spit[aä]l|hospital(?!ity)|h[ôo]pita|ospedal|klinik|clini(?:que|c)|psychiatr|\bchuv\b|\bswiss medical network\b/i;
+const HOSPITAL_EMPLOYER = /spit[aä]l(?!ity)|hospital(?!ity)|h[ôo]pita|ospedal|klinik|clini(?:que|c)|psychiatr|\bchuv\b|\bswiss medical network\b/i;
 // "EMS" is a care home in French only: elsewhere it is an electronics
 // manufacturer, an energy management system, a chemical company or a village.
 // So the French text must name the residents, either in the sentence of the
