@@ -1589,15 +1589,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Conviene fare il frontaliere dal punto di vista economico?": {
  en: {
  q: "Is being a cross-border worker financially worthwhile?",
- a: "In most sectors, cross-border workers earn 100% to 200% more than in Italy, even considering transport costs. With PPP adjustment, the advantage reduces to 30–80%."
+ a: "Swiss pay is usually higher than Italian pay for the same job, but the real advantage depends on taxes, commuting and health insurance. New cross-border workers also declare their salary in Italy: on the same gross they keep less than old ones. Compare the two net figures with your own data before deciding."
  },
  de: {
  q: "Lohnt es sich finanziell, Grenzgänger zu sein?",
- a: "In den meisten Branchen verdienen Grenzgänger 100 % bis 200 % mehr als in Italien, selbst unter Berücksichtigung der Transportkosten. Mit Kaufkraftbereinigung reduziert sich der Vorteil auf 30–80 %."
+ a: "In der Regel ist der Schweizer Lohn höher als der italienische für dieselbe Arbeit, der tatsächliche Vorteil hängt aber von Steuern, Arbeitsweg und Krankenkasse ab. Neue Grenzgänger deklarieren den Lohn auch in Italien: Bei gleichem Brutto bleibt ihnen weniger als alten. Vergleichen Sie beide Nettolöhne mit Ihren Daten, bevor Sie entscheiden."
  },
  fr: {
  q: "Est-ce financièrement avantageux d'être frontalier ?",
- a: "Dans la plupart des secteurs, les frontaliers gagnent 100 à 200 % de plus qu'en Italie, même en tenant compte des frais de transport. En parité de pouvoir d'achat, l'avantage se réduit à 30–80 %."
+ a: "En général, le salaire suisse est plus élevé que le salaire italien pour le même travail, mais l'avantage réel dépend des impôts, du trajet et de l'assurance maladie. Un nouveau frontalier déclare aussi son salaire en Italie : à brut égal, il lui reste moins qu'à un ancien. Comparez les deux nets avec vos données avant de décider."
  }
  },
 
@@ -1973,20 +1973,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: {
  q: "Comment fonctionne la simulation fiscale pour les nouveaux frontaliers ?",
  a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes en vigueur, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
- }
- },
- "Cosa cambia nel 2026 con il nuovo accordo frontalieri?": {
- en: {
- q: "What changes in 2026 with the new cross-border workers agreement?",
- a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- de: {
- q: "Was ändert sich 2026 mit dem neuen Grenzgängerabkommen?",
- a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- fr: {
- q: "Qu'est-ce qui change en 2026 avec le nouvel accord des frontaliers ?",
- a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
  "Come si calcolano le tasse dei frontalieri oltre 20 km dal confine?": {
@@ -2844,7 +2830,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
  de: {
  q: "Um wie viel sind die Kraftstoffpreise im Tessin 2026 gestiegen?",
- a: "2026 sind die Kraftstoffpreise im Tessin im Vergleich zum Jahresbeginn um rund +19 Rappen pro Liter bei Benzin und +46 Rappen pro Liter bei Diesel gestiegen, so die Zahlen von TCS und Adnkronos. Der Anstieg liegt im nationalen Schweizer Durchschnitt und ist auf die Volatilität der Rohölpreise und die Anpassung der CO₂-Zuschläge zurückzuführen."
+ a: "2026 sind die Kraftstoffpreise im Tessin im Vergleich zum Jahresbeginn um rund 19 Tausendstel pro Liter bei Benzin und 46 Tausendstel pro Liter bei Diesel gestiegen, so die Zahlen von TCS und Adnkronos. Der Anstieg liegt im nationalen Schweizer Durchschnitt und ist auf die Volatilität der Rohölpreise und die Anpassung der CO₂-Zuschläge zurückzuführen."
  },
  fr: {
  q: "De combien les prix des carburants ont-ils augmenté au Tessin en 2026 ?",
@@ -3528,21 +3514,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Come funziona nel 2026 la tassazione dei frontalieri con il nuovo accordo?": {
- en: {
- q: "How does cross-border worker taxation work in 2026 under the new tax agreement?",
- a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- de: {
- q: "Wie funktioniert die Besteuerung der Grenzgänger 2026 nach dem neuen Abkommen?",
- a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- },
- fr: {
- q: "Comment fonctionne l'imposition des frontaliers en 2026 selon le nouvel accord ?",
- a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- }
- },
-
  "Quanto costa l'assicurazione sanitaria LAMal per i frontalieri?": {
  en: {
  q: "How much does LAMal health insurance cost for cross-border workers?",
@@ -4217,11 +4188,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  en: { q: "How many companies hire in Lugano each week?", a: "According to the weekly job-market snapshot on frontaliereticino.ch, around 250–350 distinct Lugano-based employers post at least one new vacancy per week, with 900–1,400 total active openings across all sectors. Values fluctuate with the season — September and January are peak months; August and December the slowest." },
  de: { q: "Wie viele Unternehmen stellen in Lugano pro Woche ein?", a: "Laut der wöchentlichen Arbeitsmarkt-Auswertung auf frontaliereticino.ch veröffentlichen rund 250–350 verschiedene in Lugano ansässige Arbeitgeber pro Woche mindestens eine neue Stelle, mit insgesamt 900–1'400 offenen Positionen über alle Branchen. Die Werte schwanken saisonal — September und Januar sind Spitzenmonate, August und Dezember die ruhigsten." },
  fr: { q: "Combien d'entreprises recrutent a Lugano chaque semaine ?", a: "Selon le bilan hebdomadaire du marché de l'emploi sur frontaliereticino.ch, environ 250–350 employeurs distincts basés à Lugano publient au moins une nouvelle offre par semaine, pour un total de 900–1 400 postes ouverts tous secteurs confondus. Les valeurs varient selon la saison : septembre et janvier sont les mois forts, août et décembre les plus calmes." }
- },
- "Cosa cambia con la nuova legge frontalieri 2026?": {
- en: { q: "What changes with the new 2026 cross-border-workers law?", a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Was ändert sich mit dem neuen Grenzgängergesetz 2026?", a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Qu'est-ce qui change avec la nouvelle loi frontaliers 2026 ?", a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Chi è considerato nuovo frontaliere secondo il Nuovo Accordo?": {
  en: { q: "Who counts as a new cross-border worker under the New Agreement?", a: "A new fiscal frontier worker meets the agreement’s definition but does not qualify under Article 9 through eligible work during 31 December 2018–17 July 2023. The definition requires residence in a municipality on the official 20 km list, work in Ticino, Graubünden or Valais and return home in principle daily. Changing employer alone does not determine the regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },

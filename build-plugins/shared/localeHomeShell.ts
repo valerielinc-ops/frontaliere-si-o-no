@@ -58,11 +58,7 @@ export const SHELL_LINK_EQUIVALENTS: Readonly<Record<string, Localized>> = {
 /** Italian shell string (whitespace collapsed) → translation, as HTML text. */
 export const SHELL_TEXT: Readonly<Record<string, Localized>> = {
   'Vai al contenuto principale': { en: 'Skip to main content', de: 'Zum Hauptinhalt springen', fr: 'Aller au contenu principal' },
-  'Analisi Fiscale 2026': {
-    en: withYear('Tax Analysis 2026', HEADLINE_YEAR),
-    de: withYear('Steueranalyse 2026', HEADLINE_YEAR),
-    fr: withYear('Analyse fiscale 2026', HEADLINE_YEAR),
-  },
+  'Analisi Fiscale': { en: 'Tax Analysis', de: 'Steueranalyse', fr: 'Analyse fiscale' },
   // Menu: same words as the React header (`nav.*`).
   'Lavoro': { en: 'Jobs', de: 'Jobs', fr: 'Emploi' },
   'Calcolatore stipendio': { en: 'Calculator', de: 'Rechner', fr: 'Calculateur' },

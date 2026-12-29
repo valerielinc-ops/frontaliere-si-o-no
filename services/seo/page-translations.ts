@@ -261,10 +261,10 @@ export const WEB_PAGE_TRANSLATIONS: BasicLocaleMap = {
  de: { name: "Quellensteuertarife Tessin 2026", description: "Praktischer Leitfaden zu den Tarifen A, B, C und H des Tessins für Grenzgänger mit Tarifbeispielen, FAQ und Links zu Steuersimulatoren." },
  fr: { name: "Taux d'impôt à la source Tessin 2026", description: "Guide pratique des barèmes A, B, C et H du Tessin pour frontaliers avec exemples, FAQ et liens vers les simulateurs fiscaux." }
  },
- "Statistiche frontalieri e osservatorio lavoro Ticino 2026": {
- en: { name: "Cross-Border Worker Statistics and Ticino Job Observatory 2026", description: "Statistical data on cross-border workers and Ticino job board observatory with companies, locations and offer trends" },
- de: { name: "Grenzgängerstatistiken und Tessiner Arbeitsmarktbeobachtung 2026", description: "Statistische Daten zu Grenzgängern und Beobachtungsstelle der Tessiner Stellenbörse mit Unternehmen, Standorten und Stellentrends" },
- fr: { name: "Statistiques des frontaliers et observatoire du travail Tessin 2026", description: "Données statistiques sur les frontaliers et observatoire de la plateforme d'emploi du Tessin avec entreprises, localités et tendances des offres" }
+ "Statistiche frontalieri e osservatorio lavoro Ticino": {
+ en: { name: "Cross-Border Worker Statistics and Ticino Job Observatory", description: "Statistical data on cross-border workers and Ticino job board observatory with companies, locations and offer trends" },
+ de: { name: "Grenzgängerstatistiken und Tessiner Arbeitsmarktbeobachtung", description: "Statistische Daten zu Grenzgängern und Beobachtungsstelle der Tessiner Stellenbörse mit Unternehmen, Standorten und Stellentrends" },
+ fr: { name: "Statistiques des frontaliers et observatoire du travail Tessin", description: "Données statistiques sur les frontaliers et observatoire de la plateforme d'emploi du Tessin avec entreprises, localités et tendances des offres" }
  },
  "Aiutaci a Migliorare - Segnalazioni e Suggerimenti": {
  en: { name: "Help Us Improve - Reports and Suggestions", description: "Report bugs and suggest features for the Switzerland-Italy cross-border worker tax simulator on GitHub" },

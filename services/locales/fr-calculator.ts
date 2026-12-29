@@ -558,9 +558,9 @@ const frCalculator: Record<string, string> = {
  'results.municipalTax.source': "Source : multiplicateurs communaux d'imp\u00f4t, Canton du Tessin {year}. Estimation indicative.",
  // E2 — Calculator paywall (soft paywall for PDF report)
  'calculator.paywall.title': 'Votre comparatif Italie-Suisse en PDF gratuit',
- 'calculator.paywall.body': 'Vous recevrez par e-mail le PDF avec vos chiffres et le guide fiscal 2026.',
+ 'calculator.paywall.body': 'Vous recevrez par e-mail le PDF avec vos chiffres.',
  'calculator.paywall.bullet1': 'PDF complet avec net CH, net IT et diff\u00e9rence annuelle',
- 'calculator.paywall.bullet2': 'Guide fiscal 2026 actualis\u00e9 pour frontaliers',
+ 'calculator.paywall.bullet2': 'Actualit\u00e9s fiscales pour frontaliers avec la newsletter',
  'calculator.paywall.emailPlaceholder': 'nom@exemple.com',
  'calculator.paywall.submit': 'Recevoir le PDF',
  'calculator.paywall.submitting': 'Envoi en cours...',

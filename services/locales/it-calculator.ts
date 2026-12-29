@@ -570,9 +570,9 @@ const translations: Record<string, string> = {
  'results.municipalTax.source': "Fonte: moltiplicatori comunali d'imposta, Cantone Ticino {year}. Stima indicativa.",
  // E2 — Calculator paywall (soft paywall for PDF report)
  'calculator.paywall.title': 'Il tuo confronto Italia-Svizzera in PDF gratuito',
- 'calculator.paywall.body': 'Riceverai via email il PDF con i tuoi numeri + guida tasse 2026.',
+ 'calculator.paywall.body': 'Ti mandiamo via email il PDF con i tuoi numeri.',
  'calculator.paywall.bullet1': 'PDF completo con netto CH, netto IT e differenza annua',
- 'calculator.paywall.bullet2': 'Guida fiscale 2026 per frontalieri aggiornata',
+ 'calculator.paywall.bullet2': 'Novità fiscali per frontalieri con la newsletter',
  'calculator.paywall.emailPlaceholder': 'nome@esempio.com',
  'calculator.paywall.submit': 'Ricevi il PDF',
  'calculator.paywall.submitting': 'Invio in corso...',

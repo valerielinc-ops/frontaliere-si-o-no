@@ -56,7 +56,7 @@ const deCore: Record<string, string> = {
  'nav.stats.mobile': 'Stats',
  'nav.strumenti': 'Werkzeuge',
  'nav.support': 'Helfen Sie uns',
- 'nav.subtitle': 'Steueranalyse 2026',
+ 'nav.subtitle': 'Steueranalyse',
  'comparators.exchange': 'Währungstausch',
  // CTA "Prova anche" labels — eager-loaded (sibling chunks comparatori/guide load post-paint via requestIdleCallback)
  'strumenti.permitCompare': 'G vs B',
@@ -3412,7 +3412,7 @@ Regeln:
  'seoContent.fisco.check5': 'Berechnung der Steueranrechnung und Schätzung der Tessiner Ristorni an Italien',
 
  'seoContent.guida.title': 'Vollständige Anleitung für Schweizer Grenzgänger',
- 'seoContent.guida.subtitle': 'Von A bis Z gemäss SEM (Staatssekretariat für Migration, 2026): Bewilligungen, erster Tag, Verträge, Glossar und alles, was Sie brauchen, um von Italien aus in der Schweiz zu arbeiten.',
+ 'seoContent.guida.subtitle': 'Bewilligungen, erster Tag, Verträge und Glossar: was Sie brauchen, um in der Schweiz zu arbeiten und in Italien zu wohnen.',
  'seoContent.guida.feature1.title': 'Bewilligungsvergleich',
  'seoContent.guida.feature1.desc': 'G-Bewilligung vs B-Bewilligung: welche wählen und warum.',
  'seoContent.guida.feature2.title': 'Erster Tag',
