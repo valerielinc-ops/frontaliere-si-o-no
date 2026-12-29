@@ -19,7 +19,7 @@ const SALARY_LANDING_FAQ_SCHEMA = {
  name: 'Come si calcola lo stipendio netto di un frontaliere in Ticino?',
  acceptedAnswer: {
  '@type': 'Answer',
- text: 'Il netto dipende da contributi sociali svizzeri (AVS/AI/IPG, AC, LPP) e dall\'imposta alla fonte in Ticino, oltre a IRPEF e credito d\'imposta in Italia (regole fiscali 2026).',
+ text: 'Il netto dipende da contributi sociali svizzeri (AVS/AI/IPG, AC, LPP) e dall\'imposta alla fonte in Ticino, oltre a IRPEF e credito d\'imposta in Italia.',
  },
  },
  {
@@ -98,7 +98,7 @@ const SEASONAL_NASPI_FAQ_SCHEMA = {
  name: 'Questa simulazione sostituisce la consulenza di un commercialista?',
  acceptedAnswer: {
  '@type': 'Answer',
- text: 'No: è una stima informativa basata su parametri e aliquote 2026. Per la dichiarazione dei redditi e casi con NASpI, fondo pensione o storico contributivo complesso verifica sempre con un commercialista o CAF.',
+ text: 'No: è una stima informativa basata sulle aliquote e sui parametri indicati nella pagina. Per la dichiarazione dei redditi e casi con NASpI, fondo pensione o storico contributivo complesso verifica sempre con un commercialista o CAF.',
  },
  },
  ],
@@ -184,7 +184,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-60000-old': {
  title: 'Stipendio netto 60.000 CHF | Vecchio frontaliere',
- description: 'Simulazione stipendio netto per vecchio frontaliere con 60.000 CHF/anno: imposta alla fonte Ticino, contributi sociali e confronto con regime 2026.',
+ description: 'Simulazione stipendio netto per vecchio frontaliere con 60.000 CHF/anno: imposta alla fonte Ticino, contributi sociali e confronto con i nuovi frontalieri.',
  keywords: 'vecchio frontaliere 60000 chf, imposta alla fonte ticino, netto frontaliere',
  ogTitle: 'Vecchio frontaliere: netto 60.000 CHF',
  ogDescription: 'Simula il netto per 60.000 CHF nel regime vecchio frontaliere.',
@@ -210,7 +210,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-80000-old': {
  title: 'Stipendio netto 80.000 CHF | Vecchio frontaliere',
- description: 'Simulazione stipendio netto per vecchio frontaliere con 80.000 CHF/anno: contributi sociali CH, imposta alla fonte Ticino e confronto con regime 2026.',
+ description: 'Simulazione stipendio netto per vecchio frontaliere con 80.000 CHF/anno: contributi sociali CH, imposta alla fonte Ticino e confronto con i nuovi frontalieri.',
  keywords: 'vecchio frontaliere 80000 chf, imposta alla fonte ticino, netto frontaliere',
  ogTitle: 'Vecchio frontaliere: netto 80.000 CHF',
  ogDescription: 'Simula il netto per 80.000 CHF nel regime vecchio frontaliere.',
@@ -236,7 +236,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-100000-old': {
  title: 'Stipendio netto 100.000 CHF | Vecchio frontaliere',
- description: 'Simulazione stipendio netto per vecchio frontaliere con 100.000 CHF/anno: contributi sociali CH, imposta alla fonte Ticino e confronto con regime 2026.',
+ description: 'Simulazione stipendio netto per vecchio frontaliere con 100.000 CHF/anno: contributi sociali CH, imposta alla fonte Ticino e confronto con i nuovi frontalieri.',
  keywords: 'vecchio frontaliere 100000 chf, imposta alla fonte ticino, netto frontaliere',
  ogTitle: 'Vecchio frontaliere: netto 100.000 CHF',
  ogDescription: 'Simula il netto per 100.000 CHF nel regime vecchio frontaliere.',
@@ -382,7 +382,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  'landing-new-frontier-over20km': {
  title: 'Calcolo Tasse Frontalieri Oltre 20 km | Simulazione Netto 2026',
  description: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto con imposta alla fonte Ticino e IRPEF Italia. Casi pratici e confronto entro/oltre 20 km.',
- keywords: 'calcolo tasse frontalieri oltre 20 km, tasse oltre 20 km dal confine, simulazione tasse oltre 20 km, frontalieri oltre 20 km tasse 2026, calcolo netto oltre 20 km, confronto entro oltre 20 km, frontaliere oltre 20 km',
+ keywords: 'calcolo tasse frontalieri oltre 20 km, tasse oltre 20 km dal confine, simulazione tasse oltre 20 km, frontalieri oltre 20 km tasse, calcolo netto oltre 20 km, confronto entro oltre 20 km, frontaliere oltre 20 km',
  ogTitle: 'Calcolo tasse frontalieri oltre 20 km | Simulazione 2026',
  ogDescription: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto, casi pratici e confronto entro/oltre 20 km.',
  canonicalPath: '/calcola-stipendio/nuovi-frontalieri-oltre-20-km/',
@@ -442,7 +442,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  'landing-net-comparison-2025-2026-within20km': {
  title: 'Confronto netto 2025-2026 frontalieri entro 20 km',
  description: 'Confronta il netto annuo 2025 vs 2026 per frontalieri entro 20 km dal confine: simulazione aggiornata con confronto regime vecchio/nuovo.',
- keywords: 'confronto netto 2025 2026 frontalieri, frontalieri entro 20 km, calcolo tasse frontalieri 2026',
+ keywords: 'confronto netto 2025 2026 frontalieri, frontalieri entro 20 km, calcolo tasse frontalieri',
  ogTitle: 'Confronto netto 2025 vs 2026 (entro 20 km)',
  ogDescription: 'Simulazione confronto netto anno su anno per frontalieri entro 20 km.',
  canonicalPath: '/calcola-stipendio/confronto-netto-2025-2026-entro-20km/',
@@ -454,7 +454,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-net-comparison-g-vs-b-within20km': {
  title: 'Confronto Permit G vs B | Frontalieri entro 20 km',
- description: 'Scopri la differenza di netto tra Permit G e Permit B per frontalieri entro 20 km dal confine, con simulazione aggiornata 2026.',
+ description: 'Scopri la differenza di netto tra Permit G e Permit B per frontalieri entro 20 km dal confine, con una simulazione del netto.',
  keywords: 'permit g vs b frontalieri, confronto netto permit g permit b, frontalieri entro 20 km',
  ogTitle: 'Permit G vs B (entro 20 km)',
  ogDescription: 'Confronto netto tra Permit G e Permit B per frontalieri entro 20 km.',
@@ -480,7 +480,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-net-comparison-g-vs-b-over20km': {
  title: 'Confronto Permit G vs B | Frontalieri oltre 20 km',
- description: 'Scopri la differenza di netto tra Permit G e Permit B per frontalieri oltre 20 km dal confine, con simulazione aggiornata 2026.',
+ description: 'Scopri la differenza di netto tra Permit G e Permit B per frontalieri oltre 20 km dal confine, con una simulazione del netto.',
  keywords: 'permit g vs b frontalieri oltre 20 km, confronto netto permit g permit b',
  ogTitle: 'Permit G vs B (oltre 20 km)',
  ogDescription: 'Confronto netto tra Permit G e Permit B per frontalieri oltre 20 km.',
@@ -492,7 +492,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  },
 
  'landing-seasonal-vs-annual-naspi': {
- title: 'Lavoro Stagionale vs Annuale con NASpI | Simulatore Frontalieri 2026',
+ title: 'Lavoro Stagionale vs Annuale con NASpI | Simulatore Frontalieri',
  description: 'Confronta il netto annuo di un nuovo frontaliere tra 12 mesi di lavoro continuativo e un regime stagionale con NASpI, con o senza versamento a fondo pensione.',
  keywords: 'simulatore netto stagionale frontaliere, naspi frontaliere ticino, lavoro stagionale vs annuale, naspi nuovo frontaliere, fondo pensione frontaliere deducibilità',
  ogTitle: 'Netto stagionale vs annuale con NASpI',

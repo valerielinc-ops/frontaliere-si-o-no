@@ -558,9 +558,9 @@ const enCalculator: Record<string, string> = {
  'results.municipalTax.source': 'Source: municipal tax multipliers, Canton of Ticino {year}. Indicative estimate.',
  // E2 — Calculator paywall (soft paywall for PDF report)
  'calculator.paywall.title': 'Your free Italy vs Switzerland PDF report',
- 'calculator.paywall.body': 'We\u2019ll email you the PDF with your numbers plus the 2026 tax guide.',
+ 'calculator.paywall.body': 'We\u2019ll email you the PDF with your numbers.',
  'calculator.paywall.bullet1': 'Full PDF with net income CH, IT and annual difference',
- 'calculator.paywall.bullet2': 'Updated 2026 tax guide for cross-border workers',
+ 'calculator.paywall.bullet2': 'Tax news for cross-border workers with the newsletter',
  'calculator.paywall.emailPlaceholder': 'name@example.com',
  'calculator.paywall.submit': 'Send me the PDF',
  'calculator.paywall.submitting': 'Sending...',

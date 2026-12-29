@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-29",
   "generatedLimit": 150,
   "items": {
     "article-como-manifestazioni-24-ottobre": {
@@ -26,6 +26,52 @@
       "provider": "openai-codex",
       "generatedAt": "2026-10-19T03:33:59.885Z"
     },
+    "article-malnate-imprenditrice-azienda-famiglia": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-malnate-imprenditrice-azienda-famiglia.webp",
+      "toCover": "/images/blog/article-malnate-imprenditrice-azienda-famiglia.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-malnate-imprenditrice-azienda-famiglia.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1928239637639,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "malnate-imprenditrice-azienda-famiglia",
+          "category": "novita",
+          "date": "2026-10-11T10:55:34.654Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-malnate-imprenditrice-azienda-famiglia",
+      "provider": "openai-codex",
+      "generatedAt": "2026-10-11T10:55:20.937Z"
+    },
+    "article-quota-regionale-salute-2027": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-quota-regionale-salute-2027.webp",
+      "toCover": "/images/blog/article-quota-regionale-salute-2027.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-quota-regionale-salute-2027.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1925013847244,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "quota-regionale-salute-2027",
+          "category": "fiscale",
+          "date": "2026-11-02T22:45:17.131Z",
+          "updatedAt": null,
+          "authorSlug": "laura-bianchi"
+        }
+      ],
+      "generatedAssetId": "article-quota-regionale-salute-2027",
+      "provider": "openai-codex",
+      "generatedAt": "2026-11-02T22:45:05.432Z"
+    },
     "article-nobel-economia-fehr-2026": {
       "mode": "generated",
       "status": "generated",
@@ -34,7 +80,7 @@
       "recordFile": "packages/articles/content/image-credits/blog/article-nobel-economia-fehr-2026.json",
       "proofLevel": 5,
       "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 2021545461448,
+      "priority": 1909545461448,
       "references": [
         {
           "section": "svizzera",
@@ -3406,57 +3452,13 @@
       "generatedAssetId": "article-uri-portale-servizi-digitali",
       "provider": "openai-codex",
       "generatedAt": "2026-12-04T10:39:15.044Z"
-    },
-    "article-uri-rincaro-statali-2027": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-uri-rincaro-statali-2027.webp",
-      "toCover": "/images/blog/article-uri-rincaro-statali-2027.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-uri-rincaro-statali-2027.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "canton-ur",
-          "id": "uri-rincaro-statali-2027",
-          "category": "novita",
-          "date": "2026-12-05T10:46:39.918Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-uri-rincaro-statali-2027",
-      "provider": "openai-codex",
-      "generatedAt": "2026-12-05T10:46:29.373Z"
-    },
-    "article-uri-targhe-collaudo-auto": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-uri-targhe-collaudo-auto.webp",
-      "toCover": "/images/blog/article-uri-targhe-collaudo-auto.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-uri-targhe-collaudo-auto.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "uri-targhe-collaudo-auto",
-          "category": "pratico",
-          "date": "2026-11-27T06:40:45.639Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-uri-targhe-collaudo-auto",
-      "provider": "openai-codex",
-      "generatedAt": "2026-12-05T11:06:21.132Z"
     }
   },
   "rewrittenArticles": 0,
   "generatedKeys": [
     "article-como-manifestazioni-24-ottobre",
+    "article-malnate-imprenditrice-azienda-famiglia",
+    "article-quota-regionale-salute-2027",
     "article-nobel-economia-fehr-2026",
     "article-appenzello-disoccupazione-novembre",
     "article-argovia-servizi-premi-2027",
@@ -3603,8 +3605,6 @@
     "article-treni-sempione-visp-2027",
     "article-turgovia-insediamento-imprese",
     "article-tutela-maternita-contributi-svizzeri",
-    "article-uri-portale-servizi-digitali",
-    "article-uri-rincaro-statali-2027",
-    "article-uri-targhe-collaudo-auto"
+    "article-uri-portale-servizi-digitali"
   ]
 }

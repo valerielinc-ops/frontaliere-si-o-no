@@ -238,34 +238,40 @@ export const FAQ_lavoro: ReadonlyArray<FaqHubEntry> = [
     id: 'lavoro-settori-assumono-ticino',
     category: 'lavoro',
     question: {
-      it: 'Quali sono i settori che assumono di più in Ticino nel 2026?',
-      en: 'Which sectors hire most in Ticino in 2026?',
-      de: 'Welche Branchen stellen 2026 im Tessin am meisten ein?',
-      fr: 'Quels sont les secteurs qui recrutent le plus au Tessin en 2026 ?',
+      it: 'Quali sono i settori che assumono di più in Ticino?',
+      en: 'Which sectors hire most in Ticino?',
+      de: 'Welche Branchen stellen im Tessin am meisten ein?',
+      fr: 'Quels secteurs recrutent le plus au Tessin ?',
     },
     answer: {
       it:
-        "Secondo l'Osservatorio del mercato del lavoro (IUSL-SUPSI) e l'Ufficio cantonale di statistica (USTAT), i settori a più forte dinamica nel 2026 sono: sanità (infermieri, medici, OSS, con deficit strutturale >2.000 posti), industria farmaceutica e biotech (Roche Mendrisio, Galenica, IBSA Lugano), informatica e cybersecurity (polo AlpTransit, EPFL Lugano), turismo e gastronomia (CCL ristorazione, alta stagione estiva), logistica e edilizia [fonte: USTAT, Rapporto occupazione 2026]. Banche e private banking restano importanti ma in contrazione (-3% occupati 2024-2026). Per i frontalieri il settore sanitario offre CCL con minimo CHF 4.500/mese e turni flessibili. L'industria 4.0 di Mendrisio-Stabio cerca periti meccatronici con tedesco. Offerte aggiornate su jobs.ch, jobup.ch, admin.ch.",
+        "Una graduatoria ufficiale delle assunzioni per settore in Ticino non esiste. L'Ufficio di statistica del Cantone pubblica ogni trimestre i posti liberi di tutto il cantone, senza dividerli per ramo: alla fine del terzo trimestre 2026 erano circa 2.400, meno dell'1% degli impieghi, e il numero oscilla molto da un trimestre all'altro [fonte: USTAT, notiziario 2026-42]. Per capire chi cerca adesso guarda gli annunci: la nostra bacheca si filtra per settore e la classifica settimanale mostra le aziende con più annunci aperti. Tieni conto che un annuncio non è un'assunzione: le agenzie di collocamento pubblicano molte ricerche, e alcuni datori usano altri canali.",
       en:
-        "Per the Labour Market Observatory (IUSL-SUPSI) and the Cantonal Statistics Office (USTAT), the most dynamic sectors in 2026 are: healthcare (nurses, doctors, auxiliaries, structural deficit >2,000 posts), pharma and biotech (Roche Mendrisio, Galenica, IBSA Lugano), IT and cybersecurity (AlpTransit hub, EPFL Lugano), tourism and catering (CLA restaurants, summer peak), logistics and construction [source: USTAT 2026 employment report]. Banks and private banking remain important but contracting (-3% employed 2024-2026). Healthcare offers CLA minimum CHF 4,500/month and flexible shifts for cross-border workers. Industry 4.0 in Mendrisio-Stabio seeks mechatronic technicians with German. Postings on jobs.ch, jobup.ch, admin.ch.",
+        "There is no official ranking of hires by sector in Ticino. Every quarter the cantonal statistics office publishes the number of vacancies for the whole canton, without a breakdown by industry: at the end of the third quarter of 2026 there were about 2,400, less than 1% of all jobs, and the figure swings a lot from one quarter to the next [source: USTAT, bulletin 2026-42]. To see who is hiring now, look at the ads: our job board can be filtered by sector, and the weekly ranking shows the companies with the most open ads. An ad is not a hire, though: staffing agencies post many searches, and some employers use other channels.",
       de:
-        "Laut Arbeitsmarktobservatorium (IUSL-SUPSI) und USTAT sind die dynamischsten Branchen 2026: Gesundheit (Pflege, Ärzte, FaGe, strukturelles Defizit >2'000 Stellen), Pharma und Biotech (Roche Mendrisio, Galenica, IBSA Lugano), IT und Cybersecurity (AlpTransit, EPFL Lugano), Tourismus und Gastronomie (GAV Gastgewerbe, Sommerspitze), Logistik und Bau [Quelle: USTAT Beschäftigungsbericht 2026]. Banken und Private Banking: rückläufig (-3 % Beschäftigte 2024-2026). Gesundheit: GAV-Minimum CHF 4'500/Mt. und flexible Schichten. Industrie 4.0 Mendrisio-Stabio sucht Mechatroniker mit Deutsch. Stellen auf jobs.ch, jobup.ch, admin.ch.",
+        "Eine offizielle Rangliste der Einstellungen nach Branche gibt es im Tessin nicht. Das kantonale Statistikamt veröffentlicht jedes Quartal die offenen Stellen für den ganzen Kanton, ohne Aufteilung nach Branche: Ende des dritten Quartals 2026 waren es rund 2'400, weniger als 1 % aller Stellen, und die Zahl schwankt von Quartal zu Quartal stark [Quelle: USTAT, Bulletin 2026-42]. Wer gerade sucht, zeigen die Inserate: Unsere Stellenbörse lässt sich nach Branche filtern, und die wöchentliche Rangliste zeigt die Firmen mit den meisten offenen Inseraten. Ein Inserat ist aber keine Einstellung: Personalvermittler schreiben viele Stellen aus, und manche Arbeitgeber nutzen andere Wege.",
       fr:
-        "Selon l'Observatoire du marché du travail (IUSL-SUPSI) et l'USTAT, les secteurs les plus dynamiques en 2026 sont : santé (infirmiers, médecins, ASSC, déficit structurel >2 000 postes), pharma et biotech (Roche Mendrisio, Galenica, IBSA Lugano), informatique et cybersécurité (pôle AlpTransit, EPFL Lugano), tourisme et restauration (CCT restauration, pic été), logistique et construction [source : USTAT rapport emploi 2026]. Banques et private banking en contraction (-3 % emplois 2024-2026). Santé : CCT minimum CHF 4 500/mois et horaires flexibles pour frontaliers. Industrie 4.0 Mendrisio-Stabio cherche mécatroniciens germanophones. Offres sur jobs.ch, jobup.ch, admin.ch.",
+        "Il n'existe pas de classement officiel des embauches par secteur au Tessin. L'office cantonal de statistique publie chaque trimestre les postes vacants de tout le canton, sans les répartir par branche : à la fin du troisième trimestre 2026, ils étaient environ 2 400, moins de 1 % des emplois, et le chiffre varie beaucoup d'un trimestre à l'autre [source : USTAT, bulletin 2026-42]. Pour voir qui recrute maintenant, regardez les annonces : notre bourse d'emploi se filtre par secteur, et le classement hebdomadaire montre les entreprises qui ont le plus d'annonces ouvertes. Une annonce n'est toutefois pas une embauche : les agences de placement en publient beaucoup, et certains employeurs passent par d'autres canaux.",
     },
     relatedLinks: [
       {
-        href: '/cerca-lavoro-svizzera/',
+        href: {
+          it: '/aziende-che-assumono/ticino/settimana-corrente/',
+          en: '/en/companies-hiring/ticino/current-week/',
+          de: '/de/unternehmen-einstellen/ticino/aktuelle-woche/',
+          fr: '/fr/entreprises-recrutent/ticino/semaine-courante/',
+        },
         label: {
-          it: 'Offerte Ticino aggiornate',
-          en: 'Latest Ticino jobs',
-          de: 'Aktuelle Stellen Tessin',
-          fr: 'Offres Tessin à jour',
+          it: 'Aziende che assumono in Ticino questa settimana',
+          en: 'Companies hiring in Ticino this week',
+          de: 'Firmen, die diese Woche im Tessin einstellen',
+          fr: 'Entreprises qui recrutent au Tessin cette semaine',
         },
       },
     ],
     sources: [
-      'https://www4.ti.ch/dfe/dr/ustat/ufficio/',
+      'https://www3.ti.ch/DFE/DR/USTAT/allegati/news/261732ns_2026-42.pdf',
+      'https://m3.ti.ch/DFE/DR/USTAT/allegati/digitale/mercato_lavoro/psml/',
     ],
   },
   {

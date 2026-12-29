@@ -26,10 +26,12 @@
  * file with `degraded: true` and empty deltas. Never exits non-zero.
  */
 
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJsonFile } from './lib/read-large-json.mjs';
+import { createCantonResolvers } from '../build-plugins/shared/cantonResolvers.mjs';
+import { buildEmployerDirectory, canonicalSnapshotRows } from '../build-plugins/shared/weeklyEmployerIdentity.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -59,6 +61,24 @@ function normEmployerKey(employer, employerKey) {
 function cityMatches(rowCity, city) {
   if (city === 'ticino') return true;
   return String(rowCity || '').toLowerCase().includes(CITY_DISPLAY[city].toLowerCase());
+}
+
+/** The two readings compared: ads in Ticino only, each under its employer. */
+function comparable(snapshots) {
+  const dataFile = (name) => JSON.parse(readFileSync(join(ROOT, 'data', name), 'utf-8'));
+  const { resolveKnownJobCanton } = createCantonResolvers({
+    cantonSlugFile: dataFile('canton-url-slugs.json'),
+    municipalitiesFile: dataFile('canton-municipalities.json'),
+  });
+  const latest = snapshots.at(-1)?.jobs ?? [];
+  const directory = buildEmployerDirectory(latest.map((row) => ({ company: row.employer, companyKey: row.employerKey })));
+  return snapshots.map((snapshot) => ({
+    ...snapshot,
+    jobs: canonicalSnapshotRows(
+      snapshot.jobs.filter((row) => resolveKnownJobCanton({ canton: row.canton, location: row.city }) === 'TI'),
+      directory,
+    ),
+  }));
 }
 
 function readSnapshots() {
@@ -145,8 +165,9 @@ function main() {
     return;
   }
 
-  const current = snapshots[snapshots.length - 1];
-  const previous = snapshots.length >= 2 ? snapshots[snapshots.length - 2] : null;
+  const compared = comparable(snapshots.slice(-2));
+  const current = compared.at(-1);
+  const previous = compared.length === 2 ? compared[0] : null;
 
   const cities = {};
   for (const city of CITIES) {
