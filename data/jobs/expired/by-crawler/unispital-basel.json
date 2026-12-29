@@ -10356,7 +10356,9 @@
         "ernahrungsberater-in-bsc-unispital-basel-ch-2-61ba55f1",
         "ernahrungsberater-in-bsc-unispital-basel-ch",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel",
-        "ernahrungsberater-in-bsc-unispital-basel-ch-2"
+        "ernahrungsberater-in-bsc-unispital-basel-ch-2",
+        "nutrizionista-bsc-universitatsspital-basel-basel",
+        "nutrizionista-bsc-universitatsspital-basel-basel-388467fe56"
       ],
       "en": [
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-a14a7948",
@@ -10469,7 +10471,8 @@
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-2c0081c8",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-4d1a75c4",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-8638d18d",
-        "ernahrungsberater-in-bsc-universitatsspital-basel-basel"
+        "ernahrungsberater-in-bsc-universitatsspital-basel-basel",
+        "dietician-for-universitatsspital-basel-basel"
       ],
       "fr": [
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-a14a7948",
@@ -10582,7 +10585,8 @@
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-2c0081c8",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-4d1a75c4",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-8638d18d",
-        "ernahrungsberater-in-bsc-universitatsspital-basel-basel"
+        "ernahrungsberater-in-bsc-universitatsspital-basel-basel",
+        "nutritionniste-bsc-universitatsspital-basel-basel"
       ],
       "de": [
         "ernahrungsberater-in-bsc-unispital-basel-ch-19954fb2",
@@ -10659,18 +10663,48 @@
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel": "BS",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-ofbivj": "BS",
         "ernahrungsberater-in-bsc-universitatsspital-basel-basel-ae1439c3f5": "BS",
-        "ernahrungsberater-in-bsc-unispital-basel-ch-2": "BS"
+        "ernahrungsberater-in-bsc-unispital-basel-ch-2": "BS",
+        "nutrizionista-bsc-universitatsspital-basel-basel-388467fe56": "BS"
       },
       "en": {
-        "ernahrungsberater-in-bsc-universitatsspital-basel-basel": "BS"
+        "ernahrungsberater-in-bsc-universitatsspital-basel-basel": "BS",
+        "dietician-for-universitatsspital-basel-basel": "BS"
       },
       "de": {
         "ernahrungsberater-in-bsc-unispital-basel-ch": "BS"
       },
       "fr": {
-        "ernahrungsberater-in-bsc-universitatsspital-basel-basel": "BS"
+        "ernahrungsberater-in-bsc-universitatsspital-basel-basel": "BS",
+        "nutritionniste-bsc-universitatsspital-basel-basel": "BS"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "nutrizionista-bsc-universitatsspital-basel-basel",
+        "path": "/cerca-lavoro-ticino/nutrizionista-bsc-universitatsspital-basel-basel",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "nutrizionista-bsc-universitatsspital-basel-basel",
+        "path": "/en/find-jobs-basel/nutrizionista-bsc-universitatsspital-basel-basel",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "de",
+        "slug": "nutrizionista-bsc-universitatsspital-basel-basel",
+        "path": "/de/jobs-in-basel/nutrizionista-bsc-universitatsspital-basel-basel",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "fr",
+        "slug": "nutrizionista-bsc-universitatsspital-basel-basel",
+        "path": "/fr/trouver-emploi-bale/nutrizionista-bsc-universitatsspital-basel-basel",
+        "canton": "BASILEA"
+      }
+    ],
+    "id": "unispital-basel-f37eb31c58cb"
   },
   {
     "slug": "assistente-al-supporto-alla-gestione-aziendale-universitatsspital-basel-basel",
@@ -15460,11 +15494,9 @@
       "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-cd114825",
       "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-2e95a9569e",
       "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2",
-      "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel",
       "analista-biomedico-hf-universitatsspital-basel-basel-c3a421",
       "analista-biomedico-in-hf-universitatsspital-basel-basel",
       "biomedical-analyst-hf-universitatsspital-basel-basel-c3a421",
-      "biomedical-analyst-hf-universitatsspital-basel-basel",
       "analyste-biomedical-hf-universitatsspital-basel-basel-c3a421",
       "analyste-biomedical-hf-universitatsspital-basel-basel",
       "analista-biomedico-hf-universitatsspital-basel-basel-d251e4604d",
@@ -15475,7 +15507,6 @@
       "biomedicalanalyst-hf-universitatsspital-basel",
       "biomedical-analyst-hf-universitatsspital-basel-basel-7c89d4",
       "technicien-ne-en-analyses-biomedicales-es-universitatsspital-basel-basel",
-      "biomedizinische-r-analytiker-in-hf-unispital-basel-ch",
       "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d",
       "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c"
     ],
@@ -15487,7 +15518,7 @@
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-2e95a9569e",
         "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c",
         "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2",
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb",
         "analista-biomedico-hf-universitatsspital-basel-basel-c3a421",
         "analista-biomedico-in-hf-universitatsspital-basel-basel",
         "analista-biomedico-hf-universitatsspital-basel-basel-d251e4604d",
@@ -15495,36 +15526,35 @@
         "analista-biomedico-hf-universitatsspital-basel-basel",
         "analista-biomedico-a-sss-universitatsspital-basel-basel",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch"
+        "biomedical-analyst-hf-universitatsspital-basel-basel"
       ],
       "en": [
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-cd114825",
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb",
         "biomedical-analyst-hf-universitatsspital-basel-basel-c3a421",
-        "biomedical-analyst-hf-universitatsspital-basel-basel",
+        "biomedical-analyst-hf-universitatsspital-basel-basel-69e693b8",
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel",
         "biomedicalanalyst-hf-universitatsspital-basel",
         "biomedical-analyst-hf-universitatsspital-basel-basel-7c89d4",
         "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c",
-        "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch"
+        "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d"
       ],
       "fr": [
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-cd114825",
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb",
         "analyste-biomedical-hf-universitatsspital-basel-basel-c3a421",
         "analyste-biomedical-hf-universitatsspital-basel-basel",
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel",
         "technicien-ne-en-analyses-biomedicales-es-universitatsspital-basel-basel",
         "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch"
+        "biomedical-analyst-hf-universitatsspital-basel-basel"
       ],
       "de": [
         "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c",
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch"
+        "biomedical-analyst-hf-universitatsspital-basel-basel"
       ]
     },
     "postalCode": "4001",
@@ -15538,7 +15568,6 @@
     "previousSlugCantonByLocale": {
       "it": {
         "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2": "BS",
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel": "BS",
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-2e95a9569e": "BS",
         "analista-biomedico-hf-universitatsspital-basel-basel-c3a421": "BS",
         "analista-biomedico-in-hf-universitatsspital-basel-basel": "BS",
@@ -15547,31 +15576,32 @@
         "analista-biomedico-hf-universitatsspital-basel-basel": "BS",
         "analista-biomedico-a-sss-universitatsspital-basel-basel": "BS",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d": "BS",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS"
+        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb": "BS"
       },
       "en": {
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel": "BS",
         "biomedical-analyst-hf-universitatsspital-basel-basel-c3a421": "BS",
-        "biomedical-analyst-hf-universitatsspital-basel-basel": "BS",
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel": "BS",
         "biomedicalanalyst-hf-universitatsspital-basel": "BS",
         "biomedical-analyst-hf-universitatsspital-basel-basel-7c89d4": "BS",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d": "BS",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS"
+        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb": "BS",
+        "biomedical-analyst-hf-universitatsspital-basel-basel-69e693b8": "BS"
       },
       "de": {
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel": "BS",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d": "BS",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS"
+        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb": "BS"
       },
       "fr": {
-        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel": "BS",
         "analyste-biomedical-hf-universitatsspital-basel-basel-c3a421": "BS",
         "analyste-biomedical-hf-universitatsspital-basel-basel": "BS",
         "biomedizinische-r-analytiker-in-hf-universitatsspital-basel": "BS",
         "technicien-ne-en-analyses-biomedicales-es-universitatsspital-basel-basel": "BS",
         "analista-biomedico-hf-universitatsspital-basel-basel-4d81776c9d": "BS",
-        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS"
+        "biomedizinische-r-analytiker-in-hf-unispital-basel-ch-2cf6d47c": "BS",
+        "biomedizinische-r-analytiker-in-hf-universitatsspital-basel-basel-c86e4ddb": "BS"
       }
     },
     "sourceIdentityHistory": [
@@ -15820,7 +15850,7 @@
     }
   },
   {
-    "slug": "assistent-in-gesundheit-e-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel",
+    "slug": "assistent-in-gesundheit-e-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-47c5a285",
     "title": "Assistent*in Gesundheit und Soziales/Pflegeassistent*in (Medizin 6.2)",
     "titleByLocale": {
       "it": "Assistente sanitario e sociale (Medicina 6.2)",
@@ -15839,10 +15869,10 @@
       "fr": "Votre chemin vers #TeamUSB\n\n## Médecine 6.2\nL'hôpital universitaire de Bâle joue un rôle de premier plan dans le paysage (inter)national de la médecine et de la recherche. Notre campus au cœur de la ville de Bâle est synonyme d'innovation, de nouvelles opportunités de développement et de coopération interdisciplinaire.\n01.10.2026\nPetersgraben 4, 4031 Bâle\nQuiconque travaille à l'Université de Bâle bénéficie de conditions de travail attrayantes et de nombreux avantages.\n\n## Vos avantages sur USB\n• Une politique salariale attrayante et d'excellentes prestations sociales\n• Avantages pour le shopping, le sport et les loisirs\n• Aide au déménagement et à la recherche de logements\n• 25 jours de vacances plus 5 flexitage gratuit\n• Appui à la formation continue et à la planification des carrières\n• Campus au cœur de Bâle et du Coin Trinational\n• Établissements complets de garde d ' enfants\n• Programme de sports et d'exercices gratuits\n\n## Tu peux bouger ça.\n• Soins professionnels, soutien et soutien de nos patients en milieu médical aigu\n• Organisation indépendante de son propre domaine de travail\n• Travail indépendant des tâches domestiques (gestion du matériel, entretien des locaux, commande de matériel et d'équipement, etc.)\n• Services de préparation d'instruments et d'équipements\n• Respect des normes d'hygiène et assurance qualité\n\n## C'est ce qu'ils apportent.\n• Formation complète comme assistante infirmière / assistante infirmière\n• Compréhension rapide et méthodes de travail indépendantes\n• Un service fort et une orientation client ainsi qu'un travail d'équipe\n• Bonne connaissance de l'allemand\n• Préparation au travail en 3 équipes\n\n## Avantages de ce travail\n• Situations de patients passionnantes et variées dans un environnement universitaire dynamique\nÀ l'hôpital universitaire, nous travaillons ensemble sur des projets de qualité et de recherche en soins infirmiers et médicaux - toujours dans le but de fournir aux patients les meilleurs traitements et soins disponibles et d'améliorer la sécurité des patients.\nAngelika Lehmann\nUnité de soins intensifs de gestion des stations\nL'USB est un excellent employeur, notamment grâce aux nombreux avantages dont bénéficient nos employés. Je pense en particulier à la grande offre sportive, à la cantine et aussi à la rémunération. Cela et plus rend l'USB un endroit convivial pour les employés.\nChristian Emsden\nUnité de soins intensifs\nJ'ai délibérément choisi un hôpital universitaire parce que je rencontre ici des cas difficiles et complexes de maladie. Dans les hôpitaux de plus petite taille, les patients ayant des cours de maladies difficiles sont souvent transférés. Ici à l'hôpital universitaire nous pouvons traiter presque tout.\nNicole Roth\nExpert en soins intensifs NDS HF\nEn tout temps, la pause-bébé et le travail à temps partiel sont absolument possibles. Ce n'est pas le cas partout chez un spécialiste en chirurgie. Dans notre équipe, aucune pierre n'a été mise sur le chemin. Notre patron est très intéressé d'avoir plus de femmes dans l'équipe, à tous les niveaux, même au niveau de la direction.\nDr Antje Feicke\nDr Urologie\nIl est important que tous les employés ici présents, quelle que soit leur charge de travail, aient des possibilités passionnantes pour leur avenir – moi et mes supérieurs le vivons tous les jours. L'interaction entre travail et famille est très enrichissante.\nBritta Lünenborg\nDirecteur de station médecine interne\nL'ambiance de travail est excellente et je suis entouré d'employés motivés et humoristiques. Il y a toujours quelque chose à rire.\nJasmine Joseph\ncontrôleur\nDans l'environnement de l'USB et de la Faculté de médecine, il y a de grandes opportunités en matière de recherche – je peux poursuivre mes intérêts ici à un niveau très élevé.\nProfesseur Mult. Florian M. Thieringer\nMHBA, médecin en chef / Co-chef du laboratoire d'impression 3D\nNous sommes à la pointe de l'innovation technique : nous travaillons avec les appareils les plus modernes et nous apprenons à connaître de nouveaux systèmes encore et encore – ce qui me fascine.\nAurore Jordanie\nSpécialiste en radiologie MTRA Radiologie interventionnelle\nC'est extraordinaire comme nous travaillons interdisciplinairement ici, aussi entre les cliniques individuelles. Cela ne se produit pas dans de nombreux endroits.\nProfesseur Elisabeth Artemis Kappos\nChirurgie plastique, reconstructive, esthétique et manuelle, membre du Centre Tumor\nJe suis fier de travailler sur l'USB. Pendant mon séjour sur l'USB, j'ai connu un grand soutien – aussi financier – sans lequel je n'aurais jamais pu faire ma carrière. Je vous en suis très reconnaissant.\nThomas Dreher-Hummel\nAPN (infirmière praticienne avancée)\nIl y a beaucoup de raisons de venir à nous: Travailler sur USB signifie principalement faire partie d'une équipe dédiée de plus de 7 500 employés d'environ 90 nations. Notre vie quotidienne animée se caractérise par la recherche prospective, la médecine de pointe et le transfert de connaissances au plus haut niveau. En outre, il existe une culture d'entreprise moderne, l'interdisciplinarité, l'inspiration d'un pouvoir innovant et des possibilités de formation et d'éducation continue polyvalentes.\nVoulez-vous concevoir l'hôpital du futur avec nous ? Alors tu deviens partie de nous ! #ÉquipeUSB\nMédecine 6.2\nTu peux bouger ça.\nC'est ce qu'ils apportent."
     },
     "slugByLocale": {
-      "it": "assistent-in-gesundheit-e-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel",
-      "en": "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-basel",
+      "it": "assistent-in-gesundheit-e-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-47c5a285",
+      "en": "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-basel-84bb59ac",
       "de": "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969",
-      "fr": "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-basel"
+      "fr": "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-basel-84bb59ac"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-22T09:41:26.328Z",
@@ -16300,8 +16330,7 @@
       "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-42bff73d",
       "assistent-in-gesundheit-und-soziales-lungenstation-universitatsspital-basel-basel-e9d65717",
       "assistent-in-gesundheit-und-soziales-lungenstation-universitatsspital-basel-basel",
-      "assistent-in-gesundheit-e-soziales-lungenstation-universitatsspital-basel",
-      "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch"
+      "assistent-in-gesundheit-e-soziales-lungenstation-universitatsspital-basel"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -16607,8 +16636,7 @@
         "assistent-in-gesundheit-e-soziales-lungenstation-universitatsspital-basel-fe08c2d4",
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-ec6fcbd4",
         "assistent-in-gesundheit-e-soziales-lungenstation-universitatsspital-basel-011a1c0e",
-        "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-42bff73d",
-        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch"
+        "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-42bff73d"
       ],
       "en": [
         "health-and-social-care-assistant-lung-station-universitatsspital-basel-basel",
@@ -17065,7 +17093,8 @@
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-ec6fcbd4",
         "assistent-in-gesundheit-und-soziales-lungenstation-universitatsspital-basel-basel-f25288f0",
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-42bff73d",
-        "assistent-in-gesundheit-und-soziales-lungenstation-universitatsspital-basel-basel-e9d65717"
+        "assistent-in-gesundheit-und-soziales-lungenstation-universitatsspital-basel-basel-e9d65717",
+        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969"
       ],
       "fr": [
         "assistant-sante-et-sociale-station-pulmonaire-universitatsspital-basel-basel",
@@ -17238,12 +17267,14 @@
         "assistant-sante-et-sociale-station-pulmonaire-universitatsspital-basel-basel": "BS",
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-7f7230bb": "BS",
         "assistent-in-gesundheit-e-soziales-lungenstation-universitatsspital-basel-bed4c3d6": "BS",
-        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969": "BS"
+        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969": "BS",
+        "assistent-in-gesundheit-e-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-47c5a285": "BS"
       },
       "en": {
         "health-and-social-care-assistant-lung-station-universitatsspital-basel-basel": "BS",
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-7f7230bb": "BS",
-        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969": "BS"
+        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969": "BS",
+        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-basel-84bb59ac": "BS"
       },
       "de": {
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-7f7230bb": "BS",
@@ -17252,7 +17283,8 @@
       "fr": {
         "assistant-sante-et-sociale-station-pulmonaire-universitatsspital-basel-basel": "BS",
         "assistent-in-gesundheit-und-soziales-lungenstation-unispital-basel-ch-7f7230bb": "BS",
-        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969": "BS"
+        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-unispital-basel-ch-c97ef969": "BS",
+        "assistent-in-gesundheit-und-soziales-pflegeassistent-in-medizin-6-2-universitatsspital-basel-basel-84bb59ac": "BS"
       }
     }
   },
