@@ -1076,7 +1076,7 @@ describe('mapDetailPageToLocaleData', () => {
     ['Ein Abend mit Humor.', undefined],
     ['Ein Abend mit Pfr. Rossi.', undefined],
     ['Interpreti: Sala Calendula.', undefined],
-    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi' }],
+    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi', credited: true }],
   ])('requires an explicit performer attribution apart from the venue (%s)', (description, performer) => {
     const mapped = mapDetailPageToLocaleData(buildDetailHtml({
       jsonLd: JSON.stringify({
@@ -1185,7 +1185,7 @@ describe('mapDetailPageToLocaleData', () => {
       '@type': 'Organization',
       name: 'Noise Reduction & Musikbüro Rote Fabrik',
     });
-    expect(mapped?.performer).toEqual({ name: 'Autechre' });
+    expect(mapped?.performer).toEqual({ name: 'Autechre', credited: true });
   });
 
   it('returns null when the page has no usable Event JSON-LD', () => {

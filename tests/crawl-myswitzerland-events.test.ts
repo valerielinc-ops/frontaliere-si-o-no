@@ -1024,7 +1024,7 @@ describe('mapEventRecord', () => {
     ['Ein Abend mit Humor.', undefined],
     ['Ein Abend mit Pfr. Rossi.', undefined],
     ['Interpreti: Sala Calendula.', undefined],
-    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi' }],
+    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi', credited: true }],
   ])('requires an explicit performer attribution in indexed and detail copy (%s)', (copy, performer) => {
     const hit = { ...hitIt, title: 'Serata delle lanterne', place: 'Sala Calendula', leadText: undefined };
     const indexed = mapEventRecord('performer-fixture', { it: { ...hit, content: copy } });
@@ -1248,7 +1248,7 @@ describe('mapEventRecord', () => {
       '@type': 'Organization',
       name: 'Noise Reduction & Musikbüro Rote Fabrik',
     });
-    expect(event.performer).toEqual({ name: 'Autechre' });
+    expect(event.performer).toEqual({ name: 'Autechre', credited: true });
     expect((mapped as never as { imageSourceUrl: string }).imageSourceUrl).toBe(
       'https://www.myswitzerland.com/-/media/events/autechre.jpg',
     );
@@ -1277,7 +1277,7 @@ describe('mapEventRecord', () => {
       '@type': 'Organization',
       name: 'Noise Reduction & Musikbüro Rote Fabrik',
     });
-    expect(event.performer).toEqual({ name: 'Autechre' });
+    expect(event.performer).toEqual({ name: 'Autechre', credited: true });
   });
 
   it('rejects venue name that matches performer.name and falls back to addressLocality', () => {
@@ -1330,10 +1330,10 @@ describe('source optional metadata fallbacks', () => {
       ),
     ).toEqual({
       organizer: { '@type': 'Organization', name: 'Noise Reduction & Musikbüro Rote Fabrik' },
-      performer: { name: 'Autechre' },
+      performer: { name: 'Autechre', credited: true },
     });
     expect(extractEventPeopleFromText('Gestaltet wird der Abend von Zita Gander und Silvia Müller.')).toEqual({
-      performer: [{ name: 'Zita Gander' }, { name: 'Silvia Müller' }],
+      performer: [{ name: 'Zita Gander', credited: true }, { name: 'Silvia Müller', credited: true }],
     });
     expect(extractEventPeopleFromText('Auf den Spuren von Marc Chagall. Mit Kerstin Bitar. Treffpunkt ...')).toEqual({
       performer: { name: 'Kerstin Bitar' },
