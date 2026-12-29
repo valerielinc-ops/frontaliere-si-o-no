@@ -12,6 +12,7 @@ import {
   fetchAllChuvJobs,
   isChuvJob,
   isTrustedDomain,
+  stripStoredChuvContacts,
   CHUV_KEY,
   CHUV_COMPANY_NAME,
 } from './lib/chuv-job-parser.mjs';
@@ -27,6 +28,7 @@ runStandardCrawlerPipeline({
   isCompanyJob: isChuvJob,
   isTrustedDomain,
   defaultSourceLang: 'fr',
+  prepareExistingJobs: stripStoredChuvContacts,
 }).catch((err) => {
   console.error(`❌ CHUV crawler failed: ${err?.message || err}`);
   process.exit(1);
