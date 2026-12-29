@@ -42,9 +42,14 @@ const DAY = 86400000;
 // Data and clocks are anchored to the start of the real current day: the
 // fixture stays recent for every pipeline that prunes old offers, and both
 // builds read exactly the same records.
-const ANCHOR = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`);
+const TODAY = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`);
+const CLOCK_STEP = 3 * DAY;
+// The titles name the calendar year, so every page changes once at New Year. In
+// the last days of December both builds move back to stay in the same year.
+const CROSSES_NEW_YEAR = new Date(TODAY + CLOCK_STEP).getUTCFullYear() !== new Date(TODAY).getUTCFullYear();
+const ANCHOR = TODAY - (CROSSES_NEW_YEAR ? CLOCK_STEP : 0);
 const FIRST_BUILD = new Date(ANCHOR + 10 * 3600000);
-const LATER_BUILD = new Date(FIRST_BUILD.getTime() + 3 * DAY);
+const LATER_BUILD = new Date(FIRST_BUILD.getTime() + CLOCK_STEP);
 const ago = (days: number) => new Date(ANCHOR - days * DAY).toISOString();
 
 const LOCALE = 'it';
