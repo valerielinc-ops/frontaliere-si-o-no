@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:37:29.659Z",
+  "generatedAt": "2026-12-29T08:57:55.071Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,19 +9,10 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T01:36:41.321Z",
+      "fetchedAt": "2026-12-29T08:57:02.153Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "Coop Vitality Mendrisio",
-          "city": "Mendrisio",
-          "coverageName": "Mendrisiotto",
-          "dutyType": "day",
-          "startsAt": "2026-12-26T07:00:00.000Z",
-          "endsAt": "2026-12-29T07:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
-        },
         {
           "pharmacy": "Farmacia Victoria Lac",
           "city": "Lugano",
@@ -120,6 +111,24 @@
           "startsAt": "2027-01-03T17:30:00.000Z",
           "endsAt": "2027-01-05T17:30:00.000Z",
           "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Farmacia Ticinese",
+          "city": "Lugano",
+          "coverageName": "Luganese",
+          "dutyType": "day",
+          "startsAt": "2027-01-05T07:00:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/luganese/"
+        },
+        {
+          "pharmacy": "Pestoni",
+          "city": "Stabio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2027-01-05T07:00:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
         }
       ],
       "unresolvedDuties": 4
@@ -129,7 +138,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T01:37:28.454Z",
+      "fetchedAt": "2026-12-29T08:57:53.648Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -179,7 +188,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T01:37:29.659Z",
+      "fetchedAt": "2026-12-29T08:57:55.071Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -218,7 +227,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-29T01:37:29.659Z",
+      "fetchedAt": "2026-12-29T08:57:55.071Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
