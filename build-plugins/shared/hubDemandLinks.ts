@@ -32,6 +32,9 @@ import { buildGscDemandEvidence } from './trafficEvidenceFilter';
 /** Left by the hub renderers, filled or removed by hubDemandLinksPlugin. */
 export const HUB_DEMAND_LINKS_SLOT = '<section data-hub-demand-links-slot hidden></section>';
 export const HUB_DEMAND_LINKS_MARKER = 'data-hub-demand-links';
+/** Left directly after the national canton list; the same plugin fills it. */
+export const SWISS_CANTON_DETAIL_NAV_SLOT_MARKER = 'data-swiss-canton-detail-nav-slot';
+export const SWISS_CANTON_DETAIL_NAV_SLOT = `<section ${SWISS_CANTON_DETAIL_NAV_SLOT_MARKER} hidden></section>`;
 /** A longer list stops being a choice. */
 export const HUB_DEMAND_LINKS_LIMIT = 24;
 /** Below this a page has been shown by chance, not searched for. */
