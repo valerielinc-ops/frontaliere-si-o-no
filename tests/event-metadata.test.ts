@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extractEventOfferMetadata, fillEventPeopleDefaults, normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event-metadata.mjs';
+import { extractEventOfferMetadata, extractEventPeopleFromTitle, fillEventPeopleDefaults, normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event-metadata.mjs';
 
 describe('event people metadata', () => {
   it('does not invent the catalog as organizer or use its homepage for a missing host', () => {
@@ -67,5 +67,33 @@ describe('event Offer metadata', () => {
     expect(extractEventOfferMetadata({
       '@type': 'Offer', price: 25, priceCurrency: 'CHF', validFrom: '2026-02-31T20:15:00+0100',
     }, 'https://events.example.test/event/')).toBeUndefined();
+  });
+});
+
+describe('performer names in an event title', () => {
+  const names = (title: string, category = 'Jazz') => [extractEventPeopleFromTitle(title, { category }).performer ?? []].flat()
+    .map((entry: { name: string }) => entry.name);
+
+  it.each([
+    ['a suspended hyphen', 'Ginsterauer Lach- & Singgesellschaft - Rückblick', ['Ginsterauer Lach- & Singgesellschaft']],
+    ['a tempo marking', 'Trio con Brio Ginsterau', ['Trio con Brio Ginsterau']],
+    ['an initial', 'Lesung mit Nora B. Quellmann', ['Nora B. Quellmann']],
+    ['the billing of a main act', 'Wohnzimmerkonzert mit Mainact The Quarzo Duo', ['The Quarzo Duo']],
+    ['the billing of a guest', 'Lea Brina - Solo in Concert with Special Guest Nora Quellmann', ['Nora Quellmann']],
+    ['a subtitle after a dash', 'Quarzo Boys - & Afterparty', ['Quarzo Boys']],
+    ['a subtitle after an attached dash', 'Lea Brina- Neue Lieder', ['Lea Brina']],
+    ['a preposition that introduces the guest', 'Trio con Nora Quellmann', ['Nora Quellmann']],
+  ])('reads the whole name with %s', (_case, title, expected) => {
+    expect(names(title)).toEqual(expected);
+  });
+
+  it.each([
+    'Tentett live - In Kooperation mit Jazzclub Ginsterau',
+    'Soirée en collaboration avec Ecole Genêt',
+    'Serata in collaborazione con Scuola Ginestra',
+    'Evening in collaboration with Gorse School',
+    'Sing- und Tanzlager',
+  ])('does not name a partner or a compound word (%s)', (title) => {
+    expect(names(title)).toEqual([]);
   });
 });
