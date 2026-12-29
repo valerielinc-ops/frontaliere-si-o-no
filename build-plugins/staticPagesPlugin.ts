@@ -4927,11 +4927,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<ul class="s-4FiAM7">${valichiAnchors}</ul>`,
  );
  }
- } else if (canonicalPath.startsWith('/guida-frontaliere/trasferire-auto-svizzera')) {
- editorialBlocks.push(
- `La guida al trasferimento dell'auto copre le procedure per immatricolare un veicolo italiano in Svizzera e viceversa: sdoganamento, controllo tecnico MFK, assicurazione e tempistiche necessarie per la reimmatricolazione.`,
- `Per i frontalieri che usano un veicolo con targa italiana, vengono spiegate le regole di circolazione in Svizzera: limiti temporali, assicurazione valida per la Svizzera, contravvenzioni e casi particolari con veicolo aziendale.`,
- );
  } else if (canonicalPath.startsWith('/guida-frontaliere/')) {
  editorialBlocks.push(
  `La guida frontaliere raccoglie informazioni pratiche e aggiornate per chi lavora in Ticino e vive in Italia: procedure amministrative, permessi, documenti necessari e consigli pratici.`,

@@ -84,7 +84,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.daily.q6': 'How does the Arcobaleno pass work for cross-border workers?',
  'faq.questions.daily.a6': 'The Arcobaleno pass is valid on all services of the Arcobaleno fare network in Ticino. If you travel from Italy, the cross-border version also covers Trenord regional trains. Between Como and Lugano, via Chiasso, it costs CHF 177 per month or CHF 1,677 per year; from Como to Chiasso or Mendrisio it costs CHF 765 per year (adults, 2nd class, prices valid from 13.12.2026). In Ticino the pass is not among the expenses that reduce tax at source.',
  'faq.questions.daily.q7': 'Can I register my car in Switzerland with a G Permit?',
- 'faq.questions.daily.a7': 'No, with a G Permit you must use a car with Italian plates. For company vehicles with Swiss plates, specific documentation is needed (form 15.20). Private use of a Swiss company car in Italy requires authorization from the Customs Agency.',
+ 'faq.questions.daily.a7': 'No: with a G Permit you live in Italy and the car keeps its Italian plates. You may drive a Swiss company car in Italy between home and work and for the duties set out in your contract, after applying to the customs office in Como, Varese or Tirano. Beyond 30 days in a year it must also be entered in the register of foreign vehicles (REVE).',
  'faq.questions.daily.q8': 'How much does fuel cost in Switzerland compared to Italy?',
  'faq.questions.daily.a8': 'It depends on the day and the station. On our fuel price page we compare Italian and Swiss stations near the border, with the latest prices available.',
  'faq.questions.family.q1': 'Can cross-border workers\' children attend school in Switzerland?',

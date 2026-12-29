@@ -17,6 +17,7 @@ import { renderSiteOwnerHtml } from '../services/siteOwner';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { renderSchoolCalendarSource, renderSchoolYearLinks } from './schoolCalendarLinks';
 import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
+import { renderCarTransferEditorial } from './shared/carTransferEditorial';
 import { BORDER_WAIT_CADENCE } from '../scripts/lib/border-wait-cadence.mjs';
 import { ticinoSectorMedian } from './shared/lseSentences';
 import { CLINICS, ROCA, formatChf } from './nursingPayFigures';
@@ -1486,26 +1487,26 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  it: [
  `Le attese ai valichi sono misurate sul traffico delle strade che portano al confine. ${BORDER_WAIT_CADENCE.it} Per ogni valico trovi l’ultima misura con la sua ora, gli orari di apertura, la webcam dove disponibile e i valichi vicini da confrontare prima di partire.`,
  `Al mattino il traffico dei pendolari va verso il Ticino, nel tardo pomeriggio torna verso l’Italia: sono i momenti in cui conviene controllare la misura prima di mettersi in viaggio. Nei venerdì estivi, nella stagione sciistica e nei ponti festivi italiani si aggiunge il traffico turistico. Se puoi scegliere l’orario, guarda le attese per ora nella pagina del valico e sposta la partenza.`,
- 'Per i frontalieri abituali il documento d\'identità deve essere sempre a portata di mano: anche all\'interno dell\'area Schengen i valichi possono essere oggetto di controlli a campione su veicoli, merci e dichiarazioni doganali. Le franchigie chiave da ricordare: importazioni alimentari fino a 1 kg di carne e 5 litri di bevande alcoliche per persona, contante fino a CHF 10.000 senza dichiarazione, sigarette fino a 250 g per maggiorenne — oltre queste soglie scatta l\'obbligo di dichiarazione e il pagamento di IVA e dazi.',
- 'Chi guida un\'auto aziendale registrata in Svizzera deve tenere nel cruscotto la lettera di autorizzazione del datore di lavoro e una copia del libretto di circolazione: in caso di controllo doganale italiano, questi documenti evitano lunghi accertamenti e chiariscono immediatamente la natura del rapporto di lavoro frontaliere. Per i veicoli aziendali con targhe svizzere il limite massimo di permanenza in territorio italiano è di 60 giorni consecutivi, dopo i quali scatta l\'obbligo di reimportazione temporanea o definitiva.',
+ 'Tieni a portata di mano il documento d’identità: i controlli a campione esistono anche nell’area Schengen. Per persona e al giorno puoi portare in Svizzera 1 kg di carne, 5 litri di alcolici fino a 18 % vol., 1 litro oltre e 250 sigarette; l’IVA si paga se gli acquisti superano 150 franchi.',
+ 'Se risiedi in Italia e guidi un’auto aziendale svizzera, porta con te un documento con data certa, firmato dall’intestatario, che dica a che titolo e per quanto tempo la usi. Oltre 30 giorni nell’anno, anche non consecutivi, l’auto va registrata nell’elenco dei veicoli esteri (REVE).',
  ],
  en: [
  `Border waits are measured from the traffic on the roads leading to each crossing. ${BORDER_WAIT_CADENCE.en} For each crossing you will find the latest reading and when it was taken, the opening hours, the webcam where available and nearby crossings to compare before you leave.`,
  `In the morning commuter traffic heads into Ticino, and in the late afternoon it returns to Italy: those are the moments to check the reading before setting off. On summer Fridays, during the ski season and on Italian long weekends, tourist traffic comes on top. If you can choose your hours, look at the waits by hour on the crossing page and shift your departure.`,
- 'For regular cross-border workers, your ID document must always be within reach: even within the Schengen area, crossings can be subject to spot checks on vehicles, goods, and customs declarations. Key allowances to remember: food imports up to 1 kg of meat and 5 litres of alcoholic beverages per person, cash up to CHF 10,000 without declaration, and cigarettes up to 250 g per adult — beyond these thresholds VAT and duties apply and a customs declaration becomes mandatory.',
- 'If you drive a Swiss-registered company car, keep the employer authorisation letter and a copy of the vehicle registration in the glove compartment: at an Italian customs check these documents prevent prolonged questioning and immediately clarify the cross-border work relationship. Swiss-plated company vehicles can stay in Italian territory for a maximum of 60 consecutive days, after which a temporary or permanent re-import is mandatory.',
+ 'Keep your ID within reach: spot checks happen inside the Schengen area too. Per person and day you can bring into Switzerland 1 kg of meat, 5 litres of alcohol up to 18% vol., 1 litre above that and 250 cigarettes; VAT is due if your purchases are worth more than 150 francs.',
+ 'If you live in Italy and drive a Swiss company car, carry a document with a certified date, signed by the registered keeper, stating on what basis and for how long you use it. Beyond 30 days in a year, even non-consecutive, the car must be entered in the Italian register of foreign vehicles (REVE).',
  ],
  de: [
  `${BORDER_WAIT_CADENCE.de} Zu jedem Übergang finden Sie den letzten Messwert mit Uhrzeit, abgeleitet aus dem Verkehr auf den Zufahrtsstrassen, dazu die Öffnungszeiten und Übergänge in der Nähe.`,
  `Am Morgen fliesst der Pendlerverkehr ins Tessin, am späten Nachmittag zurück nach Italien; an Sommerfreitagen, in der Skisaison und an italienischen Brückentagen kommt der Reiseverkehr hinzu. Prüfen Sie den Messwert vor der Abfahrt.`,
- 'Für regelmässige Grenzgänger sollte der Ausweis stets griffbereit sein: Auch innerhalb des Schengen-Raums können die Übergänge Stichprobenkontrollen für Fahrzeuge, Waren und Zollanmeldungen unterliegen. Wichtige Freimengen: Lebensmittelimporte bis 1 kg Fleisch und 5 Liter alkoholische Getränke pro Person, Bargeld bis CHF 10\'000 ohne Anmeldung, Zigaretten bis 250 g pro Erwachsenem — darüber hinaus werden MwSt. und Zölle fällig und eine Zollanmeldung wird obligatorisch.',
- 'Wer einen in der Schweiz zugelassenen Firmenwagen fährt, sollte das Schreiben des Arbeitgebers und eine Kopie des Fahrzeugausweises im Handschuhfach mitführen: Bei einer italienischen Zollkontrolle vermeiden diese Dokumente langwierige Befragungen. Schweizer Firmenfahrzeuge dürfen maximal 60 aufeinanderfolgende Tage in Italien verbleiben, danach ist eine vorübergehende oder definitive Wiedereinfuhr obligatorisch.',
+ 'Halten Sie den Ausweis griffbereit: Stichproben gibt es auch im Schengen-Raum. Pro Person und Tag dürfen Sie 1 kg Fleisch, 5 Liter Alkohol bis 18 % Vol., 1 Liter darüber und 250 Zigaretten in die Schweiz mitnehmen; MWST fällt an, wenn die Einkäufe mehr als 150 Franken wert sind.',
+ 'Wohnen Sie in Italien und fahren einen Schweizer Firmenwagen, brauchen Sie ein vom Halter unterzeichnetes Dokument mit amtlich gesichertem Datum, das Grund und Dauer der Benutzung nennt. Ab mehr als 30 Tagen im Jahr, auch mit Unterbrüchen, gehört das Auto ins italienische Verzeichnis ausländischer Fahrzeuge (REVE).',
  ],
  fr: [
  `Les attentes sont mesurées à partir du trafic sur les routes qui mènent aux postes-frontières. ${BORDER_WAIT_CADENCE.fr} Pour chaque passage, vous trouvez la dernière mesure et son heure, les horaires d’ouverture, la webcam lorsqu’elle est disponible et les passages voisins à comparer avant de partir.`,
  `Le matin, le trafic des pendulaires va vers le Tessin ; en fin d’après-midi, il repart vers l’Italie : ce sont les moments où il vaut la peine de vérifier la mesure avant de prendre la route. Les vendredis d’été, pendant la saison de ski et lors des ponts italiens, le trafic touristique s’y ajoute. Si vous pouvez choisir votre horaire, regardez les attentes par heure sur la page du passage et décalez votre départ.`,
- 'Pour les frontaliers réguliers, gardez toujours votre pièce d\'identité à portée de main : même dans l\'espace Schengen, les passages peuvent faire l\'objet de contrôles aléatoires sur les véhicules, les marchandises et les déclarations douanières. Franchises clés : importations alimentaires jusqu\'à 1 kg de viande et 5 litres de boissons alcoolisées par personne, espèces jusqu\'à 10 000 CHF sans déclaration, cigarettes jusqu\'à 250 g par adulte — au-delà, TVA et droits de douane s\'appliquent et une déclaration devient obligatoire.',
- 'Si vous conduisez un véhicule de société immatriculé en Suisse, gardez la lettre d\'autorisation de l\'employeur et une copie de la carte grise dans la boîte à gants : lors d\'un contrôle douanier italien, ces documents évitent les interrogations prolongées. Les véhicules de société à plaques suisses peuvent rester en territoire italien 60 jours consécutifs maximum, après quoi une réimportation temporaire ou définitive devient obligatoire.',
+ 'Gardez votre pièce d’identité à portée de main : des contrôles par sondage ont lieu aussi dans l’espace Schengen. Par personne et par jour, vous pouvez apporter en Suisse 1 kg de viande, 5 litres d’alcool jusqu’à 18 % vol., 1 litre au-delà et 250 cigarettes ; la TVA est due si vos achats dépassent 150 francs.',
+ 'Si vous habitez en Italie et conduisez une voiture suisse de votre entreprise, ayez à bord un document à date certaine, signé par le titulaire, qui indique à quel titre et pour combien de temps vous l’utilisez. Au-delà de 30 jours dans l’année, même non consécutifs, la voiture s’inscrit au registre italien des véhicules étrangers (REVE).',
  ],
  },
  '/guida-frontaliere/tempi-attesa-dogana': {
@@ -1564,28 +1565,11 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  ],
  },
 
- '/guida-frontaliere/trasferimento-auto': {
- en: [
- 'The car transfer guide covers procedures for registering an Italian vehicle in Switzerland and vice versa: customs clearance, MFK technical inspection, insurance, and timelines for re-registration.',
- 'For cross-border workers using an Italian-plated vehicle, it explains the rules for driving in Switzerland: time limits, Swiss-valid insurance, fines, and special cases with company vehicles.',
- 'Key topics include the temporary import rules (Form 15.30), the 60-day re-export deadline, and the documentation needed for customs clearance at the Stabio or Chiasso offices.',
- 'Transferring a vehicle between countries involves significant costs: the 4% motor vehicle tax (customs duty on cars has been zero since 2024) and 8.1% import VAT (neither is due on a car admitted as household effects), the MFK technical inspection fee (CHF 100–250), new Swiss registration (CHF 50–120), and mandatory Swiss-valid insurance. Italian de-registration fees and PRA charges also apply. In total, transferring an average car from Italy to Switzerland costs CHF 2,500–5,000 depending on the vehicle\'s declared value.',
- 'The documentation process typically takes 4–8 weeks from start to finish. Required documents include the original Italian registration certificate (carta di circolazione), proof of ownership, a valid EU roadworthiness certificate (revisione), customs Form 18.44 if the car is imported as household effects, and proof of Swiss residence or employment. Starting the process early and booking the MFK inspection in advance is critical, as waiting times at Ticino inspection centres can exceed three weeks.',
- ],
- de: [
- 'Der Leitfaden zum Autotransfer deckt die Verfahren zur Ummatrikulierung eines italienischen Fahrzeugs in der Schweiz und umgekehrt ab: Verzollung, MFK-Prüfung, Versicherung und Fristen für die Ummeldung.',
- 'Für Grenzgänger mit italienischem Kennzeichen werden die Fahrregeln in der Schweiz erläutert: Zeitlimits, in der Schweiz gültige Versicherung, Bussen und Sonderfälle mit Geschäftsfahrzeugen.',
- 'Wichtige Themen sind die Regeln zur vorübergehenden Einfuhr (Formular 15.30), die 60-Tage-Wiederausfuhrfrist und die für die Verzollung am Zollamt Stabio oder Chiasso erforderlichen Dokumente.',
- 'Der Fahrzeugtransfer zwischen den Ländern verursacht erhebliche Kosten: 4 % Automobilsteuer (Zölle auf Autos betragen seit 2024 null) und 8,1 % Einfuhr-MwSt. (beides entfällt für Übersiedlungsgut), MFK-Prüfungsgebühr (CHF 100–250), Schweizer Neuanmeldung (CHF 50–120) und eine obligatorische, in der Schweiz gültige Versicherung. Zusätzlich fallen italienische Abmeldegebühren und PRA-Kosten an. Insgesamt kostet der Transfer eines durchschnittlichen Autos CHF 2.500–5.000.',
- 'Das Dokumentationsverfahren dauert üblicherweise 4–8 Wochen. Erforderliche Unterlagen sind die italienische Zulassungsbescheinigung (Carta di Circolazione), Eigentumsnachweis, ein gültiges EU-Prüfzeugnis (Revisione), Zollformular 18.44, falls das Auto als Übersiedlungsgut eingeführt wird, sowie Nachweis des Schweizer Wohnsitzes oder der Beschäftigung. Eine frühzeitige Planung und rechtzeitige Buchung der MFK-Prüfung ist entscheidend, da die Wartezeiten an Tessiner Prüfstellen drei Wochen übersteigen können.',
- ],
- fr: [
- 'Le guide de transfert auto couvre les procédures d\'immatriculation d\'un véhicule italien en Suisse et vice versa : dédouanement, contrôle technique MFK, assurance et délais de réimmatriculation.',
- 'Pour les frontaliers utilisant un véhicule à plaques italiennes, il explique les règles de circulation en Suisse : limites de temps, assurance valable en Suisse, amendes et cas particuliers avec véhicules d\'entreprise.',
- 'Les sujets clés incluent les règles d\'importation temporaire (formulaire 15.30), le délai de réexportation de 60 jours et les documents nécessaires au dédouanement aux bureaux de Stabio ou Chiasso.',
- 'Le transfert d\'un véhicule entre les deux pays implique des coûts importants : impôt sur les véhicules de 4 % (les droits de douane sur les voitures sont nuls depuis 2024) et TVA à l\'importation de 8,1 % (aucun des deux n\'est dû pour un effet de déménagement), frais du contrôle technique MFK (CHF 100–250), nouvelle immatriculation suisse (CHF 50–120) et assurance obligatoire valable en Suisse. Des frais de radiation italiens et des charges PRA s\'ajoutent. Au total, le transfert d\'une voiture moyenne coûte CHF 2 500–5 000.',
- 'La procédure documentaire prend généralement 4 à 8 semaines. Les documents requis comprennent le certificat d\'immatriculation italien original (carta di circolazione), la preuve de propriété, un contrôle technique EU valide (revisione), le formulaire douanier 18.44 si la voiture est importée comme effet de déménagement, et la preuve de résidence ou d\'emploi en Suisse. Commencer tôt et réserver le contrôle MFK à l\'avance est crucial, car les délais d\'attente au Tessin peuvent dépasser trois semaines.',
- ],
+ '/guida-frontaliere/trasferire-auto-svizzera': {
+ it: renderCarTransferEditorial('it'),
+ en: renderCarTransferEditorial('en'),
+ de: renderCarTransferEditorial('de'),
+ fr: renderCarTransferEditorial('fr'),
  },
  '/guida-frontaliere/': {
  en: [
