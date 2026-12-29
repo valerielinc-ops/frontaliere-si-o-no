@@ -8,13 +8,17 @@ import {
   buildTsmgLocalizedContent,
   fetchTsmgPostingPublication,
   parseTsmgPostingPublication,
+  resolveTsmgAdLanguage,
 } from '../scripts/lib/tsmg-job-parser.mjs';
 import {
   assertCompleteTsmgSourceSnapshot,
+  buildJob,
   isTsmgSwissPosting,
+  mergeTsmgJob,
   normalizeTsmgCountry,
 } from '../scripts/update-tsmg-jobs.mjs';
 import { extractStableJobId } from '../scripts/lib/job-match-key.mjs';
+import { needsTranslation } from '../scripts/relocalize-pending-jobs.mjs';
 
 describe('tsmg-job-parser', () => {
   it('keeps only Ticino and Grigioni locations', () => {
@@ -208,6 +212,113 @@ describe('tsmg-job-parser', () => {
       ];
 
       expect(() => assertCompleteTsmgSourceSnapshot(snapshot)).toThrow(/3\/4 postings could not be classified/);
+    });
+  });
+
+  // Issue 24007: the Lever text was filed under all four locales as English.
+  describe('source language (issue 24007)', () => {
+    const BODY = {
+      it: 'Il tecnico controlla i sensori delle auto e tiene il deposito in ordine. Nella nostra squadra lavori con gli operatori che sono in strada, presso il deposito di Zurigo. Dalla mattina alla sera segui il piano dei test e scrivi un rapporto; anche il fine settimana è di turno. Questo lavoro richiede la patente ed esperienza nelle officine.',
+      en: 'The technician checks the sensors of our cars and keeps the depot in order. You work with the operators on the road and with our team in Zurich. From morning to evening you follow the test plan and write a report, and the weekend shift is part of the job. You have a driving licence and you have worked in a garage.',
+      de: 'Der Techniker prüft die Sensoren der Fahrzeuge und hält das Depot in Ordnung. Sie arbeiten mit den Fahrern auf der Strasse und mit dem Team in Zürich. Von morgens bis abends folgen Sie dem Testplan und schreiben einen Bericht, auch das Wochenende ist ein Teil der Schicht. Sie haben einen Führerschein und eine Ausbildung für die Werkstatt.',
+      fr: 'Le technicien contrôle les capteurs des voitures et tient le dépôt en ordre. Vous travaillez avec les opérateurs qui sont sur la route et avec notre équipe à Zurich. Du matin au soir, vous suivez le plan des essais pour les véhicules et écrivez un rapport. Le week-end est une partie du poste. Vous avez un permis et une expérience dans les garages.',
+    };
+    const lever = (locale: keyof typeof BODY, text = 'Fleet Sensor Lead') => ({
+      id: '1a2b3c4d-0000-4000-8000-000000000000',
+      text,
+      descriptionPlain: BODY[locale],
+      hostedUrl: 'https://jobs.lever.co/tsmg/1a2b3c4d-0000-4000-8000-000000000000',
+      country: 'CH',
+      categories: { location: 'Zurich' },
+    });
+    /** What the crawler stored before: the same body in every slot, each behind its own intro. */
+    const storedBefore = (locale: keyof typeof BODY) => {
+      const localized = buildTsmgLocalizedContent(lever(locale));
+      const pick = (field: 'title' | 'description') => Object.fromEntries(
+        Object.entries(localized).map(([key, value]) => [key, (value as Record<string, string>)[field]]),
+      );
+      return {
+        ...buildJob(lever(locale)),
+        title: localized.it.title,
+        description: localized.it.description,
+        sourceLang: 'en',
+        titleByLocale: pick('title'),
+        descriptionByLocale: pick('description'),
+      };
+    };
+
+    it.each(['it', 'en', 'de', 'fr'] as const)('reads %s from the Lever text, not from the English role title', (locale) => {
+      expect(resolveTsmgAdLanguage(lever(locale))).toBe(locale);
+
+      const job = buildJob(lever(locale));
+      expect(job.sourceLang).toBe(locale);
+      expect(Object.keys(job.descriptionByLocale)).toEqual([locale]);
+      expect(job.description).toBe(job.descriptionByLocale[locale]);
+      expect(job.titleByLocale).toEqual({ [locale]: 'Fleet Sensor Lead' });
+      expect(needsTranslation(job)).toBe(true);
+    });
+
+    it('falls back to English when the text is too short to tell', () => {
+      expect(resolveTsmgAdLanguage({ descriptionPlain: 'Techniker gesucht.' })).toBe('en');
+      expect(resolveTsmgAdLanguage({})).toBe('en');
+    });
+
+    it('keeps the four titles the crawler translates itself, and the URLs of today', () => {
+      const posting = lever('de', 'Driver/Data Collector');
+      const job = buildJob(posting);
+      const localized = buildTsmgLocalizedContent(posting);
+      expect(job.title).toBe('Fahrer / Datenerfasser');
+      expect(job.titleByLocale).toEqual({
+        it: 'Autista / Addetto raccolta dati',
+        en: 'Driver/Data Collector',
+        de: 'Fahrer / Datenerfasser',
+        fr: 'Chauffeur / Collecteur de données',
+      });
+      expect(job.slug).toBe(`${localized.it.slug}-1a2b3c4d`);
+      expect(Object.keys(job.slugByLocale)).toEqual(['it', 'en', 'de', 'fr']);
+    });
+
+    it('removes the stored copies so the ad goes back to the translation queue', () => {
+      const stored = storedBefore('de');
+
+      const merged = mergeTsmgJob(
+        { ...stored, localeMismatchSuppressed: true, retranslationAttempts: 3 },
+        buildJob(lever('de')),
+      );
+
+      expect(merged.sourceLang).toBe('de');
+      expect(Object.keys(merged.descriptionByLocale)).toEqual(['de']);
+      expect(merged.descriptionByLocale.de).toContain('TSMG sucht');
+      expect(merged.slugByLocale).toEqual(stored.slugByLocale);
+      expect(merged).not.toHaveProperty('localeMismatchSuppressed');
+      expect(merged).not.toHaveProperty('retranslationAttempts');
+      // The flag would also take the good languages out of sitemap and hubs.
+      expect(merged).not.toHaveProperty('needsRetranslation');
+      expect(needsTranslation(merged)).toBe(true);
+    });
+
+    it('keeps the translations that are really in their language', () => {
+      const stored = storedBefore('de');
+      stored.descriptionByLocale.it = BODY.it;
+      stored.titleByLocale.it = 'Responsabile sensori della flotta';
+
+      const merged = mergeTsmgJob(stored, buildJob(lever('de')));
+
+      expect(merged.descriptionByLocale.it).toBe(BODY.it);
+      expect(merged.titleByLocale.it).toBe('Responsabile sensori della flotta');
+      expect(merged.descriptionByLocale).not.toHaveProperty('en');
+      expect(merged.descriptionByLocale).not.toHaveProperty('fr');
+    });
+
+    it('leaves a fully translated ad alone, crawl after crawl', () => {
+      const translated = {
+        ...buildJob(lever('fr')),
+        titleByLocale: { it: 'Titolo tradotto', en: 'Translated title', de: 'Übersetzter Titel', fr: 'Fleet Sensor Lead' },
+        descriptionByLocale: { ...BODY, fr: buildJob(lever('fr')).description },
+      };
+      const merged = mergeTsmgJob(translated, buildJob(lever('fr')));
+      expect(merged.descriptionByLocale).toEqual(translated.descriptionByLocale);
+      expect(merged.titleByLocale).toEqual(translated.titleByLocale);
     });
   });
 });

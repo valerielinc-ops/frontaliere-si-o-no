@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseGolineOpportunitiesPage, buildGolineLocalizedContent } from '../scripts/lib/goline-job-parser.mjs';
+import { buildJob } from '../scripts/update-goline-jobs.mjs';
 
 const HTML = `
 <section class="inner-page">
@@ -40,5 +41,14 @@ describe('goline-job-parser', () => {
     expect(localized.it.title).toContain('Sviluppatore');
     expect(localized.de.slug).toContain('web-full-stack-entwickler');
     expect(localized.fr.description).toContain('GOLINE SA recherche');
+  });
+
+  it('declares English and carries the English text as its source (issue 24007)', () => {
+    const job = buildJob(parseGolineOpportunitiesPage(HTML));
+    expect(job.sourceLang).toBe('en');
+    expect(job.title).toBe(job.titleByLocale.en);
+    expect(job.description).toBe(job.descriptionByLocale.en);
+    expect(job.descriptionByLocale.it).toContain('GOLINE SA cerca');
+    expect(job.slug).toBe(job.slugByLocale.it);
   });
 });

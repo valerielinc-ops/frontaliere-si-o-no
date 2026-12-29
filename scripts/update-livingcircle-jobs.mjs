@@ -37,6 +37,8 @@ import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
 import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
+import { withoutForeignLanguageSlots } from './lib/source-locale-slots.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -119,8 +121,10 @@ function isTrustedDomain(rawUrl = '') {
 function buildJob(role) {
   const localized = buildLivingCircleLocalizedContent(role);
   const canton = resolveLivingCircleCanton(role, HQ.canton);
+  const sourceLang = detectLang(`${role.title} ${role.descriptionText}`, 'de');
+  const source = localized[sourceLang] || localized.de;
   return {
-    title: localized.it.title,
+    title: source.title,
     slug: localized.it.slug,
     url: role.url,
     applyUrl: role.url,
@@ -136,24 +140,16 @@ function buildJob(role) {
     category: 'hospitality',
     sector: 'Hotellerie & Ospitalità',
     source: 'living-circle-dedicated-crawler',
-    sourceLang: detectLang(`${role.title} ${role.descriptionText}`, 'de'),
+    sourceLang,
     ...sourcePostingDateFields(role.postedDate),
     employmentType: String(role.employmentType || '').toUpperCase().includes('FULL') ? 'full-time' : 'other',
     contractType: 'full-time',
     validThrough: '',
-    description: localized.it.description,
-    titleByLocale: {
-      it: localized.it.title,
-      en: localized.en.title,
-      de: localized.de.title,
-      fr: localized.fr.title,
-    },
-    descriptionByLocale: {
-      it: localized.it.description,
-      en: localized.en.description,
-      de: localized.de.description,
-      fr: localized.fr.description,
-    },
+    description: source.description,
+    // The feed text goes under the language it is written in, nowhere else: a
+    // copy in the other slots hides the ad from the translation queue.
+    titleByLocale: { [sourceLang]: source.title },
+    descriptionByLocale: { [sourceLang]: source.description },
     slugByLocale: {
       it: localized.it.slug,
       en: localized.en.slug,
@@ -168,7 +164,7 @@ function mergeJobs(discoveredJobs) {
   const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
   const targetExisting = existing.filter(isTargetJob);
   const beforeSnapshot = snapshotJobSlugs(targetExisting);
-  const mergedTarget = mergePreserveLocaleData(targetExisting, discoveredJobs);
+  const mergedTarget = mergePreserveLocaleData(targetExisting.map((job) => withoutForeignLanguageSlots(job)), discoveredJobs);
   const allJobs = [...nonTargetJobs, ...mergedTarget];
   writeJson(DATA_JOBS, allJobs);
   writeJson(PUBLIC_JOBS, allJobs);
@@ -271,4 +267,8 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((err) => exitCrawlerOnError(err, 'The Living Circle'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => exitCrawlerOnError(err, 'The Living Circle'));
+}
+
+export { buildJob };

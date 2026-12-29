@@ -3,6 +3,7 @@ import { JSDOM } from 'jsdom';
 import { inferAnyCanton, isTargetSwissLocation } from './target-swiss-locations.mjs';
 import { isTargetCanton } from './crawler-location-config.mjs';
 import { isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
+import { functionWordLanguage } from './function-word-language.mjs';
 import { fetchIdentifiedPostingPublication, identifiedPostingPublication } from './identified-posting-publication.mjs';
 
 /** Read only the title-matched employer date from a TSMG Lever detail page. */
@@ -147,6 +148,29 @@ export function localizeTsmgTitle(title = '', locale = 'en') {
   return raw;
 }
 
+/** The texts the employer wrote in Lever, without our intro and headings. */
+function leverTexts(job = {}) {
+  return {
+    descriptionPlain: normalizeSpace(job.descriptionPlain || stripHtml(job.description || '')),
+    openingPlain: normalizeSpace(job.openingPlain || stripHtml(job.opening || '')),
+    listSections: (Array.isArray(job.lists) ? job.lists : []).map(sectionToMarkdown).filter(Boolean),
+    additionalPlain: normalizeSpace(job.additionalPlain || stripHtml(job.additional || '')),
+  };
+}
+
+/**
+ * The language a posting is written in. Lever declares none, and the title says
+ * nothing about it: German and French ads carry an English role title. English
+ * is the fallback, the language of most postings.
+ *
+ * @param {object} job Lever posting
+ * @returns {'it'|'en'|'de'|'fr'}
+ */
+export function resolveTsmgAdLanguage(job = {}) {
+  const { descriptionPlain, openingPlain, listSections, additionalPlain } = leverTexts(job);
+  return functionWordLanguage([descriptionPlain, openingPlain, ...listSections, additionalPlain].join('\n')) || 'en';
+}
+
 export function buildTsmgDescription(job = {}, locale = 'en') {
   const title = localizeTsmgTitle(job.text || '', locale);
   const location = normalizeSpace(job?.categories?.location || '');
@@ -158,9 +182,7 @@ export function buildTsmgDescription(job = {}, locale = 'en') {
   };
 
   const sections = [];
-  const descriptionPlain = normalizeSpace(job.descriptionPlain || stripHtml(job.description || ''));
-  const openingPlain = normalizeSpace(job.openingPlain || stripHtml(job.opening || ''));
-  const additionalPlain = normalizeSpace(job.additionalPlain || stripHtml(job.additional || ''));
+  const { descriptionPlain, openingPlain, listSections, additionalPlain } = leverTexts(job);
   const projectOverviewHeading =
     locale === 'it'
       ? 'Panoramica del progetto'
@@ -171,10 +193,7 @@ export function buildTsmgDescription(job = {}, locale = 'en') {
           : 'Project overview';
   if (descriptionPlain) sections.push(descriptionPlain);
   if (openingPlain) sections.push(`## ${projectOverviewHeading}\n\n${openingPlain}`);
-  for (const section of Array.isArray(job.lists) ? job.lists : []) {
-    const md = sectionToMarkdown(section);
-    if (md) sections.push(md);
-  }
+  sections.push(...listSections);
   if (additionalPlain) {
     const label = locale === 'it' ? 'Informazioni aggiuntive' : locale === 'de' ? 'Zusätzliche Informationen' : locale === 'fr' ? 'Informations complémentaires' : 'Additional information';
     sections.push(`## ${label}\n\n${additionalPlain}`);
