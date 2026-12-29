@@ -37,7 +37,7 @@ import {
   getTrafficEvidenceFilter,
 } from '../build-plugins/shared/trafficEvidenceFilter';
 import { AD_SLOTS } from '../services/adsenseSlots';
-import { URL_FIRST_SEEN_SHARD_IDS } from '../scripts/lib/url-first-seen-store.mjs';
+import { URL_FIRST_SEEN_PREVIOUS_BUILD_FILE, URL_FIRST_SEEN_SHARD_IDS } from '../scripts/lib/url-first-seen-store.mjs';
 
 vi.mock('../build-plugins/professionCityData', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../build-plugins/professionCityData')>();
@@ -74,6 +74,12 @@ function temporaryRoot(jobs: readonly object[] = []): string {
 function writeLedger(root: string, published: readonly string[]): void {
   const entries = Object.fromEntries([...published, '/unrelated/'].map((p) => [p.replace(/\/$/, ''), '2026-10-01']));
   fs.writeFileSync(path.join(root, 'data', 'url-first-seen.json'), JSON.stringify(entries));
+}
+
+/** What `list-previous-build-pages.mjs` leaves for the build. */
+function writePreviousBuildPages(root: string, paths: readonly string[]): void {
+  const entries = Object.fromEntries(paths.map((p) => [p.replace(/\/$/, ''), daysAgo(0)]));
+  fs.writeFileSync(path.join(root, URL_FIRST_SEEN_PREVIOUS_BUILD_FILE), JSON.stringify(entries));
 }
 
 function writeShards(root: string, broken?: { missing?: string; unreadable?: string }): void {
@@ -177,6 +183,16 @@ describe('the publication ledger fails closed', () => {
     expect(() => getTrafficEvidenceFilter(root).isPublished(['/published-a/'])).toThrow(/cannot tell which URLs are published/);
   });
 
+  it('the list of the previous build never makes a broken ledger look whole', () => {
+    for (const arrange of [() => {}, (root: string) => writeShards(root, { missing: 'b' })]) {
+      const root = temporaryRoot();
+      arrange(root);
+      writePreviousBuildPages(root, ['/published-a/']);
+      expect(() => getTrafficEvidenceFilter(root).isPublished(['/published-a/'])).toThrow(/cannot tell which URLs are published/);
+      resetTrafficEvidence();
+    }
+  });
+
   it('throws once the ledger has been released', () => {
     const root = temporaryRoot();
     writeShards(root);
@@ -225,6 +241,21 @@ describe('emitter: published pairs do not disappear', () => {
     const result = await emit(root);
     expect(result.pairsWithoutFile).toBe(2);
     for (const p of groupOf('winterthur', 'infermiere')) expect(fs.existsSync(pageFile(root, p)), p).toBe(false);
+  });
+
+  // Publish 52554167315: four «filialleiter wettingen» URLs, new in the build
+  // before, lost their jobs before that build's publish had reached the ledger.
+  it('bridges a pair the previous build published and the ledger does not know yet', async () => {
+    const root = temporaryRoot();
+    const paths = groupOf('winterthur', 'infermiere');
+    writeLedger(root, []);
+    // The lists of the previous build cover the three languages other than Italian.
+    writePreviousBuildPages(root, paths.filter((p) => /^\/(en|de|fr)\//.test(p)));
+
+    const result = await emit(root);
+    expect(paths).toHaveLength(4);
+    expectBridges(root, paths, result.emittedPaths);
+    expect(result.pairsWithoutFile).toBe(1);
   });
 
   it('does not count canton-family URLs as a published city pair', async () => {
