@@ -171,9 +171,9 @@ function countTranslationWords(text) {
 }
 
 function countParagraphs(text) {
-  return typeof text === 'string'
-    ? text.split(/\n{2,}/).filter((paragraph) => paragraph.trim()).length
-    : 0;
+  if (typeof text !== 'string') return 0;
+  const normalizedLineEndings = text.replace(/\r\n?/g, '\n');
+  return normalizedLineEndings.split(/\n{2,}/).filter((paragraph) => paragraph.trim()).length;
 }
 
 function detectSemanticTruncation(text, referenceText, opts = {}) {

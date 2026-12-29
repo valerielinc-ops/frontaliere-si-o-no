@@ -96,6 +96,20 @@ describe('translation semantic completeness', () => {
     expect(truncation?.evidence).toContain('paragrafi: 2 → 1');
   });
 
+  it('detects prose lost after a long token when paragraphs use CRLF boundaries', () => {
+    const unchangedIdentifier = 'A'.repeat(401);
+    const referenceText = `${unchangedIdentifier}\r\n\r\nparola testo.`;
+    const issues = detectTruncation(unchangedIdentifier, {
+      label: 'en/body1', locale: 'en', referenceText,
+    });
+    const truncations = issues.filter((issue) => issue.code === 'translation-semantic-truncation');
+
+    expect(unchangedIdentifier.length / referenceText.length).toBeGreaterThan(0.45);
+    expect(truncations).toHaveLength(1);
+    expect(truncations[0].severity).toBe('critical');
+    expect(truncations[0].evidence).toContain('paragrafi: 2 → 1');
+  });
+
   it('reports a whole body section missing from the translation', () => {
     const result = runFactualityGates({
       sections: { body1: 'The first section remains available and ends correctly.' },
