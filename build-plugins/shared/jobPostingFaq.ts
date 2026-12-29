@@ -34,7 +34,7 @@ export interface BuildJobPostingFaqOptions {
    * notice action. The application hostname is cited only for handoffs. */
   readonly jobUrl: string;
   /** The signed Foglio PDF is an official notice, not an application handoff. */
-  readonly actionKind?: 'application' | 'official-notice';
+  readonly actionKind?: 'application' | 'official-notice' | 'official-portal';
   /** Localised canton display name (e.g. "Ticino", "Ginevra"). */
   readonly cantonDisplay: string;
   /** True when the job's canton is Ticino — selects the detailed G-permit copy. */
@@ -282,6 +282,30 @@ function buildPermitFaq(opts: BuildJobPostingFaqOptions): JobFaqPair {
 function buildApplyFaq(schema: JobPostingFacts, opts: BuildJobPostingFaqOptions): JobFaqPair {
   const { locale, jobUrl } = opts;
   const company = schema.hiringOrganization.name;
+  if (opts.actionKind === 'official-portal') {
+    if (locale === 'en') {
+      return {
+        q: `Where can I submit an application for this role at ${company}?`,
+        a: `The button opens ${company}'s general application service. Check the official notice for the instructions for this role before submitting. This site does not submit your application.`,
+      };
+    }
+    if (locale === 'de') {
+      return {
+        q: `Wo kann ich mich für diese Stelle bei ${company} bewerben?`,
+        a: `Die Schaltfläche öffnet den allgemeinen Bewerbungsdienst von ${company}. Prüfen Sie die amtliche Bekanntmachung auf die Hinweise zu dieser Stelle, bevor Sie sich bewerben. Diese Website übermittelt keine Bewerbung.`,
+      };
+    }
+    if (locale === 'fr') {
+      return {
+        q: `Où puis-je déposer une candidature pour ce poste chez ${company} ?`,
+        a: `Le bouton ouvre le service général de candidature de ${company}. Consultez l’avis officiel pour les consignes relatives à ce poste avant de déposer votre candidature. Ce site ne transmet pas votre candidature.`,
+      };
+    }
+    return {
+      q: `Dove posso inviare la candidatura per questa posizione presso ${company}?`,
+      a: `Il pulsante apre il servizio generale di candidatura di ${company}. Prima di candidarti, verifica nell’avviso ufficiale le istruzioni per questa posizione. Questo sito non inoltra la candidatura.`,
+    };
+  }
   if (opts.actionKind === 'official-notice') {
     if (locale === 'en') {
       return {

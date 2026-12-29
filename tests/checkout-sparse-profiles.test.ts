@@ -196,9 +196,16 @@ describe('profili di sparse-checkout', () => {
       .split('\n')
       .map((entry) => entry.trim());
     const runner = fs.readFileSync(path.join(process.cwd(), 'scripts/ci/loop-l3-job-quality.mjs'), 'utf8');
+    const triggerPaths = [
+      ...(workflow?.on?.push?.paths ?? []),
+      ...(workflow?.on?.pull_request?.paths ?? []),
+    ];
 
     expect(runner).toMatch(/from ['"]\.\.\/lib\/https-url\.mjs['"]/);
     expect(sparsePaths).toContain('/scripts/lib/https-url.mjs');
+    expect(runner).toMatch(/from ['"]\.\.\/\.\.\/services\/foglioOfficialApplicationEvidence\.mjs['"]/);
+    expect(sparsePaths).toContain('/services/foglioOfficialApplicationEvidence.mjs');
+    expect(triggerPaths).toContain('services/foglioOfficialApplicationEvidence.mjs');
   });
 
   it('il probe Source Liveness non trascina il tree generato nel checkout', () => {

@@ -87,10 +87,10 @@ export function renderMobileActionBlock(ctx: MobileActionBlockRenderContext): st
         SALARY_LABEL[locale],
       )}</span><span class="mab-salary-value">${esc(salaryText)}</span></div>`
     : '';
-  const action = resolveJobActionDestination(job, canonicalUrl);
-  const actionHref = action.kind === 'official-notice'
-    ? action.href
-    : referralUrl(action.href, job);
+  const action = resolveJobActionDestination(job, canonicalUrl, now);
+  const actionHref = action.kind === 'application'
+    ? referralUrl(action.href, job)
+    : action.href;
   const actionLabel = jobActionLabel(action.kind, locale, localeLabels.applyNow);
   return `<section class="mobile-action-block" aria-label="${esc(localeLabels.quickDetails)}">
  <a href="${actionHref}" rel="noopener noreferrer" class="mab-cta" data-job-action="${action.kind}">${esc(actionLabel)}</a>

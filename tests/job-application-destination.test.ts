@@ -15,6 +15,25 @@ describe('job application destination fallback', () => {
     companyKey: 'foglio-ufficiale-ti',
     url: foglioNoticeUrl,
   };
+  const minusioJob = {
+    id: 'foglio-ufficiale-ti-a79965aa-d316-40f9-8e72-d7d4f634c483',
+    externalId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+    companyKey: 'foglio-ufficiale-ti',
+    officialNoticeApplicationDelivery: 'electronically',
+    validThrough: '2027-01-22T23:59:59.999Z',
+    validThroughSource: 'source',
+    url: 'https://www.amtsblattportal.ch/api/v1/publications/a79965aa-d316-40f9-8e72-d7d4f634c483/pdf',
+    applyUrl: 'https://concorsi.minusio.ch/index.php?MasterId=g1_10615&id_item=10615&lng=1&node=617&rif=0c8a3fb56e',
+  };
+  const luganoJob = {
+    id: 'foglio-ufficiale-ti-62c70723-4780-4a22-b949-a178c7e714b9',
+    externalId: '62c70723-4780-4a22-b949-a178c7e714b9',
+    companyKey: 'foglio-ufficiale-ti',
+    officialNoticeApplicationDelivery: 'electronically',
+    validThrough: '2027-01-04T23:59:59.999Z',
+    validThroughSource: 'source',
+    url: 'https://www.amtsblattportal.ch/api/v1/publications/62c70723-4780-4a22-b949-a178c7e714b9/pdf',
+  };
 
   it.each([
     ['missing applyUrl', undefined],
@@ -35,6 +54,79 @@ describe('job application destination fallback', () => {
     expect(resolveJobActionDestination({ ...foglioNoticeJob, applyUrl })).toEqual({
       kind: 'application',
       href: applyUrl,
+    });
+  });
+
+  it('uses the exact, unexpired Minusio destination persisted by the parser', () => {
+    expect(resolveJobActionDestination(minusioJob, '', new Date('2026-12-28T12:00:00.000Z'))).toEqual({
+      kind: 'application',
+      href: 'https://concorsi.minusio.ch/index.php?MasterId=g1_10615&id_item=10615&lng=1&node=617&rif=0c8a3fb56e',
+    });
+  });
+
+  it('keeps the Minusio notice when its registered direct destination is missing', () => {
+    const { applyUrl, ...incompleteJob } = minusioJob;
+    expect(resolveJobActionDestination(incompleteJob, '', new Date('2026-12-28T12:00:00.000Z'))).toEqual({
+      kind: 'official-notice',
+      href: minusioJob.url,
+    });
+  });
+
+  it('keeps Lugano’s general application service as an official portal, outside direct application flow', () => {
+    expect(resolveJobActionDestination(luganoJob, '', new Date('2026-12-28T12:00:00.000Z'))).toEqual({
+      kind: 'official-portal',
+      href: 'https://egov.lugano.ch/it/services/3/candidatura-online',
+    });
+  });
+
+  it('expires the registered portal action with the exact source deadline', () => {
+    expect(resolveJobActionDestination(luganoJob, '', new Date('2027-01-05T00:00:00.000Z'))).toEqual({
+      kind: 'official-notice',
+      href: luganoJob.url,
+    });
+  });
+
+  it.each([
+    ['past source deadline', { validThrough: '2027-01-22T23:59:59.999Z' }, new Date('2027-01-23T00:00:00.000Z')],
+    ['changed source deadline', { deadline: '2027-01-23' }, new Date('2026-12-28T12:00:00.000Z')],
+    ['changed publication identity', { externalId: 'another-publication' }, new Date('2026-12-28T12:00:00.000Z')],
+    ['changed id with persisted provenance', {
+      id: 'unrelated-record',
+      officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+    }, new Date('2026-12-28T12:00:00.000Z')],
+  ])('does not revive the serialized Minusio override after %s', (_case, changes, now) => {
+    expect(resolveJobActionDestination({ ...minusioJob, ...changes }, '', now)).toEqual({
+      kind: 'official-notice',
+      href: minusioJob.url,
+    });
+  });
+
+  it('keeps a registered target fail-closed when its provenance marker is present but identity is stale', () => {
+    expect(resolveJobActionDestination({
+      ...minusioJob,
+      officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      externalId: 'different-publication',
+      applyUrl: 'https://careers.example.test/apply',
+    })).toEqual({ kind: 'official-notice', href: minusioJob.url });
+  });
+
+  it('does not route an unknown evidence marker or unmatched identity to an unsafe source or fallback', () => {
+    expect(resolveJobActionDestination({
+      ...minusioJob,
+      id: 'unrelated-record',
+      externalId: 'unrelated-publication',
+      officialApplicationEvidenceId: 'unknown-registered-id',
+      url: 'javascript:alert(1)',
+    }, 'javascript:alert(2)')).toEqual({ kind: 'official-notice', href: '' });
+  });
+
+  it('does not use registered evidence when its source deadline changes', () => {
+    expect(resolveJobActionDestination({
+      ...luganoJob,
+      validThrough: '2027-01-05T23:59:59.999Z',
+    }, '', new Date('2026-12-28T12:00:00.000Z'))).toEqual({
+      kind: 'official-notice',
+      href: luganoJob.url,
     });
   });
 
@@ -76,6 +168,10 @@ describe('job application destination fallback', () => {
       ...foglioNoticeJob,
       id: 'unrelated-record',
     }).kind).toBe('application');
+    expect(resolveJobActionDestination({
+      ...minusioJob,
+      externalId: 'other-publication',
+    })).toEqual({ kind: 'official-notice', href: minusioJob.url });
   });
 
   it('moves EFG off the retired Oracle tenant', () => {

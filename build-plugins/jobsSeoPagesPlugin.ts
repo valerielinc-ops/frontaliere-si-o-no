@@ -5255,7 +5255,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // (SSG here, SPA JSON-LD, SPA accordion) agreeing on the same canton for
  // the same job.
  const faqResolvedCanton = sharedResolveJobCanton(job).toUpperCase();
- const jobAction = resolveJobActionDestination(job, canonicalUrl);
+ const jobAction = resolveJobActionDestination(job, canonicalUrl, jobsSeoReuseBuildNow);
  const faqOpts: BuildJobPostingFaqOptions = {
  locale,
  jobUrl: jobAction.href,
@@ -5402,9 +5402,9 @@ ${hreflangHtml}
  ${SPA_ACTION_REDIRECT_SCRIPT}
 ${staticAnalyticsHtml}
  </head>`;
- const jobActionHref = jobAction.kind === 'official-notice'
-  ? jobAction.href
-  : referralUrl(jobAction.href, job);
+ const jobActionHref = jobAction.kind === 'application'
+  ? referralUrl(jobAction.href, job)
+  : jobAction.href;
  const actionLabel = jobActionLabel(jobAction.kind, locale, localeCopy[locale].applyNow);
  const staticJobMainHtml = `<main class="seo-static-content static-job-page"${similarTop.mainAttr}>
  <div class="job-detail-top-row">

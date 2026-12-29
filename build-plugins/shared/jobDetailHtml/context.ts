@@ -28,7 +28,11 @@ export interface JobDetailJob {
   readonly titleByLocale?: Readonly<Partial<Record<string, string>>>;
   readonly company?: string;
   readonly externalId?: string;
+  readonly officialApplicationEvidenceId?: string;
   readonly officialNoticeApplicationDelivery?: string;
+  readonly deadline?: string;
+  readonly validThrough?: string;
+  readonly validThroughSource?: string;
   readonly location?: string;
   readonly canton?: string;
   readonly category?: string;

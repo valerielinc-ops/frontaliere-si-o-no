@@ -7,6 +7,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CRAWLER_FETCH_FAILURE_OUTCOMES } from '../lib/crawler-fetch-outcome.mjs';
+import {
+  getFoglioOfficialApplicationEvidenceById,
+  getFoglioOfficialApplicationEvidenceByTargetUrl,
+  resolveFoglioOfficialApplicationEvidence,
+} from '../../services/foglioOfficialApplicationEvidence.mjs';
 import { reportLoopIssue, resolveLoopIssue } from '../lib/loop-fleet-issue.mjs';
 import { isHttpsUrl as httpsUrl } from '../lib/https-url.mjs';
 import {
@@ -205,8 +210,26 @@ function jobIssues(job, prefix, now, summaryKey, file) {
   const officialNotice = isExactFoglioNotice(job, summaryKey, file);
   const writtenNotice = officialNotice && job.officialNoticeApplicationDelivery === 'writing'
     && (job.applyUrl == null || job.applyUrl === '');
-  if (officialNotice && isFoglioNoticePdfUrl(job.applyUrl)) issues.push('applyUrl points to an official notice PDF');
-  else if (!writtenNotice && !httpsUrl(job.applyUrl)) issues.push('applyUrl is missing or is not an HTTPS URL');
+  const stagedEvidenceId = text(job.officialApplicationEvidenceId)
+    ? job.officialApplicationEvidenceId.trim()
+    : '';
+  const stagedEvidence = getFoglioOfficialApplicationEvidenceById(stagedEvidenceId)
+    || getFoglioOfficialApplicationEvidenceByTargetUrl(job.applyUrl);
+  if (stagedEvidenceId || stagedEvidence) {
+    const currentEvidence = resolveFoglioOfficialApplicationEvidence(job, now);
+    const currentDirectEvidenceMatches = Boolean(stagedEvidence)
+      && currentEvidence?.kind === 'direct-posting'
+      && currentEvidence.externalId === stagedEvidence?.externalId
+      && job.applyUrl === currentEvidence.targetUrl;
+    if (!currentDirectEvidenceMatches) {
+      issues.push('applyUrl registered direct evidence is stale or mismatched');
+    }
+  } else if (officialNotice && isFoglioNoticePdfUrl(job.applyUrl)) issues.push('applyUrl points to an official notice PDF');
+  else if (!writtenNotice && !httpsUrl(job.applyUrl)
+    // A current general portal is a reviewed destination: the page links to it, and `applyUrl` stays empty on purpose.
+    && !(officialNotice && !job.applyUrl && resolveFoglioOfficialApplicationEvidence(job, now)?.kind === 'official-portal')) {
+    issues.push('applyUrl is missing or is not an HTTPS URL');
+  }
   if (!text(job.title)) issues.push('title is missing');
   if (!text(job.company) && !text(job.companyKey)) issues.push('company identity is missing');
   if (!text(job.source)) issues.push('source is missing');
