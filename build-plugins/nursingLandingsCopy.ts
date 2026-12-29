@@ -86,7 +86,7 @@ const IT_SHELL: NursingLandingShell = {
   eyebrow: 'Sanità · Ticino',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('it-CH')} posizioni sanitarie indicizzate in Ticino`;
-    const freshPart = `${fresh30} nuove negli ultimi 30 giorni`;
+    const freshPart = `${fresh30} ${fresh30 === 1 ? 'nuova' : 'nuove'} negli ultimi 30 giorni`;
     const medianPart = median
       ? `mediana delle fasce dichiarate CHF ${median.toLocaleString('it-CH')} lordi all'anno`
       : 'campione salariale insufficiente';
@@ -96,7 +96,7 @@ const IT_SHELL: NursingLandingShell = {
   statTileSalaryLabel: 'Mediana delle fasce dichiarate',
   statTileFreshLabel: 'Nuove (30 gg)',
   statSalaryValueFmt: (n) => (n ? `CHF ${n.toLocaleString('it-CH')}/anno` : 'Campione insufficiente'),
-  statFreshValueFmt: (n) => `${n} nuove`,
+  statFreshValueFmt: (n) => `${n} ${n === 1 ? 'nuova' : 'nuove'}`,
   statLiveValueFmt: (n) => n.toLocaleString('it-CH'),
   primaryCtaLabel: 'Calcola il tuo netto come frontaliere',
   featuredJobsTitle: 'Offerte in evidenza',
@@ -185,7 +185,7 @@ const FR_SHELL: NursingLandingShell = {
   eyebrow: 'Santé · Tessin',
   denseLedeTemplate: ({ live, fresh30, median }) => {
     const livePart = `${live.toLocaleString('fr-CH')} postes santé indexés au Tessin`;
-    const freshPart = `${fresh30} nouveaux ces 30 derniers jours`;
+    const freshPart = `${fresh30} ${fresh30 === 1 ? 'nouveau' : 'nouveaux'} ces 30 derniers jours`;
     const medianPart = median
       ? `médiane des fourchettes déclarées CHF ${median.toLocaleString('fr-CH')} brut par an`
       : 'Échantillon salarial insuffisant';
@@ -195,7 +195,7 @@ const FR_SHELL: NursingLandingShell = {
   statTileSalaryLabel: 'Médiane des fourchettes déclarées',
   statTileFreshLabel: 'Nouveaux (30 j)',
   statSalaryValueFmt: (n) => (n ? `CHF ${n.toLocaleString('fr-CH')}/an` : 'Échantillon insuffisant'),
-  statFreshValueFmt: (n) => `${n} nouveaux`,
+  statFreshValueFmt: (n) => `${n} ${n === 1 ? 'nouveau' : 'nouveaux'}`,
   statLiveValueFmt: (n) => n.toLocaleString('fr-CH'),
   primaryCtaLabel: 'Calculer votre net frontalier',
   featuredJobsTitle: 'Offres mises en avant',
