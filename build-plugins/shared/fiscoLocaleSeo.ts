@@ -1,5 +1,6 @@
 /**
- * Localized SERP metadata for the Tax & Pension family.
+ * Localized SERP metadata for the Tax & Pension family and the salary
+ * calculator that feeds it.
  *
  * The Italian SEO registry is the source of the localized routes, but the
  * static emitter receives the Italian source path while rendering each
@@ -14,6 +15,7 @@ import { PENSION_PARAMETERS_YEAR } from '../../services/pensionParameters';
 export type FiscoSeoLocale = 'en' | 'de' | 'fr';
 
 export type FiscoSeoSection =
+  | 'calcolatore'
   | 'fisco'
   | 'tax-return'
   | 'tax-return-italia'
@@ -33,10 +35,19 @@ export interface FiscoLocaleSeo {
   /** Title without the brand suffix; callers apply buildTitleWithBrand. */
   title: string;
   description: string;
+  /** Heading of the page, when it differs from the title. */
+  h1?: string;
 }
 
 const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLocaleSeo>> = {
   en: {
+    // The year is added by the callers (`withHeadlineYear`). The headings are the
+    // ones the SPA shows (`seoContent.calculatorIndex.title`).
+    calcolatore: {
+      title: 'Net Salary Calculator Switzerland',
+      description: 'Estimate your cross-border net pay in Switzerland: tax at source, AVS, LPP and Italian tax. The 10,000-euro exemption has legal requirements.',
+      h1: 'Net salary simulator for cross-border workers',
+    },
     withholdingRates2027: WITHHOLDING_2027_COPY.en,
     fisco: {
       title: 'Taxes & Pension for Cross-Border Workers',
@@ -92,6 +103,11 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
   },
   de: {
+    calcolatore: {
+      title: 'Nettolohn berechnen Schweiz',
+      description: 'Nettolohn als Grenzgänger berechnen: Quellensteuer, AHV, BVG und italienische Steuern. Der Freibetrag von 10.000 Euro hat Voraussetzungen.',
+      h1: 'Nettolohn-Simulator für Grenzgänger',
+    },
     withholdingRates2027: WITHHOLDING_2027_COPY.de,
     fisco: {
       title: 'Steuern & Vorsorge für Grenzgänger',
@@ -147,6 +163,11 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
   },
   fr: {
+    calcolatore: {
+      title: 'Calcul du salaire net en Suisse',
+      description: "Estimez votre salaire net de frontalier : impôt à la source, AVS, LPP et impôt italien. La franchise de 10 000 euros dépend des conditions légales.",
+      h1: 'Simulateur de salaire net pour frontaliers',
+    },
     withholdingRates2027: WITHHOLDING_2027_COPY.fr,
     fisco: {
       title: 'Impôts & Prévoyance pour Frontaliers',
@@ -158,7 +179,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return-italia': {
       title: 'Déclaration de revenus en Italie',
-      description: "Déclaration de revenus en Italie pour frontaliers : modèle 730 et Redditi PF, franchise de 10 000 euros, crédit d'impôt et échéances fiscales 2026.",
+      description: "Déclaration de revenus en Italie pour frontaliers : modèle 730 et Redditi PF, franchise de 10 000 euros, crédit d'impôt et échéances fiscales.",
     },
     'tax-return-svizzera': {
       title: 'Déclaration fiscale suisse',
@@ -204,6 +225,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
 };
 
 const FISCO_SOURCE_PATH_TO_SECTION: Record<string, FiscoSeoSection> = {
+  '/calcola-stipendio/': 'calcolatore',
   '/tasse-e-pensione/': 'fisco',
   '/tasse-e-pensione/dichiarazione-redditi/': 'tax-return',
   '/tasse-e-pensione/dichiarazione-redditi-italia/': 'tax-return-italia',

@@ -32,6 +32,10 @@ import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExample
 import { calculatorLocaleForPath, calculatorMainBlocks, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
 import { emitStaticPages } from './utils/emitStaticPages';
+import { headlineYear, withYear } from '../services/seo/tariffYearTitle';
+import DE from '../services/locales/de-core';
+import EN from '../services/locales/en-core';
+import FR from '../services/locales/fr-core';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: Locale[] = ['it', 'en', 'de', 'fr'];
@@ -159,6 +163,21 @@ describe('/calcola-stipendio/: la pagina emessa', () => {
       expect(html.split('<table').length - 1, locale).toBeGreaterThanOrEqual(1);
       expect(html.split('fiscal-examples-2026').length - 1, locale).toBe(1);
       expect(main, locale).not.toMatch(/<aside[^>]*>(?:(?!<\/aside>)[\s\S])*fiscal-examples-2026/);
+    }
+
+    // The translated pages have no entry of their own in seo-pages.ts: they used
+    // to fall back to the slug («Salary Calculator») with a generic description.
+    const text = (html: string, pattern: RegExp): string => html.match(pattern)?.[1] ?? '';
+    for (const [locale, dictionary] of [['en', EN], ['de', DE], ['fr', FR]] as const) {
+      const html = pages[ROUTES[locale]];
+      const title = text(html, /<title>([^<]*)<\/title>/);
+      expect(title, locale).toContain(String(headlineYear()));
+      expect(title, locale).toContain('| Frontaliere Ticino');
+      expect(text(html, /<h1[^>]*>([^<]*)<\/h1>/), locale)
+        .toBe(withYear((dictionary as Record<string, string>)['seoContent.calculatorIndex.title'], headlineYear()));
+      const description = text(html, /<meta name="description" content="([^"]*)"/);
+      expect(description, locale).toMatch(/10[.,\s]000/);
+      expect(description, locale).not.toContain('…');
     }
   }, 120_000);
 });

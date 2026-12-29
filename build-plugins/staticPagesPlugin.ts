@@ -3941,6 +3941,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    desc: description,
    ogT: title,
    ogD: description,
+   h1: localizedFiscoSeo.h1 && staticHeadline(sourceCanonicalPath, localizedFiscoSeo.h1),
    sd: italianSeo.sd,
   };
  }
