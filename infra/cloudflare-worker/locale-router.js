@@ -1198,20 +1198,36 @@ async function fetchJobCanonBuildId(outerSignal) {
   }
 }
 const JOB_RECOVERY_MARKER_TTL_MS = 30_000;
+const JOB_RECOVERY_MARKER_FAILURE_TTL_MS = 5_000;
 let jobRecoveryMarkerMemo;
+let jobRecoveryMarkerRefresh;
 
-async function fetchJobRecoveryMarker() {
+async function fetchJobRecoveryMarker(requestState) {
   const startedAt = Date.now();
   if (jobRecoveryMarkerMemo?.expiresAt > startedAt) return jobRecoveryMarkerMemo.marker;
+  // Keep I/O in the request that started it. An isolate-wide fetch promise
+  // can outlive its owner when Cloudflare cancels the request.
+  if (jobRecoveryMarkerRefresh?.expiresAt > startedAt) {
+    return { kind: 'unavailable', reason: 'refresh-in-progress' };
+  }
+  // The lease also expires if the owning request is cancelled before settling.
+  const refresh = { expiresAt: startedAt + JOB_RECOVERY_MARKER_FAILURE_TTL_MS };
+  jobRecoveryMarkerRefresh = refresh;
   const marker = await fetchJobCanonBuildId();
-  if (marker.kind === 'available' && !(jobRecoveryMarkerMemo?.checkedAt > startedAt)) {
-    jobRecoveryMarkerMemo = { marker, checkedAt: startedAt, expiresAt: startedAt + JOB_RECOVERY_MARKER_TTL_MS };
+  if (jobRecoveryMarkerRefresh === refresh) {
+    const expiresAt = marker.kind === 'available'
+      ? startedAt + JOB_RECOVERY_MARKER_TTL_MS
+      : Date.now() + JOB_RECOVERY_MARKER_FAILURE_TTL_MS;
+    jobRecoveryMarkerMemo = { marker, expiresAt };
+    if (marker.kind === 'unavailable') requestState.markerFailureMemo = jobRecoveryMarkerMemo;
+    jobRecoveryMarkerRefresh = undefined;
   }
   return marker;
 }
 
 export function resetJobRecoveryMemosForTests() {
   jobRecoveryMarkerMemo = undefined;
+  jobRecoveryMarkerRefresh = undefined;
   historicalRouteManifestMemo = undefined;
   cantonRootMemo.clear();
 }
@@ -1710,7 +1726,7 @@ async function recoverHistoricalJobRoute(url, route, requestMap) {
   const source = `${route.prefix}/${slug}/`;
   if (url.pathname !== source) return null;
   try {
-    const marker = await fetchJobRecoveryMarker();
+    const marker = await fetchJobRecoveryMarker(requestMap);
     requestMap.marker = marker;
     if (marker.kind !== 'available') return null;
     const { buildId } = marker;
@@ -5616,11 +5632,16 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     // marker is distinct from a valid map miss: skip job-alias cache/map and
     // registry heuristics, then keep the localized 404 uncacheable.
     const jobCanonMarker = JOB_DETAIL_RE.test(url.pathname)
-      ? jobCanonRequestMap.marker ?? await fetchJobRecoveryMarker()
+      ? jobCanonRequestMap.marker ?? await fetchJobRecoveryMarker(jobCanonRequestMap)
       : null;
     const jobCanonBuildId = jobCanonMarker?.kind === 'available' ? jobCanonMarker.buildId : null;
     if (jobCanonMarker?.kind === 'unavailable') {
       jobCanonMarkerUnavailable = true;
+      // When an origin 404 needs alias recovery, let its refresh owner retry
+      // on the next request. Concurrent readers cannot clear this failure.
+      if (jobCanonRequestMap.markerFailureMemo && jobCanonRequestMap.markerFailureMemo === jobRecoveryMarkerMemo) {
+        jobRecoveryMarkerMemo = undefined;
+      }
       logJobCanonMarkerUnavailable(jobCanonMarker);
     }
     if (jobCanonMarker?.kind === 'available') {

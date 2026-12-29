@@ -506,7 +506,60 @@ describe('locale-router canton-drift 301', () => {
       reason: 'http-status',
       status: 500,
     });
-    expect(fetchMock).toHaveBeenCalled();
+    expect(fetchMock.mock.calls.filter(([input]) => new URL(fetchUrl(input)).pathname === '/cdn-build-id.txt')).toHaveLength(2);
+  });
+
+  it('coalesces an unavailable marker refresh and serves concurrent canonical GET and HEAD from origin', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const canonical = '/cerca-lavoro-argovia/canonical-outage-listing/';
+    let markerAttempts = 0;
+    const originMethods: string[] = [];
+    let reportMarkerStarted!: () => void;
+    const markerStarted = new Promise<void>(resolve => { reportMarkerStarted = resolve; });
+    let releaseMarker!: (response: Response) => void;
+    const firstMarker = new Promise<Response>(resolve => { releaseMarker = resolve; });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = new URL(fetchUrl(input));
+      if (url.pathname === '/cdn-build-id.txt') {
+        markerAttempts += 1;
+        if (markerAttempts !== 1) return new Response(null, { status: 503 });
+        reportMarkerStarted();
+        return firstMarker;
+      }
+      expect(url.pathname).toBe(canonical);
+      originMethods.push(init?.method ?? (input instanceof Request ? input.method : 'GET'));
+      return new Response('canonical origin response');
+    });
+    const request = (method: string) => worker.fetch(new Request(APEX + canonical, { method }), {}, ctx);
+    const firstGet = request('GET');
+    await markerStarted;
+    try {
+      const concurrent = await Promise.all([request('HEAD'), request('GET')]);
+      for (const response of concurrent) {
+        expect(response.status).toBe(200);
+        expect(response.headers.get('Location')).toBeNull();
+      }
+      expect(markerAttempts).toBe(1);
+      expect(originMethods).toEqual(expect.arrayContaining(['GET', 'HEAD']));
+    } finally {
+      releaseMarker(new Response(null, { status: 503 }));
+    }
+    const first = await firstGet;
+    expect(first.status).toBe(200);
+    expect(first.headers.get('Location')).toBeNull();
+
+    vi.setSystemTime(Date.now() + 4999);
+    const memoized = await request('HEAD');
+    expect(memoized.status).toBe(200);
+    expect(memoized.headers.get('Location')).toBeNull();
+    expect(markerAttempts).toBe(1);
+
+    vi.setSystemTime(Date.now() + 1);
+    const retried = await request('GET');
+    expect(retried.status).toBe(200);
+    expect(retried.headers.get('Location')).toBeNull();
+    expect(markerAttempts).toBe(2);
+    expect(originMethods).toHaveLength(5);
   });
 
   it('does not classify an ambiguous company-looking job URL while the marker is unavailable', async () => {
