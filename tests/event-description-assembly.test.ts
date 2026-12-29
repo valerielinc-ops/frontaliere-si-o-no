@@ -94,4 +94,81 @@ describe('event description assembly boundary', () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it('keeps a reviewed correction consistent with the publication gate', () => {
+    const root = mkdtempSync(path.join(os.tmpdir(), 'event-description-reviewed-'));
+    try {
+      const sliceDir = path.join(root, 'data', 'events', 'by-source');
+      const datasetPath = path.join(root, 'data', 'events.json');
+      const cachePath = path.join(root, 'data', 'events-description-rewrites.json');
+      const rewritten = {
+        id: 'guidle:reviewed',
+        title: 'Mostra civica',
+        startDate: '2026-10-12',
+        venue: 'Museo civico',
+        comune: 'Lugano',
+        canton: 'TI',
+        url: 'https://example.test/reviewed',
+        sourceKey: 'guidle',
+        sourceName: 'Guidle',
+        description: 'La mostra presenta opere locali nel museo civico durante la stagione autunnale.',
+      };
+      // Same correction, but the source text changed and its rewrite is not ready.
+      const waiting = { ...rewritten, id: 'guidle:waiting', title: 'Concerto civico', url: 'https://example.test/waiting' };
+      const hash = sourceDescriptionHash(rewritten)!;
+      const cached = {
+        it: 'La mostra riunisce opere locali. L’appuntamento si tiene al museo civico.',
+        en: 'The exhibition brings together local works. The event takes place at the civic museum.',
+        de: 'Die Ausstellung versammelt lokale Werke. Der Anlass findet im Stadtmuseum statt.',
+        fr: 'L’exposition réunit des œuvres locales. Le rendez-vous a lieu au musée civique.',
+      };
+      const reviewed = {
+        it: 'La mostra riunisce fotografie locali. L’appuntamento si tiene al museo civico.',
+        en: 'The exhibition brings together local photographs. The event takes place at the civic museum.',
+        de: 'Die Ausstellung versammelt lokale Fotografien. Der Anlass findet im Stadtmuseum statt.',
+        fr: 'L’exposition réunit des photographies locales. Le rendez-vous a lieu au musée civique.',
+      };
+      mkdirSync(sliceDir, { recursive: true });
+      writeFileSync(path.join(sliceDir, 'guidle.json'), JSON.stringify({
+        schemaVersion: 1, sourceKey: 'guidle', assembledAt: '2026-10-06T08:00:00.000Z', events: [rewritten, waiting],
+      }));
+      writeFileSync(cachePath, JSON.stringify({
+        schemaVersion: 1,
+        entries: {
+          [rewriteCacheKey(rewritten.id, hash)]: {
+            id: rewritten.id,
+            sourceDescriptionHash: hash,
+            description: cached.it,
+            descriptionByLocale: cached,
+            model: EVENT_DESCRIPTION_REWRITE_MODEL,
+            promptVersion: EVENT_DESCRIPTION_PROMPT_VERSION,
+            rewrittenAt: '2026-10-06T08:00:00.000Z',
+          },
+        },
+      }));
+      writeFileSync(path.join(root, 'data', 'event-editorial-overrides.json'), JSON.stringify({
+        schemaVersion: 1,
+        overrides: {
+          [rewritten.id]: { category: 'mostra', descriptionByLocale: reviewed },
+          [waiting.id]: { category: 'mostra', descriptionByLocale: reviewed },
+        },
+      }));
+
+      const byId = new Map(assemble({ sliceDir, datasetPath, rewriteCachePath: cachePath })
+        .events.map((event: any) => [event.id, event]));
+      const published = byId.get(rewritten.id);
+      expect(published).toMatchObject({
+        category: 'mostra', description: reviewed.it, descriptionByLocale: reviewed, descriptionRewriteValidated: true,
+      });
+      // The marker promises the exact cached bundle; the reviewed copy is not that bundle.
+      expect(published).not.toHaveProperty('descriptionNamesVerified');
+      const pending = byId.get(waiting.id);
+      expect(pending?.category).toBe('mostra');
+      for (const field of ['description', 'descriptionByLocale', 'descriptionRewriteValidated', 'descriptionNamesVerified']) {
+        expect(pending).not.toHaveProperty(field);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
