@@ -2691,7 +2691,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Posso guidare un'auto con targa italiana in Svizzera per andare al lavoro?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, il frontaliere residente in Italia può usare l'auto con targa italiana per il tragitto casa-lavoro in Svizzera. Non è necessario sdoganare il veicolo. L'auto deve però avere assicurazione RC valida anche in Svizzera (carta verde)."
+ "text": "Sì: con il permesso G l'auto resta immatricolata in Italia e deve avere un'assicurazione RC valida anche in Svizzera. Fino a sei mesi di uso in Svizzera in totale nell'anno non servono formalità doganali. Oltre, per esempio per lavoro, l'UDSC chiede l'autorizzazione per un veicolo non sdoganato (mod. 15.30), da chiedere a un ufficio doganale presidiato. Per i rientri quotidiani chiedi alla dogana come si contano."
  }
  },
  {

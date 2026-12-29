@@ -250,7 +250,7 @@ function mdLinks(s: string): string {
  * (including the FSIO label used by the English LPP answer).
  */
 const CITATION_FALLBACK_RULES: ReadonlyArray<readonly [RegExp, string]> = [
-  [/eur-?lex|reg\.?\s*ue\s*\d|règl\.?\s*ue|eu[\s-]?vo|eu reg\./i, 'https://eur-lex.europa.eu/'],
+  [/eur-?lex|reg\.?\s*(?:ue|ce)\s*\d|règl\.?\s*(?:ue|ce)|e[ug][\s-]?vo|e[uc] reg\./i, 'https://eur-lex.europa.eu/'],
   [/fedlex/i, 'https://www.fedlex.admin.ch/'],
   [/accordo ch-?it|accordo art\.|accordo 23\/12\/2020|abkommen|agreement|accord\b/i, 'https://www.fedlex.admin.ch/'],
   [/redditi pf|\b730\/20\d{2}\b/i, 'https://www.agenziaentrate.gov.it/'],
@@ -260,8 +260,10 @@ const CITATION_FALLBACK_RULES: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bafc\b(?!.*ticino)/i, 'https://www.estv.admin.ch/'],
   [/circolare agenzia entrate|agenzia (delle )?entrate|istruzioni redditi pf/i, 'https://www.agenziaentrate.gov.it/'],
   [/agenzia dogane|agenzia delle dogane/i, 'https://www.adm.gov.it/'],
+  [/\buci\b/i, 'https://ucimi.it/'],
+  [/codice della strada|italian highway code|italienische strassenverkehrsordnung|code de la route italien/i, 'https://aci.gov.it/'],
   [/priminfo/i, 'https://www.priminfo.admin.ch/'],
-  [/\bofdf\b|swiss federal customs administration/i, 'https://www.bazg.admin.ch/'],
+  [/\bofdf\b|\budsc\b|\bfocbs\b|swiss federal customs administration/i, 'https://www.bazg.admin.ch/'],
   [/\bafd\b|bazg|amministrazione federale delle dogane|zollverwaltung/i, 'https://www.bazg.admin.ch/'],
   [/agcom/i, 'https://www.agcom.it/'],
   [/arcobaleno\.ch/i, 'https://www.arcobaleno.ch/'],

@@ -869,15 +869,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Posso guidare un'auto con targa italiana in Svizzera per andare al lavoro?": {
  en: {
  q: "Can I drive a car with Italian plates in Switzerland for commuting?",
- a: "Yes, a cross-border worker residing in Italy can use an Italian-plated car for the home-to-work commute in Switzerland. There is no need to clear the vehicle through customs. However, the car must have insurance valid in Switzerland (green card)."
+ a: "Yes: with a G permit the car stays registered in Italy and must have liability insurance valid in Switzerland. Up to six months of use in Switzerland in total over a year, no customs formalities are needed. Beyond that, for example for work, Swiss customs requires an authorisation for an uncleared vehicle (form 15.30), issued at a staffed customs office. Ask customs how daily trips are counted."
  },
  de: {
  q: "Kann ich ein Auto mit italienischem Kennzeichen in der Schweiz zum Pendeln nutzen?",
- a: "Ja, ein in Italien wohnhafter Grenzgänger darf ein Auto mit italienischem Kennzeichen für den Arbeitsweg in der Schweiz nutzen. Das Fahrzeug muss nicht verzollt werden. Das Auto muss jedoch eine in der Schweiz gültige Versicherung haben (Grüne Karte)."
+ a: "Ja: Mit dem Ausweis G bleibt das Auto in Italien zugelassen und braucht eine auch in der Schweiz gültige Haftpflichtversicherung. Bis insgesamt sechs Monate Benutzung in der Schweiz pro Jahr sind keine Zollformalitäten nötig. Darüber hinaus, zum Beispiel für die Arbeit, verlangt das BAZG eine Bewilligung für ein unverzolltes Fahrzeug (Formular 15.30), die eine besetzte Zollstelle ausstellt. Fragen Sie beim Zoll nach, wie die täglichen Fahrten gezählt werden."
  },
  fr: {
  q: "Puis-je conduire une voiture immatriculée en Italie en Suisse pour aller au travail ?",
- a: "Oui, un frontalier résidant en Italie peut utiliser une voiture immatriculée en Italie pour le trajet domicile-travail en Suisse. Il n'est pas nécessaire de dédouaner le véhicule. La voiture doit toutefois avoir une assurance RC valable en Suisse (carte verte)."
+ a: "Oui : avec le permis G, la voiture reste immatriculée en Italie et doit avoir une assurance RC valable aussi en Suisse. Jusqu'à six mois d'utilisation en Suisse au total sur une année, aucune formalité douanière n'est nécessaire. Au-delà, par exemple pour le travail, l'OFDF exige une autorisation pour véhicule non dédouané (formulaire 15.30), délivrée par un bureau de douane occupé. Demandez à la douane comment se comptent les trajets quotidiens."
  }
  },
 
