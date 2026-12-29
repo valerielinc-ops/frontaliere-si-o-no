@@ -9,6 +9,7 @@
  */
 
 import { WITHHOLDING_2027_COPY } from '../../services/fisco/officialWithholdingTaxTables';
+import { PENSION_PARAMETERS_YEAR } from '../../services/pensionParameters';
 
 export type FiscoSeoLocale = 'en' | 'de' | 'fr';
 
@@ -71,7 +72,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     pillar3: {
       title: '3rd Pillar Simulator',
-      description: 'Pillar 3a for cross-border workers: 2026 limits, when payments can be deducted (not automatically) and retirement savings.',
+      description: `Pillar 3a for cross-border workers: ${PENSION_PARAMETERS_YEAR} limits, when payments can be deducted (not automatically) and retirement savings.`,
     },
     quiz: {
       title: 'Cross-Border Tax Quiz',
@@ -126,7 +127,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     pillar3: {
       title: 'Simulator für die 3. Säule',
-      description: 'Säule 3a für Grenzgänger: Grenzen 2026, wann ein Abzug möglich ist (nicht automatisch) und Vorsorgesparen.',
+      description: `Säule 3a für Grenzgänger: Grenzen ${PENSION_PARAMETERS_YEAR}, wann ein Abzug möglich ist (nicht automatisch) und Vorsorgesparen.`,
     },
     quiz: {
       title: 'Steuerquiz für Grenzgänger',
@@ -181,7 +182,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     pillar3: {
       title: 'Simulateur du 3e pilier',
-      description: "3e pilier pour frontaliers : limites 2026, quand un versement est déductible (pas automatiquement) et épargne retraite.",
+      description: `3e pilier pour frontaliers : limites ${PENSION_PARAMETERS_YEAR}, quand un versement est déductible (pas automatiquement) et épargne retraite.`,
     },
     quiz: {
       title: 'Quiz fiscal pour frontaliers',
