@@ -1,7 +1,7 @@
 {
   "key": "rfsm-fribourg",
   "label": "RFSM - Réseau fribourgeois santé mentale",
-  "generatedAt": "2026-12-29T11:10:52.411Z",
+  "generatedAt": "2026-12-29T23:02:55.725Z",
   "total": 7,
   "discovered": null,
   "parsed": 8,
@@ -18,10 +18,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 19986,
-  "avgDurationMs": 19986,
+  "durationMs": 16166,
+  "avgDurationMs": 16166,
   "durationHistory": [
-    19986
+    16166
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,7 +40,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Direktionssekret%C3%A4rin%2C-%C3%84rztliche-Direktion-Sektor-II-Erwachsenen%2C-FNPG-Marsens-und-VsG-Grey/1377975557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:10:37.343Z",
+      "crawledAt": "2026-12-29T23:02:44.573Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:10:37.343Z",
+      "validThrough": "2027-02-18T23:02:44.573Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Oberarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350362257/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:10:36.658Z",
+      "crawledAt": "2026-12-29T23:02:43.859Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:10:36.658Z",
+      "validThrough": "2027-01-28T23:02:43.859Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Assistenzarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350361957/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:10:35.989Z",
+      "crawledAt": "2026-12-29T23:02:43.206Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:10:35.989Z",
+      "validThrough": "2027-01-28T23:02:43.206Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Chef-fe-de-clinique%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350362157/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:10:34.616Z",
+      "crawledAt": "2026-12-29T23:02:41.797Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:10:34.616Z",
+      "validThrough": "2027-01-28T23:02:41.797Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -222,7 +222,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-M%C3%A9decin-assistant-e%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350361857/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:10:33.941Z",
+      "crawledAt": "2026-12-29T23:02:41.132Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:10:33.941Z",
+      "validThrough": "2027-01-28T23:02:41.132Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -268,7 +268,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Infirmier-%C3%A8re%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-pour-les-candidatures-spontan%C3%A9es-Gruy/1349950757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:10:33.258Z",
+      "crawledAt": "2026-12-29T23:02:40.464Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:10:33.258Z",
+      "validThrough": "2027-01-28T23:02:40.464Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -317,7 +317,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Secr%C3%A9taire-de-direction%2C-Direction-m%C3%A9dicale-Secteur-II-Adultes%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-Gruy/1377975457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:10:32.546Z",
+      "crawledAt": "2026-12-29T23:02:39.751Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -340,7 +340,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:10:32.546Z",
+      "validThrough": "2027-02-18T23:02:39.751Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -351,5 +351,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }

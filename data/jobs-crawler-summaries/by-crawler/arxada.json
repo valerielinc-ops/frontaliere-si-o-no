@@ -1,7 +1,7 @@
 {
   "key": "arxada",
   "label": "Arxada",
-  "generatedAt": "2026-12-29T11:12:58.871Z",
+  "generatedAt": "2026-12-29T23:04:52.980Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 15231,
-  "avgDurationMs": 15231,
+  "durationMs": 15788,
+  "avgDurationMs": 15788,
   "durationHistory": [
-    15231
+    15788
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -52,7 +52,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Operator-in_R50117",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:12:46.439Z",
+      "crawledAt": "2026-12-29T23:04:39.418Z",
       "jobReqId": "R50117",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4300,
@@ -76,7 +76,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T11:12:46.439Z",
+      "validThrough": "2027-01-28T23:04:39.418Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -112,7 +112,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Lab-Assistant-in---Junior-Chemist-R-T_R54033",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:12:46.137Z",
+      "crawledAt": "2026-12-29T23:04:39.115Z",
       "jobReqId": "R54033",
       "firstSeenAt": "2026-04-29T21:17:43.554Z",
       "salaryMin": 53500,
@@ -133,7 +133,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T11:12:46.137Z",
+      "validThrough": "2027-01-28T23:04:39.115Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -169,7 +169,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Lehrstelle-Elektroinstallateur-in-EFZ_R54071",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:12:45.834Z",
+      "crawledAt": "2026-12-29T23:04:38.813Z",
       "jobReqId": "R54071",
       "firstSeenAt": "2026-04-16T09:22:32.498Z",
       "salaryMin": 9000,
@@ -190,7 +190,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T11:12:45.834Z",
+      "validThrough": "2027-01-28T23:04:38.813Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -226,7 +226,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Mitarbeiter-in-Ab--und-Beladecenter---Site-Support_R54146",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:12:45.532Z",
+      "crawledAt": "2026-12-29T23:04:38.511Z",
       "jobReqId": "R54146",
       "firstSeenAt": "2026-09-19T23:07:58.989Z",
       "salaryMin": 61000,
@@ -247,7 +247,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T11:12:45.532Z",
+      "validThrough": "2027-02-17T23:04:38.511Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -283,7 +283,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Rohrschlosser-in--Schweisser-in-ANAP-ab-August-2027_R54166",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:12:45.229Z",
+      "crawledAt": "2026-12-29T23:04:38.208Z",
       "jobReqId": "R54166",
       "firstSeenAt": "2026-12-19T01:44:19.585Z",
       "salaryMin": 69000,
@@ -304,7 +304,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T11:12:45.229Z",
+      "validThrough": "2027-03-03T23:04:38.208Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -340,7 +340,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp-HR/Human-Resources-Business-Partner--Visp_R54213-1",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T11:12:44.927Z",
+      "crawledAt": "2026-12-29T23:04:37.906Z",
       "jobReqId": "R54213",
       "firstSeenAt": "2026-12-19T01:44:19.258Z",
       "salaryMin": 61000,
@@ -350,7 +350,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp HR",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:12:44.927Z",
+      "validThrough": "2027-03-16T23:04:37.906Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -386,7 +386,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Manager--Occupational--Safety-and-Hygiene_R54099",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:12:44.624Z",
+      "crawledAt": "2026-12-29T23:04:37.602Z",
       "jobReqId": "R54099",
       "firstSeenAt": "2026-11-09T21:37:43.771Z",
       "salaryMin": 79000,
@@ -407,7 +407,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T11:12:44.624Z",
+      "validThrough": "2027-02-07T23:04:37.602Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -418,5 +418,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
 }
