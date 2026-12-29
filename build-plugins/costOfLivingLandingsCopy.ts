@@ -303,11 +303,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Offerte aperte',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('it-CH')}/anno` : 'CHF — dati in arrivo'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('it-CH')}/mese`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} offerte` : 'Nessuna offerta'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'offerta' : 'offerte'}` : 'Nessuna offerta'),
     primaryCtaLabel: (city) => `Calcola netto come frontaliere a ${city}`,
     featuredJobsTitle: (city) => `Offerte in evidenza a ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `Vedi tutte le ${n} offerte a ${city} →` : `Vedi job board completo →`,
+      n > 0 ? `${n === 1 ? 'Vedi l’offerta' : `Vedi tutte le ${n} offerte`} a ${city} →` : `Vedi job board completo →`,
     featuredJobsEmpty: (city) =>
       `Nessuna offerta indicizzata per ${city} in questo momento — controlla il job board completo per la Svizzera italiana.`,
     featuredFallbackBadge: 'Cantone Ticino',
@@ -381,11 +381,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Open positions',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('en-CH')}/year` : 'CHF — data pending'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('en-CH')}/month`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} openings` : 'No openings'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'opening' : 'openings'}` : 'No openings'),
     primaryCtaLabel: (city) => `Calculate your cross-border net in ${city}`,
     featuredJobsTitle: (city) => `Featured openings in ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `See all ${n} openings in ${city} →` : `Browse the full job board →`,
+      n > 0 ? `${n === 1 ? 'See the opening' : `See all ${n} openings`} in ${city} →` : `Browse the full job board →`,
     featuredJobsEmpty: (city) =>
       `No indexed openings in ${city} right now — check the full Swiss-Italian job board.`,
     featuredFallbackBadge: 'Canton Ticino',
@@ -459,11 +459,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Offene Stellen',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('de-CH')}/Jahr` : 'CHF — Daten folgen'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('de-CH')}/Monat`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} Stellen` : 'Keine Stellen'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'Stelle' : 'Stellen'}` : 'Keine Stellen'),
     primaryCtaLabel: (city) => `Grenzgänger-Nettolohn für ${city} berechnen`,
     featuredJobsTitle: (city) => `Empfohlene Stellen in ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `Alle ${n} Stellen in ${city} ansehen →` : `Vollständige Stellenbörse →`,
+      n > 0 ? `${n === 1 ? 'Die Stelle' : `Alle ${n} Stellen`} in ${city} ansehen →` : `Vollständige Stellenbörse →`,
     featuredJobsEmpty: (city) =>
       `Derzeit keine indexierten Stellen in ${city} — siehe vollständige Stellenbörse für die italienische Schweiz.`,
     featuredFallbackBadge: 'Kanton Tessin',
@@ -537,11 +537,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
     statTileLiveJobsLabel: 'Offres ouvertes',
     statSalaryFmt: (chf) => (chf ? `CHF ${chf.toLocaleString('fr-CH')}/an` : 'CHF — données à venir'),
     statRentFmt: (chf) => `CHF ${chf.toLocaleString('fr-CH')}/mois`,
-    statLiveJobsFmt: (n) => (n > 0 ? `${n} offres` : 'Aucune offre'),
+    statLiveJobsFmt: (n) => (n > 0 ? `${n} ${n === 1 ? 'offre' : 'offres'}` : 'Aucune offre'),
     primaryCtaLabel: (city) => `Calculer votre net frontalier à ${city}`,
     featuredJobsTitle: (city) => `Offres mises en avant à ${city}`,
     featuredJobsCtaAll: (city, n) =>
-      n > 0 ? `Voir les ${n} offres à ${city} →` : `Voir la bourse complète →`,
+      n > 0 ? `${n === 1 ? 'Voir l’offre' : `Voir les ${n} offres`} à ${city} →` : `Voir la bourse complète →`,
     featuredJobsEmpty: (city) =>
       `Aucune offre indexée à ${city} actuellement — consultez la bourse complète pour la Suisse italienne.`,
     featuredFallbackBadge: 'Canton du Tessin',

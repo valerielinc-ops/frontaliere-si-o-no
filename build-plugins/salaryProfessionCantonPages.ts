@@ -77,6 +77,7 @@ import {
   buildSalaryProfessionCantonPath,
 } from './salaryProfessionCantonData';
 import { resolveSalaryProfessionCantonsFlushed } from './shared/buildSignals';
+import { frenchOf, withEnglishArticle } from './shared/roleGrammar';
 import {
   H2_STYLE,
   BODY_STYLE,
@@ -306,7 +307,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbSalary: 'Salaries',
     metaTitle: (r, c, g) => `${r} salary Canton ${c} — gross ${g} and net`,
-    metaDesc: (r, c, g, n) => `How much a ${r} earns in Canton ${c}: estimated gross ${g}/year, estimated net ${n}/month, regional comparison and active openings. BFS and ESTV sources.`,
+    metaDesc: (r, c, g, n) => `How much ${withEnglishArticle(r)} earns in Canton ${c}: estimated gross ${g}/year, estimated net ${n}/month, regional comparison and active openings. BFS and ESTV sources.`,
   },
   de: {
     eyebrow: 'Lohn nach Beruf und Kanton',
@@ -342,13 +343,13 @@ const COPY: Record<ProfessionLocale, Copy> = {
   fr: {
     eyebrow: 'Salaire par métier et canton',
     h1: (r, c) => `Salaire ${r} – ${c}`,
-    lede: (r, c, g, n) => `Estimation du salaire brut de ${r} dans ${frenchTheCanton(c)} : ${g}/an, environ ${n}/mois net estimé pour un frontalier célibataire.`,
+    lede: (r, c, g, n) => `Estimation du salaire brut ${frenchOf(r)} dans ${frenchTheCanton(c)} : ${g}/an, environ ${n}/mois net estimé pour un frontalier célibataire.`,
     tileGrossYear: 'Brut estimé / an',
     tileGrossMonth: 'Brut estimé / mois',
     tileNetMonth: 'Net mensuel estimé',
     tileRange: 'Fourchette simulée',
     netHeading: 'Ce qu’il reste net',
-    netExplain: (r, c, n) => `Sur un salaire brut estimé de ${r} dans ${frenchTheCanton(c)}, le net mensuel estimé pour un frontalier célibataire est d’environ ${n}, après impôts suisses sur le revenu (charge fiscale ESTV du chef-lieu) et charges sociales suisses. Le net réel dépend de la situation familiale, de la commune et de l’accord fiscal Italie-Suisse 2024.`,
+    netExplain: (r, c, n) => `Sur un salaire brut estimé ${frenchOf(r)} dans ${frenchTheCanton(c)}, le net mensuel estimé pour un frontalier célibataire est d’environ ${n}, après impôts suisses sur le revenu (charge fiscale ESTV du chef-lieu) et charges sociales suisses. Le net réel dépend de la situation familiale, de la commune et de l’accord fiscal Italie-Suisse 2024.`,
     compareHeading: (r) => `Salaire ${r} : comparaison entre régions suisses`,
     compareColRegion: 'Canton de référence',
     compareColGross: 'Brut / an',
@@ -356,7 +357,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     thisCanton: (c) => `Canton ${c} (cette page)`,
     jobsHeading: (r, c) => `Offres actives pour ${r} dans ${frenchTheCanton(c)}`,
     jobsIntro: (n, r, c) => `${n} offres réelles pour ${r} dans ${frenchTheCanton(c)}, d’employeurs suisses.`,
-    jobsCta: (r, c) => `Voir toutes les offres de ${r} dans ${frenchTheCanton(c)}`,
+    jobsCta: (r, c) => `Voir toutes les offres ${frenchOf(r)} dans ${frenchTheCanton(c)}`,
     hubsHeading: 'Aller plus loin',
     hubCanton: (c) => `Tous les salaires dans ${frenchTheCanton(c)}`,
     hubProfession: (r) => `Guide du métier : ${r}`,
