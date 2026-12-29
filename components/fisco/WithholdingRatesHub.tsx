@@ -105,7 +105,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faqTitle: 'FAQ sulle aliquote 2026',
  faq: [
  {
- question: 'Qual e la differenza tra tabella A, B, C e H?',
+ question: 'Qual è la differenza tra tabella A, B, C e H?',
  answer: 'La A si usa di norma per persone sole senza figli. La B per coniugati con un solo reddito. La C per coniugati con due redditi. La H per genitori soli con figli a carico.',
  },
  {
@@ -113,12 +113,12 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  answer: 'Il Comune di residenza può contribuire a determinare lo status di frontaliere fiscale. All’interno del gruppo applicabile, il codice dipende dalla situazione familiare.',
  },
  {
- question: 'Perche il mio cedolino mostra una percentuale diversa dal simulatore?',
- answer: 'Di solito dipende da tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato dal payroll.',
+ question: 'Perché il mio cedolino mostra una percentuale diversa dal simulatore?',
+ answer: 'Di solito dipende da tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato per la busta paga.',
  },
  {
  question: 'Se ho figli posso pagare meno imposta alla fonte?',
- answer: 'Spesso si, ma dipende dalla tabella applicata e dalla composizione del nucleo. Nel simulatore puoi vedere subito come cambia il netto nei diversi scenari.',
+ answer: 'Spesso sì, ma dipende dalla tabella applicata e dalla composizione del nucleo. Nel simulatore puoi vedere subito come cambia il netto nei diversi scenari.',
  },
  {
  question: 'I nuovi frontalieri devono guardare solo la tabella svizzera?',
@@ -134,17 +134,17 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  B: {
  title: 'Tabella B',
  who: 'Coniugato con un solo reddito',
- detail: 'Di solito piu favorevole della A a parita di lordo, perche tiene conto del nucleo con un solo reddito principale.',
+ detail: 'Di solito più favorevole della A a parità di lordo, perché tiene conto del nucleo con un solo reddito principale.',
  },
  C: {
  title: 'Tabella C',
  who: 'Coniugato con due redditi',
- detail: 'Conta quando anche il coniuge lavora. E una delle situazioni dove gli errori di classificazione payroll si notano di piu sul netto.',
+ detail: 'Conta quando anche il coniuge lavora. È una delle situazioni in cui un codice sbagliato in busta paga si nota di più sul netto.',
  },
  H: {
  title: 'Tabella H',
  who: 'Genitore solo con figli a carico',
- detail: 'Pensata per nuclei monoparentali. Se non e caricata correttamente, il netto puo risultare molto piu basso del dovuto.',
+ detail: 'Pensata per nuclei monoparentali. Se in busta paga non è applicata, il netto può risultare molto più basso del dovuto.',
  },
  },
  ctas: [

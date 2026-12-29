@@ -1634,7 +1634,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q90: Most in-demand roles ──
- "Come vengono calcolati i ruoli piu richiesti in Ticino?": {
+ "Come vengono calcolati i ruoli più richiesti in Ticino?": {
  en: {
  q: "How are the most in-demand roles in Ticino calculated?",
  a: "The page uses the volume of active and published job listings on the Frontaliere Ticino job board to show the most dynamic roles, companies, and locations."
@@ -1666,7 +1666,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q92: Observatory update frequency ──
- "Con quale frequenza viene aggiornato l osservatorio?": {
+ "Con quale frequenza viene aggiornato l'osservatorio?": {
  en: {
  q: "How often is the observatory updated?",
  a: "The observatory is updated daily when the job board is regenerated with new listings, removals, and updates."

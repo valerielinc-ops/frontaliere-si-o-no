@@ -4277,11 +4277,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  jobsObservatory: {
- title: 'Osservatorio stipendi e lavori piu cercati in Ticino',
+ title: 'Osservatorio stipendi e lavori più cercati in Ticino',
  description: 'Offerte attive in Ticino per ruolo, azienda e località. L’osservatorio distingue gli stipendi dichiarati negli annunci dalle stime del portale.',
  keywords: 'stipendi ticino, lavori piu cercati ticino, aziende che assumono ticino, offerte lavoro ticino oggi, osservatorio lavoro ticino, stipendi frontalieri ticino',
  ogTitle: 'Osservatorio stipendi e lavori in Ticino',
- ogDescription: 'Dati giornalieri su stipendi osservati negli annunci, ruoli piu pubblicati, aziende che assumono e localita piu attive nel mercato del lavoro ticinese.',
+ ogDescription: 'Dati giornalieri su stipendi osservati negli annunci, ruoli più pubblicati, aziende che assumono e località più attive nel mercato del lavoro ticinese.',
  canonicalPath: '/statistiche/osservatorio-stipendi-lavori-ticino/',
  structuredData: [
  {
@@ -4289,7 +4289,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Dataset",
  "name": "Osservatorio stipendi e lavori in Ticino",
  "url": `${BASE_URL}/statistiche/osservatorio-stipendi-lavori-ticino/`,
- "description": "Osservatorio giornaliero del job board Frontaliere Ticino con trend annunci, aziende attive, localita piu dinamiche e salary range osservati nelle offerte.",
+ "description": "Osservatorio giornaliero degli annunci di Frontaliere Ticino: andamento, aziende attive, località più attive e fasce di stipendio indicate nelle offerte.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
@@ -4305,9 +4305,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Come vengono calcolati i ruoli piu richiesti in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "La pagina usa il volume di annunci attivi e pubblicati nel job board Frontaliere Ticino per mostrare ruoli, aziende e localita piu dinamici." } },
+ { "@type": "Question", "name": "Come vengono calcolati i ruoli più richiesti in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "La pagina conta gli annunci attivi e quelli pubblicati su Frontaliere Ticino e mostra i ruoli, le aziende e le località che ne hanno di più." } },
  { "@type": "Question", "name": "Gli stipendi mostrati sono netti o lordi?", "acceptedAnswer": { "@type": "Answer", "text": "Gli importi sono in CHF lordi annui. Gli stipendi dichiarati negli annunci sono distinti dalle stime del portale." } },
- { "@type": "Question", "name": "Con quale frequenza viene aggiornato l osservatorio?", "acceptedAnswer": { "@type": "Answer", "text": "L osservatorio viene aggiornato ogni giorno quando il job board viene rigenerato con i nuovi annunci, le rimozioni e gli aggiornamenti." } }
+ { "@type": "Question", "name": "Con quale frequenza viene aggiornato l'osservatorio?", "acceptedAnswer": { "@type": "Answer", "text": "L'osservatorio viene aggiornato ogni giorno con i nuovi annunci, le modifiche e gli annunci ritirati." } }
  ]
  }
  ]
@@ -5475,14 +5475,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  title: 'Canton Grigioni: Impossibile richiedere il casellario',
  description: 'Il Canton Grigioni chiarisce che non è possibile richiedere il casellario giudiziale per cittadini UE, sollevando interrogativi sulla sicurezza.',
  keywords: 'frontalieri, ticino, svizzera, italia, canton, grigioni, impossibile, richiedere',
- ogTitle: 'Canton Grigioni: Impossibile richiedere il casellario giu',
- ogDescription: 'Il Canton Grigioni chiarisce che non è possibile richiedere sistematicamente il casellario giudiziale per cittadini dell\'UE, sollevando interrogativi sulla sicu',
+ ogTitle: 'Canton Grigioni: impossibile richiedere il casellario giudiziale',
+ ogDescription: 'Il Canton Grigioni chiarisce che non è possibile richiedere sistematicamente il casellario giudiziale per cittadini dell\'UE, sollevando interrogativi sulla sicurezza.',
  canonicalPath: '/articoli-frontaliere/casellario-giudiziale-ue-ticino/',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "NewsArticle",
- "headline": "Canton Grigioni: Impossibile richiedere il casellario giu",
- "description": "Il Canton Grigioni chiarisce che non è possibile richiedere sistematicamente il casellario giudiziale per cittadini dell'UE, sollevando interrogativi sulla sicu",
+ "headline": "Canton Grigioni: impossibile richiedere il casellario giudiziale",
+ "description": "Il Canton Grigioni chiarisce che non è possibile richiedere sistematicamente il casellario giudiziale per cittadini dell'UE, sollevando interrogativi sulla sicurezza.",
  "image": {
  "@type": "ImageObject", "url": `${BASE_URL}/images/blog/casellario-giudiziale-ue-ticino.webp`,
  "width": 1344,

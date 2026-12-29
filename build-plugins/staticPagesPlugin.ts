@@ -4593,8 +4593,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Oltre 20 km dal confine: regole fiscali</h2>`,
  `Questa pagina confronta scenari di residenza fuori dai comuni della fascia fiscale dei 20 km. La distanza non rende automaticamente il lavoratore un nuovo frontaliere dell’accordo: occorre verificare il trattamento del reddito estero applicabile. Il calcolo deve distinguere imposta svizzera, credito italiano e requisiti della franchigia, senza utilizzare una presunta ripartizione 80/20 fra Stati. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>.`,
  `<h2 class="s-o3IET6">Confronto netto: entro 20 km vs oltre 20 km</h2>`,
- `Per aiutare il confronto, l'hub raccoglie casi pratici su tre fasce di reddito e mette a fianco uno scenario identico entro 20 km. In questo modo puoi capire subito se la differenza reale riguarda il netto mensile, il saldo fiscale in Italia o la semplicita operativa della dichiarazione dei redditi.`,
- `La landing collega anche i tool gia presenti nel sito: simulatore del netto, confronto 2025 vs 2026, guida alla dichiarazione dei redditi e aliquote dell'imposta alla fonte Ticino 2026. L'obiettivo e trasformare una regola fiscale astratta in una decisione concreta sulla tua situazione personale.`,
+ `La pagina raccoglie casi pratici su tre fasce di reddito e li mette accanto allo stesso caso entro i 20 km. Così vedi se la differenza riguarda il netto mensile, il saldo delle imposte in Italia o il lavoro per compilare la dichiarazione dei redditi.`,
+ `Da qui puoi aprire anche gli altri strumenti del sito: il simulatore del netto, il confronto tra 2025 e 2026, la guida alla dichiarazione dei redditi e le aliquote dell'imposta alla fonte in Ticino nel 2026.`,
  );
  } else if (canonicalPath.startsWith('/calcola-stipendio/confronta-retribuzione-ral')) {
  editorialBlocks.push(

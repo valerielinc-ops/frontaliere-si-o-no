@@ -420,14 +420,14 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
         // Every remaining kind lands on a listing/landing.
         const body = isClusterRedirect
           ? `Questa ricerca ha una versione aggiornata. Ti stiamo portando alla pagina corretta; se non vieni reindirizzato, aprila qui sotto.`
-          : `Questa pagina ${kind === 'search' ? 'di ricerca' : "dell annuncio"} non e piu disponibile. Abbiamo mantenuto una pagina compatibile per evitare un errore e mostrarti le offerte aggiornate per questa zona.`;
+          : `Questa pagina ${kind === 'search' ? 'di ricerca' : "dell'annuncio"} non è più disponibile. Qui sotto trovi le offerte aggiornate per questa zona.`;
         let html = buildCanonicalBridgePage({
           canonicalUrl: `${BASE_URL}${to}`,
           pathLabel: to,
           title: isClusterRedirect
             ? 'Ricerca aggiornata | Frontaliere Ticino'
             : 'Pagina archiviata | Frontaliere Ticino',
-          description: `Annuncio non piu disponibile collegato a ${to}.`,
+          description: `Annuncio non più disponibile collegato a ${to}.`,
           body,
           ctaLabel: isClusterRedirect
             ? 'Apri la ricerca aggiornata'

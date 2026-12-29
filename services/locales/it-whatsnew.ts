@@ -271,7 +271,7 @@ const translations: Record<string, string> = {
  'whatsNew.v3960.pharmacyHub.desc': "La nuova pagina /farmacie/ mostra, per ogni cantone, se abbiamo verificato una fonte ufficiale per le farmacie di turno e il link diretto per controllare subito. Non pubblica ancora un elenco di turni: è il primo passo verso una ricerca vera, cantone dopo cantone.",
  'whatsNew.v3940.title': 'Il canale Telegram, ora anche accanto alla newsletter',
  'whatsNew.v3940.telegramCta.title': 'Le offerte del giorno senza lasciare la email',
- 'whatsNew.v3940.telegramCta.desc': 'Il canale Telegram pubblica ogni giorno le offerte di lavoro e ogni lunedi la classifica delle attese alle dogane, ma finora lo trovavi solo nel forum e in fondo alla pagina. Ora compare anche nel riquadro della newsletter, come seconda via per chi preferisce non dare un indirizzo email.',
+ 'whatsNew.v3940.telegramCta.desc': 'Il canale Telegram pubblica ogni giorno le offerte di lavoro e ogni lunedì la classifica delle attese alle dogane, ma finora lo trovavi solo nel forum e in fondo alla pagina. Ora compare anche nel riquadro della newsletter, come seconda via per chi preferisce non dare un indirizzo email.',
  'whatsNew.v3930.title': 'Sceglici come fonte preferita su Google',
  'whatsNew.v3930.preferredSource.title': 'Un click per farci comparire più spesso',
  'whatsNew.v3930.preferredSource.desc': 'Google permette di indicare le fonti che vuoi vedere più spesso nei risultati e nelle risposte AI, ma la scelta la fai tu dal tuo account: nessun sito può farlo al posto tuo. Ora trovi il link diretto a quel pannello nel footer, alla fine di ogni articolo e nella newsletter, con il nostro dominio già precompilato.',
