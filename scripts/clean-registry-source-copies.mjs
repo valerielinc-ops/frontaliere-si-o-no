@@ -130,12 +130,15 @@ function reconcileAttestedPins(registry, slicesDir) {
     const claimsRoute = (entry, canonical) => canonical === job.slug
       || entry.slugByLocale?.it === job.slug
       || Object.entries(job.slugByLocale).some(([locale, slug]) => slug && entry.slugByLocale?.[locale] === slug);
-    const canton = sourcePosting.canton;
+    const overlapsCanton = (value) => {
+      const canton = String(value || '').trim().toUpperCase();
+      return !canton || canton === sourcePosting.canton;
+    };
     const registryConflict = Object.values(registry).some((entry) => entry
-      && (!entry.canton || String(entry.canton).trim().toUpperCase() === canton)
+      && overlapsCanton(entry.canton)
       && claimsRoute(entry, entry.canonicalSlug));
     const sliceConflict = jobs.some((other) => other !== job
-      && (!other.canton || String(other.canton).trim().toUpperCase() === canton)
+      && overlapsCanton(other.canton)
       && claimsRoute(other, other.slug));
     if (registryConflict || sliceConflict) {
       conflicts += 1;

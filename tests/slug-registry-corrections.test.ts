@@ -157,15 +157,15 @@ describe('the serial registry writer reconciles attested pins from published sli
     slugByLocale: Object.fromEntries(LOCALES.map((locale) => [locale, vitrea.locales[locale]!.to])),
   };
 
-  function fixture() {
+  function fixture(extraEntries: Record<string, unknown> = {}) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'attested-pins-'));
     tmpDirs.push(dir);
     const registryPath = path.join(dir, 'slug-registry.json');
     const slicePath = path.join(dir, source.restoreDenylist!.file);
-    fs.writeFileSync(registryPath, JSON.stringify({ [legacyKey]: legacy }));
+    fs.writeFileSync(registryPath, JSON.stringify({ [legacyKey]: legacy, ...extraEntries }));
     return {
       read: () => JSON.parse(fs.readFileSync(registryPath, 'utf8')),
-      jobs: (jobs: typeof mpa[]) => fs.writeFileSync(slicePath, JSON.stringify({ jobs })),
+      jobs: (jobs: (Omit<typeof mpa, 'canton'> & { canton?: string })[]) => fs.writeFileSync(slicePath, JSON.stringify({ jobs })),
       run: (...args: string[]) => execFileSync(process.execPath, ['scripts/clean-registry-source-copies.mjs', ...args], {
         env: { ...process.env, SLUG_REGISTRY_PATH_OVERRIDE: registryPath, SLUG_REGISTRY_SLICES_DIR_OVERRIDE: dir },
         encoding: 'utf8',
@@ -202,6 +202,29 @@ describe('the serial registry writer reconciles attested pins from published sli
     jobs([mpa, { ...mpa, id: 'other-job', url: source.url.replace(/[^/]+$/, '8otherpostingopaqueid') }]);
     expect(run('--apply')).toMatch(/Attested pin conflicts:\s+1/);
     expect(read()).toEqual({ [legacyKey]: legacy });
+  }, 60_000);
+
+  it.each([
+    { canton: '   ', conflict: 1 },
+    { canton: undefined, conflict: 1 },
+    { canton: ' be ', conflict: 0 },
+  ])('checks competing registry and slice routes with canton $canton', ({ canton, conflict }) => {
+    const competingPin = { canonicalSlug: mpa.slug, canton };
+    const registry = fixture({ 'id|example.test|other': competingPin });
+    registry.jobs([mpa]);
+    const slice = fixture();
+    slice.jobs([mpa, {
+      ...mpa,
+      id: 'other-job',
+      url: source.url.replace(/[^/]+$/, '8otherpostingopaqueid'),
+      canton,
+    }]);
+
+    for (const { run, read } of [registry, slice]) {
+      expect(run('--apply')).toContain(`Attested pin conflicts:          ${conflict}`);
+      expect(Object.hasOwn(read(), vitrea.key)).toBe(conflict === 0);
+      expect(read()[legacyKey]).toEqual(legacy);
+    }
   }, 60_000);
 });
 
