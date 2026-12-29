@@ -15,8 +15,6 @@ import {
   isSalaryStatsPath,
   buildSalaryStatsPath,
 } from '../build-plugins/salaryStatsData';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { renderSalaryStatsPage } from '../build-plugins/salaryStatsChCantonPages';
 import { SALARY_STATS_FACTOR_CODE } from '../build-plugins/salaryStatsData';
 import {
@@ -25,6 +23,7 @@ import {
   NATIONAL_MEDIAN_MONTHLY,
 } from '../build-plugins/shared/cantonSalaryIndex';
 import { lseSourceUrl, LSE_WAGES } from '../build-plugins/shared/lseWages';
+import { renderTicinoEmployers } from '../build-plugins/shared/ticinoEmployers';
 import { scenarioToInputs } from '../build-plugins/salaryHubScenarios';
 import { calculateSimulation } from '../services/calculationService';
 import { parsePath } from '../services/router';
@@ -280,9 +279,10 @@ describe('salaryStats — every salary figure is a BFS median', () => {
   });
 
   it('the Italian employers page quotes the generated Ticino medians', () => {
-    const source = readFileSync(resolve(__dirname, '..', 'build-plugins', 'staticPagesPlugin.ts'), 'utf8');
-    expect(source).not.toContain('Finanza e assicurazioni CHF 105.000');
-    expect(source).toContain('LSE_WAGES.regions.ticino.sectors');
+    const html = renderTicinoEmployers([], 'it', new Set()).join('\n');
+    const medians = Object.values(LSE_WAGES.regions.ticino.sectors);
+    expect(medians.length).toBeGreaterThan(5);
+    for (const { chf } of medians) expect(html).toContain(`${chf.toLocaleString('it-CH')}`);
   });
 });
 
