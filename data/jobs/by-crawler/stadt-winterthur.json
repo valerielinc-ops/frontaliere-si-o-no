@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stadt-winterthur",
-  "assembledAt": "2026-12-29T10:39:46.273Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-29T22:36:41.296Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "stadt-winterthur-8381",
@@ -19,7 +19,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:39:31.904Z",
+      "crawledAt": "2026-12-29T22:36:30.565Z",
       "title": "Praktiker:in Hotellerie-Hauswirtschaft EBA (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Praticante in Gestione Alberghiera EBA (Apprendistato 2027)",
@@ -112,7 +112,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:39:21.902Z",
+      "crawledAt": "2026-12-29T22:36:20.590Z",
       "title": "Fachfrau:mann Hotellerie-Hauswirtschaft EFZ (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Specialista in Gestione Alberghiera EFZ (Apprendistato 2027)",
@@ -204,7 +204,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:39:11.899Z",
+      "crawledAt": "2026-12-29T22:36:10.584Z",
       "title": "Fachfrau / Fachmann Betriebsunterhalt EFZ Hausdienst (Lehrstelle)",
       "titleByLocale": {
         "it": "Servizio Specialistico di Manutenzione Operativa EFZ Servizio Domiciliario (Apprendistato)",
@@ -296,7 +296,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:39:01.900Z",
+      "crawledAt": "2026-12-29T22:36:00.587Z",
       "title": "Küchenangestellte:r EBA (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "EBA per Impiegati di Cucina (Apprendistato 2027)",
@@ -389,7 +389,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:38:51.909Z",
+      "crawledAt": "2026-12-29T22:35:50.563Z",
       "title": "Köchin:Koch EFZ (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Chef: Chef EFZ (Apprendistato 2027)",
@@ -481,7 +481,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:38:41.885Z",
+      "crawledAt": "2026-12-29T22:35:40.562Z",
       "title": "Studienplatz Pflege HF",
       "titleByLocale": {
         "it": "Area studio Cura HF",
@@ -566,7 +566,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:38:31.898Z",
+      "crawledAt": "2026-12-29T22:35:30.590Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Tirocinio infermieristico (50-100%), limitato a 3-12 mesi, Adlergarten Retirement Center",
@@ -662,7 +662,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:38:21.904Z",
+      "crawledAt": "2026-12-29T22:35:20.579Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Rosental",
       "titleByLocale": {
         "it": "Tirocinio infermieristico (50-100%), limitato a 3-12 mesi, Rosental Senior Center",
@@ -758,10 +758,10 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:38:11.927Z",
+      "crawledAt": "2026-12-29T22:35:10.571Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Brühlgut",
       "titleByLocale": {
-        "it": "Assistenza agli stage (50 100 %), durata limitata per 3-12 mesi, Alterszentrum Brühlgut",
+        "it": "Praktikum Pflege (50-100 %), befristet per 3 bis 12 Monate, Alterszentrum Brühlgut",
         "en": "Internship care (50 100 %), limited duration for 3 to 12 months, Alterszentrum Brühlgut",
         "de": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Brühlgut",
         "fr": "Soins de stagiaire (50 100 %), durée limitée de 3 à 12 mois, Alterszentrum Brühlgut"
@@ -829,8 +829,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "retranslationAttempts": 2
+      "validThroughSource": "source"
     },
     {
       "id": "stadt-winterthur-7833",
@@ -848,7 +847,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:38:01.902Z",
+      "crawledAt": "2026-12-29T22:35:00.577Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Tirocinio infermieristico (50-100%), limitato a 3-12 mesi, Centro Anziani Oberi",
@@ -944,7 +943,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:37:51.926Z",
+      "crawledAt": "2026-12-29T22:34:50.587Z",
       "title": "(Senior) System Engineer 80-100%",
       "titleByLocale": {
         "it": "(Senior) System Ingegnere 80-100%",
@@ -1001,8 +1000,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "retranslationAttempts": 2
+      "validThroughSource": "source"
     },
     {
       "id": "stadt-winterthur-8649",
@@ -1020,7 +1018,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:37:41.913Z",
+      "crawledAt": "2026-12-29T22:34:40.570Z",
       "title": "Elektroinstallateur:in oder Netzelektriker:in Öffentliche Beleuchtung (80 % - 100 %)",
       "titleByLocale": {
         "it": "Elettricista o elettricista di rete Illuminazione pubblica (80% - 100%)",
@@ -1116,7 +1114,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:37:32.008Z",
+      "crawledAt": "2026-12-29T22:34:30.683Z",
       "title": "Leiter:in Rechnungswesen und Controlling Amt für Kultur (60 %)",
       "titleByLocale": {
         "it": "Capo dell'Ufficio Contabile e di Controllo per la Cultura (60%)",
@@ -1212,7 +1210,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:37:21.904Z",
+      "crawledAt": "2026-12-29T22:34:20.605Z",
       "title": "Strassenbaupraktiker:in EBA (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Professionista di Costruzione Stradale EBA (Apprendistato 2027)",
@@ -1305,7 +1303,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:37:11.902Z",
+      "crawledAt": "2026-12-29T22:34:10.577Z",
       "title": "Psychomotoriktherapeut:in Maurerschule (50-80%)",
       "titleByLocale": {
         "it": "terapeuta psicomotore: nella scuola di muratura (50-80%)",
@@ -1395,7 +1393,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:37:01.928Z",
+      "crawledAt": "2026-12-29T22:34:00.586Z",
       "title": "Praktikum Schulergänzende Betreuung Steinacker (85%)",
       "titleByLocale": {
         "it": "Stage con Steinacker (85%)",
@@ -1483,7 +1481,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:51.897Z",
+      "crawledAt": "2026-12-29T22:33:50.577Z",
       "title": "Polizist:in Sachbearbeiter:in Fahndung mit Option Dienstchef Stellvertreter:in (80 - 100 %)",
       "titleByLocale": {
         "it": "Agente di polizia ricercato con opzione Capo Vice del Servizio (80 - 100%)",
@@ -1572,7 +1570,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:41.892Z",
+      "crawledAt": "2026-12-29T22:33:40.568Z",
       "title": "Sachbearbeiter:in Fallführung Ergänzungsleistungen (80–100 %)",
       "titleByLocale": {
         "it": "Responsabile del processo: Benefici supplementari (80–100%)",
@@ -1661,7 +1659,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:31.922Z",
+      "crawledAt": "2026-12-29T22:33:30.599Z",
       "title": "Dipl. Pflegefachfrau/-mann HF/FH (80 %, befristet mit Option auf Festanstellung), Spitex",
       "titleByLocale": {
         "it": "Dipl. Infermieristico Specialista HF/FH (80%, temporaneo con opzione di lavoro permanente), Spitex",
@@ -1757,7 +1755,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:21.901Z",
+      "crawledAt": "2026-12-29T22:33:20.603Z",
       "title": "MitarbeiterIn Empfang (50%)",
       "titleByLocale": {
         "it": "Reception del personale (50%)",
@@ -1846,7 +1844,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:11.915Z",
+      "crawledAt": "2026-12-29T22:33:10.573Z",
       "title": "Buschauffeur:in 80 - 100%",
       "titleByLocale": {
         "it": "Autista di autobus: nell'80 - 100%",
@@ -1932,7 +1930,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:02.036Z",
+      "crawledAt": "2026-12-29T22:33:00.675Z",
       "title": "Fachfrau/-mann Gesundheit (50 - 70 %), Spitex",
       "titleByLocale": {
         "it": "Specialista sanitario (50 - 70%), Spitex",
@@ -2028,7 +2026,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:35:51.904Z",
+      "crawledAt": "2026-12-29T22:32:50.587Z",
       "title": "Sozialpädagog:in im Kinder- und Jugendheim Oberi",
       "titleByLocale": {
         "it": "Pedagogia sociale presso la Casa per Bambini e Giovani Oberi",
@@ -2121,7 +2119,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:35:41.916Z",
+      "crawledAt": "2026-12-29T22:32:40.573Z",
       "title": "Elektroinstallateur:in/Betriebselektriker:in, 80% - 100%",
       "titleByLocale": {
         "it": "Elettricista/Elettricista Operativo, 80% - 100%",
@@ -2217,7 +2215,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:35:32.024Z",
+      "crawledAt": "2026-12-29T22:32:30.681Z",
       "title": "Pflegekräfte für Personalpool (Stundenlohn, auf Abruf)",
       "titleByLocale": {
         "it": "Infermieri per il pool di personale (salario orario, di turno)",
@@ -2310,7 +2308,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:35:21.899Z",
+      "crawledAt": "2026-12-29T22:32:20.580Z",
       "title": "Praktikum Schulergänzende Betreuung Rebwiesen (70-85%)",
       "titleByLocale": {
         "it": "Scuola di tirocinio Rebwiesen (70-85%)",
@@ -2398,7 +2396,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:35:11.907Z",
+      "crawledAt": "2026-12-29T22:32:10.588Z",
       "title": "Praktikum Schulergänzende Betreuung Eichliacker (70-85%)",
       "titleByLocale": {
         "it": "Stage a scuola complementare Eichliacker (70-85%)",
@@ -2487,7 +2485,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:35:01.919Z",
+      "crawledAt": "2026-12-29T22:32:00.596Z",
       "title": "Polizist:in Bike Police (80- 100 %)",
       "titleByLocale": {
         "it": "Agente di polizia: Bike Police (80-100%)",
@@ -2572,7 +2570,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:34:51.890Z",
+      "crawledAt": "2026-12-29T22:31:50.586Z",
       "title": "Mitarbeiter:in Strassenunterhalt (80 - 100%)",
       "titleByLocale": {
         "it": "Collaboratore/trice Strassenunterhalt (80 - 100%)",
@@ -2657,7 +2655,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:34:41.902Z",
+      "crawledAt": "2026-12-29T22:31:40.593Z",
       "title": "Logopädin/Logopäde 50% Kleingruppenschule Primar per SJ 2027/28",
       "titleByLocale": {
         "it": "Speech-Pediatrician/Logopaedia 50% Small Group School Primary by SJ 2027/28",
@@ -2746,7 +2744,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:34:31.916Z",
+      "crawledAt": "2026-12-29T22:31:30.581Z",
       "title": "Schulische/-r Heilpädagogin/-e 80-95% Kleingruppenschule Primar per SJ 2027/28",
       "titleByLocale": {
         "it": "Scuola curativa pedagogue 80-95% piccola scuola di gruppo Primario di SJ 2027/28",
@@ -2835,7 +2833,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:34:21.903Z",
+      "crawledAt": "2026-12-29T22:31:20.582Z",
       "title": "Polizeiaspirant:in 100%",
       "titleByLocale": {
         "it": "Tirocinante di polizia: 100%",
@@ -2926,7 +2924,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:34:11.911Z",
+      "crawledAt": "2026-12-29T22:31:10.614Z",
       "title": "Kaufmännische:r Sachbearbeiter:in Berufsbeistandschaft (60 %)",
       "titleByLocale": {
         "it": "Impiegato commerciale Assistenza professionale (60%)",
@@ -3015,7 +3013,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:34:01.900Z",
+      "crawledAt": "2026-12-29T22:31:00.582Z",
       "title": "Co-Schulleitung Sekundarschule Wallrüti (100%)",
       "titleByLocale": {
         "it": "Gestione co-scuola Scuola secondaria di Wallrüti (100%)",
@@ -3105,7 +3103,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:33:51.920Z",
+      "crawledAt": "2026-12-29T22:30:50.575Z",
       "title": "Sachbearbeiter:in GIS (80%)",
       "titleByLocale": {
         "it": "Impiegato in GIS (80%)",
@@ -3194,7 +3192,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:33:41.890Z",
+      "crawledAt": "2026-12-29T22:30:40.581Z",
       "title": "Praktikant:in Rechtsdienst (60-100%) - befristet für 9 - 12 Monate",
       "titleByLocale": {
         "it": "Tirocinante nel Servizio Legale (60-100%) - a tempo determinato per 9 - 12 mesi",
@@ -3290,7 +3288,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:33:31.920Z",
+      "crawledAt": "2026-12-29T22:30:30.599Z",
       "title": "Praktikum Hauswirtschaft (100 %), befristet für 6-12 Monate, Alterszentrum Neumarkt",
       "titleByLocale": {
         "it": "Stage in pulizie (100%), periodo limitato per 6-12 mesi, Alterszentrum Neumarkt",
@@ -3380,7 +3378,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:33:22.017Z",
+      "crawledAt": "2026-12-29T22:30:20.688Z",
       "title": "Dipl. Pflegefachperson HF/FH (40 - 55 %), Alterszentrum Neumarkt",
       "titleByLocale": {
         "it": "Dipl. Infermieristica Specialista HF/FH (40 - 55%), Centro Anziani Neumarkt",
@@ -3467,7 +3465,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:33:11.904Z",
+      "crawledAt": "2026-12-29T22:30:10.584Z",
       "title": "Leiter:in Bereich Soziale Dienste (100 %)",
       "titleByLocale": {
         "it": "Capo dei Servizi Sociali (100%)",
@@ -3562,7 +3560,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:33:01.905Z",
+      "crawledAt": "2026-12-29T22:30:00.576Z",
       "title": "Stellvertretung Co-Schulleiter:in Primarschule Wyden (80 - 100 %)",
       "titleByLocale": {
         "it": "Vice Vice Assistente Preside della Wyden Primary School (80 - 100%)",
@@ -3650,7 +3648,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:32:51.908Z",
+      "crawledAt": "2026-12-29T22:29:50.568Z",
       "title": "Projektleiter/in Facility Management 80-100 %",
       "titleByLocale": {
         "it": "Responsabile di progetto Facility Management 80-100 %",
@@ -3739,7 +3737,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:32:41.894Z",
+      "crawledAt": "2026-12-29T22:29:40.578Z",
       "title": "Elektroinstallateur:in für temporäre Anschlüsse (100 %)",
       "titleByLocale": {
         "it": "Elettricista per collegamenti temporanei (100%)",
@@ -3835,7 +3833,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:32:31.923Z",
+      "crawledAt": "2026-12-29T22:29:30.582Z",
       "title": "Netzelektriker:in/Elektroinstallateur:in für Netzschaltungen (100 %)",
       "titleByLocale": {
         "it": "Elettricista di rete/Installatore elettrico per circuiti di alimentazione (100%)",
@@ -3931,7 +3929,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:32:21.901Z",
+      "crawledAt": "2026-12-29T22:29:20.584Z",
       "title": "Teamleiter:in Fahrdienst (100 %)",
       "titleByLocale": {
         "it": "Capo squadra: Servizio di guida (100%)",
@@ -4020,7 +4018,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:32:11.892Z",
+      "crawledAt": "2026-12-29T22:29:10.572Z",
       "title": "Automatiker/in EFZ (Lehrstelle 2027 MSW)",
       "titleByLocale": {
         "it": "Tecnico di automazione EFZ (Apprendistato 2027 MSW)",
@@ -4113,7 +4111,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:32:01.899Z",
+      "crawledAt": "2026-12-29T22:29:00.590Z",
       "title": "Elektroniker/in EFZ (Lehrstelle 2027 MSW)",
       "titleByLocale": {
         "it": "Tecnico Elettronico EFZ (Apprendistato 2027 MSW)",
@@ -4206,7 +4204,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:31:51.911Z",
+      "crawledAt": "2026-12-29T22:28:50.573Z",
       "title": "Polymechaniker/in EFZ (Lehrstelle 2027 MSW)",
       "titleByLocale": {
         "it": "Polimeccanista EFZ (Apprendistato 2027 MSW)",
@@ -4298,7 +4296,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:31:41.912Z",
+      "crawledAt": "2026-12-29T22:28:40.571Z",
       "title": "Co-Leitung Betreuung Maurerschule (70 - 90%)",
       "titleByLocale": {
         "it": "Co-direzione Mason School (70 - 90%)",
@@ -4387,7 +4385,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:31:31.892Z",
+      "crawledAt": "2026-12-29T22:28:30.561Z",
       "title": "Fachexpert:in zentrales Controlling (80-100%)",
       "titleByLocale": {
         "it": "Specialista nel controllo centrale (80-100%)",
@@ -4476,7 +4474,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:31:22.004Z",
+      "crawledAt": "2026-12-29T22:28:20.711Z",
       "title": "Pflegeassistent/-in (45 %), Alterszentrum Neumarkt",
       "titleByLocale": {
         "it": "Assistente di assistenza (45 %), Alterszentrum Neumarkt",
@@ -4552,7 +4550,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:31:11.905Z",
+      "crawledAt": "2026-12-29T22:28:10.572Z",
       "title": "Dienstchef:in Stellvertreter:in Einsatzgruppe Innendienst (80 - 100 %)",
       "titleByLocale": {
         "it": "Capo del Gruppo di Lavoro Deputato del Servizio Interno (80 - 100%)",
@@ -4648,7 +4646,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:31:02.010Z",
+      "crawledAt": "2026-12-29T22:28:00.694Z",
       "title": "Fachfrau/-mann Gesundheit (80 %, befristet), Spitex",
       "titleByLocale": {
         "it": "Specialista sanitario (80%, temporaneo), Spitex",
@@ -4744,7 +4742,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:30:51.891Z",
+      "crawledAt": "2026-12-29T22:27:50.582Z",
       "title": "Badangestellte:r Hallen- und Freibad Geiselweid (80 - 100% )",
       "titleByLocale": {
         "it": "Personale della piscina nella piscina coperta e esterna di Geiselweid (80 - 100%)",
@@ -4840,7 +4838,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:30:41.897Z",
+      "crawledAt": "2026-12-29T22:27:40.573Z",
       "title": "Dipl. Pflegefachperson HF/FH (50 %), Spitex",
       "titleByLocale": {
         "it": "Infermiera HF/FH (50 %), Spitex",
@@ -4925,7 +4923,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:30:31.894Z",
+      "crawledAt": "2026-12-29T22:27:30.615Z",
       "title": "Projektleiter/in Wärmenetz (80 - 100%)",
       "titleByLocale": {
         "it": "Project Manager Rete di Riscaldamento (80 - 100%)",
@@ -5020,7 +5018,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:30:21.926Z",
+      "crawledAt": "2026-12-29T22:27:20.607Z",
       "title": "Leiter:in Stadtrichteramt (80 - 100 %)",
       "titleByLocale": {
         "it": "Capo dell'Ufficio del Giudice Cittadino (80 - 100%)",
@@ -5116,7 +5114,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:30:11.907Z",
+      "crawledAt": "2026-12-29T22:27:10.569Z",
       "title": "Abteilungsleiter:in (Senior System Engineer) Network 100%",
       "titleByLocale": {
         "it": "Capo Dipartimento (Ingegnere di Sistema Senior) Rete 100%",
@@ -5201,7 +5199,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:30:01.920Z",
+      "crawledAt": "2026-12-29T22:27:00.591Z",
       "title": "Co-Gruppenleitung Schulergänzende Betreuung Grünmatt (69 % bis 94 %)",
       "titleByLocale": {
         "it": "Direzione del gruppo di coordinamento Controllo scolastico Grünmatt (69%-94%)",
@@ -5291,7 +5289,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:52.020Z",
+      "crawledAt": "2026-12-29T22:26:50.688Z",
       "title": "Leiter:in Wohngruppe (80-100 %), Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Responsabile Wohngruppe (80-100 %), Alterszentrum Adlergarten",
@@ -5380,7 +5378,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:41.903Z",
+      "crawledAt": "2026-12-29T22:26:40.573Z",
       "title": "Jurist:in (80 %)",
       "titleByLocale": {
         "it": "Avvocato (80%)",
@@ -5469,7 +5467,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:31.909Z",
+      "crawledAt": "2026-12-29T22:26:30.604Z",
       "title": "Praktikant:in Arbeitsagogik Textilatelier (80% - 100%)",
       "titleByLocale": {
         "it": "Tirocinio in Laboratorio Tessile di Pedagogia del Lavoro (80% - 100%)",
@@ -5558,7 +5556,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:21.913Z",
+      "crawledAt": "2026-12-29T22:26:20.580Z",
       "title": "2 Praktikant:innen Schulsozialarbeit / Sozialarbeiter:innen in Ausbildung 50 %",
       "titleByLocale": {
         "it": "2 tirocinanti in assistenza sociale scolastica / assistenti sociali in formazione 50%",
@@ -5647,7 +5645,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:11.956Z",
+      "crawledAt": "2026-12-29T22:26:10.582Z",
       "title": "Berufsbeiständin / Berufsbeistand (60 - 80 %)",
       "titleByLocale": {
         "it": "Assistenza professionale (60 - 80%)",
@@ -5736,7 +5734,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:01.933Z",
+      "crawledAt": "2026-12-29T22:26:00.597Z",
       "title": "Pflegeexperte:in (80 %) in der Praxis, Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Esperto infermieristico (80%) in attività, Adlergarten Senior Center",
@@ -5825,7 +5823,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:28:51.912Z",
+      "crawledAt": "2026-12-29T22:25:50.566Z",
       "title": "Fachfrau/-mann Gesundheit (90 %), Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Specialista sanitario (90%), Centro pensionato Adlergarten",
@@ -5921,7 +5919,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:28:41.917Z",
+      "crawledAt": "2026-12-29T22:25:40.596Z",
       "title": "Praktikum Küche (100 %), befristet 6 - 12 Monate, Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Cucina interna (100%), temporanea 6 - 12 mesi, centro età Oberi",
@@ -6017,7 +6015,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:28:31.913Z",
+      "crawledAt": "2026-12-29T22:25:30.561Z",
       "title": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut",
       "titleByLocale": {
         "it": "Dipl. Pflegefachfrau/-mann HF/FH, 50 - 70 %, temporaneo, Alterszentrum Brühlgut",
@@ -6101,7 +6099,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:28:22.029Z",
+      "crawledAt": "2026-12-29T22:25:20.703Z",
       "title": "Fachverantwortliche/-r Pflege (80 - 100 %), Alterszentrum Rosental",
       "titleByLocale": {
         "it": "Cura responsabile (80 - 100 %), età centro Rosental",
@@ -6190,7 +6188,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:28:11.908Z",
+      "crawledAt": "2026-12-29T22:25:10.580Z",
       "title": "Dipl. Pflegefachfrau/-mann HF / FH (80 %), Tagesdienst, Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Dipl. Infermieristica Specialista HF / FH (80%), servizio diurno, Centro Anziani Oberi",
@@ -6285,7 +6283,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:28:02.007Z",
+      "crawledAt": "2026-12-29T22:25:00.659Z",
       "title": "Dipl. Pflegefachfrau/-mann HF / FH (40 - 100 %), Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Dipl. Infermieristica Specialista HF / FH (40 - 100%), Oberi Senior Center",
@@ -6381,7 +6379,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:27:52.003Z",
+      "crawledAt": "2026-12-29T22:24:50.698Z",
       "title": "Leiter:in Wohngruppe (80 - 90%), Alterszentrum Rosental",
       "titleByLocale": {
         "it": "Responsabile Wohngruppe (80 - 90%), Alterszentrum Rosental",
@@ -6470,7 +6468,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:27:42.014Z",
+      "crawledAt": "2026-12-29T22:24:40.609Z",
       "title": "Leiter:in Wohngruppe (80 - 100 %), Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Responsabile Wohngruppe (80 - 100 %), Alterszentrum Oberi",
@@ -6559,7 +6557,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:27:31.927Z",
+      "crawledAt": "2026-12-29T22:24:30.603Z",
       "title": "Sachbearbeiter:in Sozialversicherungen (80 – 100%)",
       "titleByLocale": {
         "it": "Impiegato/a addetto/a alle assicurazioni sociali (80 – 100%)",
@@ -6647,7 +6645,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:27:21.935Z",
+      "crawledAt": "2026-12-29T22:24:20.661Z",
       "title": "Leiter:in Fachstelle SAP HR (80 %)",
       "titleByLocale": {
         "it": "Responsabile dell'Ufficio Specialista HR SAP (80%)",
@@ -6743,7 +6741,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:27:12.006Z",
+      "crawledAt": "2026-12-29T22:24:10.679Z",
       "title": "Gärtner:in Gartenunterhalt (100 %)",
       "titleByLocale": {
         "it": "Giardiniere/a per la manutenzione del giardino (100 %)",
@@ -6783,6 +6781,9 @@
       "validThrough": "2027-01-25T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
@@ -6794,9 +6795,6 @@
           "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
         ]
       },
-      "previousSlugs": [
-        "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
-      ],
       "firstSeenAt": "2026-12-23T22:12:24.185Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
