@@ -206,12 +206,18 @@ export function parseLwphrOpenJobs(html = '') {
  * 2026-12-22: a region written in prose counts, and the employer seat is used
  * only when the posting gives no workplace). See `extractLwphrClientArea`.
  */
-const LWPHR_LOCATION_LABEL_RE = /\b(?:luogo\s+di\s+lavoro|sede\s+di\s+lavoro|posto\s+di\s+lavoro|localit(?:a|à)\s+di\s+lavoro|arbeitsort|arbeitsplatz|standort|lieu\s+de\s+travail|work(?:ing)?\s+location|based\s+(?:in|at)|office\s+in)\b\s*[:\-–]?\s*(.*)$/iu;
-const LWPHR_OPERATIONAL_WORKSITE_RE = /\b(?:presso|per|nella|nello|nel|nella|nei|nelle|alla|allo|all[’']?interno)\s+(?:(?:la|il|una|un|della|dello|delle|dei|degli|del)\s+)?(?:(?:nostr[oaie]|propri[oaie]|su[oaie]|vostr[oaie]|loro)\s+)?(?:l[’']|dell[’'])?(?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+([^,;:\n]+?)(?=\s*(?:[,;:]|$))/iu;
-const LWPHR_CONTRACTED_WORKSITE_RE = /\b(?:nell|all)[’'](?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+([^,;:\n]+?)(?=\s*(?:[,;:]|$))/iu;
+// A PDF line can break inside the label itself («Sede di / lavoro: Lugano»), never across a blank line.
+const LWPHR_LABEL_GAP = '(?:[^\\S\\n]+|[^\\S\\n]*\\n[^\\S\\n]*)';
+const LWPHR_LOCATION_LABEL_RE = new RegExp(
+  String.raw`\b(?:luogo di lavoro|sede di lavoro|posto di lavoro|localit[aà] di lavoro|arbeitsort|arbeitsplatz|standort|lieu de travail|work(?:ing)? location|based (?:in|at)|office in)\b`
+    .replaceAll(' ', LWPHR_LABEL_GAP) + String.raw`[^\S\n]*[:\-–]?[^\S\n]*([^\n]*)(?=(?:\n([^\n]*))?)`,
+  'giu',
+);
+const LWPHR_OPERATIONAL_WORKSITE_RE = /\b(?:presso|per|nella|nello|nel|nella|nei|nelle|alla|allo|all[’']?interno)\s+(?:(?:la|il|una|un|della|dello|delle|dei|degli|del)\s+)?(?:(?:nostr[oaie]|propri[oaie]|su[oaie]|vostr[oaie]|loro)\s+)?(?:l[’']|dell[’'])?(?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+((?:\bSt\.|[^,;:.!?\n])+?)(?=\s*(?:[,;:.!?]|$))/iu;
+const LWPHR_CONTRACTED_WORKSITE_RE = /\b(?:nell|all)[’'](?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+((?:\bSt\.|[^,;:.!?\n])+?)(?=\s*(?:[,;:.!?]|$))/iu;
 const LWPHR_OPERATIONAL_MANDATE_RE = /\b(?:siamo\s+stati|ci\s+ha(?:nno)?|siamo)\s+incaricat\w*\b|\bsiamo\s+alla\s+ricerca\b/iu;
 const LWPHR_SEARCH_RE = new RegExp(`${LWPHR_OPERATIONAL_MANDATE_RE.source}|\\bricerchiamo\\b`, 'iu');
-const LWPHR_CLIENT_SEAT_RE = /\b(?:con\s+sede(?:\s+(?:principale|operativa))?|sit[oa]|(?:societ[aà]|azienda|banca|studio|fiduciaria)(?:\s+\p{L}+){0,3}?)\s+(?:a|ad|in|nel|nella)\s+([^,;:\n]{2,60})/giu;
+const LWPHR_CLIENT_SEAT_RE = /\b(?:con\s+sede(?:\s+(?:principale|operativa))?|sit[oa]|(?:societ[aà]|azienda|banca|studio|fiduciaria)(?:\s+\p{L}+){0,3}?)\s+(?:a|ad|in|nel|nella)\s+((?:\bSt\.|[^,;:.!?\n]){2,60})/giu;
 const LWPHR_RECRUITER_RE = /\bLWP\b|\bsiamo\s+un[ao'’]?|\bnostr[ao]\s+(?:agenzia|societ[aà]|azienda|studio)(?!\s+client)/giu;
 const LWPHR_CLIENT_INTRO_RE = /\bper\s+(?:conto\b|un[ao'’]?|(?:il\s+|la\s+)?nostr[oa]\b|(?:important|prestigios|primari|solid)\w+)|\bnostr[oaie]\s+client/iu;
 const LWPHR_SALES_AREA_RE = /\bconoscenza\s+del\s+territorio\s+(?:in\s+particolare?\s+)?((?:del\s+)?(?:luganese|mendrisiotto|locarnese|bellinzonese)\b)/iu;
@@ -222,6 +228,17 @@ function pdfParagraphs(pdfText = '') {
     .split(/\r?\n\s*\r?\n/)
     .map((paragraph) => paragraph.replace(/-\s*\r?\n\s*/g, '').replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+}
+
+/** The place a text starts with: what follows the full stop belongs to another sentence. */
+function firstSentence(text = '') {
+  return text.replace(/^[\s.:–-]+/u, '').match(/^(?:\bSt\.|[^.!?])*/u)[0].trim();
+}
+
+/** What the PDF writes after each workplace label: the rest of the line, else the next one. */
+function workplaceLabelValues(pdfText = '') {
+  return [...String(pdfText || '').replace(/\r\n?/g, '\n').matchAll(LWPHR_LOCATION_LABEL_RE)]
+    .map((match) => firstSentence(match[1]) || firstSentence(match[2] ?? ''));
 }
 
 /**
@@ -242,7 +259,7 @@ function isClientSeat(before = '') {
  * a workplace label never gets here, even when the label names no city.
  */
 function extractLwphrClientArea(pdfText = '') {
-  if (String(pdfText || '').split(/\r?\n/).some((line) => LWPHR_LOCATION_LABEL_RE.test(line))) return '';
+  if (workplaceLabelValues(pdfText).length > 0) return '';
   const paragraphs = pdfParagraphs(pdfText);
   for (const paragraph of paragraphs) {
     if (!LWPHR_SEARCH_RE.test(paragraph)) continue;
@@ -257,21 +274,13 @@ function extractLwphrClientArea(pdfText = '') {
   return '';
 }
 
-function extractLwphrLocationContext(title = '', pdfText = '') {
-  const contexts = [];
+/** The texts that can name the workplace, the most explicit first. */
+function extractLwphrLocationContexts(title = '', pdfText = '') {
+  const labelled = workplaceLabelValues(pdfText);
+  const hasExplicitWorksiteLabel = labelled.length > 0;
+  const contexts = labelled.filter(Boolean);
   const titleText = String(title || '').trim();
   if (titleText) contexts.push(titleText);
-
-  const lines = String(pdfText || '').split(/\r?\n/);
-  let hasExplicitWorksiteLabel = false;
-  for (let index = 0; index < lines.length; index += 1) {
-    const match = lines[index].match(LWPHR_LOCATION_LABEL_RE);
-    if (!match) continue;
-    hasExplicitWorksiteLabel = true;
-    const value = match[1].trim();
-    if (value) contexts.push(value);
-    else if (lines[index + 1]?.trim()) contexts.push(lines[index + 1].trim());
-  }
 
   // LWP PDFs sometimes state an operational worksite in narrative prose
   // (for example "Per la sede prestigiosa di St. Moritz, siamo stati
@@ -293,12 +302,15 @@ function extractLwphrLocationContext(title = '', pdfText = '') {
     if (rescueSwissCityFromText(value) && inferAnyCanton(value)) contexts.push(value);
   }
 
-  return contexts.join('\n');
+  return contexts;
 }
 
 export function inferLwphrLocation(title = '', pdfText = '') {
-  return cityOfContext(extractLwphrLocationContext(title, pdfText))
-    || cityOfContext(extractLwphrClientArea(pdfText));
+  for (const context of extractLwphrLocationContexts(title, pdfText)) {
+    const city = cityOfContext(context);
+    if (city) return city;
+  }
+  return cityOfContext(extractLwphrClientArea(pdfText));
 }
 
 function cityOfContext(locationContext = '') {
@@ -332,7 +344,7 @@ export function inferLwphrCanton(title = '', pdfText = '') {
   const location = inferLwphrLocation(title, pdfText);
   if (location) return inferAnyCanton(location);
 
-  return inferAnyCanton(extractLwphrLocationContext(title, pdfText));
+  return inferAnyCanton(extractLwphrLocationContexts(title, pdfText).join('\n'));
 }
 
 export function inferLwphrCategory(title = '', pdfText = '') {

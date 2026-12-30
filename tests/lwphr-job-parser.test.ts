@@ -174,4 +174,24 @@ describe('lwphr-job-parser', () => {
       'Il cliente ha sede nel Luganese. Sede di lavoro: Zürich.',
     )).toBe('Zürich');
   });
+
+  it.each([
+    ['Consulente Zurigo', 'Sede di lavoro: Basilea', 'Basilea'],
+    ['Consulente Lugano', 'Banca privata\nLuogo di lavoro\nBerna', 'Berna'],
+    ['', 'Sede di\nlavoro: Lugano\n\nBanca con sede a Zurigo ci ha incaricato di selezionare', 'Lugano'],
+    ['', 'Luogo di lavoro: da concordare\nSede di lavoro: Bellinzona', 'Bellinzona'],
+    ['Consulente Zurigo', 'Sede di lavoro: da concordare', 'Zurigo'],
+  ])('reads the workplace label before anything else: «%s» with %j', (title, pdfText, city) => {
+    expect(inferLwphrLocation(title, pdfText)).toBe(city);
+  });
+
+  it.each([
+    ['Banca con sede nel Canton Ticino. Il referente vive a Lugano. Ci ha incaricato di selezionare', ''],
+    ['Per la sede nel Canton Ticino. Il referente vive a Lugano. Siamo stati incaricati di selezionare', ''],
+    ['Sede di lavoro: Ticino. Il referente è a Lugano.', ''],
+    ['Banca con sede a St. Gallen. Ci ha incaricato di selezionare un contabile', 'St. Gallen'],
+    ['Per la sede prestigiosa di St. Moritz. Siamo stati incaricati di selezionare un contabile', 'St. Moritz'],
+  ])('never reads the place of another sentence: %s', (pdfText, city) => {
+    expect(inferLwphrLocation('', pdfText)).toBe(city);
+  });
 });
