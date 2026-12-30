@@ -1,21 +1,22 @@
 {
   "key": "efg-international",
   "label": "EFG",
-  "generatedAt": "2026-12-29T21:44:49.488Z",
+  "generatedAt": "2026-12-30T09:47:39.220Z",
   "total": 25,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 24,
-  "durationMs": 17388,
-  "avgDurationMs": 17388,
+  "durationMs": 24235,
+  "avgDurationMs": 24235,
   "durationHistory": [
-    17388
+    24235
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "efg-6518",
-      "slug": "private-banking-support-specialist-efg-geneve",
+      "slug": "private-banking-support-specialista-efg-international-ag-geneve",
       "company": "EFG International AG",
       "title": "Private Banking Support Specialist",
       "location": "Geneve",
@@ -118,11 +119,10 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.179Z",
+      "crawledAt": "2026-12-30T09:47:28.055Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "experienceLevel": "mid",
-      "needsRetranslation": true,
       "salaryMin": 85000,
       "salaryMax": 180500,
       "salarySource": "estimated",
@@ -131,21 +131,151 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T21:44:45.179Z",
+      "validThrough": "2027-03-30T09:47:28.055Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T21:44:45.179Z",
-      "_qualityScore": 96,
+      "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 25,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
+    {
+      "id": "efg-6643",
+      "slug": "addetto-al-servizio-clienti-gestore-patrimoniale-indipendente-efg-international-ag-zurich",
+      "company": "EFG International AG",
+      "title": "Client Service Officer - Independent Asset Manager",
+      "location": "Zurich",
+      "canton": "ZH",
+      "category": "admin",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-15T15:34:52+00:00",
+      "postedDate": "2026-12-15T15:34:52+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6643",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [],
+            "responsibilities": [
+              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
+              "Deliver high-quality client service through prompt and professional communication in meetings, by telephone and by email.",
+              "Coordinate account openings, closures and updates, including background searches and the collection of supporting documentation.",
+              "Prepare for and follow up on client meetings, including gathering and checking account documentation and statements.",
+              "Process and monitor authorised client instructions, including securities transactions, payments and foreign exchange transactions, in accordance with applicable procedures.",
+              "Perform administrative and organisational tasks, including supporting client reviews, following up on missing or pending documents.",
+              "Prepare marketing and client materials, including presentations, pitchbooks, investment proposals and portfolio reviews, as appropriate to the service provided.",
+              "Promote the use of paperless account services and e-banking.",
+              "Comply with the Code of Conduct and applicable internal regulations, including those relating to cross-border activities, anti-money laundering, clear and clean desk practices, and absence management."
+            ],
+            "requirements": [
+              "At least five years’ experience in a financial services firm.",
+              "Experience working with independent asset managers or multi-family offices is an advantage.",
+              "Strong German and English language skills; additional languages are an advantage.",
+              "Ability to work effectively under pressure, meet deadlines and accommodate flexible working hours.",
+              "Good understanding of financial instruments, including equities, bonds, investment funds, structured products and derivatives.",
+              "Experience in structuring credit requests for Lombard lending facilities."
+            ],
+            "benefits": [
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results",
+              "<strong>Passionate</strong>: Being committed and striving for excellence",
+              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
+              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
+            ],
+            "process": [],
+            "highlights": [
+              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
+              "Deliver high-quality client service through prompt and professional communication in meetings, by telephone and by email.",
+              "Coordinate account openings, closures and updates, including background searches and the collection of supporting documentation.",
+              "At least five years’ experience in a financial services firm.",
+              "Experience working with independent asset managers or multi-family offices is an advantage.",
+              "Strong German and English language skills; additional languages are an advantage.",
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results"
+            ],
+            "keywords": [
+              "At least five years’ experience in a financial services firm.",
+              "Experience working with independent asset managers or multi-family offices is an advantage.",
+              "Strong German and English language skills",
+              "Ability to work effectively under pressure",
+              "Good understanding of financial instruments",
+              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
+              "Deliver high-quality client service through prompt and professional communication in meetings",
+              "Coordinate account openings",
+              "Prepare for and follow up on client meetings"
+            ],
+            "sections": [
+              {
+                "id": "company",
+                "heading": "Our Company",
+                "paragraphs": [
+                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
+                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
+                ],
+                "bullets": []
+              },
+              {
+                "id": "company",
+                "heading": "Our Purpose and Mission",
+                "paragraphs": [
+                  "Empowering entrepreneurial minds to create value – today and for the future.",
+                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.<br><br><strong>Job description</strong>",
+                  "We are looking for a Client Service Officer to support our Independent Asset Manager (IAM) Client Relationship Officers in servicing the client relationships of independent financial intermediaries and asset managers."
+                ],
+                "bullets": []
+              }
+            ],
+            "readingMinutes": 3
+          }
+        }
+      },
+      "crawledAt": "2026-12-30T09:47:28.101Z",
+      "addressLocality": "Zurich",
+      "addressCountry": "CH",
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "addressRegion": "ZH",
+      "employmentType": "FULL_TIME",
+      "postalCode": "8001",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "EFG International AG",
+        "streetAddress": "Bleicherweg 8",
+        "postalCode": "8001",
+        "addressLocality": "Zurich",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-10-31T20:48:45.577Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Bleicherweg 8",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-16T09:47:28.101Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T01:50:03.050Z",
+      "experienceLevel": "mid",
+      "_qualityScore": 100,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
     {
       "id": "efg-6613",
       "slug": "learning-development-specialista-efg-international-ag-lugano",
@@ -232,7 +362,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.223Z",
+      "crawledAt": "2026-12-30T09:47:28.100Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 49500,
@@ -243,7 +373,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:44:45.223Z",
+      "validThrough": "2027-02-25T09:47:28.100Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
@@ -356,7 +486,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.220Z",
+      "crawledAt": "2026-12-30T09:47:28.098Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 115500,
@@ -367,7 +497,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:44:45.220Z",
+      "validThrough": "2027-03-02T09:47:28.098Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.654Z",
       "experienceLevel": "senior",
@@ -416,7 +546,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.218Z",
+      "crawledAt": "2026-12-30T09:47:28.096Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 97500,
@@ -427,7 +557,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:44:45.218Z",
+      "validThrough": "2027-02-19T09:47:28.096Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:19:37.019Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
@@ -477,7 +607,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.217Z",
+      "crawledAt": "2026-12-30T09:47:28.094Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -488,7 +618,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:44:45.217Z",
+      "validThrough": "2027-02-04T09:47:28.094Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560",
@@ -538,7 +668,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.215Z",
+      "crawledAt": "2026-12-30T09:47:28.093Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 106000,
@@ -560,7 +690,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:44:45.215Z",
+      "validThrough": "2027-01-29T09:47:28.093Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -610,7 +740,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.213Z",
+      "crawledAt": "2026-12-30T09:47:28.091Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 141500,
@@ -621,7 +751,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:44:45.213Z",
+      "validThrough": "2027-02-02T09:47:28.091Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549",
@@ -671,7 +801,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.211Z",
+      "crawledAt": "2026-12-30T09:47:28.089Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 85000,
@@ -682,7 +812,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:44:45.211Z",
+      "validThrough": "2027-02-02T09:47:28.089Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548",
@@ -732,7 +862,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.209Z",
+      "crawledAt": "2026-12-30T09:47:28.087Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -743,7 +873,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:44:45.209Z",
+      "validThrough": "2027-02-12T09:47:28.087Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.873Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
@@ -793,7 +923,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.208Z",
+      "crawledAt": "2026-12-30T09:47:28.085Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -804,7 +934,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:44:45.208Z",
+      "validThrough": "2027-02-12T09:47:28.085Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515",
@@ -854,7 +984,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.207Z",
+      "crawledAt": "2026-12-30T09:47:28.084Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -865,7 +995,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:44:45.207Z",
+      "validThrough": "2027-02-25T09:47:28.084Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
@@ -912,7 +1042,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.205Z",
+      "crawledAt": "2026-12-30T09:47:28.082Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-09-14T14:56:06+00:00",
@@ -928,7 +1058,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:44:45.205Z",
+      "validThrough": "2027-01-29T09:47:28.082Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "_qualityScore": 99,
@@ -1055,7 +1185,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.203Z",
+      "crawledAt": "2026-12-30T09:47:28.080Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-09-16T14:22:35+00:00",
@@ -1071,7 +1201,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:44:45.203Z",
+      "validThrough": "2027-01-29T09:47:28.080Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -1183,7 +1313,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.198Z",
+      "crawledAt": "2026-12-30T09:47:28.074Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 176500,
@@ -1205,7 +1335,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T21:44:45.198Z",
+      "validThrough": "2027-03-03T09:47:28.074Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "experienceLevel": "senior",
@@ -1254,7 +1384,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.196Z",
+      "crawledAt": "2026-12-30T09:47:28.073Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -1265,7 +1395,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:44:45.196Z",
+      "validThrough": "2027-02-22T09:47:28.073Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:47.178Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
@@ -1382,7 +1512,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.195Z",
+      "crawledAt": "2026-12-30T09:47:28.071Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-01-19T13:28:38+00:00",
@@ -1399,7 +1529,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:44:45.195Z",
+      "validThrough": "2027-01-29T09:47:28.071Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -1444,7 +1574,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.194Z",
+      "crawledAt": "2026-12-30T09:47:28.069Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-07-20T07:37:07+00:00",
@@ -1461,7 +1591,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:44:45.194Z",
+      "validThrough": "2027-01-29T09:47:28.069Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 97,
@@ -1579,7 +1709,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.191Z",
+      "crawledAt": "2026-12-30T09:47:28.066Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "sourceLang": "en",
@@ -1607,7 +1737,7 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:44:45.191Z",
+      "validThrough": "2027-01-29T09:47:28.066Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "_qualityScore": 100,
@@ -1716,7 +1846,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.189Z",
+      "crawledAt": "2026-12-30T09:47:28.064Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 106000,
@@ -1738,141 +1868,10 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:44:45.189Z",
+      "validThrough": "2027-03-19T09:47:28.064Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:04:49.546Z",
       "experienceLevel": "senior",
-      "_qualityScore": 100,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 25,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6643",
-      "slug": "addetto-al-servizio-clienti-gestore-patrimoniale-indipendente-efg-international-ag-zurich",
-      "company": "EFG International AG",
-      "title": "Client Service Officer - Independent Asset Manager",
-      "location": "Zurich",
-      "canton": "ZH",
-      "category": "admin",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-15T15:34:52+00:00",
-      "postedDate": "2026-12-15T15:34:52+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6643",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [],
-            "responsibilities": [
-              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
-              "Deliver high-quality client service through prompt and professional communication in meetings, by telephone and by email.",
-              "Coordinate account openings, closures and updates, including background searches and the collection of supporting documentation.",
-              "Prepare for and follow up on client meetings, including gathering and checking account documentation and statements.",
-              "Process and monitor authorised client instructions, including securities transactions, payments and foreign exchange transactions, in accordance with applicable procedures.",
-              "Perform administrative and organisational tasks, including supporting client reviews, following up on missing or pending documents.",
-              "Prepare marketing and client materials, including presentations, pitchbooks, investment proposals and portfolio reviews, as appropriate to the service provided.",
-              "Promote the use of paperless account services and e-banking.",
-              "Comply with the Code of Conduct and applicable internal regulations, including those relating to cross-border activities, anti-money laundering, clear and clean desk practices, and absence management."
-            ],
-            "requirements": [
-              "At least five years’ experience in a financial services firm.",
-              "Experience working with independent asset managers or multi-family offices is an advantage.",
-              "Strong German and English language skills; additional languages are an advantage.",
-              "Ability to work effectively under pressure, meet deadlines and accommodate flexible working hours.",
-              "Good understanding of financial instruments, including equities, bonds, investment funds, structured products and derivatives.",
-              "Experience in structuring credit requests for Lombard lending facilities."
-            ],
-            "benefits": [
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results",
-              "<strong>Passionate</strong>: Being committed and striving for excellence",
-              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
-              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
-            ],
-            "process": [],
-            "highlights": [
-              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
-              "Deliver high-quality client service through prompt and professional communication in meetings, by telephone and by email.",
-              "Coordinate account openings, closures and updates, including background searches and the collection of supporting documentation.",
-              "At least five years’ experience in a financial services firm.",
-              "Experience working with independent asset managers or multi-family offices is an advantage.",
-              "Strong German and English language skills; additional languages are an advantage.",
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results"
-            ],
-            "keywords": [
-              "At least five years’ experience in a financial services firm.",
-              "Experience working with independent asset managers or multi-family offices is an advantage.",
-              "Strong German and English language skills",
-              "Ability to work effectively under pressure",
-              "Good understanding of financial instruments",
-              "Support IAM Client Relationship Officers (CROs) in their day-to-day activities.",
-              "Deliver high-quality client service through prompt and professional communication in meetings",
-              "Coordinate account openings",
-              "Prepare for and follow up on client meetings"
-            ],
-            "sections": [
-              {
-                "id": "company",
-                "heading": "Our Company",
-                "paragraphs": [
-                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
-                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
-                ],
-                "bullets": []
-              },
-              {
-                "id": "company",
-                "heading": "Our Purpose and Mission",
-                "paragraphs": [
-                  "Empowering entrepreneurial minds to create value – today and for the future.",
-                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.<br><br><strong>Job description</strong>",
-                  "We are looking for a Client Service Officer to support our Independent Asset Manager (IAM) Client Relationship Officers in servicing the client relationships of independent financial intermediaries and asset managers."
-                ],
-                "bullets": []
-              }
-            ],
-            "readingMinutes": 3
-          }
-        }
-      },
-      "crawledAt": "2026-12-29T21:44:45.186Z",
-      "addressLocality": "Zurich",
-      "addressCountry": "CH",
-      "salaryMin": 76000,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "addressRegion": "ZH",
-      "employmentType": "FULL_TIME",
-      "postalCode": "8001",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "EFG International AG",
-        "streetAddress": "Bleicherweg 8",
-        "postalCode": "8001",
-        "addressLocality": "Zurich",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-10-31T20:48:45.577Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Bleicherweg 8",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:44:45.186Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:50:03.050Z",
-      "experienceLevel": "mid",
       "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1918,7 +1917,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.184Z",
+      "crawledAt": "2026-12-30T09:47:28.061Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "experienceLevel": "intern",
@@ -1930,7 +1929,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:44:45.184Z",
+      "validThrough": "2027-02-02T09:47:28.061Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-10T21:30:00.911Z",
       "_qualityScore": 99,
@@ -1978,7 +1977,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-29T21:44:45.181Z",
+      "crawledAt": "2026-12-30T09:47:28.060Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 76000,
@@ -2000,7 +1999,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T21:44:45.181Z",
+      "validThrough": "2027-03-24T09:47:28.060Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T13:45:08.842Z",
       "_qualityScore": 99,
@@ -2206,5 +2205,5 @@
       }
     }
   ],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }
