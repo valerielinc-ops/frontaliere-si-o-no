@@ -476,7 +476,7 @@ describe('meaning check in the article loop', () => {
   });
 
   it('writing and reviewing are counted together against one ceiling', async () => {
-    expect(MAX_MODEL_CALLS).toBe(36); // three articles, 4 rounds plus 2 for a near miss, written and reviewed
+    expect(MAX_MODEL_CALLS).toBe(24);
     const reviewer = fakeReviewer(source, { claim: () => ({ verdetto: 'non sostenuta', citazione: '', correzione: 'no' }) });
     const generate = vi.fn(async () => raw);
     const failure = await run(reviewer.verify, generate, { maxModelCalls: 5 }).catch((e: Error) => e);
@@ -590,6 +590,15 @@ describe('article selection, correction rounds and fall-through', () => {
     await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, verify,
       generate: async (_m: unknown, meta: { slug: string }) => { calls.push(meta.slug); value += 1; return meta.slug === 'alfa' ? inventedAs(value) : raw; } });
     expect(calls).toEqual([...Array(6).fill('alfa'), 'beta']);
+    // the ceiling of model calls does not move: with four left at most one more round starts, and none below
+    calls.length = 0;
+    const tight = { candidates: candidates.slice(0, 1), recent: new Set(), day: '2026-12-16', fetchSource, verify,
+      generate: async (_m: unknown, meta: { slug: string }) => { calls.push(meta.slug); value += 1; return inventedAs(value); } };
+    await buildArticleScript({ ...tight, maxModelCalls: 8 }).catch((e) => e);
+    expect(calls).toHaveLength(5);
+    calls.length = 0;
+    await buildArticleScript({ ...tight, maxModelCalls: 7 }).catch((e) => e);
+    expect(calls).toHaveLength(4);
   });
 
   it('stops after 3 articles and raises an error: nothing unverified is ever returned', async () => {

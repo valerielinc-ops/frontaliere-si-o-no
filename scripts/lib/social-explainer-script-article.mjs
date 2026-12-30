@@ -55,6 +55,8 @@ export const MAX_ARTICLES = 3;
 export const MAX_CORRECTION_ROUNDS = 3;
 /** More rounds, after the ordinary ones, for a script that is almost there and still improving (see writeScriptForArticle). */
 export const NEAR_MISS_ROUNDS = 2;
+/** Calls a near-miss round must find left: its own two, and the two of a rewrite for the measured duration. */
+const NEAR_MISS_CALLS_LEFT = 4;
 /** A reviewer reply that is not valid JSON is asked for once more, then the video is not produced. */
 export const MAX_REVIEW_RETRIES = 1;
 /**
@@ -62,7 +64,7 @@ export const MAX_REVIEW_RETRIES = 1;
  * articles × four drafts, each followed by one review. A retry of an invalid
  * review reply counts too.
  */
-export const MAX_MODEL_CALLS = MAX_ARTICLES * (MAX_CORRECTION_ROUNDS + NEAR_MISS_ROUNDS + 1) * 2;
+export const MAX_MODEL_CALLS = MAX_ARTICLES * (MAX_CORRECTION_ROUNDS + 1) * 2;
 /**
  * The model sees at most this many characters of the article: the free models refuse prompts above ~8000 tokens, and a
  * correction round adds the previous answer and its errors to the first prompt (8296–8306 tokens with 11.000, 2026-12-22).
@@ -711,7 +713,7 @@ export async function reviewMeaning({ wordRange = null, script, source, hooks, h
 /**
  * Write and validate the script of ONE article: first draft plus up to
  * `maxCorrections` corrections, and `nearMissRounds` more while at most MAX_PATCH_SCENES errors are left
- * and each answer changes them. Never throws for a rejected script.
+ * and each answer changes them, within the same ceiling of model calls. Never throws for a rejected script.
  *
  * A Search Console query that two answers in a row could not fit in the spoken question (`search.keyword`) gives way
  * to the question itself, as a query too long for the hook already does; `search` is changed for the rest of the run.
@@ -735,7 +737,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
   const today = when?.today ?? null;
   const publishedAt = when?.publishedAt ?? null;
   for (let round = 0; round <= maxCorrections + nearMissRounds; round += 1) {
-    if (round > maxCorrections && !nearMiss) break;
+    if (round > maxCorrections && !(nearMiss && budget.max - budget.used >= NEAR_MISS_CALLS_LEFT)) break;
     const messages = buildArticleMessages({ prompt, source, previous, errors, when, patchScenes, search });
     let raw;
     budget.take(`copione di ${pick.slug}`);
