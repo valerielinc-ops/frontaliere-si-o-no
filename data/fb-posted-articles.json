@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "ddl-caregiver-frontalieri-ticino-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/ddl-caregiver-frontalieri-ticino-2026/",
-      "ts": "2026-05-08T11:29:15.059Z",
-      "seed": true
-    },
-    {
-      "id": "simona-waltert-ticino-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/simona-waltert-ticino-frontalieri/",
-      "ts": "2026-05-08T11:42:04.197Z",
-      "seed": true
-    },
-    {
-      "id": "bonnie-tyler-coma-farmacologico-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/bonnie-tyler-coma-farmacologico-2026/",
-      "ts": "2026-05-08T12:02:49.009Z",
-      "seed": true
-    },
-    {
-      "id": "nuovo-accordo-immobili-frontalieri-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/nuovo-accordo-immobili-frontalieri-2026/",
-      "ts": "2026-05-08T12:19:54.472Z",
-      "seed": true
-    },
-    {
       "id": "nuova-riforma-avs-2024-frontalieri",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/nuova-riforma-avs-2024-frontalieri/",
       "ts": "2026-05-08T12:38:56.147Z",
@@ -7573,6 +7549,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
       "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "valtournenche-vallese-requisiti",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/valtournenche-vallese-requisiti/",
+      "ts": "2026-12-30T02:00:30.439Z",
+      "fbPostId": "951226518080080_122135336031272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "mantello-grigioni-regime",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/mantello-grigioni-regime/",
+      "ts": "2026-12-30T02:00:35.658Z",
+      "fbPostId": "951226518080080_122135336055272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "udc-interpella-governo-aggressioni",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/udc-interpella-governo-aggressioni/",
+      "ts": "2026-12-30T02:00:42.296Z",
+      "fbPostId": "951226518080080_122135336097272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "svizzeri-difesa-contante",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/svizzeri-difesa-contante/",
+      "ts": "2026-12-30T02:00:47.564Z",
+      "fbPostId": "951226518080080_122135336127272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
     }
   ]
 }
