@@ -56,7 +56,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen"
@@ -136,7 +135,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
@@ -864,7 +862,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -936,7 +933,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -1091,7 +1087,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "caissiere-c1-rdc-sierre-coople-com-ch"
@@ -1856,7 +1851,7 @@
       "id": "coople-com-7af916dc88f8",
       "slug": "link-hidden-sembrancher-coople-com-ch-2",
       "slugByLocale": {
-        "fr": "link-hidden-sembrancher-coople-com-ch",
+        "fr": "link-hidden-sembrancher-coople-com-ch-7bxzv6",
         "it": "link-hidden-sembrancher-coople-com-ch-2",
         "en": "link-hidden-sembrancher-coople-com-ch-2",
         "de": "link-hidden-sembrancher-coople-com-ch-2"
@@ -1922,7 +1917,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.331Z"
+      "firstSeenAt": "2026-12-30T10:15:15.331Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "link-hidden-sembrancher-coople-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "link-hidden-sembrancher-coople-com-ch"
+      ]
     },
     {
       "id": "coople-com-c3a2a322123d",
