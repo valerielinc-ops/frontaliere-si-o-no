@@ -1,7 +1,7 @@
 {
   "key": "scandit",
   "label": "Scandit AG",
-  "generatedAt": "2026-12-30T10:24:53.603Z",
+  "generatedAt": "2026-12-30T22:06:29.514Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 10436,
-  "avgDurationMs": 10436,
+  "unchangedCount": 0,
+  "durationMs": 10430,
+  "avgDurationMs": 10430,
   "durationHistory": [
-    10436
+    10430
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "scandit-1ff3bd6dc0de",
       "slug": "senior-backend-engineer-python-piattaforma-di-visione-artificiale-scandit-ag-zurich",
@@ -38,7 +36,7 @@
       "url": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "source": "Scandit AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:24:42.708Z",
+      "crawledAt": "2026-12-30T22:06:18.669Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -54,6 +52,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "firstSeenAt": "2026-12-02T15:30:14.961Z",
+      "needsRetranslation": true,
       "salaryMin": 138000,
       "salaryMax": 202000,
       "salarySource": "estimated",
@@ -61,7 +60,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:24:42.708Z",
+      "validThrough": "2027-03-02T22:06:18.669Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -72,5 +71,7 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
