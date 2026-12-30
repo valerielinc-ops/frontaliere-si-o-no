@@ -22,6 +22,14 @@ const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 type Locale = (typeof LOCALES)[number];
 const SEPARATOR: Record<Locale, string> = { it: '.', en: ',', de: '.', fr: ' ' };
 
+/**
+ * Exchange rate of the printed net figures. DEFAULT_INPUTS carries the rate of
+ * the day, refreshed by a bot every afternoon: recomputing with it turned these
+ * tests red with the franc at 1.0859, while the texts state 1.08 themselves.
+ */
+const PRINTED_FX = 1.08;
+const PRINTED_INPUTS = { ...DEFAULT_INPUTS, customExchangeRate: PRINTED_FX };
+
 const ticino = LSE_WAGES.regions.ticino;
 const sector = (code: string) => ticino.sectors[code].chf;
 const position = (code: string) => ticino.positions[code].chf;
@@ -145,7 +153,7 @@ describe('fasce salariali nelle pagine generate', () => {
 
 describe('«quanto guadagna in media un frontaliere»', () => {
   const gross = ticino.total * 12;
-  const yearly = (type: 'NEW' | 'OLD') => Math.round(calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: gross, frontierWorkerType: type, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026 }).itResident.netIncomeAnnual / 1000) * 1000;
+  const yearly = (type: 'NEW' | 'OLD') => Math.round(calculateSimulation({ ...PRINTED_INPUTS, annualIncomeCHF: gross, frontierWorkerType: type, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026 }).itResident.netIncomeAnnual / 1000) * 1000;
 
   it('mediana UST e netti del calcolatore, in quattro lingue', () => {
     const article = readFileSync('packages/articles/content/seo/seo-blog-3.ts', 'utf8');
@@ -205,7 +213,7 @@ describe('concorsi cantonali, pagina pilastro e hub', () => {
 
 describe('pagine hub: le cifre nel testo stampato, in quattro lingue', () => {
   const HUBS = ['jobs', 'sectors', 'companies', 'articles'] as const;
-  const net = (gross: number) => Math.round(calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: gross, frontierWorkerType: 'NEW', expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026 }).itResident.netIncomeAnnual / 100) * 100;
+  const net = (gross: number) => Math.round(calculateSimulation({ ...PRINTED_INPUTS, annualIncomeCHF: gross, frontierWorkerType: 'NEW', expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026 }).itResident.netIncomeAnnual / 100) * 100;
   /** Ticino figures of the UST survey, and the calculator profiles with their gross salaries. */
   const pay = [ticino.total, ...Object.values(ticino.sectors).map((c) => c.chf), ...Object.values(ticino.positions).map((c) => c.chf), 60000, net(60000), 80000, net(80000)];
   /** Published recognition fees (SERI, Swiss Red Cross, MEBEKO), December 2026. */
@@ -232,6 +240,10 @@ describe('pagine hub: le cifre nel testo stampato, in quattro lingue', () => {
       expect(a, q).not.toMatch(/EUR|€/);
     }
     expect(salary.flatMap((f) => money(f.a))).toContain(ticino.total);
+    // An answer that prints a net amount says at which rate it was computed.
+    const withNet = salary.filter((f) => money(f.a).includes(net(60000)));
+    expect(withNet.length).toBeGreaterThan(0);
+    for (const { q, a } of withNet) expect(a, q).toContain(`${PRINTED_FX.toFixed(2).replace('.', locale === 'en' ? '.' : ',')} euro`);
   });
 
   it.each(LOCALES)('%s: nessun altro importo senza fonte in metodo, FAQ e chiusura', (locale) => {
