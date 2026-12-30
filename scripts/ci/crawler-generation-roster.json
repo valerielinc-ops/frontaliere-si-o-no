@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 812,
+  "crawlerCount": 816,
   "groups": {
     "10": [
       "atec-personal",
@@ -478,6 +478,7 @@
       "rittmeyer-ag",
       "saint-gobain-weber-isover",
       "scandit",
+      "skybris-ch",
       "spital-davos",
       "spital-thusis",
       "stadt-zuerich",
@@ -577,6 +578,7 @@
       "galenica",
       "globus",
       "grischapersonal",
+      "habisreutinger-swiss",
       "helvetia",
       "ikea",
       "kanton-gr",
@@ -610,6 +612,7 @@
       "efg-international",
       "energy-vault",
       "felfel",
+      "flexsis-ch-6",
       "galliker",
       "helsinn",
       "hib-broye",
@@ -659,6 +662,7 @@
       "kanton-basel-landschaft",
       "klinik-im-hasel",
       "medimeo",
+      "moreno-placements-ch",
       "nant",
       "opacc-software-ag",
       "parmag",
@@ -1132,6 +1136,7 @@
     "fisba": "data/jobs/by-crawler/fisba.json",
     "fixit-ch": "data/jobs/by-crawler/fixit-ch.json",
     "flexsis-ch": "data/jobs/by-crawler/flexsis-ch.json",
+    "flexsis-ch-6": "data/jobs/by-crawler/flexsis-ch-6.json",
     "flury-stiftung": "data/jobs/by-crawler/flury-stiftung.json",
     "fmi": "data/jobs/by-crawler/fmi.json",
     "fnz": "data/jobs/by-crawler/fnz.json",
@@ -1185,6 +1190,7 @@
     "gzo-wetzikon": "data/jobs/by-crawler/gzo-wetzikon.json",
     "h-ju-hopital-du-jura": "data/jobs/by-crawler/h-ju-hopital-du-jura.json",
     "h2r-ch": "data/jobs/by-crawler/h2r-ch.json",
+    "habisreutinger-swiss": "data/jobs/by-crawler/habisreutinger-swiss.json",
     "haeny-com": "data/jobs/by-crawler/haeny-com.json",
     "hamilton-bonaduz-ag": "data/jobs/by-crawler/hamilton-bonaduz-ag.json",
     "hanseisenring": "data/jobs/by-crawler/hanseisenring.json",
@@ -1365,6 +1371,7 @@
     "moncucco": "data/jobs/by-crawler/moncucco.json",
     "monnin-ch": "data/jobs/by-crawler/monnin-ch.json",
     "monte-tamaro": "data/jobs/by-crawler/monte-tamaro.json",
+    "moreno-placements-ch": "data/jobs/by-crawler/moreno-placements-ch.json",
     "mountains-ch": "data/jobs/by-crawler/mountains-ch.json",
     "mpa-praxisstellen-ch": "data/jobs/by-crawler/mpa-praxisstellen-ch.json",
     "msc-cargo": "data/jobs/by-crawler/msc-cargo.json",
@@ -1516,6 +1523,7 @@
     "sintio-ch": "data/jobs/by-crawler/sintio-ch.json",
     "six-group": "data/jobs/by-crawler/six-group.json",
     "skan-com": "data/jobs/by-crawler/skan-com.json",
+    "skybris-ch": "data/jobs/by-crawler/skybris-ch.json",
     "skyguide-sa": "data/jobs/by-crawler/skyguide-sa.json",
     "smg-swiss-marketplace-group": "data/jobs/by-crawler/smg-swiss-marketplace-group.json",
     "sobi": "data/jobs/by-crawler/sobi.json",
@@ -1680,5 +1688,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:fdf45983ebd25aa478e0fbdefc44bf50dd23cef01ac4ab39f32f30f9d634d673"
+  "digest": "sha256:21a175cb8b155526df9c9c4d5159c10aea90d25bdf3e25e2b67e8930f6525287"
 }
