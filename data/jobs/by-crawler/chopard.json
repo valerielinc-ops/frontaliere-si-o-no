@@ -1,78 +1,8 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-29T21:11:51.117Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T09:12:23.581Z",
+  "runId": "179862127129977021",
   "jobs": [
-    {
-      "id": "chopard-cc64eb02f9cf",
-      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
-      "slugByLocale": {
-        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
-        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
-        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
-        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Constructeur Mouvements (H/F/D)",
-      "titleByLocale": {
-        "it": "Constructeur Mouvements (f/m/d)",
-        "en": "Manufacturer Movements (M/F/D)",
-        "de": "Hersteller Uhrwerke (M/W/D)",
-        "fr": "Constructeur Mouvements (H/F/D)"
-      },
-      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
-      "descriptionByLocale": {
-        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
-        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
-        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
-        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.813Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "jobReqId": "2644",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-07T09:23:31.807Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:11:37.813Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "chopard-cbc25eff9178",
       "slug": "assistente-esecutivo-di-comunicazione-m-f-chopard-meyrin",
@@ -104,7 +34,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.813Z",
+      "crawledAt": "2026-12-30T09:12:07.459Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -160,91 +90,77 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:11:37.813Z",
+      "validThrough": "2027-01-29T09:12:07.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-80b28dd23a0d",
-      "slug": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
+      "id": "chopard-cc64eb02f9cf",
+      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
       "slugByLocale": {
-        "it": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
-        "en": "apprentice-clothes-machine-cfc-watchmaker-polishing-machines-chopard-meyrin",
-        "de": "auszubildende-bekleidungsmaschine-cfc-uhrmacher-poliermaschinen-chopard-meyrin",
-        "fr": "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
+        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
+        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
+        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)",
+      "title": "Constructeur Mouvements (H/F/D)",
       "titleByLocale": {
-        "it": "Apprentice Clothes machine CFC Watchmaker (macchine di lucidatura)",
-        "en": "Apprentice Clothes machine CFC Watchmaker (polishing machines)",
-        "de": "Auszubildende Bekleidungsmaschine CFC Uhrmacher (Poliermaschinen)",
-        "fr": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)"
+        "it": "Constructeur Mouvements (f/m/d)",
+        "en": "Manufacturer Movements (M/F/D)",
+        "de": "Hersteller Uhrwerke (M/W/D)",
+        "fr": "Constructeur Mouvements (H/F/D)"
       },
-      "description": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®",
+      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
       "descriptionByLocale": {
-        "it": "Informazioni importanti in anticipo Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento? Sei esperto, paziente e hai un buon senso estetico. È necessario eseguire operazioni di finitura come lucidatura e avivage sulle diverse parti di un orologio o gioiello per dare loro il loro aspetto estetico finale.\n• Le vostre principali responsabilità Eseguire la preparazione manuale della superficie e le operazioni di finitura come tappatura / guida, raso, lucidatura, vibrante, ecc. Eseguire semplici operazioni di preparazione della superficie utilizzando macchine di terminazione CNC e materiali diversi: oro giallo, oro rosso, oro grigio, platino, acciaio, titanio, ottone, ecc. Eseguire il controllo estetico delle sue realizzazioni Partecipare alla realizzazione e alla valutazione dei processi, che permette di essere innovativi e di sviluppare continuamente strumenti di progettazione e realizzazione e positing Una presentazione video del mestiere è disponibile cliccando sul seguente link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
-        "en": "Important information in advance Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training? You are skilled, patient and have a very good aesthetic sense. You are required to perform finishing operations such as polishing and avivage on the different parts of a watch or jewel to give them their final aesthetic appearance.\n• Your major responsibilities Carry out manual surface preparation and finishing operations such as capping/drilling, satining, polishing, vibrating, etc. Perform simple surface preparation operations using CNC termination machines and different materials: yellow gold, red gold, grey gold, platinum, steel, titanium, brass, etc. Performing aesthetic control of its achievements Participate in the realization and evaluation of processes, which allows to be innovative and to continually develop Design and realize tools and positing A video presentation of the trade is available by clicking on the following link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
-        "de": "Wichtige Informationen im Voraus Kommunikationen über die Nachverfolgung Ihrer Datei sind im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung? Sie sind geschickt, geduldig und haben einen sehr guten ästhetischen Sinn. Sie müssen Finishing-Operationen wie Polieren und Avivage an den verschiedenen Teilen einer Uhr oder eines Juwels durchführen, um ihnen ihr endgültiges ästhetisches Aussehen zu verleihen.\n• Ihre Hauptaufgaben Führen Sie manuelle Oberflächenvorbereitungs- und Endbearbeitungsoperationen wie Kappen / Bohren, Satinieren, Polieren, Vibrieren usw. durch. Führen Sie einfache Oberflächenvorbereitungsoperationen mit CNC-Terminierungsmaschinen und verschiedenen Materialien durch: Gelbgold, Rotgold, Graugold, Platin, Stahl, Titan, Messing usw. Ästhetische Kontrolle seiner Leistungen Beteiligen Sie sich an der Realisierung und Bewertung von Prozessen, die es ermöglichen, innovativ zu sein und das Design und die Realisierung von Werkzeugen kontinuierlich zu entwickeln und zu postulieren Eine Videopräsentation des Handels ist verfügbar, indem Sie auf den folgenden Link klicken: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
-        "fr": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®"
+        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
+        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
+        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
+        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
       },
-      "location": "Meyrin",
+      "location": "Fleurier",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.811Z",
-      "addressLocality": "Meyrin",
+      "crawledAt": "2026-12-30T09:12:07.458Z",
+      "addressLocality": "Fleurier",
       "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Produzione / Manifattura",
+      "category": "Amministrazione",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "intern",
+      "experienceLevel": "mid",
       "sector": "Orologeria / Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-10-13",
-      "postedDate": "2026-10-13",
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
-      "jobReqId": "2584",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "jobReqId": "2644",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-        ],
-        "en": [
-          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-        ],
-        "de": [
-          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T21:17:23.966Z",
-      "salaryMin": 7200,
-      "salaryMax": 21500,
+      "firstSeenAt": "2026-10-07T09:23:31.807Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 7200,
-          "maxValue": 21500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:11:37.811Z",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-29T09:12:07.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.811Z",
+      "crawledAt": "2026-12-30T09:12:07.457Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,7 +244,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:11:37.811Z",
+      "validThrough": "2027-01-29T09:12:07.457Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-80b28dd23a0d",
+      "slug": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
+      "slugByLocale": {
+        "it": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
+        "en": "apprentice-clothes-machine-cfc-watchmaker-polishing-machines-chopard-meyrin",
+        "de": "auszubildende-bekleidungsmaschine-cfc-uhrmacher-poliermaschinen-chopard-meyrin",
+        "fr": "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)",
+      "titleByLocale": {
+        "it": "Apprentice Clothes machine CFC Watchmaker (macchine di lucidatura)",
+        "en": "Apprentice Clothes machine CFC Watchmaker (polishing machines)",
+        "de": "Auszubildende Bekleidungsmaschine CFC Uhrmacher (Poliermaschinen)",
+        "fr": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)"
+      },
+      "description": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®",
+      "descriptionByLocale": {
+        "it": "Informazioni importanti in anticipo Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento? Sei esperto, paziente e hai un buon senso estetico. È necessario eseguire operazioni di finitura come lucidatura e avivage sulle diverse parti di un orologio o gioiello per dare loro il loro aspetto estetico finale.\n• Le vostre principali responsabilità Eseguire la preparazione manuale della superficie e le operazioni di finitura come tappatura / guida, raso, lucidatura, vibrante, ecc. Eseguire semplici operazioni di preparazione della superficie utilizzando macchine di terminazione CNC e materiali diversi: oro giallo, oro rosso, oro grigio, platino, acciaio, titanio, ottone, ecc. Eseguire il controllo estetico delle sue realizzazioni Partecipare alla realizzazione e alla valutazione dei processi, che permette di essere innovativi e di sviluppare continuamente strumenti di progettazione e realizzazione e positing Una presentazione video del mestiere è disponibile cliccando sul seguente link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
+        "en": "Important information in advance Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training? You are skilled, patient and have a very good aesthetic sense. You are required to perform finishing operations such as polishing and avivage on the different parts of a watch or jewel to give them their final aesthetic appearance.\n• Your major responsibilities Carry out manual surface preparation and finishing operations such as capping/drilling, satining, polishing, vibrating, etc. Perform simple surface preparation operations using CNC termination machines and different materials: yellow gold, red gold, grey gold, platinum, steel, titanium, brass, etc. Performing aesthetic control of its achievements Participate in the realization and evaluation of processes, which allows to be innovative and to continually develop Design and realize tools and positing A video presentation of the trade is available by clicking on the following link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
+        "de": "Wichtige Informationen im Voraus Kommunikationen über die Nachverfolgung Ihrer Datei sind im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung? Sie sind geschickt, geduldig und haben einen sehr guten ästhetischen Sinn. Sie müssen Finishing-Operationen wie Polieren und Avivage an den verschiedenen Teilen einer Uhr oder eines Juwels durchführen, um ihnen ihr endgültiges ästhetisches Aussehen zu verleihen.\n• Ihre Hauptaufgaben Führen Sie manuelle Oberflächenvorbereitungs- und Endbearbeitungsoperationen wie Kappen / Bohren, Satinieren, Polieren, Vibrieren usw. durch. Führen Sie einfache Oberflächenvorbereitungsoperationen mit CNC-Terminierungsmaschinen und verschiedenen Materialien durch: Gelbgold, Rotgold, Graugold, Platin, Stahl, Titan, Messing usw. Ästhetische Kontrolle seiner Leistungen Beteiligen Sie sich an der Realisierung und Bewertung von Prozessen, die es ermöglichen, innovativ zu sein und das Design und die Realisierung von Werkzeugen kontinuierlich zu entwickeln und zu postulieren Eine Videopräsentation des Handels ist verfügbar, indem Sie auf den folgenden Link klicken: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
+        "fr": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-30T09:12:07.456Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Produzione / Manifattura",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-13",
+      "postedDate": "2026-10-13",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
+      "jobReqId": "2584",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        ],
+        "en": [
+          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        ],
+        "de": [
+          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-10-13T21:17:23.966Z",
+      "salaryMin": 7200,
+      "salaryMax": 21500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 7200,
+          "maxValue": 21500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-29T09:12:07.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.809Z",
+      "crawledAt": "2026-12-30T09:12:07.454Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -412,7 +412,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:11:37.809Z",
+      "validThrough": "2027-01-29T09:12:07.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -446,7 +446,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.808Z",
+      "crawledAt": "2026-12-30T09:12:07.453Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -496,7 +496,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:11:37.808Z",
+      "validThrough": "2027-02-07T09:12:07.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +530,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.808Z",
+      "crawledAt": "2026-12-30T09:12:07.453Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -574,7 +574,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:11:37.808Z",
+      "validThrough": "2027-01-29T09:12:07.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,7 +608,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.807Z",
+      "crawledAt": "2026-12-30T09:12:07.452Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -658,7 +658,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:11:37.807Z",
+      "validThrough": "2027-02-22T09:12:07.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +692,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.807Z",
+      "crawledAt": "2026-12-30T09:12:07.452Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -742,7 +742,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:11:37.807Z",
+      "validThrough": "2027-02-21T09:12:07.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.804Z",
+      "crawledAt": "2026-12-30T09:12:07.448Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -857,7 +857,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:11:37.804Z",
+      "validThrough": "2027-03-09T09:12:07.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T21:11:37.803Z",
+      "crawledAt": "2026-12-30T09:12:07.447Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -941,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:11:37.803Z",
+      "validThrough": "2027-03-17T09:12:07.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.801Z",
+      "crawledAt": "2026-12-30T09:12:07.446Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:11:37.801Z",
+      "validThrough": "2027-03-18T09:12:07.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:11:37.799Z",
+      "crawledAt": "2026-12-30T09:12:07.443Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:11:37.799Z",
+      "validThrough": "2027-03-18T09:12:07.443Z",
       "validThroughSource": "last-observed-window"
     }
   ]

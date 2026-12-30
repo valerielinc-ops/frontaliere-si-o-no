@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ritterschumacher-com",
-  "assembledAt": "2026-12-29T21:13:07.754Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T09:13:35.823Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "ritterschumacher-com-c245dba08291",
@@ -34,7 +34,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/gesamtprojektleiterin-hochbau-chur-oder-engadin",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:55.660Z",
+      "crawledAt": "2026-12-30T09:13:23.791Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:12:55.660Z",
+      "validThrough": "2027-02-16T09:13:23.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/fachspezialistin-bauphysik-und-energie-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:55.659Z",
+      "crawledAt": "2026-12-30T09:13:23.790Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -184,7 +184,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:12:55.659Z",
+      "validThrough": "2027-02-16T09:13:23.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/projekt-und-bauleiterin-energetische-sanierungen-und-bestandsbauten-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:55.658Z",
+      "crawledAt": "2026-12-30T09:13:23.789Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -269,7 +269,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:12:55.658Z",
+      "validThrough": "2027-02-16T09:13:23.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +303,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-arosa",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:55.657Z",
+      "crawledAt": "2026-12-30T09:13:23.787Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -344,21 +344,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:23:04.689Z",
-      "salaryMin": 113000,
-      "salaryMax": 165500,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 165500,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:12:55.657Z",
+      "validThrough": "2027-02-16T09:13:23.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -392,7 +392,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-zuerichzentralschweiz",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:55.655Z",
+      "crawledAt": "2026-12-30T09:13:23.785Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -449,7 +449,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:12:55.655Z",
+      "validThrough": "2027-02-16T09:13:23.785Z",
       "validThroughSource": "last-observed-window"
     }
   ]
