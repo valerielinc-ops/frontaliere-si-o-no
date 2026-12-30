@@ -22,45 +22,44 @@
     },
     "slugByLocale": {
       "it": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-28be082151",
-      "en": "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon",
-      "de": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-      "fr": "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon"
+      "en": "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon-648b26c6",
+      "de": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52",
+      "fr": "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon-54ea131b"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-29T22:23:40.401Z",
     "previousSlugs": [
-      "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-      "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
       "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52",
       "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
-      "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon-648b26c6",
-      "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon-54ea131b"
+      "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+      "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
+      "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon",
+      "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
         "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52",
-        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2"
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
+        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
       ],
       "en": [
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
+        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52",
         "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
         "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-        "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon-648b26c6",
-        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
-        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52"
+        "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon"
       ],
       "de": [
-        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
-        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52",
-        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2"
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
       ],
       "fr": [
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
+        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52",
         "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
         "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
-        "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon-54ea131b",
-        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-fc1feab2",
-        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon-374b5e52"
+        "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2861,5 +2860,83 @@
     "salaryMax": 75000,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR"
+  },
+  {
+    "id": "reha-bellikon-a8c23d461ccb",
+    "slug": "ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+    "title": "ICT Support Engineer",
+    "titleByLocale": {
+      "it": "Ingegnere del supporto ICT",
+      "en": "Support Engineer",
+      "de": "ICT Support Engineer",
+      "fr": "Ingénieur support ICT"
+    },
+    "company": "Rehaklinik Bellikon",
+    "companyKey": "reha-bellikon",
+    "location": "Bellikon",
+    "canton": "AG",
+    "addressLocality": "Bellikon",
+    "descriptionByLocale": {
+      "it": "Appartenenza, significato e competenza Con un team ben coordinato accompagniamo i pazienti attraverso gli alti e bassi e li aiutiamo a ritrovare la strada del ritorno alla vita o al lavoro dopo un incidente o una malattia.\n\nCome membro del nostro team di supporto siete la persona di contatto dei nostri dipendenti per tutte le domande relative all'ICT. Garantite che le postazioni di lavoro, i dispositivi e le applicazioni funzionino in modo affidabile e assicurate un'elevata qualità del servizio nelle operazioni quotidiane. Per questa posizione non verranno presi in considerazione dossier provenienti da agenzie di reclutamento.\n\nCompiti\n\n• Ricevere, classificare, analizzare ed elaborare segnalazioni di guasti e richieste di servizio nel supporto di 1° livello\n• Supportare i nostri dipendenti clinici e amministrativi con questioni tecniche relative all'hardware, alle applicazioni per ufficio e alle applicazioni specialistiche\n• Responsabilità condivisa per il buon funzionamento della nostra infrastruttura ICT\n• Partecipazione attiva a progetti ICT, in particolare nei settori della digitalizzazione, dell'introduzione di nuove applicazioni e dell'ottimizzazione dei processi\n• Creazione e manutenzione di documentazione tecnica e istruzioni comprensibili per l'utente\n• Partecipazione al servizio di guardia (circa 5-7 settimane all'anno)\n\nprofilo\n\n• Formazione professionale completata, preferibilmente nel settore ICT (ad es. informatico EFZ o specialista ICT EFZ)\n• Prima esperienza professionale pratica nel supporto ICT e nel godimento del contatto diretto con gli utenti\n• Interesse per una vasta gamma di compiti e disponibilità a familiarizzare in modo indipendente con nuovi argomenti tecnici\n• Forte orientamento al servizio e comprensione delle esigenze dei nostri settori specialistici\n• Capacità di comunicare problemi tecnici in modo comprensibile e paziente\n• Capacità di lavorare in gruppo, iniziativa e stile di lavoro indipendente\n• Ottima conoscenza della lingua tedesca; La conoscenza dell'inglese e/o del francese è un vantaggio, soprattutto quando si comunica con la nostra clinica affiliata a Sion\n\nCarico di lavoro: 100%\n\nImpiego: permanente\n\nInserimento: 01-01-2026",
+      "en": "Belonging, meaningfulness and competence With a well-coordinated team, we accompany patients through ups and downs and help them find their way back to life or work after an accident or illness.\n\nAs part of our support team, you are the contact person for our employees for all questions relating to ICT. You ensure that workstations, devices and applications function reliably and ensure a high quality of service in daily operations. No dossiers from recruitment agencies will be considered for this position.\n\nTasks\n\n• Receiving, classifying, analyzing and processing fault reports and service requests in 1st level support\n• Supporting our clinical and administrative employees with technical issues relating to hardware, office applications and specialist applications\n• Shared responsibility for the smooth operation of our ICT infrastructure\n• Active participation in ICT projects, especially in the areas of digitalization, introduction of new applications and process optimization\n• Creation and maintenance of technical documentation and understandable user instructions\n• Participation in on-call duty (approx. 5-7 weeks per year)\n\nprofile\n\n• Completed vocational training, preferably in the ICT sector (e.g. computer scientist EFZ or ICT specialist EFZ)\n• First practical professional experience in ICT support and enjoyment of direct contact with users\n• Interest in a diverse range of tasks and willingness to independently familiarize yourself with new technical topics\n• Strong service orientation and understanding of the needs of our specialist areas\n• Ability to communicate technical issues understandably and patiently\n• Ability to work in a team, initiative and independent working style\n• Very good knowledge of German; Knowledge of English and/or French is an advantage, especially when communicating with our sister clinic in Sion\n\nWorkload: 100%\n\nEmployment: permanent\n\nEntry: 2026-01-01",
+      "de": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nAls Teil unseres Support Teams bist du Ansprechperson für unsere Mitarbeitenden in allen Fragen rund um die ICT. Du stellst sicher, dass Arbeitsplätze, Endgeräte und Anwendungen zuverlässig funktionieren und sorgst für eine hohe Servicequalität im täglichen Betrieb. Für diese Stelle werden keine Dossiers von Personalvermittlungen berücksichtigt.\n\nAufgaben\n\n• Entgegennahme, Klassifizierung, Analyse und Bearbeitung von Störungsmeldungen und Serviceanfragen im 1st-Level-Support\n• Unterstützung unserer klinischen und administrativen Mitarbeitenden bei technischen Fragestellungen rund um Hardware, Office-Anwendungen und Fachapplikationen\n• Mitverantwortung für den reibungslosen Betrieb unserer ICT-Infrastruktur\n• Aktive Mitarbeit in ICT-Projekten, insbesondere in den Bereichen Digitalisierung, Einführung neuer Anwendungen und Prozessoptimierung\n• Erstellung und Pflege von technischen Dokumentationen sowie verständlichen Benutzeranleitungen\n• Teilnahme am Pikettdienst (ca. 5–7 Wochen pro Jahr)\n\nProfil\n\n• Abgeschlossene Berufsausbildung, vorzugsweise im ICT-Bereich (z. B. Informatiker/in EFZ oder ICT-Fachperson EFZ)\n• Erste praktische Berufserfahrung im ICT-Support und Freude am direkten Kontakt mit Anwenderinnen und Anwendern\n• Interesse an einem vielseitigen Aufgabengebiet sowie Bereitschaft, sich selbständig in neue technische Themen einzuarbeiten\n• Ausgeprägte Dienstleistungsorientierung und Verständnis für die Bedürfnisse unserer Fachbereiche\n• Fähigkeit, technische Sachverhalte verständlich und geduldig zu vermitteln\n• Teamfähigkeit, Eigeninitiative und selbständige Arbeitsweise\n• Sehr gute Deutschkenntnisse; Englisch- und/oder Französischkenntnisse von Vorteil, insbesondere im Austausch mit unserer Schwesterklinik in Sion\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-01-01",
+      "fr": "Appartenance, sens et compétence Avec une équipe bien coordonnée, nous accompagnons les patients dans les hauts et les bas et les aidons à retrouver le chemin de la vie ou du travail après un accident ou une maladie.\n\nEn tant que membre de notre équipe d'assistance, vous êtes l'interlocuteur de nos collaborateurs pour toutes les questions liées aux TIC. Vous veillez au fonctionnement fiable des postes de travail, des appareils et des applications et assurez une haute qualité de service dans les opérations quotidiennes. Aucun dossier émanant d'agences de recrutement ne sera pris en compte pour ce poste.\n\nTâches\n\n• Réception, classement, analyse et traitement des rapports de pannes et demandes de service en support 1er niveau\n• Soutenir nos employés cliniques et administratifs pour les problèmes techniques liés au matériel, aux applications bureautiques et aux applications spécialisées\n• Responsabilité partagée du bon fonctionnement de notre infrastructure TIC\n• Participation active à des projets TIC, notamment dans les domaines de la numérisation, de l'introduction de nouvelles applications et de l'optimisation des processus\n• Création et maintenance d'une documentation technique et d'instructions utilisateur compréhensibles\n• Participation à des gardes (environ 5 à 7 semaines par an)\n\nProfil\n\n• Formation professionnelle terminée, de préférence dans le secteur des TIC (par exemple informaticien EFZ ou spécialiste des TIC EFZ)\n• Première expérience professionnelle pratique dans le support TIC et plaisir du contact direct avec les utilisateurs\n• Intérêt pour un éventail diversifié de tâches et volonté de se familiariser de manière indépendante avec de nouveaux sujets techniques\n• Forte orientation vers le service et compréhension des besoins de nos domaines de spécialisation\n• Capacité à communiquer des problèmes techniques de manière compréhensible et patiemment\n• Capacité à travailler en équipe, esprit d'initiative et style de travail indépendant\n• Très bonne connaissance de l'allemand ; La connaissance de l'anglais et/ou du français est un avantage, notamment pour communiquer avec notre clinique sœur à Sion.\n\nCharge de travail : 100 %\n\nEmploi : permanent\n\nEntrée : 2026-01-01"
+    },
+    "slugByLocale": {
+      "it": "ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+      "en": "ict-support-engineer-reha-bellikon-bellikon",
+      "de": "ict-support-engineer-rehaklinik-bellikon-bellikon",
+      "fr": "ingenieur-support-ict-rehaklinik-bellikon-bellikon"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-12-30T10:25:34.273Z",
+    "previousSlugs": [
+      "ict-support-engineer-reha-bellikon-bellikon"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "ict-support-engineer-reha-bellikon-bellikon"
+      ],
+      "de": [
+        "ict-support-engineer-reha-bellikon-bellikon"
+      ],
+      "fr": [
+        "ict-support-engineer-reha-bellikon-bellikon"
+      ]
+    },
+    "postalCode": "5454",
+    "streetAddress": "Bellikon",
+    "salaryMin": 87500,
+    "salaryMax": 124000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://job.rehabellikon.ch/job/rehaklinik-bellikon/ict-support-engineer/37609b2a-7862-4417-b55e-d65acaa1a747",
+    "firstSeenAt": "2026-12-15T15:42:35.730Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "path": "/cerca-lavoro-ticino/ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "path": "/en/find-jobs-aargau/ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "canton": "AG"
+      },
+      {
+        "locale": "de",
+        "slug": "ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "path": "/de/jobs-im-aargau/ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "canton": "AG"
+      },
+      {
+        "locale": "fr",
+        "slug": "ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "path": "/fr/trouver-emploi-argovie/ingegnere-del-supporto-ict-rehaklinik-bellikon-bellikon",
+        "canton": "AG"
+      }
+    ]
   }
 ]
