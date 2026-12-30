@@ -665,6 +665,18 @@ if [ -n "$REMOTE_HEAD" ] && [ "$RESET_STALE_STABLE_BRANCH" = false ]; then
   fi
 fi
 
+# The arguments every reconciliation with main shares; the merge base and the main tip change from caller to caller.
+set_reconcile_args() {
+  RECONCILE_ARGS=(--base "$1" --main "$2" --message "$COMMIT_MESSAGE")
+  if [ "$RECONCILE_REFRESH_PATHS" = true ]; then
+    RECONCILE_ARGS+=(--refresh-base "$REFRESH_BASE")
+    local reconcile_path
+    for reconcile_path in "${RECONCILE_PATHS[@]}"; do
+      RECONCILE_ARGS+=(--path "$reconcile_path")
+    done
+  fi
+}
+
 reset_refresh_paths_to_main() {
   [ "${#RESET_REFRESH_PATHS[@]}" -gt 0 ] || return 0
   local reset_path
@@ -757,8 +769,10 @@ elif [ -n "$REMOTE_HEAD" ] \
   fi
 fi
 
+MAIN_RECONCILED=false
 if [ "$RECONCILE_MAIN" = true ] && [ -n "$REMOTE_HEAD" ] \
   && [ "$RECONCILE_COMPAT" = false ] && [ "$RESET_STALE_STABLE_BRANCH" = false ]; then
+  MAIN_RECONCILED=true
   run_bounded "$FETCH_TIMEOUT_SECONDS" "git fetch refresh main" \
     git fetch --no-tags --depth=1 "$PUSH_URL" "+refs/heads/main:refs/remotes/refresh/main"
   MAIN_HEAD="$(git rev-parse refs/remotes/refresh/main)"
@@ -772,13 +786,7 @@ if [ "$RECONCILE_MAIN" = true ] && [ -n "$REMOTE_HEAD" ] \
       run_bounded "$FETCH_TIMEOUT_SECONDS" "git fetch refresh merge base" \
         git fetch --no-tags --depth=1 "$PUSH_URL" "$MAIN_BASE"
     fi
-    RECONCILE_ARGS=(--base "$MAIN_BASE" --main "$MAIN_HEAD" --message "$COMMIT_MESSAGE")
-    if [ "$RECONCILE_REFRESH_PATHS" = true ]; then
-      RECONCILE_ARGS+=(--refresh-base "$REFRESH_BASE")
-      for refresh_path in "${RECONCILE_PATHS[@]}"; do
-        RECONCILE_ARGS+=(--path "$refresh_path")
-      done
-    fi
+    set_reconcile_args "$MAIN_BASE" "$MAIN_HEAD"
     node "$MERGE_REFRESH_SCRIPT_DIR/scripts/ci/reconcile-data-refresh-main.mjs" \
       "${RECONCILE_ARGS[@]}"
   fi
@@ -1002,6 +1010,41 @@ while :; do
     git checkout -B "$BRANCH" "$RETRY_COMMIT"
   fi
 done
+
+# A branch this run created starts from the run's checkout, and a crawl lasts hours. When the refresh persisted halfway
+# is merged meanwhile, its branch is gone and main holds newer versions of the same files: the reconciliation above only
+# looks at a branch that is already on the remote, so the final PR was opened in conflict and stayed there (PR 24186).
+# The refresh is safe on the remote by now. If it conflicts with main, merge main into it before its PR is opened.
+# A source slice main took from that halfway refresh is the state this commit continues, hence the carried ref.
+reconcile_new_branch_with_main() {
+  local pushed main_head main_base reconciled
+  pushed="$(git rev-parse HEAD)"
+  run_bounded "$FETCH_TIMEOUT_SECONDS" "git fetch main for the new refresh branch" \
+    git fetch --no-tags --depth=1 "$PUSH_URL" "+refs/heads/main:refs/remotes/refresh/main" || return 1
+  main_head="$(git rev-parse refs/remotes/refresh/main)" || return 1
+  main_base="$(compat_merge_base "$main_head" "$pushed" "new refresh branch compare")" || return 1
+  if [ "$main_base" = "$main_head" ] \
+    || git merge-tree --write-tree --merge-base="$main_base" "$pushed" "$main_head" > /dev/null 2>&1; then
+    return 0
+  fi
+  echo "${BRANCH} conflicts with a main that moved during this run; merging main into it."
+  if [ -z "$REFRESH_PUBLISH_WORKTREE" ]; then
+    REFRESH_PUBLISH_WORKTREE="$MERGE_REFRESH_SCRIPT_DIR/publish"
+    git worktree add --detach --no-checkout "$REFRESH_PUBLISH_WORKTREE" "$pushed" || return 1
+  fi
+  set_reconcile_args "$main_base" "$main_head"
+  (cd "$REFRESH_PUBLISH_WORKTREE" \
+    && EVENTS_REFRESH_CARRIED_REF="$REFRESH_BASE" node "$MERGE_REFRESH_SCRIPT_DIR/scripts/ci/reconcile-data-refresh-main.mjs" "${RECONCILE_ARGS[@]}") || return 1
+  reconciled="$(git -C "$REFRESH_PUBLISH_WORKTREE" rev-parse HEAD)" || return 1
+  push_with_fallback "git push of ${BRANCH} merged with main" false \
+    --force-with-lease="refs/heads/${BRANCH}:${pushed}" "${reconciled}:refs/heads/${BRANCH}"
+}
+
+if [ "$RECONCILE_MAIN" = true ] && [ "$RECONCILE_COMPAT" = false ] && [ "$MAIN_RECONCILED" = false ]; then
+  if ! reconcile_new_branch_with_main; then
+    echo "::warning::${BRANCH} was published but could not be merged with the current main; its PR may open in conflict and the next run takes it over"
+  fi
+fi
 
 OPEN_PR="$(run_bounded "$GH_PR_TIMEOUT_SECONDS" "gh pr list stable refresh PR" \
   gh pr list \

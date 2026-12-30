@@ -1,0 +1,23 @@
+{
+  "companyKey": "arizonapool-ch",
+  "companyName": "Arizona Pool AG",
+  "companyHost": "arizonapool.ch",
+  "verifiedEmployerDomain": "arizonapool.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.arizonapool.ch/karriere"
+  ],
+  "detailTemplate": "/karriere",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Schwimmbadtechniker/in 80 bis 100 %"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-30T14:08:47.073Z",
+  "candidateKey": "arizona-pool@laufen"
+}

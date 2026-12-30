@@ -164,7 +164,14 @@ export function titleReviewLocales(job, isReviewed) {
   });
 }
 
-/** Repairs keep their order; reviews follow, never-tried and Italian first. */
+/**
+ * Repairs keep their order; reviews follow, never-tried and Italian first.
+ *
+ * `reviewMax` bounds what the review asks Codex, so it counts texts, not slots:
+ * on 2026-12-30 the 12,373 waiting slots held 10,703 different texts, and a copy
+ * costs nothing (see `titleTranslationMemo`). A `reusable` slot, whose text was
+ * already accepted for another ad, costs nothing either and goes first.
+ */
 export function orderTitleFixCandidates(candidates, reviewMax = TITLE_REVIEW_MAX_DEFAULT) {
   const repairs = candidates.filter(({ reason }) => reason !== TITLE_REVIEW_REASON);
   const reviews = candidates.filter(({ reason }) => reason === TITLE_REVIEW_REASON);
@@ -175,10 +182,18 @@ export function orderTitleFixCandidates(candidates, reviewMax = TITLE_REVIEW_MAX
     || a.locale.localeCompare(b.locale);
   const tried = ({ attempts }) => (attempts === 0 ? 0 : 1);
   repairs.sort((a, b) => tried(a) - tried(b) || byAgeAndPlace(a, b));
-  reviews.sort((a, b) => tried(a) - tried(b)
+  reviews.sort((a, b) => Number(Boolean(b.reusable)) - Number(Boolean(a.reusable))
+    || tried(a) - tried(b)
     || TITLE_REVIEW_LOCALES.indexOf(a.locale) - TITLE_REVIEW_LOCALES.indexOf(b.locale)
     || byAgeAndPlace(a, b));
-  return [...repairs, ...reviews.slice(0, reviewMax)];
+  const asked = new Set();
+  return [...repairs, ...reviews.filter((candidate) => {
+    const text = candidate.textKey ?? candidate;
+    if (candidate.reusable || asked.has(text)) return reviewMax > 0;
+    if (asked.size >= reviewMax) return false;
+    asked.add(text);
+    return true;
+  })];
 }
 
 function readAttemptState() {
@@ -268,7 +283,7 @@ function normalizeTitleMemoPart(value) {
     .toLowerCase();
 }
 
-function titleTranslationMemoKey(sourceTitle, sourceLang, targetLang) {
+export function titleTranslationMemoKey(sourceTitle, sourceLang, targetLang) {
   return JSON.stringify([
     normalizeTitleMemoPart(sourceTitle),
     normalizeTitleMemoPart(sourceLang),
@@ -276,15 +291,32 @@ function titleTranslationMemoKey(sourceTitle, sourceLang, targetLang) {
   ]);
 }
 
+/** Adds the titles of `job` that Codex wrote or confirmed, for the ads that share its source title. */
+export function collectAcceptedTitles(accepted, job, isReviewed) {
+  const sourceTitle = titleRepairSourceTitle(job);
+  const sourceLang = titleRepairSourceLang(job);
+  if (!sourceTitle) return accepted;
+  for (const locale of LOCALES) {
+    const title = String(job.titleByLocale?.[locale] || '').trim();
+    if (!title || locale === sourceLang || !isReviewed(locale, sourceTitle, title)) continue;
+    accepted.set(titleTranslationMemoKey(sourceTitle, sourceLang, locale), title);
+  }
+  return accepted;
+}
+
 /**
  * Process the discovered queue with a bounded, priority-preserving pool.
  * The callback is called once per candidate; free-translate owns the Codex
  * collection window and batches the requests that overlap here.
+ *
+ * `acceptedTitles` (memo key → title) holds what earlier reviews accepted: the
+ * same source title of another ad gets that text without a request.
  */
 export function runTitleFixCandidatePool({
   candidates = [],
   sliceCache,
   attemptState = { version: 1, attempts: {} },
+  acceptedTitles = new Map(),
   dryRun = false,
   budgetOk = () => true,
   translate = freeTranslateWithRetry,
@@ -313,7 +345,8 @@ export function runTitleFixCandidatePool({
   let totalNoop = 0;
   let totalFailed = 0;
   let totalReviewed = 0;
-  const titleTranslationMemo = new Map();
+  const titleTranslationMemo = new Map([...acceptedTitles]
+    .map(([key, text]) => [key, Promise.resolve({ text, rung: 'codex' })]));
 
   const memoizedTranslate = (options) => {
     const key = titleTranslationMemoKey(options.text, options.sourceLang, options.targetLang);
@@ -456,7 +489,8 @@ export function runTitleFixCandidatePool({
         const candidate = candidates[nextIndex];
         // Reviews close the queue and are worth nothing without Codex: leave
         // them for the next run instead of spending the free providers.
-        if (candidate.reason === TITLE_REVIEW_REASON && !codexCanAcceptMoreWork(getCodexTierStats)) {
+        if (candidate.reason === TITLE_REVIEW_REASON && !candidate.reusable
+          && !codexCanAcceptMoreWork(getCodexTierStats)) {
           nextIndex = candidates.length;
           break;
         }
@@ -504,7 +538,8 @@ export function persistTitleFixWork({
 async function main() {
   const files = listSliceFileNames(BY_CRAWLER_DIR).sort();
   const attemptState = readAttemptState();
-  const candidates = [];
+  const discovered = [];
+  const acceptedTitles = new Map();
   const discoveryNowMs = Date.now();
   const prepassChangedFiles = new Set();
   let fallbackFilled = 0;
@@ -549,21 +584,23 @@ async function main() {
       // handoff (`shouldQueueArgosSlot`): a slot Argos leaves to this lane must
       // become a candidate here.
       const queued = titleRepairQueueLocales(job, LOCALES);
+      const sourceTitle = titleRepairSourceTitle(job);
+      const sourceLang = titleRepairSourceLang(job);
+      const isReviewed = (locale, source, title) =>
+        isTitleReviewed(attemptState.attempts[titleFixAttemptKey(file, job, jobIdx, locale)], source, title);
+      collectAcceptedTitles(acceptedTitles, job, isReviewed);
       if (reviewMax > 0) {
         const repairLocales = new Set(queued.map(({ locale }) => locale));
-        const reviews = titleReviewLocales(job, (locale, sourceTitle, title) =>
-          isTitleReviewed(attemptState.attempts[titleFixAttemptKey(file, job, jobIdx, locale)], sourceTitle, title));
+        const reviews = titleReviewLocales(job, isReviewed);
         for (const locale of reviews) {
           if (!repairLocales.has(locale)) queued.push({ locale, reason: TITLE_REVIEW_REASON });
         }
       }
       for (const { locale, reason } of queued) {
         const key = titleFixAttemptKey(file, job, jobIdx, locale);
-        if (isTitleFixBackedOff(attemptState.attempts[key], titleRepairSourceTitle(job), discoveryNowMs)) {
-          backedOff++;
-          continue;
-        }
-        candidates.push({
+        discovered.push({
+          backedOff: isTitleFixBackedOff(attemptState.attempts[key], sourceTitle, discoveryNowMs),
+          textKey: titleTranslationMemoKey(sourceTitle, sourceLang, locale),
           file,
           jobIdx,
           locale,
@@ -575,12 +612,20 @@ async function main() {
       }
     }
   }
+  // Only now is every accepted title known. A slot that can reuse one has
+  // nothing to wait for, so the retry backoff does not apply to it.
+  const candidates = [];
+  for (const candidate of discovered) {
+    candidate.reusable = acceptedTitles.has(candidate.textKey);
+    if (candidate.backedOff && !candidate.reusable) backedOff++;
+    else candidates.push(candidate);
+  }
   const queue = orderTitleFixCandidates(candidates, reviewMax);
   const isReviewCandidate = ({ reason }) => reason === TITLE_REVIEW_REASON;
   const reviewsNow = queue.filter(isReviewCandidate).length;
 
   console.log(`🔧 Fixing title repair candidates across ${files.length} slices (${queue.length - reviewsNow} slots)...`);
-  console.log(`   🔎 ${reviewsNow} of ${candidates.filter(isReviewCandidate).length} machine-translated title slot(s) up for review.`);
+  console.log(`   🔎 ${reviewsNow} of ${candidates.filter(isReviewCandidate).length} machine-translated title slot(s) up for review, ${queue.filter(({ reusable }) => reusable).length} with a text already accepted for another ad.`);
   if (backedOff > 0) console.log(`   ⏸️  ${backedOff} slot(s) waiting for their retry backoff (already tried 2+ times on the same source title).`);
   if (DRY_RUN) console.log('   (DRY RUN — no files will be modified)\n');
 
@@ -588,6 +633,7 @@ async function main() {
     candidates: queue,
     sliceCache,
     attemptState,
+    acceptedTitles,
     dryRun: DRY_RUN,
     budgetOk,
   });

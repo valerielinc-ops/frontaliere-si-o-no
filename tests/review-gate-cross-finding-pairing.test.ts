@@ -487,6 +487,30 @@ describe('review gate: file citato senza riga fuori dal diff dopo un LGTM (#1235
   });
 });
 
+// Il 🔴 di #24199 e la review che lo chiude: id e anchor sulla stessa riga, poi la prosa.
+describe('review gate: più conferme sulla stessa riga (#24199)', () => {
+  const parser = 'scripts/lib/lwphr-job-parser.mjs';
+  const report = `${parser}:L214: 🔴 Important: [correctness] \`LWPHR_CLIENT_SEAT_RE\` accepts the first generic \`con sede\` in any paragraph. Bind the matched seat to the hiring-client clause.`;
+  const id = stableFindingId(importantFindings(report)[0]);
+  const remaining = (line: string) => historicalImportantFindings([
+    bot(['## Findings (Important: 1, Nit: 0)', report], SHA.first),
+    bot(['## Findings (Important: 0, Nit: 0)', line, '', '## LGTM'], SHA.second),
+  ], { includeLatest: true, repositoryPaths: [parser], changedFiles: [parser] });
+
+  it('legge l’id e il file scritti uno dopo l’altro, in qualunque ordine', () => {
+    // La riga del file si è spostata: da sola non basta l'anchor, né l'id senza il file.
+    expect(remaining(`Fix di \`${id}\`: ok. Fix di \`${parser}:L260\`: ok. The current check rejects its own seat.`)).toHaveLength(0);
+    expect(remaining(`- Fix di \`${parser}:L260\`: ok; Fix di \`${id}\`: ok`)).toHaveLength(0);
+    expect(remaining(`Fix di \`${id}\`: ok.`)).toHaveLength(1);
+  });
+
+  it('non prende per conferma una frase che ne cita una', () => {
+    expect(remaining(`Fix di \`${id}\`: ok. Manca ancora Fix di \`${parser}:L260\`: ok.`)).toHaveLength(1);
+    expect(remaining(`Il fixer ha scritto Fix di \`${id}\`: ok. Fix di \`${parser}:L260\`: ok.`)).toHaveLength(1);
+    expect(remaining(`Fix di \`${id}\`: ok. Fix di \`${parser}:L260\`: no.`)).toHaveLength(1);
+  });
+});
+
 describe('review gate: dependent reference after workflow deletion (#22621)', () => {
   const publisher = 'scripts/lib/article-chunk-publish-freshness.mjs';
   const workflow = '.github/workflows/sync-articles-sitemaps.yml';

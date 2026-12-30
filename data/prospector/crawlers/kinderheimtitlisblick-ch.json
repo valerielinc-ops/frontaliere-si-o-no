@@ -1,0 +1,24 @@
+{
+  "companyKey": "kinderheimtitlisblick-ch",
+  "companyName": "Kinderheim Titlisblick",
+  "companyHost": "kinderheimtitlisblick.ch",
+  "verifiedEmployerDomain": "kinderheimtitlisblick.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.kinderheimtitlisblick.ch/ueber-uns/offene-stellen"
+  ],
+  "detailTemplate": "/ueber-uns/offene-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Sozialpädagogin / Sozialpädagoge",
+    "Gruppenleiterin / Gruppenleiter"
+  ],
+  "canton": "LU",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-30T14:30:38.479Z",
+  "candidateKey": "kinderheim-titlisblick"
+}
