@@ -15,7 +15,8 @@
 # (audit-dist-from-run.yml, step "Assert the rehydrated shards are coherent").
 #
 #   <subtree> \t <source> \t <ref>
-#   source ∈ trunk | artifact | clone-cache | clone
+#   source ∈ trunk | artifact | external | clone-cache | clone
+#   external = served from R2 by the corpus, never part of this build's dist
 #
 # A no-op when REHYDRATE_PROVENANCE_FILE is unset.
 

@@ -86,7 +86,7 @@ import { writeAuditReport, relBaseline } from './lib/auditReport.mjs';
 import { orphanPagesAuditReportPath } from './lib/orphan-pages-report-path.mjs';
 import { extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import { flatString } from './lib/flat-string.mjs';
-import { isExternallyServedSitemapFile } from './lib/externally-served-paths.mjs';
+import { isExternallyServedSitemapFile, isExternallyServedUrl } from './lib/externally-served-paths.mjs';
 
 // See audit-text-html-ratio.mjs's identical constant for the rationale.
 // Currently dormant here — same validate-dist-postbuild-bfs job as
@@ -358,7 +358,15 @@ async function fetchAllSitemaps() {
       problems.push({ name, cause: problem });
       continue;
     }
-    const locs = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u)); // exclude nested sitemap entries
+    const pages = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u)); // exclude nested sitemap entries
+    // Article and video pages are served from R2 and are never in this dist:
+    // the walk cannot open them, so they are not this build's to measure (same
+    // rule as the absent corpus sitemaps above).
+    const locs = pages.filter((u) => !isExternallyServedUrl(u));
+    if (locs.length < pages.length) {
+      process.stderr.write(`[audit]   ${name}: ${pages.length - locs.length}/${pages.length} URL(s) served by the edge from R2, not measured\n`);
+      if (locs.length === 0) continue;
+    }
     const set = new Set();
     for (const u of locs) {
       const p = urlToCanonicalPath(u);

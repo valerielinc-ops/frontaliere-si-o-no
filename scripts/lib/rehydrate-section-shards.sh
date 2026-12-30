@@ -187,13 +187,19 @@ batch_zip_release() {
   return 0
 }
 
-# The two article sections are maintained by the corpus publisher and are
-# deliberately excluded from the full site build (`*_BUILD_EMIT_SKIP=true`).
-# They therefore never produce a same-run section tar; their shard repo is the
-# only deployable source and the replay provenance/coherence gate already
-# treats these two clone fallbacks as expected. Keep every other strict replay
-# fail-closed when an artifact is missing or corrupt.
-artifactless_article_section() {
+# The two article sections are published by the corpus straight to R2 and are
+# deliberately excluded from the full site build (`*_BUILD_EMIT_SKIP=true`),
+# so no run ever holds a section tar for them. Their GitHub shard repos were
+# the fallback until the corpus left GitHub (2026-12-15): those repos now
+# answer neither the API nor git, the Worker reads R2 only
+# (EDITORIAL_SECTIONS in infra/cloudflare-worker/locale-router.js), and every
+# clone attempt ended as "8 subtrees without provenance", which stopped each
+# replay before its first audit (#19102). There is nothing to rehydrate: record
+# the origin and move on. The audits exclude the same URLs through
+# scripts/lib/externally-served-paths.mjs, and
+# tests/rehydrate-section-shards.test.ts pins that the two lists agree. Every
+# other section stays fail-closed when its artifact is missing or corrupt.
+externally_served_section() {
   case "$1" in
     articolifrontaliere|articolisvizzera) return 0 ;;
     *) return 1 ;;
@@ -252,6 +258,13 @@ rehydrate_section() {
     if [ -s "dist/$sub/index.html" ]; then
       echo "$section $loc ($sub) present in artifact — skip rehydrate"
       rehydrate_provenance "$sub" trunk "$DEPLOY_RUN_ID"
+      batch_zip_release "$batch" "$loc" "$section"
+      continue
+    fi
+
+    if externally_served_section "$section"; then
+      echo "$section $loc ($sub) served from R2 by the corpus — nothing to rehydrate"
+      rehydrate_provenance "$sub" external corpus-r2
       batch_zip_release "$batch" "$loc" "$section"
       continue
     fi
@@ -328,7 +341,7 @@ rehydrate_section() {
       echo "[rehydrate] $section-$loc artifact absent — falling back to git clone"
     fi
 
-    if [ "${AUDIT_REPLAY_FAIL_CLOSED:-}" = 'true' ] && ! artifactless_article_section "$section"; then
+    if [ "${AUDIT_REPLAY_FAIL_CLOSED:-}" = 'true' ]; then
       trunk_replace_end "$section-$loc" || true
       echo "::error::replay shard artifact unavailable for $section $loc — refusing current shard-main fallback"
       return 1
