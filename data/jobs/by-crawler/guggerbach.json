@@ -1,7 +1,7 @@
 {
   "crawlerKey": "guggerbach",
-  "assembledAt": "2026-12-29T22:49:09.672Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T10:51:34.790Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "guggerbach-b74196236ac9",
@@ -34,7 +34,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:48:55.425Z",
+      "crawledAt": "2026-12-30T10:51:24.947Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -83,21 +83,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.914Z",
-      "salaryMin": 70000,
-      "salaryMax": 99500,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 99500,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:48:55.425Z",
+      "validThrough": "2027-01-29T10:51:24.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:48:55.424Z",
+      "crawledAt": "2026-12-30T10:51:24.946Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -180,21 +180,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.912Z",
-      "salaryMin": 70000,
-      "salaryMax": 99500,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 99500,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:48:55.424Z",
+      "validThrough": "2027-01-29T10:51:24.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -228,7 +228,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:48:55.423Z",
+      "crawledAt": "2026-12-30T10:51:24.945Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -279,7 +279,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:48:55.423Z",
+      "validThrough": "2027-01-29T10:51:24.945Z",
       "validThroughSource": "last-observed-window"
     }
   ]
