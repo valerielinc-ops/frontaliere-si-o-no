@@ -1,7 +1,7 @@
 {
   "key": "sensibile",
   "label": "Centro Sensibile",
-  "generatedAt": "2026-12-30T09:23:22.394Z",
+  "generatedAt": "2026-12-30T21:21:38.937Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10537,
-  "avgDurationMs": 10537,
+  "durationMs": 10080,
+  "avgDurationMs": 10080,
   "durationHistory": [
-    10537
+    10080
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.sensibile.ch/lavora-con-noi?jobid=4b4b6b597c9f63f5#:~:text=Ergoterapista",
       "source": "sensibile-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T09:23:12.621Z",
+      "crawledAt": "2026-12-30T21:21:29.590Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:23:12.621Z",
+      "validThrough": "2027-03-20T21:21:29.590Z",
       "firstSeenAt": "2026-12-20T09:23:07.037Z",
       "category": "health",
       "salaryMin": 69500,
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
