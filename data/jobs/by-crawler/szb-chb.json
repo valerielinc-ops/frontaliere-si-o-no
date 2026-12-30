@@ -7285,7 +7285,7 @@
       "id": "szb-chb-d606df5b29d6",
       "slug": "addetto-a-al-supporto-ict-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
       "slugByLocale": {
-        "de": "ict-supporter-in-100-szb-chb-biel-bienne",
+        "de": "ict-supporter-in-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "it": "addetto-a-al-supporto-ict-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "en": "ict-support-specialist-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "fr": "specialiste-support-ict-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
@@ -7361,8 +7361,14 @@
         ],
         "fr": [
           "ict-supporter-in-100-szb-chb-biel-bienne"
+        ],
+        "de": [
+          "ict-supporter-in-100-szb-chb-biel-bienne"
         ]
-      }
+      },
+      "previousSlugs": [
+        "ict-supporter-in-100-szb-chb-biel-bienne"
+      ]
     },
     {
       "id": "szb-chb-cfc9cbd0bf32",
