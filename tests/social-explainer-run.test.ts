@@ -400,6 +400,17 @@ describe('taglio lungo domenicale', () => {
       expect((await run(still, standard)).results[0]).toMatchObject({ status: 'failed', reason: expect.stringContaining('durata 60 s') });
       expect(still.buildExplainer).toHaveBeenCalledTimes(2);
 
+      // the kit takes up to 59 s, a story 58: the length of the second take is measured again before anything is queued
+      const overStory = standardWorld();
+      overStory.generate.mockResolvedValueOnce(JSON.stringify(overStory.draft)).mockResolvedValueOnce(JSON.stringify(overStory.condensed));
+      for (const durationMs of [58_400, 58_500]) {
+        overStory.buildExplainer.mockImplementationOnce(async (_script, { outDir }) => kitResult(outDir, { durationMs }));
+      }
+      expect((await run(overStory, standard)).results[0]).toMatchObject({ status: 'failed', reason: 'video: dura 58.5 s, oltre i 58 s di una storia' });
+      expect(overStory.buildExplainer).toHaveBeenCalledTimes(2);
+      expect(overStory.uploads).toEqual([]);
+      expect(overStory.manifests.size).toBe(0);
+
       const unchanged = standardWorld(); // the writer keeps sending the same 130 words
       unchanged.buildExplainer.mockRejectedValueOnce(tooLong(62.5));
       expect((await run(unchanged, standard)).results[0]).toMatchObject({ status: 'failed', reason: expect.stringContaining('riscrittura per la durata standard non verificata') });
