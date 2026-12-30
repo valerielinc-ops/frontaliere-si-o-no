@@ -30,6 +30,7 @@ import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 import { validateMandatoryJobPostingFields } from './lib/jobposting-mandatory-fields.mjs';
 import { extractRobots, isJobDetailPath } from './lib/seo-health-contract.mjs';
+import { authoritativeJobSitemapFiles, isJobDetailSitemapEntry } from './ci/live-job-sitemap.mjs';
 import { hasJobOrphanNoindexBridgeMarker } from '../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
 import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 
@@ -40,7 +41,8 @@ const MAX_INSPECT = 10; // API quota friendly
 const MAX_ANALYTICS_CANDIDATES = 20;
 const FETCH_TIMEOUT_MS = 20_000;
 const LIVE_FETCH_TIMEOUT_MS = 10_000;
-const SITEMAP_FETCH_TIMEOUT_MS = 10_000;
+// A continuation of the job sitemap weighs tens of MB.
+const SITEMAP_FETCH_TIMEOUT_MS = 30_000;
 const GOOGLEBOT_USER_AGENT = 'Googlebot/2.1 (+http://www.google.com/bot.html)';
 
 // ── Helpers ─────────────────────────────────────────────────
@@ -289,27 +291,33 @@ export function parseLiveJobSitemapSignals(xml) {
   for (const entry of Array.isArray(entries) ? entries : entries ? [entries] : []) {
     const normalized = typeof entry.loc === 'string' && normalizedPublicUrl(entry.loc);
     if (!normalized) continue;
-    // Active detail URLs have the listing date and priority 0.6. The URL set
-    // can also carry listing/search/company entries with different priority.
-    const isDetail = typeof entry.lastmod === 'string' && entry.lastmod.trim() !== ''
-      && entry.priority === '0.6';
-    signals.set(normalized, isDetail || signals.get(normalized) === true);
+    signals.set(normalized, isJobDetailSitemapEntry(entry) || signals.get(normalized) === true);
   }
   return signals;
 }
 
-async function getLiveJobSitemapSignals() {
+async function fetchLiveSitemap(file) {
   try {
     const response = await fetchWithTimeout(
-      `${SITE_URL}/sitemap-jobs.xml`,
+      `${SITE_URL}/${file}`,
       { headers: { 'user-agent': GOOGLEBOT_USER_AGENT, accept: 'application/xml,text/xml' } },
       SITEMAP_FETCH_TIMEOUT_MS,
     );
-    if (!response.ok) return new Map();
-    return parseLiveJobSitemapSignals(await response.text());
+    return response.ok ? await response.text() : '';
   } catch {
-    return new Map();
+    return '';
   }
+}
+
+/** Signals of the whole active job family: most jobs are in the continuations. */
+async function getLiveJobSitemapSignals() {
+  const signals = new Map();
+  for (const file of authoritativeJobSitemapFiles(await fetchLiveSitemap('sitemap.xml'), SITE_URL)) {
+    for (const [url, isDetail] of parseLiveJobSitemapSignals(await fetchLiveSitemap(file))) {
+      signals.set(url, isDetail || signals.get(url) === true);
+    }
+  }
+  return signals;
 }
 
 async function inspectLivePage(pageUrl) {
