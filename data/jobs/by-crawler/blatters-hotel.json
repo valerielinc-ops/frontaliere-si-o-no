@@ -1,7 +1,7 @@
 {
   "crawlerKey": "blatters-hotel",
-  "assembledAt": "2026-12-29T21:12:23.178Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T21:11:39.436Z",
+  "runId": "179866446929977741",
   "jobs": [
     {
       "id": "blatters-hotel-bf41b48e8b12",
@@ -34,7 +34,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/etagenportier-f%C3%BCr-die-wintersaison-4067049?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:12.103Z",
+      "crawledAt": "2026-12-30T21:11:26.248Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T21:12:12.103Z",
+      "validThrough": "2027-03-25T21:11:26.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/chef-de-rang-f%C3%BCr-die-wintersaison-3926747?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:12:12.102Z",
+      "crawledAt": "2026-12-30T21:11:26.247Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -169,7 +169,7 @@
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:12:12.102Z",
+      "validThrough": "2027-03-28T21:11:26.247Z",
       "validThroughSource": "last-observed-window"
     }
   ]
