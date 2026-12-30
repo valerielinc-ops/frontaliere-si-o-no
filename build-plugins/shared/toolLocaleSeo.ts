@@ -196,8 +196,8 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
       description: 'Ranking of Italian border towns by quality of life: distance from the border, rents, local taxes, services and transport.',
     },
     de: {
-      title: 'Die besten italienischen Grenzgemeinden zum Wohnen',
-      h1: 'Rangliste der Grenzgemeinden nach Lebensqualität',
+      title: 'Grenzgemeinden nach Lebensqualität',
+      h1: 'Die besten italienischen Grenzgemeinden zum Wohnen',
       description: 'Rangliste der italienischen Grenzgemeinden nach Lebensqualität: Entfernung zur Grenze, Mieten, Gemeindesteuern, Dienste und Verkehr.',
     },
     fr: {

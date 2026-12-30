@@ -224,6 +224,84 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
   },
 };
 
+/**
+ * Headings of the pages. Where the H1 repeated the title word for word the
+ * static page told them apart with a label («(cross-border guide)»).
+ * The evergreen pages get the tariff year appended, so these stay noun phrases.
+ */
+const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, string>>> = {
+  fisco: {
+    en: 'Cross-border workers: tax and pension',
+    de: 'Grenzgänger: Steuern und Vorsorge',
+    fr: 'Frontaliers : impôts et prévoyance',
+  },
+  'tax-return': {
+    en: 'How to file your tax return as a cross-border worker',
+    de: 'Steuererklärung als Grenzgänger: so geht es',
+    fr: 'Comment faire sa déclaration quand on est frontalier',
+  },
+  'tax-return-italia': {
+    en: 'Filing your tax return in Italy as a cross-border worker',
+    de: 'Die italienische Steuererklärung für Grenzgänger',
+    fr: 'La déclaration italienne des frontaliers',
+  },
+  'tax-return-svizzera': {
+    en: 'Filing a tax return in Switzerland as a cross-border worker',
+    de: 'Die Schweizer Steuererklärung für Grenzgänger',
+    fr: 'La déclaration suisse des frontaliers',
+  },
+  calendar: {
+    en: 'Tax deadlines for cross-border workers',
+    de: 'Steuertermine für Grenzgänger',
+    fr: 'Les échéances fiscales des frontaliers',
+  },
+  holidays: {
+    en: 'Public holidays in Ticino',
+    de: 'Feiertage im Kanton Tessin',
+    fr: 'Les jours fériés au Tessin',
+  },
+  ristorni: {
+    en: 'Cross-border tax transfers to Italian municipalities',
+    de: 'Steuerausgleich an italienische Grenzgemeinden',
+    fr: 'Ristournes fiscales aux communes italiennes de frontière',
+  },
+  pension: {
+    en: 'Plan your pension as a cross-border worker',
+    de: 'Altersvorsorge für Grenzgänger planen',
+    fr: 'Préparer sa retraite de frontalier',
+  },
+  pillar3: {
+    en: 'Third pillar: simulate savings and tax effect',
+    de: 'Dritte Säule: Sparen und Steuereffekt simulieren',
+    fr: "Troisième pilier : simuler l'épargne et l'effet fiscal",
+  },
+  quiz: {
+    en: 'Quiz on the tax rules for cross-border workers',
+    de: 'Quiz zu den Steuerregeln für Grenzgänger',
+    fr: 'Quiz sur les règles fiscales des frontaliers',
+  },
+  taxCredit: {
+    en: 'Tax credit calculator for cross-border workers',
+    de: 'Rechner für die Steueranrechnung der Grenzgänger',
+    fr: "Calculateur du crédit d'impôt des frontaliers",
+  },
+  withholdingRates: {
+    en: 'Withholding tax in Ticino: official 2026 tables',
+    de: 'Quellensteuer im Tessin: offizielle Tabellen 2026',
+    fr: 'Impôt à la source au Tessin : barèmes officiels 2026',
+  },
+  withholdingRates2027: {
+    en: 'Withholding tax in Ticino: official 2027 tables',
+    de: 'Quellensteuer im Tessin: offizielle Tabellen 2027',
+    fr: 'Impôt à la source au Tessin : barèmes officiels 2027',
+  },
+  newFrontierTaxSim: {
+    en: 'Tax and net pay of new cross-border workers',
+    de: 'Steuern und Nettolohn der neuen Grenzgänger',
+    fr: 'Impôts et salaire net des nouveaux frontaliers',
+  },
+};
+
 const FISCO_SOURCE_PATH_TO_SECTION: Record<string, FiscoSeoSection> = {
   '/calcola-stipendio/': 'calcolatore',
   '/tasse-e-pensione/': 'fisco',
@@ -244,7 +322,8 @@ const FISCO_SOURCE_PATH_TO_SECTION: Record<string, FiscoSeoSection> = {
 
 export function resolveFiscoLocaleSeo(section: string, locale: string): FiscoLocaleSeo | null {
   if (locale !== 'en' && locale !== 'de' && locale !== 'fr') return null;
-  return FISCO_LOCALE_SEO[locale][section as FiscoSeoSection] ?? null;
+  const seo = FISCO_LOCALE_SEO[locale][section as FiscoSeoSection];
+  return seo ? { h1: FISCO_LOCALE_H1[section as FiscoSeoSection]?.[locale], ...seo } : null;
 }
 
 export function resolveFiscoLocaleSeoByPath(sourcePath: string, locale: string): FiscoLocaleSeo | null {

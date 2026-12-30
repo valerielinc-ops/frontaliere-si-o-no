@@ -28,6 +28,8 @@ export type GuideSeoSection =
 export interface GuideLocaleSeo {
   title: string;
   description: string;
+  /** Heading of the page, when it differs from the title. */
+  h1?: string;
 }
 
 const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLocaleSeo>> = {
@@ -171,6 +173,58 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
   },
 };
 
+/**
+ * Headings of the pages. Where the H1 repeated the title word for word the
+ * static page told them apart with a label («(cross-border guide)»).
+ */
+const GUIDE_LOCALE_H1: Partial<Record<GuideSeoSection, Record<GuideSeoLocale, string>>> = {
+  guide: {
+    en: 'Working in Switzerland and living in Italy: the guide',
+    de: 'In der Schweiz arbeiten, in Italien wohnen: der Leitfaden',
+    fr: 'Travailler en Suisse et vivre en Italie : le guide',
+  },
+  firstDay: {
+    en: 'Your first day as a cross-border worker',
+    de: 'Der erste Arbeitstag als Grenzgänger',
+    fr: 'Votre premier jour de frontalier',
+  },
+  permits: {
+    en: 'Swiss work permits for cross-border workers',
+    de: 'Schweizer Arbeitsbewilligungen für Grenzgänger',
+    fr: 'Les permis de travail suisses pour les frontaliers',
+  },
+  unemployment: {
+    en: 'Unemployment benefit for cross-border workers',
+    de: 'Arbeitslosengeld für Grenzgänger',
+    fr: 'Le chômage des frontaliers',
+  },
+  carTransfer: {
+    en: 'How to bring your car to Switzerland',
+    de: 'So melden Sie Ihr Auto in die Schweiz um',
+    fr: 'Comment transférer sa voiture en Suisse',
+  },
+  'car-cost': {
+    en: 'What commuting by car costs',
+    de: 'Was das Pendeln mit dem Auto kostet',
+    fr: 'Ce que coûte le trajet en voiture',
+  },
+  'permit-compare': {
+    en: 'G or B permit: the differences',
+    de: 'Bewilligung G oder B: die Unterschiede',
+    fr: 'Permis G ou B : les différences',
+  },
+  'border-map': {
+    en: 'The Italian-Swiss border on a map',
+    de: 'Die Grenze zwischen Italien und der Schweiz auf der Karte',
+    fr: "La frontière entre l'Italie et la Suisse sur la carte",
+  },
+  municipalities: {
+    en: 'Italian border municipalities: the full list',
+    de: 'Die italienischen Grenzgemeinden: vollständige Liste',
+    fr: 'La liste des communes italiennes de frontière',
+  },
+};
+
 const GUIDE_SOURCE_PATH_TO_SECTION: Record<string, GuideSeoSection> = {
   '/guida-frontaliere/': 'guide',
   '/guida-frontaliere/primo-giorno-lavoro/': 'firstDay',
@@ -187,7 +241,8 @@ const GUIDE_SOURCE_PATH_TO_SECTION: Record<string, GuideSeoSection> = {
 
 export function resolveGuideLocaleSeo(section: string, locale: string): GuideLocaleSeo | null {
   if (locale !== 'en' && locale !== 'de' && locale !== 'fr') return null;
-  return GUIDE_LOCALE_SEO[locale][section as GuideSeoSection] ?? null;
+  const seo = GUIDE_LOCALE_SEO[locale][section as GuideSeoSection];
+  return seo ? { h1: GUIDE_LOCALE_H1[section as GuideSeoSection]?.[locale], ...seo } : null;
 }
 
 export function resolveGuideLocaleSeoByPath(sourcePath: string, locale: string): GuideLocaleSeo | null {

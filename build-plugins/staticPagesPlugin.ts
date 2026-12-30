@@ -3925,8 +3925,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    desc: description,
    ogT: title,
    ogD: description,
-  sd: italianSeo.sd,
- };
+   h1: localizedGuideSeo.h1,
+   sd: italianSeo.sd,
+  };
  }
 
  // Keep the static head in lockstep with the SPA's localized Tax & Pension

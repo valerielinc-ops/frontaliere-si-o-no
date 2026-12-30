@@ -2,6 +2,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { esc } from '../../build-plugins/shared/seoContentTokensPure';
+import { FISCO_LOCALE_SEO_SOURCE_PATHS, resolveFiscoLocaleSeoByPath } from '../../build-plugins/shared/fiscoLocaleSeo';
+import { GUIDE_LOCALE_SEO_SOURCE_PATHS, resolveGuideLocaleSeoByPath } from '../../build-plugins/shared/guideLocaleSeo';
 import { resolveStaticLocaleSeo, STATIC_LOCALE_SEO_SOURCE_PATHS } from '../../build-plugins/shared/staticLocaleSeo';
 import { clampMetaDescription, TITLE_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
 import {
@@ -57,8 +59,23 @@ describe('EN/DE/FR title, description and H1 of the pages with an Italian SEO en
   });
 });
 
+describe('H1 of the tax and guide pages', () => {
+  it.each(LOCALES)('%s: says something else than the title, once per page', (locale) => {
+    const headings = [
+      ...FISCO_LOCALE_SEO_SOURCE_PATHS.map((path) => [path, resolveFiscoLocaleSeoByPath(path, locale)] as const),
+      ...GUIDE_LOCALE_SEO_SOURCE_PATHS.map((path) => [path, resolveGuideLocaleSeoByPath(path, locale)] as const),
+    ].filter(([, seo]) => seo?.h1);
+    expect(headings.length).toBeGreaterThan(20);
+    for (const [path, seo] of headings) expect(seo!.h1!.toLowerCase(), path).not.toBe(seo!.title.toLowerCase());
+    expect(new Set(headings.map(([, seo]) => seo!.h1)).size).toBe(headings.length);
+  });
+});
+
 describe('static pages', () => {
   it.each([
+    ['/tasse-e-pensione/quiz-fiscale/', 'de', '/de/steuern-und-vorsorge/steuer-quiz/', 'Steuerquiz für Grenzgänger', 'Quiz zu den Steuerregeln für Grenzgänger 2027'],
+    ['/calcola-stipendio/', 'fr', '/fr/calculer-salaire/', 'Calcul du salaire net en Suisse 2027', 'Simulateur de salaire net pour frontaliers 2027'],
+    ['/guida-frontaliere/permessi-di-lavoro/', 'en', '/en/cross-border-guide/work-permits-guide/', 'Work Permits in Switzerland', 'Swiss work permits for cross-border workers'],
     ['/dialetto-ticinese/', 'de', '/de/tessiner-dialekt/', 'Tessiner Dialekt: 64 Wörter und Ausdrücke', 'Wörter im Tessiner Dialekt'],
     ['/compara-servizi/confronta-prezzi-spesa/', 'en', '/en/service-comparison/compare-grocery-prices/', 'Grocery Prices: Switzerland vs Italy Compared', 'Compare grocery prices in Switzerland and Italy'],
     ['/vita-in-ticino/lavoro-a-lugano/', 'fr', '/fr/travail-a-lugano/', 'Travailler à Lugano : emplois, salaires et trajet 2027', 'Travailler à Lugano comme frontalier'],
@@ -68,7 +85,8 @@ describe('static pages', () => {
     try {
       const html = (await emitStaticPages(path, [route]))[route];
       expect(titleOf(html)).toContain(title);
-      expect(descriptionOf(html)).toBe(esc(resolveStaticLocaleSeo(path, locale)!.description));
+      const own = resolveStaticLocaleSeo(path, locale);
+      if (own) expect(descriptionOf(html)).toBe(esc(own.description));
       expect(h1sOf(html)).toContain(esc(h1));
       expect(html).not.toMatch(/free tools and expert guides|kostenlose Tools und Expertenratgeber|outils gratuits et guides experts/);
       expect(html).not.toMatch(/\((?:cross-border guide|Grenzgänger-Leitfaden|guide frontalier)\)/);
