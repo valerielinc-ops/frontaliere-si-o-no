@@ -1,7 +1,7 @@
 {
   "key": "veeam",
   "label": "Veeam Software",
-  "generatedAt": "2026-12-29T23:09:18.591Z",
+  "generatedAt": "2026-12-30T11:05:45.076Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 20005,
-  "avgDurationMs": 20005,
+  "durationMs": 12604,
+  "avgDurationMs": 12604,
   "durationHistory": [
-    20005
+    12604
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5079149101",
       "source": "Veeam Software Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T23:08:59.023Z",
+      "crawledAt": "2026-12-30T11:05:32.703Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "streetAddress": "Lindenstrasse 16",
@@ -67,7 +67,7 @@
       "salaryMax": 175000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:08:59.023Z",
+      "validThrough": "2027-03-17T11:05:32.703Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -78,5 +78,5 @@
       }
     }
   ],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }
