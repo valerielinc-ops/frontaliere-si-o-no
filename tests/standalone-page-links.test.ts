@@ -5,10 +5,14 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CARNIVAL_PAGE_IDS, buildCarnivalLandingPath } from '../build-plugins/carnivalLandingsData';
 import { ticinoFestivalLinkItems } from '../build-plugins/eventsSeoPagesPlugin';
+import { AGGREGATE_KEY } from '../build-plugins/shared/cantonSection';
 import { SITE_MAP_PAGE_DIR } from '../build-plugins/shared/siteMapPageDir';
 import {
+  HUB_LISTING_LINKS_MARKER,
   STANDALONE_LINKS_MARKER,
   TICINO_SEARCH_LINKS_MARKER,
+  hubListingPaths,
+  patchJobHubPage,
   patchSearchIndexPage,
   patchSiteMapPage,
   standaloneLinkGroups,
@@ -17,6 +21,12 @@ import { parsePath } from '../services/router';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const ORIGIN = 'https://frontaliereticino.ch';
+const HUBS: Record<(typeof LOCALES)[number], { swiss: string; ticino: string }> = {
+  it: { swiss: '/cerca-lavoro-svizzera/', ticino: '/cerca-lavoro-ticino/' }, // cathedral-allow: Ticino hub under test
+  en: { swiss: '/en/find-jobs-switzerland/', ticino: '/en/find-jobs-ticino/' }, // cathedral-allow: Ticino hub under test
+  de: { swiss: '/de/jobs-in-schweiz/', ticino: '/de/jobs-im-tessin/' }, // cathedral-allow: Ticino hub under test
+  fr: { swiss: '/fr/trouver-emploi-suisse/', ticino: '/fr/trouver-emploi-tessin/' }, // cathedral-allow: Ticino hub under test
+};
 
 const page = (urlPath: string, h1: string, robots = 'index, follow'): string =>
   `<html><head><meta name=robots content="${robots}"><link rel=canonical href="${ORIGIN}${urlPath}"></head>`
@@ -123,6 +133,31 @@ describe('standalone page links', () => {
     expect(patchSearchIndexPage(distDir, 'de')).toBe('duplicate');
     // The other locales have no search index in this dist.
     expect(patchSearchIndexPage(distDir, 'fr')).toBe('missing-file');
+  });
+
+  it('gives the two job hubs links to the listing pages they do not have yet', () => {
+    const listing = (urlPath: string, h1: string, items = 30): string =>
+      page(urlPath, h1).replace('</main>', `<script type="application/ld+json">{"@type":"ItemList","numberOfItems":${items}}</script></main>`);
+    for (const locale of LOCALES) {
+      for (const [hub, home] of [[AGGREGATE_KEY, HUBS[locale].swiss], ['TI', HUBS[locale].ticino]] as const) {
+        const paths = hubListingPaths(locale, hub);
+        expect(new Set(paths).size).toBe(paths.length);
+        for (const urlPath of paths) expect(urlPath.startsWith(home), urlPath).toBe(true);
+        const [linked, empty, hidden, ...others] = paths;
+        write(home, page(home, 'Hub').replace('</main>', `<a href=${linked}>x</a></main>`));
+        write(linked, listing(linked, 'Linked'));
+        write(empty, listing(empty, 'Empty', 0));
+        write(hidden, page(hidden, 'Hidden', 'noindex, follow'));
+        // The last page was not emitted by this build.
+        others.slice(0, -1).forEach((urlPath) => write(urlPath, listing(urlPath, 'Listing page')));
+        expect(patchJobHubPage(distDir, locale, hub)).toBe('inserted');
+        const html = fs.readFileSync(path.join(distDir, home, 'index.html'), 'utf-8');
+        const block = html.slice(html.indexOf(HUB_LISTING_LINKS_MARKER));
+        const hrefs = [...block.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href);
+        expect(hrefs).toEqual(others.slice(0, -1));
+        expect(patchJobHubPage(distDir, locale, hub)).toBe('duplicate');
+      }
+    }
   });
 
   it('links the two carnival pages from the Ticino events hub', () => {
