@@ -190,6 +190,18 @@ describe('audits that open index children in a local dist', () => {
     return { status: result.status, log: `${result.stdout}\n${result.stderr}` };
   }
 
+  it('still reports a page of this build that is missing next to R2-served ones', () => {
+    seedDist('sitemap-mixed.xml');
+    const own = Array.from({ length: 25 }, (_, n) => `${BASE}/cerca-lavoro-ticino/annuncio-${n}/`);
+    const articles = Array.from({ length: 25 }, (_, n) => `${BASE}/en/cross-border-articles/story-${n}/`);
+    fs.writeFileSync(path.join(dist, 'sitemap-mixed.xml'), urlset([...own, ...articles]), 'utf8');
+    const { status, log } = run('scripts/ci/assert-dist-complete.mjs', `--report=${path.join(dist, 'missing.json')}`);
+    expect(status).toBe(2);
+    const report = JSON.parse(fs.readFileSync(path.join(dist, 'missing.json'), 'utf8'));
+    expect(report.missingBySitemap['sitemap-mixed.xml'].urls, log).toHaveLength(25);
+    expect(report.missingBySitemap['sitemap-mixed.xml'].urls.every((u: string) => u.includes('/cerca-lavoro-ticino/'))).toBe(true);
+  });
+
   it('leaves no dist/ behind in the repository', () => {
     const repoDist = path.join(REPO_ROOT, 'dist');
     const existedBefore = fs.existsSync(repoDist);
@@ -203,6 +215,18 @@ describe('audits that open index children in a local dist', () => {
       seedDist('sitemap-blog.xml');
       const { status, log } = run(audit.script, audit.out(dist));
       expect(log).toContain('sitemap-blog.xml: served by the edge from R2 for the corpus, absent from dist by design, skipped');
+      expect(log).not.toContain('INCONCLUSIVE');
+      expect(status).toBe(0);
+    });
+
+    it(`${audit.script} leaves R2-served article URLs of a local sitemap out of the measure`, () => {
+      // sitemap-topics-*.xml is written by this build but lists corpus pages:
+      // 100% of it "missing from dist" stopped every replay before its audits.
+      seedDist('sitemap-topics-frontaliere.xml');
+      const topics = Array.from({ length: 40 }, (_, n) => `${BASE}/articoli-frontaliere/argomenti/tema-${n}/`);
+      fs.writeFileSync(path.join(dist, 'sitemap-topics-frontaliere.xml'), urlset(topics), 'utf8');
+      const { status, log } = run(audit.script, audit.out(dist));
+      expect(log).toContain('sitemap-topics-frontaliere.xml: 40/40 URL(s) served by the edge from R2');
       expect(log).not.toContain('INCONCLUSIVE');
       expect(status).toBe(0);
     });
