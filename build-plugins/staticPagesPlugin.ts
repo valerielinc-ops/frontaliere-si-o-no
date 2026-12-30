@@ -349,6 +349,7 @@ import {
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveGuideLocaleSeoByPath } from './shared/guideLocaleSeo';
 import { resolveFiscoLocaleSeoByPath } from './shared/fiscoLocaleSeo';
+import { servicePageH1 } from './shared/servicePageH1';
 import { resolveStaticLocaleSeo } from './shared/staticLocaleSeo';
 import {
  getOfficialWithholdingTaxTableGroups,
@@ -6189,7 +6190,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  };
  const guideDossierSlug = canonicalPath.replace(/\/+$/, '').split('/').pop() ?? '';
  const guideDossierH1 = guideDossierH1BySlug[guideDossierSlug]?.[h1Locale];
- const h1Text = guideDossierH1 ?? staticPageH1FromSeoData(seoData, h1Locale);
+ const h1SourcePath = withTrailingSlash(sourcePathForContent);
+ const ownH1 = servicePageH1(h1SourcePath, h1Locale);
+ const h1Text = guideDossierH1 ?? (ownH1 ? staticHeadline(h1SourcePath, ownH1) : staticPageH1FromSeoData(seoData, h1Locale));
 
  // #5001 punto 2 — la hero del glossario, descritta UNA volta e usata tre:
  // l'<img> nel body, l'ImageObject in JSON-LD e og:image. Sta qui, in scope di
