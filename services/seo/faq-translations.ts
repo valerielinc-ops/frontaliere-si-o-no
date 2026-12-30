@@ -3,6 +3,7 @@ import { currentPensionContent } from '../pensionParameters';
 // Maps Italian question text → { en, de, fr } translations of question + answer
 // Used by seoService.ts and staticPagesPlugin.ts to serve locale-appropriate FAQ structured data
 
+import { buildTicinoHolidayFaq } from './ticinoHolidayFaq';
 import { buildSimulationFaq } from './simulationFaq';
 import { OVER20_FAQ } from './over20Faq';
 import { BORDER_MUNICIPALITY_COUNT } from '../borderMunicipalityCount';
@@ -2287,20 +2288,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Holidays FAQs ──
- "Quanti giorni festivi ci sono in Canton Ticino nel 2026?": {
- en: {
- q: "How many public holidays are there in Canton Ticino in 2026?",
- a: "Canton Ticino has 15 official public holidays (law of 15 December 2009, RL 843.200): New Year, Epiphany, St Joseph's Day, Easter Monday, 1 May, Ascension, Whit Monday, Corpus Christi, Saints Peter and Paul, 1 August, Assumption, All Saints, Immaculate Conception, Christmas and St Stephen's Day. Good Friday is not an official holiday.",
- },
- de: {
- q: "Wie viele Feiertage gibt es im Kanton Tessin im Jahr 2026?",
- a: "Der Kanton Tessin hat 15 offizielle Feiertage (Gesetz vom 15. Dezember 2009, RL 843.200): Neujahr, Dreikönigstag, Josefstag, Ostermontag, 1. Mai, Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul, 1. August, Mariä Himmelfahrt, Allerheiligen, Mariä Empfängnis, Weihnachten und Stephanstag. Der Karfreitag ist kein offizieller Feiertag.",
- },
- fr: {
- q: "Combien de jours fériés y a-t-il au Tessin en 2026 ?",
- a: "Le Tessin compte 15 jours fériés officiels (loi du 15 décembre 2009, RL 843.200) : Nouvel An, Épiphanie, Saint-Joseph, lundi de Pâques, 1er mai, Ascension, lundi de Pentecôte, Fête-Dieu, Saints Pierre et Paul, 1er août, Assomption, Toussaint, Immaculée Conception, Noël et Saint-Étienne. Le Vendredi saint n'est pas un jour férié officiel.",
- },
- },
  "Le festività italiane valgono anche per chi lavora in Svizzera?": {
  en: {
  q: "Do Italian public holidays also apply to those working in Switzerland?",
@@ -2315,105 +2302,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  a: "Non, les frontaliers suivent le calendrier des jours fériés suisse/tessinois. Les jours fériés italiens (25 avril, 2 juin, saint patron) ne sont pas reconnus en Suisse. Les frontaliers doivent prendre des congés pour ces jours."
  }
  },
- // ── B.1 Festività Ticino 2026 expanded FAQ ──
- "Il 1° agosto 2026 è festivo in Ticino?": {
- en: {
- q: "Is August 1st 2026 a public holiday in Ticino?",
- a: "Yes. 1 August is a public holiday throughout Switzerland and is paid by federal law (Federal Constitution, art. 110 para. 3). In 2026 it falls on a Saturday: the law gives no substitute day off.",
- },
- de: {
- q: "Ist der 1. August 2026 ein Feiertag im Tessin?",
- a: "Ja. Der 1. August ist in der ganzen Schweiz Feiertag und von Bundesrechts wegen bezahlt (Bundesverfassung, Art. 110 Abs. 3). 2026 fällt er auf einen Samstag: Das Gesetz gibt keinen Anspruch auf einen Ersatztag.",
- },
- fr: {
- q: "Le 1er août 2026 est-il férié au Tessin ?",
- a: "Oui. Le 1er août est férié dans toute la Suisse et il est payé de par le droit fédéral (Constitution fédérale, art. 110, al. 3). En 2026 il tombe un samedi : la loi ne donne pas droit à un jour de remplacement.",
- },
- },
- "Cosa succede se un festivo cade di sabato o domenica in Svizzera?": {
- en: {
- q: "What happens if a public holiday falls on a Saturday or Sunday in Switzerland?",
- a: "The law gives no substitute day off: if your collective or individual contract provides one, the contract applies. In 2026 four Ticino holidays fall at the weekend: 1 August, 15 August and 26 December on a Saturday, 1 November on a Sunday.",
- },
- de: {
- q: "Was passiert, wenn ein Feiertag in der Schweiz auf einen Samstag oder Sonntag fällt?",
- a: "Das Gesetz gibt keinen Anspruch auf einen Ersatztag: Sieht der Gesamt- oder Einzelarbeitsvertrag einen vor, gilt der Vertrag. 2026 fallen vier Tessiner Feiertage auf ein Wochenende: 1. August, 15. August und 26. Dezember auf Samstag, 1. November auf Sonntag.",
- },
- fr: {
- q: "Que se passe-t-il si un jour férié tombe un samedi ou un dimanche en Suisse ?",
- a: "La loi ne donne pas droit à un jour de remplacement : si le contrat collectif ou individuel en prévoit un, c'est le contrat qui s'applique. En 2026, quatre jours fériés tessinois tombent le week-end : les 1er août, 15 août et 26 décembre un samedi, le 1er novembre un dimanche.",
- },
- },
- "In che cosa il calendario festivo del Ticino è diverso dagli altri cantoni?": {
- en: {
- q: "How does the Ticino holiday calendar differ from other cantons?",
- a: "Each canton sets its own public holidays; 1 August is the federal one. Ticino has 15 and, together with Schwyz, has more than any other canton. If you change the canton you work in, check that canton's calendar.",
- },
- de: {
- q: "Worin unterscheidet sich der Tessiner Feiertagskalender von dem anderer Kantone?",
- a: "Jeder Kanton legt seine Feiertage selbst fest; bundesweit gilt der 1. August. Das Tessin hat 15 und damit zusammen mit Schwyz die meisten aller Kantone. Wer den Arbeitskanton wechselt, prüft den Kalender des neuen Kantons.",
- },
- fr: {
- q: "En quoi le calendrier des jours fériés du Tessin diffère-t-il des autres cantons ?",
- a: "Chaque canton fixe ses jours fériés ; le 1er août vaut pour toute la Suisse. Le Tessin en compte 15 et, à égalité avec Schwytz, c'est le canton qui en a le plus. Si vous changez de canton de travail, vérifiez le calendrier du nouveau canton.",
- },
- },
- "Le festività italiane (25 aprile, 2 giugno) valgono per il frontaliere?": {
- en: {
- q: "Do Italian public holidays (April 25th, June 2nd) apply to cross-border workers?",
- a: "No. If you work in Ticino you follow the calendar of your place of work. 25 April, 2 June and Italian patron saint days are not holidays in Ticino: to stay home you need annual leave or time off agreed with your employer.",
- },
- de: {
- q: "Gelten italienische Feiertage (25. April, 2. Juni) für Grenzgänger?",
- a: "Nein. Wer im Tessin arbeitet, richtet sich nach dem Kalender des Arbeitsorts. Der 25. April, der 2. Juni und italienische Patronatsfeste sind im Tessin keine Feiertage: Dafür braucht es Ferien oder eine mit dem Arbeitgeber vereinbarte Freistellung.",
- },
- fr: {
- q: "Les jours fériés italiens (25 avril, 2 juin) s'appliquent-ils au frontalier ?",
- a: "Non. Au Tessin, on suit le calendrier du lieu de travail. Le 25 avril, le 2 juin et les fêtes patronales italiennes ne sont pas fériés au Tessin : pour s'absenter, il faut des vacances ou un congé convenu avec l'employeur.",
- },
- },
- "Come viene pagato il frontaliere nei giorni festivi in Ticino?": {
- en: {
- q: "How is a cross-border worker paid on public holidays in Ticino?",
- a: "By law only 1 August is paid; for the other holidays it depends on your contract (individual, collective or standard). The Employment Act treats 1 August and at most eight other holidays chosen by the canton like Sundays (art. 20a): on those days temporary Sunday work earns a 50% supplement (art. 19). Any other surcharge is decided by the collective agreement.",
- },
- de: {
- q: "Wie wird ein Grenzgänger im Tessin an Feiertagen bezahlt?",
- a: "Von Gesetzes wegen bezahlt ist nur der 1. August; bei den übrigen Feiertagen gilt der Vertrag (Einzel-, Gesamt- oder Normalarbeitsvertrag). Das Arbeitsgesetz stellt den 1. August und höchstens acht weitere vom Kanton bestimmte Feiertage den Sonntagen gleich (Art. 20a): An diesen Tagen ist für vorübergehende Sonntagsarbeit ein Zuschlag von 50 % geschuldet (Art. 19). Weitere Zuschläge regelt der Gesamtarbeitsvertrag.",
- },
- fr: {
- q: "Comment le frontalier est-il payé les jours fériés au Tessin ?",
- a: "De par la loi, seul le 1er août est payé ; pour les autres jours fériés, c'est le contrat qui compte (individuel, collectif ou contrat-type). La loi sur le travail assimile au dimanche le 1er août et au plus huit autres jours fériés choisis par le canton (art. 20a) : ces jours-là, le travail dominical temporaire donne droit à un supplément de 50 % (art. 19). Les autres majorations relèvent de la convention collective.",
- },
- },
- "Quanti giorni di ferie ha un frontaliere in Svizzera?": {
- en: {
- q: "How many vacation days does a cross-border worker have in Switzerland?",
- a: "The legal minimum is four weeks a year, and five weeks up to the age of 20 (art. 329a Code of Obligations). A collective or individual contract may give more.",
- },
- de: {
- q: "Wie viele Ferientage hat ein Grenzgänger in der Schweiz?",
- a: "Der gesetzliche Mindestanspruch beträgt vier Wochen pro Jahr, bis zum vollendeten 20. Altersjahr fünf Wochen (Art. 329a OR). Gesamt- oder Einzelarbeitsverträge können mehr vorsehen.",
- },
- fr: {
- q: "Combien de jours de vacances a un frontalier en Suisse ?",
- a: "Le minimum légal est de quatre semaines par an, cinq jusqu'à 20 ans révolus (art. 329a du Code des obligations). Une convention collective ou un contrat individuel peut en prévoir davantage.",
- },
- },
- "Quali sono i ponti migliori per frontalieri nel 2026?": {
- en: {
- q: "What are the best long weekends for cross-border workers in 2026?",
- a: "With one day of leave you get four days in a row around St Joseph's Day (Thursday 19 March), Ascension (Thursday 14 May), Corpus Christi (Thursday 4 June) and the Immaculate Conception (Tuesday 8 December). Without leave you have the long weekends of Easter (4-6 April) and Saints Peter and Paul (27-29 June).",
- },
- de: {
- q: "Welche Brückentage sind 2026 für Grenzgänger am günstigsten?",
- a: "Mit einem Ferientag ergeben sich vier freie Tage am Stück: Josefstag (Donnerstag, 19. März), Auffahrt (Donnerstag, 14. Mai), Fronleichnam (Donnerstag, 4. Juni) und Mariä Empfängnis (Dienstag, 8. Dezember). Ohne Ferien gibt es lange Wochenenden an Ostern (4. bis 6. April) und um Peter und Paul (27. bis 29. Juni).",
- },
- fr: {
- q: "Quels sont les meilleurs ponts pour les frontaliers en 2026 ?",
- a: "Avec un jour de vacances, on obtient quatre jours d'affilée pour la Saint-Joseph (jeudi 19 mars), l'Ascension (jeudi 14 mai), la Fête-Dieu (jeudi 4 juin) et l'Immaculée Conception (mardi 8 décembre). Sans vacances, il y a les longs week-ends de Pâques (du 4 au 6 avril) et des Saints Pierre et Paul (du 27 au 29 juin).",
- },
- },
+ // ── Festività Ticino: domande aggiuntive ──
 
  // ── Job board FAQs ──
  "Come trovare offerte di lavoro in Ticino per frontalieri?": {
@@ -4444,211 +4333,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── AE-1 striking-distance: holidays ("festivi in ticino") ─────────────────
- "Qual è la festa del Canton Ticino più sentita?": {
- en: {
- q: "What is the most celebrated public holiday in Canton Ticino?",
- a: "There is no official ranking. 1 August, the National Day, is the holiday shared by the whole of Switzerland; the Ticino calendar also includes religious feasts such as Epiphany, St Joseph's Day, Corpus Christi and the Assumption.",
- },
- de: {
- q: "Welcher Feiertag wird im Kanton Tessin am intensivsten gefeiert?",
- a: "Eine offizielle Rangliste gibt es nicht. Der 1. August, der Nationalfeiertag, gilt in der ganzen Schweiz; der Tessiner Kalender enthält zudem kirchliche Feste wie Dreikönig, Josefstag, Fronleichnam und Mariä Himmelfahrt.",
- },
- fr: {
- q: "Quelle est la fête la plus célébrée au canton du Tessin ?",
- a: "Il n'existe pas de classement officiel. Le 1er août, Fête nationale, est le jour férié commun à toute la Suisse ; le calendrier tessinois comprend aussi des fêtes religieuses comme l'Épiphanie, la Saint-Joseph, la Fête-Dieu et l'Assomption.",
- },
- },
 
- "Quali sono i prossimi festivi in Ticino 2026?": {
- en: {
- q: "Which are the upcoming public holidays in Ticino 2026?",
- a: "In the second half of 2026 the holidays are Saints Peter and Paul (Monday 29 June), 1 August (Saturday), Assumption (Saturday 15 August), All Saints (Sunday 1 November), Immaculate Conception (Tuesday 8 December), Christmas (Friday 25 December) and St Stephen's Day (Saturday 26 December). For 2027 see the page on public holidays in Ticino.",
- },
- de: {
- q: "Welche Feiertage stehen im Tessin 2026 noch an?",
- a: "In der zweiten Jahreshälfte 2026 liegen Peter und Paul (Montag, 29. Juni), 1. August (Samstag), Mariä Himmelfahrt (Samstag, 15. August), Allerheiligen (Sonntag, 1. November), Mariä Empfängnis (Dienstag, 8. Dezember), Weihnachten (Freitag, 25. Dezember) und Stephanstag (Samstag, 26. Dezember). Für 2027 siehe die Seite zu den Feiertagen im Tessin.",
- },
- fr: {
- q: "Quels sont les prochains jours fériés au Tessin en 2026 ?",
- a: "Au second semestre 2026, les jours fériés sont les Saints Pierre et Paul (lundi 29 juin), le 1er août (samedi), l'Assomption (samedi 15 août), la Toussaint (dimanche 1er novembre), l'Immaculée Conception (mardi 8 décembre), Noël (vendredi 25 décembre) et la Saint-Étienne (samedi 26 décembre). Pour 2027, voir la page des jours fériés au Tessin.",
- },
- },
 
- "I festivi in Ticino sono uguali a quelli della Svizzera italiana?": {
- en: {
- q: "Are public holidays in Ticino the same as in Italian-speaking Switzerland?",
- a: "Not necessarily. The list on this page comes from the law of Canton Ticino. The Italian-speaking valleys of Graubünden belong to another canton: the Graubünden rules apply there, so check with the municipality where you work.",
- },
- de: {
- q: "Sind die Feiertage im Tessin identisch mit jenen der italienischen Schweiz?",
- a: "Nicht unbedingt. Die Liste auf dieser Seite stammt aus dem Gesetz des Kantons Tessin. Die italienischsprachigen Täler Graubündens gehören zu einem anderen Kanton: Dort gelten die Bündner Regeln, die man bei der Gemeinde des Arbeitsorts prüfen sollte.",
- },
- fr: {
- q: "Les jours fériés au Tessin sont-ils identiques à ceux de la Suisse italophone ?",
- a: "Pas forcément. La liste de cette page vient de la loi du canton du Tessin. Les vallées italophones des Grisons relèvent d'un autre canton : les règles grisonnes s'y appliquent, à vérifier auprès de la commune où l'on travaille.",
- },
- },
 
  // ── DE-native aliases for holidaysDe FAQPage entries ────────────────────
- // The /de/steuern-und-vorsorge/tessin-feiertage page declares its FAQPage
- // schema with German question strings directly. The faq-coverage test
- // regex extracts every "Question.name" field blind to language, so those
- // DE strings need FAQ_TRANSLATIONS entries too. We alias each DE question
- // to the same {en, de, fr} translations as its Italian counterpart above.
- "Wie viele Feiertage gibt es im Kanton Tessin im Jahr 2026?": {
- en: {
- q: "How many public holidays are there in Canton Ticino in 2026?",
- a: "Canton Ticino has 15 official public holidays (law of 15 December 2009, RL 843.200): New Year, Epiphany, St Joseph's Day, Easter Monday, 1 May, Ascension, Whit Monday, Corpus Christi, Saints Peter and Paul, 1 August, Assumption, All Saints, Immaculate Conception, Christmas and St Stephen's Day. Good Friday is not an official holiday.",
- },
- de: {
- q: "Wie viele Feiertage gibt es im Kanton Tessin im Jahr 2026?",
- a: "Der Kanton Tessin hat 15 offizielle Feiertage (Gesetz vom 15. Dezember 2009, RL 843.200): Neujahr, Dreikönigstag, Josefstag, Ostermontag, 1. Mai, Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul, 1. August, Mariä Himmelfahrt, Allerheiligen, Mariä Empfängnis, Weihnachten und Stephanstag. Der Karfreitag ist kein offizieller Feiertag.",
- },
- fr: {
- q: "Combien de jours fériés y a-t-il au Tessin en 2026 ?",
- a: "Le Tessin compte 15 jours fériés officiels (loi du 15 décembre 2009, RL 843.200) : Nouvel An, Épiphanie, Saint-Joseph, lundi de Pâques, 1er mai, Ascension, lundi de Pentecôte, Fête-Dieu, Saints Pierre et Paul, 1er août, Assomption, Toussaint, Immaculée Conception, Noël et Saint-Étienne. Le Vendredi saint n'est pas un jour férié officiel.",
- },
- },
- "Ist der 1. August 2026 ein Feiertag im Tessin?": {
- en: {
- q: "Is August 1st 2026 a public holiday in Ticino?",
- a: "Yes. 1 August is a public holiday throughout Switzerland and is paid by federal law (Federal Constitution, art. 110 para. 3). In 2026 it falls on a Saturday: the law gives no substitute day off.",
- },
- de: {
- q: "Ist der 1. August 2026 ein Feiertag im Tessin?",
- a: "Ja. Der 1. August ist in der ganzen Schweiz Feiertag und von Bundesrechts wegen bezahlt (Bundesverfassung, Art. 110 Abs. 3). 2026 fällt er auf einen Samstag: Das Gesetz gibt keinen Anspruch auf einen Ersatztag.",
- },
- fr: {
- q: "Le 1er août 2026 est-il férié au Tessin ?",
- a: "Oui. Le 1er août est férié dans toute la Suisse et il est payé de par le droit fédéral (Constitution fédérale, art. 110, al. 3). En 2026 il tombe un samedi : la loi ne donne pas droit à un jour de remplacement.",
- },
- },
- "Was passiert, wenn ein Feiertag in der Schweiz auf einen Samstag oder Sonntag fällt?": {
- en: {
- q: "What happens if a public holiday falls on a Saturday or Sunday in Switzerland?",
- a: "The law gives no substitute day off: if your collective or individual contract provides one, the contract applies. In 2026 four Ticino holidays fall at the weekend: 1 August, 15 August and 26 December on a Saturday, 1 November on a Sunday.",
- },
- de: {
- q: "Was passiert, wenn ein Feiertag in der Schweiz auf einen Samstag oder Sonntag fällt?",
- a: "Das Gesetz gibt keinen Anspruch auf einen Ersatztag: Sieht der Gesamt- oder Einzelarbeitsvertrag einen vor, gilt der Vertrag. 2026 fallen vier Tessiner Feiertage auf ein Wochenende: 1. August, 15. August und 26. Dezember auf Samstag, 1. November auf Sonntag.",
- },
- fr: {
- q: "Que se passe-t-il si un jour férié tombe un samedi ou un dimanche en Suisse ?",
- a: "La loi ne donne pas droit à un jour de remplacement : si le contrat collectif ou individuel en prévoit un, c'est le contrat qui s'applique. En 2026, quatre jours fériés tessinois tombent le week-end : les 1er août, 15 août et 26 décembre un samedi, le 1er novembre un dimanche.",
- },
- },
- "Worin unterscheidet sich der Tessiner Feiertagskalender von dem anderer Kantone?": {
- en: {
- q: "How does the Ticino holiday calendar differ from other cantons?",
- a: "Each canton sets its own public holidays; 1 August is the federal one. Ticino has 15 and, together with Schwyz, has more than any other canton. If you change the canton you work in, check that canton's calendar.",
- },
- de: {
- q: "Worin unterscheidet sich der Tessiner Feiertagskalender von dem anderer Kantone?",
- a: "Jeder Kanton legt seine Feiertage selbst fest; bundesweit gilt der 1. August. Das Tessin hat 15 und damit zusammen mit Schwyz die meisten aller Kantone. Wer den Arbeitskanton wechselt, prüft den Kalender des neuen Kantons.",
- },
- fr: {
- q: "En quoi le calendrier des jours fériés du Tessin diffère-t-il des autres cantons ?",
- a: "Chaque canton fixe ses jours fériés ; le 1er août vaut pour toute la Suisse. Le Tessin en compte 15 et, à égalité avec Schwytz, c'est le canton qui en a le plus. Si vous changez de canton de travail, vérifiez le calendrier du nouveau canton.",
- },
- },
- "Gelten italienische Feiertage (25. April, 2. Juni) auch für Grenzgänger?": {
- en: {
- q: "Do Italian public holidays (April 25th, June 2nd) apply to cross-border workers?",
- a: "No. If you work in Ticino you follow the calendar of your place of work. 25 April, 2 June and Italian patron saint days are not holidays in Ticino: to stay home you need annual leave or time off agreed with your employer.",
- },
- de: {
- q: "Gelten italienische Feiertage (25. April, 2. Juni) für Grenzgänger?",
- a: "Nein. Wer im Tessin arbeitet, richtet sich nach dem Kalender des Arbeitsorts. Der 25. April, der 2. Juni und italienische Patronatsfeste sind im Tessin keine Feiertage: Dafür braucht es Ferien oder eine mit dem Arbeitgeber vereinbarte Freistellung.",
- },
- fr: {
- q: "Les jours fériés italiens (25 avril, 2 juin) s'appliquent-ils au frontalier ?",
- a: "Non. Au Tessin, on suit le calendrier du lieu de travail. Le 25 avril, le 2 juin et les fêtes patronales italiennes ne sont pas fériés au Tessin : pour s'absenter, il faut des vacances ou un congé convenu avec l'employeur.",
- },
- },
- "Wie wird ein Grenzgänger im Tessin an Feiertagen bezahlt?": {
- en: {
- q: "How is a cross-border worker paid on public holidays in Ticino?",
- a: "By law only 1 August is paid; for the other holidays it depends on your contract (individual, collective or standard). The Employment Act treats 1 August and at most eight other holidays chosen by the canton like Sundays (art. 20a): on those days temporary Sunday work earns a 50% supplement (art. 19). Any other surcharge is decided by the collective agreement.",
- },
- de: {
- q: "Wie wird ein Grenzgänger im Tessin an Feiertagen bezahlt?",
- a: "Von Gesetzes wegen bezahlt ist nur der 1. August; bei den übrigen Feiertagen gilt der Vertrag (Einzel-, Gesamt- oder Normalarbeitsvertrag). Das Arbeitsgesetz stellt den 1. August und höchstens acht weitere vom Kanton bestimmte Feiertage den Sonntagen gleich (Art. 20a): An diesen Tagen ist für vorübergehende Sonntagsarbeit ein Zuschlag von 50 % geschuldet (Art. 19). Weitere Zuschläge regelt der Gesamtarbeitsvertrag.",
- },
- fr: {
- q: "Comment le frontalier est-il payé les jours fériés au Tessin ?",
- a: "De par la loi, seul le 1er août est payé ; pour les autres jours fériés, c'est le contrat qui compte (individuel, collectif ou contrat-type). La loi sur le travail assimile au dimanche le 1er août et au plus huit autres jours fériés choisis par le canton (art. 20a) : ces jours-là, le travail dominical temporaire donne droit à un supplément de 50 % (art. 19). Les autres majorations relèvent de la convention collective.",
- },
- },
- "Was sind die besten Brückentage für Grenzgänger 2026?": {
- en: {
- q: "What are the best long weekends for cross-border workers in 2026?",
- a: "With one day of leave you get four days in a row around St Joseph's Day (Thursday 19 March), Ascension (Thursday 14 May), Corpus Christi (Thursday 4 June) and the Immaculate Conception (Tuesday 8 December). Without leave you have the long weekends of Easter (4-6 April) and Saints Peter and Paul (27-29 June).",
- },
- de: {
- q: "Welche Brückentage sind 2026 für Grenzgänger am günstigsten?",
- a: "Mit einem Ferientag ergeben sich vier freie Tage am Stück: Josefstag (Donnerstag, 19. März), Auffahrt (Donnerstag, 14. Mai), Fronleichnam (Donnerstag, 4. Juni) und Mariä Empfängnis (Dienstag, 8. Dezember). Ohne Ferien gibt es lange Wochenenden an Ostern (4. bis 6. April) und um Peter und Paul (27. bis 29. Juni).",
- },
- fr: {
- q: "Quels sont les meilleurs ponts pour les frontaliers en 2026 ?",
- a: "Avec un jour de vacances, on obtient quatre jours d'affilée pour la Saint-Joseph (jeudi 19 mars), l'Ascension (jeudi 14 mai), la Fête-Dieu (jeudi 4 juin) et l'Immaculée Conception (mardi 8 décembre). Sans vacances, il y a les longs week-ends de Pâques (du 4 au 6 avril) et des Saints Pierre et Paul (du 27 au 29 juin).",
- },
- },
- "Wie viele Ferientage hat ein Grenzgänger in der Schweiz?": {
- en: {
- q: "How many vacation days does a cross-border worker have in Switzerland?",
- a: "The legal minimum is four weeks a year, and five weeks up to the age of 20 (art. 329a Code of Obligations). A collective or individual contract may give more.",
- },
- de: {
- q: "Wie viele Ferientage hat ein Grenzgänger in der Schweiz?",
- a: "Der gesetzliche Mindestanspruch beträgt vier Wochen pro Jahr, bis zum vollendeten 20. Altersjahr fünf Wochen (Art. 329a OR). Gesamt- oder Einzelarbeitsverträge können mehr vorsehen.",
- },
- fr: {
- q: "Combien de jours de vacances a un frontalier en Suisse ?",
- a: "Le minimum légal est de quatre semaines par an, cinq jusqu'à 20 ans révolus (art. 329a du Code des obligations). Une convention collective ou un contrat individuel peut en prévoir davantage.",
- },
- },
- "Welcher ist der bedeutendste Feiertag im Kanton Tessin?": {
- en: {
- q: "What is the most celebrated public holiday in Canton Ticino?",
- a: "There is no official ranking. 1 August, the National Day, is the holiday shared by the whole of Switzerland; the Ticino calendar also includes religious feasts such as Epiphany, St Joseph's Day, Corpus Christi and the Assumption.",
- },
- de: {
- q: "Welcher Feiertag wird im Kanton Tessin am intensivsten gefeiert?",
- a: "Eine offizielle Rangliste gibt es nicht. Der 1. August, der Nationalfeiertag, gilt in der ganzen Schweiz; der Tessiner Kalender enthält zudem kirchliche Feste wie Dreikönig, Josefstag, Fronleichnam und Mariä Himmelfahrt.",
- },
- fr: {
- q: "Quelle est la fête la plus célébrée au canton du Tessin ?",
- a: "Il n'existe pas de classement officiel. Le 1er août, Fête nationale, est le jour férié commun à toute la Suisse ; le calendrier tessinois comprend aussi des fêtes religieuses comme l'Épiphanie, la Saint-Joseph, la Fête-Dieu et l'Assomption.",
- },
- },
- "Welche sind die nächsten Feiertage im Tessin 2026?": {
- en: {
- q: "Which are the upcoming public holidays in Ticino 2026?",
- a: "In the second half of 2026 the holidays are Saints Peter and Paul (Monday 29 June), 1 August (Saturday), Assumption (Saturday 15 August), All Saints (Sunday 1 November), Immaculate Conception (Tuesday 8 December), Christmas (Friday 25 December) and St Stephen's Day (Saturday 26 December). For 2027 see the page on public holidays in Ticino.",
- },
- de: {
- q: "Welche Feiertage stehen im Tessin 2026 noch an?",
- a: "In der zweiten Jahreshälfte 2026 liegen Peter und Paul (Montag, 29. Juni), 1. August (Samstag), Mariä Himmelfahrt (Samstag, 15. August), Allerheiligen (Sonntag, 1. November), Mariä Empfängnis (Dienstag, 8. Dezember), Weihnachten (Freitag, 25. Dezember) und Stephanstag (Samstag, 26. Dezember). Für 2027 siehe die Seite zu den Feiertagen im Tessin.",
- },
- fr: {
- q: "Quels sont les prochains jours fériés au Tessin en 2026 ?",
- a: "Au second semestre 2026, les jours fériés sont les Saints Pierre et Paul (lundi 29 juin), le 1er août (samedi), l'Assomption (samedi 15 août), la Toussaint (dimanche 1er novembre), l'Immaculée Conception (mardi 8 décembre), Noël (vendredi 25 décembre) et la Saint-Étienne (samedi 26 décembre). Pour 2027, voir la page des jours fériés au Tessin.",
- },
- },
- "Sind die Feiertage im Tessin gleich wie in der italienischen Schweiz?": {
- en: {
- q: "Are public holidays in Ticino the same as in Italian-speaking Switzerland?",
- a: "Not necessarily. The list on this page comes from the law of Canton Ticino. The Italian-speaking valleys of Graubünden belong to another canton: the Graubünden rules apply there, so check with the municipality where you work.",
- },
- de: {
- q: "Sind die Feiertage im Tessin identisch mit jenen der italienischen Schweiz?",
- a: "Nicht unbedingt. Die Liste auf dieser Seite stammt aus dem Gesetz des Kantons Tessin. Die italienischsprachigen Täler Graubündens gehören zu einem anderen Kanton: Dort gelten die Bündner Regeln, die man bei der Gemeinde des Arbeitsorts prüfen sollte.",
- },
- fr: {
- q: "Les jours fériés au Tessin sont-ils identiques à ceux de la Suisse italophone ?",
- a: "Pas forcément. La liste de cette page vient de la loi du canton du Tessin. Les vallées italophones des Grisons relèvent d'un autre canton : les règles grisonnes s'y appliquent, à vérifier auprès de la commune où l'on travaille.",
- },
- },
 
  // ── Ticino school calendar 2026-2027 (DECS) — seo-pages.ts #955 follow-up ──
  "Quando inizia la scuola in Ticino nel 2026?": {
@@ -4878,8 +4566,19 @@ const LEGACY_FAQ_TRANSLATIONS = Object.fromEntries([
  ["Quali sono le offerte di lavoro più richieste in Ticino nel 2026?", FAQ_TRANSLATION_BASE["Dove vedere quali professioni compaiono più spesso negli annunci in Ticino?"]],
 ]);
 
+const holidayFaqNow = new Date();
+const holidayFaqIt = buildTicinoHolidayFaq('it', holidayFaqNow);
+const holidayFaqEn = buildTicinoHolidayFaq('en', holidayFaqNow);
+const holidayFaqDe = buildTicinoHolidayFaq('de', holidayFaqNow);
+const holidayFaqFr = buildTicinoHolidayFaq('fr', holidayFaqNow);
+const TICINO_HOLIDAY_FAQ_TRANSLATIONS = Object.fromEntries(holidayFaqIt.flatMap(({ q }, index) => {
+ const translations = { en: holidayFaqEn[index], de: holidayFaqDe[index], fr: holidayFaqFr[index] };
+ return [[q, translations], [translations.de.q, translations]];
+}));
+
 export const FAQ_TRANSLATIONS: FaqLocaleMap = currentPensionContent({
  ...FAQ_TRANSLATION_BASE,
+ ...TICINO_HOLIDAY_FAQ_TRANSLATIONS,
  ...LEGACY_FAQ_TRANSLATIONS,
  ...HOMEPAGE_FAQ_TRANSLATIONS,
  ...SIMULATION_FAQ_TRANSLATIONS,

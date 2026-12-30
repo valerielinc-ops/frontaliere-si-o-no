@@ -213,7 +213,7 @@ describe('seo source files parse contract (real files)', () => {
     // High-impression pages that shipped fallback meta while the bug was live.
     const mustHave = [
       '/vita-in-ticino/vacanze-scolastiche-ticino-2026/',
-      '/tasse-e-pensione/festivita-ticino/',
+      // The dynamic holiday entry is asserted on emitted HTML in ticino-holidays-2026-claims.test.ts.
       '/vivere-in-ticino/comuni-di-frontiera/',
       '/tasse-e-pensione/ristorni-fiscali/',
       // Double-quoted `description: "…"` entry — shipped an EMPTY meta
