@@ -1307,6 +1307,14 @@ describe('Swiss job titles from the sector audit', () => {
     expect(jobMatchesSector({ title, company, descriptionByLocale: { de: description } }, 'case-anziani', 'de')).toBe(false);
   });
 
+  it('leaves the assistant doctors of a hospital with a home out of the care homes', () => {
+    const company = 'OSCAM – Ospedale e Casa Anziani Malcantonese';
+    expect(jobMatchesSector({ title: 'Concorso generale 2026', company }, 'case-anziani')).toBe(true);
+    for (const title of ['Concorso generale assunzione medico assistente 2025-2026', 'Medici assistenti', 'Assistenzärztin 80%', 'Médecin assistant']) {
+      expect(jobMatchesSector({ title, company, titleByLocale: { en: 'Nursing home' } }, 'case-anziani', 'en')).toBe(false);
+    }
+  });
+
   it('still lists a hospital ad whose title names the home', () => {
     expect(jobMatchesSector({ title: 'Lernende Fachperson Gesundheit, Seniorenzentrum', company: 'Spitäler Esempio AG' }, 'case-anziani')).toBe(true);
   });

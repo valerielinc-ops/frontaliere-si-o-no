@@ -134,12 +134,16 @@ export const TRAINING_SECTOR_KIND: Partial<Record<SectorHubKey, TrainingKind>> =
 export const APPRENTICESHIP_WORD = /apprend|apprent|lern|lehr|ausbildung|auszubild|formation|formazione|tirocini/i;
 export const INTERNSHIP_WORD = /stag|praktik|intern|tirocin|volont|working\s+student|werkstudent/i;
 
+/** Hospital training posts: an institution can run a hospital and a care home. */
+const ASSISTANT_DOCTOR = /medic[oi]\s+assistent|assistenz[aä]rzt|m[ée]decins?[ -]assistant|assistant\s+(?:doctor|physician)/i;
+
 /** Source titles that never belong to the hub, whatever a tag or a translation says. */
 export const SECTOR_TITLE_VETO: Partial<Record<SectorHubKey, RegExp>> = {
   idraulici: NOT_PLUMBING_HEATING,
   impiegati: NOT_OFFICE_STAFF,
   operai: NOT_FACTORY_WORKER,
   giardinieri: NOT_GARDENER,
+  'case-anziani': ASSISTANT_DOCTOR,
 };
 
 /** Hubs decided by the title the employer wrote: a tag or a translation cannot add a job. */
