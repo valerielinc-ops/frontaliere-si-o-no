@@ -457,16 +457,18 @@ const sameEmployer = (notice, ad) => notice.employer !== '' && notice.employer =
 /**
  * The same opening read from the employer's own page: same deadline, most role words in common, and either the same
  * employer or a notice that names the town of the ad. An ad that states no deadline needs the same employer and
- * nearly every role word. The gazette words titles and offices its own way, so an exact comparison never matched.
- * The shared words are weighed against the words of both titles: «Operatore» is not «Operatore socio-sanitario», and a
- * notice for three roles is not the ad for one of them.
+ * nearly every role word. When either side names no employer the two stay apart: who offers the job is unknown.
+ * The gazette words titles and offices its own way, so an exact comparison never matched. The shared words are weighed
+ * against the words of both titles: «Operatore» is not «Operatore socio-sanitario», and a notice for three roles is
+ * not the ad for one of them.
  */
 function sameOpening(notice, ad) {
   if (!notice.deadline || (ad.deadline && ad.deadline !== notice.deadline)) return false;
   const shared = [...notice.role].filter((stem) => ad.role.has(stem)).length;
   if (shared === 0 || shared / (notice.role.size + ad.role.size - shared) < (ad.deadline ? 0.6 : 0.8)) return false;
   return sameEmployer(notice, ad)
-    || (ad.deadline !== '' && ad.town.length >= 4 && ` ${notice.text} `.includes(` ${ad.town} `));
+    || (notice.employer !== '' && ad.employer !== '' && ad.deadline !== '' && ad.town.length >= 4
+      && ` ${notice.text} `.includes(` ${ad.town} `));
 }
 
 /** A notice for several roles is already online when the same employer has an ad for each of them, with that deadline. */

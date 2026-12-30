@@ -390,10 +390,11 @@ describe('Foglio ufficiale complete reader and duplicate gate', () => {
   it.each([
     ['one ad with the same role and deadline', ['Custode degli stabili comunali']],
     ['one ad for each of its roles', ['Custode stabili', 'Comunali']],
-  ])('does not take two openings without an employer for the same one: %s', async (_label, titles) => {
+    ['one ad in the town the notice names', ['Custode degli stabili comunali'], 'Bellinzona'],
+  ])('does not take two openings without an employer for the same one: %s', async (_label, titles, location = '') => {
     const root = tempRoot();
     fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'altri.json'), JSON.stringify(titles.map((title, index) => ({
-      companyKey: 'altri', canton: 'TI', url: `https://example.test/offerte/${index}`, company: '', title,
+      companyKey: 'altri', canton: 'TI', url: `https://example.test/offerte/${index}`, company: '', title, location,
       validThrough: '2027-01-31', validThroughSource: 'source',
     }))));
     const record = notice({ title: 'Annuncio di lavoro per Custode degli stabili comunali, 80%, Bellinzona', registrationOffice: '' });
