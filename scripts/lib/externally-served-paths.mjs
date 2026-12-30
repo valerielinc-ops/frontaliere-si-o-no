@@ -118,14 +118,26 @@ export function isExternallyServedPath(pathname) {
   );
 }
 
-/** Same test for a full URL; a non-URL string is treated as a path. */
+/** The only origin whose article and video paths the edge Worker answers from R2. */
+const SITE_ORIGIN = 'https://frontaliereticino.ch';
+
+/**
+ * Same test for a full URL; a non-URL string is treated as a path.
+ *
+ * An absolute URL must also be on the site's own origin. The Worker's routing
+ * table says nothing about another host: a sitemap `<loc>` such as
+ * `https://outside.invalid/articoli-frontaliere/x/` is a defect the audits have
+ * to see, not a page served from R2.
+ */
 export function isExternallyServedUrl(url) {
   if (typeof url !== 'string') return false;
+  let parsed;
   try {
-    return isExternallyServedPath(new URL(url).pathname);
+    parsed = new URL(url);
   } catch {
     return isExternallyServedPath(url);
   }
+  return parsed.origin === SITE_ORIGIN && isExternallyServedPath(parsed.pathname);
 }
 
 /**

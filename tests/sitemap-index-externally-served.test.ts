@@ -29,6 +29,7 @@ import {
 import {
   EXTERNALLY_SERVED_SITEMAP_FILES,
   isExternallyServedSitemapFile,
+  isExternallyServedUrl,
 } from '../scripts/lib/externally-served-paths.mjs';
 import { EDGE_PUSHED_FILES } from '../infra/cloudflare-worker/locale-router.js';
 
@@ -190,6 +191,15 @@ describe('audits that open index children in a local dist', () => {
     return { status: result.status, log: `${result.stdout}\n${result.stderr}` };
   }
 
+  it('treats a URL as R2-served only on the origin the Worker answers for', () => {
+    expect(isExternallyServedUrl(`${BASE}/articoli-frontaliere/x/`)).toBe(true);
+    expect(isExternallyServedUrl('/articoli-frontaliere/x/')).toBe(true);
+    for (const origin of ['https://outside.invalid', 'http://frontaliereticino.ch', 'https://frontaliereticino.ch.outside.invalid', '//outside.invalid']) {
+      expect(isExternallyServedUrl(`${origin}/articoli-frontaliere/x/`), origin).toBe(false);
+    }
+    expect(isExternallyServedUrl(`${BASE}/cerca-lavoro-ticino/x/`)).toBe(false);
+  });
+
   it('still reports a page of this build that is missing next to R2-served ones', () => {
     seedDist('sitemap-mixed.xml');
     const own = Array.from({ length: 25 }, (_, n) => `${BASE}/cerca-lavoro-ticino/annuncio-${n}/`);
@@ -229,6 +239,14 @@ describe('audits that open index children in a local dist', () => {
       expect(log).toContain('sitemap-topics-frontaliere.xml: 40/40 URL(s) served by the edge from R2');
       expect(log).not.toContain('INCONCLUSIVE');
       expect(status).toBe(0);
+    });
+
+    it(`${audit.script} keeps an off-site URL on an article path in the measure`, () => {
+      seedDist('sitemap-topics-frontaliere.xml');
+      const topics = Array.from({ length: 3 }, (_, n) => `${BASE}/articoli-frontaliere/argomenti/tema-${n}/`);
+      fs.writeFileSync(path.join(dist, 'sitemap-topics-frontaliere.xml'), urlset([...topics, 'https://outside.invalid/articoli-frontaliere/x/']), 'utf8');
+      const { log } = run(audit.script, audit.out(dist));
+      expect(log).toContain('sitemap-topics-frontaliere.xml: 3/4 URL(s) served by the edge from R2');
     });
 
     it(`${audit.script} still calls any other absent child INCONCLUSIVE`, () => {
