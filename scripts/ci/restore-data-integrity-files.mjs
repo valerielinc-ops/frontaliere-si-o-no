@@ -13,6 +13,7 @@ import { realpathSync } from 'node:fs';
 
 import { execFileSync } from 'node:child_process';
 import { isSliceFile } from '../lib/crawler-slice-files.mjs';
+import { EVENTS_DATASET_FILE, EVENTS_PARTS_DIR } from '../lib/events-dataset-split.mjs';
 
 const ACTIVE_CRAWLER_SLICE_PREFIX = 'data/jobs/by-crawler/';
 const EXPIRED_CRAWLER_SLICE_PREFIX = 'data/jobs/expired/by-crawler/';
@@ -65,6 +66,13 @@ function isMissingAtRef(error, ref, file) {
     || stderr.includes(`exists on disk, but not in '${ref}'`);
 }
 
+/** Parts of the events dataset at BEFORE: the index restored without them reads nothing. */
+function eventsPartsAt(exec, ref) {
+  return String(exec('git', ['ls-tree', '--name-only', ref, '--', `${EVENTS_PARTS_DIR}/`], { encoding: 'utf8' }))
+    .split('\n')
+    .filter((file) => file.endsWith('.json'));
+}
+
 function existsAt(exec, ref, file) {
   try {
     exec('git', ['cat-file', '-e', `${ref}:${file}`], {
@@ -95,7 +103,9 @@ export function restoreDataIntegrityFiles({
   }
 
   const violationFiles = new Set(violations.map((violation) => normalizePath(violation?.file)));
-  for (const file of restorePathsForViolations(violations)) {
+  const files = restorePathsForViolations(violations);
+  if (violationFiles.has(EVENTS_DATASET_FILE)) files.push(...eventsPartsAt(exec, before));
+  for (const file of files) {
     // A paired slice may not exist yet at BEFORE (for example, a newly added
     // crawler). Do not invent it while restoring the pre-push state.
     if (!existsAt(exec, before, file)) {

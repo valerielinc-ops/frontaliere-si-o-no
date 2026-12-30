@@ -3,6 +3,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { serializeEventsDataset } from './event-data-json.mjs';
 
+/** Repository paths of the index (or the old single file) and of its parts. */
+export const EVENTS_DATASET_FILE = 'data/events.json';
+export const EVENTS_PARTS_DIR = 'data/events-parti';
 export const EVENTS_PART_MAX_BYTES = 40_000_000;
 export const EVENTS_PUBLIC_PAST_DAYS = 30;
 export const EVENTS_PUBLIC_FUTURE_DAYS = 90;
@@ -136,6 +139,48 @@ export function splitEventsDataset(dataset, { todayIso = new Date().toISOString(
 
   const { events, parts: _priorParts, ...metadata } = dataset;
   return { index: { ...metadata, totalEvents: events.length, parts }, files };
+}
+
+/**
+ * Size of the whole dataset, index and parts together, and why it cannot be
+ * read when it cannot (`loadEventsDataset` refuses it for the same reasons).
+ * Splitting moves bytes from the index to the parts, and an event that ends
+ * moves from one part to another: only the total says whether data was lost.
+ *
+ * @param {string} raw text of data/events.json
+ * @param {(relativePath: string) => string|null} readPart text of a part, by its path in the index
+ * @returns {{ bytes: number, broken: string|null }}
+ */
+export function measureEventsDataset(raw, readPart) {
+  let bytes = Buffer.byteLength(raw, 'utf8');
+  let broken = null;
+  const parse = (text, label) => {
+    try {
+      return JSON.parse(text);
+    } catch {
+      broken ??= `${label} is not valid JSON`;
+      return null;
+    }
+  };
+  const index = parse(raw, 'the events index');
+  if (!Array.isArray(index?.parts)) {
+    if (!Array.isArray(index?.events)) broken ??= 'data/events.json holds neither events nor parts';
+    return { bytes, broken };
+  }
+  let total = 0;
+  for (const part of index.parts) {
+    const text = readPart(part?.path);
+    if (text === null) {
+      broken ??= `${part?.path} is missing`;
+      continue;
+    }
+    bytes += Buffer.byteLength(text, 'utf8');
+    const count = parse(text, part.path)?.events?.length;
+    if (count !== part.count) broken ??= `${part.path} holds ${count} events, the index says ${part.count}`;
+    total += part.count;
+  }
+  if (total !== index.totalEvents) broken ??= `the parts hold ${total} events, the index says ${index.totalEvents}`;
+  return { bytes, broken };
 }
 
 /** Monolithic public projection consumed by the corpus weekend digest over HTTP. */

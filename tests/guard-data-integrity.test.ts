@@ -495,6 +495,68 @@ describe('guard-data-integrity — main() detects a catastrophic shrink', () => 
     expect(violations[0].file).toBe(swissReFile);
     writeSpy.mockRestore();
   });
+  describe('the events dataset, an index and its parts (2026-12-30)', () => {
+    const INDEX = 'data/events.json';
+    const rows = (source: string, count: number) => Array.from({ length: count }, (_, n) => ({ id: `${source}:${n}`, title: 'x'.repeat(1_000) }));
+    const part = (events: unknown[]) => JSON.stringify({ schemaVersion: 1, events });
+    const whole = (events: unknown[]) => ({ [INDEX]: part(events) });
+    const split = (parts: Record<string, unknown[]>) => ({
+      [INDEX]: JSON.stringify({
+        schemaVersion: 1,
+        totalEvents: Object.values(parts).flat().length,
+        parts: Object.entries(parts).map(([name, events]) => ({ path: `events-parti/${name}.json`, count: events.length })),
+      }),
+      ...Object.fromEntries(Object.entries(parts).map(([name, events]) => [`data/events-parti/${name}.json`, part(events)])),
+    });
+
+    async function runGuard(before: Record<string, string>, after: Record<string, string>) {
+      const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter((file) => before[file] !== after[file]);
+      execFileSync.mockImplementation((_cmd: string, args: string[]) => {
+        if (args[0] === 'diff') return `${changed.join('\n')}\n`;
+        if (args[0] !== 'cat-file') return '';
+        const [ref, file] = args[2].split(':');
+        const text = (ref === BEFORE ? before : after)[file];
+        if (text === undefined) throw new Error('missing blob');
+        return args[1] === '-s' ? String(Buffer.byteLength(text)) : text;
+      });
+      const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+      const { main } = await import('../scripts/ci/guard-data-integrity.mjs');
+      main();
+      const written = writeSpy.mock.calls.map((c) => c[0]).join('');
+      writeSpy.mockRestore();
+      return JSON.parse(written) as Array<{ file: string; reason?: string }>;
+    }
+
+    const all = rows('fonte', 3_000);
+
+    it('accepts the split of the single file: the index shrinks, no event is lost', async () => {
+      expect(await runGuard(whole(all), split({ 'archivio-2026': all.slice(0, 2_000), 'attuali-fonte': all.slice(2_000) }))).toEqual([]);
+    });
+
+    it('accepts events that move from a source to the archive', async () => {
+      const before = split({ 'archivio-2026': all.slice(0, 1_000), 'attuali-fonte': all.slice(1_000) });
+      const after = split({ 'archivio-2026': all.slice(0, 2_900), 'attuali-fonte': all.slice(2_900) });
+      expect(await runGuard(before, after)).toEqual([]);
+    });
+
+    it('flags a dataset emptied behind an index too small for the byte floor', async () => {
+      const violations = await runGuard(split({ 'attuali-fonte': all }), whole([]));
+      expect(violations.map((v) => v.file)).toEqual([INDEX]);
+    });
+
+    it('flags once, on the index, parts that no longer hold the events of the index', async () => {
+      const before = split({ 'archivio-2026': all.slice(0, 1_000), 'attuali-fonte': all.slice(1_000) });
+      const missing = Object.fromEntries(Object.entries(before).filter(([file]) => !file.includes('archivio')));
+      const short = { ...before, 'data/events-parti/attuali-fonte.json': part(all.slice(1_000, 1_100)) };
+      expect((await runGuard(before, missing)).map((v) => [v.file, v.reason])).toEqual([[INDEX, 'events-parti/archivio-2026.json is missing']]);
+      expect((await runGuard(before, short)).map((v) => [v.file, v.reason])).toEqual([
+        [INDEX, 'events-parti/attuali-fonte.json holds 100 events, the index says 2000'],
+      ]);
+      // The push that repairs such a dataset is not a violation.
+      expect(await runGuard(missing, before)).toEqual([]);
+    });
+  });
+
   describe('housekeeping archive move into the paired expired slice (#9876)', () => {
     const ACTIVE = 'data/jobs/by-crawler/convit-holding.json';
     const EXPIRED = 'data/jobs/expired/by-crawler/convit-holding.json';
