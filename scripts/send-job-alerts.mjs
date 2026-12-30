@@ -88,6 +88,10 @@ import {
   formatJobAlertMetricsLine,
   formatJobAlertMetricsMarkdown,
 } from './lib/job-alert-metrics.mjs';
+import {
+  maxSampledRssBytes,
+  withRssMetadataStepOutput,
+} from './lib/job-alert-rss-metadata.mjs';
 import { installFirestoreOpCounterOnAdminSdk } from './lib/firestore-op-counter.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
 import {
@@ -4539,6 +4543,7 @@ async function main({ availability } = {}) {
   let prefetchDrainMs = 0;
   let quotaExhausted = quotaCapacity <= 0;
   let planBatchNumber = 0;
+  let sampledPeakRssBytesAcrossPlan = null;
   let jobFeatureStore = createJobFeatureStore();
   if (vocabularyReady) {
     jobAlertMetrics.enter('planning');
@@ -4548,7 +4553,8 @@ async function main({ availability } = {}) {
     jobAlertMetrics.set('vocabularyWallMs', vocabularyBuild.wallMs);
     console.log(`   📚 Search vocabulary: ${vocabularyBuild.mode}${vocabularyBuild.locales.length ? ` (${vocabularyBuild.locales.join(', ')}) in ${vocabularyBuild.wallMs} ms` : ''}${vocabularyBuild.fallback ? `, workers failed: ${vocabularyBuild.fallback}` : ''}`);
   }
-  if (quotaCapacity > 0) await forEachJobAlertPlanBatch(alerts, async (alertBatch) => {
+  const planningBatchPhase = quotaCapacity > 0
+    ? forEachJobAlertPlanBatch(alerts, async (alertBatch) => {
     jobAlertMetrics.enter('planning');
     planBatchNumber += 1;
     const batchPlans = [];
@@ -4908,6 +4914,10 @@ async function main({ availability } = {}) {
     }
     if (quotaExhausted && !DRY_RUN) await flushPendingSendBatch();
     sampleBatchMemory();
+    sampledPeakRssBytesAcrossPlan = maxSampledRssBytes(
+      sampledPeakRssBytesAcrossPlan,
+      sampledPeakRssBytes,
+    );
     console.log(`   🧠 Plan batch ${planBatchNumber} memory (sampled max): heap ${(sampledPeakHeapBytes / 1024 / 1024).toFixed(1)} MiB, RSS ${(sampledPeakRssBytes / 1024 / 1024).toFixed(1)} MiB`);
     // Drop the current batch's copied match rows and rendered payloads before
     // the next slice is planned. The callback is awaited by
@@ -4915,9 +4925,13 @@ async function main({ availability } = {}) {
     batchEmails.length = 0;
     batchPlans.length = 0;
     return !quotaExhausted && runStats.planned < quotaCapacity;
-  });
-  jobFeatureStore = null;
-  if (!DRY_RUN) await flushPendingSendBatch();
+    })
+    : Promise.resolve();
+  await withRssMetadataStepOutput(async () => {
+    await planningBatchPhase;
+    jobFeatureStore = null;
+    if (!DRY_RUN) await flushPendingSendBatch();
+  }, process.env.GITHUB_OUTPUT, () => sampledPeakRssBytesAcrossPlan);
   if (quotaExhausted && alerts.length > runStats.planned) {
     console.log(`   ⏸️ Send budget exhausted after ${runStats.planned} email(s); remaining eligible alerts stay untouched for the next run`);
   }

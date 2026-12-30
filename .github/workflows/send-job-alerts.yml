@@ -228,6 +228,11 @@ jobs:
           fi
           node scripts/send-job-alerts.mjs "${args[@]}"
 
+      - name: ${{ steps.send-alerts.outputs.rss_metadata_step_name || 'Job alert RSS metadata unavailable' }}
+        if: always()
+        continue-on-error: true
+        run: ':'
+
       - name: Report failure to GitHub Issues
         if: steps.send-alerts.outcome == 'failure'
         continue-on-error: true

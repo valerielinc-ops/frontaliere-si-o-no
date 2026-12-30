@@ -2,12 +2,18 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import YAML from 'yaml';
 import {
-  classifyLogDownload,
-  downloadJobPeakRss,
+  appendRssMetadataStepOutput,
+  formatPeakRssMiB,
+  formatRssMetadataStepName,
+  maxSampledRssBytes,
+  peakRssBytesFromJobMetadata,
+  RSS_METADATA_OUTPUT_NAME,
+  withRssMetadataStepOutput,
+} from '../scripts/lib/job-alert-rss-metadata.mjs';
+import {
   evaluateCompletedRun,
   evaluatePrimaryDeadline,
   lastNoonDay,
-  readPeakRss,
 } from '../scripts/monitor-job-alert-resources.mjs';
 
 const day = '2026-12-27';
@@ -22,6 +28,17 @@ const fallback = { ...primary, event: 'schedule', run_started_at: `${day}T17:58:
 const manual = { ...primary, display_title: 'Send Job Alert Emails' };
 const job = { id: 2, name: 'send-alerts', conclusion: 'success', completed_at: `${day}T12:00:00Z` };
 const fallbackJob = { ...job, started_at: `${day}T18:03:15Z` };
+
+function jobWithPeakRss(jobValue, peakRssBytes) {
+  return {
+    ...jobValue,
+    steps: [{
+      name: formatRssMetadataStepName(peakRssBytes),
+      status: 'completed',
+      conclusion: 'success',
+    }],
+  };
+}
 
 describe('job alert primary deadline', () => {
   it('uses the last noon UTC even if a scheduled poll starts after UTC midnight', () => {
@@ -57,49 +74,137 @@ describe('job alert primary deadline', () => {
   });
 });
 
-describe('completed job alerts with synthetic observations', () => {
-  it('extracts the largest sampled RSS from runner lines without relying on heap or arbitrary RSS text', async () => {
-    expect(await readPeakRss([
-      '2026-12-27T18:00:01.000Z    🧠 Plan batch 1 memory (sampled max): heap 7100.1 MiB, RSS 5024.0 MiB',
-      '2026-12-27T18:00:02.000Z    🧠 Plan batch 2 memory (sampled max): heap 3712.4 MiB, RSS 6300.0 MiB',
-      '2026-12-27T18:00:03.000Z ignored RSS 8000 MiB',
-    ])).toBe(6300);
-    expect(await readPeakRss(['unrelated line'])).toBeNull();
+describe('RSS sample metadata and completed job alerts', () => {
+  it('keeps the maximum across plan batches and emits a bounded integer marker', () => {
+    let peakRssBytes = null;
+    for (const batchPeak of [5_024_000_000, 6_300_000_000, 5_800_000_000]) {
+      peakRssBytes = maxSampledRssBytes(peakRssBytes, batchPeak);
+    }
+    peakRssBytes = maxSampledRssBytes(peakRssBytes, -1);
+
+    expect(peakRssBytes).toBe(6_300_000_000);
+    expect(formatRssMetadataStepName(peakRssBytes)).toBe('job-alert-rss-v1:6300000000');
+    expect(formatRssMetadataStepName(null)).toBe('job-alert-rss-v1:unknown');
+    expect(formatPeakRssMiB(6_300_000_000)).toBe('6008.1');
+    expect(formatPeakRssMiB(undefined)).toBe('unknown');
+    expect(formatPeakRssMiB(null)).toBe('unknown');
+    expect(formatPeakRssMiB(Number.NaN)).toBe('unknown');
   });
 
-  it('accepts a late native start with an on-time completion relative to that start', async () => {
+  it('treats RSS output writes as best-effort', () => {
+    const writeOutput = vi.fn(() => { throw new Error('synthetic output-file failure'); });
+    expect(appendRssMetadataStepOutput('/synthetic/GITHUB_OUTPUT', 6_300_000_000, writeOutput)).toBe(false);
+    expect(writeOutput).toHaveBeenCalledWith(
+      '/synthetic/GITHUB_OUTPUT',
+      'rss_metadata_step_name=job-alert-rss-v1:6300000000\n',
+    );
+    expect(appendRssMetadataStepOutput('', 6_300_000_000, writeOutput)).toBe(false);
+    expect(writeOutput).toHaveBeenCalledTimes(1);
+  });
+
+  it('writes once in finally after a later batch or final flush fails, preserving the prior maximum', async () => {
+    for (const failurePhase of ['later batch', 'final flush']) {
+      let peakRssBytes = null;
+      const writeOutput = vi.fn();
+      const operation = vi.fn(async () => {
+        peakRssBytes = maxSampledRssBytes(peakRssBytes, 5_024_000_000);
+        peakRssBytes = maxSampledRssBytes(peakRssBytes, 6_300_000_000);
+        throw new Error(`synthetic ${failurePhase} failure`);
+      });
+
+      await expect(withRssMetadataStepOutput(
+        operation,
+        '/synthetic/GITHUB_OUTPUT',
+        () => peakRssBytes,
+        writeOutput,
+      )).rejects.toThrow(`synthetic ${failurePhase} failure`);
+      expect(writeOutput).toHaveBeenCalledTimes(1);
+      expect(writeOutput).toHaveBeenCalledWith(
+        '/synthetic/GITHUB_OUTPUT',
+        'rss_metadata_step_name=job-alert-rss-v1:6300000000\n',
+      );
+    }
+  });
+
+  it('reads exactly one valid marker from job metadata and fails closed on absent or ambiguous values', () => {
+    const step = (name) => ({ name, status: 'completed', conclusion: 'success', number: 6 });
+    expect(peakRssBytesFromJobMetadata({ steps: [step('Run sender'), step('job-alert-rss-v1:6300000000')] }))
+      .toBe(6_300_000_000);
+    expect(peakRssBytesFromJobMetadata({ steps: [step('job-alert-rss-v1:unknown')] })).toBeNull();
+    expect(peakRssBytesFromJobMetadata({ steps: [step('job-alert-rss-v1:not-a-number')] })).toBeNull();
+    expect(peakRssBytesFromJobMetadata({ steps: [step('job-alert-rss-v1:1'), step('job-alert-rss-v1:2')] }))
+      .toBeNull();
+    expect(peakRssBytesFromJobMetadata({ steps: [
+      step('job-alert-rss-v1:1'),
+      { ...step('job-alert-rss-v1:2'), status: 'in_progress', conclusion: null },
+    ] })).toBeNull();
+    expect(peakRssBytesFromJobMetadata({ steps: [
+      { ...step('job-alert-rss-v1:6300000000'), status: 'in_progress', conclusion: null },
+    ] })).toBeNull();
+    expect(peakRssBytesFromJobMetadata({ steps: [
+      { ...step('job-alert-rss-v1:6300000000'), conclusion: 'failure' },
+    ] })).toBeNull();
+    expect(peakRssBytesFromJobMetadata({ steps: [step('Run sender')] })).toBeNull();
+    expect(peakRssBytesFromJobMetadata({})).toBeNull();
+  });
+
+  it('accepts a reserve start within 60 minutes and reads only the aggregate step marker', async () => {
     const result = await evaluateCompletedRun(fallback, {
-      listJobs: async () => [{ ...fallbackJob, completed_at: `${day}T19:03:15Z` }],
-      readRss: async () => 6103.5,
+      listJobs: async () => [jobWithPeakRss({ ...fallbackJob, completed_at: `${day}T19:03:15Z` }, 6_103_500_000)],
     });
-    expect(result).toEqual({ alarms: [], runId: 1, peakRssMiB: 6103.5 });
+    expect(result).toEqual({ alarms: [], runId: 1, peakRssBytes: 6_103_500_000 });
   });
 
-  it('alarms independently on RSS and on reserve duration, including timeouts', async () => {
-    const result = await evaluateCompletedRun(fallback, {
-      listJobs: async () => [{ ...fallbackJob, conclusion: 'timed_out', completed_at: `${day}T23:58:15Z` }],
-      readRss: async () => 6103.6,
+  it('reads the same aggregate marker for the primary run', async () => {
+    const result = await evaluateCompletedRun(primary, {
+      listJobs: async () => [jobWithPeakRss(job, 6_103_500_000)],
     });
-    expect(result.alarms).toEqual(['fallback-late', 'memory']);
+    expect(result).toEqual({ alarms: [], runId: 1, peakRssBytes: 6_103_500_000 });
   });
 
-  it('keeps the duration alarm when the log is unavailable', async () => {
+  it('keeps the strict RSS threshold and independent reserve-duration alarm', async () => {
+    const atThreshold = await evaluateCompletedRun(fallback, {
+      listJobs: async () => [jobWithPeakRss(fallbackJob, 6_400_000_000)],
+    });
+    expect(atThreshold.alarms).toEqual([]);
+    expect(formatPeakRssMiB(6_400_000_000)).toBe('6103.5');
+
+    const oneByteOverRawThreshold = await evaluateCompletedRun(fallback, {
+      listJobs: async () => [jobWithPeakRss(fallbackJob, 6_400_000_001)],
+    });
+    expect(oneByteOverRawThreshold.alarms).toEqual([]);
+    expect(formatPeakRssMiB(6_400_000_001)).toBe('6103.5');
+
+    const aboveThresholdAndLate = await evaluateCompletedRun(fallback, {
+      listJobs: async () => [jobWithPeakRss({
+        ...fallbackJob,
+        conclusion: 'timed_out',
+        completed_at: `${day}T23:58:15Z`,
+      }, 6_400_050_000)],
+    });
+    expect(aboveThresholdAndLate.alarms).toEqual(['fallback-late', 'memory']);
+    expect(formatPeakRssMiB(6_400_050_000)).toBe('6103.6');
+  });
+
+  it('keeps duration alarms when RSS metadata is unknown and never falls back to sender logs', async () => {
+    const readRss = vi.fn(async () => 9_000_000_000);
     const result = await evaluateCompletedRun(fallback, {
       listJobs: async () => [{ ...fallbackJob, completed_at: `${day}T19:03:16Z` }],
-      readRss: async () => { throw new Error('missing log'); },
+      readRss,
     });
-    expect(result).toEqual({ alarms: ['fallback-late'], runId: 1, peakRssMiB: null });
+    expect(result).toEqual({ alarms: ['fallback-late'], runId: 1, peakRssBytes: null });
+    expect(readRss).not.toHaveBeenCalled();
   });
 
-  it('skips manual dry runs and disarmed fallback jobs without reading logs', async () => {
-    const deps = {
-      listJobs: vi.fn(async () => [{ ...job, conclusion: 'skipped' }]),
-      readRss: vi.fn(),
-    };
-    expect(await evaluateCompletedRun(manual, deps)).toEqual({ alarms: [] });
-    expect(deps.listJobs).not.toHaveBeenCalled();
-    expect(await evaluateCompletedRun(fallback, deps)).toEqual({ alarms: [] });
-    expect(deps.readRss).not.toHaveBeenCalled();
+  it('skips manual runs and sender jobs with a skipped conclusion', async () => {
+    const listJobs = vi.fn(async () => [{ ...job, conclusion: 'skipped' }]);
+    const manualResult = await evaluateCompletedRun(manual, { listJobs });
+    expect(manualResult).toEqual({ alarms: [] });
+    expect(formatPeakRssMiB(manualResult.peakRssBytes)).toBe('unknown');
+    expect(listJobs).not.toHaveBeenCalled();
+    const skippedResult = await evaluateCompletedRun(fallback, { listJobs });
+    expect(skippedResult).toEqual({ alarms: [] });
+    expect(formatPeakRssMiB(skippedResult.peakRssBytes)).toBe('unknown');
   });
 });
 
@@ -117,57 +222,14 @@ it('wires a read-only Actions observer with a dedicated issue reporter', () => {
   expect(workflow.jobs.observe.steps.at(-1).if).toBe("steps.alerts.outputs.alarms != ''");
 });
 
-describe('Actions log download diagnostics', () => {
-  it('sanitizes HTTP and transport errors from CLI stderr', () => {
-    expect(classifyLogDownload('gh: Forbidden with sensitive details (HTTP 403)\n'))
-      .toEqual({ reason: 'http-access', status: 403 });
-    expect(classifyLogDownload('Get "https://example.test/private-token": i/o timeout\n'))
-      .toEqual({ reason: 'transport-transient', status: null });
-    expect(classifyLogDownload('gh: Bad Gateway (HTTP 502)\n'))
-      .toEqual({ reason: 'http-transient', status: 502 });
-    expect(classifyLogDownload('opaque diagnostics'))
-      .toEqual({ reason: 'exit-nonzero', status: null });
-  });
+it('publishes the aggregate RSS step marker inside the existing sender job', () => {
+  const workflow = YAML.parse(readFileSync('.github/workflows/send-job-alerts.yml', 'utf8'));
+  const steps = workflow.jobs['send-alerts'].steps;
+  const sendIndex = steps.findIndex((step) => step.id === 'send-alerts');
+  const markerIndex = steps.findIndex((step) => String(step.name)
+    .includes(`steps.send-alerts.outputs.${RSS_METADATA_OUTPUT_NAME}`));
 
-  it('uses only the terminal CLI diagnostic when stderr is multiline', () => {
-    expect(classifyLogDownload('gh: unavailable (HTTP 503)\nactual forbidden (HTTP 403)\n'))
-      .toEqual({ reason: 'http-access', status: 403 });
-    expect(classifyLogDownload('gh: unavailable (HTTP 503)\ngh: Forbidden (HTTP 403)\n'))
-      .toEqual({ reason: 'exit-nonzero', status: null });
-    expect(classifyLogDownload('Get "https://example.test": i/o timeout\nopaque footer\n'))
-      .toEqual({ reason: 'exit-nonzero', status: null });
-    expect(classifyLogDownload('server message mentions a connection reset by peer\n'))
-      .toEqual({ reason: 'exit-nonzero', status: null });
-    expect(classifyLogDownload('context (HTTP 503)\n'))
-      .toEqual({ reason: 'exit-nonzero', status: null });
-  });
-
-  it('retries one explicit transient by calling the original endpoint again', async () => {
-    const failure = { reason: 'http-transient', status: 503 };
-    const attempt = vi.fn().mockResolvedValue(failure);
-    const wait = vi.fn();
-    expect(await downloadJobPeakRss('job-logs', { attempt, wait })).toBeNull();
-    expect(attempt.mock.calls).toEqual([['job-logs'], ['job-logs']]);
-    expect(wait).toHaveBeenCalledExactlyOnceWith(2000);
-  });
-
-  it.each([
-    { reason: 'http-access', status: 403 },
-    { reason: 'no-sample', status: null, peakRssMiB: null },
-    { reason: 'spawn-error', status: null },
-  ])('records $reason without retrying or printing untrusted details', async (result) => {
-    const attempt = vi.fn().mockResolvedValue({ ...result, detail: 'private-token' });
-    const wait = vi.fn();
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    try {
-      expect(await downloadJobPeakRss('private-url', { attempt, wait })).toBeNull();
-      expect(attempt).toHaveBeenCalledTimes(1);
-      expect(wait).not.toHaveBeenCalled();
-      expect(log.mock.calls).toEqual([[
-        `Job alerts: log download attempt=1 result=${result.reason} http=${result.status ?? 'unknown'}`,
-      ]]);
-    } finally {
-      log.mockRestore();
-    }
-  });
+  expect(sendIndex).toBeGreaterThanOrEqual(0);
+  expect(markerIndex).toBeGreaterThan(sendIndex);
+  expect(steps[markerIndex]).toMatchObject({ if: 'always()', 'continue-on-error': true, run: ':' });
 });
