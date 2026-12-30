@@ -1,7 +1,7 @@
 {
   "crawlerKey": "etat-de-vaud",
-  "assembledAt": "2026-12-29T10:51:02.031Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:47:29.826Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "etat-de-vaud-6191",
@@ -34,7 +34,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6191",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:42.790Z",
+      "crawledAt": "2026-12-30T10:47:13.330Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:50:42.790Z",
+      "validThrough": "2027-03-03T10:47:13.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6247",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:42.464Z",
+      "crawledAt": "2026-12-30T10:47:13.009Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:50:42.464Z",
+      "validThrough": "2027-03-04T10:47:13.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6246",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:42.143Z",
+      "crawledAt": "2026-12-30T10:47:12.693Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T10:50:42.143Z",
+      "validThrough": "2027-03-07T10:47:12.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6065",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:41.814Z",
+      "crawledAt": "2026-12-30T10:47:12.375Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:50:41.814Z",
+      "validThrough": "2027-03-08T10:47:12.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6215",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:41.490Z",
+      "crawledAt": "2026-12-30T10:47:12.054Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -445,7 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T10:50:41.490Z",
+      "validThrough": "2027-03-09T10:47:12.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,9 +453,9 @@
       "slug": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "it": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
-        "de": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
-        "fr": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
+        "en": "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "fr": "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -479,7 +479,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6293",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:31.688Z",
+      "crawledAt": "2026-12-30T10:47:03.316Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -502,7 +502,8 @@
       "previousSlugs": [
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
+        "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-j6wr27"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -512,15 +513,20 @@
         ],
         "en": [
           "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-j6wr27"
         ],
         "de": [
           "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-j6wr27"
         ],
         "fr": [
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-j6wr27"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:20.041Z",
@@ -538,7 +544,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:31.688Z",
+      "validThrough": "2027-03-21T10:47:03.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +578,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6237",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:40.797Z",
+      "crawledAt": "2026-12-30T10:47:11.388Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -640,7 +646,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:50:40.797Z",
+      "validThrough": "2027-03-10T10:47:11.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +680,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6210",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:40.482Z",
+      "crawledAt": "2026-12-30T10:47:11.066Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -726,7 +732,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:50:40.482Z",
+      "validThrough": "2027-03-10T10:47:11.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -760,7 +766,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6175",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:40.156Z",
+      "crawledAt": "2026-12-30T10:47:10.743Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -840,7 +846,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:50:40.156Z",
+      "validThrough": "2027-03-10T10:47:10.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -874,7 +880,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6101",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:39.828Z",
+      "crawledAt": "2026-12-30T10:47:10.424Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -931,7 +937,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:50:39.828Z",
+      "validThrough": "2027-03-10T10:47:10.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -965,7 +971,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6268",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:39.500Z",
+      "crawledAt": "2026-12-30T10:47:10.106Z",
       "addressLocality": "Renens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1023,95 +1029,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T10:50:39.500Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6265",
-      "slug": "responsabile-caso-specializzato-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-      "slugByLocale": {
-        "it": "responsabile-caso-specializzato-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "specialized-case-manager-judicial-field-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "de": "spezialisierter-fallmanager-justizbereich-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Gestionnaire de dossiers spécialisés – domaine judiciaire",
-      "titleByLocale": {
-        "it": "Responsabile Caso Specializzato – Settore Giudiziario",
-        "en": "Specialized Case Manager – Judicial Field",
-        "de": "Spezialisierter Fallmanager – Justizbereich",
-        "fr": "Gestionnaire de dossiers spécialisés – domaine judiciaire"
-      },
-      "description": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La justice de paix du district de Lausanne , qui emploie plus de 50 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés .\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers du greffe du contentieux et PAE, en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Le taux d'activité serait répartis comme suit : 50% au greffe de la protection de l'adulte et de l'enfant (PAE) et 50% au greffe du contentieux. Vous avez des questions ? Mme Carine Hennard, Première greffière, se tient volontiers à votre disposition au 021 316 10 90.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat·e ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Souplesse pour assurer le service au guichet et au téléphone\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "Ti interessa il settore giuridico? Svolgere vari compiti amministrativi essenziali per il corretto funzionamento della giustizia ti motiva? Vuoi evolverti in un ambiente lavorativo stimolante? Unisciti a noi! Annessi all'ordinanza giudiziaria vodese, i nove giudici di pace del cantone si pronunciano in prima istanza in materia civile. Sono anche autorità di protezione degli adulti e dei bambini. Il giudice di pace del distretto di Losanna, che impiega più di 50 magistrati e collaboratori, è alla ricerca di un case manager specializzato.\n\n• Gestire e monitorare in modo indipendente i file del registro del contenzioso e del PAE, comprendendo le procedure e i processi aziendali relativi al settore.\n• Analizzare ed elaborare le diverse fasi della procedura relativa alla tenuta dei registri, verificando che tutti i documenti siano raccolti e conformi.\n• Collaborare allo svolgimento e alla pianificazione di udienze, udienze e consultazioni determinandone il grado di urgenza.\n• Gestire la gestione, l'instradamento e la spedizione della corrispondenza varia stabilendo le priorità in base alle scadenze e alle scadenze legali.\n• Scrivere determinate decisioni sotto la firma del giudice o di qualsiasi altra persona autorizzata a farlo.\n• Fornire servizio allo sportello e al telefono informando le parti in causa, i legali ed i servizi partner su procedure, scadenze e documentazione utile. Troverete maggiori informazioni nelle specifiche, cliccando qui. Il tasso di attività sarebbe distribuito come segue: 50% presso il registro della tutela degli adulti e dei minori (PAE) e 50% presso il registro dei contenziosi. Hai qualche domanda? La signora Carine Hennard, primo cancelliere, è felice di essere a vostra disposizione al numero 021 316 10 90.\n\n• Impiegato commerciale CFC, o titolo ritenuto equivalente\n• 2 anni di pratica professionale nell'amministrazione giudiziaria, presso un ufficio legale o notaile.\n• Senso del servizio pubblico e resistenza allo stress\n• Buone capacità di scrittura e un'eccellente ortografia, lavoro indipendente sotto la responsabilità del supervisore\n• Flessibilità nel fornire servizio allo sportello e telefonico\n• Conoscenza dei comuni strumenti informatici, velocità, rigore, precisione e discrezione. Nell'ambito della procedura di assunzione, i candidati saranno tenuti a presentare un estratto del registro del pubblico ministero e un casellario giudiziale inferiore a 3 mesi. L'assunzione nella classe salariale inferiore è possibile se la durata dell'esperienza nell'ambito dell'amministrazione giudiziaria, presso uno studio legale o notarile è insufficiente al momento dell'assunzione.\n\nPosizione all'interno dell'amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Candidatevi online sul portale ufficiale del lavoro offerte-emploi.vd.ch.",
-        "en": "Are you interested in the legal field? Carrying out varied administrative tasks essential to the proper functioning of justice motivates you? Do you want to evolve in a stimulating work environment? Join us! Attached to the Vaud judicial order, the nine justices of the peace of the canton rule in first instance in civil matters. They are also adult and child protection authorities. The justice of the peace district of Lausanne, which employs more than 50 magistrates and collaborators, is looking for a specialist case manager.\n\n• Independently manage and monitor files from the litigation registry and PAE, mastering the procedures and business processes related to the field.\n• Analyze and process the different stages of the procedure related to record-keeping, verifying that all documents are gathered and compliant.\n• Collaborate in holding and planning hearings, hearings, and consultations by determining the degree of urgency.\n• Manage the handling, routing and shipping of various correspondence by setting priorities according to deadlines and legal deadlines.\n• Write certain decisions under the signature of the judge or any other person authorized to do so.\n• Provide service at the counter and on the telephone by informing litigants, lawyers and partner services about procedures, deadlines and useful documentation. You will find more information in the specifications, by clicking here. The activity rate would be distributed as follows: 50% at the adult and child protection registry (PAE) and 50% at the litigation registry. Do you have any questions? Ms Carine Hennard, First Registrar, is happy to be at your disposal on 021 316 10 90.\n\n• CFC commercial employee, or any title deemed equivalent\n• 2 years of professional practice in judicial administration, in a lawyer's or notary's office.\n• Sense of public service and stress resistance\n• Good writing skills and excellent spelling, independent work under the responsibility of the supervisor\n• Flexibility to ensure service at the counter and by phone\n• Knowledge of common IT tools, speed, rigor, precision, and discretion. As part of the recruitment process, candidates · e · will be brought · e · to present an extract from the criminal record and a criminal record less than 3 months old. Employment in the lower salary class is possible if the length of experience in connection with the judicial administration, in a law office, or notary office is insufficient at the time of employment.\n\nPosition within the Vaud cantonal administration (State of Vaud), Switzerland. Apply online on the official career portal offers-emploi.vd.ch.",
-        "de": "Interessieren Sie sich für den juristischen Bereich? Die Ausführung vielfältiger Verwaltungsaufgaben, die für das ordnungsgemäße Funktionieren der Justiz unerlässlich sind, motiviert Sie? Möchten Sie sich in einem anregenden Arbeitsumfeld weiterentwickeln? Begleiten Sie uns! Der Waadtländer Gerichtsordnung beigefügt, urteilen die neun Friedensrichter des Kantons in erster Instanz in Zivilsachen. Sie sind auch Behörden für den Schutz von Erwachsenen und Kindern. Die Justiz des Friedensbezirks Lausanne, die über 50 Richter und Mitarbeiter beschäftigt, sucht einen spezialisierten Fallmanager.\n\n• Sorgen Sie unabhängig für die Verwaltung und Überwachung von Rechtsstreitigkeiten und PAE-Registrierungsdateien und beherrschen Sie die Verfahren und Geschäftsprozesse in diesem Bereich.\n• Analysieren und verarbeiten Sie die verschiedenen Phasen des Verfahrens im Zusammenhang mit der Führung von Aufzeichnungen und prüfen Sie, ob alle Dokumente gesammelt und konform sind.\n• Mitarbeit bei der Durchführung und Planung von Anhörungen, Anhörungen und Konsultationen durch Feststellung des Dringlichkeitsgrades.\n• Verwalten Sie die Bearbeitung, Weiterleitung und den Versand verschiedener Korrespondenz, indem Sie Prioritäten entsprechend Fristen und gesetzlichen Fristen festlegen.\n• Schreiben Sie bestimmte Entscheidungen unter die Unterschrift des Richters oder einer anderen dazu befugten Person.\n• Bieten Sie Service am Schalter und am Telefon, indem Sie Prozessparteien, Anwälte und Partnerdienste über Verfahren, Fristen und nützliche Unterlagen informieren. Weitere Informationen finden Sie in den Spezifikationen, indem Sie hier klicken. Die Aktivitätsquote würde sich wie folgt verteilen: 50 % beim Erwachsenen- und Kinderschutzregister (PAE) und 50 % beim Prozessregister. Haben Sie Fragen? Frau Carine Hennard, Erste Kanzlerin, steht Ihnen gerne unter 021 316 10 90 zur Verfügung.\n\n• CFC für gewerblichen Angestellten oder jeden als gleichwertig angesehen Titel\n• 2 Jahre Berufspraxis in der Justizverwaltung, in einer Rechtsanwalts- oder Notariatskanzlei.\n• Gefühl des öffentlichen Dienstes und Stressresistenz\n• Gute Schreibfähigkeiten und ausgezeichnete Rechtschreibung, eigenständige Arbeit unter der Verantwortung des Vorgesetzten\n• Flexibilität bei der Bereitstellung von Schalter- und Telefondiensten\n• Kenntnisse gängiger IT-Tools, Schnelligkeit, Genauigkeit, Präzision und Diskretion. Im Rahmen des Einstellungsverfahrens müssen die Bewerber einen Auszug aus dem Strafregister und eine Vorstrafe von weniger als drei Monaten vorlegen. Eine Anstellung in der unteren Gehaltsklasse ist möglich, wenn die Berufserfahrung in der Justizverwaltung, in einer Rechtsanwalts- oder Notariatskanzlei zum Zeitpunkt der Anstellung nicht ausreicht.\n\nPosition innerhalb der Waadtländer Kantonsverwaltung (Staat Waadt), Schweiz. Bewerben Sie sich online auf dem offiziellen Karriereportal Offers-emploi.vd.ch.",
-        "fr": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La justice de paix du district de Lausanne , qui emploie plus de 50 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés .\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers du greffe du contentieux et PAE, en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Le taux d'activité serait répartis comme suit : 50% au greffe de la protection de l'adulte et de l'enfant (PAE) et 50% au greffe du contentieux. Vous avez des questions ? Mme Carine Hennard, Première greffière, se tient volontiers à votre disposition au 021 316 10 90.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat·e ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Souplesse pour assurer le service au guichet et au téléphone\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6265",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:39.175Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Place du Château 1",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6265",
-      "requirements": [],
-      "requirementsByLocale": {
-        "en": [
-          "Collaborate in holding and planning hearings, hearings, and consultations by determining the degree of urgency.",
-          "Good writing skills and excellent spelling, independent work under the responsibility of the supervisor"
-        ]
-      },
-      "previousSlugs": [
-        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
-        ],
-        "en": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
-        ],
-        "de": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-07-05T11:43:25.035Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T10:50:39.175Z",
+      "validThrough": "2027-03-11T10:47:10.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1145,7 +1063,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6263",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:38.858Z",
+      "crawledAt": "2026-12-30T10:47:09.777Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1207,7 +1125,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:50:38.858Z",
+      "validThrough": "2027-03-14T10:47:09.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1241,7 +1159,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6250",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:38.525Z",
+      "crawledAt": "2026-12-30T10:47:09.452Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1300,7 +1218,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:50:38.525Z",
+      "validThrough": "2027-03-14T10:47:09.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1334,7 +1252,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6251",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:38.187Z",
+      "crawledAt": "2026-12-30T10:47:09.130Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1391,7 +1309,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:50:38.187Z",
+      "validThrough": "2027-03-14T10:47:09.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1425,7 +1343,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6228",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:37.857Z",
+      "crawledAt": "2026-12-30T10:47:08.805Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1479,7 +1397,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:50:37.857Z",
+      "validThrough": "2027-03-14T10:47:08.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1489,7 +1407,7 @@
         "it": "responsabile-del-caso-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "legal-case-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "de": "juristischer-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "fr": "gestionnaire-de-dossiers-juridiques-etat-de-vaud-lausanne"
+        "fr": "gestionnaire-de-dossiers-juridiques-etat-de-vaud-lausanne-j6wr8b"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -1513,7 +1431,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6220",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:37.533Z",
+      "crawledAt": "2026-12-30T10:47:08.484Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1555,6 +1473,9 @@
         ],
         "de": [
           "gestionnaire-de-dossiers-juridiques-etat-de-vaud-lausanne"
+        ],
+        "fr": [
+          "gestionnaire-de-dossiers-juridiques-etat-de-vaud-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-15T10:53:20.208Z",
@@ -1572,7 +1493,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:50:37.533Z",
+      "validThrough": "2027-03-14T10:47:08.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1606,7 +1527,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6270",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:37.208Z",
+      "crawledAt": "2026-12-30T10:47:08.156Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1663,7 +1584,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:50:37.208Z",
+      "validThrough": "2027-03-15T10:47:08.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1697,7 +1618,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6269",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:36.889Z",
+      "crawledAt": "2026-12-30T10:47:07.839Z",
       "addressLocality": "Ecublens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1751,7 +1672,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:50:36.889Z",
+      "validThrough": "2027-03-15T10:47:07.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1785,7 +1706,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6285",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:36.560Z",
+      "crawledAt": "2026-12-30T10:47:07.520Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1834,7 +1755,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:36.560Z",
+      "validThrough": "2027-03-16T10:47:07.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1868,7 +1789,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6284",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:36.221Z",
+      "crawledAt": "2026-12-30T10:47:07.205Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1917,7 +1838,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:36.221Z",
+      "validThrough": "2027-03-16T10:47:07.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1951,7 +1872,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6286",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:35.904Z",
+      "crawledAt": "2026-12-30T10:47:06.883Z",
       "addressLocality": "Epalinges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2000,173 +1921,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:35.904Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6278",
-      "slug": "responsabile-della-cancelleria-etat-de-vaud-administration-cantonale-vaudoise-morges",
-      "slugByLocale": {
-        "it": "responsabile-della-cancelleria-etat-de-vaud-administration-cantonale-vaudoise-morges",
-        "en": "head-of-chancellery-etat-de-vaud-administration-cantonale-vaudoise-morges",
-        "de": "kanzleichef-in-etat-de-vaud-administration-cantonale-vaudoise-morges",
-        "fr": "chef-fe-de-chancellerie-etat-de-vaud-morges"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Chef·fe de chancellerie",
-      "titleByLocale": {
-        "it": "Responsabile della cancelleria",
-        "en": "Head of Chancellery",
-        "de": "Kanzleichef/in",
-        "fr": "Chef·fe de chancellerie"
-      },
-      "description": "Le domaine judiciaire vous intéresse ? Conduire un greffe en assurant le traitement des dossiers particulièrement complexes vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La Justice de paix du district de Morges , qui emploie près de 15 magistrat·e·s et collaborateur·trice·s, recherche un·e chef·fe de chancellerie.\n\n• Assurer le bon fonctionnement des greffes.\n• Organiser l’activité des collaborateur·trice·s, la répartition de leur travail et le suivi des affaires à tous les stades de la procédure.\n• Agir en qualité de référent·e auprès des gestionnaires de dossiers.\n• Traiter des dossiers particulièrement complexes en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Prendre part au bon fonctionnement de l'office en représentant les greffes dans les séances de coordination avec la direction et les autres membres de l'office.\n• Piloter la récolte de données dans le cadre de statistiques, d'indicateurs et de tableaux de bord. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Virginie Chapuisat, Première juge, se tient volontiers à votre disposition au 021 557 94 00.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent.\n• Pratique professionnelle de 8 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress.\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique.\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion.\n• Expérience dans la gestion d'équipe Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "Sei interessato al campo legale? Condurre un trapianto elaborando file particolarmente complessi ti motiva? Vuoi evolvere in un ambiente di lavoro stimolante? Unisciti a noi! Attaccato all'Ordine Giudiziario del Vaudois, le nove leggi di pace del cantone in primo luogo in materia civile. Sono anche autorità per la protezione degli adulti e dei bambini. La giustizia della pace del distretto di Morges, che impiega quasi 15 magistrati e collaboratori, cerca un cancelliere capo.\n\n• Assicurare il corretto funzionamento dei trapianti.\n• Organizzare l'attività dei dipendenti, la distribuzione del loro lavoro e il monitoraggio dei casi in tutte le fasi del procedimento.\n• Agire come riferimento ai file manager.\n• Rivolgersi a questioni particolarmente complesse attraverso la padronanza dei processi aziendali e delle procedure relative al campo.\n• Partecipare al corretto funzionamento dell'Ufficio, rappresentando il Registro in riunioni di coordinamento con la direzione e altri membri dell'Ufficio.\n• Raccolta dati pilota attraverso statistiche, indicatori e dashboard. Maggiori informazioni si trovano nelle specifiche cliccando qui . Hai delle domande? Virginie Chapuisat, Primo Giudice, è lieta di essere a vostra disposizione al 021 557 94 00.\n\n• SWC del dipendente commerciale, o qualsiasi titolo ritenuto equivalente.\n• Pratica professionale di 8 anni nell'amministrazione giudiziaria, studiando avvocato o notaio.\n• Servizio pubblico e resistenza allo stress.\n• Buone competenze editoriali e eccellente ortografia, auto-occupazione sotto la responsabilità del direttore di linea.\n• Conoscenza di strumenti informatici comuni, velocità, rigore, accuratezza e discrezione.\n• Esperienza di gestione del team Nell'ambito della procedura di reclutamento, i candidati saranno tenuti a presentare un estratto dal registro per l'accusa e un registro penale di meno di 3 mesi.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "You're interested in the legal field? Conducting a transplant by processing particularly complex files motivates you? Want to evolve in a stimulating work environment? Join us! Attached to the Vaudois Judicial Order, the canton's nine justices of peace rule at first instance in civil matters. They are also authorities for the protection of adults and children. The Justice of the Peace of the district of Morges, which employs nearly 15 magistrates and collaborators, is seeking a Chief Chancellor.\n\n• Ensure proper functioning of transplants.\n• Organize the activity of employees, the distribution of their work and the monitoring of cases at all stages of the proceedings.\n• Act as a referral to file managers.\n• Address particularly complex issues by mastering business processes and procedures related to the field.\n• To participate in the proper functioning of the Office by representing the Registry in coordination meetings with management and other members of the Office.\n• Pilot data collection through statistics, indicators and dashboards. More information can be found in the specifications by clicking here . Do you have any questions? Ms. Virginie Chapuisat, First Judge, is pleased to be at your disposal at 021 557 94 00.\n\n• Commercial employee's SWC, or any title deemed equivalent.\n• Professional practice of 8 years in the judicial administration, studying lawyer or notary.\n• Public service and stress resistance.\n• Good editorial skills and excellent spelling, self-employment under the responsibility of the line manager.\n• Knowledge of common computer tools, speed, rigour, accuracy and discretion.\n• Team management experience As part of the recruitment procedure, applicants will be required to submit an extract from the prosecution register and a criminal record of less than 3 months.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Sie interessieren sich für den Rechtsbereich? Die Durchführung einer Transplantation durch Verarbeitung besonders komplexer Dateien motiviert Sie? Möchten Sie sich in einem anregenden Arbeitsumfeld entwickeln? Begleiten Sie uns! Angefügt an den Vaudois-Justizorden regieren die neun Friedensrichter des Kantons in erster Instanz in Zivilsachen. Sie sind auch Behörden für den Schutz von Erwachsenen und Kindern. Die Friedensrichterin des Bezirks Morges, die fast 15 Richter und Mitarbeiter beschäftigt, sucht einen Chefkanzler.\n\n• Gewährleistung des ordnungsgemäßen Funktionierens der Transplantationen.\n• Organisieren Sie die Tätigkeit der Mitarbeiter, die Verteilung ihrer Arbeit und die Überwachung von Fällen in allen Phasen des Verfahrens.\n• Handeln Sie als Verweis an Dateimanager.\n• Behandeln Sie besonders komplexe Probleme, indem Sie Geschäftsprozesse und -verfahren im Zusammenhang mit dem Bereich beherrschen.\n• Teilnahme am ordnungsgemäßen Funktionieren des Amtes durch Vertretung der Geschäftsstelle in Koordinierungssitzungen mit der Geschäftsleitung und anderen Mitgliedern des Amtes.\n• Sammlung von Pilotdaten durch Statistiken, Indikatoren und Dashboards. Weitere Informationen finden Sie in den Spezifikationen, indem Sie hier klicken. Haben Sie Fragen? Frau Virginie Chapuisat, Erste Richterin, freut sich, Ihnen unter 021 557 94 00 zur Verfügung zu stehen.\n\n• SWC eines gewerblichen Mitarbeiters oder ein Titel, der als gleichwertig angesehen wird.\n• Berufspraxis von 8 Jahren in der Justizverwaltung, Studium Rechtsanwalt oder Notar.\n• Öffentlicher Dienst und Stressresistenz.\n• Gute redaktionelle Fähigkeiten und ausgezeichnete Rechtschreibung, Selbstständigkeit unter der Verantwortung des Vorgesetzten.\n• Kenntnis der gängigen Computer-Tools, Geschwindigkeit, Strenge, Genauigkeit und Diskretion.\n• Teammanagementerfahrung Im Rahmen des Einstellungsverfahrens müssen die Antragsteller einen Auszug aus dem Staatsanwaltschaftsregister und ein Strafregister von weniger als 3 Monaten einreichen.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "Le domaine judiciaire vous intéresse ? Conduire un greffe en assurant le traitement des dossiers particulièrement complexes vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La Justice de paix du district de Morges , qui emploie près de 15 magistrat·e·s et collaborateur·trice·s, recherche un·e chef·fe de chancellerie.\n\n• Assurer le bon fonctionnement des greffes.\n• Organiser l’activité des collaborateur·trice·s, la répartition de leur travail et le suivi des affaires à tous les stades de la procédure.\n• Agir en qualité de référent·e auprès des gestionnaires de dossiers.\n• Traiter des dossiers particulièrement complexes en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Prendre part au bon fonctionnement de l'office en représentant les greffes dans les séances de coordination avec la direction et les autres membres de l'office.\n• Piloter la récolte de données dans le cadre de statistiques, d'indicateurs et de tableaux de bord. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Virginie Chapuisat, Première juge, se tient volontiers à votre disposition au 021 557 94 00.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent.\n• Pratique professionnelle de 8 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress.\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique.\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion.\n• Expérience dans la gestion d'équipe Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Morges",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6278",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:35.564Z",
-      "addressLocality": "Morges",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1110",
-      "streetAddress": "Place du Château 1",
-      "category": "admin",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16",
-      "postedDate": "2026-12-16",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6278",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "chef-fe-de-chancellerie-etat-de-vaud-morges"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "chef-fe-de-chancellerie-etat-de-vaud-morges"
-        ],
-        "en": [
-          "chef-fe-de-chancellerie-etat-de-vaud-morges"
-        ],
-        "de": [
-          "chef-fe-de-chancellerie-etat-de-vaud-morges"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T01:25:47.342Z",
-      "salaryMin": 81500,
-      "salaryMax": 122000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 122000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:35.564Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6277",
-      "slug": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
-      "slugByLocale": {
-        "it": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
-        "en": "specialized-case-manager-judicial-sector-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
-        "de": "sachbearbeiterin-oder-sachbearbeiter-fur-spezialdossiers-bereich-justiz-etat-de-vaud-administration-cantonale-vaudoise",
-        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Gestionnaire de dossiers spécialisés – domaine judiciaire",
-      "titleByLocale": {
-        "it": "Gestore di pratiche specialistiche – settore giudiziario",
-        "en": "Specialized case manager – judicial sector",
-        "de": "Sachbearbeiterin oder Sachbearbeiter für Spezialdossiers – Bereich Justiz",
-        "fr": "Gestionnaire de dossiers spécialisés – domaine judiciaire"
-      },
-      "description": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motivent ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. Afin de compléter l’équipe en place, la Justice de paix du district de l'Ouest lausannois , qui emploie près de 20 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés.\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers de la chancellerie, en maîtrisant les procédures et les processus métiers relatifs au domaine du contentieux.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Laetitia Viquerat, Première greffière, se tient volontiers à votre disposition au 021 316 10 89.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Veuillez préciser le taux d'activité souhaité. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "Vi interessa l'ambito giudiziario? Vi motiva svolgere mansioni amministrative varie ed essenziali per il buon funzionamento della giustizia? Desiderate crescere in un ambiente di lavoro stimolante? Unitevi a noi! Le nove giudicature di pace del cantone, che fanno capo all'Ordine giudiziario vodese, si pronunciano in prima istanza in materia civile. Sono inoltre autorità di protezione degli adulti e dei minori. Per completare il team attuale, la Giustizia di pace del distretto dell'Ovest losannese, che impiega circa 20 magistrati/e e collaboratori/trici, è alla ricerca di un/una responsabile della gestione di pratiche specialistiche.\n\n• Assicurare in piena autonomia la gestione e il monitoraggio delle pratiche della cancelleria, padroneggiando le procedure e i processi operativi relativi all'ambito del contenzioso.\n• Analizzare e trattare le diverse fasi del procedimento relative alla gestione dei fascicoli, verificando che tutti i documenti siano riuniti e conformi.\n• Collaborare alla gestione e alla pianificazione delle udienze, delle audizioni e delle consultazioni, determinando il grado di urgenza.\n• Gestire la presa in carico, l'inoltro e la spedizione di corrispondenza varia, stabilendo le priorità in base alle scadenze e ai termini legali.\n• Redigere alcune decisioni sotto la firma del giudice o di qualsiasi altra persona autorizzata a farlo.\n• Prestare servizio allo sportello e al telefono, fornendo informazioni agli utenti della giustizia, agli avvocati e ai servizi partner sulle procedure, i termini e la documentazione utile. Per ulteriori informazioni, consultate il capitolato, cliccando qui . Avete domande? La signora Laetitia Viquerat, prima cancelliera, è volentieri a vostra disposizione al numero 021 316 10 89.\n\n• AFC di impiegato/a di commercio, o titolo ritenuto equivalente\n• Esperienza professionale di 2 anni nell’amministrazione giudiziaria, presso uno studio legale o notarile.\n• Senso del servizio pubblico e resistenza allo stress\n• Buone capacità redazionali e ortografia eccellente, capacità di lavorare in autonomia sotto la responsabilità del superiore gerarchico\n• Conoscenza degli strumenti informatici di uso comune, rapidità, rigore, precisione e discrezione. Nell’ambito della procedura di selezione, i candidati e le candidate dovranno presentare un estratto del registro delle esecuzioni e un certificato del casellario giudiziale rilasciati da meno di 3 mesi. Si prega di indicare il grado di occupazione desiderato. È possibile un’assunzione nella classe salariale inferiore se, al momento dell’assunzione, l’esperienza maturata nell’amministrazione giudiziaria, presso uno studio legale o notarile è insufficiente.\n\nPosizione presso l’Amministrazione cantonale vodese (Stato di Vaud), Svizzera. Candidatura online sul portale ufficiale delle carriere offres-emploi.vd.ch.",
-        "en": "Are you interested in the judicial field? Are you motivated by carrying out varied administrative tasks that are essential to the proper functioning of justice? Would you like to grow in a stimulating work environment? Join us! Affiliated with the Vaud Judicial Authority, the canton’s nine justices of the peace rule at first instance in civil matters. They are also adult and child protection authorities. To strengthen its existing team, the Justice of the Peace for the Ouest lausannois district , which employs around 20 judges and staff members, is seeking a specialized case manager.\n\n• Independently manage and monitor registry files, mastering the procedures and business processes relating to litigation.\n• Analyze and handle the various stages of proceedings relating to file management , ensuring that all documents are included and compliant.\n• Assist with the management and scheduling of hearings, interviews and consultations, determining their degree of urgency.\n• Manage the receipt, routing and dispatch of various correspondence, setting priorities according to deadlines and statutory time limits.\n• Draft certain decisions for signature by the judge or any other person authorized to do so.\n• Provide front desk and telephone service, informing court users, lawyers and partner services about procedures, deadlines and useful documentation. You will find more information in the job description by clicking here. Do you have any questions? Ms Laetitia Viquerat, Chief Clerk, will be happy to assist you at 021 316 10 89.\n\n• Federal Certificate of Competence (CFC) as a commercial employee, or an equivalent qualification\n• 2 years of professional experience in the judiciary, a law firm or a notary’s office.\n• Commitment to public service and ability to handle stress\n• Good writing skills and excellent spelling, ability to work independently under the supervision of the line manager\n• Knowledge of standard IT tools, speed, thoroughness, accuracy and discretion. As part of the recruitment process, candidates will be required to provide an extract from the debt enforcement register and a criminal record certificate issued within the last 3 months. Please specify your desired employment percentage. Appointment in the lower salary class is possible if, at the time of appointment, the candidate has insufficient experience in judicial administration, a law firm or a notary's office.\n\nPosition within the Vaud Cantonal Administration (State of Vaud), Switzerland. Apply online via the official careers portal offres-emploi.vd.ch.",
-        "de": "Interessiert Sie der Justizbereich? Motiviert es Sie, vielfältige administrative Aufgaben auszuführen, die für das reibungslose Funktionieren der Justiz wesentlich sind? Möchten Sie sich in einem anregenden Arbeitsumfeld weiterentwickeln? Werden Sie Teil unseres Teams! Die neun dem Waadtländer Justizwesen angegliederten Friedensgerichte des Kantons entscheiden in erster Instanz in Zivilsachen. Sie sind außerdem Kindes- und Erwachsenenschutzbehörden. Zur Verstärkung des bestehenden Teams sucht das Friedensgericht des Bezirks West-Lausanne, das nahezu 20 Richterinnen und Richter sowie Mitarbeitende beschäftigt, eine Fachkraft für die Verwaltung spezialisierter Dossiers.\n\n• Die Verwaltung und Nachverfolgung der Dossiers der Gerichtskanzlei selbstständig sicherstellen und dabei die Verfahren und Geschäftsprozesse im Bereich der streitigen Gerichtsbarkeit beherrschen.\n• Die verschiedenen Verfahrensschritte im Zusammenhang mit der Führung der Dossiers analysieren und bearbeiten, wobei überprüft wird, ob alle Unterlagen vorliegen und vollständig sind.\n• Bei der Durchführung und Planung von Verhandlungen, Anhörungen und Konsultationen mitwirken und dabei den Dringlichkeitsgrad bestimmen.\n• Die Bearbeitung, Weiterleitung und den Versand verschiedener Korrespondenz verwalten und die Prioritäten nach Maßgabe der Fälligkeitstermine und gesetzlichen Fristen festlegen.\n• Bestimmte Entscheide unter der Unterschrift der Richterin oder des Richters oder einer anderen dazu befugten Person verfassen.\n• Sicherstellung des Services am Schalter und am Telefon durch Auskunft an Rechtssuchende, Anwältinnen und Anwälte sowie Partnerdienste zu Verfahren, Fristen und nützlichen Unterlagen. Weitere Informationen finden Sie in der Stellenbeschreibung, indem Sie hier klicken . Haben Sie Fragen? Frau Laetitia Viquerat, Erste Gerichtsschreiberin, steht Ihnen gerne unter 021 316 10 89 zur Verfügung.\n\n• EFZ als Kauffrau/Kaufmann oder ein als gleichwertig erachteter Abschluss\n• Berufserfahrung von 2 Jahren in der Justizverwaltung, in einer Anwalts- oder Notariatskanzlei.\n• Sinn für den öffentlichen Dienst und Stressresistenz\n• Gute schriftliche Ausdrucksfähigkeit und ausgezeichnete Rechtschreibung, selbstständiges Arbeiten unter der Verantwortung der vorgesetzten Person\n• Kenntnisse der üblichen IT-Tools, Schnelligkeit, Sorgfalt, Genauigkeit und Diskretion. Im Rahmen des Einstellungsverfahrens müssen die Bewerberinnen und Bewerber einen Auszug aus dem Betreibungsregister und einen Strafregisterauszug vorlegen, die weniger als 3 Monate alt sind. Bitte geben Sie den gewünschten Beschäftigungsgrad an. Eine Anstellung in der niedrigeren Gehaltsklasse ist möglich, wenn die Dauer der Berufserfahrung im Bereich der Justizverwaltung, in einer Anwalts- oder Notariatskanzlei zum Zeitpunkt der Anstellung nicht ausreicht.\n\nStelle innerhalb der kantonalen Verwaltung des Kantons Waadt (État de Vaud), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offres-emploi.vd.ch.",
-        "fr": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motivent ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. Afin de compléter l’équipe en place, la Justice de paix du district de l'Ouest lausannois , qui emploie près de 20 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés.\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers de la chancellerie, en maîtrisant les procédures et les processus métiers relatifs au domaine du contentieux.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Laetitia Viquerat, Première greffière, se tient volontiers à votre disposition au 021 316 10 89.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Veuillez préciser le taux d'activité souhaité. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Renens VD",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6277",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:35.246Z",
-      "addressLocality": "Renens VD",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1020",
-      "streetAddress": "Place du Château 1",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16",
-      "postedDate": "2026-12-16",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6277",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
-        ],
-        "en": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
-        ],
-        "de": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
-        ]
-      },
-      "firstSeenAt": "2026-07-05T11:43:20.864Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:35.246Z",
+      "validThrough": "2027-03-16T10:47:06.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2176,7 +1931,7 @@
         "it": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "team-leader-deputy-head-of-the-guidance-and-integration-division-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "de": "teamleiter-in-stellvertretung-des-leiters-des-bereichs-beratung-und-eingliederung-etat-de-vaud-administration-cantonale",
-        "fr": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
+        "fr": "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne-j6wr3v"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2200,7 +1955,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6275",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:34.921Z",
+      "crawledAt": "2026-12-30T10:47:06.564Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2232,6 +1987,9 @@
         ],
         "de": [
           "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
+        ],
+        "fr": [
+          "responsable-d-equipe-adjoint-e-au-chef-du-pole-conseil-et-insertion-etat-de-vaud-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-18T01:25:46.679Z",
@@ -2249,7 +2007,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:34.921Z",
+      "validThrough": "2027-03-16T10:47:06.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2283,7 +2041,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6287",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:34.605Z",
+      "crawledAt": "2026-12-30T10:47:06.245Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2332,7 +2090,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:50:34.605Z",
+      "validThrough": "2027-03-17T10:47:06.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2366,7 +2124,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6272",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:34.290Z",
+      "crawledAt": "2026-12-30T10:47:05.919Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2418,7 +2176,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:50:34.290Z",
+      "validThrough": "2027-03-17T10:47:05.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2452,7 +2210,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6304",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:33.968Z",
+      "crawledAt": "2026-12-30T10:47:05.600Z",
       "addressLocality": "Yverdon-Les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2501,7 +2259,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:50:33.968Z",
+      "validThrough": "2027-03-18T10:47:05.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2535,7 +2293,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6314",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:33.637Z",
+      "crawledAt": "2026-12-30T10:47:05.281Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2584,7 +2342,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:33.637Z",
+      "validThrough": "2027-03-21T10:47:05.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2618,7 +2376,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6311",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:33.315Z",
+      "crawledAt": "2026-12-30T10:47:04.958Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2667,7 +2425,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:33.315Z",
+      "validThrough": "2027-03-21T10:47:04.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2701,7 +2459,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6310",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:32.991Z",
+      "crawledAt": "2026-12-30T10:47:04.627Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2752,7 +2510,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:32.991Z",
+      "validThrough": "2027-03-21T10:47:04.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2762,7 +2520,7 @@
         "it": "specialist-case-manager-giustizia-etat-de-vaud-administration-cantonale-vaudoise-cully",
         "en": "specialist-case-manager-judicial-etat-de-vaud-administration-cantonale-vaudoise-cully",
         "de": "specialist-case-manager-judicial-etat-de-vaud-administration-cantonale-vaudoise-cully",
-        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully"
+        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully-j6wqj3"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2786,7 +2544,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6309",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:32.662Z",
+      "crawledAt": "2026-12-30T10:47:04.306Z",
       "addressLocality": "Cully",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2820,6 +2578,9 @@
         ],
         "de": [
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully"
+        ],
+        "fr": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-cully"
         ]
       },
       "firstSeenAt": "2026-12-21T10:51:47.032Z",
@@ -2837,7 +2598,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:32.662Z",
+      "validThrough": "2027-03-21T10:47:04.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2871,7 +2632,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6307",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:32.326Z",
+      "crawledAt": "2026-12-30T10:47:03.961Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2920,7 +2681,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:32.326Z",
+      "validThrough": "2027-03-21T10:47:03.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2954,7 +2715,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6300",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:32.010Z",
+      "crawledAt": "2026-12-30T10:47:03.641Z",
       "addressLocality": "Ste-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3003,7 +2764,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:32.010Z",
+      "validThrough": "2027-03-21T10:47:03.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3037,7 +2798,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6280",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:31.348Z",
+      "crawledAt": "2026-12-30T10:47:02.998Z",
       "addressLocality": "Renens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3091,7 +2852,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:50:31.348Z",
+      "validThrough": "2027-03-21T10:47:02.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3125,7 +2886,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6315",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:31.022Z",
+      "crawledAt": "2026-12-30T10:47:02.654Z",
       "addressLocality": "Yverdon-Les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3176,7 +2937,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:50:31.022Z",
+      "validThrough": "2027-03-22T10:47:02.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3186,7 +2947,7 @@
         "it": "specialist-file-manager-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-payerne",
         "en": "specialist-file-manager-judicial-field-etat-de-vaud-administration-cantonale-vaudoise-payerne",
         "de": "specialist-file-manager-justizbereich-etat-de-vaud-administration-cantonale-vaudoise-payerne",
-        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
+        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne-j6wqi9"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3210,7 +2971,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6318",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:30.698Z",
+      "crawledAt": "2026-12-30T10:47:02.324Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3248,7 +3009,8 @@
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
         ],
         "fr": [
-          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne"
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne",
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
         ]
       },
       "firstSeenAt": "2026-12-23T13:03:19.002Z",
@@ -3266,7 +3028,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:50:30.698Z",
+      "validThrough": "2027-03-23T10:47:02.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3300,7 +3062,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6326",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T10:50:30.371Z",
+      "crawledAt": "2026-12-30T10:47:01.982Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3356,8 +3118,271 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T10:50:30.371Z",
+      "validThrough": "2027-03-28T10:47:01.982Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "etat-de-vaud-6265",
+      "slug": "responsabile-caso-specializzato-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slugByLocale": {
+        "it": "responsabile-caso-specializzato-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "specialized-case-manager-judicial-field-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "spezialisierter-fallmanager-justizbereich-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne-j6wr4q"
+      },
+      "company": "État de Vaud (Administration cantonale vaudoise)",
+      "companyKey": "etat-de-vaud",
+      "companyDomain": "vd.ch",
+      "title": "Gestionnaire de dossiers spécialisés – domaine judiciaire",
+      "titleByLocale": {
+        "it": "Responsabile Caso Specializzato – Settore Giudiziario",
+        "en": "Specialized Case Manager – Judicial Field",
+        "de": "Spezialisierter Fallmanager – Justizbereich",
+        "fr": "Gestionnaire de dossiers spécialisés – domaine judiciaire"
+      },
+      "description": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La justice de paix du district de Lausanne , qui emploie plus de 50 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés .\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers du greffe du contentieux et PAE, en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Le taux d'activité serait répartis comme suit : 50% au greffe de la protection de l'adulte et de l'enfant (PAE) et 50% au greffe du contentieux. Vous avez des questions ? Mme Carine Hennard, Première greffière, se tient volontiers à votre disposition au 021 316 10 90.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat·e ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Souplesse pour assurer le service au guichet et au téléphone\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "descriptionByLocale": {
+        "it": "Ti interessa il settore giuridico? Svolgere vari compiti amministrativi essenziali per il corretto funzionamento della giustizia ti motiva? Vuoi evolverti in un ambiente lavorativo stimolante? Unisciti a noi! Annessi all'ordinanza giudiziaria vodese, i nove giudici di pace del cantone si pronunciano in prima istanza in materia civile. Sono anche autorità di protezione degli adulti e dei bambini. Il giudice di pace del distretto di Losanna, che impiega più di 50 magistrati e collaboratori, è alla ricerca di un case manager specializzato.\n\n• Gestire e monitorare in modo indipendente i file del registro del contenzioso e del PAE, comprendendo le procedure e i processi aziendali relativi al settore.\n• Analizzare ed elaborare le diverse fasi della procedura relativa alla tenuta dei registri, verificando che tutti i documenti siano raccolti e conformi.\n• Collaborare allo svolgimento e alla pianificazione di udienze, udienze e consultazioni determinandone il grado di urgenza.\n• Gestire la gestione, l'instradamento e la spedizione della corrispondenza varia stabilendo le priorità in base alle scadenze e alle scadenze legali.\n• Scrivere determinate decisioni sotto la firma del giudice o di qualsiasi altra persona autorizzata a farlo.\n• Fornire servizio allo sportello e al telefono informando le parti in causa, i legali ed i servizi partner su procedure, scadenze e documentazione utile. Troverete maggiori informazioni nelle specifiche, cliccando qui. Il tasso di attività sarebbe distribuito come segue: 50% presso il registro della tutela degli adulti e dei minori (PAE) e 50% presso il registro dei contenziosi. Hai qualche domanda? La signora Carine Hennard, primo cancelliere, è felice di essere a vostra disposizione al numero 021 316 10 90.\n\n• Impiegato commerciale CFC, o titolo ritenuto equivalente\n• 2 anni di pratica professionale nell'amministrazione giudiziaria, presso un ufficio legale o notaile.\n• Senso del servizio pubblico e resistenza allo stress\n• Buone capacità di scrittura e un'eccellente ortografia, lavoro indipendente sotto la responsabilità del supervisore\n• Flessibilità nel fornire servizio allo sportello e telefonico\n• Conoscenza dei comuni strumenti informatici, velocità, rigore, precisione e discrezione. Nell'ambito della procedura di assunzione, i candidati saranno tenuti a presentare un estratto del registro del pubblico ministero e un casellario giudiziale inferiore a 3 mesi. L'assunzione nella classe salariale inferiore è possibile se la durata dell'esperienza nell'ambito dell'amministrazione giudiziaria, presso uno studio legale o notarile è insufficiente al momento dell'assunzione.\n\nPosizione all'interno dell'amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Candidatevi online sul portale ufficiale del lavoro offerte-emploi.vd.ch.",
+        "en": "Are you interested in the legal field? Carrying out varied administrative tasks essential to the proper functioning of justice motivates you? Do you want to evolve in a stimulating work environment? Join us! Attached to the Vaud judicial order, the nine justices of the peace of the canton rule in first instance in civil matters. They are also adult and child protection authorities. The justice of the peace district of Lausanne, which employs more than 50 magistrates and collaborators, is looking for a specialist case manager.\n\n• Independently manage and monitor files from the litigation registry and PAE, mastering the procedures and business processes related to the field.\n• Analyze and process the different stages of the procedure related to record-keeping, verifying that all documents are gathered and compliant.\n• Collaborate in holding and planning hearings, hearings, and consultations by determining the degree of urgency.\n• Manage the handling, routing and shipping of various correspondence by setting priorities according to deadlines and legal deadlines.\n• Write certain decisions under the signature of the judge or any other person authorized to do so.\n• Provide service at the counter and on the telephone by informing litigants, lawyers and partner services about procedures, deadlines and useful documentation. You will find more information in the specifications, by clicking here. The activity rate would be distributed as follows: 50% at the adult and child protection registry (PAE) and 50% at the litigation registry. Do you have any questions? Ms Carine Hennard, First Registrar, is happy to be at your disposal on 021 316 10 90.\n\n• CFC commercial employee, or any title deemed equivalent\n• 2 years of professional practice in judicial administration, in a lawyer's or notary's office.\n• Sense of public service and stress resistance\n• Good writing skills and excellent spelling, independent work under the responsibility of the supervisor\n• Flexibility to ensure service at the counter and by phone\n• Knowledge of common IT tools, speed, rigor, precision, and discretion. As part of the recruitment process, candidates · e · will be brought · e · to present an extract from the criminal record and a criminal record less than 3 months old. Employment in the lower salary class is possible if the length of experience in connection with the judicial administration, in a law office, or notary office is insufficient at the time of employment.\n\nPosition within the Vaud cantonal administration (State of Vaud), Switzerland. Apply online on the official career portal offers-emploi.vd.ch.",
+        "de": "Interessieren Sie sich für den juristischen Bereich? Die Ausführung vielfältiger Verwaltungsaufgaben, die für das ordnungsgemäße Funktionieren der Justiz unerlässlich sind, motiviert Sie? Möchten Sie sich in einem anregenden Arbeitsumfeld weiterentwickeln? Begleiten Sie uns! Der Waadtländer Gerichtsordnung beigefügt, urteilen die neun Friedensrichter des Kantons in erster Instanz in Zivilsachen. Sie sind auch Behörden für den Schutz von Erwachsenen und Kindern. Die Justiz des Friedensbezirks Lausanne, die über 50 Richter und Mitarbeiter beschäftigt, sucht einen spezialisierten Fallmanager.\n\n• Sorgen Sie unabhängig für die Verwaltung und Überwachung von Rechtsstreitigkeiten und PAE-Registrierungsdateien und beherrschen Sie die Verfahren und Geschäftsprozesse in diesem Bereich.\n• Analysieren und verarbeiten Sie die verschiedenen Phasen des Verfahrens im Zusammenhang mit der Führung von Aufzeichnungen und prüfen Sie, ob alle Dokumente gesammelt und konform sind.\n• Mitarbeit bei der Durchführung und Planung von Anhörungen, Anhörungen und Konsultationen durch Feststellung des Dringlichkeitsgrades.\n• Verwalten Sie die Bearbeitung, Weiterleitung und den Versand verschiedener Korrespondenz, indem Sie Prioritäten entsprechend Fristen und gesetzlichen Fristen festlegen.\n• Schreiben Sie bestimmte Entscheidungen unter die Unterschrift des Richters oder einer anderen dazu befugten Person.\n• Bieten Sie Service am Schalter und am Telefon, indem Sie Prozessparteien, Anwälte und Partnerdienste über Verfahren, Fristen und nützliche Unterlagen informieren. Weitere Informationen finden Sie in den Spezifikationen, indem Sie hier klicken. Die Aktivitätsquote würde sich wie folgt verteilen: 50 % beim Erwachsenen- und Kinderschutzregister (PAE) und 50 % beim Prozessregister. Haben Sie Fragen? Frau Carine Hennard, Erste Kanzlerin, steht Ihnen gerne unter 021 316 10 90 zur Verfügung.\n\n• CFC für gewerblichen Angestellten oder jeden als gleichwertig angesehen Titel\n• 2 Jahre Berufspraxis in der Justizverwaltung, in einer Rechtsanwalts- oder Notariatskanzlei.\n• Gefühl des öffentlichen Dienstes und Stressresistenz\n• Gute Schreibfähigkeiten und ausgezeichnete Rechtschreibung, eigenständige Arbeit unter der Verantwortung des Vorgesetzten\n• Flexibilität bei der Bereitstellung von Schalter- und Telefondiensten\n• Kenntnisse gängiger IT-Tools, Schnelligkeit, Genauigkeit, Präzision und Diskretion. Im Rahmen des Einstellungsverfahrens müssen die Bewerber einen Auszug aus dem Strafregister und eine Vorstrafe von weniger als drei Monaten vorlegen. Eine Anstellung in der unteren Gehaltsklasse ist möglich, wenn die Berufserfahrung in der Justizverwaltung, in einer Rechtsanwalts- oder Notariatskanzlei zum Zeitpunkt der Anstellung nicht ausreicht.\n\nPosition innerhalb der Waadtländer Kantonsverwaltung (Staat Waadt), Schweiz. Bewerben Sie sich online auf dem offiziellen Karriereportal Offers-emploi.vd.ch.",
+        "fr": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La justice de paix du district de Lausanne , qui emploie plus de 50 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés .\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers du greffe du contentieux et PAE, en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Le taux d'activité serait répartis comme suit : 50% au greffe de la protection de l'adulte et de l'enfant (PAE) et 50% au greffe du contentieux. Vous avez des questions ? Mme Carine Hennard, Première greffière, se tient volontiers à votre disposition au 021 316 10 90.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat·e ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Souplesse pour assurer le service au guichet et au téléphone\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6265",
+      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:26:52.002Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Place du Château 1",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Administration publique / Service public",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6265",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": [
+          "Collaborate in holding and planning hearings, hearings, and consultations by determining the degree of urgency.",
+          "Good writing skills and excellent spelling, independent work under the responsibility of the supervisor"
+        ]
+      },
+      "previousSlugs": [
+        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        ],
+        "fr": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-07-05T11:43:25.035Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-11T22:26:52.002Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-30T10:47:13.547Z"
+    },
+    {
+      "id": "etat-de-vaud-6278",
+      "slug": "responsabile-della-cancelleria-etat-de-vaud-administration-cantonale-vaudoise-morges",
+      "slugByLocale": {
+        "it": "responsabile-della-cancelleria-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "en": "head-of-chancellery-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "de": "kanzleichef-in-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "fr": "chef-fe-de-chancellerie-etat-de-vaud-morges"
+      },
+      "company": "État de Vaud (Administration cantonale vaudoise)",
+      "companyKey": "etat-de-vaud",
+      "companyDomain": "vd.ch",
+      "title": "Chef·fe de chancellerie",
+      "titleByLocale": {
+        "it": "Responsabile della cancelleria",
+        "en": "Head of Chancellery",
+        "de": "Kanzleichef/in",
+        "fr": "Chef·fe de chancellerie"
+      },
+      "description": "Le domaine judiciaire vous intéresse ? Conduire un greffe en assurant le traitement des dossiers particulièrement complexes vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La Justice de paix du district de Morges , qui emploie près de 15 magistrat·e·s et collaborateur·trice·s, recherche un·e chef·fe de chancellerie.\n\n• Assurer le bon fonctionnement des greffes.\n• Organiser l’activité des collaborateur·trice·s, la répartition de leur travail et le suivi des affaires à tous les stades de la procédure.\n• Agir en qualité de référent·e auprès des gestionnaires de dossiers.\n• Traiter des dossiers particulièrement complexes en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Prendre part au bon fonctionnement de l'office en représentant les greffes dans les séances de coordination avec la direction et les autres membres de l'office.\n• Piloter la récolte de données dans le cadre de statistiques, d'indicateurs et de tableaux de bord. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Virginie Chapuisat, Première juge, se tient volontiers à votre disposition au 021 557 94 00.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent.\n• Pratique professionnelle de 8 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress.\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique.\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion.\n• Expérience dans la gestion d'équipe Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "descriptionByLocale": {
+        "it": "Sei interessato al campo legale? Condurre un trapianto elaborando file particolarmente complessi ti motiva? Vuoi evolvere in un ambiente di lavoro stimolante? Unisciti a noi! Attaccato all'Ordine Giudiziario del Vaudois, le nove leggi di pace del cantone in primo luogo in materia civile. Sono anche autorità per la protezione degli adulti e dei bambini. La giustizia della pace del distretto di Morges, che impiega quasi 15 magistrati e collaboratori, cerca un cancelliere capo.\n\n• Assicurare il corretto funzionamento dei trapianti.\n• Organizzare l'attività dei dipendenti, la distribuzione del loro lavoro e il monitoraggio dei casi in tutte le fasi del procedimento.\n• Agire come riferimento ai file manager.\n• Rivolgersi a questioni particolarmente complesse attraverso la padronanza dei processi aziendali e delle procedure relative al campo.\n• Partecipare al corretto funzionamento dell'Ufficio, rappresentando il Registro in riunioni di coordinamento con la direzione e altri membri dell'Ufficio.\n• Raccolta dati pilota attraverso statistiche, indicatori e dashboard. Maggiori informazioni si trovano nelle specifiche cliccando qui . Hai delle domande? Virginie Chapuisat, Primo Giudice, è lieta di essere a vostra disposizione al 021 557 94 00.\n\n• SWC del dipendente commerciale, o qualsiasi titolo ritenuto equivalente.\n• Pratica professionale di 8 anni nell'amministrazione giudiziaria, studiando avvocato o notaio.\n• Servizio pubblico e resistenza allo stress.\n• Buone competenze editoriali e eccellente ortografia, auto-occupazione sotto la responsabilità del direttore di linea.\n• Conoscenza di strumenti informatici comuni, velocità, rigore, accuratezza e discrezione.\n• Esperienza di gestione del team Nell'ambito della procedura di reclutamento, i candidati saranno tenuti a presentare un estratto dal registro per l'accusa e un registro penale di meno di 3 mesi.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
+        "en": "You're interested in the legal field? Conducting a transplant by processing particularly complex files motivates you? Want to evolve in a stimulating work environment? Join us! Attached to the Vaudois Judicial Order, the canton's nine justices of peace rule at first instance in civil matters. They are also authorities for the protection of adults and children. The Justice of the Peace of the district of Morges, which employs nearly 15 magistrates and collaborators, is seeking a Chief Chancellor.\n\n• Ensure proper functioning of transplants.\n• Organize the activity of employees, the distribution of their work and the monitoring of cases at all stages of the proceedings.\n• Act as a referral to file managers.\n• Address particularly complex issues by mastering business processes and procedures related to the field.\n• To participate in the proper functioning of the Office by representing the Registry in coordination meetings with management and other members of the Office.\n• Pilot data collection through statistics, indicators and dashboards. More information can be found in the specifications by clicking here . Do you have any questions? Ms. Virginie Chapuisat, First Judge, is pleased to be at your disposal at 021 557 94 00.\n\n• Commercial employee's SWC, or any title deemed equivalent.\n• Professional practice of 8 years in the judicial administration, studying lawyer or notary.\n• Public service and stress resistance.\n• Good editorial skills and excellent spelling, self-employment under the responsibility of the line manager.\n• Knowledge of common computer tools, speed, rigour, accuracy and discretion.\n• Team management experience As part of the recruitment procedure, applicants will be required to submit an extract from the prosecution register and a criminal record of less than 3 months.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
+        "de": "Sie interessieren sich für den Rechtsbereich? Die Durchführung einer Transplantation durch Verarbeitung besonders komplexer Dateien motiviert Sie? Möchten Sie sich in einem anregenden Arbeitsumfeld entwickeln? Begleiten Sie uns! Angefügt an den Vaudois-Justizorden regieren die neun Friedensrichter des Kantons in erster Instanz in Zivilsachen. Sie sind auch Behörden für den Schutz von Erwachsenen und Kindern. Die Friedensrichterin des Bezirks Morges, die fast 15 Richter und Mitarbeiter beschäftigt, sucht einen Chefkanzler.\n\n• Gewährleistung des ordnungsgemäßen Funktionierens der Transplantationen.\n• Organisieren Sie die Tätigkeit der Mitarbeiter, die Verteilung ihrer Arbeit und die Überwachung von Fällen in allen Phasen des Verfahrens.\n• Handeln Sie als Verweis an Dateimanager.\n• Behandeln Sie besonders komplexe Probleme, indem Sie Geschäftsprozesse und -verfahren im Zusammenhang mit dem Bereich beherrschen.\n• Teilnahme am ordnungsgemäßen Funktionieren des Amtes durch Vertretung der Geschäftsstelle in Koordinierungssitzungen mit der Geschäftsleitung und anderen Mitgliedern des Amtes.\n• Sammlung von Pilotdaten durch Statistiken, Indikatoren und Dashboards. Weitere Informationen finden Sie in den Spezifikationen, indem Sie hier klicken. Haben Sie Fragen? Frau Virginie Chapuisat, Erste Richterin, freut sich, Ihnen unter 021 557 94 00 zur Verfügung zu stehen.\n\n• SWC eines gewerblichen Mitarbeiters oder ein Titel, der als gleichwertig angesehen wird.\n• Berufspraxis von 8 Jahren in der Justizverwaltung, Studium Rechtsanwalt oder Notar.\n• Öffentlicher Dienst und Stressresistenz.\n• Gute redaktionelle Fähigkeiten und ausgezeichnete Rechtschreibung, Selbstständigkeit unter der Verantwortung des Vorgesetzten.\n• Kenntnis der gängigen Computer-Tools, Geschwindigkeit, Strenge, Genauigkeit und Diskretion.\n• Teammanagementerfahrung Im Rahmen des Einstellungsverfahrens müssen die Antragsteller einen Auszug aus dem Staatsanwaltschaftsregister und ein Strafregister von weniger als 3 Monaten einreichen.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
+        "fr": "Le domaine judiciaire vous intéresse ? Conduire un greffe en assurant le traitement des dossiers particulièrement complexes vous motive ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. La Justice de paix du district de Morges , qui emploie près de 15 magistrat·e·s et collaborateur·trice·s, recherche un·e chef·fe de chancellerie.\n\n• Assurer le bon fonctionnement des greffes.\n• Organiser l’activité des collaborateur·trice·s, la répartition de leur travail et le suivi des affaires à tous les stades de la procédure.\n• Agir en qualité de référent·e auprès des gestionnaires de dossiers.\n• Traiter des dossiers particulièrement complexes en maîtrisant les procédures et les processus métiers relatifs au domaine.\n• Prendre part au bon fonctionnement de l'office en représentant les greffes dans les séances de coordination avec la direction et les autres membres de l'office.\n• Piloter la récolte de données dans le cadre de statistiques, d'indicateurs et de tableaux de bord. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Virginie Chapuisat, Première juge, se tient volontiers à votre disposition au 021 557 94 00.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent.\n• Pratique professionnelle de 8 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress.\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique.\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion.\n• Expérience dans la gestion d'équipe Dans le cadre de la procédure de recrutement, les candidat · e · s seront amené · e · s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+      },
+      "location": "Morges",
+      "canton": "VD",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6278",
+      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:26:48.447Z",
+      "addressLocality": "Morges",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1110",
+      "streetAddress": "Place du Château 1",
+      "category": "admin",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Administration publique / Service public",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16",
+      "postedDate": "2026-12-16",
+      "postingDateSource": "reported",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6278",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "chef-fe-de-chancellerie-etat-de-vaud-morges"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        ],
+        "en": [
+          "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        ],
+        "de": [
+          "chef-fe-de-chancellerie-etat-de-vaud-morges"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T01:25:47.342Z",
+      "salaryMin": 81500,
+      "salaryMax": 122000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 122000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-16T22:26:48.447Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-30T10:47:13.547Z"
+    },
+    {
+      "id": "etat-de-vaud-6277",
+      "slug": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+      "slugByLocale": {
+        "it": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "en": "specialized-case-manager-judicial-sector-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "de": "sachbearbeiterin-oder-sachbearbeiter-fur-spezialdossiers-bereich-justiz-etat-de-vaud-administration-cantonale-vaudoise",
+        "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+      },
+      "company": "État de Vaud (Administration cantonale vaudoise)",
+      "companyKey": "etat-de-vaud",
+      "companyDomain": "vd.ch",
+      "title": "Gestionnaire de dossiers spécialisés – domaine judiciaire",
+      "titleByLocale": {
+        "it": "Gestore di pratiche specialistiche – settore giudiziario",
+        "en": "Specialized case manager – judicial sector",
+        "de": "Sachbearbeiterin oder Sachbearbeiter für Spezialdossiers – Bereich Justiz",
+        "fr": "Gestionnaire de dossiers spécialisés – domaine judiciaire"
+      },
+      "description": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motivent ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. Afin de compléter l’équipe en place, la Justice de paix du district de l'Ouest lausannois , qui emploie près de 20 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés.\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers de la chancellerie, en maîtrisant les procédures et les processus métiers relatifs au domaine du contentieux.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Laetitia Viquerat, Première greffière, se tient volontiers à votre disposition au 021 316 10 89.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Veuillez préciser le taux d'activité souhaité. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "descriptionByLocale": {
+        "it": "Vi interessa l'ambito giudiziario? Vi motiva svolgere mansioni amministrative varie ed essenziali per il buon funzionamento della giustizia? Desiderate crescere in un ambiente di lavoro stimolante? Unitevi a noi! Le nove giudicature di pace del cantone, che fanno capo all'Ordine giudiziario vodese, si pronunciano in prima istanza in materia civile. Sono inoltre autorità di protezione degli adulti e dei minori. Per completare il team attuale, la Giustizia di pace del distretto dell'Ovest losannese, che impiega circa 20 magistrati/e e collaboratori/trici, è alla ricerca di un/una responsabile della gestione di pratiche specialistiche.\n\n• Assicurare in piena autonomia la gestione e il monitoraggio delle pratiche della cancelleria, padroneggiando le procedure e i processi operativi relativi all'ambito del contenzioso.\n• Analizzare e trattare le diverse fasi del procedimento relative alla gestione dei fascicoli, verificando che tutti i documenti siano riuniti e conformi.\n• Collaborare alla gestione e alla pianificazione delle udienze, delle audizioni e delle consultazioni, determinando il grado di urgenza.\n• Gestire la presa in carico, l'inoltro e la spedizione di corrispondenza varia, stabilendo le priorità in base alle scadenze e ai termini legali.\n• Redigere alcune decisioni sotto la firma del giudice o di qualsiasi altra persona autorizzata a farlo.\n• Prestare servizio allo sportello e al telefono, fornendo informazioni agli utenti della giustizia, agli avvocati e ai servizi partner sulle procedure, i termini e la documentazione utile. Per ulteriori informazioni, consultate il capitolato, cliccando qui . Avete domande? La signora Laetitia Viquerat, prima cancelliera, è volentieri a vostra disposizione al numero 021 316 10 89.\n\n• AFC di impiegato/a di commercio, o titolo ritenuto equivalente\n• Esperienza professionale di 2 anni nell’amministrazione giudiziaria, presso uno studio legale o notarile.\n• Senso del servizio pubblico e resistenza allo stress\n• Buone capacità redazionali e ortografia eccellente, capacità di lavorare in autonomia sotto la responsabilità del superiore gerarchico\n• Conoscenza degli strumenti informatici di uso comune, rapidità, rigore, precisione e discrezione. Nell’ambito della procedura di selezione, i candidati e le candidate dovranno presentare un estratto del registro delle esecuzioni e un certificato del casellario giudiziale rilasciati da meno di 3 mesi. Si prega di indicare il grado di occupazione desiderato. È possibile un’assunzione nella classe salariale inferiore se, al momento dell’assunzione, l’esperienza maturata nell’amministrazione giudiziaria, presso uno studio legale o notarile è insufficiente.\n\nPosizione presso l’Amministrazione cantonale vodese (Stato di Vaud), Svizzera. Candidatura online sul portale ufficiale delle carriere offres-emploi.vd.ch.",
+        "en": "Are you interested in the judicial field? Are you motivated by carrying out varied administrative tasks that are essential to the proper functioning of justice? Would you like to grow in a stimulating work environment? Join us! Affiliated with the Vaud Judicial Authority, the canton’s nine justices of the peace rule at first instance in civil matters. They are also adult and child protection authorities. To strengthen its existing team, the Justice of the Peace for the Ouest lausannois district , which employs around 20 judges and staff members, is seeking a specialized case manager.\n\n• Independently manage and monitor registry files, mastering the procedures and business processes relating to litigation.\n• Analyze and handle the various stages of proceedings relating to file management , ensuring that all documents are included and compliant.\n• Assist with the management and scheduling of hearings, interviews and consultations, determining their degree of urgency.\n• Manage the receipt, routing and dispatch of various correspondence, setting priorities according to deadlines and statutory time limits.\n• Draft certain decisions for signature by the judge or any other person authorized to do so.\n• Provide front desk and telephone service, informing court users, lawyers and partner services about procedures, deadlines and useful documentation. You will find more information in the job description by clicking here. Do you have any questions? Ms Laetitia Viquerat, Chief Clerk, will be happy to assist you at 021 316 10 89.\n\n• Federal Certificate of Competence (CFC) as a commercial employee, or an equivalent qualification\n• 2 years of professional experience in the judiciary, a law firm or a notary’s office.\n• Commitment to public service and ability to handle stress\n• Good writing skills and excellent spelling, ability to work independently under the supervision of the line manager\n• Knowledge of standard IT tools, speed, thoroughness, accuracy and discretion. As part of the recruitment process, candidates will be required to provide an extract from the debt enforcement register and a criminal record certificate issued within the last 3 months. Please specify your desired employment percentage. Appointment in the lower salary class is possible if, at the time of appointment, the candidate has insufficient experience in judicial administration, a law firm or a notary's office.\n\nPosition within the Vaud Cantonal Administration (State of Vaud), Switzerland. Apply online via the official careers portal offres-emploi.vd.ch.",
+        "de": "Interessiert Sie der Justizbereich? Motiviert es Sie, vielfältige administrative Aufgaben auszuführen, die für das reibungslose Funktionieren der Justiz wesentlich sind? Möchten Sie sich in einem anregenden Arbeitsumfeld weiterentwickeln? Werden Sie Teil unseres Teams! Die neun dem Waadtländer Justizwesen angegliederten Friedensgerichte des Kantons entscheiden in erster Instanz in Zivilsachen. Sie sind außerdem Kindes- und Erwachsenenschutzbehörden. Zur Verstärkung des bestehenden Teams sucht das Friedensgericht des Bezirks West-Lausanne, das nahezu 20 Richterinnen und Richter sowie Mitarbeitende beschäftigt, eine Fachkraft für die Verwaltung spezialisierter Dossiers.\n\n• Die Verwaltung und Nachverfolgung der Dossiers der Gerichtskanzlei selbstständig sicherstellen und dabei die Verfahren und Geschäftsprozesse im Bereich der streitigen Gerichtsbarkeit beherrschen.\n• Die verschiedenen Verfahrensschritte im Zusammenhang mit der Führung der Dossiers analysieren und bearbeiten, wobei überprüft wird, ob alle Unterlagen vorliegen und vollständig sind.\n• Bei der Durchführung und Planung von Verhandlungen, Anhörungen und Konsultationen mitwirken und dabei den Dringlichkeitsgrad bestimmen.\n• Die Bearbeitung, Weiterleitung und den Versand verschiedener Korrespondenz verwalten und die Prioritäten nach Maßgabe der Fälligkeitstermine und gesetzlichen Fristen festlegen.\n• Bestimmte Entscheide unter der Unterschrift der Richterin oder des Richters oder einer anderen dazu befugten Person verfassen.\n• Sicherstellung des Services am Schalter und am Telefon durch Auskunft an Rechtssuchende, Anwältinnen und Anwälte sowie Partnerdienste zu Verfahren, Fristen und nützlichen Unterlagen. Weitere Informationen finden Sie in der Stellenbeschreibung, indem Sie hier klicken . Haben Sie Fragen? Frau Laetitia Viquerat, Erste Gerichtsschreiberin, steht Ihnen gerne unter 021 316 10 89 zur Verfügung.\n\n• EFZ als Kauffrau/Kaufmann oder ein als gleichwertig erachteter Abschluss\n• Berufserfahrung von 2 Jahren in der Justizverwaltung, in einer Anwalts- oder Notariatskanzlei.\n• Sinn für den öffentlichen Dienst und Stressresistenz\n• Gute schriftliche Ausdrucksfähigkeit und ausgezeichnete Rechtschreibung, selbstständiges Arbeiten unter der Verantwortung der vorgesetzten Person\n• Kenntnisse der üblichen IT-Tools, Schnelligkeit, Sorgfalt, Genauigkeit und Diskretion. Im Rahmen des Einstellungsverfahrens müssen die Bewerberinnen und Bewerber einen Auszug aus dem Betreibungsregister und einen Strafregisterauszug vorlegen, die weniger als 3 Monate alt sind. Bitte geben Sie den gewünschten Beschäftigungsgrad an. Eine Anstellung in der niedrigeren Gehaltsklasse ist möglich, wenn die Dauer der Berufserfahrung im Bereich der Justizverwaltung, in einer Anwalts- oder Notariatskanzlei zum Zeitpunkt der Anstellung nicht ausreicht.\n\nStelle innerhalb der kantonalen Verwaltung des Kantons Waadt (État de Vaud), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offres-emploi.vd.ch.",
+        "fr": "Le domaine judiciaire vous intéresse ? Effectuer des tâches administratives variées et essentielles au bon fonctionnement de la justice vous motivent ? Vous souhaitez évoluer dans un environnement de travail stimulant ? Rejoignez-nous ! Rattachées à l’Ordre judiciaire vaudois, les neuf justices de paix du canton statuent en première instance en matière civile. Elles sont également autorités de protection de l'adulte et de l'enfant. Afin de compléter l’équipe en place, la Justice de paix du district de l'Ouest lausannois , qui emploie près de 20 magistrat·e·s et collaborateur·trice·s, recherche un·e gestionnaire de dossiers spécialisés.\n\n• Assurer en toute autonomie la gestion et le suivi des dossiers de la chancellerie, en maîtrisant les procédures et les processus métiers relatifs au domaine du contentieux.\n• Analyser et traiter les différentes étapes de la procédure en lien avec la tenue des dossiers , en vérifiant que toutes les pièces sont réunies et conformes.\n• Collaborer à la tenue et à la planification des audiences, des auditions et des consultations en déterminant le degré d'urgence.\n• Gérer la prise en charge, l'acheminement et l'expédition de correspondances diverses en fixant les priorités selon les échéances et les délais légaux.\n• Rédiger certaines décisions sous la signature du juge ou toute autre personne habilitée à le faire.\n• Assurer le service au guichet et au téléphone en renseignant les justiciables, avocat·e·s et services partenaires sur les procédures, les délais et les documentations utiles. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici . Vous avez des questions ? Mme Laetitia Viquerat, Première greffière, se tient volontiers à votre disposition au 021 316 10 89.\n\n• CFC d'employé·e de commerce, ou tout titre jugé équivalent\n• Pratique professionnelle de 2 ans dans l'administration judiciaire, en étude d'avocat ou de notaire.\n• Sens du service public et résistance au stress\n• Bonnes capacités rédactionnelles et excellente orthographe, travail autonome sous la responsabilité du responsable hiérarchique\n• Connaissance des outils informatiques usuels, rapidité, rigueur, précision et discrétion. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites et un casier judiciaire de moins de 3 mois. Veuillez préciser le taux d'activité souhaité. Un engagement dans la classe salariale inférieure est possible si la durée de l’expérience en lien avec l’administration judiciaire, en étude d'avocat ou de notaire est insuffisante au moment de l’engagement.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+      },
+      "location": "Renens VD",
+      "canton": "VD",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6277",
+      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:26:48.129Z",
+      "addressLocality": "Renens VD",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1020",
+      "streetAddress": "Place du Château 1",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Administration publique / Service public",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16",
+      "postedDate": "2026-12-16",
+      "postingDateSource": "reported",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6277",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+        ],
+        "de": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-renens-vd"
+        ]
+      },
+      "firstSeenAt": "2026-07-05T11:43:20.864Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-16T22:26:48.129Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-30T10:47:13.547Z"
     }
   ]
 }

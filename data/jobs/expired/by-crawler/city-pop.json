@@ -151,11 +151,13 @@
     "sector": "Immobiliare / Micro-living / Ospitalità",
     "expiredAt": "2026-11-22T21:22:53.646Z",
     "previousSlugs": [
-      "techniker-allrounder-city-pop-zurich"
+      "techniker-allrounder-city-pop-zurich",
+      "tecnico-tuttofare-city-pop-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "techniker-allrounder-city-pop-zurich"
+        "techniker-allrounder-city-pop-zurich",
+        "tecnico-tuttofare-city-pop-zurich"
       ],
       "en": [
         "techniker-allrounder-city-pop-zurich"
@@ -183,7 +185,33 @@
       "fr": {
         "techniker-allrounder-city-pop-zurich": "ZH"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "tecnico-tuttofare-city-pop-zurich",
+        "path": "/cerca-lavoro-ticino/tecnico-tuttofare-city-pop-zurich",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "tecnico-tuttofare-city-pop-zurich",
+        "path": "/en/find-jobs-zurich/tecnico-tuttofare-city-pop-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "tecnico-tuttofare-city-pop-zurich",
+        "path": "/de/jobs-in-zurich/tecnico-tuttofare-city-pop-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "tecnico-tuttofare-city-pop-zurich",
+        "path": "/fr/trouver-emploi-zurich/tecnico-tuttofare-city-pop-zurich",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "slug": "esecutivo-delle-pulizie-100-city-pop-zurich",

@@ -477,6 +477,9 @@ const SECURITY_SYSTEM_SUFFIX_VETO_SRC =
 // Source feeds use hyphens and horizontal Unicode spacing in this role name.
 const PHARMA_ASSISTANT_SEP_SRC = String.raw`[\p{Pd}\p{Zs}\t]*`;
 
+/** A home for the elderly named in full, wherever the ad says it. */
+const NAMED_CARE_HOME = /(?:cas[ae]|centr[oi]|istitut[oi]|residenz[ae])[ -](?:per[ -])?anzian|oscam|\b(?:ris|lis)\b[ -](?:lugano|mendrisio|bellinzona|locarno|chiasso|biasca|airolo|tesserete|pregassona|breganzona|massagno|paradiso|melide|morbio|stabio|capolago|riva[ -]san[ -]vitale|sessa|sonvico|tegna|gordola|maggia|cevio)/i;
+
 export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   infermieri: HEALTH_SECTOR_TITLE_MATCHERS.infermieri,
   // NOTE: do NOT add 3-letter abbreviations like \bris\b or \blis\b here —
@@ -484,8 +487,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   // tokens) and inflate the count by ~10× with false positives. Instead,
   // require the full Italian institutional acronyms to be followed by a
   // ticinese town to anchor them ("RIS Lugano", "LIS Pregassona", ...).
-  'case-anziani':
-    /casa[ -]anzian|case[ -]anzian|oscam|altenpfleg|altersheim|pflegeheim|residenza[ -]per[ -]anzian|residenza[ -]anzian|elderly[ -]care|nursing[ -]home|maison[ -]de[ -]retraite|ehpad|\b(?:ris|lis)\b[ -](?:lugano|mendrisio|bellinzona|locarno|chiasso|biasca|airolo|tesserete|pregassona|breganzona|massagno|paradiso|melide|morbio|stabio|capolago|riva[ -]san[ -]vitale|sessa|sonvico|tegna|gordola|maggia|cevio)/i,
+  'case-anziani': new RegExp(`${NAMED_CARE_HOME.source}|altenpfleg|altersheim|pflegeheim|elderly[ -]care|nursing[ -]home|maison[ -]de[ -]retraite|ehpad`, 'i'),
   educatori:
     /educator|educatric|educatrice|educatori|erzieher|erzieherin|p[aä]dagog|social[ -]pedagog|[eé]ducateur|[eé]ducatrice|educational[ -]assistant|operatore[ -]socio[ -]educativ/i,
   ingegneri:
@@ -669,7 +671,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
 const SECTOR_TITLE_ADDITIONS: Partial<Record<SectorHubKey, RegExp>> = {
   'camerieri': SERVICE_STAFF_TITLE,
   'contabili': ACCOUNTING_TITLE_ADDITIONS,
-  'case-anziani': /(?<![-\p{L}\p{N}_])ems(?![-\p{L}\p{N}_])|\btertianum\b|\bsenevita\b|alterszentr|alters-?\s*und\s+pflegeheim|altersresidenz|seniorenzentr|seniorenresidenz|pflegezentr|langzeitpflege|\bhome\s+pour\s+personnes|m[ée]dico-social|residenza\s+per\s+anziani/iu,
+  'case-anziani': /(?<![-\p{L}\p{N}_])ems(?![-\p{L}\p{N}_])|\btertianum\b|\bsenevita\b|alterszentr|alters-?\s*und\s+pflegeheim|altersresidenz|senioren(?:zentr|residenz|park)|pflegezentr|langzeit(?:pflege|bereich)|\bhome\s+pour\s+personnes|m[ée]dico-social|residenza\s+per\s+anziani/iu,
   'orologeria': /(?<!night[ -])\bwatch(?:es)?\b|\bhorlog/i,
   'autisti': DRIVER_TITLE_ADDITIONS,
   'informatica': /\bdata\s*cent(?:er|re)\s+techni|\bbusiness\s+applications?\b|\bapplikations(?:entwickl|betreu|manag|verantw|spezial)|\bict\b|\binformatiker/i,
@@ -833,6 +835,48 @@ const CATEGORY_SECTOR_HUBS = new Map<string, SectorHubKey>([
   ['autisti / chauffeur', 'autisti'],
 ]);
 
+// Elderly-care words also turn up in ads of hospitals, home-care services and
+// suppliers, next to "we also run" or "you will visit".
+const CARE_HOME_RESIDENTS = /bewohn(?:er|end)|(?<!\p{L})(?:r[ée]sident[·.-]?e?[·.-]?s|residenti)(?!\p{L})/iu;
+const HOSPITAL_EMPLOYER = /spit[aä]l(?!ity)|hospital(?!ity)|h[ôo]pita|ospedal|klinik|clini(?:que|c)|psychiatr|\bchuv\b|\bswiss medical network\b/i;
+// The employer's own home needs no residents: "notre maison de retraite", "in
+// unserem modernen Pflegeheim". Case-sensitive, so that a German noun between
+// the two ("unseren Kunden im Altersheim") does not count as an adjective.
+const OWN_CARE_HOME = new RegExp([
+  /(?<!\p{L})[Nn]otre\s+(?:\p{Ll}+\s+)?(?:maison[ -]de[ -]retraite|EHPAD)(?!\p{L})/u,
+  /(?<!\p{L})[Oo]ur\s+(?:\p{Ll}+\s+)?(?:nursing|care)[ -]home(?!\p{L}|\s+(?:clients?|customers?|partners?))/u,
+  /(?<!\p{L})[Uu]nser(?:e[mrs])?\s+(?:\p{Ll}+\s+){0,2}(?:Alters-?\s*und\s+Pflege(?:heim|zentrum)|Altersheim|Alterszentrum|Altersresidenz|Pflegeheim|Pflegezentrum)/u,
+].map(({ source }) => source).join('|'), 'u');
+// "EMS" is a care home in French only: elsewhere it is an electronics
+// manufacturer, an energy management system, a chemical company or a village.
+// So the French text must name the residents, either in the sentence of the
+// acronym or next to a workplace written as "notre EMS", "en EMS", "l'EMS".
+const FRENCH_RESIDENTS = /(?<!\p{L})résident[·.-]?e?[·.-]?s(?!\p{L})/iu;
+const SENTENCE = /[^.!?;\n]+(?:[.!?;\n]+|$)/g;
+const EMS_ACRONYM = /(?<![-\p{L}\p{N}_])ems(?![-\p{L}\p{N}_])/giu;
+const EMS_NOT_A_WORKPLACE = /(?<![-\p{L}\p{N}_])(?<!(?<!\p{L})(?:(?:notre|nos|cet|en|dans un)\s+|l['’]\s*))ems(?![-\p{L}\p{N}_])/giu;
+
+/**
+ * True when the text of an ad places the job in a home for the elderly.
+ *
+ * The word alone is not enough: hospitals list their nursing ward among the
+ * sites, home-care services name the foundation behind them, agencies mention
+ * a client, physiotherapists and family doctors visit one. The text must also
+ * speak of the residents, or of "our" home, and the employer must not be a
+ * hospital, whose residents live at another site. An ad for such a home says
+ * so in its title or in the employer name, which are read first.
+ */
+function describesCareHome(text: string, company: string): boolean {
+  if (NAMED_CARE_HOME.test(text)) return true;
+  if (HOSPITAL_EMPLOYER.test(company)) return false;
+  if (OWN_CARE_HOME.test(text)) return true;
+  if (!CARE_HOME_RESIDENTS.test(text)) return false;
+  const words = FRENCH_RESIDENTS.test(text)
+    ? text.replace(SENTENCE, (sentence) => (FRENCH_RESIDENTS.test(sentence) ? sentence : sentence.replace(EMS_NOT_A_WORKPLACE, ' ')))
+    : text.replace(EMS_ACRONYM, ' ');
+  return SECTOR_MATCHERS['case-anziani'].test(words) || SECTOR_TITLE_ADDITIONS['case-anziani']!.test(words);
+}
+
 /**
  * Locale-independent sector signal: canonical title/tags, plus the
  * source-backed employer sector (+, for
@@ -873,19 +917,13 @@ function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey
   }
 
   if (!SECTOR_DESCRIPTION_SCOPE[sector]) return false;
-  if (sector === 'case-anziani' && titleAddition
-    && (titleAddition.test(job.description ?? '') || titleAddition.test(job.company ?? ''))) return true;
 
-  // Description-scope sectors: also scan description + addressLocality +
-  // company + location (the named-entity context). Keeps "casa anziani
-  // OSCAM" / "RIS Lugano" / "residenza per anziani Pregassona" matches
-  // working without dragging in noisy verbs from unrelated job descs.
-  const descParts: string[] = [];
-  if (job.description) descParts.push(String(job.description));
-  if (job.company) descParts.push(String(job.company));
-  if (job.location) descParts.push(String(job.location));
-  if (job.addressLocality) descParts.push(String(job.addressLocality));
-  return pattern.test(descParts.join(' \n '));
+  // `case-anziani` is the only description-scoped sector: the employer and the
+  // place are named entities ("RIS Lugano"), the description needs more context.
+  const company = job.company ?? '';
+  return pattern.test([company, job.location, job.addressLocality].filter(Boolean).join(' \n '))
+    || titleAddition?.test(company) === true
+    || describesCareHome(job.description ?? '', company);
 }
 
 /**
@@ -947,13 +985,14 @@ function jobMatchesSectorLocaleSignal(
   // Canonical description/company/location/addressLocality already tested by
   // jobMatchesSectorCanonical() above — only the locale-specific description
   // delta remains here.
+  const company = job.company ?? '';
   if (job.descriptionByLocale) {
     if (locale) {
       const localeDesc = job.descriptionByLocale[locale];
-      if (typeof localeDesc === 'string' && pattern.test(localeDesc)) return true;
+      if (typeof localeDesc === 'string' && describesCareHome(localeDesc, company)) return true;
     } else {
       for (const v of Object.values(job.descriptionByLocale)) {
-        if (typeof v === 'string' && pattern.test(v)) return true;
+        if (typeof v === 'string' && describesCareHome(v, company)) return true;
       }
     }
   }

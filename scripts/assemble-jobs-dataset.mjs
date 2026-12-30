@@ -1013,6 +1013,10 @@ export const ASSEMBLE_AUX_DATA_INPUTS = Object.freeze([
   'data/gsc-orphan-job-slugs.json',
   'data/url-first-seen.json',
   'data/url-first-seen',
+  // Exists only during a deploy (scripts/ci/list-previous-build-pages.mjs, before
+  // this key is computed): it completes the ledger above with the pages of the
+  // previous build, so it can change which slug is kept as already served.
+  'data/url-first-seen-previous-build.json',
   'data/canton-url-slugs.json',
   'data/canton-municipalities.json',
   'data/crawler-companies-auto.json',

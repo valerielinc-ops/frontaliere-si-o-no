@@ -422,6 +422,31 @@ describe('generateRelatedLinksStructured (3-cluster)', () => {
     const hrefs = sibling.links.map((l) => l.href);
     expect(hrefs.every((h) => h.includes('/aziende-che-assumono/'))).toBe(true);
   });
+
+  it('job_market_snapshot benchmark link uses the localized simulator in the primary cross section', () => {
+    const expectedByLocale: Record<LinkLocale, { href: string; title: string }> = {
+      it: { href: '/', title: 'Stipendi dei frontalieri a confronto' },
+      en: { href: '/en/', title: 'Cross-border salaries compared' },
+      de: { href: '/de/', title: 'Löhne von Grenzgängern im Vergleich' },
+      fr: { href: '/fr/', title: 'Salaires des frontaliers comparés' },
+    };
+
+    for (const locale of LOCALES) {
+      const { sections } = generateRelatedLinksStructured(locale, 'job_market_snapshot');
+      expect(sections.map((section) => section.kind)).toEqual(['sibling', 'hubs', 'cross']);
+
+      const cross = sections.find((section) => section.kind === 'cross')!;
+      expect(cross.links).toContainEqual(expectedByLocale[locale]);
+
+      const html = generateRelatedLinksBlock(locale, 'job_market_snapshot');
+      const crossSectionHtml =
+        html.match(/<section\b(?=[^>]*data-cluster="cross")[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+      const expectedLink = expectedByLocale[locale];
+      expect(crossSectionHtml).toMatch(
+        new RegExp(`<a href="${expectedLink.href}"[^>]*>${expectedLink.title}</a>`),
+      );
+    }
+  });
 });
 
 describe('generateRelatedLinksBlock (HTML render)', () => {

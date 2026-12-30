@@ -50,6 +50,34 @@ describe('loadServedSlugLedger over a shard directory', () => {
     expect(ledger!.has('/not/a/job/detail')).toBe(false);
   });
 
+  it('a page of the previous build that the ledger lacks is served too', () => {
+    const data = tempDir();
+    const dir = path.join(data, 'url-first-seen');
+    writeFirstSeenShards(dir, [['/other', '2026-09-02']]);
+    fs.writeFileSync(path.join(data, 'url-first-seen-previous-build.json'), JSON.stringify({ [DETAIL]: '2026-09-03', '/other': '2026-09-03' }));
+    process.env.URL_FIRST_SEEN_PATH_OVERRIDE = dir;
+    expect(loadServedSlugLedger()!.get(DETAIL)).toBe('2026-09-03');
+  });
+
+  it('an unreadable list of the previous build adds nothing', () => {
+    const data = tempDir();
+    const dir = path.join(data, 'url-first-seen');
+    writeFirstSeenShards(dir, [[DETAIL, '2026-09-02']]);
+    fs.writeFileSync(path.join(data, 'url-first-seen-previous-build.json'), '{');
+    process.env.URL_FIRST_SEEN_PATH_OVERRIDE = dir;
+    expect(loadServedSlugLedger()!.get(DETAIL)).toBe('2026-09-02');
+  });
+
+  it('the list of the previous build does not hide a broken shard', () => {
+    const data = tempDir();
+    const dir = path.join(data, 'url-first-seen');
+    writeFirstSeenShards(dir, [[DETAIL, '2026-09-02']]);
+    fs.writeFileSync(path.join(dir, urlFirstSeenShardFileName(urlFirstSeenShardId(DETAIL))), '{');
+    fs.writeFileSync(path.join(data, 'url-first-seen-previous-build.json'), JSON.stringify({ [DETAIL]: '2026-09-03' }));
+    process.env.URL_FIRST_SEEN_PATH_OVERRIDE = dir;
+    expect(() => loadServedSlugLedger()).toThrow(/unreadable/);
+  });
+
   it('an absent directory is "unknown" (null), as an absent file always was', () => {
     process.env.URL_FIRST_SEEN_PATH_OVERRIDE = path.join(tempDir(), 'missing-dir');
     expect(loadServedSlugLedger()).toBeNull();

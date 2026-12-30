@@ -42,8 +42,8 @@ import { realpathSync } from 'node:fs';
  *      record collapse when they start the same day in the same comune and
  *      share a distinctive word of the title (or of the organizer's URL slug),
  *      matched one-to-one — see `dedupeOrganizerAgainstTio`.
- *   3c. Superseded HTML twins: while `ge-agenda` (geneve.ch HTML) runs next
- *      to its licensed API replacement `openagenda`, a duplicate pair keeps
+ *   3c. Superseded HTML twins: `ge-agenda` (geneve.ch HTML, retired) is now an
+ *      archive next to its licensed API replacement `openagenda`; a duplicate pair keeps
  *      the OpenAgenda record, also when the two date a running event
  *      differently, but only when a physical-location key agrees — see
  *      `SUPERSEDED_EVENT_SOURCES`/`dedupeSupersededTwins`.
@@ -285,12 +285,11 @@ function sourcePriorityRank(ev) {
 }
 
 /**
- * An HTML crawler kept running only until its licensed API twin has proved
- * itself in production: `ge-agenda` scrapes geneve.ch, whose agenda IS the
- * Ville de Genève OpenAgenda. While both run, a duplicate pair always keeps
- * the OpenAgenda record — richness and SOURCE_PRIORITY only decide among the
- * rest. Retiring `ge-agenda` (its crawl step) is a separate change; its slice
- * stays as an archive either way.
+ * An HTML crawler replaced by its licensed API twin: `ge-agenda` scraped
+ * geneve.ch, whose agenda IS the Ville de Genève OpenAgenda. Its crawl step was
+ * retired on 2026-12-30 and its slice stays as an archive, so a duplicate pair
+ * always keeps the OpenAgenda record — richness and SOURCE_PRIORITY only decide
+ * among the rest.
  */
 export const SUPERSEDED_EVENT_SOURCES = Object.freeze({ 'ge-agenda': 'openagenda' });
 

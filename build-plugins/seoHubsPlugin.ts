@@ -99,6 +99,7 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localeOfDistPath, shouldEmitLocale } from './shared/localeEmitFilter';
 import { cantonCompanyHubs } from './shared/cantonCompanyHubRegistry';
 import { topEmployersByAds, type RankedEmployer } from './shared/employerCounts';
+import { formatUpdatedDate } from './shared/humanDate';
 import { hasCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { renderCantonSeoProse, teleworkFacts, type CantonSeoLocale, type CantonSeoSlot } from './shared/cantonSeoProse';
 import { G_PERMIT_APPLICATION_TICINO } from '../services/crossBorderEmploymentFacts';
@@ -2235,7 +2236,7 @@ export function buildThinCantonHubHtml(args: {
       ).join('\n    ')
     : '';
   const pageSuffix = totalPages > 1 && page > 1
-    ? (locale === 'de' ? ` — Seite ${page}` : locale === 'fr' ? ` — Page ${page}` : ` — Pagina ${page}`)
+    ? (locale === 'de' ? ` — Seite ${page}` : locale === 'it' ? ` — Pagina ${page}` : ` — Page ${page}`)
     : '';
   const pageTitle = `${CANTON_HUB_LABELS[locale][hub]} ${cantonLabel}${pageSuffix} | Frontaliere`;
   const emittedPageTitle = finalizeJobBoardTitle(pageTitle);
@@ -2748,6 +2749,11 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
         // build f3659686 it pointed 28 of Zurich's 100 links at noindex
         // bridges and 26 at pages that do not exist.
         const emittedHubs = cantonCompanyHubs(canton).slice(0, 100);
+        // The headline employer is the first of the list below it: the snapshot
+        // count is older, and the page would give two numbers for one company.
+        const listedTop = emittedHubs[0]
+          ? { name: emittedHubs[0].name, count: emittedHubs[0].jobs }
+          : topEmployer;
         const items = emittedHubs.length > 0 ? emittedHubs.map((hub) => ({
           href: `${sectionRoot}/${COMPANY_ROUTE_PREFIX[locale]}-${hub.slug}/`,
           label: hub.name,
@@ -2776,13 +2782,13 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
           statTiles: [
             { label: tileLabels.datori, value: employers.length.toLocaleString(locale), tone: 'accent' },
             { label: tileLabels.offerte, value: total.toLocaleString(locale), tone: 'success' },
-            { label: tileLabels.topDatore, value: topEmployerLabel, tone: 'base' },
+            { label: tileLabels.topDatore, value: listedTop ? `${listedTop.name} · ${listedTop.count}` : '—', tone: 'base' },
           ],
           cta: {
             href: sectionRoot + '/',
             label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen →`, fr: `Voir toutes les offres ${cantonPlacePhrase(cantonLabel, 'fr')} →` }[locale],
           },
-          advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, employers.length, topEmployer?.name ?? null, topEmployer?.count ?? 0),
+          advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, employers.length, listedTop?.name ?? null, listedTop?.count ?? 0),
         });
         qw(np.join(distDir, basePath.slice(1), 'index.html'), html);
         onPageEmitted();
@@ -3413,7 +3419,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
         .map((j) => ({
           href: `/cerca-lavoro-ticino/${j.slug}/`,
           label: j.role || humanizeSlug(j.slug),
-          sub: j.city ? `${j.city} · ${j.postedAt ?? ''}` : (j.postedAt ?? undefined),
+          // Some sources give a full timestamp: print the day, in words.
+          sub: [j.city, formatUpdatedDate((j.postedAt ?? '').slice(0, 10), 'it')].filter(Boolean).join(' · ') || undefined,
         }));
 
       const [topEmp] = topEmployersByAds(recentJobs.map((j) => ({ company: j.employer, companyKey: j.employerKey })), 1);

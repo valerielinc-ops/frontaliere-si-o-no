@@ -15,6 +15,7 @@
  */
 
 import { getLocale, type Locale } from './i18n';
+import { APPLICATION_CONCIERGE_PATHS as SHARED_APPLICATION_CONCIERGE_PATHS } from '../functions/src/applicationConciergeConstants.js';
 import { resilientImport } from './resilientImport';
 import { seededExpiredDocumentMatchesSlug } from './seededExpiredJob';
 import { STABIO_DOSSO_PETITION_PATHS } from './petitionRoute';
@@ -2337,12 +2338,7 @@ const AUTHOR_PATH_SEGMENT: Record<Locale, string> = {
 // Public landing for the 30-day application concierge. Keep this outside the
 // generic job-board slug table: the service is a distinct SEO surface, while
 // the legacy `?application_concierge=1` entry URL remains supported below.
-export const APPLICATION_CONCIERGE_PATHS: Readonly<Record<Locale, string>> = {
-  it: '/automatizza-ricerca-lavoro-svizzera',
-  en: '/en/automate-job-search-switzerland',
-  de: '/de/arbeitssuche-schweiz-automatisieren',
-  fr: '/fr/automatiser-recherche-emploi-suisse',
-};
+export const APPLICATION_CONCIERGE_PATHS: Readonly<Record<Locale, string>> = SHARED_APPLICATION_CONCIERGE_PATHS;
 
 const APPLICATION_CONCIERGE_SEO_KEYS: Readonly<Record<Locale, string>> = {
   it: 'applicationConcierge',

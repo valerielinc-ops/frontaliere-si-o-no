@@ -1709,7 +1709,7 @@ function ciSuiteProofReaders(repository) {
       return ciCached(`results\0${repo}\0${runId}\0${jobId}`, () => {
         const report = downloadVitestReport(repo, Number(runId));
         if (report) return { status: 'ok', results: report, source: 'report' };
-        const log = ghCiRead(['api', `repos/${repo}/actions/jobs/${Number(jobId)}/logs`]);
+        const log = ghCiRead(['api', `repos/${repo}/actions/jobs/${Number(jobId)}/logs`, '--allow-escape-sequences']);
         if (log.status === 'not-found') return { status: 'ok', results: null, source: null };
         if (log.status !== 'ok') return fail;
         return { status: 'ok', results: suiteResultsFromJobLog(log.stdout), source: 'log' };

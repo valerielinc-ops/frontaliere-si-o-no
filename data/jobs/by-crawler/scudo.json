@@ -1,7 +1,7 @@
 {
   "crawlerKey": "scudo",
-  "assembledAt": "2026-12-29T09:12:56.345Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-29T21:13:33.121Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "scudo-operatori-assistenti-di-cura-socio-sanitari-acss",
@@ -9,9 +9,9 @@
       "slug": "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8",
       "slugByLocale": {
         "it": "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8",
-        "en": "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8",
-        "de": "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8",
-        "fr": "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8"
+        "en": "care-assistants-acss-health-care-assistants-scudo-servizio-cure-a-domicilio-del-luganese-viganello-07e9a2a8",
+        "de": "care-assistants-acss-gesundheitsassistenten-scudo-servizio-cure-a-domicilio-del-luganese-viganello-07e9a2a8",
+        "fr": "assistants-de-soins-assistants-de-soins-de-sante-scudo-servizio-cure-a-domicilio-del-luganese-viganello-07e9a2a8"
       },
       "slugDisambiguator": "07e9a2a8",
       "company": "SCuDo – Servizio cure a domicilio del Luganese",
@@ -19,7 +19,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:52.326Z",
+      "crawledAt": "2026-12-29T21:13:29.189Z",
       "title": "Operatori Assistenti di Cura Socio Sanitari ACSS",
       "titleByLocale": {
         "it": "Operatori Assistenti di Cura Socio Sanitari ACSS",
@@ -55,10 +55,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8"
+        ],
+        "de": [
+          "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8"
+        ],
+        "fr": [
+          "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8"
+        ]
+      },
+      "previousSlugs": [
+        "operatori-assistenti-di-cura-socio-sanitari-acss-scudo-viganello-07e9a2a8"
+      ],
+      "firstSeenAt": "2026-12-29T09:12:52.326Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -76,9 +89,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:52.326Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:52.326Z"
+      "validThrough": "2027-03-29T21:13:29.189Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "scudo-operatori-socio-sanitari-oss",
@@ -86,9 +98,9 @@
       "slug": "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d",
       "slugByLocale": {
         "it": "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d",
-        "en": "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d",
-        "de": "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d",
-        "fr": "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d"
+        "en": "oss-health-care-workers-scudo-servizio-cure-a-domicilio-del-luganese-viganello-73c08d8d",
+        "de": "oss-gesundheitspersonal-scudo-servizio-cure-a-domicilio-del-luganese-viganello-73c08d8d",
+        "fr": "oss-travailleurs-de-la-sante-scudo-servizio-cure-a-domicilio-del-luganese-viganello-73c08d8d"
       },
       "slugDisambiguator": "73c08d8d",
       "company": "SCuDo – Servizio cure a domicilio del Luganese",
@@ -96,7 +108,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:50.873Z",
+      "crawledAt": "2026-12-29T21:13:27.720Z",
       "title": "Operatori Socio Sanitari OSS",
       "titleByLocale": {
         "it": "Operatori Socio Sanitari OSS",
@@ -111,6 +123,7 @@
         "de": "Generalrekrutierungswettbewerb – 2026: OSS Sozialarbeiter mit Schweizer Zertifikat.\nDer Betreiber oder Sozio-Sanitärbetreiber (OSS) mit Federal Certificate of Capacity (AFC) spielt eine Schlüsselrolle in der häuslichen Pflege und bietet qualifizierte und personalisierte Unterstützung für Menschen jeden Alters direkt in ihren Häusern. Diese professionelle Figur trägt zum körperlichen, geistigen und sozialen Wohlbefinden der Nutzer bei, unterstützt sie bei ihren täglichen Aktivitäten und fördert ihre Lebensqualität. Das OSS arbeitet unabhängig, interveniert kompetent in verschiedenen Situationen und passt seinen Ansatz an die spezifischen Bedürfnisse jedes Patienten an.\nDie täglichen Aktivitäten des OSS konzentrieren sich hauptsächlich auf die Betreuung und Betreuung im Alltag sowie auf medizinische und technische Verfahren. In Bezug auf die Pflege und Betreuung bietet das OSS umfassende Unterstützung für die Benutzer, die sich mit Aufgaben wie dem persönlichen Hygienemanagement, der Zubereitung und Verwaltung von Mahlzeiten und der Mobilitätshilfe befassen, z. B. durch Unterstützung bei der Nutzung von Gehhilfen oder Rollstühlen. Darüber hinaus schafft es Vertrauen bei Patienten und ihren Familien, überwacht die Gesundheit und teilt Beobachtungen mit dem medizinischen Team, um eine angemessene Versorgung zu gewährleisten. Der OSS ist auch ein Bezugspunkt in Krisensituationen und in der Endphase des Lebens und bietet emotionale und praktische Unterstützung.\nIm medizinisch-technischen Bereich führt die OSS Aktivitäten wie Blutdruckmessung, Blut- und Urinentnahme und Verabreichung von Medikamenten nach Infermistik durch. Es kann auch Medikamente, Injektionen und andere therapeutische Behandlungen durchführen und immer die Einhaltung der Hygienestandards sicherstellen. Diese Fähigkeiten ermöglichen es dem OSS, umfassende und qualitativ hochwertige Unterstützung auch in häuslichen Kontexten anzubieten, in denen Anpassungsfähigkeit und Präzision für das Wohlbefinden des Patienten unerlässlich sind.\nIn enger Zusammenarbeit mit dem multidisziplinären Team trägt das OSS zur Planung und Koordination der Versorgung bei und gewährleistet einen effektiven und patientenzentrierten Service. Dank seiner Vorbereitung und Hingabe ist das SOS ein unverzichtbares Element für die Aufrechterhaltung der Autonomie und Lebensqualität der Nutzer in der häuslichen Pflege.\nAnforderungen\n• Erfahrung erworben mindestens zwei Jahre nach dem Abschluss\n• Residenz – Heimat in unserem Kanton\n• Besitz eines persönlichen Beförderungsmittels\n• Verfügbarkeit ungleichmäßiger Schichten\n• Freude an individueller Aktivität\nAllgemeine Bedingungen\n• Mindestbeschäftigungsquote für alle Profile: 50% (Nutzungsmöglichkeit auch nach Stunden)\n• Es ist wichtig, ein privates Fahrzeug und ein Mobiltelefon zu haben\n• Das Gehalt und die Zulagen gemäß der Klassifikation des Tarifvertrags (CCL) 01.07.2023 für Hilfs- und Pflegedienste zu Hause von öffentlichem Interesse\n• Der Arbeitsbericht ist privater Natur. Für Aspekte, die nicht unter den CCL SCuDo fallen, gelten die Bestimmungen des Code of CO Bonds.\nDer Wettbewerb steht Bürgern offen:\n• Schweizer\n• Wohnsitz ‚C‘\n• Genehmigung ‚B‘ Jahreswohnsitz\nAlle Änderungen im Gesetz über Gehalt und Organisation bleiben ausdrücklich vorbehalten\nBeginn der Tätigkeiten:\nZu vereinbaren.\nWettbewerbsgesetze\n• Lebenslauf und Format des Fotopasses\n• Grade und Bescheinigungen der Arbeit\n• Gerichtsbox-Extrakt\n• Selbstzertifizierung ergänzend zur Justizbox*\n• Personenstandsurkunde oder Familienakt\n• Auszug Amt für Ausführung und Nichterfüllung – Solvabilitätsbescheinigung\n• Tauglichkeitszeugnis*\n• Selbstzertifizierung der Gesundheit*\n*Formulare, die in der Verwaltung angefordert oder von der Schildseite heruntergeladen werden können. ch.\nEinreichung von Anträgen\nDie geschlossenen Umschlagsangebote müssen bei der Direktion des Kurdienstes in Domicilio del Luganese SCuDo, Via Crocetta 10, Casella Postale 58, 6962 Viganello eingereicht werden.",
         "fr": "Concours général de recrutement – 2026: travailleurs sociaux OSS avec certificat suisse.\nL'exploitant ou l'exploitant socio-sanitaire (OSS) titulaire d'un certificat fédéral de capacité (AFC) joue un rôle clé dans les soins à domicile, fournissant une aide qualifiée et personnalisée aux personnes de tous âges directement à domicile. Cette figure professionnelle contribue au bien-être physique, mental et social des utilisateurs, en les soutenant dans leurs activités quotidiennes et en favorisant leur qualité de vie. L'OSS fonctionne de manière indépendante, intervenant de manière compétente dans différentes situations et adaptant son approche aux besoins spécifiques de chaque patient.\nLes activités quotidiennes de l'OSS sont principalement axées sur les soins et l'assistance dans la vie quotidienne et sur les procédures médicales et techniques. En ce qui concerne les soins et l'assistance, l'OSS offre un soutien complet aux utilisateurs, s'occupant de tâches telles que la gestion de l'hygiène personnelle, la préparation et l'administration des repas et l'assistance à la mobilité, par exemple en aidant à l'utilisation de marcheurs ou de fauteuils roulants. En outre, il établit la confiance avec les patients et leur famille, surveille la santé et partage les observations avec l'équipe médicale pour assurer des soins adéquats. L'OSS est également un point de référence dans les situations de crise et dans la phase terminale de la vie, fournissant un soutien émotionnel et pratique.\nDans le domaine médical-technique, l'OSS effectue des activités telles que la mesure de la pression artérielle, l'échantillonnage du sang et de l'urine et l'administration de médicaments selon des indications infermistes. Il peut également effectuer des médicaments, des injections et d'autres traitements thérapeutiques, assurant toujours le respect des normes d'hygiène. Ces compétences permettent à l'OSS d'offrir une assistance complète et de qualité également dans des contextes domestiques, où l'adaptabilité et la précision sont essentielles pour le bien-être du patient.\nEn étroite collaboration avec l'équipe multidisciplinaire, le SSO contribue à la planification et à la coordination des soins, en assurant un service efficace et axé sur le patient. Grâce à sa préparation et à son dévouement, le SOS est un élément indispensable au maintien de l'autonomie et de la qualité de vie des usagers des soins à domicile.\nExigences\n• Expérience acquise au moins deux ans après l'obtention du diplôme\n• Résidence – maison dans notre canton\n• Être en possession d'un moyen de transport personnel\n• Disponibilité inégale des équipes\n• Plaisir pour une activité individuelle\nConditions générales\n• Niveau minimum d'emploi requis pour tous les profils: 50% (possibilité d'utilisation même en heures)\n• Il est essentiel d'avoir un véhicule privé et un téléphone mobile\n• Le salaire et les indemnités selon la classification du contrat collectif (CCL) 01.07.2023 pour les services d'assistance et de soins à domicile d'intérêt public\n• Le rapport de travail est de nature privée. Pour les aspects non couverts par la CCL SCuDo, les dispositions du code des obligations de CO s'appliquent\nLe concours est ouvert aux citoyens:\n• Suisse\n• Avec la permission du domicile\n• Permis de séjour annuel\nToute modification de la loi relative au salaire et à l'organisation reste explicitement réservée.\nDébut des activités:\nÀ convenir.\nLois sur la concurrence\n• Curriculum vitae et format de passeport photo\n• Diplômes et certificats de travail\n• Extrait de boîte judiciaire\n• Autocertification complémentaire à la boîte judiciaire*\n• Certificat d'état civil ou acte familial\n• Extrait Bureau de l'exécution et des défaillances – certificat de solvabilité\n• Certificat médical*\n• Autocertification de la santé*\n*formulaires à demander en administration ou à télécharger du site du bouclier. Ch.\nPrésentation des demandes\nLes offres d'enveloppes fermées doivent être soumises à la Direction du Service de Cure à Domicilio del Luganese SCuDo, Via Crocetta 10, Casella Postale 58, 6962 Viganello."
       },
+      "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-socio-sanitari-oss/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
       "location": "Viganello",
@@ -132,10 +145,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d"
+        ],
+        "de": [
+          "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d"
+        ],
+        "fr": [
+          "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d"
+        ]
+      },
+      "previousSlugs": [
+        "operatori-socio-sanitari-oss-scudo-viganello-73c08d8d"
+      ],
+      "firstSeenAt": "2026-12-29T09:12:50.873Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -153,9 +179,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:50.873Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:50.873Z"
+      "validThrough": "2027-03-29T21:13:27.720Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "scudo-infermieri-e-infermiere-con-specializzazioni-das-e-mas",
@@ -163,9 +188,9 @@
       "slug": "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566",
       "slugByLocale": {
         "it": "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566",
-        "en": "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566",
-        "de": "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566",
-        "fr": "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
+        "en": "nurses-and-nurses-with-specializations-das-and-mas-scudo-servizio-cure-a-domicilio-del-luganese-viganello-2544f566",
+        "de": "krankenschwestern-und-krankenschwestern-mit-spezialisierungen-das-und-mas-scudo-servizio-cure-a-domicilio-del-2544f566",
+        "fr": "infirmieres-et-infirmieres-avec-specialisations-das-et-mas-scudo-servizio-cure-a-domicilio-del-luganese-2544f566"
       },
       "slugDisambiguator": "2544f566",
       "company": "SCuDo – Servizio cure a domicilio del Luganese",
@@ -173,7 +198,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:49.358Z",
+      "crawledAt": "2026-12-29T21:13:26.189Z",
       "title": "Infermieri e infermiere con specializzazioni DAS e MAS",
       "titleByLocale": {
         "it": "Infermieri e infermiere con specializzazioni DAS e MAS",
@@ -210,10 +235,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugsByLocale": {
+        "en": [
+          "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
+        ],
+        "de": [
+          "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
+        ],
+        "fr": [
+          "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
+        ]
+      },
+      "previousSlugs": [
+        "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
+      ],
+      "firstSeenAt": "2026-12-29T09:12:49.358Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -231,9 +269,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:49.358Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:49.358Z"
+      "validThrough": "2027-03-29T21:13:26.189Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "scudo-infermieri-formazione-base-sssci-o-supsi",
@@ -241,9 +278,9 @@
       "slug": "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c",
       "slugByLocale": {
         "it": "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c",
-        "en": "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c",
-        "de": "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c",
-        "fr": "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c"
+        "en": "nurses-basic-training-sssci-or-supsi-scudo-servizio-cure-a-domicilio-del-luganese-viganello-bbf46e0c",
+        "de": "krankenschwestern-grundausbildung-sssci-oder-supsi-scudo-servizio-cure-a-domicilio-del-luganese-viganello-bbf46e0c",
+        "fr": "formation-de-base-des-infirmieres-sssci-ou-supsi-scudo-servizio-cure-a-domicilio-del-luganese-viganello-bbf46e0c"
       },
       "slugDisambiguator": "bbf46e0c",
       "company": "SCuDo – Servizio cure a domicilio del Luganese",
@@ -251,7 +288,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:48.045Z",
+      "crawledAt": "2026-12-29T21:13:24.803Z",
       "title": "Infermieri formazione base SSSCI o SUPSI",
       "titleByLocale": {
         "it": "Infermieri formazione base SSSCI o SUPSI",
@@ -266,6 +303,7 @@
         "de": "Generalrekrutierungswettbewerb – 2026: Krankenschwestern mit CRS-Zertifikat.\nDie Krankenschwestern und Krankenschwestern mit Grundausbildung SSSCI oder SUPSI kooperieren Kollegen spezialisiert auf Körperpflege und Pflege direkt bei den Benutzer zu Hause; sie sorgen für die notwendige Unterstützung für das Wohlergehen und die Sicherheit im familiären Umfeld.\nSie überwachen und überwachen die Situation zu Hause nach den Kriterien Wirksamkeit, Wirtschaftlichkeit und Effizienz. Sie berichten den Vorgesetzten über die Kritikalitäten, denen sie bei der Durchführung ihrer Pflegeaktivitäten begegnen. Sie pflegen regelmäßigen Kontakt zu Betreuern und beteiligen sich am Behandlungsprozess und deren Qualität.\nAllgemeine Bedingungen\n• Mindestbeschäftigungsquote für alle Profile: 50% (Nutzungsmöglichkeit auch nach Stunden)\n• Es ist wichtig, ein privates Fahrzeug und ein Mobiltelefon zu haben\n• Das Gehalt und die Zulagen gemäß der Klassifikation des Tarifvertrags (CCL) 01.07.2023 für Hilfs- und Pflegedienste zu Hause von öffentlichem Interesse\n• Der Arbeitsbericht ist privater Natur. Für Aspekte, die nicht unter den CCL SCuDo fallen, gelten die Bestimmungen des Code of CO Bonds.\nDer Wettbewerb steht Bürgern offen:\n• Schweizer\n• Wohnsitz ‚C‘\n• Genehmigung ‚B‘ Jahreswohnsitz\nAlle Änderungen im Gesetz über Gehalt und Organisation bleiben ausdrücklich vorbehalten\nBeginn der Tätigkeiten:\nZu vereinbaren.\nWettbewerbsgesetze\n• Lebenslauf und Format des Fotopasses\n• Grade und Bescheinigungen der Arbeit\n• Gerichtsbox-Extrakt\n• Selbstzertifizierung ergänzend zur Justizbox*\n• Personenstandsurkunde oder Familienakt\n• Auszug Amt für Ausführung und Nichterfüllung – Solvabilitätsbescheinigung\n• Tauglichkeitszeugnis*\n• Selbstzertifizierung der Gesundheit*\n*Formulare, die in der Verwaltung angefordert oder von der Schildseite heruntergeladen werden können. ch.\nEinreichung von Anträgen\nDie geschlossenen Umschlagsangebote müssen bei der Direktion des Kurdienstes in Domicilio del Luganese SCuDo, Via Crocetta 10, Casella Postale 58, 6962 Viganello eingereicht werden.",
         "fr": "Concours général de recrutement – 2026: Infirmières titulaires d'un certificat CRS.\nLes infirmières et infirmiers ayant reçu une formation de base SSSCI ou SUPSI collaborent avec des collègues spécialisés dans les soins personnels directement à la maison de l'utilisateur; ils assurent le soutien nécessaire pour le bien-être et la sécurité dans le milieu familial.\nIls surveillent et surveillent la situation à la maison conformément aux critères d'efficacité, de rentabilité et d'efficience. Ils rendent compte aux supérieurs des criticités qu'ils rencontrent dans leurs activités de soins. Ils entretiennent des contacts réguliers avec les soignants et participent au processus de traitement et à la qualité de ceux-ci.\nConditions générales\n• Niveau minimum d'emploi requis pour tous les profils: 50% (possibilité d'utilisation même en heures)\n• Il est essentiel d'avoir un véhicule privé et un téléphone mobile\n• Le salaire et les indemnités selon la classification du contrat collectif (CCL) 01.07.2023 pour les services d'assistance et de soins à domicile d'intérêt public\n• Le rapport de travail est de nature privée. Pour les aspects non couverts par la CCL SCuDo, les dispositions du code des obligations de CO s'appliquent\nLe concours est ouvert aux citoyens:\n• Suisse\n• Avec la permission du domicile\n• Permis de séjour annuel\nToute modification de la loi relative au salaire et à l'organisation reste explicitement réservée.\nDébut des activités:\nÀ convenir.\nLois sur la concurrence\n• Curriculum vitae et format de passeport photo\n• Diplômes et certificats de travail\n• Extrait de boîte judiciaire\n• Autocertification complémentaire à la boîte judiciaire*\n• Certificat d'état civil ou acte familial\n• Extrait Bureau de l'exécution et des défaillances – certificat de solvabilité\n• Certificat médical*\n• Autocertification de la santé*\n*formulaires à demander en administration ou à télécharger du site du bouclier. Ch.\nPrésentation des demandes\nLes offres d'enveloppes fermées doivent être soumises à la Direction du Service de Cure à Domicilio del Luganese SCuDo, Via Crocetta 10, Casella Postale 58, 6962 Viganello."
       },
+      "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-formazione-base-sssci-o-supsi/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
       "location": "Viganello",
@@ -287,10 +325,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugsByLocale": {
+        "en": [
+          "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c"
+        ],
+        "de": [
+          "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c"
+        ],
+        "fr": [
+          "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c"
+        ]
+      },
+      "previousSlugs": [
+        "infermieri-formazione-base-sssci-o-supsi-scudo-viganello-bbf46e0c"
+      ],
+      "firstSeenAt": "2026-12-29T09:12:48.045Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -308,9 +359,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:12:48.045Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T09:12:48.045Z"
+      "validThrough": "2027-03-29T21:13:24.803Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { getTicinoHolidaySeo } from '../../build-plugins/shared/ticinoHolidaysEditorial';
 import { describe, expect, it } from 'vitest';
 import { renderOfficialWithholdingTaxTables } from '../../build-plugins/staticPagesPlugin';
 import { withholdingRatesPath } from '../../services/fisco/officialWithholdingTaxTables';
@@ -16,7 +17,7 @@ import {
 
 describe('localized Tax & Pension SEO metadata', () => {
   it('covers every localized family route in all non-Italian locales', () => {
-    expect(FISCO_LOCALE_SEO_SOURCE_PATHS).toHaveLength(14);
+    expect(FISCO_LOCALE_SEO_SOURCE_PATHS).toHaveLength(15);
 
     for (const locale of ['en', 'de', 'fr']) {
       for (const sourcePath of FISCO_LOCALE_SEO_SOURCE_PATHS) {
@@ -41,9 +42,18 @@ describe('localized Tax & Pension SEO metadata', () => {
     expect(resolveFiscoLocaleSeoByPath('/tasse-e-pensione/calcola-previdenza/', 'en'))
       .toMatchObject({ title: 'Cross-Border Pension Planner' });
     expect(resolveFiscoLocaleSeoByPath('/tasse-e-pensione/festivita-ticino/', 'de'))
-      .toMatchObject({ title: 'Feiertage Tessin 2026' });
+      .toMatchObject(getTicinoHolidaySeo('de'));
     expect(resolveFiscoLocaleSeoByPath('/tasse-e-pensione/dichiarazione-redditi/', 'fr'))
       .toMatchObject({ title: 'Guide de la déclaration fiscale' });
+  });
+
+  it('names no past or current year in the tax-return guides, which stay valid every year', () => {
+    for (const locale of ['en', 'de', 'fr']) {
+      for (const section of ['tax-return', 'tax-return-italia', 'tax-return-svizzera']) {
+        const metadata = resolveFiscoLocaleSeo(section, locale)!;
+        expect(`${metadata.title} ${metadata.description}`, `${locale} ${section}`).not.toMatch(/\b20\d{2}\b/);
+      }
+    }
   });
 
   it('does not reinterpret an unknown family section or Italian runtime', () => {

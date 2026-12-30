@@ -1060,7 +1060,7 @@ function clustersForJobMarketSnapshot(
     { href: cityHubPath(locale, 'lugano'), title: copy.cityJobsLugano },
     { href: cityHubPath(locale, 'mendrisio'), title: copy.cityJobsMendrisio },
     { href: LAST_3_DAYS_PATH[locale], title: copy.last3Days },
-    { href: SALARY_HUB_PATH[locale], title: copy.salaryBenchmarks },
+    { href: SALARY_SIM_ROOT[locale], title: copy.salaryBenchmarks },
   ];
 
   return { sibling, hubs, cross, siblingHeadingKey: 'siblingCities' };

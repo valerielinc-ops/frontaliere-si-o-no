@@ -1,7 +1,7 @@
 {
   "key": "fondazione-diamante",
   "label": "Fondazione Diamante",
-  "generatedAt": "2026-12-29T09:13:01.883Z",
+  "generatedAt": "2026-12-30T09:13:46.572Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 5638,
-  "avgDurationMs": 5638,
+  "unchangedCount": 1,
+  "durationMs": 4939,
+  "avgDurationMs": 4939,
   "durationHistory": [
-    5638
+    4939
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "fondazione-diamante-cameriera-e-100-23",
       "externalId": "cameriera-e-100-23",
@@ -33,9 +36,8 @@
       "companyDomain": "f-diamante.ch",
       "source": "Fondazione Diamante (candidature.f-diamante.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T09:12:58.201Z",
+      "crawledAt": "2026-12-30T09:13:43.526Z",
       "title": "CAMERIERA/E (100%)",
-      "needsRetranslation": true,
       "url": "https://candidature.f-diamante.ch/jobs/detail/cameriera-e-100-23",
       "applyUrl": "https://candidature.f-diamante.ch/jobs/detail/cameriera-e-100-23",
       "location": "Manno",
@@ -61,23 +63,20 @@
       "postingDateSource": "reported",
       "validThrough": "2027-01-15T23:59:59.999Z",
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T09:12:58.201Z",
       "salaryMin": 54500,
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T09:12:58.201Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

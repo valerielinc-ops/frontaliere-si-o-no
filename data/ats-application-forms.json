@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T14:01:35.154Z",
+  "updatedAt": "2026-12-30T13:14:58.510Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -23247,113 +23247,6 @@
         ]
       }
     },
-    "teamtailor:axpo-group-1a047844961c:b005e5c7bf63": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-1a047844961c",
-      "jobSlug": "responsabile-di-progetto-solar-m-w-d-ckw-burgdorf",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d",
-        "checkedAt": "2026-12-21T13:40:07.846Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "E-Mail der Person, die dich empfohlen hat:",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Wie viel Erfahrung konntest du in der Solarbranche sammeln?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "keine",
-              "weniger als 3 Jahre",
-              "mehr als 3 Jahre"
-            ]
-          },
-          {
-            "label": "Wo liegt deine jährliche Lohnvorstellung bei 100% (inkl. 13. Monatslohn und Bonus)?",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "workable:guess-europe-2d652c3a8d95:7a3f2a2cada6": {
       "provider": "workable",
       "jobId": "guess-europe-2d652c3a8d95",
@@ -39247,6 +39140,1466 @@
           }
         ]
       }
+    },
+    "workable:seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089:ebedd7c276f1": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089",
+      "jobSlug": "senior-multiphysics-r-d-engineer-electro-mechanical-secheron-sa-satigny-113f41c3",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95/",
+        "checkedAt": "2026-12-30T13:14:56.422Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "How many years of hands-on experience do you have in R&D for low voltage and/or medium voltage electric equipment? Could you share examples of the types of projects you've worked on?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you fluently speak and write in English?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Can you describe your experience with testing and validation in high-voltage environments? What kinds of systems or equipment have you worked with, and what were your main responsibilities?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA or Swiss citizen? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your proficiency level in English?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "6606090",
+              "6606091",
+              "6606092",
+              "6606093",
+              "6606094"
+            ]
+          },
+          {
+            "label": "Do you have at least 5 years experience in R&D for low voltage and/or medium voltage electric equipment?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a Master's or PhD in Electrical Engineering, Power Electronics, Applied Sciences or similar?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a good knowledge of electro-mechanical and magnetic systems?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "lever:seco-jobroom-ed5a97da-5a23-4ab2-afb2-a19fed3e25a0:a5bebf47a051": {
+      "provider": "lever",
+      "jobId": "seco-jobroom-ed5a97da-5a23-4ab2-afb2-a19fed3e25a0",
+      "jobSlug": "identity-product-manager-sonarsource-sarl-vernier-ed5a97da",
+      "jobUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c",
+        "checkedAt": "2026-12-30T13:14:56.438Z",
+        "stage": "Identity Product Manager",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Additional comments surrounding your application",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-1c9bb736-4a6d-48fe-a232-861bef20e158:2f1c9e0f2d57": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-1c9bb736-4a6d-48fe-a232-861bef20e158",
+      "jobSlug": "industrialization-design-engineer-secheron-sa-satigny-1c9bb736",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/0791163B45",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/0791163B45/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/0791163B45/",
+        "checkedAt": "2026-12-30T13:14:56.645Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA or Swiss citizen (or do you have a valid CH work permit)? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you fluently speak and write in English?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "How would you describe your french language level?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a degree in mechanical/industrial/materials engineering or similar?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience in mechanical design, industrialization or manufacturing engineering?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience supporting production, prototype validation and industrialization activities?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience with Engineering Change Management and BOM management?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience with ERP and PLM systems?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-69449d94-35d7-4322-9539-73f8d903f6fe:d74e2e538e46": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-69449d94-35d7-4322-9539-73f8d903f6fe",
+      "jobSlug": "plc-software-engineer-secheron-sa-satigny-69449d94",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/1991996C87",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/1991996C87/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/1991996C87/",
+        "checkedAt": "2026-12-30T13:14:58.050Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA or Swiss citizen (or do you have a valid CH work permit)? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a technical background in Electrical Engineering, Automation Engineering, Control Systems Engineering, or a related field?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience in PLC software development, programming, or industrial automation?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you fluently speak and write in English and French?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-a6a0f13e-c99d-42a4-ace5-31196b453e29:2ce09db815d7": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-a6a0f13e-c99d-42a4-ace5-31196b453e29",
+      "jobSlug": "tirocinante-electrical-r-d-ingegnere-secheron-sa-satigny-a6a0f13e",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/EDC373D6BF",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/EDC373D6BF/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/EDC373D6BF/",
+        "checkedAt": "2026-12-30T13:14:58.102Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA (or do you have a valid EU work permit)? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you currently pursuing (or recently finished) a Master's degree in Electrical Engineering, Electronics Engineering, Power Electronics, or a related field?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "When would you be available and for how long?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-cbde0c09-1881-428e-a68d-35163c9ea390:c74ab8a31d54": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-cbde0c09-1881-428e-a68d-35163c9ea390",
+      "jobSlug": "senior-mechanical-r-d-engineer-secheron-sa-geneva-cbde0c09",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/91F60C2EAD",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/91F60C2EAD/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/91F60C2EAD/",
+        "checkedAt": "2026-12-30T13:14:58.145Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you know someone or are you related to anyone who currently works or has worked in the past for Sécheron or HaslerRail? If so, please insert the name(s).",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your proficiency level in English?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "6297144",
+              "6297145",
+              "6297146",
+              "6297147"
+            ]
+          },
+          {
+            "label": "Are you an EU/EEA or Swiss citizen (or do you have a valid CH work permit)? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you hold a Master or PhD in Mechanical Engineering, Microtechnics or Mechatronics/similar; or a a bachelor with an extensive experience in the electromechanical engineering domain?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a solid experience in tolerance management, robust design, design-to-cost, Finite Element Analysis (Solidworks, Comsol or Ansys)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience in the design of electrical/mechanical equipments or related?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience in the product design involving electrodynamic/transient behaviors (like friction, magnetism, electricity, fatigue or shock/vibration)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-d37dbe43-2347-4824-ba8e-1b1c18b8dc39:622d5ce960d8": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-d37dbe43-2347-4824-ba8e-1b1c18b8dc39",
+      "jobSlug": "tirocinante-power-electronics-ingegnere-secheron-sa-satigny-d37dbe43",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/88EABF670F",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/88EABF670F/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/88EABF670F/",
+        "checkedAt": "2026-12-30T13:14:58.188Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA (or do you have a valid EU work permit)? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you currently pursuing a Bachelor's or Master's degree in Electrical Engineering, Electronics Engineering, Power Electronics, or a related field?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "When would you be available and for how long?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-d4fbacfe-0199-4e55-a8f4-873ac9e7db8e:891a6d97f392": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-d4fbacfe-0199-4e55-a8f4-873ac9e7db8e",
+      "jobSlug": "business-development-engineer-secheron-sa-satigny-d4fbacfe",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/20DE1BAD24",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/20DE1BAD24/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/20DE1BAD24/",
+        "checkedAt": "2026-12-30T13:14:58.215Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA or Swiss citizen, or do you have a valid work permit for the country(ies) you're applying for? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a technical degree in electrical engineering, power electronics/indusrial engineering or similar (or a strong experience in the MV/HV or Rail sectors)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience in technical business sales?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you fluently speak and write in English?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you willing to travel internationally (approximately 30% of the working time)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "teamtailor:seco-jobroom-e9b9d381-94a5-4171-8913-53c4078a22b8:caec7740cb0c": {
+      "provider": "teamtailor",
+      "jobId": "seco-jobroom-e9b9d381-94a5-4171-8913-53c4078a22b8",
+      "jobSlug": "network-system-engineer-it-ot-m-w-d-kernkraftwerk-leibstadt-ag-rolle-e9b9d381",
+      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d/applications/new",
+        "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
+        "checkedAt": "2026-12-30T13:14:56.436Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wie bist Du auf uns aufmerksam geworden?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann kannst Du bei uns frühestens starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Relevante Arbeitserfahrung in Jahren",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Für diese Position ist eine Schweizer Arbeitsbewilligung erforderlich. Welche Staatsangehörigkeit(en) besitzt Du?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Jährliche Lohnvorstellungen (100% Arbeitspensum, Gesamtentschädigung)",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Adresse",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Mit dem Absenden meiner Bewerbung bestätige ich, dass ich die Datenschutzerklärung gelesen habe. Weiterhin bestätige ich, dass Kernkraftwerk Leibstadt AG meine personenbezogenen Daten zum Zweck der Bearbeitung meiner Bewerbung speichern dar",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ja, Kernkraftwerk Leibstadt AG kann mich direkt über bestimmte zukünftige Stellen informieren.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -40897,14 +42250,6 @@
       "attemptCount": 2,
       "outcome": "captured"
     },
-    "teamtailor:axpo-group-1a047844961c:b005e5c7bf63": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8763980-projektleiter-in-solar-w-m-d",
-      "attemptedAt": "2026-12-21T13:40:07.846Z",
-      "nextAttemptAt": "2027-01-20T13:40:09.973Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "workable:guess-europe-2d652c3a8d95:7a3f2a2cada6": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/37E3AB3E36/apply",
@@ -42006,6 +43351,114 @@
       "jobUrl": "https://brackalltronag.recruitee.com/o/operative-einkaufer-ict-solutions-befristet-auf-6-monate/c/new",
       "attemptedAt": "2026-12-29T14:01:34.808Z",
       "nextAttemptAt": "2027-01-28T14:01:35.151Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089:ebedd7c276f1": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95",
+      "attemptedAt": "2026-12-30T13:14:56.422Z",
+      "nextAttemptAt": "2027-01-29T13:14:56.645Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:seco-jobroom-ed5a97da-5a23-4ab2-afb2-a19fed3e25a0:a5bebf47a051": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c",
+      "attemptedAt": "2026-12-30T13:14:56.438Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.044Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ashby:seco-jobroom-23be52cc-1949-44b6-bc94-d9ff825a87fd:937937bb58a3": {
+      "provider": "ashby",
+      "jobUrl": "https://jobs.ashbyhq.com/kandou-ai/e4dc93cf-ed44-45c8-a55c-fe836a0a3ca8/application",
+      "attemptedAt": "2026-12-30T13:14:56.439Z",
+      "nextAttemptAt": "2027-01-06T13:14:58.050Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "workable:seco-jobroom-1c9bb736-4a6d-48fe-a232-861bef20e158:2f1c9e0f2d57": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/0791163B45",
+      "attemptedAt": "2026-12-30T13:14:56.645Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.051Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ashby:seco-jobroom-b7a6a209-02fb-432d-955e-bb65e086b0f4:03709381fcd1": {
+      "provider": "ashby",
+      "jobUrl": "https://jobs.ashbyhq.com/kandou-ai/34d0d27f-870b-4e86-8968-78ba4da0d975/application",
+      "attemptedAt": "2026-12-30T13:14:58.051Z",
+      "nextAttemptAt": "2027-01-06T13:14:58.102Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "ashby:seco-jobroom-82bb9f02-a12c-40d9-80df-f2939a40367f:8399810b390a": {
+      "provider": "ashby",
+      "jobUrl": "https://jobs.ashbyhq.com/kandou-ai/3e08c928-dbf3-4fb5-96ab-35127bbcfdd8/application",
+      "attemptedAt": "2026-12-30T13:14:58.044Z",
+      "nextAttemptAt": "2027-01-06T13:14:58.134Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "workable:seco-jobroom-69449d94-35d7-4322-9539-73f8d903f6fe:d74e2e538e46": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/1991996C87",
+      "attemptedAt": "2026-12-30T13:14:58.050Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.145Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ashby:seco-jobroom-e8481e75-1850-45af-862b-f3463c6366ba:b7d095506276": {
+      "provider": "ashby",
+      "jobUrl": "https://jobs.ashbyhq.com/kandou-ai/211b0628-040d-4a8c-a590-f58b40ce0b01/application",
+      "attemptedAt": "2026-12-30T13:14:58.134Z",
+      "nextAttemptAt": "2027-01-06T13:14:58.188Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "workable:seco-jobroom-a6a0f13e-c99d-42a4-ace5-31196b453e29:2ce09db815d7": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/EDC373D6BF",
+      "attemptedAt": "2026-12-30T13:14:58.102Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.215Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:seco-jobroom-cbde0c09-1881-428e-a68d-35163c9ea390:c74ab8a31d54": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/91F60C2EAD",
+      "attemptedAt": "2026-12-30T13:14:58.145Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.260Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:seco-jobroom-d37dbe43-2347-4824-ba8e-1b1c18b8dc39:622d5ce960d8": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/88EABF670F",
+      "attemptedAt": "2026-12-30T13:14:58.188Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.302Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:seco-jobroom-d4fbacfe-0199-4e55-a8f4-873ac9e7db8e:891a6d97f392": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/20DE1BAD24",
+      "attemptedAt": "2026-12-30T13:14:58.215Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.319Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:seco-jobroom-e9b9d381-94a5-4171-8913-53c4078a22b8:caec7740cb0c": {
+      "provider": "teamtailor",
+      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
+      "attemptedAt": "2026-12-30T13:14:56.436Z",
+      "nextAttemptAt": "2027-01-29T13:14:58.507Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

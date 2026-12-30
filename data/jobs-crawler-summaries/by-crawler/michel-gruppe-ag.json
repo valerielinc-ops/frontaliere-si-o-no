@@ -1,7 +1,7 @@
 {
   "key": "michel-gruppe-ag",
   "label": "Michel Gruppe AG",
-  "generatedAt": "2026-12-29T10:52:58.472Z",
+  "generatedAt": "2026-12-30T10:30:07.441Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 6,
-  "durationMs": 13631,
-  "avgDurationMs": 13631,
+  "unchangedCount": 7,
+  "durationMs": 13212,
+  "avgDurationMs": 13212,
   "durationHistory": [
-    13631
+    13212
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "michel-gruppe-ag-9d236499ebf2",
       "slug": "controller-junior-80-100-michel-gruppe-ag-meiringen",
@@ -37,7 +39,7 @@
       "url": "https://my.jobalino.ch/job/9be7b8b073e814d5748aaab46a79ad13/junior-controller_4164",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:46.418Z",
+      "crawledAt": "2026-12-30T10:29:55.840Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -63,7 +65,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:52:46.418Z",
+      "validThrough": "2027-03-16T10:29:55.840Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -72,10 +74,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "michel-gruppe-ag-9ac9a178e063",
       "slug": "collaboratore-trice-marketing-e-kommunikation-60-80-michel-gruppe-ag-meiringen",
@@ -89,7 +88,7 @@
       "url": "https://my.jobalino.ch/job/72af1fa63a5671cf1be2ca225432bc6c/mitarbeiter-in-marketing-und-kommunikation_6917",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:46.116Z",
+      "crawledAt": "2026-12-30T10:29:55.548Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -115,7 +114,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:52:46.116Z",
+      "validThrough": "2027-03-17T10:29:55.548Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -137,7 +136,7 @@
       "url": "https://my.jobalino.ch/job/1af8bea8f78facaf3dc9f46b4b3caf47/koechin-koch-efz_1202",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:45.816Z",
+      "crawledAt": "2026-12-30T10:29:55.256Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -163,7 +162,7 @@
       "salarySource": "estimated",
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:52:45.816Z",
+      "validThrough": "2027-01-29T10:29:55.256Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -186,7 +185,7 @@
       "url": "https://my.jobalino.ch/job/06b6a6c9a032ee6ce01a4d6d428c62d1/mitarbeiter-in-hotellerie-schwerpunkt-reinigung_488",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:45.524Z",
+      "crawledAt": "2026-12-30T10:29:54.966Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -212,7 +211,7 @@
       "salarySource": "estimated",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:52:45.524Z",
+      "validThrough": "2027-01-29T10:29:54.966Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -235,7 +234,7 @@
       "url": "https://my.jobalino.ch/job/aff82dad9268305578669c43be1c4d24/mitarbeiter-in-innenbegruenung_5324",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:45.230Z",
+      "crawledAt": "2026-12-30T10:29:54.669Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -261,7 +260,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:52:45.230Z",
+      "validThrough": "2027-01-29T10:29:54.669Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -283,7 +282,7 @@
       "url": "https://my.jobalino.ch/job/4da43dc0116f1c31265b4d1d07b4d31e/sommer-2027-lehrstelle-koechin-efz-koch-efz",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:44.931Z",
+      "crawledAt": "2026-12-30T10:29:54.365Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -308,7 +307,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:52:44.931Z",
+      "validThrough": "2027-01-29T10:29:54.365Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -331,7 +330,7 @@
       "url": "https://my.jobalino.ch/job/8533e277f138525befd8580c9b046915/standortleiter-in-kueche-hasliberg-mit-diaetkochausbildung",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:52:44.631Z",
+      "crawledAt": "2026-12-30T10:29:54.074Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -357,7 +356,7 @@
       "salarySource": "estimated",
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:52:44.631Z",
+      "validThrough": "2027-01-29T10:29:54.074Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -368,5 +367,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

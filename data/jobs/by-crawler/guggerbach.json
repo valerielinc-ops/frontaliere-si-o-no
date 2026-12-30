@@ -1,7 +1,7 @@
 {
   "crawlerKey": "guggerbach",
-  "assembledAt": "2026-12-29T10:55:02.119Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:51:34.790Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "guggerbach-b74196236ac9",
@@ -17,7 +17,7 @@
       "companyDomain": "guggerbach.ch",
       "title": "Fachperson Gesundheit EFZ",
       "titleByLocale": {
-        "it": "Apprendistato come esperto Salute EFZ",
+        "it": "Operatore/trice sociosanitario/a AFC",
         "en": "Apprenticeship as an expert Health EFZ",
         "de": "Fachperson Gesundheit EFZ",
         "fr": "Apprentissage en tant qu'expert en santé EFZ"
@@ -34,7 +34,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:54:44.908Z",
+      "crawledAt": "2026-12-30T10:51:24.947Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -83,21 +83,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.914Z",
-      "salaryMin": 70000,
-      "salaryMax": 99500,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 99500,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:54:44.908Z",
+      "validThrough": "2027-01-29T10:51:24.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "companyDomain": "guggerbach.ch",
       "title": "Assistent:in Gesundheit und Soziales EBA",
       "titleByLocale": {
-        "it": "Apprendistato: Assistente Salute e Social EBA",
+        "it": "Addetto/a alle cure sociosanitarie CFP",
         "en": "Apprenticeship: Assistant Health and Social EBA",
         "de": "Assistent:in Gesundheit und Soziales EBA",
         "fr": "Apprentissage: Assistant Santé et Social EBA"
@@ -131,7 +131,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:54:44.907Z",
+      "crawledAt": "2026-12-30T10:51:24.946Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -180,21 +180,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.912Z",
-      "salaryMin": 70000,
-      "salaryMax": 99500,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 99500,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:54:44.907Z",
+      "validThrough": "2027-01-29T10:51:24.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -211,7 +211,7 @@
       "companyDomain": "guggerbach.ch",
       "title": "Pflegehelfer:in SRK oder Assistent:in Gesundheit und Soziales EBA (40 – 100%)",
       "titleByLocale": {
-        "it": "Assistente infermieristico SRK o Assistente Salute e Social EBA (40 – 100%)",
+        "it": "Assistente di cura CRS oppure assistente salute e sociale CFP (40 – 100%)",
         "en": "Nursing assistant SRK or Assistant Health and Social EBA (40 – 100%)",
         "de": "Pflegehelfer:in SRK oder Assistent:in Gesundheit und Soziales EBA (40 – 100%)",
         "fr": "Assistante en soins infirmiers SRK ou assistante en santé et sociale EBA (40 – 100%)"
@@ -228,7 +228,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:54:44.902Z",
+      "crawledAt": "2026-12-30T10:51:24.945Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -279,7 +279,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:54:44.902Z",
+      "validThrough": "2027-01-29T10:51:24.945Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "on-running",
-  "assembledAt": "2026-12-29T10:28:23.438Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:39:14.186Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "on-running-dc83e58b998c",
@@ -34,7 +34,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T10:28:10.843Z",
+      "crawledAt": "2026-12-30T10:39:03.954Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -107,7 +107,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:28:10.843Z",
+      "validThrough": "2027-01-29T10:39:03.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T10:28:10.823Z",
+      "crawledAt": "2026-12-30T10:39:03.936Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -195,7 +195,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:28:10.823Z",
+      "validThrough": "2027-01-29T10:39:03.936Z",
       "validThroughSource": "last-observed-window"
     }
   ]

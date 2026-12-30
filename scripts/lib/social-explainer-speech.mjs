@@ -40,13 +40,13 @@ export function stripThousandsSeparators(text) {
 
 /** Common cleanup of written text before it reaches a voice. */
 export function speakable(text) {
-  return stripThousandsSeparators(speakPercentages(String(text ?? '')
+  return stripThousandsSeparators(speakPercentages(speakLoneSeparators(String(text ?? '')
     .replace(EMOJI, ' ')
     .replace(/[*_`#]+/g, ' ')
     .replace(/\s&\s/g, ' e ')
     .replace(/\s\+\s/g, ' più ')
     .replace(/\s*[|]\s*/g, ', ')
-    .replace(/\s+/g, ' ')))
+    .replace(/\s+/g, ' '))))
     .replace(/\s+([,.;:!?])/g, '$1')
     .trim();
 }
@@ -78,6 +78,17 @@ export function speakableCompany(name) {
 }
 
 /**
+ * A separator standing alone between two words («Autista - Magazziniere») is
+ * shown but never pronounced, and the kit refuses a shown word without a voice:
+ * a comma says the same pause. Between two figures it is a range («80 - 100»).
+ */
+export function speakLoneSeparators(text) {
+  return String(text ?? '')
+    .replace(/(?<=\d)\s+[-–—]\s+(?=\d)/gu, ' a ')
+    .replace(/,?\s+[-–—|]\s+/gu, ', ');
+}
+
+/**
  * A job title as it is said aloud, never as it is written in the feed.
  * Cuts at the first long separator (« - », « – », « | », «,») once at least
  * `minKeep` characters survive, and never exceeds `maxChars` (word boundary).
@@ -94,6 +105,8 @@ export function speakableJobTitle(title, { maxChars = 72, minKeep = 14 } = {}) {
   const separator = /\s[-–—|]\s|,\s/u;
   const match = separator.exec(t);
   if (match && match.index >= minKeep) t = t.slice(0, match.index).trim();
+  // a separator before `minKeep` characters stays in the title: it needs a voice
+  t = speakLoneSeparators(t);
   t = speakPercentages(t);
   // «Fachspezialist Finanz- und Rechnungswesen»: a dangling hyphen is read as a pause.
   t = t.replace(/-\s+(?=und\b|oder\b|e\b|o\b)/giu, ' ').replace(/\s+/g, ' ').trim();

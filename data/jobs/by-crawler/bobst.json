@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bobst",
-  "assembledAt": "2026-12-28T22:53:01.263Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-29T22:30:44.216Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "bobst-f254d67b8a12",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bobst.com/Vacancies/7706/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:52:47.698Z",
+      "crawledAt": "2026-12-29T22:30:27.672Z",
       "addressLocality": "Switzerland (Grenchen)",
       "addressCountry": "CH",
       "country": "CH",
@@ -121,7 +121,710 @@
       "addressRegion": "SO",
       "streetAddress": "Switzerland (Grenchen)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:47.698Z",
+      "validThrough": "2027-01-28T22:30:27.672Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-d5cc3069bc1c",
+      "slug": "iot-technology-direttore-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "iot-technology-direttore-bobst-switzerland-mex",
+        "en": "iot-technology-director-bobst-ch",
+        "de": "iot-technology-direktor-bobst-switzerland-mex",
+        "fr": "directeur-de-la-technologie-iot-bobst-switzerland-mex"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "IoT Technology Director",
+      "titleByLocale": {
+        "it": "IoT Technology Direttore",
+        "en": "IoT Technology Director",
+        "de": "IoT Technology Direktor",
+        "fr": "Directeur de la technologie IoT"
+      },
+      "description": "IoT Technology Director\n\nShape the Future of Connected Packaging Industry\n\nYour Mission\n\nKey responsibilities\n\nLead and inspire\n• Lead, develop and grow multidisciplinary IoT, Data Science and Operations teams (+40 people).\n• Foster a culture of agility, collaboration, innovation and continuous improvement.\n• Coach leaders and technical experts, ensuring the organization is equipped to deliver on its ambitions.\n\nDrive technology excellence\n• Own the technology roadmap and execution of the BOBST Connect platform together with the Iot Product Director.\n• Define architecture, technology stack, cybersecurity and cloud strategies that ensure scalability, reliability and performance.\n• Promote modern engineering practices including Agile, DevSecOps, CI/CD and AI-enabled development approaches.\n\nCreate business impact\n• Partner with Product Lines, Business Units and commercial teams to maximize customer value.\n• Translate business needs into innovative digital solutions and services.\n• Present strategic updates and recommendations to senior leadership and executive stakeholders.\n\nWhat You Bring\n\nExperience\n• Master's degree or PhD in Computer Science, Information Systems, Software Engineering or a related field.\n• More than 10 years of experience in software and digital product environments.\n• At least 5 years leading large, distributed software development organizations, including nearshore or offshore teams.\n\nTechnical expertise\n• SaaS platforms and software development\n• Cloud-native architectures (Azure preferred)\n• IoT and edge connectivity\n• Cybersecurity\n• Data platforms and data science\n• Agile delivery frameworks\n• DevSecOps, CI/CD and software engineering best practices\n\nLeadership & mindset\n• Inspiring leader with a proven ability to build high-performing teams.\n• Strong business acumen and customer-centric mindset.\n• Strategic thinker capable of influencing senior stakeholders.\n• Passion for innovation, technology and creating measurable value.\n• Excellent communication skills and ability to work in a multicultural, global environment.\n\nLanguages\n• Fluent English is mandatory and French is a strong asset.",
+      "descriptionByLocale": {
+        "it": "IoT Technology Director\n\nForma il futuro dell'industria di imballaggio connessa\n\nLa tua missione\n\nResponsabilità chiave\n\nGuidare e ispirare\n• Guidare, sviluppare e crescere team IoT multidisciplinari, Data Science e Operazioni (+40 persone).\n• Promuovere una cultura di agilità, collaborazione, innovazione e miglioramento continuo.\n• I dirigenti degli allenatori e gli esperti tecnici, assicurando che l'organizzazione sia attrezzata per fornire le sue ambizioni.\n\neccellenza della tecnologia di trasmissione\n• Proprio la roadmap tecnologica e l'esecuzione della piattaforma BOBST Connect insieme con l'Iot Product Director.\n• Definire architettura, stack tecnologico, cybersecurity e strategie cloud che garantiscono scalabilità, affidabilità e prestazioni.\n• Promuovere le pratiche ingegneristiche moderne tra cui Agile, DevSecOps, CI/CD e AI-enabled approcci di sviluppo.\n\nCreare impatto aziendale\n• Partner con Linee di prodotto, Business Unit e team commerciali per massimizzare il valore del cliente.\n• Traduci le esigenze aziendali in soluzioni e servizi digitali innovativi.\n• Presenta aggiornamenti e raccomandazioni strategiche per la leadership senior e gli stakeholders esecutivi.\n\nChe cosa porta\n\nEsperienza\n• Laurea Magistrale o PhD in Informatica, Sistemi Informativi, Ingegneria Software o un campo correlato.\n• Più di 10 anni di esperienza negli ambienti software e prodotti digitali.\n• Almeno 5 anni leader di grandi e distribuita organizzazioni di sviluppo del software, tra cui squadre vicinoshore o offshore.\n\nCompetenza tecnica\n• Piattaforme SaaS e sviluppo software\n• Architetture cloud-native (preferito da Costa Azzurra)\n• connettività IoT e edge\n• Sicurezza informatica\n• Piattaforme di dati e scienza dei dati\n• Quadri di consegna Agile\n• DevSecOps, CI/CD e ingegneria software best practice\n\nLeadership e mentalità\n• Leader ispiratore con una comprovata capacità di costruire squadre ad alto rendimento.\n• Forte acum aziendale e mentalità orientata al cliente.\n• Pensatore strategico in grado di influenzare gli stakeholder senior.\n• Passione per l'innovazione, la tecnologia e la creazione di valore misurabile.\n• Eccellente capacità di comunicazione e capacità di lavorare in un ambiente multiculturale e globale.\n\nLingue\n• L'inglese fluente è obbligatorio e il francese è un bene forte.",
+        "en": "IoT Technology Director\n\nShape the Future of Connected Packaging Industry\n\nYour Mission\n\nKey responsibilities\n\nLead and inspire\n• Lead, develop and grow multidisciplinary IoT, Data Science and Operations teams (+40 people).\n• Foster a culture of agility, collaboration, innovation and continuous improvement.\n• Coach leaders and technical experts, ensuring the organization is equipped to deliver on its ambitions.\n\nDrive technology excellence\n• Own the technology roadmap and execution of the BOBST Connect platform together with the Iot Product Director.\n• Define architecture, technology stack, cybersecurity and cloud strategies that ensure scalability, reliability and performance.\n• Promote modern engineering practices including Agile, DevSecOps, CI/CD and AI-enabled development approaches.\n\nCreate business impact\n• Partner with Product Lines, Business Units and commercial teams to maximize customer value.\n• Translate business needs into innovative digital solutions and services.\n• Present strategic updates and recommendations to senior leadership and executive stakeholders.\n\nWhat You Bring\n\nExperience\n• Master's degree or PhD in Computer Science, Information Systems, Software Engineering or a related field.\n• More than 10 years of experience in software and digital product environments.\n• At least 5 years leading large, distributed software development organizations, including nearshore or offshore teams.\n\nTechnical expertise\n• SaaS platforms and software development\n• Cloud-native architectures (Azure preferred)\n• IoT and edge connectivity\n• Cybersecurity\n• Data platforms and data science\n• Agile delivery frameworks\n• DevSecOps, CI/CD and software engineering best practices\n\nLeadership & mindset\n• Inspiring leader with a proven ability to build high-performing teams.\n• Strong business acumen and customer-centric mindset.\n• Strategic thinker capable of influencing senior stakeholders.\n• Passion for innovation, technology and creating measurable value.\n• Excellent communication skills and ability to work in a multicultural, global environment.\n\nLanguages\n• Fluent English is mandatory and French is a strong asset.",
+        "de": "IoT Technology Director\n\nGestalten Sie die Zukunft der vernetzten Verpackungsindustrie\n\nDeine Mission\n\nWesentliche Zuständigkeiten\n\nFühren und inspirieren\n• Führen, entwickeln und wachsen multidisziplinäre IoT, Data Science und Operations Teams (+40 Personen).\n• Förderung einer Kultur der Agilität, Zusammenarbeit, Innovation und kontinuierlicher Verbesserung.\n• Coaching von Führungskräften und technischen Experten, um sicherzustellen, dass die Organisation in der Lage ist, ihre Ambitionen zu erfüllen.\n\nExzellenz in der Antriebstechnologie\n• Eigentümer der Technologie-Roadmap und Ausführung der BOBST Connect-Plattform zusammen mit dem Iot Product Director.\n• Definieren Sie Architektur-, Technologie-Stack-, Cybersicherheits- und Cloud-Strategien, die Skalierbarkeit, Zuverlässigkeit und Leistung gewährleisten.\n• Förderung moderner Engineering-Praktiken wie Agile, DevSecOps, CI/CD und KI-fähige Entwicklungsansätze.\n\nErstellen Sie Business Impact\n• Partnerschaft mit Produktlinien, Business Units und kommerziellen Teams, um den Kundennutzen zu maximieren.\n• Übersetzen Sie Geschäftsanforderungen in innovative digitale Lösungen und Dienstleistungen.\n• Präsentieren Sie strategische Updates und Empfehlungen für Senior Leadership und Executive Stakeholder.\n\nWas du mitbringst\n\nErfahrung\n• Master-Abschluss oder PhD in Informatik, Informationssysteme, Software Engineering oder einem verwandten Bereich.\n• Mehr als 10 Jahre Erfahrung in Software und digitalen Produktumgebungen.\n• Mindestens 5 Jahre Leitung großer, verteilter Softwareentwicklungsorganisationen, einschließlich Nearshore- oder Offshore-Teams.\n\nTechnische Expertise\n• SaaS-Plattformen und Softwareentwicklung\n• Cloud-native Architekturen (Azure bevorzugt)\n• IoT und Edge Connectivity\n• Cybersecurity\n• Datenplattformen und Data Science\n• Agile Delivery Frameworks\n• DevSecOps, CI/CD und Software Engineering Best Practices\n\nFührung & Mindset\n• Inspirierender Führer mit einer nachgewiesenen Fähigkeit, leistungsstarke Teams aufzubauen.\n• Starker Geschäftssinn und kundenzentrierte Denkweise.\n• Strategischer Denker, der in der Lage ist, ältere Stakeholder zu beeinflussen.\n• Leidenschaft für Innovation, Technologie und die Schaffung messbarer Werte.\n• Hervorragende Kommunikationsfähigkeiten und die Fähigkeit, in einem multikulturellen, globalen Umfeld zu arbeiten.\n\nSprachen\n• Fließendes Englisch ist obligatorisch und Französisch ist ein starkes Kapital.",
+        "fr": "Directeur de la technologie IoT\n\nFormer l'avenir de l'industrie de l'emballage connecté\n\nVotre mission\n\nPrincipales responsabilités\n\nMener et inspirer\n• Diriger, développer et développer des équipes multidisciplinaires IoT, Data Science and Operations (+40 personnes).\n• Favoriser une culture d'agilité, de collaboration, d'innovation et d'amélioration continue.\n• Coach leaders et experts techniques, s'assurant que l'organisation est équipée pour réaliser ses ambitions.\n\nFavoriser l'excellence technologique\n• Posséder la feuille de route technologique et l'exécution de la plate-forme BOBST Connect avec le directeur de produit Iot.\n• Définir l'architecture, la pile technologique, la cybersécurité et les stratégies cloud qui assurent l'évolutivité, la fiabilité et les performances.\n• Promouvoir les pratiques d'ingénierie modernes, y compris les approches Agile, DevSecOps, CI/CD et le développement adapté à l'IA.\n\nCréer un impact sur les entreprises\n• Partenaire avec les gammes de produits, les unités commerciales et les équipes commerciales pour maximiser la valeur client.\n• Traduire les besoins des entreprises en solutions et services numériques innovants.\n• Présenter des mises à jour et des recommandations stratégiques aux cadres supérieurs et aux cadres supérieurs.\n\nCe que vous apportez\n\nExpérience\n• Maîtrise ou doctorat en informatique, systèmes d'information, génie logiciel ou domaine connexe.\n• Plus de 10 ans d'expérience dans les environnements logiciels et produits numériques.\n• Au moins 5 ans à la tête d'importants organismes de développement de logiciels distribués, y compris des équipes côtières ou extracôtières.\n\nCompétences techniques\n• Plateformes SaaS et développement de logiciels\n• Architectures natives en nuage (Azure préférée)\n• Connectivité IoT et bord\n• Cybersécurité\n• Plates-formes de données et sciences des données\n• Cadres d ' exécution agiles\n• DevSecOps, IC/CD et pratiques exemplaires en génie logiciel\n\nLeadership & mentalité\n• Chef inspirant avec une capacité éprouvée de construire des équipes performantes.\n• Un esprit d'entreprise fort et axé sur le client.\n• Un penseur stratégique capable d'influencer les principaux intervenants.\n• Passion pour l'innovation, la technologie et la création de valeur mesurable.\n• Excellentes compétences en communication et capacité de travailler dans un environnement multiculturel et mondial.\n\nLangues\n• Le français est un atout important."
+      },
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/9073/Description/2",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-29T22:30:26.946Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-07-03",
+      "postedDate": "2026-07-03",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/9073/Description/2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Research & Development (R&D)",
+      "previousSlugs": [
+        "iot-technology-director-bobst-ch",
+        "iot-technology-director-bobst-switzerland-mex",
+        "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+        "iot-technologiedirektor-bobst-switzerland-mex"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "iot-technology-director-bobst-ch",
+          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+          "iot-technologiedirektor-bobst-switzerland-mex"
+        ],
+        "en": [
+          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+          "iot-technologiedirektor-bobst-switzerland-mex"
+        ],
+        "de": [
+          "iot-technology-director-bobst-ch",
+          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+          "iot-technologiedirektor-bobst-switzerland-mex"
+        ],
+        "fr": [
+          "iot-technology-director-bobst-ch",
+          "iot-technology-director-bobst-switzerland-mex",
+          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+          "iot-technologiedirektor-bobst-switzerland-mex"
+        ]
+      },
+      "firstSeenAt": "2026-07-03T21:32:40.522Z",
+      "salaryMin": 97500,
+      "salaryMax": 168000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 168000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T22:30:26.946Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-bdedce751de6",
+      "slug": "apprendimento-automatico-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "apprendimento-automatico-bobst-switzerland-mex",
+        "en": "automatic-learning-bobst-switzerland-mex",
+        "de": "automatisches-lernen-bobst-switzerland-mex",
+        "fr": "apprenti-automaticien-ne-bobst-ch"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "Apprenti automaticien-ne",
+      "titleByLocale": {
+        "it": "apprendimento automatico",
+        "en": "Automatic learning",
+        "de": "Automatisches Lernen",
+        "fr": "Apprenti automaticien-ne"
+      },
+      "description": "Apprenti automaticien-ne\n• des travaux pratiques dans les domaines de la mécanique, l'électrique, la pneumatique, l'électronique et les systèmes logiques\n• l'utilisation de logiciels de programmation\n• le montage, mise en service et dépannage d'installations électriques\n• l'assemblages électromécaniques\n• une scolarité obligatoire achevée\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une capacité à analyser et à résoudre les problèmesune\n• envie de connaître les technologies en constante évolution\n• un esprit logique et méthodique\n• de la rigueur et de la précision\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage",
+      "descriptionByLocale": {
+        "it": "apprendimento automatico\n• lavoro pratico nei campi della meccanica, sistemi elettrici, pneumatici, elettronici e logici\n• l'uso del software di programmazione\n• installazione, messa in servizio e risoluzione dei problemi degli impianti elettrici\n• assemblaggi elettromeccanici\n• istruzione obbligatoria completata\n• capacità di lavorare come squadra\n• un'attrazione per la versatilità tecnica\n• la capacità di analizzare e risolvere i problemi\n• desiderio di conoscere tecnologie in continua evoluzione\n• una mente logica e metodica\n• rigore e precisione\n• 4 anni\n• Possibilità di completare una maturità professionale durante l'apprendistato",
+        "en": "Automatic learning\n• practical work in the fields of mechanics, electrical, pneumatic, electronic and logical systems\n• the use of programming software\n• installation, commissioning and troubleshooting of electrical installations\n• electromechanical assemblies\n• compulsory education completed\n• ability to work as a team\n• an attraction for technical versatility\n• an ability to analyse and solve problems\n• desire to know constantly changing technologies\n• a logical and methodical mind\n• rigor and precision\n• 4 years\n• Possibility of completing a professional maturity during apprenticeship",
+        "de": "Automatisches Lernen\n• praktische Arbeit in den Bereichen Mechanik, elektrische, pneumatische, elektronische und logische Systeme\n• Verwendung von Programmiersoftware\n• Installation, Inbetriebnahme und Fehlerbehebung von Elektroinstallationen\n• elektromechanische Baugruppen\n• Pflichtschulbildung abgeschlossen\n• Fähigkeit, als Team zu arbeiten\n• Eine Attraktion für technische Vielseitigkeit\n• Fähigkeit, Probleme zu analysieren und zu lösen\n• Wunsch, ständig wechselnde Technologien zu kennen\n• ein logischer und methodischer Verstand\n• Strenge und Präzision\n• 4 Jahre\n• Möglichkeit, während der Ausbildung eine berufliche Reife zu erreichen",
+        "fr": "Apprenti automaticien-ne\n• des travaux pratiques dans les domaines de la mécanique, l'électrique, la pneumatique, l'électronique et les systèmes logiques\n• l'utilisation de logiciels de programmation\n• le montage, mise en service et dépannage d'installations électriques\n• l'assemblages électromécaniques\n• une scolarité obligatoire achevée\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une capacité à analyser et à résoudre les problèmesune\n• envie de connaître les technologies en constante évolution\n• un esprit logique et méthodique\n• de la rigueur et de la précision\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage"
+      },
+      "needsRetranslation": false,
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/9221/Description/3",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:30:26.257Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-28",
+      "postedDate": "2026-08-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/9221/Description/3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Apprenticeship",
+      "previousSlugs": [
+        "apprenti-automaticien-ne-bobst-ch",
+        "apprenti-automaticien-ne-bobst-switzerland-mex",
+        "apprendista-automatista-bobst-switzerland-mex",
+        "apprentice-automation-technician-bobst-switzerland-mex",
+        "lehrling-automatiker-in-bobst-switzerland-mex"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-automaticien-ne-bobst-ch",
+          "apprendista-automatista-bobst-switzerland-mex",
+          "apprentice-automation-technician-bobst-switzerland-mex",
+          "lehrling-automatiker-in-bobst-switzerland-mex"
+        ],
+        "en": [
+          "apprenti-automaticien-ne-bobst-ch",
+          "apprendista-automatista-bobst-switzerland-mex",
+          "apprentice-automation-technician-bobst-switzerland-mex",
+          "lehrling-automatiker-in-bobst-switzerland-mex"
+        ],
+        "de": [
+          "apprenti-automaticien-ne-bobst-ch",
+          "apprendista-automatista-bobst-switzerland-mex",
+          "apprentice-automation-technician-bobst-switzerland-mex",
+          "lehrling-automatiker-in-bobst-switzerland-mex"
+        ],
+        "fr": [
+          "apprenti-automaticien-ne-bobst-switzerland-mex",
+          "apprendista-automatista-bobst-switzerland-mex",
+          "apprentice-automation-technician-bobst-switzerland-mex",
+          "lehrling-automatiker-in-bobst-switzerland-mex"
+        ]
+      },
+      "firstSeenAt": "2026-08-31T17:34:29.136Z",
+      "salaryMin": 6800,
+      "salaryMax": 15200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 6800,
+          "maxValue": 15200,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T22:30:26.257Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-f8dd9f2738dd",
+      "slug": "apparecchiature-meccaniche-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "apparecchiature-meccaniche-bobst-switzerland-mex",
+        "en": "polymechanical-apprentice-bobst-switzerland-mex",
+        "de": "polymechanischer-lehrling-bobst-switzerland-mex",
+        "fr": "apprenti-polymecanicien-ne-bobst-ch"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "Apprenti polymécanicien-ne",
+      "titleByLocale": {
+        "it": "Apparecchiature meccaniche",
+        "en": "Polymechanical Apprentice",
+        "de": "Polymechanischer Lehrling",
+        "fr": "Apprenti polymécanicien-ne"
+      },
+      "description": "Apprenti polymécanicien-ne\n• l'usinage de pièces à partir de dessins techniques\n• la programmation de machines à commande numérique\n• la conception de pièces pour la réparation de machines\n• la création de gabarits pour la fixation de pièces complexes sur des machines\n• le montage et réglage d’outils\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une aptitude au travail manuel\n• un esprit logique et méthodique\n• un intérêt pour la mécanique et les mathématiques\n• une volonté de recherche de solutions du plaisir à voir le résultat final de ton travail\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage",
+      "descriptionByLocale": {
+        "it": "Apparecchiature meccaniche\n• parti di lavorazione da disegni tecnici\n• programmazione di macchine a controllo numerico\n• progettazione di parti per le macchine di riparazione\n• creazione di modelli per il fissaggio di parti complesse su macchine\n• installazione e regolazione degli strumenti\n• capacità di lavorare come squadra\n• un'attrazione per la versatilità tecnica\n• capacità di lavorare manualmente\n• una mente logica e metodica\n• un interesse per la meccanica e la matematica\n• il desiderio di trovare soluzioni di piacere per vedere il risultato finale del vostro lavoro\n• 4 anni\n• Possibilità di completare una maturità professionale durante l'apprendistato",
+        "en": "Polymechanical Apprentice\n• machining parts from technical drawings\n• programming of numerically controlled machines\n• parts design for repairing machines\n• creating templates for fixing complex parts on machines\n• installation and adjustment of tools\n• ability to work as a team\n• an attraction for technical versatility\n• ability to work manually\n• a logical and methodical mind\n• an interest in mechanics and mathematics\n• a desire to find solutions of pleasure to see the final result of your work\n• 4 years\n• Possibility of completing a professional maturity during apprenticeship",
+        "de": "Polymechanischer Lehrling\n• Bearbeitungsteile aus technischen Zeichnungen\n• Programmierung von numerisch gesteuerten Maschinen\n• Teilekonstruktion für Reparaturmaschinen\n• Erstellen von Vorlagen zum Befestigen komplexer Teile an Maschinen\n• Installation und Justage von Werkzeugen\n• Fähigkeit, als Team zu arbeiten\n• Eine Attraktion für technische Vielseitigkeit\n• Fähigkeit, manuell zu arbeiten\n• ein logischer und methodischer Verstand\n• Interesse an Mechanik und Mathematik\n• ein Wunsch, Lösungen der Freude zu finden, um das Endergebnis Ihrer Arbeit zu sehen\n• 4 Jahre\n• Möglichkeit, während der Ausbildung eine berufliche Reife zu erreichen",
+        "fr": "Apprenti polymécanicien-ne\n• l'usinage de pièces à partir de dessins techniques\n• la programmation de machines à commande numérique\n• la conception de pièces pour la réparation de machines\n• la création de gabarits pour la fixation de pièces complexes sur des machines\n• le montage et réglage d’outils\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une aptitude au travail manuel\n• un esprit logique et méthodique\n• un intérêt pour la mécanique et les mathématiques\n• une volonté de recherche de solutions du plaisir à voir le résultat final de ton travail\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage"
+      },
+      "needsRetranslation": false,
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/9222/Description/3",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:30:25.549Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-28",
+      "postedDate": "2026-08-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/9222/Description/3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Apprenticeship",
+      "previousSlugs": [
+        "apprenti-polymecanicien-ne-bobst-ch",
+        "apprenti-polymecanicien-ne-bobst-switzerland-mex",
+        "apprendista-polimeccanico-a-bobst-switzerland-mex",
+        "apprentice-polymechanic-bobst-switzerland-mex",
+        "lehrling-polymechaniker-in-bobst-switzerland-mex"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-polymecanicien-ne-bobst-ch",
+          "apprendista-polimeccanico-a-bobst-switzerland-mex",
+          "apprentice-polymechanic-bobst-switzerland-mex",
+          "lehrling-polymechaniker-in-bobst-switzerland-mex"
+        ],
+        "en": [
+          "apprenti-polymecanicien-ne-bobst-ch",
+          "apprendista-polimeccanico-a-bobst-switzerland-mex",
+          "apprentice-polymechanic-bobst-switzerland-mex",
+          "lehrling-polymechaniker-in-bobst-switzerland-mex"
+        ],
+        "de": [
+          "apprenti-polymecanicien-ne-bobst-ch",
+          "apprendista-polimeccanico-a-bobst-switzerland-mex",
+          "apprentice-polymechanic-bobst-switzerland-mex",
+          "lehrling-polymechaniker-in-bobst-switzerland-mex"
+        ],
+        "fr": [
+          "apprenti-polymecanicien-ne-bobst-switzerland-mex",
+          "apprendista-polimeccanico-a-bobst-switzerland-mex",
+          "apprentice-polymechanic-bobst-switzerland-mex",
+          "lehrling-polymechaniker-in-bobst-switzerland-mex"
+        ]
+      },
+      "firstSeenAt": "2026-08-31T17:34:27.665Z",
+      "salaryMin": 6800,
+      "salaryMax": 15200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 6800,
+          "maxValue": 15200,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T22:30:25.549Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-093858ad3e55",
+      "slug": "apprendista-disegnatore-industriale-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "apprendista-disegnatore-industriale-bobst-switzerland-mex",
+        "en": "apprentice-industrial-draughtsman-bobst-switzerland-mex",
+        "de": "auszubildender-zeichner-industriehersteller-bobst-switzerland-mex",
+        "fr": "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "Apprenti dessinateur-trice constructeur-trice industriel-le",
+      "titleByLocale": {
+        "it": "Apprendista disegnatore industriale",
+        "en": "Apprentice industrial draughtsman",
+        "de": "Auszubildender Zeichner Industriehersteller",
+        "fr": "Apprenti dessinateur-trice constructeur-trice industriel-le"
+      },
+      "description": "Apprenti dessinateur-trice constructeur-trice industriel-le\n• dessin technique (dessin 2D et modélisation 3D)\n• réalisation de schémas\n• utilisation d’outils de gestion informatique\n• construction de projets\n• contacts directs avec la production et la fabrication\n• une scolarité obligatoire achevée\n• bonne représentation spatiale\n• de bonnes connaissances en informatique, mathématique et géométrie\n• précision, soin et minutie dans son travail\n• esprit logique et méthodique\n• aptitude à travailler en équipe\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage",
+      "descriptionByLocale": {
+        "it": "Apprenti draughtsman produttore industriale\n• disegno tecnico (disegno 2D e modellazione 3D)\n• disegnare diagrammi\n• uso di strumenti di gestione IT\n• costruzione di progetti\n• contatti diretti con produzione e produzione\n• istruzione obbligatoria completata\n• buona rappresentazione spaziale\n• buona conoscenza in informatica, matematica e geometria\n• precisione, cura e completezza nel suo lavoro\n• spirito logico e metodologico\n• Capacità di lavorare come squadra\n• 4 anni\n• Possibilità di completare una maturità professionale durante l'apprendistato",
+        "en": "Apprenti draughtsman industrial manufacturer-le\n• technical drawing (drawing 2D and modelling 3D)\n• drawing up diagrams\n• use of IT management tools\n• construction of projects\n• direct contacts with production and manufacturing\n• compulsory education completed\n• good spatial representation\n• good knowledge in computer science, mathematics and geometry\n• precision, care and thoroughness in his work\n• logical and methodical spirit\n• Ability to work as a team\n• 4 years\n• Possibility of completing a professional maturity during apprenticeship",
+        "de": "Auszubildender Zeichner Industriehersteller\n• technische Zeichnung (Zeichnung 2D und Modellierung 3D)\n• Erstellung von Diagrammen\n• Einsatz von IT-Management-Tools\n• Bau von Projekten\n• direkte Kontakte mit Produktion und Fertigung\n• Pflichtschulbildung abgeschlossen\n• gute räumliche Darstellung\n• gute Kenntnisse in Informatik, Mathematik und Geometrie\n• Präzision, Sorgfalt und Gründlichkeit in seiner Arbeit\n• logischer und methodischer Geist\n• Fähigkeit, als Team zu arbeiten\n• 4 Jahre\n• Möglichkeit, während der Ausbildung eine berufliche Reife zu erreichen",
+        "fr": "Apprenti dessinateur-trice constructeur-trice industriel-le\n• dessin technique (dessin 2D et modélisation 3D)\n• réalisation de schémas\n• utilisation d’outils de gestion informatique\n• construction de projets\n• contacts directs avec la production et la fabrication\n• une scolarité obligatoire achevée\n• bonne représentation spatiale\n• de bonnes connaissances en informatique, mathématique et géométrie\n• précision, soin et minutie dans son travail\n• esprit logique et méthodique\n• aptitude à travailler en équipe\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage"
+      },
+      "needsRetranslation": false,
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/9223/Description/3",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:30:24.855Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-28",
+      "postedDate": "2026-08-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/9223/Description/3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Apprenticeship",
+      "previousSlugs": [
+        "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
+        "apprenti-draughtsman-produttore-industriale-bobst-switzerland-mex",
+        "apprenti-draughtsman-industrial-manufacturer-le-bobst-switzerland-mex",
+        "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
+        "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
+        "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
+          "apprenti-draughtsman-produttore-industriale-bobst-switzerland-mex",
+          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
+          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
+          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
+        ],
+        "en": [
+          "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
+          "apprenti-draughtsman-industrial-manufacturer-le-bobst-switzerland-mex",
+          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
+          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
+          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
+        ],
+        "de": [
+          "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
+          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
+          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
+          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
+        ],
+        "fr": [
+          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
+          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
+          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
+        ]
+      },
+      "firstSeenAt": "2026-08-31T17:34:26.889Z",
+      "salaryMin": 6800,
+      "salaryMax": 15200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 6800,
+          "maxValue": 15200,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T22:30:24.855Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-49bee4b2fcbf",
+      "slug": "apprentice-ne-in-meccanica-afp-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "apprentice-ne-in-meccanica-afp-bobst-switzerland-mex",
+        "en": "apprentice-ne-in-mechanics-afp-bobst-switzerland-mex",
+        "de": "lehrling-ne-in-mechanik-afp-bobst-switzerland-mex",
+        "fr": "apprenti-praticien-ne-en-mecanique-afp-bobst-ch"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "Apprenti praticien-ne en mécanique AFP",
+      "titleByLocale": {
+        "it": "Apprentice-ne in meccanica AFP",
+        "en": "Apprentice-ne in mechanics AFP",
+        "de": "Lehrling-ne in Mechanik AFP",
+        "fr": "Apprenti praticien-ne en mécanique AFP"
+      },
+      "description": "Apprenti praticien-ne en mécanique AFP\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage",
+      "descriptionByLocale": {
+        "it": "Apprentice-ne in meccanica AFP\n• pianificazione aziendale per la produzione tradizionale di singole parti\n• produzione semplice serie su macchine utensili tradizionali\n• la possibilità di produzione di massa su macchine CNC regolate a tal fine\n• verifica della qualità delle parti prodotte\n• risolvere i problemi quotidiani nel workshop\n• Istruzione obbligatoria completata\n• Capacità di lavorare come squadra\n• Una passione per la trasformazione dei metalli\n• Una attitudine al lavoro manuale e pratico\n• Una mente logica e metodica\n• Divertente per vedere il risultato finale del tuo lavoro\n• tecnica\n• impostazione degli strumenti di misura\n• controllo qualità\n• sparare\n• fresatura",
+        "en": "Apprentice-ne in mechanics AFP\n• business planning for the traditional manufacturing of single parts\n• manufacturing simple series on traditional machine tools\n• the possibility of mass production on CNC machines adjusted for this purpose\n• verification of the quality of the parts produced\n• solving daily problems at the workshop\n• Compulsory education completed\n• Ability to work as a team\n• A passion for metal transformation\n• An aptitude for manual and practical work\n• A logical and methodical mind\n• Fun to see the final result of your work\n• technical\n• setting of measuring tools\n• quality control\n• shooting\n• milling",
+        "de": "Lehrling-ne in Mechanik AFP\n• Businessplanung für die traditionelle Herstellung von Einzelteilen\n• Herstellung einfacher Serien mit traditionellen Werkzeugmaschinen\n• die Möglichkeit der Massenproduktion auf CNC-Maschinen für diesen Zweck angepasst\n• Überprüfung der Qualität der hergestellten Teile\n• tägliche Probleme im Workshop lösen\n• Schulpflicht abgeschlossen\n• Fähigkeit, als Team zu arbeiten\n• Leidenschaft für Metal Transformation\n• Eine Eignung für manuelle und praktische Arbeit\n• Ein logischer und methodischer Verstand\n• Spaß, das Endergebnis Ihrer Arbeit zu sehen\n• technisch\n• Einstellen von Messgeräten\n• Qualitätskontrolle\n• Schießerei\n• Fräsen",
+        "fr": "Apprenti praticien-ne en mécanique AFP\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage"
+      },
+      "needsRetranslation": false,
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/9225/Description/3",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:30:24.167Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-28",
+      "postedDate": "2026-08-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/9225/Description/3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Apprenticeship",
+      "previousSlugs": [
+        "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
+        "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
+        "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
+        "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
+          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
+          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
+          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
+        ],
+        "en": [
+          "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
+          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
+          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
+          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
+        ],
+        "de": [
+          "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
+          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
+          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
+          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
+        ],
+        "fr": [
+          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
+          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
+          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
+        ]
+      },
+      "firstSeenAt": "2026-08-31T17:34:26.118Z",
+      "salaryMin": 6800,
+      "salaryMax": 9800,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 6800,
+          "maxValue": 9800,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T22:30:24.167Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-10e0ab0d935a",
+      "slug": "ingegnere-di-produzione-di-apprendistato-cfc-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "ingegnere-di-produzione-di-apprendistato-cfc-bobst-switzerland-mex",
+        "en": "apprentice-production-engineer-cfc-bobst-switzerland-mex",
+        "de": "lehrlingsingenieur-cfc-bobst-switzerland-mex",
+        "fr": "apprenti-mecanicien-de-production-cfc-bobst-ch"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "Apprenti mécanicien de production CFC",
+      "titleByLocale": {
+        "it": "ingegnere di produzione di apprendistato CFC",
+        "en": "Apprentice production engineer CFC",
+        "de": "Lehrlingsingenieur CFC",
+        "fr": "Apprenti mécanicien de production CFC"
+      },
+      "description": "Apprenti mécanicien de production CFC\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage",
+      "descriptionByLocale": {
+        "it": "ingegnere di produzione di apprendistato CFC\n• pianificazione aziendale per la produzione tradizionale di singole parti\n• produzione semplice serie su macchine utensili tradizionali\n• la possibilità di produzione di massa su macchine CNC regolate a tal fine\n• verifica della qualità delle parti prodotte\n• risolvere i problemi quotidiani nel workshop\n• Istruzione obbligatoria completata\n• Capacità di lavorare come squadra\n• Una passione per la trasformazione dei metalli\n• Una attitudine al lavoro manuale e pratico\n• Una mente logica e metodica\n• Divertente per vedere il risultato finale del tuo lavoro\n• tecnica\n• impostazione degli strumenti di misura\n• controllo qualità\n• sparare\n• fresatura",
+        "en": "Apprentice production engineer CFC\n• business planning for the traditional manufacturing of single parts\n• manufacturing simple series on traditional machine tools\n• the possibility of mass production on CNC machines adjusted for this purpose\n• verification of the quality of the parts produced\n• solving daily problems at the workshop\n• Compulsory education completed\n• Ability to work as a team\n• A passion for metal transformation\n• An aptitude for manual and practical work\n• A logical and methodical mind\n• Fun to see the final result of your work\n• technical\n• setting of measuring tools\n• quality control\n• shooting\n• milling",
+        "de": "Lehrlingsingenieur CFC\n• Businessplanung für die traditionelle Herstellung von Einzelteilen\n• Herstellung einfacher Serien mit traditionellen Werkzeugmaschinen\n• die Möglichkeit der Massenproduktion auf CNC-Maschinen für diesen Zweck angepasst\n• Überprüfung der Qualität der hergestellten Teile\n• tägliche Probleme im Workshop lösen\n• Schulpflicht abgeschlossen\n• Fähigkeit, als Team zu arbeiten\n• Leidenschaft für Metal Transformation\n• Eine Eignung für manuelle und praktische Arbeit\n• Ein logischer und methodischer Verstand\n• Spaß, das Endergebnis Ihrer Arbeit zu sehen\n• technisch\n• Einstellen von Messgeräten\n• Qualitätskontrolle\n• Schießerei\n• Fräsen",
+        "fr": "Apprenti mécanicien de production CFC\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage"
+      },
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/9228/Description/3",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:30:23.452Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-28",
+      "postedDate": "2026-08-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/9228/Description/3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Apprenticeship",
+      "previousSlugs": [
+        "apprenti-mecanicien-de-production-cfc-bobst-ch",
+        "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
+        "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
+        "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-mecanicien-de-production-cfc-bobst-ch",
+          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
+          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
+          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
+        ],
+        "en": [
+          "apprenti-mecanicien-de-production-cfc-bobst-ch",
+          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
+          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
+          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
+        ],
+        "de": [
+          "apprenti-mecanicien-de-production-cfc-bobst-ch",
+          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
+          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
+          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
+        ],
+        "fr": [
+          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
+          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
+          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
+        ]
+      },
+      "firstSeenAt": "2026-08-31T17:34:24.551Z",
+      "salaryMin": 6800,
+      "salaryMax": 12800,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 6800,
+          "maxValue": 12800,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T22:30:23.452Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bobst-2317c4fa7029",
+      "slug": "edilizia-e-progettista-tecnico-bobst-switzerland-mex",
+      "slugByLocale": {
+        "it": "edilizia-e-progettista-tecnico-bobst-switzerland-mex",
+        "en": "building-and-technical-designer-bobst-switzerland-mex",
+        "de": "bau-und-technikplaner-bobst-switzerland-mex",
+        "fr": "dessinateur-batiment-et-technique-bobst-ch"
+      },
+      "company": "Bobst",
+      "companyKey": "bobst",
+      "companyDomain": "bobst.com",
+      "title": "Dessinateur REVIT Bâtiment et Techniques",
+      "titleByLocale": {
+        "it": "Designatore REVIT Edilizia e Tecniche",
+        "en": "Designator REVIT Building and Techniques",
+        "de": "Bezeichner REVIT Gebäude und Techniken",
+        "fr": "Dessinateur REVIT Bâtiment et Techniques"
+      },
+      "description": "Dessinateur REVIT Bâtiment et Techniques\n\nVos responsabilités principales:\n\nElaborer et mettre à jour les plans architecturaux et techniques\n\n• Réaliser des plans architecturaux, techniques et schémas de principe selon charte graphique et normes SIA.\n• Effectuer les prises de mesures sur site et assurer la mise à jour des plans “tels que construits”.\n\nPiloter la procédure d’établissement des plans\n• Actualiser la charte graphique.\n• Garantir l’application des standards (internes et externes) et des bonnes pratiques.\n\nGérer les plans d’aménagement (Workplace Management)\n• Concevoir et actualiser les plans d’aménagement des espaces de travail selon les exigences OLT3, EHS et autres normes légales ou internes.\n\nGérer les plans de sécurité incendie\n• Produire et maintenir les plans de sécurité incendie et les affiches d’évacuation en lien avec l'équipe sécurité du campus.\n\nProjet: Outil CAFM/GMAO\n• Intégrer les plans et générer les rapports nécessaires au pilotage du service.\n• Participer au développement de l’outil.\n\nVotre profil\n\nFormation\n• CFC de dessinateur/trice en bâtiment ou formation équivalente (exigé) .\n• Spécialisation complémentaire dans un domaine lié au bâtiment (atout) .\n\nExpérience\n• Minimum 5 ans d’expérience en dessin bâtiment ou technique du bâtiment (bureaux et halles industrielles) (exigé) .\n\nConnaissances techniques\n• Normes SIA, exigences cantonales en énergie et sécurité incendie.\n• Lecture de schémas électriques, chaud/froid, ventilation et sanitaire.\n• Connaissance OLT3.\n\nOutils informatiques\n• REVIT (Exigé)\n• AutoCAD (Exigé)\n• CAFM (atout important)\n• MS Office (exigé)\n• SAP (Atout)\n\nLangues\n• Français (courant).\n• Anglais (un atout).\n\nQualités personnelles\n• Autonomie, rigueur, sens des responsabilités.\n• Esprit pratique, orienté solutions et service.\n• Organisation, anticipation et gestion des priorités.\n• Aisance dans les prises de mesures sur site et l’inventaire technique.\n• Esprit d’équipe et capacité à collaborer dans un environnement changeant.",
+      "descriptionByLocale": {
+        "it": "Designatore REVIT Edilizia e Tecniche\n\nLe tue principali responsabilità\n\nSviluppare e aggiornare i piani architettonici e tecnici\n\n• Realizzare piani architettonici, tecnici e di principio secondo la carta grafica e gli standard SIA.\n• Condurre le misure in loco e garantire che i piani come costruito sono aggiornati.\n\nCondurre il processo di elaborazione dei piani\n• Aggiorna la carta grafica.\n• Assicurare l'applicazione di standard (interni ed esterni) e buone pratiche.\n\nGestione dei piani di sviluppo (Workplace Management)\n• Progettazione e aggiornamento di piani di spazio di lavoro secondo OLT3, EHS e altri standard legali o interni.\n\nGestione dei piani di sicurezza antincendio\n• Produrre e mantenere piani di sicurezza antincendio e poster di evacuazione relativi alla squadra di sicurezza del campus.\n\nProgetto: Strumento CAMF/GMAO\n• Integrare i piani e generare i report necessari per pilotare il servizio.\n• Partecipare allo sviluppo di strumenti.\n\nIl tuo profilo\n\nFormazione\n• Disegno di costruzione CFC o formazione equivalente (richiesto) .\n• Specializzazione aggiuntiva in un campo di costruzione (attrazione).\n\nEsperienza\n• Esperienza minima di 5 anni nella progettazione di edifici o nella tecnica di costruzione (ufficio industriale e sale) (richiesto) .\n\nConoscenza tecnica\n• SIA standard, energia cantonale e requisiti di sicurezza antincendio.\n• Diagrammi elettrici di lettura, caldo/freddo, ventilazione e sanitari.\n• Conoscenza OLT3.\n\nStrumenti informatici\n• REVIS (richiesto)\n• AutoCAD (richiesto)\n• CAFM (importante risorsa)\n• Ufficio MS (richiesto)\n• SAP (Attrazione)\n\nLingue\n• Francese (corrente).\n• Inglese (un bene).\n\nidoneità personale\n• Autonomia, rigore, senso di responsabilità.\n• Spirito pratico, soluzioni orientate e servizio.\n• Organizzazione, anticipazione e gestione delle priorità.\n• Assistenza nelle misurazioni in loco e inventario tecnico.\n• Spirito di squadra e capacità di collaborare in un ambiente mutevole.",
+        "en": "Designator REVIT Building and Techniques\n\nYour main responsibilities\n\nDevelop and update architectural and technical plans\n\n• To carry out architectural, technical and principle plans according to graphic charter and SIA standards.\n• Conduct on-site measurements and ensure that plans such as constructed are updated.\n\nLead the process of drawing up plans\n• Update the graphic charter.\n• Ensure the application of standards (internal and external) and good practices.\n\nManaging development plans (Workplace Management)\n• Design and update workspace plans according to OLT3, EHS and other legal or internal standards.\n\nManage fire safety plans\n• Produce and maintain fire safety plans and evacuation posters related to the campus security team.\n\nProject: CAMF/GMAO Tool\n• Integrate the plans and generate the reports needed to pilot the service.\n• Participate in tool development.\n\nYour profile\n\nTraining\n• Building drawing CFC or equivalent training (required) .\n• Additional specialization in a building-related field (attraction).\n\nExperience\n• Minimum 5 years experience in building design or building technique (industrial offices and halls) (required) .\n\nTechnical knowledge\n• SIA standards, cantonal energy and fire safety requirements.\n• Reading electrical diagrams, hot/cold, ventilation and sanitary.\n• Knowledge OLT3.\n\nComputer tools\n• REVIS (Required)\n• AutoCAD (Required)\n• CAFM (important asset)\n• MS Office (required)\n• SAP (Attraction)\n\nLanguages\n• French (current).\n• English (an asset).\n\nPersonal suitability\n• Autonomy, rigour, sense of responsibility.\n• Practical spirit, oriented solutions and service.\n• Organization, anticipation and management of priorities.\n• Assistance in on-site measurements and technical inventory.\n• Team spirit and ability to collaborate in a changing environment.",
+        "de": "Bezeichner REVIT Gebäude und Techniken\n\nIhre Hauptaufgaben\n\nEntwicklung und Aktualisierung architektonischer und technischer Pläne\n\n• Durchführung architektonischer, technischer und prinzipieller Pläne nach Grafikcharta und SIA-Standards.\n• Führen Sie Messungen vor Ort durch und stellen Sie sicher, dass Pläne wie erstellt aktualisiert werden.\n\nFühren Sie den Prozess der Erstellung von Plänen\n• Aktualisieren Sie die Grafikcharta.\n• Gewährleistung der Anwendung von Standards (intern und extern) und bewährten Verfahren.\n\nManagement von Entwicklungsplänen (Workplace Management)\n• Entwerfen und Aktualisieren von Workspace-Plänen gemäß OLT3, EHS und anderen rechtlichen oder internen Standards.\n\nVerwalten von Brandschutzplänen\n• Erstellen und pflegen Sie Brandschutzpläne und Evakuierungsplakate im Zusammenhang mit dem Campus-Sicherheitsteam.\n\nProjekt: CAMF/GMAO Tool\n• Integrieren Sie die Pläne und erstellen Sie die Berichte, die für die Pilotierung des Dienstes erforderlich sind.\n• Beteiligen Sie sich an der Werkzeugentwicklung.\n\nDein Profil\n\nAusbildung\n• Bauzeichnung CFC oder gleichwertige Ausbildung (erforderlich) .\n• Zusätzliche Spezialisierung in einem gebäudebezogenen Bereich (Attraktion).\n\nErfahrung\n• Mindestens 5 Jahre Erfahrung in der Gebäudeplanung oder Bautechnik (Industriebüros und Hallen) (erforderlich) .\n\nFachkenntnisse\n• SIA-Standards, kantonale Energie- und Brandschutzanforderungen.\n• Lesen von elektrischen Diagrammen, heiß/kalt, Lüftung und Sanitär.\n• Knowledge OLT3.\n\nComputerwerkzeuge\n• REVIS (erforderlich)\n• AutoCAD (erforderlich)\n• CAFM (wichtiger Vermögenswert)\n• MS Office (erforderlich)\n• SAP (Attraktion)\n\nSprachen\n• Französisch (aktuell).\n• Englisch (ein Asset).\n\nPersönliche Eignung\n• Autonomie, Strenge, Verantwortungsbewusstsein.\n• Praktischer Geist, orientierte Lösungen und Service.\n• Organisation, Antizipation und Management von Prioritäten.\n• Unterstützung bei Messungen vor Ort und technischem Inventar.\n• Teamgeist und die Fähigkeit, in einer sich verändernden Umgebung zusammenzuarbeiten.",
+        "fr": "Dessinateur REVIT Bâtiment et Techniques\n\nVos responsabilités principales:\n\nElaborer et mettre à jour les plans architecturaux et techniques\n\n• Réaliser des plans architecturaux, techniques et schémas de principe selon charte graphique et normes SIA.\n• Effectuer les prises de mesures sur site et assurer la mise à jour des plans “tels que construits”.\n\nPiloter la procédure d’établissement des plans\n• Actualiser la charte graphique.\n• Garantir l’application des standards (internes et externes) et des bonnes pratiques.\n\nGérer les plans d’aménagement (Workplace Management)\n• Concevoir et actualiser les plans d’aménagement des espaces de travail selon les exigences OLT3, EHS et autres normes légales ou internes.\n\nGérer les plans de sécurité incendie\n• Produire et maintenir les plans de sécurité incendie et les affiches d’évacuation en lien avec l'équipe sécurité du campus.\n\nProjet: Outil CAFM/GMAO\n• Intégrer les plans et générer les rapports nécessaires au pilotage du service.\n• Participer au développement de l’outil.\n\nVotre profil\n\nFormation\n• CFC de dessinateur/trice en bâtiment ou formation équivalente (exigé) .\n• Spécialisation complémentaire dans un domaine lié au bâtiment (atout) .\n\nExpérience\n• Minimum 5 ans d’expérience en dessin bâtiment ou technique du bâtiment (bureaux et halles industrielles) (exigé) .\n\nConnaissances techniques\n• Normes SIA, exigences cantonales en énergie et sécurité incendie.\n• Lecture de schémas électriques, chaud/froid, ventilation et sanitaire.\n• Connaissance OLT3.\n\nOutils informatiques\n• REVIT (Exigé)\n• AutoCAD (Exigé)\n• CAFM (atout important)\n• MS Office (exigé)\n• SAP (Atout)\n\nLangues\n• Français (courant).\n• Anglais (un atout).\n\nQualités personnelles\n• Autonomie, rigueur, sens des responsabilités.\n• Esprit pratique, orienté solutions et service.\n• Organisation, anticipation et gestion des priorités.\n• Aisance dans les prises de mesures sur site et l’inventaire technique.\n• Esprit d’équipe et capacité à collaborer dans un environnement changeant."
+      },
+      "needsRetranslation": false,
+      "location": "Switzerland (Mex)",
+      "canton": "VD",
+      "url": "https://jobs.bobst.com/Vacancies/8728/Description/3",
+      "source": "Bobst Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-29T22:30:22.707Z",
+      "addressLocality": "Switzerland (Mex)",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-26",
+      "postedDate": "2026-11-26",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.bobst.com/Vacancies/8728/Description/3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "General Services",
+      "previousSlugsByLocale": {
+        "fr": [
+          "dessinateur-revit-batiment-et-techniques-bobst-ch"
+        ],
+        "it": [
+          "dessinateur-revit-batiment-et-techniques-bobst-ch"
+        ],
+        "en": [
+          "dessinateur-revit-batiment-et-techniques-bobst-ch"
+        ],
+        "de": [
+          "dessinateur-revit-batiment-et-techniques-bobst-ch"
+        ]
+      },
+      "previousSlugs": [
+        "dessinateur-revit-batiment-et-techniques-bobst-ch"
+      ],
+      "firstSeenAt": "2026-09-26T14:13:52.273Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Switzerland (Mex)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-24T22:30:22.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,710 +910,9 @@
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:52:46.999Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-d5cc3069bc1c",
-      "slug": "iot-technology-direttore-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "iot-technology-direttore-bobst-switzerland-mex",
-        "en": "iot-technology-director-bobst-ch",
-        "de": "iot-technology-direktor-bobst-switzerland-mex",
-        "fr": "directeur-de-la-technologie-iot-bobst-switzerland-mex"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "IoT Technology Director",
-      "titleByLocale": {
-        "it": "IoT Technology Direttore",
-        "en": "IoT Technology Director",
-        "de": "IoT Technology Direktor",
-        "fr": "Directeur de la technologie IoT"
-      },
-      "description": "IoT Technology Director\n\nShape the Future of Connected Packaging Industry\n\nYour Mission\n\nKey responsibilities\n\nLead and inspire\n• Lead, develop and grow multidisciplinary IoT, Data Science and Operations teams (+40 people).\n• Foster a culture of agility, collaboration, innovation and continuous improvement.\n• Coach leaders and technical experts, ensuring the organization is equipped to deliver on its ambitions.\n\nDrive technology excellence\n• Own the technology roadmap and execution of the BOBST Connect platform together with the Iot Product Director.\n• Define architecture, technology stack, cybersecurity and cloud strategies that ensure scalability, reliability and performance.\n• Promote modern engineering practices including Agile, DevSecOps, CI/CD and AI-enabled development approaches.\n\nCreate business impact\n• Partner with Product Lines, Business Units and commercial teams to maximize customer value.\n• Translate business needs into innovative digital solutions and services.\n• Present strategic updates and recommendations to senior leadership and executive stakeholders.\n\nWhat You Bring\n\nExperience\n• Master's degree or PhD in Computer Science, Information Systems, Software Engineering or a related field.\n• More than 10 years of experience in software and digital product environments.\n• At least 5 years leading large, distributed software development organizations, including nearshore or offshore teams.\n\nTechnical expertise\n• SaaS platforms and software development\n• Cloud-native architectures (Azure preferred)\n• IoT and edge connectivity\n• Cybersecurity\n• Data platforms and data science\n• Agile delivery frameworks\n• DevSecOps, CI/CD and software engineering best practices\n\nLeadership & mindset\n• Inspiring leader with a proven ability to build high-performing teams.\n• Strong business acumen and customer-centric mindset.\n• Strategic thinker capable of influencing senior stakeholders.\n• Passion for innovation, technology and creating measurable value.\n• Excellent communication skills and ability to work in a multicultural, global environment.\n\nLanguages\n• Fluent English is mandatory and French is a strong asset.",
-      "descriptionByLocale": {
-        "it": "IoT Technology Director\n\nForma il futuro dell'industria di imballaggio connessa\n\nLa tua missione\n\nResponsabilità chiave\n\nGuidare e ispirare\n• Guidare, sviluppare e crescere team IoT multidisciplinari, Data Science e Operazioni (+40 persone).\n• Promuovere una cultura di agilità, collaborazione, innovazione e miglioramento continuo.\n• I dirigenti degli allenatori e gli esperti tecnici, assicurando che l'organizzazione sia attrezzata per fornire le sue ambizioni.\n\neccellenza della tecnologia di trasmissione\n• Proprio la roadmap tecnologica e l'esecuzione della piattaforma BOBST Connect insieme con l'Iot Product Director.\n• Definire architettura, stack tecnologico, cybersecurity e strategie cloud che garantiscono scalabilità, affidabilità e prestazioni.\n• Promuovere le pratiche ingegneristiche moderne tra cui Agile, DevSecOps, CI/CD e AI-enabled approcci di sviluppo.\n\nCreare impatto aziendale\n• Partner con Linee di prodotto, Business Unit e team commerciali per massimizzare il valore del cliente.\n• Traduci le esigenze aziendali in soluzioni e servizi digitali innovativi.\n• Presenta aggiornamenti e raccomandazioni strategiche per la leadership senior e gli stakeholders esecutivi.\n\nChe cosa porta\n\nEsperienza\n• Laurea Magistrale o PhD in Informatica, Sistemi Informativi, Ingegneria Software o un campo correlato.\n• Più di 10 anni di esperienza negli ambienti software e prodotti digitali.\n• Almeno 5 anni leader di grandi e distribuita organizzazioni di sviluppo del software, tra cui squadre vicinoshore o offshore.\n\nCompetenza tecnica\n• Piattaforme SaaS e sviluppo software\n• Architetture cloud-native (preferito da Costa Azzurra)\n• connettività IoT e edge\n• Sicurezza informatica\n• Piattaforme di dati e scienza dei dati\n• Quadri di consegna Agile\n• DevSecOps, CI/CD e ingegneria software best practice\n\nLeadership e mentalità\n• Leader ispiratore con una comprovata capacità di costruire squadre ad alto rendimento.\n• Forte acum aziendale e mentalità orientata al cliente.\n• Pensatore strategico in grado di influenzare gli stakeholder senior.\n• Passione per l'innovazione, la tecnologia e la creazione di valore misurabile.\n• Eccellente capacità di comunicazione e capacità di lavorare in un ambiente multiculturale e globale.\n\nLingue\n• L'inglese fluente è obbligatorio e il francese è un bene forte.",
-        "en": "IoT Technology Director\n\nShape the Future of Connected Packaging Industry\n\nYour Mission\n\nKey responsibilities\n\nLead and inspire\n• Lead, develop and grow multidisciplinary IoT, Data Science and Operations teams (+40 people).\n• Foster a culture of agility, collaboration, innovation and continuous improvement.\n• Coach leaders and technical experts, ensuring the organization is equipped to deliver on its ambitions.\n\nDrive technology excellence\n• Own the technology roadmap and execution of the BOBST Connect platform together with the Iot Product Director.\n• Define architecture, technology stack, cybersecurity and cloud strategies that ensure scalability, reliability and performance.\n• Promote modern engineering practices including Agile, DevSecOps, CI/CD and AI-enabled development approaches.\n\nCreate business impact\n• Partner with Product Lines, Business Units and commercial teams to maximize customer value.\n• Translate business needs into innovative digital solutions and services.\n• Present strategic updates and recommendations to senior leadership and executive stakeholders.\n\nWhat You Bring\n\nExperience\n• Master's degree or PhD in Computer Science, Information Systems, Software Engineering or a related field.\n• More than 10 years of experience in software and digital product environments.\n• At least 5 years leading large, distributed software development organizations, including nearshore or offshore teams.\n\nTechnical expertise\n• SaaS platforms and software development\n• Cloud-native architectures (Azure preferred)\n• IoT and edge connectivity\n• Cybersecurity\n• Data platforms and data science\n• Agile delivery frameworks\n• DevSecOps, CI/CD and software engineering best practices\n\nLeadership & mindset\n• Inspiring leader with a proven ability to build high-performing teams.\n• Strong business acumen and customer-centric mindset.\n• Strategic thinker capable of influencing senior stakeholders.\n• Passion for innovation, technology and creating measurable value.\n• Excellent communication skills and ability to work in a multicultural, global environment.\n\nLanguages\n• Fluent English is mandatory and French is a strong asset.",
-        "de": "IoT Technology Director\n\nGestalten Sie die Zukunft der vernetzten Verpackungsindustrie\n\nDeine Mission\n\nWesentliche Zuständigkeiten\n\nFühren und inspirieren\n• Führen, entwickeln und wachsen multidisziplinäre IoT, Data Science und Operations Teams (+40 Personen).\n• Förderung einer Kultur der Agilität, Zusammenarbeit, Innovation und kontinuierlicher Verbesserung.\n• Coaching von Führungskräften und technischen Experten, um sicherzustellen, dass die Organisation in der Lage ist, ihre Ambitionen zu erfüllen.\n\nExzellenz in der Antriebstechnologie\n• Eigentümer der Technologie-Roadmap und Ausführung der BOBST Connect-Plattform zusammen mit dem Iot Product Director.\n• Definieren Sie Architektur-, Technologie-Stack-, Cybersicherheits- und Cloud-Strategien, die Skalierbarkeit, Zuverlässigkeit und Leistung gewährleisten.\n• Förderung moderner Engineering-Praktiken wie Agile, DevSecOps, CI/CD und KI-fähige Entwicklungsansätze.\n\nErstellen Sie Business Impact\n• Partnerschaft mit Produktlinien, Business Units und kommerziellen Teams, um den Kundennutzen zu maximieren.\n• Übersetzen Sie Geschäftsanforderungen in innovative digitale Lösungen und Dienstleistungen.\n• Präsentieren Sie strategische Updates und Empfehlungen für Senior Leadership und Executive Stakeholder.\n\nWas du mitbringst\n\nErfahrung\n• Master-Abschluss oder PhD in Informatik, Informationssysteme, Software Engineering oder einem verwandten Bereich.\n• Mehr als 10 Jahre Erfahrung in Software und digitalen Produktumgebungen.\n• Mindestens 5 Jahre Leitung großer, verteilter Softwareentwicklungsorganisationen, einschließlich Nearshore- oder Offshore-Teams.\n\nTechnische Expertise\n• SaaS-Plattformen und Softwareentwicklung\n• Cloud-native Architekturen (Azure bevorzugt)\n• IoT und Edge Connectivity\n• Cybersecurity\n• Datenplattformen und Data Science\n• Agile Delivery Frameworks\n• DevSecOps, CI/CD und Software Engineering Best Practices\n\nFührung & Mindset\n• Inspirierender Führer mit einer nachgewiesenen Fähigkeit, leistungsstarke Teams aufzubauen.\n• Starker Geschäftssinn und kundenzentrierte Denkweise.\n• Strategischer Denker, der in der Lage ist, ältere Stakeholder zu beeinflussen.\n• Leidenschaft für Innovation, Technologie und die Schaffung messbarer Werte.\n• Hervorragende Kommunikationsfähigkeiten und die Fähigkeit, in einem multikulturellen, globalen Umfeld zu arbeiten.\n\nSprachen\n• Fließendes Englisch ist obligatorisch und Französisch ist ein starkes Kapital.",
-        "fr": "Directeur de la technologie IoT\n\nFormer l'avenir de l'industrie de l'emballage connecté\n\nVotre mission\n\nPrincipales responsabilités\n\nMener et inspirer\n• Diriger, développer et développer des équipes multidisciplinaires IoT, Data Science and Operations (+40 personnes).\n• Favoriser une culture d'agilité, de collaboration, d'innovation et d'amélioration continue.\n• Coach leaders et experts techniques, s'assurant que l'organisation est équipée pour réaliser ses ambitions.\n\nFavoriser l'excellence technologique\n• Posséder la feuille de route technologique et l'exécution de la plate-forme BOBST Connect avec le directeur de produit Iot.\n• Définir l'architecture, la pile technologique, la cybersécurité et les stratégies cloud qui assurent l'évolutivité, la fiabilité et les performances.\n• Promouvoir les pratiques d'ingénierie modernes, y compris les approches Agile, DevSecOps, CI/CD et le développement adapté à l'IA.\n\nCréer un impact sur les entreprises\n• Partenaire avec les gammes de produits, les unités commerciales et les équipes commerciales pour maximiser la valeur client.\n• Traduire les besoins des entreprises en solutions et services numériques innovants.\n• Présenter des mises à jour et des recommandations stratégiques aux cadres supérieurs et aux cadres supérieurs.\n\nCe que vous apportez\n\nExpérience\n• Maîtrise ou doctorat en informatique, systèmes d'information, génie logiciel ou domaine connexe.\n• Plus de 10 ans d'expérience dans les environnements logiciels et produits numériques.\n• Au moins 5 ans à la tête d'importants organismes de développement de logiciels distribués, y compris des équipes côtières ou extracôtières.\n\nCompétences techniques\n• Plateformes SaaS et développement de logiciels\n• Architectures natives en nuage (Azure préférée)\n• Connectivité IoT et bord\n• Cybersécurité\n• Plates-formes de données et sciences des données\n• Cadres d ' exécution agiles\n• DevSecOps, IC/CD et pratiques exemplaires en génie logiciel\n\nLeadership & mentalité\n• Chef inspirant avec une capacité éprouvée de construire des équipes performantes.\n• Un esprit d'entreprise fort et axé sur le client.\n• Un penseur stratégique capable d'influencer les principaux intervenants.\n• Passion pour l'innovation, la technologie et la création de valeur mesurable.\n• Excellentes compétences en communication et capacité de travailler dans un environnement multiculturel et mondial.\n\nLangues\n• Le français est un atout important."
-      },
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9073/Description/2",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-28T22:52:46.313Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "tech",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-03",
-      "postedDate": "2026-07-03",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9073/Description/2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Research & Development (R&D)",
-      "previousSlugs": [
-        "iot-technology-director-bobst-ch",
-        "iot-technology-director-bobst-switzerland-mex",
-        "direttore-della-tecnologia-iot-bobst-switzerland-mex",
-        "iot-technologiedirektor-bobst-switzerland-mex"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "iot-technology-director-bobst-ch",
-          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
-          "iot-technologiedirektor-bobst-switzerland-mex"
-        ],
-        "en": [
-          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
-          "iot-technologiedirektor-bobst-switzerland-mex"
-        ],
-        "de": [
-          "iot-technology-director-bobst-ch",
-          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
-          "iot-technologiedirektor-bobst-switzerland-mex"
-        ],
-        "fr": [
-          "iot-technology-director-bobst-ch",
-          "iot-technology-director-bobst-switzerland-mex",
-          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
-          "iot-technologiedirektor-bobst-switzerland-mex"
-        ]
-      },
-      "firstSeenAt": "2026-07-03T21:32:40.522Z",
-      "salaryMin": 97500,
-      "salaryMax": 168000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 168000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:46.313Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-bdedce751de6",
-      "slug": "apprendimento-automatico-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "apprendimento-automatico-bobst-switzerland-mex",
-        "en": "automatic-learning-bobst-switzerland-mex",
-        "de": "automatisches-lernen-bobst-switzerland-mex",
-        "fr": "apprenti-automaticien-ne-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Apprenti automaticien-ne",
-      "titleByLocale": {
-        "it": "apprendimento automatico",
-        "en": "Automatic learning",
-        "de": "Automatisches Lernen",
-        "fr": "Apprenti automaticien-ne"
-      },
-      "description": "Apprenti automaticien-ne\n• des travaux pratiques dans les domaines de la mécanique, l'électrique, la pneumatique, l'électronique et les systèmes logiques\n• l'utilisation de logiciels de programmation\n• le montage, mise en service et dépannage d'installations électriques\n• l'assemblages électromécaniques\n• une scolarité obligatoire achevée\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une capacité à analyser et à résoudre les problèmesune\n• envie de connaître les technologies en constante évolution\n• un esprit logique et méthodique\n• de la rigueur et de la précision\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage",
-      "descriptionByLocale": {
-        "it": "apprendimento automatico\n• lavoro pratico nei campi della meccanica, sistemi elettrici, pneumatici, elettronici e logici\n• l'uso del software di programmazione\n• installazione, messa in servizio e risoluzione dei problemi degli impianti elettrici\n• assemblaggi elettromeccanici\n• istruzione obbligatoria completata\n• capacità di lavorare come squadra\n• un'attrazione per la versatilità tecnica\n• la capacità di analizzare e risolvere i problemi\n• desiderio di conoscere tecnologie in continua evoluzione\n• una mente logica e metodica\n• rigore e precisione\n• 4 anni\n• Possibilità di completare una maturità professionale durante l'apprendistato",
-        "en": "Automatic learning\n• practical work in the fields of mechanics, electrical, pneumatic, electronic and logical systems\n• the use of programming software\n• installation, commissioning and troubleshooting of electrical installations\n• electromechanical assemblies\n• compulsory education completed\n• ability to work as a team\n• an attraction for technical versatility\n• an ability to analyse and solve problems\n• desire to know constantly changing technologies\n• a logical and methodical mind\n• rigor and precision\n• 4 years\n• Possibility of completing a professional maturity during apprenticeship",
-        "de": "Automatisches Lernen\n• praktische Arbeit in den Bereichen Mechanik, elektrische, pneumatische, elektronische und logische Systeme\n• Verwendung von Programmiersoftware\n• Installation, Inbetriebnahme und Fehlerbehebung von Elektroinstallationen\n• elektromechanische Baugruppen\n• Pflichtschulbildung abgeschlossen\n• Fähigkeit, als Team zu arbeiten\n• Eine Attraktion für technische Vielseitigkeit\n• Fähigkeit, Probleme zu analysieren und zu lösen\n• Wunsch, ständig wechselnde Technologien zu kennen\n• ein logischer und methodischer Verstand\n• Strenge und Präzision\n• 4 Jahre\n• Möglichkeit, während der Ausbildung eine berufliche Reife zu erreichen",
-        "fr": "Apprenti automaticien-ne\n• des travaux pratiques dans les domaines de la mécanique, l'électrique, la pneumatique, l'électronique et les systèmes logiques\n• l'utilisation de logiciels de programmation\n• le montage, mise en service et dépannage d'installations électriques\n• l'assemblages électromécaniques\n• une scolarité obligatoire achevée\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une capacité à analyser et à résoudre les problèmesune\n• envie de connaître les technologies en constante évolution\n• un esprit logique et méthodique\n• de la rigueur et de la précision\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage"
-      },
-      "needsRetranslation": false,
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9221/Description/3",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:45.658Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-28",
-      "postedDate": "2026-08-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9221/Description/3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Apprenticeship",
-      "previousSlugs": [
-        "apprenti-automaticien-ne-bobst-ch",
-        "apprenti-automaticien-ne-bobst-switzerland-mex",
-        "apprendista-automatista-bobst-switzerland-mex",
-        "apprentice-automation-technician-bobst-switzerland-mex",
-        "lehrling-automatiker-in-bobst-switzerland-mex"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-automaticien-ne-bobst-ch",
-          "apprendista-automatista-bobst-switzerland-mex",
-          "apprentice-automation-technician-bobst-switzerland-mex",
-          "lehrling-automatiker-in-bobst-switzerland-mex"
-        ],
-        "en": [
-          "apprenti-automaticien-ne-bobst-ch",
-          "apprendista-automatista-bobst-switzerland-mex",
-          "apprentice-automation-technician-bobst-switzerland-mex",
-          "lehrling-automatiker-in-bobst-switzerland-mex"
-        ],
-        "de": [
-          "apprenti-automaticien-ne-bobst-ch",
-          "apprendista-automatista-bobst-switzerland-mex",
-          "apprentice-automation-technician-bobst-switzerland-mex",
-          "lehrling-automatiker-in-bobst-switzerland-mex"
-        ],
-        "fr": [
-          "apprenti-automaticien-ne-bobst-switzerland-mex",
-          "apprendista-automatista-bobst-switzerland-mex",
-          "apprentice-automation-technician-bobst-switzerland-mex",
-          "lehrling-automatiker-in-bobst-switzerland-mex"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T17:34:29.136Z",
-      "salaryMin": 6800,
-      "salaryMax": 15200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 6800,
-          "maxValue": 15200,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:45.658Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-f8dd9f2738dd",
-      "slug": "apparecchiature-meccaniche-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "apparecchiature-meccaniche-bobst-switzerland-mex",
-        "en": "polymechanical-apprentice-bobst-switzerland-mex",
-        "de": "polymechanischer-lehrling-bobst-switzerland-mex",
-        "fr": "apprenti-polymecanicien-ne-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Apprenti polymécanicien-ne",
-      "titleByLocale": {
-        "it": "Apparecchiature meccaniche",
-        "en": "Polymechanical Apprentice",
-        "de": "Polymechanischer Lehrling",
-        "fr": "Apprenti polymécanicien-ne"
-      },
-      "description": "Apprenti polymécanicien-ne\n• l'usinage de pièces à partir de dessins techniques\n• la programmation de machines à commande numérique\n• la conception de pièces pour la réparation de machines\n• la création de gabarits pour la fixation de pièces complexes sur des machines\n• le montage et réglage d’outils\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une aptitude au travail manuel\n• un esprit logique et méthodique\n• un intérêt pour la mécanique et les mathématiques\n• une volonté de recherche de solutions du plaisir à voir le résultat final de ton travail\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage",
-      "descriptionByLocale": {
-        "it": "Apparecchiature meccaniche\n• parti di lavorazione da disegni tecnici\n• programmazione di macchine a controllo numerico\n• progettazione di parti per le macchine di riparazione\n• creazione di modelli per il fissaggio di parti complesse su macchine\n• installazione e regolazione degli strumenti\n• capacità di lavorare come squadra\n• un'attrazione per la versatilità tecnica\n• capacità di lavorare manualmente\n• una mente logica e metodica\n• un interesse per la meccanica e la matematica\n• il desiderio di trovare soluzioni di piacere per vedere il risultato finale del vostro lavoro\n• 4 anni\n• Possibilità di completare una maturità professionale durante l'apprendistato",
-        "en": "Polymechanical Apprentice\n• machining parts from technical drawings\n• programming of numerically controlled machines\n• parts design for repairing machines\n• creating templates for fixing complex parts on machines\n• installation and adjustment of tools\n• ability to work as a team\n• an attraction for technical versatility\n• ability to work manually\n• a logical and methodical mind\n• an interest in mechanics and mathematics\n• a desire to find solutions of pleasure to see the final result of your work\n• 4 years\n• Possibility of completing a professional maturity during apprenticeship",
-        "de": "Polymechanischer Lehrling\n• Bearbeitungsteile aus technischen Zeichnungen\n• Programmierung von numerisch gesteuerten Maschinen\n• Teilekonstruktion für Reparaturmaschinen\n• Erstellen von Vorlagen zum Befestigen komplexer Teile an Maschinen\n• Installation und Justage von Werkzeugen\n• Fähigkeit, als Team zu arbeiten\n• Eine Attraktion für technische Vielseitigkeit\n• Fähigkeit, manuell zu arbeiten\n• ein logischer und methodischer Verstand\n• Interesse an Mechanik und Mathematik\n• ein Wunsch, Lösungen der Freude zu finden, um das Endergebnis Ihrer Arbeit zu sehen\n• 4 Jahre\n• Möglichkeit, während der Ausbildung eine berufliche Reife zu erreichen",
-        "fr": "Apprenti polymécanicien-ne\n• l'usinage de pièces à partir de dessins techniques\n• la programmation de machines à commande numérique\n• la conception de pièces pour la réparation de machines\n• la création de gabarits pour la fixation de pièces complexes sur des machines\n• le montage et réglage d’outils\n• une aptitude à travailler en équipe\n• un attrait pour la polyvalence technique\n• une aptitude au travail manuel\n• un esprit logique et méthodique\n• un intérêt pour la mécanique et les mathématiques\n• une volonté de recherche de solutions du plaisir à voir le résultat final de ton travail\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage"
-      },
-      "needsRetranslation": false,
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9222/Description/3",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:44.974Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-28",
-      "postedDate": "2026-08-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9222/Description/3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Apprenticeship",
-      "previousSlugs": [
-        "apprenti-polymecanicien-ne-bobst-ch",
-        "apprenti-polymecanicien-ne-bobst-switzerland-mex",
-        "apprendista-polimeccanico-a-bobst-switzerland-mex",
-        "apprentice-polymechanic-bobst-switzerland-mex",
-        "lehrling-polymechaniker-in-bobst-switzerland-mex"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-polymecanicien-ne-bobst-ch",
-          "apprendista-polimeccanico-a-bobst-switzerland-mex",
-          "apprentice-polymechanic-bobst-switzerland-mex",
-          "lehrling-polymechaniker-in-bobst-switzerland-mex"
-        ],
-        "en": [
-          "apprenti-polymecanicien-ne-bobst-ch",
-          "apprendista-polimeccanico-a-bobst-switzerland-mex",
-          "apprentice-polymechanic-bobst-switzerland-mex",
-          "lehrling-polymechaniker-in-bobst-switzerland-mex"
-        ],
-        "de": [
-          "apprenti-polymecanicien-ne-bobst-ch",
-          "apprendista-polimeccanico-a-bobst-switzerland-mex",
-          "apprentice-polymechanic-bobst-switzerland-mex",
-          "lehrling-polymechaniker-in-bobst-switzerland-mex"
-        ],
-        "fr": [
-          "apprenti-polymecanicien-ne-bobst-switzerland-mex",
-          "apprendista-polimeccanico-a-bobst-switzerland-mex",
-          "apprentice-polymechanic-bobst-switzerland-mex",
-          "lehrling-polymechaniker-in-bobst-switzerland-mex"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T17:34:27.665Z",
-      "salaryMin": 6800,
-      "salaryMax": 15200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 6800,
-          "maxValue": 15200,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:44.974Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-093858ad3e55",
-      "slug": "apprendista-disegnatore-industriale-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "apprendista-disegnatore-industriale-bobst-switzerland-mex",
-        "en": "apprentice-industrial-draughtsman-bobst-switzerland-mex",
-        "de": "auszubildender-zeichner-industriehersteller-bobst-switzerland-mex",
-        "fr": "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Apprenti dessinateur-trice constructeur-trice industriel-le",
-      "titleByLocale": {
-        "it": "Apprendista disegnatore industriale",
-        "en": "Apprentice industrial draughtsman",
-        "de": "Auszubildender Zeichner Industriehersteller",
-        "fr": "Apprenti dessinateur-trice constructeur-trice industriel-le"
-      },
-      "description": "Apprenti dessinateur-trice constructeur-trice industriel-le\n• dessin technique (dessin 2D et modélisation 3D)\n• réalisation de schémas\n• utilisation d’outils de gestion informatique\n• construction de projets\n• contacts directs avec la production et la fabrication\n• une scolarité obligatoire achevée\n• bonne représentation spatiale\n• de bonnes connaissances en informatique, mathématique et géométrie\n• précision, soin et minutie dans son travail\n• esprit logique et méthodique\n• aptitude à travailler en équipe\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage",
-      "descriptionByLocale": {
-        "it": "Apprenti draughtsman produttore industriale\n• disegno tecnico (disegno 2D e modellazione 3D)\n• disegnare diagrammi\n• uso di strumenti di gestione IT\n• costruzione di progetti\n• contatti diretti con produzione e produzione\n• istruzione obbligatoria completata\n• buona rappresentazione spaziale\n• buona conoscenza in informatica, matematica e geometria\n• precisione, cura e completezza nel suo lavoro\n• spirito logico e metodologico\n• Capacità di lavorare come squadra\n• 4 anni\n• Possibilità di completare una maturità professionale durante l'apprendistato",
-        "en": "Apprenti draughtsman industrial manufacturer-le\n• technical drawing (drawing 2D and modelling 3D)\n• drawing up diagrams\n• use of IT management tools\n• construction of projects\n• direct contacts with production and manufacturing\n• compulsory education completed\n• good spatial representation\n• good knowledge in computer science, mathematics and geometry\n• precision, care and thoroughness in his work\n• logical and methodical spirit\n• Ability to work as a team\n• 4 years\n• Possibility of completing a professional maturity during apprenticeship",
-        "de": "Auszubildender Zeichner Industriehersteller\n• technische Zeichnung (Zeichnung 2D und Modellierung 3D)\n• Erstellung von Diagrammen\n• Einsatz von IT-Management-Tools\n• Bau von Projekten\n• direkte Kontakte mit Produktion und Fertigung\n• Pflichtschulbildung abgeschlossen\n• gute räumliche Darstellung\n• gute Kenntnisse in Informatik, Mathematik und Geometrie\n• Präzision, Sorgfalt und Gründlichkeit in seiner Arbeit\n• logischer und methodischer Geist\n• Fähigkeit, als Team zu arbeiten\n• 4 Jahre\n• Möglichkeit, während der Ausbildung eine berufliche Reife zu erreichen",
-        "fr": "Apprenti dessinateur-trice constructeur-trice industriel-le\n• dessin technique (dessin 2D et modélisation 3D)\n• réalisation de schémas\n• utilisation d’outils de gestion informatique\n• construction de projets\n• contacts directs avec la production et la fabrication\n• une scolarité obligatoire achevée\n• bonne représentation spatiale\n• de bonnes connaissances en informatique, mathématique et géométrie\n• précision, soin et minutie dans son travail\n• esprit logique et méthodique\n• aptitude à travailler en équipe\n• 4 ans\n• Possibilité d’effectuer une maturité professionnelle en cours d’apprentissage"
-      },
-      "needsRetranslation": false,
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9223/Description/3",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:44.269Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-28",
-      "postedDate": "2026-08-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9223/Description/3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Apprenticeship",
-      "previousSlugs": [
-        "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
-        "apprenti-draughtsman-produttore-industriale-bobst-switzerland-mex",
-        "apprenti-draughtsman-industrial-manufacturer-le-bobst-switzerland-mex",
-        "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
-        "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
-        "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
-          "apprenti-draughtsman-produttore-industriale-bobst-switzerland-mex",
-          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
-          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
-          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
-        ],
-        "en": [
-          "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
-          "apprenti-draughtsman-industrial-manufacturer-le-bobst-switzerland-mex",
-          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
-          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
-          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
-        ],
-        "de": [
-          "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
-          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
-          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
-          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
-        ],
-        "fr": [
-          "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
-          "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
-          "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T17:34:26.889Z",
-      "salaryMin": 6800,
-      "salaryMax": 15200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 6800,
-          "maxValue": 15200,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:44.269Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-49bee4b2fcbf",
-      "slug": "apprentice-ne-in-meccanica-afp-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "apprentice-ne-in-meccanica-afp-bobst-switzerland-mex",
-        "en": "apprentice-ne-in-mechanics-afp-bobst-switzerland-mex",
-        "de": "lehrling-ne-in-mechanik-afp-bobst-switzerland-mex",
-        "fr": "apprenti-praticien-ne-en-mecanique-afp-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Apprenti praticien-ne en mécanique AFP",
-      "titleByLocale": {
-        "it": "Apprentice-ne in meccanica AFP",
-        "en": "Apprentice-ne in mechanics AFP",
-        "de": "Lehrling-ne in Mechanik AFP",
-        "fr": "Apprenti praticien-ne en mécanique AFP"
-      },
-      "description": "Apprenti praticien-ne en mécanique AFP\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage",
-      "descriptionByLocale": {
-        "it": "Apprentice-ne in meccanica AFP\n• pianificazione aziendale per la produzione tradizionale di singole parti\n• produzione semplice serie su macchine utensili tradizionali\n• la possibilità di produzione di massa su macchine CNC regolate a tal fine\n• verifica della qualità delle parti prodotte\n• risolvere i problemi quotidiani nel workshop\n• Istruzione obbligatoria completata\n• Capacità di lavorare come squadra\n• Una passione per la trasformazione dei metalli\n• Una attitudine al lavoro manuale e pratico\n• Una mente logica e metodica\n• Divertente per vedere il risultato finale del tuo lavoro\n• tecnica\n• impostazione degli strumenti di misura\n• controllo qualità\n• sparare\n• fresatura",
-        "en": "Apprentice-ne in mechanics AFP\n• business planning for the traditional manufacturing of single parts\n• manufacturing simple series on traditional machine tools\n• the possibility of mass production on CNC machines adjusted for this purpose\n• verification of the quality of the parts produced\n• solving daily problems at the workshop\n• Compulsory education completed\n• Ability to work as a team\n• A passion for metal transformation\n• An aptitude for manual and practical work\n• A logical and methodical mind\n• Fun to see the final result of your work\n• technical\n• setting of measuring tools\n• quality control\n• shooting\n• milling",
-        "de": "Lehrling-ne in Mechanik AFP\n• Businessplanung für die traditionelle Herstellung von Einzelteilen\n• Herstellung einfacher Serien mit traditionellen Werkzeugmaschinen\n• die Möglichkeit der Massenproduktion auf CNC-Maschinen für diesen Zweck angepasst\n• Überprüfung der Qualität der hergestellten Teile\n• tägliche Probleme im Workshop lösen\n• Schulpflicht abgeschlossen\n• Fähigkeit, als Team zu arbeiten\n• Leidenschaft für Metal Transformation\n• Eine Eignung für manuelle und praktische Arbeit\n• Ein logischer und methodischer Verstand\n• Spaß, das Endergebnis Ihrer Arbeit zu sehen\n• technisch\n• Einstellen von Messgeräten\n• Qualitätskontrolle\n• Schießerei\n• Fräsen",
-        "fr": "Apprenti praticien-ne en mécanique AFP\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage"
-      },
-      "needsRetranslation": false,
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9225/Description/3",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:43.578Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-28",
-      "postedDate": "2026-08-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9225/Description/3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Apprenticeship",
-      "previousSlugs": [
-        "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
-        "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
-        "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
-        "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
-          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
-          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
-          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
-        ],
-        "en": [
-          "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
-          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
-          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
-          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
-        ],
-        "de": [
-          "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
-          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
-          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
-          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
-        ],
-        "fr": [
-          "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
-          "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
-          "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T17:34:26.118Z",
-      "salaryMin": 6800,
-      "salaryMax": 9800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 6800,
-          "maxValue": 9800,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:43.578Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-10e0ab0d935a",
-      "slug": "ingegnere-di-produzione-di-apprendistato-cfc-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "ingegnere-di-produzione-di-apprendistato-cfc-bobst-switzerland-mex",
-        "en": "apprentice-production-engineer-cfc-bobst-switzerland-mex",
-        "de": "lehrlingsingenieur-cfc-bobst-switzerland-mex",
-        "fr": "apprenti-mecanicien-de-production-cfc-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Apprenti mécanicien de production CFC",
-      "titleByLocale": {
-        "it": "ingegnere di produzione di apprendistato CFC",
-        "en": "Apprentice production engineer CFC",
-        "de": "Lehrlingsingenieur CFC",
-        "fr": "Apprenti mécanicien de production CFC"
-      },
-      "description": "Apprenti mécanicien de production CFC\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage",
-      "descriptionByLocale": {
-        "it": "ingegnere di produzione di apprendistato CFC\n• pianificazione aziendale per la produzione tradizionale di singole parti\n• produzione semplice serie su macchine utensili tradizionali\n• la possibilità di produzione di massa su macchine CNC regolate a tal fine\n• verifica della qualità delle parti prodotte\n• risolvere i problemi quotidiani nel workshop\n• Istruzione obbligatoria completata\n• Capacità di lavorare come squadra\n• Una passione per la trasformazione dei metalli\n• Una attitudine al lavoro manuale e pratico\n• Una mente logica e metodica\n• Divertente per vedere il risultato finale del tuo lavoro\n• tecnica\n• impostazione degli strumenti di misura\n• controllo qualità\n• sparare\n• fresatura",
-        "en": "Apprentice production engineer CFC\n• business planning for the traditional manufacturing of single parts\n• manufacturing simple series on traditional machine tools\n• the possibility of mass production on CNC machines adjusted for this purpose\n• verification of the quality of the parts produced\n• solving daily problems at the workshop\n• Compulsory education completed\n• Ability to work as a team\n• A passion for metal transformation\n• An aptitude for manual and practical work\n• A logical and methodical mind\n• Fun to see the final result of your work\n• technical\n• setting of measuring tools\n• quality control\n• shooting\n• milling",
-        "de": "Lehrlingsingenieur CFC\n• Businessplanung für die traditionelle Herstellung von Einzelteilen\n• Herstellung einfacher Serien mit traditionellen Werkzeugmaschinen\n• die Möglichkeit der Massenproduktion auf CNC-Maschinen für diesen Zweck angepasst\n• Überprüfung der Qualität der hergestellten Teile\n• tägliche Probleme im Workshop lösen\n• Schulpflicht abgeschlossen\n• Fähigkeit, als Team zu arbeiten\n• Leidenschaft für Metal Transformation\n• Eine Eignung für manuelle und praktische Arbeit\n• Ein logischer und methodischer Verstand\n• Spaß, das Endergebnis Ihrer Arbeit zu sehen\n• technisch\n• Einstellen von Messgeräten\n• Qualitätskontrolle\n• Schießerei\n• Fräsen",
-        "fr": "Apprenti mécanicien de production CFC\n• la planification des opérations pour la fabrication traditionnelle de pièces simples\n• la fabrication de séries simples sur machines-outils traditionnelles\n• la possibilité de fabrication en série sur machines CNC réglées à cet effet\n• la vérification de la qualité des pièces produites\n• la résolution des problèmes relevant du quotidien à l’atelier\n• Une scolarité obligatoire achevée\n• Une aptitude à travailler en équipe\n• Une passion pour la transformation du métal\n• Une aptitude au travail manuel et pratique\n• Un esprit logique et méthodique\n• Du plaisir à voir le résultat final de ton travail\n• technique d’établi\n• réglage d’outils de mesure\n• contrôle de la qualité\n• tournage\n• fraisage"
-      },
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/9228/Description/3",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:42.888Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-28",
-      "postedDate": "2026-08-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/9228/Description/3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Apprenticeship",
-      "previousSlugs": [
-        "apprenti-mecanicien-de-production-cfc-bobst-ch",
-        "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
-        "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
-        "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-mecanicien-de-production-cfc-bobst-ch",
-          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
-          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
-          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
-        ],
-        "en": [
-          "apprenti-mecanicien-de-production-cfc-bobst-ch",
-          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
-          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
-          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
-        ],
-        "de": [
-          "apprenti-mecanicien-de-production-cfc-bobst-ch",
-          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
-          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
-          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
-        ],
-        "fr": [
-          "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
-          "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
-          "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T17:34:24.551Z",
-      "salaryMin": 6800,
-      "salaryMax": 12800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 6800,
-          "maxValue": 12800,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:52:42.888Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bobst-2317c4fa7029",
-      "slug": "edilizia-e-progettista-tecnico-bobst-switzerland-mex",
-      "slugByLocale": {
-        "it": "edilizia-e-progettista-tecnico-bobst-switzerland-mex",
-        "en": "building-and-technical-designer-bobst-switzerland-mex",
-        "de": "bau-und-technikplaner-bobst-switzerland-mex",
-        "fr": "dessinateur-batiment-et-technique-bobst-ch"
-      },
-      "company": "Bobst",
-      "companyKey": "bobst",
-      "companyDomain": "bobst.com",
-      "title": "Dessinateur REVIT Bâtiment et Techniques",
-      "titleByLocale": {
-        "it": "Designatore REVIT Edilizia e Tecniche",
-        "en": "Designator REVIT Building and Techniques",
-        "de": "Bezeichner REVIT Gebäude und Techniken",
-        "fr": "Dessinateur REVIT Bâtiment et Techniques"
-      },
-      "description": "Dessinateur REVIT Bâtiment et Techniques\n\nVos responsabilités principales:\n\nElaborer et mettre à jour les plans architecturaux et techniques\n\n• Réaliser des plans architecturaux, techniques et schémas de principe selon charte graphique et normes SIA.\n• Effectuer les prises de mesures sur site et assurer la mise à jour des plans “tels que construits”.\n\nPiloter la procédure d’établissement des plans\n• Actualiser la charte graphique.\n• Garantir l’application des standards (internes et externes) et des bonnes pratiques.\n\nGérer les plans d’aménagement (Workplace Management)\n• Concevoir et actualiser les plans d’aménagement des espaces de travail selon les exigences OLT3, EHS et autres normes légales ou internes.\n\nGérer les plans de sécurité incendie\n• Produire et maintenir les plans de sécurité incendie et les affiches d’évacuation en lien avec l'équipe sécurité du campus.\n\nProjet: Outil CAFM/GMAO\n• Intégrer les plans et générer les rapports nécessaires au pilotage du service.\n• Participer au développement de l’outil.\n\nVotre profil\n\nFormation\n• CFC de dessinateur/trice en bâtiment ou formation équivalente (exigé) .\n• Spécialisation complémentaire dans un domaine lié au bâtiment (atout) .\n\nExpérience\n• Minimum 5 ans d’expérience en dessin bâtiment ou technique du bâtiment (bureaux et halles industrielles) (exigé) .\n\nConnaissances techniques\n• Normes SIA, exigences cantonales en énergie et sécurité incendie.\n• Lecture de schémas électriques, chaud/froid, ventilation et sanitaire.\n• Connaissance OLT3.\n\nOutils informatiques\n• REVIT (Exigé)\n• AutoCAD (Exigé)\n• CAFM (atout important)\n• MS Office (exigé)\n• SAP (Atout)\n\nLangues\n• Français (courant).\n• Anglais (un atout).\n\nQualités personnelles\n• Autonomie, rigueur, sens des responsabilités.\n• Esprit pratique, orienté solutions et service.\n• Organisation, anticipation et gestion des priorités.\n• Aisance dans les prises de mesures sur site et l’inventaire technique.\n• Esprit d’équipe et capacité à collaborer dans un environnement changeant.",
-      "descriptionByLocale": {
-        "it": "Designatore REVIT Edilizia e Tecniche\n\nLe tue principali responsabilità\n\nSviluppare e aggiornare i piani architettonici e tecnici\n\n• Realizzare piani architettonici, tecnici e di principio secondo la carta grafica e gli standard SIA.\n• Condurre le misure in loco e garantire che i piani come costruito sono aggiornati.\n\nCondurre il processo di elaborazione dei piani\n• Aggiorna la carta grafica.\n• Assicurare l'applicazione di standard (interni ed esterni) e buone pratiche.\n\nGestione dei piani di sviluppo (Workplace Management)\n• Progettazione e aggiornamento di piani di spazio di lavoro secondo OLT3, EHS e altri standard legali o interni.\n\nGestione dei piani di sicurezza antincendio\n• Produrre e mantenere piani di sicurezza antincendio e poster di evacuazione relativi alla squadra di sicurezza del campus.\n\nProgetto: Strumento CAMF/GMAO\n• Integrare i piani e generare i report necessari per pilotare il servizio.\n• Partecipare allo sviluppo di strumenti.\n\nIl tuo profilo\n\nFormazione\n• Disegno di costruzione CFC o formazione equivalente (richiesto) .\n• Specializzazione aggiuntiva in un campo di costruzione (attrazione).\n\nEsperienza\n• Esperienza minima di 5 anni nella progettazione di edifici o nella tecnica di costruzione (ufficio industriale e sale) (richiesto) .\n\nConoscenza tecnica\n• SIA standard, energia cantonale e requisiti di sicurezza antincendio.\n• Diagrammi elettrici di lettura, caldo/freddo, ventilazione e sanitari.\n• Conoscenza OLT3.\n\nStrumenti informatici\n• REVIS (richiesto)\n• AutoCAD (richiesto)\n• CAFM (importante risorsa)\n• Ufficio MS (richiesto)\n• SAP (Attrazione)\n\nLingue\n• Francese (corrente).\n• Inglese (un bene).\n\nidoneità personale\n• Autonomia, rigore, senso di responsabilità.\n• Spirito pratico, soluzioni orientate e servizio.\n• Organizzazione, anticipazione e gestione delle priorità.\n• Assistenza nelle misurazioni in loco e inventario tecnico.\n• Spirito di squadra e capacità di collaborare in un ambiente mutevole.",
-        "en": "Designator REVIT Building and Techniques\n\nYour main responsibilities\n\nDevelop and update architectural and technical plans\n\n• To carry out architectural, technical and principle plans according to graphic charter and SIA standards.\n• Conduct on-site measurements and ensure that plans such as constructed are updated.\n\nLead the process of drawing up plans\n• Update the graphic charter.\n• Ensure the application of standards (internal and external) and good practices.\n\nManaging development plans (Workplace Management)\n• Design and update workspace plans according to OLT3, EHS and other legal or internal standards.\n\nManage fire safety plans\n• Produce and maintain fire safety plans and evacuation posters related to the campus security team.\n\nProject: CAMF/GMAO Tool\n• Integrate the plans and generate the reports needed to pilot the service.\n• Participate in tool development.\n\nYour profile\n\nTraining\n• Building drawing CFC or equivalent training (required) .\n• Additional specialization in a building-related field (attraction).\n\nExperience\n• Minimum 5 years experience in building design or building technique (industrial offices and halls) (required) .\n\nTechnical knowledge\n• SIA standards, cantonal energy and fire safety requirements.\n• Reading electrical diagrams, hot/cold, ventilation and sanitary.\n• Knowledge OLT3.\n\nComputer tools\n• REVIS (Required)\n• AutoCAD (Required)\n• CAFM (important asset)\n• MS Office (required)\n• SAP (Attraction)\n\nLanguages\n• French (current).\n• English (an asset).\n\nPersonal suitability\n• Autonomy, rigour, sense of responsibility.\n• Practical spirit, oriented solutions and service.\n• Organization, anticipation and management of priorities.\n• Assistance in on-site measurements and technical inventory.\n• Team spirit and ability to collaborate in a changing environment.",
-        "de": "Bezeichner REVIT Gebäude und Techniken\n\nIhre Hauptaufgaben\n\nEntwicklung und Aktualisierung architektonischer und technischer Pläne\n\n• Durchführung architektonischer, technischer und prinzipieller Pläne nach Grafikcharta und SIA-Standards.\n• Führen Sie Messungen vor Ort durch und stellen Sie sicher, dass Pläne wie erstellt aktualisiert werden.\n\nFühren Sie den Prozess der Erstellung von Plänen\n• Aktualisieren Sie die Grafikcharta.\n• Gewährleistung der Anwendung von Standards (intern und extern) und bewährten Verfahren.\n\nManagement von Entwicklungsplänen (Workplace Management)\n• Entwerfen und Aktualisieren von Workspace-Plänen gemäß OLT3, EHS und anderen rechtlichen oder internen Standards.\n\nVerwalten von Brandschutzplänen\n• Erstellen und pflegen Sie Brandschutzpläne und Evakuierungsplakate im Zusammenhang mit dem Campus-Sicherheitsteam.\n\nProjekt: CAMF/GMAO Tool\n• Integrieren Sie die Pläne und erstellen Sie die Berichte, die für die Pilotierung des Dienstes erforderlich sind.\n• Beteiligen Sie sich an der Werkzeugentwicklung.\n\nDein Profil\n\nAusbildung\n• Bauzeichnung CFC oder gleichwertige Ausbildung (erforderlich) .\n• Zusätzliche Spezialisierung in einem gebäudebezogenen Bereich (Attraktion).\n\nErfahrung\n• Mindestens 5 Jahre Erfahrung in der Gebäudeplanung oder Bautechnik (Industriebüros und Hallen) (erforderlich) .\n\nFachkenntnisse\n• SIA-Standards, kantonale Energie- und Brandschutzanforderungen.\n• Lesen von elektrischen Diagrammen, heiß/kalt, Lüftung und Sanitär.\n• Knowledge OLT3.\n\nComputerwerkzeuge\n• REVIS (erforderlich)\n• AutoCAD (erforderlich)\n• CAFM (wichtiger Vermögenswert)\n• MS Office (erforderlich)\n• SAP (Attraktion)\n\nSprachen\n• Französisch (aktuell).\n• Englisch (ein Asset).\n\nPersönliche Eignung\n• Autonomie, Strenge, Verantwortungsbewusstsein.\n• Praktischer Geist, orientierte Lösungen und Service.\n• Organisation, Antizipation und Management von Prioritäten.\n• Unterstützung bei Messungen vor Ort und technischem Inventar.\n• Teamgeist und die Fähigkeit, in einer sich verändernden Umgebung zusammenzuarbeiten.",
-        "fr": "Dessinateur REVIT Bâtiment et Techniques\n\nVos responsabilités principales:\n\nElaborer et mettre à jour les plans architecturaux et techniques\n\n• Réaliser des plans architecturaux, techniques et schémas de principe selon charte graphique et normes SIA.\n• Effectuer les prises de mesures sur site et assurer la mise à jour des plans “tels que construits”.\n\nPiloter la procédure d’établissement des plans\n• Actualiser la charte graphique.\n• Garantir l’application des standards (internes et externes) et des bonnes pratiques.\n\nGérer les plans d’aménagement (Workplace Management)\n• Concevoir et actualiser les plans d’aménagement des espaces de travail selon les exigences OLT3, EHS et autres normes légales ou internes.\n\nGérer les plans de sécurité incendie\n• Produire et maintenir les plans de sécurité incendie et les affiches d’évacuation en lien avec l'équipe sécurité du campus.\n\nProjet: Outil CAFM/GMAO\n• Intégrer les plans et générer les rapports nécessaires au pilotage du service.\n• Participer au développement de l’outil.\n\nVotre profil\n\nFormation\n• CFC de dessinateur/trice en bâtiment ou formation équivalente (exigé) .\n• Spécialisation complémentaire dans un domaine lié au bâtiment (atout) .\n\nExpérience\n• Minimum 5 ans d’expérience en dessin bâtiment ou technique du bâtiment (bureaux et halles industrielles) (exigé) .\n\nConnaissances techniques\n• Normes SIA, exigences cantonales en énergie et sécurité incendie.\n• Lecture de schémas électriques, chaud/froid, ventilation et sanitaire.\n• Connaissance OLT3.\n\nOutils informatiques\n• REVIT (Exigé)\n• AutoCAD (Exigé)\n• CAFM (atout important)\n• MS Office (exigé)\n• SAP (Atout)\n\nLangues\n• Français (courant).\n• Anglais (un atout).\n\nQualités personnelles\n• Autonomie, rigueur, sens des responsabilités.\n• Esprit pratique, orienté solutions et service.\n• Organisation, anticipation et gestion des priorités.\n• Aisance dans les prises de mesures sur site et l’inventaire technique.\n• Esprit d’équipe et capacité à collaborer dans un environnement changeant."
-      },
-      "needsRetranslation": false,
-      "location": "Switzerland (Mex)",
-      "canton": "VD",
-      "url": "https://jobs.bobst.com/Vacancies/8728/Description/3",
-      "source": "Bobst Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:52:42.200Z",
-      "addressLocality": "Switzerland (Mex)",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.bobst.com/Vacancies/8728/Description/3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "General Services",
-      "previousSlugsByLocale": {
-        "fr": [
-          "dessinateur-revit-batiment-et-techniques-bobst-ch"
-        ],
-        "it": [
-          "dessinateur-revit-batiment-et-techniques-bobst-ch"
-        ],
-        "en": [
-          "dessinateur-revit-batiment-et-techniques-bobst-ch"
-        ],
-        "de": [
-          "dessinateur-revit-batiment-et-techniques-bobst-ch"
-        ]
-      },
-      "previousSlugs": [
-        "dessinateur-revit-batiment-et-techniques-bobst-ch"
-      ],
-      "firstSeenAt": "2026-09-26T14:13:52.273Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Switzerland (Mex)",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:52:42.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-29T22:30:27.781Z"
     }
   ]
 }

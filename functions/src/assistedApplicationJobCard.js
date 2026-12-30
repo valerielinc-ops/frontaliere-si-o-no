@@ -110,12 +110,14 @@ async function fetchJobDetail(order, fetchImpl) {
   }
 }
 
-export async function readAssistedPublicJob({ jobId, jobUrl, fetchImpl = fetch }) {
+export async function readAssistedPublicJob({ jobId, jobUrl, fetchImpl = fetch, allowPublicListingUrlMatch = false }) {
   const identity = candidateJobIdentityUrl(jobUrl);
   if (!identity) return null;
   const { detail } = await readJobDetail({ jobId }, fetchImpl);
-  if (String(detail?.publicListing?.jobId || '') !== String(jobId || '')
-    || candidateJobIdentityUrl(detail?.applyUrl || detail?.url) !== identity) return null;
+  const urlMatches = allowPublicListingUrlMatch === true
+    ? [detail?.applyUrl, detail?.url].some((url) => candidateJobIdentityUrl(url) === identity)
+    : candidateJobIdentityUrl(detail?.applyUrl || detail?.url) === identity;
+  if (String(detail?.publicListing?.jobId || '') !== String(jobId || '') || !urlMatches) return null;
   return detail;
 }
 

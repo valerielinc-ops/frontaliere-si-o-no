@@ -2191,21 +2191,31 @@
     },
     "slugByLocale": {
       "it": "collaboratore-trice-security-control-center-zug-equans-switzerland-zug-ca202b6a",
-      "en": "associate-security-control-center-zug-equans-switzerland-zug",
+      "en": "associate-security-control-center-zug-equans-switzerland-zug-8e3d548d",
       "de": "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
-      "fr": "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
+      "fr": "collaborateur-trice-security-control-center-zug-equans-switzerland-zug-c6e7ed56"
     },
     "sector": "Facility Management / Impiantistica",
     "expiredAt": "2026-12-18T01:07:25.825Z",
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
+        "associate-security-control-center-zug-equans-switzerland-zug",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
       ],
       "en": [
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug",
+        "associate-security-control-center-zug-equans-switzerland-zug"
       ],
       "fr": [
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb",
+        "associate-security-control-center-zug-equans-switzerland-zug",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
+      ],
+      "de": [
+        "associate-security-control-center-zug-equans-switzerland-zug",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2214,10 +2224,12 @@
         "collaboratore-trice-security-control-center-zug-equans-switzerland-zug-ca202b6a": "ZG"
       },
       "en": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG",
+        "associate-security-control-center-zug-equans-switzerland-zug-8e3d548d": "ZG"
       },
       "fr": {
-        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
+        "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG",
+        "collaborateur-trice-security-control-center-zug-equans-switzerland-zug-c6e7ed56": "ZG"
       },
       "de": {
         "mitarbeiter-in-security-control-center-zug-equans-zug-bac35ffb": "ZG"
@@ -2230,7 +2242,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://ohws.prospective.ch/public/v1/jobs/8f67d46b-2c23-4bf0-95e2-9fc2bd61d34b",
-    "firstSeenAt": "2026-11-09T21:14:43.043Z"
+    "firstSeenAt": "2026-11-09T21:14:43.043Z",
+    "previousSlugs": [
+      "associate-security-control-center-zug-equans-switzerland-zug",
+      "collaborateur-trice-security-control-center-zug-equans-switzerland-zug"
+    ]
   },
   {
     "id": "equans-d6780c51e2d7",
@@ -3552,40 +3568,39 @@
     "slugByLocale": {
       "it": "responsabile-del-team-facility-management-equans-switzerland-baden-ec21b562e3",
       "en": "facility-management-team-leader-equans-switzerland-baden",
-      "de": "teamleiter-in-facility-management-equans-baden",
+      "de": "teamleiter-in-facility-management-equans-baden-c5c1cac9",
       "fr": "responsable-d-equipe-en-gestion-des-installations-equans-switzerland-baden"
     },
     "sector": "Facility Management / Impiantistica",
     "expiredAt": "2026-11-28T21:23:11.821Z",
     "previousSlugs": [
-      "teamleiter-in-facility-management-equans-baden",
       "responsabile-del-team-facility-management-equans-switzerland-baden",
       "teamleiter-in-facility-management-equans-baden-c5c1cac9",
       "responsabile-del-team-facility-management-equans-switzerland-baden-50df41ee",
       "facility-management-team-leader-equans-switzerland-baden-9e3910f7",
       "responsable-d-equipe-en-gestion-des-installations-equans-switzerland-baden-c7932f5f",
-      "responsabile-del-team-facility-management-equans-switzerland-baden-597e5c12b2"
+      "responsabile-del-team-facility-management-equans-switzerland-baden-597e5c12b2",
+      "teamleiter-in-facility-management-equans-baden"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "teamleiter-in-facility-management-equans-baden",
         "responsabile-del-team-facility-management-equans-switzerland-baden",
         "teamleiter-in-facility-management-equans-baden-c5c1cac9",
         "responsabile-del-team-facility-management-equans-switzerland-baden-50df41ee",
-        "responsabile-del-team-facility-management-equans-switzerland-baden-597e5c12b2"
+        "responsabile-del-team-facility-management-equans-switzerland-baden-597e5c12b2",
+        "teamleiter-in-facility-management-equans-baden"
       ],
       "en": [
-        "teamleiter-in-facility-management-equans-baden",
         "facility-management-team-leader-equans-switzerland-baden-9e3910f7",
-        "responsabile-del-team-facility-management-equans-switzerland-baden"
+        "responsabile-del-team-facility-management-equans-switzerland-baden",
+        "teamleiter-in-facility-management-equans-baden"
       ],
       "fr": [
-        "teamleiter-in-facility-management-equans-baden",
         "responsable-d-equipe-en-gestion-des-installations-equans-switzerland-baden-c7932f5f",
-        "responsabile-del-team-facility-management-equans-switzerland-baden"
+        "responsabile-del-team-facility-management-equans-switzerland-baden",
+        "teamleiter-in-facility-management-equans-baden"
       ],
       "de": [
-        "teamleiter-in-facility-management-equans-baden-c5c1cac9",
         "responsabile-del-team-facility-management-equans-switzerland-baden"
       ]
     },
@@ -3593,13 +3608,12 @@
       "it": {
         "teamleiter-in-facility-management-equans-baden-c5c1cac9": "AG",
         "responsabile-del-team-facility-management-equans-switzerland-baden-50df41ee": "AG",
-        "teamleiter-in-facility-management-equans-baden": "AG",
         "responsabile-del-team-facility-management-equans-switzerland-baden": "AG"
       },
       "en": {
         "facility-management-team-leader-equans-switzerland-baden-9e3910f7": "AG",
-        "teamleiter-in-facility-management-equans-baden": "AG",
-        "responsabile-del-team-facility-management-equans-switzerland-baden": "AG"
+        "responsabile-del-team-facility-management-equans-switzerland-baden": "AG",
+        "teamleiter-in-facility-management-equans-baden-c5c1cac9": "AG"
       },
       "de": {
         "teamleiter-in-facility-management-equans-baden-c5c1cac9": "AG",
@@ -3607,8 +3621,8 @@
       },
       "fr": {
         "responsable-d-equipe-en-gestion-des-installations-equans-switzerland-baden-c7932f5f": "AG",
-        "teamleiter-in-facility-management-equans-baden": "AG",
-        "responsabile-del-team-facility-management-equans-switzerland-baden": "AG"
+        "responsabile-del-team-facility-management-equans-switzerland-baden": "AG",
+        "teamleiter-in-facility-management-equans-baden-c5c1cac9": "AG"
       }
     },
     "postalCode": "5400",
@@ -47561,15 +47575,13 @@
     },
     "slugByLocale": {
       "it": "personale-di-sicurezza-equans-switzerland-ebikon",
-      "en": "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
-      "de": "sicherheitsmitarbeiter-in-equans-ebikon",
+      "en": "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-258ca4a3",
+      "de": "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108",
       "fr": "personnel-de-securite-equans-switzerland-ebikon"
     },
     "sector": "Facility Management / Impiantistica",
     "expiredAt": "2026-10-14T21:16:50.799Z",
     "previousSlugs": [
-      "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
-      "sicherheitsmitarbeiter-in-equans-ebikon",
       "security-officer-equans-switzerland-ebikon",
       "agente-di-sicurezza-in-equans-switzerland-ebikon-4d6fcd",
       "agente-di-sicurezza-in-equans-switzerland-ebikon",
@@ -47580,31 +47592,37 @@
       "agent-de-securite-equans-switzerland-ebikon",
       "security-officer-in-equans-switzerland-ebikon-4d6fcd",
       "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-auonh9",
-      "agent-de-securite-equans-switzerland-ebikon-4d6fcd"
+      "agent-de-securite-equans-switzerland-ebikon-4d6fcd",
+      "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
+      "sicherheitsmitarbeiter-in-equans-ebikon"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
-        "sicherheitsmitarbeiter-in-equans-ebikon",
+        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-258ca4a3",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108",
         "agente-di-sicurezza-in-equans-switzerland-ebikon-4d6fcd",
         "agente-di-sicurezza-in-equans-switzerland-ebikon",
         "security-officer-in-equans-switzerland-ebikon-3a0f8e",
         "agent-de-securite-equans-switzerland-ebikon-3a0f8e",
         "dipendente-della-sicurezza-equans-switzerland-ebikon",
         "security-officer-in-equans-switzerland-ebikon",
-        "agent-de-securite-equans-switzerland-ebikon"
+        "agent-de-securite-equans-switzerland-ebikon",
+        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
+        "sicherheitsmitarbeiter-in-equans-ebikon"
       ],
       "en": [
         "security-officer-equans-switzerland-ebikon",
         "security-officer-in-equans-switzerland-ebikon-4d6fcd",
         "security-officer-in-equans-switzerland-ebikon",
-        "security-officer-in-equans-switzerland-ebikon-3a0f8e"
+        "security-officer-in-equans-switzerland-ebikon-3a0f8e",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108"
       ],
       "fr": [
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
         "agent-de-securite-equans-switzerland-ebikon-4d6fcd",
         "agent-de-securite-equans-switzerland-ebikon",
-        "agent-de-securite-equans-switzerland-ebikon-3a0f8e"
+        "agent-de-securite-equans-switzerland-ebikon-3a0f8e",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108"
       ],
       "de": [
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon",
@@ -47649,31 +47667,35 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon": "LU",
-        "sicherheitsmitarbeiter-in-equans-ebikon": "LU",
         "agente-di-sicurezza-in-equans-switzerland-ebikon-4d6fcd": "LU",
         "agente-di-sicurezza-in-equans-switzerland-ebikon": "LU",
         "security-officer-in-equans-switzerland-ebikon-3a0f8e": "LU",
         "agent-de-securite-equans-switzerland-ebikon-3a0f8e": "LU",
         "dipendente-della-sicurezza-equans-switzerland-ebikon": "LU",
         "security-officer-in-equans-switzerland-ebikon": "LU",
-        "agent-de-securite-equans-switzerland-ebikon": "LU"
+        "agent-de-securite-equans-switzerland-ebikon": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU",
+        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-258ca4a3": "LU"
       },
       "en": {
         "security-officer-equans-switzerland-ebikon": "LU",
         "security-officer-in-equans-switzerland-ebikon-4d6fcd": "LU",
         "security-officer-in-equans-switzerland-ebikon": "LU",
-        "security-officer-in-equans-switzerland-ebikon-3a0f8e": "LU"
+        "security-officer-in-equans-switzerland-ebikon-3a0f8e": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU",
+        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-258ca4a3": "LU"
       },
       "fr": {
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon": "LU",
         "agent-de-securite-equans-switzerland-ebikon-4d6fcd": "LU",
         "agent-de-securite-equans-switzerland-ebikon": "LU",
-        "agent-de-securite-equans-switzerland-ebikon-3a0f8e": "LU"
+        "agent-de-securite-equans-switzerland-ebikon-3a0f8e": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU"
       },
       "de": {
         "sicherheitsmitarbeiter-in-equans-switzerland-ebikon": "LU",
-        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-auonh9": "LU"
+        "sicherheitsmitarbeiter-in-equans-switzerland-ebikon-auonh9": "LU",
+        "sicherheitsmitarbeiter-in-equans-ebikon-bcf84108": "LU"
       }
     }
   },

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { BORDER_WAIT_LOCALES, BORDER_WAIT_ROUTES, buildArchivePath, buildOggiPath } from '../build-plugins/borderWaitData';
+import { BORDER_WAIT_LOCALES, BORDER_WAIT_ROUTES, buildArchivePath, buildOggiPath, buildRootHubPath } from '../build-plugins/borderWaitData';
 import { generateBorderWaitPages, type BorderWaitCurrent } from '../build-plugins/borderWaitPagesPlugin';
 import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
-import { planTrafficPublication, renderTrafficPages } from '../scripts/publish-border-wait-html';
+import { planTrafficPublication, readTrafficManifest, renderTrafficPages, verifyCanonicals } from '../scripts/publish-border-wait-html';
 import {
-  BORDER_WAIT_EDGE_MANIFEST, borderWaitEdgeObjectPath, serveBorderWaitEdge,
+  BORDER_WAIT_EDGE_MANIFEST, borderWaitEdgeObjectPath, createAgentSearchHeadHandler, createArticlesApiBaseHeadHandler,
+  serveBorderWaitEdge,
 } from '../infra/cloudflare-worker/locale-router.js';
 
 const now = new Date('2026-12-28T15:01:00Z');
@@ -61,6 +62,57 @@ describe('incremental border-wait HTML', () => {
     expect(planTrafficPublication(commit, snapshotAt, {}, newer!.next, future.getTime())).toBeNull();
     expect(planTrafficPublication(commit, snapshotAt, {}, first!.next, future.getTime())).toBeNull();
     expect(planTrafficPublication(commit, snapshotAt, {}, null, now.getTime() + 3 * 60 * 60_000)).toBeNull();
+  });
+
+  it('publishes for the first time when the store has no manifest, and stops on one it cannot read', () => {
+    // `rclone cat` answers '' with exit 0 for a missing object and for an empty one.
+    const store = (listing: string | number, content = '') => (args: string[]) => {
+      if (args[0] === 'cat') return content;
+      if (typeof listing === 'number') throw Object.assign(new Error('rclone'), { status: listing });
+      return listing;
+    };
+    const read = (listing: string | number, content?: string) => readTrafficManifest(store(listing, content), ':s3:bucket');
+    expect(read('')).toBeNull();
+    expect(read('other.json\n')).toBeNull();
+    expect(read(3)).toBeNull();
+    expect(() => read(1)).toThrow('rclone');
+
+    const first = planTrafficPublication(commit, snapshotAt, { [todayPaths[0]]: 'one' }, read(''), now.getTime());
+    expect(first?.objects.size).toBe(1);
+    expect(read('current.json\n', JSON.stringify(first!.next))).toEqual(first!.next);
+    expect(() => read('current.json\n', '')).toThrow(SyntaxError);
+    expect(() => read('current.json\n', '{"schemaVersion":1')).toThrow(SyntaxError);
+    expect(() => read('current.json\n', '{"schemaVersion":2}')).toThrow('Invalid current traffic manifest');
+  });
+
+  it('recognizes the published pages behind the head tags of the Worker and the refused User-Agent', async () => {
+    const page = (pathname: string) => `<html><head><title>${pathname}</title></head><body>18 min</body></html>`;
+    const hubs = BORDER_WAIT_LOCALES.map(buildRootHubPath);
+    const { next } = planTrafficPublication(
+      commit, snapshotAt, Object.fromEntries(hubs.map((pathname) => [pathname, page(pathname)])), null, now.getTime(),
+    )!;
+    // The same handlers the Worker registers on `head`.
+    const throughWorker = (html: string) => {
+      let [first, last] = ['', ''];
+      const head = { prepend: (tag: string) => { first += tag; }, append: (tag: string) => { last += tag; } };
+      createArticlesApiBaseHeadHandler().element(head);
+      createAgentSearchHeadHandler().element(head);
+      expect(first && last).toBeTruthy();
+      return html.replace('<head>', `<head>${first}`).replace('</head>', `${last}</head>`);
+    };
+    const site = (body: (pathname: string) => string, servedCommit = commit) => vi.fn(async (input, init) => (
+      /^(?:node)?$/.test(new Headers(init?.headers).get('user-agent') ?? '')
+        ? new Response('Forbidden', { status: 403 })
+        : new Response(throughWorker(body(new URL(String(input)).pathname)), { headers: { 'X-Frontaliere-Traffic-Commit': servedCommit } })
+    )) as unknown as typeof fetch;
+    const wait = vi.fn(async () => {});
+
+    expect(await verifyCanonicals(next, { fetchImpl: site(page), wait })).toEqual(hubs);
+    expect(wait).not.toHaveBeenCalled();
+    const older = site((pathname) => page(pathname).replace('18 min', '5 min'));
+    await expect(verifyCanonicals(next, { fetchImpl: older, wait })).rejects.toThrow('verification failed');
+    await expect(verifyCanonicals(next, { fetchImpl: site(page, 'c'.repeat(40)), wait })).rejects.toThrow('verification failed');
+    expect(wait).toHaveBeenCalledTimes(8);
   });
 
   it('serves only a canonically listed page with a fresh manifest and fails open', async () => {

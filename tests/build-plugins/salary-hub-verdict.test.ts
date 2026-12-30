@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { compareNet, generatePageHtml, withholdingRates } from '@/build-plugins/salaryHubContent';
+import { compareNet, generatePageHtml, scenarioMetaTitle, withholdingRates } from '@/build-plugins/salaryHubContent';
 import { EVERGREEN_ARTICLES, progressionFigures } from '@/build-plugins/salaryHubArticles';
 import { buildTierGroupsForLocale } from '@/build-plugins/salaryHubIndex';
+import { TITLE_MAX_CHARS } from '@/build-plugins/shared/titleSuffix';
 import { italianPercent } from '@/build-plugins/shared/italianPercent';
 import { calculateSimulation } from '@/services/calculationService';
 import { generateAllScenarios, scenarioToInputs, type SalaryHubScenario } from '@/build-plugins/salaryHubScenarios';
@@ -221,5 +222,29 @@ describe('italianPercent', () => {
     [18, 'il', 'il 18,0 %'],
   ] as const)('%s con «%s» diventa «%s»', (value, preposition, expected) => {
     expect(italianPercent(value, preposition)).toBe(expected);
+  });
+});
+
+describe('titolo degli scenari', () => {
+  const scenarios = generateAllScenarios();
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('%s: a parole, unico per scenario e intero nei risultati di ricerca', (locale) => {
+    const titles = scenarios.map((scenario) => scenarioMetaTitle(scenario, locale));
+    expect(new Set(titles).size).toBe(scenarios.length);
+    for (const title of titles) {
+      expect(title.length, title).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+      expect(title).not.toMatch(/[≤>]|\b\d[cefK]\b|verh\./);
+    }
+  });
+
+  it('dice importo, regime e famiglia', () => {
+    const scenario: SalaryHubScenario = {
+      salary: 100_000, frontierType: 'OLD', maritalStatus: 'MARRIED', children: 2, distanceZone: 'WITHIN_20KM',
+    };
+    expect(scenarioMetaTitle(scenario, 'it')).toBe("Stipendio netto 100'000 CHF: vecchio frontaliere sposato, 2 figli");
+    expect(scenarioMetaTitle({ ...scenario, frontierType: 'NEW', maritalStatus: 'SINGLE', children: 0 }, 'de'))
+      .toBe("Nettolohn CHF 100'000: neuer Grenzgänger");
+    expect(scenarioMetaTitle({ ...scenario, frontierType: 'NEW', maritalStatus: 'SINGLE', children: 0, distanceZone: 'OVER_20KM' }, 'fr'))
+      .toBe("Salaire net CHF 100'000 : à plus de 20 km de la frontière");
   });
 });

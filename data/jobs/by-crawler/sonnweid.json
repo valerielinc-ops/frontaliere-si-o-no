@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sonnweid",
-  "assembledAt": "2026-12-29T10:29:47.882Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:31:39.968Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "sonnweid-1c414d3bb8dd",
@@ -34,7 +34,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-oder-betreuung-efz/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:34.087Z",
+      "crawledAt": "2026-12-30T10:31:24.163Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:29:34.087Z",
+      "validThrough": "2027-01-29T10:31:24.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-fuer-die-oase/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:33.601Z",
+      "crawledAt": "2026-12-30T10:31:23.610Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -191,7 +191,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:29:33.601Z",
+      "validThrough": "2027-01-29T10:31:23.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/dipl-pflegefachperson-hf/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:33.057Z",
+      "crawledAt": "2026-12-30T10:31:23.042Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -279,7 +279,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:29:33.057Z",
+      "validThrough": "2027-01-29T10:31:23.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/pflegefachperson-hf-als-stellvertretende-stationsleitung/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:32.537Z",
+      "crawledAt": "2026-12-30T10:31:22.477Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -365,7 +365,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:29:32.537Z",
+      "validThrough": "2027-03-08T10:31:22.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +374,7 @@
       "slugByLocale": {
         "it": "aiuto-di-cucina-pflegezentrum-sonnweid-wetzikon",
         "en": "kitchen-aid-pflegezentrum-sonnweid-wetzikon",
-        "de": "kuchenhilfe-sonnweid-wetzikon",
+        "de": "kuchenhilfe-pflegezentrum-sonnweid-wetzikon",
         "fr": "aide-a-la-cuisine-pflegezentrum-sonnweid-wetzikon"
       },
       "company": "Pflegezentrum Sonnweid",
@@ -399,7 +399,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/4242/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:29:32.030Z",
+      "crawledAt": "2026-12-30T10:31:21.868Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -418,6 +418,9 @@
       "applyUrl": "https://www.sonnweid.ch/karriere/job/4242/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kuchenhilfe-sonnweid-wetzikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kuchenhilfe-sonnweid-wetzikon"
@@ -425,13 +428,13 @@
         "en": [
           "kuchenhilfe-sonnweid-wetzikon"
         ],
+        "de": [
+          "kuchenhilfe-sonnweid-wetzikon"
+        ],
         "fr": [
           "kuchenhilfe-sonnweid-wetzikon"
         ]
       },
-      "previousSlugs": [
-        "kuchenhilfe-sonnweid-wetzikon"
-      ],
       "firstSeenAt": "2026-12-28T22:28:25.386Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
@@ -448,7 +451,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:29:32.030Z",
+      "validThrough": "2027-03-29T10:31:21.868Z",
       "validThroughSource": "last-observed-window"
     }
   ]

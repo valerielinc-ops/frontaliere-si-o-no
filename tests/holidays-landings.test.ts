@@ -243,7 +243,7 @@ describe('holidays landings — render smoke', () => {
 
   it('does not expose a null placeholder in the German editorial holiday copy', () => {
     const copy = SECTION_EDITORIAL['/tasse-e-pensione/festivita-ticino'].de.join(' ');
-    expect(copy).toContain('keine Ferientage');
+    expect(copy).toContain('Lange Wochenenden ohne Ferientag');
     expect(copy).not.toContain('null Ferientage');
   });
 });

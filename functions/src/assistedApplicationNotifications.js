@@ -51,6 +51,17 @@ import { makeMailerooRefOnSent } from './lib/mailerooRef.js';
 import { mintAutologinCode, resolveAutologinPolicy } from './lib/autologinCode.js';
 import { autologinDestination, isOwnRewritableHref, makeAuthenticatedUrl } from './lib/newsletterUrls.js';
 import { enrichAssistedApplicationOrders } from './assistedApplicationJobCard.js';
+import {
+  APPLICATION_CONCIERGE_CURRENCY,
+  APPLICATION_CONCIERGE_DURATION_DAYS,
+  APPLICATION_CONCIERGE_MAX_POSITIONS,
+  APPLICATION_CONCIERGE_PATHS,
+  APPLICATION_CONCIERGE_PRICE_EUR_CENTS,
+} from './applicationConciergeConstants.js';
+import {
+  applicationConciergeOfferAvailable,
+  assistedApplicationAfterSendIsEnabled,
+} from './assistedApplicationAfterSend.js';
 import { flowRefFor, isAutomationEnabledFor } from './assistedApplicationAutomation.js';
 import { REVIEW_TOKEN_TTL_MS, getReviewTokenSecret, mintReviewToken } from './assistedApplicationReviewToken.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from './assistedApplicationRetention.js';
@@ -270,6 +281,29 @@ export function buildAuthenticatedJobUrl(jobUrl, autologin = null) {
     utmMedium: 'email',
     preserveExistingUtmMedium: true,
   });
+}
+
+function buildAuthenticatedConciergeLandingUrl(locale, autologin = null) {
+  const safeLocale = Object.hasOwn(APPLICATION_CONCIERGE_PATHS, locale) ? locale : 'it';
+  const url = new URL(`${APPLICATION_CONCIERGE_PATHS[safeLocale]}/`, 'https://frontaliereticino.ch').toString();
+  if (!autologin?.email || !autologin?.autologinCode) return url;
+  return makeAuthenticatedUrl(url, autologin.email, {
+    autologinCode: autologin.autologinCode,
+    sessionGated: 'concierge service requires the recipient owner session',
+    utmSource: 'assisted_application',
+    utmMedium: 'email',
+    utmCampaign: 'after_send',
+  });
+}
+
+function applicationConciergePrice(locale) {
+  try {
+    return new Intl.NumberFormat(INTL_LOCALE[locale] || 'it-IT', {
+      style: 'currency', currency: APPLICATION_CONCIERGE_CURRENCY.toUpperCase(),
+    }).format(APPLICATION_CONCIERGE_PRICE_EUR_CENTS / 100);
+  } catch {
+    return `${(APPLICATION_CONCIERGE_PRICE_EUR_CENTS / 100).toFixed(2)} ${APPLICATION_CONCIERGE_CURRENCY.toUpperCase()}`;
+  }
 }
 
 /** Mint one recipient-scoped code for all internal links in one email. */
@@ -511,6 +545,9 @@ const COPY = {
     documentsCta: 'I tuoi documenti',
     submittedDocuments: 'Nella pagina della tua candidatura trovi i documenti preparati e inviati: puoi scaricarli e conservarli.',
     submittedContacts: "Nella stessa pagina, se li troviamo su fonti pubbliche, ti indichiamo anche le persone da contattare in azienda, con un messaggio pronto da copiare. Non scriviamo nulla a nome tuo a queste persone.",
+    afterSendOfferTitle: 'Per altre candidature',
+    afterSendOffer: 'Possiamo cercare e candidarci per te: fino a {servicePositions} candidature in {serviceDays} giorni, per {servicePrice}.',
+    afterSendOfferCta: 'Scopri il servizio',
     whatsappDocuments: 'La lettera e il CV per questa candidatura sono nella pagina della tua candidatura, tra i tuoi documenti.',
   },
   fr: {
@@ -597,6 +634,9 @@ const COPY = {
     documentsCta: 'Vos documents',
     submittedDocuments: 'Sur la page de votre candidature, vous retrouvez les documents préparés et envoyés : vous pouvez les télécharger et les conserver.',
     submittedContacts: "Sur la même page, si nous les trouvons sur des sources publiques, nous vous indiquons aussi les personnes à contacter dans l’entreprise, avec un message prêt à copier. Nous n’écrivons rien en votre nom à ces personnes.",
+    afterSendOfferTitle: 'Pour d’autres candidatures',
+    afterSendOffer: 'Nous pouvons chercher et postuler pour vous : jusqu’à {servicePositions} candidatures en {serviceDays} jours pour {servicePrice}.',
+    afterSendOfferCta: 'Découvrir le service',
     whatsappDocuments: 'La lettre et le CV pour cette candidature se trouvent sur la page de votre candidature, parmi vos documents.',
   },
   de: {
@@ -684,6 +724,9 @@ const COPY = {
     documentsCta: 'Deine Unterlagen',
     submittedDocuments: 'Auf der Seite deiner Bewerbung findest du die vorbereiteten und versendeten Unterlagen: Du kannst sie herunterladen und aufbewahren.',
     submittedContacts: 'Auf derselben Seite nennen wir dir, wenn wir sie auf öffentlichen Quellen finden, auch Personen im Unternehmen, die du kontaktieren kannst, mit einer Nachricht zum Kopieren. Wir schreiben diesen Personen nichts in deinem Namen.',
+    afterSendOfferTitle: 'Für weitere Bewerbungen',
+    afterSendOffer: 'Wir suchen und bewerben uns für dich: bis zu {servicePositions} Bewerbungen in {serviceDays} Tagen für {servicePrice}.',
+    afterSendOfferCta: 'Service ansehen',
     whatsappDocuments: 'Das Motivationsschreiben und der Lebenslauf für diese Bewerbung sind auf der Seite deiner Bewerbung, unter deinen Unterlagen.',
   },
   en: {
@@ -770,6 +813,9 @@ const COPY = {
     documentsCta: 'Your documents',
     submittedDocuments: "On your application page you'll find the documents prepared and sent: you can download and keep them.",
     submittedContacts: "On the same page, if we find them on public sources, we also name people you could contact at the company, with a ready-to-copy message. We write nothing to these people on your behalf.",
+    afterSendOfferTitle: 'For more applications',
+    afterSendOffer: 'We can search and apply for you: up to {servicePositions} applications in {serviceDays} days for {servicePrice}.',
+    afterSendOfferCta: 'Explore the service',
     whatsappDocuments: 'The cover letter and the CV for this application are on your application page, under your documents.',
   },
 };
@@ -839,6 +885,9 @@ const PAY_LATER_CUSTOMER_FR = {
   documentsCta: 'Tes documents',
   submittedDocuments: 'Sur la page de ta candidature, tu retrouves les documents préparés et envoyés : tu peux les télécharger et les conserver.',
   submittedContacts: "Sur la même page, si nous les trouvons sur des sources publiques, nous t’indiquons aussi les personnes à contacter dans l’entreprise, avec un message prêt à copier. Nous n’écrivons rien en ton nom à ces personnes.",
+  afterSendOfferTitle: 'Pour d’autres candidatures',
+  afterSendOffer: 'Nous pouvons chercher et postuler pour toi : jusqu’à {servicePositions} candidatures en {serviceDays} jours pour {servicePrice}.',
+  afterSendOfferCta: 'Découvrir le service',
   whatsappDocuments: 'La lettre et le CV pour cette candidature se trouvent sur la page de ta candidature, parmi tes documents.',
 };
 
@@ -1036,6 +1085,7 @@ export function buildCustomerEmail(kind, order, orderId, {
   autologin = null,
   contacts = false,
   chargeHeld = false,
+  afterSendOffer = false,
 } = {}) {
   const locale = resolveOrderLocale(order);
   const payLater = isPayLater(order);
@@ -1184,6 +1234,17 @@ export function buildCustomerEmail(kind, order, orderId, {
         htmlParts.push(paragraph(esc(copy.submittedContacts)));
         textParts.push(copy.submittedContacts);
       }
+    }
+    if (afterSendOffer && order?.submissionStatus === 'submitted' && order?.submissionChannel !== 'whatsapp') {
+      const serviceUrl = buildAuthenticatedConciergeLandingUrl(locale, autologin);
+      const line = fill(copy.afterSendOffer, {
+        ...vars,
+        servicePrice: applicationConciergePrice(locale),
+        serviceDays: APPLICATION_CONCIERGE_DURATION_DAYS,
+        servicePositions: APPLICATION_CONCIERGE_MAX_POSITIONS,
+      });
+      htmlParts.push(brandInfoCard(copy.afterSendOfferTitle, `${paragraph(esc(line))}${brandButton(serviceUrl, copy.afterSendOfferCta)}`));
+      textParts.push(`${line}\n${copy.afterSendOfferCta}: ${serviceUrl}`);
     }
     // With an active alias the employer writes to it and the inbound handler
     // forwards each message (assistedApplicationInbound.js): say so, so the
@@ -1929,7 +1990,9 @@ export async function handleAssistedApplicationOrderWritten(
   before,
   after,
   orderId,
-  { db, nowMs = Date.now(), checkCv = checkAssistedApplicationCv, contactsOn = contactsPageIsOn, automationEnabled = isAutomationEnabledFor, reviewSecret = getReviewTokenSecret, enrichJobCards = enrichAssistedApplicationOrders } = {},
+  { db, nowMs = Date.now(), checkCv = checkAssistedApplicationCv, contactsOn = contactsPageIsOn, automationEnabled = isAutomationEnabledFor,
+    reviewSecret = getReviewTokenSecret, enrichJobCards = enrichAssistedApplicationOrders,
+    afterSendFlagOn = assistedApplicationAfterSendIsEnabled, isConciergeOfferAvailable = applicationConciergeOfferAvailable } = {},
 ) {
   if (!after) return { ok: true, skipped: 'deleted' };
   const results = [];
@@ -1977,13 +2040,18 @@ export async function handleAssistedApplicationOrderWritten(
       const reviewUrl = await submittedReviewUrl({ db, orderId, order: after, nowMs, getSecret: reviewSecret });
       const withContacts = await contactsOn();
       const chargeHeld = isPayLater(after) ? await chargeIsHeldBySubmittedVia(db, orderId) : false;
+      const offerFlagOn = await afterSendFlagOn();
+      const afterSendOffer = Boolean(offerFlagOn && after.submissionChannel !== 'whatsapp'
+        && await isConciergeOfferAvailable({ db, order: after, nowMs }));
       results.push(await sendOrderNotification({
         db,
         orderId,
         key: NOTIFICATION_KEYS.customerSubmitted,
         build: async (order, { autologin } = {}) => {
           const [cardOrder] = await enrichJobCards([order]);
-          return buildCustomerEmail('submitted', cardOrder, orderId, { nowMs, reviewUrl, autologin, chargeHeld, contacts: withContacts });
+          return buildCustomerEmail('submitted', cardOrder, orderId, {
+            nowMs, reviewUrl, autologin, chargeHeld, contacts: withContacts, afterSendOffer,
+          });
         },
         // Recorded with the send: the receipt e-mail (customer_charged) is not sent when this one carried it.
         meta: (order, message) => (message?.chargeShown ? { chargeIncluded: true } : {}),

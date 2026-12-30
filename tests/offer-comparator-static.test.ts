@@ -2,9 +2,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
-import { DEFAULT_INPUTS } from '../constants';
-import { FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
-import { compareJob, type ComparedJob } from '../services/offerComparison';
+import type { ComparedJob } from '../services/offerComparison';
 import { formatInteger } from '../services/seo/simulationFaq';
 
 const route = '/compara-servizi/confronta-offerte-lavoro/';
@@ -19,6 +17,10 @@ async function expectOfferComparator(instant: string, tariffYear: 2026 | 2027) {
   vi.resetModules();
   const { BUILD_TARIFF_YEAR } = await import('../build-plugins/shared/buildTariffYear');
   const { staticPagesPlugin } = await import('../build-plugins/staticPagesPlugin');
+  // Read under the same clock as the page: the default health premium changes on 1 January.
+  const { DEFAULT_INPUTS } = await import('../constants');
+  const { FISCAL_EXAMPLES_FX } = await import('../services/fiscalExamples2026');
+  const { compareJob } = await import('../services/offerComparison');
   expect(BUILD_TARIFF_YEAR).toBe(tariffYear);
   const sitemap = readFileSync('public/sitemap-pages.xml', 'utf8');
   const source = sitemap.match(/<url>[\s\S]*?<\/url>/g)?.find(block => block.includes(`<loc>${canonical}</loc>`));

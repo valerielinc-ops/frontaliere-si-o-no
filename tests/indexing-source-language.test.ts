@@ -123,6 +123,8 @@ describe('a whole submitter run', () => {
       private_key: generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }),
     }));
     vi.stubEnv('GITHUB_STEP_SUMMARY', '');
+    // Before 05:00 Pacific the submitter keeps a top-up reserve: with it these runs would depend on the hour.
+    vi.stubEnv('INDEXING_API_TOPUP_RESERVE', '0');
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.stubGlobal('fetch', async (input: string | URL, init: RequestInit = {}) => {
       const url = String(input);

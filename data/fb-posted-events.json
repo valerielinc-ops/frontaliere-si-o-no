@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:9d9f135318fb4e179725b5d1f734f8b3",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:a70bb99f6cbf4377a521c537ecfbe7e6",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:10331483d9a941bb8b710a3f88ca9e8d",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
       "id": "myswitzerland:22f4e137bfc049b3836fe3fffeba56cb",
       "viaDigest": "weekend-digest-GR-2026-12-19",
       "postedAt": "2026-12-18T20:54:37.271Z"
@@ -5132,6 +5117,57 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
       "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:4a8bbeeeb5254d7db93a39f7aa177eea",
+      "url": "https://frontaliereticino.ch/eventi/berna/bern/",
+      "postId": "951226518080080_122135321907272498",
+      "postedAt": "2026-12-29T22:31:38.592Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-cinema",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
+      "copyCta": "Scopri i dettagli dell’appuntamento."
+    },
+    {
+      "id": "myswitzerland:53bf6820c5514fd5b8b2285c7a4dfc1c",
+      "url": "https://frontaliereticino.ch/eventi/zurigo/zurich/",
+      "postId": "951226518080080_122135321943272498",
+      "postedAt": "2026-12-29T22:31:45.778Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-cinema",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
+      "copyCta": "Scopri i dettagli dell’appuntamento."
+    },
+    {
+      "id": "myswitzerland:a0a0f4362a3c4966aebdcce486855ab7",
+      "url": "https://frontaliereticino.ch/eventi/neuchatel/neuchatel/",
+      "postId": "951226518080080_122135321985272498",
+      "postedAt": "2026-12-29T22:31:52.556Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-cinema",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
+      "copyCta": "Scopri i dettagli dell’appuntamento."
     }
   ]
 }

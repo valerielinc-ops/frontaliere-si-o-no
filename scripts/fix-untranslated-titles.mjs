@@ -28,7 +28,7 @@
  *   UNTRANSLATED_TITLE_FIX_FALLBACK_CONCURRENCY — cap used after Codex is
  *     absent or its per-run budget is spent (default 2).
  *   UNTRANSLATED_TITLE_FIX_REVIEW_MAX — Job-Room titles reviewed per process
- *     after the repair queue (default 600, 0 switches the review off).
+ *     after the repair queue (default 1200, 0 switches the review off).
  */
 
 import { createHash } from 'node:crypto';
@@ -108,7 +108,7 @@ export function isTitleFixBackedOff(entry, sourceTitle, nowMs = Date.now()) {
 }
 
 /**
- * Review of machine-translated Job-Room titles.
+ * Review of machine-translated titles.
  *
  * Argos fills a missing title first and the detectors above only see text left
  * in the source language. A wrong word in the right language is invisible to
@@ -120,12 +120,29 @@ export function isTitleFixBackedOff(entry, sourceTitle, nowMs = Date.now()) {
  * So Codex reads each of those titles once. The ledger records the text it
  * accepted (`result`): the slot returns to the review only if its source title
  * or its text changes, and a failed review follows the retry backoff above.
+ *
+ * The other crawlers share the defect: on 2026-12-30 a carpenter («Schreiner»)
+ * was live in Italian as «Carpenter». They have some 100,000 translated titles,
+ * too many to read, so the review takes the Italian ones of the cantons along
+ * the Italian border, about 2,100, every language in Ticino, 2,500 more
+ * («Idraulico» was «IDRAULATION» in English), and the sentences Argos invents
+ * from the European legislation it was trained on, in any canton and language.
  */
 export const TITLE_REVIEW_REASON = 'machine-title-review';
-const TITLE_REVIEW_MAX_DEFAULT = 600;
+// Sized on the 900 s of Codex the workflow gives this lane: the first run read
+// 600 titles in 426 s. Reviews that do not fit stay queued for the next run.
+const TITLE_REVIEW_MAX_DEFAULT = 1200;
 const TITLE_REVIEW_MAX_LIMIT = 3000;
 // Italian first: it is the language most visitors read.
 const TITLE_REVIEW_LOCALES = ['it', 'de', 'en', 'fr'];
+const ITALIAN_BORDER_CANTONS = new Set(['TI', 'GR', 'VS']);
+const INVENTED_TITLE_RE = /[①-⑳]|\bThe following (?:paragraph|article|point|text)s?\b|\bparagraphes? suivants?\b|\b(?:folgenden?|nachstehenden?) Absätze?\b|\bparagraf[oi] seguent[ei]\b|\bCommission (?:has|had|shall|considers|notes|a|doit|considère)\s|\bKommission (?:hat|ist|kann|vertritt)\s|\bCommissione (?:ha|può|ritiene)\s/u;
+
+function isTitleInReviewScope(job, locale, sourceTitle, title) {
+  if (job.companyKey === SECO_JOBROOM_KEY || INVENTED_TITLE_RE.test(title)) return true;
+  if (title === sourceTitle) return false;
+  return job.canton === 'TI' || (locale === 'it' && ITALIAN_BORDER_CANTONS.has(job.canton));
+}
 
 export function isTitleReviewed(entry, sourceTitle, title) {
   return entry?.rung === 'codex'
@@ -133,15 +150,17 @@ export function isTitleReviewed(entry, sourceTitle, title) {
     && entry.result === titleFixSourceHash(title);
 }
 
-/** Filled target slots of a Job-Room title that Codex has not read yet. */
+/** Filled target slots in the review's scope that Codex has not read yet. */
 export function titleReviewLocales(job, isReviewed) {
-  if (job?.companyKey !== SECO_JOBROOM_KEY) return [];
+  if (!job) return [];
   const sourceTitle = titleRepairSourceTitle(job);
   if (!sourceTitle || hasVocabularyJobTitle(job)) return [];
   const sourceLang = titleRepairSourceLang(job);
   return TITLE_REVIEW_LOCALES.filter((locale) => {
     const title = String(job.titleByLocale?.[locale] || '').trim();
-    return locale !== sourceLang && title !== '' && !isReviewed(locale, sourceTitle, title);
+    return locale !== sourceLang && title !== ''
+      && isTitleInReviewScope(job, locale, sourceTitle, title)
+      && !isReviewed(locale, sourceTitle, title);
   });
 }
 
@@ -561,7 +580,7 @@ async function main() {
   const reviewsNow = queue.filter(isReviewCandidate).length;
 
   console.log(`🔧 Fixing title repair candidates across ${files.length} slices (${queue.length - reviewsNow} slots)...`);
-  console.log(`   🔎 ${reviewsNow} of ${candidates.filter(isReviewCandidate).length} machine-translated Job-Room title slot(s) up for review.`);
+  console.log(`   🔎 ${reviewsNow} of ${candidates.filter(isReviewCandidate).length} machine-translated title slot(s) up for review.`);
   if (backedOff > 0) console.log(`   ⏸️  ${backedOff} slot(s) waiting for their retry backoff (already tried 2+ times on the same source title).`);
   if (DRY_RUN) console.log('   (DRY RUN — no files will be modified)\n');
 

@@ -118,7 +118,6 @@
       "sourceLang": "it",
       "crawledAt": "2026-12-29T10:52:34.301Z",
       "id": "pkb-private-bank-7b27f3102fe9",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-25T22:37:11.312Z",
       "category": "finance",
       "experienceLevel": "junior",
@@ -140,8 +139,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

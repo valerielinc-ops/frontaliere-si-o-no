@@ -197,10 +197,10 @@ async function readPublisherConsumedAttempt(jobs, source, publisher, get, getJob
   return parsePublisherConsumedAttempt(await getJobLog(direct.id), step, source, publisher, direct.id);
 }
 
-async function githubGet(path, maxBuffer) {
+async function githubGet(path, maxBuffer, flags = []) {
   try {
     const { stdout } = await exec('gh', ['api', '--hostname', 'github.com', '--method', 'GET',
-      `repos/${REPOSITORY}/actions/${path}`], { maxBuffer, timeout: 90_000 });
+      `repos/${REPOSITORY}/actions/${path}`, ...flags], { maxBuffer, timeout: 90_000 });
     return stdout;
   } catch {
     throw new Error('Authenticated GitHub read failed or exceeded its bounds');
@@ -218,7 +218,11 @@ function parseGitHubJson(bytes, reason) {
 const defaultGet = async (path) => parseGitHubJson(
   await githubGet(path, 4 * 1024 * 1024), 'Authenticated GitHub response is not valid JSON',
 );
-const defaultLog = (jobId) => githubGet(`jobs/${jobId}/logs`, 32 * 1024 * 1024);
+// gh >= 2.98 refuses a log with colour codes without the flag, older ones do not know it.
+const defaultLog = (jobId) => {
+  const read = (flags) => githubGet(`jobs/${jobId}/logs`, 32 * 1024 * 1024, flags);
+  return read(['--allow-escape-sequences']).catch(() => read([]));
+};
 
 export async function readEditorialCdnBuild() {
   const url = new URL(CDN);

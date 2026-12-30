@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mcm-group",
-  "assembledAt": "2026-12-28T22:33:26.047Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-30T10:36:25.872Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "mcm-group-4fe0aa72b3d1",
@@ -34,7 +34,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:14.004Z",
+      "crawledAt": "2026-12-30T10:36:13.689Z",
       "addressLocality": "Malans",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       "postalCode": "7208",
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:33:14.004Z",
+      "validThrough": "2027-02-08T10:36:13.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -107,7 +107,7 @@
       "companyDomain": "mcm-group.ch",
       "title": "Fachärztin / Facharzt Allgemeine Innere Medizin oder Praktische Ärztin / Praktischer Arzt",
       "titleByLocale": {
-        "it": "Specialista / Specialista Medicina Interna Generale o medico pratico / medico pratico",
+        "it": "Medica specialista / Medico specialista in medicina interna generale o Medica praticante / Medico praticante",
         "en": "Specialist / Specialist General Internal Medicine or Practical Doctor / Practical Doctor",
         "de": "Fachärztin / Facharzt Allgemeine Innere Medizin oder Praktische Ärztin / Praktischer Arzt",
         "fr": "Spécialiste / Spécialiste Général Médecine interne ou Médecin pratique / Médecin pratique"
@@ -124,7 +124,7 @@
       "url": "https://mcm-group.ch/jobs/hausarzt-hausaerztin",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:33:14.000Z",
+      "crawledAt": "2026-12-30T10:36:13.686Z",
       "addressLocality": "Bonaduz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -175,7 +175,7 @@
       "postalCode": "7402",
       "streetAddress": "Bonaduz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:33:14.000Z",
+      "validThrough": "2027-01-29T10:36:13.686Z",
       "validThroughSource": "last-observed-window"
     }
   ]

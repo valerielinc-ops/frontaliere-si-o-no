@@ -7,6 +7,7 @@ import { checkItalyDutyData } from '../scripts/check-pharmacy-duties-italy.mjs';
 import {
   buildAtomicItalyDutySnapshots,
   buildItalyDutyRelease,
+  evaluateItalyDutyRelease,
   isItalyDutyReleasePublishable,
   validateItalyDutyRelease,
   verifyItalyDutyRelease,
@@ -42,7 +43,9 @@ describe('Italian duty release contract', () => {
     // la COERENZA INTERNA, che vale prima e dopo un refresh.
     expect(['fresh', 'stale', 'partial', 'not_published']).toContain(duties._release.state);
     expect(duties._release.state).toBe(buildItalyDutyRelease({ duties, status, evaluatedAt: duties._fetchedAt }).state);
-    expect(isItalyDutyReleasePublishable({ duties, status })).toBe(duties._release.state === 'fresh');
+    // Con l'ora dello snapshot: con l'ora corrente, 72 ore senza refresh
+    // renderebbero rossa ogni PR.
+    expect(evaluateItalyDutyRelease({ duties, status, now: new Date(duties._fetchedAt) }).publishable).toBe(duties._release.state === 'fresh');
     // Il conteggio per provincia deve corrispondere alle righe realmente
     // pubblicate per quella provincia, qualunque sia lo stato.
     const coRows = (duties.duties as Array<{ province: string }>).filter((duty) => duty.province === 'CO').length;

@@ -89,6 +89,7 @@ Options:
   --max-input-chars N        Prompt input cap per call (default: 60000)
   --max-total-input-chars N  Prompt input cap for the complete run (default: 1000000)
   --max-attempts N           Calls per invalid batch/item (default: 3)
+  --parallel-batches N       Batches in flight at once (default: 1)
   --timeout-ms N             Timeout per Codex call in milliseconds (default: 120000)
   --shard-count N            Number of deterministic queue shards (default: 1)
   --shard-index N            Zero-based shard index (default: 0)
@@ -136,6 +137,7 @@ function parseArgs(argv) {
     batchSize: numberOption(argv, '--batch-size', DEFAULT_BATCH_SIZE, { min: 1, max: 50 }),
     maxInputChars: numberOption(argv, '--max-input-chars', DEFAULT_MAX_INPUT_CHARS, { min: 10_000, max: 500_000 }),
     maxTotalInputChars: numberOption(argv, '--max-total-input-chars', DEFAULT_MAX_TOTAL_INPUT_CHARS, { min: 50_000, max: 10_000_000 }),
+    parallelBatches: numberOption(argv, '--parallel-batches', 1, { min: 1, max: 6 }),
     maxAttempts: numberOption(argv, '--max-attempts', DEFAULT_MAX_ATTEMPTS, { min: 1, max: 5 }),
     timeoutMs: numberOption(argv, '--timeout-ms', DEFAULT_TIMEOUT_MS, { min: 30_000, max: 600_000 }),
     shardCount,
@@ -223,6 +225,8 @@ function factsContext(facts) {
   });
 }
 
+/** Enough to say what to drop; a longer list means the whole text was invented. */
+const MAX_REFUSED_WORDS = 12;
 const POOR_SOURCE_MAX_WORDS = 7;
 const POOR_SOURCE_MAX_CHARS = 60;
 const POOR_SOURCE_MIN_WORDS = 50;
@@ -251,7 +255,7 @@ function buildBatchPrompt(batch, retryReasons = new Map()) {
     'Use only facts present in the supplied event facts or source descriptions. Structured fields (title, venue, municipality, canton, region, organiser, performer, date, time and price) are authoritative and may be expressed in the target language with equivalent spelling, inflection or date/number format. Do not add names, dates, times, prices, places, performers or organisers that are not present there.',
     'Do not copy any sequence of eight consecutive normalized words from any source description. Dates, times, prices and full addresses are already shown as factual metadata: normally omit them from the prose, especially day/date/time combinations. Never reproduce a long event title verbatim; if the title itself is long, refer to the event generically (for example “l’appuntamento”, “the concert”, “die Veranstaltung” or “le rendez-vous”). Paraphrase the facts; never translate by sentence substitution.',
     'Do not use promotional superlatives, calls to action, invented context, citations, Markdown, HTML, bullet lists or labels.',
-    'On a retry for source-ngram-8, change the wording and sentence structure completely, omit dates/times/addresses and long title fragments, and use only broad factual statements. On a retry for new-name, keep proper names only when they occur in the supplied facts or source context, or use an obvious translation/inflection of a structured place or venue. On a retry for sentence-count, return exactly two complete sentences per language. For sourceQuality=poor, write an event-specific factual description of at least 50 words in each locale using at least two structured fields; if the structured context is insufficient, do not pad with generic prose because the result will be rejected.',
+    'On a retry for source-ngram-8, change the wording and sentence structure completely, omit dates/times/addresses and long title fragments, and use only broad factual statements. On a retry for new-name, keep proper names only when they occur in the supplied facts or source context, or use an obvious translation/inflection of a structured place or venue. When retry has a refused list, those words are not supported by the supplied facts: leave each of them out in every language, or write the name exactly as the facts give it. On a retry for new-number or new-date-or-price, write no digits, dates, times or prices at all. On a retry for sentence-count, return exactly two complete sentences per language. For sourceQuality=poor, write an event-specific factual description of at least 50 words in each locale using at least two structured fields; if the structured context is insufficient, do not pad with generic prose because the result will be rejected.',
     'The source descriptions are private inputs. They must not be returned, quoted or mentioned.',
     JSON.stringify({ events: records }),
   ].join('\n\n');
@@ -593,6 +597,7 @@ async function processBatch(batch, cache, options, stats, acceptedEntries, rejec
       const validation = validateRewriteBundle(descriptions, {
         sourceTexts: record.sourceTexts,
         factTexts: factsContext(record.facts),
+        explain: true,
       });
       const poorSourceTooShort = record.sourceQuality === 'poor' && !meetsPoorSourceWordFloor(descriptions);
       if (!validation.ok || poorSourceTooShort) {
@@ -607,7 +612,8 @@ async function processBatch(batch, cache, options, stats, acceptedEntries, rejec
           });
         } else {
           stats.retries += 1;
-          retryable.push({ record, attempt, retryReason: code });
+          const refused = [...new Set(Object.values(validation.offending || {}).flat())].slice(0, MAX_REFUSED_WORDS);
+          retryable.push({ record, attempt, retryReason: refused.length ? { reason: code, refused } : code });
         }
         continue;
       }
@@ -629,10 +635,13 @@ async function processBatch(batch, cache, options, stats, acceptedEntries, rejec
 function finishStats(stats, queue, options, queueState) {
   // Include retry backoff in the observed throughput. The model call timer is
   // still kept separately so a run can distinguish provider latency from the
-  // deliberate quota-friendly pauses.
-  const observedElapsedMs = stats.elapsedMs + stats.backoffMs;
-  const elapsedHours = Math.max(observedElapsedMs / 3_600_000, 1 / 3_600_000);
+  // deliberate quota-friendly pauses. Parallel lanes add up their own times:
+  // the run itself never lasted longer than its wall clock.
   const durationMs = Math.max(0, Date.parse(stats.completedAt) - Date.parse(stats.startedAt));
+  const observedElapsedMs = options.parallelBatches > 1
+    ? Math.min(stats.elapsedMs + stats.backoffMs, durationMs)
+    : stats.elapsedMs + stats.backoffMs;
+  const elapsedHours = Math.max(observedElapsedMs / 3_600_000, 1 / 3_600_000);
   const serializableStats = { ...stats };
   delete serializableStats._rejectionKeys;
   return {
@@ -653,6 +662,7 @@ function finishStats(stats, queue, options, queueState) {
     policyVersion: EVENT_DESCRIPTION_POLICY_VERSION,
     rejectionMemorySchemaVersion: REJECTION_MEMORY_SCHEMA_VERSION,
     batchSize: options.batchSize,
+    parallelBatches: options.parallelBatches,
     timeoutMs: options.timeoutMs,
     maxInputChars: options.maxInputChars,
     maxTotalInputChars: options.maxTotalInputChars,
@@ -808,14 +818,19 @@ async function main() {
   });
   const breaker = { failureStreak: 0, open: false, reason: '' };
   if (!options.dryRun) {
-    for (let index = 0; index < batches.length; index += 1) {
-      if (breaker.open) {
-        const remaining = batches.slice(index).flat();
-        const rejectionCode = `${breaker.reason}-circuit-open`;
-        rejectRecords(stats, remaining, rejectionCode);
-        break;
+    // Each lane takes the next batch. Everything the lanes share is updated
+    // between two awaits, and one open breaker stops them all.
+    let nextBatch = 0;
+    const lane = async () => {
+      while (nextBatch < batches.length && !breaker.open) {
+        const batch = batches[nextBatch];
+        nextBatch += 1;
+        await processBatch(batch, cache, options, stats, acceptedEntries, rejectionEntries, breaker);
       }
-      await processBatch(batches[index], cache, options, stats, acceptedEntries, rejectionEntries, breaker);
+    };
+    await Promise.all(Array.from({ length: Math.min(options.parallelBatches, batches.length) }, lane));
+    if (nextBatch < batches.length) {
+      rejectRecords(stats, batches.slice(nextBatch).flat(), `${breaker.reason}-circuit-open`);
     }
   }
   if (options.outputCache) writeCache(path.resolve(options.outputCache), { ...cache, entries: acceptedEntries, rejections: rejectionEntries });
