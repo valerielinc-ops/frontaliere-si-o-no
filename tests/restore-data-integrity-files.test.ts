@@ -83,6 +83,20 @@ describe('data-integrity conflict recovery', () => {
     ]);
   });
 
+  it('restores the events index together with its parts at BEFORE', () => {
+    const restored: string[] = [];
+    const exec = (_command: string, args: string[]) => {
+      if (args[0] === 'ls-tree') {
+        expect(args).toEqual(['ls-tree', '--name-only', 'before-sha', '--', 'data/events-parti/']);
+        return 'data/events-parti/archivio-2026.json\ndata/events-parti/attuali-fonte.json\n';
+      }
+      if (args[0] === 'checkout') restored.push(args.at(-1) as string);
+      return '';
+    };
+    restoreDataIntegrityFiles({ before: 'before-sha', violationsText: JSON.stringify([{ file: 'data/events.json' }]), exec });
+    expect(restored).toEqual(['data/events.json', 'data/events-parti/archivio-2026.json', 'data/events-parti/attuali-fonte.json']);
+  });
+
   it('does not invent a missing historical counterpart', () => {
     const calls: string[][] = [];
     const exec = (_command: string, args: string[]) => {

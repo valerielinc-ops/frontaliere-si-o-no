@@ -45,6 +45,7 @@ import {
   pairedExpiredSlicePath,
 } from '../lib/crawler-slice-integrity.mjs';
 import { expiredSliceKeyOf, expiredSliceNamesForKey } from '../lib/expired-slice-names.mjs';
+import { EVENTS_DATASET_FILE, EVENTS_PARTS_DIR, measureEventsDataset } from '../lib/events-dataset-split.mjs';
 
 // Path-glob dei file-dati protetti. I file che cambiano size legittimamente
 // (snapshot rigenerati, cache volatili) restano coperti: la soglia size+pct li
@@ -161,6 +162,44 @@ function expiredArchiveRawAt(ref, expiredFile) {
   return JSON.stringify(rows);
 }
 
+/** Indice degli eventi e parti nominate dall'indice, o null se a quel ref non c'è. */
+function eventsDatasetAt(ref) {
+  const raw = blobAt(ref, EVENTS_DATASET_FILE);
+  return raw === null ? null : measureEventsDataset(raw, (part) => blobAt(ref, `data/${part}`));
+}
+
+/**
+ * data/events.json e le sue parti sono UN dataset: il singolo file cala senza
+ * perdere niente quando il dataset si divide (2026-12-30, 67 MB -> 0,6 MB: il
+ * guard ha annullato la divisione) o quando gli eventi finiti passano
+ * dall'agenda di una fonte all'archivio. Ripristinare una parte sola, poi,
+ * lascia l'indice con un conteggio sbagliato e nessuno legge più gli eventi.
+ * Qui contano il totale e il fatto che il dataset si legga ancora; la
+ * violazione è sempre sull'indice, e il restore riporta anche le parti.
+ */
+function eventsDatasetViolation(beforeSha, afterSha) {
+  const previous = eventsDatasetAt(beforeSha);
+  const next = eventsDatasetAt(afterSha);
+  if (previous === null) return null; // creato da questo push
+  if (next === null) {
+    return { file: EVENTS_DATASET_FILE, prevBytes: previous.bytes, newBytes: 0, shrinkPct: 100, reason: 'the events index was deleted' };
+  }
+  const truncated = isCatastrophicAccumulatorShrink(previous.bytes, next.bytes);
+  // Un dataset già rotto prima del push non è colpa del push: ripristinarlo
+  // non lo aggiusterebbe.
+  const broken = previous.broken === null ? next.broken : null;
+  if (!truncated && broken === null) return null;
+  return {
+    file: EVENTS_DATASET_FILE,
+    prevBytes: previous.bytes,
+    newBytes: next.bytes,
+    shrinkPct: Math.round(accumulatorShrinkPct(previous.bytes, next.bytes) * 10) / 10,
+    ...(broken === null ? {} : { reason: broken }),
+  };
+}
+
+const isEventsDatasetFile = (file) => file === EVENTS_DATASET_FILE || file.startsWith(`${EVENTS_PARTS_DIR}/`);
+
 export function main() {
   const args = process.argv.slice(2);
   const failClosed = args.includes('--fail-closed');
@@ -221,6 +260,11 @@ export function main() {
     : jobStatsHistoryManifestCurrentDate(manifestRaw, { notAfterDate: currentZurichDate() });
   const currentDate = compactionCurrentDate || new Date().toISOString().slice(0, 10);
   const violations = [];
+  if (changed.some(isEventsDatasetFile)) {
+    const violation = eventsDatasetViolation(beforeSha, afterSha);
+    if (violation) violations.push(violation);
+    changed = changed.filter((file) => !isEventsDatasetFile(file));
+  }
   for (const file of changed) {
     const prevBytes = sizeAt(beforeSha, file);
     const newBytes = sizeAt(afterSha, file);
