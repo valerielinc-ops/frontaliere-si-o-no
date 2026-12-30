@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:22f4e137bfc049b3836fe3fffeba56cb",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:5362c96a6c944b20858831df93bdc3fa",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:b644bc2e0f2d419ca6042accebb11128",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
       "id": "myswitzerland:28cbaaaed0d046309b954440ff3f8b13",
       "viaDigest": "weekend-digest-GR-2026-12-19",
       "postedAt": "2026-12-18T20:54:37.271Z"
@@ -5157,6 +5142,57 @@
       "url": "https://frontaliereticino.ch/eventi/neuchatel/neuchatel/",
       "postId": "951226518080080_122135321985272498",
       "postedAt": "2026-12-29T22:31:52.556Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-cinema",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
+      "copyCta": "Scopri i dettagli dell’appuntamento."
+    },
+    {
+      "id": "schwyz-agenda:7791946",
+      "url": "https://frontaliereticino.ch/eventi/svitto/schwyz/",
+      "postId": "951226518080080_122135412687272498",
+      "postedAt": "2026-12-30T16:40:46.387Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:a3777b143b234495bd9c86d52585dddf",
+      "url": "https://frontaliereticino.ch/eventi/svitto/schwyz/",
+      "postId": "951226518080080_122135412717272498",
+      "postedAt": "2026-12-30T16:40:51.316Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:e1e492dc171245caa27f120ae375d6c8",
+      "url": "https://frontaliereticino.ch/eventi/lucerna/luzern/",
+      "postId": "951226518080080_122135412759272498",
+      "postedAt": "2026-12-30T16:40:58.529Z",
       "copyMode": "codex",
       "copySlot": "event",
       "copyPromptVersion": "frontaliere-social-copy-v5",
