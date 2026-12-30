@@ -530,13 +530,7 @@ describe('corpus account pause switch', () => {
           const currentConditionInput = isDetachedVitestGate
             ? String(currentStep.if ?? '').replace(/\s*&&\s*steps\.corpus\.outcome\s*==\s*'success'/u, '')
             : currentStep.if;
-          const currentCondition = normalizeIfWhenPauseIsFalse(currentConditionInput)
-            // The publisher now verifies the private marker before receipts;
-            // this step replaced the old shard-heartbeat proof by design.
-            .replaceAll(
-              'steps.require-excluded-articolisvizzera-marker.outcome',
-              'steps.require-excluded-articolisvizzera-heartbeat.outcome',
-            );
+          const currentCondition = normalizeIfWhenPauseIsFalse(currentConditionInput);
           const expectedCondition = relativePath === '.github/workflows/loop-l0-data-truth.yml'
             && L0_PUBLIC_EVIDENCE_ALWAYS_STEPS.has(`${jobId}/${key}`)
             ? 'always()'
