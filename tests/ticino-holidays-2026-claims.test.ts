@@ -93,13 +93,15 @@ describe('Ticino holiday pay pages', () => {
   it.each(['2026-12-30', '2027-01-02', '2027-01-05'])('emits the same 2027 dates as the main calendar on %s', async (date) => {
     vi.useFakeTimers({ toFake: ['Date'] });
     try {
-      vi.setSystemTime(new Date(`${date}T12:00:00Z`));
+      const now = new Date(`${date}T00:00:00.000Z`);
+      vi.setSystemTime(now);
       const focusYear = holidayFocusYear(new Date());
       expect(focusYear).toBe(2027);
       const paths = Object.values(TICINO_HOLIDAYS_EDITORIAL_PATHS);
       const pages = await emitStaticPages(TICINO_HOLIDAYS_EDITORIAL_PATHS.it, paths);
       for (const locale of ['it', ...LOCALES] as const) {
-        const seo = buildTicinoHolidaySeoEntry(locale);
+        const seo = buildTicinoHolidaySeoEntry(locale, now);
+        expect(seo.structuredData[0]).toMatchObject({ dateModified: now.toISOString() });
         expect(seo.canonicalPath).toBe(TICINO_HOLIDAYS_EDITORIAL_PATHS[locale]);
         const dom = new JSDOM(pages[seo.canonicalPath]);
         const document = dom.window.document;
@@ -115,6 +117,7 @@ describe('Ticino holiday pay pages', () => {
         expect(body.querySelector('h1')?.textContent).toBe(seo.h1);
         expect(description).toBe(seo.description);
         expect(article?.datePublished).toBe('2026-01-01T00:00:00+01:00');
+        expect(article?.dateModified).toBe(now.toISOString());
         expect(faq?.mainEntity).toHaveLength(questions('holidays').length);
         const paragraphText = Array.from(body.querySelectorAll('p'), (paragraph) => paragraph.textContent ?? '');
         const calendar = buildTicinoHolidaysEditorial(focusYear, locale);
@@ -130,7 +133,10 @@ describe('Ticino holiday pay pages', () => {
 
         const faqTerms = Array.from(body.querySelectorAll('dt'), (term) => term.textContent);
         for (const question of faq.mainEntity as Question[]) expect(faqTerms).toContain(question.name);
-        expect(document.title + description + body.textContent + JSON.stringify([article?.headline, article?.description, itemList, faq])).not.toContain('2026');
+        const content = body.cloneNode(true) as HTMLElement;
+        // The visible build date records provenance independently of the calendar year.
+        content.querySelector('time[itemprop="dateModified"]')?.remove();
+        expect(document.title + description + content.textContent + JSON.stringify([article?.headline, article?.description, itemList, faq])).not.toContain('2026');
         expect(document.title.length).toBeLessThanOrEqual(66);
         expect(description.length).toBeGreaterThanOrEqual(120);
         expect(description.length).toBeLessThanOrEqual(150);

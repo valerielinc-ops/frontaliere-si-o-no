@@ -41,6 +41,7 @@ export function buildTicinoHolidaySeoEntry(locale: Locale, now = new Date()) {
         inLanguage: locale,
         author: { '@id': 'https://frontaliereticino.ch/#organization' },
         datePublished: '2026-01-01T00:00:00+01:00',
+        dateModified: now.toISOString(),
         keywords,
         speakable: SPEAKABLE,
       },
