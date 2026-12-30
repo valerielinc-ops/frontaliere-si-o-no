@@ -369,6 +369,24 @@ describe('meaning check in the article loop', () => {
     expectDiscovery(result.script, keyword ?? edited.hooks[0], keyword ? 'gsc' : 'domanda');
   });
 
+  it('a query two answers in a row cannot fit in the question gives way to the question, with no further call', async () => {
+    const edited = structuredClone(model);
+    edited.hooks = ['Chi può perdere il bonus bici?', 'Bonus bici da 450 franchi: hai tempo fino al 31 ottobre?', 'Bonus bici dopo il 31 ottobre: perdi 450 franchi?'];
+    edited.hookChoice = 0;
+    edited.scenes[0].show.title = 'Il bonus che scade';
+    edited.scenes.find((scene: any) => scene.type === 'steps').say = 'Se vivi fuori da Valdombra, devi lavorare in Comune almeno 8 mesi all’anno. Poi presenta la domanda.';
+    edited.scenes.at(-1).say = 'Mandalo a chi cerca il bonus bici. Trovi tutti i requisiti sul sito.';
+    edited.scenes.at(-1).show.question = 'Mandalo a chi cerca il bonus bici';
+    edited.hashtags = ['Valdombra', 'bonusbici'];
+    const logs: string[] = [];
+    const generate = vi.fn(async () => JSON.stringify(edited));
+    const result = await run(fakeReviewer(source).verify, generate, { topSearchQuery: async () => 'contributo bicicletta comune', log: (line: string) => logs.push(line) });
+    expect(generate).toHaveBeenCalledTimes(2); // the first answer may still be corrected towards the query
+    expectDiscovery(result.script, edited.hooks[0], 'domanda');
+    expect(logs.some((line) => line.includes('la query non entra nella domanda'))).toBe(true);
+    expect(logs.join('\n')).not.toContain('contributo bicicletta comune'); // a search query is never printed
+  });
+
   it('a script whose every claim is supported passes, with the verdicts kept for the record', async () => {
     const reviewer = fakeReviewer(source);
     const result = await run(reviewer.verify);
@@ -557,6 +575,30 @@ describe('article selection, correction rounds and fall-through', () => {
     const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify });
     expect(calls).toEqual(['alfa', 'alfa', 'alfa', 'alfa', 'beta']);
     expect(result.pick.slug).toBe('beta');
+  });
+
+  it('gives two more corrections to an article with one error left that each answer changes', async () => {
+    const inventedAs = (value: number) => invented.replaceAll('77', String(value));
+    const answers = [inventedAs(71), inventedAs(72), inventedAs(73), inventedAs(74), inventedAs(75), raw];
+    const generate = vi.fn(async () => answers.shift()!);
+    const result = await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, generate, verify });
+    expect(result.pick.slug).toBe('alfa');
+    expect(generate).toHaveBeenCalledTimes(6);
+    // and never more than two
+    let value = 60;
+    const calls: string[] = [];
+    await buildArticleScript({ candidates, recent: new Set(), day: '2026-12-16', fetchSource, verify,
+      generate: async (_m: unknown, meta: { slug: string }) => { calls.push(meta.slug); value += 1; return meta.slug === 'alfa' ? inventedAs(value) : raw; } });
+    expect(calls).toEqual([...Array(6).fill('alfa'), 'beta']);
+    // the ceiling of model calls does not move: with four left at most one more round starts, and none below
+    calls.length = 0;
+    const tight = { candidates: candidates.slice(0, 1), recent: new Set(), day: '2026-12-16', fetchSource, verify,
+      generate: async (_m: unknown, meta: { slug: string }) => { calls.push(meta.slug); value += 1; return inventedAs(value); } };
+    await buildArticleScript({ ...tight, maxModelCalls: 8 }).catch((e) => e);
+    expect(calls).toHaveLength(5);
+    calls.length = 0;
+    await buildArticleScript({ ...tight, maxModelCalls: 7 }).catch((e) => e);
+    expect(calls).toHaveLength(4);
   });
 
   it('stops after 3 articles and raises an error: nothing unverified is ever returned', async () => {
@@ -1175,6 +1217,20 @@ describe('discovery rules repaired in code', () => {
     expect(repairDiscovery(asking, 'domanda')[1]).toMatchObject({ say: 'Mandalo a chi cerca il bonus.', show: { question: 'Mandalo a un collega' } });
     const long = [scenes[0], { type: 'outro', say: `${'parola '.repeat(46)}fine.`, show: {} }];
     expect(repairDiscovery(long, 'domanda')[1].say.split(' ').length).toBeLessThanOrEqual(48);
+  });
+
+  it('shows the spoken question on the first card when the card misses the keyword the voice says', () => {
+    const hook = (say: string, title: string) => [{ type: 'hook', say, show: { kicker: 'LPP', title } }, scenes[1]];
+    const title = (...args: unknown[]) => (repairDiscovery as (...a: unknown[]) => any[])(...args)[0].show.title;
+    // no query: the question is the keyword
+    expect(title(hook('Puoi usare il fondo pensione?', 'Fondo pensione: che cosa cambia'), 'mito')).toBe('Puoi usare il fondo pensione?');
+    // a query the voice says and the card does not
+    expect(title(hook('Quanto vale il bonus bici?', 'Quanto vale davvero?'), 'mito', 'bonus bici')).toBe('Quanto vale il bonus bici?');
+    // left alone: the card already has it (a figure grouped on the card, plain for the voice); the voice misses it; no room
+    expect(title(hook('Paghi 20000 franchi se vendi?', 'Paghi 20.000 franchi se vendi?'), 'mito')).toBe('Paghi 20.000 franchi se vendi?');
+    expect(title(hook('Quanto vale il bonus?', 'Quanto vale?'), 'mito', 'bonus bici')).toBe('Quanto vale?');
+    const long = `Quanto costa ${'davvero '.repeat(8)}la casa?`;
+    expect(title(hook(long, 'Quanto costa?'), 'mito')).toBe('Quanto costa?');
   });
 
   it('keeps a quiz, a closing card that already sends the video on and a last scene that is not an outro', () => {

@@ -53,6 +53,10 @@ export const ARTICLE_PROMPT_PATH = path.join(__dirname, 'social-explainer-articl
 
 export const MAX_ARTICLES = 3;
 export const MAX_CORRECTION_ROUNDS = 3;
+/** More rounds, after the ordinary ones, for a script that is almost there and still improving (see writeScriptForArticle). */
+export const NEAR_MISS_ROUNDS = 2;
+/** Calls a near-miss round must find left: its own two, and the two of a rewrite for the measured duration. */
+const NEAR_MISS_CALLS_LEFT = 4;
 /** A reviewer reply that is not valid JSON is asked for once more, then the video is not produced. */
 export const MAX_REVIEW_RETRIES = 1;
 /**
@@ -534,14 +538,20 @@ function closingSay(say) {
 
 /**
  * The discovery rules a program can satisfy on its own: the free models fail them round after round.
- * Quiz fields leave a hook that is not a quiz; a closing card without «Mandalo a» gets the fixed one.
+ * Quiz fields leave a hook that is not a quiz; a first card without the keyword the voice says shows the spoken
+ * question; a closing card without «Mandalo a» gets the fixed one.
  * A scene of another type is left as it is, so the structure check still names the real problem.
  */
-export function repairDiscovery(scenes, hookFamily) {
+export function repairDiscovery(scenes, hookFamily, keyword = null) {
   return scenes.map((scene, i) => {
-    if (i === 0 && scene.type === 'hook' && hookFamily !== 'quiz') {
-      const { options, wrong, ...show } = scene.show ?? {};
-      return { ...scene, show };
+    if (i === 0 && scene.type === 'hook') {
+      const { options, wrong, ...rest } = scene.show ?? {};
+      const show = hookFamily === 'quiz' ? scene.show ?? {} : rest;
+      const question = spokenSentences(scene.say)[0] ?? '';
+      const wanted = keyword ?? question;
+      const missing = holdsKeyword(question, wanted) && !holdsKeyword(show.title, wanted);
+      const title = tidyForDisplay(question);
+      return { ...scene, show: missing && [...title].length <= KIT_LIMITS['hook.title'] ? { ...show, title } : show };
     }
     if (i === scenes.length - 1 && scene.type === 'outro') {
       const invites = /^mandalo a\s/iu.test(scene.show?.question ?? '');
@@ -552,15 +562,25 @@ export function repairDiscovery(scenes, hookFamily) {
   });
 }
 
+const KEYWORD_ERROR = 'scena 1: la parola chiave deve comparire nella prima frase e sul titolo iniziale';
+
+/** The voice says «20000 franchi» and the card shows «20.000 franchi»: the same keyword. */
+const keywordForm = (value) => foldText(stripThousandsSeparators(String(value ?? ''))).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+function holdsKeyword(value, keyword) {
+  const wanted = keywordForm(keyword);
+  return wanted !== '' && ` ${keywordForm(value)} `.includes(` ${wanted} `);
+}
+
 function checkDiscovery(script) {
   const errors = [];
   const hook = script.scenes[0];
   const firstSentence = spokenSentences(hook?.say)[0] ?? '';
-  const normalize = (s) => foldText(String(s ?? '')).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const keyword = normalize(script.searchKeyword);
-  const contains = (value) => ` ${normalize(value)} `.includes(` ${keyword} `);
-  if (!keyword || !contains(firstSentence) || !contains(hook?.show?.title)) {
-    errors.push('scena 1: la parola chiave deve comparire nella prima frase e sul titolo iniziale');
+  const spoken = holdsKeyword(firstSentence, script.searchKeyword);
+  if (!spoken || !holdsKeyword(hook?.show?.title, script.searchKeyword)) {
+    const room = KIT_LIMITS['hook.title'];
+    const length = [...tidyForDisplay(firstSentence)].length;
+    errors.push(`${KEYWORD_ERROR}${spoken && length > room ? ` (la domanda ha ${length} caratteri e il titolo ne contiene ${room}: accorciala)` : ''}`);
   }
   if (!firstSentence.endsWith('?') || script.scenes.reduce((n, scene) => n + (String(scene.say).match(/\?/gu) ?? []).length, 0) !== 1) {
     errors.push('serve una sola domanda nel parlato, nella prima frase del gancio');
@@ -692,7 +712,11 @@ export async function reviewMeaning({ wordRange = null, script, source, hooks, h
 
 /**
  * Write and validate the script of ONE article: first draft plus up to
- * `maxCorrections` corrections. Never throws for a rejected script.
+ * `maxCorrections` corrections, and `nearMissRounds` more while at most MAX_PATCH_SCENES errors are left
+ * and each answer changes them, within the same ceiling of model calls. Never throws for a rejected script.
+ *
+ * A Search Console query that two answers in a row could not fit in the spoken question (`search.keyword`) gives way
+ * to the question itself, as a query too long for the hook already does; `search` is changed for the rest of the run.
  *
  * A correction asks for the WHOLE script again only when the errors are about the script as a whole or about more than
  * MAX_PATCH_SCENES scenes; otherwise the model is asked for just those scenes, which is faster and cannot break the
@@ -700,7 +724,7 @@ export async function reviewMeaning({ wordRange = null, script, source, hooks, h
  *
  * @returns {Promise<{ ok: true, script: object, attempts: object[] }|{ ok: false, attempts: object[], unavailable?: boolean, superseded?: boolean }>}
  */
-export async function writeScriptForArticle({ pick, source, day, prompt, profile = 'standard', generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, durationRewrite = null, log = () => {} }) {
+export async function writeScriptForArticle({ pick, source, day, prompt, profile = 'standard', generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, durationRewrite = null, nearMissRounds = durationRewrite ? 0 : NEAR_MISS_ROUNDS, log = () => {} }) {
   const wordRange = durationRewrite?.range ?? null;
   let previous = durationRewrite?.previous ?? null; // the model's last answer, as sent back to it
   let previousValue = null; // the same, parsed (scenes, hooks, hookChoice)
@@ -708,9 +732,12 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
     ? [`La lettura misurata dura ${durationRewrite.seconds.toFixed(2)} secondi. Riscrivi l'intero copione con ${wordRange.min}–${wordRange.max} parole, idealmente ${wordRange.target}. Togli incisi e ripetizioni, conserva soggetto, condizioni, numeri e unità della fonte.`]
     : [];
   let patchScenes = null;
+  let nearMiss = false; // one or two errors left, and not the ones of the round before
+  let lastErrors = null;
   const today = when?.today ?? null;
   const publishedAt = when?.publishedAt ?? null;
-  for (let round = 0; round <= maxCorrections; round += 1) {
+  for (let round = 0; round <= maxCorrections + nearMissRounds; round += 1) {
+    if (round > maxCorrections && !(nearMiss && budget.max - budget.used >= NEAR_MISS_CALLS_LEFT)) break;
     const messages = buildArticleMessages({ prompt, source, previous, errors, when, patchScenes, search });
     let raw;
     budget.take(`copione di ${pick.slug}`);
@@ -727,13 +754,14 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
       previous = String(raw ?? '').slice(0, 6000);
       patchScenes = null; // a patch that cannot be read: the next round writes the whole script again
       previousValue = null;
+      nearMiss = false;
       attempts.push({ slug: pick.slug, round, ok: false, errors });
       log(`↩️  ${pick.slug} giro ${round}: ${roundErrors(errors)}`);
       continue;
     }
     const tidied = copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes
       .map((scene) => ({ ...scene, show: tidyForDisplay(scene.show) }));
-    const script = {
+    const compose = () => ({
       ...scriptEnvelope({
         kind: 'article',
         day,
@@ -741,7 +769,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
         sourceLabel: shortLabel(source.title || pick.title),
       }),
       ...(profile === 'long' ? { profile } : {}),
-      scenes: search ? repairDiscovery(tidied, DISCOVERY_FAMILIES[parsed.value.hookChoice]) : tidied,
+      scenes: search ? repairDiscovery(tidied, DISCOVERY_FAMILIES[parsed.value.hookChoice], search.keyword) : tidied,
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
       ...(search ? {
         searchKeyword: search.keyword ?? spokenSentences(parsed.value.scenes[0]?.say)[0] ?? '',
@@ -749,8 +777,16 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
         hookFamily: DISCOVERY_FAMILIES[parsed.value.hookChoice],
         hashtags: explainerDiscoveryHashtags('article', parsed.value.hashtags),
       } : {}),
-    };
-    const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt, wordRange });
+    });
+    const check = (candidate) => checkArticleScript(candidate, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt, wordRange });
+    let script = compose();
+    let verdict = check(script);
+    if (search?.keyword && round > 0 && verdict.errors.includes(KEYWORD_ERROR) && !holdsKeyword(spokenSentences(script.scenes[0]?.say)[0], search.keyword)) {
+      search.keyword = null;
+      log(`↪️  ${pick.slug}: la query non entra nella domanda, uso la domanda`);
+      script = compose();
+      verdict = check(script);
+    }
     const attempt = { slug: pick.slug, round, ok: verdict.ok, errors: verdict.errors, words: verdict.words, checkedClaims: verdict.checkedClaims };
     attempts.push(attempt);
     // an old news item told as current cannot be corrected by rewording it: the article is dropped, the next one is tried
@@ -783,6 +819,9 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
       log(`↩️  ${pick.slug} giro ${round}: ${verdict.errors.length} errori (${roundErrors(verdict.errors)})`);
       errors = verdict.errors;
     }
+    const found = JSON.stringify(errors);
+    nearMiss = errors.length <= MAX_PATCH_SCENES && found !== lastErrors;
+    lastErrors = found;
     previous = keep;
     previousValue = { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, summary: script.summary, scenes: parsed.value.scenes, hashtags: parsed.value.hashtags };
     const correction = articleCorrection(script, errors, verdict.words);
