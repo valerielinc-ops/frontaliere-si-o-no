@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110103",
+      "sourceKey": "TG",
+      "sourceRecordId": "110103",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "13814",
+      "normalizedPlate": "TG13814",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 630,
+      "bidCount": 4,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110103",
+      "sourceFetchedAt": "2026-12-30T14:23:17.488Z",
+      "lastVerifiedAt": "2026-12-30T14:23:17.488Z",
+      "firstSeenAt": "2026-12-17T00:05:02.776Z",
+      "lastSeenAt": "2026-12-30T14:23:17.488Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "c9ef88483c96"
+    }
+  ]
+}

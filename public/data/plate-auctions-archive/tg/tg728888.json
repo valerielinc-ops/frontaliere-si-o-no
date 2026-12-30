@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109964",
+      "sourceKey": "TG",
+      "sourceRecordId": "109964",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "728888",
+      "normalizedPlate": "TG728888",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 610,
+      "bidCount": 2,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109964",
+      "sourceFetchedAt": "2026-12-29T23:39:27.443Z",
+      "lastVerifiedAt": "2026-12-29T23:39:27.443Z",
+      "firstSeenAt": "2026-12-16T06:00:23.025Z",
+      "lastSeenAt": "2026-12-29T23:39:27.443Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "6e197789461d"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109958",
+      "sourceKey": "TG",
+      "sourceRecordId": "109958",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "36623",
+      "normalizedPlate": "TG36623",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 0,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109958",
+      "sourceFetchedAt": "2026-12-30T14:23:17.488Z",
+      "lastVerifiedAt": "2026-12-30T14:23:17.488Z",
+      "firstSeenAt": "2026-12-16T06:00:23.025Z",
+      "lastSeenAt": "2026-12-30T14:23:17.488Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "7e583593e35e"
+    }
+  ]
+}

@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "be-231835",
+      "id": "be-232116",
       "sourceKey": "BE",
-      "sourceRecordId": "231835",
+      "sourceRecordId": "232116",
       "canton": "Berna",
       "platePrefix": "BE",
       "plateNumber": "201009",
@@ -14,16 +14,16 @@
       "auctionStatus": "closed",
       "currentBidChf": 390,
       "bidCount": 0,
-      "endsAt": "2026-12-09T20:00:00.000Z",
-      "closedAt": "2026-12-09T20:00:00.000Z",
+      "endsAt": "2026-12-30T20:00:00.000Z",
+      "closedAt": "2026-12-30T20:00:00.000Z",
       "officialAuctionUrl": "https://auktion-be.ch/de/",
-      "officialDetailUrl": "https://auktion-be.ch/de/auction/231835",
-      "sourceFetchedAt": "2026-12-09T03:49:24.528Z",
-      "lastVerifiedAt": "2026-12-09T03:49:24.528Z",
-      "firstSeenAt": "2026-12-03T07:17:18.922Z",
-      "lastSeenAt": "2026-12-09T03:49:24.528Z",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232116",
+      "sourceFetchedAt": "2026-12-30T14:20:23.834Z",
+      "lastVerifiedAt": "2026-12-30T14:20:23.834Z",
+      "firstSeenAt": "2026-12-24T06:08:15.614Z",
+      "lastSeenAt": "2026-12-30T14:20:23.834Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "dd88ea4b0b6e"
+      "rawSnapshotHash": "6b1b548c3809"
     }
   ]
 }

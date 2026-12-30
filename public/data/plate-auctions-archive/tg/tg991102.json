@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110108",
+      "sourceKey": "TG",
+      "sourceRecordId": "110108",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "991102",
+      "normalizedPlate": "TG991102",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110108",
+      "sourceFetchedAt": "2026-12-29T23:39:27.443Z",
+      "lastVerifiedAt": "2026-12-29T23:39:27.443Z",
+      "firstSeenAt": "2026-12-18T05:19:46.266Z",
+      "lastSeenAt": "2026-12-29T23:39:27.443Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "1ba015fab4ed"
+    }
+  ]
+}
