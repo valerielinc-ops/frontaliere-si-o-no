@@ -56,10 +56,11 @@ export const SERVICE_PAGE_H1: Readonly<Record<string, Partial<Record<H1Locale, s
   '/tfr-liquidazione-frontaliere/': { it: 'TFR italiano e secondo pilastro svizzero a confronto' },
   '/contratti-lavoro-svizzera/': { it: 'I contratti collettivi di lavoro in Svizzera e in Ticino' },
   '/statistiche/stipendi-svizzera-vs-italia/': { it: 'Quanto si guadagna in Svizzera e in Italia nel 2026' },
+  // No «you approve»: a proposal left unanswered for 12 hours is accepted and sent.
   '/automatizza-ricerca-lavoro-svizzera/': {
-    en: 'Job search in Switzerland: we prepare, you approve',
-    de: 'Jobsuche in der Schweiz: Wir bereiten vor, du gibst frei',
-    fr: "Recherche d'emploi en Suisse : nous préparons, vous validez",
+    en: 'Job search in Switzerland: proposals and applications for 30 days',
+    de: 'Jobsuche in der Schweiz: Vorschläge und Bewerbungen für 30 Tage',
+    fr: "Recherche d'emploi en Suisse : propositions et candidatures pendant 30 jours",
   },
   '/aziende-candidature-spontanee/': {
     it: 'Chi accetta candidature spontanee',

@@ -95,6 +95,14 @@ describe('H1 of the service pages', () => {
     expect(servicePageH1('constructor', locale)).toBeUndefined();
   });
 
+  it('does not promise an approval step the assisted search does not wait for', () => {
+    for (const locale of LOCALES) {
+      const h1 = servicePageH1('/automatizza-ricerca-lavoro-svizzera/', locale);
+      expect(h1).toContain('30');
+      expect(h1).not.toMatch(/approve|frei\b|validez/i);
+    }
+  });
+
   it.each([
     ['/compara-servizi/cambio-franco-euro/', '/compara-servizi/cambio-franco-euro/', 'Quanti euro ricevi per i tuoi franchi'],
     ['/tasse-e-pensione/ristorni-fiscali/', '/tasse-e-pensione/ristorni-fiscali/', 'Ristorni dei frontalieri 2027: quanto arriva ai comuni di confine'],
