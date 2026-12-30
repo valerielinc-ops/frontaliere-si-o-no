@@ -7714,11 +7714,11 @@
     },
     {
       "id": "emil-frey-0ca13f30b77f",
-      "slug": "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias",
+      "slug": "responsabile-del-commercio-al-dettaglio-emil-frey-les-acacias",
       "slugByLocale": {
         "fr": "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias",
-        "it": "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias",
-        "en": "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias",
+        "it": "responsabile-del-commercio-al-dettaglio-emil-frey-les-acacias",
+        "en": "retail-manager-emil-frey-les-acacias",
         "de": "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias"
       },
       "company": "Emil Frey",
@@ -7781,16 +7781,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T09:10:55.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:10:55.480Z"
+      "firstSeenAt": "2026-12-30T09:10:55.480Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias"
+        ],
+        "en": [
+          "gestionnaire-du-commerce-de-detail-emil-frey-les-acacias"
+        ]
+      }
     },
     {
       "id": "emil-frey-0491f81e445c",
-      "slug": "automobilverkaufer-in-per-geely-emil-frey-safenwil",
+      "slug": "venditore-venditrice-di-automobili-per-geely-emil-frey-safenwil",
       "slugByLocale": {
         "de": "automobilverkaufer-in-fur-geely-emil-frey-safenwil",
-        "it": "automobilverkaufer-in-per-geely-emil-frey-safenwil",
-        "en": "automobilverkaufer-in-fur-geely-emil-frey-safenwil",
-        "fr": "automobilverkaufer-in-fur-geely-emil-frey-safenwil"
+        "it": "venditore-venditrice-di-automobili-per-geely-emil-frey-safenwil",
+        "en": "automotive-salesperson-for-geely-emil-frey-safenwil",
+        "fr": "vendeur-euse-automobile-pour-geely-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7836,13 +7844,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "automobilverkaufer-in-fur-geely-emil-frey-safenwil",
+          "automobilverkaufer-in-per-geely-emil-frey-safenwil"
+        ],
+        "en": [
+          "automobilverkaufer-in-per-geely-emil-frey-safenwil",
           "automobilverkaufer-in-fur-geely-emil-frey-safenwil"
+        ],
+        "fr": [
+          "automobilverkaufer-in-per-geely-emil-frey-safenwil",
+          "automobilverkaufer-in-fur-geely-emil-frey-safenwil"
+        ],
+        "de": [
+          "automobilverkaufer-in-per-geely-emil-frey-safenwil"
         ]
       },
       "previousSlugs": [
+        "automobilverkaufer-in-per-geely-emil-frey-safenwil",
         "automobilverkaufer-in-fur-geely-emil-frey-safenwil"
       ],
       "salaryMin": 74500,

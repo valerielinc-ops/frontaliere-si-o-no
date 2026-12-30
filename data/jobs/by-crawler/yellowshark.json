@@ -53385,10 +53385,10 @@
     },
     {
       "id": "yellowshark-5ea8b4ffc879",
-      "slug": "trockenbauer-m-w-aarau-ag-yellowshark-ch",
+      "slug": "asciugatrici-m-f-yellowshark-ag-aarau-ag-55bbea",
       "slugByLocale": {
         "de": "trockenbauer-m-w-aarau-ag-yellowshark-ch",
-        "it": "trockenbauer-m-w-aarau-ag-yellowshark-ch",
+        "it": "asciugatrici-m-f-yellowshark-ag-aarau-ag-55bbea",
         "en": "trockenbauer-m-w-aarau-ag-yellowshark-ch",
         "fr": "trockenbauer-m-w-aarau-ag-yellowshark-ch"
       },
@@ -53452,7 +53452,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:44:20.524Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.554Z"
+      "firstSeenAt": "2026-09-28T21:58:25.554Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "trockenbauer-m-w-aarau-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-eb78aaaecb33",
@@ -56309,12 +56314,12 @@
     },
     {
       "id": "yellowshark-4caf0777da16",
-      "slug": "schreiner-m-w-bern-be-yellowshark-ch",
+      "slug": "carpenter-m-f-yellowshark-ag-bern-be-fa432f",
       "slugByLocale": {
         "de": "schreiner-m-w-bern-be-yellowshark-ch",
-        "it": "schreiner-m-w-bern-be-yellowshark-ch",
+        "it": "carpenter-m-f-yellowshark-ag-bern-be-fa432f",
         "en": "schreiner-m-w-bern-be-yellowshark-ch",
-        "fr": "schreiner-m-w-bern-be-yellowshark-ch"
+        "fr": "charpentier-h-f-yellowshark-ag-bern-be-fa432f"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -56376,7 +56381,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T10:44:20.516Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.574Z"
+      "firstSeenAt": "2026-09-28T21:58:25.574Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-m-w-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "schreiner-m-w-bern-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-99ab819122b5",
@@ -59225,7 +59238,7 @@
       "slug": "falegname-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-aarau-ag",
-        "en": "carpenter-m-f-yellowshark-ag-aarau-ag",
+        "en": "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963",
         "de": "schreiner-m-w-aarau-ag-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-aarau-ag"
       },
@@ -59272,7 +59285,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
+        "carpenter-m-f-yellowshark-ag-aarau-ag"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -59280,7 +59293,7 @@
         ],
         "en": [
           "schreiner-m-w-aarau-ag-yellowshark-ch",
-          "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
+          "carpenter-m-f-yellowshark-ag-aarau-ag"
         ],
         "fr": [
           "schreiner-m-w-aarau-ag-yellowshark-ch"
@@ -69572,7 +69585,6 @@
         ]
       },
       "firstSeenAt": "2026-12-29T10:45:01.964Z",
-      "needsRetranslation": true,
       "salaryMin": 85000,
       "salaryMax": 90000,
       "salarySource": "reported",
@@ -70108,12 +70120,12 @@
     },
     {
       "id": "yellowshark-e02ab6e1d23b",
-      "slug": "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun",
+      "slug": "tecnico-per-la-manutenzione-e-la-riparazione-di-macchinari-yellowshark-ag-thun-be",
       "slugByLocale": {
         "de": "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch",
-        "it": "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun",
-        "en": "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch",
-        "fr": "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch"
+        "it": "tecnico-per-la-manutenzione-e-la-riparazione-di-macchinari-yellowshark-ag-thun-be",
+        "en": "machinery-maintenance-and-repair-technicians-yellowshark-ag-thun-be",
+        "fr": "techniciens-en-entretien-et-reparation-de-machines-yellowshark-ag-thun-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70158,13 +70170,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch",
+          "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun"
+        ],
+        "en": [
+          "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun",
           "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch"
+        ],
+        "fr": [
+          "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun",
+          "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch"
+        ],
+        "de": [
+          "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun"
         ]
       },
       "previousSlugs": [
+        "techniker-per-wartung-e-reparatur-von-maschinen-yellowshark-ag-thun",
         "techniker-fur-wartung-und-reparatur-von-maschinen-thun-be-yellowshark-ch"
       ],
       "salaryMin": 65000,
@@ -70259,12 +70283,12 @@
     },
     {
       "id": "yellowshark-28beebdfe9d5",
-      "slug": "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch",
+      "slug": "impiegato-a-back-office-vendite-100-yellowshark-ag-unterkulm-ag",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch",
-        "it": "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch",
-        "en": "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch",
-        "fr": "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch"
+        "it": "impiegato-a-back-office-vendite-100-yellowshark-ag-unterkulm-ag",
+        "en": "sales-support-administrator-100-yellowshark-ag-unterkulm-ag",
+        "fr": "employe-e-administratif-ve-du-service-commercial-interne-100-yellowshark-ag-unterkulm-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70309,7 +70333,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 80000,
       "salaryMax": 85000,
       "salarySource": "reported",
@@ -70327,16 +70350,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:44:20.469Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:44:20.469Z"
+      "firstSeenAt": "2026-12-30T10:44:20.469Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkaufinnendienst-100-unterkulm-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-f468c727b4bf",
-      "slug": "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch",
+      "slug": "responsabile-del-progetto-sanitario-m-f-100-yellowshark-ag-zofingen-ag",
       "slugByLocale": {
         "de": "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch",
-        "it": "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch",
-        "en": "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch",
-        "fr": "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch"
+        "it": "responsabile-del-progetto-sanitario-m-f-100-yellowshark-ag-zofingen-ag",
+        "en": "sanitary-project-manager-m-f-100-yellowshark-ag-zofingen-ag",
+        "fr": "gestionnaire-de-projet-sanitaire-h-f-100-yellowshark-ag-zofingen-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70398,16 +70432,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:44:20.469Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:44:20.469Z"
+      "firstSeenAt": "2026-12-30T10:44:20.469Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch"
+        ],
+        "en": [
+          "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "sanitar-projektmanager-m-w-100-zofingen-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-9e833ef75d72",
-      "slug": "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch",
+      "slug": "acquirente-operativo-m-f-80-100-yellowshark-ag-grenchen-so",
       "slugByLocale": {
         "de": "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch",
-        "it": "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch",
-        "en": "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch",
-        "fr": "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch"
+        "it": "acquirente-operativo-m-f-80-100-yellowshark-ag-grenchen-so",
+        "en": "operational-buyer-m-f-80-100-yellowshark-ag-grenchen-so",
+        "fr": "acheteur-operationnel-h-f-80-100-yellowshark-ag-grenchen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70469,7 +70514,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:44:20.468Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:44:20.468Z"
+      "firstSeenAt": "2026-12-30T10:44:20.468Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch"
+        ],
+        "en": [
+          "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch"
+        ],
+        "fr": [
+          "operativer-einkaufer-m-w-80-100-grenchen-so-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-ec792420a2fa",
@@ -70523,7 +70579,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "leiter-customer-service-uster-zh-yellowshark-ch"
@@ -70559,12 +70614,12 @@
     },
     {
       "id": "yellowshark-c71a243f3b02",
-      "slug": "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch",
+      "slug": "scienza-informatica-m-f-80-100-yellowshark-ag-neuenhof-ag",
       "slugByLocale": {
         "de": "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch",
-        "it": "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch",
-        "en": "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch",
-        "fr": "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch"
+        "it": "scienza-informatica-m-f-80-100-yellowshark-ag-neuenhof-ag",
+        "en": "computer-scientist-m-f-80-100-yellowshark-ag-neuenhof-ag",
+        "fr": "computer-scientist-h-f-80-100-yellowshark-ag-neuenhof-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70626,7 +70681,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:44:20.466Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:44:20.466Z"
+      "firstSeenAt": "2026-12-30T10:44:20.466Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch"
+        ],
+        "en": [
+          "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "informatiker-m-w-80-100-neuenhof-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-361c4eacb5f9",
@@ -71504,7 +71570,7 @@
       "slugByLocale": {
         "it": "zimmermann-m-w-d-yellowshark-ag-aarau",
         "en": "zimmermann-m-f-yellowshark-ag-aarau",
-        "de": "zimmermann-m-w-aarau-ag-yellowshark-ch",
+        "de": "zimmermann-m-w-aarau-ag-yellowshark-ch-bfmu0d",
         "fr": "zimmermann-h-f-yellowshark-ag-aarau"
       },
       "company": "yellowshark AG",
@@ -71566,6 +71632,9 @@
         "fr": [
           "zimmermann-m-w-aarau-ag-yellowshark-ch",
           "zimmermann-m-w-yellowshark-ag-aarau"
+        ],
+        "de": [
+          "zimmermann-m-w-aarau-ag-yellowshark-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.455Z",
@@ -71595,7 +71664,7 @@
       "slugByLocale": {
         "it": "carpenter-m-f-yellowshark-ag-bern-be",
         "en": "carpenter-m-f-yellowshark-ag-bern",
-        "de": "schreiner-m-w-bern-be-yellowshark-ch",
+        "de": "schreiner-m-w-bern-be-yellowshark-ch-bhxqlk",
         "fr": "charpentier-h-f-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
@@ -71653,6 +71722,9 @@
         ],
         "fr": [
           "schreiner-m-w-bern-be-yellowshark-ch"
+        ],
+        "de": [
+          "schreiner-m-w-bern-be-yellowshark-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.574Z",
@@ -71682,7 +71754,7 @@
       "slugByLocale": {
         "it": "asciugatrici-m-f-yellowshark-ag-aarau-ag",
         "en": "dryers-m-f-yellowshark-ag-aarau-ag",
-        "de": "trockenbauer-m-w-aarau-ag-yellowshark-ch",
+        "de": "trockenbauer-m-w-aarau-ag-yellowshark-ch-bf34i5",
         "fr": "sechoirs-h-f-yellowshark-ag-aarau-ag"
       },
       "company": "yellowshark AG",
@@ -71737,6 +71809,9 @@
           "trockenbauer-m-w-aarau-ag-yellowshark-ch"
         ],
         "fr": [
+          "trockenbauer-m-w-aarau-ag-yellowshark-ch"
+        ],
+        "de": [
           "trockenbauer-m-w-aarau-ag-yellowshark-ch"
         ]
       },

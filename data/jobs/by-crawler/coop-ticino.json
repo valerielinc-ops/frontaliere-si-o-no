@@ -50,8 +50,8 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-pn53xa",
-        "en": "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-pn53xa",
-        "de": "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-pn53xa",
+        "en": "partner-restaurant-m-f-d-coop-genossenschaft-morges",
+        "de": "partnerrestaurant-m-w-d-coop-genossenschaft-morges",
         "fr": "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-pn53xa"
       },
       "requirementsByLocale": {
@@ -90,11 +90,19 @@
           "maxValue": 83500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-pn53xa"
+        ],
+        "de": [
+          "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-pn53xa"
+        ]
       }
     },
     {
       "id": "company-xxjlq8",
-      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden",
+      "slug": "specialista-del-commercio-al-dettaglio-afc-progettazione-di-esperienze-d-acquisto-coop-city-baden",
       "company": "Coop City",
       "title": "Detailhandelsfachfrau:mann EFZ \"Gestalten von Einkaufserlebnissen\"",
       "location": "Baden",
@@ -133,12 +141,11 @@
         "en": "## Retail specialist:mann EFZ \"Shape of shopping experiences\"\n\n**Coop** — Baden, AG, Svizzera\n\n- Bathing\n- Textile fabric\n- Duration of teaching from 01.08.2027 to 31.07.2030\n\n## Your tasks\n- You advise, serve our customers and lead demanding sales talks.\n- You order the goods and are responsible for the management.\n- You design product- and service-oriented shopping experiences.\n- You recognize developments in your own industry and integrate them into everyday work.\n\n## You bring that with you\n- Teamwork and joy of contact with people\n- Organisational capacity and flexibility\n- Willingness to work independently and take responsibility\n- Enjoyment of developing in a dynamic company\n- Communication capability\n- Flair for sale\n\n## This is what we offer you\n- Annual subscription \"update Fitness\"\n- CHF 500 for laptop or tablet\n- 50% on first mobile subscription from Coop Mobile\n- SBB Half Tax or Share GA CHF 650\n- Many benefits for employees\nLea Hädinger\nHR Vocational training\nChoose Your Character:\nCreate your future\nDesign your future with a suitable teaching. Coop offers a wide range of apprenticeships and further education opportunities.\n\n**Tipo:** Full-time\n**Sede:** Bathing",
         "fr": "## Spécialiste du commerce de détail:mann EFZ \"Forme d'expériences shopping\"\n\n**Coop** — Baden, AG, Svizzera\n\n- Bains\n- Tissus\n- Durée de l'enseignement du 01.08.2027 au 31.07.2030\n\n## Vos tâches\n- Vous conseillez, servez nos clients et dirigez des discussions de vente exigeantes.\n- Vous commandez les marchandises et êtes responsable de la gestion.\n- Vous concevez des expériences d'achat orientées produits et services.\n- Vous reconnaissez les développements dans votre propre industrie et les intégrez dans le travail quotidien.\n\n## Apporte ça avec toi.\n- Travail d'équipe et joie de contact avec les gens\n- Capacité organisationnelle et flexibilité\n- Volonté de travailler indépendamment et d'assumer la responsabilité\n- Profitez du développement dans une entreprise dynamique\n- Capacité de communication\n- Flair à vendre\n\n## C'est ce que nous vous offrons\n- Abonnement annuel \"mise à jour Fitness\"\n- CHF 500 pour ordinateur portable ou tablette\n- 50% sur le premier abonnement mobile de Coop Mobile\n- CFF Half Tax or Share GA CHF 650\n- De nombreux avantages pour les employés\nLea Hädinger\nRH Formation professionnelle\nChoisissez votre personnage :\nCréez votre avenir\nConcevoir votre avenir avec un enseignement approprié. Coop offre un large éventail d'apprentissages et de possibilités de formation continue.\n\n**Tipo:** Temps plein\n**Sécurité :** Bains"
       },
-      "needsRetranslation": true,
       "slugByLocale": {
-        "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8",
-        "en": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8",
+        "it": "specialista-del-commercio-al-dettaglio-afc-progettazione-di-esperienze-d-acquisto-coop-city-baden",
+        "en": "retail-specialist-efz-shape-of-shopping-experiences-coop-city-baden",
         "de": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8",
-        "fr": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8"
+        "fr": "specialiste-du-commerce-de-detail-efz-shape-of-shopping-experiences-coop-city-baden"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -167,11 +174,32 @@
           "maxValue": 184500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8",
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden"
+        ],
+        "en": [
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden",
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8"
+        ],
+        "fr": [
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden",
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8"
+        ],
+        "de": [
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden"
+        ]
+      },
+      "previousSlugs": [
+        "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-city-baden",
+        "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-coop-city-baden-xxjlq8"
+      ]
     },
     {
       "id": "company-x0p1nh",
-      "slug": "detailhandelsassistent-in-eba-coop-city-baden",
+      "slug": "assistente-del-commercio-al-dettaglio-cfp-coop-city-baden",
       "company": "Coop City",
       "title": "Detailhandelsassistent:in EBA",
       "location": "Baden",
@@ -210,12 +238,11 @@
         "en": "## Retail assistant:in EBA\n\n**Coop** — Baden, AG, Svizzera\n\n- Bathing\n- Textile fabric\n- Duration of teaching from 01.08.2027 to 31.07.2029\n\n## Your tasks\n- You advise, serve our customers and lead demanding sales talks.\n- You order the goods and are responsible for the management.\n- You specialize in one of your chosen disciplines.\n\n## You bring that with you\n- Teamwork and joy of contact with people\n- Organisational capacity and flexibility\n- Willingness to work independently and take responsibility\n- Enjoyment of developing in a dynamic company\n- Communication capability\n- Flair for sale\n\n## This is what we offer you\n- Annual subscription \"update Fitness\"\n- CHF 500 for laptop or tablet\n- 50% on first mobile subscription from Coop Mobile\n- SBB Half Tax or Share GA CHF 650\n- Many benefits for employees\nLea Hädinger\nHR Vocational training\nChoose Your Character:\nCreate your future\nDesign your future with a suitable teaching. Coop offers a wide range of apprenticeships and further education opportunities.\n\n**Tipo:** Full-time\n**Sede:** Bathing",
         "fr": "## Assistant de détail:dans EBA\n\n**Coop** — Baden, AG, Svizzera\n\n- Bains\n- Tissus\n- Durée de l'enseignement du 01.08.2027 au 31.07.2029\n\n## Vos tâches\n- Vous conseillez, servez nos clients et dirigez des discussions de vente exigeantes.\n- Vous commandez les marchandises et êtes responsable de la gestion.\n- Vous vous spécialisez dans une de vos disciplines choisies.\n\n## Apporte ça avec toi.\n- Travail d'équipe et joie de contact avec les gens\n- Capacité organisationnelle et flexibilité\n- Volonté de travailler indépendamment et d'assumer la responsabilité\n- Profitez du développement dans une entreprise dynamique\n- Capacité de communication\n- Flair à vendre\n\n## C'est ce que nous vous offrons\n- Abonnement annuel \"mise à jour Fitness\"\n- CHF 500 pour ordinateur portable ou tablette\n- 50% sur le premier abonnement mobile de Coop Mobile\n- CFF Half Tax or Share GA CHF 650\n- De nombreux avantages pour les employés\nLea Hädinger\nRH Formation professionnelle\nChoisissez votre personnage :\nCréez votre avenir\nConcevoir votre avenir avec un enseignement approprié. Coop offre un large éventail d'apprentissages et de possibilités de formation continue.\n\n**Tipo:** Temps plein\n**Sécurité :** Bains"
       },
-      "needsRetranslation": true,
       "slugByLocale": {
-        "it": "detailhandelsassistent-in-afp-coop-city-baden-x0p1nh",
-        "en": "detailhandelsassistent-in-eba-coop-city-baden-x0p1nh",
+        "it": "assistente-del-commercio-al-dettaglio-cfp-coop-city-baden",
+        "en": "retail-assistant-eba-coop-city-baden",
         "de": "detailhandelsassistent-in-eba-coop-city-baden-x0p1nh",
-        "fr": "detailhandelsassistent-in-eba-coop-city-baden-x0p1nh"
+        "fr": "assistant-au-detail-eba-coop-city-baden"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -244,11 +271,32 @@
           "maxValue": 184500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "detailhandelsassistent-in-afp-coop-city-baden-x0p1nh",
+          "detailhandelsassistent-in-eba-coop-city-baden"
+        ],
+        "en": [
+          "detailhandelsassistent-in-eba-coop-city-baden",
+          "detailhandelsassistent-in-eba-coop-city-baden-x0p1nh"
+        ],
+        "fr": [
+          "detailhandelsassistent-in-eba-coop-city-baden",
+          "detailhandelsassistent-in-eba-coop-city-baden-x0p1nh"
+        ],
+        "de": [
+          "detailhandelsassistent-in-eba-coop-city-baden"
+        ]
+      },
+      "previousSlugs": [
+        "detailhandelsassistent-in-eba-coop-city-baden",
+        "detailhandelsassistent-in-afp-coop-city-baden-x0p1nh"
+      ]
     },
     {
       "id": "company-tkb7j0",
-      "slug": "servicetechniker-in-hlks-coop-schafisheim",
+      "slug": "tecnico-di-servizio-hlks-coop-genossenschaft-schafisheim",
       "company": "Coop Genossenschaft",
       "title": "Servicetechniker:in HLKS",
       "location": "Schafisheim",
@@ -288,10 +336,10 @@
         "fr": "## Technicien de service: en HLKS\n\n**Coop Genossenschaft** — Schafisheim, AG, Svizzera\n\n- Ouverture d'emploi: par accord\n- Domaine d'expertise : Production / Technologie\n- Lieu de travail: Coop, Rupperswilerstrasse, 5503 Schafisheim\n- Récipient: 80-100 %\n\n## Tâches\n- Vous veillez à ce que toute notre technologie domestique du plus grand et plus moderne centre de distribution coopérative fonctionne de manière fiable.\n- Vous exploitez et surveillez nos installations HLKKS ainsi que le centre de biomasse.\n- En cas de défaillances, vous allez au dépannage, trouver la cause et faire tourner le système à nouveau.\n- Vous effectuez l'entretien et les réparations indépendamment ou avec des spécialistes externes.\n- Vous travaillez avec des systèmes modernes de contrôle de bâtiment et des aides techniques.\n- Vous prenez la responsabilité de certaines plantes et vous y développez en un spécialiste.\n- Vous apportez votre expertise et aidez à optimiser continuellement nos installations.\n\n## Exigences\n- Vous avez suivi une formation en tant qu'installateur sanitaire:in ou chauffage:in ou une formation technique de base comparable.\n- Vous voulez utiliser votre expertise plus largement et vous familiariser avec des systèmes techniques complexes.\n- L'expérience de l'entretien est un avantage. Beaucoup plus important pour nous est que vous êtes techniquement curieux, pensez et aimez trouver des solutions indépendamment.\n- Une éducation comme guide d'installation de chauffage:in est un plus. Si vous ne les apportez pas encore, vous êtes prêt à obtenir votre diplôme.\n- Vous êtes prêt pour le travail posté et le week-end ainsi que pour pikettdienst environ toutes les six semaines.\n\n## Ce que nous offrons\n- Réductions: réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction dans tous les formats du Groupe Coop, coupon coop d'une valeur de 500 CHF pour un carnet, tablette etc., demi-axe CFF ou réduction sur l'abonnement GA, réduction personnel également pour les partenaires:dans (vivant dans le même ménage)\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attractives et Attestation d'égalité de rémunération, Contrat d'emploi total (GAV), Primes de fidélité, Plan d'épargne à la Caisse de retraite, Régime souple et attrayant de retraite anticipée à partir de 58 ans. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation: plus de 600 cours de formation interne, soutien à l'éducation et à la formation externes\n- Durabilité: Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, offres de sports internes\n\n## Votre personne à contacter\nTobias Widmer\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Schafisheim"
       },
       "slugByLocale": {
-        "it": "servicetechniker-in-hlks-coop-schafisheim-tkb7j0",
-        "en": "servicetechniker-in-hlks-coop-schafisheim-tkb7j0",
-        "de": "servicetechniker-in-hlks-coop-schafisheim-tkb7j0",
-        "fr": "servicetechniker-in-hlks-coop-schafisheim-tkb7j0"
+        "it": "tecnico-di-servizio-hlks-coop-genossenschaft-schafisheim",
+        "en": "service-technician-hlks-coop-genossenschaft-schafisheim",
+        "de": "servicetechniker-in-hlks-coop-genossenschaft-schafisheim",
+        "fr": "technicien-des-services-hlks-coop-genossenschaft-schafisheim"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -320,11 +368,33 @@
           "maxValue": 184500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "servicetechniker-in-hlks-coop-schafisheim-tkb7j0",
+          "servicetechniker-in-hlks-coop-schafisheim"
+        ],
+        "en": [
+          "servicetechniker-in-hlks-coop-schafisheim",
+          "servicetechniker-in-hlks-coop-schafisheim-tkb7j0"
+        ],
+        "de": [
+          "servicetechniker-in-hlks-coop-schafisheim",
+          "servicetechniker-in-hlks-coop-schafisheim-tkb7j0"
+        ],
+        "fr": [
+          "servicetechniker-in-hlks-coop-schafisheim",
+          "servicetechniker-in-hlks-coop-schafisheim-tkb7j0"
+        ]
+      },
+      "previousSlugs": [
+        "servicetechniker-in-hlks-coop-schafisheim",
+        "servicetechniker-in-hlks-coop-schafisheim-tkb7j0"
+      ]
     },
     {
       "id": "company-xark0g",
-      "slug": "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern",
+      "slug": "macellaio-a-specialista-in-carne-e-cuoco-a-m-f-d-coop-genossenschaft-bern",
       "company": "Coop Genossenschaft",
       "title": "Metzger:in (Fleischfachfrau / Fleischfachmann) und Koch/Köchin (w/m/d)",
       "location": "Bern",
@@ -363,12 +433,11 @@
         "en": "## Metzger:in (meat specialist / meat specialist) and cook / cook (m/f/d)\n\n**Coop Cooperative** — Bern, BE, Svizzera\n\n- Job opening: by agreement\n- Specialty: Sales Food\n- Location: Coop, Bern region\n- Pensum: 60 - 100%\n\n## Tasks\n- The open counter is our flagship and an important point of contact for our customers. You advise and serve them passionately at the buffet.\n- Freshly cut and dressed: You prepare the meat products professionally and attractively and also produce homemade products such as sausages.\n- You manage the goods in self-service and help them sell better.\n- Customer orders via the holiday business, but also outside, are also recorded and provided.\n\n## Requirements\n- You work in a sales outlet or flexibly support as a jumper in various sales outlets in the region - just where you are needed.\n- You bring joy / flair in customer advice or service, ideally in the food sector, and are interested in meat and fish.\n- You also score with professional experience in a serviced butcher shop. Experiences as a cook (m/f/d) also help you in your daily consulting work.\n- You appreciate the close customer exchange and are happy to advise for your life.\n- You consistently implement quality specifications and guidelines.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, Reka Card: Discount on purchase, Discount on Mobility CarSharing, Personnel discount also for partners:in (living in the same household), Discount on GA subscription, Discounts on cultural events, Discounts for leisure activities\n- Conditions of Employment: Pension Fund: 2/3 is paid by Coop, Attractive Conditions of Employment and Certified Equal Pay, Loyalty Premiums, Pension Fund Savings Plan, Total Employment Contract (GAV), 18 weeks of paid maternity leave and three weeks of paid paternity leave\n- Working time: 5 weeks holidays, flexible working time models\n- Further education: Over 600 internal training courses, talent management with a wide range of development opportunities, support for further education and training offers from the LGAV and Coop\n- Sustainability: Commitment to people, animals and nature with over 400 actions\n- Communication: internal app for employees\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription, free participation in various company runs, in-house sports offers\n\n## Your contact person\nGermann Steiner\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Bern",
         "fr": "## Metzger:in (spécialiste de la viande / spécialiste de la viande) et cuisinier / cuisinier (h/f/d)\n\n**Coopérative Coop** — Berne, BE, Svizzera\n\n- Ouverture d'emploi: par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, région de Berne\n- Pensum: 60 - 100%\n\n## Tâches\n- Le comptoir ouvert est notre phare et un point de contact important pour nos clients. Vous les conseillez et les servez passionnément au buffet.\n- Fraisement coupés et habillés: Vous préparez les produits de viande de façon professionnelle et attrayante et vous produisez également des produits maison tels que des saucisses.\n- Vous gérez les marchandises en libre-service et les aidez à mieux vendre.\n- Les commandes du client par l'intermédiaire de l'entreprise de vacances, mais aussi à l'extérieur, sont également enregistrées et fournies.\n\n## Exigences\n- Vous travaillez dans un point de vente ou supportez flexiblement comme un sauteur dans différents points de vente dans la région - juste où vous êtes nécessaire.\n- Vous apportez joie / flair dans les conseils ou le service à la clientèle, idéalement dans le secteur alimentaire, et sont intéressés par la viande et le poisson.\n- Vous marquez également avec une expérience professionnelle dans une boucherie desservie. Les expériences en tant que cuisinier (h/f/d) vous aident également dans votre travail quotidien de conseil.\n- Vous appréciez l'échange de clients et êtes heureux de vous conseiller pour votre vie.\n- Vous appliquez systématiquement les spécifications de qualité et les lignes directrices.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec un large éventail de possibilités de développement, soutien à la formation complémentaire et offres de formation du LGAV et du Coop\n- Durabilité: Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé: Mise à jour de la condition physique: 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité:** Berne"
       },
-      "needsRetranslation": true,
       "slugByLocale": {
-        "it": "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-xark0g",
-        "en": "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-xark0g",
+        "it": "macellaio-a-specialista-in-carne-e-cuoco-a-m-f-d-coop-genossenschaft-bern",
+        "en": "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern",
         "de": "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-xark0g",
-        "fr": "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-xark0g"
+        "fr": "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -397,11 +466,32 @@
           "maxValue": 105500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-xark0g",
+          "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern"
+        ],
+        "en": [
+          "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern",
+          "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-xark0g"
+        ],
+        "fr": [
+          "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern",
+          "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-xark0g"
+        ],
+        "de": [
+          "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern"
+        ]
+      },
+      "previousSlugs": [
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern",
+        "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-xark0g"
+      ]
     },
     {
       "id": "company-4p8g9t",
-      "slug": "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7",
+      "slug": "addetto-a-alla-ristorazione-coop-genossenschaft-chur",
       "company": "Coop Genossenschaft",
       "title": "Mitarbeiter:in Gastronomie",
       "location": "Chur",
@@ -443,7 +533,7 @@
         "fr": "## Salariés:dans la gastronomie\n\n**Coopérative de coop** — Chur, GR, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialisation : Gastronomie / Industrie hôtelière\n- Lieu: Restaurant Coop, Raschärenstrasse 35, 7000 Chur\n- Pensum: 8 à 20 heures/semaine\n\n## Tâches\n- Vous servez et conseillez les clients au buffet, vous les soignez à la caisse – et toujours avec un sourire amical.\n- Grâce à votre design attrayant et bien entretenu, le buffet de vente rend les clients appétit.\n- Vous êtes heureux d'aider dans le restaurant où vous en avez besoin.\n- Si vous êtes utilisé, la chambre d'hôtes est toujours propre et hygiénique.\n\n## Exigences\n- Expérience en gastronomie ? Arrive très bien avec nous.\n- Le bien-être de vos invités est toujours la priorité pour vous.\n- La nourriture est votre passion.\n- Vous maîtrisez bien l'allemand – en paroles et en écriture.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nNadia Ruetsch\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:**Chur"
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7",
+        "it": "addetto-a-alla-ristorazione-coop-genossenschaft-chur",
         "en": "associate-gastronomie-coop-ristorante-chur-4p8g9t",
         "de": "mitarbeiter-in-gastronomie-coop-ristorante-chur-4p8g9t",
         "fr": "collaborateur-trice-gastronomie-coop-ristorante-chur-4p8g9t"
@@ -485,28 +575,33 @@
         }
       },
       "previousSlugs": [
+        "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7",
         "mitarbeiter-in-gastronomie-coop-ristorante-chur",
         "collaboratore-trice-gastronomie-coop-ristorante-chur-4p8g9t"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-gastronomie-coop-ristorante-chur",
-          "collaboratore-trice-gastronomie-coop-ristorante-chur-4p8g9t"
+          "collaboratore-trice-gastronomie-coop-ristorante-chur-4p8g9t",
+          "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7"
         ],
         "en": [
+          "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7",
           "mitarbeiter-in-gastronomie-coop-ristorante-chur"
         ],
         "de": [
+          "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7",
           "mitarbeiter-in-gastronomie-coop-ristorante-chur"
         ],
         "fr": [
+          "collaboratore-trice-gastronomie-coop-genossenschaft-chur-dd968928b7",
           "mitarbeiter-in-gastronomie-coop-ristorante-chur"
         ]
       }
     },
     {
       "id": "company-6rq3wp",
-      "slug": "verkaufer-in-frischprodukte-brot-coop-zurich",
+      "slug": "vendita-prodotti-freschi-pane-coop-genossenschaft-zurich",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Frischprodukte (Brot)",
       "location": "Zürich",
@@ -548,10 +643,10 @@
         "fr": "## Vendeur:en produits frais (pain)\n\n**Coop Genossenschaft** — Zurich, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Saatlenstrasse 12, 8051 Zurich\n- Pensum: 80 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Zurich"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp",
-        "en": "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp",
-        "de": "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp",
-        "fr": "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp"
+        "it": "vendita-prodotti-freschi-pane-coop-genossenschaft-zurich",
+        "en": "seller-fresh-products-bread-coop-genossenschaft-zurich",
+        "de": "verkaufer-in-frischprodukte-brot-coop-genossenschaft-zurich",
+        "fr": "vendeur-produits-frais-pain-coop-genossenschaft-zurich"
       },
       "requirementsByLocale": {
         "it": [],
@@ -588,11 +683,33 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp",
+          "verkaufer-in-frischprodukte-brot-coop-zurich"
+        ],
+        "en": [
+          "verkaufer-in-frischprodukte-brot-coop-zurich",
+          "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp"
+        ],
+        "de": [
+          "verkaufer-in-frischprodukte-brot-coop-zurich",
+          "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp"
+        ],
+        "fr": [
+          "verkaufer-in-frischprodukte-brot-coop-zurich",
+          "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-frischprodukte-brot-coop-zurich",
+        "verkaufer-in-frischprodukte-brot-coop-zurich-6rq3wp"
+      ]
     },
     {
       "id": "company-ewvltw",
-      "slug": "chauffeur-in-kat-ce-coop-gossau",
+      "slug": "chauffeur-cat-ce-coop-genossenschaft-gossau",
       "company": "Coop Genossenschaft",
       "title": "Chauffeur:in Kat. CE",
       "location": "Gossau",
@@ -634,9 +751,9 @@
         "fr": "## Chauffeur: en Cat. CE\n\n**Coopérative Coop** — Gossau, SG, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Domaine d'expertise: Logistique / Transport\n- Lieu: Coop, Industriestrasse 109, 9200 Gossau\n- Pensum: 80 - 100%\n\n## Tâches\n- Avec un camion/remorque/semi-remorque, vous voyagez avec votre livraison du point de vente au point de vente selon un plan d'excursion défini.\n- Aider l'équipe à charger et à décharger fait partie de ce programme.\n- Les employés des points de vente vous connaissent et vous apprécient.\n- Assurez-vous que votre véhicule est toujours propre.\n\n## Exigences\n- Vous avez prouvé la maîtrise de la conduite avec le Cat. CE et avez de l'expérience avec les remorques.\n- Les règlements pour les grands véhicules (ARV) vous sont bien connus.\n- Vous pouvez communiquer en allemand.\n- Tu es physiquement en forme.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nNadia Ruetsch\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Gossau"
       },
       "slugByLocale": {
-        "it": "chauffeur-in-kat-ce-coop-gossau-ewvltw",
+        "it": "chauffeur-cat-ce-coop-genossenschaft-gossau",
         "en": "chauffeur-in-kat-ce-coop-gossau-ewvltw",
-        "de": "chauffeur-in-kat-ce-coop-gossau-ewvltw",
+        "de": "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
         "fr": "chauffeur-in-kat-ce-coop-gossau-ewvltw"
       },
       "requirementsByLocale": {
@@ -673,11 +790,30 @@
           "maxValue": 86500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-in-kat-ce-coop-gossau-ewvltw",
+          "chauffeur-in-kat-ce-coop-gossau"
+        ],
+        "de": [
+          "chauffeur-in-kat-ce-coop-gossau",
+          "chauffeur-in-kat-ce-coop-gossau-ewvltw"
+        ],
+        "en": [
+          "chauffeur-in-kat-ce-coop-gossau"
+        ],
+        "fr": [
+          "chauffeur-in-kat-ce-coop-gossau"
+        ]
+      },
+      "previousSlugs": [
+        "chauffeur-in-kat-ce-coop-gossau"
+      ]
     },
     {
       "id": "company-syhlae",
-      "slug": "verkaufer-in-kassen-services-coop-beromunster",
+      "slug": "vendita-cassa-servizi-coop-genossenschaft-beromunster",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Kassen/Services",
       "location": "Beromünster",
@@ -720,10 +856,10 @@
         "fr": "## Vendeur:dans les caisses enregistreuses/services\n\n**Coopérative Coop** — Beromünster, LU, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Bahnhofstrasse 4, 6215 Beromünster\n- Pensum: 80 - 100%\n\n## Tâches\n- La caisse enregistreuse est votre territoire, ici vous assurez une bonne humeur et un processus en douceur.\n- Vous veillez à ce que tous les processus et règlements soient respectés.\n- En équipe, vous aidez également vos collègues dans d'autres domaines.\n\n## Exigences\n- Nous nous réjouissons de votre expérience dans les ventes.\n- Vous êtes pleinement engagé et prêt à fournir des services.\n- La flexibilité est également importante pour vous quand il s'agit de temps de déploiement.\n- Vous maîtrisez l'allemand bien verbalement et par écrit.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nNadia Ruetsch\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Beromünster"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-kassen-services-coop-beromunster-syhlae",
-        "en": "verkaufer-in-kassen-services-coop-beromunster-syhlae",
-        "de": "verkaufer-in-kassen-services-coop-beromunster-syhlae",
-        "fr": "verkaufer-in-kassen-services-coop-beromunster-syhlae"
+        "it": "vendita-cassa-servizi-coop-genossenschaft-beromunster",
+        "en": "seller-cash-register-services-coop-genossenschaft-beromunster",
+        "de": "verkaufer-in-kassen-services-coop-genossenschaft-beromunster",
+        "fr": "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-beromunster"
       },
       "requirementsByLocale": {
         "it": [],
@@ -761,11 +897,33 @@
           "maxValue": 107500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-kassen-services-coop-beromunster-syhlae",
+          "verkaufer-in-kassen-services-coop-beromunster"
+        ],
+        "en": [
+          "verkaufer-in-kassen-services-coop-beromunster",
+          "verkaufer-in-kassen-services-coop-beromunster-syhlae"
+        ],
+        "de": [
+          "verkaufer-in-kassen-services-coop-beromunster",
+          "verkaufer-in-kassen-services-coop-beromunster-syhlae"
+        ],
+        "fr": [
+          "verkaufer-in-kassen-services-coop-beromunster",
+          "verkaufer-in-kassen-services-coop-beromunster-syhlae"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-kassen-services-coop-beromunster",
+        "verkaufer-in-kassen-services-coop-beromunster-syhlae"
+      ]
     },
     {
       "id": "company-yyx1kx",
-      "slug": "verkaufer-in-food-molkerei-coop-luzern",
+      "slug": "seller-food-danni-coop-genossenschaft-luzern",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food (Molkerei)",
       "location": "Luzern",
@@ -807,10 +965,10 @@
         "fr": "## Vendeur:dans la nourriture (laiterie)\n\nCoopérative Coop — Lucerne, LU, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Zurichstrasse 9, 6004 Lucerne\n- Pensum: 80 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nNadia Ruetsch\nMarketing des ressources humaines\n\nTipo: Temps partiel\nSede: Lucerne"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-molkerei-coop-luzern-yyx1kx",
-        "en": "verkaufer-in-food-molkerei-coop-luzern-yyx1kx",
-        "de": "verkaufer-in-food-molkerei-coop-luzern-yyx1kx",
-        "fr": "verkaufer-in-food-molkerei-coop-luzern-yyx1kx"
+        "it": "seller-food-danni-coop-genossenschaft-luzern",
+        "en": "seller-food-dairy-coop-genossenschaft-luzern",
+        "de": "verkaufer-in-food-molkerei-coop-genossenschaft-luzern",
+        "fr": "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern"
       },
       "requirementsByLocale": {
         "it": [],
@@ -847,11 +1005,33 @@
           "maxValue": 107500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-molkerei-coop-luzern-yyx1kx",
+          "verkaufer-in-food-molkerei-coop-luzern"
+        ],
+        "en": [
+          "verkaufer-in-food-molkerei-coop-luzern",
+          "verkaufer-in-food-molkerei-coop-luzern-yyx1kx"
+        ],
+        "de": [
+          "verkaufer-in-food-molkerei-coop-luzern",
+          "verkaufer-in-food-molkerei-coop-luzern-yyx1kx"
+        ],
+        "fr": [
+          "verkaufer-in-food-molkerei-coop-luzern",
+          "verkaufer-in-food-molkerei-coop-luzern-yyx1kx"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-molkerei-coop-luzern",
+        "verkaufer-in-food-molkerei-coop-luzern-yyx1kx"
+      ]
     },
     {
       "id": "company-x0zjdx",
-      "slug": "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach",
+      "slug": "vendita-prodotti-freschi-meat-self-service-coop-genossenschaft-bachenbulach",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Frischprodukte (Fleisch Selbstbedienung)",
       "location": "Bachenbülach",
@@ -893,10 +1073,10 @@
         "fr": "## Vendeur: en produits frais (viande libre-service)\n\n**Coop Genossenschaft** — Bachenbülach, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Grabenstrasse 4, 8184 Bachenbülach\n- Pensum: 80 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Bachenbülach"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx",
-        "en": "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx",
-        "de": "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx",
-        "fr": "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx"
+        "it": "vendita-prodotti-freschi-meat-self-service-coop-genossenschaft-bachenbulach",
+        "en": "seller-fresh-products-meat-self-service-coop-genossenschaft-bachenbulach",
+        "de": "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-genossenschaft-bachenbulach",
+        "fr": "vendeur-de-produits-frais-viande-libre-service-coop-genossenschaft-bachenbulach"
       },
       "requirementsByLocale": {
         "it": [],
@@ -933,11 +1113,33 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx",
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach"
+        ],
+        "en": [
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach",
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx"
+        ],
+        "de": [
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach",
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx"
+        ],
+        "fr": [
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach",
+          "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach",
+        "verkaufer-in-frischprodukte-fleisch-selbstbedienung-coop-bachenbulach-x0zjdx"
+      ]
     },
     {
       "id": "company-vsqrzw",
-      "slug": "verkaufer-in-food-coop-zurich",
+      "slug": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-27f847",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food",
       "location": "Zürich",
@@ -979,10 +1181,10 @@
         "fr": "## Vendeur:dans la nourriture\n\n**Coop Genossenschaft** — Zurich, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Saatlenstrasse 12, 8051 Zurich\n- Pensum: 8 à 20 heures/semaine\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Zurich"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-coop-zurich-vsqrzw",
-        "en": "verkaufer-in-food-coop-zurich-vsqrzw",
+        "it": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-27f847",
+        "en": "seller-food-coop-genossenschaft-zurich",
         "de": "verkaufer-in-food-coop-zurich-vsqrzw",
-        "fr": "verkaufer-in-food-coop-zurich-vsqrzw"
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-zurich"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1019,11 +1221,31 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-coop-zurich-vsqrzw",
+          "verkaufer-in-food-coop-zurich"
+        ],
+        "en": [
+          "verkaufer-in-food-coop-zurich",
+          "verkaufer-in-food-coop-zurich-vsqrzw"
+        ],
+        "fr": [
+          "verkaufer-in-food-coop-zurich",
+          "verkaufer-in-food-coop-zurich-vsqrzw"
+        ],
+        "de": [
+          "verkaufer-in-food-coop-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-coop-zurich"
+      ]
     },
     {
       "id": "company-bl4j08",
-      "slug": "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen",
+      "slug": "2-vice-direttore-direttrice-addetto-a-alla-vendita-di-prodotti-freschi-e-pane-coop-genossenschaft-sulgen",
       "company": "Coop Genossenschaft",
       "title": "2. Stv. Geschäftsführer:in (Verkäufer:in Frischprodukte Brot)",
       "location": "Sulgen",
@@ -1064,12 +1286,11 @@
         "en": "## 2. Stv. Managing Director:in (Seller:in Frischprodukte Brot)\n\n**Coop Cooperative** — Sulgen, TG, Svizzera\n\n- Job opening: immediately or by agreement\n- Specialty: Sales Food\n- Location: Coop, Bahnhofstrasse 13, 8583 Sulgen\n- Pensum: 60%\n\n## Tasks\n- You love variety, so you serve and advise our customers in different departments – always friendly and committed.\n- Thanks to your active use, the goods sell better and are managed top.\n- It is clear that you comply with our requirements, be it freshness and quality, hygiene, temperature regulations or the expiration date.\n- Your efforts at the cash registers are also varied if you support the team.\n- In the absence of the management and their deputy, you assume responsibility for the sales office.\n\n## Requirements\n- Are you trained in retail (basic education) or have you already gained a lot of experience in sales? Bingo, then apply.\n- Your assignment times are flexible, but that won’t cause you any problems.\n- You master German well, in conversation and on paper.\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, Reka Card: Discount on purchase, Discount on Mobility CarSharing, Personnel discount also for partners:in (living in the same household), Discount on GA subscription, Discounts on cultural events, Discounts for leisure activities\n- Conditions of Employment: Pension Fund: 2/3 is paid by Coop, Attractive Conditions of Employment and Certified Equal Pay, Loyalty Premiums, Pension Fund Savings Plan, Total Employment Contract (GAV), 18 weeks of paid maternity leave and three weeks of paid paternity leave\n- Working time: 5 weeks holidays, flexible working time models\n- Further education: More than 600 internal training courses, talent management with diverse development opportunities, training and further education offers of the L-GAV and Coop\n- Sustainability: Commitment to people, animals and nature with over 400 actions\n- Communication: internal app for employees\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription, free participation in various company runs, in-house sports offers\n\n## Your contact person\nChristelle Heitz\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Sulgent",
         "fr": "## 2. Directeur général de Stv.:in (vendeur:in Frischprodukte Brot)\n\n**Coopérative Coop** — Sulgen, TG, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Bahnhofstrasse 13, 8583 Sulgen\n- Pensum: 60%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n- En l'absence de la direction et de son adjoint, vous assumez la responsabilité du bureau de vente.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Sulgent"
       },
-      "needsRetranslation": true,
       "slugByLocale": {
-        "it": "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08",
-        "en": "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08",
-        "de": "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08",
-        "fr": "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08"
+        "it": "2-vice-direttore-direttrice-addetto-a-alla-vendita-di-prodotti-freschi-e-pane-coop-genossenschaft-sulgen",
+        "en": "2nd-deputy-managing-director-sales-associate-fresh-products-bread-coop-genossenschaft-sulgen",
+        "de": "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-genossenschaft-sulgen",
+        "fr": "2-directeur-directrice-general-e-adjoint-e-vendeur-vendeuse-de-produits-frais-pain-coop-genossenschaft-sulgen"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1105,11 +1326,33 @@
           "maxValue": 86500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08",
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen"
+        ],
+        "en": [
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen",
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08"
+        ],
+        "de": [
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen",
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08"
+        ],
+        "fr": [
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen",
+          "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08"
+        ]
+      },
+      "previousSlugs": [
+        "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen",
+        "2-stv-geschaftsfuhrer-in-verkaufer-in-frischprodukte-brot-coop-sulgen-bl4j08"
+      ]
     },
     {
       "id": "company-y0vyxa",
-      "slug": "kochin-koch-m-w-d-coop-ristorante-hinwil",
+      "slug": "chef-chef-m-f-d-coop-genossenschaft-hinwil",
       "company": "Coop Genossenschaft",
       "title": "Köchin / Koch (w/m/d)",
       "location": "Hinwil",
@@ -1151,10 +1394,10 @@
         "fr": "## Chef / Chef (h/f/d)\n\n**Coopérative de coop** — Hinwil, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialisation: Gastronomie / Industrie hôtelière\n- Lieu: Restaurant Coop, Wässeristrasse 38, 8340 Hinwil\n- Pensum: 80 - 100%\n\n## Tâches\n- Vous apportez de la nourriture froide et chaude fraîche sur l'assiette.\n- Toujours sympathique: Les clients apprécient beaucoup la façon dont vous servez et les conseillez au buffet.\n- Avec vos plats rafraîchissants, vous garantissez des moments de plaisir.\n- Il va sans dire que vous respectez en tout temps les normes de qualité et d'hygiène.\n\n## Exigences\n- Vous êtes formé comme cuisinier/chef EFZ/EBA (h/f/d).\n- Vous connaissez la gastronomie du système.\n- Bon pour parler et écrire allemand? Tu peux le faire.\n- Tu aimes aussi être avec des gens au travail.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité: Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé: Mise à jour de la condition physique: 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nValeria Mazziari Randazzo\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité:** Hinwil"
       },
       "slugByLocale": {
-        "it": "kochin-koch-m-w-d-coop-ristorante-hinwil-y0vyxa",
+        "it": "chef-chef-m-f-d-coop-genossenschaft-hinwil",
         "en": "kochin-koch-m-w-d-coop-ristorante-hinwil-y0vyxa",
         "de": "kochin-koch-m-w-d-coop-ristorante-hinwil-y0vyxa",
-        "fr": "kochin-koch-m-w-d-coop-ristorante-hinwil-y0vyxa"
+        "fr": "chef-chef-h-f-d-coop-genossenschaft-hinwil"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1190,11 +1433,30 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-m-w-d-coop-ristorante-hinwil-y0vyxa",
+          "kochin-koch-m-w-d-coop-ristorante-hinwil"
+        ],
+        "fr": [
+          "kochin-koch-m-w-d-coop-ristorante-hinwil",
+          "kochin-koch-m-w-d-coop-ristorante-hinwil-y0vyxa"
+        ],
+        "en": [
+          "kochin-koch-m-w-d-coop-ristorante-hinwil"
+        ],
+        "de": [
+          "kochin-koch-m-w-d-coop-ristorante-hinwil"
+        ]
+      },
+      "previousSlugs": [
+        "kochin-koch-m-w-d-coop-ristorante-hinwil"
+      ]
     },
     {
       "id": "company-xowu8u",
-      "slug": "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden",
+      "slug": "2-vice-direttore-trice-responsabile-di-reparto-prodotti-alimentari-di-base-coop-genossenschaft-obfelden",
       "company": "Coop Genossenschaft",
       "title": "2. Stv. Geschäftsführer:in (Rayonleiter:in Grundnahrungsmittel)",
       "location": "Obfelden",
@@ -1235,12 +1497,11 @@
         "en": "## 2. Stv. Managing Director:in (Rayon Director:in Basic Food)\n\n**Coop cooperative** — Obfelden, ZH, Svizzera\n\n- Job opening: immediately or by agreement\n- Specialty: Sales Food\n- Location: Coop, Ottenbacherstrasse 23, 8912 Obfelden\n- Pensum: 80 - 100%\n\n## Tasks\n- If you lead the Rayon staple food, the customer really wants to shop with us.\n- The products are always available and make appetite: this is guaranteed if you carry the responsibility.\n- Questions or concerns? You are always happy to give your customers information.\n- With respect, you create a pleasant atmosphere: this is how you lead your team.\n- In the absence of the management and their deputy, you assume responsibility for the sales office.\n\n## Requirements\n- Completed basic training in the retail trade or corresponding professional experience in the sales sector? Then you are right for this job.\n- With sales and leadership in a comparable function, you have experience.\n- Do you already have knowledge of commodities in the area of basic food responsibility? You can score with us.\n- You master German very well – in word and writing.\n- When it comes to deployment times, you are flexible.\n- Dealing with systems is easy for you.\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, Reka Card: Discount on purchase, Discount on Mobility CarSharing, Personnel discount also for partners:in (living in the same household), Discount on GA subscription, Discounts on cultural events, Discounts for leisure activities\n- Conditions of Employment: Pension Fund: 2/3 is paid by Coop, Attractive Conditions of Employment and Certified Equal Pay, Loyalty Premiums, Pension Fund Savings Plan, Total Employment Contract (GAV), 18 weeks of paid maternity leave and three weeks of paid paternity leave\n- Working time: 5 weeks holidays, flexible working time models\n- Further education: More than 600 internal training courses, talent management with diverse development opportunities, training and further education offers of the L-GAV and Coop\n- Sustainability: Commitment to people, animals and nature with over 400 actions\n- Communication: internal app for employees\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription, free participation in various company runs, in-house sports offers\n\n## Your contact person\nValeria Mazziari Randazzo\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Obfelden",
         "fr": "## 2. Stv. Directeur général:in (Directeur de Rayon:in Basic Food)\n\n**Coopérative de coop** — Obfelden, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Ottenbacherstrasse 23, 8912 Obfelden\n- Pensum: 80 - 100%\n\n## Tâches\n- Si vous dirigez les aliments de base de Rayon, le client veut vraiment magasiner avec nous.\n- Les produits sont toujours disponibles et font l'appétit: cela est garanti si vous portez la responsabilité.\n- Des questions ou des préoccupations? Vous êtes toujours heureux de donner des informations à vos clients.\n- Avec respect, vous créez une atmosphère agréable : c'est ainsi que vous dirigez votre équipe.\n- En l'absence de la direction et de son adjoint, vous assumez la responsabilité du bureau de vente.\n\n## Exigences\n- Achevé la formation de base dans le commerce de détail ou l'expérience professionnelle correspondante dans le secteur des ventes? Alors vous avez raison pour ce travail.\n- Avec des ventes et un leadership dans une fonction comparable, vous avez de l'expérience.\n- Avez-vous déjà une connaissance des produits dans le domaine de la responsabilité alimentaire de base? Tu peux marquer avec nous.\n- Vous maîtrisez très bien l'allemand – en paroles et en écriture.\n- En ce qui concerne les temps de déploiement, vous êtes flexible.\n- Faire face aux systèmes est facile pour vous.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nValeria Mazziari Randazzo\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Obfelden"
       },
-      "needsRetranslation": true,
       "slugByLocale": {
-        "it": "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u",
-        "en": "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u",
-        "de": "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u",
-        "fr": "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u"
+        "it": "2-vice-direttore-trice-responsabile-di-reparto-prodotti-alimentari-di-base-coop-genossenschaft-obfelden",
+        "en": "2nd-deputy-managing-director-section-manager-staple-foods-coop-genossenschaft-obfelden",
+        "de": "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-obfelden",
+        "fr": "2-directeur-directrice-general-e-adjoint-e-chef-cheffe-de-rayon-produits-alimentaires-de-base-coop-genossenschaft"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1277,11 +1538,33 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u",
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden"
+        ],
+        "en": [
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden",
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u"
+        ],
+        "de": [
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden",
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u"
+        ],
+        "fr": [
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden",
+          "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u"
+        ]
+      },
+      "previousSlugs": [
+        "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden",
+        "2-stv-geschaftsfuhrer-in-rayonleiter-in-grundnahrungsmittel-coop-obfelden-xowu8u"
+      ]
     },
     {
       "id": "company-urqdsh",
-      "slug": "verkaufer-in-food-coop-liestal",
+      "slug": "vendita-prodotti-alimentari-coop-genossenschaft-liestal",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food",
       "location": "Liestal",
@@ -1323,10 +1606,10 @@
         "fr": "## Vendeur:dans la nourriture\n\n**Coopérative de coop** — Liestal, BL, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Rathausstrasse 45, 4410 Liestal\n- Pensum: 8 à 20 heures/semaine\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Liestal"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-coop-liestal-urqdsh",
-        "en": "verkaufer-in-food-coop-liestal-urqdsh",
-        "de": "verkaufer-in-food-coop-liestal-urqdsh",
-        "fr": "verkaufer-in-food-coop-liestal-urqdsh"
+        "it": "vendita-prodotti-alimentari-coop-genossenschaft-liestal",
+        "en": "seller-food-coop-genossenschaft-liestal",
+        "de": "verkaufer-in-food-coop-genossenschaft-liestal",
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-liestal"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1363,11 +1646,33 @@
           "maxValue": 93500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-coop-liestal-urqdsh",
+          "verkaufer-in-food-coop-liestal"
+        ],
+        "en": [
+          "verkaufer-in-food-coop-liestal",
+          "verkaufer-in-food-coop-liestal-urqdsh"
+        ],
+        "de": [
+          "verkaufer-in-food-coop-liestal",
+          "verkaufer-in-food-coop-liestal-urqdsh"
+        ],
+        "fr": [
+          "verkaufer-in-food-coop-liestal",
+          "verkaufer-in-food-coop-liestal-urqdsh"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-coop-liestal",
+        "verkaufer-in-food-coop-liestal-urqdsh"
+      ]
     },
     {
       "id": "company-uowlqi",
-      "slug": "verkaufer-in-kassen-services-coop-dietlikon",
+      "slug": "vendita-cassa-servizi-coop-genossenschaft-dietlikon",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Kassen/Services",
       "location": "Dietlikon",
@@ -1410,10 +1715,10 @@
         "fr": "## Vendeur:dans les caisses enregistreuses/services\n\n**Coopérative de coop** — Dietlikon, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Industriestrasse 28, 8305 Dietlikon\n- Pensum: 50 - 100%\n\n## Tâches\n- La caisse enregistreuse est votre territoire, ici vous assurez une bonne humeur et un processus en douceur.\n- Vous veillez à ce que tous les processus et règlements soient respectés.\n- En équipe, vous aidez également vos collègues dans d'autres domaines.\n\n## Exigences\n- Nous nous réjouissons de votre expérience dans les ventes.\n- Vous êtes pleinement engagé et prêt à fournir des services.\n- La flexibilité est également importante pour vous quand il s'agit de temps de déploiement.\n- Vous maîtrisez l'allemand bien verbalement et par écrit.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Dietlikon"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-kassen-services-coop-dietlikon-uowlqi",
-        "en": "verkaufer-in-kassen-services-coop-dietlikon-uowlqi",
-        "de": "verkaufer-in-kassen-services-coop-dietlikon-uowlqi",
-        "fr": "verkaufer-in-kassen-services-coop-dietlikon-uowlqi"
+        "it": "vendita-cassa-servizi-coop-genossenschaft-dietlikon",
+        "en": "seller-cash-register-services-coop-genossenschaft-dietlikon",
+        "de": "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon",
+        "fr": "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-dietlikon"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1450,11 +1755,33 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-kassen-services-coop-dietlikon-uowlqi",
+          "verkaufer-in-kassen-services-coop-dietlikon"
+        ],
+        "en": [
+          "verkaufer-in-kassen-services-coop-dietlikon",
+          "verkaufer-in-kassen-services-coop-dietlikon-uowlqi"
+        ],
+        "de": [
+          "verkaufer-in-kassen-services-coop-dietlikon",
+          "verkaufer-in-kassen-services-coop-dietlikon-uowlqi"
+        ],
+        "fr": [
+          "verkaufer-in-kassen-services-coop-dietlikon",
+          "verkaufer-in-kassen-services-coop-dietlikon-uowlqi"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-kassen-services-coop-dietlikon",
+        "verkaufer-in-kassen-services-coop-dietlikon-uowlqi"
+      ]
     },
     {
       "id": "company-6u0h32",
-      "slug": "rayonleiter-in-wein-getranke-coop-frauenfeld",
+      "slug": "rayon-conduttore-vino-bevande-coop-genossenschaft-frauenfeld",
       "company": "Coop Genossenschaft",
       "title": "Rayonleiter:in Wein /Getränke",
       "location": "Frauenfeld",
@@ -1496,10 +1823,10 @@
         "fr": "## Conducteur de rayon: dans le vin / boissons\n\n**Coopérative de coop** — Frauenfeld, TG, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Zurich Street 138, 8500 Frauenfeld\n- Pensum: 80 - 100%\n\n## Tâches\n- En ce qui concerne le vin / boissons, vous êtes un professionnel. Vous savez exactement comment offrir à vos clients une expérience d'achat agréable.\n- Que les boissons sont toujours disponibles et top présenté, est clair pour vous.\n- Vous aimez fournir des informations compétentes à vos clients avec des questions et des préoccupations.\n- Dans votre rôle, vous favorisez le respect mutuel et contribuez ainsi à une atmosphère d'équipe agréable.\n\n## Exigences\n- Votre formation de base complète dans le commerce de détail ou une expérience professionnelle correspondante dans le domaine des ventes vous qualifie pour ce poste.\n- Vous avez déjà une expérience de vente et de leadership dans un domaine similaire.\n- Connaissez-vous déjà le vin/boissons? Un grand avantage.\n- Parler et écrire allemand – vous pouvez très bien le faire.\n- En ce qui concerne les temps de déploiement, vous êtes flexible.\n- Vous trouvez excitant de traiter avec les systèmes.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Frauenfeld"
       },
       "slugByLocale": {
-        "it": "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32",
-        "en": "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32",
-        "de": "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32",
-        "fr": "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32"
+        "it": "rayon-conduttore-vino-bevande-coop-genossenschaft-frauenfeld",
+        "en": "rayon-conductor-wine-drinks-coop-genossenschaft-frauenfeld",
+        "de": "rayonleiter-in-wein-getranke-coop-genossenschaft-frauenfeld",
+        "fr": "vin-conducteur-de-rayonne-boissons-coop-genossenschaft-frauenfeld"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1536,11 +1863,33 @@
           "maxValue": 86500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32",
+          "rayonleiter-in-wein-getranke-coop-frauenfeld"
+        ],
+        "en": [
+          "rayonleiter-in-wein-getranke-coop-frauenfeld",
+          "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32"
+        ],
+        "de": [
+          "rayonleiter-in-wein-getranke-coop-frauenfeld",
+          "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32"
+        ],
+        "fr": [
+          "rayonleiter-in-wein-getranke-coop-frauenfeld",
+          "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32"
+        ]
+      },
+      "previousSlugs": [
+        "rayonleiter-in-wein-getranke-coop-frauenfeld",
+        "rayonleiter-in-wein-getranke-coop-frauenfeld-6u0h32"
+      ]
     },
     {
       "id": "company-1db4gk",
-      "slug": "verkaufer-in-food-coop-zurich-2",
+      "slug": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-4492f9",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food",
       "location": "Zürich",
@@ -1582,10 +1931,10 @@
         "fr": "## Vendeur:dans la nourriture\n\n**Coop Genossenschaft** — Zurich, ZH, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Frankentalerstrasse 20, 8049 Zurich\n- Pensum: 80 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nChristelle Heitz\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Zurich"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-coop-zurich-1db4gk",
-        "en": "verkaufer-in-food-coop-zurich-1db4gk",
+        "it": "vendita-prodotti-alimentari-coop-genossenschaft-zurich-4492f9",
+        "en": "seller-food-coop-genossenschaft-zurich-4492f9",
         "de": "verkaufer-in-food-coop-zurich-1db4gk",
-        "fr": "verkaufer-in-food-coop-zurich-1db4gk"
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-zurich-4492f9"
       },
       "requirementsByLocale": {
         "it": [],
@@ -1622,7 +1971,27 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-coop-zurich-1db4gk",
+          "verkaufer-in-food-coop-zurich-2"
+        ],
+        "en": [
+          "verkaufer-in-food-coop-zurich-2",
+          "verkaufer-in-food-coop-zurich-1db4gk"
+        ],
+        "fr": [
+          "verkaufer-in-food-coop-zurich-2",
+          "verkaufer-in-food-coop-zurich-1db4gk"
+        ],
+        "de": [
+          "verkaufer-in-food-coop-zurich-2"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-coop-zurich-2"
+      ]
     },
     {
       "id": "company-wbet4g",
@@ -2071,7 +2440,7 @@
     },
     {
       "id": "company-d4q4om",
-      "slug": "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee",
+      "slug": "collaboratore-trice-gastronomie-coop-genossenschaft-herzogenbuchsee",
       "company": "Coop Genossenschaft",
       "title": "Mitarbeiter:in Gastronomie",
       "location": "Herzogenbuchsee",
@@ -2113,10 +2482,10 @@
         "fr": "## Salariés:dans la gastronomie\n\n**Coopérative de coop** — Herzogenbuchsee, BE, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialisation : Gastronomie / Industrie hôtelière\n- Lieu: Restaurant Coop, Bernstrasse 43, 3360 Herzogenbuchsee\n- Pensum: 8 à 20 heures/semaine\n\n## Tâches\n- Vous servez et conseillez les clients au buffet, vous les soignez à la caisse – et toujours avec un sourire amical.\n- Grâce à votre design attrayant et bien entretenu, le buffet de vente rend les clients appétit.\n- Vous êtes heureux d'aider dans le restaurant où vous en avez besoin.\n- Si vous êtes utilisé, la chambre d'hôtes est toujours propre et hygiénique.\n\n## Exigences\n- Expérience en gastronomie ? Arrive très bien avec nous.\n- Le bien-être de vos invités est toujours la priorité pour vous.\n- La nourriture est votre passion.\n- Vous maîtrisez bien l'allemand – en paroles et en écriture.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Herzogenbuchsee"
       },
       "slugByLocale": {
-        "it": "collaboratore-trice-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
-        "en": "associate-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
-        "de": "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
-        "fr": "collaborateur-trice-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om"
+        "it": "collaboratore-trice-gastronomie-coop-genossenschaft-herzogenbuchsee",
+        "en": "associate-gastronomie-coop-genossenschaft-herzogenbuchsee",
+        "de": "mitarbeiter-in-gastronomie-coop-genossenschaft-herzogenbuchsee",
+        "fr": "collaborateur-trice-gastronomie-coop-genossenschaft-herzogenbuchsee"
       },
       "requirementsByLocale": {
         "it": [],
@@ -2153,11 +2522,36 @@
           "maxValue": 105500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "collaboratore-trice-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
+          "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee"
+        ],
+        "en": [
+          "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee",
+          "associate-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om"
+        ],
+        "de": [
+          "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee",
+          "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om"
+        ],
+        "fr": [
+          "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee",
+          "collaborateur-trice-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee",
+        "collaboratore-trice-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
+        "associate-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
+        "mitarbeiter-in-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om",
+        "collaborateur-trice-gastronomie-coop-ristorante-herzogenbuchsee-d4q4om"
+      ]
     },
     {
       "id": "company-q4kabd",
-      "slug": "verkaufer-in-food-coop-saanen",
+      "slug": "vendita-prodotti-alimentari-coop-genossenschaft-saanen",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food",
       "location": "Saanen",
@@ -2199,10 +2593,10 @@
         "fr": "## Vendeur:dans la nourriture\n\n**Coopérative de coop** — Saanen, BE, Svizzera\n\n- Ouverture de l'emploi: 01.09.2026\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Untergstaadstrasse 20, 3780 Saanen\n- Pensum: 50 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Saanen"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-coop-saanen-q4kabd",
-        "en": "verkaufer-in-food-coop-saanen-q4kabd",
-        "de": "verkaufer-in-food-coop-saanen-q4kabd",
-        "fr": "verkaufer-in-food-coop-saanen-q4kabd"
+        "it": "vendita-prodotti-alimentari-coop-genossenschaft-saanen",
+        "en": "seller-food-coop-genossenschaft-saanen",
+        "de": "verkaufer-in-food-coop-genossenschaft-saanen",
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-saanen"
       },
       "requirementsByLocale": {
         "it": [],
@@ -2239,11 +2633,33 @@
           "maxValue": 105500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-coop-saanen-q4kabd",
+          "verkaufer-in-food-coop-saanen"
+        ],
+        "en": [
+          "verkaufer-in-food-coop-saanen",
+          "verkaufer-in-food-coop-saanen-q4kabd"
+        ],
+        "de": [
+          "verkaufer-in-food-coop-saanen",
+          "verkaufer-in-food-coop-saanen-q4kabd"
+        ],
+        "fr": [
+          "verkaufer-in-food-coop-saanen",
+          "verkaufer-in-food-coop-saanen-q4kabd"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-coop-saanen",
+        "verkaufer-in-food-coop-saanen-q4kabd"
+      ]
     },
     {
       "id": "company-sd9bbo",
-      "slug": "verkaufer-in-food-coop-lauterbrunnen",
+      "slug": "vendita-prodotti-alimentari-coop-genossenschaft-lauterbrunnen",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food",
       "location": "Lauterbrunnen",
@@ -2285,10 +2701,10 @@
         "fr": "## Vendeur:dans la nourriture\n\n**Coopérative de coop** — Lauterbrunnen, BE, Svizzera\n\n- Ouverture de l'emploi: 31.03.2027\n- Spécialité: Vente d'aliments\n- Lieu: Coop, gare, 3822 Lauterbrunnen\n- Pensum: 80 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Lauterbrunn"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-coop-lauterbrunnen-sd9bbo",
-        "en": "verkaufer-in-food-coop-lauterbrunnen-sd9bbo",
+        "it": "vendita-prodotti-alimentari-coop-genossenschaft-lauterbrunnen",
+        "en": "seller-food-coop-genossenschaft-lauterbrunnen",
         "de": "verkaufer-in-food-coop-lauterbrunnen-sd9bbo",
-        "fr": "verkaufer-in-food-coop-lauterbrunnen-sd9bbo"
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-lauterbrunnen"
       },
       "requirementsByLocale": {
         "it": [],
@@ -2325,11 +2741,31 @@
           "maxValue": 105500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-coop-lauterbrunnen-sd9bbo",
+          "verkaufer-in-food-coop-lauterbrunnen"
+        ],
+        "en": [
+          "verkaufer-in-food-coop-lauterbrunnen",
+          "verkaufer-in-food-coop-lauterbrunnen-sd9bbo"
+        ],
+        "fr": [
+          "verkaufer-in-food-coop-lauterbrunnen",
+          "verkaufer-in-food-coop-lauterbrunnen-sd9bbo"
+        ],
+        "de": [
+          "verkaufer-in-food-coop-lauterbrunnen"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-coop-lauterbrunnen"
+      ]
     },
     {
       "id": "company-j0df31",
-      "slug": "verkaufer-in-food-coop-grindelwald",
+      "slug": "vendita-prodotti-alimentari-coop-genossenschaft-grindelwald",
       "company": "Coop Genossenschaft",
       "title": "Verkäufer:in Food",
       "location": "Grindelwald",
@@ -2371,10 +2807,10 @@
         "fr": "## Vendeur:dans la nourriture\n\n**Coopérative de coop** — Grindelwald, BE, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Dorfstrasse 101, 3818 Grindelwald\n- Pensum: 50 - 100%\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans la vente? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Carte Reka: Remise sur l'achat, Réduction sur la mobilité CarSharing, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec un large éventail de possibilités de développement, soutien à la formation complémentaire et offres de formation du LGAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sede:** Grindelwald"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-food-coop-grindelwald-j0df31",
-        "en": "verkaufer-in-food-coop-grindelwald-j0df31",
-        "de": "verkaufer-in-food-coop-grindelwald-j0df31",
-        "fr": "verkaufer-in-food-coop-grindelwald-j0df31"
+        "it": "vendita-prodotti-alimentari-coop-genossenschaft-grindelwald",
+        "en": "seller-food-coop-genossenschaft-grindelwald",
+        "de": "verkaufer-in-food-coop-genossenschaft-grindelwald",
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-grindelwald"
       },
       "requirementsByLocale": {
         "it": [],
@@ -2411,7 +2847,29 @@
           "maxValue": 105500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-coop-grindelwald-j0df31",
+          "verkaufer-in-food-coop-grindelwald"
+        ],
+        "en": [
+          "verkaufer-in-food-coop-grindelwald",
+          "verkaufer-in-food-coop-grindelwald-j0df31"
+        ],
+        "de": [
+          "verkaufer-in-food-coop-grindelwald",
+          "verkaufer-in-food-coop-grindelwald-j0df31"
+        ],
+        "fr": [
+          "verkaufer-in-food-coop-grindelwald",
+          "verkaufer-in-food-coop-grindelwald-j0df31"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-food-coop-grindelwald",
+        "verkaufer-in-food-coop-grindelwald-j0df31"
+      ]
     },
     {
       "id": "company-iaryoj",
@@ -5296,7 +5754,7 @@
     },
     {
       "id": "company-6odqnw",
-      "slug": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw",
+      "slug": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-genossenschaft-region-brig-visp-zermatt-und-goms",
       "company": "Coop Genossenschaft",
       "title": "Geschäftsführerin / Geschäftsführer Oberwallis",
       "location": "Region Brig, Visp, Zermatt und Goms",
@@ -5327,9 +5785,9 @@
       "firstSeenAt": "2026-09-24T14:39:33.182Z",
       "slugByLocale": {
         "de": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw",
-        "it": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw",
-        "en": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw",
-        "fr": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw"
+        "it": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-genossenschaft-region-brig-visp-zermatt-und-goms",
+        "en": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-genossenschaft-region-brig-visp-zermatt-und-goms",
+        "fr": "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-genossenschaft-region-brig-visp-zermatt-und-goms"
       },
       "titleByLocale": {
         "de": "Geschäftsführerin / Geschäftsführer Oberwallis",
@@ -5380,11 +5838,16 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "managing-director-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw"
+          "managing-director-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw",
+          "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw"
         ],
         "fr": [
           "gerante-gerant-du-haut-valais-coop-region-brig-visp-zermatt-und-goms-6odqnw",
-          "directeur-general-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw"
+          "directeur-general-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw",
+          "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw"
+        ],
+        "it": [
+          "geschaftsfuhrerin-geschaftsfuhrer-oberwallis-coop-region-brig-visp-zermatt-und-goms-6odqnw"
         ]
       },
       "previousSlugs": [
@@ -5860,9 +6323,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4",
-        "en": "salesperson-sales-assistant-in-retail-coop-steinhausen-0u274j",
+        "en": "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4",
         "de": "detailhandelfachfrau-mann-assistent-in-coop-basel-0u274j",
-        "fr": "vendeur-vendeuse-specialise-e-assistant-e-de-vente-coop-steinhausen-0u274j"
+        "fr": "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4"
       },
       "addressLocality": "Steinhausen",
       "sourceLang": "de",
@@ -5886,20 +6349,22 @@
         ],
         "en": [
           "detailhandelfachfrau-mann-assistent-in-coop-basel-0u274j",
-          "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4"
+          "salesperson-sales-assistant-in-retail-coop-steinhausen-0u274j"
         ],
         "de": [
           "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4"
         ],
         "fr": [
           "detailhandelfachfrau-mann-assistent-in-coop-basel-0u274j",
-          "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4"
+          "vendeur-vendeuse-specialise-e-assistant-e-de-vente-coop-steinhausen-0u274j"
         ]
       },
       "previousSlugs": [
         "detailhandelfachfrau-mann-assistent-in-coop-basel-0u274j",
         "detailhandelfachfrau-mann-assistent-in-coop-basel-27",
-        "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4"
+        "detailhandelfachfrau-mann-assist-in-coop-basel-ea53e4",
+        "salesperson-sales-assistant-in-retail-coop-steinhausen-0u274j",
+        "vendeur-vendeuse-specialise-e-assistant-e-de-vente-coop-steinhausen-0u274j"
       ],
       "salarySource": "estimated",
       "applyUrl": "https://jobs.coopjobs.ch/offene-stellen/detailhandelfachfrau-mann-assistent-in/debffc93-e38b-405e-89d5-0caa376cf67e",
@@ -6052,9 +6517,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "detailhandelfachfrau-mann-assist-in-coop-basel-651718",
-        "en": "retail-sales-assistant-apprentice-coop-mellingen-32cl3p",
+        "en": "detailhandelfachfrau-mann-assist-in-coop-basel-651718",
         "de": "detailhandelfachfrau-mann-assistent-in-coop-basel-32cl3p",
-        "fr": "vendeur-euse-apprenti-e-dans-le-commerce-de-detail-coop-mellingen-32cl3p"
+        "fr": "detailhandelfachfrau-mann-assist-in-coop-basel-651718"
       },
       "addressLocality": "Mellingen",
       "sourceLang": "de",
@@ -6079,7 +6544,7 @@
         "en": [
           "detailhandelfachfrau-mann-assistent-in-coop-basel-32cl3p",
           "retail-sales-assistant-apprentice-coop-basel-32cl3p",
-          "detailhandelfachfrau-mann-assist-in-coop-basel-651718"
+          "retail-sales-assistant-apprentice-coop-mellingen-32cl3p"
         ],
         "de": [
           "detailhandelfachfrau-mann-assist-in-coop-basel-651718"
@@ -6087,7 +6552,7 @@
         "fr": [
           "detailhandelfachfrau-mann-assistent-in-coop-basel-32cl3p",
           "vendeur-euse-apprenti-e-dans-le-commerce-de-detail-coop-basel-32cl3p",
-          "detailhandelfachfrau-mann-assist-in-coop-basel-651718"
+          "vendeur-euse-apprenti-e-dans-le-commerce-de-detail-coop-mellingen-32cl3p"
         ]
       },
       "previousSlugs": [
@@ -6095,7 +6560,9 @@
         "detailhandelfachfrau-mann-assistent-in-coop-basel-56",
         "retail-sales-assistant-apprentice-coop-basel-32cl3p",
         "vendeur-euse-apprenti-e-dans-le-commerce-de-detail-coop-basel-32cl3p",
-        "detailhandelfachfrau-mann-assist-in-coop-basel-651718"
+        "detailhandelfachfrau-mann-assist-in-coop-basel-651718",
+        "retail-sales-assistant-apprentice-coop-mellingen-32cl3p",
+        "vendeur-euse-apprenti-e-dans-le-commerce-de-detail-coop-mellingen-32cl3p"
       ],
       "salarySource": "reported",
       "applyUrl": "https://jobs.coopjobs.ch/offene-stellen/detailhandelfachfrau-mann-assistent-in/3192638b-1e99-470a-8786-b1574f04055f",
@@ -6157,9 +6624,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca",
-        "en": "retail-sales-associate-coop-birsfelden-6dbpgt",
+        "en": "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca",
         "de": "detailhandelfachfrau-mann-assistent-in-coop-basel-6dbpgt",
-        "fr": "employe-e-du-commerce-de-detail-coop-birsfelden-6dbpgt"
+        "fr": "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca"
       },
       "addressLocality": "Birsfelden",
       "sourceLang": "de",
@@ -6183,20 +6650,22 @@
         ],
         "en": [
           "detailhandelfachfrau-mann-assistent-in-coop-basel-6dbpgt",
-          "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca"
+          "retail-sales-associate-coop-birsfelden-6dbpgt"
         ],
         "de": [
           "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca"
         ],
         "fr": [
           "detailhandelfachfrau-mann-assistent-in-coop-basel-6dbpgt",
-          "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca"
+          "employe-e-du-commerce-de-detail-coop-birsfelden-6dbpgt"
         ]
       },
       "previousSlugs": [
         "detailhandelfachfrau-mann-assistent-in-coop-basel-6dbpgt",
         "detailhandelfachfrau-mann-assistent-in-coop-basel-70",
-        "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca"
+        "detailhandelfachfrau-mann-assist-in-coop-basel-de7fca",
+        "retail-sales-associate-coop-birsfelden-6dbpgt",
+        "employe-e-du-commerce-de-detail-coop-birsfelden-6dbpgt"
       ],
       "salarySource": "estimated",
       "applyUrl": "https://jobs.coopjobs.ch/offene-stellen/detailhandelfachfrau-mann-assistent-in/fc857cd9-c75c-4c9d-a4d6-376ac36c5f83",

@@ -9342,12 +9342,12 @@
     {
       "id": "kanton-bern-6748b081-d123-46d8-af24-8b63ef657318",
       "externalId": "6748b081-d123-46d8-af24-8b63ef657318",
-      "slug": "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9",
+      "slug": "divisione-penale-della-higher-court-1st-sk-bk-80-100-kanton-bern-bern-05879be9",
       "slugByLocale": {
         "de": "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9",
-        "it": "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9",
-        "en": "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9",
-        "fr": "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9"
+        "it": "divisione-penale-della-higher-court-1st-sk-bk-80-100-kanton-bern-bern-05879be9",
+        "en": "higher-court-criminal-division-1st-sk-bk-80-100-kanton-bern-bern-05879be9",
+        "fr": "division-penale-de-la-haute-cour-1ere-sk-bk-80-100-kanton-bern-bern-05879be9"
       },
       "slugDisambiguator": "05879be9",
       "company": "Kanton Bern",
@@ -9413,7 +9413,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-30T09:25:02.819Z"
+      "firstSeenAt": "2026-12-30T09:25:02.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9"
+        ],
+        "en": [
+          "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9"
+        ],
+        "fr": [
+          "anwaltspraktikum-obergericht-strafabteilung-1-sk-bk-80-100-kanton-bern-bern-05879be9"
+        ]
+      }
     },
     {
       "id": "kanton-bern-0faa608d-d955-4241-a5e1-e5b21a7d4eaa",

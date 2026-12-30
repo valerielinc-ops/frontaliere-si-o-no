@@ -2716,11 +2716,11 @@
     },
     {
       "id": "spital-muri-1a813726dbec",
-      "slug": "expertin-experte-urotherapie-spital-muri-muri-ag",
+      "slug": "uroterapia-esperto-esperto-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "expertin-experte-urotherapie-spital-muri-muri-ag",
-        "it": "expertin-experte-urotherapie-spital-muri-muri-ag",
-        "en": "expertin-experte-urotherapie-spital-muri-muri-ag",
+        "it": "uroterapia-esperto-esperto-spital-muri-muri-ag",
+        "en": "expert-expert-urotherapy-spital-muri-muri-ag",
         "fr": "expertin-experte-urotherapie-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
@@ -2787,7 +2787,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T11:06:04.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:06:04.694Z"
+      "firstSeenAt": "2026-12-30T11:06:04.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "expertin-experte-urotherapie-spital-muri-muri-ag"
+        ],
+        "en": [
+          "expertin-experte-urotherapie-spital-muri-muri-ag"
+        ]
+      }
     }
   ]
 }

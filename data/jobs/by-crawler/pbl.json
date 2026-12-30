@@ -4333,7 +4333,7 @@
         "de": "job-coach-m-w-d-80-pbl-liestal",
         "it": "job-coach-m-w-d-80-pbl-liestal",
         "en": "job-coach-m-w-d-80-pbl-liestal",
-        "fr": "job-coach-m-w-d-80-pbl-liestal"
+        "fr": "entraineur-d-emploi-h-f-d-80-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
       "companyKey": "pbl",
@@ -4406,7 +4406,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-30T10:40:57.806Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:40:57.806Z"
+      "firstSeenAt": "2026-12-30T10:40:57.806Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "job-coach-m-w-d-80-pbl-liestal"
+        ]
+      }
     },
     {
       "id": "pbl-d97bf6d9b057",

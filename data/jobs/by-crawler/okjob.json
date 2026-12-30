@@ -69,7 +69,6 @@
         ]
       },
       "firstSeenAt": "2026-12-29T09:49:22.291Z",
-      "needsRetranslation": true,
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -174,12 +173,12 @@
     },
     {
       "id": "okjob-3021c2cd2d21",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
+      "slug": "infermiera-infermiere-diplomata-o-con-funzione-di-sostituta-o-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
-        "it": "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
-        "en": "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd"
+        "it": "infermiera-infermiere-diplomata-o-con-funzione-di-sostituta-o-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
+        "en": "diploma-qualified-nurse-with-deputy-role-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd",
+        "fr": "infirmier-ere-diplome-e-avec-fonction-de-suppleance-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd"
       },
       "slugDisambiguator": "3021c2cd",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -224,7 +223,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -243,7 +241,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T09:54:27.834Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:54:27.834Z"
+      "firstSeenAt": "2026-12-30T09:54:27.834Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-mit-stv-funktion-ok-job-sa-succursale-di-mendrisio-zurich-3021c2cd"
+        ]
+      }
     },
     {
       "id": "okjob-883f58a6a6ed",
@@ -311,7 +320,6 @@
         "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6"
       ],
       "firstSeenAt": "2026-12-29T22:27:35.643Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 100000,
       "salarySource": "estimated",
@@ -396,7 +404,6 @@
         ]
       },
       "firstSeenAt": "2026-12-29T09:49:22.291Z",
-      "needsRetranslation": true,
       "salaryMin": 66500,
       "salaryMax": 107000,
       "salarySource": "estimated",
@@ -481,7 +488,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T21:42:17.417Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -650,7 +656,6 @@
         ]
       },
       "firstSeenAt": "2026-12-29T09:49:22.289Z",
-      "needsRetranslation": true,
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -735,7 +740,6 @@
         ]
       },
       "firstSeenAt": "2026-12-29T09:49:22.290Z",
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -820,7 +824,6 @@
         ]
       },
       "firstSeenAt": "2026-12-25T21:36:14.914Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1073,7 +1076,6 @@
         ]
       },
       "firstSeenAt": "2026-12-25T09:42:07.938Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1158,7 +1160,6 @@
         ]
       },
       "firstSeenAt": "2026-12-29T09:49:22.290Z",
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -1229,7 +1230,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-24T09:22:58.132Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1482,7 +1482,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T09:22:58.132Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
