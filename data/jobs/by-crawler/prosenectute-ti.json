@@ -1,7 +1,7 @@
 {
   "crawlerKey": "prosenectute-ti",
-  "assembledAt": "2026-12-28T10:44:50.706Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-29T22:25:22.926Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "prosenectute-ti-d979e745fd71",
@@ -35,7 +35,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:8cf58760-f8fd-4d50-bdda-32a602558644/Concorso%20generale%202026_Infermieri.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T10:44:40.779Z",
+      "crawledAt": "2026-12-29T22:25:09.943Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -95,7 +95,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:44:40.779Z",
+      "validThrough": "2027-01-28T22:25:09.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:a071b88f-e067-4c3d-a090-ae4e7a288402/Concorso%20generale%202026%20educatori.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T10:44:40.734Z",
+      "crawledAt": "2026-12-29T22:25:09.878Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -182,7 +182,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:44:40.734Z",
+      "validThrough": "2027-01-28T22:25:09.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -217,7 +217,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:a5bb2937-0e37-4696-b1fe-abe3c778aa15/Concorso%20generale%202026_Assistenti%20Sociali.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T10:44:40.691Z",
+      "crawledAt": "2026-12-29T22:25:09.783Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -284,7 +284,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:44:40.691Z",
+      "validThrough": "2027-01-28T22:25:09.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -319,7 +319,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:23640a07-34bb-4681-90f3-c7d9ee01290a/Concorso%20generale%202026_Op.socio-assistenziali.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T10:44:40.631Z",
+      "crawledAt": "2026-12-29T22:25:09.701Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -371,7 +371,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:44:40.631Z",
+      "validThrough": "2027-01-28T22:25:09.701Z",
       "validThroughSource": "last-observed-window"
     }
   ]

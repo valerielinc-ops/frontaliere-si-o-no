@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 
 const rc = vi.hoisted(() => ({ values: {} as Record<string, string> }));
@@ -71,6 +71,11 @@ const runEffect = vi.fn(async (context: any) => {
   effects.push(context.effect);
   return { ok: true };
 });
+
+// The commit guard reads the wall clock (`retentionWriteAllowed(…, Date.now())`): an order past its 90 days takes no
+// write. The orders here are dated T0, so the clock stands at T0 too, or the suite expires 90 days after it.
+beforeEach(() => { vi.useFakeTimers({ now: T0, toFake: ['Date'] }); });
+afterEach(() => { vi.useRealTimers(); });
 
 beforeEach(() => {
   store = createMemoryFirestore({ [ORDER_PATH]: paidOrder() });

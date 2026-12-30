@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amb-bellinzona",
-  "assembledAt": "2026-12-29T11:11:32.861Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-29T22:56:37.649Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "amb-bellinzona-elettricista-per-reti-di-distribuzione",
@@ -9,9 +9,9 @@
       "slug": "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208",
       "slugByLocale": {
         "it": "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208",
-        "en": "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208",
-        "de": "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208",
-        "fr": "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
+        "en": "apprentice-elettricista-per-reti-di-distribuzione-azienda-multiservizi-bellinzona-amb-bellinzona-cc758208",
+        "de": "lernende-r-elettricista-per-reti-di-distribuzione-azienda-multiservizi-bellinzona-amb-bellinzona-cc758208",
+        "fr": "apprenti-e-elettricista-per-reti-di-distribuzione-azienda-multiservizi-bellinzona-amb-bellinzona-cc758208"
       },
       "slugDisambiguator": "cc758208",
       "company": "Azienda Multiservizi Bellinzona (AMB)",
@@ -19,7 +19,7 @@
       "companyDomain": "amb.ch",
       "source": "Azienda Multiservizi Bellinzona (AMB) (amb.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T11:11:28.428Z",
+      "crawledAt": "2026-12-29T22:56:27.581Z",
       "title": "Apprendista Elettricista per reti di distribuzione",
       "titleByLocale": {
         "it": "Apprendista Elettricista per reti di distribuzione",
@@ -55,10 +55,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "firstSeenAt": "2026-12-29T11:11:28.428Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
+        ],
+        "de": [
+          "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
+        ],
+        "fr": [
+          "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
+        ]
+      },
+      "previousSlugs": [
+        "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
+      ],
       "salaryMin": 9600,
       "salaryMax": 16900,
       "salarySource": "estimated",
@@ -73,9 +86,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T11:11:28.428Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T11:11:28.428Z"
+      "validThrough": "2027-03-29T22:56:27.581Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

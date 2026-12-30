@@ -37,7 +37,7 @@ import {
   mineGitRemovedSlugs,
   mineSlugRegistry,
 } from '../scripts/mine-all-job-slugs.mjs';
-import { releaseTranslationHolds } from '../scripts/release-translation-holds.mjs';
+import { isTitleInLocale, releaseTranslationHolds } from '../scripts/release-translation-holds.mjs';
 
 const DAY = 86_400_000;
 const daysAgo = (n: number) => new Date(Date.now() - n * DAY).toISOString();
@@ -268,6 +268,43 @@ describe('pubblicazione', () => {
     expect(written.jobs[0][TRANSLATION_HOLD_FIELD]).toBeUndefined();
     expect(written.jobs[1][TRANSLATION_HOLD_FIELD]).toBeTruthy();
     expect(lines.join('\n')).toContain('1 job fuori dalla pubblicazione');
+  });
+
+  it('releases a posting whose title is already written in the locale of the copied slot', () => {
+    const dir = tmpDir('release-holds-locale-');
+    const held = (n: number, title: string, titleByLocale: Record<string, string>) =>
+      agencyJob(n, { title, titleByLocale, sourceLang: 'fr', [TRANSLATION_HOLD_FIELD]: daysAgo(30) });
+    const jobs = [
+      // English title in a French posting: no translator can change the English slot.
+      held(1, 'Plant Manager', { fr: 'Plant Manager', en: 'Plant Manager', it: 'Responsabile di stabilimento', de: 'Betriebsleiter' }),
+      // French title copied into English: a translation is still due.
+      held(2, 'Mécanicien de précision', { fr: 'Mécanicien de précision', en: 'Mécanicien de précision', it: 'Meccanico di precisione', de: 'Feinmechaniker' }),
+      // English title copied into German too: the English proof does not cover German.
+      held(3, 'Plant Manager', { fr: 'Plant Manager', en: 'Plant Manager', it: 'Responsabile di stabilimento', de: 'Plant Manager' }),
+      // The missing slot is never excused.
+      held(4, 'Plant Manager', { fr: 'Plant Manager', en: 'Plant Manager', it: 'Responsabile di stabilimento', de: '' }),
+    ];
+    fs.writeFileSync(path.join(dir, 'seco-jobroom.json'), JSON.stringify({
+      crawlerKey: 'seco-jobroom', assembledAt: daysAgo(1), jobs: jobs.map((job) => ({ ...job, companyKey: 'seco-jobroom' })),
+    }));
+    expect(releaseTranslationHolds({ dir, now: daysAgo(0), log: () => {} }).released).toBe(1);
+    const written: Job[] = JSON.parse(fs.readFileSync(path.join(dir, 'seco-jobroom.json'), 'utf8')).jobs;
+    expect(written.map(isHeldFromPublication)).toEqual([false, true, true, true]);
+
+    // The next crawl writes the same titles again: the admission stays.
+    const recrawl = written.map(({ [TRANSLATION_HOLD_FIELD]: _hold, [TRANSLATION_HOLD_RELEASED_FIELD]: _released, ...job }) => job as Job);
+    applyTranslationHold('seco-jobroom', recrawl, written);
+    expect(recrawl.map(isHeldFromPublication)).toEqual([false, true, true, true]);
+  });
+
+  it('accepts only dictionary evidence that a title is in the locale', () => {
+    expect(isTitleInLocale('Key Account Manager', 'en')).toBe(true);
+    expect(isTitleInLocale('Key Account Manager', 'de')).toBe(false);
+    expect(isTitleInLocale('Cuoco', 'it')).toBe(true);
+    // The trigram detector alone calls this English title French.
+    expect(isTitleInLocale('Financial Accountant', 'fr')).toBe(false);
+    expect(isTitleInLocale('Metallbauer/in für Montage und Service', 'en')).toBe(false);
+    expect(isTitleInLocale('', 'en')).toBe(false);
   });
 });
 

@@ -1,20 +1,6 @@
 {
   "days": [
     {
-      "date": "2026-09-27",
-      "windowHours": 24,
-      "subscribersCreated": 67,
-      "authSubscribers": 27,
-      "accountsTotal": 68,
-      "accountClasses": {
-        "subscribed": 67,
-        "stub": 0,
-        "missing": 1
-      },
-      "subscribedWithoutCreatedAt": 0,
-      "findings": []
-    },
-    {
       "date": "2026-09-28",
       "windowHours": 24,
       "subscribersCreated": 166,
@@ -1328,6 +1314,21 @@
         "subscribed": 101,
         "stub": 0,
         "missing": 1
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-30",
+      "windowHours": 24,
+      "subscribersCreated": 92,
+      "authSubscribers": 75,
+      "accountsTotal": 94,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 92,
+        "stub": 0,
+        "missing": 2
       },
       "subscribedWithoutCreatedAt": 0,
       "findings": []

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vistoria-ch-2",
-  "assembledAt": "2026-12-29T10:36:13.194Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:44:59.184Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "vistoria-ch-2-3198e50ab129",
@@ -34,7 +34,7 @@
       "url": "https://vistoria.ch/stellen/vg-144-servicetechniker-hlk-w-m-100-raum-zuerich-20261218.html",
       "source": "Vistoria Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:00.598Z",
+      "crawledAt": "2026-12-30T10:44:48.770Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:36:00.598Z",
+      "validThrough": "2027-03-18T10:44:48.770Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "delea-angelo",
   "label": "Delea Angelo",
-  "generatedAt": "2026-12-29T10:33:01.994Z",
+  "generatedAt": "2026-12-30T10:27:40.531Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 6569,
-  "avgDurationMs": 6569,
+  "durationMs": 7490,
+  "avgDurationMs": 7490,
   "durationHistory": [
-    6569
+    7490
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.delea.ch/a/careers/autista-tuttofare-tecnico-meccanica-ed-elettricit",
       "source": "delea-angelo-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:32:57.776Z",
+      "crawledAt": "2026-12-30T10:27:35.384Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:32:57.776Z",
+      "validThrough": "2027-03-19T10:27:35.384Z",
       "firstSeenAt": "2026-12-19T09:15:24.888Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -83,11 +83,11 @@
       "applyUrl": "https://www.delea.ch/a/careers/addetto-a-visite-eventi-in-cantina-su-chiamata-ad-ore",
       "source": "delea-angelo-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:32:56.986Z",
+      "crawledAt": "2026-12-30T10:27:34.450Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:32:56.986Z",
+      "validThrough": "2027-03-19T10:27:34.450Z",
       "firstSeenAt": "2026-12-19T09:15:23.986Z",
       "category": "hospitality",
       "experienceLevel": "junior",
@@ -110,5 +110,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

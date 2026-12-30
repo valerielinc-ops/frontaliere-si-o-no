@@ -1,0 +1,23 @@
+{
+  "companyKey": "hotelis-ch-hotelis-ch",
+  "companyName": "Hotelis SA",
+  "companyHost": "hotelis.ch",
+  "verifiedEmployerDomain": "hotelis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.hotelis.ch/emploi/3684821466-chef-de-cuisine-avec-brevet-federal-fr/"
+  ],
+  "detailTemplate": "/emploi/3684821466-chef-de-cuisine-avec-brevet-federal-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Chef de cuisine avec brevet fédéral "
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-30T14:18:53.462Z",
+  "candidateKey": "hotelis@evolene"
+}

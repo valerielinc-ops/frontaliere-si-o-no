@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-29T11:00:38.975Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:53:26.707Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "talan-74ebb6ef5b23",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.591Z",
+      "crawledAt": "2026-12-30T10:53:16.037Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -85,7 +85,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T11:00:28.591Z",
+      "validThrough": "2027-03-16T10:53:16.037Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-8535ce9cb91d",
+      "slug": "esperto-sap-abap-talan-geneva",
+      "slugByLocale": {
+        "it": "esperto-sap-abap-talan-geneva",
+        "en": "expert-sap-abap-talan-geneva-ge-switzerland",
+        "de": "sap-abap-experte-talan-geneva",
+        "fr": "expert-sap-abap-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Expert SAP ABAP",
+      "titleByLocale": {
+        "it": "Esperto SAP ABAP",
+        "en": "SAP ABAP Expert",
+        "de": "SAP-ABAP-Experte",
+        "fr": "Expert SAP ABAP"
+      },
+      "description": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\n Le candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\n Profil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte.",
+      "descriptionByLocale": {
+        "it": "Nell'ambito dell'evoluzione e della manutenzione dell'ambiente SAP, il nostro cliente sta cercando un SAP Developer ABAP Senior / Expert in grado di intervenire su sviluppi complessi, evoluzioni delle applicazioni e progetti di trasformazione.\nIl candidato interverrà su questioni tecniche ad alto valore aggiunto, in collaborazione con team funzionali e tecnici SAP.\n\n• Progettazione, sviluppo e manutenzione di applicazioni e componenti SAP in ABAP.\n\n• Analizzare le esigenze tecniche e funzionali e proporre soluzioni adeguate.\n\n• Eseguire sviluppi specifici, estensioni e ottimizzazioni dei programmi esistenti.\n\n• Intervento su questioni di performance, debug e risoluzione degli incidenti complessa.\n\n• Partecipa a progetti di cambiamento e trasformazione ambientale SAP.\n\n• Assicurare qualità, documentazione e manutenzione del codice.\n\n• Collabora con team funzionali, architetti e altri sviluppatori SAP.\n\n• Partecipa alle fasi di test, distribuzione e produzione.\n\nCompetenza tecnica\n\n• Esperienza confermata nello sviluppo di SAP ABAP, con un'eccellente padronanza di ABAP Objects.\n\n• Forte esperienza negli ambienti SAP ECC e/o S/4HANA.\n\n• Controllo specifici sviluppi SAP: User Exits, BAdI, Enhancements.\n\n• Buona conoscenza dei meccanismi di integrazione e di interfacciamento SAP: IDoc, RFC, BAPI e Web Services.\n\n• Capacità di eseguire analisi tecniche approfondite, debug e ottimizzazione delle prestazioni.\n\n• Esperienza con gli sviluppi SAP HANA.\n\n• Un vantaggio è l'esperienza con le tecnologie CDS Views, AMDP, RAP e SAP Fiori.\nProfilo ricercato\n\n• 15 anni di esperienza di sviluppo minimo SAP ABAP.\n\n• Autonomia e capacità di gestire complessi problemi tecnici.\n\n• Spirito analitico, rigore e senso di problem solving.\n\n• Buona relazione e capacità di collaborare con team multidisciplinari.\n\n• Inglese professionale e/o francese a seconda del contesto.",
+        "en": "As part of the evolution and maintenance of its SAP environment, our customer is looking for a SAP Developer ABAP Senior / Expert able to intervene on complex developments, application evolutions and transformation projects.\nThe candidate will intervene on technical issues with high added value, in collaboration with SAP functional and technical teams.\n\n• Design, develop and maintain SAP applications and components in ABAP.\n\n• Analyse technical and functional needs and propose suitable solutions.\n\n• Perform specific developments, extensions and optimizations of existing programs.\n\n• Intervention on issues of performance, debugging and complex incident resolution.\n\n• Participate in SAP environmental change and transformation projects.\n\n• Ensure code quality, documentation and maintenance.\n\n• Collaborate with functional teams, architects and other SAP developers.\n\n• Participate in testing, deployment and production phases.\n\nTechnical expertise sought\n\n• Confirmed expertise in SAP ABAP development, with excellent mastery of ABAP Objects.\n\n• Strong experience in SAP ECC and/or S/4HANA environments.\n\n• Controlling specific SAP developments: User Exits, BAdI, Enhancements.\n\n• Good knowledge of SAP integration and interfacing mechanisms: IDoc, RFC, BAPI and Web Services.\n\n• Ability to perform in-depth technical analysis, debugging and performance optimization.\n\n• Experience with SAP HANA developments.\n\n• An advantage is experience with CDS Views, AMDP, RAP and SAP Fiori technologies.\nProfile sought\n\n• 15 years minimum development experience SAP ABAP.\n\n• Autonomy and ability to handle complex technical issues.\n\n• Analytical spirit, rigour and sense of problem solving.\n\n• Good relationship and ability to collaborate with multidisciplinary teams.\n\n• Professional English and/or French depending on context.",
+        "de": "Im Rahmen der Weiterentwicklung und Pflege seiner SAP-Umgebung sucht unser Kunde einen SAP Developer ABAP Senior / Expert, der in komplexe Entwicklungen, Anwendungsentwicklungen und Transformationsprojekte eingreifen kann.\nDer Kandidat wird in Zusammenarbeit mit funktionalen und technischen SAP-Teams in technische Fragen mit hohem Mehrwert eingreifen.\n\n• Design, Entwicklung und Wartung von SAP-Anwendungen und Komponenten in ABAP.\n\n• Analysieren Sie technische und funktionale Bedürfnisse und schlagen Sie geeignete Lösungen vor.\n\n• Führen Sie spezifische Entwicklungen, Erweiterungen und Optimierungen bestehender Programme durch.\n\n• Intervention in Fragen der Performance, des Debugging und der Lösung komplexer Vorfälle.\n\n• Beteiligen Sie sich an SAP Umweltwandel- und Transformationsprojekten.\n\n• Sicherstellen von Codequalität, Dokumentation und Wartung.\n\n• Arbeiten Sie mit funktionalen Teams, Architekten und anderen SAP-Entwicklern zusammen.\n\n• Beteiligen Sie sich an Test-, Bereitstellungs- und Produktionsphasen.\n\nGefragtes technisches Fachwissen\n\n• Bestätigte Expertise in der SAP ABAP-Entwicklung mit hervorragender Beherrschung von ABAP-Objekten.\n\n• Starke Erfahrung in SAP ECC und/oder S/4HANA Umgebungen.\n\n• Steuerung spezifischer SAP-Entwicklungen: User Exits, BAdI, Enhancements.\n\n• Gute Kenntnisse der SAP-Integration und Schnittstellenmechanismen: IDoc, RFC, BAPI und Web Services.\n\n• Fähigkeit, eingehende technische Analysen, Debugging und Performance-Optimierung durchzuführen.\n\n• Erfahrung mit SAP HANA Entwicklungen.\n\n• Ein Vorteil ist die Erfahrung mit CDS Views, AMDP, RAP und SAP Fiori Technologien.\nProfil gesucht\n\n• 15 Jahre Mindestentwicklungserfahrung SAP ABAP.\n\n• Autonomie und Fähigkeit, komplexe technische Probleme zu bewältigen.\n\n• Analytischer Geist, Strenge und Sinn für Problemlösung.\n\n• Gute Beziehung und Fähigkeit zur Zusammenarbeit mit multidisziplinären Teams.\n\n• Professionelles Englisch und/oder Französisch je nach Kontext.",
+        "fr": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\nLe candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\nProfil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-30T10:53:16.036Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:15:55.977Z",
+      "postedDate": "2026-12-18T14:15:55.977Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
+      "jobReqId": "744000167894280",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "expert-sap-abap-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "expert-sap-abap-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "expert-sap-abap-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:57.009Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T10:53:16.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +202,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.590Z",
+      "crawledAt": "2026-12-30T10:53:16.035Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -167,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T11:00:28.590Z",
+      "validThrough": "2027-03-08T10:53:16.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +283,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.588Z",
+      "crawledAt": "2026-12-30T10:53:16.034Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "postalCode": "1003",
@@ -251,89 +333,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:00:28.588Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-8535ce9cb91d",
-      "slug": "esperto-sap-abap-talan-geneva",
-      "slugByLocale": {
-        "it": "esperto-sap-abap-talan-geneva",
-        "en": "expert-sap-abap-talan-geneva-ge-switzerland",
-        "de": "sap-abap-experte-talan-geneva",
-        "fr": "expert-sap-abap-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Expert SAP ABAP",
-      "titleByLocale": {
-        "it": "Esperto SAP ABAP",
-        "en": "SAP ABAP Expert",
-        "de": "SAP-ABAP-Experte",
-        "fr": "Expert SAP ABAP"
-      },
-      "description": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\n Le candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\n Profil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito dell'evoluzione e della manutenzione dell'ambiente SAP, il nostro cliente sta cercando un SAP Developer ABAP Senior / Expert in grado di intervenire su sviluppi complessi, evoluzioni delle applicazioni e progetti di trasformazione.\nIl candidato interverrà su questioni tecniche ad alto valore aggiunto, in collaborazione con team funzionali e tecnici SAP.\n\n• Progettazione, sviluppo e manutenzione di applicazioni e componenti SAP in ABAP.\n\n• Analizzare le esigenze tecniche e funzionali e proporre soluzioni adeguate.\n\n• Eseguire sviluppi specifici, estensioni e ottimizzazioni dei programmi esistenti.\n\n• Intervento su questioni di performance, debug e risoluzione degli incidenti complessa.\n\n• Partecipa a progetti di cambiamento e trasformazione ambientale SAP.\n\n• Assicurare qualità, documentazione e manutenzione del codice.\n\n• Collabora con team funzionali, architetti e altri sviluppatori SAP.\n\n• Partecipa alle fasi di test, distribuzione e produzione.\n\nCompetenza tecnica\n\n• Esperienza confermata nello sviluppo di SAP ABAP, con un'eccellente padronanza di ABAP Objects.\n\n• Forte esperienza negli ambienti SAP ECC e/o S/4HANA.\n\n• Controllo specifici sviluppi SAP: User Exits, BAdI, Enhancements.\n\n• Buona conoscenza dei meccanismi di integrazione e di interfacciamento SAP: IDoc, RFC, BAPI e Web Services.\n\n• Capacità di eseguire analisi tecniche approfondite, debug e ottimizzazione delle prestazioni.\n\n• Esperienza con gli sviluppi SAP HANA.\n\n• Un vantaggio è l'esperienza con le tecnologie CDS Views, AMDP, RAP e SAP Fiori.\nProfilo ricercato\n\n• 15 anni di esperienza di sviluppo minimo SAP ABAP.\n\n• Autonomia e capacità di gestire complessi problemi tecnici.\n\n• Spirito analitico, rigore e senso di problem solving.\n\n• Buona relazione e capacità di collaborare con team multidisciplinari.\n\n• Inglese professionale e/o francese a seconda del contesto.",
-        "en": "As part of the evolution and maintenance of its SAP environment, our customer is looking for a SAP Developer ABAP Senior / Expert able to intervene on complex developments, application evolutions and transformation projects.\nThe candidate will intervene on technical issues with high added value, in collaboration with SAP functional and technical teams.\n\n• Design, develop and maintain SAP applications and components in ABAP.\n\n• Analyse technical and functional needs and propose suitable solutions.\n\n• Perform specific developments, extensions and optimizations of existing programs.\n\n• Intervention on issues of performance, debugging and complex incident resolution.\n\n• Participate in SAP environmental change and transformation projects.\n\n• Ensure code quality, documentation and maintenance.\n\n• Collaborate with functional teams, architects and other SAP developers.\n\n• Participate in testing, deployment and production phases.\n\nTechnical expertise sought\n\n• Confirmed expertise in SAP ABAP development, with excellent mastery of ABAP Objects.\n\n• Strong experience in SAP ECC and/or S/4HANA environments.\n\n• Controlling specific SAP developments: User Exits, BAdI, Enhancements.\n\n• Good knowledge of SAP integration and interfacing mechanisms: IDoc, RFC, BAPI and Web Services.\n\n• Ability to perform in-depth technical analysis, debugging and performance optimization.\n\n• Experience with SAP HANA developments.\n\n• An advantage is experience with CDS Views, AMDP, RAP and SAP Fiori technologies.\nProfile sought\n\n• 15 years minimum development experience SAP ABAP.\n\n• Autonomy and ability to handle complex technical issues.\n\n• Analytical spirit, rigour and sense of problem solving.\n\n• Good relationship and ability to collaborate with multidisciplinary teams.\n\n• Professional English and/or French depending on context.",
-        "de": "Im Rahmen der Weiterentwicklung und Pflege seiner SAP-Umgebung sucht unser Kunde einen SAP Developer ABAP Senior / Expert, der in komplexe Entwicklungen, Anwendungsentwicklungen und Transformationsprojekte eingreifen kann.\nDer Kandidat wird in Zusammenarbeit mit funktionalen und technischen SAP-Teams in technische Fragen mit hohem Mehrwert eingreifen.\n\n• Design, Entwicklung und Wartung von SAP-Anwendungen und Komponenten in ABAP.\n\n• Analysieren Sie technische und funktionale Bedürfnisse und schlagen Sie geeignete Lösungen vor.\n\n• Führen Sie spezifische Entwicklungen, Erweiterungen und Optimierungen bestehender Programme durch.\n\n• Intervention in Fragen der Performance, des Debugging und der Lösung komplexer Vorfälle.\n\n• Beteiligen Sie sich an SAP Umweltwandel- und Transformationsprojekten.\n\n• Sicherstellen von Codequalität, Dokumentation und Wartung.\n\n• Arbeiten Sie mit funktionalen Teams, Architekten und anderen SAP-Entwicklern zusammen.\n\n• Beteiligen Sie sich an Test-, Bereitstellungs- und Produktionsphasen.\n\nGefragtes technisches Fachwissen\n\n• Bestätigte Expertise in der SAP ABAP-Entwicklung mit hervorragender Beherrschung von ABAP-Objekten.\n\n• Starke Erfahrung in SAP ECC und/oder S/4HANA Umgebungen.\n\n• Steuerung spezifischer SAP-Entwicklungen: User Exits, BAdI, Enhancements.\n\n• Gute Kenntnisse der SAP-Integration und Schnittstellenmechanismen: IDoc, RFC, BAPI und Web Services.\n\n• Fähigkeit, eingehende technische Analysen, Debugging und Performance-Optimierung durchzuführen.\n\n• Erfahrung mit SAP HANA Entwicklungen.\n\n• Ein Vorteil ist die Erfahrung mit CDS Views, AMDP, RAP und SAP Fiori Technologien.\nProfil gesucht\n\n• 15 Jahre Mindestentwicklungserfahrung SAP ABAP.\n\n• Autonomie und Fähigkeit, komplexe technische Probleme zu bewältigen.\n\n• Analytischer Geist, Strenge und Sinn für Problemlösung.\n\n• Gute Beziehung und Fähigkeit zur Zusammenarbeit mit multidisziplinären Teams.\n\n• Professionelles Englisch und/oder Französisch je nach Kontext.",
-        "fr": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\nLe candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\nProfil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.587Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:15:55.977Z",
-      "postedDate": "2026-12-18T14:15:55.977Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
-      "jobReqId": "744000167894280",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "expert-sap-abap-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "expert-sap-abap-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "expert-sap-abap-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:57.009Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T11:00:28.587Z",
+      "validThrough": "2027-03-16T10:53:16.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.586Z",
+      "crawledAt": "2026-12-30T10:53:16.033Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -415,7 +415,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T11:00:28.586Z",
+      "validThrough": "2027-03-19T10:53:16.033Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-bac3bd8e93a4",
+      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
+      "slugByLocale": {
+        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
+        "en": "consultant-e-epm-talan-geneva-ge-switzerland",
+        "de": "berater-e-epm-talan-geneva-ge-switzerland",
+        "fr": "consultant-e-epm-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant(e) EPM",
+      "titleByLocale": {
+        "it": "Consulente(e) EPM",
+        "en": "Consultant",
+        "de": "Berater(e) EPM",
+        "fr": "Consultant(e) EPM"
+      },
+      "description": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\n Le consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\n Une expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\n Environnement technique:\n Solutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\n Environnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données.",
+      "descriptionByLocale": {
+        "it": "Nell'ambito di progetti per trasformare la funzione Finance e ottimizzare la gestione delle prestazioni, stiamo cercando un consulente EPM (Enterprise Performance Management).\nIl consulente lavorerà con i team di business e IT per progettare, distribuire e sviluppare soluzioni di gestione finanziaria, pianificazione del bilancio, previsione e reporting.\nUn'esperienza su BOARD è particolarmente ricercata. Saranno prese in considerazione anche competenze su altre piattaforme EPM come Pigment, Anaplan, Jedox o OneStream.\n\n• Raccogliere e analizzare le esigenze aziendali dei team Finance, Management Control e IT.\n\n• Partecipa alla progettazione e realizzazione di soluzioni EPM su misura per le questioni di gestione finanziaria.\n\n• Impostare e ottimizzare le soluzioni di pianificazione, previsione, consolidamento e reporting di bilancio.\n\n• Dati di modello, dimensioni, regole di gestione e processi finanziari.\n\n• Assicurare l'integrazione dei dati con i sistemi sorgente (ERP, strumenti finanziari, database).\n\n• Eseguire test, ricetta e aiutare gli utenti nella gestione delle soluzioni.\n\n• Partecipazione al miglioramento continuo dei processi e degli strumenti di gestione delle prestazioni\n\n• Formazione avanzata in finanza, controllo di gestione, sistemi informativi o campo equivalente.\n\n• Esperienza confermata come consulente EPM, idealmente nei progetti di attuazione o di evoluzione delle soluzioni EPM.\n\n• Padrone di BOARD imperativo.\n\n• Un esperimento su Pigment, Anaplan, Jedox, OneStream o un'altra soluzione EPM è un'alternativa rilevante.\n\n• Buona comprensione dei processi finanziari: budgeting, previsioni, pianificazione, reporting e possibilmente consolidamento.\n\n• Conoscenza nella modellazione dei dati e nell'integrazione del sistema.\n\n• Capacità di collegare il commercio e le squadre tecniche.\n\n• Autonomia, spirito analitico e buone capacità di comunicazione.\n\n• Inglese professionale e francese.\nAmbiente tecnico:\nSoluzioni prioritarie: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAmbienti aggiuntivi: SAP, Oracle, ERP, SQL, BI e piattaforme dati.",
+        "en": "As part of projects to transform the Finance function and optimize performance management, we are looking for an EPM Consultant (Enterprise Performance Management).\nThe consultant will work with business and IT teams to design, deploy and develop financial management, budget planning, forecasting and reporting solutions.\nAn experience on BOARD is particularly sought after. Competencies on other EPM platforms such as Pigment, Anaplan, Jedox or OneStream will also be considered.\n\n• Collect and analyse business needs from Finance, Management Control and IT teams.\n\n• Participate in the design and implementation of EPM solutions tailored to financial management issues.\n\n• Set up and optimize budget planning, forecasting, consolidation and reporting solutions.\n\n• Model data, dimensions, management rules and financial processes.\n\n• Ensure data integration with source systems (ERP, financial tools, databases).\n\n• Perform testing, recipe and assist users in managing solutions.\n\n• Participate in continuous improvement of performance management processes and tools\n\n• Advanced training in finance, management control, information systems or equivalent field.\n\n• Experience confirmed as an EPM Consultant, ideally in projects implementing or evolving EPM solutions.\n\n• Mastery of BOARD imperative.\n\n• An experiment on Pigment, Anaplan, Jedox, OneStream or another EPM solution is a relevant alternative.\n\n• Good understanding of financial processes: budgeting, forecasting, planning, reporting and possibly consolidation.\n\n• Knowledge in data modelling and system integration.\n\n• Ability to link trade and technical teams.\n\n• Autonomy, analytical spirit and good communication skills.\n\n• Professional English and French.\nTechnical environment:\nPriority solutions: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAdditional environments: SAP, Oracle, ERP, SQL, BI tools and data platforms.",
+        "de": "Im Rahmen von Projekten zur Transformation der Finanzfunktion und zur Optimierung des Performance Managements suchen wir einen EPM Consultant (Enterprise Performance Management).\nDer Berater wird mit Geschäfts- und IT-Teams zusammenarbeiten, um Finanzmanagement-, Budgetplanungs-, Prognose- und Berichtslösungen zu entwerfen, bereitzustellen und zu entwickeln.\nEine Erfahrung auf BOARD ist besonders gefragt. Auch Kompetenzen auf anderen EPM-Plattformen wie Pigment, Anaplan, Jedox oder OneStream werden berücksichtigt.\n\n• Sammeln und analysieren Sie die Geschäftsanforderungen von Finanz-, Management Control- und IT-Teams.\n\n• Beteiligen Sie sich an der Gestaltung und Implementierung von EPM-Lösungen, die auf Fragen des Finanzmanagements zugeschnitten sind.\n\n• Aufbau und Optimierung von Budgetplanungs-, Prognose-, Konsolidierungs- und Berichtslösungen.\n\n• Modelldaten, Dimensionen, Managementregeln und Finanzprozesse.\n\n• Gewährleistung der Datenintegration mit Quellsystemen (ERP, Finanzinstrumente, Datenbanken).\n\n• Durchführung von Tests, Rezepten und Unterstützung der Benutzer bei der Verwaltung von Lösungen.\n\n• Beteiligen Sie sich an der kontinuierlichen Verbesserung von Performance Management Prozessen und Tools\n\n• Fortgeschrittene Ausbildung in Finanzen, Management Control, Informationssysteme oder gleichwertigen Bereich.\n\n• Erfahrung bestätigt als EPM Consultant, idealerweise in Projekten, die EPM-Lösungen implementieren oder weiterentwickeln.\n\n• Beherrschung von Board Imperativ.\n\n• Ein Experiment mit Pigment, Anaplan, Jedox, OneStream oder einer anderen EPM-Lösung ist eine relevante Alternative.\n\n• Gutes Verständnis der Finanzprozesse: Budgetierung, Prognose, Planung, Berichterstattung und möglicherweise Konsolidierung.\n\n• Kenntnisse in Datenmodellierung und Systemintegration.\n\n• Fähigkeit, Handels- und technische Teams zu verbinden.\n\n• Autonomie, analytischer Geist und gute Kommunikationsfähigkeiten.\n\n• Englisch und Französisch.\nTechnisches Umfeld:\nVorrangige Lösungen: Board, Pigment, Anaplan, Jedox, OneStream.\nZusätzliche Umgebungen: SAP, Oracle, ERP, SQL, BI Tools und Datenplattformen.",
+        "fr": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\nLe consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\nUne expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\nEnvironnement technique:\nSolutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\nEnvironnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-30T10:53:16.033Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Consulenza",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:19:14.744Z",
+      "postedDate": "2026-12-18T14:19:14.744Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
+      "jobReqId": "744000167896319",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-e-epm-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-epm-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-epm-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.971Z",
+      "salaryMin": 77500,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T10:53:16.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +532,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.585Z",
+      "crawledAt": "2026-12-30T10:53:16.031Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -497,7 +579,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T11:00:28.585Z",
+      "validThrough": "2027-03-19T10:53:16.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +614,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896709-consultant-e-sap-autorisations-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.583Z",
+      "crawledAt": "2026-12-30T10:53:16.030Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -582,89 +664,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T11:00:28.583Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-bac3bd8e93a4",
-      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
-        "en": "consultant-e-epm-talan-geneva-ge-switzerland",
-        "de": "berater-e-epm-talan-geneva-ge-switzerland",
-        "fr": "consultant-e-epm-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant(e) EPM",
-      "titleByLocale": {
-        "it": "Consulente(e) EPM",
-        "en": "Consultant",
-        "de": "Berater(e) EPM",
-        "fr": "Consultant(e) EPM"
-      },
-      "description": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\n Le consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\n Une expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\n Environnement technique:\n Solutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\n Environnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito di progetti per trasformare la funzione Finance e ottimizzare la gestione delle prestazioni, stiamo cercando un consulente EPM (Enterprise Performance Management).\nIl consulente lavorerà con i team di business e IT per progettare, distribuire e sviluppare soluzioni di gestione finanziaria, pianificazione del bilancio, previsione e reporting.\nUn'esperienza su BOARD è particolarmente ricercata. Saranno prese in considerazione anche competenze su altre piattaforme EPM come Pigment, Anaplan, Jedox o OneStream.\n\n• Raccogliere e analizzare le esigenze aziendali dei team Finance, Management Control e IT.\n\n• Partecipa alla progettazione e realizzazione di soluzioni EPM su misura per le questioni di gestione finanziaria.\n\n• Impostare e ottimizzare le soluzioni di pianificazione, previsione, consolidamento e reporting di bilancio.\n\n• Dati di modello, dimensioni, regole di gestione e processi finanziari.\n\n• Assicurare l'integrazione dei dati con i sistemi sorgente (ERP, strumenti finanziari, database).\n\n• Eseguire test, ricetta e aiutare gli utenti nella gestione delle soluzioni.\n\n• Partecipazione al miglioramento continuo dei processi e degli strumenti di gestione delle prestazioni\n\n• Formazione avanzata in finanza, controllo di gestione, sistemi informativi o campo equivalente.\n\n• Esperienza confermata come consulente EPM, idealmente nei progetti di attuazione o di evoluzione delle soluzioni EPM.\n\n• Padrone di BOARD imperativo.\n\n• Un esperimento su Pigment, Anaplan, Jedox, OneStream o un'altra soluzione EPM è un'alternativa rilevante.\n\n• Buona comprensione dei processi finanziari: budgeting, previsioni, pianificazione, reporting e possibilmente consolidamento.\n\n• Conoscenza nella modellazione dei dati e nell'integrazione del sistema.\n\n• Capacità di collegare il commercio e le squadre tecniche.\n\n• Autonomia, spirito analitico e buone capacità di comunicazione.\n\n• Inglese professionale e francese.\nAmbiente tecnico:\nSoluzioni prioritarie: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAmbienti aggiuntivi: SAP, Oracle, ERP, SQL, BI e piattaforme dati.",
-        "en": "As part of projects to transform the Finance function and optimize performance management, we are looking for an EPM Consultant (Enterprise Performance Management).\nThe consultant will work with business and IT teams to design, deploy and develop financial management, budget planning, forecasting and reporting solutions.\nAn experience on BOARD is particularly sought after. Competencies on other EPM platforms such as Pigment, Anaplan, Jedox or OneStream will also be considered.\n\n• Collect and analyse business needs from Finance, Management Control and IT teams.\n\n• Participate in the design and implementation of EPM solutions tailored to financial management issues.\n\n• Set up and optimize budget planning, forecasting, consolidation and reporting solutions.\n\n• Model data, dimensions, management rules and financial processes.\n\n• Ensure data integration with source systems (ERP, financial tools, databases).\n\n• Perform testing, recipe and assist users in managing solutions.\n\n• Participate in continuous improvement of performance management processes and tools\n\n• Advanced training in finance, management control, information systems or equivalent field.\n\n• Experience confirmed as an EPM Consultant, ideally in projects implementing or evolving EPM solutions.\n\n• Mastery of BOARD imperative.\n\n• An experiment on Pigment, Anaplan, Jedox, OneStream or another EPM solution is a relevant alternative.\n\n• Good understanding of financial processes: budgeting, forecasting, planning, reporting and possibly consolidation.\n\n• Knowledge in data modelling and system integration.\n\n• Ability to link trade and technical teams.\n\n• Autonomy, analytical spirit and good communication skills.\n\n• Professional English and French.\nTechnical environment:\nPriority solutions: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAdditional environments: SAP, Oracle, ERP, SQL, BI tools and data platforms.",
-        "de": "Im Rahmen von Projekten zur Transformation der Finanzfunktion und zur Optimierung des Performance Managements suchen wir einen EPM Consultant (Enterprise Performance Management).\nDer Berater wird mit Geschäfts- und IT-Teams zusammenarbeiten, um Finanzmanagement-, Budgetplanungs-, Prognose- und Berichtslösungen zu entwerfen, bereitzustellen und zu entwickeln.\nEine Erfahrung auf BOARD ist besonders gefragt. Auch Kompetenzen auf anderen EPM-Plattformen wie Pigment, Anaplan, Jedox oder OneStream werden berücksichtigt.\n\n• Sammeln und analysieren Sie die Geschäftsanforderungen von Finanz-, Management Control- und IT-Teams.\n\n• Beteiligen Sie sich an der Gestaltung und Implementierung von EPM-Lösungen, die auf Fragen des Finanzmanagements zugeschnitten sind.\n\n• Aufbau und Optimierung von Budgetplanungs-, Prognose-, Konsolidierungs- und Berichtslösungen.\n\n• Modelldaten, Dimensionen, Managementregeln und Finanzprozesse.\n\n• Gewährleistung der Datenintegration mit Quellsystemen (ERP, Finanzinstrumente, Datenbanken).\n\n• Durchführung von Tests, Rezepten und Unterstützung der Benutzer bei der Verwaltung von Lösungen.\n\n• Beteiligen Sie sich an der kontinuierlichen Verbesserung von Performance Management Prozessen und Tools\n\n• Fortgeschrittene Ausbildung in Finanzen, Management Control, Informationssysteme oder gleichwertigen Bereich.\n\n• Erfahrung bestätigt als EPM Consultant, idealerweise in Projekten, die EPM-Lösungen implementieren oder weiterentwickeln.\n\n• Beherrschung von Board Imperativ.\n\n• Ein Experiment mit Pigment, Anaplan, Jedox, OneStream oder einer anderen EPM-Lösung ist eine relevante Alternative.\n\n• Gutes Verständnis der Finanzprozesse: Budgetierung, Prognose, Planung, Berichterstattung und möglicherweise Konsolidierung.\n\n• Kenntnisse in Datenmodellierung und Systemintegration.\n\n• Fähigkeit, Handels- und technische Teams zu verbinden.\n\n• Autonomie, analytischer Geist und gute Kommunikationsfähigkeiten.\n\n• Englisch und Französisch.\nTechnisches Umfeld:\nVorrangige Lösungen: Board, Pigment, Anaplan, Jedox, OneStream.\nZusätzliche Umgebungen: SAP, Oracle, ERP, SQL, BI Tools und Datenplattformen.",
-        "fr": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\nLe consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\nUne expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\nEnvironnement technique:\nSolutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\nEnvironnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.582Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Consulenza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:19:14.744Z",
-      "postedDate": "2026-12-18T14:19:14.744Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
-      "jobReqId": "744000167896319",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-e-epm-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-e-epm-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-e-epm-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.971Z",
-      "salaryMin": 77500,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T11:00:28.582Z",
+      "validThrough": "2027-03-19T10:53:16.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T11:00:28.579Z",
+      "crawledAt": "2026-12-30T10:53:16.026Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -746,7 +746,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T11:00:28.579Z",
+      "validThrough": "2027-03-19T10:53:16.026Z",
       "validThroughSource": "last-observed-window"
     }
   ]

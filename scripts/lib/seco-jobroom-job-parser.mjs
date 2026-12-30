@@ -75,6 +75,7 @@ import { buildCorpusIndex, comparableTitle, matchCorpus } from './seco-jobroom-c
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { hasPublishableTitles } from './translation-publication-hold.mjs';
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
+import { canonicalSwissCityName, isKnownSwissMunicipalityInCanton } from './target-swiss-locations.mjs';
 
 import { originalSecoRoleTitles, SECO_JOBROOM_KEY } from './job-title-semantic-repair.mjs';
 
@@ -93,10 +94,10 @@ const RECONCILED_SLICES = new WeakSet();
  * and outrun translate-pending, which already rations the four agency crawlers.
  * The crawl started on the three cantons bordering Italy and widens one group
  * at a time, once translation and publication have absorbed the previous one:
- * NE, JU and FR first, GE and VD after them. `SECO_JOBROOM_CANTONS` overrides
- * the list for a targeted run.
+ * NE, JU and FR first, then GE, then VD. `SECO_JOBROOM_CANTONS` overrides the
+ * list for a targeted run.
  */
-export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS', 'NE', 'JU', 'FR']);
+export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS', 'NE', 'JU', 'FR', 'GE', 'VD']);
 const KNOWN_CANTON_CODES = new Set(
   Object.keys(CANTON_URL_SLUGS_RAW.cantons).flatMap((code) => {
     const members = CANTON_URL_SLUGS_RAW.cantonGroups?.[code]?.members;
@@ -237,6 +238,33 @@ function boardLabel(url) {
 export function isJobBoardNamedAsEmployer(company, urls) {
   const name = normalizeCompanyName(company);
   return Boolean(name) && urls.some((url) => isKnownAggregatorDomain(url) && boardLabel(url) === name);
+}
+
+const CITY_COUNTRY_RE = /\s*,\s*(?:Suisse|Schweiz|Svizzera|Switzerland|CH)$/iu;
+const CITY_AREA_RE = /\s+(?:Dist\.?|et environs|und Umgebung|e dintorni)$/iu;
+
+/**
+ * The town name an employer typed, reduced to the name the visitor and the town
+ * pages use: «CHAUX-DE-FONDS», «Neuchâtel, Suisse», «St-Maurice», «Lausanne Dist».
+ * A rewrite is accepted only when it is a known place of the advertised canton;
+ * anything else (two towns, an unlisted hamlet) stays exactly as published.
+ */
+export function advertisedCity(rawCity, canton) {
+  const raw = normalizeSpace(rawCity);
+  const bare = raw
+    .replace(/^(?:CH-?)?\d{4}\s+/u, '')
+    .replace(CITY_COUNTRY_RE, '')
+    .replace(CITY_AREA_RE, '')
+    .replace(new RegExp(`\\s+\\(?${canton}\\)?$`, 'u'), '')
+    // Post office numbers: «Lausanne 26», «Genève 15 Aéroport».
+    .replace(/\s+\d{1,2}(?:\s+\p{L}+)?$/u, '');
+  const saint = bare.replace(/(^|[\s-])St[-.]\s?(?=\p{Lu})/gu, '$1Saint-');
+  for (const name of [bare, saint, `La ${bare}`, `Le ${bare}`]) {
+    if (!isKnownSwissMunicipalityInCanton(name, canton, { allowOfficialLocality: true })) continue;
+    // Spelling is the source's; only a shouted or lower-case name is recased.
+    return /\p{Lu}{3}/u.test(name) || /^\p{Ll}/u.test(name) ? canonicalSwissCityName(name) : name;
+  }
+  return raw;
 }
 
 function resolveEmployer(advertisement) {
@@ -406,9 +434,10 @@ export function classifyAdvertisement(row, now) {
   if (validThrough && validThrough < today) return { reason: 'publication-ended' };
 
   const { location = {} } = jobContent;
-  const city = normalizeSpace(location.city || '');
+  const sourceCity = normalizeSpace(location.city || '');
   const canton = normalizeSpace(location.cantonCode || '').toUpperCase();
-  if (location.countryIsoCode !== 'CH' || !city || !canton) return { reason: 'no-swiss-location' };
+  if (location.countryIsoCode !== 'CH' || !sourceCity || !canton) return { reason: 'no-swiss-location' };
+  const city = advertisedCity(sourceCity, canton);
 
   const employer = resolveEmployer(advertisement);
   if (!employer) return { reason: 'anonymous-employer' };
@@ -429,7 +458,8 @@ export function classifyAdvertisement(row, now) {
   const postalCode = normalizeSpace(location.postalCode || '');
   const url = `${JOB_ROOM_SEARCH_URL}${id}`;
   const slugDisambiguator = id.replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase();
-  const slug = `${slugify(`${title} ${employer.name} ${city}`, 80)}-${slugDisambiguator}`;
+  // From the published spelling: a cleaner town name must not move an indexed page.
+  const slug = `${slugify(`${title} ${employer.name} ${sourceCity}`, 80)}-${slugDisambiguator}`;
   const street = workplaceStreet(employer.address, postalCode);
   const validThroughField = validThrough ? { validThrough } : {};
   const companyLogoKey = companyLogoKeyFromEmployer(employer.name);

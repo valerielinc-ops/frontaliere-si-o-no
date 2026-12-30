@@ -166,6 +166,17 @@ describe('Swiss canton pharmacy calendar parser', () => {
     })).toThrow('Solothurn pharmacy identity is not allowlisted: Unknown Apotheke');
   });
 
+  it('recognizes the pharmacy that joins the Olten rota in the 2027 calendar', () => {
+    // The fixture keeps the card address (4600 Olten) of the pharmacy it replaces.
+    const html = SOLOTHURN_SOURCE_HTML.replace('Hammer-Apotheke', 'Apotheke Santé Sälipark');
+    const parsed = parseSolothurnDutyPage({ html, sourceUrl: SOLOTHURN_SOURCE_URL, fetchedAt: FETCHED_AT });
+    expect(parsed.pharmacies).toContainEqual(expect.objectContaining({
+      id: 'so-olten-apotheke-sante-saelipark',
+      name: 'Apotheke Santé Sälipark',
+      city: 'Olten',
+    }));
+  });
+
   it('fails closed when a fresh Solothurn calendar skips the fetch week', () => {
     expect(() => parseSolothurnDutyPage({
       html: SOLOTHURN_SOURCE_HTML,

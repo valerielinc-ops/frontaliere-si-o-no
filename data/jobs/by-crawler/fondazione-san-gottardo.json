@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondazione-san-gottardo",
-  "assembledAt": "2026-12-28T22:33:47.685Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-30T10:36:55.274Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "fondazione-san-gottardo-99c00ffc1086",
@@ -39,7 +39,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/107-10-12-2026-concorso-vegliatrice-tore",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:33:37.105Z",
+      "crawledAt": "2026-12-30T10:36:42.234Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -70,7 +70,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:33:37.105Z",
+      "validThrough": "2027-03-15T10:36:42.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -109,7 +109,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/106-03-12-2026-concorso-cuoco-a-souschef",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:33:36.383Z",
+      "crawledAt": "2026-12-30T10:36:41.273Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -156,7 +156,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:33:36.383Z",
+      "validThrough": "2027-03-04T10:36:41.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -195,7 +195,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T22:33:35.355Z",
+      "crawledAt": "2026-12-30T10:36:40.425Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -251,7 +251,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:33:35.355Z",
+      "validThrough": "2027-01-29T10:36:40.425Z",
       "validThroughSource": "last-observed-window"
     }
   ]

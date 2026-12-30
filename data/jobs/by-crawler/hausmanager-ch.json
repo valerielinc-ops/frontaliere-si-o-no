@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hausmanager-ch",
-  "assembledAt": "2026-12-29T09:12:50.477Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T09:12:56.278Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "hausmanager-ch-b3cc9d337583",
@@ -34,7 +34,7 @@
       "url": "https://hausmanager.ch/job/fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:12:38.620Z",
+      "crawledAt": "2026-12-30T09:12:43.064Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:12:38.620Z",
+      "validThrough": "2027-03-17T09:12:43.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T09:12:38.618Z",
+      "crawledAt": "2026-12-30T09:12:43.062Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -189,7 +189,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:12:38.618Z",
+      "validThrough": "2027-03-17T09:12:43.062Z",
       "validThroughSource": "last-observed-window"
     }
   ]

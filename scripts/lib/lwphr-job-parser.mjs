@@ -198,43 +198,96 @@ export function parseLwphrOpenJobs(html = '') {
  * Resolve the location named by an LWP publication.
  *
  * City rescue is limited to the title, explicit work-location labels, and
- * canton-qualified parentheticals; ordinary PDF prose is never treated as an
- * address. A canton or country without a resolvable city leaves the locality
- * empty so the crawler cannot fabricate an address.
+ * canton-qualified parentheticals. A canton or country without a resolvable
+ * city leaves the locality empty so the crawler cannot fabricate an address.
+ *
+ * A PDF that names no workplace at all falls back on where it places the client
+ * it recruits for, or the area the candidate has to know (owner decision,
+ * 2026-12-22: a region written in prose counts, and the employer seat is used
+ * only when the posting gives no workplace). See `extractLwphrClientArea`.
  */
-const LWPHR_LOCATION_LABEL_RE = /\b(?:luogo\s+di\s+lavoro|sede\s+di\s+lavoro|posto\s+di\s+lavoro|localit(?:a|à)\s+di\s+lavoro|arbeitsort|arbeitsplatz|standort|lieu\s+de\s+travail|work(?:ing)?\s+location|based\s+(?:in|at)|office\s+in)\b\s*[:\-–]?\s*(.*)$/iu;
-const LWPHR_OPERATIONAL_WORKSITE_RE = /\b(?:presso|per|nella|nello|nel|nella|nei|nelle|alla|allo|all[’']?interno)\s+(?:(?:la|il|una|un|della|dello|delle|dei|degli|del)\s+)?(?:(?:nostr[oaie]|propri[oaie]|su[oaie]|vostr[oaie]|loro)\s+)?(?:l[’']|dell[’'])?(?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+([^,;:\n]+?)(?=\s*(?:[,;:]|$))/iu;
-const LWPHR_CONTRACTED_WORKSITE_RE = /\b(?:nell|all)[’'](?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+([^,;:\n]+?)(?=\s*(?:[,;:]|$))/iu;
+// A PDF line can break inside the label itself («Sede di / lavoro: Lugano»), never across a blank line.
+const LWPHR_LABEL_GAP = '(?:[^\\S\\n]+|[^\\S\\n]*\\n[^\\S\\n]*)';
+const LWPHR_LOCATION_LABEL_RE = new RegExp(
+  String.raw`\b(?:luogo di lavoro|sede di lavoro|posto di lavoro|localit[aà] di lavoro|arbeitsort|arbeitsplatz|standort|lieu de travail|work(?:ing)? location|based (?:in|at)|office in)\b`
+    .replaceAll(' ', LWPHR_LABEL_GAP) + String.raw`[^\S\n]*[:\-–]?[^\S\n]*([^\n]*)(?=(?:\n([^\n]*))?)`,
+  'giu',
+);
+const LWPHR_OPERATIONAL_WORKSITE_RE = /\b(?:presso|per|nella|nello|nel|nella|nei|nelle|alla|allo|all[’']?interno)\s+(?:(?:la|il|una|un|della|dello|delle|dei|degli|del)\s+)?(?:(?:nostr[oaie]|propri[oaie]|su[oaie]|vostr[oaie]|loro)\s+)?(?:l[’']|dell[’'])?(?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+((?:\bSt\.|[^,;:.!?\n])+?)(?=\s*(?:[,;:.!?]|$))/iu;
+const LWPHR_CONTRACTED_WORKSITE_RE = /\b(?:nell|all)[’'](?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+((?:\bSt\.|[^,;:.!?\n])+?)(?=\s*(?:[,;:.!?]|$))/iu;
 const LWPHR_OPERATIONAL_MANDATE_RE = /\b(?:siamo\s+stati|ci\s+ha(?:nno)?|siamo)\s+incaricat\w*\b|\bsiamo\s+alla\s+ricerca\b/iu;
+const LWPHR_SEARCH_RE = new RegExp(`${LWPHR_OPERATIONAL_MANDATE_RE.source}|\\bricerchiamo\\b`, 'iu');
+const LWPHR_CLIENT_SEAT_RE = /\b(?:con\s+sede(?:\s+(?:principale|operativa))?|sit[oa]|(?:societ[aà]|azienda|banca|studio|fiduciaria)(?:\s+\p{L}+){0,3}?)\s+(?:a|ad|in|nel|nella)\s+((?:\bSt\.|[^,;:.!?\n]){2,60})/giu;
+const LWPHR_RECRUITER_RE = /\bLWP\b|\bsiamo\s+un[ao'’]?|\bnostr[ao]\s+(?:agenzia|societ[aà]|azienda|studio)(?!\s+client)/giu;
+const LWPHR_CLIENT_INTRO_RE = /\bper\s+(?:conto\b|un[ao'’]?|(?:il\s+|la\s+)?nostr[oa]\b|(?:important|prestigios|primari|solid)\w+)|\bnostr[oaie]\s+client/iu;
+const LWPHR_SALES_AREA_RE = /\bconoscenza\s+del\s+territorio\s+(?:in\s+particolare?\s+)?((?:del\s+)?(?:luganese|mendrisiotto|locarnese|bellinzonese)\b)/iu;
 const LWPHR_PARENTHETICAL_RE = /\(([^()\n]{2,100})\)/gu;
 
-function extractLwphrLocationContext(title = '', pdfText = '') {
-  const contexts = [];
+function pdfParagraphs(pdfText = '') {
+  return String(pdfText || '')
+    .split(/\r?\n\s*\r?\n/)
+    .map((paragraph) => paragraph.replace(/-\s*\r?\n\s*/g, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
+/** The place a text starts with: what follows the full stop belongs to another sentence. */
+function firstSentence(text = '') {
+  return text.replace(/^[\s.:–-]+/u, '').match(/^(?:\bSt\.|[^.!?])*/u)[0].trim();
+}
+
+/** What the PDF writes after each workplace label: the rest of the line, else the next one. */
+function workplaceLabelValues(pdfText = '') {
+  return [...String(pdfText || '').replace(/\r\n?/g, '\n').matchAll(LWPHR_LOCATION_LABEL_RE)]
+    .map((match) => firstSentence(match[1]) || firstSentence(match[2] ?? ''));
+}
+
+/**
+ * Whether the seat that follows `before` can be the client's. Once the text has
+ * named the recruiter («LWP, con sede a Lugano, ricerchiamo per una banca con
+ * sede a Zurigo»), only a client introduced after it can own the next seat.
+ */
+function isClientSeat(before = '') {
+  const recruiter = [...before.matchAll(LWPHR_RECRUITER_RE)].pop();
+  return !recruiter || LWPHR_CLIENT_INTRO_RE.test(before.slice(recruiter.index + recruiter[0].length));
+}
+
+/**
+ * Where the PDF places the client that is hiring («Banca Svizzera sita nel
+ * luganese, ci ha incaricato di selezionare»), else the area the candidate has
+ * to know. The seat must share the paragraph with the search itself: a company
+ * described anywhere else is not the one the reader would work for. A PDF with
+ * a workplace label never gets here, even when the label names no city.
+ */
+function extractLwphrClientArea(pdfText = '') {
+  if (workplaceLabelValues(pdfText).length > 0) return '';
+  const paragraphs = pdfParagraphs(pdfText);
+  for (const paragraph of paragraphs) {
+    if (!LWPHR_SEARCH_RE.test(paragraph)) continue;
+    const seat = [...paragraph.matchAll(LWPHR_CLIENT_SEAT_RE)]
+      .find((match) => isClientSeat(paragraph.slice(0, match.index)) && cityOfContext(match[1]));
+    if (seat) return seat[1];
+  }
+  for (const paragraph of paragraphs) {
+    const area = paragraph.match(LWPHR_SALES_AREA_RE);
+    if (area && cityOfContext(area[1])) return area[1];
+  }
+  return '';
+}
+
+/** The texts that can name the workplace, the most explicit first. */
+function extractLwphrLocationContexts(title = '', pdfText = '') {
+  const labelled = workplaceLabelValues(pdfText);
+  const hasExplicitWorksiteLabel = labelled.length > 0;
+  const contexts = labelled.filter(Boolean);
   const titleText = String(title || '').trim();
   if (titleText) contexts.push(titleText);
-
-  const lines = String(pdfText || '').split(/\r?\n/);
-  let hasExplicitWorksiteLabel = false;
-  for (let index = 0; index < lines.length; index += 1) {
-    const match = lines[index].match(LWPHR_LOCATION_LABEL_RE);
-    if (!match) continue;
-    hasExplicitWorksiteLabel = true;
-    const value = match[1].trim();
-    if (value) contexts.push(value);
-    else if (lines[index + 1]?.trim()) contexts.push(lines[index + 1].trim());
-  }
 
   // LWP PDFs sometimes state an operational worksite in narrative prose
   // (for example "Per la sede prestigiosa di St. Moritz, siamo stati
   // incaricati..."). Require both the operational relation and the exact
   // mandate wording: employer-seat prose such as "con sede a Lugano ricerca"
   // is not a worksite signal, and an explicit worksite label always wins.
-  const narrativeText = String(pdfText || '');
-  const narrativeParagraphs = narrativeText
-    .split(/\r?\n\s*\r?\n/)
-    .map((paragraph) => paragraph.replace(/-\s*\r?\n\s*/g, '').replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-  for (const paragraph of narrativeParagraphs) {
+  for (const paragraph of pdfParagraphs(pdfText)) {
     if (hasExplicitWorksiteLabel || !LWPHR_OPERATIONAL_MANDATE_RE.test(paragraph)) continue;
     const match = paragraph.match(LWPHR_OPERATIONAL_WORKSITE_RE)
       || paragraph.match(LWPHR_CONTRACTED_WORKSITE_RE);
@@ -249,11 +302,18 @@ function extractLwphrLocationContext(title = '', pdfText = '') {
     if (rescueSwissCityFromText(value) && inferAnyCanton(value)) contexts.push(value);
   }
 
-  return contexts.join('\n');
+  return contexts;
 }
 
 export function inferLwphrLocation(title = '', pdfText = '') {
-  const locationContext = extractLwphrLocationContext(title, pdfText);
+  for (const context of extractLwphrLocationContexts(title, pdfText)) {
+    const city = cityOfContext(context);
+    if (city) return city;
+  }
+  return cityOfContext(extractLwphrClientArea(pdfText));
+}
+
+function cityOfContext(locationContext = '') {
   const explicitCity = rescueSwissCityFromText(locationContext);
   if (explicitCity) return explicitCity;
 
@@ -263,22 +323,28 @@ export function inferLwphrLocation(title = '', pdfText = '') {
   // it becomes a locality.
   const text = locationContext.toLowerCase();
   const cityAliases = [
-    ['Locarno', /locarno/],
+    ['Locarno', /locarnese|locarno/],
+    ['Bellinzona', /bellinzonese|bellinzona/],
     ['Mendrisio', /mendrisiotto|mendrisio/],
     ['Lugano', /luganese|lugano/],
+    // Italian names the shared free-text lookup does not know. «Canton Berna» is not a city.
+    ...['Zurigo', 'Basilea', 'Berna', 'Lucerna', 'San Gallo'].map((city) => [
+      city, new RegExp(`(?<!\\bcanton[a-z]*\\s+(?:di\\s+)?)\\b${city.toLowerCase()}\\b(?!\\s+campagna)`),
+    ]),
   ];
-  for (const [city, pattern] of cityAliases) {
-    if (pattern.test(text) && inferAnyCanton(city)) return city;
-  }
-
-  return '';
+  // «Luganese e Mendrisiotto»: the area named first is the main one.
+  const [first] = cityAliases
+    .map(([city, pattern]) => ({ city, at: text.search(pattern) }))
+    .filter(({ city, at }) => at >= 0 && inferAnyCanton(city))
+    .sort((a, b) => a.at - b.at);
+  return first?.city ?? '';
 }
 
 export function inferLwphrCanton(title = '', pdfText = '') {
   const location = inferLwphrLocation(title, pdfText);
   if (location) return inferAnyCanton(location);
 
-  return inferAnyCanton(extractLwphrLocationContext(title, pdfText));
+  return inferAnyCanton(extractLwphrLocationContexts(title, pdfText).join('\n'));
 }
 
 export function inferLwphrCategory(title = '', pdfText = '') {

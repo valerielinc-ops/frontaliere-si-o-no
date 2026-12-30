@@ -54,6 +54,15 @@ export const URL_FIRST_SEEN_DIR = 'data/url-first-seen';
 /** Repo-relative path of the legacy single-file ledger. */
 export const URL_FIRST_SEEN_LEGACY_FILE = 'data/url-first-seen.json';
 
+/**
+ * Pages of the previous build that the ledger lacks: `{ "<path>": "YYYY-MM-DD" }`,
+ * written by `scripts/ci/list-previous-build-pages.mjs` in the prep job of a
+ * deploy. Read by the build filter and by the served-slug ledger (so by the
+ * dataset assembly, whose cache key hashes it). Untracked, and not part of the
+ * ledger: the publish that rewrites the shards never reads it.
+ */
+export const URL_FIRST_SEEN_PREVIOUS_BUILD_FILE = 'data/url-first-seen-previous-build.json';
+
 /** Hex digits of sha1(path) that select a shard: 1 digit = 16 shards. */
 export const URL_FIRST_SEEN_SHARD_PREFIX_LENGTH = 1;
 
@@ -132,12 +141,13 @@ export function isUrlFirstSeenShardRelPath(relPath) {
  * overridden independently (tests, `--out`); `null` means "not used".
  *
  * @param {string} rootDir
- * @returns {{ dir: string, legacyFile: string }}
+ * @returns {{ dir: string, legacyFile: string, previousBuildFile: string }}
  */
 export function urlFirstSeenStorePaths(rootDir = process.cwd()) {
   return {
     dir: path.resolve(rootDir, URL_FIRST_SEEN_DIR),
     legacyFile: path.resolve(rootDir, URL_FIRST_SEEN_LEGACY_FILE),
+    previousBuildFile: path.resolve(rootDir, URL_FIRST_SEEN_PREVIOUS_BUILD_FILE),
   };
 }
 
@@ -357,4 +367,26 @@ export function writeFirstSeenShards(dir, entries) {
     (changed ? written : unchanged).push(id);
   }
   return { written, unchanged, bytes };
+}
+
+/**
+ * The pages of the previous build that the ledger lacks (see
+ * `URL_FIRST_SEEN_PREVIOUS_BUILD_FILE`), path → date. The file is an addition,
+ * never a condition: absent (every checkout but a running deploy) or unreadable
+ * it adds nothing.
+ *
+ * @param {string | null | undefined} file
+ * @returns {Map<string, string>}
+ */
+export function readPreviousBuildPages(file) {
+  if (!file || !fs.existsSync(file)) return new Map();
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    console.warn(`[url-first-seen-store] ${path.basename(file)} ignored: ${error.message}`);
+    return new Map();
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return new Map();
+  return new Map(Object.entries(parsed).filter(([, date]) => Number.isFinite(Date.parse(date))));
 }

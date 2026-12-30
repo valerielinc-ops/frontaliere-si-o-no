@@ -69,7 +69,7 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
   // Each isolated crawl step must be surfaced after publication.
   // The private rewrite backlog follows the same rule (2026-12-28: one refused
   // backlog write skipped assemble, gate and publish for every source).
-  for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-chur', 'crawl-herisau', 'crawl-schwyz', 'crawl-classicascona', 'merge-descriptions']) {
+  for (const id of ['crawl-myswitzerland', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-chur', 'crawl-herisau', 'crawl-schwyz', 'crawl-classicascona', 'merge-descriptions']) {
     describe(id, () => {
       it('is isolated with continue-on-error', () => {
         const index = indexOfId(id);
@@ -95,7 +95,7 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     const report = steps.findIndex((step) => step.name === 'Report failure to GitHub Issues');
     expect(report).toBeGreaterThanOrEqual(0);
     expect(String(steps[report].if)).toContain('failure()');
-    for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-chur', 'crawl-herisau', 'crawl-schwyz', 'crawl-classicascona', 'merge-descriptions']) {
+    for (const id of ['crawl-myswitzerland', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-chur', 'crawl-herisau', 'crawl-schwyz', 'crawl-classicascona', 'merge-descriptions']) {
       for (const { index } of surfacingStepsFor(id)) expect(index).toBeLessThan(report);
     }
   });
@@ -149,7 +149,6 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
       ['crawl-tio', 'tio-agenda'],
       ['crawl-guidle', 'guidle'],
       ['crawl-myswitzerland', 'myswitzerland'],
-      ['crawl-ge', 'ge-agenda'],
       ['crawl-openagenda', 'openagenda'],
       ['crawl-fr', 'fr-agenda'],
       ['crawl-nw', 'nw-agenda'],
@@ -166,6 +165,10 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
       expect(steps[merge].run).toContain(`--expected-source ${sourceKey}`);
       expect(steps[merge].run).toContain('[ "${' + outcomeKey + ':-}" = success ] && args+=(--completed-source ' + sourceKey + ')');
     }
+    // Retired source: no crawl step, and its final slice is always authoritative for its own rows.
+    expect(indexOfId('crawl-ge')).toBe(-1);
+    expect(steps.some((step) => /crawl-ge-agenda|steps\.crawl-ge\b|CRAWL_GE_OUTCOME/.test(JSON.stringify(step)))).toBe(false);
+    expect(steps[merge].run).toMatch(/^\s*args\+=\(--completed-source ge-agenda\)$/m);
     expect(steps[merge].run).toContain('= success');
     expect(steps[merge].run).toContain('merge-private-event-description-backlog.mjs');
   });

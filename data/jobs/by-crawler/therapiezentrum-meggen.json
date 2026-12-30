@@ -1,7 +1,7 @@
 {
   "crawlerKey": "therapiezentrum-meggen",
-  "assembledAt": "2026-12-28T22:55:21.079Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-30T10:49:04.827Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "therapiezentrum-meggen-psychotherapie-stellenausschreibung-erfahren-mit-z-7c520020f93c",
@@ -36,7 +36,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:55:10.679Z",
+      "crawledAt": "2026-12-30T10:48:51.224Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -119,7 +119,7 @@
       },
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:55:10.679Z",
+      "validThrough": "2027-01-29T10:48:51.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -155,7 +155,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:55:10.580Z",
+      "crawledAt": "2026-12-30T10:48:51.082Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -203,7 +203,7 @@
       },
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:55:10.580Z",
+      "validThrough": "2027-03-19T10:48:51.082Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -57,6 +57,10 @@ describe('public config allowlist', () => {
     expect(PUBLIC_CONFIG_KEYS).toContain('ASSISTED_APPLICATION_EXIT_QUESTION');
   });
 
+  it('exposes the fail-closed after-send application offer switch', () => {
+    expect(PUBLIC_CONFIG_KEYS).toContain('ASSISTED_APPLICATION_AFTER_SEND');
+  });
+
   it('exposes the fail-closed Chiasso road-events switch', () => {
     expect(PUBLIC_CONFIG_KEYS).toContain('CHIASSO_ROAD_EVENTS_ENABLED');
   });

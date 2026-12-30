@@ -63,7 +63,7 @@ import { readdir, readFile, access, stat, writeFile } from 'node:fs/promises';
 import { join, dirname, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flatString } from '../lib/flat-string.mjs';
-import { isExternallyServedSitemapFile } from '../lib/externally-served-paths.mjs';
+import { isExternallyServedSitemapFile, isExternallyServedUrl } from '../lib/externally-served-paths.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -359,7 +359,15 @@ async function main() {
       continue;
     }
     // Drop nested-sitemap entries: the index lists child .xml files, not pages.
-    const locs = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u));
+    const pages = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u));
+    // Article and video pages live on R2: this dist never holds them, so their
+    // absence says nothing about completeness. Same exclusion as
+    // validate-sitemap-pages.mjs; sitemap-topics-*.xml and most of
+    // sitemap-locale-variants-001.xml are made of them.
+    const locs = pages.filter((u) => !isExternallyServedUrl(u));
+    if (locs.length < pages.length) {
+      console.log(`[assert-dist-complete] ${file}: ${pages.length - locs.length}/${pages.length} URL(s) served by the edge from R2, not checked against dist`);
+    }
     if (locs.length === 0) continue;
 
     const sample = sampleEvenly(locs, SAMPLE_PER_SITEMAP);

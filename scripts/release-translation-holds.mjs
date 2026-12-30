@@ -12,6 +12,9 @@
  * al momento della lettura — e reso definitivo dalla prossima scrittura del
  * suo crawler; qui si chiude quella finestra.
  *
+ * Rilascia anche i job in cui lo slot è uguale alla fonte perché il titolo è già
+ * in quella lingua: nessun traduttore potrebbe chiudere quello slot.
+ *
  * Stampa anche il conteggio dei job ancora in attesa: è la misura della
  * capacità di traduzione contro l'afflusso delle agenzie.
  *
@@ -24,6 +27,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { detectJobTitleLocaleDetails } from './lib/job-locale-utils.mjs';
 import {
   TRANSLATION_HOLD_CRAWLER_KEYS,
   formatTranslationHoldSummary,
@@ -33,6 +37,20 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_DIR = path.resolve(__dirname, '..', 'data', 'jobs', 'by-crawler');
+
+/**
+ * A title already written in the locale of its slot needs no translation: the
+ * English slot of a French posting titled «Key Account Manager». Only the
+ * dictionary tiers of the detector count as evidence. The trigram tier calls
+ * «Financial Accountant» French with full confidence, and the soft and
+ * diacritic tiers are advisory.
+ */
+const DICTIONARY_METHODS = new Set(['title-hints', 'title-hints-strong']);
+
+export function isTitleInLocale(title, locale) {
+  const { lang, method } = detectJobTitleLocaleDetails(title, '');
+  return lang === locale && DICTIONARY_METHODS.has(method);
+}
 
 /**
  * @param {{ dir?: string, dryRun?: boolean, now?: string, log?: (line: string) => void }} [opts]
@@ -58,7 +76,7 @@ export function releaseTranslationHolds({
       continue;
     }
     const jobs = Array.isArray(slice?.jobs) ? slice.jobs : [];
-    const count = releaseTranslatedHolds(jobs, { now });
+    const count = releaseTranslatedHolds(jobs, { now, isTitleInLocale });
     stillHeld.push(...jobs);
     if (count === 0) continue;
     released += count;

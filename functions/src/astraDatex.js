@@ -40,6 +40,8 @@ const parser = new XMLParser({
   processEntities: false,
 });
 const revocationPrefix = /^\s*(?:aufgehoben|révoqué|revocato)\s*:/iu;
+const releasePrefix = /^\s*(?:freigegeben|libéré|approvato)\s*:\s*/iu;
+const TITLE_LIMIT = 240;
 
 function nodes(entries, inherited = {}) {
   return entries.flatMap((entry) => {
@@ -79,7 +81,40 @@ function compactTitle(raw) {
     })[name])
     .replace(/\s+/gu, ' ')
     .trim()
-    .slice(0, 240);
+    .slice(0, TITLE_LIMIT);
+}
+
+/**
+ * The notice as readers get it: "Approvato: A2 Chiasso -> …" only says that the
+ * office released it, and the panels expect the road first. Applied to the
+ * public feed and not to the parser: the stored state compares the titles of
+ * two pulls, and a rewritten one would look like a conflicting revision.
+ * A clipped title also loses its last word, which could be half a number.
+ */
+function publicTitle(title) {
+  const released = title.replace(releasePrefix, '');
+  return released !== title && title.length >= TITLE_LIMIT ? released.replace(/\s+\S*$/u, '') : released;
+}
+
+const announcedStartPattern = /\b(?:Dauer|Durée|Durata):(?:(?!\b(?:bis|fino|jusqu))\D)*(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{2}:\d{2}))?/u;
+const swissClock = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Zurich', hourCycle: 'h23',
+  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+});
+
+/**
+ * Works are announced weeks ahead with a validity that already runs: only the
+ * text says when they begin ("Durata: probabile 19.01.2027 09:00 fino …"), in
+ * Swiss time. True when any language says they have not begun; a text without
+ * a readable start stays in the feed.
+ */
+function announcedForLater(titles, now) {
+  const part = Object.fromEntries(swissClock.formatToParts(now).map(({ type, value: text }) => [type, text]));
+  const clock = `${part.year}-${part.month}-${part.day} ${part.hour}:${part.minute}`;
+  return titles.some((title) => {
+    const [, day, month, year, time = '00:00'] = announcedStartPattern.exec(title) ?? [];
+    return year !== undefined && `${year}-${month}-${day} ${time}` > clock;
+  });
 }
 
 function value(parent, name) {
@@ -326,6 +361,7 @@ export function projectAstraRoadNotices(state, { now } = {}) {
       const titleByLocale = record.titleByLocale ?? {};
       const titles = Object.values(titleByLocale).filter((title) => typeof title === 'string' && title.trim());
       if (titles.length === 0 && typeof record.title === 'string' && record.title.trim()) titles.push(record.title);
+      if (announcedForLater(titles, now)) continue;
       const normalized = normalizePlaceText(titles.join(' '));
       const cantons = verifiedCantons(titles);
       for (const route of ASTRA_ROADS) {
@@ -339,8 +375,9 @@ export function projectAstraRoadNotices(state, { now } = {}) {
           road: route.road,
           cantons,
           type: record.type,
-          title: record.title,
-          titleByLocale,
+          title: typeof record.title === 'string' ? publicTitle(record.title) : record.title,
+          titleByLocale: Object.fromEntries(Object.entries(titleByLocale)
+            .map(([locale, title]) => [locale, typeof title === 'string' ? publicTitle(title) : title])),
           validFrom: record.validFrom,
           validTo: record.validTo,
           source: 'Federal Roads Office (FEDRO) Traffic Data Platform (TDP)',

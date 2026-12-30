@@ -39,7 +39,7 @@ const DAY_MS = 86_400_000;
 const COMPLETE_SNAPSHOTS = new WeakSet();
 const SUPPORTED_LANGUAGES = new Set(['it', 'de', 'fr', 'en']);
 const APPLICATION_DELIVERY_TYPES = new Set(['writing', 'electronically', 'electronicallyAndWriting']);
-const ENTITY_WORD_RE = /\b(?:amministraz|cantone|repubblica|dipartiment|municip|comun[ei]|consiglio|servizio|ufficio|istituto|organizzaz|direzion|divisione|ente|ospedal|azienda|fondaz|associaz|consorz|segreteria|universit|scuol|polizia|tribunal|kanton|gemeinde|schule|universität|verwaltung|dienst|amt|commune|service|office|département|ecole|école|autorité|fondation|établissement)\b/iu;
+const ENTITY_WORD_RE = /\b(?:amministraz\w*|cantone|repubblica|dipartiment\w*|municip\w*|comun[ei]|comunità|città|consiglio|serviz\w*|uffici\w*|istitut\w*|organizzaz\w*|direzion\w*|divisione|sezione|ente|opera|centro|casa|ospedal\w*|azienda|fondaz\w*|associaz\w*|consorz\w*|cooperativa|segreteria|universit\w*|scuol\w*|polizia|tribunal\w*|kanton|gemeinde|schule|universität|verwaltung|dienst|amt|commune|service|office|département|ecole|école|autorité|fondation|établissement)(?![\p{L}\p{N}_])/iu;
 const PERSON_PREFIX_RE = /^(?:sig(?:\.|nora?\b|n\.?ra\b)|signor[ae]?\b|herr\b|frau\b|mme\b|madame\b|monsieur\b|mr\.?\b|mrs\.?\b|dr\.?\b)\s+/iu;
 const SOURCE_LOCATION_RE = /^(?:luogo(?:\s+di\s+lavoro)?|sede(?:\s+(?:di\s+lavoro|di\s+servizio))?|posto\s+di\s+lavoro|arbeitsort|einsatzort|dienstort|lieu\s+de\s+travail|lieu\s+d['’]affectation)\s*[:\-–]\s*(.+)$/iu;
 const ORG_SUBJECT_RE = /\b(?:il|lo|la|l['’]|der|die|das|le|les)\s+((?:repubblica(?:\s+e\s+cantone)?|cantone|consiglio(?:\s+di\s+stato)?|dipartimento|municipio|comune|amministrazione|istituto|scuola|organizzazione|fondazione|associazione|ente|azienda|consorzio|servizio|ufficio|direzione|kanton|gemeinde|verwaltung|dienst|amt|commune|service|office|département|école|fondation|établissement)\b[^,.;:\n]{0,100}?)\s+(?:indice|indicono|bandisce|bandiscono|cerca|cercano|ricerca|recrute|recherchent|cherche|sucht|suchen|stellt\s+ein|engage|assume|assumono|ouvre|apre|mette\s+a\s+concorso)\b/iu;
@@ -68,7 +68,8 @@ function isoCalendarDay(year, month, day) {
 function dateFromText(value, publishedIso = '') {
   const text = normalizeSpace(stripHtml(String(value || '')));
   if (!text) return '';
-  const iso = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(text);
+  // No word boundary after the day: the API sends «2026-12-17T00:00:00.000Z», where a «T» follows it.
+  const iso = /\b(\d{4})-(\d{2})-(\d{2})(?!\d)/.exec(text);
   if (iso) return isoCalendarDay(iso[1], iso[2], iso[3]);
   const numeric = /\b(\d{1,2})[./](\d{1,2})[./](\d{2,4})\b/.exec(text);
   if (numeric) return parseMunicipalDate(`${numeric[1]}.${numeric[2]}.${numeric[3]}`);
@@ -120,7 +121,44 @@ function roleText(content) {
 }
 
 function isGenericTitle(title) {
-  return /^(?:concorso(?:\s+pubblico)?|concorso\s+per\s+l['’]assunzione\s+di\s+personale|assunzione\s+di\s+personale|ricerca\s+di\s+personale|avviso\s+di\s+concorso|bando(?:\s+di\s+concorso)?|personalbedarf|stellenbesetzung|concours|engagement\s+de\s+personnel|recrutement)$/iu.test(normalizeSpace(title));
+  return /^(?:personale|concorso(?:\s+pubblico)?|concorso\s+per\s+l['’]assunzione\s+di\s+personale|assunzione\s+di\s+personale|ricerca\s+di\s+personale|avviso\s+di\s+concorso|bando(?:\s+di\s+concorso)?|personalbedarf|stellenbesetzung|concours|engagement\s+de\s+personnel|recrutement|assunzione\s+personale)$/iu.test(normalizeSpace(title).replace(/,?\s*\d{1,3}\s*(?:[-–]\s*\d{1,3}\s*)?%$/u, ''));
+}
+
+/**
+ * The role a notice is about. Every title of the rubric opens with «Annuncio di lavoro per l'assunzione di un/a …» and
+ * most close with the workload and the town, which the ad already states in their own fields.
+ *
+ * @param {string} raw      title as published
+ * @param {string} location town of the ad, dropped from the end of the title
+ */
+export function foglioRoleTitle(raw, location = '') {
+  const source = normalizeSpace(raw).replace(/\s+,/g, ',');
+  let title = source
+    .replace(/^annuncio\s+di\s+lavoro\s*(?::|per\b)?\s*/iu, '')
+    .replace(/\s*\(concorso\s+n\.?\s*[\d/ ]+\)/iu, '');
+  const town = normalizeSpace(location).toLowerCase();
+  if (town && title.toLowerCase().endsWith(`, ${town}`)) title = title.slice(0, -town.length - 2);
+  title = title
+    .replace(/^(?:per\s+)?(?:l['’]\s*)?assunzione\s+di\s+(?=\S)/iu, '')
+    .replace(/^(?:per\s+)?la\s+ricerca\s+di\s+/iu, '')
+    .replace(/^la\s+nomina\s+e\s+l['’]\s*incarico\s+di\s+/iu, 'nomina e incarico di ')
+    .replace(/^un['’]\s*(?=\p{L})|^un(?:[/o]\S*|a)?\s+(?=\p{L})/iu, '')
+    .replace(/^(?=(?:il|lo|la|i|gli|le)\s+\p{L})/iu, 'personale per ')
+    .trim();
+  if (!title) return source;
+  return title.charAt(0).toUpperCase() + title.slice(1);
+}
+
+/** «… apre il concorso per l'assunzione di: Ergoterapista 50% per la sede …» → the role, when the title names none. */
+function roleFromNoticeText(text) {
+  const match = /(?:\balla\s+ricerca\s+di|\bassunzione\s+di|\bposizion[ei]\s+come)\s*:?\s+(.{4,110}?)(?=\s+(?:al|per|presso|con|a\s+tempo|da|in)\s|\s*\d{1,3}\s*(?:[-–]\s*\d{1,3}\s*)?%|[.;:]|$)/iu.exec(text);
+  return match ? foglioRoleTitle(match[1].replace(/^[\s•\-–]+/u, '')) : '';
+}
+
+/** Notices that only point at www.ti.ch/concorsi: the same openings are read there, with their full text. */
+function pointsAtCantonalList(content) {
+  const advertisement = stripHtml(String(content?.jobAdvertisement || ''));
+  return /\bti\.ch\/concorsi\b/iu.test(`${roleText(content)} ${advertisement}`) && !meetsSourceBodyFloor(advertisement);
 }
 
 function isPersonLike(line) {
@@ -138,10 +176,15 @@ function employerFromText(text) {
   return match ? normalizeSpace(match[1].replace(/[\s,:;.-]+$/, '')) : '';
 }
 
-function employerFromRegistration(content, body) {
+function employerFromRegistration(content, body, meta) {
   const firstLine = String(content?.registrationOffice || '').split(/\r?\n/).map(normalizeSpace).find(Boolean) || '';
   if (firstLine && !isPersonLike(firstLine)) return firstLine;
-  return employerFromText(body);
+  const named = employerFromText(body);
+  if (named) return named;
+  // The office that filed the notice is the employer when it is a municipality or an institution. The cantonal
+  // offices are not: the State Council's secretariat files the notices of third parties.
+  const filedBy = normalizeSpace(meta?.registrationOffice?.displayName || '');
+  return ENTITY_WORD_RE.test(filedBy) && !/^repubblica\s+e\s+cantone\b/iu.test(filedBy) ? filedBy : '';
 }
 
 function contactNameFromRegistration(content) {
@@ -157,7 +200,8 @@ function locationFromContent(content, language, body) {
   const townValue = typeof info?.town === 'string'
     ? info.town
     : typeof info?.town?.[language] === 'string' ? info.town[language] : '';
-  const town = normalizeSpace(townValue);
+  // «Amministrazione cantonale» in the town field is an office: the municipality is in `localization`.
+  const town = ENTITY_WORD_RE.test(townValue) ? '' : normalizeSpace(townValue);
   const postalCode = normalizeSpace(info?.swissZipCode ?? '');
   if (town) {
     const raw = `${postalCode ? `${postalCode} ` : ''}${town}`;
@@ -268,17 +312,22 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
   if (!sourceLang) return { job: null, reason: 'unsupported-language' };
 
   const publicationDate = publishedDay(meta, now);
-  const titleFromMeta = titleForLanguage(meta.title, sourceLang);
-  const info = roleText(content);
-  const title = normalizeSpace(isGenericTitle(titleFromMeta) && info ? info : titleFromMeta || info);
-  if (!title || title.length > 220 || isGenericTitle(title)) return { job: null, reason: 'missing-role' };
+
+  if (pointsAtCantonalList(content)) return { job: null, reason: 'listed-on-ti-ch-concorsi' };
 
   const sourceBody = stripHtml(String(content.jobAdvertisement || ''));
   const location = locationFromContent(content, sourceLang, sourceBody);
+  const info = roleText(content);
+  const title = [
+    foglioRoleTitle(titleForLanguage(meta.title, sourceLang), location.addressLocality),
+    roleFromNoticeText(info),
+    info,
+  ].find((candidate) => candidate && candidate.length <= 220 && !isGenericTitle(candidate));
+  if (!title) return { job: null, reason: 'missing-role' };
   const pdfUrl = `${PDF_ORIGIN}/${encodeURIComponent(id)}/pdf`;
   if (!meetsSourceBodyFloor(noticeBody(content, location, ''))) return { job: null, reason: 'thin-source-body' };
 
-  const company = normalizeSpace(employerFromRegistration(content, sourceBody));
+  const company = normalizeSpace(employerFromRegistration(content, sourceBody, meta));
   if (!company) return { job: null, reason: 'unclear-employer' };
   const deadline = deadlineFromNotice(content, noticeBody(content, location, ''), publicationDate);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now);
@@ -372,31 +421,90 @@ function duplicateKey(job) {
   return employer && role && deadline ? `${employer}|${role}|${deadline}` : '';
 }
 
-function addDuplicateEntry(index, job, sourceKey) {
-  const key = duplicateKey(job);
-  if (!key) return;
-  if (!index.has(key)) index.set(key, []);
-  index.get(key).push({ sourceKey, url: String(job?.url || '') });
+const ROLE_FILLER = new Set(('concorso concorsi generale assunzione personale posizione posizioni presso tempo pieno parziale '
+  + 'determinato indeterminato anno scolastico comune comunale citta cantone amministrazione divisione ufficio servizio istituto '
+  + 'della dello delle degli dell alla allo alle agli dalla oppure').split(' ').map((word) => word.slice(0, 6)));
+
+/**
+ * Word stems of a role, so «Apprendisti impiegati di commercio» and «Apprendista impiegato/a commercio» compare equal,
+ * and «Operatore OSA/OSS» equals the role written in full. The town of the ad is not part of its role.
+ */
+function roleStems(title, town) {
+  const townWords = new Set(town.split(' '));
+  const words = comparableTitle(title)
+    .replace(/\boss\b/g, 'operatore sociosanitario')
+    .replace(/\bosa\b/g, 'operatore socioassistenziale')
+    .replace(/\bsocio (?=sanitari|assistenzial)/g, 'socio')
+    .replace(/\b(?:percentual[ei]|lavorativ[ae]|variabil[ei]|permanente|trice)\b/g, ' ')
+    .split(' ');
+  return new Set(words
+    .filter((word) => word.length >= 4 && !/\d/.test(word) && !townWords.has(word))
+    .map((word) => word.slice(0, 6))
+    .filter((stem) => !ROLE_FILLER.has(stem)));
 }
 
-function existingDuplicateIndex(root) {
-  const index = new Map();
+/** «Città di Locarno - Risorse Umane» and «Comune di Locarno» → `locarno`; «O.T.A.F.» stays comparable with «OTAF». */
+function employerStem(company) {
+  return normalizeCompanyName(String(company || '')
+    .replace(/\b(?:\p{L}\.){3,}/gu, (match) => match.replaceAll('.', ''))
+    .replace(/\s+-\s+(?:risorse|divisione|settore|servizio|ufficio|sezione)\b.*$/iu, '')
+    .replace(/^(?:citt[àa]|comune|municipio)\s+di\s+/iu, ''));
+}
+
+/** Two openings that name no employer are not from the same employer. */
+const sameEmployer = (notice, ad) => notice.employer !== '' && notice.employer === ad.employer;
+
+/**
+ * The same opening read from the employer's own page: same deadline, most role words in common, and either the same
+ * employer or a notice that names the town of the ad. An ad that states no deadline needs the same employer and
+ * nearly every role word. When either side names no employer the two stay apart: who offers the job is unknown.
+ * The gazette words titles and offices its own way, so an exact comparison never matched. The shared words are weighed
+ * against the words of both titles: «Operatore» is not «Operatore socio-sanitario», and a notice for three roles is
+ * not the ad for one of them.
+ */
+function sameOpening(notice, ad) {
+  if (!notice.deadline || (ad.deadline && ad.deadline !== notice.deadline)) return false;
+  const shared = [...notice.role].filter((stem) => ad.role.has(stem)).length;
+  if (shared === 0 || shared / (notice.role.size + ad.role.size - shared) < (ad.deadline ? 0.6 : 0.8)) return false;
+  return sameEmployer(notice, ad)
+    || (notice.employer !== '' && ad.employer !== '' && ad.deadline !== '' && ad.town.length >= 4
+      && ` ${notice.text} `.includes(` ${ad.town} `));
+}
+
+/** A notice for several roles is already online when the same employer has an ad for each of them, with that deadline. */
+function everyRoleListed(notice, ads) {
+  const parts = ads.filter((ad) => notice.deadline && ad.deadline === notice.deadline && sameEmployer(notice, ad)
+    && ad.role.size > 0 && [...ad.role].every((stem) => notice.role.has(stem)));
+  const covered = new Set(parts.flatMap((ad) => [...ad.role]));
+  return parts.length > 1 && covered.size / notice.role.size >= 0.8;
+}
+
+function openingOf(job) {
+  const town = comparableTitle(String(job?.addressLocality || job?.location || '').replace(/^\d{4}\s+/, ''));
+  return {
+    deadline: storedDeadline(job),
+    role: roleStems(job?.title || '', town),
+    employer: employerStem(job?.company),
+    town,
+    text: comparableTitle(`${job?.title || ''} ${job?.company || ''} ${job?.location || ''}`),
+  };
+}
+
+/** The open ads of the canton read by the other crawlers. */
+function existingOpenings(root) {
+  const openings = [];
   const dir = path.join(root, 'data', 'jobs', 'by-crawler');
   if (!fs.existsSync(dir)) throw new Error('Foglio ufficiale duplicate check: crawler slices are missing');
   const files = fs.readdirSync(dir).filter(isSliceFile).sort();
   if (files.length === 0) throw new Error('Foglio ufficiale duplicate check: no crawler slices were readable');
   for (const file of files) {
-    const sourceKey = file.replace(/\.json$/i, '').toLowerCase();
-    if (sourceKey === FOGLIO_UFFICIALE_TI_KEY) continue;
-    for (const job of iterateJsonArrayFile(path.join(dir, file))) addDuplicateEntry(index, job, sourceKey);
+    if (file.replace(/\.json$/i, '').toLowerCase() === FOGLIO_UFFICIALE_TI_KEY) continue;
+    for (const job of iterateJsonArrayFile(path.join(dir, file))) {
+      if (job?.canton && job.canton !== 'TI') continue;
+      openings.push(openingOf(job));
+    }
   }
-  return index;
-}
-
-function duplicateExists(index, job) {
-  const key = duplicateKey(job);
-  if (!key) return false;
-  return (index.get(key) || []).some((entry) => entry.sourceKey !== FOGLIO_UFFICIALE_TI_KEY || entry.url !== job.url);
+  return openings;
 }
 
 function publicApiUrl(page, size) {
@@ -483,12 +591,14 @@ export async function fetchAllFoglioUfficialeTiJobs({
   }
   candidates.sort((a, b) => String(b.datePosted || '').localeCompare(String(a.datePosted || '')) || a.title.localeCompare(b.title, 'it'));
   const needsCorpusLookup = candidates.some((job) => Boolean(duplicateKey(job)));
-  const duplicates = needsCorpusLookup ? existingDuplicateIndex(root) : new Map();
+  const openings = needsCorpusLookup ? existingOpenings(root) : [];
   const seenCurrent = new Set();
   const jobs = [];
   for (const job of candidates) {
     const key = duplicateKey(job);
-    if ((key && seenCurrent.has(key)) || duplicateExists(duplicates, job)) {
+    const notice = openingOf(job);
+    if ((key && seenCurrent.has(key)) || openings.some((ad) => sameOpening(notice, ad))
+      || everyRoleListed(notice, openings)) {
       stats.duplicates += 1;
       continue;
     }

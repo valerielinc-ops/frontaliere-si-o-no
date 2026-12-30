@@ -399,6 +399,13 @@ jobs:
           else
             echo "⚠️ load-rc-env.mjs is absent in this checkout (non-fatal)"
           fi
+      # The ledger of published URLs on main lacks the pages of the previous
+      # build: its publish commits them while this build is already running.
+      # Before every step that asks the ledger whether a page is published.
+      - name: List the pages of the previous build missing from the first-seen ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/list-previous-build-pages.mjs
       - name: Capture committed active job route ownership
         id: job_canon_active_owners
         env:

@@ -331,11 +331,11 @@ const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 const logLine = (line) => console.log(`${LOG} ${line}`);
 
 /** Preflight runs before the swap clock starts and can retry an idempotent read. */
-export async function readSwapPreflight(store, phase, key, wait = sleep, log = logLine) {
+export async function readSwapPreflight(read, phase, key, wait = sleep, log = logLine) {
   const message = `${phase} preflight could not read ${key}`;
   for (let attempt = 1; ; attempt += 1) {
     try {
-      return store.read(key);
+      return read(key);
     } catch (error) {
       if (error.cause?.code !== 'ETIMEDOUT' || attempt === 2) {
         throw new Error(`${message} (attempt ${attempt}): ${error.message}`, { cause: error });
@@ -435,7 +435,13 @@ async function refreshEdge(pair) {
 function requireSwapContext() {
   if (process.env.GITHUB_REF !== 'refs/heads/main') throw new Error('the live interface changes from main only');
   requireEnv('CF_API_TOKEN');
-  return bucketStore(exportRcloneEnv());
+  const bucket = exportRcloneEnv();
+  return {
+    store: bucketStore(bucket),
+    // The exact read may connect, HEAD and GET. Allow rclone's 60 s I/O
+    // timeout to fire before the outer wall-clock cap on this attempt.
+    readPreflight: (key) => readBucketObject(bucket, key, 120_000),
+  };
 }
 
 const rollbackCommandLine = (releaseId) => `gh workflow run ui-fast-publish.yml --repo ${process.env.GITHUB_REPOSITORY} --ref main -f rollback_release=${releaseId}`;
@@ -447,7 +453,7 @@ function reportSwap(lines) {
 }
 
 async function activateCommand() {
-  const store = requireSwapContext();
+  const { store, readPreflight } = requireSwapContext();
   const buildId = requireEnv('DEPLOY_BUILD_ID');
   const sourceSha = requireEnv('GITHUB_SHA');
   const assetsDir = path.resolve('dist/assets');
@@ -463,8 +469,8 @@ async function activateCommand() {
 
   // Everything slow happens before the swap window opens.
   const live = {
-    bootstrap: await readSwapPreflight(store, 'activate', BOOTSTRAP_KEY),
-    stylesheet: await readSwapPreflight(store, 'activate', STYLESHEET_KEY),
+    bootstrap: await readSwapPreflight(readPreflight, 'activate', BOOTSTRAP_KEY),
+    stylesheet: await readSwapPreflight(readPreflight, 'activate', STYLESHEET_KEY),
   };
   const current = parseBootstrap(live.bootstrap);
   if (!current || current.releaseId !== requireEnv('UI_BASE_RELEASE_ID')) {
@@ -499,17 +505,17 @@ async function activateCommand() {
 }
 
 async function rollbackCommand() {
-  const store = requireSwapContext();
+  const { store, readPreflight } = requireSwapContext();
   const releaseId = requireEnv('ROLLBACK_RELEASE');
   if (!BUILD_ID_RX.test(releaseId)) throw new Error('ROLLBACK_RELEASE is not a release id');
   const keys = previousKeys(releaseId);
   const next = {
-    bootstrap: await readSwapPreflight(store, 'rollback', keys.bootstrap),
-    stylesheet: await readSwapPreflight(store, 'rollback', keys.stylesheet),
+    bootstrap: await readSwapPreflight(readPreflight, 'rollback', keys.bootstrap),
+    stylesheet: await readSwapPreflight(readPreflight, 'rollback', keys.stylesheet),
   };
   const target = parseBootstrap(next.bootstrap);
   if (!target || !next.stylesheet) throw new Error(`no rollback copy for release ${releaseId}`);
-  if (!await readSwapPreflight(store, 'rollback', `assets/releases/${target.releaseId}/index-entry.js`)) {
+  if (!await readSwapPreflight(readPreflight, 'rollback', `assets/releases/${target.releaseId}/index-entry.js`)) {
     throw new Error(`release ${target.releaseId} is no longer in the bucket`);
   }
   await swapUi({

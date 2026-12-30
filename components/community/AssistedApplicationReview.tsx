@@ -1,7 +1,23 @@
 import { AssistedApplicationEmployerResponse } from '@/components/community/AssistedApplicationEmployerResponse';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock3, Copy, Download, ExternalLink, FileText, Loader2, MessageSquare, Pencil, Send, UserCheck, X } from 'lucide-react';
-import { useTranslation } from '@/services/i18n';
+import { useTranslation, type Locale } from '@/services/i18n';
+import { Analytics } from '@/services/analytics';
+import { getConfigValue } from '@/services/firebase';
+import { fetchJobsForCanton } from '@/services/jobsService';
+import { APPLICATION_CONCIERGE_PATHS, buildPath } from '@/services/router';
+import {
+  computeSimilarJobs,
+  findAfterSendRelatedJobs,
+  toSimilarJobCandidate,
+  type SimilarJobCandidate,
+} from '@/services/similarJobs';
+import {
+  APPLICATION_CONCIERGE_CURRENCY,
+  APPLICATION_CONCIERGE_DURATION_DAYS,
+  APPLICATION_CONCIERGE_MAX_POSITIONS,
+  APPLICATION_CONCIERGE_PRICE_EUR_CENTS,
+} from '@/functions/src/applicationConciergeConstants.js';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
@@ -47,6 +63,20 @@ const WAITING_STATES = new Set(['drafting', 'regenerating', 'owner_review', 'sub
 // Actions whose outcome is the page's new state, shown at the top.
 const STATE_ACTIONS = new Set<ReviewAction>(['approve', 'reject', 'withdraw', 'confirm_submitted', 'followup_send', 'followup_skip']);
 const INTL: Record<string, string> = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
+
+function localeForAfterSend(value: string): Locale {
+  return value === 'en' || value === 'de' || value === 'fr' ? value : 'it';
+}
+
+function conciergePriceFor(locale: Locale): string {
+  try {
+    return new Intl.NumberFormat(INTL[locale], {
+      style: 'currency', currency: APPLICATION_CONCIERGE_CURRENCY.toUpperCase(),
+    }).format(APPLICATION_CONCIERGE_PRICE_EUR_CENTS / 100);
+  } catch {
+    return `${(APPLICATION_CONCIERGE_PRICE_EUR_CENTS / 100).toFixed(2)} ${APPLICATION_CONCIERGE_CURRENCY.toUpperCase()}`;
+  }
+}
 
 function formatDeadline(ms: number | null, locale: string): string {
   if (!ms) return '';
@@ -267,6 +297,9 @@ function EditField({ field, value, onChange, disabled, error }: {
 export default function AssistedApplicationReview({ token }: { token: string }) {
   const { t, locale, revision: translationRevision } = useTranslation();
   const [data, setData] = useState<ReviewPayload | null>(null);
+  const [afterSendEnabled, setAfterSendEnabled] = useState(false);
+  const [relatedJobs, setRelatedJobs] = useState<SimilarJobCandidate[]>([]);
+  const relatedSeenKey = useRef('');
   const [error, setError] = useState<string | null>(null);
   // What the server refused on save, per question id.
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -321,6 +354,56 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
   }, [token]);
 
   useEffect(() => { void load(); }, [load]);
+
+  useEffect(() => {
+    let active = true;
+    void getConfigValue('ASSISTED_APPLICATION_AFTER_SEND')
+      .then((value) => { if (active) setAfterSendEnabled(String(value).trim().toLowerCase() === 'on'); })
+      .catch(() => { if (active) setAfterSendEnabled(false); });
+    return () => { active = false; };
+  }, []);
+
+  const relatedMatch = data?.job.relatedMatch;
+  const relatedListingId = relatedMatch?.listingId || '';
+  const relatedLocation = relatedMatch?.location || '';
+  const relatedCanton = relatedMatch?.canton || '';
+  const relatedSourceTitle = data?.job.title || '';
+  const relatedSourceCompany = data?.job.company || '';
+  useEffect(() => {
+    let active = true;
+    setRelatedJobs([]);
+    if (!afterSendEnabled || data?.state !== 'submitted' || data.whatsappUrl || data.job.channel === 'whatsapp'
+      || !relatedListingId || !relatedLocation || !relatedCanton || !relatedSourceTitle) return () => { active = false; };
+
+    const source: SimilarJobCandidate = {
+      id: relatedListingId,
+      title: relatedSourceTitle,
+      company: relatedSourceCompany,
+      location: relatedLocation,
+      canton: relatedCanton,
+    };
+    const requestLocale = localeForAfterSend(data.locale || locale);
+    void fetchJobsForCanton(relatedCanton, requestLocale)
+      .then((pool) => {
+        if (!active) return;
+        const publicJobs = pool.map(toSimilarJobCandidate).filter((job): job is SimilarJobCandidate => Boolean(job));
+        setRelatedJobs(findAfterSendRelatedJobs(data.state, source, publicJobs, computeSimilarJobs));
+      })
+      .catch(() => { if (active) setRelatedJobs([]); });
+    return () => { active = false; };
+  }, [afterSendEnabled, data?.state, data?.locale, data?.whatsappUrl, data?.job.channel, relatedListingId,
+    relatedLocation, relatedCanton, relatedSourceTitle, relatedSourceCompany, locale]);
+
+  useEffect(() => {
+    if (!afterSendEnabled || data?.state !== 'submitted' || data.whatsappUrl || relatedJobs.length === 0 || !relatedListingId) return;
+    const key = `${relatedListingId}:${relatedJobs.map((job) => job.id).join(',')}`;
+    if (relatedSeenKey.current === key) return;
+    relatedSeenKey.current = key;
+    Analytics.trackEvent('assisted_application_after_send_related_seen', {
+      source_listing_id: relatedListingId,
+      related_count: relatedJobs.length,
+    });
+  }, [afterSendEnabled, data?.state, data?.whatsappUrl, relatedJobs, relatedListingId]);
 
   useEffect(() => { setPostalLocalFiles({}); }, [token]);
 
@@ -575,6 +658,11 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
   }), [data, postalLocalFiles]);
 
   const errorText = error ? t(`jobBoard.assisted.review.error.${error}`, t('jobBoard.assisted.review.error.generic')) : null;
+  const afterSendLocale = localeForAfterSend(pageLocale);
+  const conciergeOfferVisible = afterSendEnabled && data?.state === 'submitted' && !data.whatsappUrl
+    && data.conciergeOfferAvailable === true;
+  const conciergeLandingHref = `${APPLICATION_CONCIERGE_PATHS[afterSendLocale]}/`;
+  const conciergePrice = conciergePriceFor(afterSendLocale);
 
   // A follow-up to the employer (af1 link): send it now, or stop it.
   if (followup) {
@@ -686,6 +774,66 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
 
         {/* After the sending: people named on public pages of the employer, when the server found any (or none). */}
         {data && data.state === 'submitted' && <AssistedApplicationCompanyContacts contacts={data.companyContacts} />}
+
+        {data && data.state === 'submitted' && !data.whatsappUrl && relatedJobs.length > 0 && (
+          <section className="space-y-3 rounded-xl border border-edge bg-surface-alt p-4" aria-labelledby="assisted-after-send-related-title">
+            <div>
+              <h2 id="assisted-after-send-related-title" className="text-base font-bold text-heading">
+                {t('jobBoard.assisted.review.afterSend.relatedTitle')}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-subtle">{t('jobBoard.assisted.review.afterSend.relatedIntro')}</p>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {relatedJobs.slice(0, 3).map((job, index) => {
+                const href = job.slug
+                  ? buildPath({ activeTab: 'job-board', jobBoardCanton: job.canton.toUpperCase(), jobSlug: job.slug }, afterSendLocale)
+                  : '';
+                if (!href) return null;
+                return (
+                  <a
+                    key={job.id}
+                    href={href}
+                    onClick={() => Analytics.trackEvent('assisted_application_after_send_job_open', {
+                      listing_id: job.id,
+                      position: index + 1,
+                    })}
+                    className="flex min-h-[72px] flex-col justify-center rounded-lg border border-edge bg-surface px-3 py-2 text-body hover:border-accent-border hover:bg-surface-raised/50"
+                  >
+                    <span className="text-sm font-semibold text-heading">{job.title}</span>
+                    <span className="mt-0.5 text-xs text-subtle">{job.company || job.location}</span>
+                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-link">
+                      {t('jobBoard.assisted.review.afterSend.relatedOpen')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {conciergeOfferVisible && (
+          <section className="space-y-3 rounded-xl border border-accent-border bg-accent-subtle/50 p-4" aria-labelledby="assisted-after-send-concierge-title">
+            <div>
+              <h2 id="assisted-after-send-concierge-title" className="text-base font-bold text-heading">
+                {t('jobBoard.assisted.review.afterSend.conciergeTitle')}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-body">
+                {t('jobBoard.assisted.review.afterSend.conciergeBody', {
+                  positions: APPLICATION_CONCIERGE_MAX_POSITIONS,
+                  days: APPLICATION_CONCIERGE_DURATION_DAYS,
+                  price: conciergePrice,
+                })}
+              </p>
+            </div>
+            <a
+              href={conciergeLandingHref}
+              onClick={() => Analytics.trackEvent('assisted_application_after_send_service_open')}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+            >
+              {t('jobBoard.assisted.review.afterSend.conciergeOpen')} <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </section>
+        )}
 
         {data && data.state === 'owner_takeover' && (
           <div className="flex items-start gap-3 rounded-xl border border-info-border bg-info-subtle/60 p-4" role="status">

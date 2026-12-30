@@ -748,6 +748,58 @@
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
           "deployedBuild": null,
           "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.098,
+          "cls_n": 10,
+          "inp_p75": 144,
+          "inp_n": 6,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.115,
+              "cls_n": 6,
+              "inp_p75": 144,
+              "inp_n": 4,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "desktop": {
+              "cls_p75": 0.002,
+              "cls_n": 4,
+              "inp_p75": 56,
+              "inp_n": 2,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
+          "deployedBuild": null,
+          "minimumSamples": 30
         }
       ]
     },
@@ -1431,6 +1483,58 @@
             "timezone": "Europe/Zurich"
           },
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
+          "deployedBuild": null,
+          "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.087,
+          "cls_n": 3,
+          "inp_p75": 448,
+          "inp_n": 1,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.087,
+              "cls_n": 3,
+              "inp_p75": 448,
+              "inp_n": 1,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "desktop": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
           "deployedBuild": null,
           "minimumSamples": 30
         }
@@ -2118,6 +2222,58 @@
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
           "deployedBuild": null,
           "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.025,
+          "cls_n": 11,
+          "inp_p75": 208,
+          "inp_n": 11,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.051,
+              "cls_n": 4,
+              "inp_p75": 208,
+              "inp_n": 5,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "desktop": {
+              "cls_p75": 0.014,
+              "cls_n": 7,
+              "inp_p75": 200,
+              "inp_n": 6,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
+          "deployedBuild": null,
+          "minimumSamples": 30
         }
       ]
     },
@@ -2801,6 +2957,58 @@
             "timezone": "Europe/Zurich"
           },
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
+          "deployedBuild": null,
+          "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.011,
+          "cls_n": 4,
+          "inp_p75": 112,
+          "inp_n": 5,
+          "devices": {
+            "mobile": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": 112,
+              "inp_n": 2,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "desktop": {
+              "cls_p75": 0.011,
+              "cls_n": 4,
+              "inp_p75": 112,
+              "inp_n": 3,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
           "deployedBuild": null,
           "minimumSamples": 30
         }
@@ -3488,6 +3696,58 @@
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
           "deployedBuild": null,
           "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.674,
+          "cls_n": 111,
+          "inp_p75": 360,
+          "inp_n": 94,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.501,
+              "cls_n": 87,
+              "inp_p75": 400,
+              "inp_n": 83,
+              "cls_status": "measured",
+              "inp_status": "measured"
+            },
+            "desktop": {
+              "cls_p75": 0.873,
+              "cls_n": 24,
+              "inp_p75": 280,
+              "inp_n": 11,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
+          "deployedBuild": null,
+          "minimumSamples": 30
         }
       ]
     },
@@ -4171,6 +4431,58 @@
             "timezone": "Europe/Zurich"
           },
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
+          "deployedBuild": null,
+          "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.124,
+          "cls_n": 12,
+          "inp_p75": 216,
+          "inp_n": 10,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.184,
+              "cls_n": 9,
+              "inp_p75": 216,
+              "inp_n": 9,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "desktop": {
+              "cls_p75": 0.042,
+              "cls_n": 3,
+              "inp_p75": 96,
+              "inp_n": 1,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
           "deployedBuild": null,
           "minimumSamples": 30
         }
@@ -4858,6 +5170,58 @@
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
           "deployedBuild": null,
           "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.316,
+          "cls_n": 159,
+          "inp_p75": 288,
+          "inp_n": 221,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.437,
+              "cls_n": 75,
+              "inp_p75": 288,
+              "inp_n": 141,
+              "cls_status": "measured",
+              "inp_status": "measured"
+            },
+            "desktop": {
+              "cls_p75": 0.126,
+              "cls_n": 84,
+              "inp_p75": 224,
+              "inp_n": 80,
+              "cls_status": "measured",
+              "inp_status": "measured"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
+          "deployedBuild": null,
+          "minimumSamples": 30
         }
       ]
     },
@@ -5541,6 +5905,58 @@
             "timezone": "Europe/Zurich"
           },
           "monitorBuild": "ec3613eba4f17167355c747676cdf9fa3e7455e7",
+          "deployedBuild": null,
+          "minimumSamples": 30
+        },
+        {
+          "date": "2026-12-30",
+          "cls_p75": 0.043,
+          "cls_n": 170,
+          "inp_p75": 216,
+          "inp_n": 158,
+          "devices": {
+            "mobile": {
+              "cls_p75": 0.12,
+              "cls_n": 79,
+              "inp_p75": 208,
+              "inp_n": 105,
+              "cls_status": "measured",
+              "inp_status": "measured"
+            },
+            "desktop": {
+              "cls_p75": 0.02,
+              "cls_n": 91,
+              "inp_p75": 264,
+              "inp_n": 53,
+              "cls_status": "measured",
+              "inp_status": "measured"
+            },
+            "tablet": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            },
+            "unknown": {
+              "cls_p75": null,
+              "cls_n": 0,
+              "inp_p75": null,
+              "inp_n": 0,
+              "cls_status": "insufficient-samples",
+              "inp_status": "insufficient-samples"
+            }
+          },
+          "source": "ga4",
+          "window": {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-28",
+            "days": 7,
+            "lagDays": 2,
+            "timezone": "Europe/Zurich"
+          },
+          "monitorBuild": "0c4f714ae1160539529d399be7d530df8504deca",
           "deployedBuild": null,
           "minimumSamples": 30
         }

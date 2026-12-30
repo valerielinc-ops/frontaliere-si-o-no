@@ -140,7 +140,8 @@ import { startHeapPhase } from './lib/heap-phase-monitor.mjs';
 import { hydrateWorkdayCooldown, workdayCooldownSummaryField } from './lib/workday-rate-limit-cooldown.mjs';
 import { alignSummaryWithPublishedSlice, publishedSliceFor, recordPublishedSlice } from './lib/crawler-summary-partition.mjs';
 import { decontaminateEntries, decontaminateJobs, readFleetForSingleOwner } from './decontaminate-prev-slugs.mjs';
-import { extractNarrativeJobTitle } from './lib/job-title-normalization.mjs';
+import { collapseRepeatedRole, extractNarrativeJobTitle, stripTitleMarkup } from './lib/job-title-normalization.mjs';
+import { titleRepairSourceLang, titleRepairSourceTitle } from './lib/untranslated-title-repair.mjs';
 import { migrateLegacyCantonPins } from './lib/job-canton-pin-migration.mjs';
 import {
   applyTranslationHold,
@@ -628,7 +629,7 @@ export function sanitizeJobCompanyField(rawValue, fallback = '') {
  * shape that cannot be anything but markdown.
  */
 export function sanitizeJobTitleField(rawValue) {
-  const s = String(rawValue ?? '');
+  const s = stripTitleMarkup(rawValue);
   const t = s.trim();
   const narrative = extractNarrativeJobTitle(t);
   if (narrative) return narrative;
@@ -646,9 +647,13 @@ function sanitizeJobDisplayFieldsInPlace(job) {
     if (cleaned !== job.title) { job.title = cleaned; fixed++; }
   }
   if (job.titleByLocale && typeof job.titleByLocale === 'object') {
+    const sourceLang = titleRepairSourceLang(job);
+    const sourceTitle = titleRepairSourceTitle(job);
     for (const [loc, v] of Object.entries(job.titleByLocale)) {
       if (typeof v !== 'string') continue;
-      const cleaned = sanitizeJobTitleField(v);
+      const cleaned = loc === sourceLang
+        ? sanitizeJobTitleField(v)
+        : collapseRepeatedRole(sanitizeJobTitleField(v), sourceTitle);
       if (cleaned !== v) { job.titleByLocale[loc] = cleaned; fixed++; }
     }
   }
@@ -1013,6 +1018,10 @@ export const ASSEMBLE_AUX_DATA_INPUTS = Object.freeze([
   'data/gsc-orphan-job-slugs.json',
   'data/url-first-seen.json',
   'data/url-first-seen',
+  // Exists only during a deploy (scripts/ci/list-previous-build-pages.mjs, before
+  // this key is computed): it completes the ledger above with the pages of the
+  // previous build, so it can change which slug is kept as already served.
+  'data/url-first-seen-previous-build.json',
   'data/canton-url-slugs.json',
   'data/canton-municipalities.json',
   'data/crawler-companies-auto.json',
@@ -4343,7 +4352,7 @@ async function assembleJobs({ projectionOnly = false } = {}) {
   let sanitizedTitles = 0;
   for (const job of deduped) sanitizedTitles += sanitizeJobDisplayFieldsInPlace(job);
   if (sanitizedTitles > 0) {
-    console.log(`  🧼 Title sanitize: stripped a markdown bold wrapper from ${sanitizedTitles} job title(s)`);
+    console.log(`  🧼 Title sanitize: repaired ${sanitizedTitles} job title(s) (markdown, HTML tags, a role named twice)`);
   }
 
   if (sanitizedLoc > 0) {

@@ -74,6 +74,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ASSISTED_APPLICATION_PAYMENT_PROVIDER: 'stripe',
  // «Paga dopo»: off until the owner switches it on in Remote Config; the server reads the same key.
  ASSISTED_APPLICATION_PAY_ON_SUBMISSION: 'off',
+ // After-send related jobs and concierge offer stay hidden until enabled in Remote Config.
+ ASSISTED_APPLICATION_AFTER_SEND: 'off',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
  // «Incolla link» (pay for a posting of another site): off until the owner switches it on; the server reads the same key.
  PASTE_LINK_APPLICATION: 'off',

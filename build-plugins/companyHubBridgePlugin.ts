@@ -54,6 +54,8 @@ import { buildCanonicalBridgePage } from './constants';
 import { isBrandAlias, resolveBrandCanonical } from './shared/brandCanonicalMap';
 import { buildTitleWithBrand, composePlaceTitle } from './shared/titleSuffix';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
+import { getEmployerBrandBySlug } from '../services/employerBrands';
+import { renderEmployerBrandWithoutAds } from './shared/employerBrandSections';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
 
@@ -754,12 +756,12 @@ function renderUnmatchedPage(
         ? `${displayNameForTitle}: keine Stellen ${cantonPlacePhrase(cantonDisplay, 'de')}`
         : `${displayNameForTitle} : aucune offre ${cantonPlacePhrase(cantonDisplay, 'fr')}`;
   const emptyDescription = locale === 'it'
-    ? `Al momento non risultano annunci attivi di ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'it')}. Questa pagina mantiene il filtro cantonale e viene aggiornata con il job board.`
+    ? `Al momento non abbiamo annunci di ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'it')}. Quando ne arriva uno, lo trovi su questa pagina.`
     : locale === 'en'
-      ? `There are currently no active ${entry.displayName} jobs in ${cantonDisplay}. This page keeps the canton filter and is refreshed with the job board.`
+      ? `We have no ${entry.displayName} jobs in ${cantonDisplay} right now. When one appears, you will find it on this page.`
       : locale === 'de'
-        ? `Derzeit gibt es keine aktiven Stellen von ${entry.displayName} im Kanton ${cantonDisplay}. Diese Seite behält den Kantonsfilter und wird mit dem Job Board aktualisiert.`
-        : `Il n'y a actuellement aucune offre active de ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'fr')}. Cette page conserve le filtre cantonal et est actualisée avec le job board.`;
+        ? `Zurzeit haben wir keine Stellen von ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'de')}. Sobald eine erscheint, finden Sie sie auf dieser Seite.`
+        : `Nous n'avons pas d'offre d'emploi chez ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'fr')} pour le moment. Dès qu'il y en a une, elle figure sur cette page.`;
   const emptyH1 = locale === 'it'
     ? `Nessun annuncio di ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'it')}`
     : locale === 'en'
@@ -776,13 +778,19 @@ function renderUnmatchedPage(
     ctaHref: sectionPath,
     ctaLabel: copy.browseAllLabel,
   };
-  const proseHtml = renderCantonSeoProse(proseOpts);
+  // An employer with a curated card keeps it when its last Ticino ad expires:
+  // the card says where the shops are, what the contract pays and where to
+  // apply. The cards are written about Ticino, so other cantons do not use them.
+  const brand = currentCanton === 'TI' ? getEmployerBrandBySlug(entry.companySlug) : null;
+  const browseAllHtml = `<p class="s-elb1Sb"><a class="s-nF5mos" href="${esc(sectionPath)}">${esc(copy.browseAllLabel)} →</a></p>`;
   const bodyHtml = `<main class="cluster-seo-prose s-zry6VY">
-    <header class="s-v0ohjg"><h1 class="s-hiC5FI">${esc(emptyH1)}</h1></header>
+    ${brand
+      ? renderEmployerBrandWithoutAds(brand, locale, otherCantonBannerHtml + browseAllHtml)
+      : `<header class="s-v0ohjg"><h1 class="s-hiC5FI">${esc(emptyH1)}</h1></header>
     <p class="s-cbFAda">${esc(emptyDescription)}</p>
     ${otherCantonBannerHtml}
-    <p class="s-elb1Sb"><a class="s-nF5mos" href="${esc(sectionPath)}">${esc(copy.browseAllLabel)} →</a></p>
-    ${proseHtml}
+    ${browseAllHtml}
+    ${renderCantonSeoProse(proseOpts)}`}
   </main>`;
   const breadcrumbLd = buildBridgeBreadcrumbLd({
     locale,
@@ -796,10 +804,14 @@ function renderUnmatchedPage(
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: locale,
-    mainEntity: buildCantonSeoProseFaqItems(proseOpts),
+    mainEntity: brand
+      ? brand.copy[locale].faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+      : buildCantonSeoProseFaqItems(proseOpts),
   });
   return buildSeoPageHtml({
-    locale, title: emptyTitle, description: emptyDescription,
+    locale,
+    title: brand ? buildTitleWithBrand(brand.copy[locale].metaTitle.replace(/\s*\|\s*Frontaliere Ticino\s*$/, '')) : emptyTitle,
+    description: brand ? brand.copy[locale].metaDescription : emptyDescription,
     canonicalUrl, robots: 'index,follow', ogType: 'website', ogLocale: OG_LOCALE[locale],
     hreflangHtml: '', jsonLdScripts: [breadcrumbLd, faqLd], bodyHtml, distDir, seoMainClass: 'cluster-seo-prose',
   });

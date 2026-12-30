@@ -76,7 +76,9 @@ export function classifyLogDownload(stderr) {
 }
 
 async function downloadLogAttempt(endpoint) {
-  const child = spawn('gh', ['api', endpoint], {
+  // Without the flag gh >= 2.98 refuses a log that carries colour codes and
+  // exits 1 with no HTTP status, so every sample read as unknown.
+  const child = spawn('gh', ['api', endpoint, '--allow-escape-sequences'], {
     stdio: ['ignore', 'pipe', 'pipe'],
     timeout: 45_000,
     killSignal: 'SIGKILL',

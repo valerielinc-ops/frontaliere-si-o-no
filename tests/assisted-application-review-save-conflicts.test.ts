@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 
 vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
@@ -79,6 +79,11 @@ function seed(questions: any[], order: Record<string, any> = {}) {
     [`${BASE}/ai_drafts/current`]: draft(questions),
   });
 }
+
+// The commit guard reads the wall clock (`retentionWriteAllowed(…, Date.now())`): an order past its 90 days takes no
+// write. The orders here are dated T0, so the clock stands at T0 too, or the suite expires 90 days after it.
+beforeEach(() => { vi.useFakeTimers({ now: T0, toFake: ['Date'] }); });
+afterEach(() => { vi.useRealTimers(); });
 
 beforeEach(() => {
   runEffect.mockClear();

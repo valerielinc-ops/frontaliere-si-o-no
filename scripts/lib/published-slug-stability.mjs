@@ -54,7 +54,12 @@ import {
 } from './active-job-route-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { slugHasPlaceholderArtifact } from './placeholder-artifact.mjs';
-import { loadFirstSeen, urlFirstSeenStorePaths } from './url-first-seen-store.mjs';
+import {
+  URL_FIRST_SEEN_PREVIOUS_BUILD_FILE,
+  loadFirstSeen,
+  readPreviousBuildPages,
+  urlFirstSeenStorePaths,
+} from './url-first-seen-store.mjs';
 import {
   TRANSLATION_HOLD_RELEASED_FIELD,
   isHeldFromPublication,
@@ -709,6 +714,13 @@ export function loadServedSlugLedger() {
   }
   // An empty present ledger is known to contain no served routes, so it needs
   // no route-core (which is absent from script-only sparse checkouts).
+  //
+  // During a deploy the pages of the previous build are published and not in
+  // the ledger yet: a slug served for the first time by that build is served.
+  if (dirPresent) {
+    const previousBuildFile = path.join(path.dirname(location.dir), path.basename(URL_FIRST_SEEN_PREVIOUS_BUILD_FILE));
+    for (const [key, date] of readPreviousBuildPages(previousBuildFile)) if (!raw.has(key)) raw.set(key, date);
+  }
   const index = raw.size === 0 ? new Map() : new ServedDetailLedger(raw);
   ledgerCache = { path: location.key, index };
   return index;

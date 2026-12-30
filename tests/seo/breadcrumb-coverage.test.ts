@@ -40,6 +40,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { REDIRECT_STUB_MARKER } from '../../build-plugins/shared/redirectStubMarker.mjs';
+import { extractCanonical, normalizeUrl } from '../../scripts/audit-keyword-landing-coverage.mjs';
 import {
   SCAN_TEST_TIMEOUT_MS,
   assertScanCompleted,
@@ -112,6 +113,8 @@ describe('SEO: breadcrumb coverage (D.2)', () => {
       // Canonical bridge pages consolidate signals into their canonical target
       // and are therefore exempt from the breadcrumb coverage requirement.
       if (html.includes(REDIRECT_STUB_MARKER) || BRIDGE_PAGE_RE.test(html)) return;
+      const canonical = extractCanonical(html);
+      if (canonical !== null && normalizeUrl(canonical) !== normalizeUrl(url)) return;
       if (!BREADCRUMB_JSONLD_RE.test(html)) {
         missing.push({ url, file: `dist${relPath}` });
       }

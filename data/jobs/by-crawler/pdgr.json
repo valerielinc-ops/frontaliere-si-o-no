@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pdgr",
-  "assembledAt": "2026-12-29T10:50:46.846Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T11:07:10.778Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "pdgr-389768d42bee",
@@ -17,7 +17,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Fachfrau / Fachmann Hotellerie-Hauswirtschaft EFZ",
       "titleByLocale": {
-        "it": "Professionista / specialista dell'industria alberghiera EFZ",
+        "it": "Addetta / Addetto del settore alberghiero e dell’economia domestica AFC",
         "en": "Professional / specialist hotel industry-housekeeping EFZ",
         "de": "Fachfrau / Fachmann Hotellerie-Hauswirtschaft EFZ",
         "fr": "Professionnel / spécialisé de l'hôtellerie-ménagement EFZ"
@@ -34,7 +34,7 @@
       "url": "https://www.pdgr.ch/jobs/fachfrau-fachmann-hauswirtschaft-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:32.752Z",
+      "crawledAt": "2026-12-30T11:06:56.709Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:32.752Z",
+      "validThrough": "2027-01-29T11:06:56.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +104,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Köchin / Koch EFZ",
       "titleByLocale": {
-        "it": "Chef / Koch EFZ",
+        "it": "Cuoca / Cuoco AFC",
         "en": "Chef / Koch EFZ",
         "de": "Köchin / Koch EFZ",
         "fr": "Chef / Koch EFZ"
@@ -121,7 +121,7 @@
       "url": "https://www.pdgr.ch/jobs/koechin-koch-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:31.824Z",
+      "crawledAt": "2026-12-30T11:06:55.826Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -187,7 +187,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:31.824Z",
+      "validThrough": "2027-01-29T11:06:55.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Praktikant/in",
       "titleByLocale": {
-        "it": "Tirocinante",
+        "it": "Stagista",
         "en": "Intern",
         "de": "Praktikant/in",
         "fr": "Stagiaire"
@@ -221,7 +221,7 @@
       "url": "https://www.pdgr.ch/jobs/praktikantin-praktikanten-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:30.897Z",
+      "crawledAt": "2026-12-30T11:06:54.961Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -287,7 +287,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:30.897Z",
+      "validThrough": "2027-01-29T11:06:54.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +321,7 @@
       "url": "https://www.pdgr.ch/jobs/fachpsychologe-in-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:29.999Z",
+      "crawledAt": "2026-12-30T11:06:54.058Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -422,7 +422,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:29.999Z",
+      "validThrough": "2027-01-29T11:06:54.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +439,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Unterassistent/in",
       "titleByLocale": {
-        "it": "Assistente Medico",
+        "it": "Medico sottoassistente",
         "en": "Junior Physician",
         "de": "Unterassistent/in",
         "fr": "Médecin stagiaire"
@@ -456,7 +456,7 @@
       "url": "https://www.pdgr.ch/jobs/unterassistent-in/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:29.097Z",
+      "crawledAt": "2026-12-30T11:06:53.115Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -519,7 +519,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:29.097Z",
+      "validThrough": "2027-01-29T11:06:53.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +536,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF",
       "titleByLocale": {
-        "it": "Dipl. Professionista HF",
+        "it": "Infermiere/a diplomato/a SSS",
         "en": "Dipl. Care professional HF",
         "de": "Dipl. Pflegefachperson HF",
         "fr": "Dipl. Soins professionnels HF"
@@ -553,7 +553,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-10/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:28.212Z",
+      "crawledAt": "2026-12-30T11:06:52.219Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -624,7 +624,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:28.212Z",
+      "validThrough": "2027-01-29T11:06:52.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -641,7 +641,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF/FH",
       "titleByLocale": {
-        "it": "Dipl. Professionista HF/FH",
+        "it": "Infermiere/a diplomato/a SSS/SUP",
         "en": "Dipl. Care professional HF/FH",
         "de": "Dipl. Pflegefachperson HF/FH",
         "fr": "Dipl. Soins professionnels HF/FH"
@@ -658,7 +658,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-4__trashed/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:27.321Z",
+      "crawledAt": "2026-12-30T11:06:51.323Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -730,7 +730,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:27.321Z",
+      "validThrough": "2027-01-29T11:06:51.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -747,7 +747,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "it": "medico senior / medico senior",
+        "it": "Medica/o capoclinica",
         "en": "Senior physician / senior physician",
         "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
@@ -764,7 +764,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-8-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:25.486Z",
+      "crawledAt": "2026-12-30T11:06:49.532Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -822,7 +822,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:25.486Z",
+      "validThrough": "2027-01-29T11:06:49.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -839,7 +839,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF",
       "titleByLocale": {
-        "it": "Dipl. Professionista HF",
+        "it": "Infermiere/a diplomato/a SSS",
         "en": "Dipl. Care professional HF",
         "de": "Dipl. Pflegefachperson HF",
         "fr": "Dipl. Soins professionnels HF"
@@ -856,7 +856,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-5-6/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:24.277Z",
+      "crawledAt": "2026-12-30T11:06:48.634Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -921,7 +921,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:24.277Z",
+      "validThrough": "2027-01-29T11:06:48.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -938,7 +938,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "it": "medico senior / medico senior",
+        "it": "Medica/o capoclinica",
         "en": "Senior physician / senior physician",
         "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
@@ -955,7 +955,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-6-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:22.399Z",
+      "crawledAt": "2026-12-30T11:06:46.845Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "addressCountry": "CH",
@@ -1018,7 +1018,7 @@
       "addressRegion": "GR",
       "streetAddress": "Ilanz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:22.399Z",
+      "validThrough": "2027-01-29T11:06:46.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1035,7 +1035,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "it": "medico senior / medico senior",
+        "it": "Medica/o capoclinica",
         "en": "Senior physician / senior physician",
         "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
@@ -1052,7 +1052,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-11/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:21.470Z",
+      "crawledAt": "2026-12-30T11:06:45.955Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1121,7 +1121,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:21.470Z",
+      "validThrough": "2027-01-29T11:06:45.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1138,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "it": "medico senior / medico senior",
+        "it": "Medica/o capoclinica",
         "en": "Senior physician / senior physician",
         "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
@@ -1155,7 +1155,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-9-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:20.515Z",
+      "crawledAt": "2026-12-30T11:06:45.042Z",
       "addressLocality": "Samedan / Scuol",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -1215,7 +1215,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan / Scuol",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:20.515Z",
+      "validThrough": "2027-01-29T11:06:45.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1232,7 +1232,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Nachtärztin / Nachtarzt",
       "titleByLocale": {
-        "it": "medico notturno / medico notturno",
+        "it": "Medica notturna / Medico notturno",
         "en": "Night doctor / Night doctor",
         "de": "Nachtärztin / Nachtarzt",
         "fr": "Docteur de nuit / Docteur de nuit"
@@ -1249,7 +1249,7 @@
       "url": "https://www.pdgr.ch/jobs/nachtaerztin-nachtarzt-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:19.588Z",
+      "crawledAt": "2026-12-30T11:06:44.134Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1314,7 +1314,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:19.588Z",
+      "validThrough": "2027-01-29T11:06:44.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1331,7 +1331,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "it": "medico senior / medico senior",
+        "it": "Medica/o capoclinica",
         "en": "Senior physician / senior physician",
         "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
@@ -1348,7 +1348,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-5-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:18.658Z",
+      "crawledAt": "2026-12-30T11:06:43.247Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1404,7 +1404,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:18.658Z",
+      "validThrough": "2027-01-29T11:06:43.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1421,7 +1421,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Assistenz- oder Fachpsychologe/in",
       "titleByLocale": {
-        "it": "Assistente o psicologo specializzato",
+        "it": "Psicologo/a assistente o specialista",
         "en": "Assistant or specialist psychologist",
         "de": "Assistenz- oder Fachpsychologe/in",
         "fr": "Assistant ou psychologue spécialisé"
@@ -1438,7 +1438,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenz-oder-fachpsychologe-in-7/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:16.754Z",
+      "crawledAt": "2026-12-30T11:06:41.304Z",
       "addressLocality": "Samedan",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -1494,7 +1494,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:16.754Z",
+      "validThrough": "2027-01-29T11:06:41.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1528,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-6-9/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:15.814Z",
+      "crawledAt": "2026-12-30T11:06:40.408Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1593,7 +1593,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:15.814Z",
+      "validThrough": "2027-01-29T11:06:40.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1627,7 +1627,7 @@
       "url": "https://www.pdgr.ch/jobs/logopaede-in/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:14.878Z",
+      "crawledAt": "2026-12-30T11:06:39.524Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1691,7 +1691,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:14.878Z",
+      "validThrough": "2027-01-29T11:06:39.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1725,7 +1725,7 @@
       "url": "https://www.pdgr.ch/jobs/mitarbeiter-in-roomservice/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:13.910Z",
+      "crawledAt": "2026-12-30T11:06:38.624Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1778,7 +1778,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:13.910Z",
+      "validThrough": "2027-01-29T11:06:38.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1812,7 +1812,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-oder-dipl-sozialpaedagogen-in-hf-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:12.911Z",
+      "crawledAt": "2026-12-30T11:06:37.665Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1866,7 +1866,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:12.911Z",
+      "validThrough": "2027-01-29T11:06:37.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1883,7 +1883,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF",
       "titleByLocale": {
-        "it": "Dipl. Professionista HF",
+        "it": "Infermiere/a diplomato/a SSS",
         "en": "Dipl. Care professional HF",
         "de": "Dipl. Pflegefachperson HF",
         "fr": "Dipl. Soins professionnels HF"
@@ -1900,7 +1900,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-8-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:11.940Z",
+      "crawledAt": "2026-12-30T11:06:36.753Z",
       "addressLocality": "Samedan / Scuol",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -1958,7 +1958,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan / Scuol",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:11.940Z",
+      "validThrough": "2027-01-29T11:06:36.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1975,7 +1975,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Assistenzärztin / Assistenzarzt",
       "titleByLocale": {
-        "it": "Assistente medico / assistente medico",
+        "it": "Medica assistente / Medico assistente",
         "en": "Assistant doctor / assistant doctor",
         "de": "Assistenzärztin / Assistenzarzt",
         "fr": "Assistant médecin / assistant médecin"
@@ -1992,7 +1992,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenzaerztin-assistenzarzt-2-10/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:10.925Z",
+      "crawledAt": "2026-12-30T11:06:35.882Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2066,7 +2066,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:10.925Z",
+      "validThrough": "2027-01-29T11:06:35.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2100,7 +2100,7 @@
       "url": "https://www.pdgr.ch/jobs/mitarbeiter-in-raumpflege-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:09.962Z",
+      "crawledAt": "2026-12-30T11:06:35.006Z",
       "addressLocality": "Rothenbrunnen",
       "postalCode": "7405",
       "addressCountry": "CH",
@@ -2161,7 +2161,7 @@
       "addressRegion": "GR",
       "streetAddress": "Rothenbrunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:09.962Z",
+      "validThrough": "2027-01-29T11:06:35.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2178,7 +2178,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Chefärztin / Chefarzt Privatklinik MENTALVA",
       "titleByLocale": {
-        "it": "Principale medico / Capo clinica privata MENTALVA",
+        "it": "Medica primaria / medico primario clinica privata MENTALVA",
         "en": "Chief physician / Chief physician Private clinic MENTALVA",
         "de": "Chefärztin / Chefarzt Privatklinik MENTALVA",
         "fr": "Médecin en chef / Médecin en chef Clinique privée MENTALVA"
@@ -2195,7 +2195,7 @@
       "url": "https://www.pdgr.ch/jobs/chefaerztin-chefarzt-privatklinik-mentalva/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:08.963Z",
+      "crawledAt": "2026-12-30T11:06:34.050Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2253,7 +2253,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:08.963Z",
+      "validThrough": "2027-01-29T11:06:34.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2287,7 +2287,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenz-oder-fachpsychologe-in-3-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:07.751Z",
+      "crawledAt": "2026-12-30T11:06:33.121Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -2347,7 +2347,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:07.751Z",
+      "validThrough": "2027-01-29T11:06:33.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2364,7 +2364,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF/FH oder Fachperson Gesundheit",
       "titleByLocale": {
-        "it": "Dipl. Professionista HF/FH",
+        "it": "Infermiere/a diplomato/a SSS/SUP o operatore/trice sociosanitario/a",
         "en": "Dipl. Care professional HF/FH",
         "de": "Dipl. Pflegefachperson HF/FH oder Fachperson Gesundheit",
         "fr": "Dipl. Soins professionnels HF/FH"
@@ -2381,7 +2381,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fh-7/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:06.789Z",
+      "crawledAt": "2026-12-30T11:06:32.223Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2447,7 +2447,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:50:06.789Z",
+      "validThrough": "2027-01-29T11:06:32.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2481,7 +2481,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fuer-die-nachtwache-2-13/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:05.880Z",
+      "crawledAt": "2026-12-30T11:06:31.285Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2578,7 +2578,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:50:05.880Z",
+      "validThrough": "2027-01-29T11:06:31.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2612,7 +2612,7 @@
       "url": "https://www.pdgr.ch/jobs/sporttherapeut-in-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:04.890Z",
+      "crawledAt": "2026-12-30T11:06:30.390Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2669,7 +2669,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:50:04.890Z",
+      "validThrough": "2027-02-03T11:06:30.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2686,7 +2686,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Pflege-/Standortleitung",
       "titleByLocale": {
-        "it": "Cura/gestione del sito",
+        "it": "Responsabile delle cure / della sede",
         "en": "Care/site management",
         "de": "Pflege-/Standortleitung",
         "fr": "Gestion des soins/sites"
@@ -2703,7 +2703,7 @@
       "url": "https://www.pdgr.ch/jobs/pflege-standortleitung/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:03.878Z",
+      "crawledAt": "2026-12-30T11:06:29.505Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "addressCountry": "CH",
@@ -2764,7 +2764,7 @@
       "addressRegion": "GR",
       "streetAddress": "Thusis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:50:03.878Z",
+      "validThrough": "2027-02-03T11:06:29.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2798,7 +2798,7 @@
       "url": "https://www.pdgr.ch/jobs/mitarbeiter-in-raumpflege-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:02.582Z",
+      "crawledAt": "2026-12-30T11:06:28.556Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2861,7 +2861,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:50:02.582Z",
+      "validThrough": "2027-02-10T11:06:28.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2878,7 +2878,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "it": "medico senior / medico senior",
+        "it": "Medica/o capoclinica",
         "en": "Senior physician / senior physician",
         "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
@@ -2895,7 +2895,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-4-8/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:01.166Z",
+      "crawledAt": "2026-12-30T11:06:27.672Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2960,7 +2960,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T10:50:01.166Z",
+      "validThrough": "2027-02-10T11:06:27.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2977,7 +2977,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF/FH oder Dipl. Sozialpädagoge/-in HF/FH",
       "titleByLocale": {
-        "it": "Infermiere/a diplomato/a HF/FH oppure educatore/trice sociale diplomato/a HF/FH",
+        "it": "Infermiere/a diplomato/a HF/FH o educatore/trice sociale diplomato/a HF/FH",
         "en": "Qualified Nursing Professional HF/FH or Qualified Social Pedagogue HF/FH",
         "de": "Dipl. Pflegefachperson HF/FH oder Dipl. Sozialpädagoge/-in HF/FH",
         "fr": "Infirmier·ère diplômé·e ES/HES ou éducateur·trice social·e diplômé·e ES/HES"
@@ -2994,7 +2994,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fh-oder-dipl-sozialpaedagoge-in-hf-fh-7/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:50:00.212Z",
+      "crawledAt": "2026-12-30T11:06:26.721Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3063,7 +3063,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T10:50:00.212Z",
+      "validThrough": "2027-02-14T11:06:26.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3097,7 +3097,7 @@
       "url": "https://www.pdgr.ch/jobs/fachspezialist-in-hr-entwicklung/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:59.289Z",
+      "crawledAt": "2026-12-30T11:06:25.783Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3165,7 +3165,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-18T10:49:59.289Z",
+      "validThrough": "2027-02-18T11:06:25.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3182,7 +3182,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Köchin / Koch",
       "titleByLocale": {
-        "it": "Cuocere / cucinare",
+        "it": "Cuoca / Cuoco",
         "en": "Cook / Cook",
         "de": "Köchin / Koch",
         "fr": "Cuisinière"
@@ -3199,7 +3199,7 @@
       "url": "https://www.pdgr.ch/jobs/koechin-koch-3-4/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:58.381Z",
+      "crawledAt": "2026-12-30T11:06:24.892Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3256,7 +3256,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:49:58.381Z",
+      "validThrough": "2027-02-22T11:06:24.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3290,7 +3290,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenz-oder-fachpsychologe-in-4-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:57.419Z",
+      "crawledAt": "2026-12-30T11:06:23.970Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3353,7 +3353,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:49:57.419Z",
+      "validThrough": "2027-02-22T11:06:23.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3370,7 +3370,7 @@
       "companyDomain": "pdgr.ch",
       "title": "ICT System Engineer",
       "titleByLocale": {
-        "it": "ICT System Ingegnere",
+        "it": "Ingegnere di sistema ICT",
         "en": "System Engineer",
         "de": "ICT System Engineer",
         "fr": "ICT System Ingénieur"
@@ -3387,7 +3387,7 @@
       "url": "https://www.pdgr.ch/jobs/ict-system-engineer-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:56.478Z",
+      "crawledAt": "2026-12-30T11:06:23.063Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3455,7 +3455,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T10:49:56.478Z",
+      "validThrough": "2027-02-25T11:06:23.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3472,7 +3472,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Lehrperson für die Mittelstufe",
       "titleByLocale": {
-        "it": "Lehrperson per la Mittelstufe",
+        "it": "Docente per il ciclo intermedio",
         "en": "Intermediate teacher",
         "de": "Lehrperson für die Mittelstufe",
         "fr": "Professeur intermédiaire"
@@ -3489,7 +3489,7 @@
       "url": "https://www.pdgr.ch/jobs/lehrperson-fuer-die-mittelstufe/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:55.476Z",
+      "crawledAt": "2026-12-30T11:06:22.129Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3557,7 +3557,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T10:49:55.476Z",
+      "validThrough": "2027-03-01T11:06:22.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3574,7 +3574,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Dipl. Pflegefachperson HF",
       "titleByLocale": {
-        "it": "Dipl. Professionista HF",
+        "it": "Infermiere/a diplomato/a SSS",
         "en": "Dipl. Care professional HF",
         "de": "Dipl. Pflegefachperson HF",
         "fr": "Dipl. Soins professionnels HF"
@@ -3591,7 +3591,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-2-9/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:54.538Z",
+      "crawledAt": "2026-12-30T11:06:21.198Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3652,7 +3652,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:49:54.538Z",
+      "validThrough": "2027-03-03T11:06:21.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3669,7 +3669,7 @@
       "companyDomain": "pdgr.ch",
       "title": "Leiter/-in Heimzentrum",
       "titleByLocale": {
-        "it": "Responsabile/-a del Centro residenziale",
+        "it": "Responsabile del centro residenziale",
         "en": "Head of the Residential Centre",
         "de": "Leiter/-in Heimzentrum",
         "fr": "Responsable/-e du Centre résidentiel"
@@ -3686,7 +3686,7 @@
       "url": "https://www.pdgr.ch/jobs/leiter-in-heimzentrum/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:53.590Z",
+      "crawledAt": "2026-12-30T11:06:20.340Z",
       "addressLocality": "Landquart",
       "postalCode": "7302",
       "addressCountry": "CH",
@@ -3766,7 +3766,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:49:53.590Z",
+      "validThrough": "2027-03-10T11:06:20.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3800,7 +3800,7 @@
       "url": "https://www.pdgr.ch/jobs/ergotherapeut-in-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:52.651Z",
+      "crawledAt": "2026-12-30T11:06:19.459Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3865,7 +3865,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T10:49:52.651Z",
+      "validThrough": "2027-03-17T11:06:19.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3899,7 +3899,7 @@
       "url": "https://www.pdgr.ch/jobs/fachpsychologe-in-2-4/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:51.669Z",
+      "crawledAt": "2026-12-30T11:06:18.575Z",
       "addressLocality": "Samedan",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -3953,7 +3953,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:49:51.669Z",
+      "validThrough": "2027-03-18T11:06:18.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3987,7 +3987,7 @@
       "url": "https://www.pdgr.ch/jobs/allrounder-in/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:49:50.665Z",
+      "crawledAt": "2026-12-30T11:06:17.700Z",
       "addressLocality": "Rothenbrunnen",
       "postalCode": "7405",
       "addressCountry": "CH",
@@ -4041,8 +4041,121 @@
       "addressRegion": "GR",
       "streetAddress": "Rothenbrunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:49:50.665Z",
+      "validThrough": "2027-03-18T11:06:17.700Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "pdgr-88e86f6e7564",
+      "slug": "infermiere-a-diplomato-a-sup-psychiatrische-dienste-graubunden-chur",
+      "slugByLocale": {
+        "de": "dipl-pflegefachperson-fh-pdgr-ch",
+        "it": "infermiere-a-diplomato-a-sup-psychiatrische-dienste-graubunden-chur",
+        "en": "dipl-nursing-professional-fh-psychiatrische-dienste-graubunden-chur",
+        "fr": "dipl-soins-infirmiers-professionnels-fh-psychiatrische-dienste-graubunden-chur"
+      },
+      "company": "Psychiatrische Dienste Graubünden",
+      "companyKey": "pdgr",
+      "companyDomain": "pdgr.ch",
+      "title": "Dipl. Pflegefachperson FH",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachperson FH",
+        "it": "Infermiere/a diplomato/a SUP",
+        "en": "Dipl. Nursing professional FH",
+        "fr": "Dipl. Soins infirmiers professionnels FH"
+      },
+      "description": "Ihre Umgebung:\nSie arbeiten auf der offen geführten Station Scaletta mit 27 Betten, spezialisiert auf die Behandlung von Menschen mit psychotischen Erkrankungen und in akuten psychischen Krisen. Die offene Psychiatrie, eine individuelle Beziehungsgestaltung sowie die Förderung der Selbstbestimmung unserer Patientinnen und Patienten prägen unseren Stationsalltag.\n\nIhre Aufgaben:\n- Sie übernehmen die pflegerische Betreuung und Behandlung von Menschen mit psychotischen Erkrankungen und in akuten psychischen Krisen.\n\n- Sie gestalten professionelle pflegerische Beziehungen und fördern die Ressourcen und Selbstständigkeit unserer Patientinnen und Patienten.\n\n- Sie übernehmen eine Zusatzfunktion entsprechend Ihren fachlichen Kompetenzen und Interessen.\n\n- Sie gestalten die offene psychiatrische Behandlung im Stationsalltag aktiv mit und bringen Ihre fachlichen Erfahrungen und Ideen ein.\n\n- Sie arbeiten eng mit den Mitarbeitenden des Tag- und Nachtdienstes sowie den weiteren Berufsgruppen zusammen.\n\nUnser Anforderungsprofil:\n- Sie verfügen über einen Abschluss als Dipl. Pflegefachfrau FH / Dipl. Pflegefachmann FH (Bachelor of Science oder gleichwertiger Abschluss) und haben idealerweise Erfahrung in der psychiatrischen Pflege oder Interesse, sich in diesem Fachgebiet weiterzuentwickeln.\n\n- Sie begegnen Menschen mit psychischen Erkrankungen wertschätzend und auf Augenhöhe.\n\n- Sie arbeiten selbstständig, zuverlässig und lösungsorientiert.\n\n- Sie schätzen die interprofessionelle Zusammenarbeit und bringen sich gerne in die Weiterentwicklung der Pflegequalität ein.\n\nWir bieten Ihnen:\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen, interprofessionellen Team, das Wert auf gegenseitige Unterstützung, fachlichen Austausch und gemeinsame Weiterentwicklung legt.\n\n- Die Möglichkeit, pflegerische Behandlungs- und Betreuungsansätze aktiv mitzugestalten und eigene Ideen einzubringen.\n\n- Ein vielseitiges internes Fort- und Weiterbildungsangebot sowie Unterstützung bei externen Weiterbildungen.\n\n- Teilzeitarbeitsmodelle, sechs Wochen Ferien und die Möglichkeit von unbezahltem Urlaub zur besseren Vereinbarkeit von Beruf und Privatleben.",
+      "descriptionByLocale": {
+        "de": "Ihre Umgebung:\nSie arbeiten auf der offen geführten Station Scaletta mit 27 Betten, spezialisiert auf die Behandlung von Menschen mit psychotischen Erkrankungen und in akuten psychischen Krisen. Die offene Psychiatrie, eine individuelle Beziehungsgestaltung sowie die Förderung der Selbstbestimmung unserer Patientinnen und Patienten prägen unseren Stationsalltag.\n\nIhre Aufgaben:\n- Sie übernehmen die pflegerische Betreuung und Behandlung von Menschen mit psychotischen Erkrankungen und in akuten psychischen Krisen.\n\n- Sie gestalten professionelle pflegerische Beziehungen und fördern die Ressourcen und Selbstständigkeit unserer Patientinnen und Patienten.\n\n- Sie übernehmen eine Zusatzfunktion entsprechend Ihren fachlichen Kompetenzen und Interessen.\n\n- Sie gestalten die offene psychiatrische Behandlung im Stationsalltag aktiv mit und bringen Ihre fachlichen Erfahrungen und Ideen ein.\n\n- Sie arbeiten eng mit den Mitarbeitenden des Tag- und Nachtdienstes sowie den weiteren Berufsgruppen zusammen.\n\nUnser Anforderungsprofil:\n- Sie verfügen über einen Abschluss als Dipl. Pflegefachfrau FH / Dipl. Pflegefachmann FH (Bachelor of Science oder gleichwertiger Abschluss) und haben idealerweise Erfahrung in der psychiatrischen Pflege oder Interesse, sich in diesem Fachgebiet weiterzuentwickeln.\n\n- Sie begegnen Menschen mit psychischen Erkrankungen wertschätzend und auf Augenhöhe.\n\n- Sie arbeiten selbstständig, zuverlässig und lösungsorientiert.\n\n- Sie schätzen die interprofessionelle Zusammenarbeit und bringen sich gerne in die Weiterentwicklung der Pflegequalität ein.\n\nWir bieten Ihnen:\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen, interprofessionellen Team, das Wert auf gegenseitige Unterstützung, fachlichen Austausch und gemeinsame Weiterentwicklung legt.\n\n- Die Möglichkeit, pflegerische Behandlungs- und Betreuungsansätze aktiv mitzugestalten und eigene Ideen einzubringen.\n\n- Ein vielseitiges internes Fort- und Weiterbildungsangebot sowie Unterstützung bei externen Weiterbildungen.\n\n- Teilzeitarbeitsmodelle, sechs Wochen Ferien und die Möglichkeit von unbezahltem Urlaub zur besseren Vereinbarkeit von Beruf und Privatleben.",
+        "it": "I dintorni:\nLavorano sulla stazione aperta Scaletta con 27 posti letto, specializzandosi nel trattamento di persone con malattie psicotiche e in crisi psicologiche acute. La psichiatria aperta, un progetto di relazione individuale e la promozione dell'autodeterminazione dei nostri pazienti modellano il nostro lavoro quotidiano.\n\nI loro compiti:\n- Si occupano della cura e del trattamento delle persone con malattie psicotiche e in crisi psicologiche acute.\n\n- Formano relazioni professionali di cura e promuovono le risorse e l'indipendenza dei nostri pazienti.\n\n- Si assume una funzione aggiuntiva secondo le proprie competenze e interessi professionali.\n\n- Si partecipa attivamente al trattamento psichiatrico aperto nel lavoro quotidiano del reparto e contribuire alla vostra esperienza professionale e idee.\n\n- Lavorano a stretto contatto con i dipendenti del servizio diurno e notturno, nonché con gli altri gruppi professionali.\n\nIl nostro profilo di requisito:\n- Hai una laurea in dipl. Infermiera FH / Dipl. Infermieristica professionale FH (Bachelor of Science o grado equivalente) e idealmente hanno esperienza nella cura psichiatrica o interesse a avanzare in questo campo.\n\n- Essi incontrano le persone con malattie mentali con apprezzamento e su un piede di parità.\n\n- Funzionano in modo indipendente, affidabile e orientato alla soluzione.\n\n- Essi apprezzano la cooperazione interprofessionale e sono felici di contribuire all'ulteriore sviluppo della qualità della cura.\n\nVi offriamo:\n- Un lavoro vario e responsabile in un team collegiale e interprofessionale che valorizza il sostegno reciproco, lo scambio professionale e lo sviluppo congiunto.\n\n- L'opportunità di plasmare attivamente il trattamento e la cura approcci e di contribuire le proprie idee.\n\n- Una formazione interna versatile e un'ulteriore offerta di formazione, nonché il supporto per l'ulteriore formazione esterna.\n\n- Modelli di lavoro part-time, sei settimane di ferie e la possibilità di congedo non retribuito per un migliore equilibrio di vita lavorativa.",
+        "en": "Your surroundings:\nThey work on the open station Scaletta with 27 beds, specializing in the treatment of people with psychotic diseases and in acute psychological crises. Open psychiatry, an individual relationship design and the promotion of the self-determination of our patients shape our day-to-day work.\n\nTheir tasks:\n- They take over the nursing care and treatment of people with psychotic diseases and in acute psychological crises.\n\n- They shape professional nursing relationships and promote the resources and independence of our patients.\n\n- You take on an additional function according to your professional competences and interests.\n\n- You actively participate in the open psychiatric treatment in the day-to-day work of the ward and contribute your professional experience and ideas.\n\n- They work closely with the employees of the day and night service as well as the other professional groups.\n\nOur requirement profile:\n- You have a degree as a dipl. Nurse FH / Dipl. Nursing professional FH (Bachelor of Science or equivalent degree) and ideally have experience in psychiatric care or interest in advancing in this field.\n\n- They meet people with mental illnesses with appreciation and on an equal footing.\n\n- They work independently, reliably and solution-oriented.\n\n- They value interprofessional cooperation and are happy to contribute to the further development of care quality.\n\nWe offer you:\n- A varied and responsible work in a collegial, interprofessional team that values mutual support, professional exchange and joint development.\n\n- The opportunity to actively shape nursing treatment and care approaches and to contribute your own ideas.\n\n- A versatile internal training and further education offer as well as support for external further education.\n\n- Part-time work models, six weeks of holidays and the possibility of unpaid leave for a better work-life balance.",
+        "fr": "Votre environnement:\nIls travaillent sur la station ouverte Scaletta avec 27 lits, spécialisés dans le traitement des personnes souffrant de maladies psychotiques et dans les crises psychologiques aiguës. La psychiatrie ouverte, la conception d'une relation individuelle et la promotion de l'autodétermination de nos patients façonnent notre travail quotidien.\n\nLeurs tâches :\n- Ils prennent en charge les soins infirmiers et le traitement des personnes atteintes de maladies psychotiques et dans les crises psychologiques aiguës.\n\n- Ils façonnent les relations infirmières professionnelles et favorisent les ressources et l'indépendance de nos patients.\n\n- Vous assumez une fonction supplémentaire en fonction de vos compétences et intérêts professionnels.\n\n- Vous participez activement au traitement psychiatrique ouvert dans le travail quotidien du service et apportez votre expérience et vos idées professionnelles.\n\n- Ils travaillent en étroite collaboration avec les employés du service de jour et de nuit ainsi qu'avec les autres groupes professionnels.\n\nNotre profil d'exigence :\n- Vous avez un diplôme de dipl. Infirmière FH / Dipl. Le professionnel des soins infirmiers FH (Bachelor of Science ou diplôme équivalent) et ont idéalement de l'expérience en soins psychiatriques ou intérêt à progresser dans ce domaine.\n\n- Ils rencontrent les personnes atteintes de maladies mentales avec reconnaissance et sur un pied d'égalité.\n\n- Ils travaillent de manière indépendante, fiable et orientée vers la solution.\n\n- Ils apprécient la coopération interprofessionnelle et sont heureux de contribuer au développement de la qualité des soins.\n\nNous vous offrons:\n- Un travail varié et responsable dans une équipe collégiale interprofessionnelle qui valorise le soutien mutuel, l'échange professionnel et le développement conjoint.\n\n- L'occasion de façonner activement les approches de traitement et de soins infirmiers et de contribuer à vos propres idées.\n\n- Une formation interne polyvalente et l'enseignement complémentaire offrent ainsi qu'un soutien à l'enseignement complémentaire externe.\n\n- Modèles de travail à temps partiel, six semaines de congé et possibilité de congé non rémunéré pour un meilleur équilibre entre le travail et la vie personnelle."
+      },
+      "location": "Chur",
+      "canton": "GR",
+      "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-9-3/",
+      "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-30T11:06:16.796Z",
+      "addressLocality": "Chur",
+      "postalCode": "7000",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Infermieristica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Psichiatria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-30",
+      "postedDate": "2026-12-30",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-9-3/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Erwachsenenpsychiatrie",
+      "facility": "Zentrum für Krisenintervention und Psychotische Erkrankungen",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-fh-pdgr-ch",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur",
+          "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur"
+        ],
+        "en": [
+          "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur",
+          "dipl-pflegefachperson-fh-pdgr-ch",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
+        ],
+        "fr": [
+          "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur",
+          "dipl-pflegefachperson-fh-pdgr-ch",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
+        ],
+        "de": [
+          "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur",
+        "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur",
+        "dipl-pflegefachperson-fh-pdgr-ch"
+      ],
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Psychiatrische Dienste Graubünden",
+        "streetAddress": "Loëstrasse 220",
+        "postalCode": "7000",
+        "addressLocality": "Chur",
+        "addressRegion": "GR",
+        "checkedAt": "2026-10-31T20:50:16.545Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Loëstrasse 220",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-30T11:06:16.796Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T11:06:16.796Z"
     }
   ]
 }

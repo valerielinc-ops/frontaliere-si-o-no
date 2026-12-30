@@ -1,19 +1,21 @@
 {
   "key": "goline",
   "label": "GOLINE SA",
-  "generatedAt": "2026-12-29T09:49:47.557Z",
+  "generatedAt": "2026-12-30T09:54:51.708Z",
   "total": 1,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 8420,
-  "avgDurationMs": 8420,
+  "unchangedCount": 1,
+  "durationMs": 8520,
+  "avgDurationMs": 8520,
   "durationHistory": [
-    8420
+    8520
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Web Full Stack Developer (Backend & Frontend)",
       "slug": "sviluppatore-web-full-stack-backend-e-frontend-goline-sa-stabio-ticino-svizzera",
@@ -37,16 +39,15 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-28T09:49:46.952Z",
+      "validThrough": "2027-01-29T09:54:51.051Z",
       "id": "goline-d98f0d9c911f",
       "firstSeenAt": "2026-04-13T21:46:49.616Z",
-      "needsRetranslation": true,
       "salaryMin": 61500,
       "salaryMax": 106500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6855",
-      "crawledAt": "2026-12-29T09:49:46.952Z",
+      "crawledAt": "2026-12-30T09:54:51.051Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -71,7 +72,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

@@ -169,6 +169,12 @@ describe('Chiasso public road-events panel', () => {
     expect(html).toContain('Active notices on the A2');
   });
 
+  it('reads a notice that ends with its duration as roadworks, not as a new situation', () => {
+    const html = render([a2('A2 Chiasso <-> S. Gottardo Parcheggio Chiasso-Dogana commerciale Situazione: problemi di traffico cantiere, lunghezza [km] 0.1 Durata: probabile 01.04.2026 05:00 fino 24.03.2027 16:00')], 'it');
+    expect(html).toContain('L’USTRA non segnala code');
+    expect(html).toContain('parcheggio Chiasso-Dogana commerciale: cantiere, possibili disagi (0.1 km)</li>');
+  });
+
   it('drops revoked, future and expired notices', () => {
     const html = render([
       { ...QUEUE, revoked: true },

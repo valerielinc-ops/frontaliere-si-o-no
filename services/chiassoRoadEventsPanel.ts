@@ -1,4 +1,5 @@
 import { ASTRA_ROAD_EVENTS_PATH } from './publicConfigConstants.mjs';
+import { asRecord, escapeHtml, readRoadNotice } from './roadNoticeText';
 
 export const CHIASSO_ROAD_EVENTS_FLAG = 'CHIASSO_ROAD_EVENTS_ENABLED';
 export const CHIASSO_ROAD_EVENTS_MAX_AGE_MS = 30 * 60_000;
@@ -29,11 +30,9 @@ interface RoadEventsCopy {
   lastData: (time: string) => string;
   scope: string;
   towards: Record<Direction, string>;
-  minutes: (value: string) => string;
-  kilometres: (value: string) => string;
 }
 
-type Direction = 'chiasso' | 'north' | 'both';
+type Direction = 'south' | 'north' | 'both';
 
 const COPY: Record<ChiassoRoadEventsLocale, RoadEventsCopy> = {
   it: {
@@ -44,9 +43,7 @@ const COPY: Record<ChiassoRoadEventsLocale, RoadEventsCopy> = {
     dataTime: (time) => `Dato aggiornato: ${time}.`,
     lastData: (time) => `Ultimo dato: ${time}.`,
     scope: 'Gli avvisi riguardano l’autostrada in Svizzera, non l’attesa in dogana.',
-    towards: { chiasso: 'Direzione Chiasso', north: 'Direzione Gottardo', both: 'Nelle due direzioni' },
-    minutes: (value) => `${value} min di ritardo`,
-    kilometres: (value) => `${value} km`,
+    towards: { south: 'Direzione Chiasso', north: 'Direzione Gottardo', both: 'Nelle due direzioni' },
   },
   en: {
     queue: 'Queues or slow traffic reported on the A2 between Lugano and Chiasso.',
@@ -56,9 +53,7 @@ const COPY: Record<ChiassoRoadEventsLocale, RoadEventsCopy> = {
     dataTime: (time) => `Updated: ${time}.`,
     lastData: (time) => `Last data: ${time}.`,
     scope: 'These notices cover the motorway in Switzerland, not the wait at customs.',
-    towards: { chiasso: 'Towards Chiasso', north: 'Towards the Gotthard', both: 'Both directions' },
-    minutes: (value) => `${value} min delay`,
-    kilometres: (value) => `${value} km`,
+    towards: { south: 'Towards Chiasso', north: 'Towards the Gotthard', both: 'Both directions' },
   },
   de: {
     queue: 'Stau oder stockender Verkehr auf der A2 zwischen Lugano und Chiasso gemeldet.',
@@ -68,9 +63,7 @@ const COPY: Record<ChiassoRoadEventsLocale, RoadEventsCopy> = {
     dataTime: (time) => `Aktualisiert: ${time}.`,
     lastData: (time) => `Letzter Datenstand: ${time}.`,
     scope: 'Die Meldungen betreffen die Autobahn in der Schweiz, nicht die Wartezeit am Zoll.',
-    towards: { chiasso: 'Richtung Chiasso', north: 'Richtung Gotthard', both: 'Beide Richtungen' },
-    minutes: (value) => `${value} Min. Zeitverlust`,
-    kilometres: (value) => `${value} km`,
+    towards: { south: 'Richtung Chiasso', north: 'Richtung Gotthard', both: 'Beide Richtungen' },
   },
   fr: {
     queue: 'Bouchons ou ralentissements signalés sur l’A2 entre Lugano et Chiasso.',
@@ -80,40 +73,9 @@ const COPY: Record<ChiassoRoadEventsLocale, RoadEventsCopy> = {
     dataTime: (time) => `Mise à jour : ${time}.`,
     lastData: (time) => `Dernière donnée : ${time}.`,
     scope: 'Ces avis concernent l’autoroute en Suisse, pas l’attente à la douane.',
-    towards: { chiasso: 'Direction Chiasso', north: 'Direction Gothard', both: 'Dans les deux sens' },
-    minutes: (value) => `${value} min de retard`,
-    kilometres: (value) => `${value} km`,
+    towards: { south: 'Direction Chiasso', north: 'Direction Gothard', both: 'Dans les deux sens' },
   },
 };
-
-/**
- * Wording for the situations FEDRO actually publishes, keyed by its Italian
- * text. The feed carries no English, and "problemi di traffico cantiere" is not
- * a sentence for readers. An unknown situation keeps the official wording.
- */
-const SITUATIONS: Record<string, Record<ChiassoRoadEventsLocale, string>> = {
-  colonna: { it: 'coda', en: 'queue', de: 'Stau', fr: 'bouchon' },
-  'traffico fortemente rallentato': {
-    it: 'traffico fortemente rallentato', en: 'very slow traffic', de: 'stark stockender Verkehr', fr: 'trafic fortement ralenti',
-  },
-  'problemi di traffico cantiere': {
-    it: 'cantiere, possibili disagi', en: 'roadworks, possible delays', de: 'Baustelle, Behinderungen möglich', fr: 'travaux, perturbations possibles',
-  },
-  'problemi di traffico': {
-    it: 'traffico disturbato', en: 'traffic disruption', de: 'Verkehrsbehinderung', fr: 'trafic perturbé',
-  },
-  chiusa: { it: 'tratto chiuso', en: 'road closed', de: 'gesperrt', fr: 'tronçon fermé' },
-  'chiusa cantiere': {
-    it: 'tratto chiuso per cantiere', en: 'road closed for works', de: 'wegen Bauarbeiten gesperrt', fr: 'tronçon fermé pour travaux',
-  },
-  'raccordo autostradale chiuso in entrata': {
-    it: 'svincolo chiuso in entrata', en: 'entry slip road closed', de: 'Einfahrt gesperrt', fr: 'entrée fermée',
-  },
-};
-const QUEUE_SITUATIONS = new Set(['colonna', 'traffico fortemente rallentato']);
-/** Only these leave "no queues reported" true: a closed road or a generic
- *  disruption must not sit under a reassuring headline. */
-const QUEUE_FREE_SITUATIONS = new Set(['problemi di traffico cantiere', 'raccordo autostradale chiuso in entrata']);
 
 const LOCALE_TAG: Record<ChiassoRoadEventsLocale, string> = {
   it: 'it-CH',
@@ -121,12 +83,6 @@ const LOCALE_TAG: Record<ChiassoRoadEventsLocale, string> = {
   de: 'de-CH',
   fr: 'fr-CH',
 };
-
-function asRecord(value: unknown): Record<string, unknown> | null {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-    ? value as Record<string, unknown>
-    : null;
-}
 
 function readTimestamp(value: unknown): number | null {
   if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return value;
@@ -141,15 +97,6 @@ function formatTimestamp(value: number, locale: ChiassoRoadEventsLocale): string
     timeStyle: 'short',
     timeZone: 'Europe/Zurich',
   }).format(value);
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 }
 
 function isRevokedOrUnavailable(event: Record<string, unknown>): boolean {
@@ -173,73 +120,11 @@ function validityNow(event: Record<string, unknown>, now: number): 'valid' | 'in
   return unreadable ? 'unknown' : 'valid';
 }
 
-/** compactTitle() in functions/src/astraDatex.js cuts every notice here. */
-const SOURCE_TITLE_LIMIT = 240;
-const NOTICE_HEADER = /^A\s*2\s+.+?\s*(<->|->)\s*(Chiasso|S\.\s*Gottardo|Gotthard|St-Gothard|Luzern|Lucerna|Lucerne)\s+(.+)$/u;
-const SITUATION_LABEL = /\s*(?:Situazione|Sachlage|Situation):\s*/u;
-const FOLLOWING_LABEL = /\s+(?:Limitazione del traffico|Verkehrsführung|Gestion du trafic|Causa|Ursache|Raison|(?:Aggiunta|Zusatz|Complément) \d+):.*$/u;
-const SITUATION_LENGTH = /,?\s*(?:lunghezza|Länge|longueur)?\s*\[km\]\s*[\d.,]*/u;
 /** Places on the A2 between Lugano and the border, without accents. */
 const LUGANO_CHIASSO_PLACES = /(?:chiasso|brogeda|balerna|mendrisio|coldrerio|capolago|melano|maroggia|bissone|melide|paradiso|grancia|lugano[\s-]*sud)/u;
 
-interface ParsedNotice {
-  direction: Direction;
-  place: string;
-  situation: string;
-  kilometres: number | null;
-  minutes: number | null;
-}
-
 function withoutAccents(value: string): string {
   return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
-}
-
-/** A measure counts only with its number, and only if the cut did not clip it. */
-function readMeasure(text: string, unit: 'km' | 'min'): number | null {
-  const match = new RegExp(`\\[${unit}\\]\\s*(\\d+(?:[.,]\\d+)?)`, 'u').exec(text);
-  if (!match) return null;
-  if (text.length >= SOURCE_TITLE_LIMIT && match.index + match[0].length >= text.length) return null;
-  const value = Number(match[1].replace(',', '.'));
-  return Number.isFinite(value) && value > 0 ? value : null;
-}
-
-function parseNotice(text: string): ParsedNotice | null {
-  const header = NOTICE_HEADER.exec(text.replace(/\s+/gu, ' ').trim());
-  if (!header) return null;
-  const [, arrow, destination, rest] = header;
-  const label = SITUATION_LABEL.exec(rest);
-  if (!label || label.index === 0) return null;
-  const details = rest.slice(label.index + label[0].length);
-  const situation = details.replace(FOLLOWING_LABEL, '').replace(SITUATION_LENGTH, '').trim();
-  if (!situation) return null;
-  return {
-    direction: arrow === '<->' ? 'both' : destination === 'Chiasso' ? 'chiasso' : 'north',
-    place: rest.slice(0, label.index).trim(),
-    situation,
-    kilometres: readMeasure(text, 'km'),
-    minutes: readMeasure(text, 'min'),
-  };
-}
-
-/** Official text for one language, then any language the notice carries. */
-function noticeText(event: Record<string, unknown>, locale: string): { text: string; lang: string } | null {
-  const translations = asRecord(event.titleByLocale) ?? {};
-  for (const lang of [locale, 'it', 'de', 'fr', 'en']) {
-    const value = translations[lang];
-    if (typeof value === 'string' && value.trim() !== '') return { text: value, lang };
-  }
-  return typeof event.title === 'string' && event.title.trim() !== '' ? { text: event.title, lang: 'it' } : null;
-}
-
-function readablePlace(place: string, lang: string, locale: ChiassoRoadEventsLocale): string {
-  if (lang === 'fr') return place.replace(/Jonction autoroutière/gu, 'jonction').replace(/\bParking\b/gu, 'parking');
-  if (lang !== 'it') return place;
-  if (locale !== 'en') {
-    return place.replace(/Svincolo autostradale/gu, 'svincolo').replace(/Parcheggio/gu, 'parcheggio')
-      .replace(/ E (?=svincolo|parcheggio)/gu, ' e ');
-  }
-  return place.replace(/^tra /u, 'between ').replace(/Svincolo autostradale/gu, 'junction')
-    .replace(/Parcheggio/gu, 'rest area').replace(/ E (?=junction|rest area)/gu, ' and ');
 }
 
 interface PanelNotice {
@@ -256,34 +141,14 @@ interface PanelNotice {
  */
 function readNotice(event: Record<string, unknown>, locale: ChiassoRoadEventsLocale): PanelNotice | 'unreadable' | null {
   if (event.road !== 'A2') return null;
-  const source = noticeText(event, 'it');
-  const parsed = source && parseNotice(source.text);
-  if (!parsed) return 'unreadable';
-  if (!LUGANO_CHIASSO_PLACES.test(withoutAccents(parsed.place))) return null;
-
-  const copy = COPY[locale];
-  const official = noticeText(event, locale);
-  const shown = (official && parseNotice(official.text)) ?? parsed;
-  const lang = official && shown !== parsed ? official.lang : source.lang;
-  const known = Object.hasOwn(SITUATIONS, parsed.situation) ? SITUATIONS[parsed.situation][locale] : null;
-  const situation = known !== null
-    ? escapeHtml(known)
-    : lang === locale ? escapeHtml(shown.situation) : `<span lang="${lang}">${escapeHtml(shown.situation)}</span>`;
-  const measures = [
-    parsed.kilometres === null ? null : copy.kilometres(formatNumber(parsed.kilometres, locale)),
-    parsed.minutes === null ? null : copy.minutes(formatNumber(parsed.minutes, locale)),
-  ].filter((value): value is string => value !== null);
-  const suffix = measures.length > 0 ? ` (${escapeHtml(measures.join(', '))})` : '';
-  const place = escapeHtml(readablePlace(shown.place, lang, locale));
+  const notice = readRoadNotice(event, locale);
+  if (!notice) return 'unreadable';
+  if (!LUGANO_CHIASSO_PLACES.test(withoutAccents(notice.sourcePlace))) return null;
 
   return {
-    markup: `<li class="mt-2 text-body"><strong>${escapeHtml(copy.towards[parsed.direction])}</strong>, ${place}: ${situation}${suffix}</li>`,
-    queue: QUEUE_SITUATIONS.has(parsed.situation) ? true : QUEUE_FREE_SITUATIONS.has(parsed.situation) ? false : null,
+    markup: `<li class="mt-2 text-body"><strong>${escapeHtml(COPY[locale].towards[notice.direction])}</strong>, ${notice.detailHtml}</li>`,
+    queue: notice.queue,
   };
-}
-
-function formatNumber(value: number, locale: ChiassoRoadEventsLocale): string {
-  return value.toLocaleString(LOCALE_TAG[locale], { maximumFractionDigits: 1 });
 }
 
 function sourceCitationHtml(): string {
@@ -337,7 +202,7 @@ export function renderChiassoRoadEventsBody(
   if (!queue && !clear && notices.length === 0) return uncertain;
   const headline = queue ? copy.queue : clear ? copy.noQueue : copy.notices;
   const ordered = [...notices].sort((a, b) => Number(b.queue === true) - Number(a.queue === true));
-  const list = ordered.length > 0 ? `<ul class="mt-2">${ordered.map((notice) => notice.markup).join('')}</ul>` : '';
+  const list = ordered.length > 0 ? `<ul class="mt-2">${[...new Set(ordered.map((notice) => notice.markup))].join('')}</ul>` : '';
   return `<p class="mt-2 text-body"><strong>${escapeHtml(headline)}</strong> ${escapeHtml(copy.dataTime(time))}</p>${list}${paragraph(copy.scope)}${sourceCitationHtml()}`;
 }
 

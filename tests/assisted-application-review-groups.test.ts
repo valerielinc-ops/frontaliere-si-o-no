@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { groupReviewQuestions, questionGroupOf } from '../services/assistedApplicationReviewGroups';
 import type { ReviewQuestion } from '../services/assistedApplicationReviewService';
@@ -52,6 +52,11 @@ function setup() {
   const get = () => handleAssistedApplicationReview({ method: 'GET', query: { t: token } }, deps);
   return { store, deps, token, get };
 }
+
+// The commit guard reads the wall clock (`retentionWriteAllowed(…, Date.now())`): an order past its 90 days takes no
+// write. The orders here are dated T0, so the clock stands at T0 too, or the suite expires 90 days after it.
+beforeEach(() => { vi.useFakeTimers({ now: T0, toFake: ['Date'] }); });
+afterEach(() => { vi.useRealTimers(); });
 
 describe('the server decides the group of each question', () => {
   it('puts what only the candidate knows, what is valid for all and what we filled in apart', async () => {

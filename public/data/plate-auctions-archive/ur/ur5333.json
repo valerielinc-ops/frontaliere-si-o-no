@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ur-5333",
+      "sourceKey": "UR",
+      "sourceRecordId": "5333",
+      "canton": "Uri",
+      "platePrefix": "UR",
+      "plateNumber": "5333",
+      "normalizedPlate": "UR5333",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 1000,
+      "closedAt": "2026-12-30T06:20:34.140Z",
+      "officialAuctionUrl": "https://www.ur.ch/dienstleistungen/4046",
+      "officialDetailUrl": "https://www.ur.ch/_rtr/publikation_4932",
+      "sourceFetchedAt": "2026-12-30T06:20:34.140Z",
+      "lastVerifiedAt": "2026-12-30T06:20:34.140Z",
+      "firstSeenAt": "2026-10-28T22:36:38.892Z",
+      "lastSeenAt": "2026-12-30T06:20:34.140Z",
+      "sourceCategory": "fixed-price-list",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "89aedb783bbc"
+    }
+  ]
+}

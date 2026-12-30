@@ -9758,12 +9758,13 @@
       "cuisinier-adjoint-cuisinier-adjoint-80-100-zfv-unternehmungen-dubendorf",
       "cucinare-cucinare-80-zfv-unternehmungen-dubendorf",
       "cook-cook-80-100-zfv-unternehmungen-dubendorf",
-      "kochin-koch-80-zfv-unternehmungen-dubendorf",
       "cuire-cuire-80-zfv-unternehmungen-dubendorf",
       "kochin-koch-80-100-zfv-unternehmungen-dubendorf",
       "cook-cook-80-zfv-unternehmungen-dubendorf",
       "kochin-koch-100-zfv-unternehmungen-dubendorf",
-      "cook-cook-60-zfv-unternehmungen-dubendorf"
+      "cook-cook-60-zfv-unternehmungen-dubendorf",
+      "kochin-koch-80-zfv-unternehmungen-dubendorf",
+      "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9778,11 +9779,12 @@
         "cuisinier-adjoint-cuisinier-adjoint-80-100-zfv-unternehmungen-dubendorf",
         "cucinare-cucinare-80-zfv-unternehmungen-dubendorf",
         "cook-cook-80-100-zfv-unternehmungen-dubendorf",
-        "kochin-koch-80-zfv-unternehmungen-dubendorf",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb",
         "cuire-cuire-80-zfv-unternehmungen-dubendorf",
         "kochin-koch-80-100-zfv-unternehmungen-dubendorf",
         "cook-cook-80-zfv-unternehmungen-dubendorf",
-        "kochin-koch-100-zfv-unternehmungen-dubendorf"
+        "kochin-koch-100-zfv-unternehmungen-dubendorf",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf"
       ],
       "en": [
         "assistant-cook-assistant-cook-80-zfv-unternehmungen-dubendorf",
@@ -9791,13 +9793,15 @@
         "cook-cook-80-100-zfv-unternehmungen-dubendorf",
         "cook-cook-60-zfv-unternehmungen-dubendorf",
         "hilfskochin-hilfskoch-80-100-zfv-unternehmungen-dubendorf",
-        "kochin-koch-80-zfv-unternehmungen-dubendorf",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb",
         "cook-cook-80-zfv-unternehmungen-dubendorf",
-        "kochin-koch-80-100-zfv-unternehmungen-dubendorf"
+        "kochin-koch-80-100-zfv-unternehmungen-dubendorf",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf"
       ],
       "de": [
         "hilfskochin-hilfskoch-80-zfv-unternehmungen-dubendorf",
         "hilfskochin-hilfskoch-80-100-zfv-unternehmungen-dubendorf",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb",
         "kochin-koch-80-zfv-unternehmungen-dubendorf"
       ],
       "fr": [
@@ -9806,6 +9810,7 @@
         "cuisinier-adjoint-cuisinier-adjoint-80-100-zfv-unternehmungen-dubendorf",
         "cuire-cuire-80-zfv-unternehmungen-dubendorf",
         "hilfskochin-hilfskoch-80-100-zfv-unternehmungen-dubendorf",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb",
         "kochin-koch-80-zfv-unternehmungen-dubendorf"
       ]
     },
@@ -9831,29 +9836,31 @@
         "cuisinier-adjoint-cuisinier-adjoint-80-100-zfv-unternehmungen-dubendorf": "ZH",
         "cucinare-cucinare-80-zfv-unternehmungen-dubendorf": "ZH",
         "cook-cook-80-100-zfv-unternehmungen-dubendorf": "ZH",
-        "kochin-koch-80-zfv-unternehmungen-dubendorf": "ZH",
         "cuire-cuire-80-zfv-unternehmungen-dubendorf": "ZH",
         "kochin-koch-80-100-zfv-unternehmungen-dubendorf": "ZH",
         "cook-cook-80-zfv-unternehmungen-dubendorf": "ZH",
-        "kochin-koch-100-zfv-unternehmungen-dubendorf": "ZH"
+        "kochin-koch-100-zfv-unternehmungen-dubendorf": "ZH",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb": "ZH"
       },
       "en": {
         "assistant-cook-assistant-cook-80-zfv-unternehmungen-dubendorf": "ZH",
         "kochin-koch-60-zfv-unternehmungen-dubendorf": "ZH",
         "assistant-cook-assistant-cook-80-100-zfv-unternehmungen-dubendorf": "ZH",
         "cook-cook-80-100-zfv-unternehmungen-dubendorf": "ZH",
-        "cook-cook-60-zfv-unternehmungen-dubendorf": "ZH"
+        "cook-cook-60-zfv-unternehmungen-dubendorf": "ZH",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb": "ZH"
       },
       "de": {
         "hilfskochin-hilfskoch-80-zfv-unternehmungen-dubendorf": "ZH",
         "hilfskochin-hilfskoch-80-100-zfv-unternehmungen-dubendorf": "ZH",
-        "kochin-koch-80-zfv-unternehmungen-dubendorf": "ZH"
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb": "ZH"
       },
       "fr": {
         "kochin-koch-60-zfv-unternehmungen-dubendorf": "ZH",
         "cuisinier-adjoint-cuisinier-adjoint-80-zfv-unternehmungen-dubendorf": "ZH",
         "cuisinier-adjoint-cuisinier-adjoint-80-100-zfv-unternehmungen-dubendorf": "ZH",
-        "cuire-cuire-80-zfv-unternehmungen-dubendorf": "ZH"
+        "cuire-cuire-80-zfv-unternehmungen-dubendorf": "ZH",
+        "kochin-koch-80-zfv-unternehmungen-dubendorf-721129cb": "ZH"
       }
     }
   },

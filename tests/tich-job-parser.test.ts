@@ -289,6 +289,23 @@ describe('parseTichDetailPage / page <title> contains real job title', () => {
   });
 });
 
+// ─── parseTichDetailPage — office heading before the concorso number ─────────
+
+describe('parseTichDetailPage / office named above the concorso number', () => {
+  it.each(['Magistrature', "Tribunale d'appello", 'Ministero pubblico'])('never takes «%s» for the job title', (office) => {
+    const html = `<!DOCTYPE html><html><head><title>Offerta di lavoro | Portal 7 - Jobportal</title></head><body>
+<h1>Repubblica e Cantone Ticino</h1>
+<div class="jobOffer">
+  <h2>${office}</h2>
+  <h2>185/26</h2>
+  <h2>Cancelliere/a I oppure Cancelliere/a II a tempo pieno (100%), Lugano</h2>
+  <h3>Compiti</h3>
+  <p>Redazione di sentenze e decisioni, collaborazione nell'istruzione delle procedure e gestione dei verbali.</p>
+</div></body></html>`;
+    expect(parseTichDetailPage(html).title).toBe('Cancelliere/a I oppure Cancelliere/a II a tempo pieno (100%), Lugano');
+  });
+});
+
 // ─── parseTichDetailPage — page with no .jobOffer container ──────────────────
 
 describe('parseTichDetailPage / no .jobOffer container (fallback)', () => {

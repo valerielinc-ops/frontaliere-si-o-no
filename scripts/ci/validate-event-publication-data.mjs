@@ -165,6 +165,9 @@ export function validateEventPublicationData({
         add(errors, PUBLIC_DATASET_PATH, '$', 'deve contenere la finestra pubblica di 30 giorni passati e 90 futuri');
       }
     }
+  } else if (JSON.stringify(dataset) !== JSON.stringify(publicDataset)) {
+    // A dataset still in one file has no window: the public copy is the dataset.
+    add(errors, PUBLIC_DATASET_PATH, '$', 'deve essere identico a data/events.json');
   }
   validateGeocodeCache(geocodeCache, errors);
   validateTranslationCache(translationCache, errors);

@@ -1,7 +1,7 @@
 {
   "key": "info-centro",
   "label": "Info Centro",
-  "generatedAt": "2026-12-29T10:10:44.322Z",
+  "generatedAt": "2026-12-30T10:14:17.850Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 6830,
-  "avgDurationMs": 6830,
+  "durationMs": 6946,
+  "avgDurationMs": 6946,
   "durationHistory": [
-    6830
+    6946
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://ic-ti.ch/lavora-con-noi/business-analyst-traffico-pagamenti",
       "source": "info-centro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:10:41.227Z",
+      "crawledAt": "2026-12-30T10:14:14.605Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:10:41.227Z",
+      "validThrough": "2027-03-20T10:14:14.605Z",
       "firstSeenAt": "2026-12-19T21:22:20.703Z",
       "category": "finance",
       "experienceLevel": "mid",
@@ -84,11 +84,11 @@
       "applyUrl": "https://ic-ti.ch/lavora-con-noi/senior-project-management-officer-pmo",
       "source": "info-centro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:10:40.204Z",
+      "crawledAt": "2026-12-30T10:14:13.616Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:10:40.204Z",
+      "validThrough": "2027-03-20T10:14:13.616Z",
       "firstSeenAt": "2026-12-19T21:22:19.725Z",
       "category": "finance",
       "experienceLevel": "senior",
@@ -126,11 +126,11 @@
       "applyUrl": "https://ic-ti.ch/lavora-con-noi/collaboratore-ict-governance",
       "source": "info-centro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T10:10:39.278Z",
+      "crawledAt": "2026-12-30T10:14:12.767Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:10:39.278Z",
+      "validThrough": "2027-03-20T10:14:12.767Z",
       "firstSeenAt": "2026-12-19T21:22:18.861Z",
       "category": "tech",
       "experienceLevel": "junior",
@@ -153,5 +153,5 @@
       }
     }
   ],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csvm-mustair",
-  "assembledAt": "2026-12-28T23:16:20.465Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-30T11:09:59.624Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "csvm-mustair-00cba1f47deb",
@@ -17,7 +17,7 @@
       "companyDomain": "csvm.ch",
       "title": "Rettungssanitäter(in) auf Teilzeitbasis",
       "titleByLocale": {
-        "it": "Assistente di soccorso a tempo parziale",
+        "it": "Soccorritore/soccorritrice a tempo parziale",
         "en": "Part-Time Emergency Medical Technician",
         "de": "Rettungssanitäter(in) auf Teilzeitbasis",
         "fr": "Technicien(ne) de secours à temps partiel"
@@ -35,7 +35,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/rettungssanitaeter-in-auf-teilzeitbasis.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:11.149Z",
+      "crawledAt": "2026-12-30T11:09:43.010Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:16:11.149Z",
+      "validThrough": "2027-01-29T11:09:43.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -101,7 +101,7 @@
       "companyDomain": "csvm.ch",
       "title": "Lehrstellen 2027",
       "titleByLocale": {
-        "it": "Applicazioni 2027",
+        "it": "Posti di apprendistato 2027",
         "en": "Apprenticeships 2027",
         "de": "Lehrstellen 2027",
         "fr": "Formations en apprentissage 2027"
@@ -119,7 +119,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/lehrstellen-2027.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:11.114Z",
+      "crawledAt": "2026-12-30T11:09:42.958Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:16:11.114Z",
+      "validThrough": "2027-01-29T11:09:42.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "companyDomain": "csvm.ch",
       "title": "Medizinische Praxisassistentin EFZ, 60-80%",
       "titleByLocale": {
-        "it": "Assistente medico EFZ, 60-80%",
+        "it": "Assistente di studio medico AFC, 60-80%",
         "en": "Medical Practice Assistant EFZ, 60-80%",
         "de": "Medizinische Praxisassistentin EFZ, 60-80%",
         "fr": "Assistant(e) médical(e) EFZ, 60-80%"
@@ -216,7 +216,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/medizinische-praxisassistentin-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:11.079Z",
+      "crawledAt": "2026-12-30T11:09:42.909Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -289,7 +289,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:16:11.079Z",
+      "validThrough": "2027-03-08T11:09:42.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,7 +324,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:11.041Z",
+      "crawledAt": "2026-12-30T11:09:42.833Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -375,7 +375,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:16:11.041Z",
+      "validThrough": "2027-03-08T11:09:42.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -392,7 +392,7 @@
       "companyDomain": "csvm.ch",
       "title": "Pflegehelfer(in) SRK, 80%",
       "titleByLocale": {
-        "it": "Ausiliario di cura SRK, 80%",
+        "it": "Assistente di cura SRK, 80%",
         "en": "Care Assistant SRK, 80%",
         "de": "Pflegehelfer(in) SRK, 80%",
         "fr": "Aide-soignant(e) SRK, 80%"
@@ -409,7 +409,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:11.004Z",
+      "crawledAt": "2026-12-30T11:09:42.761Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -480,7 +480,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:16:11.004Z",
+      "validThrough": "2027-03-10T11:09:42.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -497,7 +497,7 @@
       "companyDomain": "csvm.ch",
       "title": "Pflegehelfer(in) SRK, 80% (befristet)",
       "titleByLocale": {
-        "it": "Ausiliario di cura SRK, 80% (a tempo determinato)",
+        "it": "Assistente di cura SRK, 80% (a tempo determinato)",
         "en": "SRK Care Assistant, 80% (fixed-term)",
         "de": "Pflegehelfer(in) SRK, 80% (befristet)",
         "fr": "Aide-soignant(e) SRK, 80% (à durée déterminée)"
@@ -514,7 +514,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:10.960Z",
+      "crawledAt": "2026-12-30T11:09:42.670Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -588,7 +588,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:16:10.960Z",
+      "validThrough": "2027-01-29T11:09:42.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +605,7 @@
       "companyDomain": "csvm.ch",
       "title": "Dipl. Pflegefachperson HF, 50-60%",
       "titleByLocale": {
-        "it": "Infermiere/a dipl./a HF, 50-60%",
+        "it": "Infermiere/a diplomato/a SSS, 50-60%",
         "en": "Dipl. Nurse HF, 50-60%",
         "de": "Dipl. Pflegefachperson HF, 50-60%",
         "fr": "Infirmier/ère dipl./é/e HF, 50-60%"
@@ -622,7 +622,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/dipl-pflegefachperson-hf-50-60.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:10.917Z",
+      "crawledAt": "2026-12-30T11:09:42.604Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -696,7 +696,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:16:10.917Z",
+      "validThrough": "2027-03-14T11:09:42.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -713,7 +713,7 @@
       "companyDomain": "csvm.ch",
       "title": "Fachmann/-frau Gesundheit EFZ, 60-80%",
       "titleByLocale": {
-        "it": "Specialista della salute EFZ, 60-80%",
+        "it": "Operatore/trice sociosanitario/a AFC, 60-80%",
         "en": "Healthcare Specialist EFZ, 60-80%",
         "de": "Fachmann/-frau Gesundheit EFZ, 60-80%",
         "fr": "Spécialiste en santé EFZ, 60-80%"
@@ -730,7 +730,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/fachmann-frau-gesundheit-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:16:10.866Z",
+      "crawledAt": "2026-12-30T11:09:42.486Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -804,7 +804,7 @@
       },
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:16:10.866Z",
+      "validThrough": "2027-03-14T11:09:42.486Z",
       "validThroughSource": "last-observed-window"
     }
   ]

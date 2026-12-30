@@ -53,6 +53,11 @@ interface AuditTestExports {
     unbaselined: Array<{ sitemap: string; orphans: number; total: number; ratePct: number }>;
   };
   distHasEnoughHtml: (distRoot: string) => Promise<boolean>;
+  listOrphansBySitemap: (
+    perSitemap: Record<string, { orphansList?: string[]; examples?: string[] }>,
+    canonicalToOriginal: Map<string, string>,
+    limit?: number,
+  ) => Record<string, string[]>;
 }
 
 async function loadHelpers(): Promise<AuditTestExports> {
@@ -389,6 +394,20 @@ describe('audit-orphan-pages: --gate=baseline (rate ratchet)', () => {
       baseline,
     );
     expect(cmp.regressed).toBe(false);
+  });
+
+  it('names the orphans of every sitemap that has some, up to the limit', async () => {
+    const { listOrphansBySitemap } = await loadHelpers();
+    const many = Array.from({ length: 5 }, (_, index) => `/a/${index}`);
+    expect(listOrphansBySitemap(
+      {
+        'sitemap-a.xml': { orphansList: many, examples: many.slice(0, 1) },
+        'sitemap-clean.xml': { orphansList: [], examples: [] },
+        'sitemap-z.xml': { orphansList: ['/z/isolata'] },
+      },
+      new Map([['/z/isolata', '/z/isolata/']]),
+      3,
+    )).toEqual({ 'sitemap-a.xml': many.slice(0, 3), 'sitemap-z.xml': ['/z/isolata/'] });
   });
 
   it('script exits 1 when --gate=baseline runs in Mode B (no dist/)', async () => {

@@ -86,7 +86,7 @@ import { writeAuditReport, relBaseline } from './lib/auditReport.mjs';
 import { orphanPagesAuditReportPath } from './lib/orphan-pages-report-path.mjs';
 import { extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import { flatString } from './lib/flat-string.mjs';
-import { isExternallyServedSitemapFile } from './lib/externally-served-paths.mjs';
+import { isExternallyServedSitemapFile, isExternallyServedUrl } from './lib/externally-served-paths.mjs';
 
 // See audit-text-html-ratio.mjs's identical constant for the rationale.
 // Currently dormant here — same validate-dist-postbuild-bfs job as
@@ -122,6 +122,8 @@ for (const a of argv) {
 
 const FEATURE_FILTER = typeof args.get('feature') === 'string' ? args.get('feature') : null;
 const LIMIT = Number(args.get('limit') ?? 20);
+// Pages named per sitemap in the audit report: enough to act on a red gate without rebuilding dist.
+const ORPHANS_LISTED_PER_SITEMAP = 500;
 const FORCE_SOURCE_MODE = args.has('source-mode');
 // Default di --out: la stessa risoluzione del lettore in
 // cathedral-seo-gates-check.mjs (ORPHAN_PAGES_AUDIT_REPORT rispetto alla root
@@ -358,7 +360,15 @@ async function fetchAllSitemaps() {
       problems.push({ name, cause: problem });
       continue;
     }
-    const locs = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u)); // exclude nested sitemap entries
+    const pages = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u)); // exclude nested sitemap entries
+    // Article and video pages are served from R2 and are never in this dist:
+    // the walk cannot open them, so they are not this build's to measure (same
+    // rule as the absent corpus sitemaps above).
+    const locs = pages.filter((u) => !isExternallyServedUrl(u));
+    if (locs.length < pages.length) {
+      process.stderr.write(`[audit]   ${name}: ${pages.length - locs.length}/${pages.length} URL(s) served by the edge from R2, not measured\n`);
+      if (locs.length === 0) continue;
+    }
     const set = new Set();
     for (const u of locs) {
       const p = urlToCanonicalPath(u);
@@ -894,6 +904,19 @@ function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
   };
 }
 
+/**
+ * The orphans of every sitemap, for the audit report. Its `topOffenders` keeps
+ * the first 100 rows, i.e. the first sitemaps in alphabetical order.
+ */
+function listOrphansBySitemap(perSitemap, canonicalToOriginal, limit = ORPHANS_LISTED_PER_SITEMAP) {
+  const bySitemap = {};
+  for (const [name, row] of Object.entries(perSitemap)) {
+    const list = row.orphansList || row.examples || [];
+    if (list.length > 0) bySitemap[name] = list.slice(0, limit).map((url) => canonicalToOriginal.get(url) || url);
+  }
+  return bySitemap;
+}
+
 // ---------------------------------------------------------------------------
 // Main.
 // ---------------------------------------------------------------------------
@@ -985,7 +1008,11 @@ async function main() {
     baselineDelta,
     offenders: _flatOrphans,
     byFeature: _byFeatureForReport,
-    extra: { mode, totalSitemapUrls: report.totalSitemapUrls },
+    extra: {
+      mode,
+      totalSitemapUrls: report.totalSitemapUrls,
+      orphansBySitemap: listOrphansBySitemap(report.perSitemap, canonicalToOriginal),
+    },
   });
 
   // Baseline read + gate-check / rebaseline handling.
@@ -1107,5 +1134,6 @@ export const __test = {
   resolvePathToDistFile,
   compareAgainstBaseline,
   distHasEnoughHtml,
+  listOrphansBySitemap,
   DEFAULT_ORPHAN_TOL,
 };

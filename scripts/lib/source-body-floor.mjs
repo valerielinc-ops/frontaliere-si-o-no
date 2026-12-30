@@ -19,6 +19,8 @@ export const MIN_SOURCE_BODY_WORDS = 50;
  * @returns {number} number of tokens that carry a letter or a digit
  */
 export function sourceBodyWordCount(text = '') {
+  // The bytes of a PDF read as if they were a page are not a body, however many «words» they hold.
+  if (/^\s*%PDF-\d/.test(String(text || ''))) return 0;
   return String(text || '')
     .replace(/<[^>]*>/g, ' ')
     .split(/\s+/)

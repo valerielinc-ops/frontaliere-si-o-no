@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sig-geneve",
-  "assembledAt": "2026-12-29T09:14:34.066Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T09:14:42.814Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "sig-geneve-1463333133",
@@ -19,7 +19,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:22.529Z",
+      "crawledAt": "2026-12-30T09:14:32.637Z",
       "title": "Stage : Ingénieur-e de projets",
       "titleByLocale": {
         "it": "Formazione: Project Engineer",
@@ -56,6 +56,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "stage-ingenieur-e-de-projets-sig-geneve-geneve-9e9a9840"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stage-ingenieur-e-de-projets-sig-geneve-geneve-9e9a9840"
@@ -67,9 +70,6 @@
           "stage-ingenieur-e-de-projets-sig-geneve-geneve-9e9a9840"
         ]
       },
-      "previousSlugs": [
-        "stage-ingenieur-e-de-projets-sig-geneve-geneve-9e9a9840"
-      ],
       "firstSeenAt": "2026-12-28T21:14:30.303Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:14:22.529Z",
+      "validThrough": "2027-03-04T09:14:32.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -105,7 +105,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:21.541Z",
+      "crawledAt": "2026-12-30T09:14:31.622Z",
       "title": "Ingénieur-e d'exploitation - Valorisation déchets",
       "titleByLocale": {
         "it": "Ingegnere operativo - Recupero rifiuti",
@@ -143,6 +143,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "ingenieur-e-d-exploitation-valorisation-dechets-sig-geneve-geneve-3275c40d"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ingenieur-e-d-exploitation-valorisation-dechets-sig-geneve-geneve-3275c40d"
@@ -154,9 +157,6 @@
           "ingenieur-e-d-exploitation-valorisation-dechets-sig-geneve-geneve-3275c40d"
         ]
       },
-      "previousSlugs": [
-        "ingenieur-e-d-exploitation-valorisation-dechets-sig-geneve-geneve-3275c40d"
-      ],
       "firstSeenAt": "2026-12-28T21:14:29.275Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -173,7 +173,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T09:14:21.541Z",
+      "validThrough": "2027-03-05T09:14:31.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -192,7 +192,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:20.556Z",
+      "crawledAt": "2026-12-30T09:14:30.650Z",
       "title": "CDD Premier Emploi - Juriste d'entreprise 1",
       "titleByLocale": {
         "it": "CSD First Employment - Avvocato aziendale 1",
@@ -230,6 +230,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "cdd-premier-emploi-juriste-d-entreprise-1-sig-geneve-geneve-fb372778"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "cdd-premier-emploi-juriste-d-entreprise-1-sig-geneve-geneve-fb372778"
@@ -241,9 +244,6 @@
           "cdd-premier-emploi-juriste-d-entreprise-1-sig-geneve-geneve-fb372778"
         ]
       },
-      "previousSlugs": [
-        "cdd-premier-emploi-juriste-d-entreprise-1-sig-geneve-geneve-fb372778"
-      ],
       "firstSeenAt": "2026-12-28T21:14:28.277Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -260,94 +260,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:14:20.556Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sig-geneve-1466288033",
-      "externalId": "1466288033",
-      "slug": "corso-ponte-in-meccanica-services-industriels-de-geneve-geneve-a0bfcf4f",
-      "slugByLocale": {
-        "it": "corso-ponte-in-meccanica-services-industriels-de-geneve-geneve-a0bfcf4f",
-        "en": "bridge-course-in-mechanics-services-industriels-de-geneve-geneve-a0bfcf4f",
-        "de": "bruckenkurs-in-mechanik-services-industriels-de-geneve-geneve-a0bfcf4f",
-        "fr": "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
-      },
-      "slugDisambiguator": "a0bfcf4f",
-      "company": "Services Industriels de Genève",
-      "companyKey": "sig-geneve",
-      "companyDomain": "sig-ge.ch",
-      "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:19.535Z",
-      "title": "Stage passerelle en mécanique",
-      "titleByLocale": {
-        "it": "Corso ponte in meccanica",
-        "en": "Bridge course in mechanics",
-        "de": "Brückenkurs in Mechanik",
-        "fr": "Stage passerelle en mécanique"
-      },
-      "description": "Nous allons réaliser ensemble\n\nRejoindre SIG au sein de la Direction Thermique, Gaz et Eau, c’est créer des synergies et des solutions multifluides innovantes. La Direction Eau potable Gaz est responsable de l'approvisionnement en eau potable sur l'ensemble du canton de Genève.\n\nLa Direction pilote en permanence l'ensemble de ses installations de production et de distribution afin de fournir de l'eau potable de la manière la plus sûre et la plus économique possible et assure un service d'intervention 24h/24 sur ses installations comme sur son réseau.\n\nVotre énergie au service d’une Genève durable\n\nLe but du stage comprendra différents volets liés à la mécanique.\n\nCe que tu apportes\n\nTu souhaites intégrer l’HEPIA en génie mécanique et tu a besoin d’un stage passerelle ?\n\nVotre personnalité et vos compétences\n\nTu possèdes\n\n• De belles qualités humaines ;\n\n• Un intérêt pour la chimie, la biologie, la physique et le traitement de l’eau potable ;\n\n• Une personnalité dotée d'esprit d'initiative.\n\nTu maîtrises\n\n• Les outils informatiques de manière générale.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8311\n\nDélai de postulation",
-      "descriptionByLocale": {
-        "it": "Lo faremo insieme.\n\nUnire GIS all'interno della Direzione Termale, Gas e Acqua sta creando sinergie e soluzioni multifluidi innovative. La Direzione del Bere acqua gas è responsabile della fornitura di acqua potabile in tutto il cantone di Ginevra.\n\nLa Direzione pilota costantemente tutti i suoi impianti di produzione e distribuzione al fine di fornire acqua potabile nel modo più sicuro e conveniente possibile e fornisce il servizio di risposta 24 ore sulle sue strutture e rete.\n\nLa vostra energia per una Ginevra sostenibile\n\nLo scopo del corso comprenderà vari aspetti relativi alla meccanica.\n\nCosa porti\n\nVuoi aderire HEPIA in ingegneria meccanica e hai bisogno di uno stage ponte?\n\nLa tua personalità e competenze\n\nSei proprio tu.\n\n• Belle qualità umane;\n\n• Un interesse per la chimica, la biologia, la fisica e il trattamento dell'acqua potabile;\n\n• Una personalità con iniziativa.\n\nHai il controllo.\n\n• Strumenti informatici in generale.\n\nPartecipare a GIS significa partecipare al cambiamento!\n\nSIG è un'azienda di divulgazione che serve le persone, le imprese e le autorità pubbliche di Ginevra. Fornisce una vasta gamma di servizi nella distribuzione di energia, acqua e recupero rifiuti. Come braccio industriale dello Stato di Ginevra, si impegna ad un'ambiziosa transizione ecologica.\n\nNel tentativo di promuovere l'uguaglianza tra donne e uomini e la diversità all'interno dei suoi team, la nostra istituzione incoraggia tutti i candidati, indipendentemente dal loro genere, origine o altre caratteristiche personali.\n\nNei settori in cui le donne sono attualmente sottorappresentate, le candidature femminili sono particolarmente incoraggiate.\n\nConcorrenza 8311\n\nTempo di pubblicazione",
-        "en": "We're gonna do it together.\n\nJoining GIS within the Thermal, Gas and Water Directorate is creating synergies and innovative multifluid solutions. The Directorate of Drinking Water Gas is responsible for the supply of drinking water throughout the canton of Geneva.\n\nThe Directorate is constantly piloting all its production and distribution facilities in order to provide drinking water in the safest and most cost-effective manner possible and provides 24-hour response service on its facilities and network.\n\nYour energy for a sustainable Geneva\n\nThe purpose of the course will include various aspects related to mechanics.\n\nWhat you bring\n\nYou want to join HEPIA in mechanical engineering and you need a bridge internship?\n\nYour personality and skills\n\nYou own\n\n• Beautiful human qualities;\n\n• An interest in chemistry, biology, physics and the treatment of drinking water;\n\n• A personality with initiative.\n\nYou're in control.\n\n• Computer tools in general.\n\nJoining GIS means participating in change!\n\nSIG is a public outreach company serving the people, businesses and public authorities of Geneva. It provides a wide range of services in the distribution of energy, water and waste recovery. As an industrial arm of the State of Geneva, it is committed to an ambitious ecological transition.\n\nIn an effort to promote equality between women and men and diversity within its teams, our institution encourages all candidates, regardless of their gender, origin or other personal characteristics.\n\nIn areas where women are currently underrepresented, female candidates are particularly encouraged.\n\nCompetition No 8311\n\nPosting time",
-        "de": "Wir werden es zusammen machen.\n\nDer Beitritt zu GIS innerhalb der Direktion für Wärme, Gas und Wasser schafft Synergien und innovative Multifluid-Lösungen. Die Direktion für Trinkwassergas ist für die Trinkwasserversorgung im gesamten Kanton Genf zuständig.\n\nDie Direktion pilotiert ständig alle ihre Produktions- und Verteilungsanlagen, um Trinkwasser auf die sicherste und kostengünstigste Weise bereitzustellen, und bietet einen 24-Stunden-Response-Service für ihre Anlagen und ihr Netzwerk.\n\nIhre Energie für ein nachhaltiges Genf\n\nDer Zweck des Kurses wird verschiedene Aspekte im Zusammenhang mit Mechanik umfassen.\n\nWas du mitbringst\n\nSie möchten bei HEPIA im Maschinenbau mitmachen und benötigen ein Brückenpraktikum?\n\nIhre Persönlichkeit und Fähigkeiten\n\nSie besitzen\n\n• Schöne menschliche Qualitäten;\n\n• Interesse an Chemie, Biologie, Physik und der Behandlung von Trinkwasser;\n\n• Eine Persönlichkeit mit Initiative.\n\nDu hast die Kontrolle.\n\n• Computer-Tools im Allgemeinen.\n\nGIS beizutreten bedeutet, am Wandel teilzunehmen!\n\nSIG ist ein öffentliches Outreach-Unternehmen, das den Menschen, Unternehmen und Behörden von Genf dient. Es bietet eine breite Palette von Dienstleistungen in der Verteilung von Energie, Wasser und Abfallrückgewinnung. Als industrieller Arm des Staates Genf setzt sie sich für einen ambitionierten ökologischen Wandel ein.\n\nIn dem Bestreben, die Gleichstellung von Frauen und Männern und die Vielfalt innerhalb unserer Teams zu fördern, fördert unsere Institution alle Kandidaten, unabhängig von ihrem Geschlecht, ihrer Herkunft oder anderen persönlichen Merkmalen.\n\nIn Bereichen, in denen Frauen derzeit unterrepräsentiert sind, werden weibliche Kandidaten besonders ermutigt.\n\nWettbewerb Nr. 8311\n\nPostzeit",
-        "fr": "Nous allons réaliser ensemble\n\nRejoindre SIG au sein de la Direction Thermique, Gaz et Eau, c’est créer des synergies et des solutions multifluides innovantes. La Direction Eau potable Gaz est responsable de l'approvisionnement en eau potable sur l'ensemble du canton de Genève.\n\nLa Direction pilote en permanence l'ensemble de ses installations de production et de distribution afin de fournir de l'eau potable de la manière la plus sûre et la plus économique possible et assure un service d'intervention 24h/24 sur ses installations comme sur son réseau.\n\nVotre énergie au service d’une Genève durable\n\nLe but du stage comprendra différents volets liés à la mécanique.\n\nCe que tu apportes\n\nTu souhaites intégrer l’HEPIA en génie mécanique et tu a besoin d’un stage passerelle ?\n\nVotre personnalité et vos compétences\n\nTu possèdes\n\n• De belles qualités humaines ;\n\n• Un intérêt pour la chimie, la biologie, la physique et le traitement de l’eau potable ;\n\n• Une personnalité dotée d'esprit d'initiative.\n\nTu maîtrises\n\n• Les outils informatiques de manière générale.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8311\n\nDélai de postulation"
-      },
-      "needsRetranslation": false,
-      "url": "https://jobs.sig-ge.ch/job/Stage-passerelle-en-m%C3%A9canique/1466288033/",
-      "applyUrl": "https://jobs.sig-ge.ch/talentcommunity/apply/1466288033/?locale=fr_FR",
-      "location": "Genève",
-      "canton": "GE",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "intern",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-15",
-      "postedDate": "2026-12-15",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "locationOrigin": "ad",
-      "previousSlugsByLocale": {
-        "it": [
-          "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
-        ],
-        "en": [
-          "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
-        ],
-        "de": [
-          "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
-        ]
-      },
-      "previousSlugs": [
-        "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
-      ],
-      "firstSeenAt": "2026-12-28T21:14:27.273Z",
-      "salaryMin": 34500,
-      "salaryMax": 54000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 34500,
-          "maxValue": 54000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Genève",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:14:19.535Z",
+      "validThrough": "2027-01-29T09:14:30.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +279,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:18.560Z",
+      "crawledAt": "2026-12-30T09:14:29.650Z",
       "title": "Stage passerelle en microtechnique",
       "titleByLocale": {
         "it": "Corso di ponte in microtecnica",
@@ -404,6 +317,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "stage-passerelle-en-microtechnique-sig-geneve-geneve-ca837a62"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stage-passerelle-en-microtechnique-sig-geneve-geneve-ca837a62"
@@ -415,9 +331,6 @@
           "stage-passerelle-en-microtechnique-sig-geneve-geneve-ca837a62"
         ]
       },
-      "previousSlugs": [
-        "stage-passerelle-en-microtechnique-sig-geneve-geneve-ca837a62"
-      ],
       "firstSeenAt": "2026-12-28T21:14:26.294Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -434,7 +347,94 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:14:18.560Z",
+      "validThrough": "2027-03-15T09:14:29.650Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sig-geneve-1466288033",
+      "externalId": "1466288033",
+      "slug": "corso-ponte-in-meccanica-services-industriels-de-geneve-geneve-a0bfcf4f",
+      "slugByLocale": {
+        "it": "corso-ponte-in-meccanica-services-industriels-de-geneve-geneve-a0bfcf4f",
+        "en": "bridge-course-in-mechanics-services-industriels-de-geneve-geneve-a0bfcf4f",
+        "de": "bruckenkurs-in-mechanik-services-industriels-de-geneve-geneve-a0bfcf4f",
+        "fr": "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
+      },
+      "slugDisambiguator": "a0bfcf4f",
+      "company": "Services Industriels de Genève",
+      "companyKey": "sig-geneve",
+      "companyDomain": "sig-ge.ch",
+      "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-30T09:14:28.660Z",
+      "title": "Stage passerelle en mécanique",
+      "titleByLocale": {
+        "it": "Corso ponte in meccanica",
+        "en": "Bridge course in mechanics",
+        "de": "Brückenkurs in Mechanik",
+        "fr": "Stage passerelle en mécanique"
+      },
+      "description": "Nous allons réaliser ensemble\n\nRejoindre SIG au sein de la Direction Thermique, Gaz et Eau, c’est créer des synergies et des solutions multifluides innovantes. La Direction Eau potable Gaz est responsable de l'approvisionnement en eau potable sur l'ensemble du canton de Genève.\n\nLa Direction pilote en permanence l'ensemble de ses installations de production et de distribution afin de fournir de l'eau potable de la manière la plus sûre et la plus économique possible et assure un service d'intervention 24h/24 sur ses installations comme sur son réseau.\n\nVotre énergie au service d’une Genève durable\n\nLe but du stage comprendra différents volets liés à la mécanique.\n\nCe que tu apportes\n\nTu souhaites intégrer l’HEPIA en génie mécanique et tu a besoin d’un stage passerelle ?\n\nVotre personnalité et vos compétences\n\nTu possèdes\n\n• De belles qualités humaines ;\n\n• Un intérêt pour la chimie, la biologie, la physique et le traitement de l’eau potable ;\n\n• Une personnalité dotée d'esprit d'initiative.\n\nTu maîtrises\n\n• Les outils informatiques de manière générale.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8311\n\nDélai de postulation",
+      "descriptionByLocale": {
+        "it": "Lo faremo insieme.\n\nUnire GIS all'interno della Direzione Termale, Gas e Acqua sta creando sinergie e soluzioni multifluidi innovative. La Direzione del Bere acqua gas è responsabile della fornitura di acqua potabile in tutto il cantone di Ginevra.\n\nLa Direzione pilota costantemente tutti i suoi impianti di produzione e distribuzione al fine di fornire acqua potabile nel modo più sicuro e conveniente possibile e fornisce il servizio di risposta 24 ore sulle sue strutture e rete.\n\nLa vostra energia per una Ginevra sostenibile\n\nLo scopo del corso comprenderà vari aspetti relativi alla meccanica.\n\nCosa porti\n\nVuoi aderire HEPIA in ingegneria meccanica e hai bisogno di uno stage ponte?\n\nLa tua personalità e competenze\n\nSei proprio tu.\n\n• Belle qualità umane;\n\n• Un interesse per la chimica, la biologia, la fisica e il trattamento dell'acqua potabile;\n\n• Una personalità con iniziativa.\n\nHai il controllo.\n\n• Strumenti informatici in generale.\n\nPartecipare a GIS significa partecipare al cambiamento!\n\nSIG è un'azienda di divulgazione che serve le persone, le imprese e le autorità pubbliche di Ginevra. Fornisce una vasta gamma di servizi nella distribuzione di energia, acqua e recupero rifiuti. Come braccio industriale dello Stato di Ginevra, si impegna ad un'ambiziosa transizione ecologica.\n\nNel tentativo di promuovere l'uguaglianza tra donne e uomini e la diversità all'interno dei suoi team, la nostra istituzione incoraggia tutti i candidati, indipendentemente dal loro genere, origine o altre caratteristiche personali.\n\nNei settori in cui le donne sono attualmente sottorappresentate, le candidature femminili sono particolarmente incoraggiate.\n\nConcorrenza 8311\n\nTempo di pubblicazione",
+        "en": "We're gonna do it together.\n\nJoining GIS within the Thermal, Gas and Water Directorate is creating synergies and innovative multifluid solutions. The Directorate of Drinking Water Gas is responsible for the supply of drinking water throughout the canton of Geneva.\n\nThe Directorate is constantly piloting all its production and distribution facilities in order to provide drinking water in the safest and most cost-effective manner possible and provides 24-hour response service on its facilities and network.\n\nYour energy for a sustainable Geneva\n\nThe purpose of the course will include various aspects related to mechanics.\n\nWhat you bring\n\nYou want to join HEPIA in mechanical engineering and you need a bridge internship?\n\nYour personality and skills\n\nYou own\n\n• Beautiful human qualities;\n\n• An interest in chemistry, biology, physics and the treatment of drinking water;\n\n• A personality with initiative.\n\nYou're in control.\n\n• Computer tools in general.\n\nJoining GIS means participating in change!\n\nSIG is a public outreach company serving the people, businesses and public authorities of Geneva. It provides a wide range of services in the distribution of energy, water and waste recovery. As an industrial arm of the State of Geneva, it is committed to an ambitious ecological transition.\n\nIn an effort to promote equality between women and men and diversity within its teams, our institution encourages all candidates, regardless of their gender, origin or other personal characteristics.\n\nIn areas where women are currently underrepresented, female candidates are particularly encouraged.\n\nCompetition No 8311\n\nPosting time",
+        "de": "Wir werden es zusammen machen.\n\nDer Beitritt zu GIS innerhalb der Direktion für Wärme, Gas und Wasser schafft Synergien und innovative Multifluid-Lösungen. Die Direktion für Trinkwassergas ist für die Trinkwasserversorgung im gesamten Kanton Genf zuständig.\n\nDie Direktion pilotiert ständig alle ihre Produktions- und Verteilungsanlagen, um Trinkwasser auf die sicherste und kostengünstigste Weise bereitzustellen, und bietet einen 24-Stunden-Response-Service für ihre Anlagen und ihr Netzwerk.\n\nIhre Energie für ein nachhaltiges Genf\n\nDer Zweck des Kurses wird verschiedene Aspekte im Zusammenhang mit Mechanik umfassen.\n\nWas du mitbringst\n\nSie möchten bei HEPIA im Maschinenbau mitmachen und benötigen ein Brückenpraktikum?\n\nIhre Persönlichkeit und Fähigkeiten\n\nSie besitzen\n\n• Schöne menschliche Qualitäten;\n\n• Interesse an Chemie, Biologie, Physik und der Behandlung von Trinkwasser;\n\n• Eine Persönlichkeit mit Initiative.\n\nDu hast die Kontrolle.\n\n• Computer-Tools im Allgemeinen.\n\nGIS beizutreten bedeutet, am Wandel teilzunehmen!\n\nSIG ist ein öffentliches Outreach-Unternehmen, das den Menschen, Unternehmen und Behörden von Genf dient. Es bietet eine breite Palette von Dienstleistungen in der Verteilung von Energie, Wasser und Abfallrückgewinnung. Als industrieller Arm des Staates Genf setzt sie sich für einen ambitionierten ökologischen Wandel ein.\n\nIn dem Bestreben, die Gleichstellung von Frauen und Männern und die Vielfalt innerhalb unserer Teams zu fördern, fördert unsere Institution alle Kandidaten, unabhängig von ihrem Geschlecht, ihrer Herkunft oder anderen persönlichen Merkmalen.\n\nIn Bereichen, in denen Frauen derzeit unterrepräsentiert sind, werden weibliche Kandidaten besonders ermutigt.\n\nWettbewerb Nr. 8311\n\nPostzeit",
+        "fr": "Nous allons réaliser ensemble\n\nRejoindre SIG au sein de la Direction Thermique, Gaz et Eau, c’est créer des synergies et des solutions multifluides innovantes. La Direction Eau potable Gaz est responsable de l'approvisionnement en eau potable sur l'ensemble du canton de Genève.\n\nLa Direction pilote en permanence l'ensemble de ses installations de production et de distribution afin de fournir de l'eau potable de la manière la plus sûre et la plus économique possible et assure un service d'intervention 24h/24 sur ses installations comme sur son réseau.\n\nVotre énergie au service d’une Genève durable\n\nLe but du stage comprendra différents volets liés à la mécanique.\n\nCe que tu apportes\n\nTu souhaites intégrer l’HEPIA en génie mécanique et tu a besoin d’un stage passerelle ?\n\nVotre personnalité et vos compétences\n\nTu possèdes\n\n• De belles qualités humaines ;\n\n• Un intérêt pour la chimie, la biologie, la physique et le traitement de l’eau potable ;\n\n• Une personnalité dotée d'esprit d'initiative.\n\nTu maîtrises\n\n• Les outils informatiques de manière générale.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8311\n\nDélai de postulation"
+      },
+      "needsRetranslation": false,
+      "url": "https://jobs.sig-ge.ch/job/Stage-passerelle-en-m%C3%A9canique/1466288033/",
+      "applyUrl": "https://jobs.sig-ge.ch/talentcommunity/apply/1466288033/?locale=fr_FR",
+      "location": "Genève",
+      "canton": "GE",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "category": "Amministrazione Pubblica",
+      "sector": "Amministrazione Pubblica",
+      "experienceLevel": "intern",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-15",
+      "postedDate": "2026-12-15",
+      "postingDateSource": "reported",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "locationOrigin": "ad",
+      "previousSlugs": [
+        "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
+        ],
+        "en": [
+          "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
+        ],
+        "de": [
+          "stage-passerelle-en-mecanique-sig-geneve-geneve-a0bfcf4f"
+        ]
+      },
+      "firstSeenAt": "2026-12-28T21:14:27.273Z",
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 34500,
+          "maxValue": 54000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Genève",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T09:14:28.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,7 +453,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:17.548Z",
+      "crawledAt": "2026-12-30T09:14:27.664Z",
       "title": "Ingénieur-e de projets 1 - Distribution thermique",
       "titleByLocale": {
         "it": "Project Engineer 1 - Distribuzione termica",
@@ -490,6 +490,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "ingenieur-e-de-projets-1-distribution-thermique-sig-geneve-geneve-b26a8a1e"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ingenieur-e-de-projets-1-distribution-thermique-sig-geneve-geneve-b26a8a1e"
@@ -501,9 +504,6 @@
           "ingenieur-e-de-projets-1-distribution-thermique-sig-geneve-geneve-b26a8a1e"
         ]
       },
-      "previousSlugs": [
-        "ingenieur-e-de-projets-1-distribution-thermique-sig-geneve-geneve-b26a8a1e"
-      ],
       "firstSeenAt": "2026-12-28T21:14:25.301Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -520,7 +520,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:14:17.548Z",
+      "validThrough": "2027-03-17T09:14:27.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -539,7 +539,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:16.566Z",
+      "crawledAt": "2026-12-30T09:14:26.702Z",
       "title": "Ingénieur-e de projets 1 - Production thermique",
       "titleByLocale": {
         "it": "Project Engineer 1 - Produzione termica",
@@ -576,6 +576,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "ingenieur-e-de-projets-1-production-thermique-sig-geneve-geneve-813eb115"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ingenieur-e-de-projets-1-production-thermique-sig-geneve-geneve-813eb115"
@@ -587,9 +590,6 @@
           "ingenieur-e-de-projets-1-production-thermique-sig-geneve-geneve-813eb115"
         ]
       },
-      "previousSlugs": [
-        "ingenieur-e-de-projets-1-production-thermique-sig-geneve-geneve-813eb115"
-      ],
       "firstSeenAt": "2026-12-28T21:14:24.306Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -606,7 +606,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:14:16.566Z",
+      "validThrough": "2027-03-17T09:14:26.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -625,7 +625,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:15.545Z",
+      "crawledAt": "2026-12-30T09:14:25.685Z",
       "title": "Gestionnaire administratif-ve (2 postes)",
       "titleByLocale": {
         "it": "Gestione amministrativa (2 posizioni)",
@@ -700,7 +700,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:14:15.545Z",
+      "validThrough": "2027-03-18T09:14:25.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -719,7 +719,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:14.563Z",
+      "crawledAt": "2026-12-30T09:14:24.658Z",
       "title": "Spécialiste de laboratoire",
       "titleByLocale": {
         "it": "Specialista di laboratorio",
@@ -756,6 +756,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "specialiste-de-laboratoire-sig-geneve-geneve-c7ecb203"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "specialiste-de-laboratoire-sig-geneve-geneve-c7ecb203"
@@ -767,9 +770,6 @@
           "specialiste-de-laboratoire-sig-geneve-geneve-c7ecb203"
         ]
       },
-      "previousSlugs": [
-        "specialiste-de-laboratoire-sig-geneve-geneve-c7ecb203"
-      ],
       "firstSeenAt": "2026-12-28T21:14:23.271Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -786,94 +786,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:14:14.563Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sig-geneve-1467854033",
-      "externalId": "1467854033",
-      "slug": "responsabile-analitico-e-tecnico-laboratories-services-industriels-de-geneve-geneve-bf84424a",
-      "slugByLocale": {
-        "it": "responsabile-analitico-e-tecnico-laboratories-services-industriels-de-geneve-geneve-bf84424a",
-        "en": "analytical-and-technical-manager-laboratories-services-industriels-de-geneve-geneve-bf84424a",
-        "de": "analytischer-und-technischer-leiter-laboratorien-services-industriels-de-geneve-geneve-bf84424a",
-        "fr": "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
-      },
-      "slugDisambiguator": "bf84424a",
-      "company": "Services Industriels de Genève",
-      "companyKey": "sig-geneve",
-      "companyDomain": "sig-ge.ch",
-      "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:13.503Z",
-      "title": "Responsable analytique et technique - Laboratoires",
-      "titleByLocale": {
-        "it": "Responsabile analitico e tecnico - Laboratories",
-        "en": "Analytical and technical manager - Laboratories",
-        "de": "Analytischer und technischer Leiter - Laboratorien",
-        "fr": "Responsable analytique et technique - Laboratoires"
-      },
-      "description": "Nous allons réaliser ensemble\n\nLes laboratoires de SIG ont pour missions de garantir le contrôle continu de la qualité de la production et de la distribution de l’eau potable et des rejets des activités à caractère environnemental assurées par SIG (eaux usées, valorisation des déchets, etc.) conformément aux règlementations externes et internes et participer activement à l’optimisation des processus industriels.\n\nEn tant que Responsable analytique et technique – Laboratoires, vous garantissez la fiabilité, la disponibilité et la performance des équipements analytiques et des applications associées et veillez ainsi à la qualité des résultats analytiques et à l’amélioration continue des performances.\nVous menez le développement, l’optimisation et à la validation des méthodes analytiques et conseiller des applications adaptées aux besoins du laboratoire. Vous assurez également la formation et l’accompagnement technique de vos collaborateurs.\nVous maîtrisez l’exploitation statistique des données et des outils informatiques associés, vous analysez des problématiques complexes, interprétez les résultats et fournissez des informations pertinentes pour orienter les décisions techniques et opérationnelles.\nVotre vision globale des processus vous permet d’assurer une surveillance croisée des données analytiques du laboratoire et des données d’exploitation afin de détecter et de signaler les anomalies et les dérives éventuelles.\nVous contribuer activement aux activités opérationnelles du laboratoire, prélèvements sur le terrain, analyses de production et organisation du panel de dégustation d’eau.\nVous apportez un soutien technique et administratif à votre direction, notamment dans la gestion des réclamations clients, le suivi des résultats analytiques courants et la coordination des commandes nécessaires au bon fonctionnement du laboratoire.\n\nVotre énergie au service d’une Genève durable\n\nDans le cadre de votre fonction, vous serez notamment en charge de :\n\n• Mener des développements, optimisations et validations de méthodes analytiques, conformément aux exigences réglementaires et normatives ;\n\n• Apporter une expertise technique dans la résolution des travaux non conformes et conseiller sa hiérarchie sur les orientations analytiques à privilégier ;\n\n• Etudier et/ou élaborer de nouvelles méthodes de mesures non standardisées ;\n\n• Assurer le maintien opérationnel du parc analytique, entretien préventif et curatif des équipements et suivi des performances ;\n\n• Apporter un support périodique aux opérations de prélèvements sur le terrain et aux analyses courantes, contribuer à l’organisation des gouteurs d’eau ;\n\n• Participer à la validation des résultats de production et assurer la suppléance du responsable de groupe dans le suivi des activités et la coordination des prélèvements ;\n\n• Assurer la prise en charge et la gestion des réclamations clients ;\n\n• Assure la communication et les relations avec les parties prenantes internes/externe dans son périmètre de responsabilité ;\n\n• Assurer la réalisation des commandes et des achats nécessaires au bon fonctionnement du laboratoire.\n\n• Contribution à la conformité réglementaire et à l’amélioration continue\n\n• Participer à la consolidation et à la finalisation des livrables de son secteur d'activité destinés aux parties prenantes internes et externes\n\n• Concevoir et proposer de nouveaux formats de synthèse et de restitution des résultats, intégrant des représentations visuelles et statistiques permettant de valoriser les performances et de faciliter leur interprétation.\n\n• Être force de proposition dans la veille réglementaire et technique, en identifiant les évolutions et les enjeux susceptibles d’impacter les activités du laboratoire et en proposant des pistes d’amélioration\n\n• Contribuer à la réalisation des audits, participer aux revues et aux démarches qualité\n\n• Formation, accompagnement et développement de compétence\n\n• Assurer la formation et les habilitations des laborantins et apprentis\n\n• Réaliser des formations techniques analytiques /informatiques pour être à jour\n\n• Réaliser les formations interne SIG pour comprendre l’environnement de l’entreprise et les processus techniques d’exploitation directement liés aux activités des laboratoires\n\n• Gestion et digitalisation des données\n\n• Maîtriser l'exploitation et l'amélioration continue des systèmes de gestion des données du laboratoire (LIMS, bases de données, outils décisionnels et plateformes numériques).\n\n• Participer aux projets de digitalisation, au développement d'indicateurs de performance et à l'optimisation des flux d'information entre les laboratoires, les exploitants et les systèmes métiers.\n\nVotre personnalité et vos compétences\n\nVotre parcours :\n\n• Formation supérieure niveau Master (HES, EPF, Université ou équivalent) dans les domaines de la chimie analytique, des sciences alimentaires ou des sciences de l'environnement.\n\n• Expérience confirmée en analyses alimentaires et/ou eau potable et/ou environnementales avec développement/validation de méthodes analytiques, notamment en spectrométrie de masse (ICPMS, GCMS, LCMS).\n\n• Bonne maîtrise des contraintes liées à la qualité, à la traçabilité et aux environnements réglementés, notamment ISO CEI 17025 : 2018.\n\n• Bonne maîtrise des langues allemande et anglaise, un atout.\n\n• Expérience dans la gestion de données digitales et ou programmation informatique, un atout.\n\n• Esprit d’initiative et excellente capacité de communication\n\n• Aisance rédactionnelle et bonne maîtrise documentaire\n\n• Sens de l’organisation, rigueur et esprit d’équipe\n\n• Bonne maîtrise des outils informatiques\n\nMerci de nous adresser une candidature en français.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8315\n\nDélai de postulation\n\n8 janvier 2027",
-      "descriptionByLocale": {
-        "it": "Lo faremo insieme.\n\nI compiti dei laboratori GIS sono di garantire il controllo continuo della qualità della produzione e distribuzione di acqua potabile e scarichi da attività ambientali svolte da GIS (acqua di scarico, recupero rifiuti, ecc.) in conformità con le normative esterne e interne e di partecipare attivamente all'ottimizzazione dei processi industriali.\n\nIn qualità di Responsabile Analitico e Tecnico – Laboratories, garantisci l'affidabilità, la disponibilità e le prestazioni delle attrezzature analitiche e delle applicazioni associate, garantendo la qualità dei risultati analitici e il miglioramento continuo delle prestazioni.\nCondurre lo sviluppo, l'ottimizzazione e la validazione di metodi analitici e consigliare le applicazioni adattate alle esigenze del laboratorio. Garantisci anche la formazione e il supporto tecnico dei tuoi dipendenti.\nL'utente padroneggia l'uso statistico dei dati associati e degli strumenti informatici, analizza questioni complesse, interpreta i risultati e fornisce informazioni pertinenti per guidare le decisioni tecniche e operative.\nLa vostra visione di processo generale consente di garantire il monitoraggio incrociato dei dati analitici di laboratorio e dei dati operativi al fine di rilevare e segnalare eventuali anomalie e deriva.\nContribuire attivamente alle attività operative del laboratorio, al campionamento, alle analisi di produzione e all'organizzazione del pannello di degustazione dell'acqua.\nFornite supporto tecnico e amministrativo alla vostra gestione, in particolare nella gestione dei reclami dei clienti, nel monitoraggio dei risultati analitici attuali e nel coordinamento degli ordini necessari per il corretto funzionamento del laboratorio.\n\nLa vostra energia per una Ginevra sostenibile\n\nNell'ambito della vostra funzione, sarete responsabili di:\n\n• Condurre lo sviluppo, l'ottimizzazione e la validazione dei metodi analitici in conformità alle normative e normative;\n\n• Fornire competenze tecniche nella risoluzione del lavoro non conforme e consigliare la sua gerarchia sugli orientamenti analitici da preferire;\n\n• Studiare e/o sviluppare nuovi metodi di misura non standardizzata;\n\n• Assicurare il mantenimento della flotta analitica, la manutenzione preventiva e curativa di attrezzature e monitoraggio delle prestazioni;\n\n• Fornire un supporto regolare per le operazioni di campionamento e analisi di routine, e contribuire all'organizzazione di gourders d'acqua;\n\n• Partecipare alla convalida dei risultati di produzione e garantire la sostituzione del leader del gruppo nel monitoraggio delle attività e coordinamento del campionamento;\n\n• Assicurare la gestione e la gestione dei reclami dei clienti;\n\n• Garantisce la comunicazione e le relazioni con gli stakeholder interni/esterni nel suo ambito di responsabilità;\n\n• Assicurarsi che gli ordini e gli acquisti siano effettuati per il corretto funzionamento del laboratorio.\n\n• Contributo alla conformità normativa e al miglioramento continuo\n\n• Partecipazione al consolidamento e alla finalizzazione dei responsabili della propria linea di business per gli stakeholder interni ed esterni\n\n• Progettare e proporre nuovi formati per la sintesi e la restituzione dei risultati, incorporando rappresentazioni visive e statistiche per migliorare le prestazioni e facilitare l'interpretazione.\n\n• Essere una forza per le proposte nel monitoraggio normativo e tecnico, individuando sviluppi e questioni che potrebbero influire sulle attività del laboratorio e proponendo modi per migliorarle.\n\n• Contribuire a audit, partecipare a recensioni e approcci di qualità\n\n• Formazione, supporto e sviluppo delle competenze\n\n• Fornire formazione e potenziamento per lavoratori e apprendisti\n\n• Eseguire la formazione tecnica analitica/informatica per essere aggiornata\n\n• Condurre la formazione GIS interna per comprendere l'ambiente aziendale e i processi operativi tecnici direttamente correlati alle attività di laboratorio\n\n• Gestione e digitalizzazione dei dati\n\n• Padroneggiare il funzionamento e il miglioramento continuo dei sistemi di gestione dei dati di laboratorio (LIMS, banche dati, strumenti decisionali e piattaforme digitali).\n\n• Partecipa a progetti di digitalizzazione, sviluppo di indicatori di performance e ottimizzazione dei flussi di informazione tra laboratori, operatori e sistemi aziendali.\n\nLa tua personalità e competenze\n\nIl tuo viaggio:\n\n• Laurea Magistrale (HES, EPF, Università o equivalente) nel campo della chimica analitica, scienze alimentari o scienze ambientali.\n\n• Esperienza confermata negli alimenti e/o nell'acqua potabile e/o nell'analisi ambientale con sviluppo/valida dei metodi analitici, tra cui spettrometria di massa (ICPMS, GCMS, LCMS).\n\n• Buon controllo su qualità, tracciabilità e ambienti regolamentati, tra cui ISO IEC 17025: 2018.\n\n• Buon comando delle lingue tedesco e inglese, un bene.\n\n• Esperienza nella gestione dei dati digitali e/o nella programmazione del computer, un asset.\n\n• Iniziativa ed eccellente capacità di comunicazione\n\n• Esperienza di scrittura e buona padronanza documentaria\n\n• Senso organizzativo, rigore e lavoro di squadra\n\n• Buon controllo degli strumenti informatici\n\nGrazie per aver fatto domanda in francese.\n\nPartecipare a GIS significa partecipare al cambiamento!\n\nSIG è un'azienda di divulgazione che serve le persone, le imprese e le autorità pubbliche di Ginevra. Fornisce una vasta gamma di servizi nella distribuzione di energia, acqua e recupero rifiuti. Come braccio industriale dello Stato di Ginevra, si impegna ad un'ambiziosa transizione ecologica.\n\nNel tentativo di promuovere l'uguaglianza tra donne e uomini e la diversità all'interno dei suoi team, la nostra istituzione incoraggia tutti i candidati, indipendentemente dal loro genere, origine o altre caratteristiche personali.\n\nNei settori in cui le donne sono attualmente sottorappresentate, le candidature femminili sono particolarmente incoraggiate.\n\nConcorrenza 8315\n\nTempo di pubblicazione\n\n8 gennaio 2027",
-        "en": "We're gonna do it together.\n\nThe tasks of GIS laboratories are to ensure continuous control of the quality of the production and distribution of drinking water and discharges from environmental activities carried out by GIS (waste water, waste recovery, etc.) in accordance with external and internal regulations and to participate actively in the optimization of industrial processes.\n\nAs an Analytical and Technical Manager – Laboratories, you guarantee the reliability, availability and performance of analytical equipment and associated applications, ensuring the quality of analytical results and continuous improvement of performance.\nYou lead the development, optimization and validation of analytical methods and advise on applications adapted to the needs of the laboratory. You also ensure the training and technical support of your employees.\nYou master the statistical use of the associated data and IT tools, analyze complex issues, interpret results and provide relevant information to guide technical and operational decisions.\nYour overall process vision allows you to ensure cross-monitoring of laboratory analytical data and operating data in order to detect and report possible anomalies and drifts.\nActively contribute to the laboratory's operational activities, field sampling, production analyses and organization of the water tasting panel.\nYou provide technical and administrative support to your management, particularly in the management of customer complaints, the monitoring of current analytical results and the coordination of orders necessary for the proper functioning of the laboratory.\n\nYour energy for a sustainable Geneva\n\nAs part of your function, you will be responsible for:\n\n• Conduct development, optimization and validation of analytical methods in accordance with regulatory and normative requirements;\n\n• Provide technical expertise in the resolution of non-compliant work and advise its hierarchy on the analytical orientations to be preferred;\n\n• Study and/or develop new methods of non-standardized measurement;\n\n• Ensure the maintenance of the analytical fleet, preventive and curative maintenance of equipment and performance monitoring;\n\n• To provide regular support for field sampling operations and routine analyses, and to contribute to the organisation of water gourders;\n\n• Participate in the validation of production results and ensure the replacement of the group leader in the monitoring of activities and coordination of sampling;\n\n• Ensure the handling and management of customer complaints;\n\n• Ensures communication and relations with internal/external stakeholders within its scope of responsibility;\n\n• Ensure that orders and purchases are made for the proper functioning of the laboratory.\n\n• Contribution to regulatory compliance and continuous improvement\n\n• Participate in the consolidation and finalization of the deliverables of its business line for internal and external stakeholders\n\n• Design and propose new formats for synthesis and restitution of results, incorporating visual and statistical representations to enhance performance and facilitate interpretation.\n\n• To be a force for proposals in regulatory and technical monitoring, by identifying developments and issues that could impact the laboratory's activities and by proposing ways of improving them.\n\n• Contribute to audits, participate in reviews and quality approaches\n\n• Training, support and skills development\n\n• Provide training and empowerment for labourers and apprentices\n\n• Perform technical analytical/informatics training to be up-to-date\n\n• Conduct internal GIS training to understand the business environment and technical operating processes directly related to laboratory activities\n\n• Data management and digitisation\n\n• Master the operation and continuous improvement of laboratory data management systems (LIMS, databases, decision-making tools and digital platforms).\n\n• Participate in digitization projects, development of performance indicators and optimization of information flows between laboratories, operators and business systems.\n\nYour personality and skills\n\nYour journey:\n\n• Graduate Master's degree (HES, EPF, University or equivalent) in the fields of analytical chemistry, food sciences or environmental sciences.\n\n• Confirmed experience in food and/or drinking water and/or environmental analysis with development/validation of analytical methods, including mass spectrometry (ICPMS, GCMS, LCMS).\n\n• Good control over quality, traceability and regulated environments, including ISO IEC 17025: 2018.\n\n• Good command of the German and English languages, an asset.\n\n• Experience in digital data management and/or computer programming, an asset.\n\n• Initiative and excellent communication capacity\n\n• Writing experience and good documentary mastery\n\n• Organizational sense, rigour and teamwork\n\n• Good control of computer tools\n\nThank you for applying in French.\n\nJoining GIS means participating in change!\n\nSIG is a public outreach company serving the people, businesses and public authorities of Geneva. It provides a wide range of services in the distribution of energy, water and waste recovery. As an industrial arm of the State of Geneva, it is committed to an ambitious ecological transition.\n\nIn an effort to promote equality between women and men and diversity within its teams, our institution encourages all candidates, regardless of their gender, origin or other personal characteristics.\n\nIn areas where women are currently underrepresented, female candidates are particularly encouraged.\n\nCompetition No 8315\n\nPosting time\n\n8 January 2027",
-        "de": "Wir werden es zusammen machen.\n\nDie Aufgaben der GIS-Laboratorien bestehen darin, die kontinuierliche Kontrolle der Qualität der Gewinnung und Verteilung von Trinkwasser und Ableitungen aus den von GIS durchgeführten Umweltaktivitäten (Abwasser, Abfallrückgewinnung usw.) gemäß den externen und internen Vorschriften sicherzustellen und sich aktiv an der Optimierung industrieller Prozesse zu beteiligen.\n\nAls analytischer und technischer Manager - Laboratorien garantieren Sie die Zuverlässigkeit, Verfügbarkeit und Leistung von Analysegeräten und zugehörigen Anwendungen, um die Qualität der Analyseergebnisse und die kontinuierliche Verbesserung der Leistung zu gewährleisten.\nSie leiten die Entwicklung, Optimierung und Validierung von Analysemethoden und beraten zu Anwendungen, die an die Bedürfnisse des Labors angepasst sind. Sie stellen auch die Schulung und technische Unterstützung Ihrer Mitarbeiter sicher.\nSie beherrschen die statistische Nutzung der zugehörigen Daten und IT-Tools, analysieren komplexe Fragestellungen, interpretieren Ergebnisse und liefern relevante Informationen, um technische und operative Entscheidungen zu leiten.\nIhre gesamte Prozessvision ermöglicht es Ihnen, eine gegenseitige Überwachung von Laboranalysedaten und Betriebsdaten sicherzustellen, um mögliche Anomalien und Drifte zu erkennen und zu melden.\nAktiver Beitrag zu den operativen Aktivitäten des Labors, Feldproben, Produktionsanalysen und Organisation des Wasserverkostungspanels.\nSie leisten Ihrem Management technische und administrative Unterstützung, insbesondere bei der Verwaltung von Kundenbeschwerden, der Überwachung aktueller Analyseergebnisse und der Koordination von Aufträgen, die für das ordnungsgemäße Funktionieren des Labors erforderlich sind.\n\nIhre Energie für ein nachhaltiges Genf\n\nAls Teil Ihrer Funktion sind Sie verantwortlich für:\n\n• Entwicklung, Optimierung und Validierung von Analysemethoden in Übereinstimmung mit regulatorischen und normativen Anforderungen;\n\n• Bereitstellung von technischem Fachwissen bei der Lösung von nicht vorschriftsmäßigen Arbeiten und Beratung ihrer Hierarchie in Bezug auf die zu bevorzugenden analytischen Ausrichtungen;\n\n• Studieren und / oder entwickeln Sie neue Methoden der nicht standardisierten Messung;\n\n• Gewährleistung der Wartung der Analyseflotte, der präventiven und kurativen Wartung der Ausrüstung und der Leistungsüberwachung;\n\n• regelmäßige Unterstützung von Feldbeprobungen und Routineanalysen und Beitrag zur Organisation von Wassergürteln;\n\n• an der Validierung der Produktionsergebnisse teilnehmen und sicherstellen, dass der Gruppenleiter bei der Überwachung der Tätigkeiten und der Koordinierung der Probenahmen ersetzt wird;\n\n• Gewährleistung der Bearbeitung und Verwaltung von Kundenbeschwerden;\n\n• sichert die Kommunikation und die Beziehungen zu internen/externen Stakeholdern innerhalb ihres Verantwortungsbereichs;\n\n• Stellen Sie sicher, dass Bestellungen und Einkäufe für das ordnungsgemäße Funktionieren des Labors getätigt werden.\n\n• Beitrag zur Einhaltung gesetzlicher Vorschriften und zur kontinuierlichen Verbesserung\n\n• Beteiligen Sie sich an der Konsolidierung und Fertigstellung der Ergebnisse seines Geschäftsfeldes für interne und externe Stakeholder\n\n• Entwurf und Vorschlag neuer Formate für die Synthese und Restitution von Ergebnissen unter Einbeziehung visueller und statistischer Darstellungen, um die Leistung zu verbessern und die Interpretation zu erleichtern.\n\n• Eine Kraft für Vorschläge in der regulatorischen und technischen Überwachung zu sein, indem Entwicklungen und Probleme identifiziert werden, die sich auf die Aktivitäten des Labors auswirken könnten, und indem Möglichkeiten zu ihrer Verbesserung vorgeschlagen werden.\n\n• Beitrag zu Audits, Teilnahme an Reviews und Qualitätsansätzen\n\n• Ausbildung, Unterstützung und Kompetenzentwicklung\n\n• Ausbildung und Empowerment für Arbeiter und Auszubildende\n\n• Führen Sie technische Analyse- / Informatikschulungen durch, um auf dem neuesten Stand zu sein\n\n• Durchführung interner GIS-Schulungen zum Verständnis des Geschäftsumfelds und der technischen Betriebsprozesse, die in direktem Zusammenhang mit Laboraktivitäten stehen\n\n• Datenmanagement und Digitalisierung\n\n• Beherrschen Sie den Betrieb und die kontinuierliche Verbesserung von Labordatenmanagementsystemen (LIMS, Datenbanken, Entscheidungswerkzeuge und digitale Plattformen).\n\n• Beteiligen Sie sich an Digitalisierungsprojekten, der Entwicklung von Leistungsindikatoren und der Optimierung von Informationsflüssen zwischen Labors, Betreibern und Geschäftssystemen.\n\nIhre Persönlichkeit und Fähigkeiten\n\nIhre Reise:\n\n• Graduate Master-Abschluss (HES, EPF, Universität oder gleichwertig) in den Bereichen der analytischen Chemie, Lebensmittelwissenschaften oder Umweltwissenschaften.\n\n• Bestätigte Erfahrung in der Lebensmittel- und/oder Trinkwasser- und/oder Umweltanalyse mit Entwicklung/Validierung von Analysemethoden, einschließlich Massenspektrometrie (ICPMS, GCMS, LCMS).\n\n• Gute Kontrolle über Qualität, Rückverfolgbarkeit und regulierte Umgebungen, einschließlich ISO IEC 17025: 2018.\n\n• Gute Beherrschung der deutschen und englischen Sprachen, eine Bereicherung.\n\n• Erfahrung in der digitalen Datenverwaltung und / oder Computerprogrammierung, ein Asset.\n\n• Initiative und ausgezeichnete Kommunikationsfähigkeit\n\n• Schreiberfahrung und gute dokumentarische Meisterschaft\n\n• Organisatorischer Sinn, Strenge und Teamwork\n\n• Gute Kontrolle von Computer-Tools\n\nVielen Dank für Ihre Bewerbung auf Französisch.\n\nGIS beizutreten bedeutet, am Wandel teilzunehmen!\n\nSIG ist ein öffentliches Outreach-Unternehmen, das den Menschen, Unternehmen und Behörden von Genf dient. Es bietet eine breite Palette von Dienstleistungen in der Verteilung von Energie, Wasser und Abfallrückgewinnung. Als industrieller Arm des Staates Genf setzt sie sich für einen ambitionierten ökologischen Wandel ein.\n\nIn dem Bestreben, die Gleichstellung von Frauen und Männern und die Vielfalt innerhalb unserer Teams zu fördern, fördert unsere Institution alle Kandidaten, unabhängig von ihrem Geschlecht, ihrer Herkunft oder anderen persönlichen Merkmalen.\n\nIn Bereichen, in denen Frauen derzeit unterrepräsentiert sind, werden weibliche Kandidaten besonders ermutigt.\n\nWettbewerb Nr. 8315\n\nPostzeit\n\n8. Januar 2027",
-        "fr": "Nous allons réaliser ensemble\n\nLes laboratoires de SIG ont pour missions de garantir le contrôle continu de la qualité de la production et de la distribution de l’eau potable et des rejets des activités à caractère environnemental assurées par SIG (eaux usées, valorisation des déchets, etc.) conformément aux règlementations externes et internes et participer activement à l’optimisation des processus industriels.\n\nEn tant que Responsable analytique et technique – Laboratoires, vous garantissez la fiabilité, la disponibilité et la performance des équipements analytiques et des applications associées et veillez ainsi à la qualité des résultats analytiques et à l’amélioration continue des performances.\nVous menez le développement, l’optimisation et à la validation des méthodes analytiques et conseiller des applications adaptées aux besoins du laboratoire. Vous assurez également la formation et l’accompagnement technique de vos collaborateurs.\nVous maîtrisez l’exploitation statistique des données et des outils informatiques associés, vous analysez des problématiques complexes, interprétez les résultats et fournissez des informations pertinentes pour orienter les décisions techniques et opérationnelles.\nVotre vision globale des processus vous permet d’assurer une surveillance croisée des données analytiques du laboratoire et des données d’exploitation afin de détecter et de signaler les anomalies et les dérives éventuelles.\nVous contribuer activement aux activités opérationnelles du laboratoire, prélèvements sur le terrain, analyses de production et organisation du panel de dégustation d’eau.\nVous apportez un soutien technique et administratif à votre direction, notamment dans la gestion des réclamations clients, le suivi des résultats analytiques courants et la coordination des commandes nécessaires au bon fonctionnement du laboratoire.\n\nVotre énergie au service d’une Genève durable\n\nDans le cadre de votre fonction, vous serez notamment en charge de :\n\n• Mener des développements, optimisations et validations de méthodes analytiques, conformément aux exigences réglementaires et normatives ;\n\n• Apporter une expertise technique dans la résolution des travaux non conformes et conseiller sa hiérarchie sur les orientations analytiques à privilégier ;\n\n• Etudier et/ou élaborer de nouvelles méthodes de mesures non standardisées ;\n\n• Assurer le maintien opérationnel du parc analytique, entretien préventif et curatif des équipements et suivi des performances ;\n\n• Apporter un support périodique aux opérations de prélèvements sur le terrain et aux analyses courantes, contribuer à l’organisation des gouteurs d’eau ;\n\n• Participer à la validation des résultats de production et assurer la suppléance du responsable de groupe dans le suivi des activités et la coordination des prélèvements ;\n\n• Assurer la prise en charge et la gestion des réclamations clients ;\n\n• Assure la communication et les relations avec les parties prenantes internes/externe dans son périmètre de responsabilité ;\n\n• Assurer la réalisation des commandes et des achats nécessaires au bon fonctionnement du laboratoire.\n\n• Contribution à la conformité réglementaire et à l’amélioration continue\n\n• Participer à la consolidation et à la finalisation des livrables de son secteur d'activité destinés aux parties prenantes internes et externes\n\n• Concevoir et proposer de nouveaux formats de synthèse et de restitution des résultats, intégrant des représentations visuelles et statistiques permettant de valoriser les performances et de faciliter leur interprétation.\n\n• Être force de proposition dans la veille réglementaire et technique, en identifiant les évolutions et les enjeux susceptibles d’impacter les activités du laboratoire et en proposant des pistes d’amélioration\n\n• Contribuer à la réalisation des audits, participer aux revues et aux démarches qualité\n\n• Formation, accompagnement et développement de compétence\n\n• Assurer la formation et les habilitations des laborantins et apprentis\n\n• Réaliser des formations techniques analytiques /informatiques pour être à jour\n\n• Réaliser les formations interne SIG pour comprendre l’environnement de l’entreprise et les processus techniques d’exploitation directement liés aux activités des laboratoires\n\n• Gestion et digitalisation des données\n\n• Maîtriser l'exploitation et l'amélioration continue des systèmes de gestion des données du laboratoire (LIMS, bases de données, outils décisionnels et plateformes numériques).\n\n• Participer aux projets de digitalisation, au développement d'indicateurs de performance et à l'optimisation des flux d'information entre les laboratoires, les exploitants et les systèmes métiers.\n\nVotre personnalité et vos compétences\n\nVotre parcours :\n\n• Formation supérieure niveau Master (HES, EPF, Université ou équivalent) dans les domaines de la chimie analytique, des sciences alimentaires ou des sciences de l'environnement.\n\n• Expérience confirmée en analyses alimentaires et/ou eau potable et/ou environnementales avec développement/validation de méthodes analytiques, notamment en spectrométrie de masse (ICPMS, GCMS, LCMS).\n\n• Bonne maîtrise des contraintes liées à la qualité, à la traçabilité et aux environnements réglementés, notamment ISO CEI 17025 : 2018.\n\n• Bonne maîtrise des langues allemande et anglaise, un atout.\n\n• Expérience dans la gestion de données digitales et ou programmation informatique, un atout.\n\n• Esprit d’initiative et excellente capacité de communication\n\n• Aisance rédactionnelle et bonne maîtrise documentaire\n\n• Sens de l’organisation, rigueur et esprit d’équipe\n\n• Bonne maîtrise des outils informatiques\n\nMerci de nous adresser une candidature en français.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8315\n\nDélai de postulation\n\n8 janvier 2027"
-      },
-      "needsRetranslation": false,
-      "url": "https://jobs.sig-ge.ch/job/Responsable-analytique-et-technique-Laboratoires/1467854033/",
-      "applyUrl": "https://jobs.sig-ge.ch/talentcommunity/apply/1467854033/?locale=fr_FR",
-      "location": "Genève",
-      "canton": "GE",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "senior",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "locationOrigin": "ad",
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
-        ],
-        "en": [
-          "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
-        ],
-        "de": [
-          "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
-        ]
-      },
-      "previousSlugs": [
-        "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
-      ],
-      "firstSeenAt": "2026-12-28T21:14:22.270Z",
-      "salaryMin": 67000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Genève",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:14:13.503Z",
+      "validThrough": "2027-03-18T09:14:24.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +805,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:12.496Z",
+      "crawledAt": "2026-12-30T09:14:23.632Z",
       "title": "CDD - Chef-fe de projets - Client",
       "titleByLocale": {
         "it": "CSD - Leader del progetto - Client",
@@ -930,6 +843,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "cdd-chef-fe-de-projets-client-sig-geneve-geneve-5816357d"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "cdd-chef-fe-de-projets-client-sig-geneve-geneve-5816357d"
@@ -941,9 +857,6 @@
           "cdd-chef-fe-de-projets-client-sig-geneve-geneve-5816357d"
         ]
       },
-      "previousSlugs": [
-        "cdd-chef-fe-de-projets-client-sig-geneve-geneve-5816357d"
-      ],
       "firstSeenAt": "2026-12-28T21:14:20.298Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -960,7 +873,94 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:14:12.496Z",
+      "validThrough": "2027-02-01T09:14:23.632Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sig-geneve-1467854033",
+      "externalId": "1467854033",
+      "slug": "responsabile-analitico-e-tecnico-laboratories-services-industriels-de-geneve-geneve-bf84424a",
+      "slugByLocale": {
+        "it": "responsabile-analitico-e-tecnico-laboratories-services-industriels-de-geneve-geneve-bf84424a",
+        "en": "analytical-and-technical-manager-laboratories-services-industriels-de-geneve-geneve-bf84424a",
+        "de": "analytischer-und-technischer-leiter-laboratorien-services-industriels-de-geneve-geneve-bf84424a",
+        "fr": "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
+      },
+      "slugDisambiguator": "bf84424a",
+      "company": "Services Industriels de Genève",
+      "companyKey": "sig-geneve",
+      "companyDomain": "sig-ge.ch",
+      "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-30T09:14:22.673Z",
+      "title": "Responsable analytique et technique - Laboratoires",
+      "titleByLocale": {
+        "it": "Responsabile analitico e tecnico - Laboratories",
+        "en": "Analytical and technical manager - Laboratories",
+        "de": "Analytischer und technischer Leiter - Laboratorien",
+        "fr": "Responsable analytique et technique - Laboratoires"
+      },
+      "description": "Nous allons réaliser ensemble\n\nLes laboratoires de SIG ont pour missions de garantir le contrôle continu de la qualité de la production et de la distribution de l’eau potable et des rejets des activités à caractère environnemental assurées par SIG (eaux usées, valorisation des déchets, etc.) conformément aux règlementations externes et internes et participer activement à l’optimisation des processus industriels.\n\nEn tant que Responsable analytique et technique – Laboratoires, vous garantissez la fiabilité, la disponibilité et la performance des équipements analytiques et des applications associées et veillez ainsi à la qualité des résultats analytiques et à l’amélioration continue des performances.\nVous menez le développement, l’optimisation et à la validation des méthodes analytiques et conseiller des applications adaptées aux besoins du laboratoire. Vous assurez également la formation et l’accompagnement technique de vos collaborateurs.\nVous maîtrisez l’exploitation statistique des données et des outils informatiques associés, vous analysez des problématiques complexes, interprétez les résultats et fournissez des informations pertinentes pour orienter les décisions techniques et opérationnelles.\nVotre vision globale des processus vous permet d’assurer une surveillance croisée des données analytiques du laboratoire et des données d’exploitation afin de détecter et de signaler les anomalies et les dérives éventuelles.\nVous contribuer activement aux activités opérationnelles du laboratoire, prélèvements sur le terrain, analyses de production et organisation du panel de dégustation d’eau.\nVous apportez un soutien technique et administratif à votre direction, notamment dans la gestion des réclamations clients, le suivi des résultats analytiques courants et la coordination des commandes nécessaires au bon fonctionnement du laboratoire.\n\nVotre énergie au service d’une Genève durable\n\nDans le cadre de votre fonction, vous serez notamment en charge de :\n\n• Mener des développements, optimisations et validations de méthodes analytiques, conformément aux exigences réglementaires et normatives ;\n\n• Apporter une expertise technique dans la résolution des travaux non conformes et conseiller sa hiérarchie sur les orientations analytiques à privilégier ;\n\n• Etudier et/ou élaborer de nouvelles méthodes de mesures non standardisées ;\n\n• Assurer le maintien opérationnel du parc analytique, entretien préventif et curatif des équipements et suivi des performances ;\n\n• Apporter un support périodique aux opérations de prélèvements sur le terrain et aux analyses courantes, contribuer à l’organisation des gouteurs d’eau ;\n\n• Participer à la validation des résultats de production et assurer la suppléance du responsable de groupe dans le suivi des activités et la coordination des prélèvements ;\n\n• Assurer la prise en charge et la gestion des réclamations clients ;\n\n• Assure la communication et les relations avec les parties prenantes internes/externe dans son périmètre de responsabilité ;\n\n• Assurer la réalisation des commandes et des achats nécessaires au bon fonctionnement du laboratoire.\n\n• Contribution à la conformité réglementaire et à l’amélioration continue\n\n• Participer à la consolidation et à la finalisation des livrables de son secteur d'activité destinés aux parties prenantes internes et externes\n\n• Concevoir et proposer de nouveaux formats de synthèse et de restitution des résultats, intégrant des représentations visuelles et statistiques permettant de valoriser les performances et de faciliter leur interprétation.\n\n• Être force de proposition dans la veille réglementaire et technique, en identifiant les évolutions et les enjeux susceptibles d’impacter les activités du laboratoire et en proposant des pistes d’amélioration\n\n• Contribuer à la réalisation des audits, participer aux revues et aux démarches qualité\n\n• Formation, accompagnement et développement de compétence\n\n• Assurer la formation et les habilitations des laborantins et apprentis\n\n• Réaliser des formations techniques analytiques /informatiques pour être à jour\n\n• Réaliser les formations interne SIG pour comprendre l’environnement de l’entreprise et les processus techniques d’exploitation directement liés aux activités des laboratoires\n\n• Gestion et digitalisation des données\n\n• Maîtriser l'exploitation et l'amélioration continue des systèmes de gestion des données du laboratoire (LIMS, bases de données, outils décisionnels et plateformes numériques).\n\n• Participer aux projets de digitalisation, au développement d'indicateurs de performance et à l'optimisation des flux d'information entre les laboratoires, les exploitants et les systèmes métiers.\n\nVotre personnalité et vos compétences\n\nVotre parcours :\n\n• Formation supérieure niveau Master (HES, EPF, Université ou équivalent) dans les domaines de la chimie analytique, des sciences alimentaires ou des sciences de l'environnement.\n\n• Expérience confirmée en analyses alimentaires et/ou eau potable et/ou environnementales avec développement/validation de méthodes analytiques, notamment en spectrométrie de masse (ICPMS, GCMS, LCMS).\n\n• Bonne maîtrise des contraintes liées à la qualité, à la traçabilité et aux environnements réglementés, notamment ISO CEI 17025 : 2018.\n\n• Bonne maîtrise des langues allemande et anglaise, un atout.\n\n• Expérience dans la gestion de données digitales et ou programmation informatique, un atout.\n\n• Esprit d’initiative et excellente capacité de communication\n\n• Aisance rédactionnelle et bonne maîtrise documentaire\n\n• Sens de l’organisation, rigueur et esprit d’équipe\n\n• Bonne maîtrise des outils informatiques\n\nMerci de nous adresser une candidature en français.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8315\n\nDélai de postulation\n\n8 janvier 2027",
+      "descriptionByLocale": {
+        "it": "Lo faremo insieme.\n\nI compiti dei laboratori GIS sono di garantire il controllo continuo della qualità della produzione e distribuzione di acqua potabile e scarichi da attività ambientali svolte da GIS (acqua di scarico, recupero rifiuti, ecc.) in conformità con le normative esterne e interne e di partecipare attivamente all'ottimizzazione dei processi industriali.\n\nIn qualità di Responsabile Analitico e Tecnico – Laboratories, garantisci l'affidabilità, la disponibilità e le prestazioni delle attrezzature analitiche e delle applicazioni associate, garantendo la qualità dei risultati analitici e il miglioramento continuo delle prestazioni.\nCondurre lo sviluppo, l'ottimizzazione e la validazione di metodi analitici e consigliare le applicazioni adattate alle esigenze del laboratorio. Garantisci anche la formazione e il supporto tecnico dei tuoi dipendenti.\nL'utente padroneggia l'uso statistico dei dati associati e degli strumenti informatici, analizza questioni complesse, interpreta i risultati e fornisce informazioni pertinenti per guidare le decisioni tecniche e operative.\nLa vostra visione di processo generale consente di garantire il monitoraggio incrociato dei dati analitici di laboratorio e dei dati operativi al fine di rilevare e segnalare eventuali anomalie e deriva.\nContribuire attivamente alle attività operative del laboratorio, al campionamento, alle analisi di produzione e all'organizzazione del pannello di degustazione dell'acqua.\nFornite supporto tecnico e amministrativo alla vostra gestione, in particolare nella gestione dei reclami dei clienti, nel monitoraggio dei risultati analitici attuali e nel coordinamento degli ordini necessari per il corretto funzionamento del laboratorio.\n\nLa vostra energia per una Ginevra sostenibile\n\nNell'ambito della vostra funzione, sarete responsabili di:\n\n• Condurre lo sviluppo, l'ottimizzazione e la validazione dei metodi analitici in conformità alle normative e normative;\n\n• Fornire competenze tecniche nella risoluzione del lavoro non conforme e consigliare la sua gerarchia sugli orientamenti analitici da preferire;\n\n• Studiare e/o sviluppare nuovi metodi di misura non standardizzata;\n\n• Assicurare il mantenimento della flotta analitica, la manutenzione preventiva e curativa di attrezzature e monitoraggio delle prestazioni;\n\n• Fornire un supporto regolare per le operazioni di campionamento e analisi di routine, e contribuire all'organizzazione di gourders d'acqua;\n\n• Partecipare alla convalida dei risultati di produzione e garantire la sostituzione del leader del gruppo nel monitoraggio delle attività e coordinamento del campionamento;\n\n• Assicurare la gestione e la gestione dei reclami dei clienti;\n\n• Garantisce la comunicazione e le relazioni con gli stakeholder interni/esterni nel suo ambito di responsabilità;\n\n• Assicurarsi che gli ordini e gli acquisti siano effettuati per il corretto funzionamento del laboratorio.\n\n• Contributo alla conformità normativa e al miglioramento continuo\n\n• Partecipazione al consolidamento e alla finalizzazione dei responsabili della propria linea di business per gli stakeholder interni ed esterni\n\n• Progettare e proporre nuovi formati per la sintesi e la restituzione dei risultati, incorporando rappresentazioni visive e statistiche per migliorare le prestazioni e facilitare l'interpretazione.\n\n• Essere una forza per le proposte nel monitoraggio normativo e tecnico, individuando sviluppi e questioni che potrebbero influire sulle attività del laboratorio e proponendo modi per migliorarle.\n\n• Contribuire a audit, partecipare a recensioni e approcci di qualità\n\n• Formazione, supporto e sviluppo delle competenze\n\n• Fornire formazione e potenziamento per lavoratori e apprendisti\n\n• Eseguire la formazione tecnica analitica/informatica per essere aggiornata\n\n• Condurre la formazione GIS interna per comprendere l'ambiente aziendale e i processi operativi tecnici direttamente correlati alle attività di laboratorio\n\n• Gestione e digitalizzazione dei dati\n\n• Padroneggiare il funzionamento e il miglioramento continuo dei sistemi di gestione dei dati di laboratorio (LIMS, banche dati, strumenti decisionali e piattaforme digitali).\n\n• Partecipa a progetti di digitalizzazione, sviluppo di indicatori di performance e ottimizzazione dei flussi di informazione tra laboratori, operatori e sistemi aziendali.\n\nLa tua personalità e competenze\n\nIl tuo viaggio:\n\n• Laurea Magistrale (HES, EPF, Università o equivalente) nel campo della chimica analitica, scienze alimentari o scienze ambientali.\n\n• Esperienza confermata negli alimenti e/o nell'acqua potabile e/o nell'analisi ambientale con sviluppo/valida dei metodi analitici, tra cui spettrometria di massa (ICPMS, GCMS, LCMS).\n\n• Buon controllo su qualità, tracciabilità e ambienti regolamentati, tra cui ISO IEC 17025: 2018.\n\n• Buon comando delle lingue tedesco e inglese, un bene.\n\n• Esperienza nella gestione dei dati digitali e/o nella programmazione del computer, un asset.\n\n• Iniziativa ed eccellente capacità di comunicazione\n\n• Esperienza di scrittura e buona padronanza documentaria\n\n• Senso organizzativo, rigore e lavoro di squadra\n\n• Buon controllo degli strumenti informatici\n\nGrazie per aver fatto domanda in francese.\n\nPartecipare a GIS significa partecipare al cambiamento!\n\nSIG è un'azienda di divulgazione che serve le persone, le imprese e le autorità pubbliche di Ginevra. Fornisce una vasta gamma di servizi nella distribuzione di energia, acqua e recupero rifiuti. Come braccio industriale dello Stato di Ginevra, si impegna ad un'ambiziosa transizione ecologica.\n\nNel tentativo di promuovere l'uguaglianza tra donne e uomini e la diversità all'interno dei suoi team, la nostra istituzione incoraggia tutti i candidati, indipendentemente dal loro genere, origine o altre caratteristiche personali.\n\nNei settori in cui le donne sono attualmente sottorappresentate, le candidature femminili sono particolarmente incoraggiate.\n\nConcorrenza 8315\n\nTempo di pubblicazione\n\n8 gennaio 2027",
+        "en": "We're gonna do it together.\n\nThe tasks of GIS laboratories are to ensure continuous control of the quality of the production and distribution of drinking water and discharges from environmental activities carried out by GIS (waste water, waste recovery, etc.) in accordance with external and internal regulations and to participate actively in the optimization of industrial processes.\n\nAs an Analytical and Technical Manager – Laboratories, you guarantee the reliability, availability and performance of analytical equipment and associated applications, ensuring the quality of analytical results and continuous improvement of performance.\nYou lead the development, optimization and validation of analytical methods and advise on applications adapted to the needs of the laboratory. You also ensure the training and technical support of your employees.\nYou master the statistical use of the associated data and IT tools, analyze complex issues, interpret results and provide relevant information to guide technical and operational decisions.\nYour overall process vision allows you to ensure cross-monitoring of laboratory analytical data and operating data in order to detect and report possible anomalies and drifts.\nActively contribute to the laboratory's operational activities, field sampling, production analyses and organization of the water tasting panel.\nYou provide technical and administrative support to your management, particularly in the management of customer complaints, the monitoring of current analytical results and the coordination of orders necessary for the proper functioning of the laboratory.\n\nYour energy for a sustainable Geneva\n\nAs part of your function, you will be responsible for:\n\n• Conduct development, optimization and validation of analytical methods in accordance with regulatory and normative requirements;\n\n• Provide technical expertise in the resolution of non-compliant work and advise its hierarchy on the analytical orientations to be preferred;\n\n• Study and/or develop new methods of non-standardized measurement;\n\n• Ensure the maintenance of the analytical fleet, preventive and curative maintenance of equipment and performance monitoring;\n\n• To provide regular support for field sampling operations and routine analyses, and to contribute to the organisation of water gourders;\n\n• Participate in the validation of production results and ensure the replacement of the group leader in the monitoring of activities and coordination of sampling;\n\n• Ensure the handling and management of customer complaints;\n\n• Ensures communication and relations with internal/external stakeholders within its scope of responsibility;\n\n• Ensure that orders and purchases are made for the proper functioning of the laboratory.\n\n• Contribution to regulatory compliance and continuous improvement\n\n• Participate in the consolidation and finalization of the deliverables of its business line for internal and external stakeholders\n\n• Design and propose new formats for synthesis and restitution of results, incorporating visual and statistical representations to enhance performance and facilitate interpretation.\n\n• To be a force for proposals in regulatory and technical monitoring, by identifying developments and issues that could impact the laboratory's activities and by proposing ways of improving them.\n\n• Contribute to audits, participate in reviews and quality approaches\n\n• Training, support and skills development\n\n• Provide training and empowerment for labourers and apprentices\n\n• Perform technical analytical/informatics training to be up-to-date\n\n• Conduct internal GIS training to understand the business environment and technical operating processes directly related to laboratory activities\n\n• Data management and digitisation\n\n• Master the operation and continuous improvement of laboratory data management systems (LIMS, databases, decision-making tools and digital platforms).\n\n• Participate in digitization projects, development of performance indicators and optimization of information flows between laboratories, operators and business systems.\n\nYour personality and skills\n\nYour journey:\n\n• Graduate Master's degree (HES, EPF, University or equivalent) in the fields of analytical chemistry, food sciences or environmental sciences.\n\n• Confirmed experience in food and/or drinking water and/or environmental analysis with development/validation of analytical methods, including mass spectrometry (ICPMS, GCMS, LCMS).\n\n• Good control over quality, traceability and regulated environments, including ISO IEC 17025: 2018.\n\n• Good command of the German and English languages, an asset.\n\n• Experience in digital data management and/or computer programming, an asset.\n\n• Initiative and excellent communication capacity\n\n• Writing experience and good documentary mastery\n\n• Organizational sense, rigour and teamwork\n\n• Good control of computer tools\n\nThank you for applying in French.\n\nJoining GIS means participating in change!\n\nSIG is a public outreach company serving the people, businesses and public authorities of Geneva. It provides a wide range of services in the distribution of energy, water and waste recovery. As an industrial arm of the State of Geneva, it is committed to an ambitious ecological transition.\n\nIn an effort to promote equality between women and men and diversity within its teams, our institution encourages all candidates, regardless of their gender, origin or other personal characteristics.\n\nIn areas where women are currently underrepresented, female candidates are particularly encouraged.\n\nCompetition No 8315\n\nPosting time\n\n8 January 2027",
+        "de": "Wir werden es zusammen machen.\n\nDie Aufgaben der GIS-Laboratorien bestehen darin, die kontinuierliche Kontrolle der Qualität der Gewinnung und Verteilung von Trinkwasser und Ableitungen aus den von GIS durchgeführten Umweltaktivitäten (Abwasser, Abfallrückgewinnung usw.) gemäß den externen und internen Vorschriften sicherzustellen und sich aktiv an der Optimierung industrieller Prozesse zu beteiligen.\n\nAls analytischer und technischer Manager - Laboratorien garantieren Sie die Zuverlässigkeit, Verfügbarkeit und Leistung von Analysegeräten und zugehörigen Anwendungen, um die Qualität der Analyseergebnisse und die kontinuierliche Verbesserung der Leistung zu gewährleisten.\nSie leiten die Entwicklung, Optimierung und Validierung von Analysemethoden und beraten zu Anwendungen, die an die Bedürfnisse des Labors angepasst sind. Sie stellen auch die Schulung und technische Unterstützung Ihrer Mitarbeiter sicher.\nSie beherrschen die statistische Nutzung der zugehörigen Daten und IT-Tools, analysieren komplexe Fragestellungen, interpretieren Ergebnisse und liefern relevante Informationen, um technische und operative Entscheidungen zu leiten.\nIhre gesamte Prozessvision ermöglicht es Ihnen, eine gegenseitige Überwachung von Laboranalysedaten und Betriebsdaten sicherzustellen, um mögliche Anomalien und Drifte zu erkennen und zu melden.\nAktiver Beitrag zu den operativen Aktivitäten des Labors, Feldproben, Produktionsanalysen und Organisation des Wasserverkostungspanels.\nSie leisten Ihrem Management technische und administrative Unterstützung, insbesondere bei der Verwaltung von Kundenbeschwerden, der Überwachung aktueller Analyseergebnisse und der Koordination von Aufträgen, die für das ordnungsgemäße Funktionieren des Labors erforderlich sind.\n\nIhre Energie für ein nachhaltiges Genf\n\nAls Teil Ihrer Funktion sind Sie verantwortlich für:\n\n• Entwicklung, Optimierung und Validierung von Analysemethoden in Übereinstimmung mit regulatorischen und normativen Anforderungen;\n\n• Bereitstellung von technischem Fachwissen bei der Lösung von nicht vorschriftsmäßigen Arbeiten und Beratung ihrer Hierarchie in Bezug auf die zu bevorzugenden analytischen Ausrichtungen;\n\n• Studieren und / oder entwickeln Sie neue Methoden der nicht standardisierten Messung;\n\n• Gewährleistung der Wartung der Analyseflotte, der präventiven und kurativen Wartung der Ausrüstung und der Leistungsüberwachung;\n\n• regelmäßige Unterstützung von Feldbeprobungen und Routineanalysen und Beitrag zur Organisation von Wassergürteln;\n\n• an der Validierung der Produktionsergebnisse teilnehmen und sicherstellen, dass der Gruppenleiter bei der Überwachung der Tätigkeiten und der Koordinierung der Probenahmen ersetzt wird;\n\n• Gewährleistung der Bearbeitung und Verwaltung von Kundenbeschwerden;\n\n• sichert die Kommunikation und die Beziehungen zu internen/externen Stakeholdern innerhalb ihres Verantwortungsbereichs;\n\n• Stellen Sie sicher, dass Bestellungen und Einkäufe für das ordnungsgemäße Funktionieren des Labors getätigt werden.\n\n• Beitrag zur Einhaltung gesetzlicher Vorschriften und zur kontinuierlichen Verbesserung\n\n• Beteiligen Sie sich an der Konsolidierung und Fertigstellung der Ergebnisse seines Geschäftsfeldes für interne und externe Stakeholder\n\n• Entwurf und Vorschlag neuer Formate für die Synthese und Restitution von Ergebnissen unter Einbeziehung visueller und statistischer Darstellungen, um die Leistung zu verbessern und die Interpretation zu erleichtern.\n\n• Eine Kraft für Vorschläge in der regulatorischen und technischen Überwachung zu sein, indem Entwicklungen und Probleme identifiziert werden, die sich auf die Aktivitäten des Labors auswirken könnten, und indem Möglichkeiten zu ihrer Verbesserung vorgeschlagen werden.\n\n• Beitrag zu Audits, Teilnahme an Reviews und Qualitätsansätzen\n\n• Ausbildung, Unterstützung und Kompetenzentwicklung\n\n• Ausbildung und Empowerment für Arbeiter und Auszubildende\n\n• Führen Sie technische Analyse- / Informatikschulungen durch, um auf dem neuesten Stand zu sein\n\n• Durchführung interner GIS-Schulungen zum Verständnis des Geschäftsumfelds und der technischen Betriebsprozesse, die in direktem Zusammenhang mit Laboraktivitäten stehen\n\n• Datenmanagement und Digitalisierung\n\n• Beherrschen Sie den Betrieb und die kontinuierliche Verbesserung von Labordatenmanagementsystemen (LIMS, Datenbanken, Entscheidungswerkzeuge und digitale Plattformen).\n\n• Beteiligen Sie sich an Digitalisierungsprojekten, der Entwicklung von Leistungsindikatoren und der Optimierung von Informationsflüssen zwischen Labors, Betreibern und Geschäftssystemen.\n\nIhre Persönlichkeit und Fähigkeiten\n\nIhre Reise:\n\n• Graduate Master-Abschluss (HES, EPF, Universität oder gleichwertig) in den Bereichen der analytischen Chemie, Lebensmittelwissenschaften oder Umweltwissenschaften.\n\n• Bestätigte Erfahrung in der Lebensmittel- und/oder Trinkwasser- und/oder Umweltanalyse mit Entwicklung/Validierung von Analysemethoden, einschließlich Massenspektrometrie (ICPMS, GCMS, LCMS).\n\n• Gute Kontrolle über Qualität, Rückverfolgbarkeit und regulierte Umgebungen, einschließlich ISO IEC 17025: 2018.\n\n• Gute Beherrschung der deutschen und englischen Sprachen, eine Bereicherung.\n\n• Erfahrung in der digitalen Datenverwaltung und / oder Computerprogrammierung, ein Asset.\n\n• Initiative und ausgezeichnete Kommunikationsfähigkeit\n\n• Schreiberfahrung und gute dokumentarische Meisterschaft\n\n• Organisatorischer Sinn, Strenge und Teamwork\n\n• Gute Kontrolle von Computer-Tools\n\nVielen Dank für Ihre Bewerbung auf Französisch.\n\nGIS beizutreten bedeutet, am Wandel teilzunehmen!\n\nSIG ist ein öffentliches Outreach-Unternehmen, das den Menschen, Unternehmen und Behörden von Genf dient. Es bietet eine breite Palette von Dienstleistungen in der Verteilung von Energie, Wasser und Abfallrückgewinnung. Als industrieller Arm des Staates Genf setzt sie sich für einen ambitionierten ökologischen Wandel ein.\n\nIn dem Bestreben, die Gleichstellung von Frauen und Männern und die Vielfalt innerhalb unserer Teams zu fördern, fördert unsere Institution alle Kandidaten, unabhängig von ihrem Geschlecht, ihrer Herkunft oder anderen persönlichen Merkmalen.\n\nIn Bereichen, in denen Frauen derzeit unterrepräsentiert sind, werden weibliche Kandidaten besonders ermutigt.\n\nWettbewerb Nr. 8315\n\nPostzeit\n\n8. Januar 2027",
+        "fr": "Nous allons réaliser ensemble\n\nLes laboratoires de SIG ont pour missions de garantir le contrôle continu de la qualité de la production et de la distribution de l’eau potable et des rejets des activités à caractère environnemental assurées par SIG (eaux usées, valorisation des déchets, etc.) conformément aux règlementations externes et internes et participer activement à l’optimisation des processus industriels.\n\nEn tant que Responsable analytique et technique – Laboratoires, vous garantissez la fiabilité, la disponibilité et la performance des équipements analytiques et des applications associées et veillez ainsi à la qualité des résultats analytiques et à l’amélioration continue des performances.\nVous menez le développement, l’optimisation et à la validation des méthodes analytiques et conseiller des applications adaptées aux besoins du laboratoire. Vous assurez également la formation et l’accompagnement technique de vos collaborateurs.\nVous maîtrisez l’exploitation statistique des données et des outils informatiques associés, vous analysez des problématiques complexes, interprétez les résultats et fournissez des informations pertinentes pour orienter les décisions techniques et opérationnelles.\nVotre vision globale des processus vous permet d’assurer une surveillance croisée des données analytiques du laboratoire et des données d’exploitation afin de détecter et de signaler les anomalies et les dérives éventuelles.\nVous contribuer activement aux activités opérationnelles du laboratoire, prélèvements sur le terrain, analyses de production et organisation du panel de dégustation d’eau.\nVous apportez un soutien technique et administratif à votre direction, notamment dans la gestion des réclamations clients, le suivi des résultats analytiques courants et la coordination des commandes nécessaires au bon fonctionnement du laboratoire.\n\nVotre énergie au service d’une Genève durable\n\nDans le cadre de votre fonction, vous serez notamment en charge de :\n\n• Mener des développements, optimisations et validations de méthodes analytiques, conformément aux exigences réglementaires et normatives ;\n\n• Apporter une expertise technique dans la résolution des travaux non conformes et conseiller sa hiérarchie sur les orientations analytiques à privilégier ;\n\n• Etudier et/ou élaborer de nouvelles méthodes de mesures non standardisées ;\n\n• Assurer le maintien opérationnel du parc analytique, entretien préventif et curatif des équipements et suivi des performances ;\n\n• Apporter un support périodique aux opérations de prélèvements sur le terrain et aux analyses courantes, contribuer à l’organisation des gouteurs d’eau ;\n\n• Participer à la validation des résultats de production et assurer la suppléance du responsable de groupe dans le suivi des activités et la coordination des prélèvements ;\n\n• Assurer la prise en charge et la gestion des réclamations clients ;\n\n• Assure la communication et les relations avec les parties prenantes internes/externe dans son périmètre de responsabilité ;\n\n• Assurer la réalisation des commandes et des achats nécessaires au bon fonctionnement du laboratoire.\n\n• Contribution à la conformité réglementaire et à l’amélioration continue\n\n• Participer à la consolidation et à la finalisation des livrables de son secteur d'activité destinés aux parties prenantes internes et externes\n\n• Concevoir et proposer de nouveaux formats de synthèse et de restitution des résultats, intégrant des représentations visuelles et statistiques permettant de valoriser les performances et de faciliter leur interprétation.\n\n• Être force de proposition dans la veille réglementaire et technique, en identifiant les évolutions et les enjeux susceptibles d’impacter les activités du laboratoire et en proposant des pistes d’amélioration\n\n• Contribuer à la réalisation des audits, participer aux revues et aux démarches qualité\n\n• Formation, accompagnement et développement de compétence\n\n• Assurer la formation et les habilitations des laborantins et apprentis\n\n• Réaliser des formations techniques analytiques /informatiques pour être à jour\n\n• Réaliser les formations interne SIG pour comprendre l’environnement de l’entreprise et les processus techniques d’exploitation directement liés aux activités des laboratoires\n\n• Gestion et digitalisation des données\n\n• Maîtriser l'exploitation et l'amélioration continue des systèmes de gestion des données du laboratoire (LIMS, bases de données, outils décisionnels et plateformes numériques).\n\n• Participer aux projets de digitalisation, au développement d'indicateurs de performance et à l'optimisation des flux d'information entre les laboratoires, les exploitants et les systèmes métiers.\n\nVotre personnalité et vos compétences\n\nVotre parcours :\n\n• Formation supérieure niveau Master (HES, EPF, Université ou équivalent) dans les domaines de la chimie analytique, des sciences alimentaires ou des sciences de l'environnement.\n\n• Expérience confirmée en analyses alimentaires et/ou eau potable et/ou environnementales avec développement/validation de méthodes analytiques, notamment en spectrométrie de masse (ICPMS, GCMS, LCMS).\n\n• Bonne maîtrise des contraintes liées à la qualité, à la traçabilité et aux environnements réglementés, notamment ISO CEI 17025 : 2018.\n\n• Bonne maîtrise des langues allemande et anglaise, un atout.\n\n• Expérience dans la gestion de données digitales et ou programmation informatique, un atout.\n\n• Esprit d’initiative et excellente capacité de communication\n\n• Aisance rédactionnelle et bonne maîtrise documentaire\n\n• Sens de l’organisation, rigueur et esprit d’équipe\n\n• Bonne maîtrise des outils informatiques\n\nMerci de nous adresser une candidature en français.\n\nRejoindre SIG, c’est participer au changement !\n\nSIG est une entreprise publique de proximité au service de la population, des entreprises et des collectivités publiques genevoises. Elle fournit un large panel de prestations dans la distribution des énergies, de l’eau et de la valorisation des déchets. Elle s'engage, en tant que bras industriel de l'Etat de Genève, en faveur d'une transition écologique ambitieuse.\n\nSoucieuse de promouvoir l’égalité entre femmes et hommes ainsi que la diversité au sein de ses équipes, notre institution encourage les candidatures de toutes et tous, indépendamment de leur genre, de leur origine ou de toute autre caractéristique personnelle.\n\nDans les domaines où les femmes sont actuellement sous-représentées, les candidatures féminines sont particulièrement encouragées.\n\nMise au concours n° 8315\n\nDélai de postulation\n\n8 janvier 2027"
+      },
+      "needsRetranslation": false,
+      "url": "https://jobs.sig-ge.ch/job/Responsable-analytique-et-technique-Laboratoires/1467854033/",
+      "applyUrl": "https://jobs.sig-ge.ch/talentcommunity/apply/1467854033/?locale=fr_FR",
+      "location": "Genève",
+      "canton": "GE",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "category": "Amministrazione Pubblica",
+      "sector": "Amministrazione Pubblica",
+      "experienceLevel": "senior",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "locationOrigin": "ad",
+      "previousSlugs": [
+        "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
+        ],
+        "en": [
+          "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
+        ],
+        "de": [
+          "responsable-analytique-et-technique-laboratoires-sig-geneve-geneve-bf84424a"
+        ]
+      },
+      "firstSeenAt": "2026-12-28T21:14:22.270Z",
+      "salaryMin": 67000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Genève",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T09:14:22.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -979,7 +979,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:11.524Z",
+      "crawledAt": "2026-12-30T09:14:21.666Z",
       "title": "Responsable prévisions volumes",
       "titleByLocale": {
         "it": "Responsabile dei volumi di previsione",
@@ -1017,6 +1017,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "responsable-previsions-volumes-sig-geneve-geneve-850d986f"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-previsions-volumes-sig-geneve-geneve-850d986f"
@@ -1028,9 +1031,6 @@
           "responsable-previsions-volumes-sig-geneve-geneve-850d986f"
         ]
       },
-      "previousSlugs": [
-        "responsable-previsions-volumes-sig-geneve-geneve-850d986f"
-      ],
       "firstSeenAt": "2026-12-28T21:14:19.310Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -1047,7 +1047,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:14:11.524Z",
+      "validThrough": "2027-03-22T09:14:21.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1066,7 +1066,7 @@
       "companyDomain": "sig-ge.ch",
       "source": "Services Industriels de Genève (jobs.sig-ge.ch)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T09:14:10.638Z",
+      "crawledAt": "2026-12-30T09:14:20.711Z",
       "title": "Responsable de groupe - Comptage",
       "titleByLocale": {
         "it": "Gestione del Gruppo Conteggio",
@@ -1104,6 +1104,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "responsable-de-groupe-comptage-sig-geneve-geneve-7b1e4cfb"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-de-groupe-comptage-sig-geneve-geneve-7b1e4cfb"
@@ -1115,9 +1118,6 @@
           "responsable-de-groupe-comptage-sig-geneve-geneve-7b1e4cfb"
         ]
       },
-      "previousSlugs": [
-        "responsable-de-groupe-comptage-sig-geneve-geneve-7b1e4cfb"
-      ],
       "firstSeenAt": "2026-12-28T21:14:18.392Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -1134,7 +1134,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:14:10.638Z",
+      "validThrough": "2027-03-22T09:14:20.711Z",
       "validThroughSource": "last-observed-window"
     }
   ]

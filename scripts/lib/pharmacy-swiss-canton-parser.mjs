@@ -81,6 +81,7 @@ const SOLOTHURN_IDENTITIES = Object.freeze({
   'DROGERIE APOTHEKE HAGENDORF': { id: 'so-olten-dropa-drogerie-apotheke-haegendorf', name: 'DROPA Drogerie Apotheke Hägendorf', city: 'Hägendorf', postalCode: '4614' },
   'HAMMER-APOTHEKE': { id: 'so-olten-hammer-apotheke', name: 'Hammer-Apotheke', city: 'Olten', postalCode: '4600' },
   'JURA APOTHEKE EICHENBERGER': { id: 'so-olten-jura-apotheke-eichenberger', name: 'Jura Apotheke Eichenberger', city: 'Dulliken', postalCode: '4657' },
+  'APOTHEKE SANTE SALIPARK': { id: 'so-olten-apotheke-sante-saelipark', name: 'Apotheke Santé Sälipark', city: 'Olten', postalCode: '4600' },
   'SANER APOTHEKE OLTEN BIFANG': { id: 'so-olten-saner-apotheke-olten-bifang', name: 'Saner Apotheke Olten Bifang', city: 'Olten', postalCode: '4600' },
   'AMAVITA BIBERIST': { id: 'so-solothurn-amavita-biberist', name: 'Amavita Biberist', city: 'Biberist', postalCode: '4562' },
   'AMAVITA DERENDINGEN': { id: 'so-solothurn-amavita-derendingen', name: 'Amavita Derendingen', city: 'Derendingen', postalCode: '4552' },

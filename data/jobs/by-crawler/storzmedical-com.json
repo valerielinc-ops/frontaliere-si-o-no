@@ -1,7 +1,7 @@
 {
   "crawlerKey": "storzmedical-com",
-  "assembledAt": "2026-12-29T10:36:15.610Z",
-  "runId": "179853486729975581",
+  "assembledAt": "2026-12-30T10:37:40.027Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "storzmedical-com-6f606fa307e3",
@@ -34,7 +34,7 @@
       "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera",
       "source": "Storz Medical AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T10:36:11.410Z",
+      "crawledAt": "2026-12-30T10:37:36.769Z",
       "addressLocality": "Tägerwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -117,7 +117,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:36:11.410Z",
+      "validThrough": "2027-01-29T10:37:36.769Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T10:50:39.262Z"
     }

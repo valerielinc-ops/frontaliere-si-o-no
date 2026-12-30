@@ -24,6 +24,8 @@ import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { EXTERNALLY_SERVED_SECTIONS } from '../scripts/lib/externally-served-paths.mjs';
+
 const read = (p: string) => readFileSync(resolve(p), 'utf8');
 
 function sh(cmd: string, cwd?: string): string {
@@ -266,17 +268,14 @@ describe('rehydrate-section-shards.sh — structural invariants (issue #4881 def
     expect(warningLines.length).toBeGreaterThanOrEqual(2); // clone-failed + no-subtree cases, unchanged
   });
 
-  it('allows strict replay only for the two artifactless article sections', () => {
-    // These sections are intentionally emitted by the corpus publisher, not
-    // by the site build, so no same-run section tar can exist. Their clone
-    // fallback is explicitly recognized by rehydrate-provenance.sh and the
-    // coherence gate; every other section must remain fail-closed.
-    expect(script).toMatch(
-      /artifactless_article_section\(\)\s*\{[\s\S]*articolifrontaliere\|articolisvizzera\) return 0\s*;/,
-    );
-    expect(script).toContain(
-      'if [ "${AUDIT_REPLAY_FAIL_CLOSED:-}" = \'true\' ] && ! artifactless_article_section "$section"; then',
-    );
+  it('treats exactly the externally served sections as having nothing to rehydrate', () => {
+    // The audits exclude these URLs through externally-served-paths.mjs, the
+    // rehydrate skips them here: if the two lists drift, either a replay stops
+    // on a subtree nobody can fetch (#19102) or a missing one goes unnoticed.
+    const body = script.match(/^externally_served_section\(\) \{([\s\S]*?)^\}/m)?.[1] ?? '';
+    const listed = (body.match(/^\s*([a-z|]+)\) return 0/m)?.[1] ?? '').split('|').filter(Boolean);
+    expect(listed.sort()).toEqual([...EXTERNALLY_SERVED_SECTIONS].sort());
+    expect(script).toContain('if [ "${AUDIT_REPLAY_FAIL_CLOSED:-}" = \'true\' ]; then');
     expect(script).toContain('replay shard artifact unavailable for $section $loc');
   });
 
@@ -489,6 +488,32 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
       expect(rows.some((r) => r[1].startsWith('clone'))).toBe(false);
     } finally {
       delete process.env.REHYDRATE_PROVENANCE_FILE;
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  });
+
+  it('records an R2-served article section as external, without any download or clone', () => {
+    // #19102: the article shard repos no longer exist, so every replay ended
+    // with their subtrees unrecorded. A strict replay must still go through,
+    // and the other section must keep failing closed without its artifact.
+    const fx = buildFixture({ articolifrontaliere: 1, s1: 1 });
+    const prov = join(fx.root, 'provenance.tsv');
+    process.env.REHYDRATE_PROVENANCE_FILE = prov;
+    process.env.AUDIT_REPLAY_FAIL_CLOSED = 'true';
+    try {
+      const { status, output } = run(fx, ['articolifrontaliere', 's1']);
+      expect(status, output).toBe(0);
+      const rows = readFileSync(prov, 'utf8').trim().split('\n').map((l) => l.split('\t'));
+      expect(rows).toContainEqual(['sez-articolifrontaliere', 'external', 'corpus-r2']);
+      expect(rows).toContainEqual(['sez-s1', 'artifact', 'shard-batch-1-dist-it']);
+      expect(output).not.toContain('articolifrontaliere-it artifact absent');
+      expect(output).not.toContain('refusing current shard-main fallback');
+      expect(existsSync(join(fx.root, 'dist', 'sez-articolifrontaliere'))).toBe(false);
+      // The skipped reader released the batch, so the zip is gone at the end.
+      expect(listFiles(fx.runnerTemp).filter((f) => f.endsWith('batch.zip'))).toEqual([]);
+    } finally {
+      delete process.env.REHYDRATE_PROVENANCE_FILE;
+      delete process.env.AUDIT_REPLAY_FAIL_CLOSED;
       rmSync(fx.root, { recursive: true, force: true });
     }
   });

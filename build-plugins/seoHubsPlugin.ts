@@ -79,10 +79,10 @@ import { WriteCollector } from './batchWrite';
 import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, buildSectorHubPath, type SectorHubKey } from './jobSectorLanding';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { LOGO_IMG_ONERROR } from './shared/companyLogoResolver';
+import { COMPANY_LOGO_PLACEHOLDER } from '../services/logoService';
 import {
   resolveBrandLogoUrl,
   renderEntityCard,
-  ICON_BUILDING_SVG,
   STAT_TILE_ACCENT,
   STAT_TILE_SUCCESS,
   STAT_TILE_BASE,
@@ -98,7 +98,9 @@ import { readJobsData, cantonArchivePageCount, type CantonJobEntry } from './sha
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localeOfDistPath, shouldEmitLocale } from './shared/localeEmitFilter';
 import { cantonCompanyHubs } from './shared/cantonCompanyHubRegistry';
+import { ticinoDirectoryCompanies, townListLabel } from './shared/companyDirectory';
 import { topEmployersByAds, type RankedEmployer } from './shared/employerCounts';
+import { formatUpdatedDate } from './shared/humanDate';
 import { hasCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { renderCantonSeoProse, teleworkFacts, type CantonSeoLocale, type CantonSeoSlot } from './shared/cantonSeoProse';
 import { G_PERMIT_APPLICATION_TICINO } from '../services/crossBorderEmploymentFacts';
@@ -284,6 +286,17 @@ const HUB_KEY_TILE_LABELS: Record<HubLocale, Record<'jobs' | 'sectors' | 'compan
   de: { jobs: 'Archivierte Anzeigen', sectors: 'Kuratierte Branchen', companies: 'Indexierte Arbeitgeber', articles: 'Veröffentlichte Ratgeber' },
   fr: { jobs: 'Annonces archivées', sectors: 'Secteurs curés', companies: 'Employeurs indexés', articles: 'Guides publiés' },
 };
+
+/**
+ * Logo of a company row. Without one the row shows the placeholder file that
+ * `LOGO_IMG_ONERROR` falls back to: the same icon inline weighed more than all
+ * the text of the row.
+ */
+function companyLogoProps(logo: string | null | undefined): { logoUrl: string; logoAlt?: string; logoOnerror?: string } {
+  return logo
+    ? { logoUrl: logo, logoOnerror: LOGO_IMG_ONERROR }
+    : { logoUrl: COMPANY_LOGO_PLACEHOLDER, logoAlt: '' };
+}
 
 function jobsActiveLabel(locale: HubLocale, n: number): string {
   if (n === 1) {
@@ -567,7 +580,7 @@ export function buildHubFaqHtml(locale: HubLocale, hubKey: HubKeyName): string {
         ['Quante ore si lavorano a settimana in Ticino?',
          'L\'orario settimanale è scritto nel contratto di lavoro o nel contratto collettivo del settore. La legge fissa solo il massimo: 45 ore settimanali nell\'industria e per il personale d\'ufficio, 50 per la maggior parte degli altri lavoratori (art. 9 della legge sul lavoro). Il viaggio tra casa e lavoro non conta come tempo di lavoro: sommalo tu quando valuti un\'offerta, perché due ore di strada al giorno sono dieci ore in una settimana di cinque giorni.'],
         ['Quanto guadagna in media un frontaliere in Ticino?',
-         'Nel 2024 la mediana lorda mensile a tempo pieno in Ticino è di CHF 5.708, tredicesima compresa per un dodicesimo (rilevazione UST sulla struttura dei salari), e cambia molto per settore e funzione. Per il netto, secondo il calcolatore un nuovo frontaliere single senza figli entro 20 km, a 30 anni, con CHF 60.000 lordi l\'anno porta a casa circa CHF 40.100 e con CHF 80.000 circa CHF 49.300, dopo ritenuta cantonale, contributi e IRPEF. Usa il simulatore stipendio della home per il calcolo con il tuo Comune di residenza italiano e il tuo regime fiscale.'],
+         'Nel 2024 la mediana lorda mensile a tempo pieno in Ticino è di CHF 5.708, tredicesima compresa per un dodicesimo (rilevazione UST sulla struttura dei salari), e cambia molto per settore e funzione. Per il netto, secondo il calcolatore (franco a 1,08 euro) un nuovo frontaliere single senza figli entro 20 km, a 30 anni, con CHF 60.000 lordi l\'anno porta a casa circa CHF 40.100 e con CHF 80.000 circa CHF 49.300, dopo ritenuta cantonale, contributi e IRPEF. Usa il simulatore stipendio della home per il calcolo con il tuo Comune di residenza italiano e il tuo regime fiscale.'],
         ['Conviene fare il frontaliere o cercare lavoro in Italia?',
          'La risposta dipende da tre fattori: (1) il lordo che ti offrono, (2) la distanza casa-lavoro, (3) i costi del pendolarismo (carburante, autostrada, parcheggio, manutenzione), che cambiano molto da percorso a percorso. Calcola il netto con i tuoi dati, togli i tuoi costi di viaggio e confronta il risultato con lo stipendio netto italiano. La pagina dedicata "Conviene fare il frontaliere?" propone una simulazione personalizzabile.'],
         ['Quali documenti servono per iniziare a lavorare in Ticino come frontaliere?',
@@ -617,7 +630,7 @@ export function buildHubFaqHtml(locale: HubLocale, hubKey: HubKeyName): string {
         ['How many hours a week do people work in Ticino?',
          'Weekly hours are set in the employment contract or in the sector\'s collective agreement. The law only sets the maximum: 45 hours a week in industry and for office staff, 50 for most other workers (art. 9 of the Employment Act). Travel between home and work does not count as working time: add it yourself when you weigh up an offer, because two hours on the road a day make ten hours in a five-day week.'],
         ['What is the average cross-border salary in Ticino?',
-         'In 2024 the full-time gross monthly median in Ticino is CHF 5,708, including one twelfth of the 13th salary (Federal Statistical Office earnings survey), and it varies widely by sector and position. For take-home pay, according to the calculator a single new cross-border worker without children living within 20 km, aged 30, keeps about CHF 40,100 a year out of CHF 60,000 gross and about CHF 49,300 out of CHF 80,000, after contributions, withholding tax and Italian IRPEF. Use the salary simulator on the homepage with your Italian comune of residence and your tax regime.'],
+         'In 2024 the full-time gross monthly median in Ticino is CHF 5,708, including one twelfth of the 13th salary (Federal Statistical Office earnings survey), and it varies widely by sector and position. For take-home pay, according to the calculator (franc at 1.08 euros) a single new cross-border worker without children living within 20 km, aged 30, keeps about CHF 40,100 a year out of CHF 60,000 gross and about CHF 49,300 out of CHF 80,000, after contributions, withholding tax and Italian IRPEF. Use the salary simulator on the homepage with your Italian comune of residence and your tax regime.'],
         ['Is it worth being a cross-border worker versus working in Italy?',
          'The answer depends on three things: (1) the gross salary on offer, (2) the distance from home to work, (3) commuting costs (fuel, motorway, parking, maintenance), which vary widely by route. Work out net pay with your own data, subtract your travel costs and compare the result with an Italian net salary. The page "Is it worth being a cross-border worker?" offers a customisable simulation.'],
         ['What documents are required to start working in Ticino as a cross-border worker?',
@@ -667,7 +680,7 @@ export function buildHubFaqHtml(locale: HubLocale, hubKey: HubKeyName): string {
         ['Wie viele Stunden pro Woche arbeitet man im Tessin?',
          'Die Wochenarbeitszeit steht im Arbeitsvertrag oder im Gesamtarbeitsvertrag der Branche. Das Gesetz legt nur das Maximum fest: 45 Stunden pro Woche in der Industrie und für Büropersonal, 50 für die meisten übrigen Arbeitnehmenden (Art. 9 Arbeitsgesetz). Der Weg zwischen Wohnort und Arbeitsort zählt nicht als Arbeitszeit: Rechnen Sie ihn selbst dazu, wenn Sie ein Angebot prüfen, denn zwei Stunden Weg pro Tag sind in einer Fünftagewoche zehn Stunden.'],
         ['Wie hoch ist der durchschnittliche Lohn eines Grenzgängers im Tessin?',
-         '2024 beträgt der Bruttomedian pro Monat bei Vollzeit im Tessin CHF 5.708, inklusive eines Zwölftels des 13. Monatslohns (Lohnstrukturerhebung des Bundesamts für Statistik), mit grossen Unterschieden nach Branche und Stellung. Zum Netto: Laut Rechner bleiben einem ledigen neuen Grenzgänger ohne Kinder innert 20 km, 30 Jahre alt, von CHF 60.000 brutto im Jahr rund CHF 40.100 und von CHF 80.000 rund CHF 49.300, nach Beiträgen, Quellensteuer und italienischer IRPEF. Nutzen Sie den Lohnrechner auf der Startseite mit Ihrer italienischen Wohngemeinde und Ihrem Steuerregime.'],
+         '2024 beträgt der Bruttomedian pro Monat bei Vollzeit im Tessin CHF 5.708, inklusive eines Zwölftels des 13. Monatslohns (Lohnstrukturerhebung des Bundesamts für Statistik), mit grossen Unterschieden nach Branche und Stellung. Zum Netto: Laut Rechner (Franken zu 1,08 Euro) bleiben einem ledigen neuen Grenzgänger ohne Kinder innert 20 km, 30 Jahre alt, von CHF 60.000 brutto im Jahr rund CHF 40.100 und von CHF 80.000 rund CHF 49.300, nach Beiträgen, Quellensteuer und italienischer IRPEF. Nutzen Sie den Lohnrechner auf der Startseite mit Ihrer italienischen Wohngemeinde und Ihrem Steuerregime.'],
         ['Lohnt sich die Arbeit als Grenzgänger im Vergleich zu einer Stelle in Italien?',
          'Die Antwort hängt von drei Dingen ab: (1) dem angebotenen Bruttolohn, (2) der Distanz zwischen Wohnung und Arbeit, (3) den Pendelkosten (Treibstoff, Autobahn, Parkplatz, Unterhalt), die je nach Strecke stark variieren. Berechnen Sie den Nettolohn mit Ihren Daten, ziehen Sie Ihre Fahrtkosten ab und vergleichen Sie das Ergebnis mit einem italienischen Nettolohn. Die Seite "Lohnt es sich, Grenzgänger zu sein?" bietet eine anpassbare Simulation.'],
         ['Welche Dokumente werden benötigt, um im Tessin als Grenzgänger zu arbeiten?',
@@ -717,7 +730,7 @@ export function buildHubFaqHtml(locale: HubLocale, hubKey: HubKeyName): string {
         ['Combien d\'heures par semaine travaille-t-on au Tessin ?',
          'L\'horaire hebdomadaire figure dans le contrat de travail ou dans la convention collective de la branche. La loi ne fixe que le maximum : 45 heures par semaine dans l\'industrie et pour le personnel de bureau, 50 pour la plupart des autres travailleurs (art. 9 de la loi sur le travail). Le trajet entre le domicile et le travail ne compte pas comme temps de travail : ajoutez-le vous-même pour évaluer une offre, car deux heures de route par jour font dix heures sur une semaine de cinq jours.'],
         ['Quel est le salaire moyen d\'un frontalier au Tessin ?',
-         'En 2024, la médiane brute mensuelle à plein temps au Tessin est de CHF 5 708, un douzième du 13e salaire compris (enquête de l\'Office fédéral de la statistique sur la structure des salaires), avec de grands écarts selon la branche et la position. Pour le net, selon le calculateur un nouveau frontalier célibataire sans enfant habitant à moins de 20 km, âgé de 30 ans, conserve environ CHF 40 100 par an sur CHF 60 000 bruts et environ CHF 49 300 sur CHF 80 000, après cotisations, impôt à la source et IRPEF italien. Utilisez le simulateur de salaire de la page d\'accueil avec votre commune italienne de résidence et votre régime fiscal.'],
+         'En 2024, la médiane brute mensuelle à plein temps au Tessin est de CHF 5 708, un douzième du 13e salaire compris (enquête de l\'Office fédéral de la statistique sur la structure des salaires), avec de grands écarts selon la branche et la position. Pour le net, selon le calculateur (franc à 1,08 euro), un nouveau frontalier célibataire sans enfant habitant à moins de 20 km, âgé de 30 ans, conserve environ CHF 40 100 par an sur CHF 60 000 bruts et environ CHF 49 300 sur CHF 80 000, après cotisations, impôt à la source et IRPEF italien. Utilisez le simulateur de salaire de la page d\'accueil avec votre commune italienne de résidence et votre régime fiscal.'],
         ['Est-il avantageux d\'être frontalier plutôt que de travailler en Italie ?',
          'La réponse dépend de trois facteurs : (1) le salaire brut proposé, (2) la distance entre domicile et travail, (3) les frais de trajet (carburant, autoroute, stationnement, entretien), très variables selon l\'itinéraire. Calculez le net avec vos données, retirez vos frais de déplacement et comparez le résultat à un salaire net italien. La page « Est-il avantageux d\'être frontalier ? » propose une simulation personnalisable.'],
         ['Quels documents sont nécessaires pour commencer à travailler au Tessin comme frontalier ?',
@@ -1231,8 +1244,10 @@ interface BuildHtmlArgs {
     href: string;
     label: string;
     logo?: string | null;
-    /** Right-aligned subtitle for company items (active openings count). */
+    /** Active openings of a company item. */
     jobCount?: number;
+    /** Towns of those openings, already worded for the locale. */
+    towns?: string;
     /** Emoji prefix bubble for sector items (mirrors per-canton hubs). */
     emoji?: string;
     /** 1-line preview text for article items (truncated to ~140 chars). */
@@ -1425,13 +1440,11 @@ function buildHtml(args: BuildHtmlArgs): string {
             if (it.logo !== undefined) {
               const card = renderEntityCard({
                 href: it.href,
-                logoUrl: it.logo ?? undefined,
-                iconSvg: it.logo ? undefined : ICON_BUILDING_SVG,
-                logoOnerror: it.logo ? LOGO_IMG_ONERROR : undefined,
+                ...companyLogoProps(it.logo),
                 title: sanitizeJobTitleForDisplay(String(it.label ?? '')),
-                subtitle: it.jobCount ? jobsActiveLabel(locale, it.jobCount) : undefined,
-                metric: it.jobCount ? String(it.jobCount) : undefined,
-                metricTone: 'accent',
+                subtitle: it.jobCount
+                  ? [jobsActiveLabel(locale, it.jobCount), it.towns].filter(Boolean).join(' · ')
+                  : undefined,
               });
               return `<li>${card}</li>`;
             }
@@ -2235,7 +2248,7 @@ export function buildThinCantonHubHtml(args: {
       ).join('\n    ')
     : '';
   const pageSuffix = totalPages > 1 && page > 1
-    ? (locale === 'de' ? ` — Seite ${page}` : locale === 'fr' ? ` — Page ${page}` : ` — Pagina ${page}`)
+    ? (locale === 'de' ? ` — Seite ${page}` : locale === 'it' ? ` — Pagina ${page}` : ` — Page ${page}`)
     : '';
   const pageTitle = `${CANTON_HUB_LABELS[locale][hub]} ${cantonLabel}${pageSuffix} | Frontaliere`;
   const emittedPageTitle = finalizeJobBoardTitle(pageTitle);
@@ -2316,9 +2329,7 @@ export function buildThinCantonHubHtml(args: {
             if (hub === 'aziende') {
               const card = renderEntityCard({
                 href: it.href,
-                logoUrl: it.logo ?? undefined,
-                iconSvg: it.logo ? undefined : ICON_BUILDING_SVG,
-                logoOnerror: it.logo ? LOGO_IMG_ONERROR : undefined,
+                ...companyLogoProps(it.logo),
                 title: sanitizeJobTitleForDisplay(String(it.label ?? '')),
                 subtitle: it.sub != null ? stripLiteralMarkdown(it.sub) : it.sub,
                 metric: it.metric,
@@ -2748,6 +2759,11 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
         // build f3659686 it pointed 28 of Zurich's 100 links at noindex
         // bridges and 26 at pages that do not exist.
         const emittedHubs = cantonCompanyHubs(canton).slice(0, 100);
+        // The headline employer is the first of the list below it: the snapshot
+        // count is older, and the page would give two numbers for one company.
+        const listedTop = emittedHubs[0]
+          ? { name: emittedHubs[0].name, count: emittedHubs[0].jobs }
+          : topEmployer;
         const items = emittedHubs.length > 0 ? emittedHubs.map((hub) => ({
           href: `${sectionRoot}/${COMPANY_ROUTE_PREFIX[locale]}-${hub.slug}/`,
           label: hub.name,
@@ -2776,13 +2792,13 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
           statTiles: [
             { label: tileLabels.datori, value: employers.length.toLocaleString(locale), tone: 'accent' },
             { label: tileLabels.offerte, value: total.toLocaleString(locale), tone: 'success' },
-            { label: tileLabels.topDatore, value: topEmployerLabel, tone: 'base' },
+            { label: tileLabels.topDatore, value: listedTop ? `${listedTop.name} · ${listedTop.count}` : '—', tone: 'base' },
           ],
           cta: {
             href: sectionRoot + '/',
             label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen →`, fr: `Voir toutes les offres ${cantonPlacePhrase(cantonLabel, 'fr')} →` }[locale],
           },
-          advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, employers.length, topEmployer?.name ?? null, topEmployer?.count ?? 0),
+          advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, employers.length, listedTop?.name ?? null, listedTop?.count ?? 0),
         });
         qw(np.join(distDir, basePath.slice(1), 'index.html'), html);
         onPageEmitted();
@@ -3112,7 +3128,6 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
   const { slugs: jobSlugs, perLocale: jobPerLocale } = readJobSlugsMap(rootDir);
   const companySlugs = readCompanySlugs(fs, np, rootDir);
   const {
-    counts: jobCountBySlug,
     urlToKey: companyUrlToKey,
     cantonJobCounts,
     cantonJobs,
@@ -3123,6 +3138,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
   const activeJobsByLocale = readActiveJobCountsSnapshotByLocale(rootDir);
   const crawledLogos = readCrawledCompanyLogos(fs, np, rootDir);
   const autoSectorInventory = readAutoSectorHubInventory(rootDir);
+  const directoryCompanies = ticinoDirectoryCompanies(cantonJobs.get('TI') ?? []);
 
   const ensuredDirs = new Set<string>();
   function writeFile(canonicalPath: string, html: string): void {
@@ -3138,7 +3154,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       : HUB_SLUGS[locale].companiesAll
     );
 
-    let items: Array<{ href: string; label: string; logo?: string | null; jobCount?: number; emoji?: string; excerpt?: string }> = [];
+    let items: Array<{ href: string; label: string; logo?: string | null; jobCount?: number; towns?: string; emoji?: string; excerpt?: string }> = [];
     let pageSize = 100;
     let archiveInventoryTotal: number | undefined;
 
@@ -3199,7 +3215,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
         // (e.g. "bps-suisse"), while company URL slugs use the full name
         // (e.g. "bps-banca-popolare-di-sondrio-suisse"). The urlToKey reverse
         // map bridges this gap.
-        const key = companyUrlToKey.get(slug) ?? slug;
+        const listed = directoryCompanies.get(slug);
+        const key = listed?.logoKey ?? companyUrlToKey.get(slug) ?? slug;
         const href = `${sectionRoot}/${COMPANY_ROUTE_PREFIX[locale]}-${slug}/`;
         // known-company-slugs.json is deliberately monotonic so fixture builds
         // cannot shrink the production inventory. That means a slug may remain
@@ -3214,9 +3231,10 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
           ?? null) ?? null;
         items.push({
           href,
-          label: humanizeSlug(slug),
+          label: listed?.name ?? humanizeSlug(slug),
           logo: logoUrl,
-          jobCount: jobCountBySlug.get(key) ?? jobCountBySlug.get(slug),
+          jobCount: listed?.jobs,
+          towns: listed && townListLabel(locale, listed.towns),
         });
       }
     }
@@ -3413,7 +3431,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
         .map((j) => ({
           href: `/cerca-lavoro-ticino/${j.slug}/`,
           label: j.role || humanizeSlug(j.slug),
-          sub: j.city ? `${j.city} · ${j.postedAt ?? ''}` : (j.postedAt ?? undefined),
+          // Some sources give a full timestamp: print the day, in words.
+          sub: [j.city, formatUpdatedDate((j.postedAt ?? '').slice(0, 10), 'it')].filter(Boolean).join(' · ') || undefined,
         }));
 
       const [topEmp] = topEmployersByAds(recentJobs.map((j) => ({ company: j.employer, companyKey: j.employerKey })), 1);

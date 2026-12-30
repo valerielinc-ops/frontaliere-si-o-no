@@ -101,6 +101,15 @@ describe('validate-event-publication-data', () => {
     ]));
   });
 
+  it('rejects a public copy that lost events while the dataset is still one file', () => {
+    const values = validValues();
+    values.dataset.events.push({ ...event, id: 'source:2' });
+    values.dataset.totalEvents = 2;
+    expect(validateEventPublicationData(values)).toEqual([
+      expect.stringContaining('deve essere identico a data/events.json'),
+    ]);
+  });
+
   it('accepts a windowed public projection while retaining the complete internal population', () => {
     const values = validValues();
     const now = new Date();

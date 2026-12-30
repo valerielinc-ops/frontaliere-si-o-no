@@ -7,6 +7,13 @@ import { getAutologinPolicyConfig, getNewsletterSecrets } from '../functions/src
 import { handleSubscriptionManagement } from '../functions/src/newsletterSubscriptionManagement.js';
 import { resolveAutologinPolicy } from '../functions/src/lib/autologinCode.js';
 import { handleResumeAssistedApplicationPayment } from '../functions/src/assistedApplicationPaymentRecovery.js';
+import {
+  APPLICATION_CONCIERGE_CURRENCY,
+  APPLICATION_CONCIERGE_DURATION_DAYS,
+  APPLICATION_CONCIERGE_MAX_POSITIONS,
+  APPLICATION_CONCIERGE_PATHS,
+  APPLICATION_CONCIERGE_PRICE_EUR_CENTS,
+} from '../functions/src/applicationConciergeConstants.js';
 
 const auth = vi.hoisted(() => ({
   getUser: vi.fn(async (uid: string) => ({ uid, email: 'candidata@example.com' })),
@@ -365,6 +372,34 @@ describe('the «inviata» e-mail of an order that pays after the sending', () =>
   it('says nothing about money for an order paid at checkout', () => {
     const email = buildCustomerEmail('submitted', { ...sent(), paymentOption: undefined, paymentStatus: 'paid', amountTotal: 299 }, 'order-1', { nowMs: NOW });
     expect(email.text).not.toMatch(/addebit/);
+  });
+
+  it.each(LOCALES)('adds the after-send service link with the existing recipient session in %s', (locale) => {
+    const email = buildCustomerEmail('submitted', orderIn(locale, sent()), 'order-1', {
+      nowMs: NOW,
+      afterSendOffer: true,
+      autologin: { email: 'candidate@example.test', autologinCode: 'fixture-code' },
+    });
+    const serviceUrl = email.text.split('\n').find((line) => line.startsWith(`${locale === 'it' ? 'Scopri il servizio' : locale === 'en' ? 'Explore the service' : locale === 'de' ? 'Service ansehen' : 'Découvrir le service'}: `));
+    expect(serviceUrl).toBeTruthy();
+    const url = new URL(String(serviceUrl).split(': ').slice(1).join(': '));
+    expect(url.pathname).toBe(`${APPLICATION_CONCIERGE_PATHS[locale as keyof typeof APPLICATION_CONCIERGE_PATHS]}/`);
+    expect(url.search).toContain('fixture-code');
+    expect(email.text).toContain(String(APPLICATION_CONCIERGE_MAX_POSITIONS));
+    expect(email.text).toContain(String(APPLICATION_CONCIERGE_DURATION_DAYS));
+    const formatterLocale: Record<string, string> = { it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' };
+    expect(email.text).toContain(new Intl.NumberFormat(formatterLocale[locale] || 'it-IT', {
+      style: 'currency', currency: APPLICATION_CONCIERGE_CURRENCY.toUpperCase(),
+    }).format(APPLICATION_CONCIERGE_PRICE_EUR_CENTS / 100));
+  });
+
+  it('leaves the offer out when disabled, withdrawn, or sent through WhatsApp', () => {
+    const normal = buildCustomerEmail('submitted', sent(), 'order-1', { nowMs: NOW });
+    expect(normal.text).not.toContain('Scopri il servizio');
+    const whatsapp = buildCustomerEmail('submitted', sent({ submissionChannel: 'whatsapp' }), 'order-1', { nowMs: NOW, afterSendOffer: true });
+    expect(whatsapp.text).not.toContain('Scopri il servizio');
+    const withdrawn = buildCustomerEmail('withdrawn', sent({ submissionStatus: 'withdrawn' }), 'order-1', { nowMs: NOW, afterSendOffer: true });
+    expect(withdrawn.text).not.toContain('Scopri il servizio');
   });
 });
 

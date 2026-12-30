@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-29T11:14:47.101Z",
+  "generatedAt": "2026-12-30T11:13:28.381Z",
   "total": 1,
   "discovered": 93,
   "parsed": 86,
@@ -32,11 +32,19 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100002-63-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100150-5-1"
       },
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100013-29-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100021-44-1"
       },
       {
         "status": 200,
@@ -77,6 +85,10 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100073-6-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100067-5-1"
       },
       {
         "status": 200,
@@ -201,18 +213,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100005-133-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100010-19-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100172-7-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100172-8-1"
       }
     ],
     "listingTerminalStatus": 200,
@@ -229,17 +229,17 @@
   "detailRejected": 6,
   "listedUnpublishedCount": 2,
   "listedRetainedCount": 0,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 2,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 110969,
-  "avgDurationMs": 110969,
+  "durationMs": 109672,
+  "avgDurationMs": 109672,
   "durationHistory": [
-    110969
+    109672
   ],
   "newJobs": [
     {
@@ -254,7 +254,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100054-13-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T11:14:42.648Z",
+      "crawledAt": "2026-12-30T11:13:25.167Z",
       "addressLocality": "Region Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -268,8 +268,8 @@
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "1840-12-31",
-      "postedDate": "1840-12-31",
+      "datePosted": "2026-11-27",
+      "postedDate": "2026-11-27",
       "postingDateSource": "reported",
       "applyUrl": "https://absolut-liv.ch/jobs/2240-100054-13-1",
       "needsRetranslation": true,
@@ -277,7 +277,7 @@
       "salaryMax": 74800,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:14:42.648Z",
+      "validThrough": "2027-02-25T11:13:25.167Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T11:14:42.648Z",
       "_qualityScore": 89,
@@ -292,52 +292,51 @@
   "updatedJobs": [],
   "removedJobs": [
     {
-      "id": "absolut-liv-ch-b3f95d6de771",
+      "id": "absolut-liv-ch-05bafd2a3ea1",
       "slug": "gelernte-r-logistiker-in-cfc-nach-lehre-region-aarau-absolutliv-ag-region-aarau",
       "company": "absolutLIV AG",
       "companyKey": "absolut-liv-ch",
       "companyDomain": "absolut-liv.ch",
-      "title": "Gelernte*r Logistiker*in EFZ / nach Lehre / Region Aarau",
+      "title": "Persönlichkeit im Payroll, Region Aarau",
       "location": "Region Aarau",
       "canton": "AG",
-      "url": "https://absolut-liv.ch/jobs/2240-100005-114-1",
+      "url": "https://absolut-liv.ch/jobs/2240-100005-122-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:52:45.457Z",
+      "crawledAt": "2026-12-29T23:06:41.361Z",
       "addressLocality": "Region Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "5000",
+      "postalCode": "4600",
       "streetAddress": "Region Aarau",
-      "category": "Logistica",
+      "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-18",
-      "postedDate": "2026-11-18",
+      "datePosted": "2026-11-27",
+      "postedDate": "2026-11-27",
       "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100005-114-1",
-      "needsRetranslation": true,
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100005-122-1",
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:52:45.457Z",
+      "validThrough": "2027-02-25T23:06:41.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:54:19.673Z",
-      "_qualityScore": 91,
+      "firstSeenAt": "2026-12-29T23:06:41.361Z",
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 23,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
   "unchangedJobs": [],
-  "codeCommit": "6dffd6ea95d03e813e21f1bbddc3dabeda40f32f"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

@@ -11,9 +11,14 @@
 // drifting fails on its own side. When a change here is intentional,
 // re-record with `node host/tests/shell-contract-functions.test.mjs --record`
 // in the articles repo and commit the updated JSON in BOTH repos together.
-import { describe, it, expect } from 'vitest';
+import { afterAll, describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+
+// Same fixed clock as the fingerprint test: the golden records the copyright
+// year of the day it was taken.
+vi.hoisted(() => vi.setSystemTime(new Date('2026-12-15T12:00:00Z')));
+afterAll(() => vi.useRealTimers());
 
 async function probe() {
   const { contract: c } = await import('../build-plugins/articlesSiteShellBootstrap');

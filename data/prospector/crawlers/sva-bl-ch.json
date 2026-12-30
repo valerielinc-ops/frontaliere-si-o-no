@@ -1,0 +1,27 @@
+{
+  "companyKey": "sva-bl-ch",
+  "companyName": "Sozialversicherungsanstalt des Kantons Basel-Landschaft",
+  "companyHost": "sva-bl.ch",
+  "verifiedEmployerDomain": "sva-bl.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.sva-bl.ch/de/ueber-uns/stellen"
+  ],
+  "detailTemplate": "/de/ueber-uns/stellen/jobs-detail/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "Fachärzte / Fachärztinnen für Psychiatrie und Allg. Innere Medizin oder Arbeitsmedizin (80 - 100 %) mehr erfahren",
+    "Fachärzte / Fachärztinnen für Kinder-, Jugendpsychiatrie (80 - 100 %) mehr erfahren",
+    "Fachperson Sozialversicherung IV (80 - 100 %) mehr erfahren",
+    "Sachbearbeiter/in Krankheitskosten mit technischen und fachlichen Spezialaufgaben (80 - 100 %) mehr erfahren",
+    "Fachperson für die IV-Berufsberatung (80 - 100 %) mehr erfahren"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-30T14:08:29.311Z",
+  "candidateKey": "sozialversicherungsanstalt-des-kantons-basel-landschaft@binningen"
+}

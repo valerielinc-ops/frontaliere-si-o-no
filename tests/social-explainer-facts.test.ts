@@ -11,9 +11,11 @@ import {
   speakable,
   speakableCompany,
   speakableJobTitle,
+  speakLoneSeparators,
   speakPercentages,
   stripThousandsSeparators,
 } from '../scripts/lib/social-explainer-speech.mjs';
+import { toSpeech } from '../scripts/social-video/lib/speech-it.mjs';
 
 const SOURCE = [
   'Dal 1 gennaio 2026 chi lavora in Ticino con permesso G paga il 25% di imposta alla fonte su 65.000 CHF.',
@@ -164,6 +166,20 @@ describe('speech helpers', () => {
     expect(speakableJobTitle('Fachspezialist Finanz- und Rechnungswesen (m/w/d) 80-100%')).toBe("Fachspezialist Finanz und Rechnungswesen dall'80 al 100 per cento");
   });
 
+  it('gives a voice to a separator standing alone near the start of a title', () => {
+    // too early to be a cut («Autista»): the kit refused the video because «-» is shown and never pronounced
+    expect(speakableJobTitle('Autista - Magazziniere')).toBe('Autista, Magazziniere');
+    expect(speakableJobTitle('Cuoco – Pizzaiolo')).toBe('Cuoco, Pizzaiolo');
+    expect(speakLoneSeparators('dalle 8 - 12, sportello | cassa')).toBe('dalle 8 a 12, sportello, cassa');
+    expect(speakLoneSeparators('il permesso, – quello G – vale')).toBe('il permesso, quello G, vale');
+    // a hyphen inside a word is not a separator
+    expect(speakLoneSeparators('Finanz- und Rechnungswesen, back-office')).toBe('Finanz- und Rechnungswesen, back-office');
+    for (const title of ['Autista - Magazziniere', 'Cuoco | Pizzaiolo']) {
+      const { shownWords, tokens } = toSpeech(`Quinto: ${speakableJobTitle(title)}.`);
+      expect(shownWords.map((_, i) => tokens.some((t) => t.shownIndex === i))).not.toContain(false);
+    }
+  });
+
   it('never ends a cut title on a dangling word', () => {
     const spoken = speakableJobTitle("Concorso generale 2026 Aiuto cucina presso l'Ufficio della refezione e della distribuzione");
     expect(spoken).not.toMatch(/\b(e|di|della|presso)$/i);
@@ -179,6 +195,11 @@ describe('speech helpers', () => {
     expect(speakPercentages('Il 25%')).toBe('Il 25 per cento');
     expect(stripThousandsSeparators("1.250 e 12 500 e 1'250")).toBe('1250 e 12500 e 1250');
     expect(speakable('Dal 1.250 al 12 500 CHF, il 25% & più')).toBe('Dal 1250 al 12500 CHF, il 25 per cento e più');
+    // an employer or a place written with a dash: the kit refuses a shown word without a voice
+    const say = speakable('Terzo: infermiere, da Clinica Esempio - Sede Nord, a Lugano – Paradiso.');
+    expect(say).toBe('Terzo: infermiere, da Clinica Esempio, Sede Nord, a Lugano, Paradiso.');
+    const { shownWords, tokens } = toSpeech(say);
+    expect(new Set(tokens.map((token: { shownIndex: number }) => token.shownIndex)).size).toBe(shownWords.length);
   });
 });
 

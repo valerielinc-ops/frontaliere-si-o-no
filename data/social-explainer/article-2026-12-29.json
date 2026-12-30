@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-29",
+  "builtAt": "2026-12-30T16:35:19.837Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-29",
+    "kind": "article",
+    "day": "2026-12-29",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-svizzera/franco-cambi-2027/",
+    "sourceLabel": "frontaliereticino.ch · Franco forte nel 2027: dollaro atteso a 79 centesimi",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "Cambi 2027",
+          "title": "Il dollaro perde terreno nel 2027?"
+        },
+        "say": "Il dollaro perde terreno nel 2027?"
+      },
+      {
+        "type": "number",
+        "say": "Gli economisti interpellati da AWP stimano l’euro a 92 centesimi, praticamente sui livelli attuali.",
+        "show": {
+          "label": "Euro previsto",
+          "value": 92,
+          "unit": "cent."
+        }
+      },
+      {
+        "type": "document",
+        "say": "Il dollaro è stimato a 79 centesimi a fine 2027, contro gli 85-86 attuali.",
+        "show": {
+          "title": "Dollaro previsto",
+          "lines": [
+            "85-86 centesimi attuali",
+            "79 centesimi a fine 2027"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi: ti spiego come i tassi possono influenzare il franco. Salvalo per ritrovare queste previsioni.",
+        "show": {
+          "text": "Tassi e cambi, da salvare"
+        }
+      },
+      {
+        "type": "document",
+        "say": "Sono stime di economisti interpellati da AWP, non cambi già raggiunti.",
+        "show": {
+          "title": "Previsioni, non cambi raggiunti",
+          "lines": [
+            "Sondaggio tra economisti di diverse banche"
+          ]
+        }
+      },
+      {
+        "type": "compare",
+        "say": "L’euro è previsto a 92 centesimi; il dollaro a 79 a fine 2027.",
+        "show": {
+          "title": "Andamento previsto",
+          "left": {
+            "label": "Euro",
+            "value": 92,
+            "unit": "cent."
+          },
+          "right": {
+            "label": "Dollaro",
+            "value": 79,
+            "unit": "cent."
+          }
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Nel 2027, la BNS potrebbe alzare il tasso guida dallo 0% allo 0,5%.",
+        "show": {
+          "title": "Tasso guida atteso",
+          "items": [
+            "Attuale: 0%",
+            "Previsto nel 2027: 0,5%"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, euro a 92 centesimi e dollaro a 79 a fine 2027. Sono previsioni.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Euro",
+              "text": "92 centesimi, vicino ai livelli attuali"
+            },
+            {
+              "badge": "Dollaro",
+              "text": "79 centesimi a fine 2027"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi segue i cambi. Leggi l’articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Mandalo a chi segue i cambi",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Per il 2027, gli economisti prevedono l’euro a 92 centesimi e il dollaro a 79 a fine anno.",
+    "searchKeyword": "Il dollaro perde terreno nel 2027?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "hashtags": [
+      "#frontalieri",
+      "#Svizzera",
+      "#cambi"
+    ]
+  },
+  "ledgerItems": [
+    {
+      "id": "franco-cambi-2027",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/franco-cambi-2027/",
+      "views": 10
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11684025,
+    "sha256": "5083cb42698080d810e7bce80c239c63f1eff80ac4c50617184a351c483ccc5f",
+    "durationMs": 57466,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "question",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Il dollaro perde terreno nel 2027?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "theme": "collage",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "meaning": {
+    "calls": 9,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "card",
+        "text": "Il dollaro perde terreno nel 2027?",
+        "verdetto": "sostenuta",
+        "citazione": "Il dollaro, invece, dovrebbe perdere terreno: dagli 85-86 centesimi attuali passerebbe a 79 centesimi a fine 2027.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Gli economisti interpellati da AWP stimano l’euro a 92 centesimi, praticamente sui livelli attuali.",
+        "verdetto": "sostenuta",
+        "citazione": "Gli economisti prevedono che l’euro resti intorno ai 92 centesimi, vicino ai valori attuali.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "card",
+        "text": "Euro previsto: 92 cent.",
+        "verdetto": "sostenuta",
+        "citazione": "Per l’euro, il valore medio previsto è 92 centesimi, descritto come praticamente uguale ai livelli attuali.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Il dollaro è stimato a 79 centesimi a fine 2027, contro gli 85-86 attuali.",
+        "verdetto": "sostenuta",
+        "citazione": "Il dollaro, invece, dovrebbe perdere terreno: dagli 85-86 centesimi attuali passerebbe a 79 centesimi a fine 2027.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "card",
+        "text": "Dollaro previsto: 85-86 centesimi attuali 79 centesimi a fine 2027",
+        "verdetto": "sostenuta",
+        "citazione": "Il dollaro, invece, dovrebbe perdere terreno: dagli 85-86 centesimi attuali passerebbe a 79 centesimi a fine 2027.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 5,
+        "channel": "voce",
+        "text": "Sono stime di economisti interpellati da AWP, non cambi già raggiunti.",
+        "verdetto": "sostenuta",
+        "citazione": "Le quotazioni indicate per euro e dollaro restano stime degli economisti per il 2027, non valori già raggiunti.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 5,
+        "channel": "card",
+        "text": "Previsioni, non cambi raggiunti: Sondaggio tra economisti di diverse banche",
+        "verdetto": "sostenuta",
+        "citazione": "È la previsione emersa dal sondaggio condotto dall’agenzia di stampa economica e finanziaria AWP tra economisti di diverse banche",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 6,
+        "channel": "voce",
+        "text": "L’euro è previsto a 92 centesimi; il dollaro a 79 a fine 2027.",
+        "verdetto": "sostenuta",
+        "citazione": "Per l’euro, il valore medio previsto è 92 centesimi, descritto come praticamente uguale ai livelli attuali. Per il dollaro, il percorso indicato parte dagli 85-86 centesimi di oggi e arriva a 79 centesimi alla fine del 2027.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 6,
+        "channel": "card",
+        "text": "Andamento previsto: Euro 92 cent. contro Dollaro 79 cent.",
+        "verdetto": "sostenuta",
+        "citazione": "Le cifre riportate da AWP permettono di confrontare le attese per euro e dollaro usando la stessa unità, i centesimi.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Nel 2027, la BNS potrebbe alzare il tasso guida dallo 0% allo 0,5%.",
+        "verdetto": "sostenuta",
+        "citazione": "Le stime indicano che nel 2027 la BNS aumenterà il tasso guida dallo 0% allo 0,5%.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 7,
+        "channel": "card",
+        "text": "Attuale: 0%",
+        "verdetto": "sostenuta",
+        "citazione": "Tasso guida BNS attuale: 0%",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 7,
+        "channel": "card",
+        "text": "Previsto nel 2027: 0,5%",
+        "verdetto": "sostenuta",
+        "citazione": "Tasso guida BNS atteso: 0,5%",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 8,
+        "channel": "voce",
+        "text": "In breve, euro a 92 centesimi e dollaro a 79 a fine 2027.",
+        "verdetto": "sostenuta",
+        "citazione": "Le stime centrali del sondaggio indicano l’euro a 92 centesimi e il dollaro a 79 centesimi a fine 2027.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 8,
+        "channel": "card",
+        "text": "Euro: 92 centesimi, vicino ai livelli attuali",
+        "verdetto": "sostenuta",
+        "citazione": "Gli economisti prevedono che l’euro resti intorno ai 92 centesimi, vicino ai valori attuali.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 8,
+        "channel": "card",
+        "text": "Dollaro: 79 centesimi a fine 2027",
+        "verdetto": "sostenuta",
+        "citazione": "Il dollaro, invece, dovrebbe perdere terreno: dagli 85-86 centesimi attuali passerebbe a 79 centesimi a fine 2027.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "Il dollaro perde terreno nel 2027?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Il dollaro, invece, dovrebbe perdere terreno: dagli 85-86 centesimi attuali passerebbe a 79 centesimi a fine 2027.",
+        "concretezza": 2,
+        "posta": 0,
+        "sorpresa": 1,
+        "punti": 3
+      },
+      {
+        "g": 1,
+        "text": "Il franco sarà davvero più forte nel 2027?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Il franco svizzero dovrebbe restare forte nel 2027, ma il movimento atteso è più marcato rispetto al dollaro che nei confronti dell’euro.",
+        "concretezza": 1,
+        "posta": 0,
+        "sorpresa": 1,
+        "punti": 2
+      },
+      {
+        "g": 2,
+        "text": "Euro e dollaro avranno lo stesso andamento nel 2027?",
+        "verdetto": "non sostenuta",
+        "ok": false,
+        "citazione": "Il franco è atteso forte verso entrambe le valute, ma la previsione numerica segnala una discesa del dollaro e un euro sostanzialmente stabile attorno ai 92 centesimi.",
+        "concretezza": 2,
+        "posta": 0,
+        "sorpresa": 2,
+        "punti": 4
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 0,
+      "swapped": false
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "L’articolo presenta previsioni per il 2027, che al 30 dicembre 2026 è ancora futuro.",
+      "citazione": "L’orizzonte è in entrambi i casi il 2027"
+    },
+    "modelCalls": 9
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-29.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-29-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-29.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-29-0.jpg"
+    }
+  }
+}

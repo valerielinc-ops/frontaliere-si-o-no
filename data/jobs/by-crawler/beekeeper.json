@@ -1,7 +1,7 @@
 {
   "crawlerKey": "beekeeper",
-  "assembledAt": "2026-12-28T10:32:14.514Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-29T22:10:24.114Z",
+  "runId": "179857807029976301",
   "jobs": [
     {
       "id": "beekeeper-a3683cae1f28",
@@ -34,7 +34,7 @@
       "url": "https://job.lumapps.com/jobs/8935470-senior-product-manager-zurich",
       "source": "Beekeeper Dedicated Parser (LumApps/Teamtailor)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T10:32:11.122Z",
+      "crawledAt": "2026-12-29T22:10:21.143Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Herostrasse 12",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:32:11.122Z",
+      "validThrough": "2027-03-22T22:10:21.143Z",
       "validThroughSource": "last-observed-window"
     }
   ]

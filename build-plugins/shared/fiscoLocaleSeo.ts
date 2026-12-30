@@ -1,5 +1,6 @@
 /**
- * Localized SERP metadata for the Tax & Pension family.
+ * Localized SERP metadata for the Tax & Pension family and the salary
+ * calculator that feeds it.
  *
  * The Italian SEO registry is the source of the localized routes, but the
  * static emitter receives the Italian source path while rendering each
@@ -11,9 +12,12 @@
 import { WITHHOLDING_2027_COPY } from '../../services/fisco/officialWithholdingTaxTables';
 import { PENSION_PARAMETERS_YEAR } from '../../services/pensionParameters';
 
+import { getTicinoHolidaySeo } from './ticinoHolidaysEditorial';
+
 export type FiscoSeoLocale = 'en' | 'de' | 'fr';
 
 export type FiscoSeoSection =
+  | 'calcolatore'
   | 'fisco'
   | 'tax-return'
   | 'tax-return-italia'
@@ -33,10 +37,19 @@ export interface FiscoLocaleSeo {
   /** Title without the brand suffix; callers apply buildTitleWithBrand. */
   title: string;
   description: string;
+  /** Heading of the page, when it differs from the title. */
+  h1?: string;
 }
 
 const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLocaleSeo>> = {
   en: {
+    // The year is added by the callers (`withHeadlineYear`). The headings are the
+    // ones the SPA shows (`seoContent.calculatorIndex.title`).
+    calcolatore: {
+      title: 'Net Salary Calculator Switzerland',
+      description: 'Estimate your cross-border net pay in Switzerland: tax at source, AVS, LPP and Italian tax. The 10,000-euro exemption has legal requirements.',
+      h1: 'Net salary simulator for cross-border workers',
+    },
     withholdingRates2027: WITHHOLDING_2027_COPY.en,
     fisco: {
       title: 'Taxes & Pension for Cross-Border Workers',
@@ -58,10 +71,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       title: 'Tax Deadline Calendar 2026 and 2027',
       description: 'Cross-border workers\' tax deadlines for 2026 and 2027: tax at source, IRPEF, Form 730 and Redditi, AVS. With required documents and late penalties.',
     },
-    holidays: {
-      title: 'Ticino Public Holidays 2026',
-      description: 'Ticino public holidays 2026: official and optional dates, bridge days, Easter, Ascension, Corpus Christi; Italy comparison for cross-border workers.',
-    },
+    holidays: getTicinoHolidaySeo('en'),
     ristorni: {
       title: 'Swiss Tax Rebates for Italy',
       description: 'How the compensation (ristorni) paid to Italy works: 40% of the tax of old cross-border workers up to tax year 2033, with an estimate.',
@@ -92,6 +102,11 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
   },
   de: {
+    calcolatore: {
+      title: 'Nettolohn berechnen Schweiz',
+      description: 'Nettolohn als Grenzgänger berechnen: Quellensteuer, AHV, BVG und italienische Steuern. Der Freibetrag von 10.000 Euro hat Voraussetzungen.',
+      h1: 'Nettolohn-Simulator für Grenzgänger',
+    },
     withholdingRates2027: WITHHOLDING_2027_COPY.de,
     fisco: {
       title: 'Steuern & Vorsorge für Grenzgänger',
@@ -113,10 +128,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       title: 'Steuerterminkalender 2026 und 2027',
       description: 'Steuertermine der Grenzgänger 2026 und 2027: Quellensteuer, IRPEF, Formular 730 und Redditi, AHV. Mit nötigen Dokumenten und Strafen bei Verspätung.',
     },
-    holidays: {
-      title: 'Feiertage Tessin 2026',
-      description: 'Feiertage im Kanton Tessin für Grenzgänger: offizielle und fakultative Feiertage, Brückentage und Vergleich mit Italien.',
-    },
+    holidays: getTicinoHolidaySeo('de'),
     ristorni: {
       title: 'Steuerrückerstattungen für Italien',
       description: 'So funktioniert der Ausgleich (Ristorni) an Italien: 40 % der Steuer alter Grenzgänger bis zum Steuerjahr 2033, mit Schätzung.',
@@ -147,6 +159,11 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
   },
   fr: {
+    calcolatore: {
+      title: 'Calcul du salaire net en Suisse',
+      description: "Estimez votre salaire net de frontalier : impôt à la source, AVS, LPP et impôt italien. La franchise de 10 000 euros dépend des conditions légales.",
+      h1: 'Simulateur de salaire net pour frontaliers',
+    },
     withholdingRates2027: WITHHOLDING_2027_COPY.fr,
     fisco: {
       title: 'Impôts & Prévoyance pour Frontaliers',
@@ -158,7 +175,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return-italia': {
       title: 'Déclaration de revenus en Italie',
-      description: "Déclaration de revenus en Italie pour frontaliers : modèle 730 et Redditi PF, franchise de 10 000 euros, crédit d'impôt et échéances fiscales 2026.",
+      description: "Déclaration de revenus en Italie pour frontaliers : modèle 730 et Redditi PF, franchise de 10 000 euros, crédit d'impôt et échéances fiscales.",
     },
     'tax-return-svizzera': {
       title: 'Déclaration fiscale suisse',
@@ -168,10 +185,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       title: 'Échéances fiscales 2026 et 2027',
       description: 'Échéances fiscales des frontaliers en 2026 et 2027 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Documents requis et pénalités de retard.',
     },
-    holidays: {
-      title: 'Jours fériés du Tessin 2026',
-      description: 'Jours fériés du Tessin 2026 pour frontaliers : jours officiels et facultatifs, ponts, Pâques et comparaison avec les jours fériés italiens.',
-    },
+    holidays: getTicinoHolidaySeo('fr'),
     ristorni: {
       title: 'Rétrocessions fiscales aux communes',
       description: "La compensation (ristorni) versée à l'Italie : 40 % de l'impôt des anciens frontaliers jusqu'à l'année fiscale 2033, avec estimation.",
@@ -203,7 +217,87 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
   },
 };
 
+/**
+ * Headings of the pages. Where the H1 repeated the title word for word the
+ * static page told them apart with a label («(cross-border guide)»).
+ * The yearly pages write «2026» where the sentence wants the year: `withHeadlineYear`
+ * turns it into the current one, and appends it only where it is missing.
+ */
+const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, string>>> = {
+  fisco: {
+    en: 'Cross-border workers: tax and pension in 2026',
+    de: 'Grenzgänger: Steuern und Vorsorge 2026',
+    fr: 'Frontaliers : impôts et prévoyance en 2026',
+  },
+  'tax-return': {
+    en: 'How to file your tax return as a cross-border worker',
+    de: 'Steuererklärung als Grenzgänger: so geht es',
+    fr: 'Comment faire sa déclaration quand on est frontalier',
+  },
+  'tax-return-italia': {
+    en: 'Filing your tax return in Italy as a cross-border worker',
+    de: 'Die italienische Steuererklärung für Grenzgänger',
+    fr: 'La déclaration italienne des frontaliers',
+  },
+  'tax-return-svizzera': {
+    en: 'Filing a tax return in Switzerland as a cross-border worker',
+    de: 'Die Schweizer Steuererklärung für Grenzgänger',
+    fr: 'La déclaration suisse des frontaliers',
+  },
+  calendar: {
+    en: 'Tax deadlines 2026 and 2027 for cross-border workers',
+    de: 'Steuertermine 2026 und 2027 für Grenzgänger',
+    fr: 'Les échéances fiscales 2026 et 2027 des frontaliers',
+  },
+  holidays: {
+    en: 'Public holidays in Ticino',
+    de: 'Feiertage im Kanton Tessin',
+    fr: 'Les jours fériés au Tessin',
+  },
+  ristorni: {
+    en: 'Cross-border tax transfers to Italian municipalities in 2026',
+    de: 'Steuerausgleich 2026 an italienische Grenzgemeinden',
+    fr: 'Ristournes fiscales 2026 aux communes italiennes de frontière',
+  },
+  pension: {
+    en: 'Plan your pension as a cross-border worker',
+    de: 'Altersvorsorge für Grenzgänger planen',
+    fr: 'Préparer sa retraite de frontalier',
+  },
+  pillar3: {
+    en: 'Third pillar: simulate savings and tax effect',
+    de: 'Dritte Säule: Sparen und Steuereffekt simulieren',
+    fr: "Troisième pilier : simuler l'épargne et l'effet fiscal",
+  },
+  quiz: {
+    en: 'Quiz on the 2026 tax rules for cross-border workers',
+    de: 'Quiz zu den Steuerregeln 2026 für Grenzgänger',
+    fr: 'Quiz sur les règles fiscales 2026 des frontaliers',
+  },
+  taxCredit: {
+    en: 'Tax credit calculator 2026 for cross-border workers',
+    de: 'Steueranrechnung 2026 für Grenzgänger berechnen',
+    fr: "Calculateur 2026 du crédit d'impôt des frontaliers",
+  },
+  withholdingRates: {
+    en: 'Withholding tax in Ticino: official 2026 tables',
+    de: 'Quellensteuer im Tessin: offizielle Tabellen 2026',
+    fr: 'Impôt à la source au Tessin : barèmes officiels 2026',
+  },
+  withholdingRates2027: {
+    en: 'Withholding tax in Ticino: official 2027 tables',
+    de: 'Quellensteuer im Tessin: offizielle Tabellen 2027',
+    fr: 'Impôt à la source au Tessin : barèmes officiels 2027',
+  },
+  newFrontierTaxSim: {
+    en: 'Tax and net pay in 2026 for new cross-border workers',
+    de: 'Steuern und Nettolohn 2026 für neue Grenzgänger',
+    fr: 'Impôts et salaire net 2026 des nouveaux frontaliers',
+  },
+};
+
 const FISCO_SOURCE_PATH_TO_SECTION: Record<string, FiscoSeoSection> = {
+  '/calcola-stipendio/': 'calcolatore',
   '/tasse-e-pensione/': 'fisco',
   '/tasse-e-pensione/dichiarazione-redditi/': 'tax-return',
   '/tasse-e-pensione/dichiarazione-redditi-italia/': 'tax-return-italia',
@@ -222,7 +316,8 @@ const FISCO_SOURCE_PATH_TO_SECTION: Record<string, FiscoSeoSection> = {
 
 export function resolveFiscoLocaleSeo(section: string, locale: string): FiscoLocaleSeo | null {
   if (locale !== 'en' && locale !== 'de' && locale !== 'fr') return null;
-  return FISCO_LOCALE_SEO[locale][section as FiscoSeoSection] ?? null;
+  const seo = FISCO_LOCALE_SEO[locale][section as FiscoSeoSection];
+  return seo ? { h1: FISCO_LOCALE_H1[section as FiscoSeoSection]?.[locale], ...seo } : null;
 }
 
 export function resolveFiscoLocaleSeoByPath(sourcePath: string, locale: string): FiscoLocaleSeo | null {

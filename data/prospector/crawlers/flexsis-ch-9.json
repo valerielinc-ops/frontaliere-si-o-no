@@ -1,0 +1,23 @@
+{
+  "companyKey": "flexsis-ch-9",
+  "companyName": "Flexsis SA, Zweigniederlassung Wohlen (Aargau) (Flexsis AG, Zweigniederlassung Wohlen",
+  "companyHost": "flexsis.ch",
+  "verifiedEmployerDomain": "flexsis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.flexsis.ch/emploi/800212573-peintre-en-batiment-h-f-fr/"
+  ],
+  "detailTemplate": "/emploi/800212573-peintre-en-batiment-h-f-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Peintre en bâtiment "
+  ],
+  "canton": "GR",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-30T14:20:41.508Z",
+  "candidateKey": "flexsis-zweigniederlassung-wohlen-aargau-flexsis-zweigniederlassung-wohlen@wohlen-ag"
+}

@@ -683,6 +683,34 @@ describe('fix-untranslated-titles.mjs review of machine-translated Job-Room titl
     expect(fixer.titleReviewLocales({ ...scaffolder(), title: 'Maçon CFC', titleByLocale: { fr: 'Maçon CFC', it: 'Muratore AFC' } }, never)).toEqual([]);
   });
 
+  it('reads the Italian titles of the border cantons and the invented sentences of every crawler', async () => {
+    const fixer = await loadTitleFixer();
+    const never = () => false;
+    const carpenter = (over: Record<string, unknown> = {}) => ({
+      companyKey: 'opus-personal', canton: 'GR', sourceLang: 'de', title: 'Schreiner (m/w/d)',
+      titleByLocale: { de: 'Schreiner (m/w/d)', it: 'Carpenter (m/f/d)', en: 'Carpenter (m/f/d)', fr: 'Menuisier (h/f/d)' }, ...over,
+    });
+    expect(fixer.titleReviewLocales(carpenter(), never)).toEqual(['it']);
+    expect(fixer.titleReviewLocales(carpenter({ canton: 'ZH' }), never)).toEqual([]);
+    expect(fixer.titleReviewLocales(carpenter({ canton: 'TI' }), never)).toEqual(['it', 'en', 'fr']);
+    // A copy of the source title belongs to the detectors, not to the review.
+    expect(fixer.titleReviewLocales(carpenter({ titleByLocale: { de: 'Schreiner (m/w/d)', it: 'Schreiner (m/w/d)' } }), never)).toEqual([]);
+    expect(fixer.titleReviewLocales(carpenter({
+      canton: 'ZH',
+      titleByLocale: {
+        de: 'Schreiner (m/w/d)',
+        it: 'Falegname (m/f/d)',
+        en: 'The Commission has therefore decided to initiate proceedings under Article 93 (2) of the Treaty.',
+        fr: 'Les paragraphes suivants sont ajoutés:',
+      },
+    }), never)).toEqual(['en', 'fr']);
+    // A real commission in the title is not an invented sentence.
+    expect(fixer.titleReviewLocales(carpenter({
+      canton: 'BE', title: 'Fachrichter Steuerrekurskommission',
+      titleByLocale: { de: 'Fachrichter Steuerrekurskommission', it: 'Giudice della Commissione di ricorso fiscale', fr: 'Juge à la Commission des recours fiscaux' },
+    }), never)).toEqual([]);
+  });
+
   it('writes the Codex title once and does not ask again for the same text', async () => {
     const job = scaffolder();
     const title = 'Montatore di ponteggi AFC (M/F) al 100%';
@@ -728,6 +756,49 @@ describe('fix-untranslated-titles.mjs review of machine-translated Job-Room titl
     expect(calls).toEqual([]);
     expect(entry).toBeUndefined();
     expect(result).toMatchObject({ totalFixed: 0, totalFailed: 0, deadlineReached: false });
+  });
+
+  it('gives a copy of a reviewed ad the accepted title, without a request and without Codex budget', async () => {
+    const fixer = await loadTitleFixer();
+    const title = 'Montatore di ponteggi AFC (M/F) al 100%';
+    const reviewedAd = scaffolder();
+    reviewedAd.titleByLocale.it = title;
+    const accepted = fixer.collectAcceptedTitles(new Map(), reviewedAd, (locale: string) => locale === 'it');
+    expect([...accepted.values()]).toEqual([title]);
+
+    // Same ad, other spacing and capitals; and one no review has read yet.
+    const copy = { ...scaffolder(), id: 'seco-jobroom-2', title: 'ECHAFAUDEUR CFC  (H/F) à 100%' };
+    copy.titleByLocale.fr = copy.title;
+    const unread = { ...scaffolder(), id: 'seco-jobroom-3', title: 'Maçon A' };
+    unread.titleByLocale.fr = unread.title;
+    const slot = (job: ReturnType<typeof scaffolder>, jobIdx: number) => {
+      const textKey = fixer.titleTranslationMemoKey(job.title, 'fr', 'it');
+      return { file: 'seco-jobroom.json', jobIdx, locale: 'it', key: job.id, reason: fixer.TITLE_REVIEW_REASON, attempts: 0, firstSeenAt: '', textKey, reusable: accepted.has(textKey) };
+    };
+    const calls: string[] = [];
+    const state = { version: 1, attempts: {} as Record<string, any> };
+    const result = await fixer.runTitleFixCandidatePool({
+      candidates: fixer.orderTitleFixCandidates([slot(unread, 1), slot(copy, 0)]),
+      sliceCache: new Map([['seco-jobroom.json', { jobs: [copy, unread] }]]),
+      attemptState: state,
+      acceptedTitles: accepted,
+      getCodexTierStats: () => ({ lanePresent: true, calls: 20, maxCalls: 20, spentMs: 0, maxMs: 100_000 }),
+      translate: async ({ text }: any) => { calls.push(text); return 'x'; },
+    });
+    expect(calls).toEqual([]);
+    expect(result).toMatchObject({ totalFixed: 1, totalReviewed: 1, totalFailed: 0 });
+    expect(copy.titleByLocale.it).toBe(title);
+    expect(fixer.isTitleReviewed(state.attempts['seco-jobroom-2'], copy.title, title)).toBe(true);
+    expect(unread.titleByLocale.it).toBe('100% CFC (M/F) truffatore');
+  });
+
+  it('caps the texts asked to Codex, not the slots that share one', async () => {
+    const fixer = await loadTitleFixer();
+    const slot = (jobIdx: number, textKey: string, reusable = false) =>
+      ({ file: 'pemsa.json', jobIdx, locale: 'de', key: `${jobIdx}`, reason: fixer.TITLE_REVIEW_REASON, attempts: 0, firstSeenAt: '2026-12-28T00:00:00Z', textKey, reusable });
+    const queue = [slot(1, 'idraulico'), slot(2, 'elettricista'), slot(3, 'saldatore'), slot(4, 'idraulico'), slot(5, 'muratore', true), slot(6, 'elettricista')];
+    expect(fixer.orderTitleFixCandidates(queue, 2).map(({ key }: any) => key)).toEqual(['5', '1', '2', '4', '6']);
+    expect(fixer.orderTitleFixCandidates(queue, 0)).toEqual([]);
   });
 
   it('keeps every repair ahead of the reviews and caps only the reviews', async () => {

@@ -5,6 +5,8 @@ import {
   projectAstraCrossingNotices,
   projectAstraRoadNotices,
 } from '../scripts/lib/astra-situations.mjs';
+import { renderChiassoRoadEventsBody } from '../services/chiassoRoadEventsPanel';
+import { renderGottardoRoadEventsBody } from '../services/gottardoRoadEventsPanel';
 
 const now = Date.now();
 const iso = (offset = 0) => new Date(now + offset).toISOString();
@@ -80,6 +82,55 @@ describe('ASTRA DATEX II offline replay', () => {
       { road: 'A13', cantons: ['GR'], situationId: 'a13-san-bernardino' },
       { road: 'A2', cantons: ['TI', 'UR'], situationId: 'a2-corridor' },
     ]);
+  });
+
+  it('publishes the notice from its road onwards, as the site panels read it', () => {
+    const works = 'Approvato: A2 Chiasso -&gt; S. Gottardo tra Svincolo autostradale Mendrisio E Svincolo autostradale Melide Situazione: problemi di traffico cantiere, lunghezza [km] 1.45 Limitazione del traffico: corsie strette';
+    const long = `${works} Aggiunta 1: ${'limite temporaneo larghezza '.repeat(5)}`;
+    const { state } = full([
+      situation('works', record('1', { title: works })),
+      situation('long', record('2', { title: long })),
+    ].join(''));
+    const events = projectAstraRoadNotices(state, { now });
+
+    expect(events).toHaveLength(2);
+    for (const { title, titleByLocale } of events) {
+      expect(title).toMatch(/^A2 Chiasso -> S\. Gottardo tra /u);
+      expect(titleByLocale.it).toBe(title);
+      expect(title).toMatch(/strette$|larghezza$|temporaneo$|limite$/u);
+    }
+    // The stored state keeps the source text: it is compared pull by pull.
+    expect(state?.situations[0].situation.records[0].title).toMatch(/^Approvato: /u);
+
+    const payload = { schemaVersion: 1, status: 'fresh', fetchedAt: iso(), events };
+    const chiasso = renderChiassoRoadEventsBody(payload, 'it', now);
+    expect(chiasso).toContain('tra svincolo Mendrisio e svincolo Melide: cantiere, possibili disagi (1.5 km)');
+    expect(chiasso).toContain('L’USTRA non segnala code');
+    const gottardo = renderGottardoRoadEventsBody(payload, 'it', now);
+    expect(gottardo).toContain('<strong>Direzione nord</strong>, tra svincolo Mendrisio');
+    expect(gottardo).not.toContain('non leggibile');
+  });
+
+  it('leaves out works that the text announces for later, in Swiss time', () => {
+    const at = Date.parse('2026-12-29T22:30:00Z'); // 23:30 in Zurich
+    const notice = (duration: string) => {
+      const { state } = full(situation('works', record('1', {
+        title: `Freigegeben: A2 Luzern -&gt; Gotthard Anschluss Stansstad Sachlage: Verkehrsbehinderung Baustelle ${duration}`, end: 400 * 86_400_000,
+      })));
+      return projectAstraRoadNotices({
+        ...state, situations: state!.situations.map((entry) => ({
+          ...entry, situation: { ...entry.situation, records: entry.situation.records.map((item) => ({ ...item, validFrom: null, validTo: null })) },
+        })),
+      }, { now: at }).length;
+    };
+
+    expect(notice('Dauer: tagsüber voraussichtlich 19.01.2027 09:00 bis 19.01.2027 12:00')).toBe(0);
+    expect(notice('Dauer: voraussichtlich 29.12.2026 23:31 bis 30.12.2026 05:00')).toBe(0);
+    expect(notice('Dauer: voraussichtlich 29.12.2026 23:30 bis 30.12.2026 05:00')).toBe(1);
+    expect(notice('Dauer: voraussichtlich 01.04.2025 05:00 bis 24.03.2027 16:00')).toBe(1);
+    // Without a start to read, the notice stays.
+    expect(notice('Dauer: bis 24.03.2027 16:00 Uhr')).toBe(1);
+    expect(notice('Dauer: vor')).toBe(1);
   });
 
   it('projects the two works, excludes the revoked queue and ignores the misleading locality', () => {

@@ -44,6 +44,15 @@
  * per sempre. Ogni condizione qui sotto invece è nella coda di un traduttore che
  * non si arrende: copia/ragionamento LLM in fix-untranslated-titles (fasi 2a.2 e
  * 2d, ogni run), slot mancante via `needsRetranslation` dell'assemblatore (2b).
+ *
+ * TITOLO GIÀ NELLA LINGUA DELLO SLOT. «Key Account Manager» in un annuncio
+ * francese è già il titolo inglese: il traduttore lo restituisce identico e la
+ * copia non si chiude mai (51 job fermi il 2026-12-30, il più vecchio da 55
+ * giorni). Il rilascio riceve perciò `isTitleInLocale`, il rilevatore di lingua
+ * dei titoli: con quella prova la copia vale come tradotta. Lo passa solo
+ * `scripts/release-translation-holds.mjs`, perché il rilevatore ha una
+ * dipendenza npm che questo modulo non può importare; all'arrivo il job resta
+ * trattenuto fino al primo giro di translate-pending.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,9 +117,12 @@ export function isTranslationGatedJob(job) {
  * copia del titolo sorgente, oppure ragionamento di un LLM al posto del titolo.
  *
  * @param {object} job
+ * @param {{ isTitleInLocale?: (title: string, locale: string) => boolean }} [opts]
+ *   prova che il titolo è già scritto nella lingua dello slot: una copia del
+ *   titolo sorgente con questa prova non è in attesa di nessuna traduzione
  * @returns {string[]}
  */
-export function untranslatedTitleLocales(job) {
+export function untranslatedTitleLocales(job, { isTitleInLocale = () => false } = {}) {
   const titles = job?.titleByLocale && typeof job.titleByLocale === 'object' ? job.titleByLocale : {};
   const sourceLang = jobTitleSourceLang(job);
   const crawledTitle = String(job?.title || '').trim();
@@ -124,9 +136,9 @@ export function untranslatedTitleLocales(job) {
     }
     if (
       !hasUsableTitle(title)
-      || isTitleSourceCopy(title, sourceTitle)
-      || isTitleSourceCopy(title, crawledTitle)
       || titleContainsLlmReasoning(title)
+      || ((isTitleSourceCopy(title, sourceTitle) || isTitleSourceCopy(title, crawledTitle))
+        && !isTitleInLocale(title, locale))
     ) {
       pending.push(locale);
     }
@@ -134,8 +146,8 @@ export function untranslatedTitleLocales(job) {
   return pending;
 }
 
-export function hasPublishableTitles(job) {
-  return untranslatedTitleLocales(job).length === 0;
+export function hasPublishableTitles(job, opts) {
+  return untranslatedTitleLocales(job, opts).length === 0;
 }
 
 /**
@@ -197,14 +209,14 @@ function release(job, nowIso) {
  * Muta i job in place.
  *
  * @param {object[]} jobs
- * @param {{ now?: string }} [opts]
+ * @param {{ now?: string, isTitleInLocale?: (title: string, locale: string) => boolean }} [opts]
  * @returns {number} job rilasciati
  */
-export function releaseTranslatedHolds(jobs, { now = new Date().toISOString() } = {}) {
+export function releaseTranslatedHolds(jobs, { now = new Date().toISOString(), isTitleInLocale } = {}) {
   let released = 0;
   for (const job of Array.isArray(jobs) ? jobs : []) {
     if (!job || !job[TRANSLATION_HOLD_FIELD] || !isTranslationGatedJob(job)) continue;
-    if (!hasPublishableTitles(job)) continue;
+    if (!hasPublishableTitles(job, { isTitleInLocale })) continue;
     release(job, now);
     released++;
   }

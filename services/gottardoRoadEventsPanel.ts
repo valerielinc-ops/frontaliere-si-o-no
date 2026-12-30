@@ -1,3 +1,4 @@
+import { asRecord, escapeHtml, readRoadNotice, type RoadNotice, type RoadNoticeDirection, type RoadNoticeRoad } from './roadNoticeText';
 import { ASTRA_ROAD_EVENTS_PATH } from './publicConfigConstants.mjs';
 import type { GottardoTrafficLocale } from './gottardoTrafficPaths';
 
@@ -24,15 +25,12 @@ interface RoadEventCopy {
   unknownHeading: string;
   unknown: string;
   noNotice: string;
-  directionLabel: string;
-  directions: Record<Direction, string>;
+  directions: Record<RoadNoticeDirection, string>;
   routes: Record<Road, string>;
-  notice: string;
   routeUncertain: string;
 }
 
-type Road = 'A2' | 'A13';
-type Direction = 'north' | 'south' | 'both' | 'unknown';
+type Road = RoadNoticeRoad;
 
 const COPY: Record<GottardoTrafficLocale, RoadEventCopy> = {
   it: {
@@ -42,10 +40,8 @@ const COPY: Record<GottardoTrafficLocale, RoadEventCopy> = {
     unknownHeading: 'Stato non verificabile.',
     unknown: 'Direzione e situazione del traffico non sono verificabili senza dati USTRA recenti e leggibili; questa pagina non può confermare se la tratta sia aperta. Ora del dato: non disponibile.',
     noNotice: 'Nessun avviso attivo corrispondente nel feed USTRA; non c’è una direzione da riportare. Questo non conferma che la strada sia aperta.',
-    directionLabel: 'Direzione',
-    directions: { north: 'Nord', south: 'Sud', both: 'Entrambe le direzioni', unknown: 'Direzione non leggibile' },
+    directions: { north: 'Direzione nord', south: 'Direzione sud', both: 'Nelle due direzioni' },
     routes: { A2: 'A2 · asse del Gottardo', A13: 'A13 · asse del San Bernardino' },
-    notice: 'Avviso USTRA',
     routeUncertain: 'Il feed contiene un dato non leggibile per questa tratta; stato e direzione restano non confermati.',
   },
   en: {
@@ -55,10 +51,8 @@ const COPY: Record<GottardoTrafficLocale, RoadEventCopy> = {
     unknownHeading: 'Status cannot be verified.',
     unknown: 'Direction and traffic conditions cannot be verified without recent, readable FEDRO data; this page cannot confirm whether the route is open. Data time: unavailable.',
     noNotice: 'No matching active FEDRO notice is in the feed, so there is no direction to report. This does not confirm that the road is open.',
-    directionLabel: 'Direction',
-    directions: { north: 'Northbound', south: 'Southbound', both: 'Both directions', unknown: 'Direction unreadable' },
+    directions: { north: 'Northbound', south: 'Southbound', both: 'Both directions' },
     routes: { A2: 'A2 · Gotthard corridor', A13: 'A13 · San Bernardino corridor' },
-    notice: 'FEDRO notice',
     routeUncertain: 'The feed contains unreadable data for this route; its status and direction remain unconfirmed.',
   },
   de: {
@@ -68,10 +62,8 @@ const COPY: Record<GottardoTrafficLocale, RoadEventCopy> = {
     unknownHeading: 'Status nicht überprüfbar.',
     unknown: 'Richtung und Verkehrslage lassen sich ohne aktuelle, lesbare ASTRA-Daten nicht überprüfen; diese Seite kann nicht bestätigen, ob die Strecke offen ist. Datenzeit: nicht verfügbar.',
     noNotice: 'Im ASTRA-Feed liegt keine passende aktive Meldung vor; daher gibt es keine Richtung zu melden. Das bestätigt nicht, dass die Strasse offen ist.',
-    directionLabel: 'Richtung',
-    directions: { north: 'Nordwärts', south: 'Südwärts', both: 'Beide Richtungen', unknown: 'Richtung nicht lesbar' },
+    directions: { north: 'Richtung Norden', south: 'Richtung Süden', both: 'Beide Richtungen' },
     routes: { A2: 'A2 · Gotthardachse', A13: 'A13 · San-Bernardino-Achse' },
-    notice: 'ASTRA-Meldung',
     routeUncertain: 'Der Feed enthält für diese Strecke unlesbare Daten; Status und Richtung bleiben unbestätigt.',
   },
   fr: {
@@ -81,10 +73,8 @@ const COPY: Record<GottardoTrafficLocale, RoadEventCopy> = {
     unknownHeading: 'État non vérifiable.',
     unknown: 'La direction et la situation ne sont pas vérifiables sans données OFROU récentes et lisibles ; cette page ne peut pas confirmer que l’itinéraire est ouvert. Heure des données : indisponible.',
     noNotice: 'Aucun avis actif correspondant dans le flux OFROU ; il n’y a donc pas de direction à indiquer. Cela ne confirme pas que la route est ouverte.',
-    directionLabel: 'Direction',
-    directions: { north: 'Vers le nord', south: 'Vers le sud', both: 'Dans les deux sens', unknown: 'Direction illisible' },
+    directions: { north: 'Direction nord', south: 'Direction sud', both: 'Dans les deux sens' },
     routes: { A2: 'A2 · axe du Gothard', A13: 'A13 · axe du San Bernardino' },
-    notice: 'Avis OFROU',
     routeUncertain: 'Le flux contient une donnée illisible pour cet itinéraire ; son état et sa direction restent non confirmés.',
   },
 };
@@ -97,12 +87,6 @@ const LOCALE_TAG: Record<GottardoTrafficLocale, string> = {
 };
 
 const CLOCK_SKEW_MS = 5 * 60_000;
-
-function asRecord(value: unknown): Record<string, unknown> | null {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-    ? value as Record<string, unknown>
-    : null;
-}
 
 function readTimestamp(value: unknown): number | null {
   if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return value;
@@ -124,11 +108,6 @@ function formatTimestamp(value: number, locale: GottardoTrafficLocale): string {
   }).format(value);
 }
 
-function escapeHtml(value: string): string {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-}
-
 function isRevoked(event: Record<string, unknown>): boolean {
   if (['revoked', 'cancel', 'cancelled', 'canceled', 'suspended'].some((key) => event[key] === true)) return true;
   const status = typeof event.status === 'string' ? event.status.trim().toLowerCase() : '';
@@ -147,40 +126,6 @@ function validityNow(event: Record<string, unknown>, now: number): 'valid' | 'in
   return unreadable ? 'unknown' : 'valid';
 }
 
-function readDirection(title: string, road: Road): Direction {
-  const match = /^A\s*(2|13)\s+.+?\s*(<->|->)\s*(.+?)(?=\s+(?:tra|fra)\b|$)/iu.exec(title.replace(/\s+/gu, ' ').trim());
-  if (!match || `A${match[1]}` !== road) return 'unknown';
-  const [, , arrow, destination] = match;
-  if (arrow === '<->') return 'both';
-  if (road === 'A2') {
-    if (/gottard|gotthard|gothard/iu.test(destination)) return 'north';
-    if (/chiasso/iu.test(destination)) return 'south';
-  } else {
-    if (/san\s+bernardino|s\.\s*bernardino/iu.test(destination)) return 'north';
-    if (/bellinzona/iu.test(destination)) return 'south';
-  }
-  return 'unknown';
-}
-
-function readTitle(event: Record<string, unknown>, locale: GottardoTrafficLocale): { title: string; lang: string; sourceTitle: string } | null {
-  const byLocale = asRecord(event.titleByLocale);
-  const sourceTitle = typeof event.title === 'string'
-    ? event.title
-    : typeof byLocale?.it === 'string' ? byLocale.it : '';
-  if (!sourceTitle.trim()) return null;
-  for (const lang of [locale, 'it', 'de', 'fr', 'en']) {
-    const candidate = byLocale?.[lang];
-    if (typeof candidate === 'string' && candidate.trim()) return { title: candidate, lang, sourceTitle };
-  }
-  return { title: sourceTitle, lang: 'it', sourceTitle };
-}
-
-interface Notice {
-  direction: Direction;
-  title: string;
-  lang: string;
-}
-
 export function renderGottardoRoadEventsBody(
   payload: unknown,
   locale: GottardoTrafficLocale,
@@ -192,7 +137,7 @@ export function renderGottardoRoadEventsBody(
   const copy = COPY[locale];
   const fresh = value?.schemaVersion === 1 && value.status === 'fresh' && Array.isArray(value.events) && time !== null;
   const stale = fetchedAt !== null && now - fetchedAt > GOTTARDO_ROAD_EVENTS_MAX_AGE_MS;
-  const notices: Record<Road, Notice[]> = { A2: [], A13: [] };
+  const notices: Record<Road, RoadNotice[]> = { A2: [], A13: [] };
   const unreadable = new Set<Road>();
 
   if (fresh && !stale) {
@@ -200,28 +145,23 @@ export function renderGottardoRoadEventsBody(
       const event = asRecord(entry);
       if (!event || (event.road !== 'A2' && event.road !== 'A13')) continue;
       const road = event.road;
-      if (isRevoked(event) || validityNow(event, now) === 'invalid') continue;
-      const official = readTitle(event, locale);
-      const direction = official ? readDirection(official.sourceTitle, road) : 'unknown';
-      if (!official || direction === 'unknown' || validityNow(event, now) === 'unknown') {
-        unreadable.add(road);
-        continue;
-      }
-      notices[road].push({ direction, title: official.title, lang: official.lang });
+      const validity = validityNow(event, now);
+      if (isRevoked(event) || validity === 'invalid') continue;
+      const notice = validity === 'unknown' ? null : readRoadNotice(event, locale);
+      if (notice) notices[road].push(notice);
+      else unreadable.add(road);
     }
   }
 
   const routeHtml = (road: Road): string => {
     const title = `<h3 class="mt-3 font-bold">${escapeHtml(copy.routes[road])}</h3>`;
     if (!fresh || stale || time === null) return `${title}<p>${escapeHtml(copy.unknown)}</p>`;
-    if (unreadable.has(road)) return `${title}<p>${escapeHtml(copy.routeUncertain)}</p>`;
-    const entries = notices[road];
-    if (entries.length === 0) return `${title}<p>${escapeHtml(copy.noNotice)}</p>`;
-    const list = entries.map((entry) => {
-      const titleText = `<span lang="${escapeHtml(entry.lang)}">${escapeHtml(entry.title)}</span>`;
-      return `<li><strong>${escapeHtml(copy.directionLabel)} : ${escapeHtml(copy.directions[entry.direction])}</strong> · ${escapeHtml(copy.notice)}: ${titleText}</li>`;
-    }).join('');
-    return `${title}<ul class="mt-2 list-disc pl-6">${list}</ul>`;
+    const uncertain = unreadable.has(road) ? `<p>${escapeHtml(copy.routeUncertain)}</p>` : '';
+    if (notices[road].length === 0) return `${title}${uncertain || `<p>${escapeHtml(copy.noNotice)}</p>`}`;
+    // FEDRO publishes one notice per phase of the same works: readers see one line.
+    const entries = [...notices[road]].sort((a, b) => Number(b.queue === true) - Number(a.queue === true))
+      .map((entry) => `<li><strong>${escapeHtml(copy.directions[entry.direction])}</strong>, ${entry.detailHtml}</li>`);
+    return `${title}<ul class="mt-2 list-disc pl-6">${[...new Set(entries)].join('')}</ul>${uncertain}`;
   };
 
   if (!fresh || stale || time === null) {
