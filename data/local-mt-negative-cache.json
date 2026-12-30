@@ -118576,8 +118576,8 @@
     },
     "e7ed5f238b7d0aa80a92bfa1ea9be29e73e781a7b659e80b1258e5c52db51182": {
       "decision": "skip:structure-flattened",
-      "createdAt": "2026-12-30T07:39:09.409Z",
-      "expiresAt": "2027-01-06T13:28:07.925Z"
+      "createdAt": "2026-12-30T08:13:34.144Z",
+      "expiresAt": "2027-01-06T14:02:32.660Z"
     },
     "1606ddbcf02bb099f8e1c0f163b69385d7dd24e660938dd881282973059d1381": {
       "decision": "skip:structure-flattened",
@@ -132280,7 +132280,6 @@
       "expiresAt": "2027-01-06T13:10:28.403Z"
     }
   },
-  "attempts": {},
   "refreshCohort": {
     "version": 1,
     "baselines": {
@@ -145007,5 +145006,6 @@
         }
       }
     }
-  }
+  },
+  "attempts": {}
 }
