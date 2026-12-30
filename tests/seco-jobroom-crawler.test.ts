@@ -15,6 +15,7 @@ import {
   matchCorpus,
 } from '../scripts/lib/seco-jobroom-corpus-index.mjs';
 import {
+  advertisedCity,
   cantonsFromEnv,
   classifyAdvertisement,
   fetchAllSecoJobroomJobs,
@@ -353,6 +354,44 @@ describe('classifyAdvertisement — what may be published', () => {
   it('keeps out an ad whose publication has ended and one with no Swiss workplace', () => {
     expect(classify(ad('e1', { publication: { endDate: day(-2) } })).reason).toBe('publication-ended');
     expect(classify(ad('e2', { jobContent: { location: { city: 'Vaduz', countryIsoCode: 'LI' } } })).reason).toBe('no-swiss-location');
+  });
+
+  it.each([
+    ['CHAUX-DE-FONDS', 'NE', 'La Chaux-de-Fonds'],
+    ['Neuchâtel, Suisse', 'NE', 'Neuchâtel'],
+    ['2400 Le Locle', 'NE', 'Le Locle'],
+    ['Môtiers NE', 'NE', 'Môtiers'],
+    ['Lausanne Dist', 'VD', 'Lausanne'],
+    ['Lausanne et environs', 'VD', 'Lausanne'],
+    ['Lausanne 26', 'VD', 'Lausanne'],
+    ['Genève 15 Aéroport', 'GE', 'Genève'],
+    ['St-Sulpice VD', 'VD', 'Saint-Sulpice'],
+    ['Mont-sur-Lausanne', 'VD', 'Le Mont-sur-Lausanne'],
+    ['DELEMONT', 'JU', 'Delémont'],
+  ])('reads the town in %s (%s) as %s', (published, canton, town) => {
+    expect(advertisedCity(published, canton)).toBe(town);
+  });
+
+  it.each([
+    // Two towns, an unlisted hamlet and a town of another canton: as published.
+    ['Lausanne, Ecublens', 'VD'],
+    ['Realta', 'GR'],
+    ['Lugano TI', 'GR'],
+    ['St. Niklaus', 'VS'],
+    ['Domat/Ems', 'GR'],
+    ['Bellinzona', 'TI'],
+  ])('leaves %s (%s) as published', (published, canton) => {
+    expect(advertisedCity(published, canton)).toBe(published);
+  });
+
+  it('cleans the town without moving the page of the ad', () => {
+    const at = (city: string) => classify(ad('c1', {
+      jobContent: { location: { city, postalCode: '2300', cantonCode: 'NE', countryIsoCode: 'CH' } },
+    })).candidate.job;
+    const job = at('CHAUX-DE-FONDS');
+    expect([job.location, job.addressLocality]).toEqual(['La Chaux-de-Fonds', 'La Chaux-de-Fonds']);
+    expect(job.slug).toContain('-chaux-de-fonds-');
+    expect(job.slug).not.toBe(at('La Chaux-de-Fonds').slug);
   });
 
   it('never attributes an anonymous ad, whatever name the payload carries', () => {
