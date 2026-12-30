@@ -6,7 +6,7 @@
 import { JSDOM } from 'jsdom';
 import { emitStaticPages } from './utils/emitStaticPages';
 import { describe, expect, it, vi } from 'vitest';
-import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
+import { SECTION_EDITORIAL, renderTicinoHolidayEditorial } from '@/build-plugins/editorialContent';
 import { __renderHolidayPageForTest } from '@/build-plugins/holidaysLandingsPlugin';
 import { renderItalianTicinoHolidayEditorial, visibleFaqLimit } from '@/build-plugins/staticPagesPlugin';
 import { buildTicinoHolidaysEditorial, TICINO_HOLIDAYS_EDITORIAL_PATHS } from '@/build-plugins/shared/ticinoHolidaysEditorial';
@@ -28,7 +28,7 @@ const questions = (key: 'holidays' | 'holidaysDe'): Question[] =>
 const everyText = (): Record<string, string> => {
   const texts: Record<string, string> = { 'it page': italianPage };
   for (const locale of LOCALES) {
-    texts[`${locale} page`] = SECTION_EDITORIAL[PAGE][locale].join('\n');
+    texts[`${locale} page`] = renderTicinoHolidayEditorial(locale).join('\n');
     texts[`${locale} faq`] = questions('holidays').map((q) => getFaqTranslation(q.name, locale)?.a ?? '').join('\n');
   }
   texts['it faq'] = questions('holidays').map((q) => q.acceptedAnswer.text).join('\n');
@@ -46,6 +46,20 @@ const UNSUPPORTED: Array<[string, RegExp]> = [
   ['comparison with Italian recovery', /recupero automatico|automatic recovery|automatische Nachholung|rattrapage automatique|unlike Italy|anders als in Italien|a differenza dell/i],
   ['what most contracts say', /maggior parte dei CCL|most Ticino|la plupart des/i],
 ];
+
+const MAIN_CALENDAR = {
+  it: '/giorni-festivi-ticino/',
+  en: '/en/public-holidays-ticino/',
+  de: '/de/feiertage-tessin/',
+  fr: '/fr/jours-feries-tessin/',
+} as const;
+
+const PAY_AND_WORK = {
+  it: ['Per legge è pagato il 1° agosto', 'Per gli altri festivi conta il contratto', 'serve il consenso del lavoratore', 'se il lavoro domenicale è temporaneo, spetta un supplemento salariale del 50%'],
+  en: ['By law, 1 August is paid', 'For the other holidays it depends on your contract', 'the employee must consent', 'if the Sunday work is temporary, a 50% wage supplement is due'],
+  de: ['Von Gesetzes wegen bezahlt ist der 1. August', 'Bei den übrigen Feiertagen gilt der Vertrag', 'Die Arbeitnehmenden müssen einverstanden sein', 'bei vorübergehender Sonntagsarbeit ist ein Lohnzuschlag von 50 % geschuldet'],
+  fr: ['De par la loi, le 1er août est payé', "Pour les autres jours fériés, c’est le contrat qui compte", 'le consentement du travailleur est nécessaire', 'si le travail du dimanche est temporaire, un supplément de salaire de 50 % est dû'],
+} as const;
 
 describe('Ticino holiday pay pages', () => {
   it('make none of the unsupported claims in any language', () => {
@@ -66,10 +80,9 @@ describe('Ticino holiday pay pages', () => {
   });
 
   it('links to the main calendar and cites the law for Christmas Eve and New Year’s Eve', () => {
-    const pages = { en: '/en/public-holidays-ticino/', de: '/de/feiertage-tessin/', fr: '/fr/jours-feries-tessin/' };
+    const openings = LOCALES.map((locale) => renderTicinoHolidayEditorial(locale)[0]);
     expect(italianPage.slice(0, 500)).toContain('/giorni-festivi-ticino/');
-    for (const locale of LOCALES) expect(SECTION_EDITORIAL[PAGE][locale][0]).toContain(pages[locale]);
-    for (const body of [italianPage, ...LOCALES.map((locale) => SECTION_EDITORIAL[PAGE][locale][0])]) {
+    for (const body of [italianPage, ...openings]) {
       expect(body).toContain('24');
       expect(body).toContain('31');
       expect(body).toContain('RL 843.200');
@@ -99,6 +112,18 @@ describe('Ticino holiday pay pages', () => {
         const faq = schemas.find((node) => node['@type'] === 'FAQPage');
         expect(article?.inLanguage).toBe(locale);
         expect(faq?.mainEntity).toHaveLength(questions('holidays').length);
+        const paragraphText = Array.from(body.querySelectorAll('p'), (paragraph) => paragraph.textContent ?? '');
+        const calendar = buildTicinoHolidaysEditorial(focusYear, locale);
+        expect(paragraphText).toContain(calendar.bridgeSummary);
+        expect(paragraphText.some((text) => text.startsWith(calendar.weekendSummary))).toBe(true);
+        const articlesText = paragraphText.join(' ').replaceAll("'", '’');
+        for (const claim of PAY_AND_WORK[locale]) expect(articlesText, locale).toContain(claim);
+        for (const [claim, pattern] of UNSUPPORTED) expect(articlesText, `${locale}: ${claim}`).not.toMatch(pattern);
+        const sourceLinks = Array.from(body.querySelectorAll('a[href]'), (link) => link.getAttribute('href') ?? '');
+        expect(sourceLinks).toContain(MAIN_CALENDAR[locale]);
+        expect(sourceLinks.some((href) => href.endsWith('/legge-piatta/num/568'))).toBe(true);
+        expect(sourceLinks.some((href) => href.includes('fedlex.admin.ch') && /#art_(19|20_a)/.test(href))).toBe(true);
+
         const faqTerms = Array.from(body.querySelectorAll('dt'), (term) => term.textContent);
         for (const question of faq.mainEntity as Question[]) expect(faqTerms).toContain(question.name);
         expect(document.title + description + body.textContent + JSON.stringify([article, itemList, faq])).not.toContain('2026');
@@ -115,7 +140,7 @@ describe('Ticino holiday pay pages', () => {
           const [year, month, day] = iso!.split('-');
           expect(mainTable).toContain(`${day}.${month}.${year}`);
         }
-        expect(buildTicinoHolidaysEditorial(focusYear, locale).weekend).toEqual(
+        expect(calendar.weekend).toEqual(
           expect.arrayContaining([expect.objectContaining({ iso: '2027-05-01', day: 6 })]),
         );
       }
@@ -126,14 +151,8 @@ describe('Ticino holiday pay pages', () => {
 
   it('keeps the 2026 archive and its main calendar link in all locales', () => {
     const archive = SECTION_EDITORIAL['/vita-in-ticino/ponti-2026-ticino'];
-    const main = {
-      it: '/giorni-festivi-ticino/',
-      en: '/en/public-holidays-ticino/',
-      de: '/de/feiertage-tessin/',
-      fr: '/fr/jours-feries-tessin/',
-    } as const;
     for (const locale of ['it', ...LOCALES] as const) {
-      expect(archive[locale][0]).toContain(main[locale]);
+      expect(archive[locale][0]).toContain(MAIN_CALENDAR[locale]);
       expect(archive[locale].slice(1).join('')).toContain('2026');
     }
   });
