@@ -253,6 +253,18 @@ describe('Foglio ufficiale AI-TI20 parser', () => {
     });
     expect(parseFoglioUfficialeTiPublication(publication, { now: NOW }).reason).toBe('listed-on-ti-ch-concorsi');
   });
+
+  it('keeps a complete notice that also mentions ti.ch/concorsi', () => {
+    const complete = 'Il Comune cerca una persona per la cura degli stabili, la manutenzione degli impianti e il servizio picchetto. '.repeat(4);
+    const publication = notice({
+      title: 'Annuncio di lavoro per Custode degli stabili comunali, 80%, Bellinzona',
+      body: `${complete}Il modulo di candidatura si trova su https://www.ti.ch/concorsi.`,
+      registrationOffice: 'Città di Bellinzona - Settore Risorse umane\nVia della Prova 1\n6500 Bellinzona',
+    });
+    const parsed = parseFoglioUfficialeTiPublication(publication, { now: NOW });
+    expect(parsed.reason).not.toBe('listed-on-ti-ch-concorsi');
+    expect(parsed.job?.description).toContain('manutenzione degli impianti');
+  });
 });
 
 describe('Foglio ufficiale complete reader and duplicate gate', () => {
@@ -328,6 +340,9 @@ describe('Foglio ufficiale complete reader and duplicate gate', () => {
     ['the employer’s own page words title and office its own way', { company: 'Città di Bellinzona', title: 'Custode stabili comunali (pensum 80%)', validThrough: '2027-01-31', validThroughSource: 'source' }, 1],
     ['the ad names the town and the notice does too', { company: 'Istituto Prato Verde', location: 'Bellinzona', title: 'Custode degli stabili', validThrough: '2027-01-31', validThroughSource: 'source' }, 1],
     ['the ad of the same employer states no deadline', { company: 'Città di Bellinzona', title: 'Custode degli stabili comunali' }, 1],
+    ['a shorter role that only shares its first word', { company: 'Città di Bellinzona', title: 'Custode', validThrough: '2027-01-31', validThroughSource: 'source' }, 0],
+    ['a longer role that only shares its first word', { company: 'Città di Bellinzona', title: 'Custode responsabile piscina e campi sportivi', validThrough: '2027-01-31', validThroughSource: 'source' }, 0],
+    ['the ad writes a variable workload into the title', { company: 'Città di Bellinzona', title: 'Custode degli stabili comunali (con percentuali lavorative variabili)', validThrough: '2027-01-31', validThroughSource: 'source' }, 1],
     ['another role of the same employer', { company: 'Città di Bellinzona', title: 'Bagnino/a', validThrough: '2027-01-31', validThroughSource: 'source' }, 0],
     ['the same role with another deadline', { company: 'Città di Bellinzona', title: 'Custode degli stabili comunali', validThrough: '2027-03-31', validThroughSource: 'source' }, 0],
     ['the same role of another employer without deadline', { company: 'Istituto Prato Verde', location: 'Bellinzona', title: 'Custode degli stabili comunali' }, 0],
@@ -348,6 +363,28 @@ describe('Foglio ufficiale complete reader and duplicate gate', () => {
     const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl });
     expect(result.stats.duplicates).toBe(duplicates);
     expect(result.jobs).toHaveLength(1 - duplicates);
+  });
+
+  it.each([
+    ['every role has its own ad', ['Stagista settimane pratiche', 'Apprendista giardiniere', 'Apprendisti impiegati di commercio'], 1],
+    ['one role has no ad', ['Stagista settimane pratiche', 'Apprendista giardiniere'], 0],
+  ])('compares a notice for several roles with the single ads of the employer: %s', async (_label, titles, duplicates) => {
+    const root = tempRoot();
+    fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'altri.json'), JSON.stringify(titles.map((title, index) => ({
+      companyKey: 'altri', canton: 'TI', url: `https://example.test/offerte/${index}`, company: 'Città di Bellinzona', title,
+      validThrough: '2027-01-31', validThroughSource: 'source',
+    }))));
+    const record = notice({
+      title: 'Annuncio di lavoro per 2 apprendisti impiegati di commercio, 1 giardiniere, 1 stagista settimane pratiche, Bellinzona',
+      registrationOffice: 'Città di Bellinzona - Settore Risorse umane\nVia della Prova 1\n6500 Bellinzona',
+    });
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ total: 1, pageRequest: { page: 0, size: 100 }, content: [record] }),
+    });
+    const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl });
+    expect(result.stats.duplicates).toBe(duplicates);
   });
 
   it('does not dedupe two open notices when the source states no deadline', async () => {

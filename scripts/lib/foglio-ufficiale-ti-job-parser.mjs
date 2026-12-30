@@ -157,7 +157,8 @@ function roleFromNoticeText(text) {
 
 /** Notices that only point at www.ti.ch/concorsi: the same openings are read there, with their full text. */
 function pointsAtCantonalList(content) {
-  return /\bti\.ch\/concorsi\b/iu.test(`${roleText(content)} ${stripHtml(String(content?.jobAdvertisement || ''))}`);
+  const advertisement = stripHtml(String(content?.jobAdvertisement || ''));
+  return /\bti\.ch\/concorsi\b/iu.test(`${roleText(content)} ${advertisement}`) && !meetsSourceBodyFloor(advertisement);
 }
 
 function isPersonLike(line) {
@@ -424,10 +425,20 @@ const ROLE_FILLER = new Set(('concorso concorsi generale assunzione personale po
   + 'determinato indeterminato anno scolastico comune comunale citta cantone amministrazione divisione ufficio servizio istituto '
   + 'della dello delle degli dell alla allo alle agli dalla oppure').split(' ').map((word) => word.slice(0, 6)));
 
-/** Word stems of a role, so «Apprendisti impiegati di commercio» and «Apprendista impiegato/a commercio» compare equal. */
-function roleStems(title) {
-  return new Set(comparableTitle(title).split(' ')
-    .filter((word) => word.length >= 4 && !/\d/.test(word))
+/**
+ * Word stems of a role, so «Apprendisti impiegati di commercio» and «Apprendista impiegato/a commercio» compare equal,
+ * and «Operatore OSA/OSS» equals the role written in full. The town of the ad is not part of its role.
+ */
+function roleStems(title, town) {
+  const townWords = new Set(town.split(' '));
+  const words = comparableTitle(title)
+    .replace(/\boss\b/g, 'operatore sociosanitario')
+    .replace(/\bosa\b/g, 'operatore socioassistenziale')
+    .replace(/\bsocio (?=sanitari|assistenzial)/g, 'socio')
+    .replace(/\b(?:percentual[ei]|lavorativ[ae]|variabil[ei]|permanente|trice)\b/g, ' ')
+    .split(' ');
+  return new Set(words
+    .filter((word) => word.length >= 4 && !/\d/.test(word) && !townWords.has(word))
     .map((word) => word.slice(0, 6))
     .filter((stem) => !ROLE_FILLER.has(stem)));
 }
@@ -444,23 +455,32 @@ function employerStem(company) {
  * The same opening read from the employer's own page: same deadline, most role words in common, and either the same
  * employer or a notice that names the town of the ad. An ad that states no deadline needs the same employer and
  * nearly every role word. The gazette words titles and offices its own way, so an exact comparison never matched.
+ * The shared words are weighed against the words of both titles: «Operatore» is not «Operatore socio-sanitario», and a
+ * notice for three roles is not the ad for one of them.
  */
 function sameOpening(notice, ad) {
   if (!notice.deadline || (ad.deadline && ad.deadline !== notice.deadline)) return false;
-  const [short, long] = notice.role.size <= ad.role.size ? [notice.role, ad.role] : [ad.role, notice.role];
-  if (short.size === 0) return false;
-  const shared = [...short].filter((stem) => long.has(stem)).length;
-  if (shared / short.size < (ad.deadline ? 0.6 : 0.8)) return false;
+  const shared = [...notice.role].filter((stem) => ad.role.has(stem)).length;
+  if (shared === 0 || shared / (notice.role.size + ad.role.size - shared) < (ad.deadline ? 0.6 : 0.8)) return false;
   return notice.employer === ad.employer
     || (ad.deadline !== '' && ad.town.length >= 4 && ` ${notice.text} `.includes(` ${ad.town} `));
 }
 
+/** A notice for several roles is already online when the same employer has an ad for each of them, with that deadline. */
+function everyRoleListed(notice, ads) {
+  const parts = ads.filter((ad) => notice.deadline && ad.deadline === notice.deadline && ad.employer === notice.employer
+    && ad.role.size > 0 && [...ad.role].every((stem) => notice.role.has(stem)));
+  const covered = new Set(parts.flatMap((ad) => [...ad.role]));
+  return parts.length > 1 && covered.size / notice.role.size >= 0.8;
+}
+
 function openingOf(job) {
+  const town = comparableTitle(String(job?.addressLocality || job?.location || '').replace(/^\d{4}\s+/, ''));
   return {
     deadline: storedDeadline(job),
-    role: roleStems(job?.title || ''),
+    role: roleStems(job?.title || '', town),
     employer: employerStem(job?.company),
-    town: comparableTitle(String(job?.addressLocality || job?.location || '').replace(/^\d{4}\s+/, '')),
+    town,
     text: comparableTitle(`${job?.title || ''} ${job?.company || ''} ${job?.location || ''}`),
   };
 }
@@ -572,7 +592,8 @@ export async function fetchAllFoglioUfficialeTiJobs({
   for (const job of candidates) {
     const key = duplicateKey(job);
     const notice = openingOf(job);
-    if ((key && seenCurrent.has(key)) || openings.some((ad) => sameOpening(notice, ad))) {
+    if ((key && seenCurrent.has(key)) || openings.some((ad) => sameOpening(notice, ad))
+      || everyRoleListed(notice, openings)) {
       stats.duplicates += 1;
       continue;
     }

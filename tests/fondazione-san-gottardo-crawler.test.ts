@@ -242,6 +242,14 @@ describe('Fondazione San Gottardo crawler', () => {
       expect(fetchDetail).not.toHaveBeenCalled();
     });
 
+    it('never gives a vacancy the deadline written under the next one', () => {
+      const listing = PDF_LISTING.replace('<p>1 posizione come <strong>vegliatrice/tore notturna/o</strong></p>', `
+        <p><a href="/concorsi/900-concorso-cuoco" type="application/pdf" data-title="09.12.2026 Concorso Cuoca/cuoco">Scarica il Bando di concorso</a></p>
+        <p>1 posizione come <strong>vegliatrice/tore notturna/o</strong></p>`);
+      const deadlines = parseCareersPage(listing).candidates.map((candidate) => [candidate.title, candidate.deadline]);
+      expect(deadlines).toEqual([['Cuoca/cuoco', ''], ['Vegliatrice/tore', '2026-12-30']]);
+    });
+
     it('drops the vacancy whose document has been taken down and keeps the rest', async () => {
       const result = await run(vi.fn().mockResolvedValue({ text: '', httpStatus: 404, error: 'HTTP 404' }));
       expect(result.fetchOutcome).toBe('ok');

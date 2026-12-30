@@ -213,10 +213,15 @@ function documentTitle(anchor) {
   return isGenericTitle(named) ? '' : named;
 }
 
-/** The application deadline written after a vacancy link, before the next vacancy. */
-function deadlineAfter(anchor) {
+/** The application deadline written after a vacancy link, before the next vacancy: another one's date is not ours. */
+function deadlineAfter(anchor, pageUrl) {
+  const own = canonicalUrl(anchor.getAttribute('href') || '', pageUrl);
+  const namesAnotherVacancy = (element) => (element.matches('a[href]') ? [element] : [...element.querySelectorAll('a[href]')])
+    .some((link) => isVacancyLink(link, pageUrl) && canonicalUrl(link.getAttribute('href') || '', pageUrl) !== own);
   let node = anchor.closest('p, li, h1, h2, h3, h4, h5, h6') || anchor;
+  if (namesAnotherVacancy(node)) return '';
   for (node = node.nextElementSibling; node && node.tagName !== 'HR'; node = node.nextElementSibling) {
+    if (namesAnotherVacancy(node)) return '';
     const stated = /termine\s+del\s+concorso\s*:?\s*(\d{1,2}\.\d{1,2}\.\d{4})/i.exec(textOf(node));
     if (stated) return parseMunicipalDate(stated[1]) || '';
   }
@@ -303,7 +308,7 @@ export function parseCareersPage(html = '', pageUrl = FONDAZIONE_SAN_GOTTARDO_CA
         url,
         snippet: card ? textOf(card) : textOf(anchor.parentElement),
         isPdf: /^application\/pdf$/i.test(anchor.getAttribute('type') || ''),
-        deadline: deadlineAfter(anchor),
+        deadline: deadlineAfter(anchor, pageUrl),
       });
     }
 
