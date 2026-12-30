@@ -1,7 +1,7 @@
 {
   "crawlerKey": "board-international",
-  "assembledAt": "2026-12-29T23:10:54.868Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T23:01:29.983Z",
+  "runId": "179866446929977741",
   "jobs": [
     {
       "title": "Cloud Architect",
@@ -62,7 +62,7 @@
         }
       },
       "postalCode": "6830",
-      "crawledAt": "2026-12-29T23:10:54.713Z",
+      "crawledAt": "2026-12-30T23:01:29.852Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
@@ -152,7 +152,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-29T23:10:54.713Z",
+      "crawledAt": "2026-12-30T23:01:29.852Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/ip3ojxtnya/senior-genai-engineer"
     },
@@ -196,7 +196,7 @@
       "slugByLocale": {
         "it": "senior-software-engineer-board-international-chiasso-ticino-switzerland",
         "en": "senior-software-engineer-board-international-chiasso-ticino-switzerland",
-        "de": "senior-software-engineer-board-international-chiasso-ticino-switzerland",
+        "de": "senior-softwareentwickler-board-international-chiasso-ticino-switzerland",
         "fr": "senior-software-engineer-board-international-chiasso-ticino-switzerland"
       },
       "id": "board-international-51bab133e4d6",
@@ -219,9 +219,17 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:49:51.090Z",
-      "crawledAt": "2026-12-29T23:10:54.713Z",
+      "crawledAt": "2026-12-30T23:01:29.852Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer"
+      "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-software-engineer-board-international-chiasso-ticino-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "senior-software-engineer-board-international-chiasso-ticino-switzerland"
+      ]
     }
   ]
 }
