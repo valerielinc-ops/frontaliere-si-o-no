@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T15:59:47.364Z",
+  "updatedAt": "2026-12-30T16:02:32.754Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -693428,7 +693428,7 @@
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:25:27.645Z",
-      "updatedAt": "2026-12-28T15:08:33.586Z",
+      "updatedAt": "2026-12-30T16:02:32.661Z",
       "name": "Gasthof zum Schützen",
       "city": "Aarau",
       "zip": "5000",
@@ -693819,10 +693819,11 @@
       "promotionBranch": "prospector/promote-2026-12-27",
       "promotedAt": "2026-12-27T23:21:12Z",
       "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
       "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAttentionAt": "2026-12-30T16:02:32.629Z"
     },
     "gasthof-zur-fennern.ch": {
       "key": "gasthof-zur-fennern.ch",
@@ -705559,7 +705560,7 @@
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.563Z",
-      "updatedAt": "2026-12-28T15:08:33.586Z",
+      "updatedAt": "2026-12-30T16:02:32.662Z",
       "name": "Gemeindeverwaltung, Politische Gemeinde Wattwil",
       "city": "Wattwil",
       "zip": "9630",
@@ -705876,10 +705877,11 @@
       "promotionBranch": "prospector/promote-2026-12-27",
       "promotedAt": "2026-12-27T23:21:12Z",
       "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
       "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAttentionAt": "2026-12-30T16:02:32.629Z"
     },
     "gemeindeverwaltung-politische-gemeinde-widnau@widnau": {
       "key": "gemeindeverwaltung-politische-gemeinde-widnau@widnau",
@@ -1625592,7 +1625594,7 @@
         "web"
       ],
       "firstSeenAt": "2026-10-19T21:46:32.730Z",
-      "updatedAt": "2026-12-29T16:28:26.902Z",
+      "updatedAt": "2026-12-30T16:02:32.662Z",
       "name": "sintio",
       "domain": "sintio.ch",
       "careersUrl": "https://join.com/companies/sintio/16868238-technische-r-verkaufsberater-in-und-projektleiter-in-e-mobility",
@@ -1625813,7 +1625815,7 @@
       "firstCrawlerOutputStatus": "empty",
       "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": "2026-12-29T10:54:37.797Z",
+      "firstCrawlerOutputAt": "2026-12-30T11:01:40.921Z",
       "firstCrawlerJobCount": 0,
       "firstCrawlerOutputAttentionAt": "2026-11-04T13:55:58.168Z"
     },
