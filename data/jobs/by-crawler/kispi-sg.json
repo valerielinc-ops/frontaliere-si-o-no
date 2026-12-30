@@ -2755,12 +2755,12 @@
     },
     {
       "id": "kispi-sg-55b49799c9d4",
-      "slug": "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen",
+      "slug": "medicina-di-assistenza-sul-posto-di-lavoro-80-90-ostschweizer-kinderspital-st-gallen",
       "slugByLocale": {
         "de": "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen",
-        "it": "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen",
-        "en": "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen",
-        "fr": "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen"
+        "it": "medicina-di-assistenza-sul-posto-di-lavoro-80-90-ostschweizer-kinderspital-st-gallen",
+        "en": "workplace-assistance-medicine-80-90-ostschweizer-kinderspital-st-gallen",
+        "fr": "medecine-du-travail-80-90-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
       "companyKey": "kispi-sg",
@@ -2822,7 +2822,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T23:06:50.270Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T23:06:50.270Z"
+      "firstSeenAt": "2026-12-29T23:06:50.270Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen"
+        ],
+        "en": [
+          "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen"
+        ],
+        "fr": [
+          "betriebliche-assistenz-medizin-80-90-kispi-sg-st-gallen"
+        ]
+      }
     }
   ]
 }

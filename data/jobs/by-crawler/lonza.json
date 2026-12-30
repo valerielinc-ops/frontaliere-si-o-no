@@ -21375,12 +21375,12 @@
     },
     {
       "id": "lonza-59a2048b9e6c",
-      "slug": "qc-associate-analyst-lonza-ch",
+      "slug": "qc-associate-analista-lonza-visp",
       "slugByLocale": {
         "en": "qc-associate-analyst-lonza-ch",
-        "it": "qc-associate-analyst-lonza-ch",
-        "de": "qc-associate-analyst-lonza-ch",
-        "fr": "qc-associate-analyst-lonza-ch"
+        "it": "qc-associate-analista-lonza-visp",
+        "de": "qc-mitarbeiter-in-analyst-in-lonza-visp",
+        "fr": "qc-associate-analyste-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -21454,7 +21454,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-29T22:49:03.330Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:49:03.330Z"
+      "firstSeenAt": "2026-12-29T22:49:03.330Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "qc-associate-analyst-lonza-ch"
+        ],
+        "de": [
+          "qc-associate-analyst-lonza-ch"
+        ],
+        "fr": [
+          "qc-associate-analyst-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-e4b6083885ca",

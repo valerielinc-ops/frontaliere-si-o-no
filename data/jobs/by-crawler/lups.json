@@ -5845,12 +5845,12 @@
     },
     {
       "id": "lups-774137b69f0e",
-      "slug": "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban",
+      "slug": "assistente-medico-15-temporaneo-luzerner-psychiatrie-lups-st-urban",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-15-befristet-lups-st-urban",
-        "it": "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban",
-        "en": "medizinische-praxisassistentin-15-befristet-lups-st-urban",
-        "fr": "medizinische-praxisassistentin-15-befristet-lups-st-urban"
+        "it": "assistente-medico-15-temporaneo-luzerner-psychiatrie-lups-st-urban",
+        "en": "medical-practice-assistant-15-temporary-luzerner-psychiatrie-lups-st-urban",
+        "fr": "assistant-medical-15-temporaire-luzerner-psychiatrie-lups-st-urban"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -5897,10 +5897,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-praxisassistentin-15-befristet-lups-st-urban",
+          "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban",
           "medizinische-praxisassistentin-15-befristet-lups-st-urban"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban",
+          "medizinische-praxisassistentin-15-befristet-lups-st-urban"
+        ],
+        "de": [
+          "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban"
         ]
       },
       "previousSlugs": [
+        "medizinische-praxisassistentin-15-befristet-luzerner-psychiatrie-lups-st-urban",
         "medizinische-praxisassistentin-15-befristet-lups-st-urban"
       ],
       "salaryMin": 12800,

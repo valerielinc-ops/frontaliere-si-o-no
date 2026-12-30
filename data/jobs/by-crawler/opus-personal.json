@@ -2046,8 +2046,8 @@
       "slugByLocale": {
         "de": "chauffeur-ce-ur-uri-opus-personal-ch",
         "it": "chauffeur-ce-ur-uri-opus-personal-ch",
-        "en": "chauffeur-ce-ur-uri-opus-personal-ch",
-        "fr": "chauffeur-ce-ur-uri-opus-personal-ch"
+        "en": "ce-driver-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "fr": "driver-ce-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -2098,10 +2098,11 @@
       ],
       "previousSlugsByLocale": {
         "en": [
-          "driver-ce-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "driver-ce-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+          "chauffeur-ce-ur-uri-opus-personal-ch"
         ],
         "fr": [
-          "driver-ce-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "chauffeur-ce-ur-uri-opus-personal-ch"
         ]
       },
       "salaryMin": 72000,
@@ -4859,12 +4860,12 @@
     },
     {
       "id": "opus-personal-6739c2d199b3",
-      "slug": "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch",
+      "slug": "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
       "slugByLocale": {
         "de": "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch",
-        "it": "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch",
-        "en": "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch",
-        "fr": "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
+        "it": "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "en": "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "fr": "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -4914,23 +4915,20 @@
       "previousSlugs": [
         "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "building-drawings-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "dessins-de-construction-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+        "dessins-de-construction-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
         ],
         "en": [
           "building-drawings-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-          "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
         ],
         "fr": [
           "dessins-de-construction-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-          "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
@@ -10190,8 +10188,8 @@
       "slugByLocale": {
         "de": "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch",
         "it": "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "en": "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch",
-        "fr": "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch"
+        "en": "polish-foremen-civil-engineering-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "fr": "genie-civil-polonais-foremen-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -10241,8 +10239,6 @@
       "previousSlugs": [
         "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
         "caposquadra-caposquadra-di-ingegneria-civile-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "polish-foremen-civil-engineering-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "genie-civil-polonais-foremen-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
         "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
@@ -10252,14 +10248,14 @@
         ],
         "en": [
           "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-          "polish-foremen-civil-engineering-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch"
         ],
         "de": [
           "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
         ],
         "fr": [
           "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-          "genie-civil-polonais-foremen-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,

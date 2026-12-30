@@ -19649,12 +19649,12 @@
     },
     {
       "id": "physioswiss-b68e934dce12",
-      "slug": "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich",
+      "slug": "fisioterapista-sportivo-a-20-40-con-turno-il-sabato-zurigo-altstetten-physio-swiss-8048-zurich",
       "slugByLocale": {
         "de": "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich",
-        "it": "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich",
-        "en": "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich",
-        "fr": "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich"
+        "it": "fisioterapista-sportivo-a-20-40-con-turno-il-sabato-zurigo-altstetten-physio-swiss-8048-zurich",
+        "en": "sports-physiotherapist-20-40-with-saturday-shifts-zurich-altstetten-physio-swiss-8048-zurich",
+        "fr": "physiotherapeute-sportif-en-20-40-avec-utilisation-samedi-zurich-altstetten-physio-swiss-8048-zurich"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19701,16 +19701,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich"
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich",
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich"
         ],
         "en": [
-          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich"
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich",
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich"
         ],
         "fr": [
-          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich"
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich",
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich"
+        ],
+        "de": [
+          "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich"
         ]
       },
       "previousSlugs": [
+        "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-physio-swiss-zurich",
         "sportphysiotherapeut-in-20-40-mit-samstagseinsatz-zurich-altstetten-8048-zurich"
       ],
       "salaryMin": 36200,
@@ -19734,10 +19741,10 @@
     },
     {
       "id": "physioswiss-e5aa36fac7ba",
-      "slug": "physio-gesucht-frauenfeld-8500-frauenfeld-physioswiss-ch",
+      "slug": "fisio-ricercato-frauenfeld-physio-swiss-frauenfeld",
       "slugByLocale": {
         "de": "physio-gesucht-frauenfeld-8500-frauenfeld-physioswiss-ch",
-        "it": "physio-gesucht-frauenfeld-8500-frauenfeld-physioswiss-ch",
+        "it": "fisio-ricercato-frauenfeld-physio-swiss-frauenfeld",
         "en": "physio-gesucht-frauenfeld-8500-frauenfeld-physioswiss-ch",
         "fr": "physio-gesucht-frauenfeld-8500-frauenfeld-physioswiss-ch"
       },
@@ -19801,7 +19808,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:38:17.914Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:38:17.914Z"
+      "firstSeenAt": "2026-12-29T22:38:17.914Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physio-gesucht-frauenfeld-8500-frauenfeld-physioswiss-ch"
+        ]
+      }
     },
     {
       "id": "physioswiss-86c0c6705424",
@@ -19809,8 +19821,8 @@
       "slugByLocale": {
         "de": "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten",
         "it": "physiotherapeutin-40-100-per-zentrum-in-olten-gesucht-physio-swiss-olten",
-        "en": "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-physio-swiss-olten",
-        "fr": "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-physio-swiss-olten"
+        "en": "physical-therapist-40-100-wanted-for-centre-in-olten-physio-swiss-baslerstrasse-37-4600-olten",
+        "fr": "physiotherapeute-40-100-recherche-pour-le-centre-a-olten-physio-swiss-baslerstrasse-37-4600-olten"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19859,14 +19871,17 @@
           "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten"
         ],
         "en": [
-          "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten"
+          "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten",
+          "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-physio-swiss-olten"
         ],
         "fr": [
-          "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten"
+          "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten",
+          "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-physio-swiss-olten"
         ]
       },
       "previousSlugs": [
-        "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten"
+        "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-baslerstrasse-37-4600-olten",
+        "physiotherapeutin-40-100-fur-zentrum-in-olten-gesucht-physio-swiss-olten"
       ],
       "salaryMin": 84000,
       "salaryMax": 119000,
@@ -19890,10 +19905,10 @@
     },
     {
       "id": "physioswiss-1884300ca6a3",
-      "slug": "physiotherapeutin-gesucht-in-baden-physio-swiss-baden",
+      "slug": "fisioterapista-ricercato-in-baden-physio-swiss-5400-baden",
       "slugByLocale": {
         "de": "physiotherapeutin-gesucht-in-baden-5400-baden-physioswiss-ch",
-        "it": "physiotherapeutin-gesucht-in-baden-physio-swiss-baden",
+        "it": "fisioterapista-ricercato-in-baden-physio-swiss-5400-baden",
         "en": "physiotherapeutin-gesucht-in-baden-physio-swiss-baden",
         "fr": "physiotherapeutin-gesucht-in-baden-physio-swiss-baden"
       },
@@ -19942,16 +19957,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeutin-gesucht-in-baden-5400-baden-physioswiss-ch"
+          "physiotherapeutin-gesucht-in-baden-5400-baden-physioswiss-ch",
+          "physiotherapeutin-gesucht-in-baden-physio-swiss-baden"
         ],
         "en": [
           "physiotherapeutin-gesucht-in-baden-5400-baden-physioswiss-ch"
         ],
         "fr": [
           "physiotherapeutin-gesucht-in-baden-5400-baden-physioswiss-ch"
+        ],
+        "de": [
+          "physiotherapeutin-gesucht-in-baden-physio-swiss-baden"
         ]
       },
       "previousSlugs": [
+        "physiotherapeutin-gesucht-in-baden-physio-swiss-baden",
         "physiotherapeutin-gesucht-in-baden-5400-baden-physioswiss-ch"
       ],
       "salaryMin": 87500,

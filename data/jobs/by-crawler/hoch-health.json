@@ -16563,12 +16563,12 @@
     },
     {
       "id": "hoch-health-e5d30fab7d4c",
-      "slug": "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen",
+      "slug": "infermiere-a-diplomato-a-40-60-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen",
-        "it": "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen",
-        "en": "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen",
-        "fr": "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen"
+        "it": "infermiere-a-diplomato-a-40-60-hoch-health-ostschweiz-st-gallen",
+        "en": "registered-nurse-diploma-40-60-hoch-health-ostschweiz-st-gallen",
+        "fr": "infirmier-ere-diplome-e-40-60-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16615,10 +16615,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen",
+          "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen",
           "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen",
+          "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-st-gallen",
         "dipl-pflegefachfrau-mann-40-60-hoch-health-st-gallen"
       ],
       "salaryMin": 48600,
@@ -16642,12 +16655,12 @@
     },
     {
       "id": "hoch-health-3a6b3dbb3f64",
-      "slug": "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil",
+      "slug": "dipl-infermieristica-professionale-30-40-hoch-health-ostschweiz-wil",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-30-40-hoch-health-wil",
-        "it": "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil",
-        "en": "dipl-pflegefachfrau-mann-30-40-hoch-health-wil",
-        "fr": "dipl-pflegefachfrau-mann-30-40-hoch-health-wil"
+        "it": "dipl-infermieristica-professionale-30-40-hoch-health-ostschweiz-wil",
+        "en": "dipl-nursing-professional-30-40-hoch-health-ostschweiz-wil",
+        "fr": "dipl-professionnels-des-soins-infirmiers-30-40-hoch-health-ostschweiz-wil"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16694,10 +16707,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-30-40-hoch-health-wil",
+          "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil",
           "dipl-pflegefachfrau-mann-30-40-hoch-health-wil"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil",
+          "dipl-pflegefachfrau-mann-30-40-hoch-health-wil"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachfrau-mann-30-40-hoch-health-ostschweiz-wil",
         "dipl-pflegefachfrau-mann-30-40-hoch-health-wil"
       ],
       "salaryMin": 32400,

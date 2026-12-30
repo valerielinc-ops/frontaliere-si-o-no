@@ -11692,12 +11692,12 @@
     {
       "id": "kanton-bern-6b6be214-fea0-4e57-a3d4-898ce8810903",
       "externalId": "6b6be214-fea0-4e57-a3d4-898ce8810903",
-      "slug": "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be",
+      "slug": "infermiere-di-prigione-80-100-kanton-bern-krauchthal-a7ae22be",
       "slugByLocale": {
         "de": "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be",
-        "it": "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be",
-        "en": "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be",
-        "fr": "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be"
+        "it": "infermiere-di-prigione-80-100-kanton-bern-krauchthal-a7ae22be",
+        "en": "prison-nurse-80-100-kanton-bern-krauchthal-a7ae22be",
+        "fr": "infirmiere-penitentiaire-80-100-kanton-bern-krauchthal-a7ae22be"
       },
       "slugDisambiguator": "a7ae22be",
       "company": "Kanton Bern",
@@ -11763,7 +11763,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T21:14:33.465Z"
+      "firstSeenAt": "2026-12-29T21:14:33.465Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be"
+        ],
+        "en": [
+          "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be"
+        ],
+        "fr": [
+          "pflegefachmann-pflegefachfrau-im-justizvollzug-80-100-kanton-bern-krauchthal-a7ae22be"
+        ]
+      }
     },
     {
       "id": "kanton-bern-c6a8bea2-7f90-457a-8bd9-cfc33444c6ea",

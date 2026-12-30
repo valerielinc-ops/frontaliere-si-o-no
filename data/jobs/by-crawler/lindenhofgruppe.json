@@ -4062,12 +4062,12 @@
     },
     {
       "id": "lindenhofgruppe-5544c690cc66",
-      "slug": "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege",
+      "slug": "esperta-diplomata-esperto-diplomato-in-cure-d-urgenza-nds-hf-con-responsabilita-professionale-in-ambito-infermieristico",
       "slugByLocale": {
         "de": "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege",
-        "it": "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege",
-        "en": "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege",
-        "fr": "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege"
+        "it": "esperta-diplomata-esperto-diplomato-in-cure-d-urgenza-nds-hf-con-responsabilita-professionale-in-ambito-infermieristico",
+        "en": "dipl-expert-dipl-expert-emergency-care-nds-hf-with-professional-responsibility-care-lindenhofgruppe-lindenhofspital",
+        "fr": "dipl-expert-dipl-expert-soins-d-urgence-nds-hf-avec-responsabilite-professionnelle-care-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -4129,7 +4129,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:22:17.724Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:22:17.724Z"
+      "firstSeenAt": "2026-12-29T22:22:17.724Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege"
+        ],
+        "en": [
+          "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege"
+        ],
+        "fr": [
+          "dipl-expertin-dipl-experte-notfallpflege-nds-hf-mit-fachverantwortung-pflege"
+        ]
+      }
     }
   ]
 }

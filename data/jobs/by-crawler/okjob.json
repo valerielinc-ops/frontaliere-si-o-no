@@ -173,12 +173,12 @@
     },
     {
       "id": "okjob-883f58a6a6ed",
-      "slug": "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6",
+      "slug": "product-development-project-manager-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6",
       "slugByLocale": {
         "fr": "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6",
-        "it": "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6",
+        "it": "product-development-project-manager-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6",
         "en": "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6",
-        "de": "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6"
+        "de": "projektmanager-produktentwicklung-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6"
       },
       "slugDisambiguator": "883f58a6",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -241,7 +241,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:27:35.643Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:27:35.643Z"
+      "firstSeenAt": "2026-12-29T22:27:35.643Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6"
+        ],
+        "de": [
+          "chef-de-projet-developpement-produit-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-883f58a6"
+        ]
+      }
     },
     {
       "id": "okjob-290c039d4a02",
@@ -329,12 +337,12 @@
     },
     {
       "id": "okjob-39a977c9dd7a",
-      "slug": "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
+      "slug": "regolatore-feeder-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
       "slugByLocale": {
         "fr": "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
-        "it": "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
-        "en": "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
-        "de": "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9"
+        "it": "regolatore-feeder-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
+        "en": "adjuster-feeder-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9",
+        "de": "versteller-feeder-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9"
       },
       "slugDisambiguator": "39a977c9",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -397,7 +405,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:27:35.643Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:27:35.643Z"
+      "firstSeenAt": "2026-12-29T22:27:35.643Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9"
+        ],
+        "en": [
+          "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9"
+        ],
+        "de": [
+          "regleur-fraiseur-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-39a977c9"
+        ]
+      }
     },
     {
       "id": "okjob-8fa380d7ad8a",

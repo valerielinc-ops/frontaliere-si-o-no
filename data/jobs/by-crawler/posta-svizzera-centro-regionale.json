@@ -15272,12 +15272,12 @@
         "en": "Team Leader and Vocational Trainer, Letter and Parcel Delivery",
         "fr": "Responsable d’équipe et formateur/trice professionnel/le, distribution de lettres et de colis"
       },
-      "slug": "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis",
+      "slug": "team-leader-e-formatore-formatrice-professionale-per-la-consegna-di-lettere-e-pacchi-die-schweizerische-post-affoltern",
       "slugByLocale": {
         "de": "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post",
-        "it": "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis",
-        "en": "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post",
-        "fr": "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post"
+        "it": "team-leader-e-formatore-formatrice-professionale-per-la-consegna-di-lettere-e-pacchi-die-schweizerische-post-affoltern",
+        "en": "team-leader-and-vocational-trainer-letter-and-parcel-delivery-die-schweizerische-post-affoltern-am-albis",
+        "fr": "responsable-d-equipe-et-formateur-trice-professionnel-le-distribution-de-lettres-et-de-colis-die-schweizerische-post"
       },
       "sourceLang": "de",
       "department": "",
@@ -15299,10 +15299,23 @@
       "id": "posta-svizzera-centro-regionale-b2071abd2e6b",
       "previousSlugsByLocale": {
         "it": [
+          "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post",
+          "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis"
+        ],
+        "en": [
+          "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis",
           "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post"
+        ],
+        "fr": [
+          "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis",
+          "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post"
+        ],
+        "de": [
+          "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis"
         ]
       },
       "previousSlugs": [
+        "teamleader-in-e-berufsbildner-in-zustellung-lettere-e-pacchi-die-schweizerische-post-affoltern-am-albis",
         "teamleader-in-und-berufsbildner-in-zustellung-briefe-und-pakete-post"
       ],
       "salaryMin": 76000,
@@ -15518,8 +15531,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-biel-bienne",
-        "en": "zusteller-in-briefe-und-pakete-post",
-        "fr": "zusteller-in-briefe-und-pakete-post"
+        "en": "letter-and-parcel-delivery-worker-die-schweizerische-post-biel-bienne",
+        "fr": "facteur-rice-de-lettres-et-de-colis-die-schweizerische-post-biel-bienne"
       },
       "sourceLang": "de",
       "department": "",
@@ -15541,6 +15554,12 @@
       "id": "posta-svizzera-centro-regionale-b950ae927aca",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post"
         ]
       },
@@ -15595,8 +15614,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-root",
-        "en": "zusteller-in-briefe-und-pakete-post-2",
-        "fr": "zusteller-in-briefe-und-pakete-post-2"
+        "en": "letter-and-parcel-delivery-worker-die-schweizerische-post-root",
+        "fr": "facteur-rice-de-lettres-et-de-colis-die-schweizerische-post-root"
       },
       "sourceLang": "de",
       "department": "",
@@ -15621,6 +15640,12 @@
           "zusteller-in-briefe-und-pakete-post-2"
         ],
         "de": [
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-2"
         ]
       },
@@ -15671,12 +15696,12 @@
         "en": "Competence Centre Lead \"Requirement to Deployment\"",
         "fr": "Centre de compétences Responsable \"Exigence de déploiement\""
       },
-      "slug": "competence-center-lead-requirement-to-deployment-post",
+      "slug": "centro-di-competenza-piombo-requisito-alla-distribuzione-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
       "slugByLocale": {
         "de": "competence-center-lead-requirement-to-deployment-post",
-        "it": "competence-center-lead-requirement-to-deployment-post",
+        "it": "centro-di-competenza-piombo-requisito-alla-distribuzione-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
         "en": "competence-center-lead-requirement-to-deployment-post",
-        "fr": "competence-center-lead-requirement-to-deployment-post"
+        "fr": "centre-de-competences-responsable-exigence-de-deploiement-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel"
       },
       "sourceLang": "de",
       "department": "",
@@ -15714,7 +15739,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T22:25:53.245Z"
+      "firstSeenAt": "2026-12-29T22:25:53.245Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "competence-center-lead-requirement-to-deployment-post"
+        ],
+        "fr": [
+          "competence-center-lead-requirement-to-deployment-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Kundenberaterin/75310-de_DE",
@@ -15744,8 +15777,8 @@
       "slugByLocale": {
         "de": "kundenberater-in-die-schweizerische-post-horgen",
         "it": "consulente-alla-clientela-die-schweizerische-post-horgen",
-        "en": "consulente-alla-clientela-die-schweizerische-post-horgen",
-        "fr": "consulente-alla-clientela-die-schweizerische-post-horgen"
+        "en": "customer-advisor-die-schweizerische-post-horgen",
+        "fr": "conseiller-ere-a-la-clientele-die-schweizerische-post-horgen"
       },
       "sourceLang": "de",
       "department": "",
@@ -15769,13 +15802,15 @@
           "kundenberater-in-post"
         ],
         "en": [
-          "kundenberater-in-post"
+          "kundenberater-in-post",
+          "consulente-alla-clientela-die-schweizerische-post-horgen"
         ],
         "de": [
           "kundenberater-in-post"
         ],
         "fr": [
-          "kundenberater-in-post"
+          "kundenberater-in-post",
+          "consulente-alla-clientela-die-schweizerische-post-horgen"
         ]
       },
       "previousSlugs": [
@@ -15826,12 +15861,12 @@
         "en": "IT/OT Specialist, Parcel Sorting Technology",
         "fr": "Spécialiste IT/OT en tri de colis"
       },
-      "slug": "it-ot-spezialist-in-sortiertechnik-pakete-post",
+      "slug": "specialista-it-ot-in-tecnologia-di-smistamento-pacchi-die-schweizerische-post-daillens-harkingen",
       "slugByLocale": {
         "de": "it-ot-spezialist-in-sortiertechnik-pakete-post",
-        "it": "it-ot-spezialist-in-sortiertechnik-pakete-post",
-        "en": "it-ot-spezialist-in-sortiertechnik-pakete-post",
-        "fr": "it-ot-spezialist-in-sortiertechnik-pakete-post"
+        "it": "specialista-it-ot-in-tecnologia-di-smistamento-pacchi-die-schweizerische-post-daillens-harkingen",
+        "en": "it-ot-specialist-parcel-sorting-technology-die-schweizerische-post-daillens-harkingen",
+        "fr": "specialiste-it-ot-en-tri-de-colis-die-schweizerische-post-daillens-harkingen"
       },
       "sourceLang": "de",
       "department": "",
@@ -15869,7 +15904,18 @@
       "streetAddress": "Daillens",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T22:25:52.040Z"
+      "firstSeenAt": "2026-12-29T22:25:52.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-ot-spezialist-in-sortiertechnik-pakete-post"
+        ],
+        "en": [
+          "it-ot-spezialist-in-sortiertechnik-pakete-post"
+        ],
+        "fr": [
+          "it-ot-spezialist-in-sortiertechnik-pakete-post"
+        ]
+      }
     }
   ]
 }

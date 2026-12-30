@@ -845,12 +845,12 @@
     },
     {
       "id": "schulthess-klinik-725bfdbe6c1f",
-      "slug": "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich",
+      "slug": "esperto-a-in-cure-anestesiologiche-nds-hf-o-professionista-infermieristico-a-in-anestesia-schulthess-klinik-zurich",
       "slugByLocale": {
         "de": "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik",
-        "it": "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich",
-        "en": "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik",
-        "fr": "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik"
+        "it": "esperto-a-in-cure-anestesiologiche-nds-hf-o-professionista-infermieristico-a-in-anestesia-schulthess-klinik-zurich",
+        "en": "expert-anesthesia-care-nds-hf-or-anesthesia-care-specialist-schulthess-klinik-zurich",
+        "fr": "specialiste-des-soins-anesthesiques-nds-hf-ou-anesthesie-schulthess-klinik-zurich"
       },
       "company": "Schulthess Klinik",
       "companyKey": "schulthess-klinik",
@@ -898,10 +898,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik",
+          "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich",
           "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik"
+        ],
+        "fr": [
+          "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich",
+          "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik"
+        ],
+        "de": [
+          "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich"
         ]
       },
       "previousSlugs": [
+        "expertin-experte-anasthesiepflege-nds-hf-o-anasthesiepflegefachperson-schulthess-klinik-zurich",
         "expertin-experte-anasthesiepflege-nds-hf-oder-anasthesiepflegefachperson-schulthess-klinik"
       ],
       "salaryMin": 90500,

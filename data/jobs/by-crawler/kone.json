@@ -457,12 +457,12 @@
     },
     {
       "id": "kone-915a021cfae1",
-      "slug": "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch",
+      "slug": "leader-del-progetto-ascensore-vallese-e-alta-vallese-kone-sion",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch",
-        "it": "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch",
-        "en": "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch",
-        "de": "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch"
+        "it": "leader-del-progetto-ascensore-vallese-e-alta-vallese-kone-sion",
+        "en": "project-leader-elevators-valais-and-upper-valais-kone-sion",
+        "de": "projektleiter-aufzuge-wallis-und-oberwallis-kone-sion"
       },
       "company": "KONE",
       "companyKey": "kone",
@@ -525,16 +525,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:11:32.942Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:11:32.942Z"
+      "firstSeenAt": "2026-12-29T22:11:32.942Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch"
+        ],
+        "en": [
+          "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch"
+        ],
+        "de": [
+          "chef-fe-de-projet-ascenseurs-region-valais-et-haut-valais-kone-ch"
+        ]
+      }
     },
     {
       "id": "kone-3f53c6c4774d",
-      "slug": "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen",
+      "slug": "ascensore-tecnico-di-servizio-regione-hinwil-ruti-kone-bruttisellen",
       "slugByLocale": {
         "de": "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch",
-        "it": "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen",
-        "en": "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch",
-        "fr": "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch"
+        "it": "ascensore-tecnico-di-servizio-regione-hinwil-ruti-kone-bruttisellen",
+        "en": "service-technician-elevators-hinwil-ruti-region-kone-bruttisellen",
+        "fr": "ascenseurs-techniciens-de-services-region-de-hinwil-ruti-kone-bruttisellen"
       },
       "company": "KONE",
       "companyKey": "kone",
@@ -584,10 +595,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch",
+          "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen"
+        ],
+        "en": [
+          "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen",
           "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch"
+        ],
+        "fr": [
+          "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen",
+          "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch"
+        ],
+        "de": [
+          "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen"
         ]
       },
       "previousSlugs": [
+        "servicetechniker-aufzuge-region-hinwil-ruti-kone-bruttisellen",
         "servicetechniker-aufzuge-region-hinwil-ruti-kone-ch"
       ],
       "salaryMin": 79000,

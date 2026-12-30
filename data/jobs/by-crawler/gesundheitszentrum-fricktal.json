@@ -4043,12 +4043,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-e25e7295b89f",
-      "slug": "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "tecnico-a-di-apparecchiature-biomedicali-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "tecnico-a-di-apparecchiature-biomedicali-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "medical-technician-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "technicien-ne-en-dispositifs-medicaux-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4121,7 +4121,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-29T22:46:55.763Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:46:55.763Z"
+      "firstSeenAt": "2026-12-29T22:46:55.763Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "medizintechniker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      }
     }
   ]
 }

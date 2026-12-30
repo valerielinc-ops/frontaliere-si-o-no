@@ -1984,10 +1984,10 @@
     },
     {
       "id": "swica-cc87e3a65c81",
-      "slug": "sachbearbeiter-gesundheit-alle-swica-zurich",
+      "slug": "responsabile-del-caso-sanitario-tutti-swica-gesundheitsorganisation-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-gesundheit-alle-swica-zurich",
-        "it": "sachbearbeiter-gesundheit-alle-swica-zurich",
+        "it": "responsabile-del-caso-sanitario-tutti-swica-gesundheitsorganisation-zurich",
         "en": "sachbearbeiter-gesundheit-alle-swica-zurich",
         "fr": "sachbearbeiter-gesundheit-alle-swica-zurich"
       },
@@ -2051,7 +2051,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T23:06:22.517Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T23:06:22.517Z"
+      "firstSeenAt": "2026-12-29T23:06:22.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-gesundheit-alle-swica-zurich"
+        ]
+      }
     }
   ]
 }

@@ -10671,10 +10671,10 @@
     },
     {
       "id": "raiffeisen-4518f473de08",
-      "slug": "kundenberater-basis-w-m-d-raiffeisen-cham",
+      "slug": "consulente-clienti-basis-m-f-d-raiffeisen-cham",
       "slugByLocale": {
         "de": "kundenberater-basis-w-m-d-raiffeisen-cham",
-        "it": "kundenberater-basis-w-m-d-raiffeisen-cham",
+        "it": "consulente-clienti-basis-m-f-d-raiffeisen-cham",
         "en": "kundenberater-basis-w-m-d-raiffeisen-cham",
         "fr": "kundenberater-basis-w-m-d-raiffeisen-cham"
       },
@@ -10738,16 +10738,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T21:04:18.605Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:04:18.605Z"
+      "firstSeenAt": "2026-12-29T21:04:18.605Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-basis-w-m-d-raiffeisen-cham"
+        ]
+      }
     },
     {
       "id": "raiffeisen-ac753e75afdc",
-      "slug": "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier",
+      "slug": "membro-della-direzione-capo-del-consiglio-m-f-raiffeisen-saignelegier",
       "slugByLocale": {
         "fr": "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier",
-        "it": "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier",
-        "en": "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier",
-        "de": "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier"
+        "it": "membro-della-direzione-capo-del-consiglio-m-f-raiffeisen-saignelegier",
+        "en": "member-of-the-directorate-head-of-front-office-m-f-raiffeisen-saignelegier",
+        "de": "mitglied-der-direktion-leiter-des-front-office-m-w-raiffeisen-saignelegier"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10809,16 +10814,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T21:04:18.603Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:04:18.603Z"
+      "firstSeenAt": "2026-12-29T21:04:18.603Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier"
+        ],
+        "en": [
+          "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier"
+        ],
+        "de": [
+          "membre-de-la-direction-responsable-front-office-f-h-raiffeisen-saignelegier"
+        ]
+      }
     },
     {
       "id": "raiffeisen-365984d8a779",
-      "slug": "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen",
+      "slug": "centro-assistenza-clienti-m-f-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen",
-        "it": "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen",
-        "en": "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen",
-        "fr": "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen"
+        "it": "centro-assistenza-clienti-m-f-d-raiffeisen-st-gallen",
+        "en": "customer-service-center-m-f-d-raiffeisen-st-gallen",
+        "fr": "centre-de-service-a-la-clientele-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10880,16 +10896,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T21:04:18.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:04:18.601Z"
+      "firstSeenAt": "2026-12-29T21:04:18.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "berater-kunden-service-center-w-m-d-raiffeisen-st-gallen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-46f6f520055b",
-      "slug": "hr-manager-raiffeisen-baden",
+      "slug": "risorse-umane-manager-raiffeisen-baden",
       "slugByLocale": {
         "de": "hr-manager-raiffeisen-baden",
-        "it": "hr-manager-raiffeisen-baden",
+        "it": "risorse-umane-manager-raiffeisen-baden",
         "en": "hr-manager-raiffeisen-baden",
-        "fr": "hr-manager-raiffeisen-baden"
+        "fr": "ressources-humaines-manager-raiffeisen-baden"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10952,7 +10979,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T21:04:18.598Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:04:18.598Z"
+      "firstSeenAt": "2026-12-29T21:04:18.598Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-manager-raiffeisen-baden"
+        ],
+        "fr": [
+          "hr-manager-raiffeisen-baden"
+        ]
+      }
     },
     {
       "id": "raiffeisen-669b10e83807",

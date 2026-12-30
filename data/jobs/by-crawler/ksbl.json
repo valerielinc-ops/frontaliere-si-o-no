@@ -9001,12 +9001,12 @@
     },
     {
       "id": "ksbl-4cfa0d34a216",
-      "slug": "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal",
+      "slug": "cura-responsabile-a-kantonsspital-baselland-ksbl-liestal-b6e46a",
       "slugByLocale": {
         "de": "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal",
-        "it": "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal",
-        "en": "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal",
-        "fr": "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal"
+        "it": "cura-responsabile-a-kantonsspital-baselland-ksbl-liestal-b6e46a",
+        "en": "responsible-care-a-kantonsspital-baselland-ksbl-liestal-b6e46a",
+        "fr": "prise-en-charge-responsable-a-kantonsspital-baselland-ksbl-liestal-b6e46a"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9068,7 +9068,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T21:54:20.779Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:54:20.779Z"
+      "firstSeenAt": "2026-12-29T21:54:20.779Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal"
+        ],
+        "en": [
+          "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal"
+        ],
+        "fr": [
+          "fachverantwortliche-fachverantwortlicher-pflege-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-520d958e65f6",

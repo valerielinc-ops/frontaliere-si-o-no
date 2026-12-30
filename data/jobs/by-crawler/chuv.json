@@ -6962,12 +6962,12 @@
     },
     {
       "id": "chuv-320210",
-      "slug": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210",
+      "slug": "segretario-all-unita-di-medicina-riproduttiva-chuv-lausanne",
       "slugByLocale": {
         "fr": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210",
-        "it": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210",
-        "en": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210",
-        "de": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        "it": "segretario-all-unita-di-medicina-riproduttiva-chuv-lausanne",
+        "en": "secretary-to-the-reproductive-medicine-unit-chuv-lausanne",
+        "de": "sekretarin-der-abteilung-fur-reproduktionsmedizin-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7031,16 +7031,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:31:44.967Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:31:44.967Z"
+      "firstSeenAt": "2026-12-29T22:31:44.967Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ],
+        "en": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ],
+        "de": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ]
+      }
     },
     {
       "id": "chuv-320205",
-      "slug": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205",
+      "slug": "medico-senior-presso-il-dipartimento-di-psichiatria-avanzata-chuv-prangins",
       "slugByLocale": {
         "fr": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205",
-        "it": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205",
-        "en": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205",
-        "de": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        "it": "medico-senior-presso-il-dipartimento-di-psichiatria-avanzata-chuv-prangins",
+        "en": "senior-physician-at-the-university-department-of-advanced-psychiatry-chuv-prangins",
+        "de": "oberarzt-an-der-university-department-of-advanced-psychiatry-chuv-prangins"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7104,7 +7115,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:31:43.896Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:31:43.896Z"
+      "firstSeenAt": "2026-12-29T22:31:43.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ],
+        "en": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ],
+        "de": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ]
+      }
     }
   ]
 }

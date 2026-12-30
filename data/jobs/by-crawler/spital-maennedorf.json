@@ -4253,12 +4253,12 @@
     },
     {
       "id": "spital-maennedorf-aa95ca32d7ac",
-      "slug": "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf",
+      "slug": "dipl-analista-biomedicale-hf-60-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch",
-        "it": "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf",
-        "en": "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf",
-        "fr": "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf"
+        "it": "dipl-analista-biomedicale-hf-60-m-f-d-spital-mannedorf-mannedorf",
+        "en": "dipl-biomedical-analyst-hf-60-m-f-d-spital-mannedorf-mannedorf",
+        "fr": "dipl-analyste-biomedical-hf-60-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -4308,16 +4308,23 @@
       "pensum": "60%",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch"
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch",
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf"
         ],
         "en": [
-          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch"
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch",
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch"
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch",
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf"
         ]
       },
       "previousSlugs": [
+        "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-mannedorf-mannedorf",
         "dipl-biomedizinische-analytikerin-hf-60-m-w-d-spital-maennedorf-ch"
       ],
       "salaryMin": 54300,

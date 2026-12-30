@@ -705,12 +705,12 @@
     {
       "id": "bcge-353",
       "externalId": "353",
-      "slug": "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f",
+      "slug": "consulente-clienti-investimenti-e-previsione-banque-cantonale-de-geneve-geneve-766ebb2f",
       "slugByLocale": {
         "fr": "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f",
-        "it": "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f",
-        "en": "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f",
-        "de": "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f"
+        "it": "consulente-clienti-investimenti-e-previsione-banque-cantonale-de-geneve-geneve-766ebb2f",
+        "en": "customer-advisor-investments-and-foresight-banque-cantonale-de-geneve-geneve-766ebb2f",
+        "de": "kundenberater-investitionen-und-vorausschau-banque-cantonale-de-geneve-geneve-766ebb2f"
       },
       "slugDisambiguator": "766ebb2f",
       "company": "Banque Cantonale de Genève",
@@ -776,7 +776,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:50:42.043Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:50:42.043Z"
+      "firstSeenAt": "2026-12-29T22:50:42.043Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f"
+        ],
+        "en": [
+          "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f"
+        ],
+        "de": [
+          "conseiller-ere-clientele-placements-et-prevoyance-bcge-geneve-766ebb2f"
+        ]
+      }
     }
   ]
 }

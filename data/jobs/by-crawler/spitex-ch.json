@@ -1260,7 +1260,7 @@
       "slugByLocale": {
         "it": "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-ce2e015d61",
         "en": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "de": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf-veulhv",
+        "de": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
         "fr": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
@@ -1308,7 +1308,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
+        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf-veulhv"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1321,7 +1322,7 @@
         ],
         "de": [
           "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf-veulhv"
         ],
         "fr": [
           "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
@@ -15067,12 +15068,12 @@
     },
     {
       "id": "spitex-ch-02a5bddb5efa",
-      "slug": "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen",
+      "slug": "professionista-infermieristico-a-hf-con-specializzazione-in-psichiatria-vice-responsabile-del-team-o-co-responsabile",
       "slugByLocale": {
         "de": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch",
-        "it": "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen",
-        "en": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch",
-        "fr": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch"
+        "it": "professionista-infermieristico-a-hf-con-specializzazione-in-psichiatria-vice-responsabile-del-team-o-co-responsabile",
+        "en": "registered-nurse-hf-specializing-in-psychiatry-deputy-team-leader-or-co-lead-spitex-aaregurbetal-ag-munsingen",
+        "fr": "infirmiere-hf-axee-sur-la-psychiatrie-chef-d-equipe-ou-co-chef-spitex-aaregurbetal-ag-munsingen"
       },
       "company": "Spitex AareGürbetal AG",
       "companyKey": "spitex-ch",
@@ -15121,10 +15122,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch",
+          "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen"
+        ],
+        "en": [
+          "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen",
           "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch"
+        ],
+        "fr": [
+          "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen",
+          "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch"
+        ],
+        "de": [
+          "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen"
         ]
       },
       "previousSlugs": [
+        "pflegefachperson-hf-con-schwerpunkt-psychiatrie-stv-teamleaderin-o-co-leitung-spitex-aaregurbetal-ag-munsingen",
         "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-stv-teamleaderin-oder-co-leitung-spitex-ch"
       ],
       "salaryMin": 84000,
@@ -15147,12 +15161,12 @@
     },
     {
       "id": "spitex-ch-2a79a319eaef",
-      "slug": "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach",
+      "slug": "smaltimento-specialistico-spitex-40-spitex-region-bulach-bulach",
       "slugByLocale": {
         "de": "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach",
-        "it": "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach",
-        "en": "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach",
-        "fr": "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach"
+        "it": "smaltimento-specialistico-spitex-40-spitex-region-bulach-bulach",
+        "en": "specialist-disposition-spitex-40-spitex-region-bulach-bulach",
+        "fr": "spitex-d-elimination-specialise-40-spitex-region-bulach-bulach"
       },
       "company": "Spitex Region Bülach",
       "companyKey": "spitex-ch",
@@ -15214,16 +15228,27 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T22:47:43.387Z"
+      "firstSeenAt": "2026-12-29T22:47:43.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach"
+        ],
+        "en": [
+          "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach"
+        ],
+        "fr": [
+          "fachfrau-fachmann-disposition-spitex-40-spitex-ch-bulach"
+        ]
+      }
     },
     {
       "id": "spitex-ch-9cba9c9b5a05",
-      "slug": "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen",
+      "slug": "pianificazione-operativa-fage-spitex-40-80-spitex-muri-gumligen-gumligen",
       "slugByLocale": {
         "de": "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen",
-        "it": "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen",
-        "en": "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen",
-        "fr": "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen"
+        "it": "pianificazione-operativa-fage-spitex-40-80-spitex-muri-gumligen-gumligen",
+        "en": "operational-planning-fage-spitex-40-80-spitex-muri-gumligen-gumligen",
+        "fr": "planification-operationnelle-fage-spitex-40-80-spitex-muri-gumligen-gumligen"
       },
       "company": "Spitex Muri-Gümligen",
       "companyKey": "spitex-ch",
@@ -15285,16 +15310,27 @@
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T22:47:42.950Z"
+      "firstSeenAt": "2026-12-29T22:47:42.950Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen"
+        ],
+        "en": [
+          "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen"
+        ],
+        "fr": [
+          "einsatzplanung-fage-spitex-40-80-spitex-ch-gumligen"
+        ]
+      }
     },
     {
       "id": "spitex-ch-0cc9c6b96f50",
-      "slug": "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen",
+      "slug": "dipl-cura-professionale-spitex-40-80-spitex-muri-gumligen-gumligen",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen",
-        "it": "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen",
-        "en": "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen",
-        "fr": "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen"
+        "it": "dipl-cura-professionale-spitex-40-80-spitex-muri-gumligen-gumligen",
+        "en": "dipl-care-professional-spitex-40-80-spitex-muri-gumligen-gumligen",
+        "fr": "dipl-professionnel-de-soins-spitex-40-80-spitex-muri-gumligen-gumligen"
       },
       "company": "Spitex Muri-Gümligen",
       "companyKey": "spitex-ch",
@@ -15356,7 +15392,18 @@
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-29T22:47:41.785Z"
+      "firstSeenAt": "2026-12-29T22:47:41.785Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-spitex-40-80-spitex-ch-gumligen"
+        ]
+      }
     }
   ]
 }

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "assura-ch-55ecee4d9c6f",
-      "slug": "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch",
+      "slug": "responsabile-per-la-modellazione-dei-processi-aziendali-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
       "slugByLocale": {
         "fr": "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch",
-        "it": "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch",
-        "en": "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch",
-        "de": "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch"
+        "it": "responsabile-per-la-modellazione-dei-processi-aziendali-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
+        "en": "responsible-for-business-process-modelling-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
+        "de": "verantwortlich-fur-die-geschaftsprozessmodellierung-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne"
       },
       "company": "Assura, l’assicurazione malattie al suo fianco",
       "companyKey": "assura-ch",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:49:48.835Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:49:48.835Z"
+      "firstSeenAt": "2026-12-29T22:49:48.835Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch"
+        ],
+        "en": [
+          "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch"
+        ],
+        "de": [
+          "responsable-de-la-modelisation-des-processus-d-entreprise-100-lausanne-assura-ch-ch"
+        ]
+      }
     },
     {
       "id": "assura-ch-059ed4e4a794",
@@ -80,8 +91,8 @@
       "slugByLocale": {
         "fr": "juriste-70-100-mission-temporaire-de-10-mois-pully-assura-ch-ch",
         "it": "juriste-70-100-mission-temporaire-de-10-mois-assura-l-assicurazione-malattie-al-suo-fianco-pully",
-        "en": "juriste-70-100-mission-temporaire-de-10-mois-pully-assura-ch-ch",
-        "de": "juriste-70-100-mission-temporaire-de-10-mois-pully-assura-ch-ch"
+        "en": "legal-officer-70-100-ten-month-temporary-mission-assura-l-assicurazione-malattie-al-suo-fianco-pully",
+        "de": "legal-officer-70-100-zehnmonatige-temporare-mission-assura-l-assicurazione-malattie-al-suo-fianco-pully"
       },
       "company": "Assura, l’assicurazione malattie al suo fianco",
       "companyKey": "assura-ch",
@@ -128,6 +139,12 @@
       "previousSlugsByLocale": {
         "it": [
           "juriste-70-100-mission-temporaire-de-10-mois-pully-assura-ch-ch"
+        ],
+        "en": [
+          "juriste-70-100-mission-temporaire-de-10-mois-pully-assura-ch-ch"
+        ],
+        "de": [
+          "juriste-70-100-mission-temporaire-de-10-mois-pully-assura-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -155,11 +172,11 @@
     },
     {
       "id": "assura-ch-58bb243555f9",
-      "slug": "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch",
+      "slug": "leader-del-progetto-aziendale-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch",
-        "it": "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch",
-        "en": "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch",
+        "it": "leader-del-progetto-aziendale-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
+        "en": "business-project-leader-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
         "de": "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch"
       },
       "company": "Assura, l’assicurazione malattie al suo fianco",
@@ -222,7 +239,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:49:48.823Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:49:48.823Z"
+      "firstSeenAt": "2026-12-29T22:49:48.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-projet-d-entreprise-100-lausanne-assura-ch-ch"
+        ]
+      }
     },
     {
       "id": "assura-ch-61a711846da3",

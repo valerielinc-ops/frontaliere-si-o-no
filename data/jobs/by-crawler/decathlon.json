@@ -3431,12 +3431,12 @@
     },
     {
       "id": "decathlon-8e9d07cbe87e",
-      "slug": "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch",
+      "slug": "leader-sportivo-sales-advisor-m-f-d-80-decathlon-basel",
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch",
-        "it": "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
+        "it": "leader-sportivo-sales-advisor-m-f-d-80-decathlon-basel",
+        "en": "sport-leader-sales-advisor-m-f-d-80-decathlon-basel",
+        "fr": "leader-sportif-conseiller-commercial-h-f-d-80-decathlon-basel"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3497,16 +3497,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T23:07:08.980Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:28:32.769Z"
+      "firstSeenAt": "2026-11-17T09:28:32.769Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
+        ],
+        "en": [
+          "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-42621bcf04be",
-      "slug": "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
+      "slug": "leader-sportivo-sales-advisor-m-f-d-40-decathlon-basel",
       "slugByLocale": {
         "de": "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
-        "it": "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
-        "en": "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
-        "fr": "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+        "it": "leader-sportivo-sales-advisor-m-f-d-40-decathlon-basel",
+        "en": "sport-leader-sales-advisor-m-f-d-40-decathlon-basel",
+        "fr": "leader-sportif-conseiller-commercial-h-f-d-40-decathlon-basel"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3567,7 +3578,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T23:07:08.385Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T23:07:08.385Z"
+      "firstSeenAt": "2026-12-29T23:07:08.385Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+        ],
+        "en": [
+          "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+        ]
+      }
     },
     {
       "id": "decathlon-359b1ca10bc7",

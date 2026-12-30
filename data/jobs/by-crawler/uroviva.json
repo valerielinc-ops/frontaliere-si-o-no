@@ -1102,12 +1102,12 @@
     },
     {
       "id": "uroviva-ebf20632faff",
-      "slug": "leitung-op-disposition-uroviva-bulach",
+      "slug": "linea-di-posa-op-uroviva-bulach",
       "slugByLocale": {
         "de": "leitung-op-disposition-uroviva-bulach",
-        "it": "leitung-op-disposition-uroviva-bulach",
-        "en": "leitung-op-disposition-uroviva-bulach",
-        "fr": "leitung-op-disposition-uroviva-bulach"
+        "it": "linea-di-posa-op-uroviva-bulach",
+        "en": "op-disposition-line-uroviva-bulach",
+        "fr": "ligne-de-disposition-du-po-uroviva-bulach"
       },
       "company": "Uroviva",
       "companyKey": "uroviva",
@@ -1183,7 +1183,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-29T22:44:51.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:44:51.687Z"
+      "firstSeenAt": "2026-12-29T22:44:51.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-op-disposition-uroviva-bulach"
+        ],
+        "en": [
+          "leitung-op-disposition-uroviva-bulach"
+        ],
+        "fr": [
+          "leitung-op-disposition-uroviva-bulach"
+        ]
+      }
     },
     {
       "id": "uroviva-9f94d2f746d1",

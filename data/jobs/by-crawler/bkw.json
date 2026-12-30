@@ -29602,12 +29602,12 @@
     },
     {
       "id": "bkw-2ec8004c0fd9",
-      "slug": "electricien-photovoltaique-tous-genres-bkw-ch",
+      "slug": "elettricista-fotovoltaico-tutti-i-generi-bkw-bern",
       "slugByLocale": {
         "fr": "electricien-photovoltaique-tous-genres-bkw-ch",
-        "it": "electricien-photovoltaique-tous-genres-bkw-ch",
-        "en": "electricien-photovoltaique-tous-genres-bkw-ch",
-        "de": "electricien-photovoltaique-tous-genres-bkw-ch"
+        "it": "elettricista-fotovoltaico-tutti-i-generi-bkw-bern",
+        "en": "photovoltaic-electrician-all-genera-bkw-bern",
+        "de": "photovoltaik-elektriker-alle-gattungen-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -29669,7 +29669,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T22:29:39.591Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:29:39.591Z"
+      "firstSeenAt": "2026-12-29T22:29:39.591Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-photovoltaique-tous-genres-bkw-ch"
+        ],
+        "en": [
+          "electricien-photovoltaique-tous-genres-bkw-ch"
+        ],
+        "de": [
+          "electricien-photovoltaique-tous-genres-bkw-ch"
+        ]
+      }
     }
   ]
 }

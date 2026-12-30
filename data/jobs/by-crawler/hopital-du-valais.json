@@ -4211,12 +4211,12 @@
     },
     {
       "id": "hopital-du-valais-47a8c55ea794",
-      "slug": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un",
+      "slug": "radiologo-medico-al-100-per-radiooncologia-per-un-contratto-di-18-mesi-a-tempo-determinato-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un",
-        "it": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un",
-        "en": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un",
-        "de": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        "it": "radiologo-medico-al-100-per-radiooncologia-per-un-contratto-di-18-mesi-a-tempo-determinato-hopital-du-valais-sion",
+        "en": "100-medical-radiologist-for-radio-oncology-for-a-fixed-term-18-month-contract-hopital-du-valais-sion",
+        "de": "100-medizinischer-radiologe-fur-radioonkologie-fur-einen-befristeten-18-monats-vertrag-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -4281,7 +4281,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:22:12.071Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:22:12.071Z"
+      "firstSeenAt": "2026-12-29T22:22:12.071Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        ],
+        "en": [
+          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        ],
+        "de": [
+          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-73e2d6cfb8db",

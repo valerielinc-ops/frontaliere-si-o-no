@@ -3294,12 +3294,12 @@
     },
     {
       "id": "ikea-82fbb3da9fe9",
-      "slug": "technicien-ne-de-maintenance-100-ikea-ch",
+      "slug": "manutenzione-tecnico-100-ikea-aubonne-vaud",
       "slugByLocale": {
         "fr": "technicien-ne-de-maintenance-100-ikea-ch",
-        "it": "technicien-ne-de-maintenance-100-ikea-ch",
+        "it": "manutenzione-tecnico-100-ikea-aubonne-vaud",
         "en": "technicien-ne-de-maintenance-100-ikea-ch",
-        "de": "technicien-ne-de-maintenance-100-ikea-ch"
+        "de": "wartungstechniker-100-ikea-aubonne-vaud"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3361,7 +3361,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:26:31.080Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:26:31.080Z"
+      "firstSeenAt": "2026-12-29T22:26:31.080Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-de-maintenance-100-ikea-ch"
+        ],
+        "de": [
+          "technicien-ne-de-maintenance-100-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-aaa26cd1b7c5",

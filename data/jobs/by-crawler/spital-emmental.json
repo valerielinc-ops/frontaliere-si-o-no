@@ -5547,12 +5547,12 @@
     },
     {
       "id": "spital-emmental-f27e7c1c6f3e",
-      "slug": "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf",
+      "slug": "dietista-diplomato-a-bsc-bfh-a-spital-emmental-burgdorf-langnau",
       "slugByLocale": {
         "de": "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf",
-        "it": "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf",
-        "en": "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf",
-        "fr": "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf"
+        "it": "dietista-diplomato-a-bsc-bfh-a-spital-emmental-burgdorf-langnau",
+        "en": "dietitian-bsc-bfh-a-spital-emmental-burgdorf-langnau",
+        "fr": "dieteticien-ne-diplome-e-bsc-bfh-a-spital-emmental-burgdorf-langnau"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5634,7 +5634,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-29T22:45:08.643Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:45:08.643Z"
+      "firstSeenAt": "2026-12-29T22:45:08.643Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "dipl-ernahrungsberater-in-bsc-bfh-a-spital-emmental-burgdorf"
+        ]
+      }
     }
   ]
 }

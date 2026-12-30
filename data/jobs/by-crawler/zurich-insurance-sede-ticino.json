@@ -2999,10 +2999,10 @@
     },
     {
       "id": "zurich-insurance-sede-ticino-1381140857",
-      "slug": "digitaler-produkt-manager-partner-master-data-management-business-m-w-d-zurich-insurance",
+      "slug": "digital-product-manager-partner-gestione-dei-dati-master-business-m-f-d-zurich-insurance-zurich-1381140857",
       "slugByLocale": {
         "de": "digitaler-produkt-manager-partner-master-data-management-business-m-w-d-zurich-insurance",
-        "it": "digitaler-produkt-manager-partner-master-data-management-business-m-w-d-zurich-insurance",
+        "it": "digital-product-manager-partner-gestione-dei-dati-master-business-m-f-d-zurich-insurance-zurich-1381140857",
         "en": "digitaler-produkt-manager-partner-master-data-management-business-m-w-d-zurich-insurance",
         "fr": "digitaler-produkt-manager-partner-master-data-management-business-m-w-d-zurich-insurance"
       },
@@ -3067,7 +3067,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T23:08:57.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T23:08:57.403Z"
+      "firstSeenAt": "2026-12-29T23:08:57.403Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digitaler-produkt-manager-partner-master-data-management-business-m-w-d-zurich-insurance"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380697557",

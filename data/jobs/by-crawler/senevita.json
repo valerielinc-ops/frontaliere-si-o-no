@@ -5836,8 +5836,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-dipl-pflegefachfrau-mann-dn1-dn2-akp-oder-hf-40-100-senevita",
         "it": "fachfrau-mann-gesundheit-cfc-dipl-pflegefachfrau-mann-dn1-dn2-akp-o-hf-40-100-senevita-bern",
-        "en": "fachfrau-mann-gesundheit-efz-dipl-pflegefachfrau-mann-dn1-dn2-akp-oder-hf-40-100-senevita",
-        "fr": "fachfrau-mann-gesundheit-efz-dipl-pflegefachfrau-mann-dn1-dn2-akp-oder-hf-40-100-senevita"
+        "en": "healthcare-specialist-efz-registered-nurse-dn1-dn2-akp-or-hf-40-100-senevita-bern",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-infirmier-ere-diplome-e-dn1-dn2-akp-ou-es-40-100-senevita-bern"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -5885,6 +5885,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-dipl-pflegefachfrau-mann-dn1-dn2-akp-oder-hf-40-100-senevita"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-dipl-pflegefachfrau-mann-dn1-dn2-akp-oder-hf-40-100-senevita"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-efz-dipl-pflegefachfrau-mann-dn1-dn2-akp-oder-hf-40-100-senevita"
         ]
       },
@@ -12962,8 +12968,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-80-senevita-arbon",
         "it": "collaboratore-trice-in-hauswirtschaft-80-senevita-arbon",
-        "en": "mitarbeiter-in-hauswirtschaft-80-senevita-arbon",
-        "fr": "mitarbeiter-in-hauswirtschaft-80-senevita-arbon"
+        "en": "housekeeping-staff-80-senevita-arbon",
+        "fr": "employe-e-en-intendance-80-senevita-arbon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -13011,6 +13017,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-hauswirtschaft-80-senevita-arbon"
+        ],
+        "en": [
+          "mitarbeiter-in-hauswirtschaft-80-senevita-arbon"
+        ],
+        "fr": [
           "mitarbeiter-in-hauswirtschaft-80-senevita-arbon"
         ]
       },
