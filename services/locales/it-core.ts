@@ -3632,7 +3632,7 @@ Regole:
  'seo.blog.description': 'Articoli e guide per frontalieri: tassazione, previdenza, mercato del lavoro, assicurazioni e novità normative 2027.',
  // SPA section landings — unique meta descriptions (SearchAtlas non_unique_meta_desc fix)
  'seo.whatif.description': 'Simulatore what-if per frontalieri: scopri come cambiano imposta alla fonte e netto al variare di stipendio, figli, stato civile e comune di residenza.',
- 'seo.ral.description': 'Confronta la RAL netta tra Svizzera e Italia per frontalieri: imposta alla fonte, IRPEF, contributi AVS e INPS messi a confronto in una simulazione 2026.',
+ 'seo.ral.description': 'Confronta la RAL netta tra Svizzera e Italia per frontalieri: imposta alla fonte, IRPEF, contributi AVS e INPS messi a confronto.',
  'seo.bonus.description': 'Come viene tassato il bonus dei frontalieri tra Svizzera e Italia: calcolo dell\'imposta alla fonte, dichiarazione in Italia ed effetto sul netto annuale.',
  'seo.parentalLeave.description': 'Congedo maternità e paternità per frontalieri: calcola l’indennità svizzera (80%, massimo 220 franchi al giorno) e guarda quando c’entra l’INPS.',
  'seo.salaryQuiz.description': 'Quiz interattivo per frontalieri: scopri quanto guadagneresti in Svizzera con una stima del netto basata su professione, esperienza e settore. Gratis.',
