@@ -97,6 +97,7 @@ const REVIEWER_LOGIN_RE = /^(?:claude(?:\[bot\])?|frontaliere-automation\[bot\])
 const CODEX_REVIEWER_LOGIN_RE = /^(?:github-actions\[bot\]|frontaliere-automation\[bot\])$/iu;
 export const CODEX_REVIEW_MARKER = '<!-- CODEX_FALLBACK_REVIEW -->';
 const FIX_CONFIRMATION_RE = /^\s*(?:[-*]\s*)?Fix di\s+`([^`\n]+)`\s*:\s*ok\b/iu;
+const NEXT_FIX_CONFIRMATION_RE = /^[\s.,;]*Fix di\s+`([^`\n]+)`\s*:\s*ok\b/iu;
 
 function errorChainText(error) {
   const values = [];
@@ -1039,20 +1040,27 @@ export function unanchoredConfirmationTarget(finding) {
   return bodyAnchor !== null ? `PR body:L${bodyAnchor}` : stableFindingId(finding);
 }
 
-function fixConfirmations(body) {
-  const confirmations = [];
-  for (const line of normalizeReviewBody(body).split(/\r?\n/u)) {
-    const match = line.match(FIX_CONFIRMATION_RE);
-    if (!match) continue;
-    const text = match[1].trim();
-    confirmations.push({
-      citations: extractFileCitations(text),
-      bodyAnchor: prBodyAnchor(text),
-      key: findingKey({ citations: [], text }),
-      stableId: STABLE_ID_TARGET_RE.test(text) ? text : null,
-    });
+// Il reviewer scrive l'id e il file anche uno dopo l'altro sulla stessa riga
+// (#24199: `Fix di \`<id>\`: ok. Fix di \`path:L<n>\`: ok.`): letta solo la prima
+// conferma, una review approvante restava BLOCKING. Contano solo le conferme
+// consecutive dall'inizio della riga, mai una citata piu' avanti nella prosa.
+function fixConfirmationTargets(line) {
+  const targets = [];
+  let rest = line;
+  for (let match = rest.match(FIX_CONFIRMATION_RE); match; match = rest.match(NEXT_FIX_CONFIRMATION_RE)) {
+    targets.push(match[1].trim());
+    rest = rest.slice(match[0].length);
   }
-  return confirmations;
+  return targets;
+}
+
+function fixConfirmations(body) {
+  return normalizeReviewBody(body).split(/\r?\n/u).flatMap(fixConfirmationTargets).map((text) => ({
+    citations: extractFileCitations(text),
+    bodyAnchor: prBodyAnchor(text),
+    key: findingKey({ citations: [], text }),
+    stableId: STABLE_ID_TARGET_RE.test(text) ? text : null,
+  }));
 }
 
 // Una conferma aggancia una citazione quando denotano lo stesso file e la riga
