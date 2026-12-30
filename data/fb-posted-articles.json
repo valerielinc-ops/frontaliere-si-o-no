@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "lista-morosi-cassa-malati-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/lista-morosi-cassa-malati-ticino/",
-      "ts": "2026-05-08T18:28:55.896Z",
-      "seed": true
-    },
-    {
-      "id": "falegnami-stipendi-2025",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/falegnami-stipendi-2025/",
-      "ts": "2026-05-08T18:42:06.481Z",
-      "seed": true
-    },
-    {
-      "id": "tasse-mance-frontalieri-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/tasse-mance-frontalieri-ticino/",
-      "ts": "2026-05-08T18:57:00.057Z",
-      "seed": true
-    },
-    {
-      "id": "tasse-aeree-kerosene-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/tasse-aeree-kerosene-2026/",
-      "ts": "2026-05-08T19:20:17.436Z",
-      "seed": true
-    },
-    {
       "id": "nuovo-accordo-cremona-fisco-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/nuovo-accordo-cremona-fisco-2026/",
       "ts": "2026-05-08T19:26:37.972Z",
@@ -7705,6 +7681,74 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
       "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "svizzeri-scorte-blackout",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/svizzeri-scorte-blackout/",
+      "ts": "2026-12-30T23:48:48.165Z",
+      "fbPostId": "951226518080080_122135434431272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "richiamo-jardiance-lotto",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/richiamo-jardiance-lotto/",
+      "ts": "2026-12-30T23:48:53.440Z",
+      "fbPostId": "951226518080080_122135434461272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "serafe-rendite-regole-2027",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/serafe-rendite-regole-2027/",
+      "ts": "2026-12-30T23:48:58.309Z",
+      "fbPostId": "951226518080080_122135434491272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "franco-cambi-tassi-2027",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/franco-cambi-tassi-2027/",
+      "ts": "2026-12-30T23:49:03.963Z",
+      "fbPostId": "951226518080080_122135434521272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
     }
   ]
 }
