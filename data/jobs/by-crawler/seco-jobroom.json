@@ -228211,8 +228211,8 @@
       "employerDisclosed": true,
       "title": "IT Business / System Analyst",
       "titleByLocale": {
-        "it": "IT Business / System Analyst",
         "en": "Business / S Anal",
+        "it": "IT Business / System Analyst",
         "de": "IT-Business-/Systemanalyst",
         "fr": "IT Business / System Analyste"
       },
@@ -228250,7 +228250,6 @@
       "validThrough": "2027-01-24T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-03T09:33:49.647Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -228268,7 +228267,8 @@
       "streetAddress": "Mezzovico",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-03T14:47:08.656Z"
+      "translationHoldReleasedAt": "2026-12-03T14:47:08.656Z",
+      "needsRetranslation": true
     },
     {
       "id": "seco-jobroom-bd91066f-02a0-4bdd-918c-7965426822e0",
