@@ -904,6 +904,19 @@ function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
   };
 }
 
+/**
+ * The orphans of every sitemap, for the audit report. Its `topOffenders` keeps
+ * the first 100 rows, i.e. the first sitemaps in alphabetical order.
+ */
+function listOrphansBySitemap(perSitemap, canonicalToOriginal, limit = ORPHANS_LISTED_PER_SITEMAP) {
+  const bySitemap = {};
+  for (const [name, row] of Object.entries(perSitemap)) {
+    const list = row.orphansList || row.examples || [];
+    if (list.length > 0) bySitemap[name] = list.slice(0, limit).map((url) => canonicalToOriginal.get(url) || url);
+  }
+  return bySitemap;
+}
+
 // ---------------------------------------------------------------------------
 // Main.
 // ---------------------------------------------------------------------------
@@ -972,19 +985,11 @@ async function main() {
   process.stderr.write(`[audit] Wrote report → ${relative(ROOT, OUT_PATH)}\n`);
 
   // Build the structured offenders list once — used by every exit branch below.
-  // `topOffenders` keeps the first 100 rows, i.e. the first sitemaps in
-  // alphabetical order: `orphansBySitemap` names the pages of every sitemap.
   const _flatOrphans = [];
   const _byFeatureForReport = {};
-  const _orphansBySitemap = {};
   for (const [name, row] of Object.entries(report.perSitemap)) {
     const list = row.orphansList || row.examples || [];
     _byFeatureForReport[name] = row.orphans;
-    if (list.length > 0) {
-      _orphansBySitemap[name] = list
-        .slice(0, ORPHANS_LISTED_PER_SITEMAP)
-        .map((u) => canonicalToOriginal.get(u) || u);
-    }
     for (const u of list) {
       _flatOrphans.push({
         path: canonicalToOriginal.get(u) || u,
@@ -1003,7 +1008,11 @@ async function main() {
     baselineDelta,
     offenders: _flatOrphans,
     byFeature: _byFeatureForReport,
-    extra: { mode, totalSitemapUrls: report.totalSitemapUrls, orphansBySitemap: _orphansBySitemap },
+    extra: {
+      mode,
+      totalSitemapUrls: report.totalSitemapUrls,
+      orphansBySitemap: listOrphansBySitemap(report.perSitemap, canonicalToOriginal),
+    },
   });
 
   // Baseline read + gate-check / rebaseline handling.
@@ -1125,5 +1134,6 @@ export const __test = {
   resolvePathToDistFile,
   compareAgainstBaseline,
   distHasEnoughHtml,
+  listOrphansBySitemap,
   DEFAULT_ORPHAN_TOL,
 };
