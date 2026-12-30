@@ -704,10 +704,10 @@
     },
     {
       "id": "vitrea-gesundheit-64cc5ffb6e3c",
-      "slug": "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau",
+      "slug": "cuoco-a-a-100-vitrea-gesundheit-seewis-im-prattigau",
       "slugByLocale": {
         "de": "koch-kochin-a-100-vitrea-gesundheit-seewis-im-prattigau",
-        "it": "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau",
+        "it": "cuoco-a-a-100-vitrea-gesundheit-seewis-im-prattigau",
         "en": "cook-cook-a-100-vitrea-gesundheit-seewis-im-prattigau",
         "fr": "cuire-cuire-a-100-vitrea-gesundheit-seewis-im-prattigau"
       },
@@ -774,15 +774,24 @@
       "firstSeenAt": "2026-12-30T10:52:55.416Z",
       "previousSlugsByLocale": {
         "it": [
-          "koch-kochin-a-100-vitrea-gesundheit-seewis-im-prattigau"
+          "koch-kochin-a-100-vitrea-gesundheit-seewis-im-prattigau",
+          "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau"
         ],
         "en": [
+          "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau",
           "koch-kochin-a-100-vitrea-gesundheit-seewis-im-prattigau"
         ],
         "fr": [
+          "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau",
           "koch-kochin-a-100-vitrea-gesundheit-seewis-im-prattigau"
+        ],
+        "de": [
+          "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau"
         ]
-      }
+      },
+      "previousSlugs": [
+        "cucinare-cucinare-a-100-vitrea-gesundheit-seewis-im-prattigau"
+      ]
     },
     {
       "id": "vitrea-gesundheit-4e433e9f4ab4",
