@@ -1,7 +1,7 @@
 {
   "key": "klinik-siloah",
   "label": "Privatklinik Siloah",
-  "generatedAt": "2026-12-29T22:49:41.058Z",
+  "generatedAt": "2026-12-30T10:29:52.128Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 90393,
-  "avgDurationMs": 90393,
+  "durationMs": 85053,
+  "avgDurationMs": 85053,
   "durationHistory": [
-    90393
+    85053
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -41,7 +41,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162460319-dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation",
       "source": "Privatklinik Siloah Dedicated Parser (SMN public board PKS)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:49:23.645Z",
+      "crawledAt": "2026-12-30T10:29:40.363Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:49:23.645Z",
+      "validThrough": "2027-02-17T10:29:40.363Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -87,7 +87,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165732585-op-leitung-80-100-",
       "source": "Privatklinik Siloah Dedicated Parser (SMN public board PKS)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:49:23.642Z",
+      "crawledAt": "2026-12-30T10:29:40.361Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:49:23.642Z",
+      "validThrough": "2027-03-08T10:29:40.361Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -133,7 +133,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168188625-dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-",
       "source": "Privatklinik Siloah Dedicated Parser (SMN public board PKS)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:49:23.641Z",
+      "crawledAt": "2026-12-30T10:29:40.360Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:49:23.641Z",
+      "validThrough": "2027-03-21T10:29:40.360Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -165,5 +165,5 @@
       }
     }
   ],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }
