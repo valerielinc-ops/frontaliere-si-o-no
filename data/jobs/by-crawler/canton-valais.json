@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-valais",
-  "assembledAt": "2026-12-28T22:52:17.930Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-30T10:49:53.238Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "canton-valais-69b5aee78309",
@@ -34,7 +34,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21035?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:51:59.617Z",
+      "crawledAt": "2026-12-30T10:49:41.699Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:51:59.617Z",
+      "validThrough": "2027-03-18T10:49:41.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21075?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:51:59.225Z",
+      "crawledAt": "2026-12-30T10:49:41.321Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:51:59.225Z",
+      "validThrough": "2027-03-19T10:49:41.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=113332&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:51:58.738Z",
+      "crawledAt": "2026-12-30T10:49:40.890Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:51:58.738Z",
+      "validThrough": "2027-03-18T10:49:40.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108663&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:51:58.079Z",
+      "crawledAt": "2026-12-30T10:49:40.456Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:51:58.079Z",
+      "validThrough": "2027-01-29T10:49:40.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108351&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:51:57.558Z",
+      "crawledAt": "2026-12-30T10:49:40.022Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -415,7 +415,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:51:57.558Z",
+      "validThrough": "2027-03-18T10:49:40.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108924&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:51:55.583Z",
+      "crawledAt": "2026-12-30T10:49:38.225Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:51:55.583Z",
+      "validThrough": "2027-03-18T10:49:38.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108395&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T22:51:55.083Z",
+      "crawledAt": "2026-12-30T10:49:37.788Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -581,7 +581,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:51:55.083Z",
+      "validThrough": "2027-03-18T10:49:37.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +615,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21076?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:51:53.628Z",
+      "crawledAt": "2026-12-30T10:49:36.318Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -664,7 +664,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:51:53.628Z",
+      "validThrough": "2027-03-23T10:49:36.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100062&publication=2652",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:51:53.222Z",
+      "crawledAt": "2026-12-30T10:49:35.917Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -733,7 +733,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:51:53.222Z",
+      "validThrough": "2027-03-24T10:49:35.917Z",
       "validThroughSource": "last-observed-window"
     }
   ]
