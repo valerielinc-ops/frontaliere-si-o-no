@@ -1,3 +1,4 @@
+import { getTicinoHolidaySeo } from '../../build-plugins/shared/ticinoHolidaysEditorial';
 import { describe, expect, it } from 'vitest';
 import { renderOfficialWithholdingTaxTables } from '../../build-plugins/staticPagesPlugin';
 import { withholdingRatesPath } from '../../services/fisco/officialWithholdingTaxTables';
@@ -41,7 +42,7 @@ describe('localized Tax & Pension SEO metadata', () => {
     expect(resolveFiscoLocaleSeoByPath('/tasse-e-pensione/calcola-previdenza/', 'en'))
       .toMatchObject({ title: 'Cross-Border Pension Planner' });
     expect(resolveFiscoLocaleSeoByPath('/tasse-e-pensione/festivita-ticino/', 'de'))
-      .toMatchObject({ title: 'Feiertage Tessin 2026' });
+      .toMatchObject(getTicinoHolidaySeo('de'));
     expect(resolveFiscoLocaleSeoByPath('/tasse-e-pensione/dichiarazione-redditi/', 'fr'))
       .toMatchObject({ title: 'Guide de la déclaration fiscale' });
   });

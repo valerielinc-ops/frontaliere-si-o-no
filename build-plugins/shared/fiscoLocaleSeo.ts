@@ -12,6 +12,8 @@
 import { WITHHOLDING_2027_COPY } from '../../services/fisco/officialWithholdingTaxTables';
 import { PENSION_PARAMETERS_YEAR } from '../../services/pensionParameters';
 
+import { getTicinoHolidaySeo } from './ticinoHolidaysEditorial';
+
 export type FiscoSeoLocale = 'en' | 'de' | 'fr';
 
 export type FiscoSeoSection =
@@ -69,10 +71,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       title: 'Tax Deadline Calendar 2026 and 2027',
       description: 'Cross-border workers\' tax deadlines for 2026 and 2027: tax at source, IRPEF, Form 730 and Redditi, AVS. With required documents and late penalties.',
     },
-    holidays: {
-      title: 'Ticino Public Holidays 2026',
-      description: 'Ticino public holidays 2026: official and optional dates, bridge days, Easter, Ascension, Corpus Christi; Italy comparison for cross-border workers.',
-    },
+    holidays: getTicinoHolidaySeo('en'),
     ristorni: {
       title: 'Swiss Tax Rebates for Italy',
       description: 'How the compensation (ristorni) paid to Italy works: 40% of the tax of old cross-border workers up to tax year 2033, with an estimate.',
@@ -129,10 +128,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       title: 'Steuerterminkalender 2026 und 2027',
       description: 'Steuertermine der Grenzgänger 2026 und 2027: Quellensteuer, IRPEF, Formular 730 und Redditi, AHV. Mit nötigen Dokumenten und Strafen bei Verspätung.',
     },
-    holidays: {
-      title: 'Feiertage Tessin 2026',
-      description: 'Feiertage im Kanton Tessin für Grenzgänger: offizielle und fakultative Feiertage, Brückentage und Vergleich mit Italien.',
-    },
+    holidays: getTicinoHolidaySeo('de'),
     ristorni: {
       title: 'Steuerrückerstattungen für Italien',
       description: 'So funktioniert der Ausgleich (Ristorni) an Italien: 40 % der Steuer alter Grenzgänger bis zum Steuerjahr 2033, mit Schätzung.',
@@ -189,10 +185,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       title: 'Échéances fiscales 2026 et 2027',
       description: 'Échéances fiscales des frontaliers en 2026 et 2027 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Documents requis et pénalités de retard.',
     },
-    holidays: {
-      title: 'Jours fériés du Tessin 2026',
-      description: 'Jours fériés du Tessin 2026 pour frontaliers : jours officiels et facultatifs, ponts, Pâques et comparaison avec les jours fériés italiens.',
-    },
+    holidays: getTicinoHolidaySeo('fr'),
     ristorni: {
       title: 'Rétrocessions fiscales aux communes',
       description: "La compensation (ristorni) versée à l'Italie : 40 % de l'impôt des anciens frontaliers jusqu'à l'année fiscale 2033, avec estimation.",

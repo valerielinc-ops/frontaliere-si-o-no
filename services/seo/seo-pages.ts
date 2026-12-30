@@ -8,6 +8,7 @@ import { currentPensionContent } from '../pensionParameters';
 // BUILD PLUGINS: vite.config.ts staticPagesPlugin and llmsTxtPlugin regex-parse
 // this file at build time. Keep the same format as other seo-*.ts entries.
 
+import { buildTicinoHolidaySeoEntry } from './ticinoHolidaySeo';
 import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
 import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
@@ -2225,142 +2226,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // Generalizing it would mean authoring a full holiday calendar + legal-basis research for
  // every canton, a separate content project, not a mechanical refactor of this schema block.
  holidays: {
- title: 'Festività Ticino 2026: Calendario e Ponti Ufficiali',
- description: 'Festività Ticino 2026: calendario ufficiale dei 15 giorni festivi, ponti utili, lavoro festivo e confronto Italia-Svizzera per frontalieri.',
- keywords: 'festività ticino, giorni festivi ticino, festivi ticino, feste ticino, calendario festività ticino, calendario ufficiale giorni festivi ticino, festività canton ticino, giorni festivi canton ticino, festività cantonali ticino, ponti ticino, ferie svizzera frontalieri, festività svizzere, giorni festivi svizzera italia confronto, 1 agosto ticino, pasqua ticino, natale ticino, assunzione ticino festivo',
- ogTitle: 'Festività Ticino 2026: Calendario e Ponti Ufficiali',
- ogDescription: '15 giorni festivi in Ticino, ponti utili, lavoro festivo e differenze con il calendario italiano.',
- h1: 'Festività Ticino 2026: il calendario ufficiale completo del Canton Ticino',
- canonicalPath: '/tasse-e-pensione/festivita-ticino/',
- structuredData: [
- {
- "@context": "https://schema.org",
- "@type": "Article",
- "headline": "Festività Ticino 2026: Calendario Completo dei Giorni Festivi del Canton Ticino",
- "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/`,
- "abstract": "Il Canton Ticino riconosce 15 giorni festivi ufficiali, fissati dalla Legge concernente i giorni festivi ufficiali del 15 dicembre 2009: tra questi San Giuseppe (19 marzo), mentre il Venerdì Santo non è un festivo ufficiale. I frontalieri seguono il calendario svizzero (lex loci laboris), non quello italiano.",
- "description": "Festività Ticino 2026: tutti i 15 giorni festivi ufficiali del Canton Ticino con date, giorno della settimana, ponti, differenze con il resto della Svizzera e impatto sulla busta paga del frontaliere",
- "inLanguage": "it",
- "author": {"@id": "https://frontaliereticino.ch/#organization"},
- "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00",
- "keywords": "festività ticino 2026, giorni festivi ticino, calendario ticino 2026",
- "speakable": SPEAKABLE_SECTION
- },
- {
- "@context": "https://schema.org",
- "@type": "ItemList",
- "name": "Giorni Festivi Canton Ticino 2026",
- "description": "Elenco completo dei 15 giorni festivi riconosciuti nel Canton Ticino nel 2026",
- "itemListOrder": "https://schema.org/ItemListOrderAscending",
- "numberOfItems": 15,
- "itemListElement": [
- {"@type": "ListItem", "position": 1, "item": {"@type": "Schedule", "name": "Capodanno", "startDate": "2026-01-01", "endDate": "2026-01-01", "description": "Capodanno — giovedì 1 gennaio 2026. Giorno festivo ufficiale in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#1`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 2, "item": {"@type": "Schedule", "name": "Epifania", "startDate": "2026-01-06", "endDate": "2026-01-06", "description": "Epifania — martedì 6 gennaio 2026. Giorno festivo ufficiale in Ticino, riconosciuto anche in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#2`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 3, "item": {"@type": "Schedule", "name": "San Giuseppe", "startDate": "2026-03-19", "endDate": "2026-03-19", "description": "San Giuseppe — giovedì 19 marzo 2026. Giorno festivo ufficiale in Ticino, lavorativo in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#3`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 4, "item": {"@type": "Schedule", "name": "Lunedì dell'Angelo (Pasquetta)", "startDate": "2026-04-06", "endDate": "2026-04-06", "description": "Lunedì dell'Angelo (Pasquetta) — lunedì 6 aprile 2026. Festivo in Ticino e in Italia; il Venerdì Santo (3 aprile) in Ticino non è un festivo ufficiale.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#4`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 5, "item": {"@type": "Schedule", "name": "Festa del Lavoro", "startDate": "2026-05-01", "endDate": "2026-05-01", "description": "Festa del Lavoro — venerdì 1 maggio 2026. Giorno festivo ufficiale in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#5`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 6, "item": {"@type": "Schedule", "name": "Ascensione", "startDate": "2026-05-14", "endDate": "2026-05-14", "description": "Ascensione — giovedì 14 maggio 2026. Festivo in Ticino, lavorativo in Italia; cade sempre di giovedì (ponte).", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#6`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 7, "item": {"@type": "Schedule", "name": "Lunedì di Pentecoste", "startDate": "2026-05-25", "endDate": "2026-05-25", "description": "Lunedì di Pentecoste — lunedì 25 maggio 2026. Festivo in Ticino, lavorativo in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#7`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 8, "item": {"@type": "Schedule", "name": "Corpus Domini", "startDate": "2026-06-04", "endDate": "2026-06-04", "description": "Corpus Domini — giovedì 4 giugno 2026. Festivo in Ticino, lavorativo in Italia; cade sempre di giovedì (ponte).", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#8`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 9, "item": {"@type": "Schedule", "name": "SS. Pietro e Paolo", "startDate": "2026-06-29", "endDate": "2026-06-29", "description": "SS. Pietro e Paolo — lunedì 29 giugno 2026. Festivo in Ticino, lavorativo in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#9`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 10, "item": {"@type": "Schedule", "name": "Festa Nazionale Svizzera", "startDate": "2026-08-01", "endDate": "2026-08-01", "description": "Festa Nazionale Svizzera — sabato 1 agosto 2026. Unico festivo fissato dalla legge federale; nel 2026 cade di sabato: la legge non prevede un giorno sostitutivo.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#10`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 11, "item": {"@type": "Schedule", "name": "Assunzione di Maria", "startDate": "2026-08-15", "endDate": "2026-08-15", "description": "Assunzione di Maria (Ferragosto) — sabato 15 agosto 2026. Festivo in Ticino e in Italia, cade di sabato.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#11`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 12, "item": {"@type": "Schedule", "name": "Ognissanti", "startDate": "2026-11-01", "endDate": "2026-11-01", "description": "Ognissanti — domenica 1 novembre 2026. Festivo in Ticino e in Italia, cade di domenica.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#12`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 13, "item": {"@type": "Schedule", "name": "Immacolata Concezione", "startDate": "2026-12-08", "endDate": "2026-12-08", "description": "Immacolata Concezione — martedì 8 dicembre 2026. Festivo in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#13`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 14, "item": {"@type": "Schedule", "name": "Natale", "startDate": "2026-12-25", "endDate": "2026-12-25", "description": "Natale — venerdì 25 dicembre 2026. Festivo in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#14`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 15, "item": {"@type": "Schedule", "name": "Santo Stefano", "startDate": "2026-12-26", "endDate": "2026-12-26", "description": "Santo Stefano — sabato 26 dicembre 2026. Festivo in Ticino e in Italia, cade di sabato.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#15`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}}
- ]
- },
- {
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
- { "@type": "Question", "name": "Quanti giorni festivi ci sono in Canton Ticino nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Il Canton Ticino ha 15 giorni festivi ufficiali (legge del 15 dicembre 2009, RL 843.200): Capodanno, Epifania, San Giuseppe, Lunedì di Pasqua, Primo maggio, Ascensione, Lunedì di Pentecoste, Corpus Domini, SS. Pietro e Paolo, 1° agosto, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano. Il Venerdì Santo non è un festivo ufficiale." } },
- { "@type": "Question", "name": "Il 1° agosto 2026 è festivo in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Il 1° agosto è festivo in tutta la Svizzera e per legge federale è pagato (Costituzione federale, art. 110 cpv. 3). Nel 2026 cade di sabato: la legge non dà diritto a un giorno libero sostitutivo." } },
- { "@type": "Question", "name": "Cosa succede se un festivo cade di sabato o domenica in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La legge non dà diritto a un giorno libero sostitutivo: se il contratto collettivo o individuale ne prevede uno, vale quello. Nel 2026 quattro festivi ticinesi cadono nel fine settimana: 1° agosto, 15 agosto e 26 dicembre di sabato, 1° novembre di domenica." } },
- { "@type": "Question", "name": "In che cosa il calendario festivo del Ticino è diverso dagli altri cantoni?", "acceptedAnswer": { "@type": "Answer", "text": "Ogni cantone stabilisce i propri giorni festivi; di federale c'è il 1° agosto. Il Ticino ne ha 15 ed è, alla pari con Svitto, il cantone che ne ha di più. Se cambi cantone di lavoro, controlla il calendario del nuovo cantone." } },
- { "@type": "Question", "name": "Le festività italiane (25 aprile, 2 giugno) valgono per il frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Chi lavora in Ticino segue il calendario del luogo di lavoro. Il 25 aprile, il 2 giugno e il santo patrono italiano non sono festivi in Ticino: per non andare al lavoro servono ferie o un permesso concordato con il datore di lavoro." } },
- { "@type": "Question", "name": "Come viene pagato il frontaliere nei giorni festivi in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Per legge è pagato solo il 1° agosto; per gli altri festivi conta il contratto (individuale, collettivo o normale). La legge sul lavoro parifica alla domenica il 1° agosto e al massimo altri otto festivi scelti dal Cantone (art. 20a): in quei giorni il lavoro domenicale temporaneo dà diritto a un supplemento del 50% (art. 19). Altre maggiorazioni le decide il contratto collettivo." } },
- { "@type": "Question", "name": "Quali sono i ponti migliori per frontalieri nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Con un giorno di ferie si ottengono quattro giorni di fila per San Giuseppe (giovedì 19 marzo), Ascensione (giovedì 14 maggio), Corpus Domini (giovedì 4 giugno) e Immacolata (martedì 8 dicembre). Senza ferie ci sono i fine settimana lunghi di Pasqua (4-6 aprile) e di SS. Pietro e Paolo (27-29 giugno)." } },
- { "@type": "Question", "name": "Quanti giorni di ferie ha un frontaliere in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il minimo legale è di quattro settimane all'anno, cinque fino ai 20 anni compiuti (art. 329a del Codice delle obbligazioni). Il contratto collettivo o individuale può prevederne di più." } },
- { "@type": "Question", "name": "Qual è la festa del Canton Ticino più sentita?", "acceptedAnswer": { "@type": "Answer", "text": "Non esiste una classifica ufficiale. Il 1° agosto, Festa nazionale, è l'unico festivo comune a tutta la Svizzera; il calendario ticinese comprende anche ricorrenze religiose come l'Epifania, San Giuseppe, il Corpus Domini e l'Assunzione." } },
- { "@type": "Question", "name": "Quali sono i prossimi festivi in Ticino 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Nella seconda parte del 2026 i festivi sono SS. Pietro e Paolo (lunedì 29 giugno), 1° agosto (sabato), Assunzione (sabato 15 agosto), Ognissanti (domenica 1° novembre), Immacolata (martedì 8 dicembre), Natale (venerdì 25 dicembre) e Santo Stefano (sabato 26 dicembre). Per il 2027 vedi la pagina dei giorni festivi in Ticino." } },
- { "@type": "Question", "name": "I festivi in Ticino sono uguali a quelli della Svizzera italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Non necessariamente. L'elenco di questa pagina è quello della legge del Canton Ticino. Le valli italofone dei Grigioni si trovano in un altro cantone: per loro valgono le regole grigionesi, da verificare presso il comune in cui si lavora." } }
- ],
- "speakable": SPEAKABLE_SECTION
- },
- ]
+  ...buildTicinoHolidaySeoEntry('it'),
+  canonicalPath: '/tasse-e-pensione/festivita-ticino/',
  },
 
  holidaysDe: {
- title: 'Feiertage Tessin 2026: Offizieller Kalender Kanton Tessin',
- description: 'Feiertage Tessin 2026: offizieller Kalender der 15 Feiertage, beste Brückentage, GAV-Zuschläge und Vergleich Italien vs. Schweiz für Grenzgänger.',
- keywords: 'feiertage tessin, kantonale feiertage tessin, feiertage kanton tessin, kalender feiertage tessin, schweizer feiertage, brückentage tessin, 1 august tessin, ostern tessin, weihnachten tessin, mariä himmelfahrt tessin',
- ogTitle: 'Feiertage Tessin 2026: Offizieller Kalender und Brückentage für Grenzgänger',
- ogDescription: 'Offizieller Kalender der Tessiner Feiertage 2026: 15 Feiertage, Brückentage, GAV-Zuschläge bei Feiertagsarbeit und Auswirkungen auf den 13. Monatslohn der Grenzgänger.',
- h1: 'Feiertage Tessin 2026: der vollständige offizielle Kalender des Kantons Tessin',
- canonicalPath: '/de/steuern-und-vorsorge/tessin-feiertage/',
- structuredData: [
- {
- "@context": "https://schema.org",
- "@type": "Article",
- "headline": "Feiertage Tessin 2026: Vollständiger Kalender der Feiertage des Kantons Tessin",
- "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/`,
- "abstract": "Der Kanton Tessin anerkennt 15 offizielle Feiertage, festgelegt im kantonalen Gesetz über die offiziellen Feiertage vom 15. Dezember 2009: darunter der Josefstag (19. März), während der Karfreitag ein Arbeitstag ist. Grenzgänger folgen dem Schweizer Kalender (lex loci laboris), nicht dem italienischen.",
- "description": "Feiertage Tessin 2026: alle 15 offiziellen Feiertage des Kantons Tessin mit Datum, Wochentag, Brückentagen, Unterschieden zur übrigen Schweiz und Auswirkungen auf den Lohn des Grenzgängers",
- "inLanguage": "de",
- "author": {"@id": "https://frontaliereticino.ch/#organization"},
- "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00",
- "keywords": "feiertage tessin 2026, feiertage kanton tessin, kalender tessin 2026",
- "speakable": SPEAKABLE_SECTION
- },
- {
- "@context": "https://schema.org",
- "@type": "ItemList",
- "name": "Feiertage Kanton Tessin 2026",
- "description": "Vollständige Liste der 15 offiziellen Feiertage im Kanton Tessin im Jahr 2026",
- "itemListOrder": "https://schema.org/ItemListOrderAscending",
- "numberOfItems": 15,
- "itemListElement": [
- {"@type": "ListItem", "position": 1, "item": {"@type": "Schedule", "name": "Neujahr", "startDate": "2026-01-01", "endDate": "2026-01-01", "description": "Neujahr — Donnerstag, 1. Januar 2026. Offizieller Feiertag im Tessin und in Italien.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#1`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 2, "item": {"@type": "Schedule", "name": "Dreikönigstag", "startDate": "2026-01-06", "endDate": "2026-01-06", "description": "Dreikönigstag — Dienstag, 6. Januar 2026. Offizieller Tessiner Feiertag, in Italien ebenfalls anerkannt.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#2`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 3, "item": {"@type": "Schedule", "name": "Josefstag", "startDate": "2026-03-19", "endDate": "2026-03-19", "description": "Josefstag — Donnerstag, 19. März 2026. Offizieller Tessiner Feiertag, in Italien Arbeitstag.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#3`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 4, "item": {"@type": "Schedule", "name": "Ostermontag", "startDate": "2026-04-06", "endDate": "2026-04-06", "description": "Ostermontag — Montag, 6. April 2026. Feiertag im Tessin und in Italien; der Karfreitag (3. April) ist im Tessin ein Arbeitstag.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#4`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 5, "item": {"@type": "Schedule", "name": "Tag der Arbeit", "startDate": "2026-05-01", "endDate": "2026-05-01", "description": "Tag der Arbeit — Freitag, 1. Mai 2026. Offizieller Feiertag im Tessin und in Italien.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#5`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 6, "item": {"@type": "Schedule", "name": "Auffahrt", "startDate": "2026-05-14", "endDate": "2026-05-14", "description": "Auffahrt — Donnerstag, 14. Mai 2026. Feiertag im Tessin, Arbeitstag in Italien; fällt immer auf einen Donnerstag (Brückentag).", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#6`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 7, "item": {"@type": "Schedule", "name": "Pfingstmontag", "startDate": "2026-05-25", "endDate": "2026-05-25", "description": "Pfingstmontag — Montag, 25. Mai 2026. Feiertag im Tessin, Arbeitstag in Italien.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#7`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 8, "item": {"@type": "Schedule", "name": "Fronleichnam", "startDate": "2026-06-04", "endDate": "2026-06-04", "description": "Fronleichnam — Donnerstag, 4. Juni 2026. Feiertag im Tessin, Arbeitstag in Italien; fällt immer auf einen Donnerstag (Brückentag).", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#8`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 9, "item": {"@type": "Schedule", "name": "Peter und Paul", "startDate": "2026-06-29", "endDate": "2026-06-29", "description": "Peter und Paul — Montag, 29. Juni 2026. Feiertag im Tessin, Arbeitstag in Italien.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#9`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 10, "item": {"@type": "Schedule", "name": "Schweizer Bundesfeier", "startDate": "2026-08-01", "endDate": "2026-08-01", "description": "Schweizer Bundesfeier — Samstag, 1. August 2026. Einziger bundesrechtlich festgelegter Feiertag; 2026 ein Samstag: kein Nachholtag.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#10`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 11, "item": {"@type": "Schedule", "name": "Mariä Himmelfahrt", "startDate": "2026-08-15", "endDate": "2026-08-15", "description": "Mariä Himmelfahrt (Ferragosto) — Samstag, 15. August 2026. Feiertag im Tessin und in Italien, fällt auf einen Samstag.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#11`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 12, "item": {"@type": "Schedule", "name": "Allerheiligen", "startDate": "2026-11-01", "endDate": "2026-11-01", "description": "Allerheiligen — Sonntag, 1. November 2026. Feiertag im Tessin und in Italien, fällt auf einen Sonntag.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#12`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 13, "item": {"@type": "Schedule", "name": "Mariä Empfängnis", "startDate": "2026-12-08", "endDate": "2026-12-08", "description": "Mariä Empfängnis — Dienstag, 8. Dezember 2026. Feiertag im Tessin und in Italien.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#13`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 14, "item": {"@type": "Schedule", "name": "Weihnachten", "startDate": "2026-12-25", "endDate": "2026-12-25", "description": "Weihnachten — Freitag, 25. Dezember 2026. Feiertag im Tessin und in Italien.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#14`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 15, "item": {"@type": "Schedule", "name": "Stephanstag", "startDate": "2026-12-26", "endDate": "2026-12-26", "description": "Stephanstag — Samstag, 26. Dezember 2026. Feiertag im Tessin und in Italien, fällt auf einen Samstag.", "url": `${BASE_URL}/de/steuern-und-vorsorge/tessin-feiertage/#15`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}}
- ]
- },
- {
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "inLanguage": "de",
- "mainEntity": [
- { "@type": "Question", "name": "Wie viele Feiertage gibt es im Kanton Tessin im Jahr 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Der Kanton Tessin hat 15 offizielle Feiertage (Gesetz vom 15. Dezember 2009, RL 843.200): Neujahr, Dreikönigstag, Josefstag, Ostermontag, 1. Mai, Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul, 1. August, Mariä Himmelfahrt, Allerheiligen, Mariä Empfängnis, Weihnachten und Stephanstag. Der Karfreitag ist kein offizieller Feiertag." } },
- { "@type": "Question", "name": "Ist der 1. August 2026 ein Feiertag im Tessin?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Der 1. August ist in der ganzen Schweiz Feiertag und von Bundesrechts wegen bezahlt (Bundesverfassung, Art. 110 Abs. 3). 2026 fällt er auf einen Samstag: Das Gesetz gibt keinen Anspruch auf einen Ersatztag." } },
- { "@type": "Question", "name": "Was passiert, wenn ein Feiertag in der Schweiz auf einen Samstag oder Sonntag fällt?", "acceptedAnswer": { "@type": "Answer", "text": "Das Gesetz gibt keinen Anspruch auf einen Ersatztag: Sieht der Gesamt- oder Einzelarbeitsvertrag einen vor, gilt der Vertrag. 2026 fallen vier Tessiner Feiertage auf ein Wochenende: 1. August, 15. August und 26. Dezember auf Samstag, 1. November auf Sonntag." } },
- { "@type": "Question", "name": "Worin unterscheidet sich der Tessiner Feiertagskalender von dem anderer Kantone?", "acceptedAnswer": { "@type": "Answer", "text": "Jeder Kanton legt seine Feiertage selbst fest; bundesweit gilt der 1. August. Das Tessin hat 15 und damit zusammen mit Schwyz die meisten aller Kantone. Wer den Arbeitskanton wechselt, prüft den Kalender des neuen Kantons." } },
- { "@type": "Question", "name": "Gelten italienische Feiertage (25. April, 2. Juni) auch für Grenzgänger?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Wer im Tessin arbeitet, richtet sich nach dem Kalender des Arbeitsorts. Der 25. April, der 2. Juni und italienische Patronatsfeste sind im Tessin keine Feiertage: Dafür braucht es Ferien oder eine mit dem Arbeitgeber vereinbarte Freistellung." } },
- { "@type": "Question", "name": "Wie wird ein Grenzgänger im Tessin an Feiertagen bezahlt?", "acceptedAnswer": { "@type": "Answer", "text": "Von Gesetzes wegen bezahlt ist nur der 1. August; bei den übrigen Feiertagen gilt der Vertrag (Einzel-, Gesamt- oder Normalarbeitsvertrag). Das Arbeitsgesetz stellt den 1. August und höchstens acht weitere vom Kanton bestimmte Feiertage den Sonntagen gleich (Art. 20a): An diesen Tagen ist für vorübergehende Sonntagsarbeit ein Zuschlag von 50 % geschuldet (Art. 19). Weitere Zuschläge regelt der Gesamtarbeitsvertrag." } },
- { "@type": "Question", "name": "Was sind die besten Brückentage für Grenzgänger 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Mit einem Ferientag ergeben sich vier freie Tage am Stück: Josefstag (Donnerstag, 19. März), Auffahrt (Donnerstag, 14. Mai), Fronleichnam (Donnerstag, 4. Juni) und Mariä Empfängnis (Dienstag, 8. Dezember). Ohne Ferien gibt es lange Wochenenden an Ostern (4. bis 6. April) und um Peter und Paul (27. bis 29. Juni)." } },
- { "@type": "Question", "name": "Wie viele Ferientage hat ein Grenzgänger in der Schweiz?", "acceptedAnswer": { "@type": "Answer", "text": "Der gesetzliche Mindestanspruch beträgt vier Wochen pro Jahr, bis zum vollendeten 20. Altersjahr fünf Wochen (Art. 329a OR). Gesamt- oder Einzelarbeitsverträge können mehr vorsehen." } },
- { "@type": "Question", "name": "Welcher ist der bedeutendste Feiertag im Kanton Tessin?", "acceptedAnswer": { "@type": "Answer", "text": "Eine offizielle Rangliste gibt es nicht. Der 1. August, der Nationalfeiertag, gilt in der ganzen Schweiz; der Tessiner Kalender enthält zudem kirchliche Feste wie Dreikönig, Josefstag, Fronleichnam und Mariä Himmelfahrt." } },
- { "@type": "Question", "name": "Welche sind die nächsten Feiertage im Tessin 2026?", "acceptedAnswer": { "@type": "Answer", "text": "In der zweiten Jahreshälfte 2026 liegen Peter und Paul (Montag, 29. Juni), 1. August (Samstag), Mariä Himmelfahrt (Samstag, 15. August), Allerheiligen (Sonntag, 1. November), Mariä Empfängnis (Dienstag, 8. Dezember), Weihnachten (Freitag, 25. Dezember) und Stephanstag (Samstag, 26. Dezember). Für 2027 siehe die Seite zu den Feiertagen im Tessin." } },
- { "@type": "Question", "name": "Sind die Feiertage im Tessin gleich wie in der italienischen Schweiz?", "acceptedAnswer": { "@type": "Answer", "text": "Nicht unbedingt. Die Liste auf dieser Seite stammt aus dem Gesetz des Kantons Tessin. Die italienischsprachigen Täler Graubündens gehören zu einem anderen Kanton: Dort gelten die Bündner Regeln, die man bei der Gemeinde des Arbeitsorts prüfen sollte." } }
- ],
- "speakable": SPEAKABLE_SECTION
- },
- ]
+  ...buildTicinoHolidaySeoEntry('de'),
+  canonicalPath: '/de/steuern-und-vorsorge/tessin-feiertage/',
  },
 
  ral: {

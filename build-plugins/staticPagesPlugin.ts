@@ -124,7 +124,7 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
-import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial, renderTicinoHolidayEditorial } from './editorialContent';
 import { loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { TICINO_EMPLOYERS_PATH, rankTicinoEmployers, renderTicinoEmployers, ticinoEmployerAd, type TicinoEmployerAd } from './shared/ticinoEmployers';
 import { renderPermitComparison } from './comparisons/permitComparison';
@@ -348,6 +348,9 @@ import {
 } from './shared/titleSuffix';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveGuideLocaleSeoByPath } from './shared/guideLocaleSeo';
+import { holidayFocusYear } from './shared/ticinoHolidaysCatalog.mjs';
+import { buildTicinoHolidaysEditorial, TICINO_HOLIDAYS_EDITORIAL_PATHS } from './shared/ticinoHolidaysEditorial';
+import { buildTicinoHolidaySeoEntry } from '../services/seo/ticinoHolidaySeo';
 import { resolveFiscoLocaleSeoByPath } from './shared/fiscoLocaleSeo';
 import { resolveStaticLocaleSeo } from './shared/staticLocaleSeo';
 import {
@@ -2337,6 +2340,29 @@ export function renderStaticSeoStructuredData(
  : inlineScriptJson(parsed);
 }
 
+export function renderItalianTicinoHolidayEditorial(year: number): string[] {
+ const calendar = buildTicinoHolidaysEditorial(year, 'it');
+ return [
+ calendar.opening,
+ `Per legge è pagato il 1° agosto (Costituzione federale, art. 110 cpv. 3). Per gli altri festivi conta il contratto: individuale, collettivo o normale. Vale anche per chi è pagato a ore.`,
+ `Il Canton Ticino ha 15 giorni festivi ufficiali, fissati dalla Legge concernente i giorni festivi ufficiali del 15 dicembre 2009 (RL 843.200): Capodanno, Epifania, San Giuseppe, Lunedì di Pasqua, Primo maggio, Ascensione, Lunedì di Pentecoste, Corpus Domini, SS. Pietro e Paolo, 1° agosto, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano. Il Venerdì Santo e il 2 gennaio non sono festivi ufficiali. Con 15 giorni il Ticino è, alla pari con Svitto, il cantone che ne ha di più. Per il netto mensile puoi usare il <a class="s-U9K6Vf" href="https://frontaliereticino.ch/calcola-stipendio/">calcolatore stipendio frontaliere</a>; per la tredicesima c'è la <a class="s-U9K6Vf" href="https://frontaliereticino.ch/calcolo-tredicesima-frontaliere/">guida alla tredicesima del frontaliere</a>.`,
+ `<h2 class="s-FoMhWG">Calendario festività Ticino ${year}</h2>`,
+ calendar.table,
+ `<h2 class="s-FoMhWG">Cosa succede se il festivo cade di sabato o domenica?</h2>`,
+ `${calendar.weekendSummary} La legge non dà diritto a un giorno libero sostitutivo: se il contratto collettivo o individuale ne prevede uno, vale quello.`,
+ `<h2 class="s-FoMhWG">Festività svizzere e italiane: cosa cambia per il frontaliere</h2>`,
+ `Chi lavora in Ticino segue il calendario del luogo di lavoro. Il 25 aprile, il 2 giugno e le feste patronali italiane (per esempio Sant'Abbondio a Como, il 31 agosto) non sono festivi in Ticino: per assentarsi servono ferie o un permesso concordato con il datore di lavoro.`,
+ `Al contrario, San Giuseppe, Ascensione, Lunedì di Pentecoste, Corpus Domini e SS. Pietro e Paolo sono festivi in Ticino ma in Italia sono di regola giorni lavorativi: con figli a scuola in Italia conviene organizzarsi prima. Capodanno, Epifania, Lunedì di Pasqua, 1° maggio, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano sono festivi in entrambi i Paesi.`,
+ `<h2 class="s-FoMhWG">Paga nei giorni festivi e lavoro festivo</h2>`,
+ `La legge sul lavoro (art. 20a) parifica alla domenica il 1° agosto e al massimo altri otto giorni festivi scelti dal Cantone. In quei giorni valgono le regole del lavoro domenicale: serve il consenso del lavoratore e, se il lavoro domenicale è temporaneo, spetta un supplemento salariale del 50% (art. 19 cpv. 3). Altre maggiorazioni e recuperi li decide il contratto collettivo: controlla il <a class="s-U9K6Vf" href="https://frontaliereticino.ch/contratti-lavoro-svizzera/">contratto collettivo del tuo settore</a>. La legge sul lavoro non si applica a tutte le categorie di lavoratori.`,
+ `<h2 class="s-FoMhWG">Ponti del calendario festività Ticino ${year}</h2>`,
+ calendar.bridgeSummary,
+ `<h2 class="s-FoMhWG">Ferie e festività</h2>`,
+ `Il minimo legale di ferie è di quattro settimane all'anno, cinque fino ai 20 anni compiuti (art. 329a del Codice delle obbligazioni). Il contratto collettivo o individuale può prevederne di più.`,
+ `<p class="s-JBVO9H">Fonti: <a class="s-OsohZU" href="https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/568" rel="noopener">Legge sui giorni festivi ufficiali (RL 843.200, art. 1)</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/it#art_20_a" rel="noopener">Legge sul lavoro, art. 19 cpv. 3 e art. 20a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_a" rel="noopener">Codice delle obbligazioni, art. 329a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1999/404/it#art_110" rel="noopener">Costituzione federale, art. 110</a></p>`,
+ ];
+}
+
 export function staticPagesPlugin(rootDir: string): Plugin {
   const plugin = buildStaticPagesPlugin(rootDir);
   const inner = plugin.closeBundle as (this: unknown, ...args: unknown[]) => unknown;
@@ -3487,7 +3513,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
 
  // Helper: convert JS object literal to JSON (handles unquoted keys, single quotes, trailing commas, template literals)
  // Dynamic build date for dateModified freshness signals
- const BUILD_DATE_ISO = new Date().toISOString();
+ const buildDate = new Date();
+ const BUILD_DATE_ISO = buildDate.toISOString();
+ const holidayYear = holidayFocusYear(buildDate);
 
  // ── Resolve top-level const references in structuredData arrays ──
  // Some entries use e.g. `SALARY_LANDING_FAQ_SCHEMA` variable references
@@ -3604,6 +3632,20 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const headline = (text: string) => staticHeadline(cp, text);
  seoMap.set(seoKey(cp), { title: headline(title), desc: dated(desc), ogT: headline(ogT), ogD: dated(ogD), h1: h1 ? headline(h1) : undefined, sd });
  }
+ }
+
+ // The holiday entry uses computed dates and localized FAQ nodes, so it
+ // cannot be recovered from the literal metadata parser above.
+ for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+  const page = buildTicinoHolidaySeoEntry(locale, buildDate);
+  seoMap.set(seoKey(page.canonicalPath), {
+   title: page.title,
+   desc: page.description,
+   ogT: page.ogTitle,
+   ogD: page.ogDescription,
+   h1: page.h1,
+   sd: page.structuredData.map((node) => inlineScriptJson(node)).join(JSON_LD_SCRIPT_SEPARATOR),
+  });
  }
 
  /* ── 2b. Generate dynamic SEO entries for glossary + border crossings ── */
@@ -4549,6 +4591,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(...bankComparisonEditorial);
  } else if (italianPath.replace(/\/+$/, '') === TICINO_EMPLOYERS_PATH) {
  editorialBlocks.push(...renderTicinoEmployers(ticinoEmployers, locale as 'it' | 'en' | 'de' | 'fr', employerProfileSlugs));
+ } else if ((locale === 'en' || locale === 'de' || locale === 'fr')
+   && canonicalPath === TICINO_HOLIDAYS_EDITORIAL_PATHS[locale]) {
+ editorialBlocks.push(...renderTicinoHolidayEditorial(locale, holidayYear));
  } else if (sectionKey && SECTION_EDITORIAL[sectionKey]?.[locale]) {
  editorialBlocks.push(...SECTION_EDITORIAL[sectionKey][locale]);
  // SECTION_EDITORIAL short-circuits the `else if` chain that would
@@ -4786,26 +4831,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<p>Per approfondire: <a href="/articoli-frontaliere/ristorni-fiscali-frontaliere/">guida ai ristorni fiscali</a> e <a href="/articoli-frontaliere/ristorni-frontalieri-scontro-ticino-lombardia-tassa-salute/">lo scontro tra Ticino e Lombardia su ristorni e tassa sulla salute</a>.</p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/festivita-ticino')) {
- editorialBlocks.push(
- `<p class="s-3DDKBR"><strong>Cerchi il 2027?</strong> Date, giorni della settimana e ponti del prossimo anno sono nella pagina <a class="s-U9K6Vf" href="https://frontaliereticino.ch/giorni-festivi-ticino/">giorni festivi in Ticino</a>.</p>`,
- `<h2 class="s-lEEXLG">Festività Ticino 2026: calendario ufficiale completo</h2>`,
- `Il Canton Ticino ha 15 giorni festivi ufficiali, fissati dalla Legge concernente i giorni festivi ufficiali del 15 dicembre 2009 (RL 843.200): Capodanno, Epifania, San Giuseppe, Lunedì di Pasqua, Primo maggio, Ascensione, Lunedì di Pentecoste, Corpus Domini, SS. Pietro e Paolo, 1° agosto, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano. Il Venerdì Santo e il 2 gennaio non sono festivi ufficiali. Con 15 giorni il Ticino è, alla pari con Svitto, il cantone che ne ha di più. Per il netto mensile puoi usare il <a class="s-U9K6Vf" href="https://frontaliereticino.ch/calcola-stipendio/">calcolatore stipendio frontaliere</a>; per la tredicesima c'è la <a class="s-U9K6Vf" href="https://frontaliereticino.ch/calcolo-tredicesima-frontaliere/">guida alla tredicesima del frontaliere</a>.`,
- `<h2 class="s-FoMhWG">Calendario festività Ticino 2026</h2>`,
- `<div class="s-Tzz0X_"><table class="s-bzA9D0"><thead><tr class="s-3WzZY3"><th class="s-oF89cR">Data</th><th class="s-oF89cR">Giorno</th><th class="s-oF89cR">Festività</th><th class="s-oF89cR">Tipologia</th></tr></thead><tbody><tr><td class="s-z725d5">Gio 1 gen 2026</td><td class="s-z725d5">Giovedì</td><td class="s-z725d5">Capodanno</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Mar 6 gen 2026</td><td class="s-z725d5">Martedì</td><td class="s-z725d5">Epifania</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Gio 19 mar 2026</td><td class="s-z725d5">Giovedì</td><td class="s-z725d5">San Giuseppe</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Lun 6 apr 2026</td><td class="s-z725d5">Lunedì</td><td class="s-z725d5">Lunedì dell'Angelo (Pasquetta)</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Ven 1 mag 2026</td><td class="s-z725d5">Venerdì</td><td class="s-z725d5">Festa del Lavoro</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Gio 14 mag 2026</td><td class="s-z725d5">Giovedì</td><td class="s-z725d5">Ascensione</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Lun 25 mag 2026</td><td class="s-z725d5">Lunedì</td><td class="s-z725d5">Lunedì di Pentecoste</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Gio 4 giu 2026</td><td class="s-z725d5">Giovedì</td><td class="s-z725d5">Corpus Domini</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Lun 29 giu 2026</td><td class="s-z725d5">Lunedì</td><td class="s-z725d5">SS. Pietro e Paolo</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr class="s-ATnCqo"><td class="s-z725d5"><strong>Sab 1 ago 2026</strong></td><td class="s-z725d5">Sabato</td><td class="s-z725d5">Festa Nazionale Svizzera</td><td class="s-z725d5">Federale</td></tr><tr class="s-ATnCqo"><td class="s-z725d5"><strong>Sab 15 ago 2026</strong></td><td class="s-z725d5">Sabato</td><td class="s-z725d5">Assunzione</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Dom 1 nov 2026</td><td class="s-z725d5">Domenica</td><td class="s-z725d5">Ognissanti (Tutti i Santi)</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Mar 8 dic 2026</td><td class="s-z725d5">Martedì</td><td class="s-z725d5">Immacolata Concezione</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Ven 25 dic 2026</td><td class="s-z725d5">Venerdì</td><td class="s-z725d5">Natale</td><td class="s-z725d5">Cantonale (TI)</td></tr><tr><td class="s-z725d5">Sab 26 dic 2026</td><td class="s-z725d5">Sabato</td><td class="s-z725d5">Santo Stefano</td><td class="s-z725d5">Cantonale (TI)</td></tr></tbody></table></div>`,
- `<h2 class="s-FoMhWG">Cosa succede se il festivo cade di sabato o domenica?</h2>`,
- `Nel 2026 tre festivi cadono di sabato (1° agosto, 15 agosto e 26 dicembre) e uno di domenica (1° novembre); gli altri undici cadono da lunedì a venerdì. La legge non dà diritto a un giorno libero sostitutivo: se il contratto collettivo o individuale ne prevede uno, vale quello.`,
- `<h2 class="s-FoMhWG">Festività svizzere e italiane: cosa cambia per il frontaliere</h2>`,
- `Chi lavora in Ticino segue il calendario del luogo di lavoro. Il 25 aprile, il 2 giugno e le feste patronali italiane (per esempio Sant'Abbondio a Como, il 31 agosto) non sono festivi in Ticino: per assentarsi servono ferie o un permesso concordato con il datore di lavoro.`,
- `Al contrario, San Giuseppe, Ascensione, Lunedì di Pentecoste, Corpus Domini e SS. Pietro e Paolo sono festivi in Ticino ma in Italia sono di regola giorni lavorativi: con figli a scuola in Italia conviene organizzarsi prima. Capodanno, Epifania, Lunedì di Pasqua, 1° maggio, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano sono festivi in entrambi i Paesi.`,
- `<h2 class="s-FoMhWG">Paga nei giorni festivi e lavoro festivo</h2>`,
- `Per legge è pagato il 1° agosto (Costituzione federale, art. 110 cpv. 3). Per gli altri festivi conta il contratto: individuale, collettivo o normale. Vale anche per chi è pagato a ore.`,
- `La legge sul lavoro (art. 20a) parifica alla domenica il 1° agosto e al massimo altri otto giorni festivi scelti dal Cantone. In quei giorni valgono le regole del lavoro domenicale: serve il consenso del lavoratore e, se il lavoro domenicale è temporaneo, spetta un supplemento salariale del 50% (art. 19 cpv. 3). Altre maggiorazioni e recuperi li decide il contratto collettivo: controlla il <a class="s-U9K6Vf" href="https://frontaliereticino.ch/contratti-lavoro-svizzera/">contratto collettivo del tuo settore</a>. La legge sul lavoro non si applica a tutte le categorie di lavoratori.`,
- `<h2 class="s-FoMhWG">Ponti del calendario festività Ticino 2026</h2>`,
- `Con un giorno di ferie si ottengono quattro giorni consecutivi per San Giuseppe (giovedì 19 marzo, ferie venerdì 20), Ascensione (giovedì 14 maggio, ferie venerdì 15), Corpus Domini (giovedì 4 giugno, ferie venerdì 5) e Immacolata (martedì 8 dicembre, ferie lunedì 7). Senza ferie ci sono i fine settimana lunghi di Pasqua (4-6 aprile) e di SS. Pietro e Paolo (27-29 giugno). Le ferie vanno concordate con il datore di lavoro.`,
- `<h2 class="s-FoMhWG">Ferie e festività</h2>`,
- `Il minimo legale di ferie è di quattro settimane all'anno, cinque fino ai 20 anni compiuti (art. 329a del Codice delle obbligazioni). Il contratto collettivo o individuale può prevederne di più.`,
- `<p class="s-JBVO9H">Fonti: <a class="s-OsohZU" href="https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/568" rel="noopener">Legge sui giorni festivi ufficiali (RL 843.200, art. 1)</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/it#art_20_a" rel="noopener">Legge sul lavoro, art. 19 cpv. 3 e art. 20a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_a" rel="noopener">Codice delle obbligazioni, art. 329a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1999/404/it#art_110" rel="noopener">Costituzione federale, art. 110</a></p>`,
- );
+ editorialBlocks.push(...renderItalianTicinoHolidayEditorial(holidayYear));
  } else if (canonicalPath.startsWith('/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri')) {
  editorialBlocks.push(
  `La simulazione stima la ritenuta svizzera e l’imposta italiana per chi soddisfa la definizione di nuovo frontaliere fiscale dell’accordo, cioè non beneficia del regime transitorio (attività da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023). Servono un comune dell’elenco ufficiale entro i 20 km, lavoro in Ticino, Grigioni o Vallese e rientro quotidiano in linea di principio (al massimo 45 giorni di mancato rientro). La sola data di assunzione non determina il regime. L’80% riguarda l’imposta svizzera ordinaria, non un tetto al credito italiano. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>.`,
