@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-cic",
-  "assembledAt": "2026-12-30T09:49:24.634Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-30T10:23:52.445Z",
+  "runId": "179862608153458385",
   "jobs": [
     {
       "id": "clinique-cic-cc392780ef25",
@@ -35,7 +35,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T09:49:14.718Z",
+      "crawledAt": "2026-12-30T10:23:38.894Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:49:14.718Z",
+      "validThrough": "2027-03-11T10:23:38.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/4500ff90-c69a-45c7-aab7-4211eb4c7f31/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T09:49:13.415Z",
+      "crawledAt": "2026-12-30T10:23:37.550Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -176,7 +176,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T09:49:13.415Z",
+      "validThrough": "2027-03-27T10:23:37.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -266,7 +266,7 @@
       "validThrough": "2027-02-23T21:46:32.945Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T09:49:14.722Z"
+      "crawlerMissAt": "2026-12-30T10:23:38.899Z"
     },
     {
       "id": "clinique-cic-825e85ba0e8d",
@@ -354,7 +354,7 @@
       "validThrough": "2027-02-28T21:46:32.488Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T09:49:14.722Z"
+      "crawlerMissAt": "2026-12-30T10:23:38.899Z"
     }
   ]
 }

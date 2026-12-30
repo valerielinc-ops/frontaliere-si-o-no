@@ -1,7 +1,7 @@
 {
   "key": "clinique-cic",
   "label": "Clinique CIC (Saxon & Clarens)",
-  "generatedAt": "2026-12-30T09:49:24.825Z",
+  "generatedAt": "2026-12-30T10:23:52.687Z",
   "total": 4,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 12561,
-  "avgDurationMs": 12561,
+  "durationMs": 16002,
+  "avgDurationMs": 16002,
   "durationHistory": [
-    12561
+    16002
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T09:49:14.718Z",
+      "crawledAt": "2026-12-30T10:23:38.894Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -65,7 +65,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:49:14.718Z",
+      "validThrough": "2027-03-11T10:23:38.894Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/4500ff90-c69a-45c7-aab7-4211eb4c7f31/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T09:49:13.415Z",
+      "crawledAt": "2026-12-30T10:23:37.550Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -114,7 +114,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T09:49:13.415Z",
+      "validThrough": "2027-03-27T10:23:37.550Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -166,7 +166,7 @@
       "validThrough": "2027-02-23T21:46:32.945Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T09:49:14.722Z",
+      "crawlerMissAt": "2026-12-30T10:23:38.899Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -216,7 +216,7 @@
       "validThrough": "2027-02-28T21:46:32.488Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T09:49:14.722Z",
+      "crawlerMissAt": "2026-12-30T10:23:38.899Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
