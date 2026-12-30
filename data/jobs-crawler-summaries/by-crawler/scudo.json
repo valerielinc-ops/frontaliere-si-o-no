@@ -1,7 +1,7 @@
 {
   "key": "scudo",
   "label": "SCuDo – Servizio cure a domicilio del Luganese",
-  "generatedAt": "2026-12-29T21:13:33.338Z",
+  "generatedAt": "2026-12-30T09:14:04.470Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 11489,
-  "avgDurationMs": 11489,
+  "unchangedCount": 4,
+  "durationMs": 11717,
+  "avgDurationMs": 11717,
   "durationHistory": [
-    11489
+    11717
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "scudo-operatori-assistenti-di-cura-socio-sanitari-acss",
       "externalId": "operatori-assistenti-di-cura-socio-sanitari-acss",
@@ -34,7 +36,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T21:13:29.189Z",
+      "crawledAt": "2026-12-30T09:14:00.142Z",
       "title": "Operatori Assistenti di Cura Socio Sanitari ACSS",
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-assistenti-di-cura-socio-sanitari-acss/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
@@ -65,7 +67,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:13:29.189Z",
+      "validThrough": "2027-03-29T09:14:00.142Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -85,7 +87,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T21:13:27.720Z",
+      "crawledAt": "2026-12-30T09:13:58.580Z",
       "title": "Operatori Socio Sanitari OSS",
       "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-socio-sanitari-oss/",
@@ -117,7 +119,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:13:27.720Z",
+      "validThrough": "2027-03-29T09:13:58.580Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -137,7 +139,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T21:13:26.189Z",
+      "crawledAt": "2026-12-30T09:13:57.133Z",
       "title": "Infermieri e infermiere con specializzazioni DAS e MAS",
       "needsRetranslation": true,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-e-infermiere-con-specializzazioni-das-e-mas/",
@@ -169,7 +171,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:13:26.189Z",
+      "validThrough": "2027-03-29T09:13:57.133Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -189,7 +191,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T21:13:24.803Z",
+      "crawledAt": "2026-12-30T09:13:55.646Z",
       "title": "Infermieri formazione base SSSCI o SUPSI",
       "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-formazione-base-sssci-o-supsi/",
@@ -221,7 +223,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:13:24.803Z",
+      "validThrough": "2027-03-29T09:13:55.646Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -232,7 +234,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }
