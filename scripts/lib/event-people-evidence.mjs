@@ -43,8 +43,8 @@ const SOURCE_PERFORMER_TYPE_RE = /^(?:https?:\/\/schema\.org\/)?(?:Person|MusicG
 const GROUP_WORD_RE = /^(?:trio|quartett?|quartetto|quintett?|sextett?|ensemble|orchestr?a|orchester|orchestre|band|duo|choir|chor|coro|choeur|ballett?|philharmonic|philharmonie|sinfonietta)$/;
 /** A name made only of these is a line-up, not an act: "Big Band", "Jazz Trio". */
 const LINEUP_WORDS = new Set((
-  'acoustic akustik all alphorn als and big blaser blues brass chamber classic concert das der die ein eine festival '
-  + 'folk grand guest guests haus house il im jam jazz kammer klavier la latin le live members musik old pianist piano pop '
+  'acoustic akustik all alphorn als amici amis and big blaser blues brass chamber classic concert das der die ein eine festival '
+  + 'folk freunde friends grand guest guests haus house il im jam jazz kammer klavier la latin le live members musik my old our pianist piano pop '
   + 'professor rock sinfonie special star stars streich string swing symphony the trad und violin vocal vokal'
 ).split(' '));
 /** Words that name an event, a product or an activity instead of who performs. */
@@ -123,6 +123,9 @@ function namedInTitle(name, folded, title, category, performers = []) {
   return head.split(TITLE_ACTS_SPLIT_RE).some((act) => fold(act) === folded);
 }
 
+/** Credits whose line breaks were lost: "LeitungCollegium Muster", "Violine; Nora Quellmann", "Nora QuellmannKlavier". */
+const GLUED_CREDIT_RE = /;|\p{Ll}{3}\p{Lu}\p{Ll}/u;
+
 /**
  * True when the record itself supports the performer: a typed entry of the
  * source, a name the source introduces with a label ("Interpreti: …",
@@ -141,8 +144,9 @@ export function hasPerformerEvidence(entry, event) {
   const place = new Set(fold(event?.comune).split(' '));
   if (words.every((word) => GROUP_WORD_RE.test(word) || LINEUP_WORDS.has(word) || place.has(word))) return false;
   if (words.some((word) => (isGroup ? EVENT_COMPOUND_RE : EVENT_WORD_RE).test(word))) return false;
-  if (typeof entry === 'object' && entry.credited === true) return words.length > 1;
   const titles = [event?.title, ...Object.values(event?.titleByLocale || {})].filter((title) => typeof title === 'string');
+  if (GLUED_CREDIT_RE.test(name) && !titles.some((title) => title.toLowerCase().includes(name.toLowerCase()))) return false;
+  if (typeof entry === 'object' && entry.credited === true) return words.length > 1;
   const offStage = new RegExp(`${OFF_STAGE_BEFORE}${escapeRe(folded)}(?: |$)`, 'u');
   if (titles.some((title) => offStage.test(fold(title)))) return false;
   const performers = [event?.performer].flat().map((other) => fold(entityName(other)));
