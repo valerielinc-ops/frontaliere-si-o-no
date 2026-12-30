@@ -17,6 +17,10 @@ const claimsFor = (job, expired) => jobDetailOwnershipRouteClaimsFor(job, { expi
 function cantonDetailPath(path) {
   try { return exactVacancyPath(path); } catch { return null; }
 }
+const isLocalizedRoute = ({ path, locale }) => {
+  const route = cantonDetailPath(path);
+  return route !== null && route.locale === locale;
+};
 
 /** Preserve the old canton on the route itself before reassigning any job fields. */
 export function mergeHistoricalJobRoutes(previous, next) {
@@ -27,7 +31,7 @@ export function mergeHistoricalJobRoutes(previous, next) {
   const history = new Map();
   const retain = (entries) => {
     for (const entry of Array.isArray(entries) ? entries : []) {
-      if (!ownerMatches(entry) || cantonDetailPath(entry.path)?.locale !== entry.locale) continue;
+      if (!ownerMatches(entry) || !isLocalizedRoute(entry)) continue;
       history.set(entry.path, entry);
     }
   };
@@ -52,16 +56,22 @@ export function historicalJobRouteProjection(job, seeds = []) {
   if (!posting || !isExactVacancyOwnerId(ownerId)) return undefined;
   const recorded = Array.isArray(job.historicalJobRoutes) ? job.historicalJobRoutes : [];
   const entries = [...seeds, ...recorded].filter(entry => entry?.ownerId === ownerId
-    && entry.sourcePostingUrlHref === posting && cantonDetailPath(entry.path)?.locale === entry.locale);
+    && entry.sourcePostingUrlHref === posting && isLocalizedRoute(entry));
   return entries.length ? [...new Map(entries.map(entry => [entry.path, entry])).values()] : undefined;
 }
 
-/** Derive only current canonical destinations and check both ends for other route owners. */
+/**
+ * Derive only current canonical destinations and check both ends for other route owners.
+ * A route that cannot be proven is rejected by itself, with its reason: one bad
+ * record must not stop the pages of every other vacancy.
+ */
 export function planHistoricalJobRoutes({ activeJobs, archivedJobs = [], seedsByOwner = new Map() }) {
   const bySource = new Map();
+  const reasons = new Map();
   const watched = new Map();
-  const scopedIds = new Map();
-  const scopedUrls = new Map();
+  const idRows = new Map();
+  const postingRows = new Map();
+  const reject = (route, reason) => { if (!reasons.has(route)) reasons.set(route, reason); };
   const watch = (path, route) => {
     const routes = watched.get(path) ?? new Set();
     routes.add(route);
@@ -70,48 +80,69 @@ export function planHistoricalJobRoutes({ activeJobs, archivedJobs = [], seedsBy
   for (const job of activeJobs) {
     const projected = historicalJobRouteProjection(job, seedsByOwner.get(job.id));
     if (!projected) continue;
-    const posting = sourcePostingUrlHref(job.url);
-    if (scopedIds.has(job.id) || scopedUrls.has(posting)) {
-      throw new Error('Ambiguous active owner of historical routes: ' + job.id);
-    }
-    scopedIds.set(job.id, posting);
-    scopedUrls.set(posting, job.id);
+    idRows.set(job.id, 0);
+    postingRows.set(sourcePostingUrlHref(job.url), 0);
     for (const entry of projected) {
       const [target] = pathsFor(entry.locale, activeJobPersistedSlugForLocale(job, entry.locale), job);
-      if (!target || !cantonDetailPath(target)) throw new Error('Missing current canonical for historical route: ' + entry.path);
       if (entry.path === target) continue;
-      if (bySource.has(entry.path)) throw new Error('Competing owner for historical route: ' + entry.path);
+      const known = bySource.get(entry.path);
+      if (known) {
+        // The same posting listed twice is ambiguous below; two postings compete here.
+        if (known.ownerId !== entry.ownerId || known.sourcePostingUrlHref !== entry.sourcePostingUrlHref) {
+          reject(known, 'competing_historical_owner');
+        }
+        continue;
+      }
       const route = { ...entry, source: entry.path, target };
       bySource.set(entry.path, route);
+      if (!target || !cantonDetailPath(target)) reject(route, 'missing_current_canonical');
       watch(entry.path, route);
-      watch(target, route);
+      if (target) watch(target, route);
     }
   }
-  if (!bySource.size) return [];
-  for (const route of bySource.values()) {
-    if (bySource.has(route.target)) throw new Error('Historical route targets another redirect: ' + route.target);
+  if (!bySource.size) return { active: [], rejected: [] };
+  for (const { target } of bySource.values()) {
+    const chained = bySource.get(target);
+    if (chained) reject(chained, 'source_is_current_target');
   }
-  const seen = new Set();
   for (const job of activeJobs) {
     const posting = sourcePostingUrlHref(job.url);
-    if (!scopedIds.has(job.id) && !scopedUrls.has(posting)) continue;
-    if (scopedIds.get(job.id) !== posting || scopedUrls.get(posting) !== job.id || seen.has(job.id)) {
-      throw new Error('Ambiguous active owner of historical routes: ' + job.id);
+    if (idRows.has(job.id)) idRows.set(job.id, idRows.get(job.id) + 1);
+    if (postingRows.has(posting)) postingRows.set(posting, postingRows.get(posting) + 1);
+  }
+  for (const route of bySource.values()) {
+    if (idRows.get(route.ownerId) !== 1 || postingRows.get(route.sourcePostingUrlHref) !== 1) {
+      reject(route, 'ambiguous_active_owner');
     }
-    seen.add(job.id);
   }
   for (const [jobs, expired] of [[activeJobs, false], [archivedJobs, true]]) {
     for (const job of jobs) {
       for (const path of claimsFor(job, expired)) {
         for (const route of watched.get(path) ?? []) {
           if (job.id !== route.ownerId || sourcePostingUrlHref(job.url) !== route.sourcePostingUrlHref) {
-            throw new Error('Foreign ' + (expired ? 'archived' : 'active') + ' claim for historical route: ' + path);
+            reject(route, expired ? 'foreign_archived_claim' : 'foreign_active_claim');
           }
         }
       }
     }
   }
-  return [...bySource.values()];
+  const active = [];
+  const rejected = [];
+  for (const route of bySource.values()) {
+    const reason = reasons.get(route);
+    if (reason) rejected.push({ ownerId: route.ownerId, source: route.source, reason });
+    else active.push(route);
+  }
+  return { active, rejected };
+}
+
+/** One build-log line for the routes left out: how many, why, and the first few. */
+export function describeRejectedHistoricalRoutes(rejected) {
+  const counts = {};
+  for (const { reason } of rejected) counts[reason] = (counts[reason] ?? 0) + 1;
+  const examples = rejected.slice(0, 10).map(({ ownerId, source, reason }) => `${ownerId} ${source} (${reason})`);
+  return `historical job routes left out=${rejected.length} reasons=${JSON.stringify(counts)}: ${examples.join(', ')}`
+    + (rejected.length > examples.length ? ` (+${rejected.length - examples.length} more)` : '');
 }
 
 function validateMove(move) {

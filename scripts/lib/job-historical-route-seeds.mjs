@@ -3,6 +3,13 @@ import { join } from 'node:path';
 import { exactVacancyPath, isExactVacancyOwnerId } from './job-canton-detail-path.mjs';
 import { sourcePostingUrlHref } from './job-identity.mjs';
 
+/**
+ * The attested old addresses, by owner. A malformed file throws on purpose: it
+ * is versioned and reviewed, the Worker bundles the same JSON, and no crawl
+ * writes it, so tests/job-canon-redirect-map.test.ts stops the defect before the
+ * merge. A route that only today's vacancies contradict is left out by
+ * `planHistoricalJobRoutes` instead, without stopping the build.
+ */
 export function loadHistoricalJobRouteSeeds(rootDir) {
   const file = join(rootDir, 'data', 'job-historical-routes.json');
   if (!existsSync(file)) return new Map();

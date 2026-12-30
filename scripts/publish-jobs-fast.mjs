@@ -16,7 +16,7 @@ import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
 import { readMedimeoWorkplaceContinuity } from "./lib/medimeo-workplace-hold.mjs";
-import { planHistoricalJobRoutes, planJobCantonRelocations } from "./lib/job-canton-relocation-plan.mjs";
+import { describeRejectedHistoricalRoutes, planHistoricalJobRoutes, planJobCantonRelocations } from "./lib/job-canton-relocation-plan.mjs";
 import { loadHistoricalJobRouteSeeds } from "./lib/job-historical-route-seeds.mjs";
 import { hasExactCanonicalHref } from "../build-plugins/shared/headLinkPatterns.ts";
 import { sourcePostingUrlHref } from "./lib/job-identity.mjs";
@@ -2591,8 +2591,13 @@ export async function runJobsFastPublish({
   const cantonMoves = fs.existsSync(cantonRelocationFile) ? readJsonFile(cantonRelocationFile) : [];
   if (!Array.isArray(cantonMoves)) throw new Error("[jobs-fast] Expected an array of canton relocations");
   const waitingForCantonHandoff = new Set();
-  const exactHistory = planHistoricalJobRoutes({ activeJobs: validJobs, seedsByOwner: loadHistoricalJobRouteSeeds(rootDir) });
-  const exactSources = new Set(exactHistory.map(({ source }) => source));
+  const historicalPlan = planHistoricalJobRoutes({ activeJobs: validJobs, seedsByOwner: loadHistoricalJobRouteSeeds(rootDir) });
+  if (historicalPlan.rejected.length) {
+    console.log(`::warning::[jobs-fast] ${describeRejectedHistoricalRoutes(historicalPlan.rejected)}`);
+  }
+  const exactHistory = historicalPlan.active;
+  // Same rule as the full build: a source left out gets no older bridge to wait for.
+  const exactSources = new Set([...exactHistory, ...historicalPlan.rejected].map(({ source }) => source));
   const exactByOwner = Map.groupBy(exactHistory, ({ ownerId }) => ownerId);
   if (cantonMoves.length > 0 || exactHistory.length > 0) {
     const plan = planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs, followCurrentCanton: true });

@@ -222,3 +222,126 @@ it('hands the IT Worker-map owner all four canonical targets from the real rende
     fs.rmSync(root, { recursive: true, force: true });
   }
 }, 120_000);
+
+/** One Italian leg, page renderer and job-canon writer included, over invented vacancies. */
+async function runItalianLeg({ jobs, expired, routes, overrides = {} }: {
+  jobs: Record<string, unknown>[]; expired: string; routes: Record<string, unknown>[]; overrides?: Record<string, string>;
+}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-relocation-exclusion-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  try {
+    fs.mkdirSync(data);
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(jobs));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), expired);
+    fs.writeFileSync(path.join(data, 'job-canonical-overrides.json'), JSON.stringify({ overrides }));
+    fs.writeFileSync(path.join(data, 'job-historical-routes.json'), JSON.stringify({ routes }));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    writeAllKnownJobSlugs({}, root);
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    vi.stubEnv('BUILD_STAGE', 'single');
+    vi.stubEnv('DEPLOY_BUILD_ID', '1770000000001');
+    vi.stubEnv('FAST_BUILD', '');
+    vi.stubEnv('JOBS_SEO_FALLBACK_WORKERS', '0');
+    vi.resetModules();
+    const { employerProfilePagesPlugin } = await import('../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
+    const { jobCanonRedirectMapPlugin } = await import('../build-plugins/jobCanonRedirectMapPlugin');
+    for (const plugin of [employerProfilePagesPlugin, localeJobsSplitPlugin, jobsSeoPagesPlugin, jobCanonRedirectMapPlugin]) {
+      await (plugin(root).closeBundle as () => Promise<void>)();
+    }
+    const release = path.join(dist, 'job-canon');
+    const published = fs.readdirSync(path.join(release, 'v2')).flatMap((file) => (
+      Object.values(JSON.parse(fs.readFileSync(path.join(release, 'v2', file), 'utf8')) as Record<string, { exactRoutes?: object }>)
+        .flatMap(({ exactRoutes }) => Object.keys(exactRoutes ?? {}).map((source) => ({ file, source })))
+    ));
+    return {
+      published: published.map(({ source }) => source).sort(),
+      files: [...new Set(published.map(({ file }) => file))].sort(),
+      manifest: JSON.parse(fs.readFileSync(path.join(release, 'manifest.json'), 'utf8')),
+      warnings: log.mock.calls.map(([line]) => String(line)).filter((line) => line.includes('historical job routes left out')),
+      pages: fs.readdirSync(dist, { recursive: true }).map(String)
+        .filter((file) => file.endsWith('/index.html')).map((file) => `/${file.slice(0, -'index.html'.length)}`),
+    };
+  } finally {
+    log.mockRestore();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+const relocated = (name: string, slug = `addetto-${name}-spreitenbach`) => ({
+  id: `company-${name}`, url: `https://ats.example/jobs/${name}/`, slug,
+  slugByLocale: { it: slug, en: `en-${slug}`, de: `de-${slug}`, fr: `fr-${slug}` },
+  title: `Verkauf ${name}`, titleByLocale: { it: `Addetto ${name}`, en: `Associate ${name}`, de: `Verkauf ${name}`, fr: `Vente ${name}` },
+  company: 'Matrix Retail AG', companyKey: 'matrix-retail', canton: 'AG',
+  location: 'Spreitenbach', addressLocality: 'Spreitenbach', postalCode: '8957',
+  streetAddress: 'Shopping Center', streetAddressSource: 'listing-source',
+  description, descriptionByLocale: { it: description, en: description, de: description, fr: description },
+  sourceLang: 'de', datePosted: daysAgo(3), crawledAt: daysAgo(1), postingDateSource: 'reported',
+  employmentType: 'FULL_TIME', salaryMin: 50000, salaryMax: 70000,
+});
+const oldRoutes = (job: ReturnType<typeof relocated>) => locales.map((locale) => ({
+  locale, path: buildCanonicalJobDetailPath(locale, 'JU', job.slugByLocale[locale]),
+  ownerId: job.id, sourcePostingUrlHref: job.url,
+}));
+const pathsOf = (job: ReturnType<typeof relocated>) => oldRoutes(job).map(({ path: route }) => route);
+
+it('leaves out each historical route it cannot prove and publishes the others from the same build', async () => {
+  const healthy = relocated('regolare');
+  const overridden = relocated('canonico-altrove');
+  const archivedElsewhere = relocated('archivio-altrui');
+  const displaced = relocated('pagina-altrui');
+  // No recorded canton, so the plan cannot see the claim; the renderer places it by town.
+  const { canton: _unrecorded, ...tenant } = { ...relocated('inquilino-recente', displaced.slug), datePosted: daysAgo(1) };
+  const planned = [healthy, overridden, archivedElsewhere, displaced];
+  const [italianOverridden] = pathsOf(overridden);
+  const [italianArchived] = pathsOf(archivedElsewhere);
+  const [italianDisplaced] = pathsOf(displaced);
+  const rival = {
+    ...relocated('proprietario-diverso'), slug: archivedElsewhere.slug, canton: 'JU',
+    slugByLocale: { it: archivedElsewhere.slug, en: 'other-owner', de: 'anderer-inhaber', fr: 'autre-titulaire' },
+    location: 'Delémont', addressLocality: 'Delémont', postalCode: '2800',
+    datePosted: daysAgo(18), crawledAt: daysAgo(6), expiredAt: daysAgo(2),
+  };
+  const result = await runItalianLeg({
+    jobs: [...planned, tenant], routes: planned.flatMap(oldRoutes), expired: JSON.stringify([rival]),
+    overrides: { [overridden.slug]: 'https://frontaliereticino.ch/cerca-lavoro-argovia/' },
+  });
+
+  const [pages] = result.warnings;
+  expect(pages).toContain('::warning::[jobs-seo-pages]');
+  for (const [job, route, reason] of [
+    [overridden, italianOverridden, 'target_canonicalized_away'],
+    [archivedElsewhere, italianArchived, 'foreign_archived_claim'],
+    [displaced, italianDisplaced, 'target_not_rendered'],
+  ] as const) {
+    expect(pages).toContain(`${job.id} ${route} (${reason})`);
+    expect(result.published).not.toContain(route);
+  }
+  // The map writer reads that decision: it publishes none of them on its own.
+  expect(result.warnings[1]).toContain('[job-canon-redirect-map]');
+  expect(result.warnings[1]).toContain('"not_proven_by_page_build"');
+  for (const route of pathsOf(healthy)) {
+    expect(result.published).toContain(route);
+    expect(result.pages).not.toContain(route);
+  }
+  expect(result.pages).toContain(buildCanonicalJobDetailPath('it', 'AG', healthy.slug));
+  expect(result.manifest.exactRoutes).toEqual({ buildId: '1770000000001', files: result.files });
+}, 120_000);
+
+it('publishes no historical route when an archive cannot be read, and still finishes the build', async () => {
+  const job = relocated('regolare');
+  const result = await runItalianLeg({ jobs: [job], routes: oldRoutes(job), expired: '[{"id":' });
+  expect(result.published).toEqual([]);
+  expect(result.manifest).not.toHaveProperty('exactRoutes');
+  expect(result.warnings[0]).toContain('left out=4 reasons={"unreadable_archive":4}');
+  expect(result.pages).toContain(buildCanonicalJobDetailPath('it', 'AG', job.slug));
+}, 120_000);

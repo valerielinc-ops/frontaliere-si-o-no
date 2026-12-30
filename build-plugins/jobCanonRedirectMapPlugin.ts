@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { iterateJsonArrayFile, readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { canonicalJobCanonCantonRoots } from '../scripts/lib/job-canon-canton-roots.mjs';
+import { describeRejectedHistoricalRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
 import { parseJsonNoDuplicates } from '../scripts/lib/json-no-duplicates.mjs';
 import { canonicalJobCanonExactVacancyPaths, canonicalJobHistoricalRoutePaths, exactVacancyPath } from '../scripts/lib/job-canon-exact-vacancy-paths.mjs';
 import { bindExactVacancyClaims, loadExactVacancyClaims } from './shared/jobCanonExactVacancyPaths';
@@ -66,6 +67,7 @@ import {
   getExpiredRoutePrefixes,
   getMasterSlugRedirects,
   getPreviousJobAliasAdmission,
+  getProvenHistoricalJobSources,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   shouldRequireJobsSeoActivePageManifest,
@@ -613,6 +615,16 @@ export function restoreJobCanonOrderingHandoffFromEnv(): void {
     restoreJobCanonOrderingFields(serialized);
   } catch (error) {
     throw new Error(`[job-canon-redirect-map] ordering fields handoff malformed at ${handoffPath}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+/** The published shape of one claim, checked alone so that a bad one cannot fail its shard. */
+function isPublishableHistoricalClaim(source: string, claim: unknown, slug: string, buildId: string): boolean {
+  try {
+    canonicalJobHistoricalRoutePaths({ [source]: claim }, slug, buildId);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -1435,28 +1447,6 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             + `heap=${heapCheckpoints['active-aliases-staged']}`,
           );
 
-          if (hasHistory && buildId) {
-            if (!activeManifest) throw new Error('Historical job routes need the emitted active-page manifest');
-            const claims = buildHistoricalJobCanonRoutes({
-              *[Symbol.iterator]() {
-                yield* iterateJsonArrayFile(slugMapPath) as Iterable<ActiveJobSlugMapRow>;
-              },
-            }, pathname => activeManifest.has(pathname));
-            for (const { source, target, locale, ownerId, sourcePostingUrlHref } of claims) {
-              const outputs = getSafeDistPageTargets(distDir, source);
-              if (!outputs || fs.existsSync(outputs.indexPath) || outputs.flatPath && fs.existsSync(outputs.flatPath)) {
-                throw new Error('Historical job route conflicts with emitted source: ' + source);
-              }
-              const { slug } = exactVacancyPath(source);
-              const index = jobSlugShardIndexForCount(slug, V2_BUCKET_COUNT);
-              const bySlug = historyByBucket.get(index) ?? new Map();
-              const paths = bySlug.get(slug) ?? Object.create(null);
-              paths[source] = { target, locale, ownerId, sourcePostingUrlHref, buildId };
-              bySlug.set(slug, paths);
-              historyByBucket.set(index, bySlug);
-            }
-          }
-
           for (const [slug, redirects] of vacancyWitness?.finish() ?? []) {
             const index = jobSlugShardIndexForCount(slug, V2_BUCKET_COUNT);
             const bySlug = exactVacancyByBucket.get(index) ?? new Map();
@@ -1468,6 +1458,40 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
               }
             }
             exactVacancyByBucket.set(index, bySlug);
+          }
+
+          // After the vacancy claims: an address they already recover stays theirs.
+          // A route that fails a check is left out by itself, before its shard and
+          // the manifest inventory exist, so both describe only published routes.
+          if (hasHistory && buildId) {
+            const provenSources = getProvenHistoricalJobSources();
+            // Without the active-page manifest no destination is proven.
+            const plan = buildHistoricalJobCanonRoutes({
+              *[Symbol.iterator]() {
+                yield* iterateJsonArrayFile(slugMapPath) as Iterable<ActiveJobSlugMapRow>;
+              },
+            }, pathname => activeManifest?.has(pathname) === true);
+            const rejected = [...plan.rejected];
+            for (const { source, target, locale, ownerId, sourcePostingUrlHref } of plan.active) {
+              const { slug } = exactVacancyPath(source);
+              const index = jobSlugShardIndexForCount(slug, V2_BUCKET_COUNT);
+              const outputs = getSafeDistPageTargets(distDir, source);
+              const claim = { target, locale, ownerId, sourcePostingUrlHref, buildId };
+              const reason = provenSources && !provenSources.has(source) ? 'not_proven_by_page_build'
+                : !outputs || fs.existsSync(outputs.indexPath) || (outputs.flatPath && fs.existsSync(outputs.flatPath)) ? 'source_already_emitted'
+                  : Object.hasOwn(exactVacancyByBucket.get(index)?.get(slug) ?? {}, source) ? 'exact_vacancy_claim'
+                    : !isPublishableHistoricalClaim(source, claim, slug, buildId) ? 'invalid_claim' : null;
+              if (reason) {
+                rejected.push({ ownerId, source, reason });
+                continue;
+              }
+              const bySlug = historyByBucket.get(index) ?? new Map();
+              const paths = bySlug.get(slug) ?? Object.create(null);
+              paths[source] = claim;
+              bySlug.set(slug, paths);
+              historyByBucket.set(index, bySlug);
+            }
+            if (rejected.length) console.log(`::warning::[job-canon-redirect-map] ${describeRejectedHistoricalRoutes(rejected)}`);
           }
 
           // Release every input/index structure before output bucket objects
@@ -1694,11 +1718,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           }
           for (const [slug, claims] of historicalRoutes ?? []) {
             const entry = entryFor(bucket, slug);
-            const exactRoutes = canonicalJobHistoricalRoutePaths(claims, slug, buildId);
-            if (Object.keys(exactRoutes).some(source => Object.hasOwn(entry.exactVacancyRedirects ?? {}, source))) {
-              throw new Error('Conflicting exact historical and vacancy claims for ' + slug);
-            }
-            entry.exactRoutes = exactRoutes;
+            entry.exactRoutes = canonicalJobHistoricalRoutePaths(claims, slug, buildId);
             historyFiles.add(`${key}.json`);
           }
           const activeRoots = new Map<string, Partial<Record<JobCanonLocale, string>>>();

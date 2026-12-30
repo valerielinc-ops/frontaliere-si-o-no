@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
-import { planHistoricalJobRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { describeRejectedHistoricalRoutes, planHistoricalJobRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
 import { loadHistoricalJobRouteSeeds } from '../scripts/lib/job-historical-route-seeds.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -25,6 +25,7 @@ import {
   buildTrackedJobCanonEntries,
   buildTrackedJobCanonEntriesFromPersistedRegistry,
   buildActiveJobBridgePathPlan,
+  buildHistoricalJobCanonRoutes,
   classifyBridgePathsFromFinalWorkerMap,
   classifyBridgePaths,
   isPlannedJobCanonBridgeOwner,
@@ -52,6 +53,7 @@ import {
   setExpiredOffensiveAliases,
   setExpiredRoutePrefixes,
   setMasterSlugRedirects,
+  setProvenHistoricalJobSources,
   resolveJobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
 } from '../build-plugins/shared/buildSignals';
@@ -2479,25 +2481,208 @@ describe('job canon bridge path planning and PR-B classification', () => {
 });
 
 describe('historical job routes', () => {
-  const owner = {
-    id: 'owner-claim', url: 'https://example.test/jobs/owner', canton: 'AG', slug: 'canton-sales-role',
-    historicalJobRoutes: [{
-      path: '/cerca-lavoro-giura/canton-sales-role/', locale: 'it',
-      ownerId: 'owner-claim', sourcePostingUrlHref: 'https://example.test/jobs/owner',
-    }],
+  const vacancy = (id: string, slug: string, oldPath: string, extra: Record<string, unknown> = {}) => {
+    const url = `https://example.test/jobs/${id}`;
+    return {
+      id, url, canton: 'AG', slug,
+      historicalJobRoutes: [{ path: oldPath, locale: 'it', ownerId: id, sourcePostingUrlHref: url }],
+      ...extra,
+    };
   };
+  const owner = vacancy('owner-claim', 'canton-sales-role', '/cerca-lavoro-giura/canton-sales-role/');
+  const healthy = vacancy('healthy-owner', 'steady-office-role', '/cerca-lavoro-giura/steady-office-role/');
+  const source = owner.historicalJobRoutes[0].path;
+  const healthySource = healthy.historicalJobRoutes[0].path;
+  const targetOf = ({ slug }: { slug: string }) => `/cerca-lavoro-argovia/${slug}/`;
 
   it.each([
-    { canton: 'JU', expired: false },
-    { canton: 'AG', expired: false },
-    { canton: 'JU', expired: true },
-    { canton: 'AG', expired: true },
-  ])('rejects a foreign route owner at either end (%o)', ({ canton, expired }) => {
+    { reason: 'foreign_active_claim', canton: 'JU', expired: false },
+    { reason: 'foreign_active_claim', canton: 'AG', expired: false },
+    { reason: 'foreign_archived_claim', canton: 'JU', expired: true },
+    { reason: 'foreign_archived_claim', canton: 'AG', expired: true },
+  ])('leaves out a route with a foreign owner at either end, alone (%o)', ({ reason, canton, expired }) => {
     const rival = { id: 'foreign-owner', url: 'https://example.test/jobs/foreign', canton, slug: owner.slug };
-    expect(() => planHistoricalJobRoutes({
-      activeJobs: expired ? [owner] : [owner, rival],
+    const { active, rejected } = planHistoricalJobRoutes({
+      activeJobs: expired ? [owner, healthy] : [owner, rival, healthy],
       archivedJobs: expired ? [rival] : [],
-    })).toThrow(/foreign (archived|active) claim/i);
+    });
+    expect(rejected).toEqual([{ ownerId: owner.id, source, reason }]);
+    expect(active.map(({ source: from, target }) => [from, target])).toEqual([[healthySource, targetOf(healthy)]]);
+  });
+
+  const swapped = '/cerca-lavoro-argovia/canton-sales-role/';
+  it.each([
+    {
+      reason: 'competing_historical_owner',
+      activeJobs: [owner, vacancy('second-claimant', 'another-role', source)],
+    },
+    {
+      // The company-hub namespace is never a vacancy address.
+      reason: 'missing_current_canonical',
+      activeJobs: [{ ...owner, slug: 'azienda-canton-sales' }],
+    },
+    {
+      reason: 'ambiguous_active_owner',
+      activeJobs: [owner, { ...owner }],
+    },
+    {
+      // Two vacancies that swapped addresses: neither old one may redirect.
+      reason: 'source_is_current_target',
+      activeJobs: [owner, vacancy('current-tenant', owner.slug, swapped, { canton: 'JU' })],
+      alsoLeft: [{ ownerId: 'current-tenant', source: swapped, reason: 'source_is_current_target' }],
+    },
+  ])('leaves out only the unproven route: $reason', ({ reason, activeJobs, alsoLeft = [] }) => {
+    const { active, rejected } = planHistoricalJobRoutes({ activeJobs: [...activeJobs, healthy] });
+    expect(rejected).toEqual([{ ownerId: owner.id, source, reason }, ...alsoLeft]);
+    expect(active.map(({ source: from }) => from)).toEqual([healthySource]);
+  });
+
+  it('ignores a recorded route without a canonical address instead of planning it', () => {
+    const broken = {
+      ...owner,
+      historicalJobRoutes: [
+        { path: '/not-a-canton/canton-sales-role/', ownerId: owner.id, sourcePostingUrlHref: owner.url },
+        ...owner.historicalJobRoutes,
+      ],
+    };
+    const { active, rejected } = planHistoricalJobRoutes({ activeJobs: [broken] });
+    expect(rejected).toEqual([]);
+    expect(active.map(({ source: from }) => from)).toEqual([source]);
+  });
+
+  it('reports the routes left out in one line with count, reasons and examples', () => {
+    const rejected = Array.from({ length: 12 }, (_, index) => ({
+      ownerId: `owner-${index}`, source: `/cerca-lavoro-giura/role-${index}/`,
+      reason: index ? 'foreign_active_claim' : 'target_not_active',
+    }));
+    const line = describeRejectedHistoricalRoutes(rejected);
+    expect(line).toContain('left out=12 reasons={"target_not_active":1,"foreign_active_claim":11}');
+    expect(line).toContain('owner-0 /cerca-lavoro-giura/role-0/ (target_not_active)');
+    expect(line).toContain('(+2 more)');
+    expect(line).not.toContain('\n');
+  });
+
+  it.each([
+    { reason: 'target_not_active', pages: [targetOf(healthy)] },
+    { reason: 'source_is_active_page', pages: [targetOf(healthy), targetOf(owner), source] },
+  ])('leaves out only the route that the page inventory contradicts: $reason', ({ reason, pages }) => {
+    const rows = [owner, healthy].map(({ url, ...row }) => ({ ...row, sourcePostingUrlHref: url }));
+    const { active, rejected } = buildHistoricalJobCanonRoutes(rows, (pathname) => pages.includes(pathname));
+    expect(rejected).toEqual([{ ownerId: owner.id, source, reason }]);
+    expect(active.map(({ source: from }) => from)).toEqual([healthySource]);
+  });
+
+  type Release = { jobs?: Record<string, unknown>[]; pages?: string[] | null; proven?: string[]; overrides?: unknown; emitted?: string };
+  const buildId = '1770000000001';
+  /** Real slug-map projection and job-canon writer over a two-vacancy corpus. */
+  const publishRelease = async ({ jobs = [owner, healthy], pages, proven, overrides, emitted }: Release) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-historical-exclusion-'));
+    const dist = path.join(root, 'dist');
+    const release = path.join(dist, 'job-canon');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.stubEnv('DEPLOY_BUILD_ID', buildId);
+    vi.stubEnv('FAST_BUILD', '');
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    _resetJobsSeoPagesSignalForTests();
+    try {
+      fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+      fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify(jobs.map((job) => ({
+        title: 'Collaboratore alle vendite', company: 'Azienda di prova', location: 'Spreitenbach', crawledAt: daysAgo(0), ...job,
+      }))));
+      if (overrides) fs.writeFileSync(path.join(root, 'data', 'job-canonical-overrides.json'), JSON.stringify(overrides));
+      const split = localeJobsSplitPlugin(root);
+      await (split.closeBundle as () => Promise<void>).call(split);
+      if (emitted) {
+        fs.mkdirSync(path.join(dist, emitted), { recursive: true });
+        fs.writeFileSync(path.join(dist, emitted, 'index.html'), '<!doctype html>');
+      }
+      if (pages !== null) {
+        const paths = pages ?? jobs.map((job) => targetOf(job as { slug: string }));
+        fs.writeFileSync(path.join(dist, 'job-pages-manifest.json'), JSON.stringify(buildJobPagesManifest({ paths })));
+        registerJobsSeoPagesProducer({ activePageManifest: true });
+      }
+      resolveJobsSeoPagesFlushed();
+      setProvenHistoricalJobSources(proven ? new Set(proven) : null);
+      const plugin = jobCanonRedirectMapPlugin(root);
+      await (plugin.closeBundle as () => Promise<void>).call(plugin);
+      // The gate the deploy runs on the release directory before any upload.
+      execFileSync('bash', [
+        '-c', 'source scripts/lib/deploy-it-pages-prep.sh && _validate_pages_job_canon_release "$1" "$2"',
+        'validate', release, buildId,
+      ], { encoding: 'utf8', stdio: 'pipe' });
+      const manifest = JSON.parse(fs.readFileSync(path.join(release, 'manifest.json'), 'utf8'));
+      const shards: Record<string, { exactRoutes?: Record<string, { target: string }> }> = Object.assign({},
+        ...fs.readdirSync(path.join(release, 'v2')).map((file) => JSON.parse(fs.readFileSync(path.join(release, 'v2', file), 'utf8'))));
+      const routes = Object.fromEntries(Object.values(shards)
+        .flatMap(({ exactRoutes }) => Object.entries(exactRoutes ?? {}).map(([from, { target }]) => [from, target])));
+      const warnings = log.mock.calls.map(([line]) => String(line)).filter((line) => line.includes('historical job routes left out'));
+      return { manifest, routes, shards, warnings };
+    } finally {
+      log.mockRestore();
+      vi.unstubAllEnvs();
+      _resetJobsSeoPagesSignalForTests();
+      clearJobCanonOrderingFields();
+      setProvenHistoricalJobSources(null);
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  };
+  const inventoryFor = (...sources: string[]) => ({
+    buildId, files: [...new Set(sources.map((from) => `${jobCanonV2ShardKey(from.split('/').at(-2)!)}.json`))].sort(),
+  });
+
+  it('publishes every proven route without a warning', async () => {
+    const { manifest, routes, warnings } = await publishRelease({ proven: [source, healthySource] });
+    expect(routes).toEqual({ [source]: targetOf(owner), [healthySource]: targetOf(healthy) });
+    expect(manifest.exactRoutes).toEqual(inventoryFor(source, healthySource));
+    expect(warnings).toEqual([]);
+  });
+
+  // An address already covered by an exact vacancy recovery lies in the current canton.
+  const recovered = vacancy(owner.id, owner.slug, '/cerca-lavoro-argovia/earlier-sales-role/', {
+    previousSlugsByLocale: { it: ['earlier-sales-role'] },
+  });
+  const credentials = 'https://reader@example.test/jobs/owner-claim';
+  it.each<Release & { reason: string; left?: string }>([
+    { reason: 'not_proven_by_page_build', proven: [healthySource] },
+    { reason: 'source_already_emitted', emitted: source },
+    { reason: 'target_not_active', pages: [targetOf(healthy)] },
+    { reason: 'source_is_active_page', pages: [targetOf(healthy), targetOf(owner), source] },
+    {
+      reason: 'foreign_active_claim',
+      jobs: [owner, healthy, { id: 'foreign-owner', url: 'https://example.test/jobs/foreign', canton: 'JU', slug: owner.slug }],
+      pages: [targetOf(healthy), targetOf(owner)],
+    },
+    {
+      reason: 'exact_vacancy_claim',
+      jobs: [recovered, healthy],
+      left: '/cerca-lavoro-argovia/earlier-sales-role/',
+      overrides: {
+        overrides: {},
+        exactVacancyRedirects: [{
+          source: '/cerca-lavoro-argovia/earlier-sales-role/', destination: targetOf(owner), ownerId: owner.id, ownerUrl: owner.url,
+        }],
+      },
+    },
+    {
+      // The Worker refuses a posting URL that carries credentials.
+      reason: 'invalid_claim',
+      jobs: [{ ...owner, url: credentials, historicalJobRoutes: [{ ...owner.historicalJobRoutes[0], sourcePostingUrlHref: credentials }] }, healthy],
+    },
+  ])('finishes the map without the one route it cannot publish: $reason', async ({ reason, left = source, ...input }) => {
+    const { manifest, routes, warnings } = await publishRelease(input);
+    expect(routes).toEqual({ [healthySource]: targetOf(healthy) });
+    expect(manifest.exactRoutes).toEqual(inventoryFor(healthySource));
+    expect(warnings).toEqual([
+      `::warning::[job-canon-redirect-map] historical job routes left out=1 reasons={"${reason}":1}: ${owner.id} ${left} (${reason})`,
+    ]);
+  });
+
+  it('declares no historical inventory when the active-page manifest is missing', async () => {
+    const { manifest, routes, warnings } = await publishRelease({ pages: null });
+    expect(routes).toEqual({});
+    expect(manifest).not.toHaveProperty('exactRoutes');
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('left out=2 reasons={"target_not_active":2}');
   });
 
   it('publishes the 28 attested variants for four Limmattal postings in declared v2 shards', async () => {
@@ -2510,13 +2695,12 @@ describe('historical job routes', () => {
       title: 'Collaboratore alle vendite', company: 'JYSK', location: 'Spreitenbach', crawledAt: daysAgo(0),
       ...move.historicalSlugs,
     }));
-    const routes = planHistoricalJobRoutes({ activeJobs, seedsByOwner: seeds });
+    const { active: routes, rejected } = planHistoricalJobRoutes({ activeJobs, seedsByOwner: seeds });
+    expect(rejected).toEqual([]);
     expect(routes).toHaveLength(28);
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-historical-release-'));
     const dist = path.join(root, 'dist');
-    const buildId = '1770000000001';
     vi.stubEnv('DEPLOY_BUILD_ID', buildId);
-    vi.stubEnv('FAST_BUILD', '');
     vi.stubEnv('FAST_BUILD', '');
     vi.stubEnv('BUILD_LOCALE', 'it');
     _resetJobsSeoPagesSignalForTests();

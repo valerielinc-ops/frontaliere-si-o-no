@@ -76,19 +76,22 @@ export function buildHistoricalJobCanonRoutes(
   rows: Iterable<ActiveJobSlugMapRow>,
   isActivePage: (pathname: string) => boolean,
 ) {
-  const claims = planHistoricalJobRoutes({
+  const plan = planHistoricalJobRoutes({
     activeJobs: {
       *[Symbol.iterator]() {
         for (const row of rows) yield { ...row, url: row.sourcePostingUrlHref };
       },
     },
   });
-  for (const { source, target } of claims) {
-    if (!isActivePage(target) || isActivePage(source)) {
-      throw new Error('Historical job route has no exclusive canonical target: ' + source);
-    }
+  const active: typeof plan.active = [];
+  const rejected: typeof plan.rejected = [...plan.rejected];
+  for (const route of plan.active) {
+    const reason = !isActivePage(route.target) ? 'target_not_active'
+      : isActivePage(route.source) ? 'source_is_active_page' : null;
+    if (reason) rejected.push({ ownerId: route.ownerId, source: route.source, reason });
+    else active.push(route);
   }
-  return claims;
+  return { active, rejected };
 }
 
 /** Source-side admission shared by the HTML and streaming Worker planners. */
