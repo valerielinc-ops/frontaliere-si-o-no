@@ -41,7 +41,7 @@ import { installCodexReserveReport } from './lib/codex-reserve-report.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { isTitleSourceCopy, titleContainsLlmReasoning } from './lib/job-locale-utils.mjs';
 import { fillUnsupportedSourceTitleSlots } from './lib/dedicated-crawler-common.mjs';
-import { SECO_JOBROOM_KEY, hasVocabularyJobTitle, repairJobTitleSemanticsInPlace } from './lib/job-title-semantic-repair.mjs';
+import { SECO_JOBROOM_KEY, hasVocabularyJobTitle, namesBrigadeRole, repairJobTitleSemanticsInPlace } from './lib/job-title-semantic-repair.mjs';
 import {
   isTitleRepairQueueVerdict,
   titleRepairDetectorVerdict,
@@ -125,8 +125,9 @@ export function isTitleFixBackedOff(entry, sourceTitle, nowMs = Date.now()) {
  * was live in Italian as «Carpenter». They have some 100,000 translated titles,
  * too many to read, so the review takes the Italian ones of the cantons along
  * the Italian border, about 2,100, every language in Ticino, 2,500 more
- * («Idraulico» was «IDRAULATION» in English), and the sentences Argos invents
- * from the European legislation it was trained on, in any canton and language.
+ * («Idraulico» was «IDRAULATION» in English), and, in any canton and language,
+ * the ranks of a restaurant brigade («Chef de partie» was «Party leader») and
+ * the sentences Argos invents from the European legislation it was trained on.
  */
 export const TITLE_REVIEW_REASON = 'machine-title-review';
 // Sized on the 900 s of Codex the workflow gives this lane: the first run read
@@ -141,7 +142,7 @@ const INVENTED_TITLE_RE = /[①-⑳]|\bThe following (?:paragraph|article|point|
 function isTitleInReviewScope(job, locale, sourceTitle, title) {
   if (job.companyKey === SECO_JOBROOM_KEY || INVENTED_TITLE_RE.test(title)) return true;
   if (title === sourceTitle) return false;
-  return job.canton === 'TI' || (locale === 'it' && ITALIAN_BORDER_CANTONS.has(job.canton));
+  return job.canton === 'TI' || namesBrigadeRole(sourceTitle) || (locale === 'it' && ITALIAN_BORDER_CANTONS.has(job.canton));
 }
 
 export function isTitleReviewed(entry, sourceTitle, title) {
