@@ -175,8 +175,9 @@ export function measureEventsDataset(raw, readPart) {
       continue;
     }
     bytes += Buffer.byteLength(text, 'utf8');
-    const count = parse(text, part.path)?.events?.length;
-    if (count !== part.count) broken ??= `${part.path} holds ${count} events, the index says ${part.count}`;
+    const events = parse(text, part.path)?.events;
+    if (!Array.isArray(events)) broken ??= `${part.path} holds no events array`;
+    else if (events.length !== part.count) broken ??= `${part.path} holds ${events.length} events, the index says ${part.count}`;
     total += part.count;
   }
   if (total !== index.totalEvents) broken ??= `the parts hold ${total} events, the index says ${index.totalEvents}`;

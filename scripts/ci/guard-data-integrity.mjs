@@ -180,7 +180,10 @@ function eventsDatasetAt(ref) {
 function eventsDatasetViolation(beforeSha, afterSha) {
   const previous = eventsDatasetAt(beforeSha);
   const next = eventsDatasetAt(afterSha);
-  if (previous === null || next === null) return null; // creato/cancellato
+  if (previous === null) return null; // creato da questo push
+  if (next === null) {
+    return { file: EVENTS_DATASET_FILE, prevBytes: previous.bytes, newBytes: 0, shrinkPct: 100, reason: 'the events index was deleted' };
+  }
   const truncated = isCatastrophicAccumulatorShrink(previous.bytes, next.bytes);
   // Un dataset già rotto prima del push non è colpa del push: ripristinarlo
   // non lo aggiusterebbe.

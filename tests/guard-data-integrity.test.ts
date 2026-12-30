@@ -544,6 +544,13 @@ describe('guard-data-integrity — main() detects a catastrophic shrink', () => 
       expect(violations.map((v) => v.file)).toEqual([INDEX]);
     });
 
+    it('flags the index deleted by a push, not the one a push creates', async () => {
+      const before = split({ 'attuali-fonte': all });
+      const { [INDEX]: _index, ...orphanParts } = before;
+      expect((await runGuard(before, orphanParts)).map((v) => [v.file, v.reason])).toEqual([[INDEX, 'the events index was deleted']]);
+      expect(await runGuard({}, before)).toEqual([]);
+    });
+
     it('flags once, on the index, parts that no longer hold the events of the index', async () => {
       const before = split({ 'archivio-2026': all.slice(0, 1_000), 'attuali-fonte': all.slice(1_000) });
       const missing = Object.fromEntries(Object.entries(before).filter(([file]) => !file.includes('archivio')));
@@ -551,6 +558,10 @@ describe('guard-data-integrity — main() detects a catastrophic shrink', () => 
       expect((await runGuard(before, missing)).map((v) => [v.file, v.reason])).toEqual([[INDEX, 'events-parti/archivio-2026.json is missing']]);
       expect((await runGuard(before, short)).map((v) => [v.file, v.reason])).toEqual([
         [INDEX, 'events-parti/attuali-fonte.json holds 100 events, the index says 2000'],
+      ]);
+      const fake = { ...before, 'data/events-parti/attuali-fonte.json': JSON.stringify({ events: 'x'.repeat(2_000) }) };
+      expect((await runGuard(before, fake)).map((v) => [v.file, v.reason])).toEqual([
+        [INDEX, 'events-parti/attuali-fonte.json holds no events array'],
       ]);
       // The push that repairs such a dataset is not a violation.
       expect(await runGuard(missing, before)).toEqual([]);
