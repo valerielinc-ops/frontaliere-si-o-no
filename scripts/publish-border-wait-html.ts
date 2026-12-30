@@ -83,13 +83,20 @@ export function planTrafficPublication(
 }
 
 /**
- * `rclone cat` on an S3 object that does not exist prints nothing and exits 0,
- * so an empty read is the state before the first publication. Anything else
- * that is not a manifest stays an error.
+ * The manifest in R2, or null before the first publication. `rclone cat` prints
+ * nothing and exits 0 both on a missing S3 object and on an empty one, so the
+ * listing decides: a manifest that is there and does not parse is an error,
+ * because without it an older collection could replace newer pages.
  */
-export function parseTrafficManifest(data: string): Manifest | null {
-  if (!data.trim()) return null;
-  const manifest = JSON.parse(data) as Manifest;
+export function readTrafficManifest(run: (args: string[]) => string, root: string): Manifest | null {
+  const { dir, base } = path.posix.parse(BORDER_WAIT_EDGE_MANIFEST);
+  try {
+    if (!run(['lsf', `${root}${dir}`, '--files-only', '--max-depth', '1']).split('\n').includes(base)) return null;
+  } catch (error) {
+    if ([3, 4].includes((error as { status: number }).status)) return null;
+    throw error;
+  }
+  const manifest = JSON.parse(run(['cat', `${root}${BORDER_WAIT_EDGE_MANIFEST}`])) as Manifest;
   if (manifest.schemaVersion !== 1 || !Number.isFinite(Date.parse(manifest.snapshotAt)) || !manifest.pages) {
     throw new Error('Invalid current traffic manifest');
   }
@@ -119,16 +126,7 @@ function rcloneStore() {
     maxBuffer: 8 * 1024 * 1024,
   });
   return {
-    readManifest(): Manifest | null {
-      let data: string;
-      try {
-        data = run(['cat', `${root}${BORDER_WAIT_EDGE_MANIFEST}`]);
-      } catch (error) {
-        if ([3, 4].includes((error as { status: number }).status)) return null;
-        throw error;
-      }
-      return parseTrafficManifest(data);
-    },
+    readManifest: () => readTrafficManifest(run, root),
     listWebcamImages() {
       try {
         return new Set(run(['lsf', `${root}/og/border-wait`, '--files-only', '--max-depth', '1']).split('\n'));
