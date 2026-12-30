@@ -32,6 +32,22 @@ export function buildCarnivalLandingPath(locale: CarnivalLocale, page: CarnivalP
   return `${PREFIX[locale]}/${SLUG[page][locale]}/`.replace(/\/+/g, '/');
 }
 
+/** Anchor text of the two pages in the list of Ticino festivals. */
+export const CARNIVAL_LINK_LABEL: Record<CarnivalPageId, Record<CarnivalLocale, string>> = {
+  rabadan: {
+    it: 'Rabadan 2027 a Bellinzona',
+    en: 'Rabadan 2027 in Bellinzona',
+    de: 'Rabadan 2027 in Bellinzona',
+    fr: 'Rabadan 2027 à Bellinzone',
+  },
+  guide: {
+    it: 'Carnevali in Ticino 2027',
+    en: 'Carnivals in Ticino 2027',
+    de: 'Fasnacht im Tessin 2027',
+    fr: 'Carnavals au Tessin en 2027',
+  },
+};
+
 export const CARNIVAL_LANDING_ROUTES: readonly string[] = CARNIVAL_LOCALES.flatMap((locale) =>
   CARNIVAL_PAGE_IDS.map((page) => buildCarnivalLandingPath(locale, page)),
 );

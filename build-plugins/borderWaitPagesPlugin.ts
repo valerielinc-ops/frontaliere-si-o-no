@@ -84,6 +84,7 @@ import {
 } from './borderWaitData';
 import { generateRelatedLinksBlock, JOB_LISTING_ROOT, renderAboveFoldJobCta } from './shared/relatedLinks';
 import { generateGottardoTrafficPages } from './gottardoTrafficPages';
+import { GOTTARDO_TRAFFIC_PATHS } from '../services/gottardoTrafficPaths';
 import {
   BORDER_WAIT_HYDRATION_JS,
   BORDER_WAIT_HYDRATION_ASSET_PATH,
@@ -777,6 +778,7 @@ interface Copy {
   leafH1: (crossing: string) => string;
   rootH1: string;
   mapLink: string;
+  gottardoLink: string;
   regionalH1: (region: string) => string;
   /** What the estimate covers, whatever the reading says. */
   scopeNote: string;
@@ -869,6 +871,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c) => `Tempi di attesa dogana ${c}: ultimo valore rilevato`,
     rootH1: 'Tempi di attesa alle dogane svizzere — ultimo valore rilevato',
     mapLink: 'Consulta la mappa dei valichi Ticino–Italia',
+    gottardoLink: 'Traffico al Gottardo e al San Bernardino',
     regionalH1: (r) => `Tempi attesa ai valichi ${r}`,
     scopeNote: 'La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.',
     advice: {
@@ -985,6 +988,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c) => `${c} border wait times: latest recorded reading`,
     rootH1: 'Swiss border wait times — latest recorded readings',
     mapLink: 'View the Ticino–Italy crossings map',
+    gottardoLink: 'Traffic at the Gotthard and San Bernardino',
     regionalH1: (r) => `${r} border crossings — wait times`,
     scopeNote: 'The estimate covers road traffic, not customs checks or crossing opening hours.',
     advice: {
@@ -1101,6 +1105,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c) => `Wartezeiten am Grenzübergang ${c}: letzter gemessener Wert`,
     rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — letzte Messwerte',
     mapLink: 'Karte der Tessiner Grenzübergänge nach Italien öffnen',
+    gottardoLink: 'Verkehr am Gotthard und am San Bernardino',
     regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten`,
     scopeNote: 'Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.',
     advice: {
@@ -1217,6 +1222,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c) => `Temps d’attente à la douane ${c} : dernière valeur relevée`,
     rootH1: "Temps d'attente aux douanes suisses — dernières valeurs relevées",
     mapLink: 'Voir la carte des passages Tessin–Italie',
+    gottardoLink: 'Trafic au Gothard et au San Bernardino',
     regionalH1: (r) => `Douanes ${r} — temps d'attente`,
     scopeNote: "L'estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.",
     advice: {
@@ -2908,7 +2914,8 @@ function renderHubPage(inp: HubInputs): string {
             : 'All crossings',
     )}</h2>
     ${tableHtml}
-    ${region ? '' : `<p class="s-KwuhOL"><a href="${buildBorderWaitMapPath(locale)}" style="${LINK_ACCENT_STYLE}">${esc(copy.mapLink)}</a></p>`}
+    ${region ? '' : `<p class="s-KwuhOL"><a href="${buildBorderWaitMapPath(locale)}" style="${LINK_ACCENT_STYLE}">${esc(copy.mapLink)}</a></p>
+    <p class="s-KwuhOL"><a href="${GOTTARDO_TRAFFIC_PATHS[locale]}" style="${LINK_ACCENT_STYLE}">${esc(copy.gottardoLink)}</a></p>`}
   </section>
   ${otherLocaleHubsHtml}
   <section class="s-ziawP1">
