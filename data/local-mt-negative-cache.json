@@ -118576,8 +118576,8 @@
     },
     "e7ed5f238b7d0aa80a92bfa1ea9be29e73e781a7b659e80b1258e5c52db51182": {
       "decision": "skip:structure-flattened",
-      "createdAt": "2026-12-30T03:47:24.937Z",
-      "expiresAt": "2027-01-06T09:36:23.453Z"
+      "createdAt": "2026-12-30T05:08:18.699Z",
+      "expiresAt": "2027-01-06T10:57:17.215Z"
     },
     "1606ddbcf02bb099f8e1c0f163b69385d7dd24e660938dd881282973059d1381": {
       "decision": "skip:structure-flattened",
@@ -125951,8 +125951,8 @@
     },
     "561c7ef48fe326b894303a55a299d792c93673678bf517d3e57cbe8dfbdf8459": {
       "decision": "skip:source-copy",
-      "createdAt": "2026-12-23T00:05:05.804Z",
-      "expiresAt": "2026-12-30T04:48:25.216Z"
+      "createdAt": "2026-12-30T05:08:19.154Z",
+      "expiresAt": "2027-01-06T09:51:38.566Z"
     },
     "7baf075e2f4e00aff1f3474fe0fd5ec1714227f1402922e88c7884ca2dbd478b": {
       "decision": "skip:source-copy",
@@ -132275,7 +132275,6 @@
       "expiresAt": "2027-01-06T03:20:46.321Z"
     }
   },
-  "attempts": {},
   "refreshCohort": {
     "version": 1,
     "baselines": {
@@ -145002,5 +145001,6 @@
         }
       }
     }
-  }
+  },
+  "attempts": {}
 }
