@@ -1,7 +1,7 @@
 {
   "key": "cnvo-ch",
   "label": "CNVO SA",
-  "generatedAt": "2026-12-30T09:13:16.969Z",
+  "generatedAt": "2026-12-30T21:12:36.964Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -54,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 17368,
-  "avgDurationMs": 17368,
+  "durationMs": 17774,
+  "avgDurationMs": 17774,
   "durationHistory": [
-    17368
+    17774
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +75,7 @@
       "url": "https://www.cnvo.ch/offres-demploi",
       "source": "CNVO SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T09:13:06.037Z",
+      "crawledAt": "2026-12-30T21:12:25.625Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -112,7 +112,7 @@
         "checkedAt": "2026-11-16T15:23:20.848Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T09:13:06.037Z",
+      "validThrough": "2027-02-14T21:12:25.625Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -123,5 +123,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
