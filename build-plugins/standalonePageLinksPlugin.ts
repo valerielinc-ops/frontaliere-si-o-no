@@ -17,6 +17,12 @@
  * «stage lugano») go on the search index of the locale, which lists only the
  * related-search clusters. The list is the search pages of `sitemap-jobs*.xml`.
  *
+ * Two job hubs get the listing pages of their own section that they do not link
+ * yet: the national hub, which linked about ten of its sector pages (a job page
+ * links the sector of its canton, never the national one), and the Ticino hub,
+ * whose part-time, nursing, care and «no experience» pages were linked in
+ * Italian only.
+ *
  * Left out on purpose: `emailConfirmed` (the page after a confirmation link)
  * and the paste-a-link application (its entry is behind a feature gate).
  */
@@ -25,13 +31,22 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 import { getSearchSlugPrefix } from '../services/relatedSearchClusters';
 import { SLUG_TABLES, type SlugTable } from '../services/routeSlugs.data';
+import {
+  careClusterSlug,
+  getJobNursesHubSlug,
+  getJobPartTimeLandingSlug,
+  getJobTodayLandingSlug,
+} from './jobEditorialLanding';
+import { getJobIntentLandingSlug, JOB_INTENT_KEYS } from './jobIntentLanding';
 import { SECTION_IDS, SECTION_PATHS } from './sectionPagesPathsData';
 import { LANDING_URL_PATH as SELF_CERTIFICATION_PATH } from './selfCertificationFormsPlugin';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
+import { AGGREGATE_KEY } from './shared/cantonSection';
 import { hubLinkLabel, hubPath, indexablePageLabel } from './shared/hubDemandLinks';
 import { escHtml } from './shared/htmlEscape';
 import { injectBlockBeforeMainClose, type InjectionOutcome } from './shared/injectAfterMain';
 import { cityHubPath } from './shared/jobExploreLinks';
+import { buildCantonSectorHubPath, SECTOR_HUB_KEYS } from './shared/jobSectorPaths';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { SITE_MAP_PAGE_DIR } from './shared/siteMapPageDir';
 
@@ -39,6 +54,7 @@ type Locale = keyof typeof SITE_MAP_PAGE_DIR;
 
 export const STANDALONE_LINKS_MARKER = 'data-standalone-page-links';
 export const TICINO_SEARCH_LINKS_MARKER = 'data-ticino-search-links';
+export const HUB_LISTING_LINKS_MARKER = 'data-hub-listing-links';
 
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'];
 
@@ -86,6 +102,37 @@ export function standaloneLinkGroups(locale: Locale): readonly StandaloneLinkGro
     { heading: copy.employers, paths: EMPLOYER_ROUTES.map((route) => routePath(locale, route)) },
     { heading: copy.towns, paths: ticinoTownPaths(locale) },
   ];
+}
+
+const CARE_CLUSTER_KEYS = ['clinics', 'careHomes', 'oss', 'educators'] as const;
+
+type ListingHub = typeof AGGREGATE_KEY | 'TI';
+
+const HUB_LISTING_HEADING: Record<ListingHub, Record<Locale, string>> = {
+  [AGGREGATE_KEY]: {
+    it: 'Lavoro in Svizzera per settore e mestiere',
+    en: 'Jobs in Switzerland by sector and occupation',
+    de: 'Stellen in der Schweiz nach Branche und Beruf',
+    fr: 'Emploi en Suisse par secteur et métier',
+  },
+  TI: {
+    it: 'Altre pagine di lavoro in Ticino',
+    en: 'More job pages for Ticino',
+    de: 'Weitere Stellenseiten für das Tessin',
+    fr: 'Autres pages emploi au Tessin',
+  },
+};
+
+/** Listing pages a job hub must link: every sector for the country, the themed pages for Ticino. */
+export function hubListingPaths(locale: Locale, hub: ListingHub): string[] {
+  if (hub === AGGREGATE_KEY) return SECTOR_HUB_KEYS.map((sector) => buildCantonSectorHubPath(locale, hub, sector));
+  return [
+    getJobTodayLandingSlug(locale, hub),
+    getJobPartTimeLandingSlug(locale, hub),
+    getJobNursesHubSlug(locale, hub),
+    ...CARE_CLUSTER_KEYS.map((key) => careClusterSlug(key, hub, locale)),
+    ...JOB_INTENT_KEYS.map((key) => getJobIntentLandingSlug(locale, key)),
+  ].map((slug) => `${hubPath(locale, hub)}${slug}/`);
 }
 
 type PageLabel = (html: string, path: string) => string | null;
@@ -154,6 +201,19 @@ export function patchSearchIndexPage(distDir: string, locale: Locale): PatchOutc
   });
 }
 
+/** Patch one job hub with its listing pages it does not link yet; an empty list is not linked. Exported for tests. */
+export function patchJobHubPage(distDir: string, locale: Locale, hub: ListingHub): PatchOutcome {
+  return patchPage(distDir, hubPath(locale, hub), HUB_LISTING_LINKS_MARKER, (html) => {
+    const linked = linkedPaths(html);
+    return linkList(
+      distDir,
+      hubListingPaths(locale, hub).filter((urlPath) => !linked.has(urlPath)),
+      hubLinkLabel,
+      HUB_LISTING_HEADING[hub][locale],
+    );
+  });
+}
+
 export function standalonePageLinksPlugin(rootDir: string): Plugin {
   return {
     name: 'standalone-page-links',
@@ -170,15 +230,18 @@ export function standalonePageLinksPlugin(rootDir: string): Plugin {
           locale,
           siteMap: patchSiteMapPage(distDir, locale),
           searchIndex: patchSearchIndexPage(distDir, locale),
+          swissHub: patchJobHubPage(distDir, locale, AGGREGATE_KEY),
+          ticinoHub: patchJobHubPage(distDir, locale, 'TI'),
         }));
         console.log(`\x1b[36m[standalone-page-links]\x1b[0m ${outcomes
-          .map(({ locale, siteMap, searchIndex }) => `${locale}: site map ${siteMap}, search index ${searchIndex}`).join('; ')}`);
-        // The search index is optional (SKIP_* builds do not write it); the site map is not.
-        const failed = outcomes.filter(({ siteMap, searchIndex }) =>
-          siteMap === 'missing-file' || siteMap === 'no-anchor' || searchIndex === 'no-anchor');
+          .map(({ locale, siteMap, searchIndex, swissHub, ticinoHub }) =>
+            `${locale}: site map ${siteMap}, search index ${searchIndex}, Swiss hub ${swissHub}, Ticino hub ${ticinoHub}`).join('; ')}`);
+        // The job pages are optional (SKIP_* builds do not write them); the site map is not.
+        const failed = outcomes.filter(({ siteMap, ...jobPages }) =>
+          siteMap === 'missing-file' || [siteMap, jobPages.searchIndex, jobPages.swissHub, jobPages.ticinoHub].includes('no-anchor'));
         if (failed.length > 0) {
           throw new Error(
-            `[standalone-page-links] pages not patched for ${failed.map(({ locale, siteMap, searchIndex }) => `${locale} (${siteMap}, ${searchIndex})`).join(', ')}: `
+            `[standalone-page-links] pages not patched for ${failed.map(({ locale, siteMap, searchIndex, swissHub, ticinoHub }) => `${locale} (${siteMap}, ${searchIndex}, ${swissHub}, ${ticinoHub})`).join(', ')}: `
               + 'the pages they list have no other internal link (audit:orphan-sitemap-pages).',
           );
         }
