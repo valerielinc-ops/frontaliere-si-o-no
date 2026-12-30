@@ -2944,6 +2944,16 @@ export function renderTicinoFestivalPage(locale: Locale, festival: TicinoFestiva
       eligibleLocales: LOCALES,
       hrefFor: (alternate) => BASE_URL + ticinoFestivalPath(alternate, festival),
     }),
+    jsonLdScripts: [inlineScriptJson({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
+        { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: BASE_URL + nationalIndexPath(locale) },
+        { '@type': 'ListItem', position: 3, name: cantonLabel, item: BASE_URL + cantonPath },
+        { '@type': 'ListItem', position: 4, name: title, item: canonicalUrl },
+      ],
+    })],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
   });
   return { urlPath, html, wordCount };

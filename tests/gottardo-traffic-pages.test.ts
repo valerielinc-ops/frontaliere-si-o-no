@@ -16,6 +16,8 @@ describe('Gotthard and San Bernardino localized traffic pages', () => {
     expect(html).toContain(`hreflang=${locale}`);
     expect(html).toContain('data-gottardo-road-events-panel');
     expect(html).toContain('A13');
+    expect(html).toContain('"@type":"BreadcrumbList"');
+    expect(html).toContain(`"item":"https://frontaliereticino.ch${locale === 'it' ? '/' : `/${locale}/`}"`);
     expect(countHtmlBodyWords(html), `${locale} page words`).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
   });
 

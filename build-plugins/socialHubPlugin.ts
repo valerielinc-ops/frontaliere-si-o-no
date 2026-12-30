@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags, renderSitemapHreflangTags } from './shared/hreflang';
 import { differentiateH1FromTitle, esc } from './shared/seoContentTokensPure';
@@ -201,6 +202,14 @@ ${secondaryCards.map((card) => `      <li>
       url: `${BASE_URL}${canonicalPath}`,
       inLanguage: locale,
       isPartOf: { '@id': `${BASE_URL}/#website` },
+    }),
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: copy.homeLabel, item: localeHomeUrl(locale, BASE_URL) },
+        { '@type': 'ListItem', position: 2, name: copy.breadcrumbCurrent, item: `${BASE_URL}${canonicalPath}` },
+      ],
     }),
   ];
   const html = buildSeoPageHtml({
