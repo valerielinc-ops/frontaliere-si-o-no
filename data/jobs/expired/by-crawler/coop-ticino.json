@@ -6597,7 +6597,7 @@
     },
     "slugByLocale": {
       "it": "addetto-a-al-magazzino-e-alle-vendite-coop-genossenschaft-schwyz-28f4f149",
-      "en": "warehouse-worker-sales-coop-genossenschaft-schwyz",
+      "en": "warehouse-worker-sales-coop-genossenschaft-schwyz-2ea0f475",
       "de": "magaziner-in-verkauf-coop-genossenschaft-schwyz-e152337a",
       "fr": "magasinier-ere-vente-coop-genossenschaft-schwyz"
     },
@@ -6735,7 +6735,8 @@
       "magaziner-in-verkauf-coop-genossenschaft-schwyz-ea19dcc0",
       "magaziner-in-vente-coop-schwyz-doy0rz-e13508e4",
       "ventes-specialisees-dans-les-magasin-coop-genossenschaft-schwyz",
-      "magaziner-in-vente-coop-schwyz-qo4zg4"
+      "magaziner-in-vente-coop-schwyz-qo4zg4",
+      "warehouse-worker-sales-coop-genossenschaft-schwyz"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6825,7 +6826,8 @@
         "magaziner-in-verkauf-coop-genossenschaft-schwyz",
         "magaziner-in-vendita-coop-schwyz-doy0rz",
         "magaziner-in-verkauf-coop-schwyz-doy0rz",
-        "magaziner-in-vente-coop-schwyz-doy0rz"
+        "magaziner-in-vente-coop-schwyz-doy0rz",
+        "warehouse-worker-sales-coop-genossenschaft-schwyz"
       ],
       "de": [
         "magaziner-in-verkauf-coop-schwyz-4lfs1n",
@@ -6917,7 +6919,8 @@
       },
       "en": {
         "magaziner-in-sales-coop-schwyz-doy0rz-a13b44eb": "SZ",
-        "magaziner-in-verkauf-coop-schwyz-b2cc690a": "SZ"
+        "magaziner-in-verkauf-coop-schwyz-b2cc690a": "SZ",
+        "warehouse-worker-sales-coop-genossenschaft-schwyz-2ea0f475": "SZ"
       },
       "de": {
         "magaziner-in-verkauf-coop-schwyz-doy0rz-784df659": "SZ",
@@ -45457,9 +45460,9 @@
       "seller-food-coop-city-st-gallen-nf61lo",
       "aliments-pour-vendeurs-coop-city-st-gallen-nf61lo",
       "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843",
-      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen",
       "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720",
-      "seller-food-coop-genossenschaft-st-gallen-26f3d68e"
+      "seller-food-coop-genossenschaft-st-gallen-26f3d68e",
+      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -50044,8 +50047,7 @@
         "vendeur-euse-food-coop-genossenschaft-liestal-q6jhkw",
         "vendeur-vendeuse-alimentaire-coop-genossenschaft-liestal",
         "assistant-commercial-alimentaire-coop-genossenschaft-liestal-q6jhkw",
-        "verkaufer-in-food-coop-liestal-2-7030c824",
-        "verkaufer-in-food-coop-liestal-2"
+        "verkaufer-in-food-coop-liestal-2-7030c824"
       ],
       "en": [
         "verkaufer-in-food-coop-genossenschaft-liestal",
@@ -50251,8 +50253,7 @@
       "seller-in-food-coop-genossenschaft-liestal-4p5gmf",
       "verkaufer-in-food-coop-genossenschaft-liestal",
       "verkaufer-in-food-coop-genossenschaft-liestal-6d3ddb6a",
-      "verkaufer-in-food-coop-liestal-2-7030c824",
-      "verkaufer-in-food-coop-liestal-2"
+      "verkaufer-in-food-coop-liestal-2-7030c824"
     ],
     "sourceIdentityHistory": [
       {
@@ -65769,9 +65770,10 @@
       "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-32vt1v",
       "macellaio-a-specialista-del-settore-carni-specialista-del-settore-carni-e-cuoco-a-m-f-d-coop-genossenschaft-bern",
       "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-aduekj-d99627bc",
-      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2",
       "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3",
-      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-bffc1804"
+      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-bffc1804",
+      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2",
+      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80"
     ],
     "previousSlugsByLocale": {
       "en": [
@@ -65840,7 +65842,8 @@
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-c16d49-9200bdbc",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80"
       ],
       "fr": [
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-5qg1ao",
@@ -65908,7 +65911,8 @@
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-7af7369f",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80"
       ],
       "it": [
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern",
@@ -65917,15 +65921,17 @@
         "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-32vt1v",
         "macellaio-a-specialista-del-settore-carni-specialista-del-settore-carni-e-cuoco-a-m-f-d-coop-genossenschaft-bern",
         "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-aduekj-d99627bc",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2"
       ],
       "de": [
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-bffc1804",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80"
       ]
     },
     "postalCode": "Region",
@@ -66021,7 +66027,8 @@
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v": "BE",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-c16d49-9200bdbc": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE"
       },
       "fr": {
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern": "BE",
@@ -66089,7 +66096,8 @@
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v": "BE",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-7af7369f": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE"
       },
       "it": {
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern": "BE",
@@ -66097,16 +66105,17 @@
         "macellaia-macellaio-specialista-della-carne-e-cuoco-cuoca-m-f-d-coop-genossenschaft-bern": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-32vt1v": "BE",
         "macellaio-a-specialista-del-settore-carni-specialista-del-settore-carni-e-cuoco-a-m-f-d-coop-genossenschaft-bern": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-aduekj-d99627bc": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE"
       },
       "de": {
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern": "BE",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-bffc1804": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-bffc1804": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE"
       }
     }
   },
@@ -114363,9 +114372,9 @@
       "venditrice-venditore-fleurs-f-m-d-coop-genossenschaft-signy-avenex",
       "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-6f3f70bc",
       "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f",
-      "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex",
       "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e",
-      "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4"
+      "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4",
+      "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -389057,7 +389066,6 @@
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken-4b46a0-f4c61f8f",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-ju4f65",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe-1fc7445c",
-      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
       "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-b0d26b21",
       "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken",
@@ -389067,7 +389075,9 @@
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken-73a8090d",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken-9abf1565",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-61b80008",
-      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken"
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken",
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2-45451947"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -389510,11 +389520,12 @@
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-4b46a0",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-ju4f65",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe-1fc7445c",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2-45451947",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
       ],
       "en": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-bern-wva6gy-a5b24637",
@@ -389949,7 +389960,8 @@
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
       ],
       "fr": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-bern-wva6gy-a5b24637",
@@ -390384,7 +390396,8 @@
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
       ],
       "de": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-bern-epwegw-410fd411",
@@ -390728,7 +390741,8 @@
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
       ]
     },
     "postalCode": "3800",
@@ -390765,9 +390779,9 @@
       "it": {
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-4b46a0": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-ju4f65": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe-1fc7445c": "BE",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-b0d26b21": "BE"
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-b0d26b21": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2-45451947": "BE"
       },
       "en": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-ju4f65": "BE",
@@ -441080,8 +441094,7 @@
       "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
       "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93",
       "chauffeur-cat-ce-coop-genossenschaft-gossau",
-      "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d",
-      "chauffeur-in-kat-ce-coop-gossau-2"
+      "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -441285,8 +441298,7 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-be71f5c4",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-327d4c93",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-f82cb3fd",
-        "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5",
-        "chauffeur-in-kat-ce-coop-gossau-2"
+        "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5"
       ],
       "de": [
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-0dcaf98d",
@@ -442890,9 +442902,9 @@
     },
     "slugByLocale": {
       "it": "vendita-prodotti-alimentari-coop-genossenschaft-schiers-518129c1",
-      "en": "seller-food-coop-genossenschaft-schiers",
+      "en": "seller-food-coop-genossenschaft-schiers-47730e81",
       "de": "verkaufer-in-food-coop-schiers-graubunden-dkn9t7",
-      "fr": "produits-alimentaires-vendus-coop-genossenschaft-schiers"
+      "fr": "produits-alimentaires-vendus-coop-genossenschaft-schiers-e32c7308"
     },
     "sector": "",
     "expiredAt": "2026-10-03T09:42:58.039Z",
@@ -442916,7 +442928,9 @@
       "vendeur-dans-la-nourriture-coop-genossenschaft-schiers-83aee6",
       "vendeur-se-food-coop-genossenschaft-schiers",
       "verkaufer-in-food-coop-genossenschaft-schiers",
-      "verkaufer-in-food-coop-genossenschaft-schiers-5f5a5719"
+      "verkaufer-in-food-coop-genossenschaft-schiers-5f5a5719",
+      "seller-food-coop-genossenschaft-schiers",
+      "produits-alimentaires-vendus-coop-genossenschaft-schiers"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -442946,7 +442960,8 @@
         "verkaufer-in-food-coop-genossenschaft-schiers-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden",
-        "verkaufer-in-food-coop-genossenschaft-schiers"
+        "verkaufer-in-food-coop-genossenschaft-schiers",
+        "seller-food-coop-genossenschaft-schiers"
       ],
       "de": [
         "verkaufer-in-food-coop-genossenschaft-schiers-graubunden-ob5pc3",
@@ -442966,7 +442981,8 @@
         "verkaufer-in-food-coop-genossenschaft-schiers-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden",
-        "verkaufer-in-food-coop-genossenschaft-schiers"
+        "verkaufer-in-food-coop-genossenschaft-schiers",
+        "produits-alimentaires-vendus-coop-genossenschaft-schiers"
       ]
     },
     "postalCode": "7220",
@@ -443028,7 +443044,8 @@
         "seller-in-food-coop-genossenschaft-schiers-83aee6": "GR",
         "verkaufer-in-food-coop-schiers-graubunden-lvxg2d": "GR",
         "food-salesperson-coop-genossenschaft-schiers": "GR",
-        "verkaufer-in-food-coop-genossenschaft-schiers-graubunden-ob5pc3": "GR"
+        "verkaufer-in-food-coop-genossenschaft-schiers-graubunden-ob5pc3": "GR",
+        "seller-food-coop-genossenschaft-schiers-47730e81": "GR"
       },
       "de": {
         "verkaufer-in-food-coop-genossenschaft-schiers-bv1qsy": "GR",
@@ -443047,7 +443064,8 @@
         "vendeur-dans-la-nourriture-coop-genossenschaft-schiers-83aee6": "GR",
         "verkaufer-in-food-coop-schiers-graubunden-lvxg2d": "GR",
         "vendeur-se-food-coop-genossenschaft-schiers": "GR",
-        "verkaufer-in-food-coop-genossenschaft-schiers-graubunden-ob5pc3": "GR"
+        "verkaufer-in-food-coop-genossenschaft-schiers-graubunden-ob5pc3": "GR",
+        "produits-alimentaires-vendus-coop-genossenschaft-schiers-e32c7308": "GR"
       }
     }
   },
@@ -444689,8 +444707,7 @@
       "verkaufer-in-kassen-services-coop-genossenschaft-winterthur",
       "seller-cash-register-services-coop-genossenschaft-winterthur",
       "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-winterthur",
-      "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe",
-      "verkaufer-in-kassen-services-coop-dietlikon-2"
+      "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -444825,8 +444842,7 @@
         "verkaufer-in-kassen-services-coop-winterthur-qoymef",
         "verkaufer-in-kassen-services-coop-winterthur-lz477f-1c43e5a9",
         "seller-cash-register-services-coop-genossenschaft-winterthur",
-        "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-winterthur",
-        "verkaufer-in-kassen-services-coop-dietlikon-2"
+        "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-winterthur"
       ],
       "en": [
         "verkaufer-in-kassen-services-coop-winterthur-zurich-3vqxr9",
