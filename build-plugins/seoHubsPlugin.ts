@@ -79,10 +79,10 @@ import { WriteCollector } from './batchWrite';
 import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, buildSectorHubPath, type SectorHubKey } from './jobSectorLanding';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { LOGO_IMG_ONERROR } from './shared/companyLogoResolver';
+import { COMPANY_LOGO_PLACEHOLDER } from '../services/logoService';
 import {
   resolveBrandLogoUrl,
   renderEntityCard,
-  ICON_BUILDING_SVG,
   STAT_TILE_ACCENT,
   STAT_TILE_SUCCESS,
   STAT_TILE_BASE,
@@ -98,6 +98,7 @@ import { readJobsData, cantonArchivePageCount, type CantonJobEntry } from './sha
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localeOfDistPath, shouldEmitLocale } from './shared/localeEmitFilter';
 import { cantonCompanyHubs } from './shared/cantonCompanyHubRegistry';
+import { ticinoDirectoryCompanies, townListLabel } from './shared/companyDirectory';
 import { topEmployersByAds, type RankedEmployer } from './shared/employerCounts';
 import { formatUpdatedDate } from './shared/humanDate';
 import { hasCantonSectorPage } from './shared/cantonSectorPageRegistry';
@@ -285,6 +286,17 @@ const HUB_KEY_TILE_LABELS: Record<HubLocale, Record<'jobs' | 'sectors' | 'compan
   de: { jobs: 'Archivierte Anzeigen', sectors: 'Kuratierte Branchen', companies: 'Indexierte Arbeitgeber', articles: 'Veröffentlichte Ratgeber' },
   fr: { jobs: 'Annonces archivées', sectors: 'Secteurs curés', companies: 'Employeurs indexés', articles: 'Guides publiés' },
 };
+
+/**
+ * Logo of a company row. Without one the row shows the placeholder file that
+ * `LOGO_IMG_ONERROR` falls back to: the same icon inline weighed more than all
+ * the text of the row.
+ */
+function companyLogoProps(logo: string | null | undefined): { logoUrl: string; logoAlt?: string; logoOnerror?: string } {
+  return logo
+    ? { logoUrl: logo, logoOnerror: LOGO_IMG_ONERROR }
+    : { logoUrl: COMPANY_LOGO_PLACEHOLDER, logoAlt: '' };
+}
 
 function jobsActiveLabel(locale: HubLocale, n: number): string {
   if (n === 1) {
@@ -1232,8 +1244,10 @@ interface BuildHtmlArgs {
     href: string;
     label: string;
     logo?: string | null;
-    /** Right-aligned subtitle for company items (active openings count). */
+    /** Active openings of a company item. */
     jobCount?: number;
+    /** Towns of those openings, already worded for the locale. */
+    towns?: string;
     /** Emoji prefix bubble for sector items (mirrors per-canton hubs). */
     emoji?: string;
     /** 1-line preview text for article items (truncated to ~140 chars). */
@@ -1426,13 +1440,11 @@ function buildHtml(args: BuildHtmlArgs): string {
             if (it.logo !== undefined) {
               const card = renderEntityCard({
                 href: it.href,
-                logoUrl: it.logo ?? undefined,
-                iconSvg: it.logo ? undefined : ICON_BUILDING_SVG,
-                logoOnerror: it.logo ? LOGO_IMG_ONERROR : undefined,
+                ...companyLogoProps(it.logo),
                 title: sanitizeJobTitleForDisplay(String(it.label ?? '')),
-                subtitle: it.jobCount ? jobsActiveLabel(locale, it.jobCount) : undefined,
-                metric: it.jobCount ? String(it.jobCount) : undefined,
-                metricTone: 'accent',
+                subtitle: it.jobCount
+                  ? [jobsActiveLabel(locale, it.jobCount), it.towns].filter(Boolean).join(' · ')
+                  : undefined,
               });
               return `<li>${card}</li>`;
             }
@@ -2317,9 +2329,7 @@ export function buildThinCantonHubHtml(args: {
             if (hub === 'aziende') {
               const card = renderEntityCard({
                 href: it.href,
-                logoUrl: it.logo ?? undefined,
-                iconSvg: it.logo ? undefined : ICON_BUILDING_SVG,
-                logoOnerror: it.logo ? LOGO_IMG_ONERROR : undefined,
+                ...companyLogoProps(it.logo),
                 title: sanitizeJobTitleForDisplay(String(it.label ?? '')),
                 subtitle: it.sub != null ? stripLiteralMarkdown(it.sub) : it.sub,
                 metric: it.metric,
@@ -3118,7 +3128,6 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
   const { slugs: jobSlugs, perLocale: jobPerLocale } = readJobSlugsMap(rootDir);
   const companySlugs = readCompanySlugs(fs, np, rootDir);
   const {
-    counts: jobCountBySlug,
     urlToKey: companyUrlToKey,
     cantonJobCounts,
     cantonJobs,
@@ -3129,6 +3138,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
   const activeJobsByLocale = readActiveJobCountsSnapshotByLocale(rootDir);
   const crawledLogos = readCrawledCompanyLogos(fs, np, rootDir);
   const autoSectorInventory = readAutoSectorHubInventory(rootDir);
+  const directoryCompanies = ticinoDirectoryCompanies(cantonJobs.get('TI') ?? []);
 
   const ensuredDirs = new Set<string>();
   function writeFile(canonicalPath: string, html: string): void {
@@ -3144,7 +3154,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       : HUB_SLUGS[locale].companiesAll
     );
 
-    let items: Array<{ href: string; label: string; logo?: string | null; jobCount?: number; emoji?: string; excerpt?: string }> = [];
+    let items: Array<{ href: string; label: string; logo?: string | null; jobCount?: number; towns?: string; emoji?: string; excerpt?: string }> = [];
     let pageSize = 100;
     let archiveInventoryTotal: number | undefined;
 
@@ -3205,7 +3215,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
         // (e.g. "bps-suisse"), while company URL slugs use the full name
         // (e.g. "bps-banca-popolare-di-sondrio-suisse"). The urlToKey reverse
         // map bridges this gap.
-        const key = companyUrlToKey.get(slug) ?? slug;
+        const listed = directoryCompanies.get(slug);
+        const key = listed?.logoKey ?? companyUrlToKey.get(slug) ?? slug;
         const href = `${sectionRoot}/${COMPANY_ROUTE_PREFIX[locale]}-${slug}/`;
         // known-company-slugs.json is deliberately monotonic so fixture builds
         // cannot shrink the production inventory. That means a slug may remain
@@ -3220,9 +3231,10 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
           ?? null) ?? null;
         items.push({
           href,
-          label: humanizeSlug(slug),
+          label: listed?.name ?? humanizeSlug(slug),
           logo: logoUrl,
-          jobCount: jobCountBySlug.get(key) ?? jobCountBySlug.get(slug),
+          jobCount: listed?.jobs,
+          towns: listed && townListLabel(locale, listed.towns),
         });
       }
     }
