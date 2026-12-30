@@ -89,13 +89,14 @@ export function kitLimitErrors(scene, label) {
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 const list = (value, min, max) => Array.isArray(value) && value.length >= min && value.length <= max;
-const side = (s) => s && typeof s === 'object' && text(s.label) && (finite(s.value) || text(s.value)) && text(s.unit);
+// the kit draws the two bars from the figures: a text here passed the writer's check and stopped the build afterwards
+const side = (s) => s && typeof s === 'object' && text(s.label) && finite(s.value) && s.value >= 0 && text(s.unit);
 
 /** Per-type check of `show`: returns an error string or null. */
 const SHOW_CHECKS = Object.freeze({
   hook: (s) => (text(s.title) ? (s.options === undefined || list(s.options, 2, 3) ? null : 'hook.options deve avere 2 o 3 voci') : 'hook.title mancante'),
   number: (s) => (text(s.label) && finite(s.value) && text(s.unit) ? null : 'number richiede label, value (numero) e unit'),
-  compare: (s) => (side(s.left) && side(s.right) ? null : 'compare richiede left e right con label, value, unit'),
+  compare: (s) => (side(s.left) && side(s.right) ? null : 'compare richiede left e right con label, value (numero da 0 in su, senza testo) e unit'),
   percent: (s) => (finite(s.value) && s.value >= 0 && s.value <= 100 && text(s.label) ? null : 'percent richiede value tra 0 e 100 e label'),
   date: (s) => (finite(s.day) && text(s.month) && finite(s.year) ? null : 'date richiede day, month (nome del mese) e year'),
   steps: (s) => (text(s.title) && list(s.items, 2, 4) && s.items.every(text) ? null : 'steps richiede title e 2-4 items'),

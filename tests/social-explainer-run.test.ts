@@ -10,6 +10,7 @@ import {
   ALARM_TITLE,
   addDays,
   cedarLongRewriteRange,
+  storyRewriteRange,
   isoWeekday,
   plannedKinds,
   runExplainer,
@@ -347,6 +348,85 @@ describe('taglio lungo domenicale', () => {
     expect(world.buildExplainer).toHaveBeenCalledTimes(3);
     expect(world.buildExplainer.mock.calls.map(([script]) => script.profile)).toEqual(['long', 'long', undefined]);
     expect(world.manifests.get('article-2026-12-16').script.profile).toBeUndefined();
+  });
+
+  describe('un articolo standard più lungo di una storia', () => {
+    // 2026-12-28, 29 and 30: 131 words measured 58.4 s and 127 words 63.2 s, and no article video went out for two days
+    const standard = { only: 'article', todayIso: '2026-12-21' };
+    const tooLong = (value: number) => Object.assign(new Error(`controlli bloccanti falliti: durata ${value} s`), {
+      qa: { checks: [{ name: 'durata', ok: false, advisory: false, value }, { name: 'lufs', ok: true }] },
+    });
+    function standardWorld() {
+      const world = articleWorld({ extraScenes: 0, durationMs: 51_000 });
+      world.deps.env.SOCIAL_LONG_CUT_WEEKDAY = 'off';
+      const condensed = structuredClone(world.draft);
+      const drop = (text: string) => {
+        const scene = condensed.scenes.find((s: { say?: string }) => s.say?.includes(text));
+        scene.say = scene.say.replace(text, '').trim();
+      };
+      drop('Dopo quella data il bonus non viene pagato.');
+      drop('Il pagamento arriva entro 60 giorni.');
+      return { ...world, condensed };
+    }
+
+    it('estimates the words that fit from the measured take, above the kit floor', () => {
+      expect(storyRewriteRange(127, 63.17)).toEqual({ min: 110, max: 114, target: 112 });
+      expect(storyRewriteRange(131, 58.37)).toEqual({ min: 110, max: 127, target: 119 });
+      expect(storyRewriteRange(127, 58)).toBeNull();
+      expect(storyRewriteRange(120, 70)).toBeNull();
+      expect(storyRewriteRange(127, null as never)).toBeNull();
+    });
+
+    it.each(['the kit refuses the length', 'the kit accepts it but a story does not'])('is condensed and built once more when %s', async (when) => {
+      const world = standardWorld();
+      world.generate.mockResolvedValueOnce(JSON.stringify(world.draft)).mockResolvedValueOnce(JSON.stringify(world.condensed));
+      if (when.startsWith('the kit refuses')) world.buildExplainer.mockRejectedValueOnce(tooLong(62.5));
+      else world.buildExplainer.mockImplementationOnce(async (_script, { outDir }) => kitResult(outDir, { durationMs: 58_500 }));
+      const result = await run(world, standard);
+      expect(result.results[0], JSON.stringify(result.results[0])).toMatchObject({ status: 'queued' });
+      expect(world.buildExplainer).toHaveBeenCalledTimes(2);
+      const [first, second] = world.buildExplainer.mock.calls.map(([script]) => script);
+      expect(scriptWordCount(second)).toBeLessThan(scriptWordCount(first));
+      expect(second.profile).toBeUndefined();
+      expect(second.sourceUrl).toBe(first.sourceUrl);
+      // the condensed script goes through the reviewer again, and it is the one on record
+      expect(world.manifests.get('article-2026-12-16')).toMatchObject({ script: second, meaning: { modelCalls: 4 }, story: true });
+    });
+
+    it('stops without a video when the second take is still too long, or the rewrite does not pass', async () => {
+      const still = standardWorld();
+      still.generate.mockResolvedValueOnce(JSON.stringify(still.draft)).mockResolvedValueOnce(JSON.stringify(still.condensed));
+      still.buildExplainer.mockRejectedValueOnce(tooLong(62.5)).mockRejectedValueOnce(tooLong(60));
+      expect((await run(still, standard)).results[0]).toMatchObject({ status: 'failed', reason: expect.stringContaining('durata 60 s') });
+      expect(still.buildExplainer).toHaveBeenCalledTimes(2);
+
+      // the kit takes up to 59 s, a story 58: the length of the second take is measured again before anything is queued
+      const overStory = standardWorld();
+      overStory.generate.mockResolvedValueOnce(JSON.stringify(overStory.draft)).mockResolvedValueOnce(JSON.stringify(overStory.condensed));
+      for (const durationMs of [58_400, 58_500]) {
+        overStory.buildExplainer.mockImplementationOnce(async (_script, { outDir }) => kitResult(outDir, { durationMs }));
+      }
+      expect((await run(overStory, standard)).results[0]).toMatchObject({ status: 'failed', reason: 'video: dura 58.5 s, oltre i 58 s di una storia' });
+      expect(overStory.buildExplainer).toHaveBeenCalledTimes(2);
+      expect(overStory.uploads).toEqual([]);
+      expect(overStory.manifests.size).toBe(0);
+
+      const unchanged = standardWorld(); // the writer keeps sending the same 130 words
+      unchanged.buildExplainer.mockRejectedValueOnce(tooLong(62.5));
+      expect((await run(unchanged, standard)).results[0]).toMatchObject({ status: 'failed', reason: expect.stringContaining('riscrittura per la durata standard non verificata') });
+      expect(unchanged.buildExplainer).toHaveBeenCalledTimes(1);
+      expect(unchanged.generate).toHaveBeenCalledTimes(3);
+      expect(unchanged.uploads).toEqual([]);
+    });
+
+    it('does not rewrite when something else than the length failed', async () => {
+      const world = standardWorld();
+      world.buildExplainer.mockRejectedValueOnce(Object.assign(new Error('controlli bloccanti falliti'), {
+        qa: { checks: [{ name: 'durata', ok: false, value: 62 }, { name: 'lufs', ok: false }] },
+      }));
+      expect((await run(world, standard)).results[0]).toMatchObject({ status: 'failed' });
+      expect(world.generate).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('con alternate prende il lungo un giorno sì e uno no', async () => {

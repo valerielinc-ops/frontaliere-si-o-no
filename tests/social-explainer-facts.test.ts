@@ -11,9 +11,11 @@ import {
   speakable,
   speakableCompany,
   speakableJobTitle,
+  speakLoneSeparators,
   speakPercentages,
   stripThousandsSeparators,
 } from '../scripts/lib/social-explainer-speech.mjs';
+import { toSpeech } from '../scripts/social-video/lib/speech-it.mjs';
 
 const SOURCE = [
   'Dal 1 gennaio 2026 chi lavora in Ticino con permesso G paga il 25% di imposta alla fonte su 65.000 CHF.',
@@ -162,6 +164,20 @@ describe('speech helpers', () => {
     expect(speakableJobTitle('Operaio/a di manutenzione al 100% – Mendrisio')).toBe('Operaio di manutenzione al 100 per cento');
     expect(speakableJobTitle('Specialista Payroll (m/f/d) 40%')).toBe('Specialista Payroll 40 per cento');
     expect(speakableJobTitle('Fachspezialist Finanz- und Rechnungswesen (m/w/d) 80-100%')).toBe("Fachspezialist Finanz und Rechnungswesen dall'80 al 100 per cento");
+  });
+
+  it('gives a voice to a separator standing alone near the start of a title', () => {
+    // too early to be a cut («Autista»): the kit refused the video because «-» is shown and never pronounced
+    expect(speakableJobTitle('Autista - Magazziniere')).toBe('Autista, Magazziniere');
+    expect(speakableJobTitle('Cuoco – Pizzaiolo')).toBe('Cuoco, Pizzaiolo');
+    expect(speakLoneSeparators('dalle 8 - 12, sportello | cassa')).toBe('dalle 8 a 12, sportello, cassa');
+    expect(speakLoneSeparators('il permesso, – quello G – vale')).toBe('il permesso, quello G, vale');
+    // a hyphen inside a word is not a separator
+    expect(speakLoneSeparators('Finanz- und Rechnungswesen, back-office')).toBe('Finanz- und Rechnungswesen, back-office');
+    for (const title of ['Autista - Magazziniere', 'Cuoco | Pizzaiolo']) {
+      const { shownWords, tokens } = toSpeech(`Quinto: ${speakableJobTitle(title)}.`);
+      expect(shownWords.map((_, i) => tokens.some((t) => t.shownIndex === i))).not.toContain(false);
+    }
   });
 
   it('never ends a cut title on a dangling word', () => {
