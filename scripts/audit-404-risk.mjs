@@ -64,6 +64,9 @@
  *   (A) SITEMAP COVERAGE — every `<loc>` in every child sitemap must resolve
  *       to a served path (main IT + shard trees). Catches shard-coverage
  *       gaps (a /de URL in the sitemap that the de shard never emitted).
+ *       The article sections have no shard to list: the corpus publishes them
+ *       to R2 and the Worker serves them. Their URLs are requested live, on a
+ *       sample that moves every day; see PAUSED_ARTICLE_SECTIONS.
  *   (B) NEWSLETTER HUB-LINK CORRECTNESS — re-derive the company-hub URL the
  *       newsletter builder (`companyPageUrl`) WOULD emit, for every locale,
  *       across a representative company sample, and verify each one exists in
@@ -99,6 +102,7 @@
  *   --live[=N]         After the static check, HTTP-probe up to N offending
  *                      URLs (default 12) against https://frontaliereticino.ch
  *                      to confirm the 404. Network required.
+ *   --article-probes=N Article URLs of the sitemap requested live (default 400).
  *   --sample=N         Company sample size for check (B) (default 200).
  *   --limit=N          Sample offending URLs printed per check (default 20).
  *   --json=<path>      Write a structured JSON report to <path>.
@@ -257,6 +261,7 @@ for (const a of argv) {
 const NO_SHARDS = args.has('no-shards');
 const LIVE = args.has('live');
 const LIVE_N = LIVE ? Number(args.get('live') === true ? 12 : args.get('live')) : 0;
+const ARTICLE_PROBES = Number(args.get('article-probes') ?? 400);
 const SAMPLE = Number(args.get('sample') ?? 200);
 const LIMIT = Number(args.get('limit') ?? 20);
 const JSON_OUT = args.get('json')
@@ -265,17 +270,35 @@ const JSON_OUT = args.get('json')
 
 const log = (...m) => process.stderr.write(m.join(' ') + '\n');
 
-function assertCorpusArticleShardReadsAllowed() {
-  if (NO_SHARDS || !CORPUS_ACCOUNT_PAUSED) return;
-  const pausedTargets = Object.entries(SECTION_SHARD_REPOS)
-    .flatMap(([section, repos]) => Object.entries(repos)
-      .filter(([, repo]) => repo.startsWith(`${CORPUS_ARTICLE_SHARD_OWNER}/`))
-      .map(([locale, repo]) => `${section}-${locale} (${repo})`));
-  if (pausedTargets.length > 0) {
-    throw new Error(
-      `corpus-owned article section shard reads are paused; refusing to clone ${pausedTargets.join(', ')}`,
-    );
-  }
+const isPausedArticleRepo = (repo) => CORPUS_ACCOUNT_PAUSED && repo.startsWith(`${CORPUS_ARTICLE_SHARD_OWNER}/`);
+
+/**
+ * Sections whose repos belong to the paused corpus owner. From 2026-11-29 this
+ * audit refused to run at all because of them, and measured nothing else for a
+ * month. Their repos are still never read; their URLs are requested live.
+ */
+const PAUSED_ARTICLE_SECTIONS = new Set(Object.entries(SECTION_SHARD_REPOS)
+  .filter(([, repos]) => Object.values(repos).some(isPausedArticleRepo))
+  .map(([section]) => section));
+
+function shardCloneTasks(repos, pausedSections) {
+  return Object.entries(repos)
+    .filter(([section]) => !pausedSections.has(section))
+    .flatMap(([section, byLoc]) => Object.entries(byLoc).map(([loc, repo]) => ({ section, loc, repo })));
+}
+
+/** Evenly spaced URLs, starting one place later every day so that the whole list is requested in time. */
+function articleProbeSample(paths, size, day) {
+  if (size <= 0) return [];
+  const step = Math.max(1, Math.floor(paths.length / size));
+  return paths.filter((_path, index) => index % step === day % step).slice(0, size);
+}
+
+/** 404 and 410 are missing pages; no answer, a refusal or a server error measures nothing. */
+function articleProbeVerdict(results) {
+  const unserved = results.filter(({ status }) => status === 404 || status === 410).map(({ path }) => path);
+  const unmeasured = results.filter(({ status }) => status < 200 || (status >= 400 && status !== 404 && status !== 410));
+  return { unserved, unmeasured, reliable: results.length > 0 && unmeasured.length <= results.length / 10 };
 }
 
 // ── HTTPS GET with timeout + one-redirect-follow (stdlib only) ───────────────
@@ -660,6 +683,7 @@ function shaFromSubject(subject) {
 }
 
 async function listShardTree(repo) {
+  if (isPausedArticleRepo(repo)) throw new Error(`corpus-owned article section shard reads are paused; refusing to clone ${repo}`);
   const dir = await mkdtemp(join(tmpdir(), 'audit404-'));
   try {
     await execFileP('git', [
@@ -801,12 +825,14 @@ async function buildServedSet() {
     // in that section looks unserved even though it's live on
     // frontaliere-<section>-<loc>. See SECTION_SHARD_REPOS comment.
     for (const section of Object.keys(SECTION_SHARD_REPOS)) {
+      if (PAUSED_ARTICLE_SECTIONS.has(section)) {
+        meta.sectionShards[section] = 'requested live';
+        continue;
+      }
       meta.sectionShards[section] = {};
       meta.generation.sectionShards[section] = {};
     }
-    const shardTasks = Object.entries(SECTION_SHARD_REPOS).flatMap(([section, repos]) =>
-      Object.entries(repos).map(([loc, repo]) => ({ section, loc, repo })),
-    );
+    const shardTasks = shardCloneTasks(SECTION_SHARD_REPOS, PAUSED_ARTICLE_SECTIONS);
     // Bounded concurrency (MAX_PARALLEL=4, same cap as the push/pack/rehydrate
     // loops this mirrors): up to ~27 sections x 4 locales of `git clone` run
     // one-at-a-time here used to be the slow path this audit shares with the
@@ -1170,7 +1196,6 @@ function splitHubOffenders(
 
 // ───────────────────────────────────────────────────────────────────────────
 async function main() {
-  assertCorpusArticleShardReadsAllowed();
   log('[404] building served-path set (main IT + shards) …');
   const { served, meta } = await buildServedSet();
   // Which deploy the sitemap side of the comparison came from. Published by
@@ -1199,6 +1224,7 @@ async function main() {
   log('[404] (A) sitemap coverage — fetching sitemap index …');
   let sitemapOffenders = [];
   let sitemapTotal = 0;
+  const articlePaths = [];
   const deployedSitemapPaths = new Set();
   const failedSitemapChildren = [];
   try {
@@ -1218,7 +1244,8 @@ async function main() {
         const p = normPath(loc);
         sitemapTotal++;
         deployedSitemapPaths.add(p);
-        if (!resolves(p)) sitemapOffenders.push(p);
+        if (PAUSED_ARTICLE_SECTIONS.has(shardOwnerOf(p).section)) articlePaths.push(p);
+        else if (!resolves(p)) sitemapOffenders.push(p);
       }
       // A locale alternate is part of the deployed sitemap contract even when
       // only the canonical <loc> is counted by check (A).
@@ -1241,6 +1268,26 @@ async function main() {
   const sitemapOffendersBeforeAliasRecovery = sitemapOffenders;
   const jobCanonAliasRecovery = await lookupJobCanonAliases(sitemapOffenders, served);
   sitemapOffenders = jobCanonAliasRecovery.remaining;
+  const articleSample = NO_SHARDS ? [] : articleProbeSample(articlePaths, ARTICLE_PROBES, Math.floor(Date.now() / 86_400_000));
+  if (articleSample.length > 0) {
+    log(`[404] requesting ${articleSample.length} of ${articlePaths.length} article URLs …`);
+    const verdict = articleProbeVerdict(await mapPool(articleSample, 4, async (path) => {
+      const first = await headStatus(`${HOST}${path}/`);
+      return { path, status: first >= 200 && first < 400 ? first : await headStatus(`${HOST}${path}/`) };
+    }));
+    report.checks.articleProbe = {
+      totalUrls: articlePaths.length,
+      requested: articleSample.length,
+      wouldBe404: verdict.unserved.length,
+      unmeasured: verdict.unmeasured.length,
+      unmeasuredSample: verdict.unmeasured.slice(0, LIMIT),
+    };
+    if (!verdict.reliable) {
+      log(`[404]   FATAL: ${verdict.unmeasured.length} of ${articleSample.length} article requests got no usable answer: ${JSON.stringify(verdict.unmeasured.slice(0, 5))}`);
+      process.exit(2);
+    }
+    sitemapOffenders = [...sitemapOffenders, ...verdict.unserved];
+  }
   report.checks.jobCanonAliasRecovery = {
     ...jobCanonAliasRecovery.lookup,
     recovered: jobCanonAliasRecovery.recovered.length,
@@ -1358,6 +1405,10 @@ async function main() {
     process.stdout.write(`      ↪ [${alias.locale}] ${alias.source}  →  ${alias.target}\n`);
   }
   for (const u of a.sample) process.stdout.write(`      ✗ ${u}\n`);
+  const articles = report.checks.articleProbe;
+  if (articles) {
+    process.stdout.write(`    article sections: ${articles.wouldBe404} of ${articles.requested} requested live would 404 (${articles.totalUrls} URLs, ${articles.unmeasured} without a usable answer)\n`);
+  }
   if (a.publishSkew) {
     process.stdout.write(`    + ${a.publishSkew} URL(s) on an off-generation shard — snapshot skew, not a verdict:\n`);
     for (const u of a.publishSkewSample) process.stdout.write(`      ~ ${u}\n`);
