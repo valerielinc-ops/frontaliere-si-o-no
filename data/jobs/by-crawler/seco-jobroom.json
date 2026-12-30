@@ -65558,7 +65558,6 @@
       "validThrough": "2027-02-21T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-30T11:00:57.389Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -117640,7 +117639,6 @@
       "validThrough": "2027-02-19T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-30T11:00:57.389Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -267688,7 +267686,7 @@
       "id": "seco-jobroom-497f5b39-763e-4946-a1c3-1de9620dd63e",
       "slug": "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve",
       "slugByLocale": {
-        "it": "assistente-medico-responsabile-dell-unita-radiologia-orl-e-maxillofacial-100-hug-geneve-b6ef8c350f",
+        "it": "medico-aggiunto-o-aggiunta-responsabile-dell-unita-di-radiologia-otorinolaringoiatrica-e-maxillo-facciale-100-hug-geneve-d13e7723c0",
         "en": "assistant-physician-in-charge-of-the-orl-and-maxillofacial-radiology-unit-100-hug-geneve-497f5b39",
         "de": "assistenzarzt-verantwortlich-fur-die-orl-und-maxillofacial-radiology-unit-100-hug-geneve-497f5b39",
         "fr": "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39"
@@ -267741,23 +267739,28 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39",
-        "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532"
+        "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532",
+        "assistente-medico-responsabile-dell-unita-radiologia-orl-e-maxillofacial-100-hug-geneve-b6ef8c350f"
       ],
       "previousSlugsByLocale": {
         "it": [
           "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39",
-          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532"
+          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532",
+          "assistente-medico-responsabile-dell-unita-radiologia-orl-e-maxillofacial-100-hug-geneve-b6ef8c350f"
         ],
         "en": [
           "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532",
-          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39"
+          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39",
+          "assistente-medico-responsabile-dell-unita-radiologia-orl-e-maxillofacial-100-hug-geneve-b6ef8c350f"
         ],
         "de": [
           "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532",
-          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39"
+          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-497f5b39",
+          "assistente-medico-responsabile-dell-unita-radiologia-orl-e-maxillofacial-100-hug-geneve-b6ef8c350f"
         ],
         "fr": [
-          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532"
+          "medecin-adjoint-ou-adjointe-responsable-de-l-unite-de-radiologie-orl-et-maxillo-faciale-100-hug-geneve-db178c0532",
+          "assistente-medico-responsabile-dell-unita-radiologia-orl-e-maxillofacial-100-hug-geneve-b6ef8c350f"
         ]
       },
       "firstSeenAt": "2026-12-30T11:00:57.389Z",
@@ -345423,7 +345426,7 @@
       "id": "seco-jobroom-533784d4-4e83-42aa-8eb5-873405265680",
       "slug": "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve",
       "slugByLocale": {
-        "it": "formazione-laborantine-o-laborantine-in-cfc-chimici-per-la-medicina-nucleare-100-hug-geneve-7066559c82",
+        "it": "apprendistato-come-laboratorista-in-chimica-afc-presso-il-servizio-di-medicina-nucleare-100-hug-geneve-399bcec1ed",
         "en": "laborantine-or-laborantine-training-in-chemical-cfcs-for-nuclear-medicine-100-hug-geneve-533784d4",
         "de": "laborantine-oder-laborantine-training-in-chemischen-fckw-fur-die-nuklearmedizin-100-hug-geneve-533784d4",
         "fr": "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4"
@@ -345476,23 +345479,28 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4",
-        "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a"
+        "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a",
+        "formazione-laborantine-o-laborantine-in-cfc-chimici-per-la-medicina-nucleare-100-hug-geneve-7066559c82"
       ],
       "previousSlugsByLocale": {
         "it": [
           "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4",
-          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a"
+          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a",
+          "formazione-laborantine-o-laborantine-in-cfc-chimici-per-la-medicina-nucleare-100-hug-geneve-7066559c82"
         ],
         "en": [
           "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a",
-          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4"
+          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4",
+          "formazione-laborantine-o-laborantine-in-cfc-chimici-per-la-medicina-nucleare-100-hug-geneve-7066559c82"
         ],
         "de": [
           "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a",
-          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4"
+          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-533784d4",
+          "formazione-laborantine-o-laborantine-in-cfc-chimici-per-la-medicina-nucleare-100-hug-geneve-7066559c82"
         ],
         "fr": [
-          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a"
+          "apprentissage-de-laborantin-ou-laborantine-en-chimie-cfc-au-service-de-medecine-nucleaire-100-hug-geneve-91d0a97f0a",
+          "formazione-laborantine-o-laborantine-in-cfc-chimici-per-la-medicina-nucleare-100-hug-geneve-7066559c82"
         ]
       },
       "firstSeenAt": "2026-12-30T11:00:57.389Z",
