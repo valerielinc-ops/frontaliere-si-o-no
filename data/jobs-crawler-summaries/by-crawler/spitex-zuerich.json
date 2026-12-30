@@ -1,7 +1,7 @@
 {
   "key": "spitex-zuerich",
   "label": "Spitex Zürich",
-  "generatedAt": "2026-12-29T23:06:44.939Z",
+  "generatedAt": "2026-12-30T11:07:48.924Z",
   "total": 11,
   "discovered": null,
   "parsed": 10,
@@ -10,19 +10,20 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 11,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 17293,
-  "avgDurationMs": 17293,
+  "durationMs": 22265,
+  "avgDurationMs": 22265,
   "durationHistory": [
-    17293
+    22265
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "spitex-zuerich-9bcfae89e904",
       "slug": "wiedereinstieg-in-la-pflege-dipl-pflegefachfrau-mann-50-100-a-spitex-zurich",
@@ -30,13 +31,13 @@
       "companyKey": "spitex-zuerich",
       "companyDomain": "spitex-zuerich.ch",
       "title": "Wiedereinstieg in die Pflege – Dipl. Pflegefachfrau/-mann 60-100% (a)",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/nynx0x50jck8ymsizisnbynw0pr33uf",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:32.511Z",
+      "crawledAt": "2026-12-30T11:07:32.049Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -53,24 +54,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://spitex-zuerich.onlyfy.jobs/de/job/nynx0x50jck8ymsizisnbynw0pr33uf",
+      "firstSeenAt": "2026-09-19T23:07:18.506Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:06:32.511Z",
+      "validThrough": "2027-01-29T11:07:32.049Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:07:18.506Z",
-      "_qualityScore": 85,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 19,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -85,7 +85,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/n3ypwiwc2nzn8r2qevxy4iib18t1d7i",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:32.023Z",
+      "crawledAt": "2026-12-30T11:07:31.554Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:06:32.023Z",
+      "validThrough": "2027-01-29T11:07:31.554Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/ypv2le9p78ygmhn2pogybj1gphgx2ls",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:31.570Z",
+      "crawledAt": "2026-12-30T11:07:31.098Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:06:31.570Z",
+      "validThrough": "2027-01-29T11:07:31.098Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/cjo4ai0y4m3ynl7pxfi0qinbgdwkm1e",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:31.066Z",
+      "crawledAt": "2026-12-30T11:07:30.597Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:06:31.066Z",
+      "validThrough": "2027-01-29T11:07:30.597Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -223,7 +223,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/raf7zjamaxb9h69k0xelp9hln24y3mw",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:30.577Z",
+      "crawledAt": "2026-12-30T11:07:30.112Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:06:30.577Z",
+      "validThrough": "2027-02-21T11:07:30.112Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -269,7 +269,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/ui3t7tv680e4hueff634rq8p897izdc",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:30.151Z",
+      "crawledAt": "2026-12-30T11:07:29.627Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -292,7 +292,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:06:30.151Z",
+      "validThrough": "2027-01-29T11:07:29.627Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -315,7 +315,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/p1no41kulbncwyryplov5l6cf6ycser",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:29.728Z",
+      "crawledAt": "2026-12-30T11:07:29.108Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:06:29.728Z",
+      "validThrough": "2027-03-19T11:07:29.108Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -361,7 +361,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/db46h8akpw2cdgcfa13ao9nyuq2ba1w",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:29.302Z",
+      "crawledAt": "2026-12-30T11:07:28.621Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:06:29.302Z",
+      "validThrough": "2027-02-18T11:07:28.621Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -406,7 +406,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/gkg9vgh841aq52klr4y05onannuxryw",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:28.794Z",
+      "crawledAt": "2026-12-30T11:07:28.122Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -429,7 +429,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:06:28.794Z",
+      "validThrough": "2027-02-25T11:07:28.122Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -452,7 +452,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/43jag5jtai5x0utbf4ywxr8l5payjlq",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:06:28.377Z",
+      "crawledAt": "2026-12-30T11:07:27.626Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -475,7 +475,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:06:28.377Z",
+      "validThrough": "2027-01-29T11:07:27.626Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -534,5 +534,5 @@
       }
     }
   ],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }

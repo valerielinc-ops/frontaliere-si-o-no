@@ -1,7 +1,7 @@
 {
   "key": "buersten-technik",
   "label": "buersten-technik",
-  "generatedAt": "2026-12-29T23:09:17.880Z",
+  "generatedAt": "2026-12-30T11:10:14.830Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -54,10 +54,10 @@
   "updatedCount": 3,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 24567,
-  "avgDurationMs": 24567,
+  "durationMs": 21752,
+  "avgDurationMs": 21752,
   "durationHistory": [
-    24567
+    21752
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -73,7 +73,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473240-kaufmann-frau-kv-efz-dienstleistung-und-administration-da-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:08:59.214Z",
+      "crawledAt": "2026-12-30T11:09:59.080Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -97,10 +97,10 @@
       "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 1428,
-      "retranslationAttempts": 8,
+      "retranslationAttempts": 12,
       "firstSeenAt": "2026-12-20T22:18:16.295Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-20T23:08:59.214Z",
+      "validThrough": "2027-03-21T11:09:59.080Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -122,7 +122,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12779894-anlagenfuehrer-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:08:59.208Z",
+      "crawledAt": "2026-12-30T11:09:59.076Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -146,10 +146,10 @@
       "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 1466,
-      "retranslationAttempts": 7,
+      "retranslationAttempts": 11,
       "firstSeenAt": "2026-12-20T22:18:16.291Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-20T23:08:59.208Z",
+      "validThrough": "2027-03-21T11:09:59.076Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -171,7 +171,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:08:59.204Z",
+      "crawledAt": "2026-12-30T11:09:59.069Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -195,10 +195,10 @@
       "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 1322,
-      "retranslationAttempts": 8,
+      "retranslationAttempts": 11,
       "firstSeenAt": "2026-12-20T22:18:16.260Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-20T23:08:59.204Z",
+      "validThrough": "2027-03-21T11:09:59.069Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -223,7 +223,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:08:59.207Z",
+      "crawledAt": "2026-12-30T11:09:59.075Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-09-19T23:08:27.837Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:08:59.207Z",
+      "validThrough": "2027-01-29T11:09:59.075Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -257,5 +257,5 @@
       }
     }
   ],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }
