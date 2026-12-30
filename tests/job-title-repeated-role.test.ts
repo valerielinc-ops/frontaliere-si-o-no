@@ -27,6 +27,9 @@ describe('collapseRepeatedRole', () => {
     ['Finanzberater oder Finanzberater', 'conseillère financière ou conseiller financier', 'Finanzberater'],
     ['Specialista / Specialista informatica', 'Fachfrau / -mann Informatik', 'Specialista informatica'],
     ['Cuoco / Cuoco', 'Köchin / Koch', 'Cuoco'],
+    ['Infirmière / infirmière HF', 'Ausbildung Pflegefachfrau / Pflegefachmann HF', 'Infirmière HF'],
+    ['Lehrling Handel / Lehrling Handel Profil E', 'Apprentie employée de commerce / Apprenti employé de commerce voie E', 'Lehrling Handel Profil E'],
+    ['Seller / Seller TopShop', 'Venditrice / Venditore TopShop', 'Seller TopShop'],
   ])('«%s» from «%s» → «%s»', (title, source, clean) => {
     expect(collapseRepeatedRole(title, source)).toBe(clean);
     expect(collapseRepeatedRole(clean, source)).toBe(clean);
@@ -34,6 +37,8 @@ describe('collapseRepeatedRole', () => {
 
   it.each([
     ['Medico / medico senior', 'Arzt / Oberarzt'],
+    ['Cook / Cook TopShop', 'Küchenchef / Küchenhilfe'],
+    ['Consultant / Consultant sales', 'Berater / Beratungsstellenleiter Verkauf'],
     ['Avvocato / Avvocato - protezione giuridica', 'Juriste / Avocat - protection juridique'],
     ['Venditrice / Venditore TopShop', 'Verkäuferin / Verkäufer TopShop'],
     ['Cuoco / Cuocopizzaiolo', 'Köchin / Koch'],

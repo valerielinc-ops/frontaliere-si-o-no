@@ -83,12 +83,29 @@ function foldTitle(value) {
   return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase().trim();
 }
 
-/** «Verkäuferin / Verkäufer TopShop» names one role twice; «Psychologe / Oberpsychologe» names two. */
+// One spelling for the two forms of a role: «Verkäuferin» and «Verkäufer», «Fachfrau» and «Fachmann», «vendeuse» and
+// «vendeur», «educatrice» and «educatore», «infermiera» and «infermiere».
+const GENDER_ENDINGS = [
+  [/(?:frauen|frau|leute|mann)$/u, ''], [/innen$/u, ''], [/in$/u, ''],
+  [/(?:trice|teur|tore|tor)$/u, 't'], [/euse$/u, 'eur'], [/essa$/u, ''], [/(?:ienne|ien)$/u, 'ien'], [/ffe$/u, 'f'], [/[aeio]+$/u, ''],
+];
+
+function genderlessWords(role) {
+  return foldTitle(role).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((word) => {
+    const [ending, neutral] = word.length > 4 ? GENDER_ENDINGS.find(([pattern]) => pattern.test(word)) || [] : [];
+    return ending ? word.replace(ending, neutral) : word;
+  });
+}
+
+/** «Verkäuferin / Verkäufer TopShop» names one role twice; «Küchenchef / Küchenhilfe» names two. */
 function namesOneRoleTwice(sourceTitle) {
   const pair = SOURCE_PAIR_RE.exec(String(sourceTitle ?? '').trim());
   if (!pair) return false;
   if (ENDING_ONLY_RE.test(pair[2])) return true;
-  return foldTitle(pair[1]).slice(0, 3) === foldTitle(pair[2]).slice(0, 3);
+  // The words before the role are written once: «Ausbildung Pflegefachfrau / Pflegefachmann HF».
+  const first = genderlessWords(pair[1]);
+  const second = genderlessWords(pair[2]);
+  return first.some((_word, start) => first.slice(start).every((word, index) => word === second[index]));
 }
 
 /**
