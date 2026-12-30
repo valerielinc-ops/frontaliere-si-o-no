@@ -23,6 +23,8 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
 import { autoDiscoverCompanyHubs, companyHubBridgePlugin } from '../../build-plugins/companyHubBridgePlugin';
+import { EMPLOYER_BRANDS } from '../../services/employerBrands';
+import { esc } from '../../build-plugins/shared/seoContentTokensPure';
 
 describe('companyHubBridgePlugin — autoDiscoverCompanyHubs locale coverage (#3310)', () => {
   const tmpDirs: string[] = [];
@@ -111,6 +113,47 @@ describe('companyHubBridgePlugin — autoDiscoverCompanyHubs locale coverage (#3
     expect(italian).toContain('Nessun annuncio di Bieri Elektrotechnik AG in Ticino');
     const brandTarget = fs.readFileSync(path.join(rootDir, 'dist/cerca-lavoro-ticino/azienda-michael-kors/index.html'), 'utf8');
     expect(brandTarget).toContain('Nessun annuncio di Michael Kors in Ticino');
+  });
+
+  it('keeps the curated card of an employer whose last Ticino ad expired, and only in Ticino', async () => {
+    const rootDir = makeCrawlerFixture('ALDI SUISSE', 'aldi-suisse');
+    fs.mkdirSync(path.join(rootDir, 'dist'));
+    const plugin = companyHubBridgePlugin(rootDir) as unknown as { closeBundle: { handler: () => Promise<void> } };
+    await plugin.closeBundle.handler();
+    const visible = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, '');
+    const brand = EMPLOYER_BRANDS['aldi-suisse'];
+    for (const entry of autoDiscoverCompanyHubs(rootDir).filter(({ companySlug }) => companySlug === 'aldi-suisse')) {
+      const copy = brand.copy[entry.locale];
+      const html = fs.readFileSync(path.join(rootDir, 'dist', new URL(entry.url).pathname, 'index.html'), 'utf8');
+      const text = visible(html);
+      for (const sentence of [copy.h1, copy.tagline, ...copy.paragraphs, copy.emptyStateNote, copy.howToApply, ...copy.faqs.flatMap(({ q, a }) => [q, a])]) {
+        expect(text).toContain(esc(sentence));
+      }
+      expect(html).toContain(`href="${brand.careersUrl}"`);
+      expect(text).toContain('>jobs.aldi.ch ');
+      expect(html.match(/<h1\b/g)).toHaveLength(1);
+      expect(html.match(/"@type":"Question"/g)).toHaveLength(copy.faqs.length);
+      expect(html).toContain(esc(copy.metaDescription));
+      // The Solothurn ad of the fixture stays one click away.
+      expect(text).toContain('data-company-canton-fallback');
+    }
+  });
+
+  it('says in plain words that a company has no ads in Ticino', async () => {
+    const rootDir = makeCrawlerFixture('Officina Inventata SA');
+    fs.mkdirSync(path.join(rootDir, 'dist'));
+    const plugin = companyHubBridgePlugin(rootDir) as unknown as { closeBundle: { handler: () => Promise<void> } };
+    await plugin.closeBundle.handler();
+    const sentence = {
+      it: 'Al momento non abbiamo annunci di Officina Inventata SA in Ticino.',
+      en: 'We have no Officina Inventata SA jobs in Ticino right now.',
+      de: 'Zurzeit haben wir keine Stellen von Officina Inventata SA im Tessin.',
+      fr: "Nous n'avons pas d'offre d'emploi chez Officina Inventata SA au Tessin pour le moment.",
+    } as const;
+    for (const entry of autoDiscoverCompanyHubs(rootDir)) {
+      const html = fs.readFileSync(path.join(rootDir, 'dist', new URL(entry.url).pathname, 'index.html'), 'utf8');
+      expect(html.replaceAll('&#39;', "'")).toContain(sentence[entry.locale]);
+    }
   });
 
   it('consolidates the verified malformed Banca Cler archive label without dropping legitimate long company names', async () => {
