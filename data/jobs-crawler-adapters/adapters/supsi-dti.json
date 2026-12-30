@@ -13,27 +13,18 @@
     "https://www.supsi.ch/lavora-con-noi"
   ],
   "notes": "Dedicated SUPSI crawler seeds from lavora-con-noi (including pagination via POST) and canonicalizes job URLs under supsi.ch.",
-  "updatedAt": "2026-12-29T23:02:23.264Z",
+  "updatedAt": "2026-12-30T11:08:34.501Z",
   "seedDetailUrls": [
-    "https://www.supsi.ch/bando26_4019",
     "https://www.supsi.ch/bando26_4001",
     "https://www.supsi.ch/bando26_4017",
     "https://www.supsi.ch/bando26_4018",
     "https://www.supsi.ch/bando26_2020",
     "https://www.supsi.ch/bando26_3005",
     "https://www.supsi.ch/bando26_1019",
-    "https://www.supsi.ch/bando26_5050"
+    "https://www.supsi.ch/bando26_5050",
+    "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-"
   ],
   "seedMetaByUrl": {
-    "https://www.supsi.ch/bando26_4019": {
-      "location": "Manno",
-      "canton": "TI",
-      "country": "CH",
-      "company": "SUPSI / DTI",
-      "companyDomain": "supsi.ch",
-      "contract": "Part-time",
-      "expiresAt": "2026-12-29"
-    },
     "https://www.supsi.ch/bando26_4001": {
       "location": "Ticino",
       "canton": "TI",
@@ -89,6 +80,15 @@
     },
     "https://www.supsi.ch/bando26_5050": {
       "location": "Lugano",
+      "canton": "TI",
+      "country": "CH",
+      "company": "SUPSI / DTI",
+      "companyDomain": "supsi.ch",
+      "contract": "Part-time",
+      "expiresAt": "2027-01-10"
+    },
+    "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-": {
+      "location": "Manno",
       "canton": "TI",
       "country": "CH",
       "company": "SUPSI / DTI",
