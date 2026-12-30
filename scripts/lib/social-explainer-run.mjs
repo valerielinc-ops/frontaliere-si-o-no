@@ -144,7 +144,7 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     attempts: result.attempts,
     meaning: result.meaning,
     sourceText: result.source.text,
-    rewriteLongDuration: result.rewriteLongDuration,
+    rewriteForDuration: result.rewriteForDuration,
     allowedNumbers: [],
     ledgerItems: [{ id: pick.slug, url: `${SITE_URL}${pick.path}/`, views: pick.views }],
     lines: [],
@@ -308,6 +308,15 @@ export function cedarLongRewriteRange(words, seconds) {
   return { min, max, target };
 }
 
+/** The same estimate for a standard article that came out longer than a story: the kit's own word floor still holds. */
+export function storyRewriteRange(words, seconds) {
+  const { storyMaxSeconds: limit, spokenWords } = VIDEO_LIMITS;
+  if (!Number.isSafeInteger(words) || !Number.isFinite(seconds) || seconds <= limit) return null;
+  const max = Math.min(words - 1, Math.floor((words * (limit - 1)) / seconds));
+  const min = spokenWords.min;
+  return min > max ? null : { min, max, target: Math.round((min + max) / 2) };
+}
+
 async function buildKindVideo({ ctx, outRoot }) {
   const { base, kind, slotDay, built, deps, live, log } = ctx;
   const outDir = path.join(outRoot, `${kind}-${slotDay}${deps.outSuffix ?? ''}`);
@@ -331,29 +340,42 @@ async function buildKindVideo({ ctx, outRoot }) {
       ...(longWordRange ? { longWordRange } : {}),
     });
     let shorter;
+    // an article has no deterministic cut: its writer condenses the same script once, from the measured seconds
+    const condensed = async (seconds) => {
+      const range = built.script.profile === 'long' || !built.rewriteForDuration
+        ? null
+        : storyRewriteRange(scriptWordCount(built.script), seconds);
+      if (!range) return null;
+      log(`✂️  ${kind}-${slotDay}: ${seconds.toFixed(2)} s, riscrivo per ${range.min}–${range.max} parole`);
+      return built.rewriteForDuration({ range, seconds });
+    };
+    const tooLong = async (seconds) => {
+      const cut = shorterScript(built, seconds);
+      return cut ? { script: cut } : condensed(seconds);
+    };
     try {
       video = await build();
       // the kit allows a second more than a story does
-      shorter = (deps.storyMode ?? 'off') === 'off' ? null : shorterScript(built, video.durationMs / 1000);
+      shorter = (deps.storyMode ?? 'off') === 'off' ? null : await tooLong(video.durationMs / 1000);
     } catch (error) {
       const range = built.script.profile === 'long' && error.code === 'CEDAR_LONG_DURATION'
         ? cedarLongRewriteRange(scriptWordCount(built.script), error.durationSec)
         : null;
-      if (range && built.rewriteLongDuration) {
+      if (range && built.rewriteForDuration) {
         log(`✂️  ${kind}-${slotDay}: Cedar long ${error.durationSec.toFixed(2)} s, riscrivo per ${range.min}–${range.max} parole`);
-        const rewritten = await built.rewriteLongDuration({ range, seconds: error.durationSec });
+        const rewritten = await built.rewriteForDuration({ range, seconds: error.durationSec });
         const check = kit.validateExplainerScript?.(rewritten.script, { longWordRange: range });
         if (check?.ok === false) throw new Error('il kit video rifiuta il copione riscritto');
         Object.assign(built, rewritten);
         video = await build(range);
       } else {
-        shorter = shorterScript(built, onlyDurationFailed(error));
+        shorter = await tooLong(onlyDurationFailed(error));
         if (!shorter) throw error;
       }
     }
     if (shorter) {
-      log(`✂️  ${kind}-${slotDay}: troppo lungo, rimonto con ${scriptWordCount(shorter)} parole invece di ${scriptWordCount(built.script)}`);
-      built.script = shorter;
+      log(`✂️  ${kind}-${slotDay}: troppo lungo, rimonto con ${scriptWordCount(shorter.script)} parole invece di ${scriptWordCount(built.script)}`);
+      Object.assign(built, shorter);
       video = await build();
     }
   } catch (error) {

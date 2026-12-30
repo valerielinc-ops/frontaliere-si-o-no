@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stripCodeFences } from './llm-json-repair.mjs';
-import { countWords, fitWords, stripThousandsSeparators } from './social-explainer-speech.mjs';
+import { countWords, fitWords, speakLoneSeparators, stripThousandsSeparators } from './social-explainer-speech.mjs';
 import { foldText, validateScriptFacts } from './social-explainer-facts.mjs';
 import {
   buildMeaningMessages,
@@ -87,15 +87,15 @@ const LONG_DRAFT_WORD_TARGET = '200–202';
  * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
  * read from the constant the validator itself reads, so the prompt cannot drift from the check.
  */
-export function promptValues(profile = 'standard', longWordRange = null) {
+export function promptValues(profile = 'standard', wordRange = null) {
   const long = profile === 'long' ? VIDEO_LIMITS.longProfile : null;
-  const words = long ? longWordRange ?? long.words : ARTICLE_WORDS;
+  const words = wordRange ?? (long ? long.words : ARTICLE_WORDS);
   const scenes = long?.scenes ?? ARTICLE_EDITORIAL.sceneCount;
   const duration = long?.durationSec;
   const values = {
     MIN_WORDS: words.min,
     MAX_WORDS: words.max,
-    DRAFT_WORD_TARGET: longWordRange ? String(longWordRange.target) : long ? LONG_DRAFT_WORD_TARGET : DRAFT_WORD_TARGET,
+    DRAFT_WORD_TARGET: wordRange ? String(wordRange.target) : long ? LONG_DRAFT_WORD_TARGET : DRAFT_WORD_TARGET,
     VIDEO_DURATION_INTRO: duration ? `di ${duration.min}-${duration.max} secondi` : `di meno di ${VIDEO_LIMITS.storyMaxSeconds} secondi a velocità naturale`,
     VIDEO_DURATION_RULE: duration
       ? `deve durare da ${duration.min} a ${duration.max} secondi`
@@ -122,18 +122,18 @@ export function promptValues(profile = 'standard', longWordRange = null) {
 }
 
 /** The prompt file, with every {{PLACEHOLDER}} filled from the validator's own constants; an unknown one is an error. */
-export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH, profile = 'standard', longWordRange = null) {
-  const values = promptValues(profile, longWordRange);
+export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH, profile = 'standard', wordRange = null) {
+  const values = promptValues(profile, wordRange);
   const text = readFileSync(file, 'utf8').trim().replace(/\{\{([A-Za-z_:.]+)\}\}/g, (whole, key) => {
     if (!(key in values)) throw new Error(`segnaposto sconosciuto nel prompt dell'articolo: ${whole}`);
     return String(values[key]);
   });
   if (profile !== 'long') {
-    const guidance = `Per lasciare margine a una lettura naturale sotto i ${VIDEO_LIMITS.storyMaxSeconds} secondi, punta a ${values.DRAFT_WORD_TARGET} parole e preferisci ${values.MIN_WORDS}–${values.MIN_WORDS + 1}. Anche dopo un ritocco riconta l'intero parlato: accorcia formule e ripetizioni, preservando numeri, unità, condizioni della fonte e parola chiave. Conserva il limite di ${values.SENTENCE_MAX_WORDS} parole per frase.`;
+    const guidance = `Per lasciare margine a una lettura naturale sotto i ${VIDEO_LIMITS.storyMaxSeconds} secondi, punta a ${values.DRAFT_WORD_TARGET} parole${wordRange ? '' : ` e preferisci ${values.MIN_WORDS}–${values.MIN_WORDS + 1}`}. Anche dopo un ritocco riconta l'intero parlato: accorcia formule e ripetizioni, preservando numeri, unità, condizioni della fonte e parola chiave. Conserva il limite di ${values.SENTENCE_MAX_WORDS} parole per frase.`;
     return `${guidance}\n\n${text}`;
   }
 
-  const preference = longWordRange ? '' : `, con preferenza per ${values.MIN_WORDS}–${values.MIN_WORDS + 1}`;
+  const preference = wordRange ? '' : `, con preferenza per ${values.MIN_WORDS}–${values.MIN_WORDS + 1}`;
   const guidance = [
     '## Distribuzione del parlato nel profilo lungo',
     `Quando la fonte lo permette, prepara 11 scene e punta a ${values.DRAFT_WORD_TARGET} parole di parlato${preference}. Distribuisci i fatti distinti seguendo la scaletta. Togli formule e ripetizioni mantenendo i fatti della fonte.`,
@@ -324,7 +324,7 @@ export function buildArticleMessages({ prompt, source, previous = null, errors =
   return messages;
 }
 
-const normalizeHook = (hook) => String(hook).replace(/\s+/g, ' ').trim();
+const normalizeHook = (hook) => speakLoneSeparators(String(hook).replace(/\s+/g, ' ').trim());
 
 function copyChosenHook(value) {
   const { scenes, hooks, hookChoice } = value;
@@ -383,12 +383,12 @@ export function applyScenePatch(raw, previousValue, patchScenes) {
   return { value: copyChosenHook({ ...previousValue, scenes, hooks, hookChoice }) };
 }
 
-/** `say` is read aloud: thousands separators out (1.250 → 1250) so a voice does not stumble. */
+/** `say` is read aloud: thousands separators out (1.250 → 1250) and no dash standing alone, so a voice does not stumble. */
 function tidyForVoice(scenes) {
   return scenes.map((scene) => ({
     ...scene,
     type: String(scene?.type ?? '').trim(),
-    say: stripThousandsSeparators(String(scene?.say ?? '').replace(/\s+/g, ' ').trim()),
+    say: stripThousandsSeparators(speakLoneSeparators(String(scene?.say ?? '').replace(/\s+/g, ' ').trim())),
   }));
 }
 
@@ -490,10 +490,10 @@ export function checkArticleEditorial(script, source) {
 }
 
 /** Everything a candidate script must satisfy, structure first, then the facts. */
-export function checkArticleScript(script, source, { hooks, hookChoice, today = null, publishedAt = null, longWordRange = null } = {}) {
+export function checkArticleScript(script, source, { hooks, hookChoice, today = null, publishedAt = null, wordRange = null } = {}) {
   const long = script.profile === 'long' ? VIDEO_LIMITS.longProfile : null;
   const structure = validateScriptStructure(script, {
-    words: long ? longWordRange ?? long.words : ARTICLE_WORDS,
+    words: wordRange ?? (long ? long.words : ARTICLE_WORDS),
     minDistinctTypes: ARTICLE_MIN_DISTINCT_TYPES,
     editorial: long ? { ...ARTICLE_EDITORIAL, sceneCount: null } : ARTICLE_EDITORIAL,
     ...(long ? { sceneRange: long.scenes } : {}),
@@ -619,7 +619,7 @@ export function withHook(script, hooks, index) {
  * @returns {Promise<{ errors: string[], script: object, hooks: { options: string[], choice: number, swapped: boolean },
  *   meaning: object }>} `errors` are what the writer must fix; `script` may have a better hook swapped in
  */
-export async function reviewMeaning({ longWordRange, script, source, hooks, hookChoice, slug, round, verify, prompt, budget, when = null, log = () => {} }) {
+export async function reviewMeaning({ wordRange = null, script, source, hooks, hookChoice, slug, round, verify, prompt, budget, when = null, log = () => {} }) {
   if (typeof verify !== 'function') throw new ExplainerScriptError('controllo del senso non configurato: il video non si produce senza');
   const claims = extractClaims(script);
   const reviewPrompt = script.searchKeywordSource
@@ -667,7 +667,7 @@ export async function reviewMeaning({ longWordRange, script, source, hooks, hook
     if (index === hookChoice) break;
     const candidate = withHook(script, hooks, index);
     if (!candidate) continue;
-    const check = checkArticleScript(candidate, source, { hooks, hookChoice: index, today: when?.today ?? null, publishedAt: when?.publishedAt ?? null, longWordRange });
+    const check = checkArticleScript(candidate, source, { hooks, hookChoice: index, today: when?.today ?? null, publishedAt: when?.publishedAt ?? null, wordRange });
     if (!check.ok) continue;
     finalScript = candidate;
     choice = index;
@@ -701,11 +701,11 @@ export async function reviewMeaning({ longWordRange, script, source, hooks, hook
  * @returns {Promise<{ ok: true, script: object, attempts: object[] }|{ ok: false, attempts: object[], unavailable?: boolean, superseded?: boolean }>}
  */
 export async function writeScriptForArticle({ pick, source, day, prompt, profile = 'standard', generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, durationRewrite = null, log = () => {} }) {
-  const longWordRange = durationRewrite?.range ?? null;
+  const wordRange = durationRewrite?.range ?? null;
   let previous = durationRewrite?.previous ?? null; // the model's last answer, as sent back to it
   let previousValue = null; // the same, parsed (scenes, hooks, hookChoice)
   let errors = durationRewrite
-    ? [`La lettura misurata dura ${durationRewrite.seconds.toFixed(2)} secondi. Riscrivi l'intero copione con ${longWordRange.min}–${longWordRange.max} parole, idealmente ${longWordRange.target}. Togli incisi e ripetizioni, conserva soggetto, condizioni, numeri e unità della fonte.`]
+    ? [`La lettura misurata dura ${durationRewrite.seconds.toFixed(2)} secondi. Riscrivi l'intero copione con ${wordRange.min}–${wordRange.max} parole, idealmente ${wordRange.target}. Togli incisi e ripetizioni, conserva soggetto, condizioni, numeri e unità della fonte.`]
     : [];
   let patchScenes = null;
   const today = when?.today ?? null;
@@ -750,7 +750,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
         hashtags: explainerDiscoveryHashtags('article', parsed.value.hashtags),
       } : {}),
     };
-    const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt, longWordRange });
+    const verdict = checkArticleScript(script, source, { hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, today, publishedAt, wordRange });
     const attempt = { slug: pick.slug, round, ok: verdict.ok, errors: verdict.errors, words: verdict.words, checkedClaims: verdict.checkedClaims };
     attempts.push(attempt);
     // an old news item told as current cannot be corrected by rewording it: the article is dropped, the next one is tried
@@ -762,7 +762,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
     if (verdict.ok) {
       // the fact validator passed: now the meaning (a number in the right place, with its condition)
       const review = await reviewMeaning({
-        script, source, hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, slug: pick.slug, round, verify, prompt: meaningPrompt, budget, when, log, longWordRange,
+        script, source, hooks: parsed.value.hooks, hookChoice: parsed.value.hookChoice, slug: pick.slug, round, verify, prompt: meaningPrompt, budget, when, log, wordRange,
       });
       attempt.meaning = review.meaning;
       if (review.superseded) {
@@ -862,23 +862,25 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
     }
     allAttempts.push(...result.attempts);
     if (result.ok) {
-      const rewriteLongDuration = profile === 'long' ? async ({ range, seconds }) => {
+      // The word limits only estimate the length: figures and acronyms are read in full, so the same number of words
+      // measured 58 s in one script and 63 s in another (2026-12-29 and 30). The measured take says how many fit.
+      const rewriteForDuration = async ({ range, seconds }) => {
         const retry = await writeScriptForArticle({
           pick, source, day, profile, generate, verify, meaningPrompt, budget,
-          prompt: loadArticlePrompt(ARTICLE_PROMPT_PATH, profile, range), maxCorrections: 0,
+          prompt: loadArticlePrompt(ARTICLE_PROMPT_PATH, profile, range), maxCorrections: profile === 'long' ? 0 : 1,
           attempts: allAttempts, when, search, log,
           durationRewrite: { range, seconds, previous: {
             scenes: result.script.scenes, summary: result.script.summary, hashtags: result.script.hashtags,
             hooks: result.hooks.options, hookChoice: result.hooks.choice,
           } },
         });
-        if (!retry.ok) throw new ExplainerScriptError('riscrittura per la durata long non verificata', { attempts: allAttempts });
+        if (!retry.ok) throw new ExplainerScriptError(`riscrittura per la durata ${profile} non verificata`, { attempts: allAttempts });
         return { script: retry.script, meaning: { ...retry.meaning, modelCalls: budget.used } };
-      } : null;
+      };
       return {
         script: result.script, pick, source, attempts: allAttempts, superseded, hooks: result.hooks,
         meaning: { ...result.meaning, modelCalls: budget.used }, ...(when ? { when } : {}),
-        ...(rewriteLongDuration ? { rewriteLongDuration } : {}),
+        rewriteForDuration,
       };
     }
     if (result.unavailable) {

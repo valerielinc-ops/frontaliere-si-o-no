@@ -184,6 +184,25 @@ describe('article editorial rules, one by one', () => {
     expect(verdict.errors.join('\n')).toMatch(/una o due parole/);
   });
 
+  it('refuses a comparison drawn from a text, as the video kit does', () => {
+    // 2026-12-30: the text passed here and the kit stopped the build, when the writer could no longer correct it
+    const compare = (value: unknown) => check((m) => {
+      m.scenes[5] = { type: 'compare', say: m.scenes[5].say, show: { left: { label: 'Prezzo', value: 1, unit: 'volta' }, right: { label: 'Bonus', value, unit: 'volta' } } };
+    }).errors.join('\n');
+    for (const value of ['5 anni', '', -1, null]) expect(compare(value)).toMatch(/scena 6 \(compare\): compare richiede .*value \(numero/);
+    expect(compare(1)).not.toMatch(/compare richiede/);
+  });
+
+  it('a dash standing alone in the chosen hook becomes a pause', () => {
+    const { model } = promptExample();
+    const dashed = structuredClone(model);
+    dashed.hooks[dashed.hookChoice] = dashed.hooks[dashed.hookChoice].replace(' dopo', ' – dopo');
+    const parsed = parseModelScript(JSON.stringify(dashed)).value;
+    expect(parsed.scenes[0].say).toMatch(/, dopo/u);
+    expect(parsed.scenes[0].say).not.toMatch(/\s[-–—|]\s/u);
+    expect(checkHooks(parsed.hooks, parsed.hookChoice, scriptOf(parsed))).toEqual([]);
+  });
+
   it('say and card agree on the big number', () => {
     const verdict = check((m) => { m.scenes[1].show.value = 4500; });
     expect(verdict.errors.join('\n')).toMatch(/lo schermo mostra «4500 CHF».*non dice 4500|non compare nella fonte/);
