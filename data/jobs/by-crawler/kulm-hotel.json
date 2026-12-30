@@ -104,8 +104,8 @@
       "companyDomain": "kulm.com",
       "title": "Luxury Housekeeping Specialist/ Room Attendant (m/f/d) – 5-Star Swiss & LQA Standards (m/w/d)",
       "titleByLocale": {
-        "it": "Specialista di housekeeping di lusso/ Addetto alle camere (m/f/d) – Standard svizzeri a 5 stelle e LQA (m/f/d)",
         "en": "Luxury Housekeeping Specialist/ Room Attendant (m/f/d) – 5-Star Swiss & LQA Standards (m/w/d)",
+        "it": "Specialista di housekeeping di lusso/ Addetto alle camere (m/f/d) – Standard svizzeri a 5 stelle e LQA (m/f/d)",
         "de": "Luxury Housekeeping Spezialist/ Room Attendant (m/f/d) – 5-Star Swiss & LQA Standards (m/w/d)",
         "fr": "Luxury Housekeeping Spécialiste/ Room Attendant (m/f/d) – 5-Star Swiss & LQA Standards (m/w/d)"
       },
@@ -144,9 +144,6 @@
       "requirementsByLocale": {},
       "department": "Kulm Hotel",
       "pensum": "100%",
-      "previousSlugs": [
-        "luxury-housekeeping-specialist-room-attendant-m-f-d-5-star-swiss-lqa-standards-m-w-d-kulm"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "luxury-housekeeping-specialist-room-attendant-m-f-d-5-star-swiss-lqa-standards-m-w-d-kulm"
@@ -161,7 +158,9 @@
           "luxury-housekeeping-specialist-room-attendant-m-f-d-5-star-swiss-lqa-standards-m-w-d-kulm"
         ]
       },
-      "firstSeenAt": "2026-09-09T13:49:53.587Z",
+      "previousSlugs": [
+        "luxury-housekeeping-specialist-room-attendant-m-f-d-5-star-swiss-lqa-standards-m-w-d-kulm"
+      ],
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
@@ -178,7 +177,8 @@
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T09:08:25.987Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-09T13:49:53.587Z"
     },
     {
       "id": "kulm-hotel-435470f943ce",
