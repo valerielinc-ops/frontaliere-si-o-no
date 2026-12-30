@@ -69,7 +69,7 @@ import { realpathSync } from 'node:fs';
  */
 
 import path from 'node:path';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import {
@@ -100,6 +100,7 @@ import {
   sanitizeEventForPublication,
   stripDescriptionTranslationCache,
 } from './lib/event-description-policy.mjs';
+import { growingEventsBlobBytes, newRowsFittingEventsJson } from './lib/event-data-json.mjs';
 import { pickSourceText } from './lib/event-source-text.mjs';
 import { fetchEventBookingPrice, sameVenue, supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import { parseJsonLdText } from './lib/json-ld-text.mjs';
@@ -167,13 +168,6 @@ const configuredMaxNewPerRun = Number(process.env.MYSWITZERLAND_MAX_NEW_PER_RUN)
 const INDEX_MAX_NEW_PER_RUN = Number.isSafeInteger(configuredMaxNewPerRun) && configuredMaxNewPerRun > 0
   ? configuredMaxNewPerRun
   : Infinity;
-// GitHub rejects blobs of 100 MB: past that the whole events workflow stops
-// publishing. New index rows stop at the ceiling below, whatever
-// MYSWITZERLAND_MAX_NEW_PER_RUN says. See growingEventsBlobBytes for which file
-// they grow.
-export const EVENTS_JSON_CEILING_BYTES = 85_000_000;
-// Measured 2026-12-28: 2.75 kB per MySwitzerland row in data/events.json.
-export const EVENTS_JSON_BYTES_PER_NEW_ROW = 3_000;
 // Caps the locale-fallback translation pass that runs AFTER the visit loop.
 // RUN_BUDGET_MS never covered it, so the process routinely outlived its stated
 // budget by ~18min and was killed by crawl-events.yml's timeout-minutes before
@@ -532,26 +526,6 @@ export function retainGeoResolvedIndexFallbackEvents(events, existingEvents, geo
     return Number.isFinite(lat) && Number.isFinite(lng)
       && Object.hasOwn(geocodeCache, reverseGeocodeCacheKey(lat, lng));
   });
-}
-
-/**
- * Size of the largest single Git blob that new rows of this source would grow.
- * A monolithic data/events.json carries every row. Once it is an index, its
- * parts are split at a fixed size by the assembler and the source slice is the
- * one file left without a cap. Undefined when either file cannot be measured.
- */
-export function growingEventsBlobBytes({ datasetPath, slicePath }) {
-  const datasetBytes = statSync(datasetPath, { throwIfNoEntry: false })?.size;
-  if (datasetBytes === undefined) return undefined;
-  if (!Array.isArray(JSON.parse(readFileSync(datasetPath, 'utf8'))?.parts)) return datasetBytes;
-  const sliceBytes = statSync(slicePath, { throwIfNoEntry: false })?.size;
-  return sliceBytes === undefined ? undefined : Math.max(datasetBytes, sliceBytes);
-}
-
-/** New rows that still fit in that blob; none when its size is unknown. */
-export function newRowsFittingEventsJson(publishedBytes) {
-  if (!Number.isFinite(publishedBytes)) return 0;
-  return Math.max(0, Math.floor((EVENTS_JSON_CEILING_BYTES - publishedBytes) / EVENTS_JSON_BYTES_PER_NEW_ROW));
 }
 
 /** Apply the temporary first-run cap only to new rows ready for publication. */
