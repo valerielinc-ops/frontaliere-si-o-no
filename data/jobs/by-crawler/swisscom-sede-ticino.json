@@ -1384,7 +1384,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:06:31.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 2
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Geneva-Genve/ICT-Supporter_R-0007384",
@@ -1540,6 +1541,7 @@
       "validThrough": "2027-03-29T11:06:30.915Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-29T23:05:43.479Z",
+      "retranslationAttempts": 2,
       "previousSlugsByLocale": {
         "it": [
           "microsoft-solution-customer-success-architect-swisscom-zurich-drws49"

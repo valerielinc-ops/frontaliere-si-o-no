@@ -6854,10 +6854,10 @@
       "id": "chuv-320210",
       "slug": "segretario-all-unita-di-medicina-riproduttiva-chuv-lausanne",
       "slugByLocale": {
+        "fr": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-lausanne",
         "it": "segretario-all-unita-di-medicina-riproduttiva-chuv-lausanne",
         "en": "secretary-to-the-reproductive-medicine-unit-chuv-lausanne",
-        "de": "sekretarin-der-abteilung-fur-reproduktionsmedizin-chuv-lausanne",
-        "fr": "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        "de": "sekretarin-der-abteilung-fur-reproduktionsmedizin-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -6902,21 +6902,6 @@
       "requirementsByLocale": {},
       "department": "DFME - Dpt femme-mère-enfant",
       "referenceCode": "14143-AD-213-2026",
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
-        ],
-        "en": [
-          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
-        ],
-        "de": [
-          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
-        ]
-      },
-      "previousSlugs": [
-        "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
-      ],
-      "firstSeenAt": "2026-12-29T22:31:44.967Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -6933,7 +6918,25 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:51:37.709Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-29T22:31:44.967Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ],
+        "en": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ],
+        "de": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ],
+        "fr": [
+          "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+        ]
+      },
+      "previousSlugs": [
+        "secretaire-referent-e-aupres-de-l-unite-de-medecine-de-la-reproduction-chuv-320210"
+      ]
     },
     {
       "id": "chuv-320209",
@@ -7013,10 +7016,10 @@
       "id": "chuv-320205",
       "slug": "medico-senior-presso-il-dipartimento-di-psichiatria-avanzata-chuv-prangins",
       "slugByLocale": {
+        "fr": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-prangins",
         "it": "medico-senior-presso-il-dipartimento-di-psichiatria-avanzata-chuv-prangins",
         "en": "senior-physician-at-the-university-department-of-advanced-psychiatry-chuv-prangins",
-        "de": "oberarzt-an-der-university-department-of-advanced-psychiatry-chuv-prangins",
-        "fr": "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        "de": "oberarzt-an-der-university-department-of-advanced-psychiatry-chuv-prangins"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7061,21 +7064,6 @@
       "requirementsByLocale": {},
       "department": "DP - Dpt de psychiatrie",
       "referenceCode": "14138-ME-230-2026",
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
-        ],
-        "en": [
-          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
-        ],
-        "de": [
-          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
-        ]
-      },
-      "previousSlugs": [
-        "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
-      ],
-      "firstSeenAt": "2026-12-29T22:31:43.896Z",
       "salaryMin": 115500,
       "salaryMax": 164000,
       "salarySource": "estimated",
@@ -7092,7 +7080,25 @@
       "streetAddress": "Prangins",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:51:35.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-29T22:31:43.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ],
+        "en": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ],
+        "de": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ],
+        "fr": [
+          "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+        ]
+      },
+      "previousSlugs": [
+        "medecin-cadre-au-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320205"
+      ]
     },
     {
       "id": "chuv-313787",
