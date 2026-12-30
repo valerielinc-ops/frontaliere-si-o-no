@@ -63,3 +63,47 @@ export function extractNarrativeJobTitle(value) {
   }
   return narrative;
 }
+
+const TITLE_MARKUP_RE = /<\/?(?:br|p|b|i|u|em|strong|span|div|font|sub|sup)\b[^<>]*>/giu;
+
+/** «Infermiere 40-100%<br/>Medicina» → «Infermiere 40-100% Medicina»: a line break in the source field is not text. */
+export function stripTitleMarkup(title) {
+  const source = String(title ?? '');
+  const stripped = source.replace(TITLE_MARKUP_RE, ' ');
+  return stripped === source ? source : stripped.replace(/\s+/gu, ' ').trim();
+}
+
+const PAIR_SEPARATOR = String.raw`(?:\s*[/,|]\s*|\s+(?:o|oder|ou|or)\s+)`;
+const REPEATED_ROLE_RE = new RegExp(String.raw`^([^/,|]{3,80}?)${PAIR_SEPARATOR}\1(?![\p{L}\p{N}])(.*)$`, 'iu');
+const SOURCE_PAIR_RE = new RegExp(String.raw`^(.{3,80}?)${PAIR_SEPARATOR}(.+)$`, 'iu');
+/** «Verkäufer/in», «Fachmann / -frau»: the second half is only the other ending. */
+const ENDING_ONLY_RE = /^(?:[-–]|(?:in|innen|frau|mann|e|euse|trice|rice|se|ne|ère|ière|a|o)(?![\p{L}\p{N}]))/iu;
+
+function foldTitle(value) {
+  return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase().trim();
+}
+
+/** «Verkäuferin / Verkäufer TopShop» names one role twice; «Psychologe / Oberpsychologe» names two. */
+function namesOneRoleTwice(sourceTitle) {
+  const pair = SOURCE_PAIR_RE.exec(String(sourceTitle ?? '').trim());
+  if (!pair) return false;
+  if (ENDING_ONLY_RE.test(pair[2])) return true;
+  return foldTitle(pair[1]).slice(0, 3) === foldTitle(pair[2]).slice(0, 3);
+}
+
+/**
+ * «Seller / Seller TopShop» → «Seller TopShop». The employer writes both forms of the role («Verkäuferin / Verkäufer»)
+ * and a language that has one form gets it twice. When more words follow, the source must name one role twice:
+ * otherwise «medico / medico senior» would lose the first of two roles.
+ *
+ * @param {string} title       translated title
+ * @param {string} sourceTitle title in the language of the ad
+ */
+export function collapseRepeatedRole(title, sourceTitle) {
+  const current = String(title ?? '');
+  const repeated = REPEATED_ROLE_RE.exec(current.trim());
+  if (!repeated || !/\p{L}{3}/u.test(repeated[1])) return current;
+  const [, role, rest] = repeated;
+  if (/\p{L}/u.test(rest.replace(/\([^()]*\)/gu, '')) && !namesOneRoleTwice(sourceTitle)) return current;
+  return `${role}${rest}`.trim();
+}
