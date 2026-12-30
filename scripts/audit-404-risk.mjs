@@ -287,11 +287,14 @@ function shardCloneTasks(repos, pausedSections) {
     .flatMap(([section, byLoc]) => Object.entries(byLoc).map(([loc, repo]) => ({ section, loc, repo })));
 }
 
-/** Evenly spaced URLs, starting one place later every day so that the whole list is requested in time. */
+/**
+ * Evenly spaced URLs, starting one place later every day. Rounding the step up
+ * keeps each day within `size` and gives every URL its day: none is left over.
+ */
 function articleProbeSample(paths, size, day) {
   if (size <= 0) return [];
-  const step = Math.max(1, Math.floor(paths.length / size));
-  return paths.filter((_path, index) => index % step === day % step).slice(0, size);
+  const step = Math.max(1, Math.ceil(paths.length / size));
+  return paths.filter((_path, index) => index % step === day % step);
 }
 
 /** 404 and 410 are missing pages; no answer, a refusal or a server error measures nothing. */

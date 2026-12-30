@@ -64,17 +64,26 @@ describe('audit-404-risk corpus pause', () => {
       .toContain('articolifrontaliere');
   });
 
-  it('requests a sample that covers the whole article list over the days', () => {
+  it.each([[25, 5, 5], [401, 400, 2], [799, 400, 2], [30_008, 400, 76]])(
+    'requests every one of %i articles, at most %i a day, within %i days',
+    (count, size, days) => {
+      const { articleProbeSample } = loadHelpers();
+      const paths = Array.from({ length: count }, (_, index) => `/articoli-svizzera/prova-${index}`);
+      const seen = new Set<string>();
+      for (let day = 20_000; day < 20_000 + days; day++) {
+        const sample: string[] = articleProbeSample(paths, size, day);
+        expect(sample.length).toBeGreaterThan(0);
+        expect(sample.length).toBeLessThanOrEqual(size);
+        sample.forEach((path) => seen.add(path));
+      }
+      expect(seen.size).toBe(count);
+    },
+  );
+
+  it('requests a short article list whole and an empty one not at all', () => {
     const { articleProbeSample } = loadHelpers();
-    const paths = Array.from({ length: 25 }, (_, index) => `/articoli-svizzera/prova-${index}`);
-    const seen = new Set<string>();
-    for (let day = 20_000; day < 20_005; day++) {
-      const sample: string[] = articleProbeSample(paths, 5, day);
-      expect(sample).toHaveLength(5);
-      sample.forEach((path) => seen.add(path));
-    }
-    expect(seen.size).toBe(paths.length);
-    expect(articleProbeSample(paths.slice(0, 3), 5, 20_000)).toEqual(paths.slice(0, 3));
+    const paths = ['/articoli-svizzera/uno', '/articoli-svizzera/due', '/articoli-svizzera/tre'];
+    expect(articleProbeSample(paths, 5, 20_000)).toEqual(paths);
     expect(articleProbeSample([], 5, 20_000)).toEqual([]);
   });
 
