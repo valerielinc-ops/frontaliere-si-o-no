@@ -1,7 +1,7 @@
 {
   "key": "csvm-mustair",
   "label": "Center da Sanda Val Müstair (CSVM)",
-  "generatedAt": "2026-12-30T11:09:59.905Z",
+  "generatedAt": "2026-12-30T22:59:54.367Z",
   "total": 8,
   "discovered": null,
   "parsed": 8,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 17479,
-  "avgDurationMs": 17479,
+  "durationMs": 11508,
+  "avgDurationMs": 11508,
   "durationHistory": [
-    17479
+    11508
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/rettungssanitaeter-in-auf-teilzeitbasis.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:43.010Z",
+      "crawledAt": "2026-12-30T22:59:43.325Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:09:43.010Z",
+      "validThrough": "2027-01-29T22:59:43.325Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/lehrstellen-2027.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.958Z",
+      "crawledAt": "2026-12-30T22:59:43.285Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:09:42.958Z",
+      "validThrough": "2027-01-29T22:59:43.285Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/medizinische-praxisassistentin-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.909Z",
+      "crawledAt": "2026-12-30T22:59:43.240Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:09:42.909Z",
+      "validThrough": "2027-03-08T22:59:43.240Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.833Z",
+      "crawledAt": "2026-12-30T22:59:43.200Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:09:42.833Z",
+      "validThrough": "2027-03-08T22:59:43.200Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -222,7 +222,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.761Z",
+      "crawledAt": "2026-12-30T22:59:43.159Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T11:09:42.761Z",
+      "validThrough": "2027-03-10T22:59:43.159Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -267,7 +267,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.670Z",
+      "crawledAt": "2026-12-30T22:59:43.113Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -290,7 +290,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:09:42.670Z",
+      "validThrough": "2027-01-29T22:59:43.113Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -312,7 +312,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/dipl-pflegefachperson-hf-50-60.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.604Z",
+      "crawledAt": "2026-12-30T22:59:43.059Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -335,7 +335,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T11:09:42.604Z",
+      "validThrough": "2027-03-14T22:59:43.059Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -357,7 +357,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/fachmann-frau-gesundheit-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:09:42.486Z",
+      "crawledAt": "2026-12-30T22:59:43.004Z",
       "addressLocality": "Sta. Maria Val Müstair",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -380,7 +380,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta. Maria Val Müstair",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T11:09:42.486Z",
+      "validThrough": "2027-03-14T22:59:43.004Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -391,5 +391,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }

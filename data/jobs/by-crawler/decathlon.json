@@ -1,7 +1,7 @@
 {
   "crawlerKey": "decathlon",
-  "assembledAt": "2026-12-30T11:08:39.406Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-30T22:58:30.360Z",
+  "runId": "179866446929977741",
   "jobs": [
     {
       "id": "decathlon-00b691867916",
@@ -34,7 +34,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/3885171-store-leader-incubation-mwd-ost-und-zentralschweiz-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:18.032Z",
+      "crawledAt": "2026-12-30T22:58:17.974Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:18.032Z",
+      "validThrough": "2027-01-29T22:58:17.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4067317-sports-leader-verkaufsberater-mwd-50-70-decathlon-spreitenbach-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:17.446Z",
+      "crawledAt": "2026-12-30T22:58:17.390Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:17.446Z",
+      "validThrough": "2027-01-29T22:58:17.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4278405-store-leader-incubation-mwd-nord-und-westschweiz-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:16.877Z",
+      "crawledAt": "2026-12-30T22:58:16.744Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -277,7 +277,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:16.877Z",
+      "validThrough": "2027-01-29T22:58:16.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4505065-conseiller-ere-sportif-futur-team-leader-velo-routegravel-hf-cdi-80-avry-matran",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:08:16.346Z",
+      "crawledAt": "2026-12-30T22:58:16.134Z",
       "addressLocality": "Matran",
       "postalCode": "1753",
       "addressRegion": "FR",
@@ -359,7 +359,7 @@
       },
       "streetAddress": "Matran",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:16.346Z",
+      "validThrough": "2027-01-29T22:58:16.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4522013-befristet-sport-leader-verkaufsberater-mwd-50-auf-stundenlohnbasis-3800-interlaken",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:15.763Z",
+      "crawledAt": "2026-12-30T22:58:15.562Z",
       "addressLocality": "Interlaken",
       "postalCode": "3800",
       "addressRegion": "BE",
@@ -496,7 +496,7 @@
       },
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:15.763Z",
+      "validThrough": "2027-01-29T22:58:15.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +530,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577437-sport-leader-verkaufsberater-mwd-befristet-50-wintersport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:15.210Z",
+      "crawledAt": "2026-12-30T22:58:14.375Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -580,7 +580,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:15.210Z",
+      "validThrough": "2027-01-29T22:58:14.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +614,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577465-sport-leader-verkaufsberater-mwd-befristet-40-outdoorsport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:14.611Z",
+      "crawledAt": "2026-12-30T22:58:13.394Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -664,7 +664,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:14.611Z",
+      "validThrough": "2027-01-29T22:58:13.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4599639-verkaufsberaterin-ski-20-40-befristet-bern-shoppyland-3321-urtenen-schonbuhl",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:14.020Z",
+      "crawledAt": "2026-12-30T22:58:12.402Z",
       "addressLocality": "Urtenen-Schönbühl",
       "postalCode": "3322",
       "addressRegion": "BE",
@@ -755,7 +755,7 @@
       },
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:14.020Z",
+      "validThrough": "2027-01-29T22:58:12.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -789,7 +789,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4603695-sport-leader-verkaufsberater-mwd-40-decathlon-rickenbach-befristet-9532-rickenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:13.509Z",
+      "crawledAt": "2026-12-30T22:58:11.607Z",
       "addressLocality": "Rickenbach",
       "postalCode": "9532",
       "addressRegion": "TG",
@@ -839,7 +839,7 @@
       },
       "streetAddress": "Rickenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:13.509Z",
+      "validThrough": "2027-01-29T22:58:11.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -873,7 +873,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4670115-befristet-sport-leader-verkaufsberater-mwd-werkstatt-velo-ski-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:12.956Z",
+      "crawledAt": "2026-12-30T22:58:10.950Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -923,7 +923,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:08:12.956Z",
+      "validThrough": "2027-01-29T22:58:10.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -957,7 +957,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4674097-team-leader-abteilungsleiter-mwd-100-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:12.359Z",
+      "crawledAt": "2026-12-30T22:58:10.309Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1005,7 +1005,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T11:08:12.359Z",
+      "validThrough": "2027-01-31T22:58:10.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +1039,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690595-sport-leader-verkaufsberater-mwd-befristet-20-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:11.803Z",
+      "crawledAt": "2026-12-30T22:58:09.734Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1089,7 +1089,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T11:08:11.803Z",
+      "validThrough": "2027-02-10T22:58:09.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1123,7 +1123,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692843-velo-und-werkstattmechanikerin-mwd-60-unbefristet-hinwil-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:11.225Z",
+      "crawledAt": "2026-12-30T22:58:09.136Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -1173,7 +1173,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T11:08:11.225Z",
+      "validThrough": "2027-02-11T22:58:09.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1207,7 +1207,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4694733-sport-leader-verkaufsberater-mwd-80-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:10.660Z",
+      "crawledAt": "2026-12-30T22:58:08.536Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1264,7 +1264,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T11:08:10.660Z",
+      "validThrough": "2027-02-14T22:58:08.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1298,7 +1298,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704157-sport-leader-sportberater-mwd-teamsport-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:09.909Z",
+      "crawledAt": "2026-12-30T22:58:07.932Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1353,7 +1353,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:08:09.909Z",
+      "validThrough": "2027-02-21T22:58:07.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1387,7 +1387,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704219-sports-leader-verkaufsberater-mwd-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:09.295Z",
+      "crawledAt": "2026-12-30T22:58:07.268Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1435,7 +1435,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:08:09.295Z",
+      "validThrough": "2027-02-21T22:58:07.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1469,7 +1469,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704235-sports-leader-verkaufsberater-mwd-fitnessrunning-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:08.692Z",
+      "crawledAt": "2026-12-30T22:58:06.677Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1517,7 +1517,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:08:08.692Z",
+      "validThrough": "2027-02-21T22:58:06.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1551,7 +1551,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704403-sport-leader-verkaufsberater-bike-mwd-50-decathlon-basel-am-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:08.037Z",
+      "crawledAt": "2026-12-30T22:58:06.035Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1602,7 +1602,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:08:08.037Z",
+      "validThrough": "2027-02-21T22:58:06.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1636,7 +1636,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713443-verkaufsberater-mwd-befristet-60-80-marz-bis-august-basel-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:07.389Z",
+      "crawledAt": "2026-12-30T22:58:05.428Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1686,7 +1686,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T11:08:07.389Z",
+      "validThrough": "2027-02-28T22:58:05.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1720,7 +1720,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713479-sport-leader-mwd-80-decathlon-basel-winter-wassersport-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:06.794Z",
+      "crawledAt": "2026-12-30T22:58:04.743Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1765,7 +1765,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T11:08:06.794Z",
+      "validThrough": "2027-02-28T22:58:04.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1799,7 +1799,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4714825-verkaufsberater-in-50-fahrrad-teamsport-fitness-running-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:06.219Z",
+      "crawledAt": "2026-12-30T22:58:04.150Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -1847,7 +1847,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T11:08:06.219Z",
+      "validThrough": "2027-02-28T22:58:04.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1881,7 +1881,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715983-conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:08:05.605Z",
+      "crawledAt": "2026-12-30T22:58:03.540Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -1929,7 +1929,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T11:08:05.605Z",
+      "validThrough": "2027-03-01T22:58:03.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1963,7 +1963,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:05.446Z",
+      "crawledAt": "2026-12-30T22:58:02.930Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -2015,7 +2015,7 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:08:05.446Z",
+      "validThrough": "2027-03-03T22:58:02.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2049,7 +2049,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4721101-befristet-sport-leader-verkaufsberater-mwd-kasse-40-60-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:04.895Z",
+      "crawledAt": "2026-12-30T22:58:02.343Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -2099,7 +2099,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:08:04.895Z",
+      "validThrough": "2027-03-03T22:58:02.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2133,7 +2133,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4722711-befristet-sport-leader-verkaufsberater-mwd-fitness-80-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:04.375Z",
+      "crawledAt": "2026-12-30T22:58:01.850Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -2183,7 +2183,7 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:08:04.375Z",
+      "validThrough": "2027-03-04T22:58:01.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2217,7 +2217,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4736617-sport-leader-verkaufsberater-mwd-outdoor-60-3027-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:03.826Z",
+      "crawledAt": "2026-12-30T22:58:01.313Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -2265,7 +2265,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:08:03.826Z",
+      "validThrough": "2027-03-15T22:58:01.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2299,7 +2299,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4736641-sport-leader-verkaufsberater-mwd-kasse-20-3027-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:03.231Z",
+      "crawledAt": "2026-12-30T22:58:00.690Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -2347,7 +2347,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:08:03.231Z",
+      "validThrough": "2027-03-15T22:58:00.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2381,7 +2381,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4737311-verkaufsberater-kasse-kundendienst-80-januar-marz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:02.643Z",
+      "crawledAt": "2026-12-30T22:58:00.084Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2429,7 +2429,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:08:02.643Z",
+      "validThrough": "2027-03-15T22:58:00.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2463,7 +2463,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4737523-agent-decathlon-technical-support-dts-hfx-50-cdd-federal-workshop-1425-onnens",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:08:02.074Z",
+      "crawledAt": "2026-12-30T22:57:59.512Z",
       "addressLocality": "Onnens",
       "postalCode": "1425",
       "addressRegion": "VD",
@@ -2511,7 +2511,7 @@
       },
       "streetAddress": "Onnens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:08:02.074Z",
+      "validThrough": "2027-03-15T22:57:59.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2545,7 +2545,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4739185-sport-leader-verkaufsberater-fahrrad-mwd-80-100-decathlon-brig-3902-brig-glis",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:01.526Z",
+      "crawledAt": "2026-12-30T22:57:58.930Z",
       "addressLocality": "Brig-Glis",
       "postalCode": "3902",
       "addressRegion": "VS",
@@ -2593,7 +2593,7 @@
       },
       "streetAddress": "Brig-Glis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:08:01.526Z",
+      "validThrough": "2027-03-16T22:57:58.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2627,7 +2627,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740741-sport-leader-verkaufsberater-mwd-winter-wasser-outdoor-100-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:00.989Z",
+      "crawledAt": "2026-12-30T22:57:58.443Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2675,7 +2675,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:00.989Z",
+      "validThrough": "2027-03-17T22:57:58.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2709,7 +2709,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740777-sport-leader-verkaufsberater-mwd-running-fitness-stundenlohnvertrag-50-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:08:00.347Z",
+      "crawledAt": "2026-12-30T22:57:57.824Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2757,7 +2757,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:00.347Z",
+      "validThrough": "2027-03-17T22:57:57.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2791,7 +2791,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740895-velo-und-werkstattmechanikerin-mwd-100-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:59.652Z",
+      "crawledAt": "2026-12-30T22:57:57.219Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2845,7 +2845,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:07:59.652Z",
+      "validThrough": "2027-03-17T22:57:57.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2879,7 +2879,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4744033-team-leader-abteilungsleiter-mwd-100-decathlon-winterthur-8404-winterthur",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:59.114Z",
+      "crawledAt": "2026-12-30T22:57:56.690Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "addressRegion": "ZH",
@@ -2927,7 +2927,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:07:59.114Z",
+      "validThrough": "2027-03-18T22:57:56.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2961,7 +2961,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4744967-velo-und-werkstattmechanikerin-mwd-70-100-basel-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:58.592Z",
+      "crawledAt": "2026-12-30T22:57:56.169Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -3011,7 +3011,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T11:07:58.592Z",
+      "validThrough": "2027-03-20T22:57:56.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3045,7 +3045,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4745247-verkaufsberater-efz-mwd-80-decathlon-schaffhausen-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:58.025Z",
+      "crawledAt": "2026-12-30T22:57:55.613Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -3093,7 +3093,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T11:07:58.025Z",
+      "validThrough": "2027-03-21T22:57:55.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3127,7 +3127,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4745317-velo-und-werkstattmechanikerin-80-unbefristet-decathlon-schaffhausen-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:57.446Z",
+      "crawledAt": "2026-12-30T22:57:55.027Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -3180,7 +3180,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T11:07:57.446Z",
+      "validThrough": "2027-03-21T22:57:55.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3214,7 +3214,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4748487-technicien-ne-en-personnalisation-hf-100-bussigny-1030-bussigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:07:56.744Z",
+      "crawledAt": "2026-12-30T22:57:54.520Z",
       "addressLocality": "Bussigny",
       "postalCode": "1030",
       "addressRegion": "VD",
@@ -3262,7 +3262,7 @@
       },
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T11:07:56.744Z",
+      "validThrough": "2027-03-23T22:57:54.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3296,7 +3296,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4751125-conseiller-ere-running-cycle-hf-cdd-30-60-neuchatel-2074-marin-epagnier",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:07:56.212Z",
+      "crawledAt": "2026-12-30T22:57:53.981Z",
       "addressLocality": "Marin-Epagnier",
       "postalCode": "2074",
       "addressRegion": "NE",
@@ -3344,7 +3344,7 @@
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T11:07:56.212Z",
+      "validThrough": "2027-03-26T22:57:53.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3378,7 +3378,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4751615-mecanicien-ne-technicien-ne-cycle-et-sports-hf-cdd-60-neuchatel-marin-2074-marin-epagnier",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:07:55.661Z",
+      "crawledAt": "2026-12-30T22:57:53.281Z",
       "addressLocality": "Marin-Epagnier",
       "postalCode": "2074",
       "addressRegion": "NE",
@@ -3426,7 +3426,7 @@
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T11:07:55.661Z",
+      "validThrough": "2027-03-28T22:57:53.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3460,7 +3460,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4753803-sport-leader-verkaufsberater-mwd-80-4058-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:55.079Z",
+      "crawledAt": "2026-12-30T22:57:52.343Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -3478,6 +3478,9 @@
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4753803-sport-leader-verkaufsberater-mwd-80-4058-basel",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
@@ -3489,9 +3492,6 @@
           "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
         ]
       },
-      "previousSlugs": [
-        "sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
-      ],
       "firstSeenAt": "2026-11-17T09:28:32.769Z",
       "salaryMin": 59600,
       "salaryMax": 92800,
@@ -3508,7 +3508,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:07:55.079Z",
+      "validThrough": "2027-03-29T22:57:52.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3542,7 +3542,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4753807-sport-leader-verkaufsberater-mwd-40-4058-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:54.477Z",
+      "crawledAt": "2026-12-30T22:57:51.590Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -3560,6 +3560,9 @@
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4753807-sport-leader-verkaufsberater-mwd-40-4058-basel",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
@@ -3571,9 +3574,6 @@
           "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
         ]
       },
-      "previousSlugs": [
-        "sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
-      ],
       "firstSeenAt": "2026-12-29T23:07:08.385Z",
       "salaryMin": 29800,
       "salaryMax": 46400,
@@ -3590,7 +3590,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:07:54.477Z",
+      "validThrough": "2027-03-29T22:57:51.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3624,7 +3624,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689623-team-leader-abteilungsleiter-mwd-100-fitness-running-6020-emmen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:07:53.817Z",
+      "crawledAt": "2026-12-30T22:57:50.955Z",
       "addressLocality": "Emmen",
       "postalCode": "6032",
       "addressRegion": "LU",
@@ -3672,41 +3672,41 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T11:07:53.817Z",
+      "validThrough": "2027-02-10T22:57:50.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-b4ed141149bf",
       "slug": "workshop-tecnico-60-m-f-csd-6-mesi-bussigny-decathlon-bussigny",
       "slugByLocale": {
-        "fr": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch",
         "it": "workshop-tecnico-60-m-f-csd-6-mesi-bussigny-decathlon-bussigny",
         "en": "technician-workshop-60-m-f-csd-6-months-bussigny-decathlon-bussigny",
-        "de": "techniker-workshop-60-m-w-csd-6-monate-bussigny-decathlon-bussigny"
+        "de": "techniker-workshop-60-m-w-csd-6-monate-bussigny-decathlon-bussigny",
+        "fr": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
       "companyDomain": "decathlon.ch",
       "title": "Technicien Atelier 60% (H/F)- CDD 6 mois - BUSSIGNY",
       "titleByLocale": {
-        "fr": "Technicien Atelier 60% (H/F)- CDD 6 mois - BUSSIGNY",
         "it": "Workshop tecnico 60% (M/F)- CSD 6 mesi - BUSSIGNY",
         "en": "Technician Workshop 60% (M/F)- CSD 6 months - BUSSIGNY",
-        "de": "Techniker Workshop 60% (M/W)- CSD 6 Monate - BUSSIGNY"
+        "de": "Techniker Workshop 60% (M/W)- CSD 6 Monate - BUSSIGNY",
+        "fr": "Technicien Atelier 60% (H/F)- CDD 6 mois - BUSSIGNY"
       },
       "description": "Mission Rejoins une aventure qui n'en finit pas de grandir Decathlon en Suisse, c'est une success story qui a débuté en 2017 à Neuchâtel. Depuis, nous avons ouvert une dizaine de magasins par an pour atteindre aujourd'hui 50 points de vente. Et on ne compte pas s'arrêter là ! Notre expansion se poursuit, notamment en Suisse alémanique, offrant des opportunités de carrière partout dans le pays. Pourquoi ce CDD est une opportunité pour toi ? Tu es passionné·e par la technique, tu aimes réparer, régler et optimiser le matériel sportif ? Tu cherches une expérience concrète, où tu apprends chaque jour au contact de produits variés ? Tes 3 grands bénéfices sur ce poste :\n• L'expertise au bout des doigts : Pas de routine. Un jour tu règles un dérailleur, le lendemain tu fartes des skis. Tu montes en compétence sur des gestes techniques précis.\n• La sécurité comme priorité : Tu es le-a garant-e de la sérénité de nos clients. Quand un vélo sort de tes mains, il est prêt pour l'aventure. C'est une mission à haute responsabilité.\n• L'immersion totale : Même pour un CDD, tu es un membre à part entière de l'équipe. Tu découvres les coulisses de l'atelier et la vie d'un magasin en pleine croissance. Ce poste N'EST PAS fait pour toi si...\n• Tu n'es intéressé⸱e QUE par la technique pure et le contact CLIENT t'ennuie.\n• Tu aimes les structures \"top-down\" et tu attends qu'on prenne les décisions à ta place.\n• Tu n'es pas prêt⸱e à travailler les samedis (car c’est le moment où nos sportifs ont le plus besoin de nous). Ce que tu feras au quotidien (tes missions) :\n• Diagnostic et réparation : Tu identifies les besoins, tu proposes la solution adaptée et tu réalises les prestations (entretien, réparation, montage d'accessoires) avec précision.\n• Contrôle qualité : tu es intraitable sur la sécurité. Tu vérifies chaque point de contrôle avant de rendre le matériel au client.\n• Conseil technique : tu expliques tes interventions aux clients et tu leur donnes les meilleures astuces pour entretenir leur matériel durablement.\n• Gestion de l'atelier : Tu veilles à la disponibilité des pièces détachées, au rangement de tes outils et à la propreté de ton poste de travail pour être 100% efficace. Ce que nous attendons de toi :\n• Certification et expérience : Tu possèdes une formation technique (CFC, AFP) et/ou une expérience prouvée en mécanique vélo\n• Le sens du service : Tu aimes aider les gens et trouver des solutions techniques à leurs problèmes.\n• La rigueur : Tu es méticuleux·se, organisé·e et tu as le goût du travail bien fait (et sécurisé !).\n• L'esprit d'équipe : Tu n'hésites pas à donner un coup de main en rayon ou à l'accueil si le collectif en a besoin.\n• Ta passion sport : Tu pratiques et tu connais ton matériel sur le bout des doigts. C'est ce qui fait ta crédibilité !\n• Tu maîtrises parfaitement le français. La maîtrise de l'anglais/allemand est un GROS plus. Profil Ce que nous t’offrons pour ton CDD : Même pour une durée déterminée, tu profites des avantages de la famille Decathlon. (Petite précision : les montants ci-dessous sont valables pour un 100 % et seront logiquement proratisés selon ton taux d’activité !).\n• Salaire et bonus : On te propose un salaire fixe compris entre 4’300 CHF et 5000 CHF bruts par mois selon tes années d’expérience en mécanique de vélo. À cela s'ajoute un bonus mensuel (allant jusqu'à 10 % de ton salaire brut) directement lié aux perfs collectives du magasin à partir du 4ème mois de contrat.\n• Passion Sport : On soutient ta pratique ! Profite de 25 % de remise sur tes achats Decathlon après 1 mois d’ancienneté.\n• Flexibilité : Nous fonctionnons avec un temps de travail annualisé : tes horaires s’adaptent à l’activité tout en garantissant une rémunération mensuelle stable et garantie. Ta carrière : chez nous, l'évolution n'est pas un mythe Une mission temporaire... et plus si affinités ! Techniquement, ce contrat a une date de fin. Mais dans les faits, chez Decathlon, un CDD réussi est souvent le début d'une belle histoire. L'anecdote qui prouve tout : notre actuel patron de Decathlon Suisse, Fabrice, a commencé chez nous à 18 ans... avec un job étudiant de vendeur ! De très nombreux parcours ont débuté par un renfort de quelques mois. Si tu fais tes preuves sur le terrain et que le \"fit\" est là, notre réseau s'ouvre à toi : tu pourras être recommandé⸱e dans d'autres magasins, rappelé⸱e en priorité pour d'autres besoins, ou même transformer l'essai sur du long terme. Le parcours : comment on se rencontre ?\n• Ta candidature : CV + réponses au court questionnaire (pas besoin de lettre de motivation !).\n• L’Assessment : Un petit test AssessFirst pour découvrir ton potentiel et nous permettre de mieux comprendre qui tu es “ au delà de ton CV”. .\n• L'entretien : Une discussion concrète avec le responsable de l'atelier pour voir si le \"match\" opère, et pour parler de tes compétences techniques. Infos pratiques :\n• Poste à pourvoir dès que possible ou au 1e juillet maximum.\n• Nous nous réservons le droit de clôturer l’annonce dès que nous atteignons 50 candidatures, cela laisse du temps à nos équipes d’assurer la présélection. Prêt·e à mettre les mains dans le cambouis avec nous ? Postule dès maintenant !",
       "descriptionByLocale": {
-        "fr": "Mission Rejoins une aventure qui n'en finit pas de grandir Decathlon en Suisse, c'est une success story qui a débuté en 2017 à Neuchâtel. Depuis, nous avons ouvert une dizaine de magasins par an pour atteindre aujourd'hui 50 points de vente. Et on ne compte pas s'arrêter là ! Notre expansion se poursuit, notamment en Suisse alémanique, offrant des opportunités de carrière partout dans le pays. Pourquoi ce CDD est une opportunité pour toi ? Tu es passionné·e par la technique, tu aimes réparer, régler et optimiser le matériel sportif ? Tu cherches une expérience concrète, où tu apprends chaque jour au contact de produits variés ? Tes 3 grands bénéfices sur ce poste :\n• L'expertise au bout des doigts : Pas de routine. Un jour tu règles un dérailleur, le lendemain tu fartes des skis. Tu montes en compétence sur des gestes techniques précis.\n• La sécurité comme priorité : Tu es le-a garant-e de la sérénité de nos clients. Quand un vélo sort de tes mains, il est prêt pour l'aventure. C'est une mission à haute responsabilité.\n• L'immersion totale : Même pour un CDD, tu es un membre à part entière de l'équipe. Tu découvres les coulisses de l'atelier et la vie d'un magasin en pleine croissance. Ce poste N'EST PAS fait pour toi si...\n• Tu n'es intéressé⸱e QUE par la technique pure et le contact CLIENT t'ennuie.\n• Tu aimes les structures \"top-down\" et tu attends qu'on prenne les décisions à ta place.\n• Tu n'es pas prêt⸱e à travailler les samedis (car c’est le moment où nos sportifs ont le plus besoin de nous). Ce que tu feras au quotidien (tes missions) :\n• Diagnostic et réparation : Tu identifies les besoins, tu proposes la solution adaptée et tu réalises les prestations (entretien, réparation, montage d'accessoires) avec précision.\n• Contrôle qualité : tu es intraitable sur la sécurité. Tu vérifies chaque point de contrôle avant de rendre le matériel au client.\n• Conseil technique : tu expliques tes interventions aux clients et tu leur donnes les meilleures astuces pour entretenir leur matériel durablement.\n• Gestion de l'atelier : Tu veilles à la disponibilité des pièces détachées, au rangement de tes outils et à la propreté de ton poste de travail pour être 100% efficace. Ce que nous attendons de toi :\n• Certification et expérience : Tu possèdes une formation technique (CFC, AFP) et/ou une expérience prouvée en mécanique vélo\n• Le sens du service : Tu aimes aider les gens et trouver des solutions techniques à leurs problèmes.\n• La rigueur : Tu es méticuleux·se, organisé·e et tu as le goût du travail bien fait (et sécurisé !).\n• L'esprit d'équipe : Tu n'hésites pas à donner un coup de main en rayon ou à l'accueil si le collectif en a besoin.\n• Ta passion sport : Tu pratiques et tu connais ton matériel sur le bout des doigts. C'est ce qui fait ta crédibilité !\n• Tu maîtrises parfaitement le français. La maîtrise de l'anglais/allemand est un GROS plus. Profil Ce que nous t’offrons pour ton CDD : Même pour une durée déterminée, tu profites des avantages de la famille Decathlon. (Petite précision : les montants ci-dessous sont valables pour un 100 % et seront logiquement proratisés selon ton taux d’activité !).\n• Salaire et bonus : On te propose un salaire fixe compris entre 4’300 CHF et 5000 CHF bruts par mois selon tes années d’expérience en mécanique de vélo. À cela s'ajoute un bonus mensuel (allant jusqu'à 10 % de ton salaire brut) directement lié aux perfs collectives du magasin à partir du 4ème mois de contrat.\n• Passion Sport : On soutient ta pratique ! Profite de 25 % de remise sur tes achats Decathlon après 1 mois d’ancienneté.\n• Flexibilité : Nous fonctionnons avec un temps de travail annualisé : tes horaires s’adaptent à l’activité tout en garantissant une rémunération mensuelle stable et garantie. Ta carrière : chez nous, l'évolution n'est pas un mythe Une mission temporaire... et plus si affinités ! Techniquement, ce contrat a une date de fin. Mais dans les faits, chez Decathlon, un CDD réussi est souvent le début d'une belle histoire. L'anecdote qui prouve tout : notre actuel patron de Decathlon Suisse, Fabrice, a commencé chez nous à 18 ans... avec un job étudiant de vendeur ! De très nombreux parcours ont débuté par un renfort de quelques mois. Si tu fais tes preuves sur le terrain et que le \"fit\" est là, notre réseau s'ouvre à toi : tu pourras être recommandé⸱e dans d'autres magasins, rappelé⸱e en priorité pour d'autres besoins, ou même transformer l'essai sur du long terme. Le parcours : comment on se rencontre ?\n• Ta candidature : CV + réponses au court questionnaire (pas besoin de lettre de motivation !).\n• L’Assessment : Un petit test AssessFirst pour découvrir ton potentiel et nous permettre de mieux comprendre qui tu es “ au delà de ton CV”. .\n• L'entretien : Une discussion concrète avec le responsable de l'atelier pour voir si le \"match\" opère, et pour parler de tes compétences techniques. Infos pratiques :\n• Poste à pourvoir dès que possible ou au 1e juillet maximum.\n• Nous nous réservons le droit de clôturer l’annonce dès que nous atteignons 50 candidatures, cela laisse du temps à nos équipes d’assurer la présélection. Prêt·e à mettre les mains dans le cambouis avec nous ? Postule dès maintenant !",
         "it": "Unisciti a un'avventura che continua a crescere Decathlon in Svizzera, è una storia di successo iniziata nel 2017 a Neuchâtel. Da allora, abbiamo aperto circa dieci negozi all'anno per raggiungere 50 punti vendita oggi. E non ci fermeremo lì! La nostra espansione continua, soprattutto in Svizzera tedesca, offrendo opportunità di carriera in tutto il paese. Perche' questo CDD e' un'opportunita' per te? Sei appassionato di tecnica, come la riparazione, la regolazione e l'ottimizzazione delle attrezzature sportive? Stai cercando un'esperienza concreta, dove impari ogni giorno da vari prodotti? I tuoi 3 grandi profitti su questo prodotto:\n• Esperienza a portata di mano: nessuna routine. Un giorno si imposta un deragliatore, il giorno dopo si imballa sci. Sei all'altezza di gesti tecnici precisi.\n• Sicurezza come priorità: Lei è il garante della serenità dei nostri clienti. Quando una bicicletta esce dalle tue mani, è pronta per l'avventura. Questa è una missione di alta responsabilità.\n• immersione totale: Anche per un CSD, sei un membro completo della squadra. Scoprite dietro le quinte del workshop e la vita di un negozio in crescita. Questo lavoro non e' per te se...\n• Sei interessato solo alla tecnica pura e il contatto CUSTOMER ti disturba.\n• Ti piacciono le strutture top-down e aspetta che prendiamo decisioni per te.\n• Non sei pronto a lavorare il sabato (perché è allora che i nostri atleti hanno più bisogno di noi). Cosa farai ogni giorno (le tue missioni):\n• Diagnostica e riparazione: Si identificano le esigenze, si propone la soluzione adatta e si esegue i servizi (manutenzione, riparazione, assemblaggio di accessori) con precisione.\n• Controllo qualità: sei intrattabile sulla sicurezza. Controlla ogni checkpoint prima di restituire l'attrezzatura al cliente.\n• Consigli tecnici: spiegate i vostri interventi ai clienti e date loro i migliori consigli per mantenere la loro attrezzatura in modo sostenibile.\n• Gestione del workshop: Assicurarsi che i pezzi di ricambio sono disponibili, i vostri strumenti sono memorizzati e la vostra postazione di lavoro è pulita per essere 100% efficiente. Cosa ci aspettiamo da voi:\n• Certificazione e esperienza: Hai una formazione tecnica (CFC, AFP) e/o un'esperienza comprovata nella meccanica ciclistica\n• Servizio: Ti piace aiutare le persone e trovare soluzioni tecniche ai loro problemi.\n• Rigor: Sei meticoloso, organizzato e hai il gusto per il lavoro ben fatto (e sicuro!).\n• Spirito di squadra: Non esitate ad aiutare nel dipartimento o alla reception se il collettivo ne ha bisogno.\n• La vostra passione per lo sport: praticate e conoscete le vostre attrezzature a portata di mano. Questo ti rende credibile!\n• Hai il comando perfetto del francese. La padronanza dell'inglese/tedesco è un GROS plus. Profilo Quello che offriamo per il vostro CDD: Anche per un periodo fisso, si godono i benefici della famiglia Decathlon. (Massima precisione: gli importi di seguito sono validi per il 100% e saranno logicamente proratizzati secondo il tasso di attività!).\n• Salari e bonus: Ti viene offerto uno stipendio fisso tra CHF 40.00300 e CHF 5000 lordo al mese a seconda degli anni di esperienza nella meccanica ciclistica. A questo si aggiunge un bonus mensile (fino al 10% del tuo stipendio lordo) direttamente collegato ai perf collettivi del negozio dal 4 ° mese di contratto.\n• Passion Sport: sosteniamo la vostra pratica! Approfittate del 25% di sconto sui vostri acquisti Decathlon dopo 1 mese di anzianità.\n• Flessibilità: Operiamo con un orario di lavoro annuale: i tuoi orari si adattano all'attività garantendo una remunerazione mensile stabile e garantita. La tua carriera: l'evoluzione in noi non è un mito Una missione temporanea... e più così affinità! Tecnicamente, questo contratto ha una data di fine. Ma in realtà, a Decathlon, un CDD di successo è spesso l'inizio di una bella storia. L'aneddoto che dimostra tutto: il nostro attuale capo di Decathlon Svizzera, Fabrice, ha iniziato a casa a 18 anni... con un lavoro da venditore studente! Molto molti percorsi iniziati con un rinforzo di pochi mesi. Se si prova a terra e il \"fit\" è lì, la nostra rete si apre a voi: si può essere raccomandato in altri negozi, richiamato come una priorità per altre esigenze, o anche trasformare il processo a lungo termine. Il viaggio: come ci incontriamo?\n• La vostra domanda: CV + risposte al breve questionario (non c'è bisogno di una lettera di copertura!).\n• Valutazione: Un piccolo test AssessFirst per scoprire il tuo potenziale e permetterci di capire meglio chi sei, al di là del tuo CV.\n• L'intervista: Una discussione concreta con il direttore del workshop per vedere se il \"match\" funziona, e per parlare delle vostre competenze tecniche. Informazioni pratiche:\n• Posizione da riempire il prima possibile o il massimo 1 luglio.\n• Ci riserviamo il diritto di chiudere l'annuncio non appena raggiungiamo 50 applicazioni, che lascia il tempo ai nostri team per garantire la proiezione. Pronti a mettere le mani nel ciottolo con noi? Applica subito!",
         "en": "Mission Join an adventure that continues to grow Decathlon in Switzerland, it is a success story that started in 2017 in Neuchâtel. Since then, we have opened about ten stores a year to reach 50 outlets today. And we're not going to stop there! Our expansion continues, especially in German-speaking Switzerland, offering career opportunities throughout the country. Why is this CDD an opportunity for you? Are you passionate about technique, like repairing, adjusting and optimizing sports equipment? Are you looking for a concrete experience, where you learn every day from various products? Your 3 big profits on this item:\n• Expertise at your fingertips: No routine. One day you set a derailleur, the next day you pack skis. You're up to skill on precise technical gestures.\n• Safety as a priority: You are the guarantor of the serenity of our customers. When a bike comes out of your hands, it's ready for adventure. This is a high responsibility mission.\n• Total immersion: Even for a CSD, you are a full member of the team. You discover behind the scenes of the workshop and the life of a growing store. This job isn't for you if...\n• You're only interested in pure technique and CUSTOMER contact bothers you.\n• You like top-down structures and wait for us to make decisions for you.\n• You're not ready to work on Saturdays (because that's when our athletes need us most). What you will do every day (your missions):\n• Diagnostic and repair: You identify the needs, you propose the suitable solution and you perform the services (maintenance, repair, assembly of accessories) accurately.\n• Quality control: you're intractable on security. You check every checkpoint before you return the equipment to the client.\n• Technical advice: you explain your interventions to customers and give them the best tips to maintain their equipment sustainably.\n• Workshop management: You ensure that spare parts are available, your tools are stored and your workstation is clean to be 100% efficient. What we expect from you:\n• Certification and experience: You have technical training (CFC, AFP) and/or proven experience in cycling mechanics\n• Service sense: You like helping people and finding technical solutions to their problems.\n• Rigor: You are meticulous, organized and you have the taste for work well done (and secure!).\n• Team spirit: You don't hesitate to help out in the department or at the reception if the collective needs it.\n• Your passion for sport: You practice and know your equipment on your fingertips. That's what makes you credible!\n• You have perfect command of French. The mastery of English/German is a GROS plus. Profile What we offer for your CDD: Even for a fixed period, you enjoy the benefits of the Decathlon family. (Small accuracy: the amounts below are valid for 100% and will be logically proratized according to your activity rate!).\n• Salary and bonuses: You are offered a fixed salary of between CHF 40.00300 and CHF 5000 gross per month depending on your years of experience in cycling mechanics. To this is added a monthly bonus (up to 10% of your gross salary) directly linked to the store's collective perfs from the 4th month of contract.\n• Passion Sport: We support your practice! Benefit from 25% discount on your Decathlon purchases after 1 month of seniority.\n• Flexibility: We operate with an annualised working time: your schedules adapt to the activity while guaranteeing a stable and guaranteed monthly remuneration. Your career: evolution in us is not a myth A temporary mission... and more so affinities! Technically, this contract has an end date. But in fact, at Decathlon, a successful CDD is often the beginning of a beautiful story. The anecdote that proves everything: our current boss of Decathlon Switzerland, Fabrice, started at home at 18... with a student salesman job! Very many routes started with a reinforcement of a few months. If you prove yourself on the ground and the \"fit\" is there, our network opens up to you: you can be recommended in other stores, recalled as a priority for other needs, or even transform the trial over the long term. The journey: how do we meet?\n• Your application: CV + answers to the short questionnaire (no need for a cover letter!).\n• Assessment: A small AssessFirst test to discover your potential and allow us to better understand who you are, beyond your CV. .\n• The interview: A concrete discussion with the manager of the workshop to see if the \"match\" works, and to talk about your technical skills. Practical information:\n• Position to be filled as soon as possible or 1 July maximum.\n• We reserve the right to close the announcement as soon as we reach 50 applications, which leaves time for our teams to ensure screening. Ready to put your hands in the cobblestone with us? Apply now!",
-        "de": "Mission Join ein Abenteuer, das Decathlon in der Schweiz weiter wachsen, es ist eine Erfolgsgeschichte, die 2017 in Neuenburg begann. Seitdem haben wir etwa zehn Geschäfte pro Jahr eröffnet, um heute 50 Filialen zu erreichen. Und damit werden wir nicht aufhören! Unsere Expansion geht weiter, insbesondere in der deutschsprachigen Schweiz, und bietet Karrieremöglichkeiten im ganzen Land. Warum ist diese CDD eine Chance für Sie? Sie interessieren sich für Technik wie Reparatur, Anpassung und Optimierung von Sportgeräten? Suchen Sie eine konkrete Erfahrung, bei der Sie täglich von verschiedenen Produkten lernen? Ihre 3 großen Gewinne für diesen Artikel:\n• Expertise an Ihren Fingerspitzen: Keine Routine. Eines Tages setzen Sie einen Umwerfer, am nächsten Tag packen Sie Ski. Sie sind bis zu Geschick auf präzise technische Gesten.\n• Sicherheit als Priorität: Sie sind der Garant für die Gelassenheit unserer Kunden. Wenn ein Fahrrad aus deinen Händen kommt, ist es bereit für Abenteuer. Dies ist eine Mission mit hoher Verantwortung.\n• Total Immersion: Selbst für einen CSD sind Sie ein vollwertiges Mitglied des Teams. Sie entdecken hinter den Kulissen der Werkstatt und das Leben eines wachsenden Ladens. Dieser Job ist nichts für dich, wenn...\n• Sie interessieren sich nur für reine Technik und KUNDENkontakt stört Sie.\n• Sie mögen Top-Down-Strukturen und warten darauf, dass wir Entscheidungen für Sie treffen.\n• Du bist nicht bereit, samstags zu arbeiten (denn dann brauchen uns unsere Athleten am meisten). Was Sie jeden Tag tun werden (Ihre Missionen):\n• Diagnose und Reparatur: Sie identifizieren die Bedürfnisse, schlagen die passende Lösung vor und führen die Leistungen (Wartung, Reparatur, Montage des Zubehörs) genau aus.\n• Qualitätskontrolle: Sie sind hartnäckig auf Sicherheit. Sie überprüfen jeden Checkpoint, bevor Sie das Gerät an den Kunden zurückgeben.\n• Technische Beratung: Sie erklären Ihren Kunden Ihre Interventionen und geben ihnen die besten Tipps, um ihre Ausrüstung nachhaltig zu erhalten.\n• Werkstattmanagement: Sie sorgen dafür, dass Ersatzteile verfügbar sind, Ihre Werkzeuge gelagert werden und Ihr Arbeitsplatz sauber ist, um 100% effizient zu sein. Was wir von Ihnen erwarten:\n• Zertifizierung und Erfahrung: Sie haben eine technische Ausbildung (CFC, AFP) und / oder nachgewiesene Erfahrung in der Radmechanik\n• Service-Sinn: Sie mögen es, Menschen zu helfen und technische Lösungen für ihre Probleme zu finden.\n• Rigor: Sie sind akribisch, organisiert und Sie haben den Geschmack für gute Arbeit (und sicher!).\n• Teamgeist: Sie zögern nicht, in der Abteilung oder an der Rezeption zu helfen, wenn das Kollektiv es braucht.\n• Ihre Leidenschaft für Sport: Sie üben und kennen Ihre Ausrüstung an Ihren Fingerspitzen. Das ist es, was dich glaubwürdig macht!\n• Sie beherrschen Französisch perfekt. Die Beherrschung von Englisch/Deutsch ist ein GROS plus. Profil Was wir für Ihre CDD anbieten: Auch für einen bestimmten Zeitraum genießen Sie die Vorteile der Decathlon-Familie. (Kleine Genauigkeit: Die unten aufgeführten Beträge gelten zu 100% und werden logisch nach Ihrer Aktivitätsrate proratisiert!).\n• Gehalt und Prämien: Ihnen wird ein festes Gehalt zwischen CHF 40,00300 und CHF 5000 brutto pro Monat angeboten, abhängig von Ihrer jahrelangen Erfahrung in der Radmechanik. Dazu kommt ein monatlicher bonus (bis zu 10% ihres bruttogehalts), der direkt mit den kollektiven perfs des ladens ab dem 4 vertragsmonat verbunden ist.\n• Passion Sport: Wir unterstützen Ihre Praxis! Profitieren Sie von 25% Rabatt auf Ihre Decathlon-Käufe nach 1 Monat Dienstalter.\n• Flexibilität: Wir arbeiten mit einer annualisierten Arbeitszeit: Ihre Zeitpläne passen sich der Tätigkeit an und garantieren eine stabile und garantierte monatliche Vergütung. Ihre Karriere: Evolution in uns ist kein Mythos Eine vorübergehende Mission ... und noch mehr Affinitäten! Technisch gesehen hat dieser Vertrag ein Enddatum. Aber tatsächlich ist eine erfolgreiche CDD bei Decathlon oft der Anfang einer schönen Geschichte. Die Anekdote, die alles beweist: Unser jetziger Chef von Decathlon Switzerland, Fabrice, begann mit 18 Jahren zu Hause ... mit einem Job als Studentenverkäufer! Sehr viele Routen begannen mit einer Verstärkung von ein paar Monaten. Wenn Sie sich vor Ort beweisen und der \"Fit\" da ist, öffnet sich Ihnen unser Netzwerk: Sie können in anderen Geschäften empfohlen werden, als Priorität für andere Bedürfnisse abgerufen werden oder sogar die Testversion langfristig verändern. Die Reise: Wie begegnen wir uns?\n• Ihre Bewerbung: CV + Antworten auf den kurzen Fragebogen (kein Anschreiben erforderlich!).\n• Bewertung: Ein kleiner AssessFirst-Test, um Ihr Potenzial zu entdecken und uns zu ermöglichen, besser zu verstehen, wer Sie sind, über Ihren Lebenslauf hinaus.\n• Das Interview: Ein konkretes Gespräch mit dem Manager des Workshops, um zu sehen, ob das \"Match\" funktioniert, und um über Ihre technischen Fähigkeiten zu sprechen. Praktische Informationen:\n• Position so bald wie möglich oder maximal 1. Juli zu besetzen.\n• Wir behalten uns das Recht vor, die Ankündigung zu schließen, sobald wir 50 Bewerbungen erreicht haben, was unseren Teams Zeit lässt, das Screening sicherzustellen. Sind Sie bereit, Ihre Hände mit uns in den Kopfstein zu legen? Jetzt bewerben!"
+        "de": "Mission Join ein Abenteuer, das Decathlon in der Schweiz weiter wachsen, es ist eine Erfolgsgeschichte, die 2017 in Neuenburg begann. Seitdem haben wir etwa zehn Geschäfte pro Jahr eröffnet, um heute 50 Filialen zu erreichen. Und damit werden wir nicht aufhören! Unsere Expansion geht weiter, insbesondere in der deutschsprachigen Schweiz, und bietet Karrieremöglichkeiten im ganzen Land. Warum ist diese CDD eine Chance für Sie? Sie interessieren sich für Technik wie Reparatur, Anpassung und Optimierung von Sportgeräten? Suchen Sie eine konkrete Erfahrung, bei der Sie täglich von verschiedenen Produkten lernen? Ihre 3 großen Gewinne für diesen Artikel:\n• Expertise an Ihren Fingerspitzen: Keine Routine. Eines Tages setzen Sie einen Umwerfer, am nächsten Tag packen Sie Ski. Sie sind bis zu Geschick auf präzise technische Gesten.\n• Sicherheit als Priorität: Sie sind der Garant für die Gelassenheit unserer Kunden. Wenn ein Fahrrad aus deinen Händen kommt, ist es bereit für Abenteuer. Dies ist eine Mission mit hoher Verantwortung.\n• Total Immersion: Selbst für einen CSD sind Sie ein vollwertiges Mitglied des Teams. Sie entdecken hinter den Kulissen der Werkstatt und das Leben eines wachsenden Ladens. Dieser Job ist nichts für dich, wenn...\n• Sie interessieren sich nur für reine Technik und KUNDENkontakt stört Sie.\n• Sie mögen Top-Down-Strukturen und warten darauf, dass wir Entscheidungen für Sie treffen.\n• Du bist nicht bereit, samstags zu arbeiten (denn dann brauchen uns unsere Athleten am meisten). Was Sie jeden Tag tun werden (Ihre Missionen):\n• Diagnose und Reparatur: Sie identifizieren die Bedürfnisse, schlagen die passende Lösung vor und führen die Leistungen (Wartung, Reparatur, Montage des Zubehörs) genau aus.\n• Qualitätskontrolle: Sie sind hartnäckig auf Sicherheit. Sie überprüfen jeden Checkpoint, bevor Sie das Gerät an den Kunden zurückgeben.\n• Technische Beratung: Sie erklären Ihren Kunden Ihre Interventionen und geben ihnen die besten Tipps, um ihre Ausrüstung nachhaltig zu erhalten.\n• Werkstattmanagement: Sie sorgen dafür, dass Ersatzteile verfügbar sind, Ihre Werkzeuge gelagert werden und Ihr Arbeitsplatz sauber ist, um 100% effizient zu sein. Was wir von Ihnen erwarten:\n• Zertifizierung und Erfahrung: Sie haben eine technische Ausbildung (CFC, AFP) und / oder nachgewiesene Erfahrung in der Radmechanik\n• Service-Sinn: Sie mögen es, Menschen zu helfen und technische Lösungen für ihre Probleme zu finden.\n• Rigor: Sie sind akribisch, organisiert und Sie haben den Geschmack für gute Arbeit (und sicher!).\n• Teamgeist: Sie zögern nicht, in der Abteilung oder an der Rezeption zu helfen, wenn das Kollektiv es braucht.\n• Ihre Leidenschaft für Sport: Sie üben und kennen Ihre Ausrüstung an Ihren Fingerspitzen. Das ist es, was dich glaubwürdig macht!\n• Sie beherrschen Französisch perfekt. Die Beherrschung von Englisch/Deutsch ist ein GROS plus. Profil Was wir für Ihre CDD anbieten: Auch für einen bestimmten Zeitraum genießen Sie die Vorteile der Decathlon-Familie. (Kleine Genauigkeit: Die unten aufgeführten Beträge gelten zu 100% und werden logisch nach Ihrer Aktivitätsrate proratisiert!).\n• Gehalt und Prämien: Ihnen wird ein festes Gehalt zwischen CHF 40,00300 und CHF 5000 brutto pro Monat angeboten, abhängig von Ihrer jahrelangen Erfahrung in der Radmechanik. Dazu kommt ein monatlicher bonus (bis zu 10% ihres bruttogehalts), der direkt mit den kollektiven perfs des ladens ab dem 4 vertragsmonat verbunden ist.\n• Passion Sport: Wir unterstützen Ihre Praxis! Profitieren Sie von 25% Rabatt auf Ihre Decathlon-Käufe nach 1 Monat Dienstalter.\n• Flexibilität: Wir arbeiten mit einer annualisierten Arbeitszeit: Ihre Zeitpläne passen sich der Tätigkeit an und garantieren eine stabile und garantierte monatliche Vergütung. Ihre Karriere: Evolution in uns ist kein Mythos Eine vorübergehende Mission ... und noch mehr Affinitäten! Technisch gesehen hat dieser Vertrag ein Enddatum. Aber tatsächlich ist eine erfolgreiche CDD bei Decathlon oft der Anfang einer schönen Geschichte. Die Anekdote, die alles beweist: Unser jetziger Chef von Decathlon Switzerland, Fabrice, begann mit 18 Jahren zu Hause ... mit einem Job als Studentenverkäufer! Sehr viele Routen begannen mit einer Verstärkung von ein paar Monaten. Wenn Sie sich vor Ort beweisen und der \"Fit\" da ist, öffnet sich Ihnen unser Netzwerk: Sie können in anderen Geschäften empfohlen werden, als Priorität für andere Bedürfnisse abgerufen werden oder sogar die Testversion langfristig verändern. Die Reise: Wie begegnen wir uns?\n• Ihre Bewerbung: CV + Antworten auf den kurzen Fragebogen (kein Anschreiben erforderlich!).\n• Bewertung: Ein kleiner AssessFirst-Test, um Ihr Potenzial zu entdecken und uns zu ermöglichen, besser zu verstehen, wer Sie sind, über Ihren Lebenslauf hinaus.\n• Das Interview: Ein konkretes Gespräch mit dem Manager des Workshops, um zu sehen, ob das \"Match\" funktioniert, und um über Ihre technischen Fähigkeiten zu sprechen. Praktische Informationen:\n• Position so bald wie möglich oder maximal 1. Juli zu besetzen.\n• Wir behalten uns das Recht vor, die Ankündigung zu schließen, sobald wir 50 Bewerbungen erreicht haben, was unseren Teams Zeit lässt, das Screening sicherzustellen. Sind Sie bereit, Ihre Hände mit uns in den Kopfstein zu legen? Jetzt bewerben!",
+        "fr": "Mission Rejoins une aventure qui n'en finit pas de grandir Decathlon en Suisse, c'est une success story qui a débuté en 2017 à Neuchâtel. Depuis, nous avons ouvert une dizaine de magasins par an pour atteindre aujourd'hui 50 points de vente. Et on ne compte pas s'arrêter là ! Notre expansion se poursuit, notamment en Suisse alémanique, offrant des opportunités de carrière partout dans le pays. Pourquoi ce CDD est une opportunité pour toi ? Tu es passionné·e par la technique, tu aimes réparer, régler et optimiser le matériel sportif ? Tu cherches une expérience concrète, où tu apprends chaque jour au contact de produits variés ? Tes 3 grands bénéfices sur ce poste :\n• L'expertise au bout des doigts : Pas de routine. Un jour tu règles un dérailleur, le lendemain tu fartes des skis. Tu montes en compétence sur des gestes techniques précis.\n• La sécurité comme priorité : Tu es le-a garant-e de la sérénité de nos clients. Quand un vélo sort de tes mains, il est prêt pour l'aventure. C'est une mission à haute responsabilité.\n• L'immersion totale : Même pour un CDD, tu es un membre à part entière de l'équipe. Tu découvres les coulisses de l'atelier et la vie d'un magasin en pleine croissance. Ce poste N'EST PAS fait pour toi si...\n• Tu n'es intéressé⸱e QUE par la technique pure et le contact CLIENT t'ennuie.\n• Tu aimes les structures \"top-down\" et tu attends qu'on prenne les décisions à ta place.\n• Tu n'es pas prêt⸱e à travailler les samedis (car c’est le moment où nos sportifs ont le plus besoin de nous). Ce que tu feras au quotidien (tes missions) :\n• Diagnostic et réparation : Tu identifies les besoins, tu proposes la solution adaptée et tu réalises les prestations (entretien, réparation, montage d'accessoires) avec précision.\n• Contrôle qualité : tu es intraitable sur la sécurité. Tu vérifies chaque point de contrôle avant de rendre le matériel au client.\n• Conseil technique : tu expliques tes interventions aux clients et tu leur donnes les meilleures astuces pour entretenir leur matériel durablement.\n• Gestion de l'atelier : Tu veilles à la disponibilité des pièces détachées, au rangement de tes outils et à la propreté de ton poste de travail pour être 100% efficace. Ce que nous attendons de toi :\n• Certification et expérience : Tu possèdes une formation technique (CFC, AFP) et/ou une expérience prouvée en mécanique vélo\n• Le sens du service : Tu aimes aider les gens et trouver des solutions techniques à leurs problèmes.\n• La rigueur : Tu es méticuleux·se, organisé·e et tu as le goût du travail bien fait (et sécurisé !).\n• L'esprit d'équipe : Tu n'hésites pas à donner un coup de main en rayon ou à l'accueil si le collectif en a besoin.\n• Ta passion sport : Tu pratiques et tu connais ton matériel sur le bout des doigts. C'est ce qui fait ta crédibilité !\n• Tu maîtrises parfaitement le français. La maîtrise de l'anglais/allemand est un GROS plus. Profil Ce que nous t’offrons pour ton CDD : Même pour une durée déterminée, tu profites des avantages de la famille Decathlon. (Petite précision : les montants ci-dessous sont valables pour un 100 % et seront logiquement proratisés selon ton taux d’activité !).\n• Salaire et bonus : On te propose un salaire fixe compris entre 4’300 CHF et 5000 CHF bruts par mois selon tes années d’expérience en mécanique de vélo. À cela s'ajoute un bonus mensuel (allant jusqu'à 10 % de ton salaire brut) directement lié aux perfs collectives du magasin à partir du 4ème mois de contrat.\n• Passion Sport : On soutient ta pratique ! Profite de 25 % de remise sur tes achats Decathlon après 1 mois d’ancienneté.\n• Flexibilité : Nous fonctionnons avec un temps de travail annualisé : tes horaires s’adaptent à l’activité tout en garantissant une rémunération mensuelle stable et garantie. Ta carrière : chez nous, l'évolution n'est pas un mythe Une mission temporaire... et plus si affinités ! Techniquement, ce contrat a une date de fin. Mais dans les faits, chez Decathlon, un CDD réussi est souvent le début d'une belle histoire. L'anecdote qui prouve tout : notre actuel patron de Decathlon Suisse, Fabrice, a commencé chez nous à 18 ans... avec un job étudiant de vendeur ! De très nombreux parcours ont débuté par un renfort de quelques mois. Si tu fais tes preuves sur le terrain et que le \"fit\" est là, notre réseau s'ouvre à toi : tu pourras être recommandé⸱e dans d'autres magasins, rappelé⸱e en priorité pour d'autres besoins, ou même transformer l'essai sur du long terme. Le parcours : comment on se rencontre ?\n• Ta candidature : CV + réponses au court questionnaire (pas besoin de lettre de motivation !).\n• L’Assessment : Un petit test AssessFirst pour découvrir ton potentiel et nous permettre de mieux comprendre qui tu es “ au delà de ton CV”. .\n• L'entretien : Une discussion concrète avec le responsable de l'atelier pour voir si le \"match\" opère, et pour parler de tes compétences techniques. Infos pratiques :\n• Poste à pourvoir dès que possible ou au 1e juillet maximum.\n• Nous nous réservons le droit de clôturer l’annonce dès que nous atteignons 50 candidatures, cela laisse du temps à nos équipes d’assurer la présélection. Prêt·e à mettre les mains dans le cambouis avec nous ? Postule dès maintenant !"
       },
       "location": "Bussigny",
       "canton": "VD",
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4416195-technicien-atelier-60-hf-cdd-6-mois-bussigny-1030-bussigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:07:53.262Z",
+      "crawledAt": "2026-12-30T22:57:50.205Z",
       "addressLocality": "Bussigny",
       "postalCode": "1030",
       "addressRegion": "VD",
@@ -3723,9 +3723,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4416195-technicien-atelier-60-hf-cdd-6-mois-bussigny-1030-bussigny",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        ],
+        "en": [
+          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        ],
+        "de": [
+          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        ]
       },
+      "previousSlugs": [
+        "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+      ],
+      "firstSeenAt": "2026-12-30T11:07:53.262Z",
       "salaryMin": 41400,
       "salaryMax": 60600,
       "salarySource": "estimated",
@@ -3741,20 +3754,79 @@
       },
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:07:53.262Z",
+      "validThrough": "2027-01-29T22:57:50.205Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "decathlon-2753fd33623e",
+      "slug": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
+      "slugByLocale": {
+        "de": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
+        "it": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
+        "en": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
+        "fr": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch"
+      },
+      "company": "Decathlon",
+      "companyKey": "decathlon",
+      "companyDomain": "decathlon.ch",
+      "title": "Kasse/Empfang Decathlon Bern Shoppyland (m/w/d) - Stundenlohnvertrag",
+      "titleByLocale": {
+        "de": "Kasse/Empfang Decathlon Bern Shoppyland (m/w/d) - Stundenlohnvertrag",
+        "it": "Kasse/Empfang Decathlon Bern Shoppyland (m/w/d) - Stundenlohnvertrag",
+        "en": "Kasse/Empfang Decathlon Bern Shoppyland (m/w/d) - Stundenlohnvertrag",
+        "fr": "Kasse/Empfang Decathlon Bern Shoppyland (m/w/d) - Stundenlohnvertrag"
+      },
+      "description": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Bern , der 2022 eröffnet wurde und aus einem Team von 25 Mitarbeiter:innen besteht. Dein Bereich am Empfang/Kasse steht im Mittelpunkt unserer lokalen Strategie. Und nun zu deinem Job: Suchst du einen dynamischen Job, bei dem kein Tag dem anderen gleicht? Möchtest du deine Leidenschaft für den Sport teilen und jedem/jeder Kund:in, der/die den Store betritt, ein unvergessliches Erlebnis bieten? Du liebst Action, den Einsatz auf der Verkaufsfläche und Teamarbeit? Dann ist die Stelle als Sportberater:in im Verkauf genau das Richtige für dich. Warum?\n• Du bist mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du bist das Gesicht von Decathlon. Egal, ob du Anfänger:innen begrüsst oder Expert:innen berätst, du teilst deine Leidenschaft und baust eine Verbindung auf.\n• Du gestaltest den Handel von morgen aktiv mit: Du begnügst dich nicht damit, ein Produkt im Regal zu verkaufen. Du bietest ein nachhaltiges Omnichannel-Erlebnis an: digitale Bestellungen, Materialvermietung, Rückkauf von alten Produkten (Second Life)... Du gehst auf alle Bedürfnisse ein.\n• Du hast Eigenverantwortung und Einfluss: Du bist der/die Garant:in für deinen Sport! Du sorgst dafür, dass deine Abteilung ansprechend aussieht, verwaltest deine Bestände und organisierst deine Verkaufsaktionen. Deine Effizienz zeigt sich direkt in der Zufriedenheit deiner Kund:innen. Was du täglich machen wirst: Deine Aufgaben\n• Omnichannel-Beratung und -Verkauf: Du begrüsst deine Kundschaft wie Gäste. Du berätst sie, schliesst Verkäufe ab (physisch oder über unsere digitalen Tools), bietest unser Treueprogramm an und übernimmst das Kassieren.\n• Kommerzielle Dynamik / Merchandising: Du platzierst die Produkte gemäss den Jahreszeiten und Merchandising-Vorgaben, kümmerst dich um das \"Facing\", damit deine Abteilung immer tadellos ist, und hebst die Bestseller sowie die Neuheiten der Saison hervor.\n• Verfügbarkeit und Logistik: Du packst mit an! Von der Annahme der Lieferung bis zur Einräumung in die Regale stellst du die Richtigkeit deiner Bestände und die schnelle Verfügbarkeit deiner Produkte sicher. Du bereitest auch die Web-Bestellungen vor.\n• Kreislaufwirtschaft und Services: Du bist Botschafter:in unserer neuen Modelle: Du verwaltest den Rückkauf von Gebrauchtwaren und bewirbst unsere Mietlösungen, um die Lebensdauer unserer Produkte zu verlängern.\n• Punktuelle Einsätze: Je nach deinen Interessen und deiner Entwicklung kannst du Aufgaben als Ansprechpartner:in für ein bestimmtes Thema übernehmen, als Trainer:in für deine Kolleg:innen agieren oder sogar bei der Schichtleitung des Stores aushelfen. Dieser Job ist NICHTS für dich, wenn...\n• Du lieber den ganzen Tag in Ruhe hinter einem Bildschirm sitzt.\n• Du nicht gerne spontan auf andere zugehst.\n• Du denkst, dass Paletten auspacken, Regale einräumen und Waren bearbeiten \"nicht dein Problem\" sind.\n• Du nicht bereit bist, am Ende des Tages 10'000 Schritte auf deiner Uhr zu sehen.\n• Du feste, routinierte Arbeitszeiten suchst: Hier leben wir im Rhythmus des Sports und unsere Dienstpläne passen sich der Aktivität an.\n• Du samstags nicht arbeiten möchtest. Profil Was wir von dir erwarten:\n• Du verfügst über ausgezeichnete zwischenmenschliche Fähigkeiten. Die Kundenzufriedenheit ist dein Kompass.\n• Du bist mutig, neugierig und hast immer Lust, dazuzulernen.\n• Du bist organisiert, effizient und weisst, wie du in einem schnelllebigen Umfeld Prioritäten setzt.\n• Du bist eine sportbegeisterte und aktive Person: Das ist die DNA des Unternehmens!\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein echtes Plus. Was wir dir bieten:\n• Ein flexibler und sicherer Stundenlohnvertrag: Wie der Name schon sagt, wirst du nach Stunden bezahlt. Mit anderen Worten: Je mehr du arbeitest, desto höher ist dein Gehalt! Um dir Sicherheit zu geben, garantieren wir dir in jedem Fall ein monatliches Minimum (im Vertrag vereinbartes Pensum, das zwischen 20 % und 50 % variiert). In Spitzenzeiten können wir dir anbieten, zusätzliche Stunden zu leisten. Keine Panik bezüglich deiner Planung: Wir sagen dir immer mindestens 48 Stunden im Voraus Bescheid, und dies geschieht nur, wenn deine Verfügbarkeit es zulässt!\n• Stundenlohn: Der Lohn beträgt 25 CHF brutto pro Stunde. Hinzu kommen Entschädigungen für Feiertage, Ferien sowie der 13. Monatslohn (sofern du einen unbefristeten Stundenlohnvertrag hast). Jeweils am 15. des Monats wirst du auf Basis der im Vormonat geleisteten Stunden (zwischen dem 16. des Vormonats und dem 15. des laufenden Monats) bezahlt.\n• Mitarbeiteraktien : Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage, da der Wert der Aktie seit der Gründung von Decathlon vor 50 Jahren nie negativ war!\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität! Profitiere nach 1 Monat Betriebszugehörigkeit von 25 % Rabatt auf deine Decathlon-Einkäufe.\n• Weiterbildung: Du nimmst an Schulungen teil, um dein technisches Wissen über Produkte, deine Verkaufstechniken oder deine zwischenmenschliche Kommunikation zu verbessern. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns im Store? Du fängst als Verkäufer:in an? Du kannst dich zur Abteilungsleitung weiterentwickeln, als Operations Manager:in die Führung übernehmen und sogar Store Manager:in werden! Wir haben Dutzende Geschichten wie seine. Der Bewerbungsprozess: Wie lernen wir uns kennen?\n• Deine Bewerbung: Lebenslauf + Antworten auf den kurzen Fragebogen (kein Motivationsschreiben nötig!).\n• Das Assessment: Ein kurzer AssessFirst-Test, um dein Potenzial zu entdecken und uns dabei zu helfen, besser zu verstehen, wer du \"über deinen Lebenslauf hinaus\" bist.\n• Das Interview: Ein konkreter Austausch mit deinem/deiner zukünftigen Manager:in, um zu sehen, ob es \"matcht\". Praktische Infos:\n• Gewünschtes Startdatum: 01/02/2027\n• Bewerbungsfrist: XXX",
+      "descriptionByLocale": {
+        "de": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Bern , der 2022 eröffnet wurde und aus einem Team von 25 Mitarbeiter:innen besteht. Dein Bereich am Empfang/Kasse steht im Mittelpunkt unserer lokalen Strategie. Und nun zu deinem Job: Suchst du einen dynamischen Job, bei dem kein Tag dem anderen gleicht? Möchtest du deine Leidenschaft für den Sport teilen und jedem/jeder Kund:in, der/die den Store betritt, ein unvergessliches Erlebnis bieten? Du liebst Action, den Einsatz auf der Verkaufsfläche und Teamarbeit? Dann ist die Stelle als Sportberater:in im Verkauf genau das Richtige für dich. Warum?\n• Du bist mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du bist das Gesicht von Decathlon. Egal, ob du Anfänger:innen begrüsst oder Expert:innen berätst, du teilst deine Leidenschaft und baust eine Verbindung auf.\n• Du gestaltest den Handel von morgen aktiv mit: Du begnügst dich nicht damit, ein Produkt im Regal zu verkaufen. Du bietest ein nachhaltiges Omnichannel-Erlebnis an: digitale Bestellungen, Materialvermietung, Rückkauf von alten Produkten (Second Life)... Du gehst auf alle Bedürfnisse ein.\n• Du hast Eigenverantwortung und Einfluss: Du bist der/die Garant:in für deinen Sport! Du sorgst dafür, dass deine Abteilung ansprechend aussieht, verwaltest deine Bestände und organisierst deine Verkaufsaktionen. Deine Effizienz zeigt sich direkt in der Zufriedenheit deiner Kund:innen. Was du täglich machen wirst: Deine Aufgaben\n• Omnichannel-Beratung und -Verkauf: Du begrüsst deine Kundschaft wie Gäste. Du berätst sie, schliesst Verkäufe ab (physisch oder über unsere digitalen Tools), bietest unser Treueprogramm an und übernimmst das Kassieren.\n• Kommerzielle Dynamik / Merchandising: Du platzierst die Produkte gemäss den Jahreszeiten und Merchandising-Vorgaben, kümmerst dich um das \"Facing\", damit deine Abteilung immer tadellos ist, und hebst die Bestseller sowie die Neuheiten der Saison hervor.\n• Verfügbarkeit und Logistik: Du packst mit an! Von der Annahme der Lieferung bis zur Einräumung in die Regale stellst du die Richtigkeit deiner Bestände und die schnelle Verfügbarkeit deiner Produkte sicher. Du bereitest auch die Web-Bestellungen vor.\n• Kreislaufwirtschaft und Services: Du bist Botschafter:in unserer neuen Modelle: Du verwaltest den Rückkauf von Gebrauchtwaren und bewirbst unsere Mietlösungen, um die Lebensdauer unserer Produkte zu verlängern.\n• Punktuelle Einsätze: Je nach deinen Interessen und deiner Entwicklung kannst du Aufgaben als Ansprechpartner:in für ein bestimmtes Thema übernehmen, als Trainer:in für deine Kolleg:innen agieren oder sogar bei der Schichtleitung des Stores aushelfen. Dieser Job ist NICHTS für dich, wenn...\n• Du lieber den ganzen Tag in Ruhe hinter einem Bildschirm sitzt.\n• Du nicht gerne spontan auf andere zugehst.\n• Du denkst, dass Paletten auspacken, Regale einräumen und Waren bearbeiten \"nicht dein Problem\" sind.\n• Du nicht bereit bist, am Ende des Tages 10'000 Schritte auf deiner Uhr zu sehen.\n• Du feste, routinierte Arbeitszeiten suchst: Hier leben wir im Rhythmus des Sports und unsere Dienstpläne passen sich der Aktivität an.\n• Du samstags nicht arbeiten möchtest. Profil Was wir von dir erwarten:\n• Du verfügst über ausgezeichnete zwischenmenschliche Fähigkeiten. Die Kundenzufriedenheit ist dein Kompass.\n• Du bist mutig, neugierig und hast immer Lust, dazuzulernen.\n• Du bist organisiert, effizient und weisst, wie du in einem schnelllebigen Umfeld Prioritäten setzt.\n• Du bist eine sportbegeisterte und aktive Person: Das ist die DNA des Unternehmens!\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein echtes Plus. Was wir dir bieten:\n• Ein flexibler und sicherer Stundenlohnvertrag: Wie der Name schon sagt, wirst du nach Stunden bezahlt. Mit anderen Worten: Je mehr du arbeitest, desto höher ist dein Gehalt! Um dir Sicherheit zu geben, garantieren wir dir in jedem Fall ein monatliches Minimum (im Vertrag vereinbartes Pensum, das zwischen 20 % und 50 % variiert). In Spitzenzeiten können wir dir anbieten, zusätzliche Stunden zu leisten. Keine Panik bezüglich deiner Planung: Wir sagen dir immer mindestens 48 Stunden im Voraus Bescheid, und dies geschieht nur, wenn deine Verfügbarkeit es zulässt!\n• Stundenlohn: Der Lohn beträgt 25 CHF brutto pro Stunde. Hinzu kommen Entschädigungen für Feiertage, Ferien sowie der 13. Monatslohn (sofern du einen unbefristeten Stundenlohnvertrag hast). Jeweils am 15. des Monats wirst du auf Basis der im Vormonat geleisteten Stunden (zwischen dem 16. des Vormonats und dem 15. des laufenden Monats) bezahlt.\n• Mitarbeiteraktien : Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage, da der Wert der Aktie seit der Gründung von Decathlon vor 50 Jahren nie negativ war!\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität! Profitiere nach 1 Monat Betriebszugehörigkeit von 25 % Rabatt auf deine Decathlon-Einkäufe.\n• Weiterbildung: Du nimmst an Schulungen teil, um dein technisches Wissen über Produkte, deine Verkaufstechniken oder deine zwischenmenschliche Kommunikation zu verbessern. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns im Store? Du fängst als Verkäufer:in an? Du kannst dich zur Abteilungsleitung weiterentwickeln, als Operations Manager:in die Führung übernehmen und sogar Store Manager:in werden! Wir haben Dutzende Geschichten wie seine. Der Bewerbungsprozess: Wie lernen wir uns kennen?\n• Deine Bewerbung: Lebenslauf + Antworten auf den kurzen Fragebogen (kein Motivationsschreiben nötig!).\n• Das Assessment: Ein kurzer AssessFirst-Test, um dein Potenzial zu entdecken und uns dabei zu helfen, besser zu verstehen, wer du \"über deinen Lebenslauf hinaus\" bist.\n• Das Interview: Ein konkreter Austausch mit deinem/deiner zukünftigen Manager:in, um zu sehen, ob es \"matcht\". Praktische Infos:\n• Gewünschtes Startdatum: 01/02/2027\n• Bewerbungsfrist: XXX",
+        "it": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Bern , der 2022 eröffnet wurde und aus einem Team von 25 Mitarbeiter:innen besteht. Dein Bereich am Empfang/Kasse steht im Mittelpunkt unserer lokalen Strategie. Und nun zu deinem Job: Suchst du einen dynamischen Job, bei dem kein Tag dem anderen gleicht? Möchtest du deine Leidenschaft für den Sport teilen und jedem/jeder Kund:in, der/die den Store betritt, ein unvergessliches Erlebnis bieten? Du liebst Action, den Einsatz auf der Verkaufsfläche und Teamarbeit? Dann ist die Stelle als Sportberater:in im Verkauf genau das Richtige für dich. Warum?\n• Du bist mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du bist das Gesicht von Decathlon. Egal, ob du Anfänger:innen begrüsst oder Expert:innen berätst, du teilst deine Leidenschaft und baust eine Verbindung auf.\n• Du gestaltest den Handel von morgen aktiv mit: Du begnügst dich nicht damit, ein Produkt im Regal zu verkaufen. Du bietest ein nachhaltiges Omnichannel-Erlebnis an: digitale Bestellungen, Materialvermietung, Rückkauf von alten Produkten (Second Life)... Du gehst auf alle Bedürfnisse ein.\n• Du hast Eigenverantwortung und Einfluss: Du bist der/die Garant:in für deinen Sport! Du sorgst dafür, dass deine Abteilung ansprechend aussieht, verwaltest deine Bestände und organisierst deine Verkaufsaktionen. Deine Effizienz zeigt sich direkt in der Zufriedenheit deiner Kund:innen. Was du täglich machen wirst: Deine Aufgaben\n• Omnichannel-Beratung und -Verkauf: Du begrüsst deine Kundschaft wie Gäste. Du berätst sie, schliesst Verkäufe ab (physisch oder über unsere digitalen Tools), bietest unser Treueprogramm an und übernimmst das Kassieren.\n• Kommerzielle Dynamik / Merchandising: Du platzierst die Produkte gemäss den Jahreszeiten und Merchandising-Vorgaben, kümmerst dich um das \"Facing\", damit deine Abteilung immer tadellos ist, und hebst die Bestseller sowie die Neuheiten der Saison hervor.\n• Verfügbarkeit und Logistik: Du packst mit an! Von der Annahme der Lieferung bis zur Einräumung in die Regale stellst du die Richtigkeit deiner Bestände und die schnelle Verfügbarkeit deiner Produkte sicher. Du bereitest auch die Web-Bestellungen vor.\n• Kreislaufwirtschaft und Services: Du bist Botschafter:in unserer neuen Modelle: Du verwaltest den Rückkauf von Gebrauchtwaren und bewirbst unsere Mietlösungen, um die Lebensdauer unserer Produkte zu verlängern.\n• Punktuelle Einsätze: Je nach deinen Interessen und deiner Entwicklung kannst du Aufgaben als Ansprechpartner:in für ein bestimmtes Thema übernehmen, als Trainer:in für deine Kolleg:innen agieren oder sogar bei der Schichtleitung des Stores aushelfen. Dieser Job ist NICHTS für dich, wenn...\n• Du lieber den ganzen Tag in Ruhe hinter einem Bildschirm sitzt.\n• Du nicht gerne spontan auf andere zugehst.\n• Du denkst, dass Paletten auspacken, Regale einräumen und Waren bearbeiten \"nicht dein Problem\" sind.\n• Du nicht bereit bist, am Ende des Tages 10'000 Schritte auf deiner Uhr zu sehen.\n• Du feste, routinierte Arbeitszeiten suchst: Hier leben wir im Rhythmus des Sports und unsere Dienstpläne passen sich der Aktivität an.\n• Du samstags nicht arbeiten möchtest. Profil Was wir von dir erwarten:\n• Du verfügst über ausgezeichnete zwischenmenschliche Fähigkeiten. Die Kundenzufriedenheit ist dein Kompass.\n• Du bist mutig, neugierig und hast immer Lust, dazuzulernen.\n• Du bist organisiert, effizient und weisst, wie du in einem schnelllebigen Umfeld Prioritäten setzt.\n• Du bist eine sportbegeisterte und aktive Person: Das ist die DNA des Unternehmens!\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein echtes Plus. Was wir dir bieten:\n• Ein flexibler und sicherer Stundenlohnvertrag: Wie der Name schon sagt, wirst du nach Stunden bezahlt. Mit anderen Worten: Je mehr du arbeitest, desto höher ist dein Gehalt! Um dir Sicherheit zu geben, garantieren wir dir in jedem Fall ein monatliches Minimum (im Vertrag vereinbartes Pensum, das zwischen 20 % und 50 % variiert). In Spitzenzeiten können wir dir anbieten, zusätzliche Stunden zu leisten. Keine Panik bezüglich deiner Planung: Wir sagen dir immer mindestens 48 Stunden im Voraus Bescheid, und dies geschieht nur, wenn deine Verfügbarkeit es zulässt!\n• Stundenlohn: Der Lohn beträgt 25 CHF brutto pro Stunde. Hinzu kommen Entschädigungen für Feiertage, Ferien sowie der 13. Monatslohn (sofern du einen unbefristeten Stundenlohnvertrag hast). Jeweils am 15. des Monats wirst du auf Basis der im Vormonat geleisteten Stunden (zwischen dem 16. des Vormonats und dem 15. des laufenden Monats) bezahlt.\n• Mitarbeiteraktien : Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage, da der Wert der Aktie seit der Gründung von Decathlon vor 50 Jahren nie negativ war!\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität! Profitiere nach 1 Monat Betriebszugehörigkeit von 25 % Rabatt auf deine Decathlon-Einkäufe.\n• Weiterbildung: Du nimmst an Schulungen teil, um dein technisches Wissen über Produkte, deine Verkaufstechniken oder deine zwischenmenschliche Kommunikation zu verbessern. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns im Store? Du fängst als Verkäufer:in an? Du kannst dich zur Abteilungsleitung weiterentwickeln, als Operations Manager:in die Führung übernehmen und sogar Store Manager:in werden! Wir haben Dutzende Geschichten wie seine. Der Bewerbungsprozess: Wie lernen wir uns kennen?\n• Deine Bewerbung: Lebenslauf + Antworten auf den kurzen Fragebogen (kein Motivationsschreiben nötig!).\n• Das Assessment: Ein kurzer AssessFirst-Test, um dein Potenzial zu entdecken und uns dabei zu helfen, besser zu verstehen, wer du \"über deinen Lebenslauf hinaus\" bist.\n• Das Interview: Ein konkreter Austausch mit deinem/deiner zukünftigen Manager:in, um zu sehen, ob es \"matcht\". Praktische Infos:\n• Gewünschtes Startdatum: 01/02/2027\n• Bewerbungsfrist: XXX",
+        "en": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Bern , der 2022 eröffnet wurde und aus einem Team von 25 Mitarbeiter:innen besteht. Dein Bereich am Empfang/Kasse steht im Mittelpunkt unserer lokalen Strategie. Und nun zu deinem Job: Suchst du einen dynamischen Job, bei dem kein Tag dem anderen gleicht? Möchtest du deine Leidenschaft für den Sport teilen und jedem/jeder Kund:in, der/die den Store betritt, ein unvergessliches Erlebnis bieten? Du liebst Action, den Einsatz auf der Verkaufsfläche und Teamarbeit? Dann ist die Stelle als Sportberater:in im Verkauf genau das Richtige für dich. Warum?\n• Du bist mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du bist das Gesicht von Decathlon. Egal, ob du Anfänger:innen begrüsst oder Expert:innen berätst, du teilst deine Leidenschaft und baust eine Verbindung auf.\n• Du gestaltest den Handel von morgen aktiv mit: Du begnügst dich nicht damit, ein Produkt im Regal zu verkaufen. Du bietest ein nachhaltiges Omnichannel-Erlebnis an: digitale Bestellungen, Materialvermietung, Rückkauf von alten Produkten (Second Life)... Du gehst auf alle Bedürfnisse ein.\n• Du hast Eigenverantwortung und Einfluss: Du bist der/die Garant:in für deinen Sport! Du sorgst dafür, dass deine Abteilung ansprechend aussieht, verwaltest deine Bestände und organisierst deine Verkaufsaktionen. Deine Effizienz zeigt sich direkt in der Zufriedenheit deiner Kund:innen. Was du täglich machen wirst: Deine Aufgaben\n• Omnichannel-Beratung und -Verkauf: Du begrüsst deine Kundschaft wie Gäste. Du berätst sie, schliesst Verkäufe ab (physisch oder über unsere digitalen Tools), bietest unser Treueprogramm an und übernimmst das Kassieren.\n• Kommerzielle Dynamik / Merchandising: Du platzierst die Produkte gemäss den Jahreszeiten und Merchandising-Vorgaben, kümmerst dich um das \"Facing\", damit deine Abteilung immer tadellos ist, und hebst die Bestseller sowie die Neuheiten der Saison hervor.\n• Verfügbarkeit und Logistik: Du packst mit an! Von der Annahme der Lieferung bis zur Einräumung in die Regale stellst du die Richtigkeit deiner Bestände und die schnelle Verfügbarkeit deiner Produkte sicher. Du bereitest auch die Web-Bestellungen vor.\n• Kreislaufwirtschaft und Services: Du bist Botschafter:in unserer neuen Modelle: Du verwaltest den Rückkauf von Gebrauchtwaren und bewirbst unsere Mietlösungen, um die Lebensdauer unserer Produkte zu verlängern.\n• Punktuelle Einsätze: Je nach deinen Interessen und deiner Entwicklung kannst du Aufgaben als Ansprechpartner:in für ein bestimmtes Thema übernehmen, als Trainer:in für deine Kolleg:innen agieren oder sogar bei der Schichtleitung des Stores aushelfen. Dieser Job ist NICHTS für dich, wenn...\n• Du lieber den ganzen Tag in Ruhe hinter einem Bildschirm sitzt.\n• Du nicht gerne spontan auf andere zugehst.\n• Du denkst, dass Paletten auspacken, Regale einräumen und Waren bearbeiten \"nicht dein Problem\" sind.\n• Du nicht bereit bist, am Ende des Tages 10'000 Schritte auf deiner Uhr zu sehen.\n• Du feste, routinierte Arbeitszeiten suchst: Hier leben wir im Rhythmus des Sports und unsere Dienstpläne passen sich der Aktivität an.\n• Du samstags nicht arbeiten möchtest. Profil Was wir von dir erwarten:\n• Du verfügst über ausgezeichnete zwischenmenschliche Fähigkeiten. Die Kundenzufriedenheit ist dein Kompass.\n• Du bist mutig, neugierig und hast immer Lust, dazuzulernen.\n• Du bist organisiert, effizient und weisst, wie du in einem schnelllebigen Umfeld Prioritäten setzt.\n• Du bist eine sportbegeisterte und aktive Person: Das ist die DNA des Unternehmens!\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein echtes Plus. Was wir dir bieten:\n• Ein flexibler und sicherer Stundenlohnvertrag: Wie der Name schon sagt, wirst du nach Stunden bezahlt. Mit anderen Worten: Je mehr du arbeitest, desto höher ist dein Gehalt! Um dir Sicherheit zu geben, garantieren wir dir in jedem Fall ein monatliches Minimum (im Vertrag vereinbartes Pensum, das zwischen 20 % und 50 % variiert). In Spitzenzeiten können wir dir anbieten, zusätzliche Stunden zu leisten. Keine Panik bezüglich deiner Planung: Wir sagen dir immer mindestens 48 Stunden im Voraus Bescheid, und dies geschieht nur, wenn deine Verfügbarkeit es zulässt!\n• Stundenlohn: Der Lohn beträgt 25 CHF brutto pro Stunde. Hinzu kommen Entschädigungen für Feiertage, Ferien sowie der 13. Monatslohn (sofern du einen unbefristeten Stundenlohnvertrag hast). Jeweils am 15. des Monats wirst du auf Basis der im Vormonat geleisteten Stunden (zwischen dem 16. des Vormonats und dem 15. des laufenden Monats) bezahlt.\n• Mitarbeiteraktien : Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage, da der Wert der Aktie seit der Gründung von Decathlon vor 50 Jahren nie negativ war!\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität! Profitiere nach 1 Monat Betriebszugehörigkeit von 25 % Rabatt auf deine Decathlon-Einkäufe.\n• Weiterbildung: Du nimmst an Schulungen teil, um dein technisches Wissen über Produkte, deine Verkaufstechniken oder deine zwischenmenschliche Kommunikation zu verbessern. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns im Store? Du fängst als Verkäufer:in an? Du kannst dich zur Abteilungsleitung weiterentwickeln, als Operations Manager:in die Führung übernehmen und sogar Store Manager:in werden! Wir haben Dutzende Geschichten wie seine. Der Bewerbungsprozess: Wie lernen wir uns kennen?\n• Deine Bewerbung: Lebenslauf + Antworten auf den kurzen Fragebogen (kein Motivationsschreiben nötig!).\n• Das Assessment: Ein kurzer AssessFirst-Test, um dein Potenzial zu entdecken und uns dabei zu helfen, besser zu verstehen, wer du \"über deinen Lebenslauf hinaus\" bist.\n• Das Interview: Ein konkreter Austausch mit deinem/deiner zukünftigen Manager:in, um zu sehen, ob es \"matcht\". Praktische Infos:\n• Gewünschtes Startdatum: 01/02/2027\n• Bewerbungsfrist: XXX",
+        "fr": "Mission Dein zukünftiges Spielfeld Du wirst Teil des Stores in Bern , der 2022 eröffnet wurde und aus einem Team von 25 Mitarbeiter:innen besteht. Dein Bereich am Empfang/Kasse steht im Mittelpunkt unserer lokalen Strategie. Und nun zu deinem Job: Suchst du einen dynamischen Job, bei dem kein Tag dem anderen gleicht? Möchtest du deine Leidenschaft für den Sport teilen und jedem/jeder Kund:in, der/die den Store betritt, ein unvergessliches Erlebnis bieten? Du liebst Action, den Einsatz auf der Verkaufsfläche und Teamarbeit? Dann ist die Stelle als Sportberater:in im Verkauf genau das Richtige für dich. Warum?\n• Du bist mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du bist das Gesicht von Decathlon. Egal, ob du Anfänger:innen begrüsst oder Expert:innen berätst, du teilst deine Leidenschaft und baust eine Verbindung auf.\n• Du gestaltest den Handel von morgen aktiv mit: Du begnügst dich nicht damit, ein Produkt im Regal zu verkaufen. Du bietest ein nachhaltiges Omnichannel-Erlebnis an: digitale Bestellungen, Materialvermietung, Rückkauf von alten Produkten (Second Life)... Du gehst auf alle Bedürfnisse ein.\n• Du hast Eigenverantwortung und Einfluss: Du bist der/die Garant:in für deinen Sport! Du sorgst dafür, dass deine Abteilung ansprechend aussieht, verwaltest deine Bestände und organisierst deine Verkaufsaktionen. Deine Effizienz zeigt sich direkt in der Zufriedenheit deiner Kund:innen. Was du täglich machen wirst: Deine Aufgaben\n• Omnichannel-Beratung und -Verkauf: Du begrüsst deine Kundschaft wie Gäste. Du berätst sie, schliesst Verkäufe ab (physisch oder über unsere digitalen Tools), bietest unser Treueprogramm an und übernimmst das Kassieren.\n• Kommerzielle Dynamik / Merchandising: Du platzierst die Produkte gemäss den Jahreszeiten und Merchandising-Vorgaben, kümmerst dich um das \"Facing\", damit deine Abteilung immer tadellos ist, und hebst die Bestseller sowie die Neuheiten der Saison hervor.\n• Verfügbarkeit und Logistik: Du packst mit an! Von der Annahme der Lieferung bis zur Einräumung in die Regale stellst du die Richtigkeit deiner Bestände und die schnelle Verfügbarkeit deiner Produkte sicher. Du bereitest auch die Web-Bestellungen vor.\n• Kreislaufwirtschaft und Services: Du bist Botschafter:in unserer neuen Modelle: Du verwaltest den Rückkauf von Gebrauchtwaren und bewirbst unsere Mietlösungen, um die Lebensdauer unserer Produkte zu verlängern.\n• Punktuelle Einsätze: Je nach deinen Interessen und deiner Entwicklung kannst du Aufgaben als Ansprechpartner:in für ein bestimmtes Thema übernehmen, als Trainer:in für deine Kolleg:innen agieren oder sogar bei der Schichtleitung des Stores aushelfen. Dieser Job ist NICHTS für dich, wenn...\n• Du lieber den ganzen Tag in Ruhe hinter einem Bildschirm sitzt.\n• Du nicht gerne spontan auf andere zugehst.\n• Du denkst, dass Paletten auspacken, Regale einräumen und Waren bearbeiten \"nicht dein Problem\" sind.\n• Du nicht bereit bist, am Ende des Tages 10'000 Schritte auf deiner Uhr zu sehen.\n• Du feste, routinierte Arbeitszeiten suchst: Hier leben wir im Rhythmus des Sports und unsere Dienstpläne passen sich der Aktivität an.\n• Du samstags nicht arbeiten möchtest. Profil Was wir von dir erwarten:\n• Du verfügst über ausgezeichnete zwischenmenschliche Fähigkeiten. Die Kundenzufriedenheit ist dein Kompass.\n• Du bist mutig, neugierig und hast immer Lust, dazuzulernen.\n• Du bist organisiert, effizient und weisst, wie du in einem schnelllebigen Umfeld Prioritäten setzt.\n• Du bist eine sportbegeisterte und aktive Person: Das ist die DNA des Unternehmens!\n• Du beherrschst Deutsch perfekt. Gute Englisch-/Französischkenntnisse sind ein echtes Plus. Was wir dir bieten:\n• Ein flexibler und sicherer Stundenlohnvertrag: Wie der Name schon sagt, wirst du nach Stunden bezahlt. Mit anderen Worten: Je mehr du arbeitest, desto höher ist dein Gehalt! Um dir Sicherheit zu geben, garantieren wir dir in jedem Fall ein monatliches Minimum (im Vertrag vereinbartes Pensum, das zwischen 20 % und 50 % variiert). In Spitzenzeiten können wir dir anbieten, zusätzliche Stunden zu leisten. Keine Panik bezüglich deiner Planung: Wir sagen dir immer mindestens 48 Stunden im Voraus Bescheid, und dies geschieht nur, wenn deine Verfügbarkeit es zulässt!\n• Stundenlohn: Der Lohn beträgt 25 CHF brutto pro Stunde. Hinzu kommen Entschädigungen für Feiertage, Ferien sowie der 13. Monatslohn (sofern du einen unbefristeten Stundenlohnvertrag hast). Jeweils am 15. des Monats wirst du auf Basis der im Vormonat geleisteten Stunden (zwischen dem 16. des Vormonats und dem 15. des laufenden Monats) bezahlt.\n• Mitarbeiteraktien : Einmal im Jahr kannst du Aktionär:in des Unternehmens werden. Das ist eine hervorragende Anlage, da der Wert der Aktie seit der Gründung von Decathlon vor 50 Jahren nie negativ war!\n• Leidenschaft für den Sport: Wir unterstützen deine sportliche Aktivität! Profitiere nach 1 Monat Betriebszugehörigkeit von 25 % Rabatt auf deine Decathlon-Einkäufe.\n• Weiterbildung: Du nimmst an Schulungen teil, um dein technisches Wissen über Produkte, deine Verkaufstechniken oder deine zwischenmenschliche Kommunikation zu verbessern. Deine Karriere: Bei uns ist Weiterentwicklung kein Mythos Du startest bei uns im Store? Du fängst als Verkäufer:in an? Du kannst dich zur Abteilungsleitung weiterentwickeln, als Operations Manager:in die Führung übernehmen und sogar Store Manager:in werden! Wir haben Dutzende Geschichten wie seine. Der Bewerbungsprozess: Wie lernen wir uns kennen?\n• Deine Bewerbung: Lebenslauf + Antworten auf den kurzen Fragebogen (kein Motivationsschreiben nötig!).\n• Das Assessment: Ein kurzer AssessFirst-Test, um dein Potenzial zu entdecken und uns dabei zu helfen, besser zu verstehen, wer du \"über deinen Lebenslauf hinaus\" bist.\n• Das Interview: Ein konkreter Austausch mit deinem/deiner zukünftigen Manager:in, um zu sehen, ob es \"matcht\". Praktische Infos:\n• Gewünschtes Startdatum: 01/02/2027\n• Bewerbungsfrist: XXX"
+      },
+      "location": "Urtenen-Schönbühl",
+      "canton": "BE",
+      "url": "https://joinus.decathlon.ch/fr_CH/annonce/4677393-kasseempfang-decathlon-bern-shoppyland-mwd-stundenlohnvertrag-3321-urtenen-schonbuhl",
+      "source": "Decathlon Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-30T22:57:48.624Z",
+      "addressLocality": "Urtenen-Schönbühl",
+      "postalCode": "3322",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "sales",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "retail",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-03",
+      "postedDate": "2026-11-03",
+      "postingDateSource": "reported",
+      "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4677393-kasseempfang-decathlon-bern-shoppyland-mwd-stundenlohnvertrag-3321-urtenen-schonbuhl",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Urtenen-Schönbühl",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T22:57:48.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:07:53.262Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
-        ],
-        "en": [
-          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
-        ],
-        "de": [
-          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
-        ]
-      }
+      "firstSeenAt": "2026-11-03T21:57:04.605Z"
     }
   ]
 }
