@@ -1,7 +1,7 @@
 {
   "key": "suva",
   "label": "Suva",
-  "generatedAt": "2026-12-30T11:06:59.471Z",
+  "generatedAt": "2026-12-30T22:46:50.581Z",
   "total": 11,
   "discovered": null,
   "parsed": 11,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 11,
-  "durationMs": 21141,
-  "avgDurationMs": 21141,
+  "durationMs": 19360,
+  "avgDurationMs": 19360,
   "durationHistory": [
-    21141
+    19360
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Bauingenieurin-Baumeisterin-80%C2%A0-%C2%A0100%C2%A0-LU-6004/1383023233/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:46.954Z",
+      "crawledAt": "2026-12-30T22:46:38.377Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -63,7 +63,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:46.954Z",
+      "validThrough": "2027-01-29T22:46:38.377Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://jobs.suva.ch/job/Bern-Spezialistin-F%C3%BChrungs-und-Projektunterst%C3%BCtzung-50-%28befristet-bis-30_6_2029%29-BE-3008/1465753733/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:45.915Z",
+      "crawledAt": "2026-12-30T22:46:37.704Z",
       "addressLocality": "Bern, Bern 3008 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -110,7 +110,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern, Bern 3008 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:06:45.915Z",
+      "validThrough": "2027-03-15T22:46:37.704Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://jobs.suva.ch/job/St_-Gallen-Fach%C3%A4rztin-Facharzt-Psychiatrie-%28alle-Geschlechter%29-80-100-SG-9000/1452152033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:45.171Z",
+      "crawledAt": "2026-12-30T22:46:37.025Z",
       "addressLocality": "San Gallo",
       "addressCountry": "CH",
       "country": "CH",
@@ -157,7 +157,7 @@
       "addressRegion": "SG",
       "streetAddress": "San Gallo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:45.171Z",
+      "validThrough": "2027-01-29T22:46:37.025Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -179,7 +179,7 @@
       "url": "https://jobs.suva.ch/job/Lausanne-Psychiatre-80-100-VD-1003/1456320033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:06:44.306Z",
+      "crawledAt": "2026-12-30T22:46:36.313Z",
       "addressLocality": "Vaud",
       "addressCountry": "CH",
       "country": "CH",
@@ -204,7 +204,7 @@
       "addressRegion": "VD",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:06:44.306Z",
+      "validThrough": "2027-02-09T22:46:36.313Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -226,7 +226,7 @@
       "url": "https://jobs.suva.ch/job/Z%C3%BCrich-Versicherungsmedizinerin-80-100-ZH-8002/1451170833/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:43.540Z",
+      "crawledAt": "2026-12-30T22:46:35.642Z",
       "addressLocality": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -251,7 +251,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:43.540Z",
+      "validThrough": "2027-01-29T22:46:35.642Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -273,7 +273,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-HR-Application-Manager-SAP-SuccessFactors-80-100-LU-6004/1466415033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:42.756Z",
+      "crawledAt": "2026-12-30T22:46:34.957Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -298,7 +298,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:06:42.756Z",
+      "validThrough": "2027-03-18T22:46:34.957Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -320,7 +320,7 @@
       "url": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:06:41.958Z",
+      "crawledAt": "2026-12-30T22:46:34.224Z",
       "addressLocality": "Friburgo",
       "addressCountry": "CH",
       "country": "CH",
@@ -345,7 +345,7 @@
       "addressRegion": "FR",
       "streetAddress": "Friburgo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T11:06:41.958Z",
+      "validThrough": "2027-03-21T22:46:34.224Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -367,7 +367,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Ausbildungsleiterin-80-100-LU-6004/1468976333/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:41.004Z",
+      "crawledAt": "2026-12-30T22:46:33.507Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -392,7 +392,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T11:06:41.004Z",
+      "validThrough": "2027-03-28T22:46:33.507Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -414,7 +414,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-System-Engineer-Linux-%28all-genders%29-80-100-LU-6004/1444401933/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:40.197Z",
+      "crawledAt": "2026-12-30T22:46:32.782Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -439,7 +439,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:40.197Z",
+      "validThrough": "2027-01-29T22:46:32.782Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -461,7 +461,7 @@
       "url": "https://jobs.suva.ch/job/Bern-Spezialistin-Fallf%C3%BChrung-80-100-BE-3008/1463510933/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:39.342Z",
+      "crawledAt": "2026-12-30T22:46:32.025Z",
       "addressLocality": "Bern, Bern 3008 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -486,7 +486,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern, Bern 3008 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:39.342Z",
+      "validThrough": "2027-01-29T22:46:32.025Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -508,7 +508,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Versicherungsmedizinerin-80-LU-6004/1455450133/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:38.571Z",
+      "crawledAt": "2026-12-30T22:46:31.270Z",
       "addressLocality": "Bern, Bern 3008 Schweiz Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -533,7 +533,7 @@
       "addressRegion": "LU",
       "streetAddress": "Bern, Bern 3008 Schweiz Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T11:06:38.571Z",
+      "validThrough": "2027-02-07T22:46:31.270Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -544,5 +544,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }

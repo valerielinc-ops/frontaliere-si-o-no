@@ -30,7 +30,7 @@
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/full_stack_developer.pdf"
   ],
   "notes": "Dedicated LWPHR crawler parses the open positions accordion and extracts descriptions directly from the linked PDF files.",
-  "updatedAt": "2026-12-30T11:10:44.331Z",
+  "updatedAt": "2026-12-30T22:50:05.923Z",
   "seedMetaByUrl": {
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/senior_system_engineer.pdf": {
       "canton": "",
@@ -104,7 +104,8 @@
       "postingDateSource": "unknown"
     },
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/segretaria_legale_.pdf": {
-      "canton": "",
+      "location": "Lugano",
+      "canton": "TI",
       "company": "LWP Ledermann Wieting & Partners",
       "datePosted": "",
       "postedDate": "",
@@ -126,7 +127,8 @@
       "postingDateSource": "unknown"
     },
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/consulente_patrimoniale_senior.pdf": {
-      "canton": "",
+      "location": "Lugano",
+      "canton": "TI",
       "company": "LWP Ledermann Wieting & Partners",
       "datePosted": "",
       "postedDate": "",
@@ -140,21 +142,24 @@
       "postingDateSource": "unknown"
     },
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/senior_private_banker_.pdf": {
-      "canton": "",
+      "location": "Lugano",
+      "canton": "TI",
       "company": "LWP Ledermann Wieting & Partners",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown"
     },
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/specialista_contabile_.pdf": {
-      "canton": "",
+      "location": "Lugano",
+      "canton": "TI",
       "company": "LWP Ledermann Wieting & Partners",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown"
     },
     "https://www.lwphr.ch/uploads/1/4/6/5/146598773/consulente_vendita__lamal.pdf": {
-      "canton": "",
+      "location": "Lugano",
+      "canton": "TI",
       "company": "LWP Ledermann Wieting & Partners",
       "datePosted": "",
       "postedDate": "",
