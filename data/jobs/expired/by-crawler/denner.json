@@ -169,7 +169,8 @@
       "vendeur-vendeuse-denner-959e945b",
       "vendeur-vendeuse-denner-3-676ecd4d",
       "vendeur-vendeuse-denner-2-aa954b16",
-      "vendeur-vendeuse-denner-47c3d3a9"
+      "vendeur-vendeuse-denner-47c3d3a9",
+      "vendeur-vendeuse-denner-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -693,7 +694,6 @@
       "verkaufer-in-denner-10-f3c4d3cb",
       "verkaufer-in-denner-4-00e4aae9",
       "seller-denner-ag-ruti-zh-e78e0eae",
-      "verkaufer-in-denner-chur",
       "verkaufer-in-denner-fullinsdorf-aaba3e57",
       "verkaufer-in-denner-baar-4b0955e5",
       "verkaufer-in-denner-luzern-78f72766",
@@ -1054,7 +1054,25 @@
       "vendeur-denner-landquart-5c3a7bdd",
       "vendeur-denner-unterageri-ac7373de",
       "vendeur-euse-denner-zug-589d20-4610128e",
-      "vendeur-euse-denner-richterswil-ce8eb0a9"
+      "vendeur-euse-denner-richterswil-ce8eb0a9",
+      "verkaufer-in-denner-chur",
+      "verkaufer-in-denner",
+      "verkaufer-in-denner-k5mgo5",
+      "venditore-venditrice-denner-worb-675a07",
+      "verkaufer-in-denner-worb-6645324129",
+      "salesperson-denner-st-gallen",
+      "addetto-a-alle-vendite-denner-dubendorf",
+      "verkaufer-in-denner-wetzikon-341f2f0cf7",
+      "verkaufer-in-denner-kreuzlingen-804d07b631",
+      "verkaufer-in-denner-kreuzlingen-08690c340d",
+      "shop-assistant-denner-winterthur",
+      "vendeur-denner-winterthur",
+      "venditore-trice-denner-worb",
+      "shop-assistant-denner-winterthur-5960ee0c",
+      "salesperson-denner-worb-675a07",
+      "vendeur-denner-winterthur-02a09629",
+      "vendeur-euse-denner-worb-675a07",
+      "verkaufer-in-denner-chur-3d15489f"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1433,7 +1451,7 @@
         "verkaufer-in-denner-ag-winterthur",
         "seller-denner-winterthur",
         "venditore-denner-ag-chur-2511ee",
-        "verkaufer-in-denner-chur",
+        "verkaufer-in-denner-chur-3d15489f",
         "verkaufer-in-denner-6qzxem",
         "venditore-denner-ag-visp",
         "seller-denner-ag-visp",
@@ -1500,7 +1518,8 @@
         "verkaufer-in-denner-kreuzlingen-804d07b631",
         "verkaufer-in-denner-kreuzlingen-08690c340d",
         "shop-assistant-denner-winterthur",
-        "vendeur-denner-winterthur"
+        "vendeur-denner-winterthur",
+        "verkaufer-in-denner-chur"
       ],
       "en": [
         "verkaufer-in-denner-5ef873bd",
@@ -3013,7 +3032,6 @@
         "verkaufer-in-denner-ag-winterthur": "ZH",
         "seller-denner-winterthur": "ZH",
         "venditore-denner-ag-chur-2511ee": "GR",
-        "verkaufer-in-denner-chur": "GR",
         "verkaufer-in-denner-6qzxem": "GR",
         "venditore-denner-ag-visp": "GR",
         "seller-denner-ag-visp": "GR",
@@ -3083,7 +3101,8 @@
         "addetto-a-alle-vendite-denner-richterswil-28ec9a72": "ZH",
         "venditore-venditrice-denner-worb-675a07": "BE",
         "verkaufer-in-denner-worb-6645324129": "BE",
-        "salesperson-denner-st-gallen": "SG"
+        "salesperson-denner-st-gallen": "SG",
+        "verkaufer-in-denner-chur-3d15489f": "GR"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -4259,7 +4278,37 @@
       "stv-filialleiter-in-denner-einsiedeln",
       "vice-direttore-di-filiale-in-formazione-denner-ag-oensingen",
       "stv-branch-manager-in-denner-einsiedeln",
-      "gestore-ramo-denner-einsiedeln"
+      "gestore-ramo-denner-einsiedeln",
+      "stv-branch-manager-in-denner-ag-schaffhausen",
+      "stv-filialleiter-in-denner-cham",
+      "stv-filialleiter-in-denner-luzern-7ltn3x",
+      "stv-filialleiter-in-denner-emmenbrucke",
+      "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
+      "stv-filialleiter-in-denner-ag-basel-0fjqw6",
+      "stv-filialleiter-in-denner-ag-luzern-81vwm4",
+      "stv-filialleiter-in-denner-ag-wadenswil-wvfsx2",
+      "directeur-de-succursale-stv-in-denner-ag-schaffhausen",
+      "directeur-de-succursale-stv-denner-ag-richterswil",
+      "directeur-de-succursale-stv-denner-ag-basel",
+      "directeur-de-succursale-stv-in-denner-ag-luzern",
+      "directeur-de-succursale-stv-in-denner-ag-zurich",
+      "directeur-de-succursale-stv-denner-ag-wadenswil",
+      "directeur-trice-adjoint-e-de-succursale-denner-luzern",
+      "directeur-de-succursale-stv-denner-ag-rothenburg",
+      "deputy-branch-manager-denner-scuol",
+      "stv-filialleiter-in-denner-embrach",
+      "responsable-adjoint-e-de-filiale-denner-amriswil",
+      "vice-direttoredifiliale-denner-luzern",
+      "stv-filialleiter-in-denner-2",
+      "stv-filialleiter-in-denner-7ltn3x",
+      "stv-filialleiter-in-denner-ag-zurich-z8lf10",
+      "stv-filialleiter-in-denner-dd2ywz",
+      "stv-filialleiter-in-denner-3",
+      "stv-filialleiter-in-denner",
+      "stv-filialleiter-in-denner-scuol",
+      "stv-branch-manager-in-denner-ag-rothenburg",
+      "assistent-in-filialleitung-denner-a2cbyx",
+      "responsable-adjoint-e-de-filiale-denner-amriswil-2465e51f"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7769,7 +7818,9 @@
       "assistant-e-de-la-direction-de-filiale-denner-buchs-ag",
       "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a",
       "assistant-e-de-direction-de-succursale-denner-baar",
-      "assistant-e-de-direction-de-succursale-denner-baar-c4545339"
+      "assistant-e-de-direction-de-succursale-denner-baar-c4545339",
+      "assistent-in-filialleitung-denner-weinfelden",
+      "assistent-in-filialleitung-denner-pao8ac"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9301,7 +9352,12 @@
       "seller-denner-ag-wetzikon-e6382f",
       "vendeur-denner-ag-wetzikon-e6382f",
       "venditore-denner-ag-ruti-zh",
-      "venditore-denner-ag-ruti-zh-9426ef26"
+      "venditore-denner-ag-ruti-zh-9426ef26",
+      "addetto-a-alle-vendite-denner-frauenfeld",
+      "verkaufer-in-denner-13",
+      "verkaufer-in-denner-12",
+      "salesperson-denner-frauenfeld",
+      "vendeur-euse-denner-frauenfeld"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -10154,7 +10210,13 @@
       "assistent-in-filialleitung-denner-cd4318ce",
       "assistent-in-filialleitung-denner-c7f5db34",
       "assistent-in-filialleitung-denner-cf8a46cf",
-      "assistent-in-filialleitung-denner-d9ad27ef"
+      "assistent-in-filialleitung-denner-d9ad27ef",
+      "assistant-branch-manager-denner-schiers",
+      "assistente-nella-direzione-della-filiale-denner-landquart",
+      "assistent-in-filialleitung-denner-3",
+      "assistent-in-filialleitung-denner-e966176e",
+      "assistant-branch-manager-denner-landquart",
+      "assistant-e-de-direction-de-succursale-denner-landquart"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -12792,11 +12854,11 @@
       "salesperson-denner-zumikon",
       "seller-denner-ag-zumikon",
       "verkaufer-in-denner-6",
-      "verkaufer-in-denner-5",
-      "verkaufer-in-denner-4",
       "verkaufer-in-denner-20",
       "verkaufer-in-denner-zumikon",
       "vendeur-denner-ag-zumikon",
+      "verkaufer-in-denner-5",
+      "verkaufer-in-denner-4",
       "verkaufer-in-denner-2"
     ],
     "previousSlugsByLocale": {
@@ -13194,15 +13256,15 @@
         "verkaufer-in-denner-biel-bienne",
         "verkaufer-in-denner-4-e3b9f091",
         "verkaufer-in-denner-zumikon-60257105",
-        "verkaufer-in-denner-2",
         "verkaufer-in-denner-zumikon-f0c353a7cc",
         "verkaufer-in-denner-6",
         "verkaufer-in-denner-20",
         "salesperson-denner-zumikon",
         "seller-denner-ag-zumikon",
+        "verkaufer-in-denner-zumikon",
+        "verkaufer-in-denner-2",
         "verkaufer-in-denner-5",
-        "verkaufer-in-denner-4",
-        "verkaufer-in-denner-zumikon"
+        "verkaufer-in-denner-4"
       ],
       "de": [
         "verkaufer-in-denner-biel-bienne-hscp0z",
@@ -13312,16 +13374,16 @@
         "vendeur-denner-ag-zumikon",
         "verkaufer-in-denner-4-e3b9f091",
         "verkaufer-in-denner-zumikon-60257105",
-        "verkaufer-in-denner-2",
         "verkaufer-in-denner-zumikon-f0c353a7cc",
         "salesperson-denner-zumikon",
         "seller-denner-ag-zumikon",
         "verkaufer-in-denner-4ccea9f5",
         "verkaufer-in-denner-6",
         "verkaufer-in-denner-20",
+        "verkaufer-in-denner-zumikon",
+        "verkaufer-in-denner-2",
         "verkaufer-in-denner-5",
-        "verkaufer-in-denner-4",
-        "verkaufer-in-denner-zumikon"
+        "verkaufer-in-denner-4"
       ],
       "fr": [
         "verkaufer-in-denner-biel-bienne-be3953b6",
@@ -13449,16 +13511,16 @@
         "verkaufer-in-denner-4-e3b9f091",
         "vendeur-denner-ag-zumikon-a4a5121f",
         "verkaufer-in-denner-zumikon-60257105",
-        "verkaufer-in-denner-2",
         "verkaufer-in-denner-zumikon-f0c353a7cc",
         "salesperson-denner-zumikon",
         "seller-denner-ag-zumikon",
         "verkaufer-in-denner-6",
         "verkaufer-in-denner-20",
-        "verkaufer-in-denner-5",
-        "verkaufer-in-denner-4",
         "vendeur-denner-ag-zumikon",
-        "verkaufer-in-denner-zumikon"
+        "verkaufer-in-denner-zumikon",
+        "verkaufer-in-denner-2",
+        "verkaufer-in-denner-5",
+        "verkaufer-in-denner-4"
       ]
     },
     "postalCode": "2502",
@@ -14233,7 +14295,6 @@
         "verkaufer-in-denner-4-a9c4397a": "BE",
         "verkaufer-in-denner-zumikon-456ed750": "BE",
         "vendeur-denner-ag-zumikon": "BE",
-        "verkaufer-in-denner-2": "BE",
         "commesso-a-denner-zumikon-574f20ba39": "BE",
         "verkaufer-in-denner-zumikon-f0c353a7cc": "BE",
         "verkaufer-in-denner-6-216d1345": "BE",
@@ -14349,7 +14410,6 @@
         "verkaufer-in-denner-4-a9c4397a": "BE",
         "verkaufer-in-denner-zumikon-456ed750": "BE",
         "vendeur-denner-ag-zumikon": "BE",
-        "verkaufer-in-denner-2": "BE",
         "commesso-a-denner-zumikon-574f20ba39": "BE",
         "verkaufer-in-denner-zumikon-f0c353a7cc": "BE",
         "salesperson-denner-zumikon": "BE",
@@ -14484,7 +14544,6 @@
         "verkaufer-in-denner-4-a9c4397a": "BE",
         "vendeur-denner-ag-zumikon-e034ddd3": "BE",
         "verkaufer-in-denner-zumikon-456ed750": "BE",
-        "verkaufer-in-denner-2": "BE",
         "commesso-a-denner-zumikon-574f20ba39": "BE",
         "verkaufer-in-denner-zumikon-f0c353a7cc": "BE",
         "salesperson-denner-zumikon": "BE",
@@ -15699,7 +15758,14 @@
       "verkaufer-in-denner-d0aa8bcd",
       "verkaufer-in-denner-ag-basel-j9jhrv",
       "verkaufer-in-denner-19",
-      "verkaufer-in-denner-basel"
+      "verkaufer-in-denner-basel",
+      "shop-assistant-denner-basel",
+      "seller-denner-ag-basel-66c0e2",
+      "vendeur-denner-ag-basel-66c0e2",
+      "seller-denner-ag-basel-25bcd4",
+      "vendeur-denner-ag-basel-25bcd4",
+      "seller-denner-ag-basel-129873",
+      "vendeur-denner-ag-basel"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -24315,7 +24381,9 @@
       "filialleiter-in-denner-ag-ilanz",
       "gestionnaire-de-magasin-denner-ag-ilanz",
       "adjoint-e-d-agence-denner-ilanz",
-      "responsable-de-filiale-denner-bern"
+      "responsable-de-filiale-denner-bern",
+      "filialleiter-in-denner-bd8229f3",
+      "responsabile-di-filiale-denner-buchs-sg"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -35475,7 +35543,8 @@
       "verkaufer-in-denner-8-c64582cd",
       "verkaufer-in-denner-4-12da8c14",
       "verkaufer-in-denner-14",
-      "verkaufer-in-denner-12"
+      "verkaufer-in-denner-12",
+      "verkaufer-in-denner-7"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -64163,7 +64232,8 @@
       "responsabile-negozio-denner-ag-sursee",
       "store-manager-denner-ag-sursee",
       "filialleiter-in-denner-ag-sursee",
-      "gestionnaire-de-magasin-denner-ag-sursee"
+      "gestionnaire-de-magasin-denner-ag-sursee",
+      "stv-filialleiter-in-denner-5"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -74985,7 +75055,8 @@
       "vendeur-vendeuse-denner-7d5a1e97",
       "vendeur-vendeuse-denner-2-0e8af002",
       "vendeur-vendeuse-denner-2-aa954b16",
-      "vendeur-vendeuse-denner-959e945b"
+      "vendeur-vendeuse-denner-959e945b",
+      "vendeur-vendeuse-denner-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -75528,7 +75599,8 @@
       "stv-filialleiter-in-denner-e0e9f741",
       "stv-filialleiter-in-denner-f737d6b0",
       "stv-filialleiter-in-denner-347a986e",
-      "stv-filialleiter-in-denner-ba0c2f5c"
+      "stv-filialleiter-in-denner-ba0c2f5c",
+      "deputy-branch-manager-denner-amriswil"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -77855,7 +77927,9 @@
       "assistent-in-filialleitung-denner-13",
       "assistent-in-filialleitung-denner-i9fhcw",
       "assistent-in-filialleitung-denner-gossau-zh",
-      "assistent-in-filialleitung-denner-15"
+      "assistent-in-filialleitung-denner-15",
+      "assistant-branch-manager-denner-zug",
+      "assistant-e-de-direction-de-succursale-denner-zug"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -97945,7 +98019,9 @@
       "seller-seller-denner-lausanne",
       "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
       "seller-seller-denner-chavannes-pres-renens-5bf24bf3",
-      "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c"
+      "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c",
+      "seller-seller-denner-chavannes-pres-renens",
+      "verkaufer-verkaufer-denner-chavannes-pres-renens"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -171163,7 +171239,8 @@
       "verkaufer-in-im-stundenlohn-denner-32",
       "verkaufer-in-im-stundenlohn-denner-gretzenbach-b704d375",
       "verkaufer-in-im-stundenlohn-denner-ag-frutigen",
-      "verkaufer-in-im-stundenlohn-denner-dgsjiy"
+      "verkaufer-in-im-stundenlohn-denner-dgsjiy",
+      "verkaufer-in-im-stundenlohn-denner-gretzenbach"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -174684,7 +174761,8 @@
       "verkaufer-in-denner-kappel-am-albis-7d9d2602",
       "verkaufer-in-denner-kappel-am-albis",
       "verkaufer-in-denner-winterthur",
-      "verkaufer-in-denner-interlaken"
+      "verkaufer-in-denner-interlaken",
+      "verkaufer-in-denner-luzern-2b89992b"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -206776,7 +206854,8 @@
       "verkaufer-in-im-stundenlohn-denner-rossruti-753a5fa3",
       "verkaufer-in-im-stundenlohn-denner-15-61854293",
       "verkaufer-in-denner-burgdorf",
-      "verkaufer-in-im-stundenlohn-denner-30"
+      "verkaufer-in-im-stundenlohn-denner-30",
+      "verkaufer-in-im-stundenlohn-denner-11"
     ],
     "previousSlugsByLocale": {
       "it": [

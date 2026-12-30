@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-29T22:22:39.450Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T10:27:14.838Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "hopital-du-valais-0e0fba549d45",
@@ -47,7 +47,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/022404fb83d9c39417a39d20ceaad393/ATSANN0004721/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:24.203Z",
+      "crawledAt": "2026-12-30T10:27:00.347Z",
       "_hvsMeta": {
         "number": "ATSANN0004721",
         "sysId": "022404fb83d9c39417a39d20ceaad393",
@@ -88,7 +88,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:24.203Z",
+      "validThrough": "2027-01-29T10:27:00.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4efe0cbb87918f54dbd6ebd30cbb35be/ATSANN0004722/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:23.908Z",
+      "crawledAt": "2026-12-30T10:27:00.098Z",
       "_hvsMeta": {
         "number": "ATSANN0004722",
         "sysId": "4efe0cbb87918f54dbd6ebd30cbb35be",
@@ -176,7 +176,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:23.908Z",
+      "validThrough": "2027-01-29T10:27:00.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/470810f387d58f54dbd6ebd30cbb3533/ATSANN0004731/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:23.658Z",
+      "crawledAt": "2026-12-30T10:26:59.851Z",
       "_hvsMeta": {
         "number": "ATSANN0004731",
         "sysId": "470810f387d58f54dbd6ebd30cbb3533",
@@ -271,7 +271,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:23.658Z",
+      "validThrough": "2027-01-29T10:26:59.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3706103387958f54dbd6ebd30cbb35f5/ATSANN0004728/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:23.411Z",
+      "crawledAt": "2026-12-30T10:26:59.571Z",
       "_hvsMeta": {
         "number": "ATSANN0004728",
         "sysId": "3706103387958f54dbd6ebd30cbb35f5",
@@ -364,7 +364,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:23.411Z",
+      "validThrough": "2027-01-29T10:26:59.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -411,7 +411,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7659a0d287f20f50dbd6ebd30cbb35ab/ATSANN0004855/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:23.163Z",
+      "crawledAt": "2026-12-30T10:26:59.314Z",
       "_hvsMeta": {
         "number": "ATSANN0004855",
         "sysId": "7659a0d287f20f50dbd6ebd30cbb35ab",
@@ -451,7 +451,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:23.163Z",
+      "validThrough": "2027-01-29T10:26:59.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +498,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fb1bef51470f8310296bd1eb736d4347/ATSANN0004869/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:22.922Z",
+      "crawledAt": "2026-12-30T10:26:59.071Z",
       "_hvsMeta": {
         "number": "ATSANN0004869",
         "sysId": "fb1bef51470f8310296bd1eb736d4347",
@@ -539,7 +539,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:22.922Z",
+      "validThrough": "2027-01-29T10:26:59.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -586,7 +586,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dfdd86de976626501b87322f2153af9d/ATSANN0004228/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:22.676Z",
+      "crawledAt": "2026-12-30T10:26:58.821Z",
       "_hvsMeta": {
         "number": "ATSANN0004228",
         "sysId": "dfdd86de976626501b87322f2153af9d",
@@ -610,8 +610,8 @@
       },
       "firstSeenAt": "2026-09-08T13:37:04.965Z",
       "experienceLevel": "intern",
-      "salaryMin": 54500,
-      "salaryMax": 87500,
+      "salaryMin": 54000,
+      "salaryMax": 87000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -619,15 +619,15 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54500,
-          "maxValue": 87500,
+          "minValue": 54000,
+          "maxValue": 87000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:22.676Z",
+      "validThrough": "2027-01-29T10:26:58.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +674,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3925254147538354ff8065f8736d4338/ATSANN0004899/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:22.432Z",
+      "crawledAt": "2026-12-30T10:26:58.565Z",
       "_hvsMeta": {
         "number": "ATSANN0004899",
         "sysId": "3925254147538354ff8065f8736d4338",
@@ -720,7 +720,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:22.432Z",
+      "validThrough": "2027-01-29T10:26:58.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -767,7 +767,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/17bdd6924757cb14296bd1eb736d4385/ATSANN0004919/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:22.151Z",
+      "crawledAt": "2026-12-30T10:26:58.314Z",
       "_hvsMeta": {
         "number": "ATSANN0004919",
         "sysId": "17bdd6924757cb14296bd1eb736d4385",
@@ -808,7 +808,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:22.151Z",
+      "validThrough": "2027-01-29T10:26:58.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -855,7 +855,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6886e7be47570354296bd1eb736d43b3/ATSANN0004921/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:21.900Z",
+      "crawledAt": "2026-12-30T10:26:58.066Z",
       "_hvsMeta": {
         "number": "ATSANN0004921",
         "sysId": "6886e7be47570354296bd1eb736d43b3",
@@ -896,7 +896,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:21.900Z",
+      "validThrough": "2027-01-29T10:26:58.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -943,7 +943,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8f38b372974e0390316bb0b71153afa1/ATSANN0004805/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:21.650Z",
+      "crawledAt": "2026-12-30T10:26:57.815Z",
       "_hvsMeta": {
         "number": "ATSANN0004805",
         "sysId": "8f38b372974e0390316bb0b71153afa1",
@@ -984,7 +984,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:21.650Z",
+      "validThrough": "2027-01-29T10:26:57.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1031,7 +1031,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dd66a35bc3ab0f18a043be4c05013142/ATSANN0004943/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:21.405Z",
+      "crawledAt": "2026-12-30T10:26:57.561Z",
       "_hvsMeta": {
         "number": "ATSANN0004943",
         "sysId": "dd66a35bc3ab0f18a043be4c05013142",
@@ -1071,7 +1071,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:21.405Z",
+      "validThrough": "2027-01-29T10:26:57.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1118,7 +1118,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cf1d6c8a477f8350ff8065f8736d4390/ATSANN0004961/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:21.130Z",
+      "crawledAt": "2026-12-30T10:26:57.322Z",
       "_hvsMeta": {
         "number": "ATSANN0004961",
         "sysId": "cf1d6c8a477f8350ff8065f8736d4390",
@@ -1166,7 +1166,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:21.130Z",
+      "validThrough": "2027-01-29T10:26:57.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1213,7 +1213,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4cd23cbe4747cb90ff8065f8736d43a7/ATSANN0004885/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:20.807Z",
+      "crawledAt": "2026-12-30T10:26:57.075Z",
       "_hvsMeta": {
         "number": "ATSANN0004885",
         "sysId": "4cd23cbe4747cb90ff8065f8736d43a7",
@@ -1256,7 +1256,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:20.807Z",
+      "validThrough": "2027-01-29T10:26:57.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1303,7 +1303,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/984d5d11470853d0ff8065f8736d4347/ATSANN0004973/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:20.563Z",
+      "crawledAt": "2026-12-30T10:26:56.829Z",
       "_hvsMeta": {
         "number": "ATSANN0004973",
         "sysId": "984d5d11470853d0ff8065f8736d4347",
@@ -1344,7 +1344,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:22:20.563Z",
+      "validThrough": "2027-01-29T10:26:56.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1391,7 +1391,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e771404b8301cb9017a39d20ceaad319/ATSANN0004696/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:20.282Z",
+      "crawledAt": "2026-12-30T10:26:56.586Z",
       "_hvsMeta": {
         "number": "ATSANN0004696",
         "sysId": "e771404b8301cb9017a39d20ceaad319",
@@ -1432,7 +1432,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:22:20.282Z",
+      "validThrough": "2027-02-14T10:26:56.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1479,7 +1479,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9e8ded2a97a0df10e7ce346e2153af72/ATSANN0005038/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:20.036Z",
+      "crawledAt": "2026-12-30T10:26:56.338Z",
       "_hvsMeta": {
         "number": "ATSANN0005038",
         "sysId": "9e8ded2a97a0df10e7ce346e2153af72",
@@ -1520,7 +1520,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:22:20.036Z",
+      "validThrough": "2027-02-15T10:26:56.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1567,7 +1567,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bc1392ab97a09b90316bb0b71153affe/ATSANN0005047/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:19.729Z",
+      "crawledAt": "2026-12-30T10:26:56.085Z",
       "_hvsMeta": {
         "number": "ATSANN0005047",
         "sysId": "bc1392ab97a09b90316bb0b71153affe",
@@ -1608,7 +1608,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:22:19.729Z",
+      "validThrough": "2027-02-18T10:26:56.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e65dc27497fc5310e7ce346e2153af30/ATSANN0005059/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:19.451Z",
+      "crawledAt": "2026-12-30T10:26:55.839Z",
       "_hvsMeta": {
         "number": "ATSANN0005059",
         "sysId": "e65dc27497fc5310e7ce346e2153af30",
@@ -1693,7 +1693,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:22:19.451Z",
+      "validThrough": "2027-02-22T10:26:55.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1740,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8ebf06b097309310e7ce346e2153af81/ATSANN0005068/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:19.205Z",
+      "crawledAt": "2026-12-30T10:26:55.588Z",
       "_hvsMeta": {
         "number": "ATSANN0005068",
         "sysId": "8ebf06b097309310e7ce346e2153af81",
@@ -1774,7 +1774,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:22:19.205Z",
+      "validThrough": "2027-02-22T10:26:55.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1821,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7f41da34833c931017a39d20ceaad366/ATSANN0005071/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:18.953Z",
+      "crawledAt": "2026-12-30T10:26:55.336Z",
       "_hvsMeta": {
         "number": "ATSANN0005071",
         "sysId": "7f41da34833c931017a39d20ceaad366",
@@ -1859,7 +1859,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:22:18.953Z",
+      "validThrough": "2027-02-22T10:26:55.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1906,7 +1906,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/94afc23883f8931017a39d20ceaad3dc/ATSANN0005065/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:18.705Z",
+      "crawledAt": "2026-12-30T10:26:55.050Z",
       "_hvsMeta": {
         "number": "ATSANN0005065",
         "sysId": "94afc23883f8931017a39d20ceaad3dc",
@@ -1947,7 +1947,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:22:18.705Z",
+      "validThrough": "2027-02-22T10:26:55.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1994,7 +1994,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/18ece4478350575017a39d20ceaad370/ATSANN0004996/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:18.457Z",
+      "crawledAt": "2026-12-30T10:26:54.806Z",
       "_hvsMeta": {
         "number": "ATSANN0004996",
         "sysId": "18ece4478350575017a39d20ceaad370",
@@ -2034,7 +2034,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:22:18.457Z",
+      "validThrough": "2027-02-03T10:26:54.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2081,7 +2081,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/848d1bbe87e98b90dbd6ebd30cbb3527/ATSANN0004749/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:18.215Z",
+      "crawledAt": "2026-12-30T10:26:54.561Z",
       "_hvsMeta": {
         "number": "ATSANN0004749",
         "sysId": "848d1bbe87e98b90dbd6ebd30cbb3527",
@@ -2121,7 +2121,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:22:18.215Z",
+      "validThrough": "2027-03-01T10:26:54.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2168,7 +2168,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1eb0817b47b89310339c9146736d434d/ATSANN0005089/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:17.968Z",
+      "crawledAt": "2026-12-30T10:26:54.317Z",
       "_hvsMeta": {
         "number": "ATSANN0005089",
         "sysId": "1eb0817b47b89310339c9146736d434d",
@@ -2208,7 +2208,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:22:17.968Z",
+      "validThrough": "2027-03-03T10:26:54.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2255,7 +2255,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1d524df747f89310339c9146736d4303/ATSANN0005092/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:17.719Z",
+      "crawledAt": "2026-12-30T10:26:54.064Z",
       "_hvsMeta": {
         "number": "ATSANN0005092",
         "sysId": "1d524df747f89310339c9146736d4303",
@@ -2295,7 +2295,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:22:17.719Z",
+      "validThrough": "2027-03-03T10:26:54.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2342,7 +2342,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/29dbf22587c11350dbd6ebd30cbb3565/ATSANN0005107/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:17.474Z",
+      "crawledAt": "2026-12-30T10:26:53.801Z",
       "_hvsMeta": {
         "number": "ATSANN0005107",
         "sysId": "29dbf22587c11350dbd6ebd30cbb3565",
@@ -2415,7 +2415,7 @@
       "addressRegion": "VS",
       "streetAddress": "St-maurice",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:22:17.474Z",
+      "validThrough": "2027-03-09T10:26:53.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2462,7 +2462,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3a78580e87051750dbd6ebd30cbb3530/ATSANN0005113/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:17.226Z",
+      "crawledAt": "2026-12-30T10:26:53.556Z",
       "_hvsMeta": {
         "number": "ATSANN0005113",
         "sysId": "3a78580e87051750dbd6ebd30cbb3530",
@@ -2522,7 +2522,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:22:17.226Z",
+      "validThrough": "2027-03-10T10:26:53.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2569,7 +2569,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fd24f61e4749df50339c9146736d435b/ATSANN0005119/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:16.970Z",
+      "crawledAt": "2026-12-30T10:26:53.314Z",
       "_hvsMeta": {
         "number": "ATSANN0005119",
         "sysId": "fd24f61e4749df50339c9146736d435b",
@@ -2611,7 +2611,7 @@
       "addressRegion": "VS",
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:22:16.970Z",
+      "validThrough": "2027-03-11T10:26:53.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2658,7 +2658,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cbbf536f878dd790dbd6ebd30cbb35b8/ATSANN0005125/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:16.724Z",
+      "crawledAt": "2026-12-30T10:26:53.074Z",
       "_hvsMeta": {
         "number": "ATSANN0005125",
         "sysId": "cbbf536f878dd790dbd6ebd30cbb35b8",
@@ -2699,7 +2699,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:22:16.724Z",
+      "validThrough": "2027-03-15T10:26:53.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2746,7 +2746,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/56597bad97b387941b87322f2153affa/ATSANN0004959/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:16.479Z",
+      "crawledAt": "2026-12-30T10:26:52.821Z",
       "_hvsMeta": {
         "number": "ATSANN0004959",
         "sysId": "56597bad97b387941b87322f2153affa",
@@ -2787,7 +2787,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:22:16.479Z",
+      "validThrough": "2027-03-16T10:26:52.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2834,7 +2834,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/046e09dc83dddb5417a39d20ceaad32b/ATSANN0005134/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:16.235Z",
+      "crawledAt": "2026-12-30T10:26:52.575Z",
       "_hvsMeta": {
         "number": "ATSANN0005134",
         "sysId": "046e09dc83dddb5417a39d20ceaad32b",
@@ -2874,7 +2874,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:22:16.235Z",
+      "validThrough": "2027-03-17T10:26:52.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2921,7 +2921,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fef958dc97155f90e7ce346e2153af16/ATSANN0005128/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:15.992Z",
+      "crawledAt": "2026-12-30T10:26:52.329Z",
       "_hvsMeta": {
         "number": "ATSANN0005128",
         "sysId": "fef958dc97155f90e7ce346e2153af16",
@@ -2962,7 +2962,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:22:15.992Z",
+      "validThrough": "2027-03-17T10:26:52.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3009,7 +3009,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ed0b891083dddb5417a39d20ceaad348/ATSANN0005131/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:15.717Z",
+      "crawledAt": "2026-12-30T10:26:52.061Z",
       "_hvsMeta": {
         "number": "ATSANN0005131",
         "sysId": "ed0b891083dddb5417a39d20ceaad348",
@@ -3050,7 +3050,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:22:15.717Z",
+      "validThrough": "2027-03-17T10:26:52.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3097,7 +3097,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/13e6b53947111710339c9146736d4300/ATSANN0005149/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:15.431Z",
+      "crawledAt": "2026-12-30T10:26:51.807Z",
       "_hvsMeta": {
         "number": "ATSANN0005149",
         "sysId": "13e6b53947111710339c9146736d4300",
@@ -3138,7 +3138,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:22:15.431Z",
+      "validThrough": "2027-03-21T10:26:51.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3185,7 +3185,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ac7125e147d15310339c9146736d435f/ATSANN0005143/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:15.184Z",
+      "crawledAt": "2026-12-30T10:26:51.565Z",
       "_hvsMeta": {
         "number": "ATSANN0005143",
         "sysId": "ac7125e147d15310339c9146736d435f",
@@ -3226,7 +3226,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion piscine",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:22:15.184Z",
+      "validThrough": "2027-03-21T10:26:51.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3273,7 +3273,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/71a185e9979d1310e7ce346e2153af0e/ATSANN0005140/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:14.933Z",
+      "crawledAt": "2026-12-30T10:26:51.279Z",
       "_hvsMeta": {
         "number": "ATSANN0005140",
         "sysId": "71a185e9979d1310e7ce346e2153af0e",
@@ -3314,7 +3314,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:22:14.933Z",
+      "validThrough": "2027-03-21T10:26:51.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3361,7 +3361,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c5600de1979d1310e7ce346e2153af1c/ATSANN0005137/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:14.665Z",
+      "crawledAt": "2026-12-30T10:26:50.966Z",
       "_hvsMeta": {
         "number": "ATSANN0005137",
         "sysId": "c5600de1979d1310e7ce346e2153af1c",
@@ -3402,7 +3402,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:22:14.665Z",
+      "validThrough": "2027-03-21T10:26:50.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3449,7 +3449,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/221f752187519310dbd6ebd30cbb35d7/ATSANN0005171/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:14.419Z",
+      "crawledAt": "2026-12-30T10:26:50.719Z",
       "_hvsMeta": {
         "number": "ATSANN0005171",
         "sysId": "221f752187519310dbd6ebd30cbb35d7",
@@ -3496,7 +3496,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:22:14.419Z",
+      "validThrough": "2027-03-21T10:26:50.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3543,7 +3543,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/87007bf5831d5b1017a39d20ceaad3f9/ATSANN0005161/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:14.169Z",
+      "crawledAt": "2026-12-30T10:26:50.463Z",
       "_hvsMeta": {
         "number": "ATSANN0005161",
         "sysId": "87007bf5831d5b1017a39d20ceaad3f9",
@@ -3591,7 +3591,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:22:14.169Z",
+      "validThrough": "2027-03-22T10:26:50.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3638,7 +3638,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/be9793b9879d9710dbd6ebd30cbb3584/ATSANN0005158/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:13.925Z",
+      "crawledAt": "2026-12-30T10:26:50.208Z",
       "_hvsMeta": {
         "number": "ATSANN0005158",
         "sysId": "be9793b9879d9710dbd6ebd30cbb3584",
@@ -3679,7 +3679,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:22:13.925Z",
+      "validThrough": "2027-03-22T10:26:50.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3726,7 +3726,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c8e732c69719d710316bb0b71153af57/ATSANN0005164/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:13.684Z",
+      "crawledAt": "2026-12-30T10:26:49.958Z",
       "_hvsMeta": {
         "number": "ATSANN0005164",
         "sysId": "c8e732c69719d710316bb0b71153af57",
@@ -3767,7 +3767,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:22:13.684Z",
+      "validThrough": "2027-03-22T10:26:49.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3814,7 +3814,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/21461731871d9710dbd6ebd30cbb3565/ATSANN0005155/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:13.432Z",
+      "crawledAt": "2026-12-30T10:26:49.702Z",
       "_hvsMeta": {
         "number": "ATSANN0005155",
         "sysId": "21461731871d9710dbd6ebd30cbb3565",
@@ -3855,7 +3855,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:22:13.432Z",
+      "validThrough": "2027-03-22T10:26:49.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3902,7 +3902,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/665c809a97dd1b10e7ce346e2153af15/ATSANN0005170/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:13.163Z",
+      "crawledAt": "2026-12-30T10:26:49.456Z",
       "_hvsMeta": {
         "number": "ATSANN0005170",
         "sysId": "665c809a97dd1b10e7ce346e2153af15",
@@ -3943,7 +3943,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:22:13.163Z",
+      "validThrough": "2027-03-23T10:26:49.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3990,7 +3990,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ce09170697111b10316bb0b71153af64/ATSANN0005167/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:12.910Z",
+      "crawledAt": "2026-12-30T10:26:49.213Z",
       "_hvsMeta": {
         "number": "ATSANN0005167",
         "sysId": "ce09170697111b10316bb0b71153af64",
@@ -4031,7 +4031,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:22:12.910Z",
+      "validThrough": "2027-03-23T10:26:49.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4078,7 +4078,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3d2d9ce687115f10dbd6ebd30cbb358d/ATSANN0005173/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:22:12.645Z",
+      "crawledAt": "2026-12-30T10:26:48.965Z",
       "_hvsMeta": {
         "number": "ATSANN0005173",
         "sysId": "3d2d9ce687115f10dbd6ebd30cbb358d",
@@ -4118,7 +4118,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:22:12.645Z",
+      "validThrough": "2027-03-24T10:26:48.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4165,7 +4165,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/51d68df3475d9750339c9146736d43d4/ATSANN0005177/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:12.339Z",
+      "crawledAt": "2026-12-30T10:26:48.707Z",
       "_hvsMeta": {
         "number": "ATSANN0005177",
         "sysId": "51d68df3475d9750339c9146736d43d4",
@@ -4206,34 +4206,34 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T22:22:12.339Z",
+      "validThrough": "2027-03-28T10:26:48.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-47a8c55ea794",
       "slug": "radiologo-medico-al-100-per-radiooncologia-per-un-contratto-di-18-mesi-a-tempo-determinato-hopital-du-valais-sion",
       "slugByLocale": {
-        "fr": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un",
         "it": "radiologo-medico-al-100-per-radiooncologia-per-un-contratto-di-18-mesi-a-tempo-determinato-hopital-du-valais-sion",
         "en": "100-medical-radiologist-for-radio-oncology-for-a-fixed-term-18-month-contract-hopital-du-valais-sion",
-        "de": "100-medizinischer-radiologe-fur-radioonkologie-fur-einen-befristeten-18-monats-vertrag-hopital-du-valais-sion"
+        "de": "100-medizinischer-radiologe-fur-radioonkologie-fur-einen-befristeten-18-monats-vertrag-hopital-du-valais-sion",
+        "fr": "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Technicien en radiologie Médicale à 100 % pour son service de radio-oncologie pour un contrat à durée déterminée de 18 mois",
       "titleByLocale": {
-        "fr": "Technicien en radiologie Médicale à 100 % pour son service de radio-oncologie pour un contrat à durée déterminée de 18 mois",
         "it": "Radiologo medico al 100% per radiooncologia per un contratto di 18 mesi a tempo determinato",
         "en": "100% medical radiologist for radio-oncology for a fixed-term 18-month contract",
-        "de": "100% medizinischer Radiologe für Radioonkologie für einen befristeten 18-Monats-Vertrag"
+        "de": "100% medizinischer Radiologe für Radioonkologie für einen befristeten 18-Monats-Vertrag",
+        "fr": "Technicien en radiologie Médicale à 100 % pour son service de radio-oncologie pour un contrat à durée déterminée de 18 mois"
       },
       "description": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien en radiologie Médicale à 100 % pour son service de radio-oncologie, pour un contrat à durée déterminée de 18 mois avec possibilité d’évolution vers un contrat à durée indéterminée\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle (MPP).\n\nGarantir la qualité et la sécurité des soins en intégrant les besoins des patients.\n\nRéaliser des traitements mettant en œuvre des rayonnements ionisants sur prescription et en collaboration avec les radio-oncologues et les physiciens médicaux.\n\nParticiper aux techniques particulières et/ou innovantes de traitement.\n\nTravailler en étroite collaboration avec les différents acteurs du service (médecins radio-oncologues, physiciens médicaux, infirmières).\n\nProfil:\nTitulaire d’un diplôme de TRM ou diplôme équivalent reconnu par la Croix Rouge Suisse.\n\nUne expérience d’au moins deux ans en radio-oncologie serait souhaitable.\n\nDynamisme, polyvalence, empathie, flexibilité, engagement professionnel et grande ouverture d’esprit.\n\nEsprit d’initiative, sens de la collaboration, aptitude à travailler en équipe pluridisciplinaire.\n\nMaîtrise des outils informatiques spécifiques et de la bureautique générale.\n\nParfaite maîtrise du français, l’allemand un atout.\n\nRespecter la confidentialité et le secret de fonction.\n\nSeules les offres répondant au profil seront traitées.",
       "descriptionByLocale": {
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien en radiologie Médicale à 100 % pour son service de radio-oncologie, pour un contrat à durée déterminée de 18 mois avec possibilité d’évolution vers un contrat à durée indéterminée\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle (MPP).\n\nGarantir la qualité et la sécurité des soins en intégrant les besoins des patients.\n\nRéaliser des traitements mettant en œuvre des rayonnements ionisants sur prescription et en collaboration avec les radio-oncologues et les physiciens médicaux.\n\nParticiper aux techniques particulières et/ou innovantes de traitement.\n\nTravailler en étroite collaboration avec les différents acteurs du service (médecins radio-oncologues, physiciens médicaux, infirmières).\n\nProfil:\nTitulaire d’un diplôme de TRM ou diplôme équivalent reconnu par la Croix Rouge Suisse.\n\nUne expérience d’au moins deux ans en radio-oncologie serait souhaitable.\n\nDynamisme, polyvalence, empathie, flexibilité, engagement professionnel et grande ouverture d’esprit.\n\nEsprit d’initiative, sens de la collaboration, aptitude à travailler en équipe pluridisciplinaire.\n\nMaîtrise des outils informatiques spécifiques et de la bureautique générale.\n\nParfaite maîtrise du français, l’allemand un atout.\n\nRespecter la confidentialité et le secret de fonction.\n\nSeules les offres répondant au profil seront traitées.",
         "it": "Il primo datore di lavoro del cantone, Hôpital du Valais, ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste quasi 6703.300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nRadiologo medico 100% per il suo servizio di radiooncologia, per un contratto a tempo determinato di 18 mesi con la possibilità di passare a un contratto indefinito\n\nMissione:\nAssicurare la cura del paziente nel servizio secondo la strategia HVS e il modello di pratica professionale (MPP).\n\nAssicurare la qualità e la sicurezza della cura integrando le esigenze dei pazienti.\n\nEffettuare trattamenti che implementano radiazioni ionizzanti su prescrizione e in collaborazione con radio-oncologi e fisici medici.\n\nPartecipa a tecniche di trattamento specifiche e/o innovative.\n\nLavorare a stretto contatto con i vari attori del servizio (radio-oncologi, fisici medici, infermieri).\n\nProfilo:\nTitolare di un diploma TRM o di un diploma equivalente riconosciuto dalla Croce Rossa svizzera.\n\nSarebbe auspicabile un esperimento di almeno due anni in radiooncologia.\n\nDinamismo, versatilità, empatia, flessibilità, impegno professionale e grande apertura.\n\nIniziativa, senso di collaborazione, capacità di lavorare come team multidisciplinare.\n\nMasterizzazione di strumenti informatici specifici e automazione generale dell'ufficio.\n\nPerfetta padronanza del francese, tedesco un bene.\n\nRispetta la riservatezza e la segretezza delle funzioni.\n\nVerranno elaborate solo offerte che rispondono al profilo.",
         "en": "The canton's first employer, Hôpital du Valais, has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 6703,300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nMedical radiologist 100% for his radio-oncology service, for an 18-month fixed-term contract with the possibility of moving to an indefinite contract\n\nMission:\nEnsure patient care in the service according to the HVS strategy and the Professional Practice Model (MPP).\n\nEnsure quality and safety of care by integrating patient needs.\n\nCarry out treatments implementing ionizing radiation on prescription and in collaboration with radio-oncologists and medical physicists.\n\nParticipate in specific and/or innovative treatment techniques.\n\nWork closely with the various actors in the service (radio-oncologists, medical physicists, nurses).\n\nProfile:\nHolder of a TRM diploma or equivalent diploma recognised by the Swiss Red Cross.\n\nAn experiment of at least two years in radio-oncology would be desirable.\n\nDynamism, versatility, empathy, flexibility, professional commitment and great openness.\n\nInitiative, sense of collaboration, ability to work as a multidisciplinary team.\n\nMastery of specific computer tools and general office automation.\n\nPerfect mastery of French, German an asset.\n\nRespect confidentiality and function secrecy.\n\nOnly offers responding to the profile will be processed.",
-        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut und fast 6703.300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nMedizinischer Radiologe 100% für seinen Radioonkologie-Service, für einen 18-monatigen befristeten Vertrag mit der Möglichkeit, einen unbefristeten Vertrag abzuschließen\n\nMission:\nGewährleistung der Patientenversorgung im Service gemäß der HVS-Strategie und dem Professional Practice Model (MPP).\n\nGewährleistung der Qualität und Sicherheit der Versorgung durch Integration der Bedürfnisse der Patienten.\n\nDurchführung von Behandlungen mit ionisierender Strahlung auf Rezept und in Zusammenarbeit mit Radioonkologen und Medizinphysikern.\n\nNehmen Sie an spezifischen und / oder innovativen Behandlungstechniken teil.\n\nArbeiten Sie eng mit den verschiedenen Akteuren des Dienstes zusammen (Radioonkologen, Medizinphysiker, Krankenschwestern).\n\nProfil:\nInhaber eines vom Schweizerischen Roten Kreuz anerkannten TRM-Diploms oder gleichwertigen Diploms.\n\nEin Experiment von mindestens zwei Jahren in der Radioonkologie wäre wünschenswert.\n\nDynamik, Vielseitigkeit, Empathie, Flexibilität, professionelles Engagement und große Offenheit.\n\nInitiative, Sinn für Zusammenarbeit, Fähigkeit, als multidisziplinäres Team zu arbeiten.\n\nBeherrschung spezifischer Computertools und allgemeine Büroautomation.\n\nPerfekte Beherrschung von Französisch, Deutsch ein Asset.\n\nRespektieren Sie Vertraulichkeit und Funktionsgeheimnis.\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet."
+        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut und fast 6703.300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nMedizinischer Radiologe 100% für seinen Radioonkologie-Service, für einen 18-monatigen befristeten Vertrag mit der Möglichkeit, einen unbefristeten Vertrag abzuschließen\n\nMission:\nGewährleistung der Patientenversorgung im Service gemäß der HVS-Strategie und dem Professional Practice Model (MPP).\n\nGewährleistung der Qualität und Sicherheit der Versorgung durch Integration der Bedürfnisse der Patienten.\n\nDurchführung von Behandlungen mit ionisierender Strahlung auf Rezept und in Zusammenarbeit mit Radioonkologen und Medizinphysikern.\n\nNehmen Sie an spezifischen und / oder innovativen Behandlungstechniken teil.\n\nArbeiten Sie eng mit den verschiedenen Akteuren des Dienstes zusammen (Radioonkologen, Medizinphysiker, Krankenschwestern).\n\nProfil:\nInhaber eines vom Schweizerischen Roten Kreuz anerkannten TRM-Diploms oder gleichwertigen Diploms.\n\nEin Experiment von mindestens zwei Jahren in der Radioonkologie wäre wünschenswert.\n\nDynamik, Vielseitigkeit, Empathie, Flexibilität, professionelles Engagement und große Offenheit.\n\nInitiative, Sinn für Zusammenarbeit, Fähigkeit, als multidisziplinäres Team zu arbeiten.\n\nBeherrschung spezifischer Computertools und allgemeine Büroautomation.\n\nPerfekte Beherrschung von Französisch, Deutsch ein Asset.\n\nRespektieren Sie Vertraulichkeit und Funktionsgeheimnis.\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.",
+        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien en radiologie Médicale à 100 % pour son service de radio-oncologie, pour un contrat à durée déterminée de 18 mois avec possibilité d’évolution vers un contrat à durée indéterminée\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle (MPP).\n\nGarantir la qualité et la sécurité des soins en intégrant les besoins des patients.\n\nRéaliser des traitements mettant en œuvre des rayonnements ionisants sur prescription et en collaboration avec les radio-oncologues et les physiciens médicaux.\n\nParticiper aux techniques particulières et/ou innovantes de traitement.\n\nTravailler en étroite collaboration avec les différents acteurs du service (médecins radio-oncologues, physiciens médicaux, infirmières).\n\nProfil:\nTitulaire d’un diplôme de TRM ou diplôme équivalent reconnu par la Croix Rouge Suisse.\n\nUne expérience d’au moins deux ans en radio-oncologie serait souhaitable.\n\nDynamisme, polyvalence, empathie, flexibilité, engagement professionnel et grande ouverture d’esprit.\n\nEsprit d’initiative, sens de la collaboration, aptitude à travailler en équipe pluridisciplinaire.\n\nMaîtrise des outils informatiques spécifiques et de la bureautique générale.\n\nParfaite maîtrise du français, l’allemand un atout.\n\nRespecter la confidentialité et le secret de fonction.\n\nSeules les offres répondant au profil seront traitées."
       },
       "location": "Sion",
       "canton": "VS",
@@ -4253,7 +4253,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/20852a4883a5939017a39d20ceaad336/ATSANN0005180/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T22:22:12.071Z",
+      "crawledAt": "2026-12-30T10:26:48.400Z",
       "_hvsMeta": {
         "number": "ATSANN0005180",
         "sysId": "20852a4883a5939017a39d20ceaad336",
@@ -4261,6 +4261,21 @@
         "famille": "Médico-technique",
         "site": "SION"
       },
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        ],
+        "en": [
+          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        ],
+        "de": [
+          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
+      ],
+      "firstSeenAt": "2026-12-29T22:22:12.071Z",
       "experienceLevel": "junior",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -4279,236 +4294,8 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:22:12.071Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:22:12.071Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
-        ],
-        "en": [
-          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
-        ],
-        "de": [
-          "technicien-en-radiologie-medicale-a-100-pour-son-service-de-radio-oncologie-pour-un"
-        ]
-      }
-    },
-    {
-      "id": "hopital-du-valais-73e2d6cfb8db",
-      "slug": "infermiere-a-tra-il-70-e-l-80-con-contratto-a-tempo-determinato-di-6-mesi-per-il-servizio-di-psichiatria-ospedaliera-per",
-      "slugByLocale": {
-        "it": "infermiere-a-tra-il-70-e-l-80-con-contratto-a-tempo-determinato-di-6-mesi-per-il-servizio-di-psichiatria-ospedaliera-per",
-        "en": "nurse-between-70-and-80-on-a-6-month-fixed-term-contract-for-its-adult-inpatient-psychiatry-service-hopital-du-valais",
-        "de": "pflegefachperson-70-80-befristet-fur-6-monate-fur-die-stationare-erwachsenenpsychiatrie-hopital-du-valais-monthey",
-        "fr": "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Infirmier-ère entre 70 et 80% pour un CDD de 6 mois pour son service de psychiatrie hospitalière adulte.",
-      "titleByLocale": {
-        "it": "Infermiere/a tra il 70% e l'80% con contratto a tempo determinato di 6 mesi per il servizio di psichiatria ospedaliera per adulti",
-        "en": "Nurse between 70% and 80% on a 6-month fixed-term contract for its adult inpatient psychiatry service",
-        "de": "Pflegefachperson (70-80%) befristet für 6 Monate für die stationäre Erwachsenenpsychiatrie",
-        "fr": "Infirmier-ère entre 70 et 80% pour un CDD de 6 mois pour son service de psychiatrie hospitalière adulte."
-      },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand et son Pôle de psychiatrie et psychothérapie un-e\n\nInfirmier-ère entre 70 et 80% pour un CDD de 6 mois\n pour son service de psychiatrie hospitalière adulte.\n\nMission:\n• Assurer la prise en charge des patients en proie à des difficultés psychiques, en respectant le Modèle de Pratique Professionnelle (MPP) en vigueur au sein de l’Hôpital du Valais.\n\nProfil:\n• Diplôme en soins infirmiers suisse ou diplôme reconnu par la Croix-Rouge\n\n• Expérience professionnelle confirmée\n\n• Capacité à collaborer avec des intervenants pluridisciplinaires\n\n• Dynamisme, ouverture d’esprit, empathie\n\n• Maitrise de soi, résistance au stress\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "Il principale datore di lavoro del cantone, l'Ospedale Vallese, conta 6'260 dipendenti. Ogni anno vengono curati 41.800 pazienti e vengono effettuate quasi 670.300 visite ambulatoriali.\n\nL'Ospedale Vallese ricerca per il Centro Ospedaliero Vallese Romand e il suo Centro di Psichiatria e Psicoterapia a\n\nInfermiera tra il 70 e l'80% con contratto a tempo determinato di 6 mesi\nper il suo servizio di psichiatria ospedaliera per adulti.\n\nCompito:\n• Garantire l'assistenza ai pazienti che presentano difficoltà psicologiche, nel rispetto del Modello di Pratica Professionale (MPP) in vigore all'interno dell'Ospedale Vallese.\n\nProfilo:\n• Laurea infermieristica svizzera o laurea riconosciuta dalla Croce Rossa\n\n• Esperienza professionale comprovata\n\n• Capacità di collaborare con stakeholder multidisciplinari\n\n• Dinamismo, apertura mentale, empatia\n\n• Autocontrollo, resistenza allo stress\n\nSolo le offerte corrispondenti al profilo verranno elaborate.\n\nOfferte:\nUn ambiente stimolante e diversificato con l'opportunità di valorizzare le proprie conoscenze ed esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e sviluppo ulteriore. Trovi qui tutti i benefici per i nostri dipendenti.",
-        "en": "The canton's leading employer, the Valais Hospital has 6,260 employees. Each year, 41,800 patients are treated and nearly 670,300 outpatient visits are provided.\n\nThe Valais Hospital is seeking for the Valais Romand Hospital Center and its Psychiatry and Psychotherapy Center a\n\nNurse between 70 and 80% for a 6-month fixed-term contract\nfor its adult hospital psychiatry service.\n\nAssignment:\n• Ensure the care of patients experiencing psychological difficulties, while respecting the Professional Practice Model (MPP) in force within the Valais Hospital.\n\nProfile:\n• Swiss nursing degree or degree recognized by the Red Cross\n\n• Proven professional experience\n\n• Ability to collaborate with multidisciplinary stakeholders\n\n• Dynamism, open-mindedness, empathy\n\n• Self-control, stress resistance\n\nOnly offers matching the profile will be processed.\n\nOffers:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive employment conditions; opportunities for continuing education and further development. Find here all the benefits for our employees.",
-        "de": "Der wichtigste Arbeitgeber des Kantons, das Walliser Spital, beschäftigt 6.260 Mitarbeitende. Jedes Jahr werden 41.800 Patienten behandelt und fast 670.300 ambulante Besuche durchgeführt.\n\nDas Walliser Spital sucht für das Spitalzentrum Wallis Romand und sein Psychiatrie- und Psychotherapiezentrum eine/n\n\nKrankenschwester zwischen 70 und 80 % bei einem 6-monatigen befristeten Vertrag\nfür seinen psychiatrischen Dienst in Krankenhäusern für Erwachsene.\n\nAbtretung:\n• Gewährleistung der Betreuung von Patienten mit psychischen Problemen unter Einhaltung des im Walliser Krankenhaus geltenden Professional Practice Model (MPP).\n\nProfil:\n• Schweizer Krankenpflegeabschluss oder vom Roten Kreuz anerkannten Abschluss\n\n• Nachweisliche Berufserfahrung\n\n• Fähigkeit zur Zusammenarbeit mit multidisziplinären Interessengruppen\n\n• Dynamik, Offenheit, Empathie\n\n• Selbstbeherrschung, Stressresistenz\n\nEs werden nur Angebote, die mit dem Profil übereinstimmen, verarbeitet.\n\nAngebote:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Chancen für Weiterbildung und Weiterentwicklung. Finden Sie hier alle Vorteile für unsere Mitarbeitenden.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand et son Pôle de psychiatrie et psychothérapie un-e\n\nInfirmier-ère entre 70 et 80% pour un CDD de 6 mois\npour son service de psychiatrie hospitalière adulte.\n\nMission:\n• Assurer la prise en charge des patients en proie à des difficultés psychiques, en respectant le Modèle de Pratique Professionnelle (MPP) en vigueur au sein de l’Hôpital du Valais.\n\nProfil:\n• Diplôme en soins infirmiers suisse ou diplôme reconnu par la Croix-Rouge\n\n• Expérience professionnelle confirmée\n\n• Capacité à collaborer avec des intervenants pluridisciplinaires\n\n• Dynamisme, ouverture d’esprit, empathie\n\n• Maitrise de soi, résistance au stress\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Monthey",
-      "canton": "VS",
-      "addressLocality": "Monthey",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1870",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "70 - 80%",
-      "featured": false,
-      "datePosted": "2026-12-10",
-      "postedDate": "2026-12-10",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/23c310068389131417a39d20ceaad330/ATSANN0005110/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/23c310068389131417a39d20ceaad330/ATSANN0005110/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:30:09.843Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005110",
-        "sysId": "23c310068389131417a39d20ceaad330",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
-        "site": "MONTHEY"
-      },
-      "requirementsByLocale": {
-        "it": [
-          "Diploma in cure infermieristiche svizzero o diploma riconosciuto dalla Croce Rossa",
-          "Esperienza professionale comprovata",
-          "Capacità di collaborare con professionisti di diverse discipline",
-          "Dinamismo, apertura mentale, empatia",
-          "Autocontrollo, resistenza allo stress",
-          "Laurea infermieristica svizzera o laurea riconosciuta dalla Croce Rossa"
-        ],
-        "en": [
-          "Swiss nursing degree or degree recognised by the Red Cross",
-          "Proven professional experience",
-          "Ability to collaborate with multidisciplinary professionals",
-          "Dynamism, open-mindedness, empathy",
-          "Self-control, stress resistance",
-          "Swiss nursing degree or degree recognized by the Red Cross",
-          "A stimulating and diverse environment with the opportunity to leverage your knowledge and experience;"
-        ],
-        "de": [
-          "Schweizer Diplom in Krankenpflege oder vom Roten Kreuz anerkanntes Diplom",
-          "Nachgewiesene Berufserfahrung",
-          "Fähigkeit zur Zusammenarbeit mit interdisziplinären Fachpersonen",
-          "Dynamik, Offenheit, Empathie",
-          "Selbstbeherrschung, Stressresistenz"
-        ]
-      },
-      "previousSlugs": [
-        "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
-        ],
-        "en": [
-          "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
-        ],
-        "de": [
-          "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T14:11:04.167Z",
-      "experienceLevel": "mid",
-      "salaryMin": 68000,
-      "salaryMax": 96800,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 96800,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Monthey",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:30:09.843Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-29T10:23:33.978Z"
-    },
-    {
-      "id": "hopital-du-valais-799c66cbebce",
-      "slug": "infermiera-al-60-per-un-periodo-fisso-di-8-mesi-nel-reparto-ambulatoriale-di-oncologia-ematologia-dell-ospedale-sion",
-      "slugByLocale": {
-        "it": "infermiera-al-60-per-un-periodo-fisso-di-8-mesi-nel-reparto-ambulatoriale-di-oncologia-ematologia-dell-ospedale-sion",
-        "en": "nurse-at-60-for-a-fixed-period-of-8-months-for-the-outpatient-oncology-hematology-department-of-sion-hospital-hopital-du",
-        "de": "pflegekraft-mit-60-fur-eine-feste-dauer-von-8-monaten-in-der-ambulanten-onkologie-hamatologie-abteilung-des-sion",
-        "fr": "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Infirmier-ère à 60% pour une durée déterminée de 8 mois pour le service d’oncologie-hématologie ambulatoire de l’Hôpital de Sion.",
-      "titleByLocale": {
-        "it": "Infermiera al 60% per un periodo fisso di 8 mesi nel reparto ambulatoriale di oncologia-ematologia dell'Ospedale Sion.",
-        "en": "Nurse at 60% for a fixed period of 8 months for the outpatient oncology-hematology department of Sion Hospital.",
-        "de": "Pflegekraft mit 60 % für eine feste Dauer von 8 Monaten in der ambulanten Onkologie-Hämatologie-Abteilung des Sion Hospitals.",
-        "fr": "Infirmier-ère à 60% pour une durée déterminée de 8 mois pour le service d’oncologie-hématologie ambulatoire de l’Hôpital de Sion."
-      },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 60% pour une durée déterminée de 8 mois\npour le service d’oncologie-hématologie ambulatoire de l’Hôpital de Sion.\n\nMission:\n• Garantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle.\n\n• Garantir le bon fonctionnement du service, la qualité et la sécurité des soins, l’intégration des besoins des patients.\n\n• Favoriser une approche interdisciplinaire des soins.\n\nProfil:\n• Diplôme d'infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge, HES, DNII)\n\n• CAS en oncologie serait un atout\n\n• Expérience pratique de quelques années dans un service de médecine ou d’oncologie\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Dynamisme, une grande flexibilité et ouverture d’esprit\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "Il principale datore di lavoro del cantone, l’Ospedale Vallese, conta 6’260 dipendenti. Ogni anno vengono curati 41.800 pazienti e vengono effettuate quasi 670.300 visite ambulatoriali.\n\nL'Ospedale Vallese cerca un candidato per il Centro Ospedaliero Vallese Romand\n\nInfermiera al 60% per un periodo determinato di 8 mesi\nper il reparto ambulatoriale di oncologia-ematologia dell'Ospedale di Sion.\n\nCompito:\n• Garantire l'assistenza ai pazienti nel reparto secondo la strategia HVS e il Modello di Pratica Professionale.\n\n• Garantire il corretto funzionamento del servizio, la qualità e la sicurezza delle cure, l’integrazione dei bisogni dei pazienti.\n\n• Promuovere un approccio interdisciplinare alla cura.\n\nProfilo:\n• Diploma di infermieristica terziaria (assistenza generale riconosciuta dalla Croce Rossa, HES, DNII)\n\n• I CAS in oncologia sarebbero una risorsa\n\n• Diversi anni di esperienza pratica in un reparto medico o oncologico\n\n• Capacità di promuovere e sviluppare cure di qualità\n\n• Qualità relazionali, senso dell'ascolto e della comunicazione\n\n• Padronanza degli strumenti informatici e dell'automazione d'ufficio in generale\n\n• Dinamismo, grande flessibilità e apertura mentale\n\nVerranno elaborate solo le offerte corrispondenti al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di mettere a frutto le proprie conoscenze ed esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e di sviluppo. Scopri qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton’s leading employer, the Valais Hospital has 6,260 employees. Each year, 41,800 patients are treated and nearly 670,300 outpatient visits are provided.\n\nThe Valais Hospital is looking for a candidate for the Valais Romand Hospital Center\n\nNurse at 60% for a fixed period of 8 months\nfor the outpatient oncology-hematology department of Sion Hospital.\n\nAssignment:\n• Guarantee patient care in the department according to the HVS strategy and the Professional Practice Model.\n\n• Guarantee the proper functioning of the service, the quality and safety of care, and the integration of patient needs.\n\n• Promote an interdisciplinary approach to care.\n\nProfile:\n• Tertiary nursing diploma (general care recognized by the Red Cross, HES, DNII)\n\n• CAS in oncology would be an asset\n\n• Several years of practical experience in a medical or oncology department\n\n• Ability to promote and develop quality care\n\n• Relational qualities, sense of listening and communication\n\n• Mastery of computer tools and general office automation\n\n• Dynamism, great flexibility and open-mindedness\n\nOnly offers meeting the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to put your knowledge and experience to good use; attractive employment conditions; continuing education and development opportunities. Find all the benefits for our employees here.",
-        "de": "Der wichtigste Arbeitgeber des Kantons, das Walliser Spital, beschäftigt 6.260 Mitarbeitende. Jedes Jahr werden 41.800 Patienten behandelt und fast 670.300 ambulante Besuche durchgeführt.\n\nDas Walliser Spital sucht einen Kandidaten für das Spitalzentrum Wallis Romand\n\nPflegekraft mit 60 % für einen festen Zeitraum von 8 Monaten\nfür die ambulante Onkologie-Hämatologie-Abteilung des Sion Hospital.\n\nAbtretung:\n• Gewährleistung der Patientenversorgung in der Abteilung gemäß der HVS-Strategie und dem Professional Practice Model.\n\n• Gewährleistung des ordnungsgemäßen Funktionierens des Dienstes, der Qualität und Sicherheit der Pflege sowie der Berücksichtigung der Patientenbedürfnisse.\n\n• Fördern Sie einen interdisziplinären Pflegeansatz.\n\nProfil:\n• Tertiäres Krankenpflegediplom (vom Roten Kreuz anerkannte allgemeine Pflege, HES, DNII)\n\n• Ein CAS in Onkologie wäre von Vorteil\n\n• Mehrjährige praktische Erfahrung in einer medizinischen oder onkologischen Abteilung\n\n• Fähigkeit, eine qualitativ hochwertige Pflege zu fördern und zu entwickeln\n\n• Beziehungsqualitäten, Sinn für Zuhören und Kommunikation\n\n• Beherrschung von Computertools und allgemeiner Büroautomatisierung\n\n• Dynamik, große Flexibilität und Aufgeschlossenheit\n\nEs werden nur Angebote bearbeitet, die dem Profil entsprechen.\n\nAngebot:\nEin anregendes und abwechslungsreiches Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung sinnvoll einzusetzen; attraktive Anstellungsbedingungen; Weiterbildungs- und Entwicklungsmöglichkeiten. Alle Vorteile für unsere Mitarbeiter finden Sie hier.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 60% pour une durée déterminée de 8 mois\npour le service d’oncologie-hématologie ambulatoire de l’Hôpital de Sion.\n\nMission:\n• Garantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle.\n\n• Garantir le bon fonctionnement du service, la qualité et la sécurité des soins, l’intégration des besoins des patients.\n\n• Favoriser une approche interdisciplinaire des soins.\n\nProfil:\n• Diplôme d'infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge, HES, DNII)\n\n• CAS en oncologie serait un atout\n\n• Expérience pratique de quelques années dans un service de médecine ou d’oncologie\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Dynamisme, une grande flexibilité et ouverture d’esprit\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "addressLocality": "Sion",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "60%",
-      "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bfd574538381135417a39d20ceaad375/ATSANN0005122/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bfd574538381135417a39d20ceaad375/ATSANN0005122/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-28T22:30:09.347Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005122",
-        "sysId": "bfd574538381135417a39d20ceaad375",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
-        "site": "SION"
-      },
-      "requirementsByLocale": {
-        "it": [
-          "Diversi anni di esperienza pratica in un reparto medico o oncologico"
-        ],
-        "en": [
-          "Several years of practical experience in a medical or oncology department",
-          "Relational qualities, sense of listening and communication",
-          "A stimulating and diverse environment with the opportunity to put your knowledge and experience to good use;"
-        ]
-      },
-      "previousSlugs": [
-        "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
-        ],
-        "en": [
-          "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
-        ],
-        "de": [
-          "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T14:11:03.636Z",
-      "experienceLevel": "mid",
-      "salaryMin": 51000,
-      "salaryMax": 72600,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 72600,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:30:09.347Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-29T10:23:33.978Z"
+      "validThrough": "2027-03-29T10:26:48.400Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
