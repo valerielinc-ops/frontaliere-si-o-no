@@ -936,7 +936,7 @@ function careClusterLabel(key: JobCareClusterKey, cantonCode: string, locale: Jo
  clinics: { it: `Cliniche ${italianCantonPrep(cd)}`, en: `Clinics in ${cd}`, de: `Kliniken ${germanCantonPrep(cd)}`, fr: `Cliniques ${frenchCantonPrep(cd)}` },
  careHomes: { it: `Case anziani ${italianCantonPrep(cd)}`, en: `Care homes in ${cd}`, de: `Altersheime ${germanCantonPrep(cd)}`, fr: `Maisons de retraite ${frenchCantonPrep(cd)}` },
  oss: { it: `OSS ${italianCantonPrep(cd)}`, en: `Healthcare assistants in ${cd}`, de: `Pflegeassistenz ${germanCantonPrep(cd)}`, fr: `OSS ${frenchCantonPrep(cd)}` },
- educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Padagogen ${germanCantonPrep(cd)}`, fr: `Éducateurs ${frenchCantonPrep(cd)}` },
+ educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Pädagogen ${germanCantonPrep(cd)}`, fr: `Éducateurs ${frenchCantonPrep(cd)}` },
  };
  return base[key][locale];
 }
