@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T03:09:44.468Z",
+  "generatedAt": "2026-12-30T10:51:13.120Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-30T03:08:55.760Z",
+      "fetchedAt": "2026-12-30T10:50:24.418Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -156,7 +156,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-30T03:09:43.292Z",
+      "fetchedAt": "2026-12-30T10:51:11.928Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -197,7 +197,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-30T03:09:44.468Z",
+      "fetchedAt": "2026-12-30T10:51:13.120Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -227,7 +227,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-30T03:09:44.468Z",
+      "fetchedAt": "2026-12-30T10:51:13.120Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -256,11 +256,93 @@
       "members": [
         "SO"
       ],
-      "state": "stale",
-      "fetchedAt": "2026-12-28T07:23:38.160Z",
+      "state": "fresh",
+      "fetchedAt": "2026-12-30T10:51:13.120Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
-      "duties": [],
+      "duties": [
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-01T08:00:00.000Z",
+          "endsAt": "2027-01-01T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Amavita Derendingen",
+          "city": "Derendingen",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-01T09:00:00.000Z",
+          "endsAt": "2027-01-01T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Apotheke - Drogerie Kurz",
+          "city": "Trimbach",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-01T09:00:00.000Z",
+          "endsAt": "2027-01-01T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-02T08:00:00.000Z",
+          "endsAt": "2027-01-02T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Apotheke Santé Sälipark",
+          "city": "Olten",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-02T09:00:00.000Z",
+          "endsAt": "2027-01-02T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Coop-Vitality Apotheke - Biberist",
+          "city": "Biberist",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-02T09:00:00.000Z",
+          "endsAt": "2027-01-02T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-03T08:00:00.000Z",
+          "endsAt": "2027-01-03T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Medbase Apotheke - Grenchen",
+          "city": "Grenchen",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-03T09:00:00.000Z",
+          "endsAt": "2027-01-03T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Saner Apotheke Olten Bifang",
+          "city": "Olten",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-03T09:00:00.000Z",
+          "endsAt": "2027-01-03T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        }
+      ],
       "unresolvedDuties": 0
     }
   }
