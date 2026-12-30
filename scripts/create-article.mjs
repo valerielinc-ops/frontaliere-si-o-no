@@ -3573,8 +3573,8 @@ ALIQUOTE SVIZZERE:
 - IGM (IJM): ~0.5%-1.0% (perdita guadagno malattia, non obbligatoria federale)
 - LPP: dal 25 anni, contributi variabili per fascia d'età (7%-18% salario coordinato)
 
-ALIQUOTE ITALIANE (2024-2026):
-- IRPEF: 23% fino €28'000, 35% €28'001-€50'000, 43% oltre €50'000
+ALIQUOTE ITALIANE (dal 2026, L. 199/2025):
+- IRPEF: 23% fino €28'000, 33% €28'001-€50'000 (€55'000 per il solo 2027), 43% oltre; nel 2024 e 2025 il secondo scaglione era al 35%
 - Franchigia IRPEF: €10'000 (L. 83/2023 art. 4, dal 2024); non riguarda i vecchi frontalieri, che su quel reddito non pagano IRPEF
 - Quota di compartecipazione al SSN ("tassa sulla salute", L. 213/2023 art. 1 c. 237-239): dal 3% al 6% del salario netto, da 30 a 200 euro per mese lavorato, definita ogni anno dalla Regione di residenza. Soggetti: residenti che lavorano e soggiornano in Svizzera e usano il SSN, frontalieri dell'art. 9 par. 1 dell'Accordo che hanno esercitato l'opzione per l'assicurazione malattie, familiari a carico
 
@@ -3647,7 +3647,7 @@ const EVERGREEN_FACTS_BRIEF = `FATTI VERIFICATI (ground truth — il fact-checke
 - Nuovo Accordo Frontalieri: firmato 23/12/2020, in vigore dal 17/7/2023, applicabile dal 1° GENNAIO 2024. Ratifica IT: Legge 83 del 13/6/2023.
 - Nuovi frontalieri: franchigia IRPEF €10'000. Vecchi frontalieri (art. 9: frontalieri ai sensi dell'art. 2 attivi in Ticino, Grigioni o Vallese tra il 31/12/2018 e il 17/7/2023): tassati solo in Svizzera; il 2033 riguarda solo i ristorni ai Comuni.
 - Convenzione doppie imposizioni Italia-Svizzera: firmata il 9 MARZO 1976 (NON dicembre). La Svizzera NON è membro UE/SEE.
-- Aliquote/contributi svizzeri: AVS/AI/IPG 5.3% dipendente, AD/AC 1.1% (cap CHF 148'200), LAINF 0.7–1.5%, LPP 7–18% per fascia età (dal 25 anni). IRPEF italiana: 23% fino €28'000, 35% €28'001–50'000, 43% oltre €50'000.
+- Aliquote/contributi svizzeri: AVS/AI/IPG 5.3% dipendente, AD/AC 1.1% (cap CHF 148'200), LAINF 0.7–1.5%, LPP 7–18% per fascia età (dal 25 anni). IRPEF italiana dal 2026: 23% fino €28'000, 33% €28'001–50'000 (55'000 per il solo 2027), 43% oltre.
 - Acronimi/enti VALIDI (non inventarne altri): SECO, SEM, USTAT, UFSP/BAG, SUVA, INPS, Agenzia delle Entrate, MEF, BFS (Ufficio Federale di Statistica), AFC/ESTV (Amministrazione Federale delle Contribuzioni).
 - Le aliquote fiscali (imposta alla fonte, aliquote federali/cantonali) sono stabilite da leggi federali/cantonali e amministrate da AFC/ESTV a livello federale e dalle amministrazioni cantonali delle contribuzioni — MAI da UFAS (previdenza sociale, AVS/AI) né da BFS (statistica: rileva dati, non fissa aliquote).
 - LAMal = assicurazione malattia (NON "tassa sulla salute"); frontalieri G hanno diritto d'opzione; franchige adulti CHF 300–2500.`;
@@ -3746,7 +3746,7 @@ VERIFICA SISTEMATICA — controlla OGNI categoria:
 
 2. **ISTITUZIONI E ENTI**: Ogni istituzione menzionata deve esistere realmente. Confronta con la lista di istituzioni reali nei fatti verificati. Segnala qualsiasi acronimo NON presente in quella lista come sospetto. NON esiste: "Codice federale del lavoro", "CFL", "UFOL", "UWL", "Commissione federale per i frontalieri", "Ufficio federale dell'integrazione sanitaria (UFIS)".
 
-3. **ALIQUOTE E CIFRE FISCALI**: Confronta OGNI aliquota con i valori nei fatti verificati. AVS=5.3%, AC=1.1%, IRPEF 23%/35%/43%. Se un'aliquota non corrisponde = critical.
+3. **ALIQUOTE E CIFRE FISCALI**: Confronta OGNI aliquota con i valori nei fatti verificati. AVS=5.3%, AC=1.1%, IRPEF 23%/33%/43% (35% solo per il 2024 e il 2025). Se un'aliquota non corrisponde = critical.
 
 4. **STATISTICHE E PERCENTUALI**: Percentuali precise con decimali (es. "il 73,2% dei frontalieri") DEVONO provenire da studi reali citati per nome E ISTITUTO. Senza attribuzione precisa = probabile invenzione. ECCEZIONE: arrotondamenti a numeri interi da fonti note (es. "circa il 30% della forza lavoro" da USTAT) sono accettabili. Non segnalare aliquote esplicitamente elencate nei fatti verificati (AVS=5.3%, AC=1.1%, IRPEF 23%/35%/43%, franchigia 10.000 euro) come issue se sono riportate correttamente.
 

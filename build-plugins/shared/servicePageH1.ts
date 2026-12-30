@@ -57,9 +57,9 @@ export const SERVICE_PAGE_H1: Readonly<Record<string, Partial<Record<H1Locale, s
   '/contratti-lavoro-svizzera/': { it: 'I contratti collettivi di lavoro in Svizzera e in Ticino' },
   '/statistiche/stipendi-svizzera-vs-italia/': { it: 'Quanto si guadagna in Svizzera e in Italia nel 2026' },
   '/automatizza-ricerca-lavoro-svizzera/': {
-    en: 'Let your job search in Switzerland run by itself',
-    de: 'Stellensuche in der Schweiz, die von selbst läuft',
-    fr: "Une recherche d'emploi en Suisse qui avance toute seule",
+    en: 'Job search in Switzerland: we prepare, you approve',
+    de: 'Jobsuche in der Schweiz: Wir bereiten vor, du gibst frei',
+    fr: "Recherche d'emploi en Suisse : nous préparons, vous validez",
   },
   '/aziende-candidature-spontanee/': {
     it: 'Chi accetta candidature spontanee',
