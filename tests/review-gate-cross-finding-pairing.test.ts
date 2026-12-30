@@ -511,6 +511,48 @@ describe('review gate: più conferme sulla stessa riga (#24199)', () => {
   });
 });
 
+// Il 🔴 di #24231: `data/events.json` è il file che la guardia legge, e nel tree
+// c'è anche `public/data/events.json`. La PR non tocca nessuno dei due.
+describe('review gate: file citato senza riga con più file corrispondenti (#24231)', () => {
+  const guard = 'scripts/ci/guard-data-integrity.mjs';
+  const cited = 'data/events.json';
+  const twin = `public/${cited}`;
+  const report = `- \`${guard}\`:L183: 🔴 Important: [correctness] Se \`${cited}\` esiste in BEFORE ma viene eliminato in AFTER, il controllo restituisce \`null\`. Segnalare la cancellazione come violazione.`;
+  const id = stableFindingId(importantFindings(report)[0]);
+  const idLine = `Fix di \`${id}\`: ok.`;
+  const anchorLine = `Fix di \`${guard}:L184\`: ok.`;
+  const remaining = (lines: string[], changedFiles: string[], tree = [guard, cited, twin], extra: Record<string, unknown> = {}) => historicalImportantFindings([
+    bot(['## Findings (Important: 1, Nit: 0)', report], SHA.first),
+    bot(['## Findings (Important: 0, Nit: 0)', ...lines, '', '## LGTM'], SHA.second),
+  ], { includeLatest: true, repositoryPaths: tree, changedFiles, ...extra });
+
+  it('chiude il 🔴 quando la PR non tocca nessuno dei file possibili', () => {
+    expect(importantFindings(report)[0].citations).toEqual([
+      { path: guard, line: 183 },
+      { path: cited, line: null },
+    ]);
+    expect(remaining([idLine, anchorLine], [guard])).toHaveLength(0);
+  });
+
+  it('resta aperto se la PR tocca anche uno solo dei file possibili', () => {
+    expect(remaining([idLine, anchorLine], [guard, cited])).toHaveLength(1);
+    expect(remaining([idLine, anchorLine], [guard, twin])).toHaveLength(1);
+  });
+
+  it('vuole ancora la conferma dell’id e quella del file con la riga', () => {
+    expect(remaining([idLine], [guard])).toHaveLength(1);
+    expect(remaining([anchorLine], [guard])).toHaveLength(1);
+  });
+
+  it('vale anche con il tree di fallback, che prova solo un file fuori dal diff', () => {
+    const fallback = { repositoryPathsFromFallback: true };
+    expect(remaining([idLine, anchorLine], [guard], [guard, cited, twin], fallback)).toHaveLength(0);
+    expect(remaining([idLine, anchorLine], [guard, twin], [guard, cited, twin], fallback)).toHaveLength(1);
+    // Nessun file corrispondente: il fallback non prova niente.
+    expect(remaining([idLine, anchorLine], [guard], [guard], fallback)).toHaveLength(1);
+  });
+});
+
 describe('review gate: dependent reference after workflow deletion (#22621)', () => {
   const publisher = 'scripts/lib/article-chunk-publish-freshness.mjs';
   const workflow = '.github/workflows/sync-articles-sitemaps.yml';
