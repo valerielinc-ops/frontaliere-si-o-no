@@ -1,7 +1,7 @@
 {
   "key": "gipo",
   "label": "GIPO GISLER POWER AG",
-  "generatedAt": "2026-12-30T09:25:06.939Z",
+  "generatedAt": "2026-12-30T21:23:08.551Z",
   "total": 2,
   "discovered": 16,
   "parsed": 2,
@@ -104,10 +104,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 29723,
-  "avgDurationMs": 29723,
+  "durationMs": 28095,
+  "avgDurationMs": 28095,
   "durationHistory": [
-    29723
+    28095
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -126,7 +126,7 @@
       "url": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T09:24:57.293Z",
+      "crawledAt": "2026-12-30T21:22:59.441Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -149,7 +149,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T09:24:57.293Z",
+      "validThrough": "2027-01-29T21:22:59.441Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -172,7 +172,7 @@
       "url": "https://gipo.ch/de/offene_stellen/elektrotechniker-hf-automatiker-de7c79b4/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T09:24:57.291Z",
+      "crawledAt": "2026-12-30T21:22:59.439Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -195,7 +195,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T09:24:57.291Z",
+      "validThrough": "2027-03-19T21:22:59.439Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -206,5 +206,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
