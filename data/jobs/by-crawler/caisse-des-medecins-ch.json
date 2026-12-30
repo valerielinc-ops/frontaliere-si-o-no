@@ -1,7 +1,7 @@
 {
   "crawlerKey": "caisse-des-medecins-ch",
-  "assembledAt": "2026-12-28T23:06:16.632Z",
-  "runId": "179849166829974861",
+  "assembledAt": "2026-12-30T11:03:40.772Z",
+  "runId": "179862127129977021",
   "jobs": [
     {
       "id": "caisse-des-medecins-ch-04bfdad46a12",
@@ -34,7 +34,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T23:06:05.211Z",
+      "crawledAt": "2026-12-30T11:03:30.515Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:06:05.211Z",
+      "validThrough": "2027-02-03T11:03:30.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -167,7 +167,9 @@
       "streetAddress": "Thônex (GE)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T23:06:05.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-30T11:03:30.519Z"
     }
   ]
 }
