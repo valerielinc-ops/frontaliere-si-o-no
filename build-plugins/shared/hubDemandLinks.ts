@@ -177,21 +177,26 @@ export function labelFromHeading(heading: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/** The H1 of `html` as anchor text, or `null` when the page is out of the index or canonical elsewhere. */
+export function indexablePageLabel(html: string, path: string): string | null {
+  if (/<meta\s+name="?robots"?\s+content="?[^">]*noindex/i.test(html)) return null;
+  const canonical = html.match(/<link\s+rel="?canonical"?\s+href="?([^">\s]+)/i)?.[1];
+  if (!canonical || new URL(canonical, 'https://frontaliereticino.ch').pathname !== path) return null;
+  const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  if (/^\s*0\s/.test(heading)) return null;
+  return labelFromHeading(heading) || null;
+}
+
 /**
  * Anchor text for `html` as a hub link, or `null` when it must not be linked:
  * a single ad, a page out of the index or canonical elsewhere, an empty list.
  */
 export function hubLinkLabel(html: string, path: string): string | null {
-  if (/<meta\s+name="?robots"?\s+content="?[^">]*noindex/i.test(html)) return null;
-  const canonical = html.match(/<link\s+rel="?canonical"?\s+href="?([^">\s]+)/i)?.[1];
-  if (!canonical || new URL(canonical, 'https://frontaliereticino.ch').pathname !== path) return null;
   if (/"@type":\s*"JobPosting"/.test(html)) return null;
   const isSearch = /\/(?:ricerca|search|suche|recherche)-[^/]+\/$/.test(path);
   if (!isSearch && !/"@type":\s*"(?:CollectionPage|ItemList)"/.test(html)) return null;
   if (/"numberOfItems":\s*0\b/.test(html)) return null;
-  const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
-  if (/^\s*0\s/.test(heading)) return null;
-  return labelFromHeading(heading) || null;
+  return indexablePageLabel(html, path);
 }
 
 const HEADING: Record<CantonLocale, string> = {
