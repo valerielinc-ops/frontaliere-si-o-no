@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   parseLwphrOpenJobs,
+  inferLwphrCanton,
   inferLwphrLocation,
   buildLwphrLocalizedPayload,
   isUsableLwphrPdf,
@@ -64,8 +65,7 @@ describe('lwphr-job-parser', () => {
     expect(inferLwphrLocation('Marketing Manager', 'Sede di lavoro Zürich, Switzerland')).toBe('Zürich');
   });
 
-  it('rejects ordinary aliases and builds titles and slugs, no description of its own', () => {
-    expect(inferLwphrLocation('Consulente', 'Per importante società finanziaria nel Luganese')).toBe('');
+  it('builds titles and slugs, no description of its own', () => {
     const localized = buildLwphrLocalizedPayload({
       title: 'HR SPECIALIST',
       location: 'Lugano',
@@ -132,12 +132,40 @@ describe('lwphr-job-parser', () => {
     )).toBe('');
     expect(inferLwphrLocation(
       'Consulente',
-      'Il nostro cliente è una banca svizzera sita nel luganese, ci ha incaricato di selezionare la seguente figura professionale.',
-    )).toBe('');
-    expect(inferLwphrLocation(
-      'Consulente',
       'La società ha sede nel Luganese e opera su tutto il territorio svizzero.',
     )).toBe('');
+  });
+
+  it.each([
+    ['Studio Legale e Notarile con sede nel Luganese, ci ha incaricati di ricercare una/un valida/o Segretaria/o Legale', 'Lugano'],
+    ['Il nostro cliente, un’importante Banca Svizzera sita nel luganese, ci ha incaricato di selezionare, la seguente figura professionale:', 'Lugano'],
+    ['Il nostro cliente è un importante Independent Asset Manager (IAM/EAM) con sede principale a Lugano. Con Mandato Esclusivo, siamo stati incaricati di selezionare la seguente figura professionale:', 'Lugano'],
+    ['Per importante società finanziaria nel Luganese ricerchiamo la seguente figura:', 'Lugano'],
+    ['Per nostro cliente ricerchiamo la seguente figura:\n\nRequisiti:\n\n• Conoscenza del territorio in particolar Luganese e Mendrisiotto', 'Lugano'],
+    ['Azienda sita nel Mendrisiotto, ci ha incaricato di selezionare un profilo.', 'Mendrisio'],
+  ])('falls back on the client area when the PDF names no workplace: %s', (pdfText, city) => {
+    expect(inferLwphrLocation('Consulente', pdfText)).toBe(city);
+    expect(inferLwphrCanton('Consulente', pdfText)).toBe('TI');
+  });
+
+  it.each([
+    'Il cliente è una banca sita nel Luganese, ci ha incaricato di selezionare il profilo.\nSede di lavoro: Ticino',
+    'Per nostro cliente ricerchiamo la seguente figura:\n\nLa banca ha filiali e una società sorella con sede a Lugano.',
+    'Per azienda attiva nel settore industriale ricerchiamo la seguente figura.',
+    'Conoscenza del territorio svizzero e della clientela di Lugano',
+  ])('keeps the workplace empty when the client area is not the answer: %s', (pdfText) => {
+    expect(inferLwphrLocation('Consulente', pdfText)).toBe('');
+  });
+
+  it.each([
+    ['LWP, con sede a Lugano, ricerchiamo per una banca con sede a Zurigo un consulente patrimoniale.', 'Zurigo'],
+    ['LWP, società di selezione con sede a Lugano, ricerchiamo per un nostro cliente sito a Berna un contabile.', 'Berna'],
+    ['Per una società con sede a Mendrisio, LWP, con sede a Lugano, ha avviato la ricerca: ricerchiamo un contabile.', 'Mendrisio'],
+    ['LWP, con sede a Lugano, ricerchiamo per una banca svizzera un consulente patrimoniale.', ''],
+    ['Siamo una società di selezione con sede a Lugano e ricerchiamo per nostro cliente un contabile.', ''],
+    ['Per una banca con sede nel Canton Berna ricerchiamo un contabile.', ''],
+  ])('never takes the seat of the recruiter for the client’s: %s', (pdfText, city) => {
+    expect(inferLwphrLocation('', pdfText)).toBe(city);
   });
 
   it('prefers an explicit worksite label when the client seat differs', () => {
@@ -145,5 +173,25 @@ describe('lwphr-job-parser', () => {
       'Consulente',
       'Il cliente ha sede nel Luganese. Sede di lavoro: Zürich.',
     )).toBe('Zürich');
+  });
+
+  it.each([
+    ['Consulente Zurigo', 'Sede di lavoro: Basilea', 'Basilea'],
+    ['Consulente Lugano', 'Banca privata\nLuogo di lavoro\nBerna', 'Berna'],
+    ['', 'Sede di\nlavoro: Lugano\n\nBanca con sede a Zurigo ci ha incaricato di selezionare', 'Lugano'],
+    ['', 'Luogo di lavoro: da concordare\nSede di lavoro: Bellinzona', 'Bellinzona'],
+    ['Consulente Zurigo', 'Sede di lavoro: da concordare', 'Zurigo'],
+  ])('reads the workplace label before anything else: «%s» with %j', (title, pdfText, city) => {
+    expect(inferLwphrLocation(title, pdfText)).toBe(city);
+  });
+
+  it.each([
+    ['Banca con sede nel Canton Ticino. Il referente vive a Lugano. Ci ha incaricato di selezionare', ''],
+    ['Per la sede nel Canton Ticino. Il referente vive a Lugano. Siamo stati incaricati di selezionare', ''],
+    ['Sede di lavoro: Ticino. Il referente è a Lugano.', ''],
+    ['Banca con sede a St. Gallen. Ci ha incaricato di selezionare un contabile', 'St. Gallen'],
+    ['Per la sede prestigiosa di St. Moritz. Siamo stati incaricati di selezionare un contabile', 'St. Moritz'],
+  ])('never reads the place of another sentence: %s', (pdfText, city) => {
+    expect(inferLwphrLocation('', pdfText)).toBe(city);
   });
 });
