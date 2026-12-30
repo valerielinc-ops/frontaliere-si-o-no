@@ -224,6 +224,59 @@ export function cantonOfDoubleNamedLocality(name = '', postalCode = '') {
 }
 
 /**
+ * The official double name a place is half of: «Disentis» is Disentis/Mustér,
+ * and «Biel» on a Bernese record is Biel/Bienne. Without `canton` the half must
+ * name one place only, so «Biel», also a hamlet in Valais, gives ''.
+ *
+ * @param {string} name
+ * @param {string} [canton]
+ * @returns {string}
+ */
+export function doubleNamedLocality(name = '', canton = '') {
+  const wanted = localityName(name);
+  if (!wanted) return '';
+  const found = new Set();
+  for (const [code, entry] of Object.entries(SWISS_LOCALITY_POSTAL_CODES?.cantons || {})) {
+    if (canton && code !== canton) continue;
+    for (const locality of Object.keys(entry || {})) {
+      const halves = locality.split('/').map(localityName);
+      if (!halves.includes(wanted)) continue;
+      if (halves.length === 1) return '';
+      found.add(locality);
+    }
+  }
+  return found.size === 1 ? [...found][0] : '';
+}
+
+/**
+ * Cantons of a place that shares its name with places of other cantons, read
+ * from the postal codes the ad itself writes next to it: «9030 Abtwil» is in
+ * St. Gallen, «5646 Abtwil» in Aargau. Only a pair the directory lists counts;
+ * more than one canton in the result settles nothing.
+ *
+ * @param {string} place locality, with or without its canton marker
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function cantonsOfPostalPairInText(place = '', text = '') {
+  const key = directoryKey(place);
+  if (!key) return [];
+  const { byName } = swissLocalityDirectory();
+  // «Buchs AG», «Pfäffikon SZ»: names the directory lists only with the marker.
+  const entries = [key, ...Object.keys(SWISS_LOCALITY_POSTAL_CODES?.cantons || {}).map((code) => `${key} ${code.toLowerCase()}`)]
+    .flatMap((name) => byName.get(name) || []);
+  if (entries.length === 0) return [];
+  const folded = String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const name = key.split(' ').join('[^a-z0-9]+');
+  const pairs = folded.matchAll(new RegExp(`(?:^|[^0-9])(\\d{4})\\s+${name}(?![a-z0-9]|[-'’][a-z])`, 'g'));
+  const cantons = new Set();
+  for (const [, postalCode] of pairs) {
+    for (const entry of entries) if (entry.postalCode === postalCode) cantons.add(entry.canton);
+  }
+  return [...cantons];
+}
+
+/**
  * Return the canton shared by every official locality carrying a postal code,
  * even when the code is shared by several localities and therefore cannot
  * identify one municipality. An empty result means the code is unknown or

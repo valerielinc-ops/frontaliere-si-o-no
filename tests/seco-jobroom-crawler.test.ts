@@ -356,6 +356,19 @@ describe('classifyAdvertisement — what may be published', () => {
     expect(classify(ad('e2', { jobContent: { location: { city: 'Vaduz', countryIsoCode: 'LI' } } })).reason).toBe('no-swiss-location');
   });
 
+  it('does not place a German ad about «Termine» in the Ticino hamlet of that name', () => {
+    const at = (text: string, city = 'Termine') => classify(ad('t1', { jobContent: {
+      location: { city, postalCode: '6998', cantonCode: 'TI', countryIsoCode: 'CH' },
+      jobDescriptions: [{ languageIsoCode: 'de', title: 'Techniker', description: `${BODY} ${text}` }],
+    } }));
+    expect(at('Du koordinierst Termine mit der Kundschaft.').reason).toBe('town-read-from-prose');
+    // The assembly reads the workplace in the text; a real Termine and any other town stay.
+    expect(at('Du koordinierst Termine. Der Arbeitsort ist Winterthur.').candidate.job.location).toBe('Termine');
+    expect(at('Arbeitsort: 6998 Termine').candidate.job.location).toBe('Termine');
+    expect(at('Du arbeitest im Team.').candidate.job.location).toBe('Termine');
+    expect(at('Du koordinierst Termine.', 'Lugano').candidate.job.location).toBe('Lugano');
+  });
+
   it.each([
     ['CHAUX-DE-FONDS', 'NE', 'La Chaux-de-Fonds'],
     ['Neuchâtel, Suisse', 'NE', 'Neuchâtel'],

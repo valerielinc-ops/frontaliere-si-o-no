@@ -92,8 +92,8 @@ import { normalizeDescriptionBullets, cleanCrawlerArtifacts, restoreExistingSlug
 import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.mjs';
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
 import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, getPreviousSlugsForLocale, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog, repairPlaceholderArtifactsInPlace } from './lib/dedicated-crawler-common.mjs';
-import { inferAnyCanton, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, swissCityFromLocationField, rescueSwissCityFromText, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
-import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
+import { cantonsNamedByLocationLabel, inferAnyCanton, isAreaLocationLabel, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, placeInTitle, swissCityFromLocationField, swissCityOfCantonInLocationField, rescueSwissCityFromText, structuredExonymTown, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
+import { crawlerCantonIsRuledOut, inferCantonFromJobEvidence, settledHomonymCanton } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
 import { getCantonDisplayName, markLocationDerivedFromVacancyText } from './lib/crawler-location-config.mjs';
 import { filterFixtureJobs } from './lib/fixture-data-filter.mjs';
@@ -160,7 +160,11 @@ import {
 } from './lib/crawler-retranslation-baseline.mjs';
 import { previousRunSliceJobs, recordPreviousRunSlice } from './lib/crawler-previous-run-slice.mjs';
 import { isIncomplete } from './lib/translation-incomplete.mjs';
-import { officialPostalCodeForLocation } from './lib/swiss-locality-directory.mjs';
+import {
+  doubleNamedLocality,
+  officialPostalCodeForLocation,
+  resolveSwissPostalCodePlace,
+} from './lib/swiss-locality-directory.mjs';
 import { startPipelinePhase } from './lib/pipeline-phase-timing.mjs';
 import { stampWriterObservedCrawledAt } from './lib/job-observation-heartbeat.mjs';
 import {
@@ -2016,6 +2020,50 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
 }
 
 /**
+ * The canton of a label that is an area of one canton only («Kanton Zürich»,
+ * «Thal-Gäu»), or ''. «Zentralschweiz» lies in six and gives none.
+ *
+ * @param {string} label
+ * @returns {string}
+ */
+function cantonOfAreaLabel(label) {
+  const cantons = isAreaLocationLabel(label) ? [...cantonsNamedByLocationLabel(label) || []] : [];
+  return cantons.length === 1 ? cantons[0] : '';
+}
+
+/**
+ * Canton the evidence of an assembled job points to, and the crawler's stamp as
+ * far as it still counts against the pin ledger: '' when the published town
+ * rules it out. Without that, a job of Fleurier (NE) stamped GE and pinned to a
+ * third canton moved to GE in one build and to NE in the next, once the pin
+ * agreed with the wrong stamp: two address changes for one correction.
+ * `settled` says the ad itself picked the canton among namesakes («5033 Buchs»),
+ * which is more than the bare name that `isWeakCantonOnlyLabelOverride` stops.
+ *
+ * @param {object} job
+ * @param {{ crawlerCanton?: string }} options
+ * @returns {{ canton: string, crawlerCanton: string, settled: boolean }}
+ */
+export function inferCantonForAssembledJob(job, { crawlerCanton = '' } = {}) {
+  const city = String(job.addressLocality || job.location || '').trim();
+  if (city.length < 2 || city === 'CH') return { canton: '', crawlerCanton, settled: false };
+  const adText = [job.description, ...Object.values(job.descriptionByLocale || {})].filter(Boolean).join('\n');
+  const canton = cantonOfAreaLabel(city) || inferCantonFromJobEvidence({
+    cityText: city,
+    locationText: job.location,
+    crawlerCanton,
+    sourceLocationCanton: job.sourceLocationCanton,
+    adText,
+  }) || '';
+  const ruledOut = crawlerCantonIsRuledOut({ cityText: city, crawlerCanton, inferredCanton: canton, adText });
+  return {
+    canton,
+    crawlerCanton: ruledOut ? '' : crawlerCanton,
+    settled: Boolean(canton) && settledHomonymCanton(city, adText) === canton,
+  };
+}
+
+/**
  * Decide whether a raw `inferAnyCanton()` result may be used to fill/correct
  * a job's canton. `inferAnyCanton` scans all 26 Swiss cantons (BFS-backed),
  * not just TARGET_CANTONS — the funnel's set of cantons that actually have a
@@ -2336,6 +2384,107 @@ function locationFieldContainsForeignSegment(value = '') {
 }
 
 /**
+ * Whether a town, with or without its canton marker («Rossens FR»), lies in a
+ * canton according to the official directories.
+ *
+ * @param {string} place
+ * @param {string} canton
+ * @returns {boolean}
+ */
+function placeIsInCanton(place, canton) {
+  const bare = place.replace(new RegExp(`\\s*\\(?\\b${canton}\\)?$`), '');
+  return [place, bare].some((name) => (
+    isKnownSwissMunicipalityInCanton(name, canton, { allowOfficialLocality: true })
+  ));
+}
+
+/**
+ * The town a location field names. Half of a double name is that place («Biel»
+ * on a Bernese record is Biel/Bienne, not the hamlet in Valais), and a canton
+ * spelled out next to the town decides between two («Basel-Pratteln, Kanton
+ * Basel-Landschaft»). '' when the field is an area, or names no town.
+ *
+ * @param {string} label
+ * @param {string} [canton]
+ * @returns {string}
+ */
+function townInLocationField(label, canton = '') {
+  if (isAreaLocationLabel(label)) return '';
+  const town = swissCityFromLocationField(label, canton);
+  if (!town) return doubleNamedLocality(label);
+  const spelledOut = label.split(/[,;/|()]/).filter((part) => isAreaLocationLabel(part));
+  const [declared] = spelledOut.length === 1 ? cantonsNamedByLocationLabel(spelledOut[0]) : [];
+  if (declared && !placeIsInCanton(town, declared)) return swissCityOfCantonInLocationField(label, declared) || town;
+  if (!canton || placeIsInCanton(town, canton)) return town;
+  return doubleNamedLocality(town, canton) || town;
+}
+
+/**
+ * Whether the label lists several places and `town` is one of them: «Basel oder
+ * Bern», «Region Bremgarten / Affoltern am Albis».
+ *
+ * @param {string} label
+ * @param {string} town
+ * @returns {boolean}
+ */
+function labelListsTown(label, town) {
+  const parts = label.split(/[,;/|&]|\s[-–]\s|\s(?:oder|und|ou|et|or|and|o|e)\s/i).map(normalizeSwissTargetLocationText);
+  return parts.length > 1 && parts.includes(normalizeSwissTargetLocationText(town));
+}
+
+/**
+ * Whether the label already names `town`, in any of its spellings: «Bern
+ * (Wankdorf)» names Wankdorf, «Geneva, Switzerland» Genève, «Affoltern a.A»
+ * Affoltern am Albis. The text then only completes the label.
+ *
+ * @param {string} label
+ * @param {string} labelTown the town read from the label
+ * @param {string} town
+ * @returns {boolean}
+ */
+function labelNamesTown(label, labelTown, town) {
+  const bare = normalizeSwissTargetLocationText(town.replace(/\s*\(?\b[A-Z]{2}\)?$/, ''));
+  return ` ${normalizeSwissTargetLocationText(label)} `.includes(` ${bare} `)
+    || bare.startsWith(`${normalizeSwissTargetLocationText(labelTown)} `)
+    || normalizeSwissTargetLocationText(structuredExonymTown(labelTown)) === bare;
+}
+
+/**
+ * Whether a town read in the ad's text may place a job whose label says less:
+ * inside the area the label names, or announced as the area of the work.
+ * «Kanton Aargau» plus «mit dem Zug schnell in Zürich» stays in Aargau, while
+ * «Grossraum Niedergösgen, SO» under the same label is where the job is.
+ *
+ * @param {string} town
+ * @param {string} label
+ * @param {string} text
+ * @returns {boolean}
+ */
+function textTownFitsLabel(town, label, text) {
+  const area = cantonsNamedByLocationLabel(label);
+  if (!area || [...area].some((canton) => placeIsInCanton(town, canton))) return true;
+  const name = town.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:\\b(?:Gross)?raum|\\bRegion)\\s+${name}(?!\\p{L})`, 'iu').test(text);
+}
+
+/**
+ * The town of the record's own postal code, for a label that is one of the
+ * employer's buildings («Hirslanden Clinique des Grange», 1224, GE): a town of
+ * another canton in the text then names something else (the clinic, Grangettes).
+ *
+ * @param {object} job
+ * @param {string} label
+ * @returns {string}
+ */
+function townOfEmployerBuilding(job, label) {
+  const employer = normalizeSwissTargetLocationText(job.company).split(' ')[0];
+  const words = normalizeSwissTargetLocationText(label).split(' ');
+  if (employer.length < 5 || words.length < 2 || !words.includes(employer)) return '';
+  const place = resolveSwissPostalCodePlace(job.postalCode);
+  return place?.canton === job.canton ? place.locality : '';
+}
+
+/**
  * Restore a concrete per-posting locality before the Swiss whitelist runs.
  *
  * Dedicated crawlers attach `_targetScope` when they have already selected a
@@ -2484,12 +2633,12 @@ export function applySwissLocationGate(jobs) {
     // authoritative on its own: `Switzerland (Mex)` must not depend on a
     // description or postal code. Mixed office lists remain ambiguous so a
     // Swiss exonym cannot mask a foreign segment.
-    const listedLocalityCity = swissCityFromLocationField(primaryLoc, job.canton);
+    const listedLocalityCity = townInLocationField(primaryLoc, job.canton);
     const mixedForeignLocality = locationFieldContainsForeignSegment(primaryLoc);
     const directLocalityCity = !mixedForeignLocality
-      && locationFieldHasSwissSignal(primaryLoc, job.canton, {
+      && (locationFieldHasSwissSignal(primaryLoc, job.canton, {
         includeOfficialLocality: true,
-      })
+      }) || listedLocalityCity === doubleNamedLocality(primaryLoc))
       ? listedLocalityCity
       : '';
     if (directLocalityCity) {
@@ -2497,18 +2646,26 @@ export function applySwissLocationGate(jobs) {
       // (the Roche replay has Rotkreuz on a BS record). If the description
       // explicitly names a city owned by that record canton, retain the
       // established rescue result; otherwise the authoritative field wins.
-      const localityBelongsToAnotherCanton = Boolean(job.canton)
-        && !isKnownSwissMunicipalityInCanton(primaryLoc, job.canton, {
-          allowOfficialLocality: true,
-        });
-      if (localityBelongsToAnotherCanton) {
-        const cantonCity = rescueSwissCityFromText(haystack);
-        if (cantonCity && isKnownSwissCity(cantonCity, job.canton)) {
-          job.addressLocality = cantonCity;
-          job.location = cantonCity;
-          markLocationDerivedFromVacancyText(job);
-          return true;
-        }
+      //
+      // Both sides are judged on the town itself. The label as published
+      // («Kantonsspital Münsterlingen», «Mendrisio, TI», «2540 Grenchen») is
+      // no town of any canton, and a town of another canton named in the text
+      // (St. Gallen, Oerlikon, Sion) is no reason to move the workplace. A
+      // label that lists several towns leaves the choice to the text.
+      const textCity = rescueSwissCityFromText(haystack);
+      const labelIsDecorated = !isKnownSwissMunicipalityInCanton(primaryLoc, job.canton, {
+        allowOfficialLocality: true,
+      });
+      const labelIsElsewhere = Boolean(job.canton) && !placeIsInCanton(directLocalityCity, job.canton);
+      if (textCity && (
+        labelListsTown(primaryLoc, textCity)
+        || (placeIsInCanton(textCity, job.canton)
+          && (labelIsElsewhere || (labelIsDecorated && labelNamesTown(primaryLoc, directLocalityCity, textCity))))
+      )) {
+        job.addressLocality = textCity;
+        job.location = textCity;
+        markLocationDerivedFromVacancyText(job);
+        return true;
       }
       job.addressLocality = directLocalityCity;
       job.location = directLocalityCity;
@@ -2520,7 +2677,10 @@ export function applySwissLocationGate(jobs) {
     // unknown geography, and the description rescue runs with the
     // foreign-context guards (#9846).
     const rescueOptions = textRescueOptionsForLocality(primaryLoc, job.postalCode, job.canton);
-    if (acceptBadLocalityViaCanton(job.canton, job.postalCode, haystack, rescueOptions)) {
+    // An area inside the record's canton («Kanton Zürich» on ZH) is a declared
+    // Swiss workplace even without a postal code or a town.
+    const declaresOwnArea = Boolean(job.canton) && cantonOfAreaLabel(primaryLoc) === job.canton;
+    if (declaresOwnArea || acceptBadLocalityViaCanton(job.canton, job.postalCode, haystack, rescueOptions)) {
       // Sanitize: never ship the garbage primaryLoc verbatim — it would
       // leak into the JobPosting schema, sitemap slug, and search/filter
       // UI (e.g. Hirslanden Arbeitsort leak: "Bern - Futsal Minerva…
@@ -2537,8 +2697,11 @@ export function applySwissLocationGate(jobs) {
       // No blocklist on primaryLoc: an explicit locality field naming "Rolle"
       // or "Fully" is a location the author typed on purpose. The blocklist
       // exists for free-text description scanning only.
-      const cityFromLocalityField = mixedForeignLocality ? '' : listedLocalityCity;
-      const cityFromVacancyText = cityFromLocalityField
+      const area = mixedForeignLocality || listedLocalityCity ? null : cantonsNamedByLocationLabel(primaryLoc);
+      const cityFromLocalityField = mixedForeignLocality
+        ? ''
+        : listedLocalityCity || (area && placeInTitle(job.title, area)?.town) || '';
+      const cityInVacancyText = cityFromLocalityField
         ? ''
         : rescueSwissCityFromText(haystack, {
           ...rescueOptions,
@@ -2546,7 +2709,13 @@ export function applySwissLocationGate(jobs) {
             ? { skipTokens: new Set([normalizeSwissTargetLocationText(listedLocalityCity)]) }
             : {}),
         });
-      const rescuedCity = cityFromLocalityField || cityFromVacancyText;
+      const elsewhere = Boolean(cityInVacancyText) && !placeIsInCanton(cityInVacancyText, job.canton);
+      const cityOfBuilding = elsewhere ? townOfEmployerBuilding(job, primaryLoc) : '';
+      const cityFromVacancyText = cityOfBuilding
+        || (elsewhere && !mixedForeignLocality && !textTownFitsLabel(cityInVacancyText, primaryLoc, haystack))
+        ? ''
+        : cityInVacancyText;
+      const rescuedCity = cityFromLocalityField || cityOfBuilding || cityFromVacancyText;
       if (rescuedCity) {
         job.addressLocality = rescuedCity;
         job.location = rescuedCity;
@@ -4495,16 +4664,9 @@ async function assembleJobs({ projectionOnly = false } = {}) {
       sourceBackedCanton,
     });
     const city = String(job.addressLocality || job.location || '').trim();
-    const location = job.location;
     const hasCity = city.length >= 2 && city !== 'CH';
-    const rawInferred = sourceBackedCanton || (hasCity
-      ? inferCantonFromJobEvidence({
-        cityText: city,
-        locationText: location,
-        crawlerCanton,
-        sourceLocationCanton: job.sourceLocationCanton,
-      })
-      : null);
+    const evidence = inferCantonForAssembledJob(job, { crawlerCanton });
+    const rawInferred = sourceBackedCanton || evidence.canton;
     // Guard: only accept the inference if it lands in a canton the funnel
     // actually serves (has a URL section). Otherwise leave the canton as-is
     // (empty stays empty — recognizable — rather than silently becoming an
@@ -4536,7 +4698,7 @@ async function assembleJobs({ projectionOnly = false } = {}) {
       if (job.canton !== sourceBackedCanton) cantonFixes++;
       job.canton = sourceBackedCanton;
       job.addressRegion = sourceBackedCanton;
-    } else if (inferred && job.canton !== inferred && !isWeakCantonOnlyLabelOverride(job.canton, city)) {
+    } else if (inferred && job.canton !== inferred && (evidence.settled || !isWeakCantonOnlyLabelOverride(job.canton, city))) {
       if (job.canton) cantonFixes++;
       else cantonFilled++;
       job.canton = inferred;
@@ -4563,7 +4725,7 @@ async function assembleJobs({ projectionOnly = false } = {}) {
         jobCanton: job.canton,
         inferredCanton: inferred,
         pinnedCanton: pinned,
-        crawlerCanton,
+        crawlerCanton: sourceBackedCanton || evidence.crawlerCanton,
       });
       if (decision.canton !== job.canton) {
         job.canton = decision.canton;
