@@ -3207,7 +3207,6 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-17T21:20:45.030Z",
     "previousSlugs": [
-      "teamleitung-pflege-ksa-ch",
       "teamleitung-pflege-kantonsspital-aarau-ksa-aarau",
       "teamleitung-pflege-ksa-ch-9ztl7k",
       "teamleitung-pflege-ksa-ch-9zti73",
@@ -3218,34 +3217,40 @@
       "team-leadership-care-kantonsspital-aarau-ksa-aarau",
       "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7",
       "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau",
-      "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7"
+      "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7",
+      "teamleitung-pflege-ksa-ch",
+      "teamleitung-pflege-ksa-ch-ff3246be"
     ],
     "previousSlugsByLocale": {
       "de": [
         "teamleitung-pflege-ksa-ch-9ztl7k",
-        "teamleitung-pflege-ksa-ch",
+        "teamleitung-pflege-ksa-ch-ff3246be",
         "teamleitung-pflege-kantonsspital-aarau-ksa-aarau",
-        "teamleitung-pflege-ksa-ch-9zti73"
+        "teamleitung-pflege-ksa-ch-9zti73",
+        "teamleitung-pflege-ksa-ch"
       ],
       "it": [
         "teamleitung-pflege-kantonsspital-aarau-ksa-aarau",
         "teamleitung-pflege-ksa-ch-9ztl7k",
-        "teamleitung-pflege-ksa-ch",
+        "teamleitung-pflege-ksa-ch-ff3246be",
         "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau",
         "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-779ef7",
         "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-839dd70f75",
-        "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-748777deab"
+        "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-748777deab",
+        "teamleitung-pflege-ksa-ch"
       ],
       "en": [
-        "teamleitung-pflege-ksa-ch",
+        "teamleitung-pflege-ksa-ch-ff3246be",
         "team-leadership-care-kantonsspital-aarau-ksa-aarau",
-        "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7"
+        "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7",
+        "teamleitung-pflege-ksa-ch"
       ],
       "fr": [
-        "teamleitung-pflege-ksa-ch",
+        "teamleitung-pflege-ksa-ch-ff3246be",
         "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau",
         "teamleitung-pflege-kantonsspital-aarau-ksa-aarau",
-        "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7"
+        "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7",
+        "teamleitung-pflege-ksa-ch"
       ]
     },
     "postalCode": "5000",
@@ -3276,27 +3281,27 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "teamleitung-pflege-ksa-ch": "AG",
         "teamleitung-pflege-kantonsspital-aarau-ksa-aarau": "AG",
         "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-779ef7": "AG",
         "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-839dd70f75": "AG",
-        "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-748777deab": "AG"
+        "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-748777deab": "AG",
+        "teamleitung-pflege-ksa-ch-ff3246be": "AG"
       },
       "en": {
-        "teamleitung-pflege-ksa-ch": "AG",
         "team-leadership-care-kantonsspital-aarau-ksa-aarau": "AG",
-        "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7": "AG"
+        "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7": "AG",
+        "teamleitung-pflege-ksa-ch-ff3246be": "AG"
       },
       "de": {
-        "teamleitung-pflege-ksa-ch": "AG",
         "teamleitung-pflege-kantonsspital-aarau-ksa-aarau": "AG",
-        "teamleitung-pflege-ksa-ch-9zti73": "AG"
+        "teamleitung-pflege-ksa-ch-9zti73": "AG",
+        "teamleitung-pflege-ksa-ch-ff3246be": "AG"
       },
       "fr": {
-        "teamleitung-pflege-ksa-ch": "AG",
         "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau": "AG",
         "teamleitung-pflege-kantonsspital-aarau-ksa-aarau": "AG",
-        "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7": "AG"
+        "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7": "AG",
+        "teamleitung-pflege-ksa-ch-ff3246be": "AG"
       }
     },
     "routeOwners": [
@@ -6513,9 +6518,9 @@
       "sozialarbeiter-in-ksa-ch-9ztjk3",
       "social-worker-kantonsspital-aarau-ksa-aarau-0ee13ad5",
       "social-worker-kantonsspital-aarau-ksa-aarau",
-      "sozialarbeiter-in-ksa-ch",
       "assistente-sociale-kantonsspital-aarau-ksa-aarau",
-      "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau"
+      "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau",
+      "sozialarbeiter-in-ksa-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6525,8 +6530,8 @@
         "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau",
         "sozialarbeiter-in-ksa-ch-9ztjk3",
         "sozialarbeiter-in-ksa-ch-c4098d5f",
-        "sozialarbeiter-in-ksa-ch",
-        "assistente-sociale-kantonsspital-aarau-ksa-aarau"
+        "assistente-sociale-kantonsspital-aarau-ksa-aarau",
+        "sozialarbeiter-in-ksa-ch"
       ],
       "en": [
         "social-worker-kantonsspital-aarau-ksa-aarau-0ee13ad5",
@@ -6538,13 +6543,13 @@
         "travailleurs-sociaux-kantonsspital-aarau-ksa-aarau",
         "sozialarbeiter-in-ksa-ch-c4098d5f",
         "social-worker-kantonsspital-aarau-ksa-aarau",
-        "sozialarbeiter-in-ksa-ch",
-        "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau"
+        "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau",
+        "sozialarbeiter-in-ksa-ch"
       ],
       "de": [
         "social-worker-kantonsspital-aarau-ksa-aarau",
-        "sozialarbeiter-in-ksa-ch",
-        "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau"
+        "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau",
+        "sozialarbeiter-in-ksa-ch"
       ]
     },
     "postalCode": "5000",
@@ -6574,18 +6579,20 @@
         "travailleurs-sociaux-kantonsspital-aarau-ksa-aarau": "AG",
         "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau": "AG",
         "sozialarbeiter-in-ksa-ch-9ztjk3": "AG",
-        "sozialarbeiter-in-ksa-ch": "AG"
+        "sozialarbeiter-in-ksa-ch-c4098d5f": "AG"
       },
       "en": {
-        "social-worker-kantonsspital-aarau-ksa-aarau": "AG"
+        "social-worker-kantonsspital-aarau-ksa-aarau": "AG",
+        "sozialarbeiter-in-ksa-ch-c4098d5f": "AG"
       },
       "de": {
-        "sozialarbeiter-in-ksa-ch": "AG",
-        "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau": "AG"
+        "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau": "AG",
+        "sozialarbeiter-in-ksa-ch-c4098d5f": "AG"
       },
       "fr": {
         "travailleurs-sociaux-kantonsspital-aarau-ksa-aarau": "AG",
-        "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau": "AG"
+        "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau": "AG",
+        "sozialarbeiter-in-ksa-ch-c4098d5f": "AG"
       }
     },
     "routeOwners": [
