@@ -1,7 +1,7 @@
 [
   {
     "id": "kobot-ch-e75b5c2fdfe8",
-    "slug": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
+    "slug": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
     "title": "Sanitärmonteur 100%",
     "titleByLocale": {
       "de": "Sanitärmonteur 100%",
@@ -22,28 +22,30 @@
     },
     "slugByLocale": {
       "de": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-      "it": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
-      "en": "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
-      "fr": "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh"
+      "it": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
+      "en": "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh-a913c295",
+      "fr": "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh-b13b4ef7"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-30T11:11:10.017Z",
-    "previousSlugs": [
-      "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
       ],
       "en": [
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
+        "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
         "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
-        "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh"
       ],
       "fr": [
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
+        "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
         "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
-        "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh"
       ],
       "de": [
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
         "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh"
       ]
     },
@@ -58,10 +60,31 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
-        "path": "/cerca-lavoro-ticino/montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
+        "slug": "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
+        "path": "/cerca-lavoro-ticino/montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab",
         "canton": "TI"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab": "ZH"
+      },
+      "en": {
+        "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh-a913c295": "ZH",
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab": "ZH"
+      },
+      "de": {
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab": "ZH"
+      },
+      "fr": {
+        "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh-b13b4ef7": "ZH",
+        "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-c2f6c2ab": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
+      "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
+      "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh"
     ]
   },
   {
@@ -165,7 +188,11 @@
       "de": {
         "sanitarmonteur-100-zurich-zh-kobot-ch-ch-7f3d515e": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
+      "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh"
+    ]
   },
   {
     "id": "kobot-ch-f75646667a5f",
