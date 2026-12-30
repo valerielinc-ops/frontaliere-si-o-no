@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rfsm-fribourg",
-  "assembledAt": "2026-12-29T23:02:55.628Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-30T23:07:28.508Z",
+  "runId": "179866446929977741",
   "jobs": [
     {
       "id": "rfsm-fribourg-8c1a6f1a97d0",
@@ -35,7 +35,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Direktionssekret%C3%A4rin%2C-%C3%84rztliche-Direktion-Sektor-II-Erwachsenen%2C-FNPG-Marsens-und-VsG-Grey/1377975557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:02:44.573Z",
+      "crawledAt": "2026-12-30T23:07:16.397Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:02:44.573Z",
+      "validThrough": "2027-02-18T23:07:16.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Oberarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350362257/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:02:43.859Z",
+      "crawledAt": "2026-12-30T23:07:15.706Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:02:43.859Z",
+      "validThrough": "2027-01-29T23:07:15.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +215,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Assistenzarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350361957/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:02:43.206Z",
+      "crawledAt": "2026-12-30T23:07:14.993Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -282,7 +282,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:02:43.206Z",
+      "validThrough": "2027-01-29T23:07:14.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -317,7 +317,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Chef-fe-de-clinique%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350362157/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T23:02:41.797Z",
+      "crawledAt": "2026-12-30T23:07:13.611Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -378,7 +378,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:02:41.797Z",
+      "validThrough": "2027-01-29T23:07:13.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +412,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-M%C3%A9decin-assistant-e%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350361857/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T23:02:41.132Z",
+      "crawledAt": "2026-12-30T23:07:12.875Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -491,8 +491,91 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:02:41.132Z",
+      "validThrough": "2027-01-29T23:07:12.875Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rfsm-fribourg-273ae0a96289",
+      "slug": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
+      "slugByLocale": {
+        "fr": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg",
+        "it": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
+        "en": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
+        "de": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+      },
+      "company": "RFSM - Réseau fribourgeois santé mentale",
+      "companyKey": "rfsm-fribourg",
+      "companyDomain": "jobs.fr.ch",
+      "title": "Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG",
+      "titleByLocale": {
+        "fr": "Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG",
+        "it": "Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG",
+        "en": "Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG",
+        "de": "Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG"
+      },
+      "description": "Poste \"Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG\" au RFSM - Réseau fribourgeois santé mentale, Marsens (FR). Le RFSM est le pôle de santé mentale du canton de Fribourg : psychiatrie adulte, enfants/adolescents, personnes âgées, addictions.\n\nQui sommes-nous?\n\nLe Réseau fribourgeois de santé mentale (RFSM) est rattaché à la Direction de la santé et des affaires sociales (DSAS). Le RFSM est un pôle de compétences médicales, infirmières et psychosociales spécialisé en santé mentale.\n\nPourquoi nous rejoindre ?\n\nL’Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateur-trice-s. Pour en savoir plus, suivez ce lien .\n\nAvantages RFSM : Carte Swibeco - Promotion de la santé - Chaperon Rouge - Rabais Nestlé Shop - Cours de langues\n\nLabel Family score 2026-2028 & Entreprise formatrice\n\nVos missions\n\nPour le Département de Psychologie - secteur de psychiatrie et de psychothérapie pour  adultes , sur le site hospitalier du RFSM-Marsens, unités Atlas, Hermès et Thalassa (40%) , ainsi que sur le site du RFSM-Villars-sur-Glâne, Institut de psychothérapie (15%) - reconnu ISFM catégorie A :\n\nActivités  :\n\n• Travail en unités psychiatriques hospitalières (40%) : Atlas et Hermès, spécialisées dans la prise en charge des troubles du spectre de la psychose, et Thalassa, spécialisée dans la prise en charge des problématiques addictologiques :\n\n• Conduite d’entretiens psychologiques pour patients hospitalisés\n\n• Animation de groupes psychothérapeutiques\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions\n\n• Travail au sein de l’Institut de psychothérapie (15%) :\n\n• Suivis psychothérapeutiques en individuel, de couple ou de famille\n\n• Assurer la tenue des dossiers et le suivi administratif des prises en charge\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions de l’Institut de psychothérapie\n\nProfil souhaité\n\nProfil :\n\n• Expérience de la psychiatrie et bonnes connaissances de la psychopathologie\n\n• Capacité à animer des groupes thérapeutiques\n\n• Capacité à mener des suivis psychothérapeutiques\n\n• Capacité à travailler dans une équipe interprofessionnelle\n\n• Bonne capacité d’adaptation et à gérer le stress\n\nExigences :\n\n• Master en psychologie\n\n• Cursus de formation post-grade en psychothérapie en cours ou terminé\n\nRemarque : possibilité de n’occuper qu’une des deux activités. La priorité sera toutefois donnée aux candidat-e-s en mesure d’assurer la totalité du mandat.\n\nDurée  : 6 mois dès le 01.05.27\n\nRémunération : selon le barème de l’Etat de Fribourg\n\nCoordonnées des personnes de contact\n\nJérémy Marro, T +41 26 308 16 30, jeremy.marro@rfsm.ch",
+      "descriptionByLocale": {
+        "fr": "Poste \"Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG\" au RFSM - Réseau fribourgeois santé mentale, Marsens (FR). Le RFSM est le pôle de santé mentale du canton de Fribourg : psychiatrie adulte, enfants/adolescents, personnes âgées, addictions.\n\nQui sommes-nous?\n\nLe Réseau fribourgeois de santé mentale (RFSM) est rattaché à la Direction de la santé et des affaires sociales (DSAS). Le RFSM est un pôle de compétences médicales, infirmières et psychosociales spécialisé en santé mentale.\n\nPourquoi nous rejoindre ?\n\nL’Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateur-trice-s. Pour en savoir plus, suivez ce lien .\n\nAvantages RFSM : Carte Swibeco - Promotion de la santé - Chaperon Rouge - Rabais Nestlé Shop - Cours de langues\n\nLabel Family score 2026-2028 & Entreprise formatrice\n\nVos missions\n\nPour le Département de Psychologie - secteur de psychiatrie et de psychothérapie pour  adultes , sur le site hospitalier du RFSM-Marsens, unités Atlas, Hermès et Thalassa (40%) , ainsi que sur le site du RFSM-Villars-sur-Glâne, Institut de psychothérapie (15%) - reconnu ISFM catégorie A :\n\nActivités  :\n\n• Travail en unités psychiatriques hospitalières (40%) : Atlas et Hermès, spécialisées dans la prise en charge des troubles du spectre de la psychose, et Thalassa, spécialisée dans la prise en charge des problématiques addictologiques :\n\n• Conduite d’entretiens psychologiques pour patients hospitalisés\n\n• Animation de groupes psychothérapeutiques\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions\n\n• Travail au sein de l’Institut de psychothérapie (15%) :\n\n• Suivis psychothérapeutiques en individuel, de couple ou de famille\n\n• Assurer la tenue des dossiers et le suivi administratif des prises en charge\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions de l’Institut de psychothérapie\n\nProfil souhaité\n\nProfil :\n\n• Expérience de la psychiatrie et bonnes connaissances de la psychopathologie\n\n• Capacité à animer des groupes thérapeutiques\n\n• Capacité à mener des suivis psychothérapeutiques\n\n• Capacité à travailler dans une équipe interprofessionnelle\n\n• Bonne capacité d’adaptation et à gérer le stress\n\nExigences :\n\n• Master en psychologie\n\n• Cursus de formation post-grade en psychothérapie en cours ou terminé\n\nRemarque : possibilité de n’occuper qu’une des deux activités. La priorité sera toutefois donnée aux candidat-e-s en mesure d’assurer la totalité du mandat.\n\nDurée  : 6 mois dès le 01.05.27\n\nRémunération : selon le barème de l’Etat de Fribourg\n\nCoordonnées des personnes de contact\n\nJérémy Marro, T +41 26 308 16 30, jeremy.marro@rfsm.ch",
+        "it": "Poste \"Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG\" au RFSM - Réseau fribourgeois santé mentale, Marsens (FR). Le RFSM est le pôle de santé mentale du canton de Fribourg : psychiatrie adulte, enfants/adolescents, personnes âgées, addictions.\n\nQui sommes-nous?\n\nLe Réseau fribourgeois de santé mentale (RFSM) est rattaché à la Direction de la santé et des affaires sociales (DSAS). Le RFSM est un pôle de compétences médicales, infirmières et psychosociales spécialisé en santé mentale.\n\nPourquoi nous rejoindre ?\n\nL’Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateur-trice-s. Pour en savoir plus, suivez ce lien .\n\nAvantages RFSM : Carte Swibeco - Promotion de la santé - Chaperon Rouge - Rabais Nestlé Shop - Cours de langues\n\nLabel Family score 2026-2028 & Entreprise formatrice\n\nVos missions\n\nPour le Département de Psychologie - secteur de psychiatrie et de psychothérapie pour  adultes , sur le site hospitalier du RFSM-Marsens, unités Atlas, Hermès et Thalassa (40%) , ainsi que sur le site du RFSM-Villars-sur-Glâne, Institut de psychothérapie (15%) - reconnu ISFM catégorie A :\n\nActivités  :\n\n• Travail en unités psychiatriques hospitalières (40%) : Atlas et Hermès, spécialisées dans la prise en charge des troubles du spectre de la psychose, et Thalassa, spécialisée dans la prise en charge des problématiques addictologiques :\n\n• Conduite d’entretiens psychologiques pour patients hospitalisés\n\n• Animation de groupes psychothérapeutiques\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions\n\n• Travail au sein de l’Institut de psychothérapie (15%) :\n\n• Suivis psychothérapeutiques en individuel, de couple ou de famille\n\n• Assurer la tenue des dossiers et le suivi administratif des prises en charge\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions de l’Institut de psychothérapie\n\nProfil souhaité\n\nProfil :\n\n• Expérience de la psychiatrie et bonnes connaissances de la psychopathologie\n\n• Capacité à animer des groupes thérapeutiques\n\n• Capacité à mener des suivis psychothérapeutiques\n\n• Capacité à travailler dans une équipe interprofessionnelle\n\n• Bonne capacité d’adaptation et à gérer le stress\n\nExigences :\n\n• Master en psychologie\n\n• Cursus de formation post-grade en psychothérapie en cours ou terminé\n\nRemarque : possibilité de n’occuper qu’une des deux activités. La priorité sera toutefois donnée aux candidat-e-s en mesure d’assurer la totalité du mandat.\n\nDurée  : 6 mois dès le 01.05.27\n\nRémunération : selon le barème de l’Etat de Fribourg\n\nCoordonnées des personnes de contact\n\nJérémy Marro, T +41 26 308 16 30, jeremy.marro@rfsm.ch",
+        "en": "Poste \"Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG\" au RFSM - Réseau fribourgeois santé mentale, Marsens (FR). Le RFSM est le pôle de santé mentale du canton de Fribourg : psychiatrie adulte, enfants/adolescents, personnes âgées, addictions.\n\nQui sommes-nous?\n\nLe Réseau fribourgeois de santé mentale (RFSM) est rattaché à la Direction de la santé et des affaires sociales (DSAS). Le RFSM est un pôle de compétences médicales, infirmières et psychosociales spécialisé en santé mentale.\n\nPourquoi nous rejoindre ?\n\nL’Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateur-trice-s. Pour en savoir plus, suivez ce lien .\n\nAvantages RFSM : Carte Swibeco - Promotion de la santé - Chaperon Rouge - Rabais Nestlé Shop - Cours de langues\n\nLabel Family score 2026-2028 & Entreprise formatrice\n\nVos missions\n\nPour le Département de Psychologie - secteur de psychiatrie et de psychothérapie pour  adultes , sur le site hospitalier du RFSM-Marsens, unités Atlas, Hermès et Thalassa (40%) , ainsi que sur le site du RFSM-Villars-sur-Glâne, Institut de psychothérapie (15%) - reconnu ISFM catégorie A :\n\nActivités  :\n\n• Travail en unités psychiatriques hospitalières (40%) : Atlas et Hermès, spécialisées dans la prise en charge des troubles du spectre de la psychose, et Thalassa, spécialisée dans la prise en charge des problématiques addictologiques :\n\n• Conduite d’entretiens psychologiques pour patients hospitalisés\n\n• Animation de groupes psychothérapeutiques\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions\n\n• Travail au sein de l’Institut de psychothérapie (15%) :\n\n• Suivis psychothérapeutiques en individuel, de couple ou de famille\n\n• Assurer la tenue des dossiers et le suivi administratif des prises en charge\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions de l’Institut de psychothérapie\n\nProfil souhaité\n\nProfil :\n\n• Expérience de la psychiatrie et bonnes connaissances de la psychopathologie\n\n• Capacité à animer des groupes thérapeutiques\n\n• Capacité à mener des suivis psychothérapeutiques\n\n• Capacité à travailler dans une équipe interprofessionnelle\n\n• Bonne capacité d’adaptation et à gérer le stress\n\nExigences :\n\n• Master en psychologie\n\n• Cursus de formation post-grade en psychothérapie en cours ou terminé\n\nRemarque : possibilité de n’occuper qu’une des deux activités. La priorité sera toutefois donnée aux candidat-e-s en mesure d’assurer la totalité du mandat.\n\nDurée  : 6 mois dès le 01.05.27\n\nRémunération : selon le barème de l’Etat de Fribourg\n\nCoordonnées des personnes de contact\n\nJérémy Marro, T +41 26 308 16 30, jeremy.marro@rfsm.ch",
+        "de": "Poste \"Psychologue-psychothérapeute en formation ou rec. niv. féd. , RFSM Marsens et VsG\" au RFSM - Réseau fribourgeois santé mentale, Marsens (FR). Le RFSM est le pôle de santé mentale du canton de Fribourg : psychiatrie adulte, enfants/adolescents, personnes âgées, addictions.\n\nQui sommes-nous?\n\nLe Réseau fribourgeois de santé mentale (RFSM) est rattaché à la Direction de la santé et des affaires sociales (DSAS). Le RFSM est un pôle de compétences médicales, infirmières et psychosociales spécialisé en santé mentale.\n\nPourquoi nous rejoindre ?\n\nL’Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateur-trice-s. Pour en savoir plus, suivez ce lien .\n\nAvantages RFSM : Carte Swibeco - Promotion de la santé - Chaperon Rouge - Rabais Nestlé Shop - Cours de langues\n\nLabel Family score 2026-2028 & Entreprise formatrice\n\nVos missions\n\nPour le Département de Psychologie - secteur de psychiatrie et de psychothérapie pour  adultes , sur le site hospitalier du RFSM-Marsens, unités Atlas, Hermès et Thalassa (40%) , ainsi que sur le site du RFSM-Villars-sur-Glâne, Institut de psychothérapie (15%) - reconnu ISFM catégorie A :\n\nActivités  :\n\n• Travail en unités psychiatriques hospitalières (40%) : Atlas et Hermès, spécialisées dans la prise en charge des troubles du spectre de la psychose, et Thalassa, spécialisée dans la prise en charge des problématiques addictologiques :\n\n• Conduite d’entretiens psychologiques pour patients hospitalisés\n\n• Animation de groupes psychothérapeutiques\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions\n\n• Travail au sein de l’Institut de psychothérapie (15%) :\n\n• Suivis psychothérapeutiques en individuel, de couple ou de famille\n\n• Assurer la tenue des dossiers et le suivi administratif des prises en charge\n\n• Participation aux réunions cliniques, colloques d’équipe, formations et supervisions de l’Institut de psychothérapie\n\nProfil souhaité\n\nProfil :\n\n• Expérience de la psychiatrie et bonnes connaissances de la psychopathologie\n\n• Capacité à animer des groupes thérapeutiques\n\n• Capacité à mener des suivis psychothérapeutiques\n\n• Capacité à travailler dans une équipe interprofessionnelle\n\n• Bonne capacité d’adaptation et à gérer le stress\n\nExigences :\n\n• Master en psychologie\n\n• Cursus de formation post-grade en psychothérapie en cours ou terminé\n\nRemarque : possibilité de n’occuper qu’une des deux activités. La priorité sera toutefois donnée aux candidat-e-s en mesure d’assurer la totalité du mandat.\n\nDurée  : 6 mois dès le 01.05.27\n\nRémunération : selon le barème de l’Etat de Fribourg\n\nCoordonnées des personnes de contact\n\nJérémy Marro, T +41 26 308 16 30, jeremy.marro@rfsm.ch"
+      },
+      "needsRetranslation": true,
+      "location": "Marsens",
+      "canton": "FR",
+      "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Psychologue-psychoth%C3%A9rapeute-en-formation-ou-rec_-niv_-f%C3%A9d_-%2C-RFSM-Marsens-et-VsG-Gruy/1381123457/",
+      "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-30T23:07:12.214Z",
+      "addressLocality": "Marsens",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1633",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Santé mentale / Psychiatrie",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.fr.ch/job/Marsens%2C-CH-Psychologue-psychoth%C3%A9rapeute-en-formation-ou-rec_-niv_-f%C3%A9d_-%2C-RFSM-Marsens-et-VsG-Gruy/1381123457/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+        ],
+        "en": [
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+        ]
+      },
+      "previousSlugs": [
+        "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+      ],
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Marsens",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-30T23:07:12.214Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T23:07:12.214Z"
     },
     {
       "id": "rfsm-fribourg-8479d0cc32d9",
@@ -526,7 +609,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Infirmier-%C3%A8re%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-pour-les-candidatures-spontan%C3%A9es-Gruy/1349950757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T23:02:40.464Z",
+      "crawledAt": "2026-12-30T23:07:11.507Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -586,7 +669,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:02:40.464Z",
+      "validThrough": "2027-01-29T23:07:11.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,7 +704,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Secr%C3%A9taire-de-direction%2C-Direction-m%C3%A9dicale-Secteur-II-Adultes%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-Gruy/1377975457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T23:02:39.751Z",
+      "crawledAt": "2026-12-30T23:07:10.808Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -670,7 +753,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:02:39.751Z",
+      "validThrough": "2027-02-18T23:07:10.808Z",
       "validThroughSource": "last-observed-window"
     }
   ]

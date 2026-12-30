@@ -1,9 +1,9 @@
 {
   "key": "impresa-pizzarotti",
   "label": "pizzarotti",
-  "generatedAt": "2026-12-30T11:09:48.377Z",
+  "generatedAt": "2026-12-30T23:08:04.946Z",
   "total": 0,
-  "discovered": 2,
+  "discovered": 4,
   "parsed": 0,
   "written": 0,
   "lastFetchOutcome": "filtered_empty",
@@ -13,14 +13,14 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1507,
-  "avgDurationMs": 1507,
+  "durationMs": 1382,
+  "avgDurationMs": 1382,
   "durationHistory": [
-    1507
+    1382
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
