@@ -8,7 +8,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { slugifyEvent, slugifyLegacyEvent, disambiguateEventSlug, EVENTS_INDEX_PATH, OTHER_EVENTS_COMUNE_KEY, UNRESOLVED_CANTON_KEY, RESERVED_EVENTS_SEGMENT_RE, EVENT_SLUG_MAX_LENGTH } from '../scripts/lib/events-utils.mjs';
+import { loadEventsDataset, slugifyEvent, slugifyLegacyEvent, disambiguateEventSlug, EVENTS_INDEX_PATH, OTHER_EVENTS_COMUNE_KEY, UNRESOLVED_CANTON_KEY, RESERVED_EVENTS_SEGMENT_RE, EVENT_SLUG_MAX_LENGTH } from '../scripts/lib/events-utils.mjs';
 import {
   renderEventsIndexPage,
   eventLd,
@@ -2498,8 +2498,9 @@ describe('assignEventSlugs (issue #3700 — past-bridge slug collision)', () => 
 
   it('canonicalizes the recovered Geneva cycling tour to its verified 11 July 2026 date', () => {
     const eventId = 'ge-agenda:tournee-estivale-communes-samedis-velo-11-juillet';
+    // Il lettore comune riunisce le parti quando `events.json` è un indice.
     const readEvents = (file: string) =>
-      JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8')).events;
+      loadEventsDataset(path.join(__dirname, '../data', file), { normalizeStartTimes: false }).events;
     const current = readEvents('events.json').find((event: { id: string }) => event.id === eventId);
     const archived = readEvents('events-recovery-archive.json').find((event: { id: string }) => event.id === eventId);
     expect(current).toBeDefined();
