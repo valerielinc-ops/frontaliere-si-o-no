@@ -1,7 +1,7 @@
 {
   "key": "imt-ch",
   "label": "IMT Information Management Technology AG",
-  "generatedAt": "2026-12-29T22:50:58.847Z",
+  "generatedAt": "2026-12-30T10:53:07.146Z",
   "total": 6,
   "discovered": 6,
   "parsed": 6,
@@ -36,7 +36,7 @@
       },
       {
         "status": 200,
-        "url": "https://www.imt.ch/de/offene-stellen-detail/sachbearbeiter-in-lohnbuchhaltung-personaladministration-40"
+        "url": "https://www.imt.ch/de/offene-stellen-detail/Embedded-Software-Lifecycle-Engineer"
       },
       {
         "status": 200,
@@ -48,7 +48,7 @@
       },
       {
         "status": 200,
-        "url": "https://www.imt.ch/de/offene-stellen-detail/Embedded-Software-Lifecycle-Engineer"
+        "url": "https://www.imt.ch/de/offene-stellen-detail/sachbearbeiter-in-lohnbuchhaltung-personaladministration-40"
       },
       {
         "status": 200,
@@ -74,60 +74,15 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 30508,
-  "avgDurationMs": 30508,
+  "durationMs": 27400,
+  "avgDurationMs": 27400,
   "durationHistory": [
-    30508
+    27400
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
-    {
-      "id": "imt-ch-d86d56435051",
-      "slug": "impiegato-a-addetto-a-alla-gestione-delle-paghe-e-all-amministrazione-del-personale-40-60-imt-information-management",
-      "company": "IMT Information Management Technology AG",
-      "companyKey": "imt-ch",
-      "companyDomain": "imt.ch",
-      "title": "Sachbearbeiter/In Lohnbuchhaltung & Personaladministration 40-60%",
-      "location": "Buchs, SG",
-      "canton": "SG",
-      "url": "https://www.imt.ch/de/offene-stellen-detail/sachbearbeiter-in-lohnbuchhaltung-personaladministration-40",
-      "source": "IMT Information Management Technology AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:50:43.404Z",
-      "addressLocality": "Buchs",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9470",
-      "streetAddress": "Gewerbestrasse 8",
-      "category": "Risorse Umane",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2025-02-04T12:38:53+01:00",
-      "postedDate": "2025-02-04T12:38:53+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.imt.ch/de/offene-stellen-detail/sachbearbeiter-in-lohnbuchhaltung-personaladministration-40",
-      "firstSeenAt": "2026-12-28T10:46:33.281Z",
-      "salaryMin": 34800,
-      "salaryMax": 51900,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:50:43.404Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
     {
       "id": "imt-ch-2b70b93e3e92",
       "slug": "elektronikerin-cfc-2027-imt-information-management-technology-ag-buchs",
@@ -140,7 +95,7 @@
       "url": "https://www.imt.ch/de/offene-stellen-detail/elektroniker%20efz",
       "source": "IMT Information Management Technology AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:50:43.404Z",
+      "crawledAt": "2026-12-30T10:52:52.969Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -163,7 +118,52 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:50:43.404Z",
+      "validThrough": "2027-01-29T10:52:52.969Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "imt-ch-d86d56435051",
+      "slug": "impiegato-a-addetto-a-alla-gestione-delle-paghe-e-all-amministrazione-del-personale-40-60-imt-information-management",
+      "company": "IMT Information Management Technology AG",
+      "companyKey": "imt-ch",
+      "companyDomain": "imt.ch",
+      "title": "Sachbearbeiter/In Lohnbuchhaltung & Personaladministration 40-60%",
+      "location": "Buchs, SG",
+      "canton": "SG",
+      "url": "https://www.imt.ch/de/offene-stellen-detail/sachbearbeiter-in-lohnbuchhaltung-personaladministration-40",
+      "source": "IMT Information Management Technology AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-30T10:52:52.968Z",
+      "addressLocality": "Buchs",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9470",
+      "streetAddress": "Gewerbestrasse 8",
+      "category": "Risorse Umane",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2025-02-04T12:38:53+01:00",
+      "postedDate": "2025-02-04T12:38:53+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.imt.ch/de/offene-stellen-detail/sachbearbeiter-in-lohnbuchhaltung-personaladministration-40",
+      "firstSeenAt": "2026-12-28T10:46:33.281Z",
+      "salaryMin": 34800,
+      "salaryMax": 51900,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-29T10:52:52.968Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -185,7 +185,7 @@
       "url": "https://www.imt.ch/de/offene-stellen-detail/regulatory%20affairs%20manager",
       "source": "IMT Information Management Technology AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:50:43.401Z",
+      "crawledAt": "2026-12-30T10:52:52.967Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -203,13 +203,12 @@
       "postedDate": "2025-12-19T15:25:39+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://www.imt.ch/de/offene-stellen-detail/regulatory%20affairs%20manager",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-28T10:46:33.278Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:50:43.401Z",
+      "validThrough": "2027-01-29T10:52:52.967Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -231,7 +230,7 @@
       "url": "https://www.imt.ch/de/offene-stellen-detail/embedded-softwareingenieure",
       "source": "IMT Information Management Technology AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:50:43.398Z",
+      "crawledAt": "2026-12-30T10:52:52.966Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -254,7 +253,7 @@
       "salaryMax": 123500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:50:43.398Z",
+      "validThrough": "2027-01-29T10:52:52.966Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -276,7 +275,7 @@
       "url": "https://www.imt.ch/de/offene-stellen-detail/embedded-software-lifecycle-engineer",
       "source": "IMT Information Management Technology AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:50:43.394Z",
+      "crawledAt": "2026-12-30T10:52:52.964Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -300,7 +299,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:50:43.394Z",
+      "validThrough": "2027-01-29T10:52:52.964Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -322,7 +321,7 @@
       "url": "https://www.imt.ch/de/offene-stellen-detail/elektroniker%202026",
       "source": "IMT Information Management Technology AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:50:43.393Z",
+      "crawledAt": "2026-12-30T10:52:52.963Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -345,7 +344,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:50:43.393Z",
+      "validThrough": "2027-02-18T10:52:52.963Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -356,5 +355,5 @@
       }
     }
   ],
-  "codeCommit": "09568257dbf7f40c3199c0f6297be6a0d5bf5a08"
+  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
 }
