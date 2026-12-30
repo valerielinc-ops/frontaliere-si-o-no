@@ -211,7 +211,9 @@ const LWPHR_OPERATIONAL_WORKSITE_RE = /\b(?:presso|per|nella|nello|nel|nella|nei
 const LWPHR_CONTRACTED_WORKSITE_RE = /\b(?:nell|all)[’'](?:sede(?:\s+(?:operativa|prestigiosa|di\s+lavoro))?|ufficio|filiale|studio|stabilimento|struttura)\s+(?:a|ad|in|nel|nella|nei|nelle|di)\s+([^,;:\n]+?)(?=\s*(?:[,;:]|$))/iu;
 const LWPHR_OPERATIONAL_MANDATE_RE = /\b(?:siamo\s+stati|ci\s+ha(?:nno)?|siamo)\s+incaricat\w*\b|\bsiamo\s+alla\s+ricerca\b/iu;
 const LWPHR_SEARCH_RE = new RegExp(`${LWPHR_OPERATIONAL_MANDATE_RE.source}|\\bricerchiamo\\b`, 'iu');
-const LWPHR_CLIENT_SEAT_RE = /\b(?:con\s+sede(?:\s+(?:principale|operativa))?|sit[oa]|(?:societ[aà]|azienda|banca|studio|fiduciaria)(?:\s+\p{L}+){0,3}?)\s+(?:a|ad|in|nel|nella)\s+([^,;:\n]{2,60})/iu;
+const LWPHR_CLIENT_SEAT_RE = /\b(?:con\s+sede(?:\s+(?:principale|operativa))?|sit[oa]|(?:societ[aà]|azienda|banca|studio|fiduciaria)(?:\s+\p{L}+){0,3}?)\s+(?:a|ad|in|nel|nella)\s+([^,;:\n]{2,60})/giu;
+const LWPHR_RECRUITER_RE = /\bLWP\b|\bsiamo\s+un[ao'’]?|\bnostr[ao]\s+(?:agenzia|societ[aà]|azienda|studio)(?!\s+client)/giu;
+const LWPHR_CLIENT_INTRO_RE = /\bper\s+(?:conto\b|un[ao'’]?|(?:il\s+|la\s+)?nostr[oa]\b|(?:important|prestigios|primari|solid)\w+)|\bnostr[oaie]\s+client/iu;
 const LWPHR_SALES_AREA_RE = /\bconoscenza\s+del\s+territorio\s+(?:in\s+particolare?\s+)?((?:del\s+)?(?:luganese|mendrisiotto|locarnese|bellinzonese)\b)/iu;
 const LWPHR_PARENTHETICAL_RE = /\(([^()\n]{2,100})\)/gu;
 
@@ -220,6 +222,16 @@ function pdfParagraphs(pdfText = '') {
     .split(/\r?\n\s*\r?\n/)
     .map((paragraph) => paragraph.replace(/-\s*\r?\n\s*/g, '').replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+}
+
+/**
+ * Whether the seat that follows `before` can be the client's. Once the text has
+ * named the recruiter («LWP, con sede a Lugano, ricerchiamo per una banca con
+ * sede a Zurigo»), only a client introduced after it can own the next seat.
+ */
+function isClientSeat(before = '') {
+  const recruiter = [...before.matchAll(LWPHR_RECRUITER_RE)].pop();
+  return !recruiter || LWPHR_CLIENT_INTRO_RE.test(before.slice(recruiter.index + recruiter[0].length));
 }
 
 /**
@@ -233,8 +245,10 @@ function extractLwphrClientArea(pdfText = '') {
   if (String(pdfText || '').split(/\r?\n/).some((line) => LWPHR_LOCATION_LABEL_RE.test(line))) return '';
   const paragraphs = pdfParagraphs(pdfText);
   for (const paragraph of paragraphs) {
-    const seat = LWPHR_SEARCH_RE.test(paragraph) && paragraph.match(LWPHR_CLIENT_SEAT_RE);
-    if (seat && cityOfContext(seat[1])) return seat[1];
+    if (!LWPHR_SEARCH_RE.test(paragraph)) continue;
+    const seat = [...paragraph.matchAll(LWPHR_CLIENT_SEAT_RE)]
+      .find((match) => isClientSeat(paragraph.slice(0, match.index)) && cityOfContext(match[1]));
+    if (seat) return seat[1];
   }
   for (const paragraph of paragraphs) {
     const area = paragraph.match(LWPHR_SALES_AREA_RE);
@@ -301,6 +315,10 @@ function cityOfContext(locationContext = '') {
     ['Bellinzona', /bellinzonese|bellinzona/],
     ['Mendrisio', /mendrisiotto|mendrisio/],
     ['Lugano', /luganese|lugano/],
+    // Italian names the shared free-text lookup does not know. «Canton Berna» is not a city.
+    ...['Zurigo', 'Basilea', 'Berna', 'Lucerna', 'San Gallo'].map((city) => [
+      city, new RegExp(`(?<!\\bcanton[a-z]*\\s+(?:di\\s+)?)\\b${city.toLowerCase()}\\b(?!\\s+campagna)`),
+    ]),
   ];
   // «Luganese e Mendrisiotto»: the area named first is the main one.
   const [first] = cityAliases

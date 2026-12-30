@@ -157,6 +157,17 @@ describe('lwphr-job-parser', () => {
     expect(inferLwphrLocation('Consulente', pdfText)).toBe('');
   });
 
+  it.each([
+    ['LWP, con sede a Lugano, ricerchiamo per una banca con sede a Zurigo un consulente patrimoniale.', 'Zurigo'],
+    ['LWP, società di selezione con sede a Lugano, ricerchiamo per un nostro cliente sito a Berna un contabile.', 'Berna'],
+    ['Per una società con sede a Mendrisio, LWP, con sede a Lugano, ha avviato la ricerca: ricerchiamo un contabile.', 'Mendrisio'],
+    ['LWP, con sede a Lugano, ricerchiamo per una banca svizzera un consulente patrimoniale.', ''],
+    ['Siamo una società di selezione con sede a Lugano e ricerchiamo per nostro cliente un contabile.', ''],
+    ['Per una banca con sede nel Canton Berna ricerchiamo un contabile.', ''],
+  ])('never takes the seat of the recruiter for the client’s: %s', (pdfText, city) => {
+    expect(inferLwphrLocation('', pdfText)).toBe(city);
+  });
+
   it('prefers an explicit worksite label when the client seat differs', () => {
     expect(inferLwphrLocation(
       'Consulente',
