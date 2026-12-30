@@ -1253,7 +1253,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-per-lavori-di-costruzione-in-legno-sta-personal-ag-muri-ag-aargau",
         "en": "carpenter-for-timber-construction-work-sta-personal-ag-muri-ag-aargau",
-        "de": "zimmermann-zimmerin-fur-holzbauarbeiten-muri-ag-aargau-sta-ch",
+        "de": "zimmermann-zimmerin-fur-holzbauarbeiten-sta-personal-ag-muri-ag",
         "fr": "charpentier-charpentiere-pour-les-travaux-de-construction-bois-sta-personal-ag-muri-ag-aargau"
       },
       "company": "STA Personal AG",
@@ -1299,7 +1299,7 @@
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-per-holzbauarbeiten-sta-personal-ag-muri-ag",
-          "zimmermann-zimmerin-fur-holzbauarbeiten-sta-personal-ag-muri-ag"
+          "zimmermann-zimmerin-fur-holzbauarbeiten-muri-ag-aargau-sta-ch"
         ],
         "it": [
           "zimmermann-zimmerin-fur-holzbauarbeiten-muri-ag-aargau-sta-ch",
@@ -1348,7 +1348,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-per-lavori-di-costruzione-in-legno-sta-personal-ag-aarau-aargau",
         "en": "carpenter-for-timber-construction-work-sta-personal-ag-aarau-aargau",
-        "de": "zimmermann-zimmerin-fur-holzbauarbeiten-aarau-aargau-sta-ch",
+        "de": "zimmermann-zimmerin-fur-holzbauarbeiten-sta-personal-ag-aarau",
         "fr": "charpentier-charpentiere-pour-les-travaux-de-construction-bois-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
@@ -1394,7 +1394,7 @@
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-per-holzbauarbeiten-sta-personal-ag-aarau",
-          "zimmermann-zimmerin-fur-holzbauarbeiten-sta-personal-ag-aarau"
+          "zimmermann-zimmerin-fur-holzbauarbeiten-aarau-aargau-sta-ch"
         ],
         "it": [
           "zimmermann-zimmerin-fur-holzbauarbeiten-aarau-aargau-sta-ch",
@@ -1538,7 +1538,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-per-progetti-di-costruzione-in-legno-sta-personal-ag-kulm-aargau",
         "en": "carpenter-for-timber-construction-projects-sta-personal-ag-kulm-aargau",
-        "de": "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-sta-ch",
+        "de": "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-kulm",
         "fr": "charpentier-charpentiere-pour-des-projets-de-construction-en-bois-sta-personal-ag-kulm-aargau"
       },
       "company": "STA Personal AG",
@@ -1584,7 +1584,7 @@
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-kulm",
-          "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-kulm"
+          "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-sta-ch"
         ],
         "it": [
           "zimmermann-zimmerin-fur-holzbauprojekte-kulm-aargau-sta-ch",
@@ -1633,7 +1633,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-per-progetti-di-costruzione-in-legno-sta-personal-ag-hochdorf-luzern",
         "en": "carpenter-for-timber-construction-projects-sta-personal-ag-hochdorf-luzern",
-        "de": "zimmermann-zimmerin-fur-holzbauprojekte-hochdorf-luzern-sta-ch",
+        "de": "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-hochdorf",
         "fr": "charpentier-charpentiere-pour-des-projets-de-construction-en-bois-sta-personal-ag-hochdorf-luzern"
       },
       "company": "STA Personal AG",
@@ -1679,7 +1679,7 @@
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-per-holzbauprojekte-sta-personal-ag-hochdorf",
-          "zimmermann-zimmerin-fur-holzbauprojekte-sta-personal-ag-hochdorf"
+          "zimmermann-zimmerin-fur-holzbauprojekte-hochdorf-luzern-sta-ch"
         ],
         "it": [
           "zimmermann-zimmerin-fur-holzbauprojekte-hochdorf-luzern-sta-ch",
@@ -2792,7 +2792,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-come-caposquadra-nelle-costruzioni-in-legno-sta-personal-ag-zofingen-aargau",
         "en": "carpenter-as-a-timber-construction-foreman-sta-personal-ag-zofingen-aargau",
-        "de": "zimmermann-zimmerin-als-holzbau-vorarbeiter-zofingen-aargau-sta-ch",
+        "de": "zimmermann-zimmerin-als-holzbau-vorarbeiter-sta-personal-ag-zofingen",
         "fr": "charpentier-charpentiere-en-tant-que-chef-cheffe-d-equipe-en-construction-bois-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -2838,7 +2838,7 @@
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-come-holzbau-vorarbeiter-sta-personal-ag-zofingen",
-          "zimmermann-zimmerin-als-holzbau-vorarbeiter-sta-personal-ag-zofingen"
+          "zimmermann-zimmerin-als-holzbau-vorarbeiter-zofingen-aargau-sta-ch"
         ],
         "it": [
           "zimmermann-zimmerin-als-holzbau-vorarbeiter-zofingen-aargau-sta-ch",
@@ -2855,8 +2855,7 @@
       },
       "previousSlugs": [
         "zimmermann-zimmerin-come-holzbau-vorarbeiter-sta-personal-ag-zofingen",
-        "zimmermann-zimmerin-als-holzbau-vorarbeiter-zofingen-aargau-sta-ch",
-        "zimmermann-zimmerin-als-holzbau-vorarbeiter-sta-personal-ag-zofingen"
+        "zimmermann-zimmerin-als-holzbau-vorarbeiter-zofingen-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.334Z",
       "salaryMin": 70000,
@@ -2977,7 +2976,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-montaggio-sta-personal-ag-lenzburg-aargau",
         "en": "carpenter-for-timber-construction-and-assembly-sta-personal-ag-lenzburg-aargau",
-        "de": "zimmermann-zimmerin-fur-holzbau-und-montage-lenzburg-aargau-sta-ch",
+        "de": "zimmermann-zimmerin-fur-holzbau-und-montage-sta-personal-ag-lenzburg",
         "fr": "charpentier-charpentiere-pour-la-construction-bois-et-le-montage-sta-personal-ag-lenzburg-aargau"
       },
       "company": "STA Personal AG",
@@ -3023,7 +3022,7 @@
       "previousSlugsByLocale": {
         "de": [
           "zimmermann-zimmerin-per-holzbau-e-montage-sta-personal-ag-lenzburg",
-          "zimmermann-zimmerin-fur-holzbau-und-montage-sta-personal-ag-lenzburg"
+          "zimmermann-zimmerin-fur-holzbau-und-montage-lenzburg-aargau-sta-ch"
         ],
         "it": [
           "zimmermann-zimmerin-fur-holzbau-und-montage-lenzburg-aargau-sta-ch",
@@ -3040,8 +3039,7 @@
       },
       "previousSlugs": [
         "zimmermann-zimmerin-per-holzbau-e-montage-sta-personal-ag-lenzburg",
-        "zimmermann-zimmerin-fur-holzbau-und-montage-lenzburg-aargau-sta-ch",
-        "zimmermann-zimmerin-fur-holzbau-und-montage-sta-personal-ag-lenzburg"
+        "zimmermann-zimmerin-fur-holzbau-und-montage-lenzburg-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.335Z",
       "salaryMin": 70000,
@@ -19777,7 +19775,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-sanitari-per-un-interessante-posizione-a-tempo-indeterminato-sta-personal-ag",
         "en": "plumbing-installer-for-an-exciting-permanent-position-sta-personal-ag-zofingen-aargau",
-        "de": "sanitarinstallateur-in-fur-spannende-dauerstelle-zofingen-aargau-sta-ch",
+        "de": "sanitarinstallateur-in-fur-spannende-dauerstelle-sta-personal-ag-zofingen",
         "fr": "installateur-trice-sanitaire-pour-un-poste-fixe-passionnant-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -19823,7 +19821,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sanitarinstallateur-in-per-spannende-dauerstelle-sta-personal-ag-zofingen",
-          "sanitarinstallateur-in-fur-spannende-dauerstelle-sta-personal-ag-zofingen"
+          "sanitarinstallateur-in-fur-spannende-dauerstelle-zofingen-aargau-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-fur-spannende-dauerstelle-zofingen-aargau-sta-ch",
@@ -19872,7 +19870,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-sanitari-presso-un-ottimo-datore-di-lavoro-sta-personal-ag-zofingen-aargau",
         "en": "plumbing-installer-for-a-top-employer-sta-personal-ag-zofingen-aargau",
-        "de": "sanitarinstallateur-in-fur-top-arbeitgeber-zofingen-aargau-sta-ch",
+        "de": "sanitarinstallateur-in-fur-top-arbeitgeber-sta-personal-ag-zofingen",
         "fr": "installateur-trice-sanitaire-pour-un-employeur-de-premier-plan-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -19918,7 +19916,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sanitarinstallateur-in-per-top-arbeitgeber-sta-personal-ag-zofingen",
-          "sanitarinstallateur-in-fur-top-arbeitgeber-sta-personal-ag-zofingen"
+          "sanitarinstallateur-in-fur-top-arbeitgeber-zofingen-aargau-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-fur-top-arbeitgeber-zofingen-aargau-sta-ch",
@@ -31013,12 +31011,12 @@
     },
     {
       "id": "sta-71cf69fd1b13",
-      "slug": "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster",
+      "slug": "polimeccanico-a-montaggio-per-la-costruzione-di-macchine-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "polymechaniker-in-montage-fur-maschinenaufbau-sta-personal-ag-uster",
-        "it": "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster",
-        "en": "polymechaniker-in-montage-fur-maschinenaufbau-sta-personal-ag-uster",
-        "fr": "polymechaniker-in-montage-fur-maschinenaufbau-sta-personal-ag-uster"
+        "it": "polimeccanico-a-montaggio-per-la-costruzione-di-macchine-sta-personal-ag-uster-zurich",
+        "en": "polymechanic-assembly-for-machine-construction-sta-personal-ag-uster-zurich",
+        "fr": "polymecanicien-ne-montage-pour-la-construction-de-machines-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -31062,22 +31060,28 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch"
+          "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch",
+          "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster"
         ],
         "en": [
-          "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch"
+          "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster",
+          "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch",
+          "polymechaniker-in-montage-fur-maschinenaufbau-sta-personal-ag-uster"
         ],
         "de": [
+          "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster",
           "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch"
         ],
         "fr": [
-          "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch"
+          "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster",
+          "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch",
+          "polymechaniker-in-montage-fur-maschinenaufbau-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-montage-per-maschinenaufbau-sta-personal-ag-uster",
         "polymechaniker-in-montage-fur-maschinenaufbau-uster-zurich-sta-ch"
       ],
       "salaryMin": 76000,
@@ -31099,7 +31103,7 @@
       "validThrough": "2027-03-30T09:34:56.408Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-30T09:34:56.408Z",
-      "translationHoldSince": "2026-12-30T09:35:32.792Z"
+      "translationHoldReleasedAt": "2026-12-30T14:57:56.661Z"
     },
     {
       "id": "sta-20560dc07165",
@@ -36598,12 +36602,12 @@
     },
     {
       "id": "sta-cc23dac9bd5a",
-      "slug": "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch",
+      "slug": "polimeccanico-a-produzione-cnc-con-siemens-840d-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-mit-siemens-840d-sta-personal-ag-uster",
-        "it": "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch",
-        "en": "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-con-siemens-840d-sta-personal-ag-uster-zurich",
+        "en": "polymechanic-cnc-manufacturing-with-siemens-840d-sta-personal-ag-uster-zurich",
+        "fr": "polymecanicien-ne-fabrication-cnc-avec-siemens-840d-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -36647,9 +36651,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch"
+        ],
+        "it": [
+          "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-mit-siemens-840d-uster-zurich-sta-ch"
         ]
       },
@@ -36675,7 +36687,7 @@
       "validThrough": "2027-03-30T09:34:56.404Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-30T09:34:56.404Z",
-      "translationHoldSince": "2026-12-30T09:35:32.792Z"
+      "translationHoldReleasedAt": "2026-12-30T14:57:56.661Z"
     },
     {
       "id": "sta-8507f25cd550",
@@ -39362,12 +39374,12 @@
     },
     {
       "id": "sta-e20f7a6b1109",
-      "slug": "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster",
+      "slug": "polimeccanico-a-produzione-cnc-per-programmazione-sta-personal-ag-uster-zurich",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-programmierung-sta-personal-ag-uster",
-        "it": "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster",
-        "en": "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-programmazione-sta-personal-ag-uster-zurich",
+        "en": "polymechanic-cnc-manufacturing-for-programming-sta-personal-ag-uster-zurich",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-la-programmation-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -39411,16 +39423,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster"
         ],
         "de": [
+          "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster",
+          "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster",
+          "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster",
           "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-programmierung-sta-personal-ag-uster",
         "polymechaniker-in-cnc-fertigung-fur-programmierung-uster-zurich-sta-ch"
       ],
       "salaryMin": 94000,
@@ -39442,7 +39464,7 @@
       "validThrough": "2027-03-30T09:34:56.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-30T09:34:56.402Z",
-      "translationHoldSince": "2026-12-30T09:35:32.792Z"
+      "translationHoldReleasedAt": "2026-12-30T14:57:56.661Z"
     },
     {
       "id": "sta-cacf16af8c81",
@@ -42244,7 +42266,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-per-centri-di-fresatura-e-tornitura-sta-personal-ag-baden-aargau",
         "en": "precision-mechanic-cnc-production-for-milling-and-turning-centers-sta-personal-ag-baden-aargau",
-        "de": "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-baden-aargau-sta-ch",
+        "de": "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-sta-personal-ag-baden",
         "fr": "polymecanicien-ne-production-cnc-pour-centres-de-fraisage-et-de-tournage-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
@@ -42290,7 +42312,7 @@
       "previousSlugsByLocale": {
         "de": [
           "polymechaniker-in-cnc-fertigung-per-fras-e-drehzentren-sta-personal-ag-baden",
-          "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-sta-personal-ag-baden"
+          "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-baden-aargau-sta-ch"
         ],
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-baden-aargau-sta-ch",
@@ -42307,8 +42329,7 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-per-fras-e-drehzentren-sta-personal-ag-baden",
-        "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-baden-aargau-sta-ch",
-        "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-sta-personal-ag-baden"
+        "polymechaniker-in-cnc-fertigung-fur-fras-und-drehzentren-baden-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.302Z",
       "salaryMin": 62500,
@@ -52034,7 +52055,7 @@
       "slugByLocale": {
         "it": "carpentiere-metallico-carpentiera-metallica-con-mansioni-di-riparazione-e-costruzione-sta-personal-ag-bremgarten-aargau",
         "en": "metal-fabricator-with-repair-and-construction-work-sta-personal-ag-bremgarten-aargau",
-        "de": "metallbauer-in-mit-reparatur-und-konstruktionstatigkeit-bremgarten-aargau-sta-ch",
+        "de": "metallbauer-in-mit-reparatur-und-konstruktionstatigkeit-sta-personal-ag-bremgarten",
         "fr": "constructeur-trice-metallique-avec-activites-de-reparation-et-de-construction-sta-personal-ag-bremgarten-aargau"
       },
       "company": "STA Personal AG",
@@ -52080,7 +52101,7 @@
       "previousSlugsByLocale": {
         "de": [
           "metallbauer-in-con-reparatur-e-konstruktionstatigkeit-sta-personal-ag-bremgarten",
-          "metallbauer-in-mit-reparatur-und-konstruktionstatigkeit-sta-personal-ag-bremgarten"
+          "metallbauer-in-mit-reparatur-und-konstruktionstatigkeit-bremgarten-aargau-sta-ch"
         ],
         "it": [
           "metallbauer-in-mit-reparatur-und-konstruktionstatigkeit-bremgarten-aargau-sta-ch",
@@ -72783,7 +72804,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-per-montaggio-e-assistenza-sta-personal-ag-zofingen-aargau",
         "en": "heating-installer-for-installation-and-service-sta-personal-ag-zofingen-aargau",
-        "de": "heizungsinstallateur-in-fur-montage-und-service-zofingen-aargau-sta-ch",
+        "de": "heizungsinstallateur-in-fur-montage-und-service-sta-personal-ag-zofingen",
         "fr": "installateur-trice-en-chauffage-pour-l-installation-et-le-service-apres-vente-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -72829,7 +72850,7 @@
       "previousSlugsByLocale": {
         "de": [
           "heizungsinstallateur-in-per-montage-e-service-sta-personal-ag-zofingen",
-          "heizungsinstallateur-in-fur-montage-und-service-sta-personal-ag-zofingen"
+          "heizungsinstallateur-in-fur-montage-und-service-zofingen-aargau-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-fur-montage-und-service-zofingen-aargau-sta-ch",
@@ -72878,7 +72899,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-sanitari-e-di-riscaldamento-sta-personal-ag-langenthal-bern",
         "en": "heating-installer-for-plumbing-and-heating-systems-sta-personal-ag-langenthal-bern",
-        "de": "heizungsinstallateur-in-fur-sanitar-und-heizungsanlagen-langenthal-bern-sta-ch",
+        "de": "heizungsinstallateur-in-fur-sanitar-und-heizungsanlagen-sta-personal-ag-langenthal",
         "fr": "installateur-trice-sanitaire-et-chauffage-pour-des-installations-sanitaires-et-de-chauffage-sta-personal-ag-langenthal"
       },
       "company": "STA Personal AG",
@@ -72924,7 +72945,7 @@
       "previousSlugsByLocale": {
         "de": [
           "heizungsinstallateur-in-per-sanitar-e-heizungsanlagen-sta-personal-ag-langenthal",
-          "heizungsinstallateur-in-fur-sanitar-und-heizungsanlagen-sta-personal-ag-langenthal"
+          "heizungsinstallateur-in-fur-sanitar-und-heizungsanlagen-langenthal-bern-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-fur-sanitar-und-heizungsanlagen-langenthal-bern-sta-ch",
@@ -73068,7 +73089,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-di-riscaldamento-con-possibilita-di-assunzione-a-tempo-indeterminato-sta-12d235",
         "en": "heating-installer-with-the-opportunity-for-permanent-employment-sta-personal-ag-langenthal-bern",
-        "de": "heizungsinstallateur-in-mit-chance-auf-festanstellung-langenthal-bern-sta-ch",
+        "de": "heizungsinstallateur-in-mit-chance-auf-festanstellung-sta-personal-ag-langenthal",
         "fr": "installateur-trice-en-chauffage-avec-possibilite-d-embauche-fixe-sta-personal-ag-langenthal-bern"
       },
       "company": "STA Personal AG",
@@ -73113,7 +73134,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "heizungsinstallateur-in-mit-chance-auf-festanstellung-sta-personal-ag-langenthal"
+          "heizungsinstallateur-in-mit-chance-auf-festanstellung-langenthal-bern-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-mit-chance-auf-festanstellung-langenthal-bern-sta-ch",
@@ -74234,7 +74255,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-di-riscaldamento-con-formula-try-hire-sta-personal-ag-baden-aargau",
         "en": "heating-installer-for-heating-systems-in-try-hire-sta-personal-ag-baden-aargau",
-        "de": "heizungsinstallateur-in-fur-heizungsanlagen-im-try-amp-hire-baden-aargau-sta-ch",
+        "de": "heizungsinstallateur-in-fur-heizungsanlagen-im-try-hire-sta-personal-ag-baden",
         "fr": "installateur-trice-en-chauffage-pour-des-installations-de-chauffage-en-try-hire-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
@@ -74280,7 +74301,7 @@
       "previousSlugsByLocale": {
         "de": [
           "heizungsinstallateur-in-per-heizungsanlagen-im-try-hire-sta-personal-ag-baden",
-          "heizungsinstallateur-in-fur-heizungsanlagen-im-try-hire-sta-personal-ag-baden"
+          "heizungsinstallateur-in-fur-heizungsanlagen-im-try-amp-hire-baden-aargau-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-fur-heizungsanlagen-im-try-amp-hire-baden-aargau-sta-ch",
@@ -77094,7 +77115,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-un-interessante-impiego-a-tempo-indeterminato-sta-personal-ag-aarau-aargau",
         "en": "gardener-for-an-attractive-permanent-position-sta-personal-ag-aarau-aargau",
-        "de": "gartner-in-fur-attraktive-dauerstelle-aarau-aargau-sta-ch",
+        "de": "gartner-in-fur-attraktive-dauerstelle-sta-personal-ag-aarau",
         "fr": "jardinier-ere-pour-un-poste-permanent-attractif-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
@@ -77140,7 +77161,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gartner-in-per-attraktive-dauerstelle-sta-personal-ag-aarau",
-          "gartner-in-fur-attraktive-dauerstelle-sta-personal-ag-aarau"
+          "gartner-in-fur-attraktive-dauerstelle-aarau-aargau-sta-ch"
         ],
         "it": [
           "gartner-in-fur-attraktive-dauerstelle-aarau-aargau-sta-ch",
@@ -77157,8 +77178,7 @@
       },
       "previousSlugs": [
         "gartner-in-per-attraktive-dauerstelle-sta-personal-ag-aarau",
-        "gartner-in-fur-attraktive-dauerstelle-aarau-aargau-sta-ch",
-        "gartner-in-fur-attraktive-dauerstelle-sta-personal-ag-aarau"
+        "gartner-in-fur-attraktive-dauerstelle-aarau-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.277Z",
       "salaryMin": 62500,
@@ -77187,7 +77207,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-la-progettazione-di-giardini-e-i-giardini-dei-clienti-sta-personal-ag-sursee-luzern",
         "en": "gardener-for-landscaping-and-customer-gardens-sta-personal-ag-sursee-luzern",
-        "de": "gartner-in-fur-gartenbau-und-kundengarten-sursee-luzern-sta-ch",
+        "de": "gartner-in-fur-gartenbau-und-kundengarten-sta-personal-ag-sursee",
         "fr": "jardinier-ere-pour-l-amenagement-paysager-et-les-jardins-de-clients-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
@@ -77233,7 +77253,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gartner-in-per-gartenbau-e-kundengarten-sta-personal-ag-sursee",
-          "gartner-in-fur-gartenbau-und-kundengarten-sta-personal-ag-sursee"
+          "gartner-in-fur-gartenbau-und-kundengarten-sursee-luzern-sta-ch"
         ],
         "it": [
           "gartner-in-fur-gartenbau-und-kundengarten-sursee-luzern-sta-ch",
@@ -77250,8 +77270,7 @@
       },
       "previousSlugs": [
         "gartner-in-per-gartenbau-e-kundengarten-sta-personal-ag-sursee",
-        "gartner-in-fur-gartenbau-und-kundengarten-sursee-luzern-sta-ch",
-        "gartner-in-fur-gartenbau-und-kundengarten-sta-personal-ag-sursee"
+        "gartner-in-fur-gartenbau-und-kundengarten-sursee-luzern-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.277Z",
       "salaryMin": 72000,
@@ -85440,7 +85459,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-un-interessante-impiego-a-tempo-indeterminato-sta-personal-ag-zofingen-aargau",
         "en": "gardener-for-an-interesting-permanent-position-sta-personal-ag-zofingen-aargau",
-        "de": "gartner-in-fur-interessante-festanstellung-zofingen-aargau-sta-ch",
+        "de": "gartner-in-fur-interessante-festanstellung-sta-personal-ag-zofingen",
         "fr": "jardinier-ere-pour-un-poste-fixe-interessant-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -85486,7 +85505,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gartner-in-per-interessante-festanstellung-sta-personal-ag-zofingen",
-          "gartner-in-fur-interessante-festanstellung-sta-personal-ag-zofingen"
+          "gartner-in-fur-interessante-festanstellung-zofingen-aargau-sta-ch"
         ],
         "it": [
           "gartner-in-fur-interessante-festanstellung-zofingen-aargau-sta-ch",
@@ -85503,8 +85522,7 @@
       },
       "previousSlugs": [
         "gartner-in-per-interessante-festanstellung-sta-personal-ag-zofingen",
-        "gartner-in-fur-interessante-festanstellung-zofingen-aargau-sta-ch",
-        "gartner-in-fur-interessante-festanstellung-sta-personal-ag-zofingen"
+        "gartner-in-fur-interessante-festanstellung-zofingen-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.270Z",
       "salaryMin": 62500,
@@ -120288,7 +120306,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-impianti-e-apparecchi-per-riparazioni-e-costruzioni-sta-personal-ag-bremgarten-aargau",
         "en": "plant-and-equipment-mechanic-for-repair-and-construction-sta-personal-ag-bremgarten-aargau",
-        "de": "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-bremgarten-aargau-sta-ch",
+        "de": "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-sta-personal-ag-bremgarten",
         "fr": "constructeur-trice-d-installations-et-d-appareils-pour-la-reparation-et-la-construction-sta-personal-ag-bremgarten"
       },
       "company": "STA Personal AG",
@@ -120334,7 +120352,7 @@
       "previousSlugsByLocale": {
         "de": [
           "anlagen-e-apparatebauer-in-per-reparatur-e-konstruktion-sta-personal-ag-bremgarten",
-          "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-sta-personal-ag-bremgarten"
+          "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-bremgarten-aargau-sta-ch"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-bremgarten-aargau-sta-ch",
@@ -120351,8 +120369,7 @@
       },
       "previousSlugs": [
         "anlagen-e-apparatebauer-in-per-reparatur-e-konstruktion-sta-personal-ag-bremgarten",
-        "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-bremgarten-aargau-sta-ch",
-        "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-sta-personal-ag-bremgarten"
+        "anlagen-und-apparatebauer-in-fur-reparatur-und-konstruktion-bremgarten-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.242Z",
       "salaryMin": 62500,
@@ -124397,12 +124414,12 @@
     },
     {
       "id": "sta-2759bdf160f0",
-      "slug": "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich",
+      "slug": "addetto-a-all-impermeabilizzazione-degli-edifici-sta-personal-ag-zurich-zurich",
       "slugByLocale": {
         "de": "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch",
-        "it": "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich",
-        "en": "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch",
-        "fr": "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch"
+        "it": "addetto-a-all-impermeabilizzazione-degli-edifici-sta-personal-ag-zurich-zurich",
+        "en": "building-waterproofing-specialist-sta-personal-ag-zurich-zurich",
+        "fr": "etancheur-euse-pour-l-etancheite-des-batiments-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -124446,13 +124463,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch",
+          "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich",
           "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich",
+          "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch"
+        ],
+        "de": [
+          "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "abdichter-in-per-gebaudeabdichtungen-sta-personal-ag-zurich",
         "abdichter-in-fur-gebaudeabdichtungen-zurich-zurich-sta-ch"
       ],
       "salaryMin": 76000,
@@ -124474,7 +124503,7 @@
       "validThrough": "2027-03-30T09:34:56.339Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-30T09:34:56.339Z",
-      "translationHoldSince": "2026-12-30T09:35:32.792Z"
+      "translationHoldReleasedAt": "2026-12-30T14:57:56.661Z"
     },
     {
       "id": "sta-6c30bfc9ca85",
@@ -133026,7 +133055,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "heizungsinstallateur-in-per-heizungsanlagen-sta-personal-ag-luzern",
         "installatore-installatrice-di-impianti-di-riscaldamento-sta-personal-ag-luzern-luzern",
@@ -134141,7 +134169,7 @@
       "slugByLocale": {
         "it": "idraulico-a-per-un-datore-di-lavoro-noto-sta-personal-ag-egerkingen-solothurn",
         "en": "plumbing-installer-for-a-well-known-employer-sta-personal-ag-egerkingen-solothurn",
-        "de": "sanitarinstallateur-in-fur-bekannten-arbeitgeber-egerkingen-solothurn-sta-ch",
+        "de": "sanitarinstallateur-in-fur-bekannten-arbeitgeber-sta-personal-ag-egerkingen",
         "fr": "installateur-rice-sanitaire-pour-un-employeur-renomme-sta-personal-ag-egerkingen-solothurn"
       },
       "company": "STA Personal AG",
@@ -134187,7 +134215,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sanitarinstallateur-in-per-bekannten-arbeitgeber-sta-personal-ag-egerkingen",
-          "sanitarinstallateur-in-fur-bekannten-arbeitgeber-sta-personal-ag-egerkingen"
+          "sanitarinstallateur-in-fur-bekannten-arbeitgeber-egerkingen-solothurn-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-fur-bekannten-arbeitgeber-egerkingen-solothurn-sta-ch",
@@ -134236,7 +134264,7 @@
       "slugByLocale": {
         "it": "idraulico-a-per-installazioni-e-riparazioni-sta-personal-ag-hochdorf-luzern",
         "en": "plumber-for-installations-and-repairs-sta-personal-ag-hochdorf-luzern",
-        "de": "sanitarinstallateur-in-fur-installationen-und-reparaturen-hochdorf-luzern-sta-ch",
+        "de": "sanitarinstallateur-in-fur-installationen-und-reparaturen-sta-personal-ag-hochdorf",
         "fr": "installateur-rice-sanitaire-pour-des-installations-et-des-reparations-sta-personal-ag-hochdorf-luzern"
       },
       "company": "STA Personal AG",
@@ -134282,7 +134310,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sanitarinstallateur-in-per-installazioni-e-reparaturen-sta-personal-ag-hochdorf",
-          "sanitarinstallateur-in-fur-installationen-und-reparaturen-sta-personal-ag-hochdorf"
+          "sanitarinstallateur-in-fur-installationen-und-reparaturen-hochdorf-luzern-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-fur-installationen-und-reparaturen-hochdorf-luzern-sta-ch",
@@ -134331,7 +134359,7 @@
       "slugByLocale": {
         "it": "idraulico-a-per-progetti-di-nuova-costruzione-e-ristrutturazione-sta-personal-ag-willisau-luzern",
         "en": "plumber-for-new-construction-and-renovation-projects-sta-personal-ag-willisau-luzern",
-        "de": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-willisau-luzern-sta-ch",
+        "de": "sanitarinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-willisau",
         "fr": "installateur-rice-sanitaire-pour-des-projets-de-construction-et-de-renovation-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
@@ -134377,7 +134405,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sanitarinstallateur-in-per-neu-e-umbauprojekte-sta-personal-ag-willisau",
-          "sanitarinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-willisau"
+          "sanitarinstallateur-in-fur-neu-und-umbauprojekte-willisau-luzern-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-fur-neu-und-umbauprojekte-willisau-luzern-sta-ch",
@@ -134426,7 +134454,7 @@
       "slugByLocale": {
         "it": "idraulico-a-con-paga-oraria-interessante-sta-personal-ag-zofingen-aargau",
         "en": "plumber-with-an-attractive-hourly-wage-sta-personal-ag-zofingen-aargau",
-        "de": "sanitarinstallateur-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch",
+        "de": "sanitarinstallateur-in-mit-attraktivem-stundenlohn-sta-personal-ag-zofingen",
         "fr": "installateur-trice-sanitaire-avec-un-salaire-horaire-attractif-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
@@ -134471,7 +134499,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "sanitarinstallateur-in-mit-attraktivem-stundenlohn-sta-personal-ag-zofingen"
+          "sanitarinstallateur-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch",
@@ -134517,7 +134545,7 @@
       "slugByLocale": {
         "it": "idraulico-a-con-possibilita-di-assunzione-a-tempo-indeterminato-sta-personal-ag-olten-solothurn",
         "en": "plumber-with-the-option-of-permanent-employment-sta-personal-ag-olten-solothurn",
-        "de": "sanitarinstallateur-in-mit-option-fur-festanstellung-olten-solothurn-sta-ch",
+        "de": "sanitarinstallateur-in-mit-option-fur-festanstellung-sta-personal-ag-olten",
         "fr": "installateur-trice-sanitaire-avec-possibilite-de-poste-fixe-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
@@ -134563,7 +134591,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sanitarinstallateur-in-con-option-per-festanstellung-sta-personal-ag-olten",
-          "sanitarinstallateur-in-mit-option-fur-festanstellung-sta-personal-ag-olten"
+          "sanitarinstallateur-in-mit-option-fur-festanstellung-olten-solothurn-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-mit-option-fur-festanstellung-olten-solothurn-sta-ch",
@@ -134612,7 +134640,7 @@
       "slugByLocale": {
         "it": "idraulico-a-ottima-retribuzione-sta-personal-ag-sursee-luzern",
         "en": "plumber-top-pay-sta-personal-ag-sursee-luzern",
-        "de": "sanitarinstallateur-in-top-lohn-sursee-luzern-sta-ch",
+        "de": "sanitarinstallateur-in-top-lohn-sta-personal-ag-sursee",
         "fr": "installateur-trice-sanitaire-salaire-au-top-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
@@ -134657,7 +134685,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "sanitarinstallateur-in-top-lohn-sta-personal-ag-sursee"
+          "sanitarinstallateur-in-top-lohn-sursee-luzern-sta-ch"
         ],
         "it": [
           "sanitarinstallateur-in-top-lohn-sursee-luzern-sta-ch",
@@ -140473,7 +140501,7 @@
       "slugByLocale": {
         "it": "gartner-in-per-try-hire-sta-personal-ag-langenthal",
         "en": "gardener-for-try-hire-sta-personal-ag-langenthal-bern",
-        "de": "gartner-in-fur-try-amp-hire-langenthal-bern-sta-ch",
+        "de": "gartner-in-fur-try-hire-sta-personal-ag-langenthal",
         "fr": "jardinier-iere-pour-un-contrat-try-hire-sta-personal-ag-langenthal-bern"
       },
       "company": "STA Personal AG",
@@ -140518,7 +140546,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gartner-in-fur-try-hire-sta-personal-ag-langenthal"
+          "gartner-in-fur-try-amp-hire-langenthal-bern-sta-ch"
         ],
         "it": [
           "gartner-in-fur-try-amp-hire-langenthal-bern-sta-ch"
@@ -140531,8 +140559,7 @@
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-try-amp-hire-langenthal-bern-sta-ch",
-        "gartner-in-fur-try-hire-sta-personal-ag-langenthal"
+        "gartner-in-fur-try-amp-hire-langenthal-bern-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.229Z",
       "salaryMin": 70500,
@@ -140561,7 +140588,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-per-montaggio-e-assistenza-sta-personal-ag-egerkingen-solothurn",
         "en": "heating-installer-for-installation-and-service-sta-personal-ag-egerkingen-solothurn",
-        "de": "heizungsinstallateur-in-fur-montage-und-service-egerkingen-solothurn-sta-ch",
+        "de": "heizungsinstallateur-in-fur-montage-und-service-sta-personal-ag-egerkingen",
         "fr": "installateur-trice-en-chauffage-pour-l-installation-et-le-service-apres-vente-sta-personal-ag-egerkingen-solothurn"
       },
       "company": "STA Personal AG",
@@ -140607,7 +140634,7 @@
       "previousSlugsByLocale": {
         "de": [
           "heizungsinstallateur-in-per-montage-e-service-sta-personal-ag-egerkingen",
-          "heizungsinstallateur-in-fur-montage-und-service-sta-personal-ag-egerkingen"
+          "heizungsinstallateur-in-fur-montage-und-service-egerkingen-solothurn-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-fur-montage-und-service-egerkingen-solothurn-sta-ch",
@@ -140656,7 +140683,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-per-interessanti-incarichi-temporanei-sta-personal-ag-sursee-luzern",
         "en": "heating-installer-for-exciting-temporary-assignments-sta-personal-ag-sursee-luzern",
-        "de": "heizungsinstallateur-in-fur-spannende-temporare-einsatze-sursee-luzern-sta-ch",
+        "de": "heizungsinstallateur-in-fur-spannende-temporare-einsatze-sta-personal-ag-sursee",
         "fr": "installateur-trice-en-chauffage-pour-des-missions-temporaires-passionnantes-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
@@ -140702,7 +140729,7 @@
       "previousSlugsByLocale": {
         "de": [
           "heizungsinstallateur-in-per-spannende-temporare-einsatze-sta-personal-ag-sursee",
-          "heizungsinstallateur-in-fur-spannende-temporare-einsatze-sta-personal-ag-sursee"
+          "heizungsinstallateur-in-fur-spannende-temporare-einsatze-sursee-luzern-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-fur-spannende-temporare-einsatze-sursee-luzern-sta-ch",
@@ -140842,7 +140869,7 @@
       "slugByLocale": {
         "it": "installatore-trice-di-impianti-di-riscaldamento-per-un-incarico-temporaneo-variegato-sta-personal-ag-aarau-aargau",
         "en": "heating-installer-for-a-varied-temporary-assignment-sta-personal-ag-aarau-aargau",
-        "de": "heizungsinstallateur-in-fur-vielseitigen-temporaren-einsatz-aarau-aargau-sta-ch",
+        "de": "heizungsinstallateur-in-fur-vielseitigen-temporaren-einsatz-sta-personal-ag-aarau",
         "fr": "installateur-rice-en-chauffage-pour-une-mission-temporaire-variee-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
@@ -140888,7 +140915,7 @@
       "previousSlugsByLocale": {
         "de": [
           "heizungsinstallateur-in-per-vielseitigen-temporaren-einsatz-sta-personal-ag-aarau",
-          "heizungsinstallateur-in-fur-vielseitigen-temporaren-einsatz-sta-personal-ag-aarau"
+          "heizungsinstallateur-in-fur-vielseitigen-temporaren-einsatz-aarau-aargau-sta-ch"
         ],
         "it": [
           "heizungsinstallateur-in-fur-vielseitigen-temporaren-einsatz-aarau-aargau-sta-ch",
@@ -141304,7 +141331,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-mansioni-varie-sta-personal-ag-oensingen-solothurn",
         "en": "gardener-landscaping-with-varied-tasks-sta-personal-ag-oensingen-solothurn",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-oensingen-solothurn-sta-ch",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-sta-personal-ag-oensingen",
         "fr": "jardinier-jardiniere-amenagement-paysager-avec-des-taches-variees-sta-personal-ag-oensingen-solothurn"
       },
       "company": "STA Personal AG",
@@ -141350,7 +141377,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gartner-in-garten-e-landschaftsbau-con-vielseitigen-aufgaben-sta-personal-ag-oensingen",
-          "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-sta-personal-ag-oensingen"
+          "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-oensingen-solothurn-sta-ch"
         ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-oensingen-solothurn-sta-ch",
@@ -141367,8 +141394,7 @@
       },
       "previousSlugs": [
         "gartner-in-garten-e-landschaftsbau-con-vielseitigen-aufgaben-sta-personal-ag-oensingen",
-        "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-oensingen-solothurn-sta-ch",
-        "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-sta-personal-ag-oensingen"
+        "gartner-in-garten-und-landschaftsbau-mit-vielseitigen-aufgaben-oensingen-solothurn-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.228Z",
       "salaryMin": 70500,
@@ -141397,7 +141423,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-bremgarten-aargau",
         "en": "gardener-in-landscaping-sta-personal-ag-bremgarten-aargau",
-        "de": "gartner-in-fur-garten-und-landschaftsbau-bremgarten-aargau-sta-ch",
+        "de": "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-bremgarten",
         "fr": "jardinier-iere-paysagiste-sta-personal-ag-bremgarten-aargau"
       },
       "company": "STA Personal AG",
@@ -141443,7 +141469,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-bremgarten",
-          "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-bremgarten"
+          "gartner-in-fur-garten-und-landschaftsbau-bremgarten-aargau-sta-ch"
         ],
         "it": [
           "gartner-in-fur-garten-und-landschaftsbau-bremgarten-aargau-sta-ch",
@@ -141460,8 +141486,7 @@
       },
       "previousSlugs": [
         "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-bremgarten",
-        "gartner-in-fur-garten-und-landschaftsbau-bremgarten-aargau-sta-ch",
-        "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-bremgarten"
+        "gartner-in-fur-garten-und-landschaftsbau-bremgarten-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.228Z",
       "salaryMin": 62500,
@@ -141490,7 +141515,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-un-entusiasmante-incarico-temporaneo-sta-personal-ag-aarau-aargau",
         "en": "gardener-for-an-exciting-temporary-assignment-sta-personal-ag-aarau-aargau",
-        "de": "gartner-in-fur-spannenden-temporaren-einsatz-aarau-aargau-sta-ch",
+        "de": "gartner-in-fur-spannenden-temporaren-einsatz-sta-personal-ag-aarau",
         "fr": "jardinier-iere-pour-une-mission-temporaire-passionnante-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
@@ -141536,7 +141561,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gartner-in-per-spannenden-temporaren-einsatz-sta-personal-ag-aarau",
-          "gartner-in-fur-spannenden-temporaren-einsatz-sta-personal-ag-aarau"
+          "gartner-in-fur-spannenden-temporaren-einsatz-aarau-aargau-sta-ch"
         ],
         "it": [
           "gartner-in-fur-spannenden-temporaren-einsatz-aarau-aargau-sta-ch",
@@ -141553,8 +141578,7 @@
       },
       "previousSlugs": [
         "gartner-in-per-spannenden-temporaren-einsatz-sta-personal-ag-aarau",
-        "gartner-in-fur-spannenden-temporaren-einsatz-aarau-aargau-sta-ch",
-        "gartner-in-fur-spannenden-temporaren-einsatz-sta-personal-ag-aarau"
+        "gartner-in-fur-spannenden-temporaren-einsatz-aarau-aargau-sta-ch"
       ],
       "firstSeenAt": "2026-12-29T21:34:49.229Z",
       "salaryMin": 62500,

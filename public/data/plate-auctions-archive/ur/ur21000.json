@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ur-21000",
+      "sourceKey": "UR",
+      "sourceRecordId": "21000",
+      "canton": "Uri",
+      "platePrefix": "UR",
+      "plateNumber": "21000",
+      "normalizedPlate": "UR21000",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 2000,
+      "closedAt": "2026-12-30T06:20:34.140Z",
+      "officialAuctionUrl": "https://www.ur.ch/dienstleistungen/4046",
+      "officialDetailUrl": "https://www.ur.ch/_rtr/publikation_4932",
+      "sourceFetchedAt": "2026-12-30T06:20:34.140Z",
+      "lastVerifiedAt": "2026-12-30T06:20:34.140Z",
+      "firstSeenAt": "2026-10-28T22:36:38.892Z",
+      "lastSeenAt": "2026-12-30T06:20:34.140Z",
+      "sourceCategory": "fixed-price-list",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "bf069fa311ac"
+    }
+  ]
+}

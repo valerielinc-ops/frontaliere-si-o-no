@@ -71,12 +71,12 @@
     },
     {
       "id": "davos-klosters-bergbahnen-4ac6c9aa5c08",
-      "slug": "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos",
+      "slug": "alberghi-in-montagna-wef-100-davos-klosters-bergbahnen-ag-davos",
       "slugByLocale": {
         "de": "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos",
-        "it": "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos",
+        "it": "alberghi-in-montagna-wef-100-davos-klosters-bergbahnen-ag-davos",
         "en": "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos",
-        "fr": "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos"
+        "fr": "hotels-de-montagne-menagers-wef-100-davos-klosters-bergbahnen-ag-davos"
       },
       "company": "Davos Klosters Bergbahnen AG",
       "companyKey": "davos-klosters-bergbahnen-ag",
@@ -115,7 +115,6 @@
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
       "crawledAt": "2026-12-30T11:08:51.423Z",
-      "needsRetranslation": true,
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
@@ -136,16 +135,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T11:08:51.423Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:08:51.423Z"
+      "firstSeenAt": "2026-12-30T11:08:51.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos"
+        ],
+        "fr": [
+          "housekeeping-mountain-hotels-wef-100-davos-klosters-bergbahnen-davos"
+        ]
+      }
     },
     {
       "id": "davos-klosters-bergbahnen-9c99b4ad127d",
-      "slug": "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos",
+      "slug": "alberghi-in-montagna-100-davos-klosters-bergbahnen-ag-davos",
       "slugByLocale": {
         "de": "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos",
-        "it": "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos",
+        "it": "alberghi-in-montagna-100-davos-klosters-bergbahnen-ag-davos",
         "en": "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos",
-        "fr": "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos"
+        "fr": "hotels-de-montagne-menagers-100-davos-klosters-bergbahnen-ag-davos"
       },
       "company": "Davos Klosters Bergbahnen AG",
       "companyKey": "davos-klosters-bergbahnen-ag",
@@ -184,7 +191,6 @@
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
       "crawledAt": "2026-12-30T11:08:51.335Z",
-      "needsRetranslation": true,
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
@@ -205,7 +211,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T11:08:51.335Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:08:51.335Z"
+      "firstSeenAt": "2026-12-30T11:08:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos"
+        ],
+        "fr": [
+          "housekeeping-mountain-hotels-100-davos-klosters-bergbahnen-davos"
+        ]
+      }
     },
     {
       "id": "davos-klosters-bergbahnen-b547dfcfec2b",

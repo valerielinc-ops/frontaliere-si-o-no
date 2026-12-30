@@ -2706,12 +2706,12 @@
     },
     {
       "id": "accor-3c195f2da411",
-      "slug": "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d",
+      "slug": "capo-del-partito-banquet-ibis-budget-geneva-switzerland-3c195f2d",
       "slugByLocale": {
         "fr": "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d",
-        "it": "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d",
-        "en": "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d",
-        "de": "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d"
+        "it": "capo-del-partito-banquet-ibis-budget-geneva-switzerland-3c195f2d",
+        "en": "head-of-party-banquet-ibis-budget-geneva-switzerland-3c195f2d",
+        "de": "leiter-des-parteibanketts-ibis-budget-geneva-switzerland-3c195f2d"
       },
       "slugDisambiguator": "3c195f2d",
       "company": "Ibis Budget",
@@ -2774,16 +2774,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T11:10:37.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:10:37.936Z"
+      "firstSeenAt": "2026-12-30T11:10:37.936Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d"
+        ],
+        "en": [
+          "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d"
+        ],
+        "de": [
+          "chef-de-partie-banquet-ibis-budget-geneva-switzerland-3c195f2d"
+        ]
+      }
     },
     {
       "id": "accor-e8a4f909abb7",
-      "slug": "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
+      "slug": "receptionist-m-f-x-cdd-primavera-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
       "slugByLocale": {
         "fr": "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
-        "it": "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
-        "en": "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
-        "de": "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909"
+        "it": "receptionist-m-f-x-cdd-primavera-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
+        "en": "receptionist-m-f-x-cdd-spring-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909",
+        "de": "rezeptionist-m-w-x-cdd-fruhjahr-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909"
       },
       "slugDisambiguator": "e8a4f909",
       "company": "Ibis Budget",
@@ -2847,7 +2858,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T11:10:37.934Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:10:37.934Z"
+      "firstSeenAt": "2026-12-30T11:10:37.934Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909"
+        ],
+        "en": [
+          "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909"
+        ],
+        "de": [
+          "receptionniste-h-f-x-cdd-printemps-2027-ibis-budget-fairmont-le-montreux-palace-montreux-switzerland-e8a4f909"
+        ]
+      }
     }
   ]
 }

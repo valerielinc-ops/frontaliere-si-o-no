@@ -11061,12 +11061,12 @@
     },
     {
       "id": "unispital-basel-b654323609ce",
-      "slug": "operativer-einkaufer-operative-einkauferin-unispital-basel-ch",
+      "slug": "acquirente-operativo-acquirente-operativo-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "operativer-einkaufer-operative-einkauferin-unispital-basel-ch",
-        "it": "operativer-einkaufer-operative-einkauferin-unispital-basel-ch",
-        "en": "operativer-einkaufer-operative-einkauferin-unispital-basel-ch",
-        "fr": "operativer-einkaufer-operative-einkauferin-unispital-basel-ch"
+        "it": "acquirente-operativo-acquirente-operativo-universitatsspital-basel-basel",
+        "en": "operational-purchaser-operational-purchaser-universitatsspital-basel-basel",
+        "fr": "acheteur-operationnel-acheteur-operationnel-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -11128,7 +11128,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T09:04:31.114Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:04:31.114Z"
+      "firstSeenAt": "2026-12-30T09:04:31.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operativer-einkaufer-operative-einkauferin-unispital-basel-ch"
+        ],
+        "en": [
+          "operativer-einkaufer-operative-einkauferin-unispital-basel-ch"
+        ],
+        "fr": [
+          "operativer-einkaufer-operative-einkauferin-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-a3bd25b0236d",

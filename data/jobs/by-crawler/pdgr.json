@@ -4046,12 +4046,12 @@
     },
     {
       "id": "pdgr-88e86f6e7564",
-      "slug": "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur",
+      "slug": "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-fh-pdgr-ch",
-        "it": "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur",
-        "en": "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur",
-        "fr": "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
+        "it": "dipl-infermieristica-professionale-fh-psychiatrische-dienste-graubunden-chur",
+        "en": "dipl-nursing-professional-fh-psychiatrische-dienste-graubunden-chur",
+        "fr": "dipl-soins-infirmiers-professionnels-fh-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
       "companyKey": "pdgr",
@@ -4102,16 +4102,23 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-fh-pdgr-ch"
+          "dipl-pflegefachperson-fh-pdgr-ch",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
         ],
         "en": [
-          "dipl-pflegefachperson-fh-pdgr-ch"
+          "dipl-pflegefachperson-fh-pdgr-ch",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
         ],
         "fr": [
-          "dipl-pflegefachperson-fh-pdgr-ch"
+          "dipl-pflegefachperson-fh-pdgr-ch",
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
+        ],
+        "de": [
+          "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-fh-psychiatrische-dienste-graubunden-chur",
         "dipl-pflegefachperson-fh-pdgr-ch"
       ],
       "salaryMin": 81000,

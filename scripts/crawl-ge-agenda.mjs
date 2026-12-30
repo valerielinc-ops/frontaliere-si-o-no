@@ -3,6 +3,10 @@ import { realpathSync } from 'node:fs';
 /**
  * Crawler — Ville de Genève Agenda (events, pilot non-TI canton, GE).
  *
+ * RETIRED from crawl-events.yml on 2026-12-30: geneve.ch has not answered GitHub's
+ * runners since 2026-12-22 and the same agenda arrives from OpenAgenda (Ville de
+ * Genève). The slice stays as an archive; the script runs only by hand.
+ *
  * Issue #3644 (F2 of #3125): validates the reusable `createAgendaCrawler`
  * factory (scripts/lib/agenda-crawler-factory.mjs) on a second, non-Ticino
  * canton. Quota-free: plain fetch + jsdom, no API key.

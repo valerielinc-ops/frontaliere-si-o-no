@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen",
         "it": "collaboratore-trice-in-per-la-zimmerauffrischung-turndown-service-abendschicht-kw-01-coople-ag-obburgen",
-        "en": "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen",
-        "fr": "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen"
+        "en": "employee-for-room-refresh-turndown-service-evening-shift-cw-01-coople-ag-obburgen",
+        "fr": "employe-e-charge-e-du-rafraichissement-des-chambres-service-de-couverture-equipe-du-soir-semaine-01-coople-ag-obburgen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -56,9 +56,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen"
+        ],
+        "en": [
+          "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen"
+        ],
+        "fr": [
           "mitarbeiter-in-fur-die-zimmerauffrischung-turndown-service-abendschicht-kw-01-obburgen"
         ]
       },
@@ -85,12 +90,12 @@
     },
     {
       "id": "coople-com-e9c464045f9a",
-      "slug": "spuhler-in-28610406-bern-coople-com-ch",
+      "slug": "lavapiatti-a-28610406-coople-ag-bern",
       "slugByLocale": {
         "de": "spuhler-in-28610406-bern-coople-com-ch",
-        "it": "spuhler-in-28610406-bern-coople-com-ch",
-        "en": "spuhler-in-28610406-bern-coople-com-ch",
-        "fr": "spuhler-in-28610406-bern-coople-com-ch"
+        "it": "lavapiatti-a-28610406-coople-ag-bern",
+        "en": "dishwasher-28610406-coople-ag-bern",
+        "fr": "plongeur-plongeuse-28610406-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -136,7 +141,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
@@ -153,16 +157,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.336Z"
+      "firstSeenAt": "2026-12-30T10:15:15.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spuhler-in-28610406-bern-coople-com-ch"
+        ],
+        "en": [
+          "spuhler-in-28610406-bern-coople-com-ch"
+        ],
+        "fr": [
+          "spuhler-in-28610406-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-ee95b5665aed",
-      "slug": "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch",
+      "slug": "assistente-infermieristico-allattamento-srk-abt-1-demenza-coople-ag-wallisellen",
       "slugByLocale": {
         "de": "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch",
-        "it": "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch",
-        "en": "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch",
-        "fr": "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch"
+        "it": "assistente-infermieristico-allattamento-srk-abt-1-demenza-coople-ag-wallisellen",
+        "en": "nursing-assistant-nursing-aid-srk-abt-1-dementia-coople-ag-wallisellen",
+        "fr": "assistante-infirmiere-aide-infirmiere-srk-abt-1-et-demence-coople-ag-wallisellen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -224,7 +239,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.336Z"
+      "firstSeenAt": "2026-12-30T10:15:15.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelferin-pflegehilfe-srk-abt-1-demenz-wallisellen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-fff6cf70711f",
@@ -300,12 +326,12 @@
     },
     {
       "id": "coople-com-384febe3a76c",
-      "slug": "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch",
+      "slug": "espress-specialista-salute-fage-2-anni-di-esperienza-coople-ag-bern",
       "slugByLocale": {
         "de": "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch",
-        "it": "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch",
-        "en": "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch",
-        "fr": "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch"
+        "it": "espress-specialista-salute-fage-2-anni-di-esperienza-coople-ag-bern",
+        "en": "express-specialist-health-fage-2-years-of-experience-coople-ag-bern",
+        "fr": "express-specialiste-sante-fage-2-ans-d-experience-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -367,16 +393,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.336Z"
+      "firstSeenAt": "2026-12-30T10:15:15.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch"
+        ],
+        "en": [
+          "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch"
+        ],
+        "fr": [
+          "express-fachangestellte-r-gesundheit-fage-2-jahre-erfahrung-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e19476e06f7e",
-      "slug": "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch",
+      "slug": "servizio-assistenza-citta-alta-lenzburg-coople-ag-lenzburg",
       "slugByLocale": {
         "de": "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch",
-        "it": "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch",
-        "en": "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch",
-        "fr": "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch"
+        "it": "servizio-assistenza-citta-alta-lenzburg-coople-ag-lenzburg",
+        "en": "service-assistance-upper-town-lenzburg-coople-ag-lenzburg",
+        "fr": "aide-aux-services-haute-ville-lenzburg-coople-ag-lenzburg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -438,16 +475,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.336Z"
+      "firstSeenAt": "2026-12-30T10:15:15.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch"
+        ],
+        "en": [
+          "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch"
+        ],
+        "fr": [
+          "service-aushilfe-oberstadt-lenzburg-lenzburg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2367724e155c",
-      "slug": "dipl-pflegefachperson-berlingen-coople-com-ch",
+      "slug": "dipl-infermieristica-professionale-coople-ag-berlingen",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-berlingen-coople-com-ch",
-        "it": "dipl-pflegefachperson-berlingen-coople-com-ch",
-        "en": "dipl-pflegefachperson-berlingen-coople-com-ch",
-        "fr": "dipl-pflegefachperson-berlingen-coople-com-ch"
+        "it": "dipl-infermieristica-professionale-coople-ag-berlingen",
+        "en": "dipl-nursing-professional-coople-ag-berlingen",
+        "fr": "dipl-professionnels-des-soins-infirmiers-coople-ag-berlingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -509,16 +557,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.336Z"
+      "firstSeenAt": "2026-12-30T10:15:15.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-berlingen-coople-com-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-berlingen-coople-com-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-berlingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-8a9390b4f531",
-      "slug": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
+      "slug": "cameriere-waitress-fondue-iglus-coople-ag-zurich",
       "slugByLocale": {
         "de": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
-        "it": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
+        "it": "cameriere-waitress-fondue-iglus-coople-ag-zurich",
         "en": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
-        "fr": "waiter-waitress-fondue-iglus-zurich-coople-com-ch"
+        "fr": "garcon-waitres-fondue-iglus-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -581,7 +640,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:15:15.336Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.336Z"
+      "firstSeenAt": "2026-12-30T10:15:15.336Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "waiter-waitress-fondue-iglus-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "waiter-waitress-fondue-iglus-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a38f60d6d280",
@@ -670,10 +737,10 @@
     },
     {
       "id": "coople-com-7dc2b5887912",
-      "slug": "a-la-carte-koch-restaurant-upperdeck-kloten-coople-com-ch",
+      "slug": "ristorante-chef-alla-carta-upperdeck-coople-ag-kloten",
       "slugByLocale": {
         "de": "a-la-carte-koch-restaurant-upperdeck-kloten-coople-com-ch",
-        "it": "a-la-carte-koch-restaurant-upperdeck-kloten-coople-com-ch",
+        "it": "ristorante-chef-alla-carta-upperdeck-coople-ag-kloten",
         "en": "a-la-carte-koch-restaurant-upperdeck-kloten-coople-com-ch",
         "fr": "a-la-carte-koch-restaurant-upperdeck-kloten-coople-com-ch"
       },
@@ -737,16 +804,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.335Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.335Z"
+      "firstSeenAt": "2026-12-30T10:15:15.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "a-la-carte-koch-restaurant-upperdeck-kloten-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-71b9ffb0925e",
-      "slug": "link-hidden-sembrancher-coople-com-ch",
+      "slug": "link-nascosto-coople-ag-sembrancher",
       "slugByLocale": {
         "fr": "link-hidden-sembrancher-coople-com-ch",
-        "it": "link-hidden-sembrancher-coople-com-ch",
+        "it": "link-nascosto-coople-ag-sembrancher",
         "en": "link-hidden-sembrancher-coople-com-ch",
-        "de": "link-hidden-sembrancher-coople-com-ch"
+        "de": "link-versteckt-coople-ag-sembrancher"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -809,16 +881,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.335Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.335Z"
+      "firstSeenAt": "2026-12-30T10:15:15.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "link-hidden-sembrancher-coople-com-ch"
+        ],
+        "de": [
+          "link-hidden-sembrancher-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-4c7d5b74b706",
-      "slug": "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch",
+      "slug": "consulente-alle-vendite-cassa-moda-donna-scarpe-coople-ag-basel",
       "slugByLocale": {
         "de": "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch",
-        "it": "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch",
-        "en": "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch",
-        "fr": "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch"
+        "it": "consulente-alle-vendite-cassa-moda-donna-scarpe-coople-ag-basel",
+        "en": "sales-advisor-cashier-women-s-fashion-shoes-coople-ag-basel",
+        "fr": "conseiller-ere-de-vente-caisse-mode-feminine-chaussures-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -864,7 +944,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -881,16 +960,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.335Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.335Z"
+      "firstSeenAt": "2026-12-30T10:15:15.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsberater-in-kasse-damenmode-schuhe-basel-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-31e890073ef0",
-      "slug": "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch",
+      "slug": "dicembre-2-piano-operatore-sociosanitario-afc-coople-ag-zollikofen",
       "slugByLocale": {
         "de": "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch",
-        "it": "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch",
-        "en": "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch",
-        "fr": "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch"
+        "it": "dicembre-2-piano-operatore-sociosanitario-afc-coople-ag-zollikofen",
+        "en": "december-2-og-health-professional-efz-coople-ag-zollikofen",
+        "fr": "decembre-2-og-coople-ag-zollikofen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -936,7 +1026,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -953,7 +1042,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.335Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.335Z"
+      "firstSeenAt": "2026-12-30T10:15:15.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch"
+        ],
+        "en": [
+          "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch"
+        ],
+        "fr": [
+          "dezember-2-og-fachperson-gesundheit-efz-zollikofen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-364d5ce8e177",
@@ -1091,7 +1191,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "caissiere-c1-rdc-sierre-coople-com-ch"
@@ -1534,12 +1633,12 @@
     },
     {
       "id": "coople-com-2faca0edb147",
-      "slug": "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch",
+      "slug": "dipendenti-di-vendita-m-f-in-salari-orali-coople-ag-ittigen",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch",
-        "it": "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch",
-        "en": "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch",
-        "fr": "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch"
+        "it": "dipendenti-di-vendita-m-f-in-salari-orali-coople-ag-ittigen",
+        "en": "sales-employees-m-f-in-hourly-wages-coople-ag-ittigen",
+        "fr": "salaries-de-vente-h-f-en-salaire-horaire-coople-ag-ittigen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1601,7 +1700,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:15:15.333Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.333Z"
+      "firstSeenAt": "2026-12-30T10:15:15.333Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-m-w-im-stundenlohn-ittigen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-ebf445e3e94b",
@@ -1856,7 +1966,7 @@
       "id": "coople-com-7af916dc88f8",
       "slug": "link-hidden-sembrancher-coople-com-ch-2",
       "slugByLocale": {
-        "fr": "link-hidden-sembrancher-coople-com-ch",
+        "fr": "link-hidden-sembrancher-coople-com-ch-7bxzv6",
         "it": "link-hidden-sembrancher-coople-com-ch-2",
         "en": "link-hidden-sembrancher-coople-com-ch-2",
         "de": "link-hidden-sembrancher-coople-com-ch-2"
@@ -1922,7 +2032,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:15:15.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:15:15.331Z"
+      "firstSeenAt": "2026-12-30T10:15:15.331Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "link-hidden-sembrancher-coople-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "link-hidden-sembrancher-coople-com-ch"
+      ]
     },
     {
       "id": "coople-com-c3a2a322123d",

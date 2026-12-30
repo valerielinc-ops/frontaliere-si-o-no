@@ -8,8 +8,8 @@
       "slug": "apprendistato-di-operatore-trice-in-orologeria-afp-omega-sa-biel-bienne",
       "slugByLocale": {
         "it": "apprendistato-di-operatore-trice-in-orologeria-afp-omega-sa-biel-bienne",
-        "en": "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne",
-        "de": "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne",
+        "en": "watchmaking-operator-apprenticeship-afp-omega-sa-ticino",
+        "de": "lehre-als-operateur-in-in-der-uhrmacherei-afp-omega-sa-ticino",
         "fr": "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne"
       },
       "company": "OMEGA SA",
@@ -105,10 +105,12 @@
         ],
         "en": [
           "watchmaking-operator-apprenticeship-afp-omega-sa-biel-bienne",
-          "apprentissage-operateur-rice-en-horlogerie-afp-omega"
+          "apprentissage-operateur-rice-en-horlogerie-afp-omega",
+          "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne"
         ],
         "de": [
-          "apprentissage-operateur-rice-en-horlogerie-afp-omega"
+          "apprentissage-operateur-rice-en-horlogerie-afp-omega",
+          "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne"
         ],
         "fr": [
           "apprentissage-operateur-rice-en-horlogerie-afp-omega"
@@ -138,9 +140,9 @@
       "slug": "addetto-alle-vendite-m-f-80-boutique-omega-berna-omega-sa-berne",
       "slugByLocale": {
         "it": "addetto-alle-vendite-m-f-80-boutique-omega-berna-omega-sa-berne",
-        "en": "sales-representative-m-w-80-omega-boutique-bern-omega-berne",
+        "en": "supporting-representatives-m-f-omega-sa-ticino",
         "de": "sales-representative-m-w-80-omega-boutique-bern-omega-berne",
-        "fr": "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
+        "fr": "representant-ue-commercial-le-80-boutique-omega-berne-omega-sa-ticino"
       },
       "company": "OMEGA SA",
       "companyKey": "omega",
@@ -225,13 +227,15 @@
           "sales-representative-m-w-80-omega-boutique-bern-omega"
         ],
         "en": [
-          "sales-representative-m-w-80-omega-boutique-bern-omega"
+          "sales-representative-m-w-80-omega-boutique-bern-omega",
+          "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
         ],
         "de": [
           "sales-representative-m-w-80-omega-boutique-bern-omega"
         ],
         "fr": [
-          "sales-representative-m-w-80-omega-boutique-bern-omega"
+          "sales-representative-m-w-80-omega-boutique-bern-omega",
+          "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
         ]
       },
       "firstSeenAt": "2026-09-19T23:17:22.823Z",
@@ -255,11 +259,11 @@
     },
     {
       "id": "omega-36366",
-      "slug": "leader-m-f-omega-sa-biel-bienne-840ec4",
+      "slug": "leader-m-f-omega-sa-ticino",
       "slugByLocale": {
-        "it": "leader-m-f-omega-sa-biel-bienne-840ec4",
+        "it": "leader-m-f-omega-sa-ticino",
         "en": "product-management-leader-h-f-omega-biel-bienne",
-        "de": "product-management-leader-h-f-omega-biel-bienne",
+        "de": "produktverwaltungsleader-m-w-omega-sa-ticino",
         "fr": "product-management-leader-h-f-omega-biel-bienne"
       },
       "company": "OMEGA SA",
@@ -313,6 +317,7 @@
         ]
       },
       "previousSlugs": [
+        "leader-m-f-omega-sa-biel-bienne-840ec4",
         "produktverwaltungsleader-m-w-omega-sa-biel-bienne",
         "product-management-leader-h-f-omega-biel-bienne",
         "product-management-leader-h-f-omega"
@@ -320,16 +325,21 @@
       "previousSlugsByLocale": {
         "it": [
           "product-management-leader-h-f-omega-biel-bienne",
-          "product-management-leader-h-f-omega"
+          "product-management-leader-h-f-omega",
+          "leader-m-f-omega-sa-biel-bienne-840ec4"
         ],
         "de": [
+          "leader-m-f-omega-sa-biel-bienne-840ec4",
           "produktverwaltungsleader-m-w-omega-sa-biel-bienne",
-          "product-management-leader-h-f-omega"
+          "product-management-leader-h-f-omega",
+          "product-management-leader-h-f-omega-biel-bienne"
         ],
         "en": [
+          "leader-m-f-omega-sa-biel-bienne-840ec4",
           "product-management-leader-h-f-omega"
         ],
         "fr": [
+          "leader-m-f-omega-sa-biel-bienne-840ec4",
           "product-management-leader-h-f-omega"
         ]
       },
