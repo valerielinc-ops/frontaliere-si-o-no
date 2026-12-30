@@ -1473,7 +1473,7 @@ describe('signed project-wide Stripe webhook wiring', () => {
 });
 
 // «Nobody pays more than they read»: the Functions go live before the site, and an open tab or a cached bundle
-// keeps showing 2,99 € for days without saying so to the server.
+// keeps showing the previous price for days without saying so to the server.
 describe('the price a page showed (quotedPriceEurCents)', () => {
   const quoted = (price?: unknown) => {
     const base = request();
@@ -1494,8 +1494,8 @@ describe('the price a page showed (quotedPriceEurCents)', () => {
 
   it.each([
     ['no field, a page built before the change', undefined, 299],
-    ['the new price', 399, 399],
-    ['the old price', 299, 299],
+    ['the current price', 299, 299],
+    ['the previous price', 399, 399],
   ] as const)('%s opens the order and both providers at that amount', async (_label, price, expected) => {
     for (const provider of ['sumup', 'stripe'] as const) {
       store = {};
@@ -1508,7 +1508,7 @@ describe('the price a page showed (quotedPriceEurCents)', () => {
     expect(stripeAmounts()).toEqual([expected]);
   });
 
-  it.each([199, 500, 'abc', '399', 399.5, -399, 0, null])('refuses %j and opens nothing', async (price) => {
+  it.each([199, 500, 'abc', '299', 299.5, -299, 0, null])('refuses %j and opens nothing', async (price) => {
     const create = await open();
     expect(await create(quoted(price))).toEqual({ status: 400, body: { ok: false, error: 'invalid_quoted_price' } });
     expect(orders()).toHaveLength(0);
@@ -1518,7 +1518,7 @@ describe('the price a page showed (quotedPriceEurCents)', () => {
   it.each(['sumup', 'stripe'] as const)('keeps a 2,99 € %s order at 2,99 € when the new page reopens it', async (provider) => {
     const create = await open(provider);
     const first = await create(quoted());
-    const again = await create(quoted(399));
+    const again = await create(quoted(299));
     expect(again).toMatchObject({ status: 200, body: { orderId: first.body.orderId, amountCents: 299 } });
     expect(orders()).toHaveLength(1);
     expect(store.assisted_applications[first.body.orderId!].expectedAmountCents).toBe(299);
@@ -1541,7 +1541,7 @@ describe('the price a page showed (quotedPriceEurCents)', () => {
     const create = await open();
     sumUpCheckoutCreate.mockRejectedValueOnce(new Error('sumup_down'));
     await expect(create(quoted())).rejects.toThrow('sumup_down');
-    expect(await create(quoted(399))).toMatchObject({ status: 200, body: { orderId: 'order-1', amountCents: 299 } });
+    expect(await create(quoted(299))).toMatchObject({ status: 200, body: { orderId: 'order-1', amountCents: 299 } });
     expect(sumUpOrderAmounts()).toEqual([299, 299]);
   });
 

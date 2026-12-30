@@ -69,7 +69,7 @@ describe('assisted application checkout client idempotency', () => {
   it('tells the server the price the page showed', async () => {
     await createAssistedApplicationCheckout(input, { uid: 'user-client-price', getIdToken: vi.fn(async () => 'good-token') });
 
-    expect(requestBodyAt(0)).toMatchObject({ quotedPriceEurCents: 399 });
+    expect(requestBodyAt(0)).toMatchObject({ quotedPriceEurCents: 299 });
   });
 
   it('persists one request key per user and job across retries', async () => {

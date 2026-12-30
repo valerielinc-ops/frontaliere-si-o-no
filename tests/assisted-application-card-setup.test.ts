@@ -652,15 +652,15 @@ describe('the registration switch and the secrets collection', () => {
   });
 });
 
-// «Paga dopo» went from 5,99 € to 7,99 €: a registration is charged at most what its page showed.
+// «Paga dopo»: a registration is charged at most what its page showed.
 describe('the «paga dopo» price a page showed (quotedPriceEurCents)', () => {
   const path = `assisted_applications/${ORDER}`;
   const quoted = (quotedPriceEurCents: unknown) => ({ quotedPriceEurCents });
 
   it.each([
     ['no field, a page built before the change', {}, 599],
-    ['the new price', quoted(799), 799],
-    ['the old price', quoted(599), 599],
+    ['the current price', quoted(599), 599],
+    ['the previous price', quoted(799), 799],
   ])('%s is what gets authorized and answered', async (_label, body, expected) => {
     const { call, memory, sumup, deps } = setup();
     expect((await call(body)).body).toMatchObject({ ok: true, checkoutId: 'setup-1', amountCents: expected });
@@ -668,11 +668,12 @@ describe('the «paga dopo» price a page showed (quotedPriceEurCents)', () => {
     await applyCardSetupCheckout(paidSetup(sumup, 'setup-1'), { db: deps.db, sumup: sumup.client });
     expect(memory.read(path)!.paymentStatus).toBe('authorized');
     expect(memory.read(`${path}/events/payment-authorized-1`)).toMatchObject({ amountCents: expected });
-    // A repeat on the registered card names the same amount.
-    expect((await call(quoted(799))).body).toMatchObject({ status: 'authorized', amountCents: expected });
+    // A repeat from the current-price page keeps the authorization already accepted on this order.
+    expect((await call(quoted(599))).body).toMatchObject({ status: 'authorized', amountCents: expected });
+    expect(sumup.created).toHaveLength(1);
   });
 
-  it.each([399, 500, 'abc', '799', 799.5, -799, 0, null])('refuses %j and registers nothing', async (price) => {
+  it.each([399, 500, 'abc', '599', 599.5, -599, 0, null])('refuses %j and registers nothing', async (price) => {
     const { call, memory, sumup } = setup();
     expect(await call(quoted(price))).toEqual({ status: 400, body: { ok: false, error: 'invalid_quoted_price' } });
     expect(memory.read(path)!.paymentAuthorization).toBeUndefined();
@@ -750,7 +751,7 @@ describe('the «paga dopo» price a page showed (quotedPriceEurCents)', () => {
     const { call, memory, sumup } = setup();
     await call();
     sumup.checkouts.get('setup-1').status = 'FAILED';
-    expect((await call(quoted(799))).body).toMatchObject({ checkoutId: 'setup-2', amountCents: 799 });
-    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 799 });
+    expect((await call(quoted(599))).body).toMatchObject({ checkoutId: 'setup-2', amountCents: 599 });
+    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 599 });
   });
 });

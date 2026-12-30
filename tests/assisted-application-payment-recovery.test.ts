@@ -864,9 +864,9 @@ describe('assisted-application payment recovery policy', () => {
   });
 
   it.each([
-    ['a 2,99 € order, resumed by the new page', 299, 399, 299],
+    ['a 2,99 € order, resumed by the current page', 299, 299, 299],
     ['a 2,99 € order, resumed by a page that sends no price', 299, undefined, 299],
-    ['a 3,99 € order, resumed by the new page', 399, 399, 399],
+    ['a 3,99 € order, resumed by the page that showed 3,99 €', 399, 399, 399],
   ])('returns the amount of the order: %s', async (_label, expectedAmountCents, quotedPriceEurCents, amountCents) => {
     const order = pendingOrder('order-price', { paymentProvider: 'sumup', sumupCheckoutId: 'open-1', expectedAmountCents });
     const result = await recovery.handleResumeAssistedApplicationPayment({
@@ -874,6 +874,22 @@ describe('assisted-application payment recovery policy', () => {
     }, { db: makeDb({ assisted_applications: { [order.orderId]: order } }), postingClosed: mocks.postingClosedForOrder,
       inspectPayment: vi.fn(async () => ({ status: 'open' })) });
     expect(result).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'open-1', amountCents } });
+  });
+
+  it.each([299, 399])('keeps the stored %i-cent pay-now amount when a checkout is renewed', async (expectedAmountCents) => {
+    const order = pendingOrder('order-renewed-price', {
+      paymentProvider: 'sumup', sumupCheckoutId: 'expired-1', expectedAmountCents,
+    });
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents: expectedAmountCents },
+    }, {
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      postingClosed: mocks.postingClosedForOrder,
+      inspectPayment: vi.fn(async () => ({ status: 'renewed', checkoutId: 'renewed-1' })),
+    });
+    expect(result).toMatchObject({ status: 200, body: {
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'renewed-1', amountCents: expectedAmountCents,
+    } });
   });
 
   it.each([undefined, 299])('gives a page showing 2,99 € (%s) no payment form for a 3,99 € order', async (quotedPriceEurCents) => {

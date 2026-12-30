@@ -430,13 +430,15 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     expect(event.amountCents).toBe(749);
   });
 
-  it('charges a card registered at 5,99 € before the price change 5,99 €, on the retries too', async () => {
-    expect(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS).toBe(799);
-    const { memory, db } = seed();
+  it('keeps charging a card registered at the previous amount after the price change, on the retries too', async () => {
+    expect(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS).toBe(599);
+    const { memory, db } = seed('order-1', authorizedOrder({
+      paymentAuthorization: { amountCents: 799, currency: 'EUR', textVersion: 'v1', locale: 'it' },
+    }));
     const sumup = fakeSumUp(['declined', 'paid']);
     for (const at of [0, DAY]) await cycle(db, sumup.client, NOW + at);
-    expect(sumup.client.createChargeCheckout.mock.calls.map(([options]: any) => options.amountCents)).toEqual([599, 599]);
-    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', amountTotal: 599, expectedAmountCents: 599 });
+    expect(sumup.client.createChargeCheckout.mock.calls.map(([options]: any) => options.amountCents)).toEqual([799, 799]);
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', amountTotal: 799, expectedAmountCents: 799 });
   });
 
   it('offers the authorized amount again in the checkout of a failed charge', async () => {

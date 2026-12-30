@@ -36,15 +36,14 @@ export const CV_PORTRAIT_RECOVERY_BACKOFF_MS = Object.freeze([5 * 60 * 1000, 30 
 export const FOLLOWUP_DOC_ID = 'followup';
 
 /** One-off price in EUR cents, shared by checkout validation and analytics. */
-export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 399;
+export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 299;
 /** A request without `quotedPriceEurCents` comes from a page built before 2026-12-23, which shows 2,99 €. */
 export const ASSISTED_APPLICATION_UNQUOTED_PRICE_EUR_CENTS = 299;
 /**
- * The prices a browser may say it showed. 299 is transitional: 30 days after this goes live, once no request
- * without `quotedPriceEurCents` arrives any more, drop it here and answer 400 to a request without the field
- * (never charge it the current price: that page showed a lower one).
+ * The prices a browser may say it showed. Keep the price from tabs still open across a price change so the
+ * order can finish at the amount the page quoted, never at a different current price.
  */
-export const ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS = Object.freeze([299, ASSISTED_APPLICATION_PRICE_EUR_CENTS]);
+export const ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS = Object.freeze([299, 399]);
 /** Price already quoted to checkouts created before the 2026-12-08 increase. */
 export const ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS = 199;
 
@@ -105,11 +104,11 @@ export function canStartAssistedApplicationWork(order) {
  * anything else is off) only gates NEW card registrations: orders already authorized are charged either way.
  */
 export const ASSISTED_APPLICATION_PAY_ON_SUBMISSION_RC_KEY = 'ASSISTED_APPLICATION_PAY_ON_SUBMISSION';
-export const ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS = 799;
+export const ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS = 599;
 /** A card registration without `quotedPriceEurCents` comes from a page built before 2026-12-23, which shows 5,99 €. */
 export const ASSISTED_APPLICATION_UNQUOTED_ON_SUBMISSION_PRICE_EUR_CENTS = 599;
-/** 599 is transitional, with the same end as 299 (ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS). */
-export const ASSISTED_APPLICATION_QUOTED_ON_SUBMISSION_PRICES_EUR_CENTS = Object.freeze([599, ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS]);
+/** Keep quotes from tabs still open across a price change at the amount that page showed. */
+export const ASSISTED_APPLICATION_QUOTED_ON_SUBMISSION_PRICES_EUR_CENTS = Object.freeze([599, 799]);
 /** Orders a candidate may hold authorized and not yet sent at the same time. */
 export const ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN = 2;
 /** Card token and SumUp customer of an authorized order: Admin SDK only (`allow read, write: if false`). */
