@@ -1,7 +1,7 @@
 {
   "key": "ducksch-anliker-ag",
   "label": "Ducksch Anliker AG",
-  "generatedAt": "2026-12-30T11:05:08.026Z",
+  "generatedAt": "2026-12-30T23:09:55.808Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10813,
-  "avgDurationMs": 10813,
+  "durationMs": 13935,
+  "avgDurationMs": 13935,
   "durationHistory": [
-    10813
+    13935
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://my.jobalino.ch/job/881fecb7a37cf12a8aa25cf76172c984/ducksck-anliker-ag/bauleiter-in-wohnen-gewerbe",
       "source": "Ducksch Anliker AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:04:57.344Z",
+      "crawledAt": "2026-12-30T23:09:41.490Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 187500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T11:04:57.344Z",
+      "validThrough": "2027-01-29T23:09:41.490Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
