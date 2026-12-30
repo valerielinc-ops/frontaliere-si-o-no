@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ur-motorcycle-215",
+      "sourceKey": "UR",
+      "sourceRecordId": "motorcycle-215",
+      "canton": "Uri",
+      "platePrefix": "UR",
+      "plateNumber": "215",
+      "normalizedPlate": "UR215",
+      "listingType": "fixed-price",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "startingPriceChf": 250,
+      "closedAt": "2026-12-30T06:20:34.140Z",
+      "officialAuctionUrl": "https://www.ur.ch/dienstleistungen/4046",
+      "officialDetailUrl": "https://www.ur.ch/_rtr/publikation_4933",
+      "sourceFetchedAt": "2026-12-30T06:20:34.140Z",
+      "lastVerifiedAt": "2026-12-30T06:20:34.140Z",
+      "firstSeenAt": "2026-10-28T22:36:38.892Z",
+      "lastSeenAt": "2026-12-30T06:20:34.140Z",
+      "sourceCategory": "fixed-price-list",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "202e3c5107d7"
+    }
+  ]
+}
