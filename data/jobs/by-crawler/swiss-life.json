@@ -8158,14 +8158,6 @@
       "jobReqId": "R06653",
       "hiringOrganization": "Swiss Life AG Svizzera italiana",
       "firstSeenAt": "2026-09-19T23:00:25.656Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "consulente-previdenziale-e-finanziaria-o-f-m-d-anche-senza-esperienza-nel-settore-agenzia"
-        ]
-      },
-      "previousSlugs": [
-        "consulente-previdenziale-e-finanziaria-o-f-m-d-anche-senza-esperienza-nel-settore-agenzia"
-      ],
       "salaryMin": 61500,
       "salaryMax": 106500,
       "salarySource": "estimated",
@@ -8181,7 +8173,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T21:04:13.885Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "de": [
+          "consulente-previdenziale-e-finanziaria-o-f-m-d-anche-senza-esperienza-nel-settore-agenzia"
+        ]
+      },
+      "previousSlugs": [
+        "consulente-previdenziale-e-finanziaria-o-f-m-d-anche-senza-esperienza-nel-settore-agenzia"
+      ]
     },
     {
       "id": "swiss-life-c23c3a075d2b",

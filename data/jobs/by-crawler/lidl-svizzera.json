@@ -32,9 +32,9 @@
       "crawledAt": "2026-12-30T22:24:42.219Z",
       "firstSeenAt": "2026-12-30T10:17:59.740Z",
       "titleByLocale": {
+        "de": "Verkäufer / Verkäuferin (m/w/d) 40-60% — Biel/Bienne",
         "it": "Venditore (m/f/d) 40-60% — Biel/Bienne",
         "en": "Seller (m/f/d) 40-60% — Biel/Bienne",
-        "de": "Verkäufer / Verkäuferin (m/w/d) 40-60% — Biel/Bienne",
         "fr": "Vendeur (h/f/d) 40-60% — Biel/Bienne"
       },
       "descriptionByLocale": {
@@ -78,6 +78,8 @@
         "verkaufer-verkauferin-m-w-d-40-60-lidl-svizzera-biel-bienne-fvckll",
         "venditore-venditore-m-f-d-40-60-biel-bienne-lidl-svizzera-biel-bienne"
       ],
+      "salaryMin": 42300,
+      "salaryMax": 63300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -96,9 +98,7 @@
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:24:42.219Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 42300,
-      "salaryMax": 63300
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-jjfnid",

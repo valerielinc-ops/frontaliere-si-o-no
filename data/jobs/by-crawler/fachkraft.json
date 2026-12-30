@@ -4303,6 +4303,8 @@
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "9000",
+      "streetAddress": "Wil SG",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -4316,12 +4318,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21308-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "bde72d1e735190d4",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "zimmermann-zimmerin-fur-holzsystem-und-fassadenbau-wil-sg-st-gallen-fachkraft-ch",
         "zimmermann-zimmerin-per-holzsystem-e-fassadenbau-fachkraft-ch-gmbh-wil-sg",
@@ -4356,12 +4352,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "9000",
-      "streetAddress": "Wil SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.912Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "bde72d1e735190d4",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-095ae111a1fb",
@@ -4986,6 +4986,8 @@
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "8400",
+      "streetAddress": "Winterthur",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -4999,12 +5001,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21306-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "d66a6886afd93a68",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "zimmermann-zimmerin-fur-holzbauelemente-und-innenausbau-winterthur-zurich-fachkraft-ch",
         "zimmermann-zimmerin-per-holzbauelemente-e-innenausbau-fachkraft-ch-gmbh-winterthur",
@@ -5041,12 +5037,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "8400",
-      "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.911Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "d66a6886afd93a68",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-788d4a6efd89",
@@ -7281,6 +7281,8 @@
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "6210",
+      "streetAddress": "Sursee",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -7294,12 +7296,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40426-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "31802ea1ddf84c9e",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "zimmermann-zimmerin-fur-elementbau-und-innenausbau-sursee-luzern-fachkraft-ch",
         "zimmermann-zimmerin-fur-elementbau-und-innenausbau-fachkraft-ch-gmbh-sursee"
@@ -7332,12 +7328,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "6210",
-      "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:44:20.908Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-07T11:20:09.217Z"
+      "translationHoldReleasedAt": "2026-11-07T11:20:09.217Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "31802ea1ddf84c9e",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-af72fa5fd131",
@@ -23445,6 +23445,8 @@
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
       "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -23458,12 +23460,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21304-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "ce82bdde35aaaf1c",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "schreiner-in-fur-kreative-spezialanfertigungen-zurich-zurich-fachkraft-ch",
         "schreiner-in-per-kreative-spezialanfertigungen-fachkraft-ch-gmbh-zurich"
@@ -23494,12 +23490,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.889Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "ce82bdde35aaaf1c",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-f5ef5eb7a269",
@@ -23537,6 +23537,8 @@
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "9000",
+      "streetAddress": "Wil SG",
       "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -23550,12 +23552,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21314-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "a196b4b1613fdf09",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "schreiner-in-fur-kuchenmontage-mit-eigenem-montagefahrzeug-wil-sg-st-gallen-fachkraft-ch",
         "schreiner-in-per-kuchenmontage-con-eigenem-montagefahrzeug-fachkraft-ch-gmbh-wil-sg",
@@ -23592,12 +23588,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "9000",
-      "streetAddress": "Wil SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.889Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "a196b4b1613fdf09",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-d1ac9844b317",
@@ -27940,6 +27940,8 @@
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "6210",
+      "streetAddress": "Sursee",
       "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -27953,12 +27955,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=43871-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "9e04fda46a32655e",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "schreiner-in-fur-fensterbau-und-montage-sursee-luzern-fachkraft-ch",
         "schreiner-in-per-fensterbau-e-montage-fachkraft-ch-gmbh-sursee",
@@ -27993,12 +27989,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "6210",
-      "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.884Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "9e04fda46a32655e",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-35400e719069",
@@ -31127,6 +31127,8 @@
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
       "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -31140,12 +31142,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21303-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "4f1303271497e10d",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "schreiner-in-fur-abwechslungsreiche-mobel-und-innenausbauprojekte-zurich-zurich-fachkraft",
         "schreiner-in-per-abwechslungsreiche-mobel-e-innenausbauprojekte-fachkraft-ch-gmbh-zurich"
@@ -31176,12 +31172,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.880Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "4f1303271497e10d",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-26bab07902d1",
@@ -37469,6 +37469,8 @@
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "6300",
+      "streetAddress": "Zug",
       "category": "Risorse Umane",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -37482,12 +37484,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38487-SPZZG",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "603cbc2d9d8601eb",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "sanitarinstallateur-in-mit-fuhrungsverantwortung-zug-zug-fachkraft-ch"
       ],
@@ -37516,12 +37512,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "6300",
-      "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:44:20.870Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-07T11:20:09.217Z"
+      "translationHoldReleasedAt": "2026-11-07T11:20:09.217Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "603cbc2d9d8601eb",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-12c7007641f5",
@@ -37662,6 +37662,8 @@
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "6210",
+      "streetAddress": "Sursee",
       "category": "Risorse Umane",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -37675,12 +37677,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40001-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "0f3d18635893c04b",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "sanitarinstallateur-in-mit-fuhrungskompetenz-sursee-luzern-fachkraft-ch",
         "installatore-trice-di-sanitari-con-competenze-manageriali-fachkraft-ch-gmbh-sursee"
@@ -37711,11 +37707,15 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "6210",
-      "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:44:20.870Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "0f3d18635893c04b",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-f8f48f884513",
@@ -38723,6 +38723,8 @@
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "5000",
+      "streetAddress": "Aarau",
       "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -38736,12 +38738,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=43868-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "7b7a7199fdaff4ff",
-        "codeRevision": "ee319471ff22b270",
-        "fetchedAt": "2026-12-30T22:26:09.334Z"
-      },
       "previousSlugs": [
         "sanitarinstallateur-in-fur-tolles-try-amp-hire-gesucht-aarau-aargau-fachkraft-ch",
         "sanitarinstallateur-in-per-tolles-try-hire-gesucht-fachkraft-ch-gmbh-aarau",
@@ -38781,12 +38777,16 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "5000",
-      "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:44:20.869Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "7b7a7199fdaff4ff",
+        "codeRevision": "ee319471ff22b270",
+        "fetchedAt": "2026-12-30T22:26:09.334Z"
+      }
     },
     {
       "id": "fachkraft-a5c1e4ebedc3",
@@ -105952,6 +105952,8 @@
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "6003",
+      "streetAddress": "Hirschmattstrasse 40",
       "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -106014,7 +106016,6 @@
           "metallbauer-in-fur-montageeinsatze-luzern-luzern-fachkraft-ch"
         ]
       },
-      "needsRetranslation": false,
       "firstSeenAt": "2026-12-03T10:46:40.354Z",
       "salaryMin": 72000,
       "salaryMax": 107500,
@@ -106029,7 +106030,6 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "6003",
       "companyRegisteredAddress": {
         "status": "matched",
         "source": "zefix-lindas",
@@ -106041,7 +106041,6 @@
         "checkedAt": "2026-10-31T20:48:49.272Z",
         "streetAddressSource": "zefix-registry"
       },
-      "streetAddress": "Hirschmattstrasse 40",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T22:44:20.780Z",
       "validThroughSource": "last-observed-window",
@@ -151130,7 +151129,6 @@
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sursee-luzern-fachkraft-ch"
         ]
       },
-      "needsRetranslation": false,
       "firstSeenAt": "2026-09-26T15:25:37.621Z",
       "salaryMin": 72000,
       "salaryMax": 107500,
@@ -233268,7 +233266,6 @@
           "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-fachkraft-ch"
         ]
       },
-      "needsRetranslation": false,
       "firstSeenAt": "2026-12-03T10:46:39.891Z",
       "salaryMin": 72000,
       "salaryMax": 107500,

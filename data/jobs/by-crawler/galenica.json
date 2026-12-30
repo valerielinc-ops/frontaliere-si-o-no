@@ -2752,21 +2752,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-5497b9269d5a",
-      "previousSlugsByLocale": {
-        "it": [
-          "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
-        ],
-        "en": [
-          "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
-        ],
-        "fr": [
-          "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
-        ]
-      },
-      "previousSlugs": [
-        "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
-      ],
-      "firstSeenAt": "2026-12-30T10:34:28.020Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "currency": "CHF",
@@ -2786,7 +2771,22 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T22:51:32.035Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T10:34:28.020Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
+        ],
+        "en": [
+          "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
+        ],
+        "fr": [
+          "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
+        ]
+      },
+      "previousSlugs": [
+        "galenica-galenica-apotheker-apothekerin-w-m-d-flims-dorf"
+      ]
     },
     {
       "title": "Contract Manager Pharma-Logistics (w/m/d)",
@@ -5802,9 +5802,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-6b3487e36fa3",
-      "previousSlugs": [
-        "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-le-lignon"
-      ],
       "previousSlugsByLocale": {
         "en": [
           "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-le-lignon"
@@ -5813,7 +5810,9 @@
           "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-le-lignon"
         ]
       },
-      "firstSeenAt": "2026-12-02T14:54:12.792Z",
+      "previousSlugs": [
+        "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-le-lignon"
+      ],
       "salaryMin": 85000,
       "salaryMax": 121000,
       "currency": "CHF",
@@ -5833,7 +5832,8 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:51:32.035Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:54:12.792Z"
     },
     {
       "title": "Apotheker / Apothekerin (w/m/d)",
@@ -6267,9 +6267,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-e9f15cff9160",
-      "previousSlugs": [
-        "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-monthey"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-monthey"
@@ -6281,7 +6278,9 @@
           "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-monthey"
         ]
       },
-      "firstSeenAt": "2026-12-02T14:54:12.792Z",
+      "previousSlugs": [
+        "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-monthey"
+      ],
       "salaryMin": 85000,
       "salaryMax": 121000,
       "currency": "CHF",
@@ -6301,7 +6300,8 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:51:32.035Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:54:12.792Z"
     },
     {
       "title": "Coordinateur / Coordinatrice administratif(ve) Facility Management (f/h/d)",
