@@ -1,7 +1,7 @@
 {
   "crawlerKey": "agroscope",
-  "assembledAt": "2026-12-30T10:55:15.320Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-30T22:58:06.343Z",
+  "runId": "179866446929977741",
   "jobs": [
     {
       "title": "Hoch-/Fachhochschulpraktikant/in Versuchsstation Gemüsebau Ins",
@@ -63,7 +63,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Ins",
       "streetAddressSource": "to-enrich",
@@ -107,7 +107,7 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Wädenswil",
+      "location": "Zürich",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -149,31 +149,36 @@
         "it": [
           "wissenschaftliche-r-collaboratore-trice-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
           "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-wadenswil",
-          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil"
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil",
+          "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-zurich"
         ],
         "en": [
           "wissenschaftliche-r-collaboratore-trice-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
           "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-wadenswil",
           "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
-          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil"
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil",
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-zurich"
         ],
         "de": [
           "wissenschaftliche-r-collaboratore-trice-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
           "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-wadenswil",
-          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil"
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil",
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-zurich"
         ],
         "fr": [
           "wissenschaftliche-r-collaboratore-trice-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
           "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-wadenswil",
           "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
-          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil"
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil",
+          "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-zurich"
         ]
       },
       "previousSlugs": [
         "wissenschaftliche-r-collaboratore-trice-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
         "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-wadenswil",
         "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-wadenswil",
-        "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-zurich"
+        "wissenschaftliche-r-mitarbeiter-in-feldbesichtigung-saatgutzertifizierung-agroscope-zurich",
+        "collaboratore-trice-scientifico-a-per-ispezioni-sul-campo-nella-certificazione-delle-sementi-agroscope-zurich"
       ],
       "salaryMin": 94000,
       "salaryMax": 158500,
@@ -189,7 +194,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -204,12 +209,12 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Wädenswil",
+      "location": "Avenches",
       "addressLocality": "Avenches",
-      "postalCode": "8820",
+      "postalCode": "1580",
       "addressRegion": "VD",
       "addressCountry": "CH",
-      "canton": "ZH",
+      "canton": "VD",
       "country": "CH",
       "category": "engineering",
       "sector": "Pubblica amministrazione",
@@ -245,7 +250,8 @@
       "previousSlugsByLocale": {
         "it": [
           "technische-r-collaboratore-trice-in-agroscope-avenches",
-          "technische-r-mitarbeiter-in-agroscope-wadenswil"
+          "technische-r-mitarbeiter-in-agroscope-wadenswil",
+          "technische-r-mitarbeiter-in-agroscope-avenches"
         ],
         "en": [
           "technische-r-collaboratore-trice-in-agroscope-avenches",
@@ -271,8 +277,8 @@
         "collaboratore-trice-tecnico-a-agroscope-wadenswil",
         "technische-r-mitarbeiter-in-agroscope-avenches"
       ],
-      "salaryMin": 79000,
-      "salaryMax": 116000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -280,12 +286,12 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
@@ -388,12 +394,104 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Posieux",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-06T21:23:53.113Z"
+    },
+    {
+      "title": "Technische Hilfskraft im Futterbau",
+      "slug": "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
+      "url": "https://jobs.admin.ch/posti-vacanti/technische-hilfskraft-im-futterbau/247fe6d5-0449-47b5-99c3-153c66111130",
+      "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21388",
+      "company": "Agroscope",
+      "companyKey": "agroscope",
+      "companyDomain": "admin.ch",
+      "location": "Posieux",
+      "addressLocality": "Posieux",
+      "postalCode": "1725",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "canton": "FR",
+      "country": "CH",
+      "category": "science",
+      "sector": "Pubblica amministrazione",
+      "source": "agroscope-dedicated-crawler",
+      "sourceLang": "de",
+      "datePosted": "2026-12-28T23:00:00Z",
+      "postedDate": "2026-12-28T23:00:00Z",
+      "postingDateSource": "reported",
+      "validThrough": "2027-01-31T23:59:59.999Z",
+      "employmentType": "part-time",
+      "contractType": "part-time",
+      "description": "Die Schweiz mitgestalten\n\n## Agroscope\nPosieux, Schweiz | 80-80% |\n01.05.2027\nbefristet\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Diesen Beitrag können Sie leisten\n• Mitarbeiten in Versuchen zur Prüfung verschiedener Futterpflanzensorten und von Mischungen für Ansaatwiesen\n• Ansaat, Pflege und Ernte von Sorten- und Mischungsvesuchen auf Kleinparzellen unterstützen\n• Sammeln von Proben im Feld zur Bestimmung von Ertrag und Qualität des Futters, Datenerfassung und -ablage\n• In weiteren Projekten im Futterbau mitarbeiten\n• Maschinen, Kleingeräte und Werkzeuge unterhalten\n\n## Das macht Sie einzigartig\n• Ausbildung im Bereich Landwirtschaft oder in angewandten Bereichen, vorzugsweise mit Fähigkeitsausweis\n• Freude im Freien zu arbeiten, bei jeder Witterung und auch auswärts von Posieux\n• Interesse an der angewandten Forschung im Bereich Landwirtschaft und Futterbau\n• Besitz des Führerausweis Kat. B\n• Teamplayer: motiviert, engagiert, anpassungsfähig, belastbar\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nSie interessieren sich für Grasland, Ansaatwiesen und deren Bewirtschaftung und möchten Einblick nehmen in die angewandte Forschung. Wir bieten eine abwechlungsreiche Tätigkeit mit Einblick in die Sortenprüfung von Futterpflanzen und die Entwicklung von Artenmischungen für Ansaatwiesen.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDie Gruppe Futterbau und Graslandsysteme arbeitet vom Tal- bis ins Alpgebiet für eine nachhaltige Graslandbewirtschaftung. Wir schaffen Wissen für ein Grasland, das sowohl hochwertiges, betriebseigenes Wiesenfutter als auch vielfältige Ökosystemleistungen bereitstellt. Dafür forschen wir an einer standortangepassten, effizienten Bewirtschaftung, an neuen Kunstwiesen-Mischungen und an der Bestandesführung von Naturwiesen. Das Wissen um die ökologischen Prozesse der Wiesen und Weiden trägt dazu bei, ihre Ressourcen nachhaltig zu nutzen und das Grasland für aktuelle Herausforderungen wie den Klimawandel fit zu machen.",
+      "titleByLocale": {
+        "it": "Assistente tecnico nella costruzione di foraggi",
+        "en": "Technical assistant in forage construction",
+        "de": "Technische Hilfskraft im Futterbau",
+        "fr": "Assistant technique dans la construction de fourrages"
+      },
+      "descriptionByLocale": {
+        "it": "modellazione Svizzera\n\n## Agroscopio\nPosieux, Svizzera | 80-80%\n01.05.2027\nPeriodo provvisorio\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Puoi dare questo contributo\n• Collaborazione in prove per testare diverse varietà di piante di foraggio e miscele per seminatrici\n• Sostenere la semina, la manutenzione e la raccolta di applicazioni varietali e miste per piccoli pacchi\n• Raccolta di campioni in campo per determinare la resa e la qualità del feed, raccolta dati e archiviazione\n• Partecipazione a ulteriori progetti di costruzione dei foraggi\n• Mantenere macchinari, elettrodomestici e strumenti\n\n## Questo li rende unici.\n• Formazione in agricoltura o campi applicati, preferibilmente con certificato di abilità\n• Gioia di lavorare all'aperto, in qualsiasi tempo e anche al di fuori di Posieux\n• Interessi della ricerca applicata nell'agricoltura e nell'allevamento dei foraggi\n• Possessione della patente di guida Cat. B\n• Giocatore di squadra: motivato, impegnato, adattabile, resiliente\n• Conoscenza di due lingue ufficiali\n\n## Metti al punto\nSono interessati alle praterie, ai prati di semi e alla loro gestione e vorrebbero ottenere informazioni sulla ricerca applicata. Offriamo una variegata attività con una panoramica della varietà di test di foraggio e dello sviluppo di miscele di specie per prati seminativi.\n\n## Buon cibo, ambiente sano\nAgroscope è il centro di competenza federale per la ricerca nel settore agricolo e alimentare. I ricercatori svolgono le loro attività in varie località della Svizzera. Il quartier generale è Bern-Liebefeld (dal 2026: Posieux FR). Agroscope si trova a Eidg. Dipartimento di Economia, Istruzione e Ricerca WBF.\n\n## Offriamo questo\nSiamo impegnati nel modello di successo Svizzera e lavoriamo a beneficio della popolazione.\nGrazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo diverse prospettive.\nSosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\n## Ulteriori informazioni\nIl gruppo per la costruzione di foraggi e sistemi di prateria opera dalla valle all'area alpina per la gestione sostenibile delle praterie. Creiamo la conoscenza di una prateria che fornisce sia di alta qualità, alimentazione di erba proprietaria e diversi servizi di ecosistema. A questo scopo, stiamo conducendo ricerche su gestione site-adapted, efficiente, su nuove miscele di prato artificiale e sulla gestione di prati naturali. La conoscenza dei processi ecologici dei prati e dei pascoli contribuisce all'uso sostenibile delle loro risorse e a rendere le praterie adatte alle sfide attuali come il cambiamento climatico.",
+        "en": "shaping Switzerland\n\n## Agroscope\nPosieux, Switzerland | 80-80% |\n01.05.2027\nTemporary period\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## You can make this contribution\n• Collaboration in trials for testing different fodder plant varieties and mixtures for seedings\n• Support the sowing, maintenance and harvesting of varietal and mixed applications for small parcels\n• Collection of samples in the field to determine the yield and quality of the feed, data collection and storage\n• Participating in further projects in fodder construction\n• Maintaining machinery, appliances and tools\n\n## This makes them unique.\n• Training in agriculture or applied fields, preferably with certificate of ability\n• Joy of working outdoors, in any weather and also outside of Posieux\n• Interest in applied research in agriculture and forage farming\n• Possession of driving licence Cat. B\n• Team player: motivated, committed, adaptable, resilient\n• Knowledge of two official languages\n\n## Put to the Point\nThey are interested in grasslands, seed meadows and their management and would like to gain insight into applied research. We offer a varied activity with insight into the variety testing of forage plants and the development of species mixtures for seeding meadows.\n\n## Good food, healthy environment\nAgroscope is the federal competence centre for research in the agricultural and food industry. The researchers carry out their activities at various locations in Switzerland. The headquarters is Bern-Liebefeld (from 2026: Posieux FR). Agroscope is located at Eidg. Department of Economy, Education and Research WBF.\n\n## We offer this\nWe are committed to the success model Switzerland and work for the benefit of the population.\nThanks to equal opportunities, we develop our skills and bring different perspectives.\nWe support and advise our employees in the field of physical and mental health.\n\n## Additional information\nThe group forage construction and grassland systems works from the valley to the Alpine area for sustainable grassland management. We create knowledge for a grassland that provides both high-quality, proprietary grass feed and diverse ecosystem services. For this purpose, we are conducting research on site-adapted, efficient management, on new artificial meadow mixtures and on the management of natural meadows. The knowledge of the ecological processes of the meadows and pastures contributes to the sustainable use of their resources and to make the grasslands fit for current challenges such as climate change.",
+        "de": "Die Schweiz mitgestalten\n\n## Agroscope\nPosieux, Schweiz | 80-80% |\n01.05.2027\nbefristet\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Diesen Beitrag können Sie leisten\n• Mitarbeiten in Versuchen zur Prüfung verschiedener Futterpflanzensorten und von Mischungen für Ansaatwiesen\n• Ansaat, Pflege und Ernte von Sorten- und Mischungsvesuchen auf Kleinparzellen unterstützen\n• Sammeln von Proben im Feld zur Bestimmung von Ertrag und Qualität des Futters, Datenerfassung und -ablage\n• In weiteren Projekten im Futterbau mitarbeiten\n• Maschinen, Kleingeräte und Werkzeuge unterhalten\n\n## Das macht Sie einzigartig\n• Ausbildung im Bereich Landwirtschaft oder in angewandten Bereichen, vorzugsweise mit Fähigkeitsausweis\n• Freude im Freien zu arbeiten, bei jeder Witterung und auch auswärts von Posieux\n• Interesse an der angewandten Forschung im Bereich Landwirtschaft und Futterbau\n• Besitz des Führerausweis Kat. B\n• Teamplayer: motiviert, engagiert, anpassungsfähig, belastbar\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nSie interessieren sich für Grasland, Ansaatwiesen und deren Bewirtschaftung und möchten Einblick nehmen in die angewandte Forschung. Wir bieten eine abwechlungsreiche Tätigkeit mit Einblick in die Sortenprüfung von Futterpflanzen und die Entwicklung von Artenmischungen für Ansaatwiesen.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDie Gruppe Futterbau und Graslandsysteme arbeitet vom Tal- bis ins Alpgebiet für eine nachhaltige Graslandbewirtschaftung. Wir schaffen Wissen für ein Grasland, das sowohl hochwertiges, betriebseigenes Wiesenfutter als auch vielfältige Ökosystemleistungen bereitstellt. Dafür forschen wir an einer standortangepassten, effizienten Bewirtschaftung, an neuen Kunstwiesen-Mischungen und an der Bestandesführung von Naturwiesen. Das Wissen um die ökologischen Prozesse der Wiesen und Weiden trägt dazu bei, ihre Ressourcen nachhaltig zu nutzen und das Grasland für aktuelle Herausforderungen wie den Klimawandel fit zu machen.",
+        "fr": "façonner la Suisse\n\n## Agroscope\nPosieux, Suisse\n01.05.2027\nPériode temporaire\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Vous pouvez faire cette contribution\n• Collaboration à des essais pour tester différentes variétés de plantes fourragères et mélanges pour les semis\n• Soutenir l'ensemencement, l'entretien et la récolte des applications variétales et mixtes pour les petites parcelles\n• Collecte d'échantillons sur le terrain pour déterminer le rendement et la qualité des aliments pour animaux, collecte et stockage des données\n• Participation à d'autres projets de construction de fourrages\n• Entretien des machines, appareils et outils\n\n## Cela les rend uniques.\n• Formation dans l'agriculture ou les domaines appliqués, de préférence avec certificat d'aptitude\n• Joy de travailler en plein air, par tous les temps et aussi en dehors de Posieux\n• Intérêt pour la recherche appliquée dans l'agriculture et l'agriculture fourragère\n• Possession du permis de conduire Cat. B\n• Joueur d'équipe : motivé, engagé, adaptable, résilient\n• Connaissance des deux langues officielles\n\n## Mettre au point\nIls s'intéressent aux prairies, aux prairies de semences et à leur gestion, et ils souhaitent mieux comprendre la recherche appliquée. Nous offrons une activité variée avec un aperçu des tests de variété des plantes fourragères et le développement de mélanges d'espèces pour les prairies de semis.\n\n## Bonne alimentation, environnement sain\nAgroscope est le centre fédéral de compétence pour la recherche dans l'industrie agricole et alimentaire. Les chercheurs mènent leurs activités dans différents endroits en Suisse. Le siège est Bern-Liebefeld (à partir de 2026 : Posieux FR). Agroscope est situé à l'Eidg. Ministère de l'économie, de l'éducation et de la recherche WBF.\n\n## Nous offrons ceci\nNous sommes attachés au modèle de réussite suisse et travaillons au profit de la population.\nGrâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\nNous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\n## Informations complémentaires\nLe groupe de construction de fourrages et de systèmes de prairies fonctionne de la vallée à la région alpine pour une gestion durable des prairies. Nous créons des connaissances pour une prairie qui offre à la fois une alimentation en gazon de haute qualité, exclusive et divers services écosystémiques. À cette fin, nous menons des recherches sur la gestion efficace et adaptée au site, sur les nouveaux mélanges artificiels de prés et sur la gestion des prés naturels. La connaissance des processus écologiques des prairies et des pâturages contribue à l'utilisation durable de leurs ressources et à rendre les prairies adaptées aux défis actuels tels que le changement climatique."
+      },
+      "slugByLocale": {
+        "it": "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
+        "en": "technical-assistant-in-forage-construction-agroscope-wadenswil",
+        "de": "technische-hilfskraft-im-futterbau-agroscope-posieux",
+        "fr": "assistant-technique-dans-la-construction-de-fourrages-agroscope-wadenswil"
+      },
+      "city": "Wädenswil",
+      "id": "agroscope-3fbd53f8572a",
+      "previousSlugsByLocale": {
+        "de": [
+          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
+          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil"
+        ],
+        "en": [
+          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
+          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
+          "technische-hilfskraft-im-futterbau-agroscope-posieux"
+        ],
+        "fr": [
+          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
+          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
+          "technische-hilfskraft-im-futterbau-agroscope-posieux"
+        ],
+        "it": [
+          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
+          "technische-hilfskraft-im-futterbau-agroscope-posieux"
+        ]
+      },
+      "previousSlugs": [
+        "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
+        "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
+        "technische-hilfskraft-im-futterbau-agroscope-posieux"
+      ],
+      "salaryMin": 87500,
+      "salaryMax": 147000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 147000,
+          "unitText": "YEAR"
+        }
+      },
+      "crawledAt": "2026-12-30T22:58:05.978Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddress": "Posieux",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-28T23:09:18.027Z"
     },
     {
       "title": "Postdoktorand/-in im Bereich Ackerbau - Bodenqualität",
@@ -485,100 +583,12 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-21T10:52:27.089Z"
-    },
-    {
-      "title": "Technische Hilfskraft im Futterbau",
-      "slug": "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
-      "url": "https://jobs.admin.ch/posti-vacanti/technische-hilfskraft-im-futterbau/247fe6d5-0449-47b5-99c3-153c66111130",
-      "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21388",
-      "company": "Agroscope",
-      "companyKey": "agroscope",
-      "companyDomain": "admin.ch",
-      "location": "Wädenswil",
-      "addressLocality": "Posieux",
-      "postalCode": "8820",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "canton": "ZH",
-      "country": "CH",
-      "category": "science",
-      "sector": "Pubblica amministrazione",
-      "source": "agroscope-dedicated-crawler",
-      "sourceLang": "de",
-      "datePosted": "2026-12-28T23:00:00Z",
-      "postedDate": "2026-12-28T23:00:00Z",
-      "postingDateSource": "reported",
-      "validThrough": "2027-01-31T23:59:59.999Z",
-      "employmentType": "part-time",
-      "contractType": "part-time",
-      "description": "Die Schweiz mitgestalten\n\n## Agroscope\nPosieux, Schweiz | 80-80% |\n01.05.2027\nbefristet\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Diesen Beitrag können Sie leisten\n• Mitarbeiten in Versuchen zur Prüfung verschiedener Futterpflanzensorten und von Mischungen für Ansaatwiesen\n• Ansaat, Pflege und Ernte von Sorten- und Mischungsvesuchen auf Kleinparzellen unterstützen\n• Sammeln von Proben im Feld zur Bestimmung von Ertrag und Qualität des Futters, Datenerfassung und -ablage\n• In weiteren Projekten im Futterbau mitarbeiten\n• Maschinen, Kleingeräte und Werkzeuge unterhalten\n\n## Das macht Sie einzigartig\n• Ausbildung im Bereich Landwirtschaft oder in angewandten Bereichen, vorzugsweise mit Fähigkeitsausweis\n• Freude im Freien zu arbeiten, bei jeder Witterung und auch auswärts von Posieux\n• Interesse an der angewandten Forschung im Bereich Landwirtschaft und Futterbau\n• Besitz des Führerausweis Kat. B\n• Teamplayer: motiviert, engagiert, anpassungsfähig, belastbar\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nSie interessieren sich für Grasland, Ansaatwiesen und deren Bewirtschaftung und möchten Einblick nehmen in die angewandte Forschung. Wir bieten eine abwechlungsreiche Tätigkeit mit Einblick in die Sortenprüfung von Futterpflanzen und die Entwicklung von Artenmischungen für Ansaatwiesen.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDie Gruppe Futterbau und Graslandsysteme arbeitet vom Tal- bis ins Alpgebiet für eine nachhaltige Graslandbewirtschaftung. Wir schaffen Wissen für ein Grasland, das sowohl hochwertiges, betriebseigenes Wiesenfutter als auch vielfältige Ökosystemleistungen bereitstellt. Dafür forschen wir an einer standortangepassten, effizienten Bewirtschaftung, an neuen Kunstwiesen-Mischungen und an der Bestandesführung von Naturwiesen. Das Wissen um die ökologischen Prozesse der Wiesen und Weiden trägt dazu bei, ihre Ressourcen nachhaltig zu nutzen und das Grasland für aktuelle Herausforderungen wie den Klimawandel fit zu machen.",
-      "titleByLocale": {
-        "it": "Assistente tecnico nella costruzione di foraggi",
-        "en": "Technical assistant in forage construction",
-        "de": "Technische Hilfskraft im Futterbau",
-        "fr": "Assistant technique dans la construction de fourrages"
-      },
-      "descriptionByLocale": {
-        "it": "modellazione Svizzera\n\n## Agroscopio\nPosieux, Svizzera | 80-80%\n01.05.2027\nPeriodo provvisorio\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Puoi dare questo contributo\n• Collaborazione in prove per testare diverse varietà di piante di foraggio e miscele per seminatrici\n• Sostenere la semina, la manutenzione e la raccolta di applicazioni varietali e miste per piccoli pacchi\n• Raccolta di campioni in campo per determinare la resa e la qualità del feed, raccolta dati e archiviazione\n• Partecipazione a ulteriori progetti di costruzione dei foraggi\n• Mantenere macchinari, elettrodomestici e strumenti\n\n## Questo li rende unici.\n• Formazione in agricoltura o campi applicati, preferibilmente con certificato di abilità\n• Gioia di lavorare all'aperto, in qualsiasi tempo e anche al di fuori di Posieux\n• Interessi della ricerca applicata nell'agricoltura e nell'allevamento dei foraggi\n• Possessione della patente di guida Cat. B\n• Giocatore di squadra: motivato, impegnato, adattabile, resiliente\n• Conoscenza di due lingue ufficiali\n\n## Metti al punto\nSono interessati alle praterie, ai prati di semi e alla loro gestione e vorrebbero ottenere informazioni sulla ricerca applicata. Offriamo una variegata attività con una panoramica della varietà di test di foraggio e dello sviluppo di miscele di specie per prati seminativi.\n\n## Buon cibo, ambiente sano\nAgroscope è il centro di competenza federale per la ricerca nel settore agricolo e alimentare. I ricercatori svolgono le loro attività in varie località della Svizzera. Il quartier generale è Bern-Liebefeld (dal 2026: Posieux FR). Agroscope si trova a Eidg. Dipartimento di Economia, Istruzione e Ricerca WBF.\n\n## Offriamo questo\nSiamo impegnati nel modello di successo Svizzera e lavoriamo a beneficio della popolazione.\nGrazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo diverse prospettive.\nSosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\n## Ulteriori informazioni\nIl gruppo per la costruzione di foraggi e sistemi di prateria opera dalla valle all'area alpina per la gestione sostenibile delle praterie. Creiamo la conoscenza di una prateria che fornisce sia di alta qualità, alimentazione di erba proprietaria e diversi servizi di ecosistema. A questo scopo, stiamo conducendo ricerche su gestione site-adapted, efficiente, su nuove miscele di prato artificiale e sulla gestione di prati naturali. La conoscenza dei processi ecologici dei prati e dei pascoli contribuisce all'uso sostenibile delle loro risorse e a rendere le praterie adatte alle sfide attuali come il cambiamento climatico.",
-        "en": "shaping Switzerland\n\n## Agroscope\nPosieux, Switzerland | 80-80% |\n01.05.2027\nTemporary period\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## You can make this contribution\n• Collaboration in trials for testing different fodder plant varieties and mixtures for seedings\n• Support the sowing, maintenance and harvesting of varietal and mixed applications for small parcels\n• Collection of samples in the field to determine the yield and quality of the feed, data collection and storage\n• Participating in further projects in fodder construction\n• Maintaining machinery, appliances and tools\n\n## This makes them unique.\n• Training in agriculture or applied fields, preferably with certificate of ability\n• Joy of working outdoors, in any weather and also outside of Posieux\n• Interest in applied research in agriculture and forage farming\n• Possession of driving licence Cat. B\n• Team player: motivated, committed, adaptable, resilient\n• Knowledge of two official languages\n\n## Put to the Point\nThey are interested in grasslands, seed meadows and their management and would like to gain insight into applied research. We offer a varied activity with insight into the variety testing of forage plants and the development of species mixtures for seeding meadows.\n\n## Good food, healthy environment\nAgroscope is the federal competence centre for research in the agricultural and food industry. The researchers carry out their activities at various locations in Switzerland. The headquarters is Bern-Liebefeld (from 2026: Posieux FR). Agroscope is located at Eidg. Department of Economy, Education and Research WBF.\n\n## We offer this\nWe are committed to the success model Switzerland and work for the benefit of the population.\nThanks to equal opportunities, we develop our skills and bring different perspectives.\nWe support and advise our employees in the field of physical and mental health.\n\n## Additional information\nThe group forage construction and grassland systems works from the valley to the Alpine area for sustainable grassland management. We create knowledge for a grassland that provides both high-quality, proprietary grass feed and diverse ecosystem services. For this purpose, we are conducting research on site-adapted, efficient management, on new artificial meadow mixtures and on the management of natural meadows. The knowledge of the ecological processes of the meadows and pastures contributes to the sustainable use of their resources and to make the grasslands fit for current challenges such as climate change.",
-        "de": "Die Schweiz mitgestalten\n\n## Agroscope\nPosieux, Schweiz | 80-80% |\n01.05.2027\nbefristet\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Diesen Beitrag können Sie leisten\n• Mitarbeiten in Versuchen zur Prüfung verschiedener Futterpflanzensorten und von Mischungen für Ansaatwiesen\n• Ansaat, Pflege und Ernte von Sorten- und Mischungsvesuchen auf Kleinparzellen unterstützen\n• Sammeln von Proben im Feld zur Bestimmung von Ertrag und Qualität des Futters, Datenerfassung und -ablage\n• In weiteren Projekten im Futterbau mitarbeiten\n• Maschinen, Kleingeräte und Werkzeuge unterhalten\n\n## Das macht Sie einzigartig\n• Ausbildung im Bereich Landwirtschaft oder in angewandten Bereichen, vorzugsweise mit Fähigkeitsausweis\n• Freude im Freien zu arbeiten, bei jeder Witterung und auch auswärts von Posieux\n• Interesse an der angewandten Forschung im Bereich Landwirtschaft und Futterbau\n• Besitz des Führerausweis Kat. B\n• Teamplayer: motiviert, engagiert, anpassungsfähig, belastbar\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nSie interessieren sich für Grasland, Ansaatwiesen und deren Bewirtschaftung und möchten Einblick nehmen in die angewandte Forschung. Wir bieten eine abwechlungsreiche Tätigkeit mit Einblick in die Sortenprüfung von Futterpflanzen und die Entwicklung von Artenmischungen für Ansaatwiesen.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDie Gruppe Futterbau und Graslandsysteme arbeitet vom Tal- bis ins Alpgebiet für eine nachhaltige Graslandbewirtschaftung. Wir schaffen Wissen für ein Grasland, das sowohl hochwertiges, betriebseigenes Wiesenfutter als auch vielfältige Ökosystemleistungen bereitstellt. Dafür forschen wir an einer standortangepassten, effizienten Bewirtschaftung, an neuen Kunstwiesen-Mischungen und an der Bestandesführung von Naturwiesen. Das Wissen um die ökologischen Prozesse der Wiesen und Weiden trägt dazu bei, ihre Ressourcen nachhaltig zu nutzen und das Grasland für aktuelle Herausforderungen wie den Klimawandel fit zu machen.",
-        "fr": "façonner la Suisse\n\n## Agroscope\nPosieux, Suisse\n01.05.2027\nPériode temporaire\n31.10.2027\nJRQ$540-21388\nRte de la Tioleyre 4, 1725 Posieux\n\n## Vous pouvez faire cette contribution\n• Collaboration à des essais pour tester différentes variétés de plantes fourragères et mélanges pour les semis\n• Soutenir l'ensemencement, l'entretien et la récolte des applications variétales et mixtes pour les petites parcelles\n• Collecte d'échantillons sur le terrain pour déterminer le rendement et la qualité des aliments pour animaux, collecte et stockage des données\n• Participation à d'autres projets de construction de fourrages\n• Entretien des machines, appareils et outils\n\n## Cela les rend uniques.\n• Formation dans l'agriculture ou les domaines appliqués, de préférence avec certificat d'aptitude\n• Joy de travailler en plein air, par tous les temps et aussi en dehors de Posieux\n• Intérêt pour la recherche appliquée dans l'agriculture et l'agriculture fourragère\n• Possession du permis de conduire Cat. B\n• Joueur d'équipe : motivé, engagé, adaptable, résilient\n• Connaissance des deux langues officielles\n\n## Mettre au point\nIls s'intéressent aux prairies, aux prairies de semences et à leur gestion, et ils souhaitent mieux comprendre la recherche appliquée. Nous offrons une activité variée avec un aperçu des tests de variété des plantes fourragères et le développement de mélanges d'espèces pour les prairies de semis.\n\n## Bonne alimentation, environnement sain\nAgroscope est le centre fédéral de compétence pour la recherche dans l'industrie agricole et alimentaire. Les chercheurs mènent leurs activités dans différents endroits en Suisse. Le siège est Bern-Liebefeld (à partir de 2026 : Posieux FR). Agroscope est situé à l'Eidg. Ministère de l'économie, de l'éducation et de la recherche WBF.\n\n## Nous offrons ceci\nNous sommes attachés au modèle de réussite suisse et travaillons au profit de la population.\nGrâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\nNous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\n## Informations complémentaires\nLe groupe de construction de fourrages et de systèmes de prairies fonctionne de la vallée à la région alpine pour une gestion durable des prairies. Nous créons des connaissances pour une prairie qui offre à la fois une alimentation en gazon de haute qualité, exclusive et divers services écosystémiques. À cette fin, nous menons des recherches sur la gestion efficace et adaptée au site, sur les nouveaux mélanges artificiels de prés et sur la gestion des prés naturels. La connaissance des processus écologiques des prairies et des pâturages contribue à l'utilisation durable de leurs ressources et à rendre les prairies adaptées aux défis actuels tels que le changement climatique."
-      },
-      "slugByLocale": {
-        "it": "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
-        "en": "technical-assistant-in-forage-construction-agroscope-wadenswil",
-        "de": "technische-hilfskraft-im-futterbau-agroscope-posieux",
-        "fr": "assistant-technique-dans-la-construction-de-fourrages-agroscope-wadenswil"
-      },
-      "city": "Wädenswil",
-      "id": "agroscope-3fbd53f8572a",
-      "previousSlugsByLocale": {
-        "de": [
-          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
-          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil"
-        ],
-        "en": [
-          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
-          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil"
-        ],
-        "fr": [
-          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
-          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil"
-        ],
-        "it": [
-          "technische-hilfskraft-im-futterbau-agroscope-wadenswil"
-        ]
-      },
-      "previousSlugs": [
-        "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
-        "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil"
-      ],
-      "salaryMin": 94000,
-      "salaryMax": 158500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94000,
-          "maxValue": 158500,
-          "unitText": "YEAR"
-        }
-      },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Posieux",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T23:09:18.027Z"
     },
     {
       "title": "Wissenschaftliche/r Mitarbeiter/In - Züchtung und Genetik von Weizen",
@@ -674,12 +684,106 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-28T23:09:18.027Z"
+    },
+    {
+      "title": "Mitarbeiter/-in im Facility Management / Hauswartung",
+      "slug": "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich",
+      "url": "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-im-facility-management-hauswartung/d1b4e6c9-c2ef-41ae-ac71-47aed797d273",
+      "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21365",
+      "company": "Agroscope",
+      "companyKey": "agroscope",
+      "companyDomain": "admin.ch",
+      "location": "Wädenswil",
+      "addressLocality": "Zürich",
+      "postalCode": "8001",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "canton": "ZH",
+      "country": "CH",
+      "category": "science",
+      "sector": "Pubblica amministrazione",
+      "source": "agroscope-dedicated-crawler",
+      "sourceLang": "de",
+      "datePosted": "2026-12-15T07:23:59Z",
+      "postedDate": "2026-12-15T07:23:59Z",
+      "postingDateSource": "reported",
+      "validThrough": "2027-01-18T23:59:59.999Z",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "description": "Die Schweiz mitgestalten\n\n## Agroscope\nZürich, Schweiz | 100-100% |\n01.03.2027\nunbefristet\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zürich\n\n## Diesen Beitrag können Sie leisten\n• Logistikmanagement am Standort: Sicherstellung des Wareneingangs und der internen Warenverteilung, der Verwaltung der Lagerbestände sowie Unterstützung bei kleineren internen Umzügen\n• Reinigungsmanagement: Koordination und Überwachung der Arbeiten des externen Reinigungsunternehmens sowie Sicherstellung der Einhaltung standortspezifischer Anforderungen\n• Einfache Wartungsarbeiten: Kleinreparaturen, Montage- und Befestigungsarbeiten, Meldung von Störungen und logistische Unterstützung bei Anlässen oder Umzügen\n• Wäschemanagement: Einsammeln, Sortieren und Zählen der Arbeitswäsche, Organisation der Abholungen und Rücklieferungen in Abstimmung mit dem externen Wäschereidienstleister sowie Nachverfolgung\n• Abfallwirtschaft: Organisation der Abfalltrennung, -sammlung und -entsorgung unter Einhaltung der Umweltvorschriften\n• Unterhalt der Aussenanlagen: Sicherstellung der Sauberkeit, Instandhaltung und Sicherheit der Aussenbereiche, Parkplätze und Zugänge zum Gelände\n\n## Das macht Sie einzigartig\n• Abgeschlossene Berufsausbildung im Bereich Hauswartung, Logistik oder einem ähnlichen Bereich\n• Mehrjährige Erfahrung im Facility Management, in der Logistik, im Hausdienst oder in einem ähnlichen Bereich\n• Grosse Selbstständigkeit, Verantwortungsbewusstsein sowie Fähigkeit, die eigene Arbeit selbstständig zu organisieren und zu verwalten\n• Zuverlässige, flexible und vielseitige Person, die in der Lage ist, mehrere Aufgaben und Prioritäten unter einen Hut zu bringen, und offen dafür ist, vielfältige Aufgaben zu übernehmen\n• Dienstleistungsorientierung, Kontaktfreudigkeit und gute Kenntnisse im Umgang mit gängigen IT-Tools (E-Mails, Erstellen und Nachverfolgen von Tickets usw.)\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nAls Ansprechpartner für die operativen Tätigkeiten des Facility Managements am Standort Reckenholz tragen Sie direkt zum reibungslosen Ablauf bei. Sie gestalten Ihre Arbeit selbstständig und stehen in regelmässigem Kontakt mit den Mitarbeitenden, den internen Teams und den externen Dienstleistern.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDer Fachbereich Infrastruktur von Agroscope ist zuständig für die Bereitstellung und den Unterhalt der Arbeitsinfrastruktur von Agroscope. Er bietet logistische Unterstützung für alle Einheiten: Unterhalt und technischer Support von Gebäuden, Flottenmanagement sowie verschiedene Support-Dienstleistungen. Seine Aufgabe ist es, den Forschungsbetrieb von Agroscope sicherzustellen und weiterzuentwickeln unter nachhaltigem Einsatz der finanziellen und ökologischen Ressourcen.",
+      "titleByLocale": {
+        "it": "Addetto/a al facility management / alla manutenzione degli immobili",
+        "en": "Employee in Facility Management / Caretaker",
+        "de": "Mitarbeiter/-in im Facility Management / Hauswartung",
+        "fr": "Employé en gestion des installations/entretien de la maison"
+      },
+      "descriptionByLocale": {
+        "it": "Contribuisci a dare forma alla Svizzera\n\n##Agroscope\nZurigo, Svizzera | 100-100%|\n1 marzo 2027\nillimitato\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zurigo\n\n## Puoi dare questo contributo\n• Gestione della logistica in loco: garantire il ricevimento delle merci e la distribuzione interna delle merci, la gestione dell'inventario nonché il supporto con piccoli spostamenti interni\n• Gestione delle pulizie: coordinare e monitorare il lavoro dell'impresa di pulizie esterna e garantire il rispetto dei requisiti specifici del sito\n• Semplici interventi di manutenzione: piccole riparazioni, lavori di montaggio e fissaggio, segnalazione di malfunzionamenti e supporto logistico per eventi o traslochi\n• Gestione della lavanderia: raccolta, smistamento e conteggio della biancheria da lavoro, organizzazione di ritiri e resi in coordinamento con il fornitore esterno del servizio di lavanderia e tracciabilità\n• Gestione dei rifiuti: Organizzazione della separazione, raccolta e smaltimento dei rifiuti nel rispetto delle normative ambientali\n• Manutenzione delle strutture esterne: garantire la pulizia, la manutenzione e la sicurezza delle aree esterne, dei parcheggi e dell'accesso al sito\n\n## Questo è ciò che ti rende unico\n• Completata formazione professionale nel campo della manutenzione della casa, della logistica o in un settore simile\n• Diversi anni di esperienza nella gestione delle strutture, nella logistica, nelle pulizie o in un'area simile\n• Grande indipendenza, senso di responsabilità e capacità di organizzare e gestire il proprio lavoro in autonomia\n• Persona affidabile, flessibile e versatile, in grado di bilanciare molteplici compiti e priorità e aperta ad assumere una varietà di compiti\n• Orientamento al servizio, socievolezza e buona conoscenza dei comuni strumenti informatici (e-mail, creazione e tracciamento ticket, ecc.)\n• Conoscenza di due lingue ufficiali\n\n## Al punto\nIn qualità di interlocutore per le attività operative del facility management presso la sede di Reckenholz, contribuite direttamente al buon funzionamento del processo. Progetti il ​​tuo lavoro in modo indipendente e sei in contatto regolare con dipendenti, team interni e fornitori di servizi esterni.\n\n## Buon cibo, ambiente sano\nAgroscope è il centro di competenza della Confederazione per la ricerca nel settore agricolo e alimentare. I ricercatori svolgono le loro attività in diverse località della Svizzera. La sede è a Berna-Liebefeld (dal 2026: Posieux FR). Agroscope ha sede presso il Dipartimento federale dell'economia, della formazione e della ricerca WBF.\n\n## Questo è ciò che offriamo\nLavorare per la SvizzeraCi impegniamo a sostenere il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\nVivere la diversitàGrazie alle pari opportunità sviluppiamo le nostre competenze e portiamo prospettive diverse.\nSano al lavoroSupportiamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\n## Informazioni aggiuntive\nIl reparto Infrastrutture di Agroscope è responsabile della messa a disposizione e della manutenzione delle infrastrutture lavorative di Agroscope. Fornisce supporto logistico a tutte le unità: manutenzione e supporto tecnico degli edifici, gestione della flotta e vari servizi di supporto. Il suo compito è garantire e sviluppare ulteriormente le attività di ricerca di Agroscope con un utilizzo sostenibile delle risorse finanziarie ed ecologiche.",
+        "en": "Help shape Switzerland\n\n## Agroscope\nZurich, Switzerland | 100-100% |\nMarch 1, 2027\nunlimited\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zurich\n\n## You can make this contribution\n• Logistics management at the location: ensuring the receipt of goods and the internal distribution of goods, the management of inventory as well as support with smaller internal moves\n• Cleaning management: Coordinating and monitoring the work of the external cleaning company and ensuring compliance with site-specific requirements\n• Simple maintenance work: small repairs, assembly and fastening work, reporting of malfunctions and logistical support for events or moves\n• Laundry management: collecting, sorting and counting work laundry, organizing collections and returns in coordination with the external laundry service provider and tracking\n• Waste management: Organization of waste separation, collection and disposal in compliance with environmental regulations\n• Maintenance of outdoor facilities: ensuring the cleanliness, maintenance and safety of outdoor areas, parking spaces and access to the site\n\n## This is what makes you unique\n• Completed vocational training in the field of house maintenance, logistics or a similar area\n• Several years of experience in facility management, logistics, housekeeping or a similar area\n• Great independence, sense of responsibility and ability to organize and manage one's own work independently\n• Reliable, flexible and versatile individual who is able to balance multiple tasks and priorities and is open to taking on a variety of tasks\n• Service orientation, sociability and good knowledge of common IT tools (e-mails, creating and tracking tickets, etc.)\n• Knowledge of two official languages\n\n## To the point\nAs the contact person for the operational activities of facility management at the Reckenholz location, you directly contribute to the smooth process. You design your work independently and are in regular contact with employees, internal teams and external service providers.\n\n## Good food, healthy environment\nAgroscope is the federal government's competence center for research in the agriculture and food industry. The researchers carry out their activities at various locations in Switzerland. The headquarters is in Bern-Liebefeld (from 2026: Posieux FR). Agroscope is based at the Federal Department of Economics, Education and Research WBF.\n\n## This is what we offer\nWorking for SwitzerlandWe are committed to Switzerland's successful model and work for the benefit of the population.\nLiving diversityThanks to equal opportunities, we develop our skills and bring in different perspectives.\nHealthy at workWe support and advise our employees in the area of ​​physical and mental health.\n\n## Additional information\nAgroscope's infrastructure department is responsible for the provision and maintenance of Agroscope's work infrastructure. It provides logistical support for all units: maintenance and technical support of buildings, fleet management and various support services. His task is to ensure and further develop Agroscope's research operations with sustainable use of financial and ecological resources.",
+        "de": "Die Schweiz mitgestalten\n\n## Agroscope\nZürich, Schweiz | 100-100% |\n01.03.2027\nunbefristet\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zürich\n\n## Diesen Beitrag können Sie leisten\n• Logistikmanagement am Standort: Sicherstellung des Wareneingangs und der internen Warenverteilung, der Verwaltung der Lagerbestände sowie Unterstützung bei kleineren internen Umzügen\n• Reinigungsmanagement: Koordination und Überwachung der Arbeiten des externen Reinigungsunternehmens sowie Sicherstellung der Einhaltung standortspezifischer Anforderungen\n• Einfache Wartungsarbeiten: Kleinreparaturen, Montage- und Befestigungsarbeiten, Meldung von Störungen und logistische Unterstützung bei Anlässen oder Umzügen\n• Wäschemanagement: Einsammeln, Sortieren und Zählen der Arbeitswäsche, Organisation der Abholungen und Rücklieferungen in Abstimmung mit dem externen Wäschereidienstleister sowie Nachverfolgung\n• Abfallwirtschaft: Organisation der Abfalltrennung, -sammlung und -entsorgung unter Einhaltung der Umweltvorschriften\n• Unterhalt der Aussenanlagen: Sicherstellung der Sauberkeit, Instandhaltung und Sicherheit der Aussenbereiche, Parkplätze und Zugänge zum Gelände\n\n## Das macht Sie einzigartig\n• Abgeschlossene Berufsausbildung im Bereich Hauswartung, Logistik oder einem ähnlichen Bereich\n• Mehrjährige Erfahrung im Facility Management, in der Logistik, im Hausdienst oder in einem ähnlichen Bereich\n• Grosse Selbstständigkeit, Verantwortungsbewusstsein sowie Fähigkeit, die eigene Arbeit selbstständig zu organisieren und zu verwalten\n• Zuverlässige, flexible und vielseitige Person, die in der Lage ist, mehrere Aufgaben und Prioritäten unter einen Hut zu bringen, und offen dafür ist, vielfältige Aufgaben zu übernehmen\n• Dienstleistungsorientierung, Kontaktfreudigkeit und gute Kenntnisse im Umgang mit gängigen IT-Tools (E-Mails, Erstellen und Nachverfolgen von Tickets usw.)\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nAls Ansprechpartner für die operativen Tätigkeiten des Facility Managements am Standort Reckenholz tragen Sie direkt zum reibungslosen Ablauf bei. Sie gestalten Ihre Arbeit selbstständig und stehen in regelmässigem Kontakt mit den Mitarbeitenden, den internen Teams und den externen Dienstleistern.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDer Fachbereich Infrastruktur von Agroscope ist zuständig für die Bereitstellung und den Unterhalt der Arbeitsinfrastruktur von Agroscope. Er bietet logistische Unterstützung für alle Einheiten: Unterhalt und technischer Support von Gebäuden, Flottenmanagement sowie verschiedene Support-Dienstleistungen. Seine Aufgabe ist es, den Forschungsbetrieb von Agroscope sicherzustellen und weiterzuentwickeln unter nachhaltigem Einsatz der finanziellen und ökologischen Ressourcen.",
+        "fr": "Contribuez à façonner la Suisse\n\n## Agroscope\nZurich, Suisse | 100-100% |\n1er mars 2027\nillimité\nJRQ540$-21365\nReckenholzstrasse 191, 8046 Zurich\n\n## Vous pouvez apporter cette contribution\n• Gestion logistique sur site : assurer la réception des marchandises et la distribution interne des marchandises, la gestion des stocks ainsi que l'accompagnement lors de petits déménagements internes\n• Gestion du nettoyage : coordonner et surveiller le travail de l'entreprise de nettoyage externe et garantir le respect des exigences spécifiques au site.\n• Travaux de maintenance simples : petites réparations, travaux de montage et de fixation, reporting de dysfonctionnements et soutien logistique lors d'événements ou de déménagements\n• Gestion de la blanchisserie : collecte, tri et comptage du linge de travail, organisation des collectes et des retours en coordination avec le prestataire externe de blanchisserie et suivi\n• Gestion des déchets : Organisation du tri, de la collecte et de l'élimination des déchets dans le respect de la réglementation environnementale\n• Entretien des aménagements extérieurs : assurer la propreté, l'entretien et la sécurité des espaces extérieurs, des places de stationnement et des accès au site\n\n## C'est ce qui vous rend unique\n• Formation professionnelle terminée dans le domaine de l'entretien ménager, de la logistique ou dans un domaine similaire\n• Plusieurs années d'expérience en gestion d'installations, en logistique, en entretien ménager ou dans un domaine similaire\n• Grande indépendance, sens des responsabilités et capacité à organiser et gérer son propre travail de manière autonome\n• Personne fiable, flexible et polyvalente, capable d'équilibrer plusieurs tâches et priorités et ouverte à assumer une variété de tâches.\n• Orientation service, sociabilité et bonne connaissance des outils informatiques courants (e-mails, création et suivi de tickets, etc.)\n• Connaissance de deux langues officielles\n\n## Au point\nEn tant qu'interlocuteur pour les activités opérationnelles de Facility Management sur le site de Reckenholz, vous contribuez directement au bon déroulement du processus. Vous concevez vos travaux de manière autonome et êtes en contact régulier avec les collaborateurs, les équipes internes et les prestataires externes.\n\n## Bonne nourriture, environnement sain\nAgroscope est le centre de compétence de la Confédération pour la recherche dans le domaine de l'agriculture et de l'alimentation. Les chercheurs exercent leurs activités sur différents sites en Suisse. Le siège social est à Berne-Liebefeld (à partir de 2026 : Posieux FR). Agroscope est basé au Département fédéral de l'économie, de la formation et de la recherche WBF.\n\n## C'est ce que nous proposons\nTravailler pour la SuisseNous nous engageons en faveur du modèle à succès de la Suisse et travaillons pour le bien de la population.\nVivre la diversitéGrâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\nSanté au travailNous accompagnons et conseillons nos collaborateurs en matière de santé physique et mentale.\n\n## Informations supplémentaires\nLe département Infrastructure d'Agroscope est responsable de la mise à disposition et de la maintenance de l'infrastructure de travail d'Agroscope. Elle assure le soutien logistique de toutes les unités : maintenance et support technique des bâtiments, gestion de flotte et divers services supports. Sa tâche est d'assurer et de développer les activités de recherche d'Agroscope avec une utilisation durable des ressources financières et écologiques."
+      },
+      "slugByLocale": {
+        "it": "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich",
+        "en": "employee-in-facility-management-caretaker-agroscope-zurich",
+        "de": "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
+        "fr": "employe-en-gestion-des-installations-entretien-de-la-maison-agroscope-zurich"
+      },
+      "city": "Wädenswil",
+      "id": "agroscope-0fe1492ff7cd",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaboratore-trice-in-im-facility-management-hauswartung-agroscope-zurich",
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil"
+        ],
+        "en": [
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
+          "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
+        ],
+        "de": [
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
+          "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
+        ],
+        "fr": [
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
+          "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
+        "collaboratore-trice-in-im-facility-management-hauswartung-agroscope-zurich",
+        "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
+        "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
+      ],
+      "salaryMin": 94000,
+      "salaryMax": 158500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 94000,
+          "maxValue": 158500,
+          "unitText": "YEAR"
+        }
+      },
+      "crawledAt": "2026-12-30T22:58:05.978Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-15T12:48:42.479Z"
     },
     {
       "title": "Wissenschaftliche(r) Mitarbeiter(in): Insektenresistenz beim Raps",
@@ -773,106 +877,12 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-21T23:15:49.278Z"
-    },
-    {
-      "title": "Mitarbeiter/-in im Facility Management / Hauswartung",
-      "slug": "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich",
-      "url": "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-im-facility-management-hauswartung/d1b4e6c9-c2ef-41ae-ac71-47aed797d273",
-      "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21365",
-      "company": "Agroscope",
-      "companyKey": "agroscope",
-      "companyDomain": "admin.ch",
-      "location": "Wädenswil",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "canton": "ZH",
-      "country": "CH",
-      "category": "science",
-      "sector": "Pubblica amministrazione",
-      "source": "agroscope-dedicated-crawler",
-      "sourceLang": "de",
-      "datePosted": "2026-12-15T07:23:59Z",
-      "postedDate": "2026-12-15T07:23:59Z",
-      "postingDateSource": "reported",
-      "validThrough": "2027-01-18T23:59:59.999Z",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "description": "Die Schweiz mitgestalten\n\n## Agroscope\nZürich, Schweiz | 100-100% |\n01.03.2027\nunbefristet\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zürich\n\n## Diesen Beitrag können Sie leisten\n• Logistikmanagement am Standort: Sicherstellung des Wareneingangs und der internen Warenverteilung, der Verwaltung der Lagerbestände sowie Unterstützung bei kleineren internen Umzügen\n• Reinigungsmanagement: Koordination und Überwachung der Arbeiten des externen Reinigungsunternehmens sowie Sicherstellung der Einhaltung standortspezifischer Anforderungen\n• Einfache Wartungsarbeiten: Kleinreparaturen, Montage- und Befestigungsarbeiten, Meldung von Störungen und logistische Unterstützung bei Anlässen oder Umzügen\n• Wäschemanagement: Einsammeln, Sortieren und Zählen der Arbeitswäsche, Organisation der Abholungen und Rücklieferungen in Abstimmung mit dem externen Wäschereidienstleister sowie Nachverfolgung\n• Abfallwirtschaft: Organisation der Abfalltrennung, -sammlung und -entsorgung unter Einhaltung der Umweltvorschriften\n• Unterhalt der Aussenanlagen: Sicherstellung der Sauberkeit, Instandhaltung und Sicherheit der Aussenbereiche, Parkplätze und Zugänge zum Gelände\n\n## Das macht Sie einzigartig\n• Abgeschlossene Berufsausbildung im Bereich Hauswartung, Logistik oder einem ähnlichen Bereich\n• Mehrjährige Erfahrung im Facility Management, in der Logistik, im Hausdienst oder in einem ähnlichen Bereich\n• Grosse Selbstständigkeit, Verantwortungsbewusstsein sowie Fähigkeit, die eigene Arbeit selbstständig zu organisieren und zu verwalten\n• Zuverlässige, flexible und vielseitige Person, die in der Lage ist, mehrere Aufgaben und Prioritäten unter einen Hut zu bringen, und offen dafür ist, vielfältige Aufgaben zu übernehmen\n• Dienstleistungsorientierung, Kontaktfreudigkeit und gute Kenntnisse im Umgang mit gängigen IT-Tools (E-Mails, Erstellen und Nachverfolgen von Tickets usw.)\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nAls Ansprechpartner für die operativen Tätigkeiten des Facility Managements am Standort Reckenholz tragen Sie direkt zum reibungslosen Ablauf bei. Sie gestalten Ihre Arbeit selbstständig und stehen in regelmässigem Kontakt mit den Mitarbeitenden, den internen Teams und den externen Dienstleistern.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDer Fachbereich Infrastruktur von Agroscope ist zuständig für die Bereitstellung und den Unterhalt der Arbeitsinfrastruktur von Agroscope. Er bietet logistische Unterstützung für alle Einheiten: Unterhalt und technischer Support von Gebäuden, Flottenmanagement sowie verschiedene Support-Dienstleistungen. Seine Aufgabe ist es, den Forschungsbetrieb von Agroscope sicherzustellen und weiterzuentwickeln unter nachhaltigem Einsatz der finanziellen und ökologischen Ressourcen.",
-      "titleByLocale": {
-        "it": "Addetto/a al facility management / alla manutenzione degli immobili",
-        "en": "Employee in Facility Management / Caretaker",
-        "de": "Mitarbeiter/-in im Facility Management / Hauswartung",
-        "fr": "Employé en gestion des installations/entretien de la maison"
-      },
-      "descriptionByLocale": {
-        "it": "Contribuisci a dare forma alla Svizzera\n\n##Agroscope\nZurigo, Svizzera | 100-100%|\n1 marzo 2027\nillimitato\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zurigo\n\n## Puoi dare questo contributo\n• Gestione della logistica in loco: garantire il ricevimento delle merci e la distribuzione interna delle merci, la gestione dell'inventario nonché il supporto con piccoli spostamenti interni\n• Gestione delle pulizie: coordinare e monitorare il lavoro dell'impresa di pulizie esterna e garantire il rispetto dei requisiti specifici del sito\n• Semplici interventi di manutenzione: piccole riparazioni, lavori di montaggio e fissaggio, segnalazione di malfunzionamenti e supporto logistico per eventi o traslochi\n• Gestione della lavanderia: raccolta, smistamento e conteggio della biancheria da lavoro, organizzazione di ritiri e resi in coordinamento con il fornitore esterno del servizio di lavanderia e tracciabilità\n• Gestione dei rifiuti: Organizzazione della separazione, raccolta e smaltimento dei rifiuti nel rispetto delle normative ambientali\n• Manutenzione delle strutture esterne: garantire la pulizia, la manutenzione e la sicurezza delle aree esterne, dei parcheggi e dell'accesso al sito\n\n## Questo è ciò che ti rende unico\n• Completata formazione professionale nel campo della manutenzione della casa, della logistica o in un settore simile\n• Diversi anni di esperienza nella gestione delle strutture, nella logistica, nelle pulizie o in un'area simile\n• Grande indipendenza, senso di responsabilità e capacità di organizzare e gestire il proprio lavoro in autonomia\n• Persona affidabile, flessibile e versatile, in grado di bilanciare molteplici compiti e priorità e aperta ad assumere una varietà di compiti\n• Orientamento al servizio, socievolezza e buona conoscenza dei comuni strumenti informatici (e-mail, creazione e tracciamento ticket, ecc.)\n• Conoscenza di due lingue ufficiali\n\n## Al punto\nIn qualità di interlocutore per le attività operative del facility management presso la sede di Reckenholz, contribuite direttamente al buon funzionamento del processo. Progetti il ​​tuo lavoro in modo indipendente e sei in contatto regolare con dipendenti, team interni e fornitori di servizi esterni.\n\n## Buon cibo, ambiente sano\nAgroscope è il centro di competenza della Confederazione per la ricerca nel settore agricolo e alimentare. I ricercatori svolgono le loro attività in diverse località della Svizzera. La sede è a Berna-Liebefeld (dal 2026: Posieux FR). Agroscope ha sede presso il Dipartimento federale dell'economia, della formazione e della ricerca WBF.\n\n## Questo è ciò che offriamo\nLavorare per la SvizzeraCi impegniamo a sostenere il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\nVivere la diversitàGrazie alle pari opportunità sviluppiamo le nostre competenze e portiamo prospettive diverse.\nSano al lavoroSupportiamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\n## Informazioni aggiuntive\nIl reparto Infrastrutture di Agroscope è responsabile della messa a disposizione e della manutenzione delle infrastrutture lavorative di Agroscope. Fornisce supporto logistico a tutte le unità: manutenzione e supporto tecnico degli edifici, gestione della flotta e vari servizi di supporto. Il suo compito è garantire e sviluppare ulteriormente le attività di ricerca di Agroscope con un utilizzo sostenibile delle risorse finanziarie ed ecologiche.",
-        "en": "Help shape Switzerland\n\n## Agroscope\nZurich, Switzerland | 100-100% |\nMarch 1, 2027\nunlimited\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zurich\n\n## You can make this contribution\n• Logistics management at the location: ensuring the receipt of goods and the internal distribution of goods, the management of inventory as well as support with smaller internal moves\n• Cleaning management: Coordinating and monitoring the work of the external cleaning company and ensuring compliance with site-specific requirements\n• Simple maintenance work: small repairs, assembly and fastening work, reporting of malfunctions and logistical support for events or moves\n• Laundry management: collecting, sorting and counting work laundry, organizing collections and returns in coordination with the external laundry service provider and tracking\n• Waste management: Organization of waste separation, collection and disposal in compliance with environmental regulations\n• Maintenance of outdoor facilities: ensuring the cleanliness, maintenance and safety of outdoor areas, parking spaces and access to the site\n\n## This is what makes you unique\n• Completed vocational training in the field of house maintenance, logistics or a similar area\n• Several years of experience in facility management, logistics, housekeeping or a similar area\n• Great independence, sense of responsibility and ability to organize and manage one's own work independently\n• Reliable, flexible and versatile individual who is able to balance multiple tasks and priorities and is open to taking on a variety of tasks\n• Service orientation, sociability and good knowledge of common IT tools (e-mails, creating and tracking tickets, etc.)\n• Knowledge of two official languages\n\n## To the point\nAs the contact person for the operational activities of facility management at the Reckenholz location, you directly contribute to the smooth process. You design your work independently and are in regular contact with employees, internal teams and external service providers.\n\n## Good food, healthy environment\nAgroscope is the federal government's competence center for research in the agriculture and food industry. The researchers carry out their activities at various locations in Switzerland. The headquarters is in Bern-Liebefeld (from 2026: Posieux FR). Agroscope is based at the Federal Department of Economics, Education and Research WBF.\n\n## This is what we offer\nWorking for SwitzerlandWe are committed to Switzerland's successful model and work for the benefit of the population.\nLiving diversityThanks to equal opportunities, we develop our skills and bring in different perspectives.\nHealthy at workWe support and advise our employees in the area of ​​physical and mental health.\n\n## Additional information\nAgroscope's infrastructure department is responsible for the provision and maintenance of Agroscope's work infrastructure. It provides logistical support for all units: maintenance and technical support of buildings, fleet management and various support services. His task is to ensure and further develop Agroscope's research operations with sustainable use of financial and ecological resources.",
-        "de": "Die Schweiz mitgestalten\n\n## Agroscope\nZürich, Schweiz | 100-100% |\n01.03.2027\nunbefristet\nJRQ$540-21365\nReckenholzstrasse 191, 8046 Zürich\n\n## Diesen Beitrag können Sie leisten\n• Logistikmanagement am Standort: Sicherstellung des Wareneingangs und der internen Warenverteilung, der Verwaltung der Lagerbestände sowie Unterstützung bei kleineren internen Umzügen\n• Reinigungsmanagement: Koordination und Überwachung der Arbeiten des externen Reinigungsunternehmens sowie Sicherstellung der Einhaltung standortspezifischer Anforderungen\n• Einfache Wartungsarbeiten: Kleinreparaturen, Montage- und Befestigungsarbeiten, Meldung von Störungen und logistische Unterstützung bei Anlässen oder Umzügen\n• Wäschemanagement: Einsammeln, Sortieren und Zählen der Arbeitswäsche, Organisation der Abholungen und Rücklieferungen in Abstimmung mit dem externen Wäschereidienstleister sowie Nachverfolgung\n• Abfallwirtschaft: Organisation der Abfalltrennung, -sammlung und -entsorgung unter Einhaltung der Umweltvorschriften\n• Unterhalt der Aussenanlagen: Sicherstellung der Sauberkeit, Instandhaltung und Sicherheit der Aussenbereiche, Parkplätze und Zugänge zum Gelände\n\n## Das macht Sie einzigartig\n• Abgeschlossene Berufsausbildung im Bereich Hauswartung, Logistik oder einem ähnlichen Bereich\n• Mehrjährige Erfahrung im Facility Management, in der Logistik, im Hausdienst oder in einem ähnlichen Bereich\n• Grosse Selbstständigkeit, Verantwortungsbewusstsein sowie Fähigkeit, die eigene Arbeit selbstständig zu organisieren und zu verwalten\n• Zuverlässige, flexible und vielseitige Person, die in der Lage ist, mehrere Aufgaben und Prioritäten unter einen Hut zu bringen, und offen dafür ist, vielfältige Aufgaben zu übernehmen\n• Dienstleistungsorientierung, Kontaktfreudigkeit und gute Kenntnisse im Umgang mit gängigen IT-Tools (E-Mails, Erstellen und Nachverfolgen von Tickets usw.)\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nAls Ansprechpartner für die operativen Tätigkeiten des Facility Managements am Standort Reckenholz tragen Sie direkt zum reibungslosen Ablauf bei. Sie gestalten Ihre Arbeit selbstständig und stehen in regelmässigem Kontakt mit den Mitarbeitenden, den internen Teams und den externen Dienstleistern.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Zusätzliche Informationen\nDer Fachbereich Infrastruktur von Agroscope ist zuständig für die Bereitstellung und den Unterhalt der Arbeitsinfrastruktur von Agroscope. Er bietet logistische Unterstützung für alle Einheiten: Unterhalt und technischer Support von Gebäuden, Flottenmanagement sowie verschiedene Support-Dienstleistungen. Seine Aufgabe ist es, den Forschungsbetrieb von Agroscope sicherzustellen und weiterzuentwickeln unter nachhaltigem Einsatz der finanziellen und ökologischen Ressourcen.",
-        "fr": "Contribuez à façonner la Suisse\n\n## Agroscope\nZurich, Suisse | 100-100% |\n1er mars 2027\nillimité\nJRQ540$-21365\nReckenholzstrasse 191, 8046 Zurich\n\n## Vous pouvez apporter cette contribution\n• Gestion logistique sur site : assurer la réception des marchandises et la distribution interne des marchandises, la gestion des stocks ainsi que l'accompagnement lors de petits déménagements internes\n• Gestion du nettoyage : coordonner et surveiller le travail de l'entreprise de nettoyage externe et garantir le respect des exigences spécifiques au site.\n• Travaux de maintenance simples : petites réparations, travaux de montage et de fixation, reporting de dysfonctionnements et soutien logistique lors d'événements ou de déménagements\n• Gestion de la blanchisserie : collecte, tri et comptage du linge de travail, organisation des collectes et des retours en coordination avec le prestataire externe de blanchisserie et suivi\n• Gestion des déchets : Organisation du tri, de la collecte et de l'élimination des déchets dans le respect de la réglementation environnementale\n• Entretien des aménagements extérieurs : assurer la propreté, l'entretien et la sécurité des espaces extérieurs, des places de stationnement et des accès au site\n\n## C'est ce qui vous rend unique\n• Formation professionnelle terminée dans le domaine de l'entretien ménager, de la logistique ou dans un domaine similaire\n• Plusieurs années d'expérience en gestion d'installations, en logistique, en entretien ménager ou dans un domaine similaire\n• Grande indépendance, sens des responsabilités et capacité à organiser et gérer son propre travail de manière autonome\n• Personne fiable, flexible et polyvalente, capable d'équilibrer plusieurs tâches et priorités et ouverte à assumer une variété de tâches.\n• Orientation service, sociabilité et bonne connaissance des outils informatiques courants (e-mails, création et suivi de tickets, etc.)\n• Connaissance de deux langues officielles\n\n## Au point\nEn tant qu'interlocuteur pour les activités opérationnelles de Facility Management sur le site de Reckenholz, vous contribuez directement au bon déroulement du processus. Vous concevez vos travaux de manière autonome et êtes en contact régulier avec les collaborateurs, les équipes internes et les prestataires externes.\n\n## Bonne nourriture, environnement sain\nAgroscope est le centre de compétence de la Confédération pour la recherche dans le domaine de l'agriculture et de l'alimentation. Les chercheurs exercent leurs activités sur différents sites en Suisse. Le siège social est à Berne-Liebefeld (à partir de 2026 : Posieux FR). Agroscope est basé au Département fédéral de l'économie, de la formation et de la recherche WBF.\n\n## C'est ce que nous proposons\nTravailler pour la SuisseNous nous engageons en faveur du modèle à succès de la Suisse et travaillons pour le bien de la population.\nVivre la diversitéGrâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\nSanté au travailNous accompagnons et conseillons nos collaborateurs en matière de santé physique et mentale.\n\n## Informations supplémentaires\nLe département Infrastructure d'Agroscope est responsable de la mise à disposition et de la maintenance de l'infrastructure de travail d'Agroscope. Elle assure le soutien logistique de toutes les unités : maintenance et support technique des bâtiments, gestion de flotte et divers services supports. Sa tâche est d'assurer et de développer les activités de recherche d'Agroscope avec une utilisation durable des ressources financières et écologiques."
-      },
-      "slugByLocale": {
-        "it": "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich",
-        "en": "employee-in-facility-management-caretaker-agroscope-zurich",
-        "de": "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
-        "fr": "employe-en-gestion-des-installations-entretien-de-la-maison-agroscope-zurich"
-      },
-      "city": "Wädenswil",
-      "id": "agroscope-0fe1492ff7cd",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaboratore-trice-in-im-facility-management-hauswartung-agroscope-zurich",
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil"
-        ],
-        "en": [
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
-          "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
-        ],
-        "de": [
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
-          "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
-        ],
-        "fr": [
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
-          "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
-        "collaboratore-trice-in-im-facility-management-hauswartung-agroscope-zurich",
-        "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
-        "addetto-a-al-facility-management-alla-manutenzione-degli-immobili-agroscope-zurich"
-      ],
-      "salaryMin": 94000,
-      "salaryMax": 158500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94000,
-          "maxValue": 158500,
-          "unitText": "YEAR"
-        }
-      },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T12:48:42.479Z"
     },
     {
       "title": "Projektleiter/-in Gebäudetechnik",
@@ -961,7 +971,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -1028,7 +1038,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
@@ -1144,7 +1154,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
@@ -1159,12 +1169,12 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Wädenswil",
-      "addressLocality": "Wädenswil",
-      "postalCode": "8820",
-      "addressRegion": "ZH",
+      "location": "Cadenazzo",
+      "addressLocality": "Cadenazzo",
+      "postalCode": "6593",
+      "addressRegion": "TI",
       "addressCountry": "CH",
-      "canton": "ZH",
+      "canton": "TI",
       "country": "CH",
       "category": "science",
       "sector": "Pubblica amministrazione",
@@ -1192,15 +1202,15 @@
       "slugByLocale": {
         "it": "tirocinante-universitario-a-per-il-progetto-sullo-scarabeo-giapponese-agroscope-wadenswil",
         "en": "university-intern-japanese-beetle-project-agroscope-wadenswil",
-        "de": "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil",
+        "de": "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo",
         "fr": "stagiaire-universitaire-pour-le-projet-du-scarabee-japonais-agroscope-wadenswil"
       },
       "city": "Wädenswil",
       "id": "agroscope-823e699b0d92",
       "previousSlugsByLocale": {
         "it": [
-          "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo",
-          "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil"
+          "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil",
+          "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo"
         ],
         "en": [
           "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil",
@@ -1209,7 +1219,7 @@
         ],
         "de": [
           "tirocinante-universitario-a-per-il-progetto-sullo-scarabeo-giapponese-agroscope-wadenswil",
-          "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo"
+          "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil"
         ],
         "fr": [
           "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil",
@@ -1237,7 +1247,7 @@
         }
       },
       "streetAddress": "Wädenswil",
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
@@ -1265,7 +1275,7 @@
       "datePosted": "2026-10-15T12:46:19Z",
       "postedDate": "2026-10-15T12:46:19Z",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-29T10:55:14.993Z",
+      "validThrough": "2027-01-29T22:58:05.978Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Die Schweiz mitgestalten\n\n## Agroscope\nPosieux, Schweiz | 100-100% |\n01.08.2027\nbefristet\n31.07.2030\nJRQ$540-20719\nRte de la Tioleyre 4, 1725 Posieux\n\n## Diesen Beitrag können Sie leisten\n• Planung der verschiedenen Schritte eines Experiments: Aufbau und Kontrolle der Materialien und Geräte; Vorbereitung der Proben aus verschiedenen Matrizen mit Hilfe von Extraktionstechniken\n• Reinigung von Substanzen mit geeignetem Verfahren (Destillation, Zentrifugation, Filtration usw.)\n• Umfassende Charakterisierung von Produkten und deren Reinheit unter Verwendung von Präzisionsanalysegeräten\n• Einsatz digitaler und computergestützter Hilfsmittel zur Datenerfassung und -verarbeitung; Erstellung von Berichten über die durchgeführten Experimente und Präsentation der Ergebnisse\n• Entwicklung von sozialen und persönlichen Kompetenzen, Arbeitstechniken und Fachkenntnissen in Zusammenarbeit mit den Ausbildern und anderen Auszubildenden\n\n## Das macht Sie einzigartig\n• Abgeschlossene obligatorische Schulzeit. Eignung für Mathematik und Naturwissenschaften\n• Interesse an Landwirtschaft und Forschung\n• Offene, neugierige und motivierte Persönlichkeit, Sinn für Organisation und Initiative\n• Fähigkeit, sich in ein dynamisches Team zu integrieren. Fähigkeit, selbstständig und im Team zu arbeiten, Verantwortungsbewusstsein\n• Konzentrationsfähigkeit und Durchhaltevermögen\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nIm Rahmen deiner Ausbildung wirst du mit anderen Forschungsgruppen am Standort Posieux zusammenarbeiten. Auch Kooperationen mit externen Unternehmen werden organisiert. So können wir dir einen abwechslungsreichen Ausbildungsplatz bieten.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n7 Wochen FerienWir bieten während der Lehre sieben Wochen Ferien pro Jahr und unterstützen so die Erholung neben Arbeit und Schule.\nIndividuelle FörderungWir fördern unsere Lernenden individuell und unterstützen so ihre berufliche Entwicklung konsequenter.\n\n## Zusätzliche Informationen\nDie Forschungsgruppe Futtermittelchemie erbringt analytische Unterstützung für Agroscope-Forschungsprojekte und die amtliche Futtermittelkontrolle (Vollzugsaufgaben). Die Gruppe analysiert und entwickelt Methoden, um eine leistungsfähige und aktuelle Analytik zu gewährleisten, die den Bedürfnissen der landwirtschaftlichen Forschung gerecht wird. Die Labors sind nach ISO 17025 akkreditiert. Zudem werden Lernende zu Chemielaboranten ausgebildet.",
@@ -1333,7 +1343,7 @@
       "streetAddress": "Posieux",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-30T10:55:14.993Z",
+      "crawledAt": "2026-12-30T22:58:05.978Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/lernende-als-chemielaborant-in-efz/6c9743ee-85c1-4336-b01c-b65604db4ddf",
       "city": "Wädenswil"
