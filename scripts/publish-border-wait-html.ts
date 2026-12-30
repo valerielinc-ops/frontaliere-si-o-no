@@ -82,6 +82,20 @@ export function planTrafficPublication(
   return { next, objects };
 }
 
+/**
+ * `rclone cat` on an S3 object that does not exist prints nothing and exits 0,
+ * so an empty read is the state before the first publication. Anything else
+ * that is not a manifest stays an error.
+ */
+export function parseTrafficManifest(data: string): Manifest | null {
+  if (!data.trim()) return null;
+  const manifest = JSON.parse(data) as Manifest;
+  if (manifest.schemaVersion !== 1 || !Number.isFinite(Date.parse(manifest.snapshotAt)) || !manifest.pages) {
+    throw new Error('Invalid current traffic manifest');
+  }
+  return manifest;
+}
+
 function rcloneStore() {
   function required(name: string) {
     const value = process.env[name];
@@ -113,11 +127,7 @@ function rcloneStore() {
         if ([3, 4].includes((error as { status: number }).status)) return null;
         throw error;
       }
-      const manifest = JSON.parse(data) as Manifest;
-      if (manifest.schemaVersion !== 1 || !Number.isFinite(Date.parse(manifest.snapshotAt)) || !manifest.pages) {
-        throw new Error('Invalid current traffic manifest');
-      }
-      return manifest;
+      return parseTrafficManifest(data);
     },
     listWebcamImages() {
       try {

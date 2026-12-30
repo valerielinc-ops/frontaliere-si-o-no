@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BORDER_WAIT_LOCALES, BORDER_WAIT_ROUTES, buildArchivePath, buildOggiPath } from '../build-plugins/borderWaitData';
 import { generateBorderWaitPages, type BorderWaitCurrent } from '../build-plugins/borderWaitPagesPlugin';
 import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
-import { planTrafficPublication, renderTrafficPages } from '../scripts/publish-border-wait-html';
+import { parseTrafficManifest, planTrafficPublication, renderTrafficPages } from '../scripts/publish-border-wait-html';
 import {
   BORDER_WAIT_EDGE_MANIFEST, borderWaitEdgeObjectPath, serveBorderWaitEdge,
 } from '../infra/cloudflare-worker/locale-router.js';
@@ -61,6 +61,16 @@ describe('incremental border-wait HTML', () => {
     expect(planTrafficPublication(commit, snapshotAt, {}, newer!.next, future.getTime())).toBeNull();
     expect(planTrafficPublication(commit, snapshotAt, {}, first!.next, future.getTime())).toBeNull();
     expect(planTrafficPublication(commit, snapshotAt, {}, null, now.getTime() + 3 * 60 * 60_000)).toBeNull();
+  });
+
+  it('publishes for the first time when the store has no manifest yet, and rejects a broken one', () => {
+    expect(parseTrafficManifest('')).toBeNull();
+    expect(parseTrafficManifest('\n')).toBeNull();
+    const first = planTrafficPublication(commit, snapshotAt, { [todayPaths[0]]: 'one' }, parseTrafficManifest(''), now.getTime());
+    expect(first?.objects.size).toBe(1);
+    expect(parseTrafficManifest(JSON.stringify(first!.next))).toEqual(first!.next);
+    expect(() => parseTrafficManifest('{"schemaVersion":1')).toThrow(SyntaxError);
+    expect(() => parseTrafficManifest('{"schemaVersion":2}')).toThrow('Invalid current traffic manifest');
   });
 
   it('serves only a canonically listed page with a fresh manifest and fails open', async () => {
