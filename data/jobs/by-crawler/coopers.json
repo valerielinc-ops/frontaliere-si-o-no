@@ -3015,7 +3015,6 @@
           "application-operations-engineer-adcubum-syrius-m-w-d-coopers-luzern"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:40:43.265Z",
       "salaryMin": 75000,
       "salaryMax": 109500,
@@ -3034,8 +3033,7 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:08:32.052Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-b702762b5d9d",
@@ -3112,7 +3110,6 @@
           "business-engineer-crm-microsoft-dynamics-m-w-d-coopers-bern"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:40:42.402Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
@@ -3131,8 +3128,7 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:08:31.199Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-5e1e52117b1b",
