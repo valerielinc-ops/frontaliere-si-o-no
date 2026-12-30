@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rituals-cosmetics",
-  "assembledAt": "2026-12-30T10:55:22.422Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-30T22:53:37.517Z",
+  "runId": "179866446929977741",
   "jobs": [
     {
       "id": "rituals-cosmetics-bc58d1b4caa4",
@@ -36,7 +36,7 @@
       "url": "https://careers.rituals.com/de-CH/jobs/mitarbeiter-warenverraeumung-m-w-d/R3354/",
       "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:55:11.555Z",
+      "crawledAt": "2026-12-30T22:53:25.556Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       },
       "streetAddress": "c/o Tax Partner AG\nTalstrasse 80",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-29T10:55:11.555Z",
+      "validThrough": "2027-03-29T22:53:25.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://careers.rituals.com/de-CH/jobs/verkaufsberater-m-w-d/R3425/",
       "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:55:11.218Z",
+      "crawledAt": "2026-12-30T22:53:25.183Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -202,7 +202,7 @@
       },
       "streetAddress": "c/o Tax Partner AG\nTalstrasse 80",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-29T10:55:11.218Z",
+      "validThrough": "2027-03-29T22:53:25.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://careers.rituals.com/de-CH/jobs/aushilfe-verkaufsberater-m-w-d/R3586/",
       "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:55:10.842Z",
+      "crawledAt": "2026-12-30T22:53:24.839Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -256,6 +256,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "R3586",
+      "previousSlugs": [
+        "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3586"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3586"
@@ -267,9 +270,6 @@
           "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3586"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3586"
-      ],
       "firstSeenAt": "2026-12-29T23:08:11.989Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
@@ -286,7 +286,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:55:10.842Z",
+      "validThrough": "2027-03-29T22:53:24.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +321,7 @@
       "url": "https://careers.rituals.com/de-CH/jobs/verkaufsberater-m-w-d/R3944/",
       "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:55:10.473Z",
+      "crawledAt": "2026-12-30T22:53:24.460Z",
       "addressLocality": "Schönbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -374,7 +374,7 @@
       "postalCode": "3001",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:55:10.473Z",
+      "validThrough": "2027-03-29T22:53:24.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -410,7 +410,7 @@
       "url": "https://careers.rituals.com/de-CH/jobs/stellvertretender-filialleiter-m-w-d/R3269/",
       "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:55:10.106Z",
+      "crawledAt": "2026-12-30T22:53:24.046Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -429,6 +429,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "R3269",
+      "previousSlugs": [
+        "stellvertretender-filialleiter-m-w-d-rituals-cosmetics-ch-r3269"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stellvertretender-filialleiter-m-w-d-rituals-cosmetics-ch-r3269"
@@ -440,28 +443,113 @@
           "stellvertretender-filialleiter-m-w-d-rituals-cosmetics-ch-r3269"
         ]
       },
-      "previousSlugs": [
-        "stellvertretender-filialleiter-m-w-d-rituals-cosmetics-ch-r3269"
-      ],
       "firstSeenAt": "2026-12-29T23:08:11.041Z",
-      "salaryMin": 97500,
-      "salaryMax": 152000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 152000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7302",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:55:10.106Z",
+      "validThrough": "2027-03-29T22:53:24.046Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rituals-cosmetics-6c5105f0db0a",
+      "slug": "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3577",
+      "slugByLocale": {
+        "de": "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3577",
+        "it": "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3577",
+        "en": "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3577",
+        "fr": "aushilfe-verkaufsberater-m-w-d-rituals-cosmetics-ch-r3577"
+      },
+      "slugDisambiguator": "r3577",
+      "company": "Rituals Cosmetics Switzerland",
+      "companyKey": "rituals-cosmetics",
+      "companyDomain": "rituals.com",
+      "title": "Aushilfe Verkaufsberater (m/w/d)",
+      "titleByLocale": {
+        "de": "Aushilfe Verkaufsberater (m/w/d)",
+        "it": "Aushilfe Verkaufsberater (m/w/d)",
+        "en": "Aushilfe Verkaufsberater (m/w/d)",
+        "fr": "Aushilfe Verkaufsberater (m/w/d)"
+      },
+      "description": "Store: Aushilfe Verkaufsberater (m/w/d) Zürich Bahnhofstraße 69a, ZH, Switzerland. Job ID: R3577.\n\nDeine \n• Aufgaben:\n\nBegeisterung der Kundschaft – Begrüsse die Kundschaft mit unserem einzigartigen Tee, hilf ihr, ihre Lieblingsprodukte zu finden, und überrasche sie mit grossartigen Empfehlungen.\n\nVerkaufsperformance – Behalte die Zahlen im Blick und motiviere dich mit kleinen Erfolgen, wie das Perfektionieren einer Produktgeschichte oder das Gewinnen neuer Mitglieder.\n\nUmsetzung der Retail-Standards – Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\nBrand Ambassador-Rolle – Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.",
+      "descriptionByLocale": {
+        "de": "Store: Aushilfe Verkaufsberater (m/w/d) Zürich Bahnhofstraße 69a, ZH, Switzerland. Job ID: R3577.\n\nDeine \n• Aufgaben:\n\nBegeisterung der Kundschaft – Begrüsse die Kundschaft mit unserem einzigartigen Tee, hilf ihr, ihre Lieblingsprodukte zu finden, und überrasche sie mit grossartigen Empfehlungen.\n\nVerkaufsperformance – Behalte die Zahlen im Blick und motiviere dich mit kleinen Erfolgen, wie das Perfektionieren einer Produktgeschichte oder das Gewinnen neuer Mitglieder.\n\nUmsetzung der Retail-Standards – Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\nBrand Ambassador-Rolle – Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.",
+        "it": "Store: Aushilfe Verkaufsberater (m/w/d) Zürich Bahnhofstraße 69a, ZH, Switzerland. Job ID: R3577.\n\nDeine \n• Aufgaben:\n\nBegeisterung der Kundschaft – Begrüsse die Kundschaft mit unserem einzigartigen Tee, hilf ihr, ihre Lieblingsprodukte zu finden, und überrasche sie mit grossartigen Empfehlungen.\n\nVerkaufsperformance – Behalte die Zahlen im Blick und motiviere dich mit kleinen Erfolgen, wie das Perfektionieren einer Produktgeschichte oder das Gewinnen neuer Mitglieder.\n\nUmsetzung der Retail-Standards – Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\nBrand Ambassador-Rolle – Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.",
+        "en": "Store: Aushilfe Verkaufsberater (m/w/d) Zürich Bahnhofstraße 69a, ZH, Switzerland. Job ID: R3577.\n\nDeine \n• Aufgaben:\n\nBegeisterung der Kundschaft – Begrüsse die Kundschaft mit unserem einzigartigen Tee, hilf ihr, ihre Lieblingsprodukte zu finden, und überrasche sie mit grossartigen Empfehlungen.\n\nVerkaufsperformance – Behalte die Zahlen im Blick und motiviere dich mit kleinen Erfolgen, wie das Perfektionieren einer Produktgeschichte oder das Gewinnen neuer Mitglieder.\n\nUmsetzung der Retail-Standards – Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\nBrand Ambassador-Rolle – Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.",
+        "fr": "Store: Aushilfe Verkaufsberater (m/w/d) Zürich Bahnhofstraße 69a, ZH, Switzerland. Job ID: R3577.\n\nDeine \n• Aufgaben:\n\nBegeisterung der Kundschaft – Begrüsse die Kundschaft mit unserem einzigartigen Tee, hilf ihr, ihre Lieblingsprodukte zu finden, und überrasche sie mit grossartigen Empfehlungen.\n\nVerkaufsperformance – Behalte die Zahlen im Blick und motiviere dich mit kleinen Erfolgen, wie das Perfektionieren einer Produktgeschichte oder das Gewinnen neuer Mitglieder.\n\nUmsetzung der Retail-Standards – Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\nBrand Ambassador-Rolle – Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt."
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://careers.rituals.com/de-CH/jobs/aushilfe-verkaufsberater-m-w-d/R3577/",
+      "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-30T22:53:23.410Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Vendite",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "intern",
+      "sector": "Cosmetica / Retail",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-30",
+      "postedDate": "2026-12-30",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.rituals.com/de-CH/jobs/aushilfe-verkaufsberater-m-w-d/R3577/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "jobReqId": "R3577",
+      "salaryMin": 84000,
+      "salaryMax": 131000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 131000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Rituals Cosmetics Switzerland",
+        "streetAddress": "c/o Tax Partner AG\nTalstrasse 80",
+        "postalCode": "8001",
+        "registeredName": "Rituals Cosmetics Switzerland AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "8001",
+        "addressLocality": "Zürich",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-11-09T15:42:55.456Z"
+      },
+      "streetAddress": "c/o Tax Partner AG\nTalstrasse 80",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-30T22:53:23.410Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:53:23.410Z"
     }
   ]
 }

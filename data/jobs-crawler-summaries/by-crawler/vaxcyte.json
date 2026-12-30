@@ -1,7 +1,7 @@
 {
   "key": "vaxcyte",
   "label": "Vaxcyte",
-  "generatedAt": "2026-12-30T10:52:52.380Z",
+  "generatedAt": "2026-12-30T22:50:59.257Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 11352,
-  "avgDurationMs": 11352,
+  "durationMs": 12884,
+  "avgDurationMs": 12884,
   "durationHistory": [
-    11352
+    12884
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5493892008?gh_jid=5493892008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:52:40.980Z",
+      "crawledAt": "2026-12-30T22:50:46.412Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -66,7 +66,7 @@
       "salarySource": "estimated",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:52:40.980Z",
+      "validThrough": "2027-03-03T22:50:46.412Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5440646008?gh_jid=5440646008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:52:40.979Z",
+      "crawledAt": "2026-12-30T22:50:46.410Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -116,7 +116,7 @@
       "salarySource": "estimated",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:52:40.979Z",
+      "validThrough": "2027-01-29T22:50:46.410Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -138,7 +138,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5481965008?gh_jid=5481965008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:52:40.976Z",
+      "crawledAt": "2026-12-30T22:50:46.408Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       "salarySource": "estimated",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T10:52:40.976Z",
+      "validThrough": "2027-02-17T22:50:46.408Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -188,7 +188,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5518802008?gh_jid=5518802008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:52:40.973Z",
+      "crawledAt": "2026-12-30T22:50:46.406Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -215,7 +215,7 @@
       "salarySource": "estimated",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:52:40.973Z",
+      "validThrough": "2027-03-23T22:50:46.406Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -237,7 +237,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5518957008?gh_jid=5518957008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:52:40.972Z",
+      "crawledAt": "2026-12-30T22:50:46.402Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
       "salarySource": "estimated",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:52:40.972Z",
+      "validThrough": "2027-03-23T22:50:46.402Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -287,7 +287,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5464246008?gh_jid=5464246008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:52:40.967Z",
+      "crawledAt": "2026-12-30T22:50:46.390Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -315,7 +315,7 @@
       "salarySource": "estimated",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:52:40.967Z",
+      "validThrough": "2027-01-29T22:50:46.390Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -326,5 +326,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }

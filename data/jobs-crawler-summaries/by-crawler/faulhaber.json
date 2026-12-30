@@ -1,7 +1,7 @@
 {
   "key": "faulhaber",
   "label": "Faulhaber",
-  "generatedAt": "2026-12-30T10:54:02.654Z",
+  "generatedAt": "2026-12-30T22:52:09.285Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 51055,
-  "avgDurationMs": 51055,
+  "durationMs": 51475,
+  "avgDurationMs": 51475,
   "durationHistory": [
-    51055
+    51475
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -54,14 +54,14 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59216/Stage",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T10:53:50.066Z",
+      "crawledAt": "2026-12-30T22:51:58.121Z",
       "firstSeenAt": "2026-11-25T09:19:38.566Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:53:50.066Z",
+      "validThrough": "2027-02-22T22:51:58.121Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -99,14 +99,14 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59562/Sachbearbeiter-in-operativer-Einkauf-80-100",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:53:40.947Z",
+      "crawledAt": "2026-12-30T22:51:48.001Z",
       "firstSeenAt": "2026-12-08T21:16:28.585Z",
       "salaryMin": 70500,
       "salaryMax": 105500,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:53:40.947Z",
+      "validThrough": "2027-03-08T22:51:48.001Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -144,14 +144,14 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/58860/Technical-Buyer-Category-Buyer-m-f-d",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T10:53:31.207Z",
+      "crawledAt": "2026-12-30T22:51:38.628Z",
       "firstSeenAt": "2026-12-15T12:45:22.047Z",
       "salaryMin": 56000,
       "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:53:31.207Z",
+      "validThrough": "2027-03-14T22:51:38.628Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -162,5 +162,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
