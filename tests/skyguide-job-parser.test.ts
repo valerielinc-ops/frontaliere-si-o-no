@@ -81,6 +81,7 @@ describe('skyguide-job-parser', () => {
         <div class="customPlugin"><div class="inner"><p>Skyguide provides air navigation services in Switzerland.</p></div></div>
         <span itemprop="title">Formazione controllore/a del traffico aereo - Locarno</span>
         <span class="jobdescription">
+          <style type="text/css">.adjust-padding{ padding-left:15px !important; }</style>
           <div>
             <h2><b>Descrizione:</b></h2>
             <p>Vorresti lavorare in un ambiente dinamico e internazionale?</p>
@@ -97,6 +98,7 @@ describe('skyguide-job-parser', () => {
     expect(detail.applyPath).toContain('/talentcommunity/apply/1140799801/');
     expect(detail.description).toContain('Skyguide provides air navigation services in Switzerland.');
     expect(detail.description).toContain('## Descrizione');
+    expect(detail.description).not.toContain('adjust-padding');
     expect(detail.description).toContain('Ottime conoscenze della lingua italiana');
 
     const localized = buildSkyguideLocalizedContent(detail);

@@ -33,6 +33,8 @@ function slugify(value = '') {
 function htmlFragmentToMarkdown(html = '') {
   const dom = new JSDOM(`<body>${html}</body>`);
   const body = dom.window.document.body;
+  // A style sheet inside the field is not text of the ad.
+  for (const node of body.querySelectorAll('style, script')) node.remove();
   const parts = [];
 
   for (const node of [...body.childNodes]) {

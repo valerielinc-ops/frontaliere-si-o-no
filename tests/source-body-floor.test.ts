@@ -18,6 +18,10 @@ describe('source body word floor (issue 5253, NN #4)', () => {
     expect(sourceBodyWordCount('')).toBe(0);
   });
 
+  it('counts nothing in the bytes of a PDF read as a page', () => {
+    expect(sourceBodyWordCount(`%PDF-1.7 ${'obj stream endobj xref '.repeat(40)}`)).toBe(0);
+  });
+
   it('rejects a 49-word body however many characters it has', () => {
     const long49 = words(49, 'Verantwortungsbewusstsein');
     expect(long49.length).toBeGreaterThan(1000);

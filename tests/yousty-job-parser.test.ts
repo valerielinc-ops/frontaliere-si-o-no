@@ -342,6 +342,8 @@ describe('extractYoustyOpenApprenticeships', () => {
 describe('inline markup stays inside its sentence', () => {
   it('does not split <strong>/<b> runs into their own paragraphs', () => {
     // Solique benefit block and Yousty intro, as served (2026-09-29).
+    expect(htmlFragmentToMarkdown('<style>.adjust-padding{ padding-left:15px !important; }</style><p>Du lernst den Warenfluss kennen</p>'))
+      .toBe('Du lernst den Warenfluss kennen');
     expect(htmlFragmentToMarkdown('<b>5 Wochen Ferien</b>, mit der Möglichkeit bis zu 10 Ferientage zusätzlich zu kaufen'))
       .toBe('5 Wochen Ferien, mit der Möglichkeit bis zu 10 Ferientage zusätzlich zu kaufen');
     expect(htmlFragmentToMarkdown('<p><strong>Du interessierst dich für eine Lehrstelle? Juhui! </strong>🥳</p><ul><li><p>Du lernst den gesamten Warenfluss kennen</p></li></ul>'))
