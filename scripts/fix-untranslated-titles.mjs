@@ -124,8 +124,9 @@ export function isTitleFixBackedOff(entry, sourceTitle, nowMs = Date.now()) {
  * The other crawlers share the defect: on 2026-12-30 a carpenter («Schreiner»)
  * was live in Italian as «Carpenter». They have some 100,000 translated titles,
  * too many to read, so the review takes the Italian ones of the cantons along
- * the Italian border, about 2,100, and the sentences Argos invents from the
- * European legislation it was trained on, in any canton and language.
+ * the Italian border, about 2,100, every language in Ticino, 2,500 more
+ * («Idraulico» was «IDRAULATION» in English), and the sentences Argos invents
+ * from the European legislation it was trained on, in any canton and language.
  */
 export const TITLE_REVIEW_REASON = 'machine-title-review';
 // Sized on the 900 s of Codex the workflow gives this lane: the first run read
@@ -139,7 +140,8 @@ const INVENTED_TITLE_RE = /[①-⑳]|\bThe following (?:paragraph|article|point|
 
 function isTitleInReviewScope(job, locale, sourceTitle, title) {
   if (job.companyKey === SECO_JOBROOM_KEY || INVENTED_TITLE_RE.test(title)) return true;
-  return locale === 'it' && ITALIAN_BORDER_CANTONS.has(job.canton) && title !== sourceTitle;
+  if (title === sourceTitle) return false;
+  return job.canton === 'TI' || (locale === 'it' && ITALIAN_BORDER_CANTONS.has(job.canton));
 }
 
 export function isTitleReviewed(entry, sourceTitle, title) {

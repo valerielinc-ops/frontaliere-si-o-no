@@ -692,6 +692,7 @@ describe('fix-untranslated-titles.mjs review of machine-translated Job-Room titl
     });
     expect(fixer.titleReviewLocales(carpenter(), never)).toEqual(['it']);
     expect(fixer.titleReviewLocales(carpenter({ canton: 'ZH' }), never)).toEqual([]);
+    expect(fixer.titleReviewLocales(carpenter({ canton: 'TI' }), never)).toEqual(['it', 'en', 'fr']);
     // A copy of the source title belongs to the detectors, not to the review.
     expect(fixer.titleReviewLocales(carpenter({ titleByLocale: { de: 'Schreiner (m/w/d)', it: 'Schreiner (m/w/d)' } }), never)).toEqual([]);
     expect(fixer.titleReviewLocales(carpenter({
