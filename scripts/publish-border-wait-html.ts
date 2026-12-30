@@ -9,9 +9,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import {
+  AGENT_SEARCH_HEAD_HTML,
   BORDER_WAIT_EDGE_MANIFEST,
   BORDER_WAIT_EDGE_PREFIX,
   CDN_BASE,
+  articlesApiBaseScriptTag,
   borderWaitEdgeObjectPath,
   isBorderWaitEdgeCandidate,
 } from '../infra/cloudflare-worker/locale-router.js';
@@ -27,6 +29,7 @@ import {
   loadBorderWaitWeatherSnapshot,
 } from '../build-plugins/weatherBorderWaitFusionPlugin';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { DEFAULT_LIVE_CHECK_USER_AGENT } from './lib/live-link-check.mjs';
 
 const SITE_ORIGIN = 'https://frontaliereticino.ch';
 const checksum = (html: string) => createHash('sha256').update(html).digest('hex');
@@ -151,22 +154,33 @@ function rcloneStore() {
   };
 }
 
-async function verifyCanonicals(manifest: Manifest) {
+/** What the Worker adds to the <head> of every page: the published bytes come without it. */
+const WORKER_HEAD_ADDITIONS = [articlesApiBaseScriptTag(), AGENT_SEARCH_HEAD_HTML];
+
+export async function verifyCanonicals(
+  manifest: Manifest,
+  { fetchImpl = fetch, wait = sleep }: { fetchImpl?: typeof fetch; wait?: (ms: number) => Promise<unknown> } = {},
+) {
   // The manifest has a short edge TTL. Give already-active copies time to expire
   // before requiring the new commit and exact bytes on all four locale origins.
   const paths = BORDER_WAIT_LOCALES.map(buildRootHubPath);
   for (let attempt = 0; attempt < 5; attempt++) {
     const verified = await Promise.all(paths.map(async (pathname) => {
       try {
-        const response = await fetch(new URL(pathname, SITE_ORIGIN), { signal: AbortSignal.timeout(8000) });
-        return response.ok && response.headers.get('x-frontaliere-traffic-commit') === manifest.commit
-          && checksum(await response.text()) === manifest.pages[pathname];
+        const response = await fetchImpl(new URL(pathname, SITE_ORIGIN), {
+          // The site answers 403 to the default User-Agent of Node.
+          headers: { 'User-Agent': DEFAULT_LIVE_CHECK_USER_AGENT },
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok || response.headers.get('x-frontaliere-traffic-commit') !== manifest.commit) return false;
+        const html = WORKER_HEAD_ADDITIONS.reduce((page, added) => page.replace(added, ''), await response.text());
+        return checksum(html) === manifest.pages[pathname];
       } catch {
         return false;
       }
     }));
     if (verified.every(Boolean)) return paths;
-    if (attempt < 4) await sleep(12_000);
+    if (attempt < 4) await wait(12_000);
   }
   throw new Error('Canonical traffic HTML verification failed in one or more locales');
 }
