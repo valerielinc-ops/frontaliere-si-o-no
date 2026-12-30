@@ -10918,10 +10918,10 @@
     },
     {
       "id": "raiffeisen-6b33cf631649",
-      "slug": "teamleiter-privatkundenberatung-w-m-d-raiffeisen-gossau",
+      "slug": "team-leader-consulenza-clienti-privati-m-f-d-raiffeisen-gossau",
       "slugByLocale": {
         "de": "teamleiter-privatkundenberatung-w-m-d-raiffeisen-gossau",
-        "it": "teamleiter-privatkundenberatung-w-m-d-raiffeisen-gossau",
+        "it": "team-leader-consulenza-clienti-privati-m-f-d-raiffeisen-gossau",
         "en": "teamleiter-privatkundenberatung-w-m-d-raiffeisen-gossau",
         "fr": "teamleiter-privatkundenberatung-w-m-d-raiffeisen-gossau"
       },
@@ -10985,16 +10985,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T09:05:24.919Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:05:24.919Z"
+      "firstSeenAt": "2026-12-30T09:05:24.919Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-privatkundenberatung-w-m-d-raiffeisen-gossau"
+        ]
+      }
     },
     {
       "id": "raiffeisen-ac1cac56f05d",
-      "slug": "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen",
+      "slug": "pianificatore-finanziario-con-specializzazione-nella-redazione-di-piani-presso-il-centro-di-competenza-m-f-d-raiffeisen",
       "slugByLocale": {
         "de": "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen",
-        "it": "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen",
-        "en": "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen",
-        "fr": "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen"
+        "it": "pianificatore-finanziario-con-specializzazione-nella-redazione-di-piani-presso-il-centro-di-competenza-m-f-d-raiffeisen",
+        "en": "financial-planner-with-a-focus-on-planning-at-the-competence-center-m-f-d-raiffeisen-zurich",
+        "fr": "planificateur-financier-axe-sur-la-planification-au-centre-de-competences-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11056,7 +11061,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T09:05:24.915Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:05:24.915Z"
+      "firstSeenAt": "2026-12-30T09:05:24.915Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen"
+        ],
+        "en": [
+          "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen"
+        ],
+        "fr": [
+          "finanzplaner-mit-schwerpunkt-planungserstellung-im-kompetenzzentrum-w-m-d-raiffeisen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-9fc20862699a",

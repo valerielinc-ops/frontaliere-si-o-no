@@ -6778,12 +6778,12 @@
     },
     {
       "id": "chuv-320206",
-      "slug": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206",
+      "slug": "infermiera-presso-il-dipartimento-di-psichiatria-e-psicoterapia-adulta-west-chuv-prangins",
       "slugByLocale": {
         "fr": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206",
-        "it": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206",
-        "en": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206",
-        "de": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
+        "it": "infermiera-presso-il-dipartimento-di-psichiatria-e-psicoterapia-adulta-west-chuv-prangins",
+        "en": "nurse-at-the-department-of-psychiatry-and-adult-psychotherapy-west-chuv-prangins",
+        "de": "krankenschwester-an-der-abteilung-fur-psychiatrie-und-erwachsenenpsychotherapie-west-chuv-prangins"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -6847,7 +6847,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:51:38.774Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:51:38.774Z"
+      "firstSeenAt": "2026-12-30T10:51:38.774Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
+        ],
+        "en": [
+          "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
+        ],
+        "de": [
+          "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
+        ]
+      }
     },
     {
       "id": "chuv-320210",
@@ -6939,12 +6950,12 @@
     },
     {
       "id": "chuv-320209",
-      "slug": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209",
+      "slug": "prefattore-del-dipartimento-madre-figlio-chuv-lausanne",
       "slugByLocale": {
         "fr": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209",
-        "it": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209",
-        "en": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209",
-        "de": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
+        "it": "prefattore-del-dipartimento-madre-figlio-chuv-lausanne",
+        "en": "pre-factor-in-the-mother-child-department-chuv-lausanne",
+        "de": "vorfaktor-in-der-mutter-kind-abteilung-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7008,7 +7019,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:51:36.649Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:51:36.649Z"
+      "firstSeenAt": "2026-12-30T10:51:36.649Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
+        ],
+        "en": [
+          "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
+        ],
+        "de": [
+          "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
+        ]
+      }
     },
     {
       "id": "chuv-320205",

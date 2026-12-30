@@ -5096,12 +5096,12 @@
     },
     {
       "id": "spital-sts-777e1ee82366",
-      "slug": "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun",
+      "slug": "infermiere-a-diplomato-a-in-cardiologia-spital-sts-thun",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun",
-        "it": "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun",
-        "en": "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun",
-        "fr": "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun"
+        "it": "infermiere-a-diplomato-a-in-cardiologia-spital-sts-thun",
+        "en": "registered-nurse-cardiology-spital-sts-thun",
+        "fr": "infirmier-ere-diplome-e-en-cardiologie-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -5177,16 +5177,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-30T11:07:02.139Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:07:02.139Z"
+      "firstSeenAt": "2026-12-30T11:07:02.139Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-kardiologie-spital-sts-thun"
+        ]
+      }
     },
     {
       "id": "spital-sts-f5b36a932a5f",
-      "slug": "medizinische-r-sekretar-in-radiologie-spital-sts-thun",
+      "slug": "segretario-a-medico-a-di-radiologia-spital-sts-thun",
       "slugByLocale": {
         "de": "medizinische-r-sekretar-in-radiologie-spital-sts-thun",
-        "it": "medizinische-r-sekretar-in-radiologie-spital-sts-thun",
-        "en": "medizinische-r-sekretar-in-radiologie-spital-sts-thun",
-        "fr": "medizinische-r-sekretar-in-radiologie-spital-sts-thun"
+        "it": "segretario-a-medico-a-di-radiologia-spital-sts-thun",
+        "en": "medical-secretary-radiology-spital-sts-thun",
+        "fr": "secretaire-medical-e-en-radiologie-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -5262,7 +5273,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-30T11:07:02.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:07:02.132Z"
+      "firstSeenAt": "2026-12-30T11:07:02.132Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-sekretar-in-radiologie-spital-sts-thun"
+        ],
+        "en": [
+          "medizinische-r-sekretar-in-radiologie-spital-sts-thun"
+        ],
+        "fr": [
+          "medizinische-r-sekretar-in-radiologie-spital-sts-thun"
+        ]
+      }
     },
     {
       "id": "spital-sts-255627faf71c",

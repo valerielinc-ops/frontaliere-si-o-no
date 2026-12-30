@@ -8313,12 +8313,12 @@
     },
     {
       "id": "kanton-st-gallen-42c710f9cce8",
-      "slug": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch",
+      "slug": "aspirante-poliziotto-a-presso-la-polizia-cantonale-di-san-gallo-dal-1-aprile-2028-kanton-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch",
-        "it": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch",
-        "en": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch",
-        "fr": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch"
+        "it": "aspirante-poliziotto-a-presso-la-polizia-cantonale-di-san-gallo-dal-1-aprile-2028-kanton-st-gallen-st-gallen",
+        "en": "police-cadet-at-the-st-gallen-cantonal-police-starting-april-1-2028-kanton-st-gallen-st-gallen",
+        "fr": "aspirant-e-de-police-aupres-de-la-police-cantonale-de-saint-gall-a-partir-du-1er-avril-2028-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -8384,16 +8384,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T09:03:15.788Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:03:15.788Z"
+      "firstSeenAt": "2026-12-30T09:03:15.788Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-april-2028-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-37b5c463e712",
-      "slug": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch",
+      "slug": "aspirante-poliziotto-a-presso-la-polizia-cantonale-di-san-gallo-dal-1-ottobre-2028-kanton-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch",
-        "it": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch",
-        "en": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch",
-        "fr": "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch"
+        "it": "aspirante-poliziotto-a-presso-la-polizia-cantonale-di-san-gallo-dal-1-ottobre-2028-kanton-st-gallen-st-gallen",
+        "en": "police-cadet-at-the-st-gallen-cantonal-police-starting-october-1-2028-kanton-st-gallen-st-gallen",
+        "fr": "aspirant-e-de-police-aupres-de-la-police-cantonale-de-saint-gall-a-partir-du-1er-octobre-2028-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -8459,7 +8470,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T09:03:15.165Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:03:15.165Z"
+      "firstSeenAt": "2026-12-30T09:03:15.165Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "polizeiaspirant-in-bei-der-kantonspolizei-st-gallen-ab-1-oktober-2028-kanton-st-gallen-ch"
+        ]
+      }
     }
   ]
 }

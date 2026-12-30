@@ -3677,12 +3677,12 @@
     },
     {
       "id": "decathlon-b4ed141149bf",
-      "slug": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch",
+      "slug": "workshop-tecnico-60-m-f-csd-6-mesi-bussigny-decathlon-bussigny",
       "slugByLocale": {
         "fr": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch",
-        "it": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch",
-        "en": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch",
-        "de": "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        "it": "workshop-tecnico-60-m-f-csd-6-mesi-bussigny-decathlon-bussigny",
+        "en": "technician-workshop-60-m-f-csd-6-months-bussigny-decathlon-bussigny",
+        "de": "techniker-workshop-60-m-w-csd-6-monate-bussigny-decathlon-bussigny"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3743,7 +3743,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T11:07:53.262Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T11:07:53.262Z"
+      "firstSeenAt": "2026-12-30T11:07:53.262Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        ],
+        "en": [
+          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        ],
+        "de": [
+          "technicien-atelier-60-h-f-cdd-6-mois-bussigny-decathlon-ch"
+        ]
+      }
     }
   ]
 }

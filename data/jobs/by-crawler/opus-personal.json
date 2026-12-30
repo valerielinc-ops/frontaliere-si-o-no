@@ -4685,12 +4685,12 @@
     },
     {
       "id": "opus-personal-cebc4c0ec0b1",
-      "slug": "monteur-nw-nidwalden-opus-personal-ch",
+      "slug": "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
       "slugByLocale": {
         "de": "monteur-nw-nidwalden-opus-personal-ch",
-        "it": "monteur-nw-nidwalden-opus-personal-ch",
-        "en": "monteur-nw-nidwalden-opus-personal-ch",
-        "fr": "monteur-nw-nidwalden-opus-personal-ch"
+        "it": "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "en": "installers-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "fr": "installateurs-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -4736,20 +4736,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "installers-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "installateurs-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "monteur-nw-nidwalden-opus-personal-ch"
         ],
         "en": [
-          "installers-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "monteur-nw-nidwalden-opus-personal-ch"
         ],
         "fr": [
-          "installateurs-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "monteur-nw-nidwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
@@ -15366,9 +15361,9 @@
     },
     {
       "id": "opus-personal-1a5858940fb6",
-      "slug": "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
+      "slug": "elettricista-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
       "slugByLocale": {
-        "it": "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
+        "it": "elettricista-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
         "en": "electricians-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
         "de": "elektriker-m-w-d-vs-wallis-opus-personal-ch",
         "fr": "electriciens-h-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis"
@@ -15416,17 +15411,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
         "elektriker-m-w-d-vs-wallis-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektriker-m-w-d-vs-wallis-opus-personal-ch"
+          "elektriker-m-w-d-vs-wallis-opus-personal-ch",
+          "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis"
         ],
         "en": [
+          "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
           "elektriker-m-w-d-vs-wallis-opus-personal-ch"
         ],
         "fr": [
+          "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis",
           "elektriker-m-w-d-vs-wallis-opus-personal-ch"
+        ],
+        "de": [
+          "elettricita-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-vs-wallis"
         ]
       },
       "firstSeenAt": "2026-12-24T21:52:36.582Z",

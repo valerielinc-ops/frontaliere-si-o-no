@@ -338,12 +338,12 @@
     },
     {
       "id": "zfv-unternehmungen-9c14f044be3f",
-      "slug": "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich",
+      "slug": "assistente-per-banchetti-e-seminari-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich",
-        "it": "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich",
-        "en": "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich",
-        "fr": "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich"
+        "it": "assistente-per-banchetti-e-seminari-zfv-unternehmungen-zurich",
+        "en": "banquet-and-seminar-assistant-zfv-unternehmungen-zurich",
+        "fr": "assistant-e-de-banquet-et-de-seminaire-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -391,10 +391,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich",
+          "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich",
           "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich",
+          "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "de": [
+          "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich"
         ]
       },
       "previousSlugs": [
+        "bankett-e-seminarassistent-in-zfv-unternehmungen-zurich",
         "bankett-und-seminarassistent-in-zfv-unternehmungen-zurich"
       ],
       "salaryMin": 60000,
@@ -2076,10 +2089,10 @@
     },
     {
       "id": "zfv-unternehmungen-d3d55bb4b711",
-      "slug": "kochin-koch-80-zfv-unternehmungen-dubendorf",
+      "slug": "cucinare-cucinare-80-zfv-unternehmungen-dubendorf",
       "slugByLocale": {
         "de": "kochin-koch-80-zfv-unternehmungen-dubendorf",
-        "it": "kochin-koch-80-zfv-unternehmungen-dubendorf",
+        "it": "cucinare-cucinare-80-zfv-unternehmungen-dubendorf",
         "en": "kochin-koch-80-zfv-unternehmungen-dubendorf",
         "fr": "kochin-koch-80-zfv-unternehmungen-dubendorf"
       },
@@ -2143,7 +2156,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T10:40:08.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:40:08.403Z"
+      "firstSeenAt": "2026-12-30T10:40:08.403Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-80-zfv-unternehmungen-dubendorf"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-e94702d1946b",
@@ -2745,12 +2763,12 @@
     },
     {
       "id": "zfv-unternehmungen-424a2265f757",
-      "slug": "kochin-koch-aushilfe-zfv-unternehmungen-zurich",
+      "slug": "cucinare-cucinare-aid-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "kochin-koch-aushilfe-zfv-unternehmungen-zurich",
-        "it": "kochin-koch-aushilfe-zfv-unternehmungen-zurich",
-        "en": "kochin-koch-aushilfe-zfv-unternehmungen-zurich",
-        "fr": "kochin-koch-aushilfe-zfv-unternehmungen-zurich"
+        "it": "cucinare-cucinare-aid-zfv-unternehmungen-zurich",
+        "en": "cook-cook-aid-zfv-unternehmungen-zurich",
+        "fr": "cuisiniere-aide-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -2812,7 +2830,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T10:40:05.258Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:40:05.258Z"
+      "firstSeenAt": "2026-12-30T10:40:05.258Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-aushilfe-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "kochin-koch-aushilfe-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "kochin-koch-aushilfe-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-062f0fd7e203",

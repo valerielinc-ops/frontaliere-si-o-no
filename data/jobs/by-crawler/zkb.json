@@ -6484,8 +6484,8 @@
       "slugByLocale": {
         "de": "projektmanager-in-real-estate-fokus-westschweiz-zkb-lausanne",
         "it": "projektmanager-in-real-estate-fokus-westschweiz-zkb-lausanne",
-        "en": "projektmanager-in-real-estate-fokus-westschweiz-zkb-lausanne",
-        "fr": "projektmanager-in-real-estate-fokus-westschweiz-zkb-lausanne"
+        "en": "project-manager-real-estate-focus-on-french-speaking-switzerland-zurcher-kantonalbank-lausanne",
+        "fr": "chef-fe-de-projet-immobilier-focus-suisse-romande-zurcher-kantonalbank-lausanne"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6549,7 +6549,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T09:46:24.638Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T09:46:24.638Z"
+      "firstSeenAt": "2026-12-30T09:46:24.638Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "projektmanager-in-real-estate-fokus-westschweiz-zkb-lausanne"
+        ],
+        "fr": [
+          "projektmanager-in-real-estate-fokus-westschweiz-zkb-lausanne"
+        ]
+      }
     },
     {
       "id": "zkb-9e1d9f26c4a4",

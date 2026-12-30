@@ -723,12 +723,12 @@
     },
     {
       "id": "spital-oberengadin-45d5983a93d8",
-      "slug": "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
+      "slug": "collaboratore-trice-di-studio-medico-o-assistente-di-studio-medico-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
-        "it": "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
-        "en": "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
-        "fr": "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan"
+        "it": "collaboratore-trice-di-studio-medico-o-assistente-di-studio-medico-spital-oberengadin-samedan",
+        "en": "practice-employee-or-medical-practice-assistant-spital-oberengadin-samedan",
+        "fr": "collaborateur-rice-de-cabinet-medical-ou-assistant-e-medical-e-spital-oberengadin-samedan"
       },
       "company": "Spital Oberengadin",
       "companyKey": "spital-oberengadin",
@@ -779,10 +779,23 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
+          "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan"
+        ],
+        "en": [
+          "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
           "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan"
+        ],
+        "fr": [
+          "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
+          "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan"
+        ],
+        "de": [
+          "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan"
         ]
       },
       "previousSlugs": [
+        "praxismitarbeiter-in-o-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan",
         "praxismitarbeiter-in-oder-medizinische-n-praxisangestellten-n-spital-oberengadin-samedan"
       ],
       "salaryMin": 81000,

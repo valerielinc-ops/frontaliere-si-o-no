@@ -814,12 +814,12 @@
     },
     {
       "id": "psgn-ebd6e948d883",
-      "slug": "oberarztin-oberarzt-i-v-psgn-pfafers",
+      "slug": "medico-senior-medico-senior-i-v-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-i-v-psgn-pfafers",
-        "it": "oberarztin-oberarzt-i-v-psgn-pfafers",
-        "en": "oberarztin-oberarzt-i-v-psgn-pfafers",
-        "fr": "oberarztin-oberarzt-i-v-psgn-pfafers"
+        "it": "medico-senior-medico-senior-i-v-psychiatrie-st-gallen-pfafers",
+        "en": "senior-physician-senior-physician-i-v-psychiatrie-st-gallen-pfafers",
+        "fr": "medecin-principal-medecin-principal-i-v-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -881,7 +881,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:48:27.917Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:48:27.917Z"
+      "firstSeenAt": "2026-12-30T10:48:27.917Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-i-v-psgn-pfafers"
+        ],
+        "en": [
+          "oberarztin-oberarzt-i-v-psgn-pfafers"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-i-v-psgn-pfafers"
+        ]
+      }
     },
     {
       "id": "psgn-b2784d039a7c",

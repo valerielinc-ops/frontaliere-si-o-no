@@ -26,12 +26,12 @@
       "employmentType": "80 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-30T11:06:10.326Z",
-      "slug": "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur",
+      "slug": "capo-di-op-fontana-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur",
-        "it": "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur",
-        "en": "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur",
-        "fr": "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur"
+        "it": "capo-di-op-fontana-kantonsspital-graubunden-chur",
+        "en": "head-of-op-fontana-kantonsspital-graubunden-chur",
+        "fr": "chef-de-l-op-fontana-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Abteilungsleiter:in OP Fontana",
@@ -65,7 +65,18 @@
       "salaryMax": 114500,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-30T11:06:10.326Z"
+      "firstSeenAt": "2026-12-30T11:06:10.326Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "abteilungsleiter-in-op-fontana-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10307598",

@@ -915,12 +915,12 @@
     },
     {
       "id": "privatklinik-bethanien-0c18203f058c",
-      "slug": "praktikant-in-im-bereich-pflege-privatklinik-bethanien",
+      "slug": "tirocinante-nell-ambito-dell-assistenza-infermieristica-privatklinik-bethanien-zurich",
       "slugByLocale": {
         "de": "praktikant-in-im-bereich-pflege-privatklinik-bethanien",
-        "it": "praktikant-in-im-bereich-pflege-privatklinik-bethanien",
-        "en": "praktikant-in-im-bereich-pflege-privatklinik-bethanien",
-        "fr": "praktikant-in-im-bereich-pflege-privatklinik-bethanien"
+        "it": "tirocinante-nell-ambito-dell-assistenza-infermieristica-privatklinik-bethanien-zurich",
+        "en": "intern-in-the-field-of-care-privatklinik-bethanien-zurich",
+        "fr": "stagiaire-dans-le-domaine-des-soins-privatklinik-bethanien-zurich"
       },
       "company": "Privatklinik Bethanien",
       "companyKey": "privatklinik-bethanien",
@@ -982,7 +982,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T10:26:00.621Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T10:26:00.621Z"
+      "firstSeenAt": "2026-12-30T10:26:00.621Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-im-bereich-pflege-privatklinik-bethanien"
+        ],
+        "en": [
+          "praktikant-in-im-bereich-pflege-privatklinik-bethanien"
+        ],
+        "fr": [
+          "praktikant-in-im-bereich-pflege-privatklinik-bethanien"
+        ]
+      }
     },
     {
       "id": "privatklinik-bethanien-2da9f26d4ad7",

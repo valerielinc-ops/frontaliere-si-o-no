@@ -15449,12 +15449,12 @@
         "en": "Letter and parcel delivery worker",
         "fr": "Agent·e de distribution de lettres et colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-berneck",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck",
-        "en": "zusteller-in-briefe-und-pakete-post",
-        "fr": "zusteller-in-briefe-und-pakete-post"
+        "it": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-berneck",
+        "en": "letter-and-parcel-delivery-worker-die-schweizerische-post-berneck",
+        "fr": "agent-e-de-distribution-de-lettres-et-colis-die-schweizerische-post-berneck"
       },
       "sourceLang": "de",
       "department": "",
@@ -15476,10 +15476,23 @@
       "id": "posta-svizzera-centro-regionale-5317e5321370",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck"
+        ],
+        "en": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck",
           "zusteller-in-briefe-und-pakete-post"
+        ],
+        "fr": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck",
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "de": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-berneck",
         "zusteller-in-briefe-und-pakete-post"
       ],
       "salaryMin": 58000,
@@ -15526,12 +15539,12 @@
         "en": "Letter and parcel delivery worker",
         "fr": "Agent·e de distribution de lettres et colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-trubbach",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach",
-        "en": "zusteller-in-briefe-und-pakete-post-2",
-        "fr": "zusteller-in-briefe-und-pakete-post-2"
+        "it": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-trubbach",
+        "en": "letter-and-parcel-delivery-worker-die-schweizerische-post-trubbach",
+        "fr": "agent-e-de-distribution-de-lettres-et-colis-die-schweizerische-post-trubbach"
       },
       "sourceLang": "de",
       "department": "",
@@ -15553,13 +15566,24 @@
       "id": "posta-svizzera-centro-regionale-baa0498d04d2",
       "previousSlugsByLocale": {
         "it": [
-          "zusteller-in-briefe-und-pakete-post-2"
+          "zusteller-in-briefe-und-pakete-post-2",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach"
         ],
         "de": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach",
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "en": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach",
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "fr": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach",
           "zusteller-in-briefe-und-pakete-post-2"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-trubbach",
         "zusteller-in-briefe-und-pakete-post-2"
       ],
       "salaryMin": 58000,
