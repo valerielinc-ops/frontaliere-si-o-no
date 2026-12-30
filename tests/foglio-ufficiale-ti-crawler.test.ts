@@ -214,6 +214,45 @@ describe('Foglio ufficiale AI-TI20 parser', () => {
       body: body.replace('Il Dipartimento della formazione e dell’apprendimento indice', 'La persona responsabile comunica'),
     }), { now: NOW }).reason).toBe('unclear-employer');
   });
+
+  it('reads the ISO timestamp the API sends as deadline', () => {
+    expect(parseFoglioUfficialeTiPublication(notice({ deadline: '2027-01-15T00:00:00.000Z' }), { now: NOW }).job?.deadline)
+      .toBe('2027-01-15');
+    expect(parseFoglioUfficialeTiPublication(notice({ deadline: '2026-12-17T00:00:00.000Z' }), { now: NOW }).reason)
+      .toBe('expired-deadline');
+  });
+
+  it.each([
+    ['Annuncio di lavoro per l’assunzione di un/a Ergoterapista, 40-50%', 'Ergoterapista, 40-50%'],
+    ['Annuncio di lavoro per Custode degli stabili comunali, 100%, Bellinzona', 'Custode degli stabili comunali, 100%'],
+    ['Annuncio di lavoro per la nomina e l’incarico di docenti per l’anno scolastico 2027/2028', 'Nomina e incarico di docenti per l’anno scolastico 2027/2028'],
+  ])('publishes the role of «%s»', (title, role) => {
+    const { job } = parseFoglioUfficialeTiPublication(notice({ title, jobInformation: '' }), { now: NOW });
+    expect(job?.title.replaceAll("'", '’')).toBe(role);
+  });
+
+  it('takes the role from the notice text when the title names none', () => {
+    const { job } = parseFoglioUfficialeTiPublication(notice({
+      title: 'Annuncio di lavoro per l’assunzione di personale',
+      jobInformation: 'La Fondazione Prato Verde apre il concorso per l’assunzione di: Ergoterapista 50% per la sede di Bellinzona.',
+    }), { now: NOW });
+    expect(job?.title).toBe('Ergoterapista');
+  });
+
+  it('knows a foundation or an association from a person', () => {
+    expect(parseFoglioUfficialeTiPublication(notice({
+      registrationOffice: 'Fondazione Prato Verde\nVia della Prova 2\n6500 Bellinzona',
+    }), { now: NOW }).job?.company).toBe('Fondazione Prato Verde');
+  });
+
+  it('leaves the cantonal openings to the reader of ti.ch/concorsi', () => {
+    const publication = notice({
+      body: 'Il bando completo, con i requisiti e le condizioni, è pubblicato sul sito www.ti.ch/concorsi.',
+      jobInformation: 'Il bando completo è pubblicato sul sito www.ti.ch/concorsi.',
+      registrationOffice: 'Repubblica e Cantone Ticino\nSezione delle risorse umane\n6500 Bellinzona',
+    });
+    expect(parseFoglioUfficialeTiPublication(publication, { now: NOW }).reason).toBe('listed-on-ti-ch-concorsi');
+  });
 });
 
 describe('Foglio ufficiale complete reader and duplicate gate', () => {
@@ -283,6 +322,32 @@ describe('Foglio ufficiale complete reader and duplicate gate', () => {
     };
     await expect(fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl: incompleteFetch, pageSize: 1 }))
       .rejects.toThrow('0 of 1 expected records');
+  });
+
+  it.each([
+    ['the employer’s own page words title and office its own way', { company: 'Città di Bellinzona', title: 'Custode stabili comunali (pensum 80%)', validThrough: '2027-01-31', validThroughSource: 'source' }, 1],
+    ['the ad names the town and the notice does too', { company: 'Istituto Prato Verde', location: 'Bellinzona', title: 'Custode degli stabili', validThrough: '2027-01-31', validThroughSource: 'source' }, 1],
+    ['the ad of the same employer states no deadline', { company: 'Città di Bellinzona', title: 'Custode degli stabili comunali' }, 1],
+    ['another role of the same employer', { company: 'Città di Bellinzona', title: 'Bagnino/a', validThrough: '2027-01-31', validThroughSource: 'source' }, 0],
+    ['the same role with another deadline', { company: 'Città di Bellinzona', title: 'Custode degli stabili comunali', validThrough: '2027-03-31', validThroughSource: 'source' }, 0],
+    ['the same role of another employer without deadline', { company: 'Istituto Prato Verde', location: 'Bellinzona', title: 'Custode degli stabili comunali' }, 0],
+  ])('compares openings by role, deadline and employer or town: %s', async (_label, ad, duplicates) => {
+    const root = tempRoot();
+    fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'altri.json'), JSON.stringify([{
+      companyKey: 'altri', canton: 'TI', url: 'https://example.test/offerte/1', ...ad,
+    }]));
+    const record = notice({
+      title: 'Annuncio di lavoro per Custode degli stabili comunali, 80%, Bellinzona',
+      registrationOffice: 'Città di Bellinzona - Settore Risorse umane\nVia della Prova 1\n6500 Bellinzona',
+    });
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ total: 1, pageRequest: { page: 0, size: 100 }, content: [record] }),
+    });
+    const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl });
+    expect(result.stats.duplicates).toBe(duplicates);
+    expect(result.jobs).toHaveLength(1 - duplicates);
   });
 
   it('does not dedupe two open notices when the source states no deadline', async () => {

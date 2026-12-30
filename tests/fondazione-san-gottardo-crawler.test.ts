@@ -214,6 +214,47 @@ describe('Fondazione San Gottardo crawler', () => {
     expect(fetchDetail).toHaveBeenCalledTimes(1);
   });
 
+  describe('vacancies published as a PDF', () => {
+    const PDF_LISTING = LISTING_HTML.replace(
+      '<li><a href="/concorsi/educatore-specializzato">Educatore/trice specializzato/a</a></li>',
+      '',
+    ).replace('<ul>', `
+      <p>1 posizione come <strong>vegliatrice/tore notturna/o</strong></p>
+      <p><a href="/concorsi/901-concorso-vegliatrice-tore" type="application/pdf" data-title="10.12.2026 Concorso Vegliatrice/tore"><span>pdf</span> Scarica il Bando di concorso <small>(78 KB)</small></a></p>
+      <p>Termine del concorso: 30.12.2026 ore 12:00</p>
+      <hr>
+      <ul>`);
+    const NOTICE = 'La Fondazione San Gottardo accoglie persone adulte con disabilità e apre il concorso. '
+      + 'Il lavoro notturno prevede una veglia attiva e turni di dieci ore per più giorni consecutivi. '.repeat(5);
+    const run = (fetchPdf: ReturnType<typeof vi.fn>, fetchDetail = vi.fn()) => fetchAllFondazioneSanGottardoJobs({
+      fetchPage: vi.fn().mockResolvedValue(PDF_LISTING),
+      fetchDetail,
+      fetchPdf,
+    });
+
+    it('reads title and deadline from the listing and the body from the document text', async () => {
+      const fetchDetail = vi.fn();
+      const result = await run(vi.fn().mockResolvedValue({ text: NOTICE, httpStatus: 200 }), fetchDetail);
+      const job = result.jobs.find((candidate) => candidate.title === 'Vegliatrice/tore');
+      expect(job).toMatchObject({ validThrough: '2026-12-30', validThroughSource: 'source' });
+      expect(job?.description).toContain('veglia attiva');
+      expect(job?.description).not.toContain('%PDF');
+      expect(fetchDetail).not.toHaveBeenCalled();
+    });
+
+    it('drops the vacancy whose document has been taken down and keeps the rest', async () => {
+      const result = await run(vi.fn().mockResolvedValue({ text: '', httpStatus: 404, error: 'HTTP 404' }));
+      expect(result.fetchOutcome).toBe('ok');
+      expect(result.jobs.map((job) => job.title)).toEqual(['Stage pre SUPSI (9 mesi)']);
+    });
+
+    it('never publishes a document it could not read', async () => {
+      const outcome = await run(vi.fn().mockResolvedValue({ text: '', httpStatus: 200, error: 'no text' })).catch((error) => error);
+      const titles = outcome instanceof Error ? [] : outcome.jobs.map((job: { title: string }) => job.title);
+      expect(titles).not.toContain('Vegliatrice/tore');
+    });
+  });
+
   it('returns selector_miss instead of publishing a guessed zero', async () => {
     const result = await fetchAllFondazioneSanGottardoJobs({
       fetchPage: vi.fn().mockResolvedValue(EMPTY_HTML.replace(

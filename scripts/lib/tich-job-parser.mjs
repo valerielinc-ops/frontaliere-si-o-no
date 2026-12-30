@@ -154,9 +154,18 @@ export function parseTichDetailPage(html = '') {
   // ── Title extraction ────────────────────────────────────────────────────
   let title = '';
 
+  // 0. The heading right after the concorso number («185/26») is the title. The one before it names the office, and an
+  //    office missing from INSTITUTIONAL_RE («Magistrature», «Tribunale d'appello») was published as the job title.
+  const headingTexts = [...document.querySelectorAll('h2, h3, h4, h5')].map((el) => normalizeSpace(el.textContent || ''));
+  const afterNumber = headingTexts[headingTexts.findIndex((text) => CONCORSO_NUMBER_RE.test(text)) + 1] || '';
+  if (headingTexts.some((text) => CONCORSO_NUMBER_RE.test(text))
+    && afterNumber.length >= 10 && !SECTION_HEADING_RE.test(afterNumber)) {
+    title = afterNumber;
+  }
+
   // 1. Try the <title> tag: strip portal/system suffixes and check
   const pageTitle = normalizeSpace(document.querySelector('title')?.textContent || '');
-  if (pageTitle) {
+  if (!title && pageTitle) {
     const cleaned = pageTitle
       .replace(/\s*[|–\-]\s*(Jobportal|Portal\s*7|Rexx[^|]*|concorsi\.ti\.ch)[^|]*/gi, '')
       .replace(/\s*[|–\-]\s*$/, '')

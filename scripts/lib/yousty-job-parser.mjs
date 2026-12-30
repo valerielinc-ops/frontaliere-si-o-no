@@ -189,7 +189,10 @@ function htmlToTextBlock(element) {
 export function htmlFragmentToMarkdown(html = '') {
   const source = String(html || '').trim();
   if (!source) return '';
-  return htmlToTextBlock(JSDOM.fragment(source));
+  const fragment = JSDOM.fragment(source);
+  // A style sheet inside the field is not text of the ad.
+  for (const node of fragment.querySelectorAll('style, script')) node.remove();
+  return htmlToTextBlock(fragment);
 }
 
 function flattenJsonLd(value) {

@@ -28,6 +28,8 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { stripContactPII } from './strip-contact-pii.mjs';
+import { extractPdfJobContentFromUrl } from './pdf-job-content.mjs';
+import { parseMunicipalDate } from './ticino-comuni-job-parser.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -55,7 +57,7 @@ const SECTION_STOP_RE = /^(?:accettiamo\s+candidature\s+per|candidature\s+sponta
 const GENERIC_LINK_RE = /^(?:clicca\s+qui|qui|leggi(?:\s+il)?|scopri(?:\s+di\s+pi[uù])?|dettagli?|vai|visualizza|apri|maggiori\s+informazioni|concorso|bando)$/i;
 const GENERIC_TITLE_RE = /^(?:concorso(?:\s+assunzione\s+personale)?|bando|lavora\s+con\s+noi|candidature?|posizioni?\s+disponibili)$/i;
 const DETAIL_PATH_RE = /\/(?:concorsi?|offerte?|lavoro|jobs?|careers?|posizioni?|vacan[cz]e?)\//i;
-const LOCATION_RE = /\b(?:Lopagno|Barbengo|Bedano|Bellinzona|Biasca|Canobbio|Caslano|Giubiasco|Lugano|Melano|Massagno|Mendrisio|Pregassona|Tesserete|Torricella|Treggia|Ticino)\b/i;
+const LOCATION_RE = /\b(?:Lopagno|Barbengo|Bedano|Bellinzona|Biasca|Canobbio|Caslano|Giubiasco|Lugano|Melano|Massagno|Mendrisio|Pregassona|Tesserete|Torricella|Treggia)\b/i;
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -203,7 +205,27 @@ function internshipBoundary(panel) {
   return siblingSectionBoundary(findInternshipHeading(panel));
 }
 
+/** «10.12.2026 Concorso Vegliatrice/tore», the name of a DOCman download whose visible text is «Scarica il Bando …». */
+function documentTitle(anchor) {
+  const named = normalizeSpace(anchor.getAttribute('data-title') || '')
+    .replace(/^\d{1,2}\.\d{1,2}\.\d{4}\s+/, '')
+    .replace(/^concorso\s+/i, '');
+  return isGenericTitle(named) ? '' : named;
+}
+
+/** The application deadline written after a vacancy link, before the next vacancy. */
+function deadlineAfter(anchor) {
+  let node = anchor.closest('p, li, h1, h2, h3, h4, h5, h6') || anchor;
+  for (node = node.nextElementSibling; node && node.tagName !== 'HR'; node = node.nextElementSibling) {
+    const stated = /termine\s+del\s+concorso\s*:?\s*(\d{1,2}\.\d{1,2}\.\d{4})/i.exec(textOf(node));
+    if (stated) return parseMunicipalDate(stated[1]) || '';
+  }
+  return '';
+}
+
 function titleFromAnchor(anchor) {
+  const named = documentTitle(anchor);
+  if (named) return named;
   const direct = textOf(anchor);
   if (direct && !GENERIC_LINK_RE.test(direct)) return direct;
 
@@ -280,6 +302,8 @@ export function parseCareersPage(html = '', pageUrl = FONDAZIONE_SAN_GOTTARDO_CA
         title,
         url,
         snippet: card ? textOf(card) : textOf(anchor.parentElement),
+        isPdf: /^application\/pdf$/i.test(anchor.getAttribute('type') || ''),
+        deadline: deadlineAfter(anchor),
       });
     }
 
@@ -581,6 +605,7 @@ export function parseDetailPage(html = '', pageUrl = '', candidate = {}) {
       applyUrl: applicationUrl(document, url),
       requirements: requirementsValue ? [requirementsValue] : [],
       requirementsByLocale: { [sourceLang]: requirementsValue ? [requirementsValue] : [] },
+      ...(candidate.deadline ? { validThrough: candidate.deadline, validThroughSource: 'source' } : {}),
       ...publication,
     };
   } finally {
@@ -598,6 +623,21 @@ async function fetchDetailPage(url) {
   return fetchHtml(url, fetchOptions());
 }
 
+async function fetchDetailPdf(url) {
+  return extractPdfJobContentFromUrl(url, { headers: { 'User-Agent': USER_AGENT } });
+}
+
+const escapeText = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+/** The notice of a vacancy published as a PDF, as the page `parseDetailPage` reads; '' when the file is gone. */
+async function pdfNoticeHtml(candidate, fetchPdf) {
+  const pdf = await fetchPdf(candidate.url);
+  if (pdf?.httpStatus === 404 || pdf?.httpStatus === 410) return '';
+  if (!pdf?.text) throw new Error(pdf?.error || pdf?.warning || 'the PDF has no text');
+  const paragraphs = pdf.text.split(/\n{2,}/).map((paragraph) => `<p>${escapeText(paragraph)}</p>`).join('');
+  return `<main><h1>${escapeText(candidate.title)}</h1>${paragraphs}</main>`;
+}
+
 /**
  * Fetch all currently linked vacancies and explicitly listed internship
  * opportunities from the official careers page.
@@ -607,6 +647,7 @@ async function fetchDetailPage(url) {
 export async function fetchAllFondazioneSanGottardoJobs({
   fetchPage = fetchCareerPage,
   fetchDetail = fetchDetailPage,
+  fetchPdf = fetchDetailPdf,
 } = {}) {
   console.log(`🔍 Fetching Fondazione San Gottardo jobs`);
   console.log(`   Source: ${FONDAZIONE_SAN_GOTTARDO_CAREER_URL}\n`);
@@ -653,12 +694,17 @@ export async function fetchAllFondazioneSanGottardoJobs({
   for (const candidate of inventory.candidates) {
     let detailHtml;
     try {
-      detailHtml = await fetchDetail(candidate.url);
+      detailHtml = candidate.isPdf ? await pdfNoticeHtml(candidate, fetchPdf) : await fetchDetail(candidate.url);
     } catch (error) {
       throw sourceExtractionError(
         `Fondazione San Gottardo detail fetch failed for ${candidate.url}: ${error?.message || error}`,
         inventory.candidates.length,
       );
+    }
+
+    if (candidate.isPdf && !detailHtml) {
+      console.log(`  ⏭️  The notice behind ${candidate.url} has been taken down: the vacancy is closed.`);
+      continue;
     }
 
     const job = parseDetailPage(detailHtml, candidate.url, candidate);

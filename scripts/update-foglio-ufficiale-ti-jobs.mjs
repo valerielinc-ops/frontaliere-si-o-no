@@ -23,6 +23,8 @@ runStandardCrawlerPipeline({
   isCompanyJob: isFoglioUfficialeTiJob,
   isTrustedDomain: isTrustedFoglioUfficialeTiDomain,
   defaultSourceLang: 'it',
+  // A notice keeps its address when only the wording of its title changes.
+  preserveExistingSlugs: true,
 }).catch((error) => {
   console.error(`❌ ${FOGLIO_UFFICIALE_TI_NAME} crawler failed: ${error?.message || error}`);
   process.exitCode = 1;
