@@ -683,6 +683,33 @@ describe('fix-untranslated-titles.mjs review of machine-translated Job-Room titl
     expect(fixer.titleReviewLocales({ ...scaffolder(), title: 'Maçon CFC', titleByLocale: { fr: 'Maçon CFC', it: 'Muratore AFC' } }, never)).toEqual([]);
   });
 
+  it('reads the Italian titles of the border cantons and the invented sentences of every crawler', async () => {
+    const fixer = await loadTitleFixer();
+    const never = () => false;
+    const carpenter = (over: Record<string, unknown> = {}) => ({
+      companyKey: 'opus-personal', canton: 'GR', sourceLang: 'de', title: 'Schreiner (m/w/d)',
+      titleByLocale: { de: 'Schreiner (m/w/d)', it: 'Carpenter (m/f/d)', en: 'Carpenter (m/f/d)', fr: 'Menuisier (h/f/d)' }, ...over,
+    });
+    expect(fixer.titleReviewLocales(carpenter(), never)).toEqual(['it']);
+    expect(fixer.titleReviewLocales(carpenter({ canton: 'ZH' }), never)).toEqual([]);
+    // A copy of the source title belongs to the detectors, not to the review.
+    expect(fixer.titleReviewLocales(carpenter({ titleByLocale: { de: 'Schreiner (m/w/d)', it: 'Schreiner (m/w/d)' } }), never)).toEqual([]);
+    expect(fixer.titleReviewLocales(carpenter({
+      canton: 'ZH',
+      titleByLocale: {
+        de: 'Schreiner (m/w/d)',
+        it: 'Falegname (m/f/d)',
+        en: 'The Commission has therefore decided to initiate proceedings under Article 93 (2) of the Treaty.',
+        fr: 'Les paragraphes suivants sont ajoutés:',
+      },
+    }), never)).toEqual(['en', 'fr']);
+    // A real commission in the title is not an invented sentence.
+    expect(fixer.titleReviewLocales(carpenter({
+      canton: 'BE', title: 'Fachrichter Steuerrekurskommission',
+      titleByLocale: { de: 'Fachrichter Steuerrekurskommission', it: 'Giudice della Commissione di ricorso fiscale', fr: 'Juge à la Commission des recours fiscaux' },
+    }), never)).toEqual([]);
+  });
+
   it('writes the Codex title once and does not ask again for the same text', async () => {
     const job = scaffolder();
     const title = 'Montatore di ponteggi AFC (M/F) al 100%';
