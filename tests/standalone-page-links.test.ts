@@ -8,8 +8,9 @@ import { ticinoFestivalLinkItems } from '../build-plugins/eventsSeoPagesPlugin';
 import { SITE_MAP_PAGE_DIR } from '../build-plugins/shared/siteMapPageDir';
 import {
   STANDALONE_LINKS_MARKER,
+  TICINO_SEARCH_LINKS_MARKER,
+  patchSearchIndexPage,
   patchSiteMapPage,
-  renderStandaloneLinks,
   standaloneLinkGroups,
 } from '../build-plugins/standalonePageLinksPlugin';
 import { parsePath } from '../services/router';
@@ -52,11 +53,12 @@ describe('standalone page links', () => {
   it('links every emitted page with its own H1, before the end of main', () => {
     for (const locale of LOCALES) {
       const paths = standaloneLinkGroups(locale).flatMap((group) => group.paths);
-      paths.forEach((urlPath, index) => write(urlPath, page(urlPath, `Pagina &amp; prova ${String.fromCharCode(65 + index)}`)));
+      const label = (index: number): string => `Pagina &amp; prova ${String.fromCharCode(65 + (index % 26)).repeat(1 + Math.floor(index / 26))}`;
+      paths.forEach((urlPath, index) => write(urlPath, page(urlPath, label(index))));
       expect(patchSiteMapPage(distDir, locale)).toBe('inserted');
       const html = siteMap(locale);
       paths.forEach((urlPath, index) => {
-        expect(html).toContain(`href="${urlPath}">Pagina &amp; prova ${String.fromCharCode(65 + index)}</a>`);
+        expect(html).toContain(`href="${urlPath}">${label(index)}</a>`);
       });
       expect(html.indexOf(STANDALONE_LINKS_MARKER)).toBeGreaterThan(html.indexOf('</h1>'));
       expect(html.indexOf(STANDALONE_LINKS_MARKER)).toBeLessThan(html.indexOf('</main>'));
@@ -84,7 +86,43 @@ describe('standalone page links', () => {
     expect(siteMap('de')).not.toContain(STANDALONE_LINKS_MARKER);
     fs.rmSync(path.join(distDir, SITE_MAP_PAGE_DIR.fr, 'index.html'));
     expect(patchSiteMapPage(distDir, 'fr')).toBe('missing-file');
-    expect(renderStandaloneLinks('en', () => null)).toBe('');
+  });
+
+  it('lists the small Ticino towns in every language', () => {
+    const towns: Record<(typeof LOCALES)[number], string> = {
+      it: '/cerca-lavoro-ticino/aranno/', // cathedral-allow: Ticino town page
+      en: '/en/find-jobs-ticino/aranno/', // cathedral-allow: Ticino town page
+      de: '/de/jobs-im-tessin/aranno/', // cathedral-allow: Ticino town page
+      fr: '/fr/trouver-emploi-tessin/aranno/', // cathedral-allow: Ticino town page
+    };
+    for (const locale of LOCALES) {
+      expect(standaloneLinkGroups(locale).flatMap((group) => group.paths)).toContain(towns[locale]);
+    }
+  });
+
+  it('adds to the search index the advertised Ticino searches it does not list', () => {
+    const section = '/de/jobs-im-tessin/'; // cathedral-allow: Ticino section under test
+    const index = `${section}suche/`;
+    const [listed, listedMinified, missing, hidden] = ['suche-koch-tessin', 'suche-arzt-tessin', 'suche-lugano-praktikum', 'suche-alt']
+      .map((slug) => `${section}${slug}/`);
+    write(index, page(index, 'Alle Stellensuchen')
+      .replace('</main>', `<a href="${listed}">Koch</a><a class=x href=${listedMinified}>Arzt</a></main>`));
+    write(listed, page(listed, 'Koch Tessin'));
+    write(listedMinified, page(listedMinified, 'Arzt Tessin'));
+    write(missing, page(missing, 'Praktikum in Lugano'));
+    write(hidden, page(hidden, 'Alt', 'noindex, follow'));
+    const loc = (urlPath: string): string => `<url><loc>${ORIGIN}${urlPath}</loc></url>`;
+    fs.writeFileSync(path.join(distDir, 'sitemap-jobs.xml'), `<urlset>${loc(listed)}${loc(listedMinified)}${loc(hidden)}${loc('/de/jobs-in-zuerich/suche-koch/')}</urlset>`);
+    fs.writeFileSync(path.join(distDir, 'sitemap-jobs-legacy-001.xml'), `<urlset>${loc(missing)}${loc(`${section}suche-ohne-seite/`)}</urlset>`);
+
+    expect(patchSearchIndexPage(distDir, 'de')).toBe('inserted');
+    const html = fs.readFileSync(path.join(distDir, index, 'index.html'), 'utf-8');
+    const block = html.slice(html.indexOf(TICINO_SEARCH_LINKS_MARKER));
+    expect(block.match(/<a [^>]*>/g)).toHaveLength(1);
+    expect(block).toContain(`href="${missing}">Praktikum in Lugano</a>`);
+    expect(patchSearchIndexPage(distDir, 'de')).toBe('duplicate');
+    // The other locales have no search index in this dist.
+    expect(patchSearchIndexPage(distDir, 'fr')).toBe('missing-file');
   });
 
   it('links the two carnival pages from the Ticino events hub', () => {

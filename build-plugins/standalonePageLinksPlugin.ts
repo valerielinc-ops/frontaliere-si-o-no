@@ -9,25 +9,36 @@
  * `dist/` once every other hook has written: a page not emitted, noindex or
  * canonical elsewhere is a missing link, never a wrong one.
  *
+ * The Ticino town pages are listed too: a town page is linked by the ads of
+ * that town, so a small town without open ads had no link in German, English
+ * and French.
+ *
+ * The Ticino search pages written by jobsSeoPagesPlugin («docente ticino»,
+ * «stage lugano») go on the search index of the locale, which lists only the
+ * related-search clusters. The list is the search pages of `sitemap-jobs*.xml`.
+ *
  * Left out on purpose: `emailConfirmed` (the page after a confirmation link)
  * and the paste-a-link application (its entry is behind a feature gate).
  */
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
+import { getSearchSlugPrefix } from '../services/relatedSearchClusters';
 import { SLUG_TABLES, type SlugTable } from '../services/routeSlugs.data';
 import { SECTION_IDS, SECTION_PATHS } from './sectionPagesPathsData';
 import { LANDING_URL_PATH as SELF_CERTIFICATION_PATH } from './selfCertificationFormsPlugin';
-import { staticPagesFlushed } from './shared/buildSignals';
-import { indexablePageLabel } from './shared/hubDemandLinks';
+import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
+import { hubLinkLabel, hubPath, indexablePageLabel } from './shared/hubDemandLinks';
 import { escHtml } from './shared/htmlEscape';
-import { injectBlockBeforeMainClose } from './shared/injectAfterMain';
+import { injectBlockBeforeMainClose, type InjectionOutcome } from './shared/injectAfterMain';
+import { cityHubPath } from './shared/jobExploreLinks';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { SITE_MAP_PAGE_DIR } from './shared/siteMapPageDir';
 
 type Locale = keyof typeof SITE_MAP_PAGE_DIR;
 
 export const STANDALONE_LINKS_MARKER = 'data-standalone-page-links';
+export const TICINO_SEARCH_LINKS_MARKER = 'data-ticino-search-links';
 
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'];
 
@@ -39,11 +50,11 @@ const EMPLOYER_ROUTES = [
   'forEmployers', 'directEmployers', 'permanentEmployers',
 ] as const satisfies readonly (keyof SlugTable)[];
 
-const COPY: Record<Locale, { topics: string; tools: string; employers: string }> = {
-  it: { topics: 'Argomenti per frontalieri', tools: 'Strumenti e servizi', employers: 'Per le aziende' },
-  en: { topics: 'Cross-border topics', tools: 'Tools and services', employers: 'For employers' },
-  de: { topics: 'Themen für Grenzgänger', tools: 'Werkzeuge und Dienste', employers: 'Für Unternehmen' },
-  fr: { topics: 'Thèmes pour les frontaliers', tools: 'Outils et services', employers: 'Pour les entreprises' },
+const COPY: Record<Locale, { topics: string; tools: string; employers: string; towns: string; searches: string }> = {
+  it: { topics: 'Argomenti per frontalieri', tools: 'Strumenti e servizi', employers: 'Per le aziende', towns: 'Lavoro nei comuni del Ticino', searches: 'Ricerche di lavoro in Ticino' },
+  en: { topics: 'Cross-border topics', tools: 'Tools and services', employers: 'For employers', towns: 'Jobs by town in Ticino', searches: 'Job searches in Ticino' },
+  de: { topics: 'Themen für Grenzgänger', tools: 'Werkzeuge und Dienste', employers: 'Für Unternehmen', towns: 'Stellen in den Tessiner Gemeinden', searches: 'Stellensuche im Tessin' },
+  fr: { topics: 'Thèmes pour les frontaliers', tools: 'Outils et services', employers: 'Pour les entreprises', towns: 'Emploi dans les communes du Tessin', searches: 'Recherches d’emploi au Tessin' },
 };
 
 export interface StandaloneLinkGroup {
@@ -53,6 +64,11 @@ export interface StandaloneLinkGroup {
 
 function routePath(locale: Locale, route: keyof SlugTable): string {
   return `${locale === 'it' ? '' : `/${locale}`}/${SLUG_TABLES[locale][route]}/`;
+}
+
+function ticinoTownPaths(locale: Locale): string[] {
+  const slugs = new Set(getCantonCities('TI').map(normalizeCitySlug));
+  return [...slugs].sort().map((slug) => cityHubPath(locale, { canton: 'TI', slug }));
 }
 
 /** Every page the site map of `locale` must link, by heading. */
@@ -68,37 +84,74 @@ export function standaloneLinkGroups(locale: Locale): readonly StandaloneLinkGro
       ],
     },
     { heading: copy.employers, paths: EMPLOYER_ROUTES.map((route) => routePath(locale, route)) },
+    { heading: copy.towns, paths: ticinoTownPaths(locale) },
   ];
 }
 
-/** The block for one locale; `labelOf` returns `null` for a page that must not be linked. */
-export function renderStandaloneLinks(locale: Locale, labelOf: (path: string) => string | null): string {
-  const groups = standaloneLinkGroups(locale).flatMap(({ heading, paths }) => {
-    const items = paths.flatMap((path) => {
-      const label = labelOf(path);
-      return label ? [`<li class="s-xu5DGK"><a class="s-U9K6Vf" href="${escHtml(path)}">${escHtml(label)}</a></li>`] : [];
-    });
-    return items.length > 0
-      ? [`<h3 class="s-ghlfvV">${escHtml(heading)}</h3><ul class="s--Vsbr1">${items.join('')}</ul>`]
-      : [];
+type PageLabel = (html: string, path: string) => string | null;
+type PatchOutcome = InjectionOutcome | 'missing-file' | 'empty';
+
+const pageFile = (distDir: string, urlPath: string): string => np.join(distDir, urlPath, 'index.html');
+
+/** `<li>` links to the emitted pages of `paths`, labelled by `labelOf`; '' when none can be linked. */
+function linkList(distDir: string, paths: readonly string[], labelOf: PageLabel, heading: string): string {
+  const items = paths.flatMap((urlPath) => {
+    const file = pageFile(distDir, urlPath);
+    const label = fs.existsSync(file) ? labelOf(fs.readFileSync(file, 'utf-8'), urlPath) : null;
+    return label ? [`<li class="s-xu5DGK"><a class="s-U9K6Vf" href="${escHtml(urlPath)}">${escHtml(label)}</a></li>`] : [];
   });
-  return groups.length > 0 ? `<section ${STANDALONE_LINKS_MARKER}>${groups.join('')}</section>` : '';
+  return items.length > 0 ? `<h3 class="s-ghlfvV">${escHtml(heading)}</h3><ul class="s--Vsbr1">${items.join('')}</ul>` : '';
+}
+
+function patchPage(distDir: string, urlPath: string, marker: string, renderLists: (html: string) => string): PatchOutcome {
+  const file = pageFile(distDir, urlPath);
+  if (!fs.existsSync(file)) return 'missing-file';
+  const current = fs.readFileSync(file, 'utf-8');
+  if (current.includes(marker)) return 'duplicate';
+  const lists = renderLists(current);
+  if (!lists) return 'empty';
+  const { html, outcome } = injectBlockBeforeMainClose(current, `<section ${marker}>${lists}</section>`, marker);
+  if (outcome === 'inserted') fs.writeFileSync(file, html, 'utf-8');
+  return outcome;
 }
 
 /** Patch the site map of one locale. Exported for tests. */
-export function patchSiteMapPage(distDir: string, locale: Locale): 'inserted' | 'duplicate' | 'no-anchor' | 'missing-file' | 'empty' {
-  const siteMapPath = np.join(distDir, SITE_MAP_PAGE_DIR[locale], 'index.html');
-  if (!fs.existsSync(siteMapPath)) return 'missing-file';
-  const block = renderStandaloneLinks(locale, (path) => {
-    const file = np.join(distDir, path, 'index.html');
-    return fs.existsSync(file) ? indexablePageLabel(fs.readFileSync(file, 'utf-8'), path) : null;
+export function patchSiteMapPage(distDir: string, locale: Locale): PatchOutcome {
+  return patchPage(distDir, `/${SITE_MAP_PAGE_DIR[locale]}/`, STANDALONE_LINKS_MARKER, () =>
+    standaloneLinkGroups(locale)
+      .map(({ heading, paths }) => linkList(distDir, paths, indexablePageLabel, heading))
+      .join(''));
+}
+
+/** Search pages of the Ticino section that `sitemap-jobs*.xml` advertise for `locale`. */
+export function advertisedTicinoSearches(distDir: string, locale: Locale): string[] {
+  const prefix = `https://frontaliereticino.ch${hubPath(locale, 'TI')}${getSearchSlugPrefix(locale)}-`;
+  const paths = new Set<string>();
+  for (const file of fs.readdirSync(distDir).filter((name) => /^sitemap-jobs(?:-legacy-\d+)?\.xml$/.test(name)).sort()) {
+    for (const [, loc] of fs.readFileSync(np.join(distDir, file), 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      if (loc.startsWith(prefix)) paths.add(new URL(loc).pathname);
+    }
+  }
+  return [...paths].sort();
+}
+
+/** Link targets of a page; minified HTML drops the attribute quotes. */
+function linkedPaths(html: string): Set<string> {
+  return new Set([...html.matchAll(/<a\b[^>]*?\shref=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+    .map(([, doubleQuoted, singleQuoted, bare]) => doubleQuoted ?? singleQuoted ?? bare));
+}
+
+/** Patch the search index of one locale with the searches it does not list yet. Exported for tests. */
+export function patchSearchIndexPage(distDir: string, locale: Locale): PatchOutcome {
+  return patchPage(distDir, `${hubPath(locale, 'TI')}${getSearchSlugPrefix(locale)}/`, TICINO_SEARCH_LINKS_MARKER, (html) => {
+    const linked = linkedPaths(html);
+    return linkList(
+      distDir,
+      advertisedTicinoSearches(distDir, locale).filter((urlPath) => !linked.has(urlPath)),
+      hubLinkLabel,
+      COPY[locale].searches,
+    );
   });
-  if (!block) return 'empty';
-  const { html, outcome } = injectBlockBeforeMainClose(
-    fs.readFileSync(siteMapPath, 'utf-8'), block, STANDALONE_LINKS_MARKER,
-  );
-  if (outcome === 'inserted') fs.writeFileSync(siteMapPath, html, 'utf-8');
-  return outcome;
 }
 
 export function standalonePageLinksPlugin(rootDir: string): Plugin {
@@ -113,15 +166,20 @@ export function standalonePageLinksPlugin(rootDir: string): Plugin {
       handler: async () => {
         const distDir = np.resolve(rootDir, 'dist');
         if (!fs.existsSync(distDir)) return;
-        await staticPagesFlushed;
-        const outcomes = LOCALES.filter(shouldEmitLocale)
-          .map((locale) => [locale, patchSiteMapPage(distDir, locale)] as const);
-        console.log(`\x1b[36m[standalone-page-links]\x1b[0m ${outcomes.map(([locale, outcome]) => `${locale}: ${outcome}`).join(', ')}`);
-        const failed = outcomes.filter(([, outcome]) => outcome === 'missing-file' || outcome === 'no-anchor');
+        const outcomes = LOCALES.filter(shouldEmitLocale).map((locale) => ({
+          locale,
+          siteMap: patchSiteMapPage(distDir, locale),
+          searchIndex: patchSearchIndexPage(distDir, locale),
+        }));
+        console.log(`\x1b[36m[standalone-page-links]\x1b[0m ${outcomes
+          .map(({ locale, siteMap, searchIndex }) => `${locale}: site map ${siteMap}, search index ${searchIndex}`).join('; ')}`);
+        // The search index is optional (SKIP_* builds do not write it); the site map is not.
+        const failed = outcomes.filter(({ siteMap, searchIndex }) =>
+          siteMap === 'missing-file' || siteMap === 'no-anchor' || searchIndex === 'no-anchor');
         if (failed.length > 0) {
           throw new Error(
-            `[standalone-page-links] site map not patched for ${failed.map(([locale, outcome]) => `${locale} (${outcome})`).join(', ')}: `
-              + 'the pages it lists have no other internal link (audit:orphan-sitemap-pages).',
+            `[standalone-page-links] pages not patched for ${failed.map(({ locale, siteMap, searchIndex }) => `${locale} (${siteMap}, ${searchIndex})`).join(', ')}: `
+              + 'the pages they list have no other internal link (audit:orphan-sitemap-pages).',
           );
         }
       },
