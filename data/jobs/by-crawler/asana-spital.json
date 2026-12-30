@@ -2170,12 +2170,12 @@
     },
     {
       "id": "asana-spital-40101441cf3f",
-      "slug": "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern",
+      "slug": "assistente-di-studio-medico-assistente-di-studio-medico-o-operatrice-operatore-sociosanitario-per-esami-anestesiologici",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann",
-        "it": "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern",
-        "en": "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann",
-        "fr": "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann"
+        "it": "assistente-di-studio-medico-assistente-di-studio-medico-o-operatrice-operatore-sociosanitario-per-esami-anestesiologici",
+        "en": "medical-practice-assistant-or-specialist-health-specialist-for-preliminary-anesthesiological-examinations-50-asana",
+        "fr": "assistant-de-pratique-medicale-ou-specialiste-specialiste-de-sante-pour-les-examens-anesthesiologiques-preliminaires-50"
       },
       "company": "asana Spital AG (Menziken / Leuggern)",
       "companyKey": "asana-spital",
@@ -2223,10 +2223,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann",
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern",
           "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern",
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann"
+        ],
+        "de": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern"
         ]
       },
       "previousSlugs": [
+        "medizinische-praxisassistentin-medizinischer-praxisassistent-o-fachfrau-fachmann-gesundheit-per-anasthesiologische-voruntersuchungen-50-asana-spital-ag-menziken-leuggern",
         "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-fachfrau-fachmann"
       ],
       "salaryMin": 43800,

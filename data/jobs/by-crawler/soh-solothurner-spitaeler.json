@@ -14402,10 +14402,10 @@
     },
     {
       "id": "soh-solothurner-spitaeler-5169e28524df",
-      "slug": "fachfrau-fachmann-operationstechnik-toa-w-m-d-soh-solothurner-spitaeler-olten",
+      "slug": "specialista-specialista-ingegneria-operativa-toa-m-f-d-solothurner-spitaler-ag-soh-olten",
       "slugByLocale": {
         "de": "fachfrau-fachmann-operationstechnik-toa-w-m-d-soh-solothurner-spitaeler-olten",
-        "it": "fachfrau-fachmann-operationstechnik-toa-w-m-d-soh-solothurner-spitaeler-olten",
+        "it": "specialista-specialista-ingegneria-operativa-toa-m-f-d-solothurner-spitaler-ag-soh-olten",
         "en": "fachfrau-fachmann-operationstechnik-toa-w-m-d-soh-solothurner-spitaeler-olten",
         "fr": "fachfrau-fachmann-operationstechnik-toa-w-m-d-soh-solothurner-spitaeler-olten"
       },
@@ -14469,7 +14469,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T21:02:24.630Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:02:24.630Z"
+      "firstSeenAt": "2026-12-29T21:02:24.630Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-operationstechnik-toa-w-m-d-soh-solothurner-spitaeler-olten"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-319cce49f3ac",

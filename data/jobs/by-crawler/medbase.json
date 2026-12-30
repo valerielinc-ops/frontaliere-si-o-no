@@ -12134,12 +12134,12 @@
     },
     {
       "id": "medbase-0487adc6920c",
-      "slug": "fachfrau-fachmann-apotheke-a-40-medbase-ch",
+      "slug": "farmacia-professionale-a-40-medbase-oensingen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-a-40-medbase-ch",
-        "it": "fachfrau-fachmann-apotheke-a-40-medbase-ch",
-        "en": "fachfrau-fachmann-apotheke-a-40-medbase-ch",
-        "fr": "fachfrau-fachmann-apotheke-a-40-medbase-ch"
+        "it": "farmacia-professionale-a-40-medbase-oensingen",
+        "en": "professional-pharmacy-a-40-medbase-oensingen",
+        "fr": "pharmacie-professionnelle-a-40-medbase-oensingen"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12202,16 +12202,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T21:08:04.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T22:07:06.417Z"
+      "firstSeenAt": "2026-12-22T22:07:06.417Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-apotheke-a-40-medbase-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-a-40-medbase-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-apotheke-a-40-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-9b96d0e2fd60",
-      "slug": "teamleitung-pharma-assistenz-a-100-medbase-ch",
+      "slug": "team-management-assistenza-farmaceutica-a-100-medbase-oensingen",
       "slugByLocale": {
         "de": "teamleitung-pharma-assistenz-a-100-medbase-ch",
-        "it": "teamleitung-pharma-assistenz-a-100-medbase-ch",
-        "en": "teamleitung-pharma-assistenz-a-100-medbase-ch",
-        "fr": "teamleitung-pharma-assistenz-a-100-medbase-ch"
+        "it": "team-management-assistenza-farmaceutica-a-100-medbase-oensingen",
+        "en": "team-management-pharmaceutical-assistance-a-100-medbase-oensingen",
+        "fr": "gestion-d-equipe-assistance-pharmaceutique-a-100-medbase-oensingen"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12274,7 +12285,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T21:08:04.118Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T21:08:04.118Z"
+      "firstSeenAt": "2026-12-29T21:08:04.118Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-pharma-assistenz-a-100-medbase-ch"
+        ],
+        "en": [
+          "teamleitung-pharma-assistenz-a-100-medbase-ch"
+        ],
+        "fr": [
+          "teamleitung-pharma-assistenz-a-100-medbase-ch"
+        ]
+      }
     }
   ]
 }
