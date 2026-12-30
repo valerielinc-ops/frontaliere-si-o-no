@@ -309,6 +309,60 @@ describe('Guidle known-event refresh', () => {
     expect(guidleRefreshCanPersist(batch)).toBe(true);
   });
 
+  it('reads the other languages before it believes that a new event is gone', async () => {
+    const calls: string[] = [];
+    const batch = await discover({
+      catalogo: [newEntry('MOVED01'), newEntry('GONE001')],
+      fetchLocale: async (pathSuffix: string, locale: string) => {
+        const code = pathSuffix.split('_').at(-1) as string;
+        calls.push(`${code}:${locale}`);
+        return code === 'MOVED01' && locale === 'fr'
+          ? { status: 200, undated: false, data: makeLocaleData(locale, dayOffset(4)) }
+          : { status: 404, undated: false, data: null };
+      },
+    });
+    expect(calls.sort()).toEqual(['GONE001', 'MOVED01'].flatMap((code) => ['de', 'en', 'fr', 'it'].map((locale) => `${code}:${locale}`)));
+    expect(batch.updatedEvents.map((event) => event.id)).toEqual(['guidle:MOVED01']);
+    expect(batch).toMatchObject({ discoveredCount: 1, goneCount: 1, detailFailures: 0 });
+    expect(Object.keys(batch.visited).sort()).toEqual(['GONE001', 'MOVED01']);
+  });
+
+  it('reads again an unread event whose catalog entry has no date of change', async () => {
+    let status = 404;
+    const options = {
+      catalogo: [newEntry('NODATE1', { lastmod: null })],
+      fetchLocale: async (_pathSuffix: string, locale: string) => ({
+        status, undated: false, data: status === 200 ? makeLocaleData(locale, dayOffset(4)) : null,
+      }),
+    };
+    const first = await discover(options);
+    expect(first).toMatchObject({ goneCount: 1, discoveredCount: 0 });
+    expect(first.visited).toEqual({});
+
+    status = 200;
+    const second = await discover({ ...options, visti: first.visited });
+    expect(second.updatedEvents.map((event) => event.id)).toEqual(['guidle:NODATE1']);
+    expect(second.visited).toEqual({ NODATE1: null });
+  });
+
+  it('leaves a new event for the next run when time ends between its languages', async () => {
+    let clock = Date.now();
+    const now = vi.spyOn(Date, 'now').mockImplementation(() => clock);
+    try {
+      const batch = await discover({
+        catalogo: [newEntry('SLOW001')],
+        deadline: clock + 1000,
+        fetchLocale: async () => {
+          clock += 2000;
+          return { status: 404, undated: false, data: null };
+        },
+      });
+      expect(batch).toMatchObject({ timeBudgetReached: true, goneCount: 0, visited: {} });
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it('asks again a page that never answered, not one it could not read', async () => {
     const batch = await discover({
       catalogo: [newEntry('SILENT1'), newEntry('DRIFT01'), ...Array.from({ length: 18 }, (_, index) => newEntry(`GOOD0${String(index).padStart(2, '0')}`))],

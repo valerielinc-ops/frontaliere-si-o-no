@@ -78,7 +78,8 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
  * Automated refreshes prioritize known future events that lack a usable
  * published description or whose sitemap `lastmod` changed. One visit in five,
  * and every visit once that queue is empty, goes to an event of the catalog we
- * do not have (`planGuidleDiscoveries`): one page each, newest `lastmod` first,
+ * do not have (`planGuidleDiscoveries`): one page each (four only to confirm a
+ * 404/410), newest `lastmod` first,
  * published only when the page places it in a Swiss canton. Every visit, an
  * event that turned out to be abroad included, is remembered with its `lastmod`
  * in data/events/checkpoints/guidle-visti.json.
@@ -1086,7 +1087,7 @@ export function guidleNeedsFullLocaleRead(previous, mapped) {
   ].some(([before, after]) => differsWhenPreviouslyKnown(before, after));
 }
 
-/** Fetch one sitemap locale, escalating to all four only for a changed event. */
+/** Fetch one sitemap locale, escalating to all four only for a changed event or a 404/410. */
 export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadline = Number.POSITIVE_INFINITY } = {}) {
   const localeResults = {};
   const pageResults = [];
@@ -1138,24 +1139,6 @@ export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadl
     detailAttempts: accounting.detailAttemptCount,
     detailFailures: accounting.detailFailureIds.length,
     pageResults,
-  };
-}
-
-/**
- * Read a new event from the one page the catalog lists. There is nothing of
- * ours to protect yet, so a 404 in that language needs no second opinion.
- */
-async function readGuidleDiscoveryEvent(entry, fetchLocale) {
-  const page = await fetchLocale(entry.pathSuffix, entry.locale);
-  const mapped = mapGuidleEvent(entry.code, { [entry.locale]: page.data });
-  const outcome = mapped ? 'mapped' : classifyUnmappedGuidleDetail([page?.status], [page?.undated === true]);
-  const accounting = guidleDetailFailureAccounting([{ id: eventStableId(SOURCE.key, entry.code), kind: outcome }]);
-  return {
-    mapped,
-    outcome,
-    successfulDetailFetches: page?.status >= 200 && page.status < 300 ? 1 : 0,
-    detailAttempts: accounting.detailAttemptCount,
-    detailFailures: accounting.detailFailureIds.length,
   };
 }
 
@@ -1281,7 +1264,12 @@ export async function collectGuidleRefreshBatch({
     if (discoveryOpen() && (knownIndex >= plan.length || knownSinceDiscovery >= KNOWN_REFRESHES_PER_DISCOVERY)) {
       const entry = discoveries[discoveryIndex];
       discoveryIndex += 1;
-      const result = await readGuidleDiscoveryEvent(entry, fetchLocale);
+      // One page, or all four languages when the listed one is a 404/410.
+      const result = await readGuidleKnownEvent(entry, null, fetchLocale, { deadline });
+      if (result.budgetInterrupted) {
+        batch.timeBudgetReached = true;
+        break;
+      }
       batch.detailAttempts += result.detailAttempts;
       batch.detailFailures += result.detailFailures;
       if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, entry.code));
@@ -1296,7 +1284,9 @@ export async function collectGuidleRefreshBatch({
       // read included: it counts as a failure here, but asked again every day
       // such pages would pile up until they alone passed the failure threshold.
       if (result.outcome === 'unreachable') continue;
-      nextSeen[entry.code] = normalizedLastmod(entry.lastmod);
+      // Without a `lastmod` no later change could reopen an unread page.
+      const lastmod = normalizedLastmod(entry.lastmod);
+      if (result.mapped || lastmod) nextSeen[entry.code] = lastmod;
       if (result.outcome === 'drift') batch.unreadableCount += 1;
       if (!result.mapped) continue;
 
