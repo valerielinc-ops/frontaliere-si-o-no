@@ -794,6 +794,78 @@ describe('data publisher preserves its source checkout', () => {
     expect(git(setup.remote, ['rev-parse', 'chore/refresh'])).toBe(concurrentHead);
   });
 
+  describe('a branch whose halfway refresh was merged and deleted during the run', () => {
+    // The checkout this run started from, a main that moved since, and no branch left on the remote.
+    const mergedDuringTheRun = (file: string, mainContent: string) => {
+      const setup = fixture();
+      const checkout = git(setup.repo, ['rev-parse', 'HEAD']);
+      git(setup.remote, ['update-ref', '-d', 'refs/heads/chore/refresh']);
+      write(setup.repo, file, mainContent);
+      git(setup.repo, ['add', file]);
+      git(setup.repo, ['commit', '-q', '-m', 'main moved during the run']);
+      git(setup.repo, ['push', '-q', 'origin', 'main']);
+      const mainHead = git(setup.repo, ['rev-parse', 'HEAD']);
+      git(setup.repo, ['reset', '-q', '--hard', checkout]);
+      return { setup, checkout, mainHead };
+    };
+    const publishNew = (setup: ReturnType<typeof fixture>, checkout: string) => publishPlain(
+      setup,
+      ['--path', 'data/events-geocode-cache.json', '--reconcile-main'],
+      { REFRESH_FIXTURE_OPEN_PR: '0', REFRESH_FIXTURE_COMPARE_BASE: checkout },
+    );
+
+    it('merges main into the refresh before its PR is opened in conflict', () => {
+      const { setup, checkout, mainHead } = mergedDuringTheRun(
+        'data/events-geocode-cache.json',
+        '{"common":{"lat":1,"lng":2},"main":{"lat":7,"lng":8}}\n',
+      );
+      write(setup.repo, 'data/events-geocode-cache.json', '{"common":{"lat":1,"lng":2},"current":{"lat":3,"lng":4}}\n');
+      const result = publishNew(setup, checkout);
+      expect(result.status, result.stderr).toBe(0);
+      expect(result.stdout).toContain('created');
+      expect(JSON.parse(git(setup.remote, ['show', 'chore/refresh:data/events-geocode-cache.json']))).toEqual({
+        common: { lat: 1, lng: 2 }, main: { lat: 7, lng: 8 }, current: { lat: 3, lng: 4 },
+      });
+      expect(git(setup.remote, ['rev-parse', 'chore/refresh^2'])).toBe(mainHead);
+      expect(git(setup.remote, ['merge-tree', '--write-tree', 'main', 'chore/refresh'])).not.toContain('CONFLICT');
+      expect(git(setup.repo, ['worktree', 'list', '--porcelain']).match(/^worktree /gm)).toHaveLength(1);
+    });
+
+    it('continues a source slice that main took from the halfway refresh of this run', () => {
+      const slice = 'data/events/by-source/prova.json';
+      const { setup, checkout, mainHead } = mergedDuringTheRun(slice, '{"events":["halfway"]}\n');
+      write(setup.repo, slice, '{"events":["halfway"]}\n');
+      git(setup.repo, ['add', slice]);
+      git(setup.repo, ['commit', '-q', '-m', 'halfway refresh of this run']);
+      write(setup.repo, slice, '{"events":["halfway","final"]}\n');
+      const result = publishPlain(setup, ['--path', slice, '--reconcile-main'], {
+        REFRESH_FIXTURE_OPEN_PR: '0', REFRESH_FIXTURE_COMPARE_BASE: checkout,
+      });
+      expect(result.status, result.stderr).toBe(0);
+      expect(git(setup.remote, ['show', `chore/refresh:${slice}`])).toBe('{"events":["halfway","final"]}');
+      expect(git(setup.remote, ['rev-parse', 'chore/refresh^2'])).toBe(mainHead);
+    });
+
+    it('leaves the refresh as it is when main merges cleanly', () => {
+      const { setup, checkout } = mergedDuringTheRun('data/unpublished.json', '{"version":"main"}\n');
+      write(setup.repo, 'data/events-geocode-cache.json', '{"common":{"lat":1,"lng":2},"current":{"lat":3,"lng":4}}\n');
+      const result = publishNew(setup, checkout);
+      expect(result.status, result.stderr).toBe(0);
+      expect(git(setup.remote, ['rev-list', '--parents', '-n1', 'chore/refresh']).split(' ').slice(1)).toEqual([checkout]);
+    });
+
+    it('still opens the PR, with a warning, when the conflict needs a person', () => {
+      const { setup, checkout } = mergedDuringTheRun('data/cache.json', '{"version":"main"}\n');
+      write(setup.repo, 'data/cache.json', '{"version":"current"}\n');
+      const result = publishNew(setup, checkout);
+      expect(result.status, result.stderr).toBe(0);
+      expect(result.stdout).toContain('could not be merged with the current main');
+      expect(result.stdout).toContain('created');
+      expect(git(setup.remote, ['show', 'chore/refresh:data/cache.json'])).toBe('{"version":"current"}');
+      expect(git(setup.repo, ['worktree', 'list', '--porcelain']).match(/^worktree /gm)).toHaveLength(1);
+    });
+  });
+
   it('keeps the stable branch as base when a refresh PR is open', () => {
     const setup = fixture();
     write(setup.repo, 'data/cache.json', '{"version":"current"}\n');
@@ -1589,10 +1661,10 @@ describe('a new stable branch is pushed from a base the remote has (issue 12262)
     const pushLines = lines
       .map((line, index) => ({ line, index }))
       .filter(({ line }) => !line.trimStart().startsWith('#') && /(^|\s)git(\s+-c\s+\S+)*\s+push(\s|$)/.test(line));
-    // The four Git push call sites share two bounded transport forms so the
+    // The five Git push call sites share two bounded transport forms so the
     // primary and fallback identities cannot drift apart.
     expect(pushLines).toHaveLength(2);
-    expect(helper.match(/push_with_fallback /g)).toHaveLength(4);
+    expect(helper.match(/push_with_fallback /g)).toHaveLength(5);
     expect(helper.match(/update_ref_with_lease /g)).toHaveLength(1);
     for (const { index } of pushLines) {
       // The command the push line belongs to starts at most two lines above it.
