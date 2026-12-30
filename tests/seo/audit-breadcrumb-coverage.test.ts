@@ -32,6 +32,17 @@ describe('audit-breadcrumb-coverage', () => {
     expect(auditor.report()).toMatchObject({ passed: true, offendersTotal: 0 });
   });
 
+  it('exempts a page whose canonical names another URL, and only that one', () => {
+    const page = (canonical: string) => `<!doctype html><html><head><meta name=robots content="index, follow">
+      <link rel=canonical href=${canonical}></head><body><h1>Offerte di lavoro a Lugano</h1></body></html>`;
+    const bridge = createAuditor();
+    bridge.collect('dist/cerca-lavoro-ticino/localita-lugano/index.html', page('https://frontaliereticino.ch/cerca-lavoro-ticino/lugano/'));
+    expect(bridge.report().offendersTotal).toBe(0);
+    const own = createAuditor();
+    own.collect('dist/cerca-lavoro-ticino/lugano/index.html', page('https://frontaliereticino.ch/cerca-lavoro-ticino/lugano/'));
+    expect(own.report()).toMatchObject({ offendersTotal: 1, offenders: [{ url: '/cerca-lavoro-ticino/lugano/' }] });
+  });
+
   it('still rejects an indexable content page without BreadcrumbList', () => {
     const auditor = createAuditor();
     auditor.collect(

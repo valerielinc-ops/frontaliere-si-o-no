@@ -1,4 +1,6 @@
 import { BASE_URL } from './constants';
+import { localeHomeUrl } from './shared/breadcrumbHome';
+import { inlineScriptJson } from './shared/inlineJsonScript';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { H1_STYLE, H2_STYLE, HERO_EYEBROW_STYLE, LEDE_STYLE, LINK_ACCENT_STYLE } from './shared/seoContentTokens';
@@ -146,6 +148,8 @@ const COPY: Record<GottardoTrafficLocale, {
   },
 };
 
+const HOME_LABEL: Record<GottardoTrafficLocale, string> = { it: 'Home', en: 'Home', de: 'Startseite', fr: 'Accueil' };
+
 function escapeHtml(value: string): string {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
@@ -195,6 +199,14 @@ export function generateGottardoTrafficPages(opts: { distDir?: string } = {}): R
       canonicalUrl: `${BASE_URL}${path}`,
       hreflangHtml: renderHreflangTags(GOTTARDO_TRAFFIC_PATHS),
       bodyHtml,
+      jsonLdScripts: [inlineScriptJson({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: HOME_LABEL[locale], item: localeHomeUrl(locale, BASE_URL) },
+          { '@type': 'ListItem', position: 2, name: copy.heading, item: `${BASE_URL}${path}` },
+        ],
+      })],
       distDir: opts.distDir,
       seoContentOutsideRoot: true,
       skipMainWrap: true,

@@ -36,6 +36,8 @@ describe('social profile landing pages', () => {
     expect(html).toContain('<main class="seo-static-content sh-main');
     expect(html).toMatch(/hreflang=(?:"x-default"|x-default)/u);
     expect(html).toContain(localizedJobLabel);
+    expect(html).toContain('"@type":"BreadcrumbList"');
+    expect(html).toMatch(new RegExp(`"position":2,"name":"[^"]+","item":"https://frontaliereticino.ch${canonicalPath}"`));
     expect(html).toContain('aria-label=');
     expect(html).toContain(`href="${localizedDigestPath}"`);
   });
