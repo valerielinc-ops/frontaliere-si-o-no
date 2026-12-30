@@ -130,6 +130,35 @@ interface Labels {
 /** Oltre 20 km il comune è fuori dall'Accordo: lì non si scrive «nuovo frontaliere». */
 const isOutsideAgreement = (s: SalaryHubScenario): boolean => s.frontierType === 'NEW' && s.distanceZone === 'OVER_20KM';
 
+interface ScenarioTitleWords {
+  amount: (chf: string) => string;
+  newWorker: string;
+  oldWorker: string;
+  over20: string;
+  /** Used when nothing follows, so there is room for the full phrase. */
+  over20Alone: string;
+  married: string;
+  marriedOver20: string;
+  children: (count: number) => string;
+}
+
+/**
+ * `<title>` of a scenario: the amount, then what sets it apart from the other
+ * scenarios of the same amount. «New» and «old» already mean a home within 20 km
+ * (outside it the agreement does not apply), so that zone is left out. The
+ * longest one fits TITLE_MAX_CHARS; buildSeoPageHtml adds the brand when it can.
+ */
+function scenarioTitle(s: SalaryHubScenario, words: ScenarioTitleWords): string {
+  const married = s.maritalStatus === 'MARRIED';
+  const outside = isOutsideAgreement(s);
+  const worker = outside
+    ? (married || s.children > 0 ? words.over20 : words.over20Alone)
+    : (s.frontierType === 'OLD' ? words.oldWorker : words.newWorker);
+  const spouse = married ? (outside ? words.marriedOver20 : words.married) : '';
+  const children = s.children > 0 ? `, ${words.children(s.children)}` : '';
+  return `${words.amount(fmtCHF(s.salary))}${worker}${spouse}${children}`;
+}
+
 function scenarioDesc(s: SalaryHubScenario, l: Labels): string {
   const parts: string[] = [];
   if (s.maritalStatus === 'MARRIED') parts.push(l.married);
@@ -420,24 +449,16 @@ const IT: Labels = {
   },
   tipsExplain: (_s, _r) =>
     `Per ottimizzare il cambio CHF-EUR sullo stipendio, servizi come <a href="/go/wise/" rel="sponsored">Wise</a> o <a href="/go/fineco/" rel="sponsored">Fineco</a> offrono tassi di cambio più vantaggiosi rispetto alle banche tradizionali, con commissioni trasparenti. Se ricevi lo stipendio in CHF, convertire tramite questi servizi può farti risparmiare centinaia di euro all'anno rispetto al cambio bancario standard.`,
-  metaTitle: (s) => {
-    // Compact format keeps the headline + brand suffix inside the
-    // universal 70-char SERP cap. Older format ("Stipendio netto …
-    // frontaliere vecchio sposato 3 figli oltre 20km | Simulazione 2026")
-    // overflowed and got truncated to a non-distinctive prefix, collapsing
-    // ~120 scenario titles to ~10 unique ones and tripping
-    // audit:title-uniqueness. Order: salary → frontier type → marital →
-    // children (compact "Nf") → distance zone (compact "≤20km/>20km").
-    // Brand suffix " | Frontaliere Ticino" is appended downstream by
-    // buildSeoPageHtml/buildTitleWithBrand.
-    const parts = [`Netto ${fmtCHF(s.salary)} CHF`];
-    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'nuovo' : 'vecchio');
-    if (s.maritalStatus === 'MARRIED') parts.push('sposato');
-    if (s.children > 0) parts.push(`${s.children}f`);
-    if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
-    else if (s.distanceZone === 'OVER_20KM') parts.push('>20km');
-    return parts.join(' ');
-  },
+  metaTitle: (s) => scenarioTitle(s, {
+    amount: (chf) => `Stipendio netto ${chf} CHF: `,
+    newWorker: 'nuovo frontaliere',
+    oldWorker: 'vecchio frontaliere',
+    over20: 'oltre 20 km',
+    over20Alone: 'oltre 20 km dal confine',
+    married: ' sposato',
+    marriedOver20: ', sposato',
+    children: (n) => (n === 1 ? '1 figlio' : `${n} figli`),
+  }),
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
     const worker = isOutsideAgreement(s) ? 'frontaliere' : `${s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} frontaliere`;
@@ -539,16 +560,16 @@ const EN: Labels = {
     })}`,
   tipsExplain: (_s, _r) =>
     `To optimize your CHF-EUR conversion, services like <a href="/go/wise/" rel="sponsored">Wise</a> or <a href="/go/fineco/" rel="sponsored">Fineco</a> offer better exchange rates than traditional banks.`,
-  metaTitle: (s) => {
-    // Compact format — see the IT metaTitle for the rationale.
-    const parts = [`Net ${fmtCHF(s.salary)} CHF`];
-    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'new' : 'old');
-    if (s.maritalStatus === 'MARRIED') parts.push('married');
-    if (s.children > 0) parts.push(`${s.children}c`);
-    if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
-    else if (s.distanceZone === 'OVER_20KM') parts.push('>20km');
-    return parts.join(' ');
-  },
+  metaTitle: (s) => scenarioTitle(s, {
+    amount: (chf) => `Net salary CHF ${chf}: `,
+    newWorker: 'new cross-border worker',
+    oldWorker: 'old cross-border worker',
+    over20: 'over 20 km',
+    over20Alone: 'over 20 km from the border',
+    married: ', married',
+    marriedOver20: ', married',
+    children: (n) => (n === 1 ? '1 child' : `${n} kids`),
+  }),
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
     const worker = isOutsideAgreement(s) ? 'cross-border worker (>20 km)' : `${s.frontierType === 'OLD' ? 'old' : 'new'} cross-border worker`;
@@ -649,16 +670,16 @@ const DE: Labels = {
   familyTitle: 'Auswirkung der Familiensituation',
   budgetTitle: 'Indikatives Monatsbudget',
   tipsTitle: 'Praktische Tipps',
-  metaTitle: (s) => {
-    // Compact format — see the IT metaTitle for the rationale.
-    const parts = [`Netto ${fmtCHF(s.salary)} CHF`];
-    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'neuer' : 'alter');
-    if (s.maritalStatus === 'MARRIED') parts.push('verh.');
-    if (s.children > 0) parts.push(`${s.children}K`);
-    if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
-    else if (s.distanceZone === 'OVER_20KM') parts.push('>20km');
-    return parts.join(' ');
-  },
+  metaTitle: (s) => scenarioTitle(s, {
+    amount: (chf) => `Nettolohn CHF ${chf}: `,
+    newWorker: 'neuer Grenzgänger',
+    oldWorker: 'alter Grenzgänger',
+    over20: 'über 20 km',
+    over20Alone: 'über 20 km von der Grenze',
+    married: ', verheiratet',
+    marriedOver20: ', verheiratet',
+    children: (n) => (n === 1 ? '1 Kind' : `${n} Kinder`),
+  }),
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
     return fitMeta(
@@ -757,16 +778,16 @@ const FR: Labels = {
   familyTitle: 'Impact de la situation familiale',
   budgetTitle: 'Budget mensuel indicatif',
   tipsTitle: 'Conseils pratiques',
-  metaTitle: (s) => {
-    // Compact format — see the IT metaTitle for the rationale.
-    const parts = [`Net ${fmtCHF(s.salary)} CHF`];
-    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'nouveau' : 'ancien');
-    if (s.maritalStatus === 'MARRIED') parts.push('marié');
-    if (s.children > 0) parts.push(`${s.children}e`);
-    if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
-    else if (s.distanceZone === 'OVER_20KM') parts.push('>20km');
-    return parts.join(' ');
-  },
+  metaTitle: (s) => scenarioTitle(s, {
+    amount: (chf) => `Salaire net CHF ${chf} : `,
+    newWorker: 'nouveau frontalier',
+    oldWorker: 'ancien frontalier',
+    over20: 'à plus de 20 km',
+    over20Alone: 'à plus de 20 km de la frontière',
+    married: ' marié',
+    marriedOver20: ', marié',
+    children: (n) => (n === 1 ? '1 enfant' : `${n} enfants`),
+  }),
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
     const worker = isOutsideAgreement(s) ? 'frontalier' : `${s.frontierType === 'OLD' ? 'ancien' : 'nouveau'} frontalier`;
@@ -809,6 +830,8 @@ const FR: Labels = {
 };
 
 const LABELS: Record<Locale, Labels> = { it: IT, en: EN, de: DE, fr: FR };
+
+export const scenarioMetaTitle = (scenario: SalaryHubScenario, locale: Locale): string => LABELS[locale].metaTitle(scenario);
 
 // ── HTML generation ─────────────────────────────────────────────
 
@@ -1132,7 +1155,7 @@ export function generatePageHtml(
     return `<a href="${path}" class="related-card"><strong>CHF ${fmtCHF(s.salary)}</strong><br>${scenarioDesc(s, l)}</a>`;
   }).join('\n');
 
-  const title = l.metaTitle(scenario);
+  const title = scenarioMetaTitle(scenario, locale);
   const description = l.metaDesc(scenario, result);
 
   // 1. The simulation results table (the meat) stays in the data-area slot

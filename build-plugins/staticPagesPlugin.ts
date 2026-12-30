@@ -349,6 +349,7 @@ import {
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveGuideLocaleSeoByPath } from './shared/guideLocaleSeo';
 import { resolveFiscoLocaleSeoByPath } from './shared/fiscoLocaleSeo';
+import { resolveStaticLocaleSeo } from './shared/staticLocaleSeo';
 import {
  getOfficialWithholdingTaxTableGroups,
  withholdingCodeGuideLink,
@@ -4066,6 +4067,15 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  : null;
  const desc = localizedDesc || GLOSSARY_DESC[locale]?.(italianTerm) || italianSeo.desc;
  return { title, desc, ogT: title, ogD: desc, sd: localizeGlossaryStructuredData(italianSeo.sd, title, desc) };
+ }
+
+ // Tools, services, guides and salary scenarios: copy of their own in every
+ // language. What follows is for a page added without it.
+ const ownSeo = resolveStaticLocaleSeo(sourceCanonicalPath, locale);
+ if (ownSeo) {
+  const title = staticHeadline(sourceCanonicalPath, buildTitleWithBrand(ownSeo.title));
+  const description = staticDescription(sourceCanonicalPath, ownSeo.description);
+  return { title, desc: description, ogT: title, ogD: description, h1: ownSeo.h1, sd: italianSeo.sd };
  }
 
  const sectionTitles = LOCALE_SECTION_TITLES[locale] ?? {};

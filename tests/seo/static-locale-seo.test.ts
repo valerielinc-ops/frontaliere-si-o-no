@@ -1,0 +1,101 @@
+// @vitest-environment jsdom
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import { esc } from '../../build-plugins/shared/seoContentTokensPure';
+import { resolveStaticLocaleSeo, STATIC_LOCALE_SEO_SOURCE_PATHS } from '../../build-plugins/shared/staticLocaleSeo';
+import { clampMetaDescription, TITLE_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
+import {
+  resolveToolLocaleSeo,
+  TOOL_LOCALE_SEO_SOURCE_PATHS,
+  toolSectionForSourcePath,
+} from '../../build-plugins/shared/toolLocaleSeo';
+import { loadAllLocaleChunks, setLocale } from '../../services/i18n';
+import { buildPath, getSeoSection, parsePath } from '../../services/router';
+import { usesHeadlineYear, withHeadlineYear } from '../../services/seo/tariffYearTitle';
+import { emitStaticPages } from '../utils/emitStaticPages';
+
+const LOCALES = ['en', 'de', 'fr'] as const;
+const SALARY_PATHS = ['60000', '80000', '100000'].flatMap((amount) => [
+  'sposato-2-figli', 'nuovo-frontaliere-2026', 'vecchio-frontaliere', 'residenza-oltre-20km', 'residenza-entro-20km',
+].map((scenario) => `/calcola-stipendio/stipendio-netto-${amount}-chf-${scenario}/`));
+const PATHS = [...STATIC_LOCALE_SEO_SOURCE_PATHS, ...SALARY_PATHS];
+
+const titleOf = (html: string) => /<title>([^<]*)<\/title>/.exec(html)?.[1];
+const descriptionOf = (html: string) => /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+const h1sOf = (html: string) => [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((match) => match[1].replace(/<[^>]+>/g, '').trim());
+
+describe('EN/DE/FR title, description and H1 of the pages with an Italian SEO entry only', () => {
+  it.each(LOCALES)('%s: every page has its own copy, within the SERP budgets', (locale) => {
+    const seen = new Map<string, string>();
+    for (const path of PATHS) {
+      const seo = resolveStaticLocaleSeo(path, locale);
+      expect(seo, path).toBeTruthy();
+      const title = usesHeadlineYear(path) ? withHeadlineYear(seo!.title, 2027) : seo!.title;
+      expect(esc(title).length, `${path}: ${title}`).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+      // Neither cut with an ellipsis nor padded with a filler sentence.
+      expect(clampMetaDescription(seo!.description, undefined, locale), path).toBe(seo!.description);
+      expect(`${seo!.title} ${seo!.h1} ${seo!.description}`, path).not.toMatch(/[{}]|undefined/);
+      expect(seo!.h1.toLowerCase(), path).not.toBe(seo!.title.toLowerCase());
+      for (const text of [seo!.title, seo!.description, seo!.h1]) {
+        expect(seen.get(text), `${path}: «${text}»`).toBeUndefined();
+        seen.set(text, path);
+      }
+    }
+  });
+
+  it('has nothing to say about Italian pages or pages it does not know', () => {
+    expect(resolveStaticLocaleSeo('/dialetto-ticinese/', 'it')).toBeNull();
+    expect(resolveStaticLocaleSeo('/pagina-inesistente/', 'en')).toBeNull();
+    expect(resolveStaticLocaleSeo('/calcola-stipendio/stipendio-netto-80000-chf-altro/', 'en')).toBeNull();
+    expect(resolveToolLocaleSeo('constructor', 'en')).toBeNull();
+  });
+
+  it('names the tool pages with the section the SPA gives to the same address', () => {
+    for (const path of TOOL_LOCALE_SEO_SOURCE_PATHS) {
+      expect(getSeoSection(parsePath(path).route), path).toBe(toolSectionForSourcePath(path));
+    }
+  });
+});
+
+describe('static pages', () => {
+  it.each([
+    ['/dialetto-ticinese/', 'de', '/de/tessiner-dialekt/', 'Tessiner Dialekt: 64 Wörter und Ausdrücke', 'Wörter im Tessiner Dialekt'],
+    ['/compara-servizi/confronta-prezzi-spesa/', 'en', '/en/service-comparison/compare-grocery-prices/', 'Grocery Prices: Switzerland vs Italy Compared', 'Compare grocery prices in Switzerland and Italy'],
+    ['/vita-in-ticino/lavoro-a-lugano/', 'fr', '/fr/travail-a-lugano/', 'Travailler à Lugano : emplois, salaires et trajet 2027', 'Travailler à Lugano comme frontalier'],
+    ['/calcola-stipendio/stipendio-netto-100000-chf-sposato-2-figli/', 'en', '/en/calculate-salary/net-salary-100000-chf-married-2-children/', 'Net Salary on CHF 100,000: Married, 2 Children', 'CHF 100,000 gross in Ticino: net pay married with two children'],
+  ] as const)('%s in %s (%s) carries its title, description and H1', async (path, locale, route, title, h1) => {
+    vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00Z'), toFake: ['Date'] });
+    try {
+      const html = (await emitStaticPages(path, [route]))[route];
+      expect(titleOf(html)).toContain(title);
+      expect(descriptionOf(html)).toBe(esc(resolveStaticLocaleSeo(path, locale)!.description));
+      expect(h1sOf(html)).toContain(esc(h1));
+      expect(html).not.toMatch(/free tools and expert guides|kostenlose Tools und Expertenratgeber|outils gratuits et guides experts/);
+      expect(html).not.toMatch(/\((?:cross-border guide|Grenzgänger-Leitfaden|guide frontalier)\)/);
+    } finally {
+      vi.useRealTimers();
+    }
+  }, 90_000);
+});
+
+describe('SPA head after an in-app navigation', () => {
+  beforeAll(async () => {
+    await Promise.all(LOCALES.map((locale) => loadAllLocaleChunks(locale)));
+  });
+
+  it.each([
+    ['/dialetto-ticinese/', 'de'],
+    ['/calcola-stipendio/cosa-cambia-se/', 'en'],
+    ['/calcola-stipendio/simula-cambio-residenza/', 'fr'],
+  ] as const)('%s in %s gets the title of the static page, not the menu label', async (path, locale) => {
+    const { updateMetaTags } = await vi.importActual<typeof import('../../services/seoService')>('../../services/seoService');
+    const { route } = parsePath(path);
+    document.head.innerHTML = '<title>Previous page</title>';
+    window.history.pushState({}, '', buildPath(route, locale));
+    setLocale(locale);
+    await updateMetaTags(getSeoSection(route));
+    const seo = resolveStaticLocaleSeo(path, locale)!;
+    expect(document.title).toContain(seo.title);
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(seo.description);
+  });
+});
