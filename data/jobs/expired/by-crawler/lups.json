@@ -514,7 +514,8 @@
       "fr": [
         "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040",
         "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -2068,7 +2069,8 @@
       "fr": [
         "assistenzarzt-m-w-d-80-100-lups-luzern-76a3cbdd",
         "assistenzarzt-m-w-d-80-100-lups-luzern"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -3056,17 +3058,21 @@
     "slugByLocale": {
       "it": "assistente-medico-m-f-d-80-100-luzerner-psychiatrie-lups-sarnen",
       "en": "assistant-doctor-m-f-d-80-100-luzerner-psychiatrie-lups-sarnen",
-      "de": "assistenzarztin-w-m-d-80-100-lups-sarnen",
+      "de": "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85",
       "fr": "assistant-medecin-h-f-d-80-100-luzerner-psychiatrie-lups-sarnen"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-07T09:13:19.290Z",
-    "previousSlugs": [
-      "assistenzarztin-w-m-d-80-100-lups-sarnen"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85",
         "assistenzarztin-w-m-d-80-100-lups-sarnen"
+      ],
+      "en": [
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85"
+      ],
+      "fr": [
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85"
       ]
     },
     "postalCode": "6060",
@@ -3080,9 +3086,21 @@
     "canton": "OW",
     "previousSlugCantonByLocale": {
       "it": {
-        "assistenzarztin-w-m-d-80-100-lups-sarnen": "OW"
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85": "OW"
+      },
+      "de": {
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85": "OW"
+      },
+      "en": {
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85": "OW"
+      },
+      "fr": {
+        "assistenzarztin-w-m-d-80-100-lups-sarnen-8174da85": "OW"
       }
-    }
+    },
+    "previousSlugs": [
+      "assistenzarztin-w-m-d-80-100-lups-sarnen"
+    ]
   },
   {
     "slug": "gestione-del-paziente-agente-caso-80-100-m-f-d-luzerner-psychiatrie-lups-st-urban",

@@ -1,16 +1,16 @@
 {
   "key": "oscam",
   "label": "OSCAM",
-  "generatedAt": "2026-12-30T10:36:37.024Z",
+  "generatedAt": "2026-12-30T22:53:49.442Z",
   "total": 2,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 8789,
-  "avgDurationMs": 8789,
+  "durationMs": 6283,
+  "avgDurationMs": 6283,
   "durationHistory": [
-    8789
+    6283
   ],
   "newJobs": [
     {
@@ -36,7 +36,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-30T10:36:36.367Z",
+      "crawledAt": "2026-12-30T22:53:48.866Z",
       "sourceLang": "it",
       "_targetScope": {
         "canton": "TI",
@@ -49,7 +49,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T10:36:36.367Z",
+      "validThrough": "2027-01-29T22:53:48.866Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-11T21:51:16.415Z",
       "_qualityScore": 85,
@@ -87,7 +87,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-30T10:36:36.367Z",
+      "crawledAt": "2026-12-30T22:53:48.866Z",
       "sourceLang": "it",
       "_targetScope": {
         "canton": "TI",
@@ -100,7 +100,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T10:36:36.367Z",
+      "validThrough": "2027-01-29T22:53:48.866Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.oscam.ch/wp-content/uploads/2026/02/concorso-generale-2026.pdf",
       "_qualityScore": 94,
@@ -112,5 +112,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
 }
