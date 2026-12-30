@@ -40,13 +40,13 @@ export function stripThousandsSeparators(text) {
 
 /** Common cleanup of written text before it reaches a voice. */
 export function speakable(text) {
-  return stripThousandsSeparators(speakPercentages(String(text ?? '')
+  return stripThousandsSeparators(speakPercentages(speakLoneSeparators(String(text ?? '')
     .replace(EMOJI, ' ')
     .replace(/[*_`#]+/g, ' ')
     .replace(/\s&\s/g, ' e ')
     .replace(/\s\+\s/g, ' più ')
     .replace(/\s*[|]\s*/g, ', ')
-    .replace(/\s+/g, ' ')))
+    .replace(/\s+/g, ' '))))
     .replace(/\s+([,.;:!?])/g, '$1')
     .trim();
 }

@@ -195,6 +195,11 @@ describe('speech helpers', () => {
     expect(speakPercentages('Il 25%')).toBe('Il 25 per cento');
     expect(stripThousandsSeparators("1.250 e 12 500 e 1'250")).toBe('1250 e 12500 e 1250');
     expect(speakable('Dal 1.250 al 12 500 CHF, il 25% & più')).toBe('Dal 1250 al 12500 CHF, il 25 per cento e più');
+    // an employer or a place written with a dash: the kit refuses a shown word without a voice
+    const say = speakable('Terzo: infermiere, da Clinica Esempio - Sede Nord, a Lugano – Paradiso.');
+    expect(say).toBe('Terzo: infermiere, da Clinica Esempio, Sede Nord, a Lugano, Paradiso.');
+    const { shownWords, tokens } = toSpeech(say);
+    expect(new Set(tokens.map((token: { shownIndex: number }) => token.shownIndex)).size).toBe(shownWords.length);
   });
 });
 
