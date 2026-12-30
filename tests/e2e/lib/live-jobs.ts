@@ -1,11 +1,11 @@
 import type { Page } from 'playwright/test';
 import {
-  extractJobDetailPathsFromSitemapXml,
+  authoritativeJobSitemapFiles,
+  extractJobSitemapCandidates,
   isActiveJobDetailHtml,
-  JOB_DETAIL_PATH_RE,
 } from '../../../scripts/ci/live-job-sitemap.mjs';
 import { getLiveWithRetry } from './live-request';
-export { extractJobDetailPathsFromSitemapXml, JOB_DETAIL_PATH_RE } from '../../../scripts/ci/live-job-sitemap.mjs';
+export { extractJobSitemapCandidates, JOB_DETAIL_PATH_RE } from '../../../scripts/ci/live-job-sitemap.mjs';
 
 /**
  * Runtime discovery of currently-active job-detail URLs on the deployed site.
@@ -28,13 +28,6 @@ export { extractJobDetailPathsFromSitemapXml, JOB_DETAIL_PATH_RE } from '../../.
 
 const LIVE_BASE_URL = (process.env.LIVE_BASE_URL || 'https://frontaliereticino.ch').replace(/\/+$/, '');
 
-// `sitemap-jobs.xml` is the canonical owner of active IT job-detail URLs.
-// `sitemap-jobs-ticino.xml` was the old shard name; keep it as a compatibility
-// source while older deploys can still be the live site during propagation.
-const JOB_SITEMAP_PATHS: readonly string[] = [
-  '/sitemap-jobs.xml',
-  '/sitemap-jobs-ticino.xml',
-];
 const MAX_SITEMAP_CANDIDATES = 40;
 
 // Last-resort fallbacks if the live sitemap is unreachable. These may still
@@ -48,30 +41,34 @@ const FALLBACK_JOB_DETAILS: ReadonlyArray<string> = [
 export const COMPANY_HUB_HREF_RE = /\/(?:azienda|company|unternehmen|entreprise)-/i;
 export const COMPANY_HUB_LINK_SELECTOR = 'main a[href*="/azienda-"], main a[href*="/company-"], main a[href*="/unternehmen-"], main a[href*="/entreprise-"]';
 
-async function fetchJobSitemap(page: Page, path: string): Promise<string | null> {
+async function fetchSitemap(page: Page, file: string): Promise<string | null> {
   const response = await getLiveWithRetry(
     page.request.get.bind(page.request),
-    `${LIVE_BASE_URL}${path}`,
-    { timeout: 15_000 },
+    `${LIVE_BASE_URL}/${file}`,
+    { timeout: 30_000 },
   )
     .catch(() => null);
   if (!response || !response.ok()) return null;
   return response.text();
 }
 
+/**
+ * Job candidates, the entries the sitemap marks as active jobs first. The
+ * continuations (tens of MB each) are read only while the files already read
+ * do not mark enough of them.
+ */
 async function listSitemapJobDetailPaths(page: Page): Promise<string[]> {
-  const paths: string[] = [];
-  const seen = new Set<string>();
-  for (const sitemapPath of JOB_SITEMAP_PATHS) {
-    const xml = await fetchJobSitemap(page, sitemapPath);
+  const details = new Set<string>();
+  const others = new Set<string>();
+  for (const file of authoritativeJobSitemapFiles(await fetchSitemap(page, 'sitemap.xml'))) {
+    if (details.size >= MAX_SITEMAP_CANDIDATES) break;
+    const xml = await fetchSitemap(page, file);
     if (!xml) continue;
-    for (const path of extractJobDetailPathsFromSitemapXml(xml)) {
-      if (seen.has(path)) continue;
-      seen.add(path);
-      paths.push(path);
-    }
+    const found = extractJobSitemapCandidates(xml);
+    for (const path of found.details) details.add(path);
+    for (const path of found.others) others.add(path);
   }
-  return paths;
+  return [...new Set([...details, ...others])];
 }
 
 /**
