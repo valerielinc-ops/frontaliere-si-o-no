@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:28cbaaaed0d046309b954440ff3f8b13",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:d7fd5f1270cc45ebbae368b7c486b4f6",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:5214dc5a8a5f4f30a5b71049efd7868a",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
       "id": "myswitzerland:84782b832d1f47fabe56579f778a026a",
       "viaDigest": "weekend-digest-GR-2026-12-19",
       "postedAt": "2026-12-18T20:54:37.271Z"
@@ -5204,6 +5189,57 @@
       "copyAngleIntent": "both",
       "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
       "copyCta": "Scopri i dettagli dell’appuntamento."
+    },
+    {
+      "id": "myswitzerland:7e7eebaf02ef4aef9dd1f608bda52140",
+      "url": "https://frontaliereticino.ch/eventi/turgovia/kreuzlingen/",
+      "postId": "951226518080080_122135430759272498",
+      "postedAt": "2026-12-30T22:37:26.833Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:b493d542d61d4b6c8d05ab8a810d64b5",
+      "url": "https://frontaliereticino.ch/eventi/turgovia/kreuzlingen/",
+      "postId": "951226518080080_122135430795272498",
+      "postedAt": "2026-12-30T22:37:35.450Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:036a2affb9694880956d4ef4d79a27d8",
+      "url": "https://frontaliereticino.ch/eventi/turgovia/kreuzlingen/",
+      "postId": "951226518080080_122135430837272498",
+      "postedAt": "2026-12-30T22:37:42.309Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
     }
   ]
 }
