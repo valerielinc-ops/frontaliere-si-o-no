@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "nuova-riforma-avs-2024-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/nuova-riforma-avs-2024-frontalieri/",
-      "ts": "2026-05-08T12:38:56.147Z",
-      "seed": true
-    },
-    {
-      "id": "lohnausweis-frontalieri-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/lohnausweis-frontalieri-ticino/",
-      "ts": "2026-05-08T12:52:05.774Z",
-      "seed": true
-    },
-    {
-      "id": "emigrazione-cassa-pensione-risparmio-imposte",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/emigrazione-cassa-pensione-risparmio-imposte/",
-      "ts": "2026-05-08T17:11:26.439Z",
-      "seed": true
-    },
-    {
-      "id": "nuovo-accordo-frontalieri-pilastro-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/nuovo-accordo-frontalieri-pilastro-2026/",
-      "ts": "2026-05-08T17:17:21.916Z",
-      "seed": true
-    },
-    {
       "id": "chiasso-dogana-tempi-attesa",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/chiasso-dogana-tempi-attesa/",
       "ts": "2026-05-08T17:27:07.562Z",
@@ -7617,6 +7593,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
       "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "psicologia-laurea-estera-domanda",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/psicologia-laurea-estera-domanda/",
+      "ts": "2026-12-30T09:35:29.581Z",
+      "fbPostId": "951226518080080_122135364435272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "ritenuta-reddito-lavoratori",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/ritenuta-reddito-lavoratori/",
+      "ts": "2026-12-30T09:35:36.143Z",
+      "fbPostId": "951226518080080_122135364543272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "diploma-medico-medreg",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/diploma-medico-medreg/",
+      "ts": "2026-12-30T09:35:41.945Z",
+      "fbPostId": "951226518080080_122135364585272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "distacco-rimborso-spese",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/distacco-rimborso-spese/",
+      "ts": "2026-12-30T09:35:49.639Z",
+      "fbPostId": "951226518080080_122135364621272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
     }
   ]
 }
