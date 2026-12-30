@@ -1,0 +1,25 @@
+{
+  "companyKey": "wesco",
+  "companyName": "WESCO",
+  "companyHost": "jobs.franke.com",
+  "verifiedEmployerDomain": "wesco.ch",
+  "platform": "franke.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobs.franke.com/Wesco/go/Wesco-Jobs_DE/9798501/"
+  ],
+  "detailTemplate": "/Wesco/go/Wesco-Jobs_DE/9798501/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Stellenbezeichnung",
+    "Datum",
+    "Standort"
+  ],
+  "canton": "VD",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-30T14:18:25.586Z",
+  "candidateKey": "wesco@crissier"
+}

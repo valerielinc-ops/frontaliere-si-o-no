@@ -1,0 +1,27 @@
+{
+  "companyKey": "infrahaustechnik-ch",
+  "companyName": "Infra Haustechnik GmbH",
+  "companyHost": "infrahaustechnik.ch",
+  "verifiedEmployerDomain": "infrahaustechnik.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.infrahaustechnik.ch/jobs.html"
+  ],
+  "detailTemplate": "/jobs.html",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Klimatechniker / Servicetechniker Klima (m/w/d)",
+    "Heizungsmonteur / Heizungsinstallateur (m/w/d)",
+    "Sanitärinstallateur (m/w/d)",
+    "Allrounder Haustechnik (m/w/d)",
+    "Helfer Haustechnik / Monteur-Helfer Klima (m/w/d)"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-30T14:27:18.201Z",
+  "candidateKey": "infra-haustechnik@adliswil"
+}
