@@ -563,6 +563,24 @@ describe('guard-data-integrity — main() detects a catastrophic shrink', () => 
       expect((await runGuard(before, fake)).map((v) => [v.file, v.reason])).toEqual([
         [INDEX, 'events-parti/attuali-fonte.json holds no events array'],
       ]);
+      // Same total and same counts, but one part is read twice and the other never.
+      const even = split({ 'archivio-2026': all.slice(0, 1_500), 'attuali-fonte': all.slice(1_500) });
+      const repeated = { ...even, [INDEX]: even[INDEX].replace('archivio-2026', 'attuali-fonte') };
+      expect((await runGuard(even, repeated)).map((v) => [v.file, v.reason])).toEqual([
+        [INDEX, 'the events index lists events-parti/attuali-fonte.json twice'],
+      ]);
+      const unnamed = { ...even, [INDEX]: even[INDEX].replace('"path":"events-parti/archivio-2026.json",', '') };
+      expect((await runGuard(even, unnamed)).map((v) => v.reason)).toEqual(['the events index lists a part without path']);
+      const ordered = (positions: number[]) => {
+        const files = split({ 'archivio-2026': all.slice(0, 2), 'attuali-fonte': all.slice(2, 4) });
+        const index = JSON.parse(files[INDEX]);
+        index.parts.forEach((entry: { order?: number[] }, n: number) => { entry.order = positions.slice(n * 2, n * 2 + 2); });
+        return { ...files, [INDEX]: JSON.stringify(index) };
+      };
+      expect(await runGuard(ordered([0, 1, 2, 3]), ordered([3, 1, 2, 0]))).toEqual([]);
+      expect((await runGuard(ordered([0, 1, 2, 3]), ordered([0, 1, 1, 3]))).map((v) => v.reason)).toEqual([
+        'the events index gives two events the same position',
+      ]);
       // The push that repairs such a dataset is not a violation.
       expect(await runGuard(missing, before)).toEqual([]);
     });

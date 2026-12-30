@@ -168,10 +168,17 @@ export function measureEventsDataset(raw, readPart) {
     return { bytes, broken };
   }
   let total = 0;
+  const seen = new Set();
   for (const part of index.parts) {
-    const text = readPart(part?.path);
+    // Listed twice, a part would stand in for one that is missing: same total, fewer events.
+    if (typeof part?.path !== 'string' || seen.has(part.path)) {
+      broken ??= seen.has(part?.path) ? `the events index lists ${part.path} twice` : 'the events index lists a part without path';
+      continue;
+    }
+    seen.add(part.path);
+    const text = readPart(part.path);
     if (text === null) {
-      broken ??= `${part?.path} is missing`;
+      broken ??= `${part.path} is missing`;
       continue;
     }
     bytes += Buffer.byteLength(text, 'utf8');
@@ -181,6 +188,10 @@ export function measureEventsDataset(raw, readPart) {
     total += part.count;
   }
   if (total !== index.totalEvents) broken ??= `the parts hold ${total} events, the index says ${index.totalEvents}`;
+  const positions = index.parts.flatMap((part) => part?.order ?? []);
+  if (positions.length > 0 && (positions.length !== total || new Set(positions).size !== total)) {
+    broken ??= 'the events index gives two events the same position';
+  }
   return { bytes, broken };
 }
 
