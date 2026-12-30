@@ -15,7 +15,8 @@ afterEach(() => {
 
 describe('annual report source dates', () => {
   it('keeps publication metadata and URL sitemap stable when an unchanged panel is rebuilt', async () => {
-    const current = Date.now();
+    // Keep the rebuild inside one UTC year because the image copyright changes at New Year.
+    const current = Date.UTC(2026, 5, 15, 12);
     const results: { xml: string; schemas: unknown[] }[] = [];
     vi.stubEnv('SKIP_ANNUAL_REPORT', '0');
     vi.useFakeTimers({ toFake: ['Date'] });
