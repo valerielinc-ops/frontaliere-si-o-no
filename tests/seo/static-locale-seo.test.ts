@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { esc } from '../../build-plugins/shared/seoContentTokensPure';
 import { FISCO_LOCALE_SEO_SOURCE_PATHS, resolveFiscoLocaleSeoByPath } from '../../build-plugins/shared/fiscoLocaleSeo';
 import { GUIDE_LOCALE_SEO_SOURCE_PATHS, resolveGuideLocaleSeoByPath } from '../../build-plugins/shared/guideLocaleSeo';
+import { SERVICE_PAGE_H1, servicePageH1 } from '../../build-plugins/shared/servicePageH1';
 import { resolveStaticLocaleSeo, STATIC_LOCALE_SEO_SOURCE_PATHS } from '../../build-plugins/shared/staticLocaleSeo';
 import { clampMetaDescription, TITLE_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
 import {
@@ -82,6 +83,35 @@ describe('H1 of the yearly pages', () => {
       for (const year of [2027, 2028]) expect(withHeadlineYear(h1, year).match(/\b20\d{2}\b/g), h1).toEqual([String(year)]);
     }
   });
+});
+
+describe('H1 of the service pages', () => {
+  it.each(['it', ...LOCALES] as const)('%s: one heading per page, without the generic label', (locale) => {
+    const headings = Object.keys(SERVICE_PAGE_H1).map((path) => servicePageH1(path, locale)).filter((h1) => h1 !== undefined);
+    expect(headings.length).toBeGreaterThan(15);
+    expect(new Set(headings).size).toBe(headings.length);
+    for (const h1 of headings) expect(h1).not.toMatch(/\(|undefined/);
+    expect(servicePageH1('/pagina-inesistente/', locale)).toBeUndefined();
+    expect(servicePageH1('constructor', locale)).toBeUndefined();
+  });
+
+  it.each([
+    ['/compara-servizi/cambio-franco-euro/', '/compara-servizi/cambio-franco-euro/', 'Quanti euro ricevi per i tuoi franchi'],
+    ['/tasse-e-pensione/ristorni-fiscali/', '/tasse-e-pensione/ristorni-fiscali/', 'Ristorni dei frontalieri 2027: quanto arriva ai comuni di confine'],
+    ['/compara-servizi/confronta-banche/', '/en/service-comparison/compare-banks/', 'Compare Swiss and Italian bank accounts'],
+    ['/vita-in-ticino/outlet-svizzera-fox-town-mendrisio/', '/de/leben-im-tessin/fox-town-outlet-mendrisio/', 'Fox Town Mendrisio: Öffnungszeiten, Marken und Parkplätze'],
+    ['/privacy/', '/fr/confidentialite/', 'Comment nous traitons vos données personnelles'],
+  ] as const)('%s at %s says something else than the title', async (path, route, h1) => {
+    vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00Z'), toFake: ['Date'] });
+    try {
+      const html = (await emitStaticPages(path, [route]))[route];
+      expect(h1sOf(html)).toContain(esc(h1));
+      expect(titleOf(html)).not.toBe(esc(h1));
+      expect(html).not.toMatch(/\((?:guida frontaliere|cross-border guide|Grenzgänger-Leitfaden|guide frontalier)\)/);
+    } finally {
+      vi.useRealTimers();
+    }
+  }, 90_000);
 });
 
 describe('static pages', () => {
