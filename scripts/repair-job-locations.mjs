@@ -22,7 +22,7 @@ import {
   isKnownSwissMunicipality,
   inferAnyCanton,
 } from './lib/target-swiss-locations.mjs';
-import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
+import { inferCantonFromJobEvidence, jobAdText } from './lib/canton-evidence.mjs';
 import { isLocationExplicitlyForeign } from './lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 
@@ -118,6 +118,7 @@ for (const file of sliceFiles) {
       cityText: city,
       locationText: job.location,
       crawlerCanton: job.canton,
+      adText: jobAdText(job),
     });
 
     if (inferredCanton) {

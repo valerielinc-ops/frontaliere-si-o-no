@@ -93,7 +93,7 @@ import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.m
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
 import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, getPreviousSlugsForLocale, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog, repairPlaceholderArtifactsInPlace } from './lib/dedicated-crawler-common.mjs';
 import { cantonsNamedByLocationLabel, inferAnyCanton, isAreaLocationLabel, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, placeInTitle, swissCityFromLocationField, swissCityOfCantonInLocationField, rescueSwissCityFromText, structuredExonymTown, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
-import { crawlerCantonIsRuledOut, inferCantonFromJobEvidence, settledHomonymCanton } from './lib/canton-evidence.mjs';
+import { crawlerCantonIsRuledOut, inferCantonFromJobEvidence, jobAdText, settledHomonymCanton } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
 import { getCantonDisplayName, markLocationDerivedFromVacancyText } from './lib/crawler-location-config.mjs';
 import { filterFixtureJobs } from './lib/fixture-data-filter.mjs';
@@ -2047,7 +2047,7 @@ function cantonOfAreaLabel(label) {
 export function inferCantonForAssembledJob(job, { crawlerCanton = '' } = {}) {
   const city = String(job.addressLocality || job.location || '').trim();
   if (city.length < 2 || city === 'CH') return { canton: '', crawlerCanton, settled: false };
-  const adText = [job.description, ...Object.values(job.descriptionByLocale || {})].filter(Boolean).join('\n');
+  const adText = jobAdText(job);
   const canton = cantonOfAreaLabel(city) || inferCantonFromJobEvidence({
     cityText: city,
     locationText: job.location,

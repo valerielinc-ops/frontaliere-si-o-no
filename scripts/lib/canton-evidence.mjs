@@ -79,6 +79,16 @@ export function sourceLocationContainsCity(sourceLocation, city) {
 }
 
 /**
+ * The ad's own text in every language, for the `adText` of the functions below.
+ *
+ * @param {{description?: string, descriptionByLocale?: Record<string, string>}} job
+ * @returns {string}
+ */
+export function jobAdText(job) {
+  return [job?.description, ...Object.values(job?.descriptionByLocale || {})].filter(Boolean).join('\n');
+}
+
+/**
  * Canton of a town whose name alone has several readings, when the ad settles
  * it: the postal code it writes next to the town, or an accent that only one of
  * the namesakes has. A code the directory lists in two cantons (4105

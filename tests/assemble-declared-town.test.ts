@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — plain .mjs script, no type declarations
 import { applySwissLocationGate, inferCantonForAssembledJob } from '../scripts/assemble-jobs-dataset.mjs';
+// @ts-expect-error — plain .mjs lib, no type declarations
+import { inferCantonFromJobEvidence, jobAdText } from '../scripts/lib/canton-evidence.mjs';
 
 /**
  * The workplace the ad declares wins over a town its text only mentions.
@@ -134,6 +136,14 @@ describe('C. namesakes are settled by the ad, never guessed', () => {
     const result = assemble({ label, canton, text });
     expect(result?.canton).toBe(canton);
     expect(result?.crawlerCanton).toBe(canton);
+  });
+
+  it('gives the location audit and repair the same answer as the assembly', () => {
+    const job = { description: '', descriptionByLocale: { de: 'Arbeitsort: 9030 Abtwil' } };
+    const evidence = { cityText: 'Abtwil', locationText: 'Abtwil', crawlerCanton: 'AG' };
+    expect(inferCantonFromJobEvidence({ ...evidence, adText: jobAdText(job) })).toBe('SG');
+    expect(inferCantonFromJobEvidence(evidence)).toBe('AG');
+    expect(jobAdText({})).toBe('');
   });
 
   it('does not take a name the lists do not know for a town that looks like it', () => {
