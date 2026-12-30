@@ -451,6 +451,9 @@ function employerStem(company) {
     .replace(/^(?:citt[àa]|comune|municipio)\s+di\s+/iu, ''));
 }
 
+/** Two openings that name no employer are not from the same employer. */
+const sameEmployer = (notice, ad) => notice.employer !== '' && notice.employer === ad.employer;
+
 /**
  * The same opening read from the employer's own page: same deadline, most role words in common, and either the same
  * employer or a notice that names the town of the ad. An ad that states no deadline needs the same employer and
@@ -462,13 +465,13 @@ function sameOpening(notice, ad) {
   if (!notice.deadline || (ad.deadline && ad.deadline !== notice.deadline)) return false;
   const shared = [...notice.role].filter((stem) => ad.role.has(stem)).length;
   if (shared === 0 || shared / (notice.role.size + ad.role.size - shared) < (ad.deadline ? 0.6 : 0.8)) return false;
-  return notice.employer === ad.employer
+  return sameEmployer(notice, ad)
     || (ad.deadline !== '' && ad.town.length >= 4 && ` ${notice.text} `.includes(` ${ad.town} `));
 }
 
 /** A notice for several roles is already online when the same employer has an ad for each of them, with that deadline. */
 function everyRoleListed(notice, ads) {
-  const parts = ads.filter((ad) => notice.deadline && ad.deadline === notice.deadline && ad.employer === notice.employer
+  const parts = ads.filter((ad) => notice.deadline && ad.deadline === notice.deadline && sameEmployer(notice, ad)
     && ad.role.size > 0 && [...ad.role].every((stem) => notice.role.has(stem)));
   const covered = new Set(parts.flatMap((ad) => [...ad.role]));
   return parts.length > 1 && covered.size / notice.role.size >= 0.8;

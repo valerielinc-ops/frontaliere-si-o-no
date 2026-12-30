@@ -387,6 +387,25 @@ describe('Foglio ufficiale complete reader and duplicate gate', () => {
     expect(result.stats.duplicates).toBe(duplicates);
   });
 
+  it.each([
+    ['one ad with the same role and deadline', ['Custode degli stabili comunali']],
+    ['one ad for each of its roles', ['Custode stabili', 'Comunali']],
+  ])('does not take two openings without an employer for the same one: %s', async (_label, titles) => {
+    const root = tempRoot();
+    fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'altri.json'), JSON.stringify(titles.map((title, index) => ({
+      companyKey: 'altri', canton: 'TI', url: `https://example.test/offerte/${index}`, company: '', title,
+      validThrough: '2027-01-31', validThroughSource: 'source',
+    }))));
+    const record = notice({ title: 'Annuncio di lavoro per Custode degli stabili comunali, 80%, Bellinzona', registrationOffice: '' });
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ total: 1, pageRequest: { page: 0, size: 100 }, content: [record] }),
+    });
+    const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl });
+    expect(result.stats.duplicates).toBe(0);
+  });
+
   it('does not dedupe two open notices when the source states no deadline', async () => {
     const root = tempRoot();
     fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'mendrisio.json'), JSON.stringify([{
