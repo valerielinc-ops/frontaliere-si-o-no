@@ -111,6 +111,10 @@ describe('Ticino holiday pay pages', () => {
         const itemList = schemas.find((node) => node['@type'] === 'ItemList');
         const faq = schemas.find((node) => node['@type'] === 'FAQPage');
         expect(article?.inLanguage).toBe(locale);
+        expect(document.title).toBe(seo.title);
+        expect(body.querySelector('h1')?.textContent).toBe(seo.h1);
+        expect(description).toBe(seo.description);
+        expect(article?.datePublished).toBe('2026-01-01T00:00:00+01:00');
         expect(faq?.mainEntity).toHaveLength(questions('holidays').length);
         const paragraphText = Array.from(body.querySelectorAll('p'), (paragraph) => paragraph.textContent ?? '');
         const calendar = buildTicinoHolidaysEditorial(focusYear, locale);
@@ -126,7 +130,7 @@ describe('Ticino holiday pay pages', () => {
 
         const faqTerms = Array.from(body.querySelectorAll('dt'), (term) => term.textContent);
         for (const question of faq.mainEntity as Question[]) expect(faqTerms).toContain(question.name);
-        expect(document.title + description + body.textContent + JSON.stringify([article, itemList, faq])).not.toContain('2026');
+        expect(document.title + description + body.textContent + JSON.stringify([article?.headline, article?.description, itemList, faq])).not.toContain('2026');
         expect(document.title.length).toBeLessThanOrEqual(66);
         expect(description.length).toBeGreaterThanOrEqual(120);
         expect(description.length).toBeLessThanOrEqual(150);

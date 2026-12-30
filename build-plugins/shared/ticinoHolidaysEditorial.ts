@@ -15,6 +15,7 @@ const LAW = `<a href="${LAW_URL}">RL 843.200</a>`;
 const COPY = {
   it: {
     title: (year: number) => `Festività in Ticino ${year}: giorni pagati e ponti`,
+    h1: (year: number) => `Festività in Ticino ${year}: calendario e regole sulla paga`,
     description: (year: number) => `Festività in Ticino ${year}: i 15 giorni ufficiali, quali sono pagati, i ponti e i festivi nel weekend. Il 24 e il 31 dicembre sono festivi?`,
     closingDays: (source: string) => `Il 24 e il 31 dicembre non figurano tra le 15 festività ufficiali del Ticino. La legge indica a parte le domeniche (art. 1, ${source}).`,
     calendar: '<a href="/giorni-festivi-ticino/">Calendario dei giorni festivi in Ticino</a>',
@@ -29,6 +30,7 @@ const COPY = {
   },
   en: {
     title: (year: number) => `Ticino public holidays ${year}: paid days and long weekends`,
+    h1: (year: number) => `Ticino ${year}: which public holidays are paid?`,
     description: (year: number) => `Ticino public holidays ${year}: all 15 official dates, paid days, weekend holidays and bridge days. Are 24 and 31 December public holidays?`,
     closingDays: (source: string) => `24 and 31 December are absent from Ticino’s 15 official public holidays. The law lists Sundays separately (art. 1, ${source}).`,
     calendar: '<a href="/en/public-holidays-ticino/">Ticino public holiday calendar</a>',
@@ -43,6 +45,7 @@ const COPY = {
   },
   de: {
     title: (year: number) => `Feiertage im Tessin ${year}: bezahlte Tage und Brücken`,
+    h1: (year: number) => `Tessiner Feiertage ${year}: Wann gibt es Lohn und Brückentage?`,
     description: (year: number) => `Feiertage im Tessin ${year}: alle 15 offiziellen Feiertage, bezahlte Tage, Wochenenden und Brückentage. Sind der 24. und 31. Dezember Feiertage?`,
     closingDays: (source: string) => `Der 24. und der 31. Dezember zählen im Tessin nicht zu den 15 offiziellen Feiertagen. Sonntage nennt das Gesetz gesondert (Art. 1, ${source}).`,
     calendar: '<a href="/de/feiertage-tessin/">Feiertagskalender für das Tessin</a>',
@@ -57,6 +60,7 @@ const COPY = {
   },
   fr: {
     title: (year: number) => `Jours fériés au Tessin ${year} : jours payés et ponts`,
+    h1: (year: number) => `Tessin ${year} : quels jours fériés sont payés ?`,
     description: (year: number) => `Jours fériés au Tessin ${year} : les 15 dates officielles, les jours payés, les week-ends et les ponts. Les 24 et 31 décembre sont-ils fériés ?`,
     closingDays: (source: string) => `Les 24 et 31 décembre ne figurent pas parmi les 15 jours fériés officiels du Tessin. La loi mentionne les dimanches séparément (art. 1, ${source}).`,
     calendar: '<a href="/fr/jours-feries-tessin/">Calendrier des jours fériés au Tessin</a>',
@@ -74,7 +78,7 @@ const COPY = {
 export function getTicinoHolidaySeo(locale: Locale, year = holidayFocusYear(new Date())) {
   const title = COPY[locale].title(year);
   const description = COPY[locale].description(year);
-  return { title, description, ogTitle: title, ogDescription: description, h1: title };
+  return { title, description, ogTitle: title, ogDescription: description, h1: COPY[locale].h1(year) };
 }
 
 function asDate(iso: string) {
