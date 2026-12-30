@@ -1355,7 +1355,7 @@
     "slugByLocale": {
       "it": "leader-m-f-omega-sa-biel-bienne-d2cd8ba4",
       "en": "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8",
-      "de": "produktverwaltungsleader-m-w-omega-sa-biel-bienne",
+      "de": "produktverwaltungsleader-m-w-omega-sa-biel-bienne-3577e367",
       "fr": "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8"
     },
     "sector": "Orologeria di lusso",
@@ -1365,7 +1365,8 @@
         "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8"
       ],
       "de": [
-        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8"
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8",
+        "produktverwaltungsleader-m-w-omega-sa-biel-bienne"
       ]
     },
     "postalCode": "2502",
@@ -1383,7 +1384,8 @@
         "leader-m-f-omega-sa-biel-bienne-d2cd8ba4": "BE"
       },
       "de": {
-        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE",
+        "produktverwaltungsleader-m-w-omega-sa-biel-bienne-3577e367": "BE"
       },
       "en": {
         "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
@@ -1391,7 +1393,10 @@
       "fr": {
         "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "produktverwaltungsleader-m-w-omega-sa-biel-bienne"
+    ]
   },
   {
     "slug": "social-media-coordinator-omega-biel-bienne",
