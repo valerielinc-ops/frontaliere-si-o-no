@@ -42,6 +42,7 @@ describe('performer evidence', () => {
     ['an ensemble named in the title', 'Concert with the Ginster Orchestra', { '@type': 'PerformingGroup', name: 'Ginster Orchestra' }, {}],
     ['a one-word act that is the music title', 'Quarzo – Tour 2027', { name: 'Quarzo' }, { category: 'Rock generalmente' }],
     ['one of two acts of a music title', 'Quarzo & Brina - Neue Lieder', { name: 'Brina' }, { category: 'Pop generalmente' }],
+    ['an act that writes a capital inside its name', 'QuarzoForce – Tour 2027', { name: 'QuarzoForce' }, { category: 'Metal' }],
     ['a typed entry of the source', 'Serata delle lanterne', { '@type': 'Person', name: 'Nora Quellmann' }, {}],
     ['a name the source credits', 'Serata delle lanterne', { name: 'Nora Quellmann', credited: true }, {}],
   ])('keeps %s', (_case, title, performer, over) => {
@@ -54,6 +55,7 @@ describe('performer evidence', () => {
     ['a common noun that the title contains', 'Winterführung «Berge und Schnee»', 'Schnee', 'Music'],
     ['a person only the biography mentions', 'Klavierabend', 'Nora Quellmann', 'Music'],
     ['a line-up', 'Neujahrskonzert mit Big Band', 'Big Band', 'Music'],
+    ['the friends of the act', 'Nora Quellmann - Playin\' With My Friends', 'My Friends', 'Music'],
     ['a line-up with the town', 'Quarzo - Luzern Live 2027', 'Luzern Live', 'Pop generalmente'],
     ['the title of a show', 'Nora Quellmann mit «Homo Humus»', 'Homo Humus', 'Cabaret'],
     ['the subject of a homage', 'Hommage an Nora Quellmann', 'Nora Quellmann', 'Exhibition'],
@@ -103,6 +105,10 @@ describe('performer evidence', () => {
   ])('keeps a real act: %s', (_case, title, name, category) => {
     const record = event({ title, category, performer: { name } });
     expect(withoutUnsupportedPerformers(record)).toBe(record);
+  });
+
+  it.each(['LeitungCollegium Ginestra', 'Nora QuellmannKlavier', 'Violine; Nora Quellmann'])('drops a credit glued to its role, even when the source labels it (%s)', (name) => {
+    expect(hasPerformerEvidence({ name, credited: true }, event({ category: 'Classic' }))).toBe(false);
   });
 
   it('keeps the supported names of a list and the shape of the value', () => {
