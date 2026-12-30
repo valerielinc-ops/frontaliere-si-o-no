@@ -1292,9 +1292,9 @@ describe('search window measured at run time', () => {
 });
 
 describe('crawler configuration', () => {
-  it('covers the border cantons, the first French-speaking group and Geneva, and widens through the environment', () => {
-    expect(cantonsFromEnv({})).toEqual(['TI', 'GR', 'VS', 'NE', 'JU', 'FR', 'GE']);
-    expect(cantonsFromEnv({ SECO_JOBROOM_CANTONS: 'ti, vd, TI' })).toEqual(['TI', 'VD']);
+  it('covers the border cantons and French-speaking Switzerland, and widens through the environment', () => {
+    expect(cantonsFromEnv({})).toEqual(['TI', 'GR', 'VS', 'NE', 'JU', 'FR', 'GE', 'VD']);
+    expect(cantonsFromEnv({ SECO_JOBROOM_CANTONS: 'ti, be, TI' })).toEqual(['TI', 'BE']);
   });
 
   it('stays behind the translation admission threshold', () => {
