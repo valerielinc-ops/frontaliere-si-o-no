@@ -3925,7 +3925,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    desc: description,
    ogT: title,
    ogD: description,
-   h1: localizedGuideSeo.h1,
+   h1: localizedGuideSeo.h1 && staticHeadline(sourceCanonicalPath, localizedGuideSeo.h1),
    sd: italianSeo.sd,
   };
  }
@@ -4076,7 +4076,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  if (ownSeo) {
   const title = staticHeadline(sourceCanonicalPath, buildTitleWithBrand(ownSeo.title));
   const description = staticDescription(sourceCanonicalPath, ownSeo.description);
-  return { title, desc: description, ogT: title, ogD: description, h1: ownSeo.h1, sd: italianSeo.sd };
+  return { title, desc: description, ogT: title, ogD: description, h1: staticHeadline(sourceCanonicalPath, ownSeo.h1), sd: italianSeo.sd };
  }
 
  const sectionTitles = LOCALE_SECTION_TITLES[locale] ?? {};

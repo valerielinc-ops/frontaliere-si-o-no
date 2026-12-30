@@ -13,7 +13,7 @@ import {
 } from '../../build-plugins/shared/toolLocaleSeo';
 import { loadAllLocaleChunks, setLocale } from '../../services/i18n';
 import { buildPath, getSeoSection, parsePath } from '../../services/router';
-import { usesHeadlineYear, withHeadlineYear } from '../../services/seo/tariffYearTitle';
+import { EVERGREEN_FULL, EVERGREEN_HEADLINE, usesHeadlineYear, withHeadlineYear } from '../../services/seo/tariffYearTitle';
 import { emitStaticPages } from '../utils/emitStaticPages';
 
 const LOCALES = ['en', 'de', 'fr'] as const;
@@ -71,14 +71,27 @@ describe('H1 of the tax and guide pages', () => {
   });
 });
 
+describe('H1 of the yearly pages', () => {
+  const headingOf = (path: string, locale: string) =>
+    (resolveGuideLocaleSeoByPath(path, locale) ?? resolveFiscoLocaleSeoByPath(path, locale) ?? resolveStaticLocaleSeo(path, locale))?.h1;
+
+  it.each(LOCALES)('%s: name one year, the current one, this year and the next', (locale) => {
+    const headings = [...EVERGREEN_FULL, ...EVERGREEN_HEADLINE].map((path) => headingOf(path, locale)).filter((h1) => h1 !== undefined);
+    expect(headings.length).toBeGreaterThan(15);
+    for (const h1 of headings) {
+      for (const year of [2027, 2028]) expect(withHeadlineYear(h1, year).match(/\b20\d{2}\b/g), h1).toEqual([String(year)]);
+    }
+  });
+});
+
 describe('static pages', () => {
   it.each([
-    ['/tasse-e-pensione/quiz-fiscale/', 'de', '/de/steuern-und-vorsorge/steuer-quiz/', 'Steuerquiz für Grenzgänger', 'Quiz zu den Steuerregeln für Grenzgänger 2027'],
+    ['/tasse-e-pensione/quiz-fiscale/', 'de', '/de/steuern-und-vorsorge/steuer-quiz/', 'Steuerquiz für Grenzgänger', 'Quiz zu den Steuerregeln 2027 für Grenzgänger'],
     ['/calcola-stipendio/', 'fr', '/fr/calculer-salaire/', 'Calcul du salaire net en Suisse 2027', 'Simulateur de salaire net pour frontaliers 2027'],
     ['/guida-frontaliere/permessi-di-lavoro/', 'en', '/en/cross-border-guide/work-permits-guide/', 'Work Permits in Switzerland', 'Swiss work permits for cross-border workers'],
     ['/dialetto-ticinese/', 'de', '/de/tessiner-dialekt/', 'Tessiner Dialekt: 64 Wörter und Ausdrücke', 'Wörter im Tessiner Dialekt'],
     ['/compara-servizi/confronta-prezzi-spesa/', 'en', '/en/service-comparison/compare-grocery-prices/', 'Grocery Prices: Switzerland vs Italy Compared', 'Compare grocery prices in Switzerland and Italy'],
-    ['/vita-in-ticino/lavoro-a-lugano/', 'fr', '/fr/travail-a-lugano/', 'Travailler à Lugano : emplois, salaires et trajet 2027', 'Travailler à Lugano comme frontalier'],
+    ['/vita-in-ticino/lavoro-a-lugano/', 'fr', '/fr/travail-a-lugano/', 'Travailler à Lugano : emplois, salaires et trajet 2027', 'Travailler à Lugano en 2027 comme frontalier'],
     ['/calcola-stipendio/stipendio-netto-100000-chf-sposato-2-figli/', 'en', '/en/calculate-salary/net-salary-100000-chf-married-2-children/', 'Net Salary on CHF 100,000: Married, 2 Children', 'CHF 100,000 gross in Ticino: net pay married with two children'],
   ] as const)('%s in %s (%s) carries its title, description and H1', async (path, locale, route, title, h1) => {
     vi.useFakeTimers({ now: new Date('2027-01-05T12:00:00Z'), toFake: ['Date'] });

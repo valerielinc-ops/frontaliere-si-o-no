@@ -227,13 +227,14 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
 /**
  * Headings of the pages. Where the H1 repeated the title word for word the
  * static page told them apart with a label («(cross-border guide)»).
- * The evergreen pages get the tariff year appended, so these stay noun phrases.
+ * The yearly pages write «2026» where the sentence wants the year: `withHeadlineYear`
+ * turns it into the current one, and appends it only where it is missing.
  */
 const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, string>>> = {
   fisco: {
-    en: 'Cross-border workers: tax and pension',
-    de: 'Grenzgänger: Steuern und Vorsorge',
-    fr: 'Frontaliers : impôts et prévoyance',
+    en: 'Cross-border workers: tax and pension in 2026',
+    de: 'Grenzgänger: Steuern und Vorsorge 2026',
+    fr: 'Frontaliers : impôts et prévoyance en 2026',
   },
   'tax-return': {
     en: 'How to file your tax return as a cross-border worker',
@@ -251,9 +252,9 @@ const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, st
     fr: 'La déclaration suisse des frontaliers',
   },
   calendar: {
-    en: 'Tax deadlines for cross-border workers',
-    de: 'Steuertermine für Grenzgänger',
-    fr: 'Les échéances fiscales des frontaliers',
+    en: 'Tax deadlines 2026 and 2027 for cross-border workers',
+    de: 'Steuertermine 2026 und 2027 für Grenzgänger',
+    fr: 'Les échéances fiscales 2026 et 2027 des frontaliers',
   },
   holidays: {
     en: 'Public holidays in Ticino',
@@ -261,9 +262,9 @@ const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, st
     fr: 'Les jours fériés au Tessin',
   },
   ristorni: {
-    en: 'Cross-border tax transfers to Italian municipalities',
-    de: 'Steuerausgleich an italienische Grenzgemeinden',
-    fr: 'Ristournes fiscales aux communes italiennes de frontière',
+    en: 'Cross-border tax transfers to Italian municipalities in 2026',
+    de: 'Steuerausgleich 2026 an italienische Grenzgemeinden',
+    fr: 'Ristournes fiscales 2026 aux communes italiennes de frontière',
   },
   pension: {
     en: 'Plan your pension as a cross-border worker',
@@ -276,14 +277,14 @@ const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, st
     fr: "Troisième pilier : simuler l'épargne et l'effet fiscal",
   },
   quiz: {
-    en: 'Quiz on the tax rules for cross-border workers',
-    de: 'Quiz zu den Steuerregeln für Grenzgänger',
-    fr: 'Quiz sur les règles fiscales des frontaliers',
+    en: 'Quiz on the 2026 tax rules for cross-border workers',
+    de: 'Quiz zu den Steuerregeln 2026 für Grenzgänger',
+    fr: 'Quiz sur les règles fiscales 2026 des frontaliers',
   },
   taxCredit: {
-    en: 'Tax credit calculator for cross-border workers',
-    de: 'Rechner für die Steueranrechnung der Grenzgänger',
-    fr: "Calculateur du crédit d'impôt des frontaliers",
+    en: 'Tax credit calculator 2026 for cross-border workers',
+    de: 'Steueranrechnung 2026 für Grenzgänger berechnen',
+    fr: "Calculateur 2026 du crédit d'impôt des frontaliers",
   },
   withholdingRates: {
     en: 'Withholding tax in Ticino: official 2026 tables',
@@ -296,9 +297,9 @@ const FISCO_LOCALE_H1: Partial<Record<FiscoSeoSection, Record<FiscoSeoLocale, st
     fr: 'Impôt à la source au Tessin : barèmes officiels 2027',
   },
   newFrontierTaxSim: {
-    en: 'Tax and net pay of new cross-border workers',
-    de: 'Steuern und Nettolohn der neuen Grenzgänger',
-    fr: 'Impôts et salaire net des nouveaux frontaliers',
+    en: 'Tax and net pay in 2026 for new cross-border workers',
+    de: 'Steuern und Nettolohn 2026 für neue Grenzgänger',
+    fr: 'Impôts et salaire net 2026 des nouveaux frontaliers',
   },
 };
 

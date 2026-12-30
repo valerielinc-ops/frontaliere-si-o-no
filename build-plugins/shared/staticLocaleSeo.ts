@@ -52,17 +52,17 @@ const LANDING_LOCALE_SEO: Record<string, LocalizedSeo> = {
   '/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/': {
     en: {
       title: 'Cross-Border Work in Switzerland: G Permit, Tax, Pay',
-      h1: 'Complete guide to cross-border work in Switzerland',
+      h1: 'Complete guide to cross-border work in Switzerland in 2026',
       description: 'Guide to cross-border work between Italy and Switzerland: G permit, tax agreement, net pay, AVS and LPP, health insurance and tax returns.',
     },
     de: {
       title: 'Als Grenzgänger in der Schweiz: Bewilligung, Steuern',
-      h1: 'Grenzgänger in der Schweiz: der vollständige Leitfaden',
+      h1: 'Grenzgänger in der Schweiz 2026: der vollständige Leitfaden',
       description: 'Leitfaden zur Grenzgängerarbeit zwischen Italien und der Schweiz: Bewilligung G, Steuerabkommen, Nettolohn, AHV, BVG und Krankenkasse.',
     },
     fr: {
       title: 'Travail frontalier en Suisse : permis G, impôts, net',
-      h1: 'Guide complet du travail frontalier en Suisse',
+      h1: 'Guide complet du travail frontalier en Suisse en 2026',
       description: "Guide du travail frontalier entre l'Italie et la Suisse : permis G, accord fiscal, salaire net, AVS et LPP, assurance maladie, déclaration.",
     },
   },
@@ -86,17 +86,17 @@ const LANDING_LOCALE_SEO: Record<string, LocalizedSeo> = {
   '/guida-tassazione-frontalieri-2026/': {
     en: {
       title: 'Cross-Border Worker Taxation: Switzerland and Italy',
-      h1: 'How cross-border workers are taxed',
+      h1: 'How cross-border workers are taxed in 2026',
       description: 'How cross-border workers are taxed between Switzerland and Italy: the 2020 agreement, double taxation, Ticino rates, G and B permits.',
     },
     de: {
       title: 'Besteuerung der Grenzgänger: Schweiz und Italien',
-      h1: 'So werden Grenzgänger besteuert',
+      h1: 'So werden Grenzgänger 2026 besteuert',
       description: 'So werden Grenzgänger zwischen der Schweiz und Italien besteuert: Abkommen von 2020, Doppelbesteuerung, Tessiner Tarife, Bewilligung G und B.',
     },
     fr: {
       title: 'Imposition des frontaliers : Suisse et Italie',
-      h1: 'Comment sont imposés les frontaliers',
+      h1: 'Comment sont imposés les frontaliers en 2026',
       description: "L'imposition des frontaliers entre la Suisse et l'Italie : accord de 2020, double imposition, barèmes du Tessin, permis G et B.",
     },
   },
@@ -120,51 +120,51 @@ const LANDING_LOCALE_SEO: Record<string, LocalizedSeo> = {
   '/tasse-e-pensione/tasse-svizzere-frontalieri/': {
     en: {
       title: 'Swiss Taxes for Cross-Border Workers: Rates and Credit',
-      h1: 'Swiss taxes: withholding rates and tax credit',
+      h1: 'Swiss taxes 2026: withholding rates and tax credit',
       description: 'How Swiss withholding tax works for Italian cross-border workers: Ticino rates, the 2020 agreement, double taxation and the tax credit.',
     },
     de: {
       title: 'Schweizer Steuern für Grenzgänger: Tarife, Anrechnung',
-      h1: 'Schweizer Steuern: Quellensteuer und Anrechnung',
+      h1: 'Schweizer Steuern 2026: Quellensteuer und Anrechnung',
       description: 'So funktioniert die Schweizer Quellensteuer für italienische Grenzgänger: Tessiner Tarife, Abkommen von 2020 und Steueranrechnung.',
     },
     fr: {
       title: 'Impôts suisses des frontaliers : barèmes et crédit',
-      h1: "Impôts suisses : barèmes à la source et crédit d'impôt",
+      h1: "Impôts suisses 2026 : barèmes à la source et crédit d'impôt",
       description: "L'impôt à la source suisse pour les frontaliers italiens : barèmes du Tessin, accord de 2020, double imposition et crédit d'impôt.",
     },
   },
   '/vita-in-ticino/oss-svizzera/': {
     en: {
       title: 'Healthcare Assistant (OSS) in Switzerland: Pay, Diploma',
-      h1: 'Working as a healthcare assistant (OSS/ASSC) in Ticino',
+      h1: 'Working in Ticino in 2026 as a healthcare assistant (OSS/ASSC)',
       description: 'OSS in Switzerland: the equivalent ASSC profession, salaries in Ticino, SRK diploma recognition, employers that hire and training.',
     },
     de: {
       title: 'OSS in der Schweiz: Lohn, Diplom und Stellen',
-      h1: 'Als OSS (FaGe/ASSC) im Tessin arbeiten',
+      h1: 'Als OSS (FaGe/ASSC) 2026 im Tessin arbeiten',
       description: 'Als OSS in der Schweiz arbeiten: der entsprechende Beruf FaGe (ASSC), Löhne im Tessin, SRK-Anerkennung, Arbeitgeber und Ausbildung.',
     },
     fr: {
       title: 'OSS en Suisse : salaires, diplôme et emplois',
-      h1: 'Travailler comme OSS (ASSC) au Tessin',
+      h1: 'Travailler comme OSS (ASSC) au Tessin en 2026',
       description: 'Travailler comme OSS en Suisse : le métier équivalent ASSC, les salaires au Tessin, la reconnaissance CRS, les employeurs et la formation.',
     },
   },
   '/vita-in-ticino/lavoro-a-lugano/': {
     en: {
       title: 'Working in Lugano: Jobs, Salaries and Commute',
-      h1: 'Working in Lugano as a cross-border worker',
+      h1: 'Working in Lugano in 2026 as a cross-border worker',
       description: 'Work in Lugano for cross-border workers: the main sectors, median pay, companies that hire, permits and how to get there from Italy.',
     },
     de: {
       title: 'Arbeiten in Lugano: Stellen, Löhne und Anfahrt',
-      h1: 'Arbeiten in Lugano als Grenzgänger',
+      h1: 'Arbeiten in Lugano 2026 als Grenzgänger',
       description: 'Arbeiten in Lugano als Grenzgänger: wichtigste Branchen, Medianlöhne, Firmen, die einstellen, Bewilligungen und Anfahrt aus Italien.',
     },
     fr: {
       title: 'Travailler à Lugano : emplois, salaires et trajet',
-      h1: 'Travailler à Lugano comme frontalier',
+      h1: 'Travailler à Lugano en 2026 comme frontalier',
       description: "Travailler à Lugano comme frontalier : principaux secteurs, salaires médians, entreprises qui recrutent, permis et trajet depuis l'Italie.",
     },
   },
@@ -189,17 +189,17 @@ const LANDING_LOCALE_SEO: Record<string, LocalizedSeo> = {
   '/statistiche/stipendi-svizzera-vs-italia/': {
     en: {
       title: 'Salaries in Switzerland vs Italy: What You Take Home',
-      h1: 'Swiss and Italian salaries compared',
+      h1: 'Swiss and Italian salaries: the 2026 comparison',
       description: 'How to compare take-home pay and cost of living between Switzerland and Italy: taxes, contributions and Eurostat price levels.',
     },
     de: {
       title: 'Löhne in der Schweiz und in Italien: was netto bleibt',
-      h1: 'Schweizer und italienische Löhne im Vergleich',
+      h1: 'Schweizer und italienische Löhne: Vergleich 2026',
       description: 'So vergleichen Sie Nettolohn und Lebenshaltungskosten zwischen der Schweiz und Italien: Steuern, Abzüge und Preisniveau laut Eurostat.',
     },
     fr: {
       title: 'Salaires en Suisse et en Italie : ce qui reste en net',
-      h1: 'Salaires suisses et italiens comparés',
+      h1: 'Salaires suisses et italiens : la comparaison 2026',
       description: "Comment comparer salaire net et coût de la vie entre la Suisse et l'Italie : impôts, cotisations et niveaux de prix Eurostat.",
     },
   },

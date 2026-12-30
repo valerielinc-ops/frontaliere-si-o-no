@@ -24,9 +24,9 @@ export interface ToolLocaleSeo {
 
 const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
   ral: {
-    en: { title: 'Net Salary Comparison: Switzerland vs Italy', h1: 'Compare gross and net pay between Switzerland and Italy' },
-    de: { title: 'Nettolohn-Vergleich: Schweiz und Italien', h1: 'Brutto und netto in der Schweiz und in Italien vergleichen' },
-    fr: { title: 'Salaire net : comparaison Suisse et Italie', h1: "Comparer le brut et le net entre la Suisse et l'Italie" },
+    en: { title: 'Net Salary Comparison: Switzerland vs Italy', h1: 'Compare gross and net pay in 2026 between Switzerland and Italy' },
+    de: { title: 'Nettolohn-Vergleich: Schweiz und Italien', h1: 'Brutto und netto 2026 in der Schweiz und in Italien vergleichen' },
+    fr: { title: 'Salaire net : comparaison Suisse et Italie', h1: "Comparer le brut et le net 2026 entre la Suisse et l'Italie" },
   },
   'parental-leave': {
     en: { title: 'Maternity and Paternity Leave for Cross-Border Workers', h1: 'Maternity and paternity leave: Swiss allowance and INPS' },
@@ -36,22 +36,22 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
   payslip: {
     en: {
       title: 'Swiss Payslip Simulator for Cross-Border Workers',
-      h1: 'Swiss payslip: from gross to net',
+      h1: 'Swiss payslip 2026: from gross to net',
     },
     de: {
       title: 'Lohnabrechnung Schweiz: Simulator für Grenzgänger',
-      h1: 'Schweizer Lohnabrechnung: vom Brutto zum Netto',
+      h1: 'Schweizer Lohnabrechnung 2026: vom Brutto zum Netto',
       description: 'Monatlichen Nettolohn in der Schweiz berechnen, mit allen Abzügen im Detail: AHV/IV/EO, ALV, NBU, KTG, BVG und Quellensteuer.',
     },
     fr: {
       title: 'Fiche de paie suisse : simulateur pour frontaliers',
-      h1: 'Fiche de paie suisse : du brut au net',
+      h1: 'Fiche de paie suisse 2026 : du brut au net',
     },
   },
   salaryQuiz: {
-    en: { title: 'Salary Quiz: What You Would Earn in Switzerland', h1: 'Quiz: your pay in Switzerland' },
-    de: { title: 'Lohnquiz: dein Verdienst in der Schweiz', h1: 'Quiz: dein Lohn in der Schweiz' },
-    fr: { title: 'Quiz salaire : combien gagner en Suisse', h1: 'Quiz : votre salaire en Suisse' },
+    en: { title: 'Salary Quiz: What You Would Earn in Switzerland', h1: 'Quiz: your pay in Switzerland in 2026' },
+    de: { title: 'Lohnquiz: dein Verdienst in der Schweiz', h1: 'Quiz: dein Lohn 2026 in der Schweiz' },
+    fr: { title: 'Quiz salaire : combien gagner en Suisse', h1: 'Quiz : votre salaire 2026 en Suisse' },
   },
   bonus: {
     en: { title: 'Bonus and 13th Salary Tax for Cross-Border Workers', h1: 'How bonuses and the 13th salary are taxed' },
@@ -61,17 +61,17 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
   residency: {
     en: {
       title: 'Moving to Switzerland: Cost Simulator vs Italy',
-      h1: 'Moving to Switzerland: costs compared with Italy',
+      h1: 'Moving to Switzerland in 2026: costs compared with Italy',
       description: 'Simulate a move from Italy to Switzerland: rent, groceries, insurance, tax, one-off costs and the break-even point for cross-border workers.',
     },
     de: {
       title: 'Umzug in die Schweiz: Kostenvergleich mit Italien',
-      h1: 'Umzug in die Schweiz: Kosten, Steuern und Break-even',
+      h1: 'Umzug in die Schweiz 2026: Kosten, Steuern und Break-even',
       description: 'Umzug von Italien in die Schweiz simulieren: Miete, Einkauf, Versicherung, Steuern, einmalige Kosten und Break-even für Grenzgänger.',
     },
     fr: {
       title: "S'installer en Suisse : simulateur de coûts",
-      h1: "S'installer en Suisse : coûts comparés à l'Italie",
+      h1: "S'installer en Suisse en 2026 : coûts comparés à l'Italie",
       description: "Simulez un déménagement d'Italie en Suisse : loyer, courses, assurance, impôts, frais uniques et seuil de rentabilité pour les frontaliers.",
     },
   },
@@ -103,9 +103,9 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
     fr: { title: 'Bonjour : météo, trafic aux douanes et cours CHF-EUR', h1: 'Bonjour : météo, trafic et taux de change' },
   },
   livingCH: {
-    en: { title: 'Living in Ticino: Housing, Transport and Costs', h1: 'Living in Ticino as a cross-border worker' },
-    de: { title: 'Leben im Tessin: Wohnen, Verkehr und Kosten', h1: 'Leben im Tessin als Grenzgänger' },
-    fr: { title: 'Vivre au Tessin : logement, transports et coûts', h1: 'Vivre au Tessin comme frontalier' },
+    en: { title: 'Living in Ticino: Housing, Transport and Costs', h1: 'Living in Ticino in 2026 as a cross-border worker' },
+    de: { title: 'Leben im Tessin: Wohnen, Verkehr und Kosten', h1: 'Leben im Tessin 2026 als Grenzgänger' },
+    fr: { title: 'Vivre au Tessin : logement, transports et coûts', h1: 'Vivre au Tessin en 2026 comme frontalier' },
   },
   livingIT: {
     en: { title: 'Living in Italy, Working in Switzerland: Pros and Cons', h1: 'Living in Italy as a cross-border worker' },
@@ -113,9 +113,9 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
     fr: { title: 'Vivre en Italie et travailler en Suisse', h1: 'Vivre en Italie comme frontalier : avantages et inconvénients' },
   },
   places: {
-    en: { title: 'What to See in Ticino: Lakes, Mountains and Castles', h1: 'Places to visit in Ticino and Italian-speaking Switzerland' },
-    de: { title: 'Tessin: Sehenswürdigkeiten, Seen, Berge und Burgen', h1: 'Sehenswürdigkeiten im Tessin und in der italienischen Schweiz' },
-    fr: { title: 'Que voir au Tessin : lacs, montagnes et châteaux', h1: 'Lieux à visiter au Tessin et en Suisse italienne' },
+    en: { title: 'What to See in Ticino: Lakes, Mountains and Castles', h1: 'Places to visit in 2026 in Ticino and Italian-speaking Switzerland' },
+    de: { title: 'Tessin: Sehenswürdigkeiten, Seen, Berge und Burgen', h1: 'Sehenswürdigkeiten 2026 im Tessin und in der italienischen Schweiz' },
+    fr: { title: 'Que voir au Tessin : lacs, montagnes et châteaux', h1: 'Lieux à visiter en 2026 au Tessin et en Suisse italienne' },
   },
   nursery: {
     en: { title: 'Nurseries in Ticino: Fees, Hours and Waiting Lists', h1: 'Compare nurseries in Ticino' },
@@ -170,9 +170,9 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
     fr: { title: "Comparer des offres d'emploi en Suisse : net réel", h1: "Comparer vos offres d'emploi en Suisse" },
   },
   mobile: {
-    en: { title: 'Swiss and Italian Mobile Plans with Roaming', h1: 'Mobile plans for cross-border workers' },
-    de: { title: 'Handyabos Schweiz und Italien mit Roaming', h1: 'Handyabos für Grenzgänger' },
-    fr: { title: 'Forfaits mobiles Suisse et Italie avec roaming', h1: 'Forfaits mobiles pour frontaliers' },
+    en: { title: 'Swiss and Italian Mobile Plans with Roaming', h1: 'Mobile plans 2026 for cross-border workers' },
+    de: { title: 'Handyabos Schweiz und Italien mit Roaming', h1: 'Handyabos 2026 für Grenzgänger' },
+    fr: { title: 'Forfaits mobiles Suisse et Italie avec roaming', h1: 'Forfaits mobiles 2026 pour frontaliers' },
   },
   'cost-of-living': {
     en: { title: 'Cost of Living: Switzerland vs Italy', h1: 'Cost of living in Ticino and in Italy' },
@@ -192,17 +192,17 @@ const TOOL_LOCALE_SEO: Record<string, Record<ToolSeoLocale, ToolLocaleSeo>> = {
   livability: {
     en: {
       title: 'Best Italian Border Towns to Live In',
-      h1: 'Italian border towns ranked by quality of life',
+      h1: 'Italian border towns ranked by quality of life in 2026',
       description: 'Ranking of Italian border towns by quality of life: distance from the border, rents, local taxes, services and transport.',
     },
     de: {
       title: 'Grenzgemeinden nach Lebensqualität',
-      h1: 'Die besten italienischen Grenzgemeinden zum Wohnen',
+      h1: 'Die besten italienischen Grenzgemeinden zum Wohnen 2026',
       description: 'Rangliste der italienischen Grenzgemeinden nach Lebensqualität: Entfernung zur Grenze, Mieten, Gemeindesteuern, Dienste und Verkehr.',
     },
     fr: {
       title: 'Les meilleures communes italiennes de la frontière',
-      h1: 'Communes frontalières classées par qualité de vie',
+      h1: 'Communes frontalières 2026 classées par qualité de vie',
       description: 'Classement des communes italiennes de la frontière par qualité de vie : distance de la douane, loyers, impôts locaux, services et transports.',
     },
   },

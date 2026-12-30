@@ -184,9 +184,9 @@ const GUIDE_LOCALE_H1: Partial<Record<GuideSeoSection, Record<GuideSeoLocale, st
     fr: 'Travailler en Suisse et vivre en Italie : le guide',
   },
   firstDay: {
-    en: 'Your first day as a cross-border worker',
-    de: 'Der erste Arbeitstag als Grenzgänger',
-    fr: 'Votre premier jour de frontalier',
+    en: 'Your first day as a cross-border worker in 2026',
+    de: 'Der erste Arbeitstag als Grenzgänger 2026',
+    fr: 'Votre premier jour de frontalier en 2026',
   },
   permits: {
     en: 'Swiss work permits for cross-border workers',
@@ -194,19 +194,19 @@ const GUIDE_LOCALE_H1: Partial<Record<GuideSeoSection, Record<GuideSeoLocale, st
     fr: 'Les permis de travail suisses pour les frontaliers',
   },
   unemployment: {
-    en: 'Unemployment benefit for cross-border workers',
-    de: 'Arbeitslosengeld für Grenzgänger',
-    fr: 'Le chômage des frontaliers',
+    en: 'Unemployment benefit for cross-border workers in 2026',
+    de: 'Arbeitslosengeld für Grenzgänger 2026',
+    fr: 'Le chômage des frontaliers en 2026',
   },
   carTransfer: {
-    en: 'How to bring your car to Switzerland',
-    de: 'So melden Sie Ihr Auto in die Schweiz um',
-    fr: 'Comment transférer sa voiture en Suisse',
+    en: 'How to bring your car to Switzerland in 2026',
+    de: 'So melden Sie Ihr Auto 2026 in die Schweiz um',
+    fr: 'Comment transférer sa voiture en Suisse en 2026',
   },
   'car-cost': {
-    en: 'What commuting by car costs',
-    de: 'Was das Pendeln mit dem Auto kostet',
-    fr: 'Ce que coûte le trajet en voiture',
+    en: 'What commuting by car costs in 2026',
+    de: 'Was das Pendeln mit dem Auto 2026 kostet',
+    fr: 'Ce que coûte le trajet en voiture en 2026',
   },
   'permit-compare': {
     en: 'G or B permit: the differences',
