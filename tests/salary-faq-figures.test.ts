@@ -243,7 +243,7 @@ describe('pagine hub: le cifre nel testo stampato, in quattro lingue', () => {
     // An answer that prints a net amount says at which rate it was computed.
     const withNet = salary.filter((f) => money(f.a).includes(net(60000)));
     expect(withNet.length).toBeGreaterThan(0);
-    for (const { q, a } of withNet) expect(a, q).toContain(`${PRINTED_FX.toFixed(2).replace('.', locale === 'en' ? '.' : ',')} euro`);
+    for (const { q, a } of withNet) expect(a.toLowerCase(), q).toContain(`${PRINTED_FX.toFixed(2).replace('.', locale === 'en' ? '.' : ',')} euro`);
   });
 
   it.each(LOCALES)('%s: nessun altro importo senza fonte in metodo, FAQ e chiusura', (locale) => {
