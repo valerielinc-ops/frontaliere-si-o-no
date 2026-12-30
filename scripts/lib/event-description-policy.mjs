@@ -9,6 +9,7 @@ import {
 } from './event-description-empty-shard.mjs';
 import { hasConfidentPrice, isFromEventPrice } from './events-utils.mjs';
 import { withoutContactPeople } from './event-people-evidence.mjs';
+import { loadEventDescriptionCacheParts } from './event-description-cache-parts.mjs';
 
 export const EVENT_DESCRIPTION_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export {
@@ -409,12 +410,16 @@ export function rewriteCacheKey(id, sourceHash) {
 
 export function loadEventDescriptionRewriteCache(filePath) {
   if (!existsSync(filePath)) return { schemaVersion: EVENT_DESCRIPTION_CACHE_SCHEMA_VERSION, entries: {} };
+  let parsed;
   try {
-    const parsed = JSON.parse(readFileSync(filePath, 'utf-8'));
-    return parsed && typeof parsed === 'object' ? parsed : { schemaVersion: EVENT_DESCRIPTION_CACHE_SCHEMA_VERSION, entries: {} };
+    parsed = JSON.parse(readFileSync(filePath, 'utf-8'));
   } catch {
     return { schemaVersion: EVENT_DESCRIPTION_CACHE_SCHEMA_VERSION, entries: {} };
   }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { schemaVersion: EVENT_DESCRIPTION_CACHE_SCHEMA_VERSION, entries: {} };
+  }
+  return Object.hasOwn(parsed, 'parts') ? loadEventDescriptionCacheParts(filePath, parsed) : parsed;
 }
 
 function cacheEntryDescriptions(entry) {

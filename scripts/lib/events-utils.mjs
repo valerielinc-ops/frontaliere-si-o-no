@@ -2193,6 +2193,9 @@ function expandEventsParts(index, dataDir, indexFile, normalizeStartTimes) {
   const seenPaths = new Set();
   const seenPartIdentities = new Set();
   const events = [];
+  const orderedEvents = new Array(index.totalEvents);
+  const seenOrderPositions = new Set();
+  let usesOrder = null;
   let declaredTotal = 0;
   for (const [partIndex, partRef] of index.parts.entries()) {
     if (!partRef || typeof partRef !== 'object' || Array.isArray(partRef)) {
@@ -2200,6 +2203,17 @@ function expandEventsParts(index, dataDir, indexFile, normalizeStartTimes) {
     }
     if (!Number.isSafeInteger(partRef.count) || partRef.count < 0) {
       throw new Error(`Invalid events parts index at ${indexFile}: parts[${partIndex}].count must be a non-negative integer`);
+    }
+    const hasOrder = Object.hasOwn(partRef, 'order');
+    if (hasOrder && !Array.isArray(partRef.order)) {
+      throw new Error(`Invalid events parts index at ${indexFile}: parts[${partIndex}].order must be an array`);
+    }
+    if (usesOrder !== null && usesOrder !== hasOrder) {
+      throw new Error(`Invalid events parts index at ${indexFile}: every part must either declare order or omit it`);
+    }
+    usesOrder = hasOrder;
+    if (hasOrder && partRef.order.length !== partRef.count) {
+      throw new Error(`Invalid events parts index at ${indexFile}: parts[${partIndex}].order length does not match count`);
     }
     if (seenPaths.has(partRef.path)) throw new Error(`Duplicate events part path in ${indexFile}: ${partRef.path}`);
     seenPaths.add(partRef.path);
@@ -2222,14 +2236,33 @@ function expandEventsParts(index, dataDir, indexFile, normalizeStartTimes) {
     }
     declaredTotal += partRef.count;
     if (!Number.isSafeInteger(declaredTotal)) throw new Error(`Invalid events parts index at ${indexFile}: part counts exceed safe integer range`);
-    for (const event of part.events) events.push(event);
+    if (hasOrder) {
+      for (const [eventIndex, event] of part.events.entries()) {
+        const position = partRef.order[eventIndex];
+        if (!Number.isSafeInteger(position) || position < 0 || position >= index.totalEvents) {
+          throw new Error(`Invalid events parts index at ${indexFile}: parts[${partIndex}].order[${eventIndex}] is outside totalEvents`);
+        }
+        if (seenOrderPositions.has(position)) {
+          throw new Error(`Invalid events parts index at ${indexFile}: duplicate global event order ${position}`);
+        }
+        seenOrderPositions.add(position);
+        orderedEvents[position] = event;
+      }
+    } else {
+      for (const event of part.events) events.push(event);
+    }
   }
-  if (declaredTotal !== index.totalEvents || events.length !== index.totalEvents) {
-    throw new Error(`Invalid events parts index at ${indexFile}: totalEvents ${index.totalEvents} does not match part total ${events.length}`);
+  const expandedEvents = usesOrder ? orderedEvents : events;
+  if (
+    declaredTotal !== index.totalEvents
+    || expandedEvents.length !== index.totalEvents
+    || (usesOrder && seenOrderPositions.size !== index.totalEvents)
+  ) {
+    throw new Error(`Invalid events parts index at ${indexFile}: totalEvents ${index.totalEvents} does not match part total ${declaredTotal}`);
   }
 
   const { parts: _parts, ...metadata } = index;
-  return { ...metadata, events: normalizeStartTimes ? events.map(withKnownStartTime) : events };
+  return { ...metadata, events: normalizeStartTimes ? expandedEvents.map(withKnownStartTime) : expandedEvents };
 }
 
 /**

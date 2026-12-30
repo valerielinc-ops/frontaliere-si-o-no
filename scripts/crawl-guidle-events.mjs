@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 /**
  * Crawler — Guidle (nationwide Switzerland events aggregator, issue #3125).
  *
@@ -109,8 +109,10 @@ import { gunzipSync } from 'node:zlib';
 import { JSDOM } from 'jsdom';
 import {
   EVENT_SOURCES,
+  EVENTS_DATASET_PATH,
   EVENTS_SLICE_DIR,
   EVENT_DESCRIPTION_REWRITE_CACHE_PATH,
+  loadEventsDataset,
   eventStableId,
   resolveComuneNationwide,
   mirrorEventImage,
@@ -1377,10 +1379,13 @@ async function main() {
   }
 
   const slicePath = path.join(EVENTS_SLICE_DIR, `${SOURCE.key}.json`);
-  const archivePath = path.resolve(EVENTS_SLICE_DIR, '..', '..', 'events.json');
+  const archivePath = EVENTS_DATASET_PATH;
   const checkpointPath = path.join(EVENTS_SLICE_DIR, '..', 'checkpoints', 'guidle-visti.json');
   const currentSlice = readGuidleEventDocument(slicePath, 'source slice');
-  const archive = readGuidleEventDocument(archivePath, 'published archive');
+  // An index with parts or the single file: a missing archive stays fatal here,
+  // because an empty one would send every published event back to the source.
+  if (!existsSync(archivePath)) throw new Error('[guidle] missing published archive');
+  const archive = loadEventsDataset(archivePath, { normalizeStartTimes: false });
   const visited = loadGenericCursor(checkpointPath, {});
   const initialVisited = visited && typeof visited === 'object' && !Array.isArray(visited) ? { ...visited } : {};
   if (ids) {
