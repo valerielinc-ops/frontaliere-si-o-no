@@ -82,6 +82,27 @@ export function planTrafficPublication(
   return { next, objects };
 }
 
+/**
+ * The manifest in R2, or null before the first publication. `rclone cat` prints
+ * nothing and exits 0 both on a missing S3 object and on an empty one, so the
+ * listing decides: a manifest that is there and does not parse is an error,
+ * because without it an older collection could replace newer pages.
+ */
+export function readTrafficManifest(run: (args: string[]) => string, root: string): Manifest | null {
+  const { dir, base } = path.posix.parse(BORDER_WAIT_EDGE_MANIFEST);
+  try {
+    if (!run(['lsf', `${root}${dir}`, '--files-only', '--max-depth', '1']).split('\n').includes(base)) return null;
+  } catch (error) {
+    if ([3, 4].includes((error as { status: number }).status)) return null;
+    throw error;
+  }
+  const manifest = JSON.parse(run(['cat', `${root}${BORDER_WAIT_EDGE_MANIFEST}`])) as Manifest;
+  if (manifest.schemaVersion !== 1 || !Number.isFinite(Date.parse(manifest.snapshotAt)) || !manifest.pages) {
+    throw new Error('Invalid current traffic manifest');
+  }
+  return manifest;
+}
+
 function rcloneStore() {
   function required(name: string) {
     const value = process.env[name];
@@ -105,20 +126,7 @@ function rcloneStore() {
     maxBuffer: 8 * 1024 * 1024,
   });
   return {
-    readManifest(): Manifest | null {
-      let data: string;
-      try {
-        data = run(['cat', `${root}${BORDER_WAIT_EDGE_MANIFEST}`]);
-      } catch (error) {
-        if ([3, 4].includes((error as { status: number }).status)) return null;
-        throw error;
-      }
-      const manifest = JSON.parse(data) as Manifest;
-      if (manifest.schemaVersion !== 1 || !Number.isFinite(Date.parse(manifest.snapshotAt)) || !manifest.pages) {
-        throw new Error('Invalid current traffic manifest');
-      }
-      return manifest;
-    },
+    readManifest: () => readTrafficManifest(run, root),
     listWebcamImages() {
       try {
         return new Set(run(['lsf', `${root}/og/border-wait`, '--files-only', '--max-depth', '1']).split('\n'));

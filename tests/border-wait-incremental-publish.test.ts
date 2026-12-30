@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BORDER_WAIT_LOCALES, BORDER_WAIT_ROUTES, buildArchivePath, buildOggiPath } from '../build-plugins/borderWaitData';
 import { generateBorderWaitPages, type BorderWaitCurrent } from '../build-plugins/borderWaitPagesPlugin';
 import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
-import { planTrafficPublication, renderTrafficPages } from '../scripts/publish-border-wait-html';
+import { planTrafficPublication, readTrafficManifest, renderTrafficPages } from '../scripts/publish-border-wait-html';
 import {
   BORDER_WAIT_EDGE_MANIFEST, borderWaitEdgeObjectPath, serveBorderWaitEdge,
 } from '../infra/cloudflare-worker/locale-router.js';
@@ -61,6 +61,27 @@ describe('incremental border-wait HTML', () => {
     expect(planTrafficPublication(commit, snapshotAt, {}, newer!.next, future.getTime())).toBeNull();
     expect(planTrafficPublication(commit, snapshotAt, {}, first!.next, future.getTime())).toBeNull();
     expect(planTrafficPublication(commit, snapshotAt, {}, null, now.getTime() + 3 * 60 * 60_000)).toBeNull();
+  });
+
+  it('publishes for the first time when the store has no manifest, and stops on one it cannot read', () => {
+    // `rclone cat` answers '' with exit 0 for a missing object and for an empty one.
+    const store = (listing: string | number, content = '') => (args: string[]) => {
+      if (args[0] === 'cat') return content;
+      if (typeof listing === 'number') throw Object.assign(new Error('rclone'), { status: listing });
+      return listing;
+    };
+    const read = (listing: string | number, content?: string) => readTrafficManifest(store(listing, content), ':s3:bucket');
+    expect(read('')).toBeNull();
+    expect(read('other.json\n')).toBeNull();
+    expect(read(3)).toBeNull();
+    expect(() => read(1)).toThrow('rclone');
+
+    const first = planTrafficPublication(commit, snapshotAt, { [todayPaths[0]]: 'one' }, read(''), now.getTime());
+    expect(first?.objects.size).toBe(1);
+    expect(read('current.json\n', JSON.stringify(first!.next))).toEqual(first!.next);
+    expect(() => read('current.json\n', '')).toThrow(SyntaxError);
+    expect(() => read('current.json\n', '{"schemaVersion":1')).toThrow(SyntaxError);
+    expect(() => read('current.json\n', '{"schemaVersion":2}')).toThrow('Invalid current traffic manifest');
   });
 
   it('serves only a canonically listed page with a fresh manifest and fails open', async () => {
