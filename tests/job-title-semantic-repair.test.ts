@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  hasVocabularyJobTitle,
   migrosServiceCounterTitleSourceLang,
+  namesBrigadeRole,
   repairJobTitleSemanticsInPlace,
   repairJobDescriptionBrandsInPlace,
   repairJobTranslationSemanticsInPlace,
@@ -18,6 +20,43 @@ function fixture() {
     slug: 'nazioni-unite', slugByLocale: { en: 'united-nations', fr: 'crew' }, previousSlugs: ['crew-old'],
     description: '', location: 'Lugano', canton: 'TI' };
 }
+describe('kitchen and dining room ranks', () => {
+  const job = (over: Record<string, unknown>) => ({ ...fixture(), company: 'Ristorante Esempio', titleByLocale: {}, ...over }) as any;
+
+  it('names the rank in every locale but the source one, and keeps the workload', () => {
+    const ad = job({ title: 'Chef de partie (h/f) 80-100%', sourceLang: 'fr', titleByLocale: { fr: 'Chef de partie (h/f) 80-100%', it: 'Capo della festa' } });
+    expect(hasVocabularyJobTitle(ad)).toBe(true);
+    repairJobTitleSemanticsInPlace(ad);
+    expect(ad.titleByLocale).toEqual({
+      fr: 'Chef de partie (h/f) 80-100%',
+      it: 'Capo partita in cucina 80-100%',
+      de: 'Chef de Partie in der Küche 80-100%',
+      en: 'Section chef (chef de partie) 80-100%',
+    });
+    expect(repairJobTitleSemanticsInPlace(ad)).toBe(0);
+  });
+
+  it.each(['xx', '', undefined])('leaves the titles alone when the source language is %s', (sourceLang) => {
+    const ad = job({ title: 'Chef de rang', sourceLang, titleByLocale: { fr: 'Chef de rang' } });
+    expect(repairJobTitleSemanticsInPlace(ad)).toBe(0);
+    expect(ad.titleByLocale).toEqual({ fr: 'Chef de rang' });
+    expect(hasVocabularyJobTitle(ad)).toBe(false);
+  });
+
+  it('leaves a title that says more than the rank to the reviewed translation', () => {
+    for (const title of ['Chef de rang für das Seerestaurant', 'Sous-chef de gare']) {
+      const ad = job({ title, sourceLang: 'de' });
+      expect(repairJobTitleSemanticsInPlace(ad)).toBe(0);
+      expect(ad.titleByLocale).toEqual({});
+    }
+  });
+
+  it('finds the rank inside a longer title and not inside another word', () => {
+    expect(namesBrigadeRole('Gelernte:r Koch als Chef de Partie')).toBe(true);
+    expect(namesBrigadeRole('Chef de projet')).toBe(false);
+  });
+});
+
 describe('SECO Job-Room occupational titles', () => {
   it.each([
     ['Cuoco', { it: 'Kaley Cuoco', de: 'Cuoco', en: 'Cook', fr: 'Cuo' },

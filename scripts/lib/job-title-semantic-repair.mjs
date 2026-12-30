@@ -423,7 +423,9 @@ function brigadeRoleTranslations(job) {
     if (/[\p{L}\p{N}]/u.test(rest)) return null;
     // «Sous-chef» is also the deputy head of an office or of a railway station.
     if (/^sous/iu.test(match[1]) && !/cuisine$/iu.test(match[1]) && !hasFoodServiceContext(job)) return null;
+    // Without a known source language the original title itself would be overwritten.
     const sourceLang = String(job.sourceLang || '').trim().toLowerCase().split(/[-_]/)[0];
+    if (!Object.hasOwn(titles, sourceLang)) return null;
     return Object.entries(titles)
       .filter(([locale]) => locale !== sourceLang)
       .map(([locale, translation]) => [locale, workload ? `${translation} ${workload}` : translation]);
