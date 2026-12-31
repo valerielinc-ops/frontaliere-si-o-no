@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T04:02:02.705Z",
+  "generatedAt": "2026-12-31T12:04:33.557Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,19 +9,10 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T04:01:12.286Z",
+      "fetchedAt": "2026-12-31T12:03:44.926Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "Farmacia Victoria Lac",
-          "city": "Lugano",
-          "coverageName": "Luganese",
-          "dutyType": "day",
-          "startsAt": "2026-12-26T07:00:00.000Z",
-          "endsAt": "2026-12-31T07:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/luganese/"
-        },
         {
           "pharmacy": "Moderna",
           "city": "Bodio",
@@ -156,7 +147,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T04:02:01.425Z",
+      "fetchedAt": "2026-12-31T12:04:32.531Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -188,7 +179,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T04:02:02.705Z",
+      "fetchedAt": "2026-12-31T12:04:33.557Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -209,7 +200,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T04:02:02.705Z",
+      "fetchedAt": "2026-12-31T12:04:33.557Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -230,7 +221,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T04:02:02.705Z",
+      "fetchedAt": "2026-12-31T12:04:33.557Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
