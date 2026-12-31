@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T15:06:22.306Z",
+  "updatedAt": "2026-12-31T15:07:03.745Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1023808,12 +1023808,12 @@
     },
     "l-agence@monthey": {
       "key": "l-agence@monthey",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-28T15:34:03.578Z",
-      "updatedAt": "2026-12-31T14:27:50.095Z",
+      "updatedAt": "2026-12-31T15:07:03.691Z",
       "name": "L-Agence SA",
       "city": "Monthey",
       "zip": "1870",
@@ -1024212,7 +1024212,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24316",
+      "promotionBranch": "prospector/promote-2026-12-31"
     },
     "l-altro.ch": {
       "key": "l-altro.ch",
@@ -1982556,12 +1982558,12 @@
     },
     "flexsis@montagny-pres-yverdon": {
       "key": "flexsis@montagny-pres-yverdon",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-20T22:14:01.390Z",
-      "updatedAt": "2026-12-31T14:27:56.597Z",
+      "updatedAt": "2026-12-31T15:07:03.692Z",
       "name": "Flexsis SA",
       "secoEmployerName": "Flexsis SA",
       "city": "Montagny-près-Yverdon",
@@ -1982841,7 +1982843,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24316",
+      "promotionBranch": "prospector/promote-2026-12-31"
     },
     "quincaillerie-walpen@sion": {
       "key": "quincaillerie-walpen@sion",
@@ -2698697,12 +2698701,12 @@
     },
     "arizona-pool@laufen": {
       "key": "arizona-pool@laufen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-16T14:34:57.613Z",
-      "updatedAt": "2026-12-31T14:27:38.503Z",
+      "updatedAt": "2026-12-31T15:07:03.692Z",
       "name": "Arizona Pool AG",
       "secoEmployerName": "Arizona Pool AG",
       "secoEmployerClassification": "direct",
@@ -2699001,7 +2699005,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24316",
+      "promotionBranch": "prospector/promote-2026-12-31"
     },
     "adobe-research@basel": {
       "key": "adobe-research@basel",
@@ -2796907,13 +2796913,13 @@
     },
     "infra-haustechnik@adliswil": {
       "key": "infra-haustechnik@adliswil",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco",
         "osm"
       ],
       "firstSeenAt": "2026-12-30T10:58:10.448Z",
-      "updatedAt": "2026-12-31T14:26:27.040Z",
+      "updatedAt": "2026-12-31T15:07:03.692Z",
       "name": "Infra Haustechnik GmbH",
       "secoEmployerName": "Infra Haustechnik GmbH",
       "secoEmployerClassification": "direct",
@@ -2797205,7 +2797211,9 @@
       "sourceAdapterVersion": "generic-runner-v1",
       "osmTags": {
         "craft": "hvac"
-      }
+      },
+      "promotionPr": "24316",
+      "promotionBranch": "prospector/promote-2026-12-31"
     },
     "excis@zug": {
       "key": "excis@zug",
