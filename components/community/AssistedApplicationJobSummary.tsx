@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import { Banknote, BriefcaseBusiness, CalendarDays, Clock, Languages, MapPin } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
 import { extractAskedLanguages, extractJobPostingFacts, jobLanguageLabel } from '@/services/jobPostingFacts';
@@ -46,7 +46,14 @@ export default function AssistedApplicationJobSummary({
         <div className="mt-0.5 break-words text-xs md:hidden" data-testid="assisted-application-job-summary">
           <p className="font-medium text-subtle">{[companyName, details.location].filter(Boolean).join(' · ')}</p>
           {(details.salary || contract) && (
-            <p className="mt-0.5 font-semibold text-body">{[details.salary, contract].filter(Boolean).join(' · ')}</p>
+            <p className="mt-0.5 font-semibold text-body">
+              {[details.salary, details.contract, workload].filter(Boolean).map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && ' · '}
+                  <span className="inline-block">{part}</span>
+                </Fragment>
+              ))}
+            </p>
           )}
         </div>
       )}
