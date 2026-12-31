@@ -63,6 +63,10 @@ vi.mock('@/components/community/SumUpPaymentWidget', () => ({
         <button data-testid="simulate-sumup-timeout" onClick={() => onResponse('timeout', { reason: 'no_response' })}>
           Simula callback perso
         </button>
+        {/* The wallet buttons live inside SumUp's form: only their answers reach the page. */}
+        {['invalid', 'sent', 'auth-screen', 'success'].map((type) => (
+          <button key={type} data-testid={`wallet-${type}`} onClick={() => onResponse(type, {})}>{type}</button>
+        ))}
         {footer}
       </div>
     );
@@ -668,6 +672,61 @@ describe('assisted application consent and CV upload flow', () => {
     expect(JSON.parse(mocks.fetch.mock.calls[1][1]?.body as string)).toMatchObject({
       markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-invalid',
     });
+  });
+
+  it('lets the candidate pay by card at once after closing a wallet sheet', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-wallet-closed' });
+    mocks.fetch
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-wallet-closed', orderId: ORDER_ID, recoveryState: 'retryable',
+      }) })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, orderId: ORDER_ID, checkoutId: 'sumup-wallet-closed', attemptRecorded: true,
+      }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    const submit = await screen.findByTestId('assisted-application-card-submit');
+    await waitFor(() => expect(submit).toBeEnabled());
+
+    await user.click(screen.getByTestId('wallet-invalid'));
+    expect(submit).toBeEnabled();
+    expect(screen.queryByText(itCore['jobBoard.assisted.paymentProcessing'])).toBeNull();
+    expect(screen.queryByTestId('assisted-application-card-check-payment')).toBeNull();
+    expect(mocks.fetch).toHaveBeenCalledTimes(1);
+
+    await user.click(submit);
+    await waitFor(() => expect(mocks.widgetSubmit).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(mocks.fetch.mock.calls[1][1]?.body as string)).toMatchObject({
+      markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-wallet-closed',
+    });
+  });
+
+  it.each(['sent', 'auth-screen'])('locks the order on a wallet %s until it is confirmed, then shows it paid', async (type) => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-wallet' });
+    mocks.fetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-wallet', orderId: ORDER_ID, recoveryState: 'retryable',
+    }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    const submit = await screen.findByTestId('assisted-application-card-submit');
+    await waitFor(() => expect(submit).toBeEnabled());
+
+    await user.click(screen.getByTestId(`wallet-${type}`));
+    expect(submit).toBeDisabled();
+    if (type === 'auth-screen') expect(screen.getByTestId('assisted-application-card-check-payment')).toBeEnabled();
+    await user.click(screen.getByTestId('wallet-invalid'));
+    expect(submit).toBeDisabled();
+    expect(screen.getByTestId('assisted-application-card-check-payment')).toBeEnabled();
+    // Nothing went out through our own button.
+    expect(mocks.widgetSubmit).not.toHaveBeenCalled();
+    expect(mocks.fetch).toHaveBeenCalledTimes(1);
+
+    orderData = paidOrder();
+    await user.click(screen.getByTestId('wallet-success'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull());
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
   });
 
   it('does not carry an invalid retry into a new order-page panel instance', async () => {

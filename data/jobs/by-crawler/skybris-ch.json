@@ -7,9 +7,9 @@
       "id": "skybris-ch-4dde4e0fdf37",
       "slug": "senior-system-ingegnere-m365-skybris-gmbh-seuzach",
       "slugByLocale": {
+        "de": "senior-system-engineer-m365-skybris-gmbh-seuzach",
         "it": "senior-system-ingegnere-m365-skybris-gmbh-seuzach",
         "en": "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch",
-        "de": "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch",
         "fr": "senior-system-ingenieur-m365-skybris-gmbh-seuzach"
       },
       "company": "skybris gmbh",
@@ -55,18 +55,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.511Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
-      ],
       "salaryMin": 138000,
       "salaryMax": 202000,
       "salarySource": "estimated",
@@ -82,16 +70,31 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.297Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.511Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
+        ],
+        "de": [
+          "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-m365-seuzach-zurich-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-350421935177",
-      "slug": "soc-analista-skybris-gmbh-bern-canton-of-bern",
+      "slug": "soc-analista-skybris-gmbh-bern",
       "slugByLocale": {
-        "it": "soc-analista-skybris-gmbh-bern-canton-of-bern",
+        "de": "soc-analyst-skybris-gmbh-bern",
+        "it": "soc-analista-skybris-gmbh-bern",
         "en": "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
-        "de": "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
-        "fr": "soc-analyste-skybris-gmbh-bern-canton-of-bern"
+        "fr": "soc-analyste-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -135,19 +138,7 @@
       "applyUrl": "https://skybris.ch/de/jobs/soc-analyst-d32131cc",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.511Z",
       "salaryMin": 87500,
       "salaryMax": 151000,
       "salarySource": "estimated",
@@ -163,16 +154,40 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.297Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.511Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
+          "soc-analista-skybris-gmbh-bern-canton-of-bern"
+        ],
+        "fr": [
+          "soc-analista-skybris-gmbh-bern-canton-of-bern",
+          "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
+          "soc-analyste-skybris-gmbh-bern-canton-of-bern"
+        ],
+        "de": [
+          "soc-analista-skybris-gmbh-bern-canton-of-bern",
+          "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "soc-analista-skybris-gmbh-bern-canton-of-bern"
+        ]
+      },
+      "previousSlugs": [
+        "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
+        "soc-analista-skybris-gmbh-bern-canton-of-bern",
+        "soc-analyste-skybris-gmbh-bern-canton-of-bern"
+      ]
     },
     {
       "id": "skybris-ch-94392ebf0057",
-      "slug": "responsabile-vendite-ict-skybris-gmbh-zurich-zurich",
+      "slug": "responsabile-vendite-ict-skybris-gmbh-zurich",
       "slugByLocale": {
-        "it": "responsabile-vendite-ict-skybris-gmbh-zurich-zurich",
-        "en": "sales-manager-skybris-gmbh-zurich",
         "de": "ict-sales-manager-zurich-zurich-skybris-ch-ch",
-        "fr": "directeur-des-ventes-des-tic-skybris-gmbh-zurich-zurich"
+        "it": "responsabile-vendite-ict-skybris-gmbh-zurich",
+        "en": "sales-manager-skybris-gmbh-zurich",
+        "fr": "directeur-des-ventes-des-tic-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -216,21 +231,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/ict-sales-a9bc9c91",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-sales-manager-zurich-zurich-skybris-ch-ch"
-        ],
-        "fr": [
-          "ict-sales-manager-zurich-zurich-skybris-ch-ch"
-        ],
-        "en": [
-          "ict-sales-manager-zurich-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "ict-sales-manager-zurich-zurich-skybris-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-30T22:17:21.510Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -246,15 +246,39 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.510Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-sales-manager-zurich-zurich-skybris-ch-ch",
+          "responsabile-vendite-ict-skybris-gmbh-zurich-zurich"
+        ],
+        "fr": [
+          "responsabile-vendite-ict-skybris-gmbh-zurich-zurich",
+          "ict-sales-manager-zurich-zurich-skybris-ch-ch",
+          "directeur-des-ventes-des-tic-skybris-gmbh-zurich-zurich"
+        ],
+        "en": [
+          "ict-sales-manager-zurich-zurich-skybris-ch-ch",
+          "responsabile-vendite-ict-skybris-gmbh-zurich-zurich"
+        ],
+        "de": [
+          "responsabile-vendite-ict-skybris-gmbh-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "ict-sales-manager-zurich-zurich-skybris-ch-ch",
+        "responsabile-vendite-ict-skybris-gmbh-zurich-zurich",
+        "directeur-des-ventes-des-tic-skybris-gmbh-zurich-zurich"
+      ]
     },
     {
       "id": "skybris-ch-f8f565ba515c",
       "slug": "sap-abap-sviluppatore-skybris-gmbh-steinhausen",
       "slugByLocale": {
+        "de": "sap-abap-developer-skybris-gmbh-steinhausen",
         "it": "sap-abap-sviluppatore-skybris-gmbh-steinhausen",
         "en": "sap-abap-developer-steinhausen-zug-skybris-ch-ch",
-        "de": "sap-abap-developer-steinhausen-zug-skybris-ch-ch",
         "fr": "sap-abap-developpeur-skybris-gmbh-steinhausen"
       },
       "company": "skybris gmbh",
@@ -300,18 +324,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.510Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
-        ],
-        "fr": [
-          "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
-      ],
       "salaryMin": 89000,
       "salaryMax": 153500,
       "salarySource": "estimated",
@@ -327,15 +339,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.510Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
+        ],
+        "fr": [
+          "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
+        ],
+        "de": [
+          "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sap-abap-developer-steinhausen-zug-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-82515b7663d6",
       "slug": "sap-integration-ingegnere-skybris-gmbh-steinhausen",
       "slugByLocale": {
+        "de": "sap-integration-engineer-skybris-gmbh-steinhausen",
         "it": "sap-integration-ingegnere-skybris-gmbh-steinhausen",
         "en": "sap-integration-engineer-steinhausen-zug-skybris-ch-ch",
-        "de": "sap-integration-engineer-steinhausen-zug-skybris-ch-ch",
         "fr": "sap-integration-ingenieur-skybris-gmbh-steinhausen"
       },
       "company": "skybris gmbh",
@@ -381,18 +408,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.510Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
-        ],
-        "fr": [
-          "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
-      ],
       "salaryMin": 75000,
       "salaryMax": 109500,
       "salarySource": "estimated",
@@ -408,16 +423,31 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.510Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
+        ],
+        "fr": [
+          "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
+        ],
+        "de": [
+          "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sap-integration-engineer-steinhausen-zug-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-f709286554ff",
       "slug": "nuovo-business-sales-manager-skybris-gmbh-zurich",
       "slugByLocale": {
+        "de": "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
         "it": "nuovo-business-sales-manager-skybris-gmbh-zurich",
         "en": "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
-        "de": "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
-        "fr": "nouveau-directeur-commercial-skybris-gmbh-zurich-zurich"
+        "fr": "nouveau-directeur-commercial-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -461,19 +491,7 @@
       "applyUrl": "https://skybris.ch/de/jobs/sales-manager-new-business-6913a48d",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "fr": [
-          "new-business-sales-manager-zurich-zurich-skybris-ch-ch"
-        ],
-        "it": [
-          "new-business-sales-manager-zurich-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "new-business-sales-manager-zurich-zurich-skybris-ch-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.508Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -489,15 +507,29 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.293Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.508Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
+          "nouveau-directeur-commercial-skybris-gmbh-zurich-zurich"
+        ],
+        "it": [
+          "new-business-sales-manager-zurich-zurich-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
+        "nouveau-directeur-commercial-skybris-gmbh-zurich-zurich"
+      ]
     },
     {
       "id": "skybris-ch-ef01de3a7a0e",
       "slug": "operations-ingegnere-storage-virtualisation-skybris-gmbh-dubendorf",
       "slugByLocale": {
+        "de": "operations-engineer-storage-virtualisation-skybris-gmbh-dubendorf",
         "it": "operations-ingegnere-storage-virtualisation-skybris-gmbh-dubendorf",
         "en": "operations-engineer-storage-and-virtualization-skybris-gmbh-dubendorf",
-        "de": "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch",
         "fr": "operations-ingenieur-storage-virtualisation-skybris-gmbh-dubendorf"
       },
       "company": "skybris gmbh",
@@ -542,21 +574,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/operation-engineer-storage-virtualisation-ce34438f",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-30T22:17:21.507Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
-        ],
-        "en": [
-          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
-        ],
-        "fr": [
-          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
-      ],
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -572,15 +589,33 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.292Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.507Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
+        ],
+        "en": [
+          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
+        ],
+        "de": [
+          "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "operations-engineer-storage-virtualisation-dubendorf-zurich-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-be2509663a2b",
       "slug": "senior-system-ingegnere-datacenter-skybris-gmbh-bern",
       "slugByLocale": {
+        "de": "senior-system-engineer-datacenter-skybris-gmbh-bern",
         "it": "senior-system-ingegnere-datacenter-skybris-gmbh-bern",
         "en": "senior-system-engineer-data-center-skybris-gmbh-bern",
-        "de": "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch",
         "fr": "senior-system-ingenieur-datacenter-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
@@ -625,21 +660,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/senior-system-engineer-datacenter-c96d850a",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-30T22:17:21.507Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "en": [
-          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "salaryMin": 128000,
       "salaryMax": 187500,
       "salarySource": "estimated",
@@ -655,15 +675,33 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.292Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.507Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-datacenter-bern-canton-of-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-9f5bacfa9ce3",
       "slug": "senior-network-security-ingegnere-skybris-gmbh-lucerne",
       "slugByLocale": {
+        "de": "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch",
         "it": "senior-network-security-ingegnere-skybris-gmbh-lucerne",
         "en": "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch",
-        "de": "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch",
         "fr": "senior-network-security-ingenieur-skybris-gmbh-lucerne"
       },
       "company": "skybris gmbh",
@@ -709,18 +747,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.507Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch"
-      ],
       "salaryMin": 130500,
       "salaryMax": 191000,
       "salarySource": "estimated",
@@ -736,15 +762,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.292Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.507Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-network-security-engineer-lucerne-lucerne-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-55d8f4f0d30f",
       "slug": "senior-system-ingegnere-hybrid-cloud-skybris-gmbh-bern",
       "slugByLocale": {
+        "de": "senior-system-engineer-hybrid-cloud-skybris-gmbh-bern",
         "it": "senior-system-ingegnere-hybrid-cloud-skybris-gmbh-bern",
         "en": "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch",
-        "de": "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch",
         "fr": "senior-system-ingenieur-hybrid-cloud-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
@@ -790,18 +828,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.508Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "salaryMin": 128000,
       "salaryMax": 187500,
       "salarySource": "estimated",
@@ -817,15 +843,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.292Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.508Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-hybrid-cloud-bern-canton-of-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-8e85788c998d",
       "slug": "open-infrastructure-consulente-skybris-gmbh-basel",
       "slugByLocale": {
+        "de": "open-infrastructure-consultant-skybris-gmbh-basel",
         "it": "open-infrastructure-consulente-skybris-gmbh-basel",
         "en": "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch",
-        "de": "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch",
         "fr": "consultant-en-infrastructure-ouverte-skybris-gmbh-basel"
       },
       "company": "skybris gmbh",
@@ -871,18 +912,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.506Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
-        ],
-        "fr": [
-          "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
-      ],
       "salaryMin": 77500,
       "salaryMax": 133500,
       "salarySource": "estimated",
@@ -898,16 +927,31 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.506Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
+        ],
+        "fr": [
+          "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
+        ],
+        "de": [
+          "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "open-infrastructure-consultant-basel-basel-city-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-3650544fee37",
       "slug": "loyalty-vendite-enterprise-skybris-gmbh-zug",
       "slugByLocale": {
+        "de": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
         "it": "loyalty-vendite-enterprise-skybris-gmbh-zug",
         "en": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
-        "de": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
-        "fr": "fidelite-des-ventes-d-entreprise-skybris-gmbh-zug-zug"
+        "fr": "fidelite-des-ventes-d-entreprise-skybris-gmbh-zug"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -951,19 +995,7 @@
       "applyUrl": "https://skybris.ch/de/jobs/enterprise-sales-loyalty-d3abc5af",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "fr": [
-          "enterprise-sales-loyalty-zug-zug-skybris-ch-ch"
-        ],
-        "it": [
-          "enterprise-sales-loyalty-zug-zug-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "enterprise-sales-loyalty-zug-zug-skybris-ch-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.506Z",
       "salaryMin": 79500,
       "salaryMax": 124000,
       "salarySource": "estimated",
@@ -979,15 +1011,29 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.506Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
+          "fidelite-des-ventes-d-entreprise-skybris-gmbh-zug-zug"
+        ],
+        "it": [
+          "enterprise-sales-loyalty-zug-zug-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
+        "fidelite-des-ventes-d-entreprise-skybris-gmbh-zug-zug"
+      ]
     },
     {
       "id": "skybris-ch-b560b413e346",
       "slug": "senior-system-ingegnere-skybris-gmbh-zurich",
       "slugByLocale": {
+        "de": "senior-system-engineer-zurich-zurich-skybris-ch-ch",
         "it": "senior-system-ingegnere-skybris-gmbh-zurich",
         "en": "senior-systems-engineer-skybris-gmbh-zurich",
-        "de": "senior-system-engineer-zurich-zurich-skybris-ch-ch",
         "fr": "senior-system-ingenieur-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
@@ -1032,21 +1078,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/senior-system-engineer-85cbd61e",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-30T22:17:21.506Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-system-engineer-zurich-zurich-skybris-ch-ch"
-        ],
-        "en": [
-          "senior-system-engineer-zurich-zurich-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-system-engineer-zurich-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-system-engineer-zurich-zurich-skybris-ch-ch"
-      ],
       "salaryMin": 138000,
       "salaryMax": 202000,
       "salarySource": "estimated",
@@ -1062,16 +1093,31 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.506Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-zurich-zurich-skybris-ch-ch"
+        ],
+        "en": [
+          "senior-system-engineer-zurich-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-zurich-zurich-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-zurich-zurich-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-ee893bb96919",
-      "slug": "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
+      "slug": "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee",
       "slugByLocale": {
-        "it": "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
-        "en": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
-        "de": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
-        "fr": "ingenieur-systeme-senior-dans-le-domaine-de-l-ingenierie-skybris-gmbh-sursee-lucerne"
+        "de": "senior-system-engineer-im-bereich-engineering-skybris-gmbh-sursee",
+        "it": "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee",
+        "en": "senior-system-engineer-in-engineering-skybris-gmbh-sursee",
+        "fr": "ingenieur-systeme-senior-dans-le-domaine-de-l-ingenierie-skybris-gmbh-sursee"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1115,19 +1161,7 @@
       "applyUrl": "https://skybris.ch/de/jobs/senior-system-engineer-263b28ef",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.506Z",
       "salaryMin": 130500,
       "salaryMax": 191000,
       "salarySource": "estimated",
@@ -1143,15 +1177,40 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.506Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
+          "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne"
+        ],
+        "fr": [
+          "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
+          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
+          "ingenieur-systeme-senior-dans-le-domaine-de-l-ingenierie-skybris-gmbh-sursee-lucerne"
+        ],
+        "en": [
+          "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
+          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
+        ],
+        "de": [
+          "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
+          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
+        "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
+        "ingenieur-systeme-senior-dans-le-domaine-de-l-ingenierie-skybris-gmbh-sursee-lucerne"
+      ]
     },
     {
       "id": "skybris-ch-10b1dc5c3969",
       "slug": "system-ingegnere-alcatel-oxe-skybris-gmbh-zurich",
       "slugByLocale": {
+        "de": "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch",
         "it": "system-ingegnere-alcatel-oxe-skybris-gmbh-zurich",
         "en": "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch",
-        "de": "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch",
         "fr": "system-ingenieur-alcatel-oxe-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
@@ -1197,18 +1256,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.504Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch"
-        ],
-        "fr": [
-          "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch"
-      ],
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -1224,15 +1271,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.504Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "system-engineer-alcatel-oxe-zurich-zurich-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-b9b740159922",
       "slug": "security-consulente-microsoft-skybris-gmbh-dubendorf",
       "slugByLocale": {
+        "de": "security-consultant-microsoft-skybris-gmbh-dubendorf",
         "it": "security-consulente-microsoft-skybris-gmbh-dubendorf",
         "en": "microsoft-security-consultant-skybris-gmbh-dubendorf",
-        "de": "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch",
         "fr": "consultant-en-securite-microsoft-skybris-gmbh-dubendorf"
       },
       "company": "skybris gmbh",
@@ -1277,21 +1336,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/security-consultant-microsoft-32f10d39",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-30T22:17:21.504Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
-        ],
-        "en": [
-          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
-        ],
-        "fr": [
-          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
-      ],
       "salaryMin": 94000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -1307,15 +1351,33 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.504Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
+        ],
+        "en": [
+          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
+        ],
+        "de": [
+          "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "security-consultant-microsoft-dubendorf-zurich-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-b02debbcc55c",
       "slug": "ict-system-ingegnere-modern-workplace-copilot-skybris-gmbh-solothurn",
       "slugByLocale": {
+        "de": "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch",
         "it": "ict-system-ingegnere-modern-workplace-copilot-skybris-gmbh-solothurn",
         "en": "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch",
-        "de": "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch",
         "fr": "ict-system-ingenieur-modern-workplace-copilot-skybris-gmbh-solothurn"
       },
       "company": "skybris gmbh",
@@ -1361,18 +1423,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.505Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch"
-        ],
-        "fr": [
-          "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch"
-      ],
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1388,15 +1438,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.505Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch"
+        ],
+        "fr": [
+          "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "ict-system-engineer-modern-workplace-copilot-solothurn-solothurn-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-2830663729b6",
       "slug": "sviluppatori-sap-btp-skybris-gmbh-zurich",
       "slugByLocale": {
+        "de": "sap-btp-entwickler-skybris-gmbh-zurich",
         "it": "sviluppatori-sap-btp-skybris-gmbh-zurich",
         "en": "sap-btp-developers-skybris-gmbh-zurich",
-        "de": "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch",
         "fr": "developpeurs-sap-btp-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
@@ -1441,21 +1503,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/sap-btp-entwickler-6737fa47",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-30T22:17:21.503Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
-        ],
-        "en": [
-          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
-      ],
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -1471,16 +1518,34 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sap-btp-entwickler-region-zurich-region-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-38c929afa293",
-      "slug": "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
+      "slug": "senior-sap-finanza-consulente-skybris-gmbh-zurich",
       "slugByLocale": {
-        "it": "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
+        "de": "senior-sap-finance-consultant-skybris-gmbh-zurich",
+        "it": "senior-sap-finanza-consulente-skybris-gmbh-zurich",
         "en": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
-        "de": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
-        "fr": "consultant-principal-en-finances-sap-skybris-gmbh-region-zurich-region-bern"
+        "fr": "consultant-principal-en-finances-sap-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1524,19 +1589,7 @@
       "applyUrl": "https://skybris.ch/de/jobs/senior-sap-finance-consultant-7f35d511",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.503Z",
       "salaryMin": 176500,
       "salaryMax": 375000,
       "salarySource": "estimated",
@@ -1552,15 +1605,39 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
+          "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern"
+        ],
+        "fr": [
+          "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
+          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
+          "consultant-principal-en-finances-sap-skybris-gmbh-region-zurich-region-bern"
+        ],
+        "de": [
+          "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
+          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern"
+        ]
+      },
+      "previousSlugs": [
+        "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
+        "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
+        "consultant-principal-en-finances-sap-skybris-gmbh-region-zurich-region-bern"
+      ]
     },
     {
       "id": "skybris-ch-3615bad16e06",
       "slug": "system-ingegnere-microsoft-teams-skybris-gmbh-bern",
       "slugByLocale": {
+        "de": "system-engineer-microsoft-teams-skybris-gmbh-bern",
         "it": "system-ingegnere-microsoft-teams-skybris-gmbh-bern",
         "en": "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch",
-        "de": "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch",
         "fr": "system-ingenieur-microsoft-teams-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
@@ -1606,18 +1683,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.503Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1633,15 +1698,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "system-engineer-microsoft-teams-bern-canton-of-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-ad4b08e7b274",
       "slug": "system-ingegnere-workplace-skybris-gmbh-bienne",
       "slugByLocale": {
+        "de": "system-engineer-workplace-skybris-gmbh-bienne",
         "it": "system-ingegnere-workplace-skybris-gmbh-bienne",
         "en": "workplace-systems-engineer-skybris-gmbh-bienne",
-        "de": "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch",
         "fr": "system-ingenieur-workplace-skybris-gmbh-bienne"
       },
       "company": "skybris gmbh",
@@ -1686,21 +1766,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/system-engineer-workplace-80-100-cb344bad",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-30T22:17:21.502Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
-        ],
-        "en": [
-          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
-      ],
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1716,16 +1781,34 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:29:15.288Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.502Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "system-engineer-workplace-biel-bienne-canton-of-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-901caed066d7",
       "slug": "sap-real-estate-consulente-skybris-gmbh-zurich",
       "slugByLocale": {
+        "de": "sap-real-estate-consultant-skybris-gmbh-zurich",
         "it": "sap-real-estate-consulente-skybris-gmbh-zurich",
         "en": "real-estate-consultant-skybris-gmbh-zurich",
-        "de": "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch",
-        "fr": "conseiller-immobilier-sap-skybris-gmbh-region-zurich-region-bern"
+        "fr": "conseiller-immobilier-sap-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1769,21 +1852,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/sap-real-estate-consultant-64f29b1c",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "fr": [
-          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
-        ],
-        "it": [
-          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
-        ],
-        "en": [
-          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-30T22:17:21.502Z",
       "salaryMin": 94000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -1799,16 +1867,36 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:29:15.288Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.502Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch",
+          "conseiller-immobilier-sap-skybris-gmbh-region-zurich-region-bern"
+        ],
+        "it": [
+          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch",
+        "conseiller-immobilier-sap-skybris-gmbh-region-zurich-region-bern"
+      ]
     },
     {
       "id": "skybris-ch-0ee8a023ed05",
-      "slug": "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
+      "slug": "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern",
       "slugByLocale": {
-        "it": "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
+        "de": "senior-project-manager-modern-workplace-skybris-gmbh-bern",
+        "it": "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern",
         "en": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
-        "de": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
-        "fr": "gestionnaire-principal-de-projet-milieu-de-travail-moderne-skybris-gmbh-bern-canton-of-bern"
+        "fr": "gestionnaire-principal-de-projet-milieu-de-travail-moderne-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1852,19 +1940,7 @@
       "applyUrl": "https://skybris.ch/de/jobs/senior-project-manager-modern-workplace-7c7d5d11",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.501Z",
       "salaryMin": 113000,
       "salaryMax": 195000,
       "salarySource": "estimated",
@@ -1880,15 +1956,39 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T10:29:15.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.501Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
+          "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern"
+        ],
+        "fr": [
+          "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
+          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
+          "gestionnaire-principal-de-projet-milieu-de-travail-moderne-skybris-gmbh-bern-canton-of-bern"
+        ],
+        "de": [
+          "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
+          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "en": [
+          "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern"
+        ]
+      },
+      "previousSlugs": [
+        "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
+        "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
+        "gestionnaire-principal-de-projet-milieu-de-travail-moderne-skybris-gmbh-bern-canton-of-bern"
+      ]
     },
     {
       "id": "skybris-ch-2546efc7cc14",
       "slug": "senior-azure-ingegnere-skybris-gmbh-bern",
       "slugByLocale": {
+        "de": "senior-azure-engineer-skybris-gmbh-bern",
         "it": "senior-azure-ingegnere-skybris-gmbh-bern",
         "en": "senior-azure-engineer-bern-berne-skybris-ch-ch",
-        "de": "senior-azure-engineer-bern-berne-skybris-ch-ch",
         "fr": "senior-azure-ingenieur-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
@@ -1934,18 +2034,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.501Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-azure-engineer-bern-berne-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-azure-engineer-bern-berne-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-azure-engineer-bern-berne-skybris-ch-ch"
-      ],
       "salaryMin": 128000,
       "salaryMax": 187500,
       "salarySource": "estimated",
@@ -1961,15 +2049,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:29:15.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.501Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-azure-engineer-bern-berne-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-azure-engineer-bern-berne-skybris-ch-ch"
+        ],
+        "de": [
+          "senior-azure-engineer-bern-berne-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-azure-engineer-bern-berne-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-cac7a9670ca1",
       "slug": "private-cloud-ingegnere-skybris-gmbh-bern",
       "slugByLocale": {
+        "de": "private-cloud-engineer-skybris-gmbh-bern",
         "it": "private-cloud-ingegnere-skybris-gmbh-bern",
         "en": "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch",
-        "de": "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch",
         "fr": "private-cloud-ingenieur-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
@@ -2015,18 +2118,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.500Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -2042,15 +2133,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T10:29:15.286Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.500Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "private-cloud-engineer-bern-canton-of-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-359b1fe46b53",
       "slug": "senior-platform-ingegnere-skybris-gmbh-bern",
       "slugByLocale": {
+        "de": "senior-platform-engineer-skybris-gmbh-bern",
         "it": "senior-platform-ingegnere-skybris-gmbh-bern",
         "en": "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch",
-        "de": "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch",
         "fr": "senior-platform-ingenieur-skybris-gmbh-bern"
       },
       "company": "skybris gmbh",
@@ -2096,18 +2202,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.500Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
-        ],
-        "fr": [
-          "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
-      ],
       "salaryMin": 128000,
       "salaryMax": 187500,
       "salarySource": "estimated",
@@ -2123,16 +2217,31 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T10:29:15.286Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.500Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "de": [
+          "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-platform-engineer-bern-canton-of-bern-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-e6908329cbf7",
-      "slug": "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
+      "slug": "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-zurich",
       "slugByLocale": {
-        "it": "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
-        "en": "senior-sales-manager-french-speaking-switzerland-skybris-gmbh-region-westschweiz",
-        "de": "senior-sales-manager-westschweiz-skybris-gmbh-zurich",
-        "fr": "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
+        "fr": "senior-sales-manager-swiss-romandie-skybris-gmbh-zurich",
+        "it": "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-zurich",
+        "en": "senior-sales-manager-french-speaking-switzerland-skybris-gmbh-zurich",
+        "de": "senior-sales-manager-westschweiz-skybris-gmbh-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -2176,21 +2285,6 @@
       "applyUrl": "https://skybris.ch/de/jobs/senior-sales-manager-swiss-romandie-b6710d62",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
-        ],
-        "en": [
-          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
-        ],
-        "de": [
-          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-30T22:17:21.499Z",
       "salaryMin": 119000,
       "salaryMax": 185500,
       "salarySource": "estimated",
@@ -2206,7 +2300,32 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T10:29:15.285Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.499Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
+          "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz"
+        ],
+        "en": [
+          "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
+          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
+          "senior-sales-manager-french-speaking-switzerland-skybris-gmbh-region-westschweiz"
+        ],
+        "de": [
+          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
+          "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz"
+        ],
+        "fr": [
+          "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
+          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
+        "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
+        "senior-sales-manager-french-speaking-switzerland-skybris-gmbh-region-westschweiz"
+      ]
     },
     {
       "id": "skybris-ch-2705bfb8c363",
@@ -2293,9 +2412,9 @@
       "id": "skybris-ch-f49ede766cfc",
       "slug": "responsabile-key-account-management-skybris-gmbh-baden",
       "slugByLocale": {
+        "de": "head-of-key-account-management-skybris-gmbh-baden",
         "it": "responsabile-key-account-management-skybris-gmbh-baden",
         "en": "head-of-key-account-management-baden-aargau-skybris-ch-ch",
-        "de": "head-of-key-account-management-baden-aargau-skybris-ch-ch",
         "fr": "responsable-key-account-management-skybris-gmbh-baden"
       },
       "company": "skybris gmbh",
@@ -2341,18 +2460,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-30T22:17:21.496Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "head-of-key-account-management-baden-aargau-skybris-ch-ch"
-        ],
-        "fr": [
-          "head-of-key-account-management-baden-aargau-skybris-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "head-of-key-account-management-baden-aargau-skybris-ch-ch"
-      ],
       "salaryMin": 83500,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -2368,7 +2475,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:29:15.279Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:17:21.496Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-key-account-management-baden-aargau-skybris-ch-ch"
+        ],
+        "fr": [
+          "head-of-key-account-management-baden-aargau-skybris-ch-ch"
+        ],
+        "de": [
+          "head-of-key-account-management-baden-aargau-skybris-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-key-account-management-baden-aargau-skybris-ch-ch"
+      ]
     },
     {
       "id": "skybris-ch-e6879fcb3128",

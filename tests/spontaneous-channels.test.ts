@@ -523,6 +523,78 @@ describe('file compatto', () => {
   });
 });
 
+describe('canale che apre un elenco (`listing`)', () => {
+  const url = 'https://jobs.clinica-esempio.example/elenco?vista=spontanee';
+  const run = (dir: string, entry: Record<string, unknown>, now: Date) => {
+    const buffer = createSightingBuffer();
+    expect(recordSpontaneousChannel(sighting(entry), { buffer })).toBe(true);
+    return flushSpontaneousChannels('clinica-esempio', { dir, now, buffer });
+  };
+  let root: string;
+  let dir: string;
+  const saved = () => JSON.parse(fs.readFileSync(path.join(dir, 'clinica-esempio.json'), 'utf8')).channels[0];
+  beforeEach(() => { root = tmpRoot(); dir = spontaneousChannelsDir(root); });
+  afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
+
+  it('il segno resta dopo la verifica, un altro giro del crawler e la ripubblicazione', async () => {
+    run(dir, { url, listing: true }, NOW);
+    const page = '<h1>Candidature spontanee</h1><a href="/voce/1">Cuoco</a>';
+    const script = () => runVerifyScript([], { root, fetchImpl: async () => htmlResponse(200, page, url), sleep: async () => {} });
+    await script();
+    const published = () => JSON.parse(fs.readFileSync(path.join(root, 'data', 'spontaneous-channels.json'), 'utf8')).channels[0];
+    expect(published()).toMatchObject({ url, status: 'active', listing: true });
+    run(dir, { url }, daysAfter(NOW.toISOString(), 8));
+    expect(saved()).toMatchObject({ status: 'active', listing: true });
+    await script();
+    expect(published()).toMatchObject({ url, listing: true });
+  });
+
+  it('senza il segno il dato resta quello di prima in ogni file', async () => {
+    run(dir, {}, NOW);
+    await runVerifyScript([], { root, fetchImpl: async () => htmlResponse(200, '<h1>Candidatura spontanea</h1>', sighting().url), sleep: async () => {} });
+    expect(saved()).not.toHaveProperty('listing');
+    expect(fs.readFileSync(path.join(root, 'data', 'spontaneous-channels.json'), 'utf8')).not.toContain('listing');
+  });
+
+  it('il segno segue il link: si aggiunge allo stesso link, non a un altro, e cade se il link cambia', () => {
+    run(dir, { url }, NOW);
+    expect(run(dir, { url, listing: true }, NOW)).toMatchObject({ written: true });
+    expect(saved().listing).toBe(true);
+    const file = path.join(dir, 'clinica-esempio.json');
+    const stored = JSON.parse(fs.readFileSync(file, 'utf8'));
+    stored.channels[0].status = CHANNEL_STATUS.INACTIVE;
+    fs.writeFileSync(file, JSON.stringify(stored));
+    run(dir, {}, NOW);
+    expect(saved()).toMatchObject({ url: sighting().url, status: 'pending' });
+    expect(saved()).not.toHaveProperty('listing');
+    run(dir, { url, listing: true }, NOW);
+    expect(saved()).not.toHaveProperty('listing');
+  });
+
+  it('una riga chiusa non spegne l\'elenco; per un modulo solo resta una prova negativa', async () => {
+    const fetchImpl = async () => htmlResponse(200, '<h1>Candidature spontanee</h1><li>Cuoco: posizione chiusa</li><li>Infermiere</li>', url);
+    expect(await verifyChannelUrl(url, { fetchImpl, listing: true })).toMatchObject({ outcome: 'ok' });
+    expect(await verifyChannelUrl(url, { fetchImpl })).toMatchObject({ outcome: 'failed', reason: 'offer-closed' });
+  });
+
+  it.each([
+    ['404', 404, '', url, 'failed'],
+    ['redirect alla home', 200, '<h1>Benvenuti</h1>', 'https://jobs.clinica-esempio.example/', 'failed'],
+    ['elenco che non nomina la candidatura spontanea', 200, '<table><tr><td>Cuoco</td></tr></table>', url, 'inconclusive'],
+  ])('%s: per un elenco vale la regola di tutti', async (_name, status, body, finalUrl, outcome) => {
+    const fetchImpl = async () => htmlResponse(status, body, finalUrl);
+    expect((await verifyChannelUrl(url, { fetchImpl, listing: true })).outcome).toBe(outcome);
+    expect((await verifyChannelUrl(url, { fetchImpl })).outcome).toBe(outcome);
+  });
+
+  it('un elenco Umantis vero, letto dal crawler nella notte, diventa pubblico', async () => {
+    run(dir, { url, listing: true }, new Date());
+    const body = fs.readFileSync(path.resolve('tests/fixtures/umantis-bethesda-listing-p1.html'), 'utf8');
+    await runVerifyScript([], { root, fetchImpl: async () => htmlResponse(200, body, url), sleep: async () => {} });
+    expect(saved()).toMatchObject({ status: 'active', evidence: 'feed', listing: true });
+  });
+});
+
 describe('i crawler: la voce spontanea va al canale e non fra i posti', () => {
   beforeEach(() => resetSpontaneousSightings());
   afterEach(() => {

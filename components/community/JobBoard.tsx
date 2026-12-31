@@ -271,6 +271,7 @@ import { suggestSimilarTerms } from '@/services/search/fuzzySearchSuggestions';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { useJobReadingIntent } from '@/hooks/useJobReadingIntent';
 import { useSelectedJobChurnProbe } from '@/hooks/useSelectedJobChurnProbe';
+import { stableListUpdate, withJobDetail } from '@/services/jobListUpdates';
 import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt } from '@/services/jobAlertPromptPolicy';
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
@@ -4852,24 +4853,24 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // resolve this (and any other) cross-canton bridge job deterministically,
  // independent of whether the canton-scoped `jobs` array retains the merge.
  if (!cancelled && all.length > 0) {
- setUnscopedJobs((prev) => prev.length > 0
+ setUnscopedJobs(stableListUpdate<JobListing>((prev) => prev.length > 0
  ? prev
- : dedupeJobsForListing(all.map((job: unknown) => normalizeIncomingJob(job))));
+ : dedupeJobsForListing(all.map((job: unknown) => normalizeIncomingJob(job)))));
  }
  } catch {
  // Slim-index fetch failure — leave extra empty, fall through.
  }
  }
  if (cancelled || !Array.isArray(extra) || extra.length === 0) return;
- setJobs((prev) => {
+ setJobs(stableListUpdate<JobListing>((prev) => {
  const seen = new Set(prev.map((j) => j.id));
  const merged = [...prev];
  for (const j of extra) {
  const candidate = j as { id?: string };
  if (candidate.id && !seen.has(candidate.id)) merged.push(j as unknown as JobListing);
  }
- return merged;
- });
+ return merged.length > prev.length ? merged : prev;
+ }));
  } catch {
  // Silently ignore — JobOrphanView is the acceptable fallback.
  } finally {
@@ -4893,9 +4894,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // resolution instead of leaving the body empty. See fetchJobDetailResilient.
  fetchJobDetailResilient(selectedJobId, selectedJobSlug).then((detail) => {
  if (Object.keys(detail).length === 0) return;
- const merge = (prev: JobListing[]) => (prev.some((j) => j.id === selectedJobId)
- ? prev.map((j) => (j.id === selectedJobId ? { ...j, ...detail } : j))
- : prev);
+ // Applied again at every render while the catalogue transition is pending.
+ const merge = stableListUpdate<JobListing>((prev) => withJobDetail(prev, selectedJobId, detail));
  setJobs(merge);
  setUnscopedJobs(merge);
  }).catch(() => {
@@ -9331,16 +9331,23 @@ const JobBoard: React.FC<JobBoardProps> = ({
   checkoutId: string;
   widgetResetKey: number;
   directPayment?: boolean;
+  noPaymentAttempt?: boolean;
  }) => {
   if (!activeSumUpPayment || !isCurrentAssistedCardWidget(widgetContext)) return;
   if (type === 'invalid' && (sumUpSheetCheckout || boardSingleScreen)) setSumUpPaymentBusy(false);
   if (type === 'invalid') {
-   clearSumUpPaymentResponseTimeout();
-   sumUpPaymentRecoveryRequestRef.current += 1;
-   // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
-   // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
-   sumUpPaymentSubmissionLockRef.current = true;
-   updateSumUpPaymentRecoveryStatus('pending');
+   // Nothing ever left the form (a wallet sheet closed, no method chosen) and the order is not locked: there
+   // is no outcome to check, the candidate pays again at once.
+   const localValidation = widgetContext?.noPaymentAttempt === true
+    && !sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current === 'idle';
+   if (!localValidation) {
+    clearSumUpPaymentResponseTimeout();
+    sumUpPaymentRecoveryRequestRef.current += 1;
+    // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
+    // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
+    sumUpPaymentSubmissionLockRef.current = true;
+    updateSumUpPaymentRecoveryStatus('pending');
+   }
    setSumUpPaymentBusy(false);
 
    const responseReason = getAssistedApplicationSumUpResponseReason(body);
@@ -10179,23 +10186,22 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // services/jobNetEstimate.ts (issue #4307). Never reimplement the
  // tax/contribution math here.
  const [salaryEstimates, setSalaryEstimates] = useState<JobNetEstimate | null>(null);
- useEffect(() => {
- if (!selectedJob) { setSalaryEstimates(null); return; }
  // EUR-denominated postings aren't a CHF net estimate — hide the widget
  // rather than mislabel a currency mismatch.
- if (selectedJob.currency === 'EUR') { setSalaryEstimates(null); return; }
- const minRaw = Number(selectedJob.salaryMin) || Number(selectedJob.baseSalary?.value?.minValue);
- const maxRaw = Number(selectedJob.salaryMax) || Number(selectedJob.baseSalary?.value?.maxValue);
+ const estimableJob = selectedJob?.currency === 'EUR' ? null : selectedJob;
+ const estimateMin = Number(estimableJob?.salaryMin) || Number(estimableJob?.baseSalary?.value?.minValue) || 0;
+ const estimateMax = Number(estimableJob?.salaryMax) || Number(estimableJob?.baseSalary?.value?.maxValue) || 0;
+ // Keyed by the figures, not by the ad: its object is replaced whenever the
+ // list is, and each run saves a new estimate.
+ useEffect(() => {
  // Without a salary there is nothing to estimate: do not fetch the tax tables.
- if (!(minRaw > 0)) { setSalaryEstimates(null); return; }
+ if (!(estimateMin > 0)) { setSalaryEstimates(null); return; }
  let cancelled = false;
  import('@/services/jobNetEstimate').then(({ estimateJobNetSalary }) => {
- if (cancelled) return;
- const estimate = estimateJobNetSalary(minRaw, maxRaw);
- setSalaryEstimates(estimate);
- }).catch(() => setSalaryEstimates(null));
+ if (!cancelled) setSalaryEstimates(estimateJobNetSalary(estimateMin, estimateMax));
+ }).catch(() => { if (!cancelled) setSalaryEstimates(null); });
  return () => { cancelled = true; };
- }, [selectedJob]);
+ }, [estimateMin, estimateMax]);
 
  const fmtNet = (v: number) => `CHF ${v.toLocaleString('de-CH')}`;
 

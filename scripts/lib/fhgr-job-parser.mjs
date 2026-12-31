@@ -28,6 +28,7 @@
  */
 import { extractJsonLd } from './prospector/extract.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -210,7 +211,7 @@ function extractPensum(title = '') {
  *   - 1152496: Abteilung/Institut (department)
  *   - 1152498: Snippet (teaser text)
  */
-export function parseFhgrListingPage(html = '') {
+export function parseFhgrListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
 
@@ -235,7 +236,10 @@ export function parseFhgrListingPage(html = '') {
     if (!title || title.length < 3) continue;
 
     // Skip initiative/spontaneous application placeholders
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) {
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Description/1` });
+      continue;
+    }
 
     // Extract other fields using element class IDs
     const artRaw = extractSpanText(rowHtml, '1152491');
@@ -387,7 +391,12 @@ export async function fetchAllFhgrJobs() {
 
   // Step 1: Fetch and parse listing page
   const listingHtml = await fetchPage(LISTING_URL);
-  const listings = parseFhgrListingPage(listingHtml);
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: FHGR_COMPANY_NAME, companyKey: FHGR_KEY, title, url,
+    canton: 'GR', location: 'Chur', sourceCrawler: FHGR_KEY,
+  });
+  const listings = parseFhgrListingPage(listingHtml, { onSpontaneous });
 
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings found on the page.');

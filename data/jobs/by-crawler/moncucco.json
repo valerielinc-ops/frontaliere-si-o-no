@@ -100,7 +100,7 @@
       "slug": "medici-di-pronto-soccorso-interessati-a-completare-la-formazione-in-medicina-d-emergenza-e",
       "slugByLocale": {
         "it": "medici-di-pronto-soccorso-interessati-a-completare-la-formazione-in-medicina-d-emergenza-e",
-        "en": "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero",
+        "en": "emergency-department-physicians-interested-in-completing-training-in-in-hospital-emergency-and-urgent-care-medicine",
         "de": "notaufnahmearzte-die-daran-interessiert-sind-die-weiterbildung-in-innerklinischer-notfall-und-akutmedizin-abzuschlie-en",
         "fr": "medecins-de-premiers-secours-interesses-a-suivre-une-formation-en-medecine-d-urgence-et-en-urgence-intra-ospedie-gruppo"
       },
@@ -142,14 +142,6 @@
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
       "crawledAt": "2026-12-31T11:00:02.701Z",
-      "previousSlugs": [
-        "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo"
-        ]
-      },
       "firstSeenAt": "2026-10-19T21:14:20.071Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -179,7 +171,19 @@
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-30T11:00:02.701Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "de": [
+          "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo"
+        ],
+        "en": [
+          "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero"
+        ]
+      },
+      "previousSlugs": [
+        "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo",
+        "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero"
+      ]
     }
   ]
 }

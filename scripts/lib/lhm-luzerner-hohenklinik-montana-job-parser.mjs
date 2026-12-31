@@ -25,6 +25,7 @@ import { extractJobPostingsLd } from './jsonld-jobposting.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { slugify, stripScriptsAndStyles } from './crawler-template.mjs';
 import {
   fetchHtml,
@@ -44,7 +45,8 @@ export const LHM_COMPANY_DOMAIN = 'lhm.ch';
 
 const LISTING_URL = 'https://www.lhm.ch/de/allgemein/jobs';
 const DETAIL_DELAY_MS = 250;
-const EXCLUDED_SLUGS = new Set(['jobs-neu', 'spontanbewerbung', '']);
+const SPONTANEOUS_SLUG = 'spontanbewerbung';
+const EXCLUDED_SLUGS = new Set(['jobs-neu', SPONTANEOUS_SLUG, '']);
 
 export function isLhmJob(job) {
   const url = String(job?.url || '').toLowerCase();
@@ -61,7 +63,7 @@ export function isTrustedDomain(rawUrl = '') {
   }
 }
 
-export function parseListing(html) {
+export function parseListing(html, { onSpontaneous } = {}) {
   const out = [];
   const seen = new Set();
   const re = /href="(https?:\/\/(?:www\.)?lhm\.ch\/de\/allgemein\/jobs\/([a-z0-9][a-z0-9-]*?))"/gi;
@@ -69,9 +71,10 @@ export function parseListing(html) {
   while ((m = re.exec(html))) {
     const url = m[1];
     const slug = (m[2] || '').toLowerCase();
-    if (!slug || EXCLUDED_SLUGS.has(slug)) continue;
     if (seen.has(url)) continue;
+    if (slug === SPONTANEOUS_SLUG) onSpontaneous?.({ title: 'Spontanbewerbung', url });
     seen.add(url);
+    if (!slug || EXCLUDED_SLUGS.has(slug)) continue;
     out.push({ url, slug });
   }
   return out;
@@ -171,7 +174,13 @@ export async function fetchAllLhmJobs() {
     throw err;
   }
 
-  const rows = parseListing(listingHtml);
+  const rows = parseListing(listingHtml, {
+    // Dropped from the vacancies as before; kept apart as the employer's own channel.
+    onSpontaneous: ({ title, url }) => recordSpontaneousChannel({
+      company: LHM_COMPANY_NAME, companyKey: LHM_KEY, title, url,
+      canton: 'VS', location: 'Crans-Montana', sourceCrawler: LHM_KEY,
+    }),
+  });
   console.log(`  ✓ ${rows.length} job links discovered`);
   if (!rows.length) return [];
 

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kanton-luzern",
-  "assembledAt": "2026-12-30T22:52:45.473Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T11:10:21.127Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "kanton-luzern-6203",
@@ -19,7 +19,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:29.000Z",
+      "crawledAt": "2026-12-31T11:10:08.168Z",
       "title": "System Engineer on-Premises Plattform (a)",
       "titleByLocale": {
         "it": "System Ingegnere on-Premises Plattform (a)",
@@ -75,7 +75,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:52:29.000Z",
+      "validThrough": "2027-01-30T11:10:08.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -94,7 +94,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:27.507Z",
+      "crawledAt": "2026-12-31T11:10:06.672Z",
       "title": "Prorektor/in Kantonsschule Beromünster (a)",
       "titleByLocale": {
         "it": "Vice-Rettore della Scuola Cantonale di Beromünster (a)",
@@ -163,7 +163,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:52:27.507Z",
+      "validThrough": "2027-02-25T11:10:06.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -253,7 +253,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T22:52:26.010Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T11:10:08.184Z"
     },
     {
       "id": "kanton-luzern-6527",
@@ -342,7 +344,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T22:52:24.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T11:10:08.184Z"
     },
     {
       "id": "kanton-luzern-6332",
@@ -360,7 +364,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:23.001Z",
+      "crawledAt": "2026-12-31T11:10:05.172Z",
       "title": "Betreuer/in Wohngruppe MNA (mineurs non-accompagnés) (a)",
       "titleByLocale": {
         "it": "Assistente MNA (minori non accompagnati) (a)",
@@ -427,7 +431,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:52:23.001Z",
+      "validThrough": "2027-03-01T11:10:05.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -517,103 +521,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:52:21.502Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-luzern-6390",
-      "externalId": "6390",
-      "slug": "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7",
-      "slugByLocale": {
-        "it": "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7",
-        "en": "head-of-housekeeping-services-a-kanton-luzern-hohenrain-9215cef7",
-        "de": "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
-        "fr": "chef-du-service-menager-et-services-a-kanton-luzern-hohenrain-9215cef7"
-      },
-      "slugDisambiguator": "9215cef7",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:19.998Z",
-      "title": "Leiter/in Hauswirtschaft & Services (a)",
-      "titleByLocale": {
-        "it": "Capo del Dipartimento di Pulizie e Servizi (a)",
-        "en": "Head of Housekeeping & Services (a)",
-        "de": "Leiter/in Hauswirtschaft & Services (a)",
-        "fr": "Chef du service ménager et services (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Heilpädagogische Zentrum Hohenrain ist ein Kompetenzzentrum für die Schulung, Förderung und Betreuung von rund 200 Kindern und Jugendlichen in den Bereichen kognitive Entwicklung und Sprachentwicklung in Unterricht, Sozialpädagogik und Therapie von der Basisstufe bis zum Alter von 18 Jahren. Rund 300 Mitarbeitende aus unterschiedlichen Berufen in den Bereichen Unterricht, Sozialpädagogik, Therapie, Betreuung, Hauswirtschaft, Technischer Dienst und Verwaltung leisten dazu ihren Beitrag.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nLeiter/in Hauswirtschaft & Services (a)\n\n80% - 100% | Hohenrain | per 01.05.2027 oder nach Vereinbarung\n\nDu hältst gerne viele Fäden in der Hand, organisierst mit Weitsicht und führst Mitarbeitende mit Freude? Bei uns verantwortest du die Bereiche Küche, Reinigung, Wäscherei und Hausdienst und sorgst dafür, dass im Hintergrund alles rundläuft. Damit leistest du einen wichtigen Beitrag zum Wohlbefinden der Kinder, Jugendlichen und Mitarbeitenden am Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nDeine Aufgaben\n\n• Du übernimmst die fachliche, personelle, finanzielle und organisatorische Gesamtverantwortung für den Fachbereich Hauswirtschaft.\n\n• Du entwickelst die Abläufe in der Küche, Reinigung, Wäscherei und Hausdienst weiter und arbeitest dabei eng mit den anderen Bereichen des HPZH zusammen.\n\n• Du planst und koordinierst die hauswirtschaftlichen Leistungen für interne Anlässe.\n\n• Du führst, begleitest und förderst deine Mitarbeitenden im Arbeitsalltag – zu deinem Team gehören auch zehn geschützte integrative Arbeitsplätze.\n\n• Bei der Budgeterstellung wirkst du aktiv mit, kontrollierst die Ausgaben, bewirtschaftest das Inventar und sorgst für einen bedarfsgerechten Einsatz der Ressourcen.\n\n• Zudem stellst du sicher, dass die Hygienerichtlinien, das Lebensmittelgesetz sowie die EKAS-Vorgaben zu Arbeitssicherheit und Gesundheitsschutz jederzeit eingehalten werden.\n\nDein Profil\n\n• Du hast einen Abschluss als dipl. Leiter/in Hotellerie-Hauswirtschaft HFP oder eine vergleichbare Ausbildung auf diesem Niveau.\n\n• In deiner bisherigen Laufbahn hast du mehrere Jahre Praxis- und Führungserfahrung in der Hauswirtschaft gesammelt, idealerweise in der Gemeinschaftsgastronomie oder im öffentlichen Umfeld.\n\n• Ob mit deinem Team, mit externen Partnern wie der IV oder mit unseren Schülerinnen und Schülern: Du kommunizierst klar, wertschätzend und auf Augenhöhe.\n\n• Eine selbstständige, präzise Arbeitsweise zeichnet dich ebenso aus wie ein ausgeprägtes Dienstleistungsbewusstsein.\n\n• Du bringst Einfühlungsvermögen und Verständnis für die besonderen Anforderungen eines heilpädagogischen Umfelds mit.\n\nBildungs- und Kulturdepartement\n Heilpädagogisches Zentrum Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nL'Hohenrain Healing Education Center è un centro di competenza per la formazione, la promozione e la cura di circa 200 bambini e adolescenti nei settori dello sviluppo cognitivo e dello sviluppo linguistico nell'insegnamento, nell'educazione sociale e nella terapia dal livello di base fino all'età di 18 anni. Circa 300 dipendenti di diverse professioni nel campo dell'insegnamento, della pedagogia sociale, della terapia, della cura, della pulizia, del servizio tecnico e dell'amministrazione danno il loro contributo.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nCapo della Casa e dei Servizi (a)\n\n80% - 100% | Hohenrain | a partire dal 01.05.2027 o da accordo\n\nTi piace tenere molte corde in mano, organizzare con la vista e guidare i dipendenti con gioia? Con noi, si è responsabili per le aree di cucina, pulizia, lavanderia e lavoro domestico e garantire che tutto funziona senza intoppi in background. In questo modo, apportate un contributo importante al benessere dei bambini, degli adolescenti e dei dipendenti dell'Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nI tuoi compiti\n\n• Si assume la responsabilità generale professionale, umana, finanziaria e organizzativa per il dipartimento di pulizia.\n\n• Continuerai a sviluppare i processi in cucina, pulizia, lavanderia e servizio domestico e lavorerai a stretto contatto con le altre aree della HPZH.\n\n• Si pianifica e coordina i servizi domestici per eventi interni.\n\n• Guida, accompagna e promuove i tuoi dipendenti nel lavoro quotidiano: il tuo team include anche dieci posti di lavoro integrativi protetti.\n\n• Quando si crea un bilancio, si partecipa attivamente, controllare le spese, gestire l'inventario e garantire un uso basato sulle necessità delle risorse.\n\n• Inoltre, assicurarsi che le linee guida per l'igiene, la legge alimentare e i requisiti EKAS per la sicurezza e la protezione della salute sul lavoro siano rispettati in ogni momento.\n\nIl tuo profilo\n\n• Hai una laurea in dipl. Capo dell'industria alberghiera HFP o una formazione comparabile a questo livello.\n\n• Nella tua carriera finora, hai maturato diversi anni di esperienza pratica e manageriale nella pulizia, idealmente nella gastronomia comunitaria o nell'ambiente pubblico.\n\n• Sia con il vostro team, con partner esterni come la IV o con i nostri studenti: Si comunica chiaramente, con apprezzamento e a livello degli occhi.\n\n• Un metodo di lavoro indipendente e preciso ti distingue così come una spiccata consapevolezza del servizio.\n\n• Porti empatia e comprensione per i requisiti speciali di un ambiente pedagogico curativo.\n\nDipartimento di Educazione e Cultura\nHealing Education Centre Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Hohenrain Healing Education Center is a competence center for the training, promotion and care of around 200 children and adolescents in the areas of cognitive development and language development in teaching, social education and therapy from the basic level up to the age of 18. Around 300 employees from different professions in the fields of teaching, social pedagogy, therapy, care, housekeeping, technical service and administration make their contribution.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nHead of Housekeeping & Services (a)\n\n80% - 100% | Hohenrain | as of 01.05.2027 or by agreement\n\nYou like to hold many strings in your hand, organize with foresight and lead employees with joy? With us, you are responsible for the areas of kitchen, cleaning, laundry and housework and ensure that everything runs smoothly in the background. In this way, you make an important contribution to the well-being of children, adolescents and employees at the Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nYour tasks\n\n• You assume the professional, human, financial and organizational overall responsibility for the department of housekeeping.\n\n• You will continue to develop the processes in the kitchen, cleaning, laundry and domestic service and work closely with the other areas of the HPZH.\n\n• You plan and coordinate the domestic services for internal events.\n\n• You lead, accompany and promote your employees in everyday work – your team also includes ten protected integrative workplaces.\n\n• When creating a budget, you actively participate, control the expenses, manage the inventory and ensure a need-based use of resources.\n\n• In addition, you make sure that the hygiene guidelines, the food law and the EKAS requirements for occupational safety and health protection are adhered to at all times.\n\nYour profile\n\n• You have a degree as a dipl. Head of hotel industry HFP or a comparable education at this level.\n\n• In your career so far, you have gained several years of practical and managerial experience in housekeeping, ideally in the community gastronomy or in the public environment.\n\n• Whether with your team, with external partners such as the IV or with our students: You communicate clearly, appreciatively and at eye level.\n\n• An independent, precise working method distinguishes you as well as a pronounced service awareness.\n\n• You bring empathy and understanding for the special requirements of a healing pedagogical environment.\n\nDepartment of Education and Culture\nHealing Education Centre Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Heilpädagogische Zentrum Hohenrain ist ein Kompetenzzentrum für die Schulung, Förderung und Betreuung von rund 200 Kindern und Jugendlichen in den Bereichen kognitive Entwicklung und Sprachentwicklung in Unterricht, Sozialpädagogik und Therapie von der Basisstufe bis zum Alter von 18 Jahren. Rund 300 Mitarbeitende aus unterschiedlichen Berufen in den Bereichen Unterricht, Sozialpädagogik, Therapie, Betreuung, Hauswirtschaft, Technischer Dienst und Verwaltung leisten dazu ihren Beitrag.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nLeiter/in Hauswirtschaft & Services (a)\n\n80% - 100% | Hohenrain | per 01.05.2027 oder nach Vereinbarung\n\nDu hältst gerne viele Fäden in der Hand, organisierst mit Weitsicht und führst Mitarbeitende mit Freude? Bei uns verantwortest du die Bereiche Küche, Reinigung, Wäscherei und Hausdienst und sorgst dafür, dass im Hintergrund alles rundläuft. Damit leistest du einen wichtigen Beitrag zum Wohlbefinden der Kinder, Jugendlichen und Mitarbeitenden am Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nDeine Aufgaben\n\n• Du übernimmst die fachliche, personelle, finanzielle und organisatorische Gesamtverantwortung für den Fachbereich Hauswirtschaft.\n\n• Du entwickelst die Abläufe in der Küche, Reinigung, Wäscherei und Hausdienst weiter und arbeitest dabei eng mit den anderen Bereichen des HPZH zusammen.\n\n• Du planst und koordinierst die hauswirtschaftlichen Leistungen für interne Anlässe.\n\n• Du führst, begleitest und förderst deine Mitarbeitenden im Arbeitsalltag – zu deinem Team gehören auch zehn geschützte integrative Arbeitsplätze.\n\n• Bei der Budgeterstellung wirkst du aktiv mit, kontrollierst die Ausgaben, bewirtschaftest das Inventar und sorgst für einen bedarfsgerechten Einsatz der Ressourcen.\n\n• Zudem stellst du sicher, dass die Hygienerichtlinien, das Lebensmittelgesetz sowie die EKAS-Vorgaben zu Arbeitssicherheit und Gesundheitsschutz jederzeit eingehalten werden.\n\nDein Profil\n\n• Du hast einen Abschluss als dipl. Leiter/in Hotellerie-Hauswirtschaft HFP oder eine vergleichbare Ausbildung auf diesem Niveau.\n\n• In deiner bisherigen Laufbahn hast du mehrere Jahre Praxis- und Führungserfahrung in der Hauswirtschaft gesammelt, idealerweise in der Gemeinschaftsgastronomie oder im öffentlichen Umfeld.\n\n• Ob mit deinem Team, mit externen Partnern wie der IV oder mit unseren Schülerinnen und Schülern: Du kommunizierst klar, wertschätzend und auf Augenhöhe.\n\n• Eine selbstständige, präzise Arbeitsweise zeichnet dich ebenso aus wie ein ausgeprägtes Dienstleistungsbewusstsein.\n\n• Du bringst Einfühlungsvermögen und Verständnis für die besonderen Anforderungen eines heilpädagogischen Umfelds mit.\n\nBildungs- und Kulturdepartement\nHeilpädagogisches Zentrum Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe Hohenrain Healing Education Center est un centre de compétences pour la formation, la promotion et la prise en charge d'environ 200 enfants et adolescents dans les domaines du développement cognitif et du développement linguistique dans l'enseignement, l'éducation sociale et la thérapie de base jusqu'à l'âge de 18 ans. Environ 300 employés de différentes professions dans les domaines de l'enseignement, de la pédagogie sociale, de la thérapie, des soins, de l'entretien ménager, du service technique et de l'administration apportent leur contribution.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nChef du ménage et des services (a)\n\n80 % - 100 % de Hohenrain au 01.05.2027 ou par accord\n\nVous aimez tenir beaucoup de cordes dans votre main, organiser avec prévoyance et diriger les employés avec joie? Avec nous, vous êtes responsable des domaines de la cuisine, du nettoyage, de la buanderie et des travaux ménagers et vous assurez que tout fonctionne en douceur en arrière-plan. De cette façon, vous contribuez grandement au bien-être des enfants, des adolescents et des employés du Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nVos tâches\n\n• Vous assumez la responsabilité professionnelle, humaine, financière et organisationnelle globale du service d'entretien ménager.\n\n• Vous continuerez à développer les processus dans la cuisine, le nettoyage, la buanderie et le service domestique et travaillerez en étroite collaboration avec les autres secteurs de la HPZH.\n\n• Vous planifiez et coordonnez les services domestiques pour les événements internes.\n\n• Vous dirigez, accompagnez et promeutz vos employés dans le travail quotidien – votre équipe comprend également dix lieux de travail intégratifs protégés.\n\n• Lors de la création d'un budget, vous participez activement, contrôlez les dépenses, gérez l'inventaire et assurez une utilisation des ressources en fonction des besoins.\n\n• En outre, vous veillez à ce que les lignes directrices en matière d'hygiène, la législation alimentaire et les exigences EKAS en matière de sécurité et de protection de la santé au travail soient respectées en tout temps.\n\nVotre profil\n\n• Vous avez un diplôme de dipl. Chef de l'industrie hôtelière HFP ou un enseignement comparable à ce niveau.\n\n• Dans votre carrière jusqu'à présent, vous avez acquis plusieurs années d'expérience pratique et managériale en ménagère, idéalement dans la gastronomie communautaire ou dans l'environnement public.\n\n• Que ce soit avec votre équipe, avec des partenaires externes comme la IV ou avec nos étudiants: Vous communiquez clairement, avec reconnaissance et au niveau des yeux.\n\n• Une méthode de travail indépendante et précise vous distingue ainsi qu'une conscience de service prononcée.\n\n• Vous apportez empathie et compréhension pour les exigences particulières d'un environnement pédagogique de guérison.\n\nMinistère de l ' éducation et de la culture\nCentre d'éducation à la guérison Hohenrain\n\nhttps://hpz-hohenrain.lu.ch"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6390/pub/1",
-      "applyUrl": "https://apply.refline.ch/891537/6390/pub/1",
-      "location": "Hohenrain",
-      "canton": "LU",
-      "addressLocality": "Hohenrain",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6276",
-      "streetAddress": "Dorfstrasse 19",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "senior",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
-        "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
-          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain"
-        ],
-        "en": [
-          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
-          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
-        ],
-        "de": [
-          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain"
-        ],
-        "fr": [
-          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
-          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:45.701Z",
-      "salaryMin": 104500,
-      "salaryMax": 168500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 168500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:52:19.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T11:10:08.184Z"
     },
     {
       "id": "kanton-luzern-6549",
@@ -631,7 +541,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:18.498Z",
+      "crawledAt": "2026-12-31T11:10:03.669Z",
       "title": "Gerichtsschreiber/in (a)",
       "titleByLocale": {
         "it": "Cancelliere del tribunale (a)",
@@ -700,7 +610,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:52:18.498Z",
+      "validThrough": "2027-03-02T11:10:03.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -719,7 +629,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:17.000Z",
+      "crawledAt": "2026-12-31T11:10:02.187Z",
       "title": "Sozialpädagogin / Sozialpädagoge (a)",
       "titleByLocale": {
         "it": "Pedagoga sociale (a)",
@@ -788,7 +698,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:52:17.000Z",
+      "validThrough": "2027-03-02T11:10:02.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -807,7 +717,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:15.508Z",
+      "crawledAt": "2026-12-31T11:10:01.632Z",
       "title": "Spezialist/in Finanzen (a)",
       "titleByLocale": {
         "it": "Specialista Finanziario (a)",
@@ -877,7 +787,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:52:15.508Z",
+      "validThrough": "2027-03-02T11:10:01.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -896,7 +806,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:13.998Z",
+      "crawledAt": "2026-12-31T11:09:59.167Z",
       "title": "Projektleiter/in Wasserbau und Naturgefahren (a)",
       "titleByLocale": {
         "it": "Project Manager Ingegneria Idraulica e Rischi Naturali (a)",
@@ -972,7 +882,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:52:13.998Z",
+      "validThrough": "2027-03-03T11:09:59.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -991,7 +901,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:12.502Z",
+      "crawledAt": "2026-12-31T11:09:57.670Z",
       "title": "Geschäftsführer/in Dienststelle Asyl- und Flüchtlingswesen (a)",
       "titleByLocale": {
         "it": "Direttore Generale dell'Ufficio per i Servizi per l'Asilo e i Rifugiati (a)",
@@ -1068,7 +978,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:52:12.502Z",
+      "validThrough": "2027-03-04T11:09:57.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1087,7 +997,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:11.397Z",
+      "crawledAt": "2026-12-31T11:09:56.168Z",
       "title": "Chemielaborant/in Analytik und Koordination (a)",
       "titleByLocale": {
         "it": "Analisi e coordinamento del tecnico di laboratorio chimico (a)",
@@ -1164,7 +1074,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:52:11.397Z",
+      "validThrough": "2027-03-07T11:09:56.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1183,7 +1093,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:09.500Z",
+      "crawledAt": "2026-12-31T11:09:54.668Z",
       "title": "Forstwart/in EFZ (a)",
       "titleByLocale": {
         "it": "Forester EFZ (a)",
@@ -1246,7 +1156,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:52:09.500Z",
+      "validThrough": "2027-03-07T11:09:54.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1265,7 +1175,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:07.999Z",
+      "crawledAt": "2026-12-31T11:09:53.171Z",
       "title": "Klassenassistent/in Sonderschulung - Zyklus 3 (a)",
       "titleByLocale": {
         "it": "Addestramento Speciale per Assistenti di Classe - Ciclo 3 (a)",
@@ -1334,7 +1244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:52:07.999Z",
+      "validThrough": "2027-03-07T11:09:53.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1263,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:06.500Z",
+      "crawledAt": "2026-12-31T11:09:51.668Z",
       "title": "Koch/Köchin Justizvollzug mit agogischen Aufgaben (a)",
       "titleByLocale": {
         "it": "Cuoca donna nei Servizi Penitenzionali con Compiti Agogici (a)",
@@ -1423,7 +1333,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:52:06.500Z",
+      "validThrough": "2027-03-07T11:09:51.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1442,7 +1352,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:04.998Z",
+      "crawledAt": "2026-12-31T11:09:51.375Z",
       "title": "Kommissionssekretär/in Justiz und Sicherheit (a)",
       "titleByLocale": {
         "it": "Segretario della Commissione Giustizia e Sicurezza (a)",
@@ -1519,7 +1429,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:52:04.998Z",
+      "validThrough": "2027-03-07T11:09:51.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1538,7 +1448,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:03.500Z",
+      "crawledAt": "2026-12-31T11:09:48.668Z",
       "title": "Sozialpädagogin / Sozialpädagoge oder Fachperson Betreuung Wohngruppe Erwachsene (a)",
       "titleByLocale": {
         "it": "Pedagogia sociale o specialista in assistenza residenziale per adulti (a)",
@@ -1615,7 +1525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:52:03.500Z",
+      "validThrough": "2027-03-07T11:09:48.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1634,7 +1544,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:01.998Z",
+      "crawledAt": "2026-12-31T11:09:47.168Z",
       "title": "Mitarbeiter Aufsicht & Betreuung – Justizvollzug",
       "titleByLocale": {
         "it": "Supervisione e Supporto del Personale – Struttura Penitenziaria",
@@ -1711,7 +1621,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:52:01.998Z",
+      "validThrough": "2027-03-09T11:09:47.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1730,7 +1640,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:01.377Z",
+      "crawledAt": "2026-12-31T11:09:45.669Z",
       "title": "Fachperson Ernährung - Fourchette verte Ama terra (a)",
       "titleByLocale": {
         "it": "Specialista di nutrizione - Fourchette verte Ama terra (a)",
@@ -1800,7 +1710,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:52:01.377Z",
+      "validThrough": "2027-03-10T11:09:45.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1819,7 +1729,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:58.998Z",
+      "crawledAt": "2026-12-31T11:09:44.168Z",
       "title": "Pflegefachperson HF im Justizvollzug (a)",
       "titleByLocale": {
         "it": "Infermiera in prigione (a)",
@@ -1888,7 +1798,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:51:58.998Z",
+      "validThrough": "2027-03-11T11:09:44.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1907,7 +1817,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:57.497Z",
+      "crawledAt": "2026-12-31T11:09:42.667Z",
       "title": "Radargerätebedienerin / Radargerätebediener (a)",
       "titleByLocale": {
         "it": "Operatore radar (a)",
@@ -1976,7 +1886,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:51:57.497Z",
+      "validThrough": "2027-03-11T11:09:42.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1995,7 +1905,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:56.008Z",
+      "crawledAt": "2026-12-31T11:09:41.383Z",
       "title": "Sachbearbeiter/in Rechnungswesen (a)",
       "titleByLocale": {
         "it": "Responsabile contabile (a)",
@@ -2065,7 +1975,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:51:56.008Z",
+      "validThrough": "2027-03-11T11:09:41.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2084,7 +1994,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:54.498Z",
+      "crawledAt": "2026-12-31T11:09:39.722Z",
       "title": "Fachbearbeiter/in landwirtschaftliche Baugesuche und Betriebsformen (a)",
       "titleByLocale": {
         "it": "Ufficiale Specialista per le Applicazioni Edilizie Agricole e Tipi di Operazioni (a)",
@@ -2161,7 +2071,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:51:54.498Z",
+      "validThrough": "2027-03-14T11:09:39.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2180,7 +2090,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:53.000Z",
+      "crawledAt": "2026-12-31T11:09:38.159Z",
       "title": "Naturwissenschaftler/in Grundwasser & Wasserversorgung (a)",
       "titleByLocale": {
         "it": "Natural Scientist Acqua sotterranea e approvvigionamento idrico (a)",
@@ -2249,7 +2159,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:51:53.000Z",
+      "validThrough": "2027-03-15T11:09:38.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2268,7 +2178,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:51.499Z",
+      "crawledAt": "2026-12-31T11:09:36.673Z",
       "title": "Praktikant/in Separative Sonderschule (a)",
       "titleByLocale": {
         "it": "Stagista presso la Scuola Speciale Separativa (a)",
@@ -2338,7 +2248,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:51:51.499Z",
+      "validThrough": "2027-03-16T11:09:36.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2357,7 +2267,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:50.009Z",
+      "crawledAt": "2026-12-31T11:09:35.179Z",
       "title": "Leiterin / Leiter Dienststelle Justizvollzug (a)",
       "titleByLocale": {
         "it": "Capo Dipartimento (a)",
@@ -2434,7 +2344,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:51:50.009Z",
+      "validThrough": "2027-03-17T11:09:35.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2453,7 +2363,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:48.504Z",
+      "crawledAt": "2026-12-31T11:09:33.672Z",
       "title": "Sozialarbeiter/in mit Projekt- und Leitungsverantwortung (a) – Fachstelle alternative Vollzugsformen (BAP)",
       "titleByLocale": {
         "it": "Assistente Sociale con Responsabilità di Progetto e Management (a) – Ufficio Specializzato per Moduli di Esecuzione Alternativi (BAP)",
@@ -2530,7 +2440,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:51:48.504Z",
+      "validThrough": "2027-03-17T11:09:33.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2549,7 +2459,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:46.997Z",
+      "crawledAt": "2026-12-31T11:09:32.167Z",
       "title": "Fachmann/Fachfrau Betriebsunterhalt / Hauswart/in (a)",
       "titleByLocale": {
         "it": "Specialista di manutenzione / custode (a)",
@@ -2619,7 +2529,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:51:46.997Z",
+      "validThrough": "2027-03-18T11:09:32.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2638,7 +2548,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:45.500Z",
+      "crawledAt": "2026-12-31T11:09:31.403Z",
       "title": "Fachspezialist/in Datenschutz (a)",
       "titleByLocale": {
         "it": "Specialista in Protezione dei Dati (a)",
@@ -2708,7 +2618,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:51:45.500Z",
+      "validThrough": "2027-03-18T11:09:31.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2727,7 +2637,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:43.999Z",
+      "crawledAt": "2026-12-31T11:09:29.166Z",
       "title": "Gerichtsschreiber/in Kantonsgericht im Zivil- und Strafrecht (a)",
       "titleByLocale": {
         "it": "Assistente giudiziario presso il Tribunale Cantonale in diritto civile e penale (a)",
@@ -2804,7 +2714,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:51:43.999Z",
+      "validThrough": "2027-03-18T11:09:29.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2823,7 +2733,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:42.511Z",
+      "crawledAt": "2026-12-31T11:09:27.670Z",
       "title": "Information Security Officer (a)",
       "titleByLocale": {
         "it": "Responsabile della sicurezza dell'informazione (a)",
@@ -2890,7 +2800,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:51:42.511Z",
+      "validThrough": "2027-03-18T11:09:27.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2909,7 +2819,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:41.374Z",
+      "crawledAt": "2026-12-31T11:09:26.168Z",
       "title": "Juristische Mitarbeiterin / Juristischer Mitarbeiter (a)",
       "titleByLocale": {
         "it": "Assistente legale (a)",
@@ -2985,7 +2895,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:51:41.374Z",
+      "validThrough": "2027-03-18T11:09:26.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3004,7 +2914,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:39.502Z",
+      "crawledAt": "2026-12-31T11:09:24.675Z",
       "title": "Lageanalystin / Lageanalyst BREL mit Ausrichtung Bevölkerungsschutzrelevante Lage (a)",
       "titleByLocale": {
         "it": "Analista della situazione BREL con particolare attenzione alla situazione rilevante per la protezione civile (a)",
@@ -3074,7 +2984,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:51:39.502Z",
+      "validThrough": "2027-03-18T11:09:24.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3093,7 +3003,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:38.000Z",
+      "crawledAt": "2026-12-31T11:09:23.186Z",
       "title": "Controller/in mit Buchhaltungsaufgaben (a)",
       "titleByLocale": {
         "it": "Controllore con compiti contabili (a)",
@@ -3163,7 +3073,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:38.000Z",
+      "validThrough": "2027-03-21T11:09:23.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3182,7 +3092,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:36.506Z",
+      "crawledAt": "2026-12-31T11:09:21.671Z",
       "title": "Gerichtsschreiber/in Kantonsgericht im Sozialversicherungsrecht (a)",
       "titleByLocale": {
         "it": "Cancelliere giudiziario presso il Tribunale Cantonale in Diritto della Sicurezza Sociale (a)",
@@ -3252,7 +3162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:36.506Z",
+      "validThrough": "2027-03-21T11:09:21.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3271,7 +3181,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:34.997Z",
+      "crawledAt": "2026-12-31T11:09:20.935Z",
       "title": "Geschäftsführer/in Dienststelle Gesundheit und Sport (a)",
       "titleByLocale": {
         "it": "Direttore Generale del Dipartimento Salute e Sport (a)",
@@ -3348,7 +3258,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:34.997Z",
+      "validThrough": "2027-03-21T11:09:20.935Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3367,7 +3277,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:33.499Z",
+      "crawledAt": "2026-12-31T11:09:18.675Z",
       "title": "Juristische Mitarbeiterin / Juristischer Mitarbeiter (a)",
       "titleByLocale": {
         "it": "Assistente legale (a)",
@@ -3443,7 +3353,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:33.499Z",
+      "validThrough": "2027-03-21T11:09:18.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3462,7 +3372,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:32.010Z",
+      "crawledAt": "2026-12-31T11:09:17.174Z",
       "title": "M365 Product Owner (a)",
       "titleByLocale": {
         "it": "Proprietario del prodotto M365 (a)",
@@ -3529,7 +3439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:32.010Z",
+      "validThrough": "2027-03-21T11:09:17.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3548,7 +3458,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:31.389Z",
+      "crawledAt": "2026-12-31T11:09:15.681Z",
       "title": "Mitarbeiter/in Bildung und Vermittlung Museum Luzern (a)",
       "titleByLocale": {
         "it": "Membro dello staff Museo dell'Istruzione e della Mediazione di Lucerna (a)",
@@ -3625,7 +3535,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:31.389Z",
+      "validThrough": "2027-03-21T11:09:15.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3644,7 +3554,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:29.005Z",
+      "crawledAt": "2026-12-31T11:09:14.189Z",
       "title": "People & Transformation Lead (a)",
       "titleByLocale": {
         "it": "Responsabile Persone e Trasformazione (a)",
@@ -3711,7 +3621,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:29.005Z",
+      "validThrough": "2027-03-21T11:09:14.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3730,7 +3640,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:27.501Z",
+      "crawledAt": "2026-12-31T11:09:12.697Z",
       "title": "Praktikant/in Portfoliomanagement Immobilien (a)",
       "titleByLocale": {
         "it": "Tirocinante in Gestione del Portafoglio Immobiliare (a)",
@@ -3800,7 +3710,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:27.501Z",
+      "validThrough": "2027-03-21T11:09:12.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3819,7 +3729,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:26.001Z",
+      "crawledAt": "2026-12-31T11:09:11.472Z",
       "title": "Praktikant/in und/oder Zivildienstleistende (a) Heilpädagogische Schule Willisau",
       "titleByLocale": {
         "it": "Tirocinante e/o volontario nel servizio civile (a) Scuola di Educazione Speciale Willisau",
@@ -3896,7 +3806,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:26.001Z",
+      "validThrough": "2027-03-21T11:09:11.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3915,7 +3825,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:24.509Z",
+      "crawledAt": "2026-12-31T11:09:09.676Z",
       "title": "Sachbearbeiter/in Zentrale Dienste (a)",
       "titleByLocale": {
         "it": "Servizi centrali per impieghieri (a)",
@@ -3985,7 +3895,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:24.509Z",
+      "validThrough": "2027-03-21T11:09:09.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4004,7 +3914,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:23.004Z",
+      "crawledAt": "2026-12-31T11:09:08.173Z",
       "title": "Senior ICT-Kundenberater/In (a)",
       "titleByLocale": {
         "it": "Consulente Senior ICT Customer (a)",
@@ -4073,7 +3983,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:23.004Z",
+      "validThrough": "2027-03-21T11:09:08.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4092,7 +4002,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:21.502Z",
+      "crawledAt": "2026-12-31T11:09:06.676Z",
       "title": "Senior IT Service Manager/in (a)",
       "titleByLocale": {
         "it": "Senior IT Service Manager (a)",
@@ -4147,7 +4057,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:21.502Z",
+      "validThrough": "2027-03-21T11:09:06.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4166,7 +4076,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:20.004Z",
+      "crawledAt": "2026-12-31T11:09:05.183Z",
       "title": "Strategic IT Product Manager (a) BKD",
       "titleByLocale": {
         "it": "Responsabile prodotto strategico IT (a) BKD",
@@ -4233,7 +4143,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:20.004Z",
+      "validThrough": "2027-03-21T11:09:05.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4252,7 +4162,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:18.503Z",
+      "crawledAt": "2026-12-31T11:09:03.703Z",
       "title": "Assistent/in Chemie, Natur und Technik (a)",
       "titleByLocale": {
         "it": "Assistente in Chimica, Natura e Tecnologia (a)",
@@ -4328,7 +4238,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:18.503Z",
+      "validThrough": "2027-03-22T11:09:03.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4347,7 +4257,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:17.002Z",
+      "crawledAt": "2026-12-31T11:09:02.183Z",
       "title": "Co-Prorektor/in mit Fachbereichsleitung Produktionstechnik (a)",
       "titleByLocale": {
         "it": "Co-Vice-Rettore con Responsabile della Tecnologia di Produzione (a)",
@@ -4417,7 +4327,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:17.002Z",
+      "validThrough": "2027-03-22T11:09:02.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4436,7 +4346,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:15.503Z",
+      "crawledAt": "2026-12-31T11:09:01.698Z",
       "title": "Senior Projektleiter/in Digitalisierung (a)",
       "titleByLocale": {
         "it": "Senior Project Manager Digitalizzazione (a)",
@@ -4512,7 +4422,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:15.503Z",
+      "validThrough": "2027-03-22T11:09:01.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4531,7 +4441,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:14.003Z",
+      "crawledAt": "2026-12-31T11:08:59.187Z",
       "title": "Sozialarbeiterin/Sozialarbeiter Asyl- und Flüchtlingswesen (a)",
       "titleByLocale": {
         "it": "Affari per assistenti sociali in materia di asilo e rifugiati (a)",
@@ -4608,7 +4518,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:14.003Z",
+      "validThrough": "2027-03-22T11:08:59.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4627,7 +4537,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:12.497Z",
+      "crawledAt": "2026-12-31T11:08:57.686Z",
       "title": "Applikationsverantwortliche/r (a)",
       "titleByLocale": {
         "it": "Responsabile domanda/r (a)",
@@ -4697,7 +4607,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:12.497Z",
+      "validThrough": "2027-03-23T11:08:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4716,7 +4626,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:11.746Z",
+      "crawledAt": "2026-12-31T11:08:56.223Z",
       "title": "Assistenz der Abteilungsleitung (a)",
       "titleByLocale": {
         "it": "Assistenza alla gestione dei servizi (a)",
@@ -4786,7 +4696,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:11.746Z",
+      "validThrough": "2027-03-23T11:08:56.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4805,7 +4715,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:09.502Z",
+      "crawledAt": "2026-12-31T11:08:54.691Z",
       "title": "Digital Workplace Product Manager – Microsoft 365 (a)",
       "titleByLocale": {
         "it": "Responsabile prodotto ambiente di lavoro digitale – Microsoft 365 (a)",
@@ -4820,6 +4730,7 @@
         "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Dienststelle Informatik (DIIN) erbringt umfassende IT-Dienstleistungen für die Departemente, Gerichte und Schulen des Kantons Luzern. Neben der Beratung zu Fragestellungen der Informatik in den Bereichen Architektur, Sicherheit, Infrastruktur, Projekte und Applikationen und der Bereitstellung von IT-Services betreibt sie die kantonale Informatikinfrastruktur in zwei modernen Rechenzentren und ist für den Aufbau und den Betrieb des komplexen kantonalen Kommunikationsnetzes besorgt.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nDigital Workplace Product Manager – Microsoft 365 (a)\n\n100% | Emmenbrücke | Hybrid\n\nMicrosoft 365 ist das digitale Rückgrat der Zusammenarbeit in der kantonalen Verwaltung und in den Schulen des Kantons Luzern. Wir bauen den Betrieb dieser Konzernplattform als eigene Organisation neu auf. Als Product Manager M365 verantwortest du, was auf dieser Plattform entsteht, in welcher Reihenfolge und mit welchem Nutzen für die Dienststellen und die Schulen.\n\nDeine Aufgaben\n\n• Du führst die Roadmap der M365-Plattform und priorisierst nach Wert und Risiko. Die Leitung sieht, was wann kommt, und kann steuern.\n\n• Du baust den Zugang für die Dienststellen aus: eine Adresse für Anliegen, ein sichtbares Backlog, klare Zuständigkeit für jeden Entscheid. Kein Begehren versandet, keines geht an Entscheidungsgremien vorbei.\n\n• Neue Dienste oder Apps bringst du zügig und nachweisbar zur Freigabe, gemeinsam mit Security, Datenschutz und den Fachverantwortlichen. Datenschutz ist für dich ein Qualitätsmerkmal und keine Bremse.\n\n• Du machst transparent, was die Plattform und die einzelnen Dienste kosten, und legst sie verursachergerecht auf Verwaltung und Schulen um. Du unterstützt die Leitung bei der finanziellen Planung und Budgetierung.\n\n• Du planst Rollouts mit Kommunikation und Befähigung und weist den Nutzen an Kennzahlen nach.\n\n• Du baust das M365-Betriebsmodell mit auf, überführst Aufgaben vom externen Partner in die eigene Organisation und arbeitest im skalierten agilen Setup (SAFe) eng mit dem Product Owner, den DevOps Engineers, der Architektur und den Business Ownern zusammen.\n\nDein Profil\n\n• Abgeschlossenes Studium oder gleichwertige Erfahrung in Informatik, Wirtschaftsinformatik oder Betriebswirtschaft mit ausgeprägtem IT-Bezug (HF, FH oder Universität).\n\n• Mehrjährige Erfahrung als Product Manager, Product Owner oder Service Owner für eine Plattform mit vielen internen Kunden. Du hast eine Roadmap schon einmal gegen konkurrierende Interessen durchgesetzt.\n\n• Substanz auf der Plattform: du beurteilst selbst, was ein Begehren technisch bedeutet. Teams-, Meeting- und App-Policies, Berechtigungs- und Sharing-Modell in SharePoint Online und OneDrive, Gastzugriffe und deren Lebenszyklus in Entra ID, Sensitivity Labels und Purview, Voraussetzungen für Copilot, Sicherheitsbaselines wie CIS Benchmark und Secure Score.\n\n• Du merkst, wenn die Aussage eines Herstellers oder eines Partners nicht stimmt und kannst deinen Standpunkt technisch argumentieren.\n\n• Verständnis moderner Betriebsmodelle: DevOps, Automatisierung, Configuration as Code und Auditierbarkeit im M365-Kontext.\n\n• Erfahrung im skalierten agilen Umfeld (SAFe) mit Roadmap, Priorisierung, PI Planning und der Zusammenarbeit mit Business Ownern.\n\n• Erfahrung in der öffentlichen Verwaltung oder einem regulierten Umfeld von Vorteil.\n\n• Du wirkst ohne Weisungsbefugnis: du führst unterschiedliche Interessen zu tragfähigen Entscheiden und bleibst verbindlich.\n\nFinanzdepartement\nDienststelle Informatik",
         "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe Département d'informatique (DIIN) fournit des services informatiques complets aux départements, tribunaux et écoles du canton de Lucerne. Outre la consultation sur les questions informatiques dans les domaines de l'architecture, de la sécurité, de l'infrastructure, des projets et des applications et de la fourniture de services informatiques, elle exploite l'infrastructure informatique cantonale dans deux centres de données modernes et est responsable de la mise en place et du fonctionnement du réseau de communication cantonal complexe.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nGestionnaire de produits numériques en milieu de travail – Microsoft 365 (a)\n\n100 % de Emmenbrücke\n\nMicrosoft 365 est l'épine dorsale numérique de la coopération dans l'administration cantonale et dans les écoles du canton de Lucerne. Nous reconstruisons le fonctionnement de cette plateforme du Groupe en tant que notre propre organisation. En tant que Product Manager M365, vous êtes responsable de ce qui est créé sur cette plateforme, dans quel ordre et avec quel avantage pour les départements et les écoles.\n\nVos tâches\n\n• Vous dirigez la feuille de route de la plateforme M365 et vous priorisez par valeur et risque. La ligne voit ce qui vient quand et peut contrôler.\n\n• Vous élargissez l'accès aux services : une réponse aux préoccupations, un arriéré visible, une responsabilité claire pour chaque décision. Aucun désir n'est perdu, aucun ne passe les organes de décision.\n\n• De nouveaux services ou applications sont rapidement et clairement diffusés, ainsi que la sécurité, la protection des données et les spécialistes. La protection des données est une caractéristique de qualité pour vous et non un frein.\n\n• Vous rendre transparent ce que coûte la plateforme et les services individuels, et le transmettre à l'administration et aux écoles comme pollueur-payeur. Vous soutenez le leadership en matière de planification financière et de budgétisation.\n\n• Vous planifiez des déploiements avec communication et capacité et démontrez les avantages des chiffres clés.\n\n• Vous construisez le modèle d'exploitation M365, transférez les tâches du partenaire externe à votre propre organisation et travaillez en étroite collaboration avec le propriétaire du produit, les ingénieurs DevOps, l'architecture et les propriétaires d'entreprise dans la configuration agile à échelle (SAFe).\n\nVotre profil\n\n• Études terminées ou expérience équivalente en informatique, en informatique des affaires ou en administration des affaires avec une forte concentration en TI (HF, FH ou université).\n\n• Plusieurs années d'expérience en tant que gestionnaire de produits, propriétaire de produits ou propriétaire de services pour une plateforme avec de nombreux clients internes. Vous avez déjà appliqué une feuille de route contre des intérêts concurrents.\n\n• Substance sur la plateforme: vous jugez par vous-même ce qu'un désir signifie techniquement. Les équipes, les politiques de réunion et d'application, la permission et le modèle de partage dans SharePoint Online et OneDrive, les accès invités et leur cycle de vie dans Entra ID, les étiquettes de sensibilité et Purview, les conditions préalables pour copilote, les bases de données de sécurité comme CIS Benchmark et Secure Score.\n\n• Vous remarquez quand la déclaration d'un fabricant ou d'un partenaire n'est pas vraie et peut techniquement argumenter votre point.\n\n• Comprendre les modèles d'exploitation modernes: DevOps, automatisation, configuration comme code et auditabilité dans le contexte M365.\n\n• Expérience en environnement agile à grande échelle (SAFe) avec feuille de route, priorisation, planification de PI et collaboration avec les propriétaires d'entreprise.\n\n• L'expérience de l'administration publique ou d'un environnement réglementé est bénéfique.\n\n• Vous agissez sans autorité : vous dirigez différents intérêts vers des décisions viables et demeurez contraignant.\n\nDépartement financier\nService informatique"
       },
+      "needsRetranslation": true,
       "url": "https://apply.refline.ch/891537/5847/pub/17",
       "applyUrl": "https://apply.refline.ch/891537/5847/pub/17",
       "location": "Emmenbrücke",
@@ -4874,9 +4785,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:09.502Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-23T11:08:54.691Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kanton-luzern-6485",
@@ -4894,7 +4804,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:08.003Z",
+      "crawledAt": "2026-12-31T11:08:53.183Z",
       "title": "HR Generalist/in (a)",
       "titleByLocale": {
         "it": "HR Generalist (a)",
@@ -4957,7 +4867,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:08.003Z",
+      "validThrough": "2027-03-23T11:08:53.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4976,7 +4886,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:06.501Z",
+      "crawledAt": "2026-12-31T11:08:51.692Z",
       "title": "Praktikant/in Sozialpädagogik (a) Atelier Bereich Erwachsene",
       "titleByLocale": {
         "it": "Tirocinante in Pedagogia Sociale (a) Studio nel Settore Adulti",
@@ -5046,7 +4956,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:06.501Z",
+      "validThrough": "2027-03-23T11:08:51.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5065,7 +4975,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:05.012Z",
+      "crawledAt": "2026-12-31T11:08:51.390Z",
       "title": "Product Manager eGovernment (a)",
       "titleByLocale": {
         "it": "Responsabile prodotto eGovernment (a)",
@@ -5132,7 +5042,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:05.012Z",
+      "validThrough": "2027-03-23T11:08:51.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5151,7 +5061,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:03.506Z",
+      "crawledAt": "2026-12-31T11:08:48.701Z",
       "title": "Senior DevOps Engineer Experience Technologies (a)",
       "titleByLocale": {
         "it": "Senior DevOps Ingegnere Experience Technologies (a)",
@@ -5209,7 +5119,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:03.506Z",
+      "validThrough": "2027-03-23T11:08:48.701Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -5229,7 +5139,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:02.010Z",
+      "crawledAt": "2026-12-31T11:08:47.206Z",
       "title": "Senior Plattform Engineer (a) – DevOps Engineer für Microsoft Power Plattform",
       "titleByLocale": {
         "it": "Senior Plattform Ingegnere (a) – DevOps Ingegnere per Microsoft Power Plattform",
@@ -5292,7 +5202,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:51:02.010Z",
+      "validThrough": "2027-03-23T11:08:47.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5311,7 +5221,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:51:01.388Z",
+      "crawledAt": "2026-12-31T11:08:45.683Z",
       "title": "Abteilungsleiter/in Luft, Lärm und Strahlen - Mitglied der Geschäftsleitung (a)",
       "titleByLocale": {
         "it": "Capo Dipartimento Aria, Rumore e Radiazioni - Membro del Consiglio Direttivo (a)",
@@ -5388,7 +5298,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:51:01.388Z",
+      "validThrough": "2027-03-07T11:08:45.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5407,7 +5317,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:50:59.015Z",
+      "crawledAt": "2026-12-31T11:08:44.236Z",
       "title": "Stellvertretende Kanzleileitung mit Teamführungsverantwortung (a)",
       "titleByLocale": {
         "it": "Vice Capo dello Studio Legale con Responsabilità di Leadership del Team (a)",
@@ -5477,7 +5387,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:50:59.015Z",
+      "validThrough": "2027-02-23T11:08:44.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5496,7 +5406,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:50:57.501Z",
+      "crawledAt": "2026-12-31T11:08:42.693Z",
       "title": "Praktikant/in Betreuung Justizvollzug (a)",
       "titleByLocale": {
         "it": "Tirocinante nell’assistenza in ambito penitenziario (a)",
@@ -5566,7 +5476,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:50:57.501Z",
+      "validThrough": "2027-03-28T11:08:42.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5585,7 +5495,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:50:56.005Z",
+      "crawledAt": "2026-12-31T11:08:41.502Z",
       "title": "Sachbearbeiter/in Schuladministration (a)",
       "titleByLocale": {
         "it": "Addetto/a all’amministrazione scolastica (a)",
@@ -5655,7 +5565,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:50:56.005Z",
+      "validThrough": "2027-03-28T11:08:41.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5674,7 +5584,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:50:54.526Z",
+      "crawledAt": "2026-12-31T11:08:39.678Z",
       "title": "Mitarbeiter/in Tierhaltung (a) im Stundenlohn",
       "titleByLocale": {
         "it": "Collaboratore/trice nella cura degli animali (a) con retribuzione oraria",
@@ -5743,7 +5653,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:50:54.526Z",
+      "validThrough": "2027-03-30T11:08:39.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5762,7 +5672,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:50:53.147Z",
+      "crawledAt": "2026-12-31T11:08:38.186Z",
       "title": "Pflegefachperson, Fachperson Betreuung oder Sozialpädagogik (a) Tagesstruktur Kinder & Jugendliche",
       "titleByLocale": {
         "it": "Professionista infermieristico/a, operatore/trice socio-assistenziale o pedagogista sociale (a) struttura diurna per bambini e adolescenti",
@@ -5832,80 +5742,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:50:53.147Z",
+      "validThrough": "2027-03-30T11:08:38.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "kanton-luzern-6534",
-      "externalId": "6534",
-      "slug": "direttore-assistente-del-dipartimento-dell-istruzione-secondaria-superiore-a-kanton-luzern-emmenbrucke-d70e2677",
+      "id": "kanton-luzern-6390",
+      "externalId": "6390",
+      "slug": "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7",
       "slugByLocale": {
-        "it": "direttore-assistente-del-dipartimento-dell-istruzione-secondaria-superiore-a-kanton-luzern-emmenbrucke-d70e2677",
-        "en": "assistant-director-of-the-upper-secondary-education-department-a-kanton-luzern-emmenbrucke-d70e2677",
-        "de": "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677",
-        "fr": "directeur-adjoint-du-departement-de-l-enseignement-secondaire-superieur-a-kanton-luzern-emmenbrucke-d70e2677"
+        "it": "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7",
+        "en": "head-of-housekeeping-services-a-kanton-luzern-hohenrain-9215cef7",
+        "de": "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
+        "fr": "chef-du-service-menager-et-services-a-kanton-luzern-hohenrain-9215cef7"
       },
-      "slugDisambiguator": "d70e2677",
+      "slugDisambiguator": "9215cef7",
       "company": "Kanton Luzern",
       "companyKey": "kanton-luzern",
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:57:42.915Z",
-      "title": "Direktionsassistent/in der Dienststelle Gymnasialbildung (a)",
+      "crawledAt": "2026-12-31T11:08:36.791Z",
+      "title": "Leiter/in Hauswirtschaft & Services (a)",
       "titleByLocale": {
-        "it": "Direttore Assistente del Dipartimento dell'Istruzione Secondaria Superiore (a)",
-        "en": "Assistant Director of the Upper Secondary Education Department (a)",
-        "de": "Direktionsassistent/in der Dienststelle Gymnasialbildung (a)",
-        "fr": "Directeur adjoint du département de l'enseignement secondaire supérieur (a)"
+        "it": "Capo del Dipartimento di Pulizie e Servizi (a)",
+        "en": "Head of Housekeeping & Services (a)",
+        "de": "Leiter/in Hauswirtschaft & Services (a)",
+        "fr": "Chef du service ménager et services (a)"
       },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Luzerner Gymnasien - Sprungbrett zum Studium für rund 5500 Lernende: Zur Dienststelle Gymnasialbildung des Bildungs- und Kulturdepartements gehören die acht Kantonsschulen mit insgesamt 700 Lehrpersonen. Die Dienststelle berät und unterstützt die Departementsleitung in allen Fragen der gymnasialen Maturitätsschulen. Ein kleines Team (DGym Services) bearbeitet dabei die pädagogischen, organisatorischen, personellen, finanziellen und baulichen Fragen.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nDirektionsassistent/in der Dienststelle Gymnasialbildung (a)\n\n100% | Emmenbrücke | per 15.02.2027 oder nach Vereinbarung\n\nDu möchtest Verantwortung übernehmen und die Gymnasialbildung aktiv mitgestalten? Als persönliche Assistenz der Dienststellenleiterin bist du die zentrale Drehscheibe der Dienststelle, bearbeitest eigenständig Fach- und Sachthemen und arbeitest in einem kollegialen Umfeld mit geregelten Arbeitszeiten.\n\nDeine Aufgaben\n\n• Als persönliche Assistenz der Dienststellenleiterin Gabrijela Pejic unterstützt du tatkräftig im Tagesgeschäft – bereitest E-Mails professionell vor, koordinierst Termine, erstellst Berichte und Präsentationen und sorgst für eine effiziente Büroorganisation mit Fokus auf die Digitalisierung.\n\n• Du betreust Regierungs- und Parlamentsgeschäfte administrativ und organisatorisch, koordinierst und überwachst Fristen und übernimmst die Traktandierung sowie die Vor- und Nachbereitung der Geschäfte.\n\n• Du koordinierst den Validierungsprozess der Maturaprüfungen und stellst die Zusammenarbeit mit den beteiligten Stellen sicher.\n\n• Ob Sitzungen, Tagungen oder Rektorenkonferenzen – du organisierst diese mit Blick fürs Wesentliche, bereitest die Agenda vor, führst Protokoll und sorgst für einen reibungslosen Ablauf.\n\n• Du arbeitest an Konzepten, Entscheidungsgrundlagen und Weisungen mit, bringst deine Ideen in dienststelleninterne und -übergreifende Gremien und Projekte ein und gestaltest die Weiterentwicklung der Gymnasialbildung aktiv mit.\n\nDein Profil\n\n• Du verfügst über eine abgeschlossene kaufmännische Grundausbildung (EFZ) oder einen Bachelorabschluss – ergänzt durch eine anerkannte Weiterbildung, idealerweise als Direktionsassistent/in oder in einem vergleichbaren Bereich.\n\n• Mit deiner mehrjährigen Erfahrung in einer Assistenzfunktion bringst du dich wirkungsvoll ein und zeichnest dich durch ein hohes Verantwortungsbewusstsein, Dienstleistungsorientierung und Diskretion aus.\n\n• Dank deiner strukturierten und lösungsorientierten Arbeitsweise behältst du auch in dynamischen Situationen den Überblick und handelst selbstständig und flexibel.\n\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und überzeugst mit deiner klaren, stilsicheren Kommunikation sowie deinem gewinnenden und kompetenten Auftreten.\n\n• Was dich ausserdem auszeichnet: du bist engagiert, positiv, schätzt ein kollegiales Umfeld und interessierst dich für Themen wie Bildung, Gesellschaft, Innovation und Politik.\n\n• Du bist versiert im Umgang mit Microsoft Office und bringst eine hohe Affinität für digitale Anwendungen und Geschäftsprozesse mit.\n\nDienststelle Gymnasialbildung\n Bildungs- und Kulturdepartement BKD",
+      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Heilpädagogische Zentrum Hohenrain ist ein Kompetenzzentrum für die Schulung, Förderung und Betreuung von rund 200 Kindern und Jugendlichen in den Bereichen kognitive Entwicklung und Sprachentwicklung in Unterricht, Sozialpädagogik und Therapie von der Basisstufe bis zum Alter von 18 Jahren. Rund 300 Mitarbeitende aus unterschiedlichen Berufen in den Bereichen Unterricht, Sozialpädagogik, Therapie, Betreuung, Hauswirtschaft, Technischer Dienst und Verwaltung leisten dazu ihren Beitrag.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nLeiter/in Hauswirtschaft & Services (a)\n\n80% - 100% | Hohenrain | per 01.05.2027 oder nach Vereinbarung\n\nDu hältst gerne viele Fäden in der Hand, organisierst mit Weitsicht und führst Mitarbeitende mit Freude? Bei uns verantwortest du die Bereiche Küche, Reinigung, Wäscherei und Hausdienst und sorgst dafür, dass im Hintergrund alles rundläuft. Damit leistest du einen wichtigen Beitrag zum Wohlbefinden der Kinder, Jugendlichen und Mitarbeitenden am Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nDeine Aufgaben\n\n• Du übernimmst die fachliche, personelle, finanzielle und organisatorische Gesamtverantwortung für den Fachbereich Hauswirtschaft.\n\n• Du entwickelst die Abläufe in der Küche, Reinigung, Wäscherei und Hausdienst weiter und arbeitest dabei eng mit den anderen Bereichen des HPZH zusammen.\n\n• Du planst und koordinierst die hauswirtschaftlichen Leistungen für interne Anlässe.\n\n• Du führst, begleitest und förderst deine Mitarbeitenden im Arbeitsalltag – zu deinem Team gehören auch zehn geschützte integrative Arbeitsplätze.\n\n• Bei der Budgeterstellung wirkst du aktiv mit, kontrollierst die Ausgaben, bewirtschaftest das Inventar und sorgst für einen bedarfsgerechten Einsatz der Ressourcen.\n\n• Zudem stellst du sicher, dass die Hygienerichtlinien, das Lebensmittelgesetz sowie die EKAS-Vorgaben zu Arbeitssicherheit und Gesundheitsschutz jederzeit eingehalten werden.\n\nDein Profil\n\n• Du hast einen Abschluss als dipl. Leiter/in Hotellerie-Hauswirtschaft HFP oder eine vergleichbare Ausbildung auf diesem Niveau.\n\n• In deiner bisherigen Laufbahn hast du mehrere Jahre Praxis- und Führungserfahrung in der Hauswirtschaft gesammelt, idealerweise in der Gemeinschaftsgastronomie oder im öffentlichen Umfeld.\n\n• Ob mit deinem Team, mit externen Partnern wie der IV oder mit unseren Schülerinnen und Schülern: Du kommunizierst klar, wertschätzend und auf Augenhöhe.\n\n• Eine selbstständige, präzise Arbeitsweise zeichnet dich ebenso aus wie ein ausgeprägtes Dienstleistungsbewusstsein.\n\n• Du bringst Einfühlungsvermögen und Verständnis für die besonderen Anforderungen eines heilpädagogischen Umfelds mit.\n\nBildungs- und Kulturdepartement\n Heilpädagogisches Zentrum Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
       "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nLa Lucerna Gymnasiums - trampolino di lancio per studiare per circa 5500 studenti: Il Dipartimento di Istruzione Superiore del Dipartimento di Istruzione e Cultura comprende le otto scuole cantonali con un totale di 700 insegnanti. Il dipartimento consiglia e sostiene la gestione del dipartimento in tutte le questioni delle scuole superiori. Un piccolo team (DGym Services) si occupa delle questioni pedagogiche, organizzative, del personale, finanziarie e strutturali.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nDirettore aggiunto/nel dipartimento dell'istruzione secondaria (a)\n\n100% | Emmenbrücke | a partire da 15.02.2027 o da accordo\n\nVuoi assumerti la responsabilità e plasmare attivamente l'istruzione superiore? In qualità di assistente personale del direttore del dipartimento, sei il centro centrale del dipartimento, lavori indipendentemente su argomenti tecnici e tecnici e lavori in un ambiente collegiale con ore di lavoro regolamentate.\n\nI tuoi compiti\n\n• Come assistente personale di Gabrijela Pejic, fornisci un supporto attivo nel business di giorno per giorno – prepara le e-mail professionalmente, coordina gli appuntamenti, produce report e presentazioni e assicura un efficiente ufficio organizzazione con un focus sulla digitalizzazione.\n\n• Gestisci gli affari governativi e parlamentari in modo amministrativo e organizzativo, coordina e controlla le scadenze e controlla il tracciamento, nonché la preparazione e il follow-up degli affari.\n\n• Coordinate il processo di convalida degli esami del matricolo e assicurate la collaborazione con gli organismi partecipanti.\n\n• Se incontri, riunioni o conferenze dei rettori – li organizzi con un occhio sugli elementi essenziali, prepari l’ordine del giorno, tenga i minuti e garantisca un processo regolare.\n\n• Si lavora su concetti, basi e istruzioni decisionali, portare le vostre idee a comitati e progetti interni e cross-service e modellare attivamente l'ulteriore sviluppo dell'istruzione superiore.\n\nIl tuo profilo\n\n• Hai una formazione di base commerciale completa (EFZ) o un diploma di laurea - completato da un'ulteriore formazione riconosciuta, idealmente come assistente manageriale o in un campo comparabile.\n\n• Con la vostra pluriennale esperienza in un ruolo di assistente, contribuite efficacemente e siete caratterizzati da un elevato senso di responsabilità, orientamento di servizio e discrezione.\n\n• Grazie al tuo modo di lavorare strutturato e orientato alla soluzione, puoi tenere una panoramica anche in situazioni dinamiche e agire in modo indipendente e flessibile.\n\n• Hai una buona conoscenza del tedesco nelle parole e nella scrittura e convinci con la tua comunicazione chiara, elegante e il tuo aspetto vincente e competente.\n\n• Ciò che vi distingue anche: siete impegnati, positivi, apprezzate un ambiente collegiale e siete interessati a temi come l'istruzione, la società, l'innovazione e la politica.\n\n• Sei abile nell'utilizzo di Microsoft Office e hai un'alta affinità per applicazioni digitali e processi aziendali.\n\nServizio di istruzione superiore\nDipartimento di Educazione e Cultura BKD",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Lucerne Gymnasiums - springboard to study for around 5500 learners: The Department of High School Education of the Department of Education and Culture includes the eight cantonal schools with a total of 700 teachers. The department advises and supports the department management in all matters of the high school schools. A small team (DGym Services) deals with the pedagogical, organizational, personnel, financial and structural questions.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nAssistant directorate/in the department of secondary education (a)\n\n100% | Emmenbrücke | as of 15.02.2027 or by agreement\n\nDo you want to take responsibility and actively shape high school education? As a personal assistant to the department manager, you are the central hub of the department, work independently on technical and technical topics and work in a collegial environment with regulated working hours.\n\nYour tasks\n\n• As a personal assistant to Gabrijela Pejic, you provide active support in day-to-day business – prepare emails professionally, coordinate appointments, produce reports and presentations and ensure efficient office organization with a focus on digitalization.\n\n• You manage government and parliamentary affairs administratively and organizationally, coordinate and monitor deadlines and take over the tracing as well as the preparation and follow-up of the affairs.\n\n• You coordinate the validation process of the matriculum examinations and ensure cooperation with the participating bodies.\n\n• Whether meetings, meetings or rectors’ conferences – you organize them with an eye on the essentials, prepare the agenda, keep minutes and ensure a smooth process.\n\n• You work on concepts, decision bases and instructions, bring your ideas to internal and cross-service committees and projects and actively shape the further development of high school education.\n\nYour profile\n\n• You have a completed commercial basic education (EFZ) or a bachelor’s degree – supplemented by a recognized further education, ideally as a managerial assistant or in a comparable field.\n\n• With your many years of experience in an assistant role, you contribute effectively and are characterized by a high sense of responsibility, service orientation and discretion.\n\n• Thanks to your structured and solution-oriented way of working, you can keep an overview even in dynamic situations and act independently and flexibly.\n\n• You have very good knowledge of German in words and writing and convince with your clear, stylish communication as well as your winning and competent appearance.\n\n• What also distinguishes you: you are committed, positive, appreciate a collegial environment and are interested in topics such as education, society, innovation and politics.\n\n• You are adept at using Microsoft Office and have a high affinity for digital applications and business processes.\n\nHigh School Education Service\nDepartment of Education and Culture BKD",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Luzerner Gymnasien - Sprungbrett zum Studium für rund 5500 Lernende: Zur Dienststelle Gymnasialbildung des Bildungs- und Kulturdepartements gehören die acht Kantonsschulen mit insgesamt 700 Lehrpersonen. Die Dienststelle berät und unterstützt die Departementsleitung in allen Fragen der gymnasialen Maturitätsschulen. Ein kleines Team (DGym Services) bearbeitet dabei die pädagogischen, organisatorischen, personellen, finanziellen und baulichen Fragen.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nDirektionsassistent/in der Dienststelle Gymnasialbildung (a)\n\n100% | Emmenbrücke | per 15.02.2027 oder nach Vereinbarung\n\nDu möchtest Verantwortung übernehmen und die Gymnasialbildung aktiv mitgestalten? Als persönliche Assistenz der Dienststellenleiterin bist du die zentrale Drehscheibe der Dienststelle, bearbeitest eigenständig Fach- und Sachthemen und arbeitest in einem kollegialen Umfeld mit geregelten Arbeitszeiten.\n\nDeine Aufgaben\n\n• Als persönliche Assistenz der Dienststellenleiterin Gabrijela Pejic unterstützt du tatkräftig im Tagesgeschäft – bereitest E-Mails professionell vor, koordinierst Termine, erstellst Berichte und Präsentationen und sorgst für eine effiziente Büroorganisation mit Fokus auf die Digitalisierung.\n\n• Du betreust Regierungs- und Parlamentsgeschäfte administrativ und organisatorisch, koordinierst und überwachst Fristen und übernimmst die Traktandierung sowie die Vor- und Nachbereitung der Geschäfte.\n\n• Du koordinierst den Validierungsprozess der Maturaprüfungen und stellst die Zusammenarbeit mit den beteiligten Stellen sicher.\n\n• Ob Sitzungen, Tagungen oder Rektorenkonferenzen – du organisierst diese mit Blick fürs Wesentliche, bereitest die Agenda vor, führst Protokoll und sorgst für einen reibungslosen Ablauf.\n\n• Du arbeitest an Konzepten, Entscheidungsgrundlagen und Weisungen mit, bringst deine Ideen in dienststelleninterne und -übergreifende Gremien und Projekte ein und gestaltest die Weiterentwicklung der Gymnasialbildung aktiv mit.\n\nDein Profil\n\n• Du verfügst über eine abgeschlossene kaufmännische Grundausbildung (EFZ) oder einen Bachelorabschluss – ergänzt durch eine anerkannte Weiterbildung, idealerweise als Direktionsassistent/in oder in einem vergleichbaren Bereich.\n\n• Mit deiner mehrjährigen Erfahrung in einer Assistenzfunktion bringst du dich wirkungsvoll ein und zeichnest dich durch ein hohes Verantwortungsbewusstsein, Dienstleistungsorientierung und Diskretion aus.\n\n• Dank deiner strukturierten und lösungsorientierten Arbeitsweise behältst du auch in dynamischen Situationen den Überblick und handelst selbstständig und flexibel.\n\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift und überzeugst mit deiner klaren, stilsicheren Kommunikation sowie deinem gewinnenden und kompetenten Auftreten.\n\n• Was dich ausserdem auszeichnet: du bist engagiert, positiv, schätzt ein kollegiales Umfeld und interessierst dich für Themen wie Bildung, Gesellschaft, Innovation und Politik.\n\n• Du bist versiert im Umgang mit Microsoft Office und bringst eine hohe Affinität für digitale Anwendungen und Geschäftsprozesse mit.\n\nDienststelle Gymnasialbildung\nBildungs- und Kulturdepartement BKD",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLes Gymnasiums de Lucerne - tremplin pour étudier pour environ 5 500 apprenants: Le Département de l'éducation secondaire du Département de l'éducation et de la culture comprend les huit écoles cantonales avec un total de 700 enseignants. Le Ministère conseille et soutient la direction du Ministère dans toutes les affaires des écoles secondaires. Une petite équipe (DGym Services) s'occupe des questions pédagogiques, organisationnelles, humaines, financières et structurelles.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nDirection adjointe/dans le département de l'enseignement secondaire (a)\n\n100 % de l'emploi au 15.02.2027 ou par accord\n\nVoulez-vous prendre des responsabilités et façonner activement l'enseignement secondaire? En tant qu'assistant personnel du directeur de département, vous êtes le centre central du département, travaillez de manière indépendante sur des sujets techniques et techniques et travaillez dans un environnement collégial avec des horaires de travail réglementés.\n\nVos tâches\n\n• En tant qu'assistante personnelle de Gabrijela Pejic, vous apportez un soutien actif dans les affaires quotidiennes – préparez des courriels professionnellement, coordonnez les rendez-vous, produisez des rapports et des présentations et assurez-vous d'une organisation de bureau efficace en mettant l'accent sur la numérisation.\n\n• Vous gérez les affaires gouvernementales et parlementaires de façon administrative et organisationnelle, vous coordonnez et surveillez les délais et vous prenez en charge la recherche ainsi que la préparation et le suivi des affaires.\n\n• Vous coordonnez le processus de validation des examens de maîtrise et vous assurez la coopération avec les organismes participants.\n\n• Que ce soit des réunions, des réunions ou des conférences de rectors, vous les organisez avec un œil sur l'essentiel, préparez l'ordre du jour, gardez des minutes et assurez un processus en douceur.\n\n• Vous travaillez sur des concepts, des bases de décision et des instructions, apportez vos idées aux comités et projets internes et interservices et façonnez activement le développement de l'enseignement secondaire.\n\nVotre profil\n\n• Vous disposez d'une formation commerciale de base (EFZ) ou d'un baccalauréat – complété par une formation complémentaire reconnue, idéalement en tant qu'assistant de gestion ou dans un domaine comparable.\n\n• Avec vos nombreuses années d'expérience dans un rôle d'assistant, vous contribuez efficacement et êtes caractérisé par un haut sens des responsabilités, de l'orientation du service et de la discrétion.\n\n• Grâce à votre façon de travailler structurée et orientée vers la solution, vous pouvez garder un aperçu même dans des situations dynamiques et agir de manière indépendante et flexible.\n\n• Vous avez une très bonne connaissance de l'allemand dans les mots et l'écriture et convaincre avec votre communication claire et élégante ainsi que votre apparence gagnante et compétente.\n\n• Ce qui vous distingue aussi: vous êtes engagé, positif, appréciez un environnement collégial et vous êtes intéressé par des sujets tels que l'éducation, la société, l'innovation et la politique.\n\n• Vous êtes habile à utiliser Microsoft Office et avez une grande affinité pour les applications numériques et les processus d'affaires.\n\nService de l ' enseignement secondaire\nMinistère de l'Éducation et de la Culture BKD"
+        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nL'Hohenrain Healing Education Center è un centro di competenza per la formazione, la promozione e la cura di circa 200 bambini e adolescenti nei settori dello sviluppo cognitivo e dello sviluppo linguistico nell'insegnamento, nell'educazione sociale e nella terapia dal livello di base fino all'età di 18 anni. Circa 300 dipendenti di diverse professioni nel campo dell'insegnamento, della pedagogia sociale, della terapia, della cura, della pulizia, del servizio tecnico e dell'amministrazione danno il loro contributo.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nCapo della Casa e dei Servizi (a)\n\n80% - 100% | Hohenrain | a partire dal 01.05.2027 o da accordo\n\nTi piace tenere molte corde in mano, organizzare con la vista e guidare i dipendenti con gioia? Con noi, si è responsabili per le aree di cucina, pulizia, lavanderia e lavoro domestico e garantire che tutto funziona senza intoppi in background. In questo modo, apportate un contributo importante al benessere dei bambini, degli adolescenti e dei dipendenti dell'Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nI tuoi compiti\n\n• Si assume la responsabilità generale professionale, umana, finanziaria e organizzativa per il dipartimento di pulizia.\n\n• Continuerai a sviluppare i processi in cucina, pulizia, lavanderia e servizio domestico e lavorerai a stretto contatto con le altre aree della HPZH.\n\n• Si pianifica e coordina i servizi domestici per eventi interni.\n\n• Guida, accompagna e promuove i tuoi dipendenti nel lavoro quotidiano: il tuo team include anche dieci posti di lavoro integrativi protetti.\n\n• Quando si crea un bilancio, si partecipa attivamente, controllare le spese, gestire l'inventario e garantire un uso basato sulle necessità delle risorse.\n\n• Inoltre, assicurarsi che le linee guida per l'igiene, la legge alimentare e i requisiti EKAS per la sicurezza e la protezione della salute sul lavoro siano rispettati in ogni momento.\n\nIl tuo profilo\n\n• Hai una laurea in dipl. Capo dell'industria alberghiera HFP o una formazione comparabile a questo livello.\n\n• Nella tua carriera finora, hai maturato diversi anni di esperienza pratica e manageriale nella pulizia, idealmente nella gastronomia comunitaria o nell'ambiente pubblico.\n\n• Sia con il vostro team, con partner esterni come la IV o con i nostri studenti: Si comunica chiaramente, con apprezzamento e a livello degli occhi.\n\n• Un metodo di lavoro indipendente e preciso ti distingue così come una spiccata consapevolezza del servizio.\n\n• Porti empatia e comprensione per i requisiti speciali di un ambiente pedagogico curativo.\n\nDipartimento di Educazione e Cultura\nHealing Education Centre Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
+        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Hohenrain Healing Education Center is a competence center for the training, promotion and care of around 200 children and adolescents in the areas of cognitive development and language development in teaching, social education and therapy from the basic level up to the age of 18. Around 300 employees from different professions in the fields of teaching, social pedagogy, therapy, care, housekeeping, technical service and administration make their contribution.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nHead of Housekeeping & Services (a)\n\n80% - 100% | Hohenrain | as of 01.05.2027 or by agreement\n\nYou like to hold many strings in your hand, organize with foresight and lead employees with joy? With us, you are responsible for the areas of kitchen, cleaning, laundry and housework and ensure that everything runs smoothly in the background. In this way, you make an important contribution to the well-being of children, adolescents and employees at the Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nYour tasks\n\n• You assume the professional, human, financial and organizational overall responsibility for the department of housekeeping.\n\n• You will continue to develop the processes in the kitchen, cleaning, laundry and domestic service and work closely with the other areas of the HPZH.\n\n• You plan and coordinate the domestic services for internal events.\n\n• You lead, accompany and promote your employees in everyday work – your team also includes ten protected integrative workplaces.\n\n• When creating a budget, you actively participate, control the expenses, manage the inventory and ensure a need-based use of resources.\n\n• In addition, you make sure that the hygiene guidelines, the food law and the EKAS requirements for occupational safety and health protection are adhered to at all times.\n\nYour profile\n\n• You have a degree as a dipl. Head of hotel industry HFP or a comparable education at this level.\n\n• In your career so far, you have gained several years of practical and managerial experience in housekeeping, ideally in the community gastronomy or in the public environment.\n\n• Whether with your team, with external partners such as the IV or with our students: You communicate clearly, appreciatively and at eye level.\n\n• An independent, precise working method distinguishes you as well as a pronounced service awareness.\n\n• You bring empathy and understanding for the special requirements of a healing pedagogical environment.\n\nDepartment of Education and Culture\nHealing Education Centre Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
+        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Heilpädagogische Zentrum Hohenrain ist ein Kompetenzzentrum für die Schulung, Förderung und Betreuung von rund 200 Kindern und Jugendlichen in den Bereichen kognitive Entwicklung und Sprachentwicklung in Unterricht, Sozialpädagogik und Therapie von der Basisstufe bis zum Alter von 18 Jahren. Rund 300 Mitarbeitende aus unterschiedlichen Berufen in den Bereichen Unterricht, Sozialpädagogik, Therapie, Betreuung, Hauswirtschaft, Technischer Dienst und Verwaltung leisten dazu ihren Beitrag.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nLeiter/in Hauswirtschaft & Services (a)\n\n80% - 100% | Hohenrain | per 01.05.2027 oder nach Vereinbarung\n\nDu hältst gerne viele Fäden in der Hand, organisierst mit Weitsicht und führst Mitarbeitende mit Freude? Bei uns verantwortest du die Bereiche Küche, Reinigung, Wäscherei und Hausdienst und sorgst dafür, dass im Hintergrund alles rundläuft. Damit leistest du einen wichtigen Beitrag zum Wohlbefinden der Kinder, Jugendlichen und Mitarbeitenden am Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nDeine Aufgaben\n\n• Du übernimmst die fachliche, personelle, finanzielle und organisatorische Gesamtverantwortung für den Fachbereich Hauswirtschaft.\n\n• Du entwickelst die Abläufe in der Küche, Reinigung, Wäscherei und Hausdienst weiter und arbeitest dabei eng mit den anderen Bereichen des HPZH zusammen.\n\n• Du planst und koordinierst die hauswirtschaftlichen Leistungen für interne Anlässe.\n\n• Du führst, begleitest und förderst deine Mitarbeitenden im Arbeitsalltag – zu deinem Team gehören auch zehn geschützte integrative Arbeitsplätze.\n\n• Bei der Budgeterstellung wirkst du aktiv mit, kontrollierst die Ausgaben, bewirtschaftest das Inventar und sorgst für einen bedarfsgerechten Einsatz der Ressourcen.\n\n• Zudem stellst du sicher, dass die Hygienerichtlinien, das Lebensmittelgesetz sowie die EKAS-Vorgaben zu Arbeitssicherheit und Gesundheitsschutz jederzeit eingehalten werden.\n\nDein Profil\n\n• Du hast einen Abschluss als dipl. Leiter/in Hotellerie-Hauswirtschaft HFP oder eine vergleichbare Ausbildung auf diesem Niveau.\n\n• In deiner bisherigen Laufbahn hast du mehrere Jahre Praxis- und Führungserfahrung in der Hauswirtschaft gesammelt, idealerweise in der Gemeinschaftsgastronomie oder im öffentlichen Umfeld.\n\n• Ob mit deinem Team, mit externen Partnern wie der IV oder mit unseren Schülerinnen und Schülern: Du kommunizierst klar, wertschätzend und auf Augenhöhe.\n\n• Eine selbstständige, präzise Arbeitsweise zeichnet dich ebenso aus wie ein ausgeprägtes Dienstleistungsbewusstsein.\n\n• Du bringst Einfühlungsvermögen und Verständnis für die besonderen Anforderungen eines heilpädagogischen Umfelds mit.\n\nBildungs- und Kulturdepartement\nHeilpädagogisches Zentrum Hohenrain\n\nhttps://hpz-hohenrain.lu.ch",
+        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe Hohenrain Healing Education Center est un centre de compétences pour la formation, la promotion et la prise en charge d'environ 200 enfants et adolescents dans les domaines du développement cognitif et du développement linguistique dans l'enseignement, l'éducation sociale et la thérapie de base jusqu'à l'âge de 18 ans. Environ 300 employés de différentes professions dans les domaines de l'enseignement, de la pédagogie sociale, de la thérapie, des soins, de l'entretien ménager, du service technique et de l'administration apportent leur contribution.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nChef du ménage et des services (a)\n\n80 % - 100 % de Hohenrain au 01.05.2027 ou par accord\n\nVous aimez tenir beaucoup de cordes dans votre main, organiser avec prévoyance et diriger les employés avec joie? Avec nous, vous êtes responsable des domaines de la cuisine, du nettoyage, de la buanderie et des travaux ménagers et vous assurez que tout fonctionne en douceur en arrière-plan. De cette façon, vous contribuez grandement au bien-être des enfants, des adolescents et des employés du Heilpädagogischen Zentrum Hohenrain (HPZH).\n\nVos tâches\n\n• Vous assumez la responsabilité professionnelle, humaine, financière et organisationnelle globale du service d'entretien ménager.\n\n• Vous continuerez à développer les processus dans la cuisine, le nettoyage, la buanderie et le service domestique et travaillerez en étroite collaboration avec les autres secteurs de la HPZH.\n\n• Vous planifiez et coordonnez les services domestiques pour les événements internes.\n\n• Vous dirigez, accompagnez et promeutz vos employés dans le travail quotidien – votre équipe comprend également dix lieux de travail intégratifs protégés.\n\n• Lors de la création d'un budget, vous participez activement, contrôlez les dépenses, gérez l'inventaire et assurez une utilisation des ressources en fonction des besoins.\n\n• En outre, vous veillez à ce que les lignes directrices en matière d'hygiène, la législation alimentaire et les exigences EKAS en matière de sécurité et de protection de la santé au travail soient respectées en tout temps.\n\nVotre profil\n\n• Vous avez un diplôme de dipl. Chef de l'industrie hôtelière HFP ou un enseignement comparable à ce niveau.\n\n• Dans votre carrière jusqu'à présent, vous avez acquis plusieurs années d'expérience pratique et managériale en ménagère, idéalement dans la gastronomie communautaire ou dans l'environnement public.\n\n• Que ce soit avec votre équipe, avec des partenaires externes comme la IV ou avec nos étudiants: Vous communiquez clairement, avec reconnaissance et au niveau des yeux.\n\n• Une méthode de travail indépendante et précise vous distingue ainsi qu'une conscience de service prononcée.\n\n• Vous apportez empathie et compréhension pour les exigences particulières d'un environnement pédagogique de guérison.\n\nMinistère de l ' éducation et de la culture\nCentre d'éducation à la guérison Hohenrain\n\nhttps://hpz-hohenrain.lu.ch"
       },
-      "url": "https://apply.refline.ch/891537/6534/pub/1",
-      "applyUrl": "https://apply.refline.ch/891537/6534/pub/1",
-      "location": "Emmenbrücke",
+      "needsRetranslation": false,
+      "url": "https://apply.refline.ch/891537/6390/pub/5",
+      "applyUrl": "https://apply.refline.ch/891537/6390/pub/5",
+      "location": "Hohenrain",
       "canton": "LU",
-      "addressLocality": "Emmenbrücke",
+      "addressLocality": "Hohenrain",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "6020",
-      "streetAddress": "Seetalplatz",
-      "pensumMin": 100,
+      "postalCode": "6276",
+      "streetAddress": "Dorfstrasse 19",
+      "pensumMin": 80,
       "pensumMax": 100,
-      "pensum": "100%",
+      "pensum": "80 - 100%",
       "employmentType": "FULL_TIME",
       "contract": "full-time",
       "category": "Amministrazione Pubblica",
       "sector": "Amministrazione Pubblica",
-      "experienceLevel": "junior",
+      "experienceLevel": "senior",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+        "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
+        "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain"
         ],
         "en": [
-          "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
+          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
+          "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7"
+        ],
+        "de": [
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
+          "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7"
         ],
         "fr": [
-          "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
+          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
+          "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7"
         ]
       },
-      "firstSeenAt": "2026-12-23T21:44:54.711Z",
+      "firstSeenAt": "2026-12-23T21:44:45.701Z",
       "salaryMin": 104500,
       "salaryMax": 168500,
       "salarySource": "estimated",
@@ -5920,101 +5841,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T22:57:42.915Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:12:42.318Z"
-    },
-    {
-      "id": "kanton-luzern-6516",
-      "externalId": "6516",
-      "slug": "junior-responsabile-di-progetto-verkehrsinfrastruktur-a-kanton-luzern-kriens",
-      "slugByLocale": {
-        "it": "junior-responsabile-di-progetto-verkehrsinfrastruktur-a-kanton-luzern-kriens",
-        "en": "junior-project-manager-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b",
-        "de": "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b",
-        "fr": "junior-chef-de-projet-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
-      },
-      "slugDisambiguator": "f824e28b",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:57:39.917Z",
-      "title": "Junior Projektleiter/in Verkehrsinfrastruktur (a)",
-      "titleByLocale": {
-        "it": "Junior Responsabile di progetto Verkehrsinfrastruktur (a)",
-        "en": "Junior Project Manager Verkehrsinfrastruktur (a)",
-        "de": "Junior Projektleiter/in Verkehrsinfrastruktur (a)",
-        "fr": "Junior Chef de projet Verkehrsinfrastruktur (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Dienststelle Verkehr und Infrastruktur (vif) stellt die Mobilität der Bevölkerung und Wirtschaft im Kanton Luzern sicher. Sie verantwortet die Planung, den Bau und den Betrieb der Kantonsstrassen, den Betrieb und Unterhalt der Nationalstrassen und die Verbesserung der öV-Infrastruktur. Sie sorgt für den Schutz von Menschen, Tieren und Sachwerten vor Naturgefahren.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nJunior Projektleiter/in Verkehrsinfrastruktur (a)\n\n80% - 100% | Emmenbrücke ab Januar 2027\n\nOb Infrastruktur oder öffentliche Räume – beim Kanton gestaltest du Projekte für die Bevölkerung, die langfristig prägen. Du wächst in die Projektleitung hinein: mit Verantwortung von Anfang an, Begleitung durch erfahrene Fachpersonen und dem Vertrauen, Projekte aktiv mitzugestalten.\n\nDeine Aufgaben\n\n• Gemeinsam mit erfahrenen Projektleitenden arbeitest du an Infrastrukturprojekten, die die Mobilität und den Lebensraum im Kanton Luzern nachhaltig mitgestalten.\n\n• Nach deiner Einarbeitung übernimmst du schrittweise die Verantwortung für eigene Projekte wie z.B. Ausbauprojekte zu Gunsten des Veloverkehrs, zur Verbesserung der Verkehrssicherheit oder zur Förderung des öffentlichen Verkehrs.\n\n• Du koordinierst Planungsbüros sowie weitere Projektbeteiligte und erhältst Einblicke in alle Projektphasen, von der Studie bis zur Bewilligung.\n\n• Du erarbeitest Projektziele, Anforderungen und Rahmenbedingungen und schaffst damit die Grundlage für zukunftsfähige Lösungen.\n\n• Bei der Erstellung und laufender Einhaltung des Budgets, der Finanz- und Umsetzungsplanung sowie der Qualität wirkst du für deine eigene Projekte aktiv mit.\n\nDein Profil\n\n• Du hast ein Studium als Ingenieur/in ETH/FH oder einen vergleichbaren Hochschulabschluss abgeschlossen.\n\n• Idealerweise konntest du bereits erste Erfahrungen in der Planung, Projektierung oder Realisierung von Infrastrukturprojekten sammeln.\n\n• Du interessierst dich für Themen wie öffentliches Beschaffungswesen, Finanzplanung und Kostensteuerung und möchtest dein Wissen darin weiter ausbauen.\n\n• Du arbeitest strukturiert, denkst vernetzt und übernimmst gerne Verantwortung.\n\n• Eigeninitiative, Lernbereitschaft und Freude an der Zusammenarbeit zeichnen dich aus.\n\nBau-, Umwelt- und Wirtschaftsdepartement des Kantons Luzern\n Verkehr und Infrastruktur (vif)",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nIl Dipartimento dei Trasporti e delle Infrastrutture (vif) garantisce la mobilità della popolazione e dell'economia nel Cantone di Lucerna. È responsabile della pianificazione, costruzione e funzionamento delle strade cantonali, del funzionamento e del mantenimento delle strade nazionali e del miglioramento delle infrastrutture di trasporto pubblico. Assicura la protezione di persone, animali e proprietà contro i pericoli naturali.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nJunior Project Manager/in infrastrutture di trasporto (a)\n\n80% - 100% | Emmenbrücke dal gennaio 2027\n\nChe si tratti di infrastrutture o spazi pubblici – al cantone si progettano progetti per la popolazione che modellano il lungo termine. Crescete nella gestione del progetto: con responsabilità fin dall'inizio, il supporto di esperti esperti e la fiducia per plasmare attivamente i progetti.\n\nI tuoi compiti\n\n• Insieme ai project manager esperti, lavorerai su progetti infrastrutturali che hanno un impatto sostenibile sulla mobilità e lo spazio vitale nel Cantone di Lucerna.\n\n• Dopo la tua formazione, ti assumerai gradualmente la responsabilità per i tuoi progetti come progetti di espansione a favore del ciclismo, per migliorare la sicurezza del traffico o per promuovere i trasporti pubblici.\n\n• Coordinate gli uffici di pianificazione e gli altri partecipanti al progetto e approfondite tutte le fasi del progetto, dallo studio all'approvazione.\n\n• Sviluppi obiettivi, requisiti e condizioni quadro e crei così la base per soluzioni sostenibili.\n\n• Nella preparazione e nel rispetto costante del budget, della pianificazione finanziaria e dell'implementazione e della qualità, contribuite attivamente ai vostri progetti.\n\nIl tuo profilo\n\n• Hai completato una laurea come ingegnere/in ETH/FH o una laurea comparabile.\n\n• Idealmente, si potrebbe già acquisire esperienza iniziale nella pianificazione, pianificazione del progetto o realizzazione di progetti infrastrutturali.\n\n• Sei interessato a argomenti come appalti pubblici, pianificazione finanziaria e gestione dei costi e vorresti sviluppare ulteriormente le tue conoscenze in loro.\n\n• Lavori strutturato, pensi in rete e ti piace assumerti la responsabilità.\n\n• La vostra iniziativa, la volontà di imparare e la gioia di lavorare insieme vi distinguono.\n\nDipartimento di Costruzione, Affari Ambientali ed Economici del Canton Lucerna\nTrasporti e infrastrutture (vif)",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Department of Transport and Infrastructure (vif) ensures the mobility of the population and economy in the Canton of Lucerne. It is responsible for the planning, construction and operation of cantonal roads, the operation and maintenance of national roads and the improvement of public transport infrastructure. It ensures the protection of people, animals and property against natural hazards.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nJunior Project Manager/in Transport Infrastructure (a)\n\n80% - 100% | Emmenbrücke from January 2027\n\nWhether infrastructure or public spaces – at the canton you design projects for the population that shape the long term. You grow into the project management: with responsibility from the beginning, support by experienced experts and the trust to actively shape projects.\n\nYour tasks\n\n• Together with experienced project managers, you will work on infrastructure projects that have a sustainable impact on mobility and living space in the Canton of Lucerne.\n\n• After your training, you will gradually assume responsibility for your own projects such as expansion projects in favour of cycling, to improve traffic safety or to promote public transport.\n\n• You coordinate planning offices and other project participants and get insights into all project phases, from the study to the approval.\n\n• You develop project goals, requirements and framework conditions and thus create the basis for sustainable solutions.\n\n• In the preparation and ongoing compliance with the budget, the financial and implementation planning as well as the quality, you actively contribute to your own projects.\n\nYour profile\n\n• You have completed a degree as an engineer/in ETH/FH or a comparable university degree.\n\n• Ideally, you could already gain initial experience in planning, project planning or realizing infrastructure projects.\n\n• You are interested in topics such as public procurement, financial planning and cost management and would like to further develop your knowledge in them.\n\n• You work structured, think networked and like to take responsibility.\n\n• Your own initiative, willingness to learn and the joy of working together distinguish you.\n\nDepartment of Construction, Environmental and Economic Affairs of the Canton of Lucerne\nTransport and infrastructure (vif)",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Dienststelle Verkehr und Infrastruktur (vif) stellt die Mobilität der Bevölkerung und Wirtschaft im Kanton Luzern sicher. Sie verantwortet die Planung, den Bau und den Betrieb der Kantonsstrassen, den Betrieb und Unterhalt der Nationalstrassen und die Verbesserung der öV-Infrastruktur. Sie sorgt für den Schutz von Menschen, Tieren und Sachwerten vor Naturgefahren.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nJunior Projektleiter/in Verkehrsinfrastruktur (a)\n\n80% - 100% | Emmenbrücke ab Januar 2027\n\nOb Infrastruktur oder öffentliche Räume – beim Kanton gestaltest du Projekte für die Bevölkerung, die langfristig prägen. Du wächst in die Projektleitung hinein: mit Verantwortung von Anfang an, Begleitung durch erfahrene Fachpersonen und dem Vertrauen, Projekte aktiv mitzugestalten.\n\nDeine Aufgaben\n\n• Gemeinsam mit erfahrenen Projektleitenden arbeitest du an Infrastrukturprojekten, die die Mobilität und den Lebensraum im Kanton Luzern nachhaltig mitgestalten.\n\n• Nach deiner Einarbeitung übernimmst du schrittweise die Verantwortung für eigene Projekte wie z.B. Ausbauprojekte zu Gunsten des Veloverkehrs, zur Verbesserung der Verkehrssicherheit oder zur Förderung des öffentlichen Verkehrs.\n\n• Du koordinierst Planungsbüros sowie weitere Projektbeteiligte und erhältst Einblicke in alle Projektphasen, von der Studie bis zur Bewilligung.\n\n• Du erarbeitest Projektziele, Anforderungen und Rahmenbedingungen und schaffst damit die Grundlage für zukunftsfähige Lösungen.\n\n• Bei der Erstellung und laufender Einhaltung des Budgets, der Finanz- und Umsetzungsplanung sowie der Qualität wirkst du für deine eigene Projekte aktiv mit.\n\nDein Profil\n\n• Du hast ein Studium als Ingenieur/in ETH/FH oder einen vergleichbaren Hochschulabschluss abgeschlossen.\n\n• Idealerweise konntest du bereits erste Erfahrungen in der Planung, Projektierung oder Realisierung von Infrastrukturprojekten sammeln.\n\n• Du interessierst dich für Themen wie öffentliches Beschaffungswesen, Finanzplanung und Kostensteuerung und möchtest dein Wissen darin weiter ausbauen.\n\n• Du arbeitest strukturiert, denkst vernetzt und übernimmst gerne Verantwortung.\n\n• Eigeninitiative, Lernbereitschaft und Freude an der Zusammenarbeit zeichnen dich aus.\n\nBau-, Umwelt- und Wirtschaftsdepartement des Kantons Luzern\nVerkehr und Infrastruktur (vif)",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe département des Transports et des Infrastructures (vif) assure la mobilité de la population et de l'économie dans le canton de Lucerne. Il est chargé de la planification, de la construction et de l'exploitation des routes cantonales, de l'exploitation et de l'entretien des routes nationales et de l'amélioration des infrastructures de transport public. Elle assure la protection des personnes, des animaux et des biens contre les risques naturels.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nGestionnaire de projet junior/dans l'infrastructure de transport (a)\n\n80 % - 100 %\n\nInfrastructure ou espaces publics – au canton vous concevez des projets pour la population qui façonne le long terme. Vous vous transformez en gestion de projet : avec la responsabilité dès le début, le soutien d'experts expérimentés et la confiance pour façonner activement les projets.\n\nVos tâches\n\n• En collaboration avec des gestionnaires de projets expérimentés, vous travaillerez sur des projets d'infrastructure qui ont un impact durable sur la mobilité et l'espace de vie dans le canton de Lucerne.\n\n• Après votre formation, vous assumerez progressivement la responsabilité de vos propres projets tels que des projets d'expansion en faveur du cyclisme, pour améliorer la sécurité routière ou pour promouvoir les transports en commun.\n\n• Vous coordonnez les bureaux de planification et les autres participants au projet et obtenez des renseignements sur toutes les phases du projet, de l'étude à l'approbation.\n\n• Vous développez des objectifs de projet, des exigences et des conditions-cadres et créez ainsi la base de solutions durables.\n\n• Dans la préparation et le respect continu du budget, de la planification financière et de la mise en oeuvre ainsi que de la qualité, vous contribuez activement à vos propres projets.\n\nVotre profil\n\n• Vous avez obtenu un diplôme d'ingénieur/d'ETH/FH ou un diplôme universitaire comparable.\n\n• Idéalement, vous pourriez déjà acquérir une expérience initiale dans la planification, la planification de projets ou la réalisation de projets d'infrastructure.\n\n• Vous êtes intéressé par des sujets tels que la passation de marchés publics, la planification financière et la gestion des coûts, et souhaitez approfondir vos connaissances à leur sujet.\n\n• Vous travaillez structuré, pensez en réseau et aimez prendre des responsabilités.\n\n• Votre propre initiative, votre volonté d'apprendre et la joie de travailler ensemble vous distinguent.\n\nDépartement de la construction, de l'environnement et de l'économie du canton de Lucerne\nTransports et infrastructures (vif)"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6516/pub/1",
-      "applyUrl": "https://apply.refline.ch/891537/6516/pub/1",
-      "location": "Kriens",
-      "canton": "LU",
-      "addressLocality": "Kriens",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6010",
-      "streetAddress": "Arsenalstrasse 43",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "junior",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
-        ],
-        "en": [
-          "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
-        ],
-        "fr": [
-          "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:51.699Z",
-      "salaryMin": 59000,
-      "salaryMax": 95000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 95000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T22:57:39.917Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:12:42.318Z"
+      "validThrough": "2027-03-01T11:08:36.791Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
