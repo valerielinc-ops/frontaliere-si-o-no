@@ -1,16 +1,16 @@
 {
   "key": "la-fonte",
   "label": "La Fonte",
-  "generatedAt": "2026-12-30T21:02:37.114Z",
+  "generatedAt": "2026-12-31T09:02:28.249Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 2723,
-  "avgDurationMs": 2723,
+  "durationMs": 3228,
+  "avgDurationMs": 3228,
   "durationHistory": [
-    2723
+    3228
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
         "canton": "TI",
         "location": "Lugano"
       },
-      "crawledAt": "2026-12-30T21:02:36.698Z",
+      "crawledAt": "2026-12-31T09:02:27.733Z",
       "id": "fondazione-la-fonte-bd6945757c1d",
       "salaryMin": 38200,
       "salaryMax": 61200,
@@ -50,7 +50,7 @@
       "postalCode": "6991",
       "streetAddress": "Neggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:02:36.698Z",
+      "validThrough": "2027-03-19T09:02:27.733Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T23:36:59.732Z",
       "_qualityScore": 94,
@@ -84,7 +84,7 @@
         "canton": "TI",
         "location": "Lugano"
       },
-      "crawledAt": "2026-12-30T21:02:36.698Z",
+      "crawledAt": "2026-12-31T09:02:27.733Z",
       "id": "fondazione-la-fonte-8ea3b422c946",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -96,7 +96,7 @@
       "firstSeenAt": "2026-05-17T10:35:50.358Z",
       "streetAddress": "Luganese, Malcantone",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:02:36.698Z",
+      "validThrough": "2027-01-30T09:02:27.733Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.lafonte.ch/inizia-con-noi?role=stagiaire-la-fonte-luganese-malcantone",
       "_qualityScore": 92,
@@ -130,7 +130,7 @@
         "canton": "TI",
         "location": "Lugano"
       },
-      "crawledAt": "2026-12-30T21:02:36.698Z",
+      "crawledAt": "2026-12-31T09:02:27.733Z",
       "id": "fondazione-la-fonte-485211a481ee",
       "salaryMin": 16500,
       "salaryMax": 19800,
@@ -142,7 +142,7 @@
       "addressRegion": "TI",
       "firstSeenAt": "2026-05-17T10:35:50.358Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:02:36.698Z",
+      "validThrough": "2027-01-30T09:02:27.733Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.lafonte.ch/inizia-con-noi?role=apprendisti-e-operatori-trici-socioassistenziali-afc-la-fonte-lugano-neggio",
       "_qualityScore": 92,
@@ -154,5 +154,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
