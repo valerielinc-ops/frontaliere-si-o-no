@@ -2058,13 +2058,14 @@ export function eventDetailLd(
   canonicalUrl: string,
   todayIso: string,
 ): Record<string, unknown> | null {
-  const [dates, ...otherDates] = eventMarkupDates(event, todayIso);
-  if (!dates || otherDates.length > 0) return null;
+  const dates = eventMarkupDates(event, todayIso);
+  // Two separate dates are two events for Google, and this page is one address: no Event.
+  if (dates.length !== 1) return null;
   // Tickets of an ended event are no longer for sale, whatever the last crawl read.
   const ended = (event.endDate || event.startDate) < todayIso;
   const price = ended && event.price ? { ...event.price, availability: undefined } : event.price;
   const schema = eventLd(
-    { ...event, startTime: undefined, endTime: undefined, ...dates, price, recurring: false },
+    { ...event, startTime: undefined, endTime: undefined, ...dates[0], price, recurring: false },
     locale,
     canonicalUrl,
   );
