@@ -124,4 +124,32 @@ describe('placeholders are a closed multilingual list', () => {
       source: 'policy_default',
     });
   });
+
+  it('plans preferredLanguage deterministically and recovers React/MUI validation-required controls without DOM required', () => {
+    const preferredField = {
+      id: 'f9', name: 'preferredLanguage', label: 'preferredLanguage', kind: 'select', required: false,
+      options: ['Keine', 'Englisch', 'Französisch', 'Italienisch', 'Deutsch'],
+    };
+    const cand = {
+      profile: {}, answers: {}, identity: {}, portalQuestionsAnswered: [],
+      platformFacts: { language: 'fr', languages: [{ code: 'fr', level: 'native' }] },
+    };
+    expect(guardPlan({ actions: [], missingRequired: [] }, [preferredField], cand).actions).toEqual([
+      expect.objectContaining({ fieldId: 'f9', action: 'select', value: 'Französisch', source: 'policy_default' }),
+    ]);
+
+    const muiUnansweredField = {
+      id: 'f99', name: 'customAvailabilityNote', label: 'Verfügbare Schicht', kind: 'select', required: false,
+      options: ['Bitte wählen', 'Frühschicht', 'Spätschicht'],
+    };
+    const retryPlan = guardPlan(
+      { actions: [], missingRequired: [] },
+      [muiUnansweredField],
+      cand,
+      { errors: ['*Verfügbare Schicht Bitte wählen Frühschicht Spätschicht Erforderlich'] },
+    );
+    expect(retryPlan.missingRequired).toEqual([
+      expect.objectContaining({ fieldId: 'f99' }),
+    ]);
+  });
 });
