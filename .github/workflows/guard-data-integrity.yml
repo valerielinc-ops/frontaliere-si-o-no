@@ -9,6 +9,10 @@ name: Guard data integrity (anti-truncation)
 # >1MB), AUTO-REVERTA il file al contenuto pre-push e apre una issue urgente col
 # colpevole. Byte-size based = copre tutti i writer (presenti e futuri), array e
 # object-map, senza manifest per-file. Zero-Claude.
+#
+# Il confronto parte dall'ultimo commit controllato davvero, non dal push che ha
+# avviato la run: la concurrency qui sotto annulla le run in coda, e i loro push
+# restavano senza controllo (#24237).
 
 on:
   push:
@@ -23,6 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read # storico delle run, per la base del confronto
   contents: write
   issues: write
 
@@ -33,7 +38,7 @@ jobs:
     # issue deve partire anche quando tutti gli altri arrivano al limite
     # (#24237). Preparazione e confronto insieme: 101 s al massimo nelle ultime
     # 50 esecuzioni.
-    timeout-minutes: 60
+    timeout-minutes: 70
     # Non girare sui commit di revert del guard stesso (anti-ricorsione): il
     # revert restaura il file (cresce → nessuno shrink → no-op comunque), ma
     # saltarlo evita una run inutile.
@@ -99,11 +104,23 @@ jobs:
         timeout-minutes: 2
         run: node scripts/load-rc-env.mjs
 
+      - name: Resolve the last inspected commit
+        id: baseline
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: node scripts/ci/resolve-guard-baseline.mjs
+
       - name: Detect catastrophic truncation
         id: detect
-        timeout-minutes: 8
+        # ~0,8 s a file nel clone parziale: 6 push da 127 file, il caso peggiore
+        # visto finora, sono ~10 minuti.
+        timeout-minutes: 15
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ steps.baseline.outputs.before }}
           AFTER: ${{ github.event.after }}
         run: |
           set -euo pipefail
@@ -124,7 +141,7 @@ jobs:
         # issue lo stesso.
         timeout-minutes: 30
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ steps.baseline.outputs.before }}
           AFTER: ${{ github.event.after }}
           VIOLATIONS: ${{ steps.detect.outputs.violations }}
         run: |
@@ -156,7 +173,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ steps.baseline.outputs.before }}
           AFTER: ${{ github.event.after }}
           VIOLATIONS: ${{ steps.detect.outputs.violations }}
           RESTORE_OUTCOME: ${{ steps.restore.outcome }}

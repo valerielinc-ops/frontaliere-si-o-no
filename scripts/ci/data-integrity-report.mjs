@@ -33,7 +33,7 @@ export function buildDataIntegrityReport({ violations, before, after, restored, 
   });
   const outcome = restored
     ? 'Il guard ha **ripristinato** i file all\'ultimo contenuto buono.'
-    : '**I file NON sono stati ripristinati**: il push del ripristino è fallito e su `main` ci sono ancora i dati troncati. Il guard non ritenta: il ripristino va fatto a mano.';
+    : '**I file NON sono stati ripristinati**: il push del ripristino è fallito e su `main` ci sono ancora i dati troncati. Le prossime esecuzioni del guard ritentano, ma il ripristino va controllato a mano.';
   return [
     `## 🚨 File di dati troncato su main — ${restored ? 'ripristinato' : 'NON ripristinato'}`,
     '',
