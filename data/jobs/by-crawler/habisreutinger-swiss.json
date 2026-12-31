@@ -7,9 +7,9 @@
       "id": "habisreutinger-swiss-070402b74c3e",
       "slug": "direttore-di-cantiere-capocantiere-m-f-d-lavoro-a-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil-plz-4950",
       "slugByLocale": {
+        "de": "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil",
         "it": "direttore-di-cantiere-capocantiere-m-f-d-lavoro-a-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil-plz-4950",
         "en": "construction-manager-site-manager-m-f-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil-plz-4950",
-        "de": "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch",
         "fr": "baucheter-constructeur-h-f-d-emploi-en-hutwil-habisreutinger-gebaudehulle-gmbh-huttwil-plz-4950"
       },
       "company": "Habisreutinger Gebäudehülle GmbH",
@@ -54,10 +54,6 @@
       "applyUrl": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil",
-        "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch",
@@ -67,15 +63,18 @@
           "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil",
           "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch"
         ],
-        "de": [
-          "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil"
-        ],
         "fr": [
           "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil",
           "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch"
+        ],
+        "de": [
+          "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch"
         ]
       },
-      "firstSeenAt": "2026-12-30T22:55:12.375Z",
+      "previousSlugs": [
+        "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil",
+        "bauleiter-baufuhrer-m-w-d-job-in-huttwil-huttwil-plz-4950-habisreutinger-swiss-ch"
+      ],
       "salaryMin": 94500,
       "salaryMax": 141000,
       "salarySource": "estimated",
@@ -91,16 +90,17 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:40:40.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:55:12.375Z"
     },
     {
       "id": "habisreutinger-swiss-274c2f473f38",
       "slug": "lavoro-come-copritetto-afc-a-huttwil-e-nella-regione-dell-oberaargau-emmental-habisreutinger-gebaudehulle-gmbh-huttwil",
       "slugByLocale": {
+        "de": "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-habisreutinger-gebaudehulle-gmbh-huttwil",
         "it": "lavoro-come-copritetto-afc-a-huttwil-e-nella-regione-dell-oberaargau-emmental-habisreutinger-gebaudehulle-gmbh-huttwil",
-        "en": "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950",
-        "de": "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950",
-        "fr": "couvreur-euse-cfc-a-huttwil-et-dans-la-region-de-l-oberaargau-de-l-emmental-habisreutinger-gebaudehulle-gmbh-huttwil-plz"
+        "en": "roofer-efz-job-in-huttwil-the-oberaargau-emmental-region-habisreutinger-gebaudehulle-gmbh-huttwil",
+        "fr": "couvreur-euse-cfc-a-huttwil-et-dans-la-region-de-l-oberaargau-de-l-emmental-habisreutinger-gebaudehulle-gmbh-huttwil"
       },
       "company": "Habisreutinger Gebäudehülle GmbH",
       "companyKey": "habisreutinger-swiss",
@@ -144,18 +144,6 @@
       "applyUrl": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950"
-        ],
-        "fr": [
-          "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950"
-        ]
-      },
-      "previousSlugs": [
-        "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950"
-      ],
-      "firstSeenAt": "2026-12-30T22:55:12.372Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -171,7 +159,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:40:40.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:55:12.372Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950"
+        ],
+        "fr": [
+          "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950",
+          "couvreur-euse-cfc-a-huttwil-et-dans-la-region-de-l-oberaargau-de-l-emmental-habisreutinger-gebaudehulle-gmbh-huttwil-plz"
+        ],
+        "en": [
+          "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950"
+        ],
+        "de": [
+          "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950"
+        ]
+      },
+      "previousSlugs": [
+        "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950",
+        "couvreur-euse-cfc-a-huttwil-et-dans-la-region-de-l-oberaargau-de-l-emmental-habisreutinger-gebaudehulle-gmbh-huttwil-plz"
+      ]
     }
   ]
 }

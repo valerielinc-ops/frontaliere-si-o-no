@@ -6775,11 +6775,11 @@
     },
     {
       "id": "clienia-ag-74d6bee1ad6c",
-      "slug": "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon",
+      "slug": "addetta-addetto-al-settore-alberghiero-80-clienia-ag-pfaffikon-zh",
       "slugByLocale": {
-        "it": "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon",
+        "de": "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-pfaffikon",
+        "it": "addetta-addetto-al-settore-alberghiero-80-clienia-ag-pfaffikon-zh",
         "en": "employee-hotel-industry-employee-80-clienia-ag-pfaffikon-zh",
-        "de": "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich",
         "fr": "employe-de-l-industrie-hoteliere-80-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6787,9 +6787,9 @@
       "companyDomain": "clienia.ch",
       "title": "Mitarbeiterin / Mitarbeiter Hotellerie (80%)",
       "titleByLocale": {
+        "de": "Mitarbeiterin / Mitarbeiter Hotellerie (80%)",
         "it": "Addetta / Addetto al settore alberghiero (80%)",
         "en": "Employee / hotel industry employee (80%)",
-        "de": "Mitarbeiterin / Mitarbeiter Hotellerie (80%)",
         "fr": "Employé de l'industrie hôtelière (80%)"
       },
       "description": "Für den Bereich Hotellerie suchen wir per 1. Februar 2027 oder nach Vereinbarung eine herzliche und engagierte Persönlichkeit als\n\nIhre Aufgaben\nAls aufmerksame Gastgeberin sorgen Sie dafür, dass sich unsere Patientinnen und Patienten auf Ihrer zugeteilten Station rundum wohlfühlen.\n\nZu Ihrem vielseitigen Verantwortungsbereich gehören:\n- Persönliche Menübesprechungen mit den Patientinnen und Patienten\n- Liebevolles Herrichten und Vorbereiten der Zimmer für Neueintritte\n- Sicherstellen von allgemeinen Reinigungen für ein makelloses Ambiente\n- Selbstständige Lagerbewirtschaftung auf der Station\n- Ausführen von diversen Bestellungen für den reibungslosen Stationsalltag\n\nIhr Profil\n\n• Mehrjährige Berufserfahrung in der Hauswirtschaft oder Hotellerie\n\n• Ausgeprägte Gastgebermentalität mit respektvollen und höflichen Umgangsformen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Dienstleistungsorientierte, teamfähige, flexible und belastbare Persönlichkeit mit einer ausgeglichenen Art\n\n• Solide Computerkenntnisse sowie ein eigenes Auto sind von Vorteil\n\nUnser Angebot\nEs erwartet Sie ein spannendes, nicht alltägliches Umfeld mit sinnstiftenden Aufgaben in einem motivierten Hotellerieteam.\n\nZudem profitieren Sie von:\n- Äusserst attraktive Arbeitszeiten von Montag bis Freitag (keine Wochenenddienste)\n- 5 Wochen Ferien (ab dem 50. Lebensjahr 27 Tage, ab dem 60. Lebensjahr 32 Tage)\n- Einem durchdachten Mobilitätskonzept (Möglichkeit eines ZVV-Bonuspasses oder vergünstigte Parkplätze)\n- Hervorragenden Verpflegungsmöglichkeiten zu sehr fairen Preisen\n- Diversen Vergünstigungen (z. B. gesundheitsfördernde Angebote, ausgewählte Freizeitaktivitäten und Online-Shops) und vieles mehr…\n\nFür weitere Auskünfte steht Ihnen Ramona Casanova, Leiterin Reinigungsdienst & Hotellerie Service, Tel. +41 44 929 82 34, zur Verfügung.\n\nWir freuen uns auf Ihre Bewerbung via Bewerbungstool.",
@@ -6824,24 +6824,31 @@
       "applyUrl": "https://www.clienia.ch/de/jobs-karriere/jobs/mitarbeiterin-mitarbeiter-hotellerie-31631484123035/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich",
-        "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-pfaffikon"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich"
+          "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich",
+          "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon"
         ],
         "en": [
+          "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon",
           "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich",
           "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-pfaffikon"
         ],
         "fr": [
+          "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon",
           "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich",
           "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-pfaffikon"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon",
+          "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich"
         ]
       },
-      "firstSeenAt": "2026-12-30T22:34:32.935Z",
+      "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-hotellerie-80-clienia-ag-pfaffikon",
+        "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-zurich",
+        "mitarbeiterin-mitarbeiter-hotellerie-80-clienia-ag-pfaffikon"
+      ],
       "salaryMin": 58800,
       "salaryMax": 73200,
       "salarySource": "estimated",
@@ -6858,7 +6865,8 @@
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:39:40.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:34:32.935Z"
     },
     {
       "id": "clienia-ag-abfd3e9cb6f2",
