@@ -31,6 +31,7 @@
  *   - SPITAL_MAENNEDORF_KEY / _COMPANY_NAME / _COMPANY_DOMAIN constants
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { extractJobPostingField } from './jobposting-jsonld.mjs';
 import { createHash } from 'node:crypto';
 import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
@@ -189,7 +190,7 @@ export function extractPagingToken(html = '') {
   return { searchToken: m[1] };
 }
 
-export function parseSpitalMaennedorfListingPage(html = '') {
+export function parseSpitalMaennedorfListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
 
@@ -211,7 +212,10 @@ export function parseSpitalMaennedorfListingPage(html = '') {
     const title = normalizeSpace(decodeEntities(titleMatch[2]));
     if (!title || title.length < 3) continue;
 
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) {
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Application/CheckLogin/1` });
+      continue;
+    }
 
     const snippet = extractElementText(rowHtml, '1184115');
     const department = extractColumnValue(rowHtml, '1184128') || extractColumnValue(rowHtml, '1184120');
@@ -293,7 +297,12 @@ export async function fetchAllSpitalMaennedorfJobs() {
   const seenIds = new Set();
 
   const firstHtml = await fetchPage(LISTING_URL, cookieJar);
-  const firstListings = parseSpitalMaennedorfListingPage(firstHtml);
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: SPITAL_MAENNEDORF_COMPANY_NAME, companyKey: SPITAL_MAENNEDORF_KEY, title, url,
+    canton: 'ZH', location: 'Männedorf', sourceCrawler: SPITAL_MAENNEDORF_KEY,
+  });
+  const firstListings = parseSpitalMaennedorfListingPage(firstHtml, { onSpontaneous });
   for (const l of firstListings) {
     if (!seenIds.has(l.vacancyId)) {
       seenIds.add(l.vacancyId);
@@ -312,7 +321,7 @@ export async function fetchAllSpitalMaennedorfJobs() {
         console.warn(`  ⚠️ Page ${pageNum} fetch failed: ${err?.message}`);
         throw err;
       }
-      const pageListings = parseSpitalMaennedorfListingPage(pageHtml);
+      const pageListings = parseSpitalMaennedorfListingPage(pageHtml, { onSpontaneous });
       let added = 0;
       for (const l of pageListings) {
         if (!seenIds.has(l.vacancyId)) {
