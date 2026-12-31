@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:a088145743a1490a93ff58eb52641424",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:94ba034ef3f8419089faebb5665ea403",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:98fc5591170546b188afe81cd8c0fe56",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
       "id": "myswitzerland:362ea8fc56ec43ac9c847a2a356bb019",
       "viaDigest": "weekend-digest-GR-2026-12-19",
       "postedAt": "2026-12-18T20:54:37.271Z"
@@ -5276,6 +5261,57 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
       "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:efcef20f96af4688a86b43423b7f7daa",
+      "url": "https://frontaliereticino.ch/eventi/san-gallo/mosnang/",
+      "postId": "951226518080080_122135521293272498",
+      "postedAt": "2026-12-31T22:23:27.689Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:959d51cf5f10421883b2f775680df6a5",
+      "url": "https://frontaliereticino.ch/eventi/lucerna/alberswil/",
+      "postId": "951226518080080_122135521329272498",
+      "postedAt": "2026-12-31T22:23:34.767Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:9cd4ed7f6c464a8e8339e49385f7a316",
+      "url": "https://frontaliereticino.ch/eventi/lucerna/alberswil/",
+      "postId": "951226518080080_122135521389272498",
+      "postedAt": "2026-12-31T22:23:41.419Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
     }
   ]
 }
