@@ -317,13 +317,6 @@ jobs:
             echo "::notice::crawler generation wave intentionally not launched (dry-run=true)."
             exit 0
           fi
-          # Il trasporto GitHub del corpus è in pausa dichiarata: l'ondata
-          # giornaliera parte sulla VM (infra/crawler-runner/vm/schedule.json).
-          # Vale solo questo stato: ogni altro preflight non pronto resta rosso.
-          if [ "$GENERATION_PREFLIGHT_MODE" = "paused" ]; then
-            echo "::notice::crawler generation wave not launched here: corpus transport paused ($GENERATION_PREFLIGHT_REASONS); the daily wave runs on the crawler VM."
-            exit 0
-          fi
           if [ "$GENERATION_PREFLIGHT_READY" != "true" ]; then
             echo "::error::crawler generation wave not launched: preflight mode=$GENERATION_PREFLIGHT_MODE reasons=$GENERATION_PREFLIGHT_REASONS"
             exit 1
@@ -436,7 +429,7 @@ jobs:
           GENERATION_PREFLIGHT_MODE: ${{ steps.generation_preflight.outputs.dispatch_mode || 'unknown' }}
           GENERATION_PREFLIGHT_REASONS: ${{ steps.generation_preflight.outputs.reasons || 'unknown' }}
         run: |
-          if [ "$GENERATION_PREFLIGHT_READY" != "true" ] && [ "$GENERATION_PREFLIGHT_MODE" != "paused" ]; then
+          if [ "$GENERATION_PREFLIGHT_READY" != "true" ]; then
             echo "::warning::crawler generation preflight is $GENERATION_PREFLIGHT_MODE (reasons=$GENERATION_PREFLIGHT_REASONS); translate-pending is only the safety-net dispatch and does not make the blocked crawler wave green."
           fi
           gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/translate-pending-site.yml/dispatches" -f ref=main

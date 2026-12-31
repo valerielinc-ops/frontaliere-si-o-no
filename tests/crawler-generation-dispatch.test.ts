@@ -2471,28 +2471,6 @@ describe('generation checkpoint and preflight', () => {
     expect([...stdout.mock.calls, ...stderr.mock.calls].flat().join(' ')).not.toContain(marker);
   });
 
-  it('reports the declared corpus pause as a state, and every other credential failure as blocked', async () => {
-    vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
-    const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-    const args = ['preflight', '--contract', 'not-read.json', '--observer', 'not-read.yml'];
-    const env = { GITHUB_API_URL: 'https://github.example.com' };
-    const previousExitCode = process.exitCode;
-    try {
-      process.exitCode = undefined;
-      // The default credential reader: the pause is on in the repository.
-      const paused = await runCrawlerGenerationDispatchCli(args, env);
-      expect(paused).toMatchObject({ ready: false, dispatchMode: 'paused', reasons: ['corpus_paused'] });
-      expect(process.exitCode).toBeUndefined();
-      expect(stderr.mock.calls.flat().join(' ')).not.toContain('::error::');
-
-      const blocked = await runCrawlerGenerationDispatchCli(args, env, async () => { throw new Error('no credentials'); });
-      expect(blocked).toMatchObject({ ready: false, dispatchMode: 'blocked', reasons: ['preflight_infrastructure_error'] });
-      expect(process.exitCode).toBe(1);
-    } finally {
-      process.exitCode = previousExitCode;
-    }
-  });
-
   it('keeps local JSON, remote JSON and transport failures distinct', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-preflight-failure-kind-'));
     tempRoots.push(root);

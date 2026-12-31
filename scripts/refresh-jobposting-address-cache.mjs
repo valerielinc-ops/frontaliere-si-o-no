@@ -192,17 +192,15 @@ function jobPostalCodeCoverage(jobs) {
   };
 }
 
-/**
- * The retry needs a postcode on every active job. A few jobs without one are
- * normal (33 of 35,697 on 2026-12-28): the retry is then skipped, and the rest
- * of the weekly snapshot goes on. An empty inventory is a broken assembly.
- */
-function retryPostalCodeCoverage(jobs) {
+function assertRetryJobPostalCodeCoverage(jobs) {
   const coverage = jobPostalCodeCoverage(jobs);
-  if (coverage.total === 0) {
-    throw new Error('Cannot retry unmatched JobPosting addresses: the active inventory is empty.');
+  if (coverage.total === 0 || coverage.withPostal !== coverage.total) {
+    throw new Error(
+      'Cannot retry unmatched JobPosting addresses: active inventory postcode coverage is '
+      + `${coverage.withPostal}/${coverage.total} (${coverage.coverage}); refusing an unverified retry.`,
+    );
   }
-  return { coverage, verified: coverage.withPostal === coverage.total };
+  return coverage;
 }
 
 /** Select active job lookups, or only non-matched cache records in retry mode. */
@@ -595,17 +593,9 @@ async function main({ args = process.argv.slice(2) } = {}) {
   const cacheEntries = readJobpostingAddressCache({ root: ROOT, filePath: CACHE_PATH });
   const now = Date.now();
   const jobs = loadJobs();
-  if (retryUnmatchedCache) {
-    const { coverage, verified } = retryPostalCodeCoverage(jobs);
-    if (!verified) {
-      console.log(
-        '::warning::Unmatched JobPosting addresses not retried: active inventory postcode coverage is '
-        + `${coverage.withPostal}/${coverage.total}; an unverified retry is refused, the cache is unchanged.`,
-      );
-      return;
-    }
-  }
-  const postalCodeCoverage = jobPostalCodeCoverage(jobs);
+  const postalCodeCoverage = retryUnmatchedCache
+    ? assertRetryJobPostalCodeCoverage(jobs)
+    : jobPostalCodeCoverage(jobs);
   const requests = collectLookups(jobs, cacheEntries, now, limit, { retryUnmatchedCache, offset });
   if (dryRun) {
     console.log(JSON.stringify({
@@ -669,7 +659,7 @@ export {
   collectUnmatchedCacheLookups,
   jobPostalCodeCoverage,
   jobPostalCodeMap,
-  retryPostalCodeCoverage,
+  assertRetryJobPostalCodeCoverage,
   mergeJobPostalCodeMaps,
   matchAddress,
   processLookupBatches,

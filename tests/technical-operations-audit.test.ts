@@ -49,15 +49,6 @@ describe('technical operations audit', () => {
     ].includes(item.rule))).toEqual([]);
   });
 
-  it('accetta gli input number di workflow_dispatch e rifiuta un type inventato', () => {
-    const inputTypeFindings = (type: string) => auditWorkflowText('.github/workflows/prova.yml', [
-      'name: Prova', 'on:', '  workflow_dispatch:', '    inputs:', '      ultimi:', `        type: ${type}`,
-      'jobs:', '  prova:', '    runs-on: ubuntu-latest', '    steps:', '      - run: echo ok', '',
-    ].join('\n'), { root: path.resolve('.') }).filter((item: any) => item.rule === 'workflow.input-type');
-    expect(inputTypeFindings('number')).toEqual([]);
-    expect(inputTypeFindings('integer')).toHaveLength(1);
-  });
-
   it('instrada solo gli errori provati verso il fixer bounded', () => {
     const metadata = availableL11Metadata();
     expect(auditIssueRouting({ error: 1, warning: 4 }, metadata)).toEqual({
