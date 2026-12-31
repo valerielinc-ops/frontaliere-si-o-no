@@ -34,6 +34,7 @@ import { pathToFileURL } from 'node:url';
 import { XMLParser } from 'fast-xml-parser';
 import { createAgendaCrawler } from './lib/agenda-crawler-factory.mjs';
 import { sanitizeEventForPublication } from './lib/event-description-policy.mjs';
+import { sharedEndTime } from './lib/event-occurrences.mjs';
 import { EVENT_SOURCES, eventStableId, loadCantonComuni, resolveComune, cleanEventText, isEventImageSourceAllowed } from './lib/events-utils.mjs';
 import { isValidClockTime, failIfSourceUnreachable } from './lib/icms-agenda.mjs';
 
@@ -129,6 +130,7 @@ export function parseFribourgEventsFeed(xml) {
     }
     const end = parseFeedDateTime(textOf(item?.['event:endDate']));
     const endDay = end && end.day > start.day ? end.day : undefined;
+    const endTime = sharedEndTime([{ start, end }]);
 
     const city = plain(item?.['event:city']);
     const street = plain(item?.['event:address1']);
@@ -154,6 +156,7 @@ export function parseFribourgEventsFeed(xml) {
       startDate: start.day,
       ...(endDay ? { endDate: endDay } : {}),
       ...(start.time ? { startTime: start.time } : {}),
+      ...(endTime ? { endTime } : {}),
       ...(category ? { category } : {}),
       ...(description ? { description } : {}),
       ...(city ? { venue: city } : {}),

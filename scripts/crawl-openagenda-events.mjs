@@ -28,9 +28,10 @@ import { realpathSync } from 'node:fs';
  * chiave l'assenza è uno stato atteso, non un guasto.
  *
  * Campi mai scritti: `location.email`, `location.phone`, i recapiti di
- * `registration` e `conditions` (testo libero, al massimo 255 caratteri, mai
- * un prezzo). Il mapping legge campi nominati, quindi un campo nuovo della API
- * non entra nello slice per caso.
+ * `registration` (se ne legge solo la voce `link`, che diventa `ticketUrl`) e
+ * `conditions` (testo libero, al massimo 255 caratteri, mai un prezzo). Il
+ * mapping legge campi nominati, quindi un campo nuovo della API non entra nello
+ * slice per caso.
  *
  * Prezzo (regola H5: solo un campo strutturato, con la fonte nel dato): SOLO
  * il booleano `gratuit` dell'ACG, e solo quando vale `true`, diventa
@@ -66,6 +67,7 @@ import {
   resolveComuneNationwide,
 } from './lib/events-utils.mjs';
 import { fillEventPeopleDefaults } from './lib/event-metadata.mjs';
+import { eventTicketUrl, scheduleDaysOf, sharedEndTime } from './lib/event-occurrences.mjs';
 import { mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
 
 const SOURCE = EVENT_SOURCES.openagenda;
@@ -226,6 +228,25 @@ export function eventDatesFromTimings(timings, timeZone) {
   };
 }
 
+/** Ora di fine e giorni ancora da venire, letti dalle fasce che l'agenda dichiara. */
+export function scheduleFactsFromTimings(timings, timeZone, today) {
+  const occurrences = (Array.isArray(timings) ? timings : []).flatMap((timing) => {
+    const [start, end] = [timing?.begin, timing?.end].map((value) => (
+      Number.isNaN(Date.parse(value)) ? undefined : localDateTime(value, timeZone)
+    ));
+    return start ? [{ start: { day: start.date, time: start.time }, end: end && { day: end.date, time: end.time } }] : [];
+  });
+  const endTime = sharedEndTime(occurrences);
+  return { ...(endTime ? { endTime } : {}), ...scheduleDaysOf(occurrences, eventDatesFromTimings(timings, timeZone) || {}, today) };
+}
+
+/** Pagina di prenotazione o biglietteria: solo il link, mai l'email o il telefono della registrazione. */
+function registrationLink(registration, eventUrl) {
+  return (Array.isArray(registration) ? registration : [])
+    .map((entry) => (entry?.type === 'link' ? eventTicketUrl(entry.value, eventUrl) : undefined))
+    .find(Boolean);
+}
+
 /** Via senza la coda «, 1208 Genève» quando il CAP è già un campo a sé. */
 function streetFromAddress(address) {
   const text = cleanEventText(address);
@@ -321,6 +342,8 @@ export function mapOpenAgendaEvent(raw, agenda) {
   const organizerName = cleanEventText(raw.organisator);
   const organizerUrl = httpsUrl(raw.organisator_url);
   const eventStatus = STATUS_TO_EVENT_STATUS[raw.status];
+  const url = openAgendaEventUrl(agenda, raw);
+  const ticketUrl = registrationLink(raw.registration, url);
 
   const record = {
     id: eventStableId(SOURCE.key, raw.uid),
@@ -331,13 +354,15 @@ export function mapOpenAgendaEvent(raw, agenda) {
     startDate: dates.startDate,
     ...(dates.endDate ? { endDate: dates.endDate } : {}),
     startTime: dates.startTime,
+    ...scheduleFactsFromTimings(raw.timings, timeZone),
+    ...(ticketUrl ? { ticketUrl } : {}),
     ...(choiceLabel(raw['type-devenement']) ? { category: choiceLabel(raw['type-devenement']) } : {}),
     ...(venue ? { venue } : {}),
     ...(city ? { region: city } : {}),
     ...(comune ? { comune, comuneMatch: method } : {}),
     // Always a string, like every other source: '' means «no canton yet».
     canton: (comune && canton) || '',
-    url: openAgendaEventUrl(agenda, raw),
+    url,
     ...(street || postalCode || city
       ? { address: { ...(street ? { street } : {}), ...(postalCode ? { postalCode } : {}), ...(city ? { locality: city } : {}) } }
       : {}),

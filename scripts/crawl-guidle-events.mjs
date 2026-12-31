@@ -76,10 +76,11 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
  * (`unreachable`: network error, WAF, 5xx, rate limit) stay failures.
  *
  * Automated refreshes prioritize known future events that lack a usable
- * published description or whose sitemap `lastmod` changed. One visit in five,
- * and every visit once that queue is empty, goes to an event of the catalog we
- * do not have (`planGuidleDiscoveries`): one page each (four only to confirm a
- * 404/410), newest `lastmod` first,
+ * published description or whose sitemap `lastmod` changed, then the unchanged
+ * ones whose page may hold schedule facts we lack (`needsScheduleRead`). One
+ * visit in five, and every visit once that queue is empty, goes to an event of
+ * the catalog we do not have (`planGuidleDiscoveries`): one page each (four only
+ * to confirm a 404/410), newest `lastmod` first,
  * published only when the page places it in a Swiss canton. Every visit, an
  * event that turned out to be abroad included, is remembered with its `lastmod`
  * in data/events/checkpoints/guidle-visti.json.
@@ -133,6 +134,8 @@ import {
   loadEventDescriptionRewriteCache,
 } from './lib/event-description-policy.mjs';
 import { pickSourceText } from './lib/event-source-text.mjs';
+import { placeSlug } from './lib/event-place-name.mjs';
+import { eventTicketUrl, scheduleDaysOf, sharedEndTime, sourceDayTime } from './lib/event-occurrences.mjs';
 import { isMinimalRewriteDescription } from './lib/event-description-fallback.mjs';
 import { supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import { DETAIL_FAILURE_RATIO_THRESHOLD, isDetailFailureWithinGrace } from './lib/detail-failure-reuse-policy.mjs';
@@ -198,6 +201,15 @@ const SITEMAP_DELAY_MS = 300; // between sitemap shard fetches
 const DETAIL_DELAY_MS = 400; // between guidle.com origin detail-page fetches
 const RUN_BUDGET_MS = Number(process.env.GUIDLE_CRAWL_BUDGET_MS) || 8 * 60_000; // per-run wall-clock cap
 const KNOWN_REFRESHES_PER_DISCOVERY = 4;
+/**
+ * Rows read before this day came from a parser that ignored the end hour, the
+ * days of a repeated event and the ticket link the page already gave: each is
+ * read once more. A few days after the parser learned them, because a row that
+ * already carries one of the three is not asked again.
+ */
+const SCHEDULE_FACTS_SINCE = '2027-01-05';
+/** A repeated event keeps its next ten days only: past them, its page is read again. */
+const REPEATED_EVENT_REREAD_DAYS = 7;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function isGuidleStopStatus(status) {
@@ -392,6 +404,16 @@ export function summarizeOccurrences(occurrences) {
   return { startDate, startTime, endDate, recurring: occurrences.length > 1 };
 }
 
+/** The end hour and the days the page lists, for the occurrences of one event between its first and last day. */
+function scheduleFacts(occurrences, range) {
+  const dated = occurrences.map((occurrence) => ({
+    start: sourceDayTime(occurrence.startDate),
+    end: sourceDayTime(occurrence.endDate),
+  }));
+  const endTime = sharedEndTime(dated);
+  return { ...(endTime ? { endTime } : {}), ...scheduleDaysOf(dated, range) };
+}
+
 function cleanText(value) {
   return cleanEventText(value);
 }
@@ -432,14 +454,35 @@ export function extractCategory(doc, locale) {
   return value || undefined;
 }
 
+const CHF_AMOUNT = String.raw`((?:[1-9]\d{0,2}(?:['’]\d{3})+|[1-9]\d{0,3})(?:[.,]\d{2})?)(?:[.,][–—-]{1,2})?`;
+const EXACT_PRICE_RE = new RegExp(
+  String.raw`^(?:(?:Eintritt|Eintrittspreis|Entrata|Ingresso|Entrée|Entry|Admission|Preis|Prezzo|Prix|Price)\s*:?\s*)?`
+    + String.raw`(?:CHF\s*${CHF_AMOUNT}|${CHF_AMOUNT}\s*CHF)$`,
+  'iu',
+);
+
+/**
+ * The amount of a text that is one price and nothing else: one number, CHF
+ * written out, at most a neutral label before it. A second number, "from", an
+ * age group, a discount or any other word leaves the text to the parser.
+ */
+export function exactChfPrice(value) {
+  const match = EXACT_PRICE_RE.exec(cleanText(value));
+  return match ? Number((match[1] || match[2]).replace(/['’]/gu, '').replace(',', '.')) : undefined;
+}
+
 /**
  * Price from the "Preis"/"Prezzo"/… accordion, or undefined when absent. The
  * accordion is organizer-written tariff text, so a parsed value is stamped
- * `priceField: 'price-accordion'`: recorded, never reliable on its own.
+ * `priceField: 'price-accordion'`: recorded, never reliable on its own. A text
+ * that is a single CHF price (`exactChfPrice`) is stamped `price-accordion-exact`.
  */
 export function extractPrice(doc, locale) {
   const acc = findAccordion(doc, PRICE_LABELS[locale]);
   if (!acc) return undefined;
+  // From the markup, where two lines do not run into one number.
+  const amount = exactChfPrice(acc.innerHTML);
+  if (amount) return withEventPriceSource({ amount, currency: 'CHF', isFree: false }, SOURCE.key, 'price-accordion-exact');
   const price = parseEventPriceText(text(acc));
   return hasParsedPrice(price) ? withEventPriceSource(price, SOURCE.key, 'price-accordion') : price;
 }
@@ -523,14 +566,18 @@ function extractGuidleDomEventOccurrence(doc) {
   const nativeDate = guidleNativeDateDeclaration(root);
   const textDateRange = nativeDate ? extractGuidleTextDateRange(text(nativeDate.wrap)) : null;
   if (!semanticDate && !textDateRange) return null;
-  const timeMatch = /(?:^|\D)((?:[01]\d|2[0-3]):[0-5]\d)(?!\d)/.exec(text(root.querySelector('.time-label')));
+  // "08:00 - 12:00", or the start alone.
+  const timeMatch = /(?:^|\D)((?:[01]\d|2[0-3]):[0-5]\d)(?!\d)(?:\s*[-–]\s*((?:[01]\d|2[0-3]):[0-5]\d)(?!\d))?/
+    .exec(text(root.querySelector('.time-label')));
   const addressLocality = text(root.querySelector('header > h3')) || undefined;
   return {
     '@type': 'Event',
     name: text(root.querySelector('[itemprop="summary"]')),
     description: text(root.querySelector('[itemprop="description"]')) || undefined,
     startDate: semanticDate ? `${semanticDate}${timeMatch ? `T${timeMatch[1]}` : ''}` : textDateRange.startDate,
-    endDate: semanticDate ? undefined : textDateRange.endDate,
+    endDate: semanticDate
+      ? (timeMatch?.[2] > timeMatch?.[1] ? `${semanticDate}T${timeMatch[2]}` : undefined)
+      : textDateRange.endDate,
     location: addressLocality ? { address: { addressLocality } } : undefined,
     image: doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || undefined,
   };
@@ -602,18 +649,25 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   if (!title) return null;
   const description = cleanText(first.description) || undefined;
   const category = extractCategory(doc, locale);
-  const sourceDescription = cleanText(doc.querySelector('[itemprop="description"]')?.textContent) || undefined;
+  const descriptionElement = doc.querySelector('[itemprop="description"]');
+  const sourceDescription = cleanText(descriptionElement?.textContent) || undefined;
   const textPeople = extractEventPeopleFromText(
     [sourceDescription, description].filter(Boolean).join('. '),
     { includePerformer: 'explicit' },
   );
+  // The organizer stands on a line of its own ("Presented by …"): read it from
+  // the text that still has its line breaks.
+  const textOrganizer = extractEventPeopleFromText(
+    [descriptionElement?.innerHTML, String(first.description || '').replace(/\n/gu, '<br>')].filter(Boolean).join('<br>'),
+    { includePerformer: false },
+  ).organizer;
   const titlePeople = extractEventPeopleFromTitle(title, { category });
   const venue = cleanText(first.location?.name) || undefined;
   const address = extractAddress(first.location?.address);
   const addressLocality = cleanText(first.location?.address?.addressLocality) || undefined;
   const imageSourceUrl = occurrences.map((occurrence) => firstEventImageUrl(occurrence.image, SITE_ORIGIN)).find(Boolean);
   const organizer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.organizer, baseUrl || SITE_ORIGIN)).find(Boolean)
-    || normalizeEventPeople(textPeople.organizer, baseUrl || SITE_ORIGIN);
+    || normalizeEventPeople(textOrganizer, baseUrl || SITE_ORIGIN);
   const sourcePerformer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.performer, SITE_ORIGIN)).find(Boolean)
     || normalizeEventPeople(textPeople.performer, SITE_ORIGIN)
     || normalizeEventPeople(titlePeople.performer, SITE_ORIGIN);
@@ -629,6 +683,8 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
     .find(Boolean);
   // A structured price already carries the metadata of the Offer it came from.
   const enrichedPrice = !structuredPrice && price && offerMetadata ? { ...price, ...offerMetadata } : price;
+  const ticketHref = doc.querySelector('#ticketingUrl')?.getAttribute('href');
+  const ticketUrl = eventTicketUrl(ticketHref, baseUrl);
   const { geo, canton } = extractGeoAndCanton(doc);
   const { performer } = withoutFalseEventPerformers(
     { performer: sourcePerformer, venue, address, placeName: addressLocality, canton },
@@ -640,18 +696,33 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
     description,
     longDescription: sourceDescription,
     ...summary,
+    ...scheduleFacts(occurrences, summary),
     venue,
     address,
     addressLocality,
     imageSourceUrl,
     category,
     price: enrichedPrice,
-    bookingUrl: supportedEventBookingUrl(doc.querySelector('#ticketingUrl')?.getAttribute('href')),
+    ...(ticketUrl ? { ticketUrl } : {}),
+    bookingUrl: supportedEventBookingUrl(ticketHref),
     geo,
     canton,
     ...(organizer ? { organizer } : {}),
     ...(performer ? { performer } : {}),
   };
+}
+
+/**
+ * The reliable price among the language versions of a page, else the one of the
+ * primary version. A text that is one price in a language and says something
+ * else in another is not exact any more.
+ */
+function priceAcrossLocales(prices, primaryPrice) {
+  const isExact = (price) => price.priceField === 'price-accordion-exact';
+  const price = prices.find((entry) => hasConfidentPrice(entry) && !isExact(entry)) || prices.find(hasConfidentPrice) || primaryPrice;
+  return price && isExact(price) && prices.some((entry) => !isExact(entry) || entry.amount !== price.amount)
+    ? { ...price, priceField: 'price-accordion' }
+    : price;
 }
 
 /**
@@ -678,6 +749,7 @@ export function mapGuidleEvent(code, localeResults) {
     ? normalizeEventPeople(organizerSource, primary.url || SITE_ORIGIN)
     : undefined;
   const performer = LOCALES.map((locale) => localeResults[locale]?.performer).find(Boolean);
+  const ticketUrl = LOCALES.map((locale) => localeResults[locale]?.ticketUrl).find(Boolean);
 
   const titleByLocale = {};
   const descriptionByLocale = {};
@@ -704,6 +776,10 @@ export function mapGuidleEvent(code, localeResults) {
       startDate: primary.startDate,
       endDate: primary.endDate,
       startTime: primary.startTime,
+      ...(primary.endTime ? { endTime: primary.endTime } : {}),
+      ...(primary.everyDay ? { everyDay: true } : {}),
+      ...(primary.occurrenceDates ? { occurrenceDates: primary.occurrenceDates } : {}),
+      ...(ticketUrl ? { ticketUrl } : {}),
       category: primary.category || 'Event',
       venue: primary.venue,
       comune: undefined,
@@ -711,7 +787,7 @@ export function mapGuidleEvent(code, localeResults) {
       url: primary.url,
       sourceKey: SOURCE.key,
       sourceName: SOURCE.label,
-      price: LOCALES.map((locale) => localeResults[locale]?.price).find(hasConfidentPrice) || primary.price,
+      price: priceAcrossLocales(LOCALES.map((locale) => localeResults[locale]?.price).filter(Boolean), primary.price),
       address: primary.address,
       geo: primary.geo,
       recurring: primary.recurring,
@@ -920,9 +996,21 @@ function localeFromKnownEventUrl(event) {
   return LOCALES.includes(locale) ? locale : null;
 }
 
+/** A row whose page may hold schedule facts we do not have, although the source did not change it. */
+function needsScheduleRead(event, today) {
+  const readOn = String(event.crawledAt || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(readOn)) return false;
+  if (event.everyDay) return false;
+  if (readOn < SCHEDULE_FACTS_SINCE && !event.endTime && !event.occurrenceDates && !event.ticketUrl) return true;
+  const staleOn = new Date(Date.parse(today) - REPEATED_EVENT_REREAD_DAYS * 86_400_000).toISOString().slice(0, 10);
+  return event.recurring === true && readOn <= staleOn && event.occurrenceDates?.at(-1) !== event.endDate;
+}
+
 /**
  * Plan a deterministic, known-event-only refresh. The full archive envelope
  * supplies `generatedAt`, so the future-event test does not read the clock.
+ * Events the source did not change come last, repeated ones first, and only
+ * when their page may hold schedule facts the row lacks.
  */
 export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   const archiveDate = typeof archivio?.generatedAt === 'string'
@@ -939,6 +1027,7 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   const seen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
   const noDescription = [];
   const changed = [];
+  const schedule = [];
   const uniqueCatalog = new Map();
 
   for (const rawEntry of Array.isArray(catalogo) ? catalogo : []) {
@@ -959,7 +1048,12 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     const locale = LOCALES.includes(entry.locale) ? entry.locale : localeFromKnownEventUrl(existing);
     if (!locale) continue;
     const lastmod = normalizedLastmod(entry.lastmod);
-    if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) continue;
+    if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) {
+      if (needsScheduleRead(existing, archiveDate)) {
+        schedule.push({ ...entry, locale, existing, needsDescription: false, scheduleOnly: true });
+      }
+      continue;
+    }
 
     const archived = archiveById.get(existing.id);
     const needsDescription = !hasTruePublishedDescription(archived);
@@ -971,7 +1065,9 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     || left.code.localeCompare(right.code);
   noDescription.sort(bySoonestDate);
   changed.sort(bySoonestDate);
-  return [...noDescription, ...changed];
+  schedule.sort((left, right) => Number(right.existing.recurring === true) - Number(left.existing.recurring === true)
+    || bySoonestDate(left, right));
+  return [...noDescription, ...changed, ...schedule];
 }
 
 /** First path segment of the event sections, with the language it is written in. */
@@ -1015,17 +1111,9 @@ export function planGuidleDiscoveries(catalogo, knownCodes, visti) {
     || left.code.localeCompare(right.code));
 }
 
-function guidlePlaceSlug(value) {
-  return String(value).toLowerCase()
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
-    .normalize('NFD').replace(/\p{M}/gu, '')
-    .replace(/\([^)]*\)/g, '')
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-}
-
 /** Municipality of `canton` named by the path (`…/musik/wil-sg/<title>`), or null. */
 function comuneFromGuidlePath(pathSuffix, canton) {
-  const bySlug = new Map(loadCantonComuni(canton).map((name) => [guidlePlaceSlug(name), name]));
+  const bySlug = new Map(loadCantonComuni(canton).map((name) => [placeSlug(name), name]));
   const cantonSuffix = `-${canton.toLowerCase()}`;
   for (const segment of guidlePlaceSegments(pathSuffix).slice(1).reverse()) {
     const hit = bySlug.get(segment)
@@ -1073,11 +1161,17 @@ function differsWhenPreviouslyKnown(previous, current) {
   return Boolean(before) && before !== after;
 }
 
+/** The page lists the days to come only: its start advances while the event is the same. */
+function onlyElapsedDays(previous, event) {
+  return previous?.recurring === true && previous.endDate === event.endDate
+    && previous.startDate < event.startDate && event.startDate <= event.endDate;
+}
+
 /** A changed date or place needs a four-locale refresh for consistent facts. */
 export function guidleNeedsFullLocaleRead(previous, mapped) {
   const event = mapped?.event || {};
   return [
-    [previous?.startDate, event.startDate],
+    [onlyElapsedDays(previous, event) ? event.startDate : previous?.startDate, event.startDate],
     [previous?.endDate, event.endDate],
     [previous?.startTime, event.startTime],
     [previous?.venue, event.venue],
@@ -1160,6 +1254,10 @@ export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
     startDate: fresh.startDate || existing.startDate,
     endDate: fresh.endDate || existing.endDate,
     startTime: fresh.startTime || existing.startTime,
+    endTime: fresh.endTime,
+    everyDay: fresh.everyDay,
+    occurrenceDates: fresh.occurrenceDates,
+    ticketUrl: fresh.ticketUrl,
     category: existing.category || fresh.category,
     venue: fresh.venue || existing.venue,
     canton: resolved.canton || existing.canton || '',
@@ -1352,8 +1450,19 @@ export async function collectGuidleRefreshBatch({
         event: result.mapped.event,
       });
       const updated = mergeKnownGuidleEvent(visit.existing, result.mapped, crawledAt);
-      updated.description = selectedSourceText.description;
-      updated.descriptionByLocale = selectedSourceText.descriptionByLocale;
+      if (visit.scheduleOnly) {
+        // The source did not change its text. One language read now instead of
+        // the four of the first reading would give it another hash, and the
+        // description already written for the event would be lost: the row keeps
+        // its text fields as they are, with or without a hash.
+        for (const field of ['description', 'descriptionByLocale', 'sourceDescriptionHash']) {
+          if (visit.existing[field] === undefined) delete updated[field];
+          else updated[field] = visit.existing[field];
+        }
+      } else {
+        updated.description = selectedSourceText.description;
+        updated.descriptionByLocale = selectedSourceText.descriptionByLocale;
+      }
       batch.updatedEvents.push(updated);
       if (result.mapped.imageSourceUrl) {
         batch.imageJobs.push({ eventIndex: batch.updatedEvents.length - 1, sourceUrl: result.mapped.imageSourceUrl });
@@ -1364,6 +1473,9 @@ export async function collectGuidleRefreshBatch({
       // a parser failure; keep the historic event and avoid rereading it until
       // its sitemap lastmod changes.
       nextSeen[visit.code] = normalizedLastmod(visit.lastmod);
+      // Read for its schedule alone: the day of this reading is what keeps the
+      // same missing page from being asked again on every run.
+      if (visit.scheduleOnly) batch.updatedEvents.push({ ...visit.existing, crawledAt });
     }
   }
   batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);

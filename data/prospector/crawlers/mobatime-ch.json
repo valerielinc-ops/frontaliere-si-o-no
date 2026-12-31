@@ -1,0 +1,31 @@
+{
+  "companyKey": "mobatime-ch",
+  "companyName": "Mobatime AG",
+  "companyHost": "mobatime.ch",
+  "verifiedEmployerDomain": "mobatime.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.mobatime.ch/de/offene-stellen?"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Servicetechniker für Uhrenanlagen und Audiosysteme (m/w/d) / 80-100%"
+  ],
+  "canton": "VD",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Le Mont-sur-Lausanne",
+    "addressLocality": "Le Mont-sur-Lausanne",
+    "addressRegion": "VD",
+    "addressCountry": "CH",
+    "postalCode": "1052"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-31T13:58:51.916Z",
+  "candidateKey": "mobatime@le-mont-sur-lausanne"
+}

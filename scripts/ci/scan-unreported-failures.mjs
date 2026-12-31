@@ -137,6 +137,9 @@ import {
   TITLE_RE,
   VERDICT_STEPS,
   isVerdictOnlyFailure,
+  readRetiredWorkflows,
+  retiredWorkflowEntryForRun,
+  retiredWorkflowState,
 } from './close-recovered-failure-issues.mjs';
 import {
   failureSignature,
@@ -1581,6 +1584,8 @@ export async function scanFailures() {
   }
 
   const reportable = [];
+  const retiredRegistry = readRetiredWorkflows();
+  const allWorkflows = [...workflows.values()];
   for (const run of runs) {
     const wf = workflows.get(String(run.workflow_id));
     const workflowName = wf?.name || null;
@@ -1589,6 +1594,18 @@ export async function scanFailures() {
       workflow_name: workflowName,
       workflow_path: wf?.path || null,
     }, { since })) continue;
+    // Un workflow ritirato non ha più un verde che chiuda la sua issue: aprirne una la
+    // renderebbe immortale. Vale la doppia condizione del closer (voce registrata E stato
+    // disattivato o assente): riacceso, torna segnalabile.
+    const retired = retiredWorkflowEntryForRun({ name: workflowName, path: wf?.path || run.path }, retiredRegistry);
+    if (retired) {
+      const state = retiredWorkflowState(retired, allWorkflows);
+      if (state === 'retired') {
+        console.log(`[scan-unreported-failures] ${retired.name}: run ${run.id} di un workflow ritirato → nessuna segnalazione.`);
+        continue;
+      }
+      console.warn(`::warning::[scan-unreported-failures] ${retired.name} è nel registro dei ritirati ma il suo stato è ${state} → resta segnalabile.`);
+    }
     if (!workflowName) {
       console.warn(`::warning::[scan-unreported-failures] run ${run.id} senza workflow risolvibile (${run.path}) — saltata.`);
       continue;
