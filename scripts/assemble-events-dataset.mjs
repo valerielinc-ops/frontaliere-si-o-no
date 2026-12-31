@@ -498,7 +498,8 @@ function stableJson(value) {
  * strong evidence that two records are the same listing even when the source
  * omitted coordinates. Ignore only fields that vary because the crawler
  * assigned a different identity, retained URL history, or read one of the two
- * pages before it knew the end hour, the repeated days and the ticket link.
+ * pages before it knew the end hour, the repeated days, the ticket link and
+ * whether a price text was one exact price.
  */
 function sameSourcePayloadKey(event) {
   if (typeof event?.sourceKey !== 'string' || !event.sourceKey.trim()) return null;
@@ -512,6 +513,7 @@ function sameSourcePayloadKey(event) {
   delete payload.everyDay;
   delete payload.occurrenceDates;
   delete payload.ticketUrl;
+  if (payload.price?.priceField === 'price-accordion-exact') payload.price = { ...payload.price, priceField: 'price-accordion' };
   return stableJson(payload);
 }
 
@@ -1081,6 +1083,8 @@ function printStats(events, mergedAway, frontierAttached, cantonless, rewrittenD
   console.log(`cross-source fuzzy dedup: merged away ${mergedAway} duplicate(s)`);
   console.log(`italian frontier comuni attached: ${frontierAttached} event(s)`);
   console.log(`canton from coordinates: ${cantonless.fromGeo} of ${cantonless.before} canton-less event(s) attributed — ${cantonless.before - cantonless.fromGeo} still without canton`);
+  const count = (test) => events.filter(test).length;
+  console.log(`schedule facts: ${count((e) => e.endTime)} with an end hour | ${count((e) => e.everyDay)} on every day | ${count((e) => e.occurrenceDates)} with listed days | ${count((e) => e.ticketUrl)} with a ticket link`);
   const priceFields = new Map();
   let reliablePrices = 0;
   let priceConflicts = 0;

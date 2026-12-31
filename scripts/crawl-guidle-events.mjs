@@ -454,14 +454,35 @@ export function extractCategory(doc, locale) {
   return value || undefined;
 }
 
+const CHF_AMOUNT = String.raw`((?:[1-9]\d{0,2}(?:['’]\d{3})+|[1-9]\d{0,3})(?:[.,]\d{2})?)(?:[.,][–—-]{1,2})?`;
+const EXACT_PRICE_RE = new RegExp(
+  String.raw`^(?:(?:Eintritt|Eintrittspreis|Entrata|Ingresso|Entrée|Entry|Admission|Preis|Prezzo|Prix|Price)\s*:?\s*)?`
+    + String.raw`(?:CHF\s*${CHF_AMOUNT}|${CHF_AMOUNT}\s*CHF)$`,
+  'iu',
+);
+
+/**
+ * The amount of a text that is one price and nothing else: one number, CHF
+ * written out, at most a neutral label before it. A second number, "from", an
+ * age group, a discount or any other word leaves the text to the parser.
+ */
+export function exactChfPrice(value) {
+  const match = EXACT_PRICE_RE.exec(cleanText(value));
+  return match ? Number((match[1] || match[2]).replace(/['’]/gu, '').replace(',', '.')) : undefined;
+}
+
 /**
  * Price from the "Preis"/"Prezzo"/… accordion, or undefined when absent. The
  * accordion is organizer-written tariff text, so a parsed value is stamped
- * `priceField: 'price-accordion'`: recorded, never reliable on its own.
+ * `priceField: 'price-accordion'`: recorded, never reliable on its own. A text
+ * that is a single CHF price (`exactChfPrice`) is stamped `price-accordion-exact`.
  */
 export function extractPrice(doc, locale) {
   const acc = findAccordion(doc, PRICE_LABELS[locale]);
   if (!acc) return undefined;
+  // From the markup, where two lines do not run into one number.
+  const amount = exactChfPrice(acc.innerHTML);
+  if (amount) return withEventPriceSource({ amount, currency: 'CHF', isFree: false }, SOURCE.key, 'price-accordion-exact');
   const price = parseEventPriceText(text(acc));
   return hasParsedPrice(price) ? withEventPriceSource(price, SOURCE.key, 'price-accordion') : price;
 }
@@ -692,6 +713,19 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
 }
 
 /**
+ * The reliable price among the language versions of a page, else the one of the
+ * primary version. A text that is one price in a language and says something
+ * else in another is not exact any more.
+ */
+function priceAcrossLocales(prices, primaryPrice) {
+  const isExact = (price) => price.priceField === 'price-accordion-exact';
+  const price = prices.find((entry) => hasConfidentPrice(entry) && !isExact(entry)) || prices.find(hasConfidentPrice) || primaryPrice;
+  return price && isExact(price) && prices.some((entry) => !isExact(entry) || entry.amount !== price.amount)
+    ? { ...price, priceField: 'price-accordion' }
+    : price;
+}
+
+/**
  * Pure merge: per-locale detail-page data (up to 4, one per it/en/de/fr,
  * `null` for a locale that 404s/410s/has no usable Event) → a SiteEvent-shaped
  * record. Structured fields (dates, category, price, geo, canton, venue,
@@ -753,7 +787,7 @@ export function mapGuidleEvent(code, localeResults) {
       url: primary.url,
       sourceKey: SOURCE.key,
       sourceName: SOURCE.label,
-      price: LOCALES.map((locale) => localeResults[locale]?.price).find(hasConfidentPrice) || primary.price,
+      price: priceAcrossLocales(LOCALES.map((locale) => localeResults[locale]?.price).filter(Boolean), primary.price),
       address: primary.address,
       geo: primary.geo,
       recurring: primary.recurring,

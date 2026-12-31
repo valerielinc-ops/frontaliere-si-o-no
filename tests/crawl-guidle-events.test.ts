@@ -12,6 +12,7 @@ import {
   summarizeOccurrences,
   extractAddress,
   extractCategory,
+  exactChfPrice,
   extractPrice,
   parsePriceText,
   extractGeoAndCanton,
@@ -1206,6 +1207,55 @@ describe('extractCategory / extractPrice / extractGeoAndCanton (DOM accordion + 
   it('returns undefined geo/canton when meta tags are absent', () => {
     const doc = new JSDOM('<html><head></head><body></body></html>').window.document;
     expect(extractGeoAndCanton(doc)).toEqual({ geo: undefined, canton: undefined });
+  });
+});
+
+describe('a price text that is one CHF price', () => {
+  it.each([
+    ['CHF 20.00', 20],
+    ['Eintritt: CHF 15.–', 15],
+    ['<p><b>Entrata</b> 12.50 CHF</p>', 12.5],
+    ['Prix&nbsp;: CHF&nbsp;1’250.-', 1250],
+    ['Eintrittspreis CHF 8', 8],
+  ])('reads %s', (text, amount) => {
+    expect(exactChfPrice(text)).toBe(amount);
+  });
+
+  it.each([
+    ['two numbers', 'CHF 20 / 15'],
+    ['two lines', '<p>CHF 1</p><p>50</p>'],
+    ['a range', 'CHF 20–30'],
+    ['a minimum, de', 'ab CHF 20'],
+    ['a minimum, it', 'da CHF 20'],
+    ['a minimum, fr', 'dès CHF 20'],
+    ['an age group', 'Kinder CHF 5'],
+    ['a discount', 'CHF 20, ridotto su richiesta'],
+    ['a price per head', 'CHF 20.00 pro Person'],
+    ['a course fee', 'Kurs CHF 180'],
+    ['no currency', 'Eintritt 20'],
+    ['a currency that is not written as CHF', 'Eintritt Fr. 20.-'],
+    ['another currency', 'EUR 20'],
+    ['free admission', 'Eintritt frei'],
+    ['zero', 'CHF 0.00'],
+    ['an ambiguous thousand', 'CHF 1.250'],
+  ])('leaves out %s', (_label, text) => {
+    expect(exactChfPrice(text)).toBeUndefined();
+  });
+
+  it('stamps its own field, and only while every language says the same', () => {
+    const exact = { amount: 20, currency: 'CHF', isFree: false, priceSource: 'guidle', priceField: 'price-accordion-exact' };
+    const priceOf = (value: string) => extractPrice(new JSDOM(buildDetailHtml({ priceValue: value })).window.document, 'de');
+    expect(priceOf('<p>Eintritt: CHF 20.–</p>')).toEqual(exact);
+    expect(priceOf('<p>CHF 20.– / CHF 15.–</p>')).toEqual({ ...exact, amount: 15, priceField: 'price-accordion' });
+    const startDate = new Date(Date.now() + 9 * 86_400_000).toISOString().slice(0, 10);
+    const locale = (price?: object) => ({ url: 'https://www.guidle.com/it/eventi/serata_AAAAAAA', title: 'Serata delle lanterne', startDate, endDate: startDate, price });
+    const mapped = (it: object | undefined, de: object | undefined) => mapGuidleEvent('AAAAAAA', { it: locale(it), de: locale(de) })?.event.price;
+    expect(mapped(exact, exact)).toEqual(exact);
+    expect(mapped(exact, undefined)).toEqual(exact);
+    expect(mapped(exact, { ...exact, amount: 15, priceField: 'price-accordion' })).toEqual({ ...exact, priceField: 'price-accordion' });
+    expect(mapped(exact, { ...exact, amount: 25 })).toEqual({ ...exact, priceField: 'price-accordion' });
+    const offer = { ...exact, amount: 25, ...OFFER_PRICE };
+    expect(mapped(exact, offer)).toEqual(offer);
   });
 });
 
