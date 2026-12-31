@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 815,
+  "crawlerCount": 819,
   "groups": {
     "10": [
       "atec-personal",
@@ -123,6 +123,7 @@
       "afry",
       "alfa-personal-ch",
       "answerconsulting",
+      "arizonapool-ch",
       "banca-sempione",
       "bithawk-ch",
       "buehler",
@@ -351,6 +352,7 @@
       "integra-biosciences",
       "klinik-susenberg",
       "komax",
+      "l-agence-ch",
       "lifetech",
       "medartis",
       "migros-ticino",
@@ -385,6 +387,7 @@
       "hrc",
       "igroove",
       "impresa-pizzarotti",
+      "infrahaustechnik-ch",
       "institution-lavigny",
       "international-school-of-ticino",
       "isotech-ticino",
@@ -418,6 +421,7 @@
       "convalere",
       "coople-com",
       "dormakaba",
+      "flexsis-ch-7",
       "flury-stiftung",
       "galderma",
       "geberit",
@@ -913,6 +917,7 @@
     "ardentis": "data/jobs/by-crawler/ardentis.json",
     "ardian": "data/jobs/by-crawler/ardian.json",
     "ariston-group": "data/jobs/by-crawler/ariston-group.json",
+    "arizonapool-ch": "data/jobs/by-crawler/arizonapool-ch.json",
     "arlewo-ag": "data/jobs/by-crawler/arlewo-ag.json",
     "arosa-lenzerheide": "data/jobs/by-crawler/arosa-lenzerheide.json",
     "arsante-clinique-de-carouge": "data/jobs/by-crawler/arsante-clinique-de-carouge.json",
@@ -1136,6 +1141,7 @@
     "fixit-ch": "data/jobs/by-crawler/fixit-ch.json",
     "flexsis-ch": "data/jobs/by-crawler/flexsis-ch.json",
     "flexsis-ch-6": "data/jobs/by-crawler/flexsis-ch-6.json",
+    "flexsis-ch-7": "data/jobs/by-crawler/flexsis-ch-7.json",
     "flury-stiftung": "data/jobs/by-crawler/flury-stiftung.json",
     "fmi": "data/jobs/by-crawler/fmi.json",
     "fnz": "data/jobs/by-crawler/fnz.json",
@@ -1241,6 +1247,7 @@
     "impresa-pizzarotti": "data/jobs/by-crawler/impresa-pizzarotti.json",
     "imt-ch": "data/jobs/by-crawler/imt-ch.json",
     "info-centro": "data/jobs/by-crawler/info-centro.json",
+    "infrahaustechnik-ch": "data/jobs/by-crawler/infrahaustechnik-ch.json",
     "ingene": "data/jobs/by-crawler/ingene.json",
     "institution-lavigny": "data/jobs/by-crawler/institution-lavigny.json",
     "integra-biosciences": "data/jobs/by-crawler/integra-biosciences.json",
@@ -1311,6 +1318,7 @@
     "kuhn-rikon": "data/jobs/by-crawler/kuhn-rikon.json",
     "kulm-hotel": "data/jobs/by-crawler/kulm-hotel.json",
     "kzu": "data/jobs/by-crawler/kzu.json",
+    "l-agence-ch": "data/jobs/by-crawler/l-agence-ch.json",
     "la-fonte": "data/jobs/by-crawler/la-fonte.json",
     "laderach": "data/jobs/by-crawler/laderach.json",
     "lalive": "data/jobs/by-crawler/lalive.json",
@@ -1686,5 +1694,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:2cc850387a6b6d9dd0759789cab5b117ff4bc4f9aa5a53bbdf9f78e0cfd8d191"
+  "digest": "sha256:a1052d5c1f59d0583e5f892c85dde070133afb054b57ad80dbc91ae92724abbd"
 }
