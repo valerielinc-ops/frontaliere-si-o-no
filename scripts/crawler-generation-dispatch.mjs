@@ -1648,6 +1648,9 @@ async function dispatchRequesterOptions(env, readPat) {
   };
 }
 
+// Stage reported by resolveCorpusGitHubPat while CONSOLATO_SYNC_PAUSED is on.
+const CORPUS_PAUSED_STAGE = 'corpus_paused';
+
 async function createPreflightRequester(env, readPat) {
   let options;
   try {
@@ -1687,14 +1690,18 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
       const diagnostic = error instanceof PreflightInfrastructureFailure
         ? error.diagnostic
         : { stage: 'preflight', code: 'unexpected_failure' };
+      // The declared pause of the former corpus transport is a state, not a
+      // failure: the daily wave runs on the crawler VM with its own schedule
+      // (infra/crawler-runner/vm/schedule.json). Every other stage stays blocked.
+      const paused = diagnostic.stage === CORPUS_PAUSED_STAGE;
       result = {
         ready: false,
-        dispatchMode: 'blocked',
+        dispatchMode: paused ? 'paused' : 'blocked',
         corpusCodeCommit: null,
-        reasons: ['preflight_infrastructure_error'],
+        reasons: [paused ? CORPUS_PAUSED_STAGE : 'preflight_infrastructure_error'],
         diagnostic,
       };
-      process.stderr.write(`::error::crawler generation preflight diagnostic ${JSON.stringify(diagnostic)}\n`);
+      process.stderr.write(`::${paused ? 'notice' : 'error'}::crawler generation preflight diagnostic ${JSON.stringify(diagnostic)}\n`);
     }
     const reasonText = result.reasons?.length > 0 ? result.reasons.join(',') : 'none';
     const fallback = result.siteCodeFallback ?? null;
@@ -1716,7 +1723,8 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
         + ` strategy=${fallback?.strategy ?? 'unknown'}, reason=${fallback?.reason ?? 'unknown'})\n`,
       );
     }
-    if (!result.ready) {
+    const paused = result.dispatchMode === 'paused';
+    if (!result.ready && !paused) {
       process.stderr.write(
         `::error::crawler generation preflight blocked (mode=${result.dispatchMode}, reasons=${reasonText})\n`,
       );
@@ -1727,7 +1735,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
       );
     }
     process.stdout.write(`${JSON.stringify(result)}\n`);
-    if (!result.ready) process.exitCode = 1;
+    if (!result.ready && !paused) process.exitCode = 1;
     return result;
   }
 
