@@ -246,6 +246,8 @@ printf '%s\n' "$EGRESS_FIXTURE_MEMBER_LOG" > "$RUNNER_TEMP/crawler-generation/gr
     expect(tail).toBe(suspect);
     const consegna = Array.from({ length: 5_000 }, (_, i) => `riga di consegna ${i}`);
     expect(parseMeasures([suspect, ...consegna, tail].slice(-4_000).join('\n')).egressSuspects).toEqual([{ slug: 'uno', count: 1, refused: false }]);
+    // In un gruppo piccolo entrambe le righe restano nella coda: ogni membro si conta una volta sola.
+    expect(parseMeasures([suspect, 'consegna', tail].join('\n')).egressSuspects).toEqual([{ slug: 'uno', count: 1, refused: false }]);
     // Anche quando la consegna si ferma al controllo delle lacune.
     await launch({ CRAWLER_EGRESS_FALLBACK: '1' }, { gapCheck: async () => 1 });
     expect(tail).toBe(suspect);
