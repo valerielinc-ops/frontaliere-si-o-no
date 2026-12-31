@@ -1,7 +1,7 @@
 {
   "key": "medtronic",
   "label": "Medtronic",
-  "generatedAt": "2026-12-31T22:41:51.544Z",
+  "generatedAt": "2026-12-31T22:52:07.652Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 1,
-  "durationMs": 12571,
-  "avgDurationMs": 12571,
+  "durationMs": 18110,
+  "avgDurationMs": 18110,
   "durationHistory": [
-    12571
+    18110
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -89,7 +89,7 @@
       "url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Lausanne-Vaud-Switzerland/Sales---Marketing-Manager-Peripheral-Vascular-Health---Alpine--m-f-d-_R81989-1",
       "source": "Medtronic Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T22:41:39.352Z",
+      "crawledAt": "2026-12-31T22:51:49.711Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -113,7 +113,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:41:39.352Z",
+      "validThrough": "2027-02-23T22:51:49.711Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
