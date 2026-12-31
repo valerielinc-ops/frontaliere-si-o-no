@@ -168,9 +168,26 @@ export function makeArticleGenerator({ day, env = process.env, log = console.log
 }
 
 const SUPERSEDED_ARTICLE_DAYS = 30;
+/** A rejected script says little about the article for long: the writer and the checks change. */
+const REJECTED_ARTICLE_DAYS = 7;
 
-function readSupersededArticles(file, todayIso, log) {
-  const cutoff = addDays(todayIso, -SUPERSEDED_ARTICLE_DAYS);
+/** A versioned memory of articles, `{ slug: { day, motivo } }`, read and kept for `days` days. */
+function articleMemory(file, days, log) {
+  const read = (todayIso) => readRememberedArticles(file, days, todayIso, log);
+  return {
+    slugs: (todayIso) => read(todayIso).map(([slug]) => slug),
+    remember: (list, todayIso) => {
+      const entries = new Map(read(todayIso));
+      for (const { slug, motivo } of list) entries.set(slug, { day: todayIso, motivo });
+      const articles = Object.fromEntries([...entries.keys()].sort().map((slug) => [slug, entries.get(slug)]));
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify({ schemaVersion: 1, articles }, null, 2)}\n`);
+    },
+  };
+}
+
+function readRememberedArticles(file, days, todayIso, log) {
+  const cutoff = addDays(todayIso, -days);
   try {
     const { schemaVersion, articles } = JSON.parse(readFileSync(file, 'utf8'));
     if (schemaVersion !== 1 || !articles || typeof articles !== 'object' || Array.isArray(articles)) {
@@ -179,7 +196,7 @@ function readSupersededArticles(file, todayIso, log) {
     return Object.entries(articles).filter(([, entry]) =>
       typeof entry?.day === 'string' && entry.day >= cutoff && entry.day <= todayIso);
   } catch (error) {
-    log(`ℹ️  superseded-articles.json non disponibile (${error.code || error.message})`);
+    log(`ℹ️  ${path.basename(file)} non disponibile (${error.code || error.message})`);
     return [];
   }
 }
@@ -188,7 +205,8 @@ function readSupersededArticles(file, todayIso, log) {
 export function createDeps({ day, outRoot, env = process.env, log = console.log, root = ROOT, allowFixtureVoice = false } = {}) {
   const discovery = env.SOCIAL_EXPLAINER_SEARCH_MODE === 'on';
   const recordDir = path.join(root, 'data', 'social-explainer');
-  const supersededFile = path.join(recordDir, 'superseded-articles.json');
+  const supersededArticles = articleMemory(path.join(recordDir, 'superseded-articles.json'), SUPERSEDED_ARTICLE_DAYS, log);
+  const rejectedArticles = articleMemory(path.join(recordDir, 'rejected-articles.json'), REJECTED_ARTICLE_DAYS, log);
   const ledger = (channel) => loadLedger(ledgerPathFor(root, channel));
   const queue = (channel) => loadQueue(queuePathFor(root, channel));
   let ga4Rows;
@@ -237,14 +255,10 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
         }
       },
       fetchSource: fetchArticleSource,
-      superseded: (todayIso) => readSupersededArticles(supersededFile, todayIso, log).map(([slug]) => slug),
-      rememberSuperseded: (list, todayIso) => {
-        const entries = new Map(readSupersededArticles(supersededFile, todayIso, log));
-        for (const { slug, motivo } of list) entries.set(slug, { day: todayIso, motivo });
-        const articles = Object.fromEntries([...entries.keys()].sort().map((slug) => [slug, entries.get(slug)]));
-        mkdirSync(recordDir, { recursive: true });
-        writeFileSync(supersededFile, `${JSON.stringify({ schemaVersion: 1, articles }, null, 2)}\n`);
-      },
+      superseded: supersededArticles.slugs,
+      rememberSuperseded: supersededArticles.remember,
+      rejected: rejectedArticles.slugs,
+      rememberRejected: rejectedArticles.remember,
       // ONE model closure: the question on the article's currency, the writer and the meaning reviewer share the
       // day's Codex reservation, and the run's call ceiling (MAX_MODEL_CALLS) counts them all
       ...(() => {

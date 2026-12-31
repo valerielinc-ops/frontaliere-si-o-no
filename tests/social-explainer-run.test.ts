@@ -548,6 +548,48 @@ describe('superseded article memory', () => {
     }
   });
 
+  it('a rejected article goes behind the ones not tried yet, and the new rejections are remembered', async () => {
+    const world = makeWorld();
+    const tried: string[] = [];
+    const rememberRejected = vi.fn();
+    const rejected = vi.fn(() => ['alfa', 'beta', 'gamma']);
+    Object.assign(world.deps.article, {
+      candidates: async () => ['alfa', 'beta', 'gamma', 'delta', 'epsilon'].map((slug) => ({ slug, path: `/articoli-frontaliere/${slug}`, views: 9 })),
+      fetchSource: async (pick: { slug: string }) => {
+        tried.push(pick.slug);
+        return { title: 'A', text: 'Una regola che vale ancora oggi per tutti i frontalieri.', publishedAt: '2026-10-09' };
+      },
+      generate: async () => 'non è un copione',
+      rejected, rememberRejected,
+    });
+    try {
+      const result = await run(world, { only: 'article' });
+      expect(result.ok).toBe(false);
+      expect(rejected).toHaveBeenCalledWith('2026-12-17');
+      expect(tried).toEqual(['delta', 'epsilon', 'alfa']);
+      expect(rememberRejected).toHaveBeenCalledExactlyOnceWith(
+        ['delta', 'epsilon', 'alfa'].map((slug) => ({ slug, motivo: expect.any(String) })), '2026-12-17');
+    } finally {
+      fs.rmSync(world.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps the rejected articles for seven days, in a file of their own', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-rejected-'));
+    const today = '2026-12-17';
+    const { article } = createDeps({ day: addDays(today, -1), outRoot: dir, root: dir, log: () => {} });
+    try {
+      article.rememberRejected([{ slug: 'vecchio', motivo: 'm' }], addDays(today, -8));
+      article.rememberRejected([{ slug: 'al-limite', motivo: 'm' }], addDays(today, -7));
+      article.rememberRejected([{ slug: 'nuovo', motivo: 'm' }], today);
+      expect(article.rejected(today)).toEqual(['al-limite', 'nuovo']);
+      expect(article.superseded(today)).toEqual([]);
+      expect(fs.readdirSync(path.join(dir, 'data', 'social-explainer'))).toEqual(['rejected-articles.json']);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('the live run has the model to ask', () => {
     const { article } = createDeps({ day: '2026-12-16', outRoot: os.tmpdir(), root: os.tmpdir(), log: () => {} });
     expect(article.screen).toBeTypeOf('function');

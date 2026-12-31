@@ -76,12 +76,16 @@ export const SOURCE_MAX_CHARS = 9_500;
 const SITE_URL = 'https://frontaliereticino.ch';
 
 export class ExplainerScriptError extends Error {
-  /** @param {string} message @param {{ attempts?: object[], superseded?: { slug: string, motivo: string }[] }} [detail] */
-  constructor(message, { attempts = [], superseded = [] } = {}) {
+  /**
+   * @param {string} message
+   * @param {{ attempts?: object[], superseded?: { slug: string, motivo: string }[], rejected?: { slug: string, motivo: string }[] }} [detail]
+   */
+  constructor(message, { attempts = [], superseded = [], rejected = [] } = {}) {
     super(message);
     this.name = 'ExplainerScriptError';
     this.attempts = attempts;
     this.superseded = superseded;
+    this.rejected = rejected;
   }
 }
 
@@ -874,6 +878,9 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
  * article with one call, before its first draft; one whose script or reviewer says the central fact is superseded is
  * dropped the same way, after the calls already spent.
  *
+ * `superseded` and `rejected` (every correction round spent, no valid script) are given back with the result and with
+ * the error: the caller remembers them, so the next pass of the day does not start from the same articles.
+ *
  * @param {{ candidates: object[], recent: Set<string>, day: string,
  *   fetchSource: (pick: object) => Promise<{title:string,text:string,publishedAt?:string,updatedAt?:string}|null>,
  *   generate: (messages: object[], meta: object) => Promise<string>,
@@ -885,6 +892,7 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
   const budget = createCallBudget(maxModelCalls);
   let tried = 0;
   const superseded = [];
+  const rejected = [];
   for (const pick of candidates || []) {
     if (recent.has(pick.slug)) continue;
     if (tried >= maxArticles) break;
@@ -932,6 +940,7 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
       if (error instanceof ExplainerScriptError) {
         error.attempts = [...allAttempts, ...articleAttempts];
         error.superseded = superseded;
+        error.rejected = rejected;
       }
       throw error;
     }
@@ -953,18 +962,20 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
         return { script: retry.script, meaning: { ...retry.meaning, modelCalls: budget.used } };
       };
       return {
-        script: result.script, pick, source, attempts: allAttempts, superseded, hooks: result.hooks,
+        script: result.script, pick, source, attempts: allAttempts, superseded, rejected, hooks: result.hooks,
         meaning: { ...result.meaning, modelCalls: budget.used }, ...(when ? { when } : {}),
         rewriteForDuration,
       };
     }
     if (result.unavailable) {
-      throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts, superseded });
+      throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts, superseded, rejected });
     }
     if (result.superseded) {
       // the reason is the last error of the article's last attempt; a result without one must not stop the run
       superseded.push({ slug: pick.slug, motivo: String(result.attempts?.at(-1)?.errors?.at(-1) ?? 'notizia superata') });
       tried -= 1; // dropped for age, not for quality: the try is given back
+    } else {
+      rejected.push({ slug: pick.slug, motivo: String(result.attempts?.at(-1)?.errors?.[0] ?? 'copione non valido').slice(0, 200) });
     }
   }
   const slugs = [...new Set(allAttempts.map((a) => a.slug))];
@@ -972,6 +983,6 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
     tried === 0
       ? `nessun articolo candidato non ancora usato con testo leggibile${superseded.length ? ` e attuale (${superseded.length} scartati perché la notizia è superata)` : ''}`
       : `nessun copione ha superato il controllo sui fatti (articoli provati: ${slugs.join(', ')})`,
-    { attempts: allAttempts, superseded },
+    { attempts: allAttempts, superseded, rejected },
   );
 }
