@@ -376,6 +376,15 @@ describe('eventDetailLd: the dates an event page marks up', () => {
     expect(nodes({ ...series, sourceKey: 'myswitzerland', occurrenceDates: ['presto', '2027-02-30'] })).toEqual([]);
   });
 
+  it('marks up a series the source states on every day as one event, already open or not', () => {
+    for (const startDate of [day(-20), day(3)]) {
+      const block = nodes({ recurring: true, sourceKey: 'myswitzerland', everyDay: true, startDate, endDate: day(9), startTime: undefined });
+      expect(block).toHaveLength(1);
+      expect(block[0]).toMatchObject({ startDate, endDate: day(9) });
+    }
+    expect(nodes({ recurring: true, sourceKey: 'myswitzerland', everyDay: false, startDate: day(-20), endDate: day(9) })).toEqual([]);
+  });
+
   it('ends at the stated time with the right offset, after midnight and on the night the clocks change', () => {
     const range = (over: object) => { const [schema] = nodes(over, '2026-01-01'); return [schema.startDate, schema.endDate]; };
     expect(range({ startDate: '2027-01-15', endDate: '2027-01-16', endTime: '01:30' }))

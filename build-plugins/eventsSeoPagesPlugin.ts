@@ -193,6 +193,8 @@ interface SiteEvent {
   endTime?: string;
   /** Real days of a repeated event (`YYYY-MM-DD`, Europe/Zurich, ascending, unique). */
   occurrenceDates?: string[];
+  /** The source states the event on every day from `startDate` to `endDate`. */
+  everyDay?: boolean;
   /** Ticketing page stated by the source: an offer URL only next to a confident price. */
   ticketUrl?: string;
   category?: string;
@@ -2031,12 +2033,14 @@ export function eventMarkupDates(event: SiteEvent, todayIso: string): EventDates
   const singleDay = (day: string): EventDates => (day === startDate
     ? { startDate: day, endDate: day, startTime, endTime }
     : { startDate: day, endDate: day });
+  const lastDay = endDate || startDate;
+  const run = [startDate === lastDay ? singleDay(startDate) : { startDate, endDate: lastDay }];
+  if (event.everyDay === true) return run;
   if (days.size === 0) {
     return FIRST_DATE_SOURCES.has(event.sourceKey) && startDate >= todayIso ? [singleDay(startDate)] : [];
   }
-  const lastDay = endDate || startDate;
   if (coversEveryDay(days, startDate, lastDay)) {
-    return [startDate === lastDay ? singleDay(startDate) : { startDate, endDate: lastDay }];
+    return run;
   }
   return [...days].filter((day) => day >= todayIso).sort().slice(0, MAX_EVENT_OCCURRENCES).map(singleDay);
 }
