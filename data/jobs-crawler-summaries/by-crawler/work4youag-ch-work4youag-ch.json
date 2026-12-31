@@ -1,7 +1,7 @@
 {
   "key": "work4youag-ch-work4youag-ch",
   "label": "Work4You AG",
-  "generatedAt": "2026-12-31T10:45:04.433Z",
+  "generatedAt": "2026-12-31T22:41:32.987Z",
   "total": 6,
   "discovered": 4,
   "parsed": 3,
@@ -62,19 +62,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 23917,
-  "avgDurationMs": 23917,
+  "durationMs": 26064,
+  "avgDurationMs": 26064,
   "durationHistory": [
-    23917
+    26064
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "work4youag-ch-work4youag-ch-7da2bb2ed8a9",
-      "slug": "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel",
+      "slug": "ingegnere-elettrico-automazione-ingegneria-del-sistema-a-100-work4you-ag-basel-region-basel",
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
       "companyDomain": "work4youag.ch",
@@ -84,7 +85,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-rr-12072-elektroingenieur-automatisierung-systemtechnik-a-100",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:44:51.155Z",
+      "crawledAt": "2026-12-31T22:41:16.406Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -102,25 +103,24 @@
       "postedDate": "2026-12-03T12:06:36+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-12072-elektroingenieur-automatisierung-systemtechnik-a-100",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-31T10:44:51.155Z",
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:44:51.155Z",
+      "validThrough": "2027-03-03T22:41:16.406Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:44:51.155Z",
-      "_qualityScore": 90,
+      "_qualityScore": 99,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     },
     {
       "id": "work4youag-ch-work4youag-ch-40e0e1020e18",
-      "slug": "elektrokonstrukteur-a-100-work4you-ag-wetzikon",
+      "slug": "designer-elettrico-a-100-work4you-ag-wetzikon-zurcher-oberland",
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
       "companyDomain": "work4youag.ch",
@@ -130,7 +130,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-rr-10936-elektrokonstrukteur-a-100",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:44:51.154Z",
+      "crawledAt": "2026-12-31T22:41:16.405Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -148,24 +148,22 @@
       "postedDate": "2026-12-03T11:34:37+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-10936-elektrokonstrukteur-a-100",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-31T10:44:51.154Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:44:51.154Z",
+      "validThrough": "2027-03-03T22:41:16.405Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:44:51.154Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -180,7 +178,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-sm-11879-kunststofftechnologe-efz-100",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:44:51.151Z",
+      "crawledAt": "2026-12-31T22:41:16.401Z",
       "addressLocality": "Laupen ZH",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -203,7 +201,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:44:51.151Z",
+      "validThrough": "2027-03-02T22:41:16.401Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -355,5 +353,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
