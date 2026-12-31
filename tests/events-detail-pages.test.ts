@@ -51,7 +51,6 @@ import { AD_SLOTS } from '../services/adsenseSlots';
 import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
 import { buildMinimalRewriteDescriptions, isMinimalRewriteDescription } from '../scripts/lib/event-description-fallback.mjs';
 import { validateEventStructuredData } from '../scripts/lib/event-structured-data-validation.mjs';
-import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
 import { attachPlaceNames, retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
@@ -281,18 +280,17 @@ describe('eventLd canonical', () => {
   });
 });
 
-describe('eventDetailLd: the dates an event page marks up', () => {
+describe('eventDetailLd: the event a page marks up', () => {
   const DAY = 86_400_000;
   const today = new Date().toISOString().slice(0, 10);
   const day = (offset: number) => new Date(Date.parse(`${today}T12:00:00Z`) + offset * DAY).toISOString().slice(0, 10);
   const url = 'https://frontaliereticino.ch/eventi/ticino/lugano/x/';
-  const nodes = (over: object, todayIso = today) =>
-    eventDetailLd({ ...EVENT, startDate: day(7), endDate: day(7), ...over } as never, 'it', url, todayIso) as Record<string, any>[];
+  const node = (over: object, todayIso = today) =>
+    eventDetailLd({ ...EVENT, startDate: day(7), endDate: day(7), ...over } as never, 'it', url, todayIso) as Record<string, any>;
 
   it('gives an ended event the same rule as one still to come', () => {
     const ended = { startDate: day(-7), endDate: day(-7), performer: undefined };
-    const [schema, ...others] = nodes(ended);
-    expect(others).toEqual([]);
+    const schema = node(ended);
     expect(schema.name).toBe(EVENT.title);
     expect(String(schema.startDate)).toMatch(new RegExp(`^${day(-7)}T20:00:00\\+0[12]:00$`));
     expect(schema.location.address).toMatchObject({ addressLocality: 'Lugano', addressRegion: 'TI', addressCountry: 'CH' });
@@ -300,13 +298,13 @@ describe('eventDetailLd: the dates an event page marks up', () => {
     expect(validateEventStructuredData(schema, url)).toEqual([]);
 
     // A missing required fact still takes the markup away.
-    expect(nodes({ ...ended, comune: '', placeName: '', venue: '' })).toEqual([]);
-    expect(nodes({ ...ended, comune: '', placeName: '' })).toEqual([]);
-    expect(nodes({ ...ended, title: ' ' })).toEqual([]);
+    expect(node({ ...ended, comune: '', placeName: '', venue: '' })).toBeNull();
+    expect(node({ ...ended, comune: '', placeName: '' })).toBeNull();
+    expect(node({ ...ended, title: ' ' })).toBeNull();
   });
 
   it('does not bring back guessed people, countries, prices or ticket states on ended events', () => {
-    const [schema] = nodes({
+    const schema = node({
       startDate: day(-7), endDate: day(-7), canton: '', comune: 'Bregenz', venue: 'Festspielhaus',
       performer: { '@type': 'Organization', name: 'Festspielhaus' },
       organizer: { '@type': 'Organization', name: 'Tio.ch Agenda' },
@@ -317,76 +315,66 @@ describe('eventDetailLd: the dates an event page marks up', () => {
 
     const price = { amount: 25, currency: 'CHF', isFree: false, availability: 'https://schema.org/InStock',
       priceSource: 'guidle', priceField: 'offers.price', url: 'https://tickets.example.test/x' };
-    const sold = (offset: number) => nodes({ sourceKey: 'guidle', startDate: day(offset), endDate: day(offset), price })[0].offers;
+    const sold = (offset: number) => node({ sourceKey: 'guidle', startDate: day(offset), endDate: day(offset), price }).offers;
     expect(sold(7)).toMatchObject({ price: 25, availability: 'https://schema.org/InStock' });
     expect(sold(-7)).toMatchObject({ price: 25, url: price.url });
     expect(sold(-7)).not.toHaveProperty('availability');
   });
 
-  it('marks up separate dates one by one, only those to come, at most ten', () => {
+  it('marks up the next of the separate dates, one Event for the one address of the page', () => {
     const weekly = Array.from({ length: 16 }, (_, week) => day((week - 2) * 7));
-    const list = nodes({ recurring: true, startDate: weekly[0], endDate: weekly.at(-1), occurrenceDates: weekly });
-    expect(list.map((schema) => schema.startDate)).toEqual(weekly.slice(2, 12));
-    for (const schema of list) {
-      expect(schema.endDate).toBe(schema.startDate);
-      expect(schema.url).toBe(url);
-      expect(validateEventStructuredData(schema, url)).toEqual([]);
-    }
-    // What is the same on every date and is not an Event field of Google's is stated once.
-    expect(list[0].sameAs).toEqual([EVENT.url]);
-    expect(list.slice(1).some((schema) => 'sameAs' in schema || 'geo' in schema.location)).toBe(false);
-    expect(new Set(list.map((schema) => schema.location.address.addressLocality))).toEqual(new Set(['Lugano']));
-    expect(list[0].image).toMatchObject({ '@type': 'ImageObject', license: expect.stringMatching(/^https:/) });
-    expect(new Set(list.slice(1).map((schema) => schema.image))).toEqual(new Set([list[0].image.contentUrl]));
+    const series = { recurring: true, startDate: weekly[0], endDate: weekly.at(-1), occurrenceDates: weekly };
+    expect(node(series)).toMatchObject({ '@type': 'Event', url, startDate: today, endDate: today, sameAs: [EVENT.url] });
+    expect(validateEventStructuredData(node(series), url)).toEqual([]);
+    // The day after, the next date takes its place.
+    expect(node(series, day(1))).toMatchObject({ startDate: day(7), endDate: day(7) });
+    expect(node(series, day(100))).toBeNull();
     // The only known time is the one of the first date.
-    const upcoming = nodes({ recurring: true, startDate: day(7), endDate: day(21), endTime: '22:30', occurrenceDates: [day(7), day(21)] });
-    expect(upcoming).toHaveLength(2);
-    expect(upcoming[0].startDate).toContain(`${day(7)}T20:00:00`);
-    expect(upcoming[0].endDate).toContain(`${day(7)}T22:30:00`);
-    expect(upcoming[1]).toMatchObject({ startDate: day(21), endDate: day(21) });
+    const twice = { recurring: true, startDate: day(7), endDate: day(21), endTime: '22:30', occurrenceDates: [day(7), day(21)] };
+    expect(node(twice).startDate).toContain(`${day(7)}T20:00:00`);
+    expect(node(twice).endDate).toContain(`${day(7)}T22:30:00`);
+    expect(node(twice, day(8))).toMatchObject({ startDate: day(21), endDate: day(21) });
   });
 
   it('describes a run of consecutive days as one Event, ended or not', () => {
     const run = (from: number) => {
       const days = [0, 1, 2, 3].map((offset) => day(from + offset));
-      return nodes({ recurring: true, startDate: days[0], endDate: days[3], occurrenceDates: days });
+      return node({ recurring: true, startDate: days[0], endDate: days[3], occurrenceDates: days });
     };
-    expect(run(-1)).toEqual([expect.objectContaining({ startDate: day(-1), endDate: day(2) })]);
-    expect(run(-9)).toEqual([expect.objectContaining({ startDate: day(-9), endDate: day(-6) })]);
+    expect(run(-1)).toMatchObject({ startDate: day(-1), endDate: day(2) });
+    expect(run(-9)).toMatchObject({ startDate: day(-9), endDate: day(-6) });
     // The listed days do not reach the declared end: they are not the whole run.
     const partial = [day(1), day(2), day(3)];
-    expect(nodes({ recurring: true, startDate: day(1), endDate: day(30), occurrenceDates: partial })
-      .map((schema) => String(schema.startDate).slice(0, 10))).toEqual(partial);
+    const first = node({ recurring: true, startDate: day(1), endDate: day(30), occurrenceDates: partial });
+    expect(first.startDate).toContain(`${day(1)}T20:00:00`);
     // Only the days left are listed: nothing says the ones before took place too.
-    expect(nodes({ recurring: true, startDate: day(-20), endDate: day(3), occurrenceDates: partial })
-      .map((schema) => schema.startDate)).toEqual(partial);
+    expect(node({ recurring: true, startDate: day(-20), endDate: day(3), occurrenceDates: partial }))
+      .toMatchObject({ startDate: day(1), endDate: day(1) });
   });
 
   it('without the real dates marks up only a first date known to be one, and still to come', () => {
     const series = { recurring: true, startDate: day(7), endDate: day(60) };
     for (const sourceKey of ['guidle', 'openagenda']) {
-      const [first, ...others] = nodes({ ...series, sourceKey });
-      expect(others).toEqual([]);
+      const first = node({ ...series, sourceKey });
       expect(first.startDate).toContain(`${day(7)}T20:00:00`);
       expect(first).not.toHaveProperty('endDate');
-      expect(nodes({ ...series, sourceKey, startDate: day(-1) })).toEqual([]);
+      expect(node({ ...series, sourceKey, startDate: day(-1) })).toBeNull();
     }
     // Its start can be the opening of a window, not a day the event takes place.
-    expect(nodes({ ...series, sourceKey: 'myswitzerland' })).toEqual([]);
-    expect(nodes({ ...series, sourceKey: 'myswitzerland', occurrenceDates: ['presto', '2027-02-30'] })).toEqual([]);
+    expect(node({ ...series, sourceKey: 'myswitzerland' })).toBeNull();
+    expect(node({ ...series, sourceKey: 'myswitzerland', occurrenceDates: ['presto', '2027-02-30'] })).toBeNull();
   });
 
   it('marks up a series the source states on every day as one event, already open or not', () => {
     for (const startDate of [day(-20), day(3)]) {
-      const block = nodes({ recurring: true, sourceKey: 'myswitzerland', everyDay: true, startDate, endDate: day(9), startTime: undefined });
-      expect(block).toHaveLength(1);
-      expect(block[0]).toMatchObject({ startDate, endDate: day(9) });
+      expect(node({ recurring: true, sourceKey: 'myswitzerland', everyDay: true, startDate, endDate: day(9), startTime: undefined }))
+        .toMatchObject({ startDate, endDate: day(9) });
     }
-    expect(nodes({ recurring: true, sourceKey: 'myswitzerland', everyDay: false, startDate: day(-20), endDate: day(9) })).toEqual([]);
+    expect(node({ recurring: true, sourceKey: 'myswitzerland', everyDay: false, startDate: day(-20), endDate: day(9) })).toBeNull();
   });
 
   it('ends at the stated time with the right offset, after midnight and on the night the clocks change', () => {
-    const range = (over: object) => { const [schema] = nodes(over, '2026-01-01'); return [schema.startDate, schema.endDate]; };
+    const range = (over: object) => { const schema = node(over, '2026-01-01'); return [schema.startDate, schema.endDate]; };
     expect(range({ startDate: '2027-01-15', endDate: '2027-01-16', endTime: '01:30' }))
       .toEqual(['2027-01-15T20:00:00+01:00', '2027-01-16T01:30:00+01:00']);
     // Clocks move at 02:00 on 28 March 2027 and at 03:00 on 31 October 2027.
@@ -402,7 +390,7 @@ describe('eventDetailLd: the dates an event page marks up', () => {
   it('uses the ticket page only as the address of a certain price', () => {
     const ticketUrl = 'https://tickets.example.test/x';
     const price = { amount: 25, currency: 'CHF', isFree: false, priceSource: 'guidle', priceField: 'offers.price' };
-    const offers = (over: object) => nodes({ sourceKey: 'guidle', ...over })[0].offers;
+    const offers = (over: object) => node({ sourceKey: 'guidle', ...over }).offers;
     expect(offers({ ticketUrl })).toBeUndefined();
     expect(offers({ ticketUrl, price: { amount: null, currency: 'CHF', isFree: false } })).toBeUndefined();
     expect(offers({ ticketUrl, price })).toMatchObject({ price: 25, url: ticketUrl });
@@ -410,50 +398,22 @@ describe('eventDetailLd: the dates an event page marks up', () => {
     expect(offers({ ticketUrl: 'javascript:alert(1)', price })).not.toHaveProperty('url');
   });
 
-  it('shows on the page the separate dates it marks up', () => {
-    const occurrenceDates = [day(7), day(14), day(28)];
-    const event = { ...EVENT, recurring: true, startDate: day(7), endDate: day(28), occurrenceDates };
+  it('marks up one Event on the page and lists every date to come', () => {
+    const occurrenceDates = Array.from({ length: 10 }, (_, week) => day(7 + week * 7));
+    const event = { ...EVENT, recurring: true, startDate: day(7), endDate: occurrenceDates[9], occurrenceDates };
     const render = (locale: 'it' | 'de', over = {}) => renderEventDetailPage({
       locale, event: { ...event, ...over } as never, comune: 'Lugano', eventSlug: 'x', sameComuneEvents: [],
       dateStamp: today, distDir: os.tmpdir(), detailHref: () => null,
     }).html;
-    const block = [...render('it').matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
-      .map((match) => JSON.parse(match[1]!)).find(Array.isArray) as Record<string, any>[];
-    expect(block.map((schema) => String(schema.startDate).slice(0, 10))).toEqual(occurrenceDates);
-    expect(block.every((schema) => schema['@type'] === 'Event' && schema['@context'] === 'https://schema.org')).toBe(true);
-    expect(render('it')).toContain('Prossime date');
+    const html = render('it');
+    const events = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .flatMap((match) => JSON.parse(match[1]!)).filter((schema) => schema['@type'] === 'Event');
+    expect(events).toHaveLength(1);
+    expect(events[0].startDate).toContain(day(7));
+    expect(events[0].url).toBe(html.match(/<link[^>]*rel=["']?canonical["']?[^>]*href=["']?([^"' >]+)/)![1]);
+    expect(html.match(/Prossime date[\s\S]*?<\/dd>/)![0].split(' · ')).toHaveLength(10);
     expect(render('de')).toContain('Nächste Termine');
     expect(render('it', { recurring: false, occurrenceDates: undefined })).not.toContain('Prossime date');
-  });
-
-  it('marks up only as many dates as the text of the page can carry, and lists them all', () => {
-    const occurrenceDates = Array.from({ length: 10 }, (_, week) => day(7 + week * 7));
-    const event = { ...EVENT, recurring: true, startDate: occurrenceDates[0], endDate: occurrenceDates[9], occurrenceDates };
-    const neighbours = Array.from({ length: 11 }, (_, index) => ({
-      ...EVENT, id: `tio-agenda:n${index}`, title: `Visita guidata numero ${index} nel centro storico`, startDate: day(3 + index), endDate: day(3 + index),
-    }));
-    const render = (sameComuneEvents: object[]) => renderEventDetailPage({
-      locale: 'it', event: event as never, comune: 'Lugano', eventSlug: 'x', sameComuneEvents: sameComuneEvents as never,
-      dateStamp: today, distDir: os.tmpdir(), detailHref: () => '/eventi/ticino/lugano/y/',
-    }).html;
-    const marked = (html: string) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
-      .flatMap((match) => JSON.parse(match[1]!)).filter((schema) => schema['@type'] === 'Event')
-      .map((schema) => String(schema.startDate).slice(0, 10));
-    const share = (html: string) => Buffer.byteLength(extractVisibleText(html)) / Buffer.byteLength(html);
-
-    const alone = render([]);
-    const dates = marked(alone);
-    expect(dates.length).toBeGreaterThan(0);
-    expect(dates.length).toBeLessThan(10);
-    // The first ones stay, in order.
-    expect(dates).toEqual(occurrenceDates.slice(0, dates.length));
-    expect(share(alone)).toBeGreaterThan(0.1);
-    const list = (html: string) => html.match(/Prossime date[\s\S]*?<\/dd>/)?.[0].split(' · ').length;
-    expect(list(alone)).toBe(10);
-
-    const full = render(neighbours);
-    expect(marked(full).length).toBeGreaterThan(dates.length);
-    expect(share(full)).toBeGreaterThan(0.1);
   });
 });
 

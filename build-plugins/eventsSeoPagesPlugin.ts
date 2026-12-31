@@ -1990,7 +1990,7 @@ function zurichOffsetAt(d: Date): string {
   return centralEuropeanOffset(d);
 }
 
-/** Google shows a few dates at most; more nodes only make the page heavier. */
+/** The dates of a repeated event a page lists. */
 const MAX_EVENT_OCCURRENCES = 10;
 /**
  * Sources whose `startDate` is the first real date of a repeated event
@@ -2018,9 +2018,9 @@ function coversEveryDay(days: ReadonlySet<string>, start: string, end: string): 
 }
 
 /**
- * The dates an event page may mark up, following Google's Event guidelines:
- * consecutive days are one Event with a start and an end, separate dates are one
- * Event each. Repeated events without their real dates get none.
+ * The dates an event page may state, the first one being the date it marks up:
+ * consecutive days are one entry with a start and an end, separate dates still to
+ * come are one entry each. Repeated events without their real dates get none.
  */
 export function eventMarkupDates(event: SiteEvent, todayIso: string): EventDates[] {
   const { startDate, endDate, startTime, endTime } = event;
@@ -2046,60 +2046,31 @@ export function eventMarkupDates(event: SiteEvent, todayIso: string): EventDates
 }
 
 /**
- * Event nodes of one detail page, ended or still to come. A node needs what
- * Google requires (name, start, place with an address) and valid values in
- * every optional field it carries; a missing optional field stays missing.
+ * The Event of one detail page, ended or still to come. Google asks for a page
+ * about a single event with its own URL, so a repeated event marks up its next
+ * date only, and the page lists the others. The node needs what Google requires
+ * (name, start, place with an address) and valid values in every optional field
+ * it carries; a missing optional field stays missing.
  */
 export function eventDetailLd(
   event: SiteEvent,
   locale: Locale,
   canonicalUrl: string,
   todayIso: string,
-): Record<string, unknown>[] {
+): Record<string, unknown> | null {
+  const [dates] = eventMarkupDates(event, todayIso);
+  if (!dates) return null;
   // Tickets of an ended event are no longer for sale, whatever the last crawl read.
   const ended = (event.endDate || event.startDate) < todayIso;
   const price = ended && event.price ? { ...event.price, availability: undefined } : event.price;
-  return eventMarkupDates(event, todayIso)
-    .map((dates) => eventLd(
-      { ...event, startTime: undefined, endTime: undefined, ...dates, price, recurring: false },
-      locale,
-      canonicalUrl,
-    ))
-    .filter((schema): schema is Record<string, unknown> => schema !== null
-      && validateEventStructuredData(schema, canonicalUrl, { allowUnknownAddressCountry: true }).length === 0)
-    .map((schema, index) => {
-      if (index === 0) return schema;
-      // Same place, source and picture on every date: the coordinates, the source
-      // link and the picture's licence are stated once, or the markup of ten dates
-      // would outweigh the text of the page.
-      const { sameAs: _sameAs, image, location, ...rest } = schema;
-      const { geo: _geo, ...place } = location as Record<string, unknown>;
-      return { ...rest, location: place, image: (image as ImageObjectLd | undefined)?.contentUrl ?? image };
-    });
-}
-
-/** Bytes later build steps add to every page (CDN rewrite: 651), rounded up. */
-const LATER_BUILD_BYTES = 1024;
-
-/**
- * The page with as many of its separate dates marked up as its text can carry:
- * the site keeps visible text above a tenth of the HTML (`audit:text-html-ratio`),
- * and a short page with ten Event nodes falls below. The last dates go first; the
- * reader still sees them all in the list.
- */
-function withDatesTheTextCarries(html: string, schemas: Record<string, unknown>[], script: string): string {
-  if (schemas.length < 2) return html;
-  const text = html
-    .replace(/<!--[\s\S]*?-->|<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>|<[^>]+>|&[#\w]+;/gi, ' ')
-    .replace(/\s+/g, ' ');
-  const room = Buffer.byteLength(text) * 10 - LATER_BUILD_BYTES - (Buffer.byteLength(html) - Buffer.byteLength(script));
-  let kept = schemas.length;
-  let fitting = script;
-  while (kept > 1 && Buffer.byteLength(fitting) >= room) {
-    kept -= 1;
-    fitting = inlineScriptJson(kept === 1 ? schemas[0] : schemas.slice(0, kept));
-  }
-  return kept === schemas.length ? html : html.replace(script, () => fitting);
+  const schema = eventLd(
+    { ...event, startTime: undefined, endTime: undefined, ...dates, price, recurring: false },
+    locale,
+    canonicalUrl,
+  );
+  return schema && validateEventStructuredData(schema, canonicalUrl, { allowUnknownAddressCountry: true }).length === 0
+    ? schema
+    : null;
 }
 
 /**
@@ -2111,7 +2082,7 @@ function withDatesTheTextCarries(html: string, schemas: Record<string, unknown>[
 export function eventPageChangedAt(event: SiteEvent, hasNewText: boolean, todayIso: string): string | undefined {
   const regainedMarkup = event.recurring === true
     && (event.endDate || event.startDate) >= todayIso
-    && eventDetailLd(event, 'it', BASE_URL, todayIso).length > 0;
+    && eventDetailLd(event, 'it', BASE_URL, todayIso) !== null;
   return [
     event.contentChangedAt,
     hasNewText ? EVENT_DETAIL_TEXT_CHANGED_AT : undefined,
@@ -2125,7 +2096,7 @@ export function eventPageChangedAt(event: SiteEvent, hasNewText: boolean, todayI
  * A validated rewrite is used only while its facts still agree with the
  * structured event record. Unknown location, country, price and organizer facts
  * stay absent, for ended events too. The object describes one specific
- * occurrence: `eventDetailLd()` picks the dates of a repeated event.
+ * occurrence: `eventDetailLd()` picks the date of a repeated event.
  */
 export function eventLd(
   event: SiteEvent,
@@ -5041,10 +5012,11 @@ export function renderEventDetailPage(params: {
   // Non-allowlisted sources use the existing site-owned category placeholder.
   const heroImage = renderEventHero(event, locale, title, visibleCategory, when, displayComune, copy.generatedImageLabel);
   const inlineAdMarker = '<!-- EVENT_INLINE_AD -->';
-  const eventSchemas = eventDetailLd(event, locale, canonicalUrl, dateStamp);
-  // Markup may only state what the reader sees: separate dates are listed.
-  const upcomingDates = eventSchemas.length > 1
-    ? eventSchemas.map((schema) => humanDate(String(schema.startDate).slice(0, 10), locale)).join(' · ')
+  const eventSchema = eventDetailLd(event, locale, canonicalUrl, dateStamp);
+  // The markup states the next date alone: the reader sees them all.
+  const statedDates = eventMarkupDates(event, dateStamp);
+  const upcomingDates = statedDates.length > 1
+    ? statedDates.map((dates) => humanDate(dates.startDate, locale)).join(' · ')
     : '';
 
   const body = `${EVENTS_STYLE_BLOCK}<div class="ev-wrap3" data-events-page="event_detail" data-events-path="${esc(canonicalPath)}" data-events-lifecycle="${isPast ? 'past' : 'active'}">
@@ -5132,13 +5104,11 @@ export function renderEventDetailPage(params: {
 
   </div>`;
 
-  const eventLdScript = eventSchemas.length > 0
-    ? inlineScriptJson(eventSchemas.length === 1 ? eventSchemas[0] : eventSchemas)
-    : '';
+  const eventLdScript = eventSchema ? inlineScriptJson(eventSchema) : '';
   // Image licensing metadata belongs to each page occurrence independently of
   // Event rich-result eligibility. Keep it as a standalone ImageObject when
   // the Event node is suppressed.
-  const imageSchema = eventSchemas.length > 0
+  const imageSchema = eventSchema
     ? null
     : mirroredEventImageObject(event) ?? catalogImageObjectLd(event.category, locale);
   const imageLdScript = imageSchema
@@ -5179,7 +5149,7 @@ export function renderEventDetailPage(params: {
     : '';
   const bodyWithAds = body.replace(inlineAdMarker, inlineAd);
   const bodyHtml = `${bodyWithAds}${endOfContentMultiplexHtml({ indexable, contentHtml: bodyWithAds })}`;
-  const html = withDatesTheTextCarries(buildSeoPageHtml({
+  const html = buildSeoPageHtml({
     includeTwitterCard: true,
     locale,
     title: dc.metaTitle(title, routeLabel, dateToken, metaTitleDisambiguator),
@@ -5209,7 +5179,7 @@ export function renderEventDetailPage(params: {
     ],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
     distDir,
-  }), eventSchemas, eventLdScript);
+  });
   const declaredHtml = indexable && demandIndexable
     ? html
     : html.replace('</head>', ` ${EVENT_DETAIL_NOINDEX_TARGET_MARKER}\n </head>`);
