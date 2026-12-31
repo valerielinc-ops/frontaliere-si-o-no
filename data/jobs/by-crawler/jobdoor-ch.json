@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jobdoor-ch",
-  "assembledAt": "2026-12-30T11:02:28.082Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-31T22:58:20.977Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "jobdoor-ch-7bc38f16351f",
@@ -34,7 +34,7 @@
       "url": "https://jobdoor.ch/job/fage-efz-100",
       "source": "Jobdoor AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:02:18.092Z",
+      "crawledAt": "2026-12-31T22:58:10.240Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:02:18.092Z",
+      "validThrough": "2027-02-02T22:58:10.240Z",
       "validThroughSource": "last-observed-window"
     }
   ]
