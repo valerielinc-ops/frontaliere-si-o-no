@@ -550,6 +550,19 @@ describe('SuccessFactors password field signals', () => {
       expect(snapshot.passwordVisible).toBe(true);
     }
   });
+
+  it('recognizes German Kennwort erneut eingeben labels as password controls in both collectors', () => {
+    const markup = '<label for="p2">Kennwort erneut eingeben: * <button type="button">Anzeigen</button></label><input id="p2" type="text">';
+    for (const snapshot of passwordSnapshots(markup)) {
+      expect(snapshot.fields).toContainEqual(expect.objectContaining({
+        domId: 'p2',
+        label: 'Kennwort erneut eingeben: *',
+        inputType: 'password',
+        value: '',
+      }));
+      expect(snapshot.passwordVisible).toBe(true);
+    }
+  });
 });
 
 describe('the labels of the page', () => {
