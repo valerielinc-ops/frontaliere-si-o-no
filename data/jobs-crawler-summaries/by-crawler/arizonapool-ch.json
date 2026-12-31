@@ -1,0 +1,98 @@
+{
+  "key": "arizonapool-ch",
+  "label": "Arizona Pool AG",
+  "generatedAt": "2026-12-31T22:29:12.592Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "arizonapool-ch",
+    "seedUrls": [
+      "https://www.arizonapool.ch/karriere"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.arizonapool.ch/karriere"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 10403,
+  "avgDurationMs": 10403,
+  "durationHistory": [
+    10403
+  ],
+  "newJobs": [
+    {
+      "id": "arizonapool-ch-cf21f275ef1b",
+      "slug": "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
+      "company": "Arizona Pool AG",
+      "companyKey": "arizonapool-ch",
+      "companyDomain": "arizonapool.ch",
+      "title": "Schwimmbadtechniker/in 80 bis 100 %",
+      "location": "Laufen, BL",
+      "canton": "BL",
+      "url": "https://www.arizonapool.ch/karriere",
+      "source": "Arizona Pool AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T22:29:02.045Z",
+      "addressLocality": "Laufen",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4242",
+      "streetAddress": "Wahlenstrasse 4",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16",
+      "postedDate": "2026-12-16",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.arizonapool.ch/karriere",
+      "needsRetranslation": true,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-16T22:29:02.045Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T22:29:02.045Z",
+      "_qualityScore": 84,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+}
