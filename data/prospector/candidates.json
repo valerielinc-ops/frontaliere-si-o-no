@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T15:04:47.865Z",
+  "updatedAt": "2026-12-31T15:06:22.306Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -638079,12 +638079,12 @@
     },
     "flexsis@monthey": {
       "key": "flexsis@monthey",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-10T10:04:15.973Z",
-      "updatedAt": "2026-12-30T16:03:12.980Z",
+      "updatedAt": "2026-12-31T15:06:22.199Z",
       "name": "Flexsis SA",
       "city": "Monthey",
       "zip": "1870",
@@ -638361,7 +638361,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24205",
-      "promotionBranch": "prospector/promote-2026-12-30"
+      "promotionBranch": "prospector/promote-2026-12-30",
+      "promotedAt": "2026-12-30T16:34:07Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-31T09:49:43.898Z",
+      "firstCrawlerJobCount": 1
     },
     "flexsis@neuchatel": {
       "key": "flexsis@neuchatel",
@@ -710149,12 +710155,12 @@
     },
     "gemeindeverwaltung-politische-gemeinde-wattwil@wattwil": {
       "key": "gemeindeverwaltung-politische-gemeinde-wattwil@wattwil",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.563Z",
-      "updatedAt": "2026-12-30T16:02:32.662Z",
+      "updatedAt": "2026-12-31T15:06:22.199Z",
       "name": "Gemeindeverwaltung, Politische Gemeinde Wattwil",
       "city": "Wattwil",
       "zip": "9630",
@@ -710470,11 +710476,11 @@
       "promotionPr": "23688",
       "promotionBranch": "prospector/promote-2026-12-27",
       "promotedAt": "2026-12-27T23:21:12Z",
-      "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": true,
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAt": "2026-12-31T11:07:04.591Z",
+      "firstCrawlerJobCount": 1,
       "firstCrawlerOutputAttentionAt": "2026-12-30T16:02:32.629Z"
     },
     "gemeindeverwaltung-politische-gemeinde-widnau@widnau": {
@@ -1212398,12 +1212404,12 @@
     },
     "moreno-placements@morges": {
       "key": "moreno-placements@morges",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-02T10:00:53.824Z",
-      "updatedAt": "2026-12-30T16:03:12.980Z",
+      "updatedAt": "2026-12-31T15:06:22.201Z",
       "name": "Moreno Placements",
       "city": "Morges",
       "zip": "1110",
@@ -1212983,7 +1212989,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24205",
-      "promotionBranch": "prospector/promote-2026-12-30"
+      "promotionBranch": "prospector/promote-2026-12-30",
+      "promotedAt": "2026-12-30T16:34:07Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-31T09:23:10.285Z",
+      "firstCrawlerJobCount": 46
     },
     "moreno-placements@neuchatel": {
       "key": "moreno-placements@neuchatel",
@@ -1642820,12 +1642832,12 @@
     },
     "skybris@basel": {
       "key": "skybris@basel",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-20T09:50:49.803Z",
-      "updatedAt": "2026-12-30T16:03:12.980Z",
+      "updatedAt": "2026-12-31T15:06:22.203Z",
       "name": "skybris gmbh",
       "city": "Basel",
       "zip": "4051",
@@ -1643431,7 +1643443,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24205",
-      "promotionBranch": "prospector/promote-2026-12-30"
+      "promotionBranch": "prospector/promote-2026-12-30",
+      "promotedAt": "2026-12-30T16:34:07Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-31T10:29:29.960Z",
+      "firstCrawlerJobCount": 30
     },
     "skybris@dubendorf": {
       "key": "skybris@dubendorf",
@@ -2706478,12 +2706496,12 @@
     },
     "habisreutinger-gebaudehulle@huttwil": {
       "key": "habisreutinger-gebaudehulle@huttwil",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-18T09:49:06.725Z",
-      "updatedAt": "2026-12-30T16:03:12.980Z",
+      "updatedAt": "2026-12-31T15:06:22.203Z",
       "name": "Habisreutinger Gebäudehülle GmbH",
       "secoEmployerName": "Habisreutinger Gebäudehülle GmbH",
       "secoEmployerClassification": "direct",
@@ -2706866,7 +2706884,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24205",
-      "promotionBranch": "prospector/promote-2026-12-30"
+      "promotionBranch": "prospector/promote-2026-12-30",
+      "promotedAt": "2026-12-30T16:34:07Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-31T10:40:51.137Z",
+      "firstCrawlerJobCount": 2
     },
     "oliveira@tramelan": {
       "key": "oliveira@tramelan",
