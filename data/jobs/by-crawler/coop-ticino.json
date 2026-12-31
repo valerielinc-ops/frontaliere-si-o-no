@@ -44060,7 +44060,7 @@
       "slugByLocale": {
         "it": "addetto-a-ai-servizi-tecnici-dell-edificio-coop-genossenschaft-schafisheim",
         "en": "technical-facilities-services-employee-coop-genossenschaft-schafisheim",
-        "de": "mitarbeiter-in-technischer-hausdienst-coop-schafisheim-keghyo",
+        "de": "mitarbeiter-in-technischer-hausdienst-coop-genossenschaft-schafisheim",
         "fr": "employe-e-au-service-technique-des-batiments-coop-genossenschaft-schafisheim"
       },
       "requirementsByLocale": {},
@@ -44105,14 +44105,16 @@
           "collaborateur-trice-technischer-hausdienst-coop-schafisheim-keghyo"
         ],
         "de": [
-          "mitarbeiter-in-technischer-hausdienst-coop-schafisheim"
+          "mitarbeiter-in-technischer-hausdienst-coop-schafisheim",
+          "mitarbeiter-in-technischer-hausdienst-coop-schafisheim-keghyo"
         ]
       },
       "previousSlugs": [
         "mitarbeiter-in-technischer-hausdienst-coop-schafisheim",
         "collaboratore-trice-technischer-hausdienst-coop-schafisheim-keghyo",
         "associate-technischer-hausdienst-coop-schafisheim-keghyo",
-        "collaborateur-trice-technischer-hausdienst-coop-schafisheim-keghyo"
+        "collaborateur-trice-technischer-hausdienst-coop-schafisheim-keghyo",
+        "mitarbeiter-in-technischer-hausdienst-coop-schafisheim-keghyo"
       ]
     },
     {
@@ -44268,7 +44270,7 @@
       "slugByLocale": {
         "it": "vendita-cassetti-servizi-assistenza-agli-studenti-coop-genossenschaft-dudingen",
         "en": "seller-cash-registers-services-student-assistance-coop-genossenschaft-dudingen",
-        "de": "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen-x6lx60",
+        "de": "verkaufer-in-kassen-services-studentenaushilfe-coop-genossenschaft-dudingen",
         "fr": "caisses-enregistreuses-services-d-aide-aux-etudiants-coop-genossenschaft-dudingen"
       },
       "requirementsByLocale": {
@@ -44321,11 +44323,13 @@
           "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen-x6lx60"
         ],
         "de": [
-          "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen"
+          "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen",
+          "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen-x6lx60"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen"
+        "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen",
+        "verkaufer-in-kassen-services-studentenaushilfe-coop-dudingen-x6lx60"
       ]
     },
     {

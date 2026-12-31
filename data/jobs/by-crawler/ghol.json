@@ -824,7 +824,6 @@
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
       "crawledAt": "2026-12-31T10:55:40.939Z",
-      "needsRetranslation": false,
       "previousSlugs": [
         "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -856,7 +855,8 @@
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T10:55:40.939Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": false
     },
     {
       "id": "ghol-a0a1379d0391",

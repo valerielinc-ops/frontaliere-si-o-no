@@ -7752,12 +7752,12 @@
     },
     {
       "id": "vz-vermoegenszentrum-0c25dd28c6b6",
-      "slug": "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich",
+      "slug": "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich",
       "slugByLocale": {
-        "it": "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich",
-        "en": "real-estate-services-administration-administrator-vz-vermogenszentrum-zurich-zurich",
-        "de": "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch",
-        "fr": "gestionnaire-des-services-immobiliers-de-l-administration-vz-vermogenszentrum-zurich-zurich"
+        "de": "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich",
+        "it": "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich",
+        "en": "real-estate-services-administration-administrator-vz-vermogenszentrum-zurich",
+        "fr": "gestionnaire-des-services-immobiliers-de-l-administration-vz-vermogenszentrum-zurich"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -7814,28 +7814,36 @@
           "• Gute MS-Office-Kenntnisse und Interesse an Immobilien; Erfahrungen in diesem Umfeld sind ein Plus"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich",
-        "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch",
-          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich"
+          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich",
+          "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich"
         ],
         "en": [
+          "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich",
           "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch",
-          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich"
-        ],
-        "de": [
-          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich"
+          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich",
+          "real-estate-services-administration-administrator-vz-vermogenszentrum-zurich-zurich"
         ],
         "fr": [
+          "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich",
           "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch",
-          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich"
+          "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich",
+          "gestionnaire-des-services-immobiliers-de-l-administration-vz-vermogenszentrum-zurich-zurich"
+        ],
+        "de": [
+          "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich",
+          "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch"
         ]
       },
-      "firstSeenAt": "2026-12-30T21:07:11.815Z",
+      "previousSlugs": [
+        "impiegato-a-nei-servizi-immobiliari-e-nell-amministrazione-vz-vermogenszentrum-zurich-zurich",
+        "sachbearbeiter-in-immobilienservices-administration-vz-vermogenszentrum-zurich",
+        "sachbearbeiter-in-immobilienservices-administration-vz-vermoegenszentrum-ch",
+        "real-estate-services-administration-administrator-vz-vermogenszentrum-zurich-zurich",
+        "gestionnaire-des-services-immobiliers-de-l-administration-vz-vermogenszentrum-zurich-zurich"
+      ],
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -7851,16 +7859,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:07:28.630Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T21:07:11.815Z"
     },
     {
       "id": "vz-vermoegenszentrum-665ba8ab52cd",
-      "slug": "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich",
+      "slug": "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich",
       "slugByLocale": {
-        "it": "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich",
-        "en": "it-support-specialist-fixed-term-february-to-july-vz-vermogenszentrum-zurich-zurich",
-        "de": "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch",
-        "fr": "technicien-ne-support-informatique-contrat-a-duree-determinee-de-fevrier-a-juillet-vz-vermogenszentrum-zurich-zurich"
+        "de": "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich",
+        "it": "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich",
+        "en": "it-support-specialist-fixed-term-february-to-july-vz-vermogenszentrum-zurich",
+        "fr": "technicien-ne-support-informatique-contrat-a-duree-determinee-de-fevrier-a-juillet-vz-vermogenszentrum-zurich"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -7917,28 +7926,36 @@
           "• Teamfähigkeit, Belastbarkeit und ausgeprägte Kunden- und Serviceorientierung"
         ]
       },
-      "previousSlugs": [
-        "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich",
-        "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch",
-          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich"
+          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich",
+          "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich"
         ],
         "en": [
+          "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich",
           "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch",
-          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich"
-        ],
-        "de": [
-          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich"
+          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich",
+          "it-support-specialist-fixed-term-february-to-july-vz-vermogenszentrum-zurich-zurich"
         ],
         "fr": [
+          "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich",
           "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch",
-          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich"
+          "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich",
+          "technicien-ne-support-informatique-contrat-a-duree-determinee-de-fevrier-a-juillet-vz-vermogenszentrum-zurich-zurich"
+        ],
+        "de": [
+          "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich",
+          "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch"
         ]
       },
-      "firstSeenAt": "2026-12-30T21:07:11.814Z",
+      "previousSlugs": [
+        "addetta-o-al-supporto-it-a-tempo-determinato-da-febbraio-a-luglio-vz-vermogenszentrum-zurich-zurich",
+        "it-supporter-in-befristet-februar-bis-juli-vz-vermogenszentrum-zurich",
+        "it-supporter-in-befristet-februar-bis-juli-vz-vermoegenszentrum-ch",
+        "it-support-specialist-fixed-term-february-to-july-vz-vermogenszentrum-zurich-zurich",
+        "technicien-ne-support-informatique-contrat-a-duree-determinee-de-fevrier-a-juillet-vz-vermogenszentrum-zurich-zurich"
+      ],
       "salaryMin": 94000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -7954,16 +7971,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:07:28.629Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T21:07:11.814Z"
     },
     {
       "id": "vz-vermoegenszentrum-151f756a8a71",
-      "slug": "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich",
+      "slug": "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich",
       "slugByLocale": {
-        "it": "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich",
-        "en": "mortgage-credit-operations-administrator-vz-vermogenszentrum-zurich-zurich",
-        "de": "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch",
-        "fr": "gestionnaire-des-operations-de-credit-hypothecaire-vz-vermogenszentrum-zurich-zurich"
+        "de": "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich",
+        "it": "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich",
+        "en": "mortgage-credit-operations-administrator-vz-vermogenszentrum-zurich",
+        "fr": "gestionnaire-des-operations-de-credit-hypothecaire-vz-vermogenszentrum-zurich"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -8018,28 +8036,36 @@
           "• Qualitätsbewusstsein, Effizienz und eine gute Übersicht in hektischen Situationen"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich",
-        "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch",
-          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich"
+          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich",
+          "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich"
         ],
         "en": [
+          "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich",
           "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch",
-          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich"
-        ],
-        "de": [
-          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich"
+          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich",
+          "mortgage-credit-operations-administrator-vz-vermogenszentrum-zurich-zurich"
         ],
         "fr": [
+          "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich",
           "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch",
-          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich"
+          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich",
+          "gestionnaire-des-operations-de-credit-hypothecaire-vz-vermogenszentrum-zurich-zurich"
+        ],
+        "de": [
+          "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich",
+          "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch"
         ]
       },
-      "firstSeenAt": "2026-12-30T21:07:11.814Z",
+      "previousSlugs": [
+        "impiegato-a-in-operazioni-creditizie-ipotecarie-vz-vermogenszentrum-zurich-zurich",
+        "sachbearbeiter-in-credit-operations-hypotheken-vz-vermogenszentrum-zurich",
+        "sachbearbeiter-in-credit-operations-hypotheken-vz-vermoegenszentrum-ch",
+        "mortgage-credit-operations-administrator-vz-vermogenszentrum-zurich-zurich",
+        "gestionnaire-des-operations-de-credit-hypothecaire-vz-vermogenszentrum-zurich-zurich"
+      ],
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -8055,16 +8081,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:07:28.629Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T21:07:11.814Z"
     },
     {
       "id": "vz-vermoegenszentrum-b69a525795c9",
-      "slug": "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich",
+      "slug": "amministrazione-della-fondazione-vz-vermogenszentrum-zurich",
       "slugByLocale": {
-        "it": "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich",
-        "en": "customer-support-foundation-administration-vz-vermogenszentrum-zurich-zurich",
-        "de": "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch",
-        "fr": "administration-de-la-fondation-de-soutien-a-la-clientele-vz-vermogenszentrum-zurich-zurich"
+        "de": "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich",
+        "it": "amministrazione-della-fondazione-vz-vermogenszentrum-zurich",
+        "en": "customer-support-foundation-administration-vz-vermogenszentrum-zurich",
+        "fr": "administration-de-la-fondation-de-soutien-a-la-clientele-vz-vermogenszentrum-zurich"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -8121,28 +8148,36 @@
           "• Ausgezeichnete Deutschkenntnisse und entweder Französisch- oder Englischkenntnisse"
         ]
       },
-      "previousSlugs": [
-        "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich",
-        "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch",
-          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich"
+          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich",
+          "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich"
         ],
         "en": [
+          "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich",
           "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch",
-          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich"
-        ],
-        "de": [
-          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich"
+          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich",
+          "customer-support-foundation-administration-vz-vermogenszentrum-zurich-zurich"
         ],
         "fr": [
+          "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich",
           "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch",
-          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich"
+          "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich",
+          "administration-de-la-fondation-de-soutien-a-la-clientele-vz-vermogenszentrum-zurich-zurich"
+        ],
+        "de": [
+          "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich",
+          "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch"
         ]
       },
-      "firstSeenAt": "2026-12-30T21:07:11.813Z",
+      "previousSlugs": [
+        "amministrazione-della-fondazione-vz-vermogenszentrum-zurich-zurich",
+        "kundenbetreuung-stiftungsverwaltung-vz-vermogenszentrum-zurich",
+        "kundenbetreuung-stiftungsverwaltung-vz-vermoegenszentrum-ch",
+        "customer-support-foundation-administration-vz-vermogenszentrum-zurich-zurich",
+        "administration-de-la-fondation-de-soutien-a-la-clientele-vz-vermogenszentrum-zurich-zurich"
+      ],
       "salaryMin": 80500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -8158,16 +8193,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:07:28.628Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T21:07:11.813Z"
     },
     {
       "id": "vz-vermoegenszentrum-e726c5d0b749",
-      "slug": "private-clients-consultant-vz-vermogenszentrum-lausanne",
+      "slug": "private-clients-consulente-vz-vermogenszentrum-lausanne",
       "slugByLocale": {
-        "it": "private-clients-consultant-vz-vermogenszentrum-lausanne",
-        "en": "private-clients-consultant-vz-vermogenszentrum-lausanne",
-        "de": "private-clients-berater-vz-vermogenszentrum-lausanne-vaud",
-        "fr": "private-clients-consultant-vz-vermoegenszentrum-ch"
+        "fr": "private-clients-consultant-vz-vermoegenszentrum-ch",
+        "it": "private-clients-consulente-vz-vermogenszentrum-lausanne",
+        "en": "private-client-consultant-vz-vermogenszentrum-lausanne",
+        "de": "private-clients-berater-vz-vermogenszentrum-lausanne-vaud"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -8224,21 +8260,27 @@
           "• Une connaissance de l'allemand serait un atout pour la communication interne"
         ]
       },
-      "previousSlugs": [
-        "private-clients-consultant-vz-vermoegenszentrum-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "private-clients-consultant-vz-vermoegenszentrum-ch"
+          "private-clients-consultant-vz-vermoegenszentrum-ch",
+          "private-clients-consultant-vz-vermogenszentrum-lausanne"
         ],
         "en": [
-          "private-clients-consultant-vz-vermoegenszentrum-ch"
+          "private-clients-consultant-vz-vermoegenszentrum-ch",
+          "private-clients-consultant-vz-vermogenszentrum-lausanne"
         ],
         "de": [
+          "private-clients-consultant-vz-vermogenszentrum-lausanne",
           "private-clients-consultant-vz-vermoegenszentrum-ch"
+        ],
+        "fr": [
+          "private-clients-consultant-vz-vermogenszentrum-lausanne"
         ]
       },
-      "firstSeenAt": "2026-09-01T14:16:53.113Z",
+      "previousSlugs": [
+        "private-clients-consultant-vz-vermogenszentrum-lausanne",
+        "private-clients-consultant-vz-vermoegenszentrum-ch"
+      ],
       "salaryMin": 85000,
       "salaryMax": 180500,
       "salarySource": "estimated",
@@ -8254,7 +8296,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:07:28.626Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-01T14:16:53.113Z"
     }
   ]
 }

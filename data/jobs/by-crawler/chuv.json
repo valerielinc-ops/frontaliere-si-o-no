@@ -7313,10 +7313,10 @@
       "id": "chuv-320208",
       "slug": "segretario-all-unita-di-ospedalizzazione-post-partum-chuv-lausanne",
       "slugByLocale": {
+        "fr": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
         "it": "segretario-all-unita-di-ospedalizzazione-post-partum-chuv-lausanne",
         "en": "secretary-to-the-post-partum-hospitalization-unit-chuv-lausanne",
-        "de": "sekretarin-der-post-partum-hospitalization-unit-chuv-lausanne",
-        "fr": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
+        "de": "sekretarin-der-post-partum-hospitalization-unit-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7361,10 +7361,6 @@
       "requirementsByLocale": {},
       "department": "DFME - Dpt femme-mère-enfant",
       "referenceCode": "14141-AD-213-2026",
-      "previousSlugs": [
-        "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
-        "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208",
@@ -7379,10 +7375,13 @@
           "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
         ],
         "fr": [
-          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne"
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
         ]
       },
-      "firstSeenAt": "2026-12-30T22:36:10.510Z",
+      "previousSlugs": [
+        "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
+        "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
+      ],
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -7399,7 +7398,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:48:42.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T22:36:10.510Z"
     },
     {
       "id": "chuv-320207",

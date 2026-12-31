@@ -7,9 +7,9 @@
       "id": "suedhang-fff2b78f78d5",
       "slug": "medico-senior-klinik-sudhang-kirchlindach",
       "slugByLocale": {
+        "de": "oberarzt-arztin-klinik-sudhang-kirchlindach",
         "it": "medico-senior-klinik-sudhang-kirchlindach",
         "en": "senior-physician-klinik-sudhang-kirchlindach",
-        "de": "oberarzt-arztin-suedhang-ch",
         "fr": "medecin-principal-klinik-sudhang-kirchlindach"
       },
       "company": "Klinik Südhang",
@@ -56,21 +56,6 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "oberarzt-arztin-suedhang-ch"
-        ],
-        "en": [
-          "oberarzt-arztin-suedhang-ch"
-        ],
-        "fr": [
-          "oberarzt-arztin-suedhang-ch"
-        ]
-      },
-      "previousSlugs": [
-        "oberarzt-arztin-suedhang-ch"
-      ],
-      "firstSeenAt": "2026-12-30T21:04:13.019Z",
       "salaryMin": 114000,
       "salaryMax": 161500,
       "salarySource": "estimated",
@@ -86,7 +71,25 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T09:04:00.277Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-30T21:04:13.019Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-arztin-suedhang-ch"
+        ],
+        "en": [
+          "oberarzt-arztin-suedhang-ch"
+        ],
+        "fr": [
+          "oberarzt-arztin-suedhang-ch"
+        ],
+        "de": [
+          "oberarzt-arztin-suedhang-ch"
+        ]
+      },
+      "previousSlugs": [
+        "oberarzt-arztin-suedhang-ch"
+      ]
     },
     {
       "id": "suedhang-82102f12ab74",
