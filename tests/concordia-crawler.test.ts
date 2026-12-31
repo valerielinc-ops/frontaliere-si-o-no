@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, it, expect, vi } from 'vitest';
+import { isAuthoritativeEmptySnapshot } from '@/scripts/lib/authoritative-empty-snapshot.mjs';
 
 import {
   CONCORDIA_KEY,
@@ -124,10 +125,17 @@ describe('Concordia crawler parser', () => {
 
     it('accepts a source total of zero with the correct medium, offset and empty array', async () => {
       const fetchPage = vi.fn();
-      await expect(fetchAllConcordiaJobs({
+      const jobs = await fetchAllConcordiaJobs({
         fetchListing: async () => listingPage(0, 0), fetchPage, delayMs: 0,
-      })).resolves.toEqual([]);
+      });
+      expect(jobs).toEqual([]);
+      expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
       expect(fetchPage).not.toHaveBeenCalled();
+    });
+
+    it('enables parser-stamped authoritative empty snapshots in the standard runner', () => {
+      const runner = readFileSync(new URL('../scripts/update-concordia-jobs.mjs', import.meta.url), 'utf8');
+      expect(runner).toMatch(/allowAuthoritativeEmptySnapshot:\s*true/u);
     });
 
     it.each([

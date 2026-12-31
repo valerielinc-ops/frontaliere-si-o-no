@@ -21,6 +21,7 @@
  * all-canton inference helper, regardless of the vacancy's source language.
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchJson, slugify } from './crawler-template.mjs';
@@ -156,7 +157,14 @@ export async function fetchConcordiaListingUrls({
       urls.push(link.href);
     }
 
-    if (urls.length === expectedTotal) return urls;
+    if (urls.length === expectedTotal) {
+      return expectedTotal === 0
+        ? markAuthoritativeEmptySnapshot(
+          urls,
+          'Prospective medium returned total=0 with a complete first-page response.',
+        )
+        : urls;
+    }
     if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 }
@@ -172,7 +180,7 @@ export async function fetchAllConcordiaJobs({
 
   const detailUrls = await fetchConcordiaListingUrls({ fetchListing, maxPages, delayMs });
   console.log(`  ✓ ${detailUrls.length} jobs from board listing`);
-  if (!detailUrls.length) return [];
+  if (!detailUrls.length) return detailUrls;
 
   const jobs = [];
   let detailFetchFailures = 0;
