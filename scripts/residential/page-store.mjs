@@ -31,7 +31,8 @@
  *   --force           ignora `refreshHours` e il piano delle ondate e rifa' il giro anche con uno store fresco
  *   --no-verify       salta la ripetizione senza rete che prova la completezza
  *   --replay <dir>    NESSUNA rete: rilegge lo store in <dir> col gradino vero e stampa
- *                     hits/misses (la prova che la VM fara' zero richieste)
+ *                     hits/misses (la prova che la VM fara' zero richieste); per uno store registrato
+ *                     senza robots.txt serve CRAWLER_RESPECT_ROBOTS=0, come sulla VM
  *   --check-imports   importa il modulo di crawl di tutti i membri con gradino (nessuna rete)
  *
  * Codici di uscita (come il launcher li interpreta): 0 ok o saltato perche' fresco;
@@ -50,7 +51,11 @@
  * store. Uno store parziale si carica come `complete:false` (la VM lo usa solo per le hit
  * e non azzera il cooldown), ma mai sopra uno store completo ancora fresco.
  *
- * Env: RESIDENTIAL_MEMBER, RESIDENTIAL_HOST, RESIDENTIAL_ROLE (launcher);
+ * robots.txt: vale l'interruttore del proprietario (`CRAWLER_RESPECT_ROBOTS`, `robotsEnforced()`), lo stesso della VM.
+ * La VM lo riceve da Remote Config all'avvio; il launch agent del Mac no, quindi il fetcher prende da Remote Config
+ * quel solo parametro prima di registrare (`loadRobotsSwitch`). Se non lo legge vale il default: si rispetta.
+ *
+ * Env: RESIDENTIAL_MEMBER, RESIDENTIAL_HOST, RESIDENTIAL_ROLE (launcher); CRAWLER_RESPECT_ROBOTS (se c'e' vince);
  * RESIDENTIAL_BUDGET_FILE: contatore `{ "limit": n, "used": n }` del giro intero (il launcher
  * lo crea): il membro non supera quanto resta.
  */
@@ -61,6 +66,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 import { fetch as undiciFetch } from 'undici';
+import { fetchRemoteConfigTemplate } from '../load-rc-env.mjs';
 import { decideWaveDue } from '../lib/workday-wave-store.mjs';
 import {
   RESIDENTIAL_BUCKET,
@@ -78,9 +84,11 @@ import {
 import { STORE_STATUS_2XX, STORE_STATUS_HTTP, createRecordingFetch } from '../lib/residential-recording-fetch.mjs';
 import { createWorkdayStoreGate, setWorkdayStoreGate } from '../lib/workday-residential-store.mjs';
 import { createResidentialStoreGate, setResidentialStoreGate } from '../lib/residential-store-gate.mjs';
+import { robotsEnforced } from '../lib/robots-policy.mjs';
 import { DEFAULT_MAX_REQUESTS, DEFAULT_REFRESH_HOURS, GATED_FAMILIES, loadResidentialMembers } from './members.mjs';
 
 export const MIN_REQUEST_INTERVAL_MS = 1100;
+const REMOTE_CONFIG_PROJECT_ID = 'frontaliere-ticino';
 const WORKDAY_HOST_RE = /(?:^|\.)(?:myworkdayjobs|myworkdaysite)\.com$/i;
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(here, '..', '..');
@@ -426,6 +434,30 @@ export function readRemotePointer(member, bucket, { run = gcloud } = {}) {
   return pointer;
 }
 
+/**
+ * Porta nell'ambiente del Mac l'interruttore `CRAWLER_RESPECT_ROBOTS` di Remote Config, con l'account gcloud
+ * isolato del launcher. Senza, il registratore rispetterebbe un robots.txt che la VM non legge: il 23-12-2026 la
+ * fonte di stellenpartner ha vietato `?sort=` e lo store e' rimasto col solo robots.txt.
+ *
+ * Una variabile gia' presente vince. Un errore non ferma il giro e non allenta niente: la variabile resta assente,
+ * cioe' si rispetta. Il token e gli altri parametri non finiscono mai nel log.
+ */
+export async function loadRobotsSwitch({ env = process.env, run = gcloud, fetchTemplate = fetchRemoteConfigTemplate, log = console.log } = {}) {
+  const KEY = 'CRAWLER_RESPECT_ROBOTS';
+  if (env[KEY] !== undefined) return;
+  let value;
+  try {
+    const accessToken = String(run(['auth', 'print-access-token'], { timeout: 60_000 })).trim();
+    const template = await fetchTemplate({ projectId: REMOTE_CONFIG_PROJECT_ID, accessToken });
+    value = template?.parameters?.[KEY]?.defaultValue?.value;
+  } catch (error) {
+    log(`${KEY} non letto da Remote Config (${String(error?.message || error).split('\n')[0]}): robots.txt si rispetta`);
+    return;
+  }
+  if (typeof value === 'string' && value.trim()) env[KEY] = value.trim();
+  log(`robots.txt: ${robotsEnforced(env) ? 'si rispetta' : 'non si legge'} (${KEY} da Remote Config${env[KEY] === undefined ? ': assente' : ''})`);
+}
+
 async function main(argv = process.argv.slice(2), deps = {}) {
   const run = deps.gcloud || gcloud;
   const recordMemberImpl = deps.recordMember || recordMember;
@@ -509,6 +541,10 @@ async function main(argv = process.argv.slice(2), deps = {}) {
         return EXIT.incomplete;
       }
       cap = Math.min(cap, budget.remaining);
+    }
+    // Workday non legge robots.txt: la domanda riguarda solo la famiglia http.
+    if (entry.family === 'http') {
+      await (deps.loadRobotsSwitch || loadRobotsSwitch)({ run, log: (line) => console.log(`[${entry.member}] ${line}`) });
     }
     const crawl = await importCrawlImpl(entry);
     profileOf(entry).prepareEnv();

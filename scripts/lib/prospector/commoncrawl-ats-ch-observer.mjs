@@ -10,6 +10,7 @@ import { createSpecUrlPolicy } from './public-fetch-policy.mjs';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { normalizePersonioJob } from '../ats-clients/personio-client.mjs';
 import { extractJobPostingNodes } from '../jobposting-jsonld.mjs';
+import { robotsEnforced } from '../robots-policy.mjs';
 import { parseReflineListing } from '../refline-common.mjs';
 import { UA } from './config.mjs';
 import { parseRobots, robotsAllows } from './polite-fetch.mjs';
@@ -143,7 +144,7 @@ function makeReader(fetchImpl, clock, sleep) {
     const pathname = url.pathname;
     const allowedHost = url.hostname === REFLINE_HOST || PERSONIO_HOST.test(url.hostname);
     if (!httpsUrl(url.href) || !allowedHost || url.search || url.hash) return { reason: 'url_policy' };
-    if (!robotsRequest) {
+    if (!robotsRequest && robotsEnforced()) {
       if (!robots.has(url.origin)) {
         const response = await get(new URL('/robots.txt', url), true);
         const text = response?.text;
