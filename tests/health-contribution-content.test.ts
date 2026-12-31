@@ -36,14 +36,13 @@ describe('health contribution factual consistency', () => {
   });
 
   it.each([
-    ['it', '29 dicembre 2026', 'in via definitiva', /non (?:è )?ancora legge|cosa cambierebbe/],
-    ['en', '29 December 2026', 'finally approved', /not yet law|what would change/],
-    ['de', '29. Dezember 2026', 'endgültig verabschiedet', /noch nicht in Kraft|was sich ändern würde/],
-    ['fr', '29 décembre 2026', 'adoptée définitivement', /pas encore en vigueur|ce qui changerait/],
-  ] as const)('%s states that the 2027 budget law was finally approved, next to the published decree', (locale, date, approved, stale) => {
+    ['it', '29 dicembre 2026', 'in via definitiva', 'pubblicata nella Gazzetta Ufficiale', 'tra 30 e 150 euro', '50 euro per i familiari a carico', '100% della quota non versata', /non (?:è )?ancora legge|cosa cambierebbe/],
+    ['en', '29 December 2026', 'finally approved', 'was published in the Official Gazette', '€30–150', '€50 for dependent family members', '100% of the unpaid contribution', /not yet law|what would change/],
+    ['de', '29. Dezember 2026', 'endgültig verabschiedet', 'veröffentlicht', '30 bis 150 Euro', '50 Euro für unterhaltsberechtigte Angehörige', '100 % des nicht gezahlten Beitrags', /noch nicht in Kraft|was sich ändern würde/],
+    ['fr', '29 décembre 2026', 'adopté définitivement', 'publiée le même jour au', '30 à 150 euros', '50 euros pour les personnes à charge', '100 % de la somme non versée', /pas encore en vigueur|ce qui changerait/],
+  ] as const)('%s states the published 2027 budget law, its amounts and penalty', (locale, date, approved, published, range, familyCap, penalty, stale) => {
     const visible = editorial[locale].join('\n');
-    expect(visible).toContain(date);
-    expect(visible).toContain(approved);
+    for (const phrase of [date, approved, published, range, familyCap, penalty, '26G00262']) expect(visible).toContain(phrase);
     expect(visible).not.toMatch(stale);
     expect(visible).toContain('documenti.camera.it/leg19/dossier/testi/ID0016d.htm');
     expect(visible).toContain('gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg');
