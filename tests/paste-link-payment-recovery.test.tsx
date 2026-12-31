@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/services/firebase', () => ({ fetchAndActivate: async () => false, getPublicConfigValue: vi.fn(async () => 'on') }));
 vi.mock('@/services/i18n', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ locale: 'it', t: (key: string) => key }),
   useLocale: () => ['it', () => {}],
 }));
 vi.mock('@/services/lazyRetry', () => ({ lazyRetry: (load: () => Promise<any>) => React.lazy(load) }));
@@ -27,7 +27,10 @@ vi.mock('@/services/assistedApplicationCheckout', () => ({
   getAssistedApplicationCheckoutErrorCode: () => 'unknown',
   isAssistedPaymentStartedResponse: (type: string) => ['auth-screen', 'sent', 'success'].includes(type),
 }));
-vi.mock('@/services/assistedApplicationPaymentRecovery', () => ({ resumeAssistedApplicationPayment: mocks.resume }));
+vi.mock('@/services/assistedApplicationPaymentRecovery', () => ({
+  resumeAssistedApplicationPayment: mocks.resume,
+  getAssistedApplicationPaymentRecoveryErrorCode: (error: { code?: string } | null) => error?.code || 'unknown',
+}));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
   ASSISTED_APPLICATION_PRICE_EUR_CENTS: 399,
   getAssistedApplicationSumUpResponseReason: () => 'unknown',
@@ -137,6 +140,28 @@ describe('PasteLinkApplicationPage: a payment without a certain outcome', () => 
     expect(payButton()).toBeDisabled();
     expect(checkButton()).toBeEnabled();
     expect(mocks.submit).toHaveBeenCalledTimes(1);
+  });
+
+  it('says that the posting closed when nothing but a wallet has answered, and stays locked after our own submit', async () => {
+    const closed = Object.assign(new Error('job_unavailable'), { code: 'job_unavailable' });
+    await openPayment();
+    answers('fail');
+    mocks.resume.mockRejectedValueOnce(closed);
+    await click(checkButton());
+    expect(screen.getByTestId('paste-link-message')).toHaveTextContent('jobBoard.assisted.paymentJobUnavailable');
+    expect(screen.getByTestId('assisted-posting-closed-link')).toHaveAttribute('href', '/cerca-lavoro-ticino/');
+    expect(screen.queryByTestId('sumup-form')).toBeNull();
+    expect(mocks.checkout).toHaveBeenCalledTimes(1);
+    cleanup();
+
+    await openPayment();
+    await click(payButton());
+    answers('fail');
+    mocks.resume.mockRejectedValueOnce(closed);
+    await click(checkButton());
+    expect(payButton()).toBeDisabled();
+    expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.paymentProcessing');
+    expect(screen.queryByTestId('paste-link-message')).toBeNull();
   });
 
   it('stays locked when SumUp answers again while the server is being asked', async () => {

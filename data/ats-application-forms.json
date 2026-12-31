@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T13:14:58.510Z",
+  "updatedAt": "2026-12-31T13:33:50.667Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -3287,188 +3287,6 @@
         ]
       }
     },
-    "workable:sophia-genetics-09e77f4ecb94:98a94cd0d963": {
-      "provider": "workable",
-      "jobId": "sophia-genetics-09e77f4ecb94",
-      "jobSlug": "gestione-sistemi-salesforce-ai-driven-gtm-engineering-sophia-genetics-rolle",
-      "jobUrl": "https://apply.workable.com/sophia-genetics/j/1B53D0A7AB",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/1B53D0A7AB/",
-        "jobUrl": "https://apply.workable.com/sophia-genetics/j/1B53D0A7AB/",
-        "checkedAt": "2026-12-17T18:21:14.803Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
-            "type": "multiselect",
-            "required": false,
-            "kind": "question",
-            "section": "Profile",
-            "options": [
-              "333681",
-              "333682"
-            ]
-          },
-          {
-            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What are your salary expectations?",
-            "type": "number",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
-            "type": "number",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What is your notice period/availability?",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "section": "Details",
-            "options": [
-              "392436",
-              "392437",
-              "392438",
-              "392439",
-              "392440",
-              "392441",
-              "392442"
-            ]
-          },
-          {
-            "label": "Are you legally authorized to work in France or Switzerland? (I.e. CH Resident or EU Citizen with Permit)",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "\"What type of work authorization currently allows you to work in France or Switzerland? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.\"",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have 5 or more years of hands-on experience as a Salesforce developer, systems architect or GTM systems engineer?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have professional experience working with Salesforce CPQ?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have working experience using AI coding tools (for example Claude Code, Cursor or GitHub Copilot) in your engineering work?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "We love curiosity - What's the last interesting thing you learnt?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "workable:sophia-genetics-2fcdd4f27250:f179e7b5e39a": {
       "provider": "workable",
       "jobId": "sophia-genetics-2fcdd4f27250",
@@ -5271,135 +5089,6 @@
             "type": "textarea",
             "required": false,
             "kind": "question"
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:sonarsource-ac0d4e28f531:cabd167092d1": {
-      "provider": "lever",
-      "jobId": "sonarsource-ac0d4e28f531",
-      "jobSlug": "ai-systems-ingegnere-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/3cae19c4-144b-41b9-89c1-03203547a8d3",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/3cae19c4-144b-41b9-89c1-03203547a8d3/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/3cae19c4-144b-41b9-89c1-03203547a8d3",
-        "checkedAt": "2026-12-17T18:21:32.506Z",
-        "stage": "AI Systems Engineer",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Additional comments surrounding your application",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
           },
           {
             "label": "What is your age range?",
@@ -39141,207 +38830,6 @@
         ]
       }
     },
-    "workable:seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089:ebedd7c276f1": {
-      "provider": "workable",
-      "jobId": "seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089",
-      "jobSlug": "senior-multiphysics-r-d-engineer-electro-mechanical-secheron-sa-satigny-113f41c3",
-      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95/",
-        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95/",
-        "checkedAt": "2026-12-30T13:14:56.422Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Headline",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Photo",
-            "type": "file",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Summary",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Diploma/Certificate",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Notice period",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Salary expectation",
-            "type": "number",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Currency",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "section": "Details",
-            "options": [
-              "210761",
-              "210762",
-              "210763",
-              "210764",
-              "216723",
-              "216724",
-              "221737",
-              "229975",
-              "229976"
-            ]
-          },
-          {
-            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Work certificate",
-            "type": "file",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "How many years of hands-on experience do you have in R&D for low voltage and/or medium voltage electric equipment? Could you share examples of the types of projects you've worked on?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you fluently speak and write in English?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Can you describe your experience with testing and validation in high-voltage environments? What kinds of systems or equipment have you worked with, and what were your main responsibilities?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Are you an EU/EEA or Swiss citizen? Please, consider that we do not provide VISA sponsorship.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What is your proficiency level in English?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "section": "Details",
-            "options": [
-              "6606090",
-              "6606091",
-              "6606092",
-              "6606093",
-              "6606094"
-            ]
-          },
-          {
-            "label": "Do you have at least 5 years experience in R&D for low voltage and/or medium voltage electric equipment?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have a Master's or PhD in Electrical Engineering, Power Electronics, Applied Sciences or similar?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have a good knowledge of electro-mechanical and magnetic systems?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "lever:seco-jobroom-ed5a97da-5a23-4ab2-afb2-a19fed3e25a0:a5bebf47a051": {
       "provider": "lever",
       "jobId": "seco-jobroom-ed5a97da-5a23-4ab2-afb2-a19fed3e25a0",
@@ -40600,6 +40088,452 @@
           }
         ]
       }
+    },
+    "workable:sophia-genetics-ee646fd6cdfa:a540d2ce1973": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-ee646fd6cdfa",
+      "jobSlug": "senior-product-manager-cdx-tumori-solidi-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/50F21BA313",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/50F21BA313/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/50F21BA313/",
+        "checkedAt": "2026-12-31T13:33:50.363Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland or the United States, and able to travel freely across Europe and North America?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you owned the lifecycle from early-stage definition through to commercial launch for a genomic or diagnostic products?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you been responsible for the product management or development of a Solid Tumour product, assay or application?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you directly contributed to developing a companion diagnostic, or to taking a diagnostic product through an IVDR or FDA approval pathway?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "greenhouse:proton-e8fc8bcc059c:d2a99539cb5f": {
+      "provider": "greenhouse",
+      "jobId": "proton-e8fc8bcc059c",
+      "jobSlug": "direttore-tecnico-senior-proton-geneva-switzerland-paris-france",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
+        "checkedAt": "2026-12-31T13:33:50.388Z",
+        "stage": "Senior Engineering Manager",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Where are you currently located? Please state the country.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Anything else you want to share?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:seco-jobroom-a554d18b-e398-4293-9bd5-aa57fa35f339:a59dddfd0cf5": {
+      "provider": "recruitee",
+      "jobId": "seco-jobroom-a554d18b-e398-4293-9bd5-aa57fa35f339",
+      "jobSlug": "responsable-ventes-marketing-h-f-d-100-swisselect-ag-geneve-a554d18b",
+      "jobUrl": "https://swisselect.recruitee.com/o/responsable-ventes-marketing-hfd-100",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://swisselect.recruitee.com/o/responsable-ventes-marketing-hfd-100",
+        "jobUrl": "https://swisselect.recruitee.com/o/responsable-ventes-marketing-hfd-100",
+        "checkedAt": "2026-12-31T13:33:50.387Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Êtes-vous de nationalité suisse ou titulaire d'un permis de travail suisse valable (B ou C) ?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Combien d'années d'expérience avez-vous dans le domaine des analyses de laboratoire médical humaines ?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Acune",
+              "Moins de 2 ans",
+              "2 à 5 ans",
+              "Plus de 5 ans"
+            ]
+          },
+          {
+            "label": "Combien d'années d'expérience professionnelle avez-vous dans le développement commercial et la vente B2B ?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Quel est votre niveau de compétence en prospection commerciale, acquisition de nouveaux clients et développement de partenariats B2B ?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Compétences de base",
+              "Compétences moyennes",
+              "Compétences avancées",
+              "Expert·e"
+            ]
+          },
+          {
+            "label": "Êtes-vous disposé·e à effectuer des déplacements professionnels réguliers en Suisse romande, à raison d'environ deux jours par semaine ?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Quel est votre niveau de maîtrise des outils CRM et des solutions d'intelligence artificielle générative (ChatGPT, Copilot ou équivalent) ?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Compétences de base",
+              "Compétences moyennes",
+              "Compétences avancées",
+              "Expert·e"
+            ]
+          },
+          {
+            "label": "Combien d'années d'expérience avez-vous dans le management direct d'une équipe ?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Quel est votre niveau de français ?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Je ne parle pas",
+              "Niveau de base (A1/A2)",
+              "Niveau moyen (B1)",
+              "Niveau intermédiaire (B2)",
+              "Niveau avancé (C1)",
+              "Niveau excellent (C2)",
+              "Langue maternelle"
+            ]
+          },
+          {
+            "label": "Quel est votre niveau d'anglais ?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Je ne parle pas",
+              "Niveau de base (A1/A2)",
+              "Niveau moyen (B1)",
+              "Niveau intermédiaire (B2)",
+              "Niveau avancé (C1)",
+              "Niveau excellent (C2)",
+              "Langue maternelle"
+            ]
+          },
+          {
+            "label": "Êtes-vous titulaire d'un permis de conduire valable en Suisse (catégorie B) ?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "À partir de quand serez-vous disponible ? Quel est votre délai de préavis actuel ?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Quelles sont vos prétentions salariales annuelles brutes, bonus inclus ?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ajoutez d'autres documents comme des certificats et des diplômes (facultatif).",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -40672,9 +40606,9 @@
     "ashby:mistral-ai-01b2b0d2cc89:82cf28a4b3c4": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/865fced4-d279-4073-848d-f078c0053155",
-      "attemptedAt": "2026-12-24T12:51:51.438Z",
-      "nextAttemptAt": "2026-12-31T12:51:51.545Z",
-      "attemptCount": 6,
+      "attemptedAt": "2026-12-31T13:33:50.389Z",
+      "nextAttemptAt": "2027-01-07T13:33:50.517Z",
+      "attemptCount": 7,
       "outcome": "gone",
       "status": 404
     },
@@ -40689,9 +40623,9 @@
     "ashby:mistral-ai-c24d6a4a84d2:2133e2a3526a": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/19026237-fb3d-480d-a1a3-27204bcb154a",
-      "attemptedAt": "2026-12-24T12:51:51.666Z",
-      "nextAttemptAt": "2026-12-31T12:51:51.694Z",
-      "attemptCount": 6,
+      "attemptedAt": "2026-12-31T13:33:50.517Z",
+      "nextAttemptAt": "2027-01-07T13:33:50.539Z",
+      "attemptCount": 7,
       "outcome": "gone",
       "status": 404
     },
@@ -40706,9 +40640,9 @@
     "workable:debiopharm-60b50584043a:ad60971590e5": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/D4AF57DF23/apply",
-      "attemptedAt": "2026-12-24T12:51:51.297Z",
-      "nextAttemptAt": "2026-12-31T12:51:51.438Z",
-      "attemptCount": 6,
+      "attemptedAt": "2026-12-31T13:33:50.511Z",
+      "nextAttemptAt": "2027-01-07T13:33:50.557Z",
+      "attemptCount": 7,
       "outcome": "gone",
       "status": 404
     },
@@ -40723,9 +40657,9 @@
     "workable:debiopharm-a0cab5a687f9:3d54056eb3ab": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/6024013BC6/apply",
-      "attemptedAt": "2026-12-24T12:51:51.538Z",
-      "nextAttemptAt": "2026-12-31T12:51:51.580Z",
-      "attemptCount": 6,
+      "attemptedAt": "2026-12-31T13:33:50.539Z",
+      "nextAttemptAt": "2027-01-07T13:33:50.590Z",
+      "attemptCount": 7,
       "outcome": "gone",
       "status": 404
     },
@@ -40914,14 +40848,6 @@
       "attemptCount": 2,
       "outcome": "captured"
     },
-    "workable:sophia-genetics-09e77f4ecb94:98a94cd0d963": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/sophia-genetics/j/1B53D0A7AB",
-      "attemptedAt": "2026-12-17T18:21:14.803Z",
-      "nextAttemptAt": "2027-01-16T18:21:14.919Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "workable:sophia-genetics-2fcdd4f27250:f179e7b5e39a": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/sophia-genetics/j/0AC0C60E7E",
@@ -41039,14 +40965,6 @@
       "jobUrl": "https://jobs.lever.co/sonarsource/cea00267-a79c-486b-8e6d-e67b89917101",
       "attemptedAt": "2026-12-17T18:21:30.545Z",
       "nextAttemptAt": "2027-01-16T18:21:38.235Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "lever:sonarsource-ac0d4e28f531:cabd167092d1": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/3cae19c4-144b-41b9-89c1-03203547a8d3",
-      "attemptedAt": "2026-12-17T18:21:32.506Z",
-      "nextAttemptAt": "2027-01-16T18:21:42.029Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -43354,14 +43272,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "workable:seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089:ebedd7c276f1": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95",
-      "attemptedAt": "2026-12-30T13:14:56.422Z",
-      "nextAttemptAt": "2027-01-29T13:14:56.645Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "lever:seco-jobroom-ed5a97da-5a23-4ab2-afb2-a19fed3e25a0:a5bebf47a051": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c",
@@ -43459,6 +43369,30 @@
       "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
       "attemptedAt": "2026-12-30T13:14:56.436Z",
       "nextAttemptAt": "2027-01-29T13:14:58.507Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-ee646fd6cdfa:a540d2ce1973": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/50F21BA313",
+      "attemptedAt": "2026-12-31T13:33:50.363Z",
+      "nextAttemptAt": "2027-01-30T13:33:50.511Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-e8fc8bcc059c:d2a99539cb5f": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4936072101",
+      "attemptedAt": "2026-12-31T13:33:50.388Z",
+      "nextAttemptAt": "2027-01-30T13:33:50.564Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:seco-jobroom-a554d18b-e398-4293-9bd5-aa57fa35f339:a59dddfd0cf5": {
+      "provider": "recruitee",
+      "jobUrl": "https://swisselect.recruitee.com/o/responsable-ventes-marketing-hfd-100",
+      "attemptedAt": "2026-12-31T13:33:50.387Z",
+      "nextAttemptAt": "2027-01-30T13:33:50.663Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 42,
+  "count": 43,
   "channels": [
     {
       "employerKey": "afry",
@@ -540,6 +540,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-25T09:16:43.416Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "spital-emmental",
+      "companyKey": "spital-emmental",
+      "company": "Spital Emmental",
+      "url": "https://live.solique.ch/spital-emmental/job/details/4123454",
+      "canton": "",
+      "location": "Langnau",
+      "titleLang": "",
+      "sourceCrawler": "spital-emmental",
+      "firstSeenAt": "2026-12-31T10:59:26.112Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-31T10:59:26.112Z",
+      "lastVerifiedAt": "2026-12-31T13:33:50.763Z",
       "status": "active"
     },
     {

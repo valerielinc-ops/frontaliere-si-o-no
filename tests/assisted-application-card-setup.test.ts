@@ -34,6 +34,7 @@ import {
   sumUpCustomerIdFor,
 } from '../functions/src/assistedApplicationCardSetup.js';
 import { sumUpSetupCheckoutReference } from '../functions/src/sumupCheckoutReference.js';
+import { spontaneousJobId } from '../functions/src/lib/spontaneousChannelId.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const firestoreRules = readFileSync(resolve(repoRoot, 'firestore.rules'), 'utf8');
@@ -79,7 +80,9 @@ function fakeSumUp() {
 function setup(orders: Record<string, any> = {}, { flag = true, user = USER }: { flag?: boolean; user?: string } = {}) {
   const memory = createMemoryFirestore({ [`assisted_applications/${ORDER}`]: pendingOrder(), ...orders });
   const sumup = fakeSumUp();
+  const postingClosed = vi.fn(async (_input: any) => false);
   const deps = {
+    postingClosed,
     db: () => memory.db,
     verify: async () => ({ uid: user, email: 'candidate@example.com' }),
     readFlag: async () => flag,
@@ -91,7 +94,7 @@ function setup(orders: Record<string, any> = {}, { flag = true, user = USER }: {
     get: () => 'Mozilla/5.0 (Macintosh)',
     body: { orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it', ...body },
   }, deps);
-  return { memory, sumup, deps, call };
+  return { memory, sumup, deps, call, postingClosed };
 }
 
 function expressRequest(body: Record<string, unknown>) {
@@ -124,6 +127,54 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(order.paymentAuthorization).toMatchObject({ amountCents: 599, currency: 'EUR', textVersion: 'v1', locale: 'it' });
     expect(order.paymentStatus).toBe('pending');
     expect(JSON.stringify(order)).not.toMatch(/tok_|customerId|fc_/);
+  });
+
+  describe('an ad the employer closed takes no card', () => {
+    const closedAnswer = { status: 409, body: { ok: false, error: 'job_unavailable' } };
+
+    it('opens no registration and leaves the order as it is', async () => {
+      const { call, memory, sumup, postingClosed } = setup();
+      postingClosed.mockResolvedValue(true);
+      const before = structuredClone(memory.read(`assisted_applications/${ORDER}`));
+      expect(await call()).toEqual(closedAnswer);
+      expect(postingClosed).toHaveBeenCalledExactlyOnceWith({ order: expect.objectContaining({ userId: USER }) });
+      expect(memory.read(`assisted_applications/${ORDER}`)).toEqual(before);
+      expect(sumup.client.createCustomer).not.toHaveBeenCalled();
+      expect(sumup.created).toHaveLength(0);
+    });
+
+    it('hands back neither the open form nor the go-ahead to submit it', async () => {
+      const { call, memory, postingClosed, sumup } = setup();
+      await call();
+      const before = structuredClone(memory.read(`assisted_applications/${ORDER}`));
+      postingClosed.mockResolvedValue(true);
+      expect(await call()).toEqual(closedAnswer);
+      expect(await call({ markPaymentAttemptStarted: true, expectedCheckoutId: 'setup-1' })).toEqual(closedAnswer);
+      expect(memory.read(`assisted_applications/${ORDER}`)).toEqual(before);
+      expect(sumup.created).toHaveLength(1);
+    });
+
+    it('still recognizes a card already registered, and answers a status check without looking at the ad', async () => {
+      const { call, postingClosed, sumup } = setup();
+      await call();
+      postingClosed.mockClear().mockResolvedValue(true);
+      expect((await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' })).body).toMatchObject({ recoveryState: 'retryable' });
+      expect(postingClosed).not.toHaveBeenCalled();
+      paidSetup(sumup, 'setup-1');
+      expect((await call()).body).toMatchObject({ ok: true, status: 'authorized' });
+      postingClosed.mockClear();
+      expect((await call()).body).toMatchObject({ ok: true, status: 'authorized' });
+      expect(postingClosed).not.toHaveBeenCalled();
+    });
+  });
+
+  it('does not look a second time at a spontaneous channel, which its checkout read', async () => {
+    const { call, postingClosed } = setup({
+      [`assisted_applications/${ORDER}`]: pendingOrder({ jobId: spontaneousJobId('datore-esempio'), applicationKind: 'spontaneous' }),
+    });
+    postingClosed.mockResolvedValue(true);
+    expect((await call()).body).toMatchObject({ ok: true, checkoutId: 'setup-1' });
+    expect(postingClosed).not.toHaveBeenCalled();
   });
 
   it('reuses the open checkout when the call is repeated', async () => {

@@ -27,6 +27,7 @@ import {
 } from './applicationConciergeLifecyclePolicy.js';
 import { autoAcceptApplicationConciergeProposal, proposalAcceptability } from './applicationConciergeCore.js';
 import { checkPostingLiveness, postingSaysClosed } from './assistedApplicationLiveness.js';
+import { lookWithin } from './lib/lookWithin.js';
 import { conciergeMatchingRuntimeRef, mergeConciergeMatchingRuntime } from './applicationConciergeRuntime.js';
 
 // 10 attempts × (one ad look of at most 10 s + one acceptance) stay well inside the tick's 540 s, which the
@@ -49,15 +50,6 @@ export async function conciergeProposalPostingClosed({ proposal, fetchImpl = fet
     resolve,
   });
   return postingSaysClosed(liveness);
-}
-
-function lookWithin(look, ms) {
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(false), ms);
-    timer.unref?.();
-    Promise.resolve().then(look).then(closed => resolve(Boolean(closed)), () => resolve(false))
-      .finally(() => clearTimeout(timer));
-  });
 }
 
 function serviceBlockReason(service, nowMs) {

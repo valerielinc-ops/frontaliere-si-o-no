@@ -64,6 +64,15 @@
     "maxRequests": 40
   },
   {
+    "member": "gasthofschuetzen-ch",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["hotelcareer.ch", "gasthofschuetzen.ch"],
+    "crawl": { "module": "scripts/lib/gasthofschuetzen-ch-job-parser.mjs", "export": "crawlGasthofschuetzenChForResidentialStore" },
+    "sparse": ["/data/prospector/crawlers/gasthofschuetzen-ch.json"],
+    "maxRequests": 40
+  },
+  {
     "member": "grace-la-margna",
     "fetcher": "scripts/residential/page-store.mjs",
     "family": "http",
@@ -235,6 +244,12 @@
     "crawl": { "module": "scripts/lib/medbase-job-parser.mjs", "export": "fetchAllMedbaseJobs" }
   },
   {
+    "member": "medtronic",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/medtronic-job-parser.mjs", "export": "fetchAllMedtronicJobs" }
+  },
+  {
     "member": "novartis",
     "fetcher": "scripts/residential/workday-store.mjs",
     "family": "workday",
@@ -245,6 +260,12 @@
     "fetcher": "scripts/residential/workday-store.mjs",
     "family": "workday",
     "crawl": { "module": "scripts/lib/nvidia-zurich-job-parser.mjs", "export": "fetchAllNvidiaZurichJobs" }
+  },
+  {
+    "member": "otis",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-otis-jobs.mjs", "export": "fetchOtisJobs" }
   },
   {
     "member": "roche",

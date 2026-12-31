@@ -6,6 +6,7 @@ import { getApplicationConciergePath } from '@/services/router';
 import { useApplicationContactsPromise } from '@/services/applicationContactsPromise';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import { PasteLinkOfferLine } from '@/components/community/PasteLinkLine';
+import { AssistedPostingClosedLink, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { useApplicationOfferAdClearance } from '@/components/community/useApplicationOfferAdClearance';
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
@@ -223,6 +224,24 @@ export default function AssistedApplicationOffer({
     (checkoutLink || paymentRegion)?.focus();
   }, [hasPaymentWidget, twoOptions, unifiedCheckout]);
 
+  // Under the payment error: try again, or the open ads when the employer closed this one.
+  const retryOrOpenAds = error && error === t(POSTING_CLOSED_MESSAGE_KEY) ? (
+    <AssistedPostingClosedLink
+      message={error}
+      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-stripe bg-accent px-4 py-2 text-center text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+    />
+  ) : (
+    <button
+      type="button"
+      onClick={() => { void onChoosePaid(); }}
+      disabled={paidLoading}
+      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+      {t('jobBoard.assisted.checkoutRetry')}
+    </button>
+  );
+
   const closeButton = (
     <button
       ref={closeButtonRef}
@@ -401,15 +420,7 @@ export default function AssistedApplicationOffer({
           ) : (error ? (
             <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
               <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>
-              <button
-                type="button"
-                onClick={() => { void onChoosePaid(); }}
-                disabled={paidLoading}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {t('jobBoard.assisted.checkoutRetry')}
-              </button>
+              {retryOrOpenAds}
             </div>
           ) : (
             <p role="status" aria-live="polite" className="flex min-h-12 items-center justify-center gap-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3 text-sm text-subtle">
@@ -548,15 +559,7 @@ export default function AssistedApplicationOffer({
                 {paymentWidget || (error ? (
                   <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
                     <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>
-                    <button
-                      type="button"
-                      onClick={() => { void onChoosePaid(); }}
-                      disabled={paidLoading}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                      {t('jobBoard.assisted.checkoutRetry')}
-                    </button>
+                    {retryOrOpenAds}
                   </div>
                 ) : (
                   <p role="status" aria-live="polite" className="flex min-h-12 items-center justify-center gap-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3 text-sm text-subtle">
@@ -571,7 +574,12 @@ export default function AssistedApplicationOffer({
               className="sticky bottom-0 z-10 -mx-4 space-y-1.5 border-t border-edge bg-surface px-4 pb-1.5 pt-1.5 sm:-mx-5 sm:px-5 md:-mx-6 md:px-6"
               data-testid="assisted-application-offer-actions"
             >
-              {!unifiedCheckout && error && <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>}
+              {!unifiedCheckout && error && (
+                <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">
+                  {error}
+                  <AssistedPostingClosedLink message={error} />
+                </p>
+              )}
               {pricePresentation}
               <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
               {unifiedCheckout && (
