@@ -555,7 +555,7 @@ describe('eventLd — schema.org/Event completeness gate', () => {
     expect(ld.endDate).toBeUndefined();
   });
 
-  it('single-day timed event normalizes the source end date to the start timestamp', () => {
+  it('single-day timed event without an end time carries no end date before its own start', () => {
     const ld = eventLd(
       {
         id: 'tio-agenda:3b',
@@ -575,7 +575,8 @@ describe('eventLd — schema.org/Event completeness gate', () => {
       'it',
     ) as Record<string, any>;
     expect(ld.startDate).toBe('2026-11-15T12:00:00+01:00');
-    expect(ld.endDate).toBe('2026-11-15');
+    // `2026-11-15` alone reads as midnight, twelve hours before the start.
+    expect(ld.endDate).toBeUndefined();
   });
 
   it('multi-day event keeps a distinct later endDate', () => {
