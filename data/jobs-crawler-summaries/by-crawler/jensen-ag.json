@@ -1,7 +1,7 @@
 {
   "key": "jensen-ag",
   "label": "Jensen AG",
-  "generatedAt": "2026-12-30T21:21:13.143Z",
+  "generatedAt": "2026-12-31T09:20:50.995Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 15335,
-  "avgDurationMs": 15335,
+  "durationMs": 9986,
+  "avgDurationMs": 9986,
   "durationHistory": [
-    15335
+    9986
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "source": "Jensen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T21:20:58.594Z",
+      "crawledAt": "2026-12-31T09:20:41.792Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T21:20:58.594Z",
+      "validThrough": "2027-01-30T09:20:41.792Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
