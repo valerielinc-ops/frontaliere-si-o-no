@@ -34,11 +34,10 @@ permissions:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    # Checkout (tetto 8) + ripristino (tetto 22) + issue (tetto 3), e 12 minuti
+    # Checkout (tetto 8) + ripristino (tetto 30) + issue (tetto 3), e 14 minuti
     # per preparazione e confronto: la issue deve partire anche quando il
-    # ripristino arriva al suo tetto. I 40 tentativi di push, con l'attesa
-    # crescente dello script, stanno in ~20 minuti: nei 15 di prima no (#24237).
-    timeout-minutes: 45
+    # ripristino arriva al suo tetto (#24237).
+    timeout-minutes: 55
     # Non girare sui commit di revert del guard stesso (anti-ricorsione): il
     # revert restaura il file (cresce → nessuno shrink → no-op comunque), ma
     # saltarlo evita una run inutile.
@@ -127,9 +126,12 @@ jobs:
       - name: Restore truncated files
         id: restore
         if: steps.detect.outputs.count != '0'
-        # Un ripristino respinto fino all'ultimo tentativo, o fermato da questo
-        # tetto, lascia il file rotto: il passo dopo apre la issue lo stesso.
-        timeout-minutes: 22
+        # Copre i 40 tentativi di push predefiniti anche con le attese più
+        # lunghe: 1218 s di attese (min(2n,12) + fino a n secondi per ciascuna)
+        # più ~8 s di git a tentativo fanno ~26 minuti. Con una rete più lenta
+        # il tetto ferma il passo: il file resta rotto, e il passo dopo apre la
+        # issue lo stesso.
+        timeout-minutes: 30
         env:
           BEFORE: ${{ steps.baseline.outputs.before }}
           AFTER: ${{ github.event.after }}
