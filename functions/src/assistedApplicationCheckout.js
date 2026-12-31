@@ -38,6 +38,7 @@ import {
   isSpontaneousApplicationsEnabled, readSpontaneousChannel, spontaneousAlreadyApplied, spontaneousCheckoutFields,
 } from './assistedApplicationSpontaneous.js';
 import { SPONTANEOUS_APPLICATION_KIND, isSpontaneousJobId } from './lib/spontaneousApplication.js';
+import { postingClosedForSale } from './assistedApplicationSaleCheck.js';
 
 export const ASSISTED_APPLICATION_PRODUCT = 'assisted_application';
 export const ASSISTED_APPLICATION_CURRENCY = 'eur';
@@ -487,8 +488,12 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   let verifiedSumUpCheckout = null;
   let verifiedStripeCheckout = null;
 
-  // The independent reads start together; the concierge lookup and the cached verdict are only
-  // awaited where they were consulted before, so an early return keeps its precedence.
+  // The independent reads start together; the ad's page, the concierge lookup and the cached verdict are only
+  // awaited where they are consulted, so an early return keeps its precedence.
+  // The spontaneous channel was read above, from its published file.
+  const postingLook = spontaneousFields ? null : postingClosedForSale(order, {
+    entry: proposalCheckout ? 'proposal' : externalJob ? 'pasted_link' : 'board',
+  });
   const conciergeLookup = acceptedConciergeApplicationFor({
     firestore,
     userId,
@@ -688,6 +693,12 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         },
       };
     }
+  }
+
+  // A closed ad is not sold: nothing is written yet, so no order and no checkout exists for it, and an open order
+  // of the candidate stays as it is.
+  if (!paidOrderAlreadyExists && await postingLook) {
+    return { status: 409, body: { ok: false, error: 'job_unavailable' } };
   }
 
   try {

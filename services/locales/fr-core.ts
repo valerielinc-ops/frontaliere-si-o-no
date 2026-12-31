@@ -1326,7 +1326,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.paymentTitle': 'Compléter le paiement',
  'jobBoard.assisted.paymentResumeError': 'Impossible de reprendre le paiement. Réessayez dans un instant.',
  'jobBoard.assisted.paymentProcessing': 'Votre paiement est en cours de vérification. Attendez un instant puis actualisez la page.',
- 'jobBoard.assisted.paymentJobUnavailable': 'Cette offre n’est plus disponible. Aucun nouveau paiement n’a été lancé.',
+ 'jobBoard.assisted.paymentJobUnavailable': 'L’employeur vient de clôturer cette offre : nous ne vous avons rien débité.',
  'jobBoard.assisted.paymentFailed': 'Le paiement n’a pas été confirmé. Ne téléversez pas de données et réessayez depuis le lien de l’offre.',
  'jobBoard.assisted.checkoutError': 'Impossible de démarrer le paiement. Réessayez dans un instant.',
  'jobBoard.spontaneous.badge': 'Candidature spontanée',

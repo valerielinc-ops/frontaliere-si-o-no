@@ -277,6 +277,54 @@ describe('PROMAN Fleurier source-backed crawler', () => {
     expect(requestedUrls).toContain(detailUrl.replace(/\/$/, ''));
   });
 
+  describe('when no card of the board is in the canton of Neuchâtel', () => {
+    const card = (id: number, place: string) => `<li class="u-job-item">
+      <a class="u-link-fit" href="/job/${id}/Role-HF" aria-hidden="true"></a>
+      <div class="u-tile"><h3>Role ${id}</h3><ul class="u-job-infos">
+        <li><u-svg source="24/job/location"></u-svg><span class="sr-only">lieu</span> ${place} </li>
+        <li><u-svg source="24/job/type"></u-svg><span class="sr-only">Type de poste</span> Poste fixe </li>
+      </ul></div></li>`;
+    const boardOf = (places: string[], after = '') => `<main><ul class="u-job-list">${
+      places.map((place, index) => card(26000 + index, place)).join('')}</ul>${after}</main>`;
+    const crawl = async (page: string) => await fetchAllPromanFleurierJobs({
+      fetchImpl: async (url: string) => {
+        if (url.endsWith('/robots.txt')) return response(url, 'User-agent: *\nAllow: /');
+        if (url === canonicalSeed) return response(url, page);
+        throw new Error(`unexpected URL ${url}`);
+      },
+      lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+      sleepImpl: async () => {},
+      hostDelayMs: 0,
+      retries: 0,
+    }) as any;
+    const elsewhere = ['BIEL/BIENNE', 'Franches Montagnes', 'Crans-Montana', 'Valais', 'Fribourg'];
+
+    it('reports a verified filtered zero with the number of cards it read', async () => {
+      const jobs = await crawl(boardOf(elsewhere));
+      expect(jobs).toHaveLength(0);
+      expect(jobs.fetchOutcome).toBe('filtered_empty');
+      expect(jobs.discoveredCount).toBe(elsewhere.length);
+      expect(jobs.fetchReceipt).toMatchObject({ fetchOutcome: 'filtered_empty', listingCompletion: 'complete' });
+      // The stamp that retires every stored vacancy is for an empty source only.
+      expect(jobs.authoritativeEmptyState).toBeUndefined();
+    });
+
+    it.each([
+      ['a card names the canton of Neuchâtel as a whole', boardOf([...elsewhere, 'Canton de Neuchâtel'])],
+      ['a card has a place nobody can locate', boardOf([...elsewhere, 'Lieu inconnu'])],
+      ['a card has no place', boardOf([...elsewhere, ''])],
+      ['the list is cut off', boardOf(elsewhere).slice(0, -30)],
+      ['the board links to a next page', boardOf(elsewhere, '<a href="/Job/SearchJobs?brancheId=0&amp;page=2">2</a>')],
+      ['the board has a pagination control', boardOf(elsewhere, '<nav class="u-pagination"></nav>')],
+      ['a card is outside the list', `${boardOf(elsewhere)}${card(27000, 'Fribourg')}`],
+      ['the board has no cards', boardOf([])],
+    ])('leaves the zero unverified when %s', async (_reason, page) => {
+      const jobs = await crawl(page);
+      expect(jobs).toHaveLength(0);
+      expect(jobs.fetchOutcome).toBeUndefined();
+    });
+  });
+
   it('matches only the dedicated company key and official Proman hosts', () => {
     expect(isPromanFleurierJob({ companyKey: PROMAN_FLEURIER_KEY })).toBe(true);
     expect(isPromanFleurierJob({ companyKey: 'proman-other' })).toBe(false);

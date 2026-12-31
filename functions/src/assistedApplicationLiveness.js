@@ -11,8 +11,9 @@
  * control. An uncertain page never refunds.
  *
  * `checkPostingLiveness` is the gate itself, run by the runner before drafting
- * and again right before submitting, and by the functions before a reminder
- * to a candidate (assistedApplicationAutomation.js): our published active-ID
+ * and again right before submitting, and by the functions before a sale
+ * (assistedApplicationSaleCheck.js) and before a reminder to a candidate
+ * (assistedApplicationAutomation.js): our published active-ID
  * index no longer contains the job (detail files may be retained for historical
  * URLs/SEO) and the employer page, fetched with the SSRF guards of the posting fallback.
  * In the functions' sources so that both can run it; the runner imports it
@@ -518,8 +519,12 @@ async function datasetGone(jobId, fetchImpl) {
   return activeIds !== null && !activeIds.has(requestedId);
 }
 
-export async function checkPostingLiveness({ order, posting, fetchImpl = fetch, resolve }) {
-  const gone = await datasetGone(order?.jobId, fetchImpl);
+/**
+ * @param {boolean} [input.readDataset] false skips the active-ID index, for a caller that waits on nothing but the
+ *   posting's own word (assistedApplicationSaleCheck.js): the result then says `datasetGone: false`
+ */
+export async function checkPostingLiveness({ order, posting, fetchImpl = fetch, resolve, readDataset = true }) {
+  const gone = readDataset && await datasetGone(order?.jobId, fetchImpl);
   // Check the employer's listing page before its ATS/application endpoint. Some ATS apply URLs
   // are stale or redirect to a generic homepage while the listing itself is still open.
   const url = posting?.postingUrl && !/^mailto:/i.test(posting.postingUrl)

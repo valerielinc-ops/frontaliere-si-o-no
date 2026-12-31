@@ -826,6 +826,41 @@ describe('assisted application consent and CV upload flow', () => {
     expect(mocks.fetch).toHaveBeenCalledTimes(3);
   });
 
+  it('submits nothing and says why when the employer closed the ad while the form was open', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-closed-ad' });
+    mocks.fetch
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-closed-ad', orderId: ORDER_ID, recoveryState: 'retryable',
+      }) })
+      .mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({ ok: false, error: 'job_unavailable' }) });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await userEvent.setup().click(await screen.findByTestId('assisted-application-card-submit'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(itCore['jobBoard.assisted.paymentJobUnavailable']);
+    expect(screen.getByTestId('assisted-posting-closed-link')).toHaveAttribute('href', '/cerca-lavoro-ticino/');
+    expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
+    expect(mocks.widgetSubmit).not.toHaveBeenCalled();
+    expect(mocks.trackEvent).toHaveBeenCalledWith('checkout_failed', expect.objectContaining({ reason: 'job_unavailable' }));
+  });
+
+  it('says that the ad closed when the check of an uncertain payment finds none under way', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-closed-ad' });
+    mocks.fetch
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-closed-ad', orderId: ORDER_ID, recoveryState: 'retryable',
+      }) })
+      .mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({ ok: false, error: 'job_unavailable' }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await user.click(await screen.findByTestId('simulate-sumup-timeout'));
+    await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
+
+    expect(await screen.findByTestId('assisted-posting-closed-link')).toBeTruthy();
+    expect(screen.getByRole('alert')).toHaveTextContent(itCore['jobBoard.assisted.paymentJobUnavailable']);
+    expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
+    expect(mocks.widgetSubmit).not.toHaveBeenCalled();
+  });
+
   it('allows a manual retry after automatic SumUp recovery fails', async () => {
     orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'legacy-checkout' });
     mocks.fetch.mockResolvedValueOnce({ ok: false, status: 502, json: async () => ({ error: 'provider_unavailable' }) });

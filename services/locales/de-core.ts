@@ -1352,7 +1352,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.paymentTitle': 'Zahlung abschliessen',
  'jobBoard.assisted.paymentResumeError': 'Die Zahlung konnte nicht fortgesetzt werden. Bitte versuche es in Kürze erneut.',
  'jobBoard.assisted.paymentProcessing': 'Deine Zahlung wird geprüft. Warte kurz und aktualisiere die Seite.',
- 'jobBoard.assisted.paymentJobUnavailable': 'Diese Stelle ist nicht mehr verfügbar. Es wurde keine neue Zahlung gestartet.',
+ 'jobBoard.assisted.paymentJobUnavailable': 'Der Arbeitgeber hat diese Stelle gerade geschlossen: Wir haben dir nichts berechnet.',
  'jobBoard.assisted.paymentFailed': 'Die Zahlung wurde nicht bestätigt. Lade keine Daten hoch und versuche es über den Link der Stelle erneut.',
  'jobBoard.assisted.checkoutError': 'Die Zahlung konnte nicht gestartet werden. Bitte versuche es in Kürze erneut.',
  'jobBoard.spontaneous.badge': 'Initiativbewerbung',

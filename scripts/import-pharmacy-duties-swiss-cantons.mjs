@@ -20,6 +20,7 @@ import {
   parseSolothurnDutyPage,
   parseZurichDutyPage,
 } from './lib/pharmacy-swiss-canton-parser.mjs';
+import { yearRoundDutyWindow } from '../services/pharmacies/dutyCalendar.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const REPO_ROOT = resolve(dirname(SCRIPT_PATH), '..');
@@ -173,26 +174,20 @@ async function parseJuraSource({ source, fetchedAt }) {
 }
 
 async function parseBaselStadtSource({ source, fetchedAt }) {
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
-  if (!Number.isInteger(calendarYear)) throw new Error(`Invalid fetch timestamp for Basel-Stadt calendar: ${fetchedAt}`);
   const html = await fetchResponse(source.officialSourceUrl);
   return parseBaselStadtDutyPage({
     html,
     sourceUrl: source.officialSourceUrl,
     fetchedAt,
-    calendarYear,
   });
 }
 
 async function parseZurichSource({ source, fetchedAt }) {
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
-  if (!Number.isInteger(calendarYear)) throw new Error(`Invalid fetch timestamp for Zürich calendar: ${fetchedAt}`);
   const html = await fetchResponse(source.officialSourceUrl);
   return parseZurichDutyPage({
     html,
     sourceUrl: source.officialSourceUrl,
     fetchedAt,
-    calendarYear,
   });
 }
 
@@ -263,11 +258,24 @@ function buildSnapshot({ source, fetchedAt, parsed }) {
   return { ...payload, _release: release };
 }
 
-function buildBaselStadtSnapshot({ source, fetchedAt, parsed }) {
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
-  if (!Number.isInteger(calendarYear) || parsed.rows.length !== calendarDays(calendarYear)) {
-    throw new Error(`Basel-Stadt parsed rows do not cover the full ${calendarYear} calendar`);
+/** Coverage of a year-round service: one row per day of the declared window, or nothing. */
+function yearRoundCoverage({ label, fetchedAt, rows }) {
+  const dutyWindow = yearRoundDutyWindow(fetchedAt);
+  const observedDays = new Set(rows.map((row) => row.startsAt)).size;
+  if (!dutyWindow || rows.length !== dutyWindow.calendarDays || observedDays !== dutyWindow.calendarDays) {
+    throw new Error(`${label} parsed rows do not cover the full declared calendar`);
   }
+  return {
+    validFrom: dutyWindow.validFrom,
+    validTo: dutyWindow.validTo,
+    observedCalendarDays: observedDays,
+    uncoveredCalendarDays: 0,
+    coverage: 'covered',
+  };
+}
+
+function buildBaselStadtSnapshot({ source, fetchedAt, parsed }) {
+  const coverage = yearRoundCoverage({ label: 'Basel-Stadt', fetchedAt, rows: parsed.rows });
   const payload = {
     _schemaVersion: 1,
     _source: source.officialSourceUrl,
@@ -276,13 +284,7 @@ function buildBaselStadtSnapshot({ source, fetchedAt, parsed }) {
     _attemptedAt: fetchedAt,
     _timezone: 'Europe/Zurich',
     _scope: { country: 'CH', canton: BASEL_STADT_SCOPE, coverageType: 'canton' },
-    _coverage: {
-      validFrom: `${calendarYear}-01-01`,
-      validTo: `${calendarYear}-12-31`,
-      observedCalendarDays: calendarDays(calendarYear),
-      uncoveredCalendarDays: 0,
-      coverage: 'covered',
-    },
+    _coverage: coverage,
     _releaseReady: true,
     _state: 'fresh',
     _errors: [],
@@ -305,10 +307,7 @@ function buildBaselStadtSnapshot({ source, fetchedAt, parsed }) {
 }
 
 function buildZurichSnapshot({ source, fetchedAt, parsed }) {
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
-  if (!Number.isInteger(calendarYear) || parsed.rows.length !== calendarDays(calendarYear)) {
-    throw new Error(`Zürich parsed rows do not cover the full ${calendarYear} calendar`);
-  }
+  const coverage = yearRoundCoverage({ label: 'Zürich', fetchedAt, rows: parsed.rows });
   const payload = {
     _schemaVersion: 1,
     _source: source.officialSourceUrl,
@@ -317,13 +316,7 @@ function buildZurichSnapshot({ source, fetchedAt, parsed }) {
     _attemptedAt: fetchedAt,
     _timezone: 'Europe/Zurich',
     _scope: { country: 'CH', canton: ZURICH_SCOPE, coverageType: 'canton' },
-    _coverage: {
-      validFrom: `${calendarYear}-01-01`,
-      validTo: `${calendarYear}-12-31`,
-      observedCalendarDays: calendarDays(calendarYear),
-      uncoveredCalendarDays: 0,
-      coverage: 'covered',
-    },
+    _coverage: coverage,
     _releaseReady: true,
     _state: 'fresh',
     _errors: [],

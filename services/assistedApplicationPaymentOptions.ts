@@ -38,6 +38,7 @@ const KNOWN_ERROR_CODES = new Set([
   'pay_on_submission_unavailable',
   'pay_on_submission_limit',
   'card_setup_unavailable',
+  'job_unavailable',
 ]);
 
 export function isKnownCardSetupErrorCode(code: unknown): code is string {

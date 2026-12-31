@@ -5,7 +5,7 @@ import PharmacyDirectory from '../components/pages/PharmacyDirectory';
 import PharmacyItalyDutyCoverageMatrix from '../components/pharmacies/PharmacyItalyDutyCoverageMatrix';
 import { ITALY_BORDER_PHARMACIES, ITALY_BORDER_PROVINCES, TICINO_CITIES, TICINO_PHARMACIES } from '../services/pharmacies/data';
 import { buildDutyCoverageMatrix } from '../services/pharmacies/dutyCoverageMatrix';
-import { buildItalyDutyWeekModel, currentItalyDutyWeekStart } from '../services/pharmacies/italyDuty';
+import { buildItalyDutyWeekModel, currentItalyDutyWeekStart, hasPublishedItalyDutyIntervals } from '../services/pharmacies/italyDuty';
 import { buildAtomicItalyDutySnapshots, type ItalyDutySnapshot } from '../services/pharmacies/italyRelease';
 import { hasValidPharmacyCoordinates } from '../services/pharmacies/cityEnrichment';
 import { buildPharmacyPath } from '../services/pharmacies/paths';
@@ -70,14 +70,17 @@ function firstItalianDutyWeekFromFetch(dataset: {
   return [...weeks].sort()[0] ?? null;
 }
 
-function freshItalianSnapshotsAt(now: Date) {
+function freshItalianSnapshotsAt(now: Date, { unavailableProvince }: { unavailableProvince?: string } = {}) {
   const fetchedAt = now.toISOString();
   const statusPayload = italyStatusJson as unknown as Record<string, unknown>;
   const statusProvinces = statusPayload._provinces as Record<string, Record<string, unknown>>;
+  const dutiesPayload = italyDutiesJson as unknown as ItalyDutySnapshot;
+  const missing = { dutyCount: 0, observedDutyCount: 0, freshness: 'unknown', coverage: 'not_published', state: 'not_published' };
   return buildAtomicItalyDutySnapshots({
     duties: {
-      ...(italyDutiesJson as unknown as ItalyDutySnapshot),
+      ...dutiesPayload,
       _fetchedAt: fetchedAt,
+      duties: (dutiesPayload.duties as Array<{ province?: string }>).filter((duty) => duty.province !== unavailableProvince),
     },
     status: {
       ...statusPayload,
@@ -85,7 +88,7 @@ function freshItalianSnapshotsAt(now: Date) {
       _attemptedAt: fetchedAt,
       _lastSuccessfulFetchAt: fetchedAt,
       _provinces: Object.fromEntries(
-        Object.entries(statusProvinces).map(([province, status]) => [province, { ...status, fetchedAt }]),
+        Object.entries(statusProvinces).map(([province, status]) => [province, { ...status, fetchedAt, ...(province === unavailableProvince ? missing : {}) }]),
       ),
     },
     evaluatedAt: fetchedAt,
@@ -271,7 +274,8 @@ describe('pharmacy country SPA route', () => {
       // La UI resta esplicita e non inventa intervalli, date o timestamp
       // operativi quando il modello della settimana del fetch è vuoto.
       expect(hubRoot?.querySelectorAll('time')).toHaveLength(0);
-      expect(screen.getAllByText(noItalianDutyInterval[locale])).toHaveLength(publishedFetchProvinces.length);
+      expect(screen.getAllByText(noItalianDutyInterval[locale]))
+        .toHaveLength(fetchWeekModel.provinces.filter((province) => !hasPublishedItalyDutyIntervals(province)).length);
     }
     expect(hubRoot?.querySelectorAll('[data-coverage-kind="italy-province"][data-italy-duty-published]')).toHaveLength(publishedFetchProvinces.length);
     for (const province of sourceOnlyFetchProvinces) {
@@ -325,10 +329,30 @@ describe('pharmacy country SPA route', () => {
         expect(hubRoot?.querySelectorAll('time').length).toBeGreaterThan(0);
       } else {
         expect(hubRoot?.querySelectorAll('time')).toHaveLength(0);
-        expect(screen.getAllByText(noItalianDutyInterval[locale])).toHaveLength(model.provinces.filter((province) => province.publishable).length);
+        expect(screen.getAllByText(noItalianDutyInterval[locale]))
+          .toHaveLength(model.provinces.filter((province) => !hasPublishedItalyDutyIntervals(province)).length);
       }
       cleanup();
     }
+  });
+
+  it.each(locales)('says «no interval» for every province of an empty week, the source-only one included (%s)', (locale) => {
+    // VCO is best-effort: some days its release is missing while Como and
+    // Varese are published. The scenario is built here, not left to the day's data.
+    const now = italyHubCalendarCases[0].now;
+    vi.useFakeTimers({ now });
+    const snapshots = freshItalianSnapshotsAt(now, { unavailableProvince: 'VB' });
+    const model = buildItalyDutyWeekModel({ now, duties: snapshots.duties, status: snapshots.status });
+    expect(model.publishable).toBe(true);
+    expect(model.provinces.filter((province) => !province.publishable).map((province) => province.code)).toEqual(['VB']);
+    expect(model.provinces.flatMap((province) => province.duties)).toHaveLength(0);
+
+    const { container } = render(<PharmacyItalyDutyCoverageMatrix locale={locale} duties={snapshots.duties} status={snapshots.status} />);
+    for (const province of model.provinces) {
+      const card = container.querySelector<HTMLElement>(`[data-province-code="${province.code}"]`);
+      expect(within(card!).getByText(noItalianDutyInterval[locale])).toBeInTheDocument();
+    }
+    expect(container.querySelectorAll('[data-source-only-province="VB"]')).toHaveLength(1);
   });
 
   it.each(locales)('routes the generic Italian duty aliases to the standalone coverage matrix (%s)', (locale) => {
