@@ -46,6 +46,10 @@ inputs:
     description: "Internal watchdog for the Codex process, in whole minutes (1-300). Default 15 fits reviews; agentic fixers pass a larger value that stays below their step `timeout-minutes`."
     required: false
     default: "15"
+  stream_idle_timeout_ms:
+    description: "Optional Codex streaming idle timeout in milliseconds. Empty keeps the CLI provider default."
+    required: false
+    default: ""
   command_timeout_seconds:
     description: "Optional per-npx watchdog for agentic fixers, in whole seconds (30-900). Empty leaves the shared action behavior unchanged."
     required: false
@@ -561,6 +565,7 @@ runs:
         CODEX_REVIEW_MARKER: ${{ inputs.review_marker }}
         CODEX_REASONING_EFFORT: ${{ inputs.reasoning_effort }}
         CODEX_EXEC_TIMEOUT_MINUTES: ${{ inputs.exec_timeout_minutes }}
+        CODEX_STREAM_IDLE_TIMEOUT_MS: ${{ inputs.stream_idle_timeout_ms }}
         CODEX_COMMAND_TIMEOUT_SECONDS: ${{ inputs.command_timeout_seconds }}
         CODEX_RESPONSE_ARTIFACT: ${{ inputs.response_artifact }}
         CODEX_RESPONSE_ARTIFACT_DIR: ${{ inputs.response_artifact_dir }}
@@ -1356,6 +1361,34 @@ runs:
           exit 1
         fi
         codex_exec_timeout_seconds=$((codex_exec_timeout_minutes * 60))
+        codex_stream_idle_timeout_ms="${CODEX_STREAM_IDLE_TIMEOUT_MS:-}"
+        codex_provider_args=()
+        if [ -n "$codex_stream_idle_timeout_ms" ]; then
+          case "$codex_stream_idle_timeout_ms" in
+            *[!0-9]*|0*)
+              echo '::error::Codex stream_idle_timeout_ms must be a positive whole number.'
+              exit 1
+              ;;
+          esac
+          if [ "${#codex_stream_idle_timeout_ms}" -gt 8 ] \
+            || [ "$codex_stream_idle_timeout_ms" -ge "$((codex_exec_timeout_seconds * 1000))" ]; then
+            echo "::error::Codex stream_idle_timeout_ms must stay below the ${codex_exec_timeout_minutes}-minute internal watchdog."
+            exit 1
+          fi
+          # `openai` is a reserved built-in provider ID and cannot be extended
+          # under --strict-config. Use the same ChatGPT Codex endpoint and
+          # subscription auth through an explicit HTTP provider for this run.
+          codex_provider_args=(
+            -c 'model_provider="chatgpt_http"'
+            -c 'model_providers.chatgpt_http.name="ChatGPT HTTP"'
+            -c 'model_providers.chatgpt_http.base_url="https://chatgpt.com/backend-api/codex"'
+            -c 'model_providers.chatgpt_http.wire_api="responses"'
+            -c 'model_providers.chatgpt_http.requires_openai_auth=true'
+            -c 'model_providers.chatgpt_http.supports_websockets=false'
+            -c "model_providers.chatgpt_http.stream_idle_timeout_ms=$codex_stream_idle_timeout_ms"
+          )
+          echo "Codex ChatGPT HTTP stream idle timeout: ${codex_stream_idle_timeout_ms} ms."
+        fi
         codex_exec_kill_grace_seconds=30
         codex_timeout_bin=/usr/bin/timeout
         [ -x "$codex_timeout_bin" ] || {
@@ -1368,6 +1401,20 @@ runs:
         codex_stderr="$scratch_dir/codex-run.stderr"
         : > "$codex_stderr"
         chmod 600 "$codex_stderr"
+        codex_stream_reconnect_attempts() {
+          awk '
+            /Reconnecting[.][.][.]|Reconnecting…/ {
+              marker = substr($0, index($0, "Reconnecting") + length("Reconnecting"))
+              if (match(marker, /[0-9]+[[:space:]]*\/[[:space:]]*[0-9]+/)) {
+                counter = substr(marker, RSTART, RLENGTH)
+                gsub(/[[:space:]]/, "", counter)
+                split(counter, attempts, "/")
+                if ((attempts[1] + 0) > max_attempts) max_attempts = attempts[1] + 0
+              }
+            }
+            END { print max_attempts + 0 }
+          ' "$codex_stderr" "$codex_log"
+        }
         set +e
         # The stderr tee is a process substitution, which the shell never
         # waits for; its stdout is the pipe into the `tee "$codex_log"` stage,
@@ -1385,6 +1432,7 @@ runs:
             --strict-config \
             --ignore-user-config \
             --model gpt-6-luna \
+            "${codex_provider_args[@]}" \
             -c 'default_permissions="codex-fallback"' \
             -c 'permissions.codex-fallback.extends=":workspace"' \
             -c 'permissions.codex-fallback.network.enabled=false' \
@@ -1401,7 +1449,8 @@ runs:
         run_codex_once
         if [ "$codex_status" -eq 124 ]; then
           codex_timed_out=true
-          echo "::error::Codex primary exceeded its ${codex_exec_timeout_minutes}-minute internal watchdog."
+          codex_reconnects="$(codex_stream_reconnect_attempts)"
+          echo "::error::Codex primary exceeded its ${codex_exec_timeout_minutes}-minute internal watchdog; stream reconnect attempts logged: ${codex_reconnects}."
         fi
         # A provider-capacity response is transient, but retrying a fixer after
         # any uncertain work would be able to duplicate a push or PR. The
@@ -1424,7 +1473,8 @@ runs:
           run_codex_once
           if [ "$codex_status" -eq 124 ]; then
             codex_timed_out=true
-            echo "::error::Codex capacity retry exceeded its ${codex_exec_timeout_minutes}-minute internal watchdog."
+            codex_reconnects="$(codex_stream_reconnect_attempts)"
+            echo "::error::Codex capacity retry exceeded its ${codex_exec_timeout_minutes}-minute internal watchdog; stream reconnect attempts logged: ${codex_reconnects}."
           fi
         fi
         if [ "$CODEX_OUTPUT" != "$codex_output_destination" ] && [ -f "$CODEX_OUTPUT" ]; then
