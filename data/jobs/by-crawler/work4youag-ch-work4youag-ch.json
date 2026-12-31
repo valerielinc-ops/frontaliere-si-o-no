@@ -7,9 +7,9 @@
       "id": "work4youag-ch-work4youag-ch-7da2bb2ed8a9",
       "slug": "ingegnere-elettrico-automazione-ingegneria-del-sistema-a-100-work4you-ag-basel-region-basel",
       "slugByLocale": {
+        "de": "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel",
         "it": "ingegnere-elettrico-automazione-ingegneria-del-sistema-a-100-work4you-ag-basel-region-basel",
         "en": "electrical-engineer-automation-system-engineering-a-100-work4you-ag-basel-region-basel",
-        "de": "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch",
         "fr": "ingenieur-electrique-automatisation-ingenierie-du-systeme-a-100-work4you-ag-basel-region-basel"
       },
       "company": "Work4You AG",
@@ -54,10 +54,6 @@
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-12072-elektroingenieur-automatisierung-systemtechnik-a-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel",
-        "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch",
@@ -67,15 +63,18 @@
           "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch",
           "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel"
         ],
-        "de": [
-          "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel"
-        ],
         "fr": [
           "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch",
           "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel"
+        ],
+        "de": [
+          "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T10:44:51.155Z",
+      "previousSlugs": [
+        "elektroingenieur-automatisierung-systemtechnik-a-100-work4you-ag-basel",
+        "elektroingenieur-automatisierung-systemtechnik-a-100-basel-region-basel-work4youag-ch"
+      ],
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -91,15 +90,16 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:41:16.406Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T10:44:51.155Z"
     },
     {
       "id": "work4youag-ch-work4youag-ch-40e0e1020e18",
       "slug": "designer-elettrico-a-100-work4you-ag-wetzikon-zurcher-oberland",
       "slugByLocale": {
+        "de": "elektrokonstrukteur-a-100-work4you-ag-wetzikon",
         "it": "designer-elettrico-a-100-work4you-ag-wetzikon-zurcher-oberland",
         "en": "electric-designer-a-100-work4you-ag-wetzikon-zurcher-oberland",
-        "de": "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch",
         "fr": "designer-electrique-a-100-work4you-ag-wetzikon-zurcher-oberland"
       },
       "company": "Work4You AG",
@@ -144,10 +144,6 @@
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-10936-elektrokonstrukteur-a-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektrokonstrukteur-a-100-work4you-ag-wetzikon",
-        "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch",
@@ -157,15 +153,18 @@
           "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch",
           "elektrokonstrukteur-a-100-work4you-ag-wetzikon"
         ],
-        "de": [
-          "elektrokonstrukteur-a-100-work4you-ag-wetzikon"
-        ],
         "fr": [
           "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch",
           "elektrokonstrukteur-a-100-work4you-ag-wetzikon"
+        ],
+        "de": [
+          "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T10:44:51.154Z",
+      "previousSlugs": [
+        "elektrokonstrukteur-a-100-work4you-ag-wetzikon",
+        "elektrokonstrukteur-a-100-wetzikon-zurcher-oberland-work4youag-ch-work4youag-ch-ch"
+      ],
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -181,7 +180,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:41:16.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T10:44:51.154Z"
     },
     {
       "id": "work4youag-ch-work4youag-ch-47275e90a78e",

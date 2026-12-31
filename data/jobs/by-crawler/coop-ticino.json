@@ -360,7 +360,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-vendita-di-prodotti-freschi-coop-genossenschaft-landquart",
         "en": "seller-fresh-products-coop-genossenschaft-landquart",
-        "de": "verkaufer-in-frischprodukte-coop-landquart-15fseo",
+        "de": "verkaufer-in-frischprodukte-coop-genossenschaft-landquart",
         "fr": "vendeur-de-produits-frais-coop-genossenschaft-landquart"
       },
       "requirementsByLocale": {
@@ -413,11 +413,13 @@
           "verkaufer-in-frischprodukte-coop-landquart-15fseo"
         ],
         "de": [
-          "verkaufer-in-frischprodukte-coop-landquart"
+          "verkaufer-in-frischprodukte-coop-landquart",
+          "verkaufer-in-frischprodukte-coop-landquart-15fseo"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-frischprodukte-coop-landquart"
+        "verkaufer-in-frischprodukte-coop-landquart",
+        "verkaufer-in-frischprodukte-coop-landquart-15fseo"
       ]
     },
     {
@@ -564,7 +566,7 @@
       "slugByLocale": {
         "it": "conduttore-rayon-convenienza-coop-genossenschaft-solothurn",
         "en": "rayon-conductor-convenience-coop-genossenschaft-solothurn",
-        "de": "rayonleiter-in-convenience-coop-solothurn-lio1to",
+        "de": "rayonleiter-in-convenience-coop-genossenschaft-solothurn",
         "fr": "commodite-du-conducteur-de-rayon-coop-genossenschaft-solothurn"
       },
       "requirementsByLocale": {
@@ -617,11 +619,13 @@
           "rayonleiter-in-convenience-coop-solothurn-lio1to"
         ],
         "de": [
-          "rayonleiter-in-convenience-coop-solothurn"
+          "rayonleiter-in-convenience-coop-solothurn",
+          "rayonleiter-in-convenience-coop-solothurn-lio1to"
         ]
       },
       "previousSlugs": [
-        "rayonleiter-in-convenience-coop-solothurn"
+        "rayonleiter-in-convenience-coop-solothurn",
+        "rayonleiter-in-convenience-coop-solothurn-lio1to"
       ]
     },
     {
@@ -1319,7 +1323,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-gastronomie-coop-ristorante-thun-92c1o9",
         "en": "associate-gastronomie-coop-genossenschaft-thun",
-        "de": "mitarbeiter-in-gastronomie-coop-ristorante-thun-92c1o9",
+        "de": "mitarbeiter-in-gastronomie-coop-genossenschaft-thun",
         "fr": "collaborateur-trice-gastronomie-coop-ristorante-thun-92c1o9"
       },
       "requirementsByLocale": {
@@ -1361,10 +1365,14 @@
       "previousSlugsByLocale": {
         "en": [
           "associate-gastronomie-coop-ristorante-thun-92c1o9"
+        ],
+        "de": [
+          "mitarbeiter-in-gastronomie-coop-ristorante-thun-92c1o9"
         ]
       },
       "previousSlugs": [
-        "associate-gastronomie-coop-ristorante-thun-92c1o9"
+        "associate-gastronomie-coop-ristorante-thun-92c1o9",
+        "mitarbeiter-in-gastronomie-coop-ristorante-thun-92c1o9"
       ]
     },
     {
