@@ -1,7 +1,7 @@
 {
   "crawlerKey": "abad",
-  "assembledAt": "2026-12-29T22:56:04.143Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-31T10:45:15.998Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "abad-concorso-generale",
@@ -19,7 +19,7 @@
       "companyDomain": "abad.ch",
       "source": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio (abad.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T22:56:00.718Z",
+      "crawledAt": "2026-12-31T10:45:11.580Z",
       "title": "Concorso generale",
       "titleByLocale": {
         "it": "Concorso generale",
@@ -58,6 +58,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "concorso-generale-abad-bellinzona-9fcbc550"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "concorso-generale-abad-bellinzona-9fcbc550"
@@ -69,9 +72,6 @@
           "concorso-generale-abad-bellinzona-9fcbc550"
         ]
       },
-      "previousSlugs": [
-        "concorso-generale-abad-bellinzona-9fcbc550"
-      ],
       "firstSeenAt": "2026-12-29T10:59:34.621Z",
       "salaryMin": 54500,
       "salaryMax": 87500,
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T22:56:00.718Z",
+      "validThrough": "2027-03-30T10:45:11.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -106,7 +106,7 @@
       "companyDomain": "abad.ch",
       "source": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio (abad.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T22:55:58.524Z",
+      "crawledAt": "2026-12-31T10:45:09.370Z",
       "title": "Infermiera/e",
       "titleByLocale": {
         "it": "Infermiera/e",
@@ -147,6 +147,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "infermiera-e-abad-bellinzona-dfc033fe"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "infermiera-e-abad-bellinzona-dfc033fe"
@@ -158,9 +161,6 @@
           "infermiera-e-abad-bellinzona-dfc033fe"
         ]
       },
-      "previousSlugs": [
-        "infermiera-e-abad-bellinzona-dfc033fe"
-      ],
       "firstSeenAt": "2026-12-29T10:59:31.876Z",
       "salaryMin": 54500,
       "salaryMax": 87500,
@@ -177,7 +177,7 @@
       },
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:55:58.524Z",
+      "validThrough": "2027-03-30T10:45:09.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "companyDomain": "abad.ch",
       "source": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio (abad.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T22:55:57.671Z",
+      "crawledAt": "2026-12-31T10:45:08.513Z",
       "title": "Stagiste/i e Civilisti",
       "titleByLocale": {
         "it": "Stagiste/i e Civilisti",
@@ -238,6 +238,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
@@ -249,9 +252,6 @@
           "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
         ]
       },
-      "previousSlugs": [
-        "stagiste-i-e-civilisti-abad-bellinzona-a01afb6e"
-      ],
       "firstSeenAt": "2026-12-29T10:59:31.041Z",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -270,7 +270,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T22:55:57.671Z",
+      "validThrough": "2027-03-30T10:45:08.513Z",
       "validThroughSource": "last-observed-window"
     }
   ]
