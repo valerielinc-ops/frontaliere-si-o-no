@@ -2018,9 +2018,9 @@ function coversEveryDay(days: ReadonlySet<string>, start: string, end: string): 
 }
 
 /**
- * The dates an event page may state, the first one being the date it marks up:
- * consecutive days are one entry with a start and an end, separate dates still to
- * come are one entry each. Repeated events without their real dates get none.
+ * The dates an event page may state: consecutive days are one entry with a start
+ * and an end, separate dates still to come are one entry each. Repeated events
+ * without their real dates get none.
  */
 export function eventMarkupDates(event: SiteEvent, todayIso: string): EventDates[] {
   const { startDate, endDate, startTime, endTime } = event;
@@ -2047,10 +2047,10 @@ export function eventMarkupDates(event: SiteEvent, todayIso: string): EventDates
 
 /**
  * The Event of one detail page, ended or still to come. Google asks for a page
- * about a single event with its own URL, so a repeated event marks up its next
- * date only, and the page lists the others. The node needs what Google requires
- * (name, start, place with an address) and valid values in every optional field
- * it carries; a missing optional field stays missing.
+ * about a single event with its own URL: a page with several separate dates to
+ * come lists them and marks up none. The node needs what Google requires (name,
+ * start, place with an address) and valid values in every optional field it
+ * carries; a missing optional field stays missing.
  */
 export function eventDetailLd(
   event: SiteEvent,
@@ -2058,8 +2058,8 @@ export function eventDetailLd(
   canonicalUrl: string,
   todayIso: string,
 ): Record<string, unknown> | null {
-  const [dates] = eventMarkupDates(event, todayIso);
-  if (!dates) return null;
+  const [dates, ...otherDates] = eventMarkupDates(event, todayIso);
+  if (!dates || otherDates.length > 0) return null;
   // Tickets of an ended event are no longer for sale, whatever the last crawl read.
   const ended = (event.endDate || event.startDate) < todayIso;
   const price = ended && event.price ? { ...event.price, availability: undefined } : event.price;
@@ -2131,14 +2131,14 @@ export function eventLd(
   const startTime = clockTime(event.startTime);
   const endTime = clockTime(event.endTime);
   const endDay = event.endDate || startDate;
-  const startIso = startTime ? `${startDate}T${startTime}:00${zurichOffset(startDate, startTime)}` : startDate;
-  const timedEnd = startTime && endTime ? `${endDay}T${endTime}:00${zurichOffset(endDay, endTime)}` : undefined;
-  // Without an end time a date-only same-day end would compare as midnight,
-  // before a known start time: omit that optional end date rather than
-  // inventing an end instant.
-  const endIso = timedEnd && Date.parse(timedEnd) > Date.parse(startIso)
-    ? timedEnd
-    : !startTime || event.endDate !== event.startDate ? event.endDate : undefined;
+  const timedStart = startTime ? `${startDate}T${startTime}:00${zurichOffset(startDate, startTime)}` : undefined;
+  const timedEnd = timedStart && endTime ? `${endDay}T${endTime}:00${zurichOffset(endDay, endTime)}` : undefined;
+  const endsAtTime = Boolean(timedStart && timedEnd && Date.parse(timedEnd) > Date.parse(timedStart));
+  // An end on a later day without its time states days only, for the start too: an
+  // instant and a day do not compare. On the same day the end is left out, as a
+  // date alone would read as midnight, before the known start: no instant is invented.
+  const startIso = timedStart && (endsAtTime || endDay <= startDate) ? timedStart : startDate;
+  const endIso = endsAtTime ? timedEnd : timedStart && endDay === startDate ? undefined : event.endDate;
   const cat = categoryLabel(event.category, locale);
   const when = humanDateRange(event.startDate, event.endDate, locale);
   const factualDescription = `${title} — ${cat} ${COPY[locale].at} ${venueName}${locality && venueName !== locality ? ` (${locality}${cantonName ? `, ${cantonName}` : ''})` : ''}, ${when}`
@@ -5013,7 +5013,6 @@ export function renderEventDetailPage(params: {
   const heroImage = renderEventHero(event, locale, title, visibleCategory, when, displayComune, copy.generatedImageLabel);
   const inlineAdMarker = '<!-- EVENT_INLINE_AD -->';
   const eventSchema = eventDetailLd(event, locale, canonicalUrl, dateStamp);
-  // The markup states the next date alone: the reader sees them all.
   const statedDates = eventMarkupDates(event, dateStamp);
   const upcomingDates = statedDates.length > 1
     ? statedDates.map((dates) => humanDate(dates.startDate, locale)).join(' · ')

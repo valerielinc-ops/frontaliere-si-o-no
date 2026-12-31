@@ -321,18 +321,18 @@ describe('eventDetailLd: the event a page marks up', () => {
     expect(sold(-7)).not.toHaveProperty('availability');
   });
 
-  it('marks up the next of the separate dates, one Event for the one address of the page', () => {
+  it('marks up no Event while a page has several separate dates to come, then the last one', () => {
     const weekly = Array.from({ length: 16 }, (_, week) => day((week - 2) * 7));
     const series = { recurring: true, startDate: weekly[0], endDate: weekly.at(-1), occurrenceDates: weekly };
-    expect(node(series)).toMatchObject({ '@type': 'Event', url, startDate: today, endDate: today, sameAs: [EVENT.url] });
-    expect(validateEventStructuredData(node(series), url)).toEqual([]);
-    // The day after, the next date takes its place.
-    expect(node(series, day(1))).toMatchObject({ startDate: day(7), endDate: day(7) });
+    expect(node(series)).toBeNull();
+    expect(node(series, weekly[14])).toBeNull();
+    // One date left: the page is about that date alone.
+    expect(node(series, weekly[15])).toMatchObject({ '@type': 'Event', url, startDate: weekly[15], endDate: weekly[15], sameAs: [EVENT.url] });
+    expect(validateEventStructuredData(node(series, weekly[15]), url)).toEqual([]);
     expect(node(series, day(100))).toBeNull();
-    // The only known time is the one of the first date.
+    // The only known time is the one of the first date: it does not pass to the last.
     const twice = { recurring: true, startDate: day(7), endDate: day(21), endTime: '22:30', occurrenceDates: [day(7), day(21)] };
-    expect(node(twice).startDate).toContain(`${day(7)}T20:00:00`);
-    expect(node(twice).endDate).toContain(`${day(7)}T22:30:00`);
+    expect(node(twice)).toBeNull();
     expect(node(twice, day(8))).toMatchObject({ startDate: day(21), endDate: day(21) });
   });
 
@@ -345,11 +345,9 @@ describe('eventDetailLd: the event a page marks up', () => {
     expect(run(-9)).toMatchObject({ startDate: day(-9), endDate: day(-6) });
     // The listed days do not reach the declared end: they are not the whole run.
     const partial = [day(1), day(2), day(3)];
-    const first = node({ recurring: true, startDate: day(1), endDate: day(30), occurrenceDates: partial });
-    expect(first.startDate).toContain(`${day(1)}T20:00:00`);
+    expect(node({ recurring: true, startDate: day(1), endDate: day(30), occurrenceDates: partial })).toBeNull();
     // Only the days left are listed: nothing says the ones before took place too.
-    expect(node({ recurring: true, startDate: day(-20), endDate: day(3), occurrenceDates: partial }))
-      .toMatchObject({ startDate: day(1), endDate: day(1) });
+    expect(node({ recurring: true, startDate: day(-20), endDate: day(3), occurrenceDates: partial })).toBeNull();
   });
 
   it('without the real dates marks up only a first date known to be one, and still to come', () => {
@@ -381,6 +379,9 @@ describe('eventDetailLd: the event a page marks up', () => {
     expect(range({ startDate: '2027-03-27', endDate: '2027-03-28', endTime: '01:30' })[1]).toBe('2027-03-28T01:30:00+01:00');
     expect(range({ startDate: '2027-03-27', endDate: '2027-03-28', endTime: '04:00' })[1]).toBe('2027-03-28T04:00:00+02:00');
     expect(range({ startDate: '2027-10-30', endDate: '2027-10-31', endTime: '01:30' })[1]).toBe('2027-10-31T01:30:00+02:00');
+    // An end on a later day without its time: two days, both true, instead of no Event.
+    expect(range({ startDate: '2027-01-15', endDate: '2027-02-20' })).toEqual(['2027-01-15', '2027-02-20']);
+    expect(node({ startDate: '2027-01-15', endDate: '2027-01-14' }, '2026-01-01')).toBeNull();
     // No end time, or one that cannot be: the end stays unknown, never guessed.
     expect(range({ startDate: '2027-01-15', endDate: '2027-01-15' })[1]).toBeUndefined();
     expect(range({ startDate: '2027-01-15', endDate: '2027-01-15', endTime: '19:00' })[1]).toBeUndefined();
@@ -398,19 +399,21 @@ describe('eventDetailLd: the event a page marks up', () => {
     expect(offers({ ticketUrl: 'javascript:alert(1)', price })).not.toHaveProperty('url');
   });
 
-  it('marks up one Event on the page and lists every date to come', () => {
+  it('lists every separate date to come without an Event, and marks up a single date', () => {
     const occurrenceDates = Array.from({ length: 10 }, (_, week) => day(7 + week * 7));
     const event = { ...EVENT, recurring: true, startDate: day(7), endDate: occurrenceDates[9], occurrenceDates };
     const render = (locale: 'it' | 'de', over = {}) => renderEventDetailPage({
       locale, event: { ...event, ...over } as never, comune: 'Lugano', eventSlug: 'x', sameComuneEvents: [],
       dateStamp: today, distDir: os.tmpdir(), detailHref: () => null,
     }).html;
-    const html = render('it');
-    const events = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    const eventsOf = (html: string) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .flatMap((match) => JSON.parse(match[1]!)).filter((schema) => schema['@type'] === 'Event');
-    expect(events).toHaveLength(1);
-    expect(events[0].startDate).toContain(day(7));
-    expect(events[0].url).toBe(html.match(/<link[^>]*rel=["']?canonical["']?[^>]*href=["']?([^"' >]+)/)![1]);
+    const html = render('it');
+    expect(eventsOf(html)).toEqual([]);
+    const [single, ...others] = eventsOf(render('it', { recurring: false, occurrenceDates: undefined }));
+    expect(others).toEqual([]);
+    expect(single.startDate).toContain(day(7));
+    expect(single.url).toBe(html.match(/<link[^>]*rel=["']?canonical["']?[^>]*href=["']?([^"' >]+)/)![1]);
     expect(html.match(/Prossime date[\s\S]*?<\/dd>/)![0].split(' · ')).toHaveLength(10);
     expect(render('de')).toContain('Nächste Termine');
     expect(render('it', { recurring: false, occurrenceDates: undefined })).not.toContain('Prossime date');
