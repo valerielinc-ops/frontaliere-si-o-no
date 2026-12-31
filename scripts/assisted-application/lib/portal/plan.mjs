@@ -1409,10 +1409,30 @@ function isChoiceField(field) {
   return Boolean(field?.options?.length || ['combobox', 'select', 'radio'].includes(field?.kind) || field?.selectLike);
 }
 
+const VALIDATION_REQUIRED_RE = /\b(?:is required|required|erforderlich|pflichtfeld|obbligatori[oa]|obligatoire|requis)\b/i;
+
 /** A native contract's own requiredness wins over the generic flag (kept from #17844). */
 function effectiveRequired(field) {
   const nativeRequired = field?.portalNativeContract?.required;
   return typeof nativeRequired === 'boolean' ? nativeRequired : Boolean(field?.required);
+}
+
+/** React/MUI controls can omit DOM `required` until submit returns a requiredness error naming their label or option catalogue. */
+function fieldRequiredByValidation(field, errors = []) {
+  if (!Array.isArray(errors) || !errors.length || !field) return false;
+  const labelText = comparableAnswer(questionFromLabel(field?.label));
+  const fieldName = comparableAnswer(field?.name);
+  const options = [...new Set((Array.isArray(field?.options) ? field.options : [])
+    .map((option) => comparableAnswer(typeof option === 'string' ? option : option?.label ?? ''))
+    .filter((option) => option && option.length >= 3))];
+  return errors.some((rawError) => {
+    const errText = String(rawError || '');
+    if (!VALIDATION_REQUIRED_RE.test(errText)) return false;
+    const normErr = ` ${comparableAnswer(errText)} `;
+    if (labelText.length >= 3 && normErr.includes(` ${labelText} `)) return true;
+    if (fieldName.length >= 3 && normErr.includes(` ${fieldName} `)) return true;
+    return options.length >= 2 && options.filter((option) => normErr.includes(` ${option} `)).length >= 2;
+  });
 }
 
 function isCheckboxField(field) {
@@ -2622,7 +2642,7 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
     if (!missing.some((other) => other.fieldId === withProvenance.fieldId)) missing.push(withProvenance);
   }
   const ask = (field, { force = false } = {}) => {
-    if ((effectiveRequired(field) || force) && !missing.some((item) => item.fieldId === field.id)) {
+    if ((effectiveRequired(field) || fieldRequiredByValidation(field, errors) || force) && !missing.some((item) => item.fieldId === field.id)) {
       missing.push({ fieldId: field.id, question: questionFromLabel(field.label), ...(field.context ? { context: String(field.context).slice(0, 240) } : {}), ...(field.section ? { section: String(field.section).slice(0, 240) } : {}), ...(field.autocomplete ? { autocomplete: String(field.autocomplete).slice(0, 100) } : {}), why: '', type: isDateField(field) ? 'date' : field.options ? 'choice' : 'text', options: (field.options || []).map((option) => typeof option === 'string' ? option : option.label), required: true });
     }
   };
@@ -2804,7 +2824,8 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
     }
     // What the page holds after the action counts: a dropdown set to its
     // prompt ("Select One") or a required box unticked is still blank.
-    if ((action.action === 'select' && PLACEHOLDER.test(value)) || (action.action === 'uncheck' && effectiveRequired(field))) {
+    if ((action.action === 'select' && PLACEHOLDER.test(value))
+      || (action.action === 'uncheck' && (effectiveRequired(field) || fieldRequiredByValidation(field, errors)))) {
       ask(field);
       continue;
     }
@@ -2910,13 +2931,15 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
   for (const field of fields) {
     if (isFileField(field)) continue;
     const answer = candidateAnswerForField(candidate, field, { resolvedLanguageRows });
+    const validationRequired = fieldRequiredByValidation(field, errors);
+    const isPolicyCorrespondenceLanguage = answer?.topic === 'platform:correspondence_language' && Boolean(field?.options?.length);
     const exactHistoricalPermitAnswer = isPermitField(field.label)
       && isPermitHistoricalQuestion(field.label) && Boolean(answer);
     const phoneDigitsRecovery = questionTopic(field.label, field.context, field) === 'phone'
       && phoneFieldRequiresDigitsOnly(field, errors)
       && Boolean(String(field.value || '').trim())
       && /\D/.test(String(field.value || '').trim());
-    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery && !isOptionalIdentityAnswer(field, answer) && !isSiblingPhoneCountryForIdentityPhone(field, fields, candidate)) || answered.has(field.id)
+    if ((!effectiveRequired(field) && !validationRequired && !exactHistoricalPermitAnswer && !phoneDigitsRecovery && !isOptionalIdentityAnswer(field, answer) && !isSiblingPhoneCountryForIdentityPhone(field, fields, candidate) && !isPolicyCorrespondenceLanguage) || answered.has(field.id)
       || (holdsValue(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery)
       || (rejectedActionFields.has(field.id) && !exactHistoricalPermitAnswer)) continue;
     if (!answer) continue;
@@ -2979,7 +3002,7 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
       answered.add(field.id);
       continue;
     }
-    if (!effectiveRequired(field) || answered.has(field.id) || holdsAfterActions) continue;
+    if ((!effectiveRequired(field) && !fieldRequiredByValidation(field, errors)) || answered.has(field.id) || holdsAfterActions) continue;
     ask(field);
   }
   // A required checkbox group sharing one HTML name (for example «Country of residence»:
