@@ -34,10 +34,11 @@ permissions:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    # Checkout (tetto 8) + ripristino (tetto 22) + issue. I 40 tentativi di push
-    # del ripristino, con l'attesa crescente dello script, stanno in ~20 minuti:
-    # nei 15 di prima non ci stavano (#24237).
-    timeout-minutes: 35
+    # Checkout (tetto 8) + ripristino (tetto 22) + issue (tetto 3), e 12 minuti
+    # per preparazione e confronto: la issue deve partire anche quando il
+    # ripristino arriva al suo tetto. I 40 tentativi di push, con l'attesa
+    # crescente dello script, stanno in ~20 minuti: nei 15 di prima no (#24237).
+    timeout-minutes: 45
     # Non girare sui commit di revert del guard stesso (anti-ricorsione): il
     # revert restaura il file (cresce → nessuno shrink → no-op comunque), ma
     # saltarlo evita una run inutile.
@@ -158,6 +159,7 @@ jobs:
       - name: Open the urgent issue
         # always(): la issue serve soprattutto quando il ripristino è fallito.
         if: always() && steps.detect.outcome == 'success' && steps.detect.outputs.count != '0'
+        timeout-minutes: 3
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
