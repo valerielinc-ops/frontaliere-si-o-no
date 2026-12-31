@@ -1,7 +1,7 @@
 {
   "key": "monnin-ch",
   "label": "MONNIN SA",
-  "generatedAt": "2026-12-31T10:48:19.430Z",
+  "generatedAt": "2026-12-31T22:38:26.433Z",
   "total": 1,
   "discovered": 8,
   "parsed": 8,
@@ -74,17 +74,65 @@
   "resurrectedJobs": 1,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 0,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 29113,
-  "avgDurationMs": 29113,
+  "durationMs": 31014,
+  "avgDurationMs": 31014,
   "durationHistory": [
-    29113
+    31014
   ],
-  "newJobs": [],
-  "updatedJobs": [
+  "newJobs": [
+    {
+      "id": "monnin-ch-2896f207a1cc",
+      "slug": "voir-le-poste-2605-sonceboz-sombeval-monnin-ch-ch",
+      "company": "MONNIN SA",
+      "companyKey": "monnin-ch",
+      "companyDomain": "monnin.ch",
+      "title": "Voir le poste",
+      "location": "2605 Sonceboz-Sombeval",
+      "canton": "BE",
+      "url": "https://www.monnin.ch/carrieres/charge-assurance-qualite",
+      "source": "MONNIN SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-31T22:38:07.042Z",
+      "addressLocality": "Sonceboz-Sombeval",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2605",
+      "streetAddress": "Sonceboz-Sombeval",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.monnin.ch/carrieres/charge-assurance-qualite",
+      "needsRetranslation": true,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-28T22:38:07.042Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-28T10:54:16.154Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 16,
+        "completeness": 23
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "monnin-ch-07eeef1ae798",
       "slug": "vedi-post-monnin-sa-sonceboz-sombeval",
@@ -131,7 +179,6 @@
       }
     }
   ],
-  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
