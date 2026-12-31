@@ -1,8 +1,8 @@
 {
   "_source": "https://pharmageneve.swiss/pharmacie-de-garde/",
   "_sourceKey": "pharmageneve-garde-2026",
-  "_fetchedAt": "2026-12-31T12:31:43.845Z",
-  "_attemptedAt": "2026-12-31T12:31:43.845Z",
+  "_fetchedAt": "2026-12-31T14:47:26.746Z",
+  "_attemptedAt": "2026-12-31T14:47:26.746Z",
   "_timezone": "Europe/Zurich",
   "_scope": {
     "country": "CH",
@@ -10,14 +10,14 @@
   },
   "_coverage": {
     "validFrom": "2026-01-01",
-    "validTo": "2026-12-31",
-    "minimumCalendarDays": 365,
-    "observedCalendarDays": 365,
+    "validTo": "2027-02-11",
+    "minimumCalendarDays": 407,
+    "observedCalendarDays": 407,
     "uncoveredCalendarDays": 0,
     "coverage": "covered"
   },
   "_observedEntryCount": 3,
-  "_resolvedDutyCount": 379,
+  "_resolvedDutyCount": 421,
   "_unresolvedIdentities": [],
   "_allSourcesFailed": false,
   "_releaseReady": true,
@@ -30,7 +30,7 @@
     "version": 1,
     "timezone": "Europe/Zurich",
     "state": "fresh",
-    "evaluatedAt": "2026-12-31T12:31:43.845Z",
+    "evaluatedAt": "2026-12-31T14:47:26.746Z",
     "scope": {
       "country": "CH",
       "canton": "GE"
@@ -41,24 +41,24 @@
     },
     "coverage": {
       "validFrom": "2026-01-01",
-      "validTo": "2026-12-31",
-      "minimumCalendarDays": 365,
-      "observedCalendarDays": 365,
+      "validTo": "2027-02-11",
+      "minimumCalendarDays": 407,
+      "observedCalendarDays": 407,
       "uncoveredCalendarDays": 0,
       "coverage": "covered"
     },
     "snapshots": {
       "duties": {
         "path": "data/pharmacy-duties-geneva.json",
-        "sha256": "7761c9a4ee8f9a8eb4bb123061c7a0cb619cddcd8858f1d5daece2f369c65e8b",
-        "fetchedAt": "2026-12-31T12:31:43.845Z"
+        "sha256": "ae3b73cb6f23fb5630666fdfab33ebe4994311a633532647cbfaa567e5718b66",
+        "fetchedAt": "2026-12-31T14:47:26.746Z"
       },
       "status": {
         "path": "data/pharmacy-duties-geneva-status.json",
-        "sha256": "77fdbd551c936f5b1af790a53b057271a6f681a68e8825bbe323ca6347aa5ca2",
-        "fetchedAt": "2026-12-31T12:31:43.845Z"
+        "sha256": "c753d28db11771c6427190f1b083115fbbc25dc5f1aee322c2914112c7c398b6",
+        "fetchedAt": "2026-12-31T14:47:26.746Z"
       }
     },
-    "releaseId": "pharmacy-geneva-v1-d05955bf623db3f1463d19d5f0dc95ecb37804b0dabe546d2134c8a16a51c134"
+    "releaseId": "pharmacy-geneva-v1-e9d323e50e7b345b6cd772de97104e97c2b22f4c9b0fa8221d58e0ee3d6c3820"
   }
 }
