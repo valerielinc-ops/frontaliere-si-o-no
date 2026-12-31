@@ -129,7 +129,7 @@ describe('EOC spontaneous-application channel', () => {
       fetchPageImpl: async (input: string) => { requests.push(input); return eocListing([1950, 1364]); },
     });
     const channel = eocSpontaneousChannel([url(2851)], pool.urls);
-    expect(channel).toMatchObject({ companyKey: key, sourceCrawler: key, canton: 'TI', titleLang: 'it' });
+    expect(channel).toMatchObject({ companyKey: key, sourceCrawler: key, canton: 'TI', titleLang: 'it', listing: true });
     expect(channel?.url).toBe(requests[0]);
     expect(channel?.url).not.toContain('/Vacancies/');
   });
@@ -141,7 +141,7 @@ describe('EOC spontaneous-application channel', () => {
     expect(nightlyRun(dir, [url(2851)], pool, new Date())).toMatchObject({ written: true, count: 1 });
     const { channels } = JSON.parse(fs.readFileSync(file, 'utf8'));
     expect(channels).toHaveLength(1);
-    expect(channels[0]).toMatchObject({ companyKey: key, status: 'pending' });
+    expect(channels[0]).toMatchObject({ companyKey: key, status: 'pending', listing: true });
     expect(JSON.stringify(channels)).not.toMatch(/JobPosting|datePosted|validThrough/);
   }));
 

@@ -978,6 +978,7 @@ export function eocSpontaneousChannel(vacancies, spontaneous) {
     canton: 'TI',
     location: HQ.city,
     titleLang: 'it',
+    listing: true,
     sourceCrawler: EOC_KEY,
   };
 }

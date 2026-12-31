@@ -37,7 +37,7 @@ const channel = {
 // The view recognises this employer in an address; the URL of its channel is invented.
 const hospital = {
   ...channel, id: spontaneousJobId('ospedale-demo'), company: 'EOC – Ente Ospedaliero Cantonale',
-  companyKey: 'eoc-ente-ospedaliero-cantonale', url: 'https://ospedale-demo.example/candidature-spontanee/',
+  companyKey: 'eoc-ente-ospedaliero-cantonale', url: 'https://ospedale-demo.example/candidature-spontanee/', listing: true,
 };
 const closedAd: ExpiredJob = {
   slug: 'aiuto-cucina-clinica-demo-bellinzona', title: 'Aiuto cucina', titleByLocale: { it: 'Aiuto cucina' },
@@ -67,7 +67,9 @@ afterEach(() => {
 describe('closed ad: the employer\'s spontaneous application', () => {
   it('signed in: the official link is there, and the ad is still declared closed', async () => {
     const { container } = render(<JobExpiredView job={closedAd} hasAccess />);
-    expect(officialLink(await card())).not.toBeNull();
+    const shown = await card();
+    expect(officialLink(shown)).not.toBeNull();
+    expect(shown.querySelector('button')).not.toBeNull();
     expect(screen.getByText(/non è più attiva/i)).toBeInTheDocument();
     expect(container.innerHTML).not.toContain('JobPosting');
     expect(container.querySelector('[itemtype]')).toBeNull();
@@ -105,6 +107,9 @@ describe('closed ad: the employer\'s spontaneous application', () => {
     const { container, unmount } = render(<JobOrphanView slug={slug} canton="TI" hasAccess={false} activeJobs={[named]} />);
     const shown = await card();
     expect(shown.getAttribute('data-channel-id')).toBe(hospital.id);
+    // Its channel opens a list of roles: the official link, and no paid application.
+    expect(shown.querySelector(`a[href="${hospital.url}"]`)).not.toBeNull();
+    expect(shown.querySelector('button')).toBeNull();
     const gate = container.querySelector('#job-auth-gate')!;
     expect(gate.compareDocumentPosition(shown) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     unmount();
