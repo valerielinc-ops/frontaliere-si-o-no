@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import JobListingHints from '../components/community/JobListingHints';
 import { isOutsideOldRegimeCantons, jobComparatorHref } from '../services/jobFiscalLinks';
-import { extractJobPostingFacts } from '../services/jobPostingFacts';
+import { extractAskedLanguages, extractJobPostingFacts } from '../services/jobPostingFacts';
 
 const getConfigValue = vi.hoisted(() => vi.fn(async () => 'false'));
 vi.mock('@/services/firebase', () => ({ getConfigValue }));
@@ -51,6 +51,34 @@ describe('posting facts', () => {
     ['a company age', 'Da 25 anni di esperienza nel settore'],
   ])('leaves out %s', (_case, description) => {
     expect(extractJobPostingFacts({ title: 'Cuoco', description })).toEqual({ workload: null, languages: [], experienceYears: null });
+  });
+});
+
+describe('languages a posting asks for', () => {
+  it.each([
+    ['- ottima conoscenza dell’italiano e buona dell’inglese', 'it en'],
+    ['È richiesta una perfetta padronanza della lingua tedesca', 'de'],
+    ['Capacità di comunicare con il team in italiano e inglese.', 'it en'],
+    ['Lingue: tedesco C1, francese', 'de:C1 fr'],
+    ['- Sehr gute Deutsch- und Englischkenntnisse (C2), idealerweise auch Französischkenntnisse', 'de en:C2'],
+    ['Kenntnisse der italienischen Sprache', 'it'],
+    ['- Maîtrise de la langue française. La connaissance de l’allemand est un atout.', 'fr'],
+    ['Fluent in English, knowledge of French is a plus', 'en'],
+  ])('reads %s', (description, expected) => {
+    expect(extractAskedLanguages(description).map(({ code, level }) => (level ? `${code}:${level}` : code)).join(' ')).toBe(expected);
+  });
+
+  it.each([
+    ['one that is only a plus', 'La conoscenza del tedesco costituisce titolo preferenziale'],
+    ['a list that is only a plus', 'Kenntnisse in Englisch, Französisch und Italienisch von Vorteil'],
+    ['one or the other', 'Lingua: italiano (B2+) o tedesco (B2+)'],
+    ['one or the other, in German', 'gute Deutsch- oder Englischkenntnisse'],
+    ['a region', 'Knowledge of the German-speaking Switzerland'],
+    ['a kitchen', 'Conoscenza della cucina italiana'],
+    ['a company', 'Siamo un gruppo di lusso italiano'],
+    ['no text', ''],
+  ])('leaves out %s', (_case, description) => {
+    expect(extractAskedLanguages(description)).toEqual([]);
   });
 });
 

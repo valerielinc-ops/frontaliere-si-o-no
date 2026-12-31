@@ -1,6 +1,6 @@
 /**
- * Facts a posting states unambiguously: workload, required languages with a
- * level, years of experience. Anything doubtful is left out.
+ * Facts a posting states unambiguously: workload, required languages, years of
+ * experience. Anything doubtful is left out.
  */
 import type { Locale } from '@/services/i18n';
 
@@ -62,6 +62,56 @@ function statedExperience(text: string): number | null {
   if (years.size !== 1) return null;
   const [value] = [...years];
   return value >= 1 && value <= 20 ? value : null;
+}
+
+/** Language names as a posting writes them, adjectives included («lingua tedesca»). */
+const ASKED_LANGUAGE_NAMES: ReadonlyArray<readonly [LanguageCode, string]> = [
+  ['it', "italian[oae]|italienisch(?:kenntnisse)?|italienische[nrs]?(?=\\s+sprach)|italien(?:ne)?(?!\\p{L})|italian"],
+  ['de', 'tedesc(?:o|a|he)|deutsch(?:kenntnisse)?|deutsche[nrs]?(?=\\s+sprach)|allemande?|german'],
+  ['fr', 'frances[ei]|französisch(?:kenntnisse)?|französische[nrs]?(?=\\s+sprach)|française?|french'],
+  ['en', 'ingles[ei]|englisch(?:kenntnisse)?|englische[nrs]?(?=\\s+sprach)|anglaise?|english'],
+];
+const ASKED_LANGUAGE_PATTERNS = ASKED_LANGUAGE_NAMES.map(([code, names]) => (
+  [code, new RegExp(`(?:^|[^\\p{L}])(?:${names})(?!\\p{L})`, 'iu')] as const
+));
+const ANY_LANGUAGE = ASKED_LANGUAGE_NAMES.map(([, names]) => names).join('|');
+/** What turns the name into a skill asked of the candidate. */
+const LANGUAGE_SKILL = /conoscenz|padronanz|competenz|fluent|fluid|\bparl(?:i|are|ato|ata)\b|scritt[oa]|\blingu|madrelingua|comunic|esprim|kenntnis|beherrsch|flie(?:ss|ß)end|sprach|sprech|verhandlungssicher|stilsicher|wort und schrift|connaissance|ma[iî]trise|courant|langue|parlée?|écrite?|bilingu|knowledge|fluen|proficien|command of|spoken|written|language|speak|communicat|communiqu|\b[ABC][12]\b/i;
+/** «German market», «cucina italiana»: the adjective of something else. */
+const NOT_A_LANGUAGE = new RegExp(
+  `(?:cucina|lavoro|mercat[oi]|diritto|legislazione|client[ei]|gruppo|svizzera|cuisine|marchés?|droit|clientèle|suisse)\\s+(?:${ANY_LANGUAGE})(?!\\p{L})`
+  + `|(?:${ANY_LANGUAGE})(?:-speaking|\\s+(?:cuisine|markets?|law|customers?|clients?|company|team)(?!\\p{L}))`,
+  'iu',
+);
+/** Not a requirement, or one that depends: with these the languages of the clause are left out. */
+const OPTIONAL_LANGUAGE = new RegExp(`${NICE_TO_HAVE.source}|\\butil[ei]\\b|\\butiles?\\b|desiderabil|preferibil|idealmente|un bene\\b|costituisc|a seconda|je nach|selon|depending|idealement|idéalement|ideally|preferably|preferential|préférentiel|bevorzugt|assets?\\b|hilfreich`, 'i');
+/** «…, idealmente anche francese»: speaks only for what follows it. */
+const OPTIONAL_FROM_HERE = /^\s*(?:(?:e|und|et|and)\s+)?(?:idealmente|preferibilmente|idealerweise|idéalement|ideally|preferably)/i;
+const LANGUAGE_ALTERNATIVE = new RegExp(`(?:${ANY_LANGUAGE})-?\\s*(?:\\([^)]*\\)\\s*)?(?:o|oppure|e/o|oder|und/oder|bzw\\.|ou|et/ou|or|and/or|/)\\s*(?:(?:in|di|del|dell['’]|du|de\\s+l['’]|le|l['’]|en)\\s*)?(?:${ANY_LANGUAGE})(?!\\p{L})`, 'iu');
+
+/**
+ * The languages the posting asks for, with the level only when it is written:
+ * «Buona conoscenza del tedesco» counts, «tedesco o francese» and «l'inglese è
+ * un vantaggio» do not.
+ */
+export function extractAskedLanguages(description: string): ReadonlyArray<{ readonly code: LanguageCode; readonly level: string | null }> {
+  const asked = new Map<LanguageCode, string | null>();
+  for (const clause of String(description || '').split(/[\n;•·*]|\.(?=\s|$)/)) {
+    if (!LANGUAGE_SKILL.test(clause) || LANGUAGE_ALTERNATIVE.test(clause)) continue;
+    const parts = clause.split(',').filter((part) => !OPTIONAL_FROM_HERE.test(part));
+    // «Inglese, francese e tedesco di vantaggio»: the last part speaks for the list, unless it is a sentence of its own.
+    if (parts.some((part) => OPTIONAL_LANGUAGE.test(part) && (!LANGUAGE_SKILL.test(part) || /:/.test(part)))) continue;
+    const levels = new Map(statedLanguages(parts.join(',')).map(({ code, level }) => [code, level]));
+    let listing = false;
+    for (const part of parts) {
+      if (OPTIONAL_LANGUAGE.test(part) || NOT_A_LANGUAGE.test(part)) { listing = false; continue; }
+      const codes = ASKED_LANGUAGE_PATTERNS.filter(([, pattern]) => pattern.test(part)).map(([code]) => code);
+      // A bare name goes with the skill named just before it: «lingue: tedesco, francese».
+      listing = LANGUAGE_SKILL.test(part) || (listing && codes.length > 0);
+      if (listing) codes.forEach((code) => asked.set(code, asked.get(code) ?? levels.get(code) ?? null));
+    }
+  }
+  return LANGUAGE_NAMES.filter(([code]) => asked.has(code)).map(([code]) => ({ code, level: asked.get(code) ?? null }));
 }
 
 export function extractJobPostingFacts(job: {
