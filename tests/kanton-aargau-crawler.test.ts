@@ -11,7 +11,10 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/kanton-aargau-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import * as platform from '../scripts/lib/prospective-platform-fetch.mjs';
 import { isConnectionLevelFetchError } from '../scripts/lib/transient-fetch.mjs';
+
+const { prospectivePlatformFetch } = platform;
 
 describe('Kanton Aargau crawler parser', () => {
   // -- Constants --
@@ -243,8 +246,14 @@ describe('Kanton Aargau crawler parser', () => {
     const isApi = (url: string) => url.includes('/io/jobs-proxy/jobs');
 
     // Transient statuses are retried with the shared backoff; keep it instant.
+    // The Prospective queue runs for real, on a clock that does not make the test wait.
+    let now: number;
     beforeEach(() => {
       vi.stubEnv('JOBS_CRAWLER_RETRY_BASE_MS', '0');
+      now = Date.now() + 86_400_000; // past the slot any earlier test left behind
+      vi.spyOn(platform, 'prospectivePlatformFetch').mockImplementation((fetchImpl, options) => prospectivePlatformFetch(fetchImpl, {
+        ...options, now: () => now, wait: async (ms: number) => { now += ms; },
+      }));
     });
 
     afterEach(() => {
@@ -401,14 +410,44 @@ describe('Kanton Aargau crawler parser', () => {
       expect(err.message).toMatch(/HTTP 503 from https:\/\/jobs\.ag\.ch\//);
     });
 
-    it('keeps a persistent 429 fatal', async () => {
+    it('keeps a persistent 429 fatal, after two bounded rounds of the shared queue', async () => {
       vi.spyOn(console, 'log').mockImplementation(() => {});
       vi.spyOn(console, 'warn').mockImplementation(() => {});
-      for (const status of [429]) {
-        vi.unstubAllGlobals();
-        serveBoard(10, [3], status);
-        await expect(fetchAllKantonAargauJobs()).rejects.toMatchObject({ status });
-      }
+      const fetchMock = serveBoard(10, [3], 429);
+      // `retryExhausted` is what makes the pipeline keep the slice instead of failing as a source break.
+      await expect(fetchAllKantonAargauJobs()).rejects.toMatchObject({ status: 429, retryExhausted: true });
+      expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/test-stelle-3/'))).toHaveLength(6);
+      // No page after the one that is refused.
+      expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/test-stelle-4/'))).toBe(false);
+    });
+
+    it('reads the vacancy pages one per slot of the Prospective queue', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      const starts: number[] = [];
+      serve((url) => {
+        if (isApi(url)) return new Response(board(4));
+        starts.push(now);
+        return new Response(detailHtml);
+      });
+      expect(await fetchAllKantonAargauJobs()).toHaveLength(4);
+      expect(starts.slice(1).map((at, i) => at - starts[i])).toEqual([2_500, 2_500, 2_500]);
+    });
+
+    it('waits out a platform 429 and still publishes the whole board', async () => {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const refused: number[] = [];
+      serve((url) => {
+        if (isApi(url)) return new Response(board(3));
+        // One whole round refused (three requests), then the platform answers again.
+        if (url.includes('/test-stelle-1/') && refused.length < 3) {
+          refused.push(now);
+          return new Response('', { status: 429, headers: { 'Retry-After': '30' } });
+        }
+        return new Response(detailHtml);
+      });
+      expect(await fetchAllKantonAargauJobs()).toHaveLength(3);
+      expect(refused.slice(1).map((at, i) => at - refused[i])).toEqual([30_000, 30_000]);
     });
 
     it('keeps a 200 page without ad body fatal even when another page is 404', async () => {

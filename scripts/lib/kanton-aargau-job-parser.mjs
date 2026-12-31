@@ -40,7 +40,8 @@ import {
 } from './crawler-template.mjs';
 import { decodeHtmlEntities as decodeNamedEntities, decodeNumericEntities } from './dedicated-crawler-common.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { fetchWithRetry, isTransientFetchError, markRetryExhaustedError, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { prospectivePlatformFetch } from './prospective-platform-fetch.mjs';
 import { isDetailPageGone } from './crawler-detail-drop.mjs';
 import { isDetailFailureWithinGrace, DETAIL_FAILURE_MAX_RATIO } from './detail-failure-reuse-policy.mjs';
 
@@ -53,9 +54,6 @@ export const KANTON_AARGAU_COMPANY_DOMAIN = 'ag.ch';
 const JOBS_API_URL = 'https://www.ag.ch/io/jobs-proxy/jobs';
 const PUBLIC_CAREER_URL = 'https://www.ag.ch/de/ueber-uns/jobs-karriere/offene-stellen/stellenmarkt';
 const HQ_CANTON = 'AG';
-/** Pause between detail requests. */
-const DETAIL_DELAY_MS = 300;
-
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
 
@@ -260,16 +258,33 @@ async function fetchText(url, accept) {
  * A real page without JobPosting JSON-LD still reaches the all-or-nothing
  * guard below and remains a hard failure.
  */
-async function fetchDetailHtml(url) {
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
-  return fetchHtml(url, {
-    timeoutMs,
-    headers: {
-      Accept: 'text/html,application/xhtml+xml',
-      'User-Agent': USER_AGENT,
-      'Accept-Language': 'de-CH,de;q=0.9',
-    },
-  });
+/**
+ * jobs.ag.ch is a Prospective tenant, and Prospective counts requests per IP
+ * across all its tenants. Reading the pages one every 300 ms, next to the other
+ * members of the wave, ended in a 429 on 16 runs out of 20 (22 to 31-12-2026),
+ * and one 429 stops the whole board: the pages wait for the shared slot like
+ * every other tenant (`prospective-platform-fetch.mjs`).
+ */
+async function fetchDetailHtml(url, transport) {
+  // The queue already asks three times before it hands a 429 back: one more
+  // round, then the run stops. The other transient failures keep their retries.
+  let rateLimited = 0;
+  try {
+    return await fetchHtml(url, {
+      // The queue times each request itself. The caller's timer also covers the
+      // wait for the slot, which may last longer than the request.
+      fetchImpl: (target, init) => transport(target, { ...init, signal: undefined }),
+      isTransient: (err) => (err?.status === 429 ? (rateLimited += 1) === 1 : isTransientFetchError(err)),
+      headers: {
+        Accept: 'text/html,application/xhtml+xml',
+        'User-Agent': USER_AGENT,
+        'Accept-Language': 'de-CH,de;q=0.9',
+      },
+    });
+  } catch (err) {
+    // A spent budget, not a source break: the pipeline keeps the slice.
+    throw err?.status === 429 ? markRetryExhaustedError(err) : err;
+  }
 }
 
 /* ── Main Fetch Function ──────────────────────────────────── */
@@ -298,6 +313,10 @@ export async function fetchAllKantonAargauJobs() {
     throw new Error(`Kanton Aargau job-market API reports ${total} vacancies but returned ${entries.length} usable ones; keeping the existing slice.`);
   }
 
+  const transport = prospectivePlatformFetch((...args) => fetch(...args), {
+    timeoutMs: Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000,
+    shouldReadBody: (response) => response.ok,
+  });
   const jobs = [];
   const goneEntries = [];
   let detailHits = 0;
@@ -316,7 +335,7 @@ export async function fetchAllKantonAargauJobs() {
     // everything still fails the run and keeps the slice.
     let detailHtml;
     try {
-      detailHtml = await fetchDetailHtml(entry.url);
+      detailHtml = await fetchDetailHtml(entry.url, transport);
     } catch (err) {
       if (!isDetailPageGone(err)) throw err;
       goneEntries.push(entry);
@@ -328,7 +347,6 @@ export async function fetchAllKantonAargauJobs() {
           + `treating the source as broken and keeping the existing slice. Last: ${entry.id} ${entry.url}`,
         );
       }
-      await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
       continue;
     }
     const detail = extractAgJobPosting(detailHtml);
@@ -344,7 +362,6 @@ export async function fetchAllKantonAargauJobs() {
     if (!detail.description) {
       throw new Error(`Kanton Aargau vacancy ${entry.id} has no ad body at ${entry.url}; keeping the existing slice.`);
     }
-    await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
 
     const location = detail?.addressLocality || entry.location || 'Aarau';
     const canton = inferSwissTargetCanton(location) || HQ_CANTON;
