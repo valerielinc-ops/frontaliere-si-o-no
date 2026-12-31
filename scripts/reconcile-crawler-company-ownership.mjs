@@ -595,6 +595,25 @@ export function auditExpiredArchiveRouteOverlaps(slices) {
   };
 }
 
+/** Count extra overlap instances, including another owner on an existing route. */
+export function countIntroducedExpiredArchiveRouteOverlaps(beforeOverlaps, afterOverlaps) {
+  const overlapKey = (overlap) => `${overlap.companyKey}::${overlap.route}`;
+  const remainingBefore = new Map();
+  for (const overlap of beforeOverlaps) {
+    const key = overlapKey(overlap);
+    remainingBefore.set(key, (remainingBefore.get(key) || 0) + 1);
+  }
+
+  let introduced = 0;
+  for (const overlap of afterOverlaps) {
+    const key = overlapKey(overlap);
+    const existingCount = remainingBefore.get(key) || 0;
+    if (existingCount > 0) remainingBefore.set(key, existingCount - 1);
+    else introduced += 1;
+  }
+  return introduced;
+}
+
 /**
  * Sweep every committed expired slice with the same route-collapse primitive
  * used by the crawler writers. Each file is checked for route conservation
@@ -731,14 +750,15 @@ export function sweepExpiredArchiveSlices({
   const afterAudit = auditExpiredArchiveRouteOverlaps(slices);
   const overlapKey = (overlap) => `${overlap.companyKey}::${overlap.route}`;
   const beforeOverlapKeys = new Set(beforeAudit.crossSliceDuplicateRoutes.map(overlapKey));
-  const introducedOverlaps = afterAudit.crossSliceDuplicateRoutes.filter(
-    (overlap) => !beforeOverlapKeys.has(overlapKey(overlap)),
+  const introducedOverlapCount = countIntroducedExpiredArchiveRouteOverlaps(
+    beforeAudit.crossSliceDuplicateRoutes,
+    afterAudit.crossSliceDuplicateRoutes,
   );
   const touchedExistingOverlaps = afterAudit.crossSliceDuplicateRoutes.filter(
     (overlap) => beforeOverlapKeys.has(overlapKey(overlap))
       && overlap.files.some((file) => changedFiles.has(file)),
   );
-  if (apply && (introducedOverlaps.length > 0 || touchedExistingOverlaps.length > 0)) {
+  if (apply && (introducedOverlapCount > 0 || touchedExistingOverlaps.length > 0)) {
     throw new Error(
       `expired archive sweep left ${afterAudit.crossSliceDuplicateRoutes.length} cross-slice route overlap(s)`,
     );
@@ -764,6 +784,7 @@ export function sweepExpiredArchiveSlices({
     capRefused,
     crossSliceDuplicatesBefore: beforeAudit.crossSliceDuplicateRoutes.length,
     crossSliceDuplicatesAfter: afterAudit.crossSliceDuplicateRoutes.length,
+    crossSliceDuplicatesIntroduced: introducedOverlapCount,
     crossSliceCollapsed,
     retiredArchiveFiles: beforeAudit.retiredArchiveFiles,
     report,

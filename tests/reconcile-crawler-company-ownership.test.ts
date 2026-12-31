@@ -15,6 +15,7 @@ import {
   assertNoDuplicateRoutesWithin,
   assertNoOverlappingJobs,
   auditExpiredArchiveRouteOverlaps,
+  countIntroducedExpiredArchiveRouteOverlaps,
   ISSUE_6759_COVERAGE,
   ISSUE_6797_SHARED_BOARD_TRANSFERS,
   localeRouteKeys,
@@ -101,6 +102,12 @@ const routeKey = (locale: string, slug: string, canton = 'TI') =>
   }, { expired: true })?.paths[0];
 
 describe('issue #6759 reconciliation', () => {
+  it('counts a new overlap instance when a previously overlapping route gains another owner', () => {
+    const overlap = { companyKey: 'company-a', route: 'de:shared-route' };
+    expect(countIntroducedExpiredArchiveRouteOverlaps([overlap], [overlap, overlap])).toBe(1);
+    expect(countIntroducedExpiredArchiveRouteOverlaps([overlap], [overlap])).toBe(0);
+  });
+
   it('covers all 18 live duplicate pairs exactly once', () => {
     expect(RETIREMENTS).toHaveLength(10);
     expect(SHARED_BOARD_TRANSFERS).toHaveLength(8);
@@ -509,6 +516,41 @@ describe('issue #6759 reconciliation', () => {
         routeKey('it', 'second'),
         routeKey('de', 'shared-route'),
       ]));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps a pre-existing cross-company overlap visible without counting it as introduced', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'expired-cross-company-overlap-'));
+    const first = [{
+      slug: 'first',
+      companyKey: 'company-a',
+      canton: 'TI',
+      expiredAt: '2026-09-01T00:00:00.000Z',
+      slugByLocale: { it: 'first' },
+      previousSlugsByLocale: { de: ['shared-route'] },
+    }];
+    const second = [{
+      slug: 'second',
+      companyKey: 'company-b',
+      canton: 'TI',
+      expiredAt: '2026-08-01T00:00:00.000Z',
+      slugByLocale: { it: 'second' },
+      previousSlugsByLocale: { de: ['shared-route'] },
+    }];
+    writeFileSync(join(dir, 'company-a.json'), JSON.stringify(first));
+    writeFileSync(join(dir, 'company-b.json'), JSON.stringify(second));
+    try {
+      const report = sweepExpiredArchiveSlices({ dir, apply: true });
+      expect(report).toMatchObject({
+        filesChanged: 0,
+        crossSliceDuplicatesBefore: 1,
+        crossSliceDuplicatesAfter: 1,
+        crossSliceDuplicatesIntroduced: 0,
+      });
+      expect(JSON.parse(readFileSync(join(dir, 'company-a.json'), 'utf8'))).toEqual(first);
+      expect(JSON.parse(readFileSync(join(dir, 'company-b.json'), 'utf8'))).toEqual(second);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

@@ -69,4 +69,28 @@ describe('scheduled data workflow contracts (#8500, #8485)', () => {
     expect(reconcileWorkflow).toContain('git-commit-data.sh --slice-only');
     expect(reconcileWorkflow).toContain("SKIP_AI_TRANSLATION: '1'");
   });
+
+  it('#17631 gives archive sweeps headroom and gates newly introduced overlaps', () => {
+    const dryRunStart = reconcileWorkflow.indexOf('- name: Sweep expired slices (dry run)');
+    const applyStart = reconcileWorkflow.indexOf('- name: Sweep expired slices and reconcile ownership');
+    const verifyStart = reconcileWorkflow.indexOf('- name: Verify persisted expired archive convergence');
+    const nextStart = reconcileWorkflow.indexOf('- name: Record self-driven deploy handoff if data changed');
+    expect(dryRunStart).toBeGreaterThanOrEqual(0);
+    expect(applyStart).toBeGreaterThan(dryRunStart);
+    expect(verifyStart).toBeGreaterThan(applyStart);
+    expect(nextStart).toBeGreaterThan(verifyStart);
+
+    for (const step of [
+      reconcileWorkflow.slice(dryRunStart, applyStart),
+      reconcileWorkflow.slice(applyStart, reconcileWorkflow.indexOf('- name: Reassemble dataset')),
+      reconcileWorkflow.slice(verifyStart, nextStart),
+    ]) {
+      expect(step).toContain("NODE_OPTIONS: '--max-old-space-size=8192'");
+    }
+
+    const verify = reconcileWorkflow.slice(verifyStart, nextStart);
+    expect(verify).toContain('crossSliceDuplicatesIntroduced: report.crossSliceDuplicatesIntroduced');
+    expect(verify).toContain('report.crossSliceDuplicatesIntroduced !== 0');
+    expect(verify).toContain('report.crossSliceDuplicatesAfter');
+  });
 });
