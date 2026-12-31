@@ -1,7 +1,7 @@
 {
   "key": "villa-castagnola",
   "label": "Grand Hotel Villa Castagnola",
-  "generatedAt": "2026-12-30T21:12:19.171Z",
+  "generatedAt": "2026-12-31T09:12:17.984Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 12543,
-  "avgDurationMs": 12543,
+  "durationMs": 13257,
+  "avgDurationMs": 13257,
   "durationHistory": [
-    12543
+    13257
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=b2eebba30d42eb7b#:~:text=Estetista%20%2F%20Massaggiatrice",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:12:07.382Z",
+      "crawledAt": "2026-12-31T09:12:05.619Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-28T21:12:07.382Z",
+      "validThrough": "2027-03-28T09:12:05.619Z",
       "firstSeenAt": "2026-12-27T21:12:42.062Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
