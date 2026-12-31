@@ -1,9 +1,9 @@
 {
   "key": "stadt-zuerich",
   "label": "Stadt Zürich",
-  "generatedAt": "2026-12-30T22:11:57.395Z",
+  "generatedAt": "2026-12-31T10:25:24.592Z",
   "total": 0,
-  "discovered": 73,
+  "discovered": 517,
   "parsed": 0,
   "lastFetchOutcome": "source_extraction_failed",
   "fetchReceipt": {
@@ -15,11 +15,11 @@
     "pages": 0,
     "httpStatuses": [],
     "listingTerminalStatus": null,
-    "listingCompletion": "incomplete",
-    "detailAttemptSequence": 5,
+    "listingCompletion": "complete",
+    "detailAttemptSequence": 6,
     "proxiedBy": [],
     "fetchOutcome": "source_extraction_failed",
-    "fetchDetail": "Verified 0/56 detail bodies, 53 without fresh text, 3 identity conflicts"
+    "fetchDetail": "Verified 0/371 detail bodies, 355 without fresh text, 16 identity conflicts"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -35,5 +35,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
