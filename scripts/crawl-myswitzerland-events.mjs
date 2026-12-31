@@ -82,6 +82,7 @@ import {
   resolveItalianFrontierComuni,
   mirrorEventImage,
   isEventImageSourceAllowed,
+  isPlaceholderStartTime,
   cleanEventText,
   loadEventTitleTranslationCache,
   saveEventTitleTranslationCache,
@@ -102,6 +103,14 @@ import {
 } from './lib/event-description-policy.mjs';
 import { growingEventsBlobBytes, newRowsFittingEventsJson } from './lib/event-data-json.mjs';
 import { pickSourceText } from './lib/event-source-text.mjs';
+import {
+  eventTicketUrl,
+  isOneDayOccurrence,
+  occurrenceDatesOf,
+  sharedEndTime,
+  sourceDayTime,
+  zurichDayTime,
+} from './lib/event-occurrences.mjs';
 import { fetchEventBookingPrice, sameVenue, supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import { parseJsonLdText } from './lib/json-ld-text.mjs';
 import {
@@ -349,15 +358,73 @@ function hasRecurringDateCondition(value) {
   return Object.values(value).some((child) => hasRecurringDateCondition(child));
 }
 
+/** Conditions that turn a window into "every day except": its days are not certain. */
+function hasNegatedCondition(value) {
+  if (!value || typeof value !== 'object') return false;
+  return Object.entries(value).some(([key, child]) => (
+    (/^(?:not|except|exclude|negate)/iu.test(key) && Boolean(child)) || hasNegatedCondition(child)
+  ));
+}
+
+/** This index writes a date without a time as midnight UTC, or as the minute before it. */
+function indexDayTime(instant) {
+  const minutes = instant.getUTCHours() * 60 + instant.getUTCMinutes();
+  return minutes === 0 || minutes === 23 * 60 + 59
+    ? { day: instant.toISOString().slice(0, 10) }
+    : zurichDayTime(instant);
+}
+
+/**
+ * The occurrences the rules state one by one, or null. A rule states one when
+ * its only condition is a window that opens and closes on the same day: that is
+ * the performance itself. A window of several days, a weekday condition or an
+ * exclusion only say when the listing applies, and `executionDates` may be
+ * generated opening days: none of them proves that a given day takes place.
+ */
+function statedOccurrences(rules) {
+  const occurrences = [];
+  for (const rule of rules) {
+    const conditions = rule?.conditions;
+    const nested = collectCurrentDateBetweenRanges(conditions);
+    const windows = nested.length ? nested : [{ from: parseCompactUtc(conditions?.from), to: parseCompactUtc(conditions?.to) }];
+    if (windows.length !== 1 || hasRecurringDateCondition(conditions) || hasNegatedCondition(conditions)) return null;
+    const [{ from, to }] = windows;
+    if (!from || !to || to < from || to - from >= 86_400_000) return null;
+    const occurrence = { start: indexDayTime(from), end: indexDayTime(to) };
+    if (!isOneDayOccurrence(occurrence)) return null;
+    occurrences.push(occurrence);
+  }
+  return occurrences.length ? occurrences : null;
+}
+
 /**
  * Extract the actual date bounds and time for an Algolia hit. `executionDates`
  * may contain generated daily opening-hour occurrences for a long-running
  * listing; those are not the start/end instants of one event. Prefer an
- * explicit nested `currentdatebetween` window when present and keep it
- * date-only. Repeated occurrences are marked recurring and have no inferred
- * start time. Returns null when the hit has no usable date at all.
+ * explicit nested `currentdatebetween` window when present, and keep it
+ * date-only when it covers more than its own day. A window within one day is
+ * the event itself, so its bounds are the start and end hours: the hours this
+ * index gave agreed with another source of the same event in 1,070 cases out
+ * of 1,084. Repeated occurrences are marked recurring and have no inferred
+ * start time; `occurrenceDates` lists their days only when every rule states
+ * one. Returns null when the hit has no usable date at all.
  */
-export function extractDateInfo(hit) {
+export function extractDateInfo(hit, { today } = {}) {
+  const dates = extractDateBounds(hit);
+  if (!dates) return null;
+  const occurrences = statedOccurrences(Array.isArray(hit?.applicableDates?.rules) ? hit.applicableDates.rules : []);
+  if (!occurrences) return dates;
+  if (dates.recurring) {
+    const occurrenceDates = occurrenceDatesOf(occurrences, today);
+    return occurrenceDates ? { ...dates, occurrenceDates } : dates;
+  }
+  const [{ start }] = occurrences;
+  const startTime = dates.startTime || (start.time !== '00:00' ? start.time : undefined);
+  const endTime = startTime && sharedEndTime(occurrences);
+  return { ...dates, ...(startTime ? { startTime } : {}), ...(endTime ? { endTime } : {}) };
+}
+
+function extractDateBounds(hit) {
   const rules = Array.isArray(hit?.applicableDates?.rules) ? hit.applicableDates.rules : [];
   const currentDateRanges = collectCurrentDateBetweenRanges(hit?.applicableDates);
   const boundedRanges = currentDateRanges.filter(({ from, to }) => from && to && from <= to);
@@ -448,12 +515,30 @@ function hasUsefulDetailValue(field, value) {
   return Boolean(label) && !GENERIC_EVENT_LABELS[field]?.has(label);
 }
 
+/** Hours a detail page gives for a one-day event, when it is about the same day as the index. */
+export function detailPageHours(ld, dateInfo) {
+  const occurrence = { start: sourceDayTime(ld?.startDate), end: sourceDayTime(ld?.endDate) };
+  if (!dateInfo || dateInfo.recurring || !occurrence.start?.time || occurrence.start.time === '00:00') return {};
+  if (occurrence.start.day !== dateInfo.startDate || !isOneDayOccurrence(occurrence)) return {};
+  const endTime = sharedEndTime([occurrence]);
+  return { startTime: occurrence.start.time, ...(endTime ? { endTime } : {}) };
+}
+
+/** Hours already known for the same single day, when the index row carries none. */
+function keptHours(previous, next) {
+  const lastDay = (event) => event.endDate || event.startDate;
+  if (next.startTime || next.recurring || !previous.startTime || isPlaceholderStartTime(previous)) return {};
+  if (previous.startDate !== next.startDate || lastDay(previous) !== lastDay(next)) return {};
+  return { startTime: previous.startTime, ...(previous.endTime ? { endTime: previous.endTime } : {}) };
+}
+
 /** Preserve richer fields already published when the index fallback is generic. */
 export function keepDetailFields(previous, next) {
   if (!previous) return next;
-  const merged = { ...next };
+  const merged = { ...next, ...keptHours(previous, next) };
   if (previous.title !== undefined && previous.title !== null) merged.title = previous.title;
   if (previous.comune) merged.comune = previous.comune;
+  if (previous.ticketUrl && !next.ticketUrl) merged.ticketUrl = previous.ticketUrl;
   for (const field of ['price', 'address', 'organizer', 'performer', 'category', 'venue', 'url']) {
     if (previous[field] !== undefined && previous[field] !== null && !hasUsefulDetailValue(field, next[field])) {
       merged[field] = previous[field];
@@ -754,6 +839,7 @@ export function mergePriceBackfillRecords(freshEvents, ...backfillGroups) {
  */
 export function extractAddress(ld) {
   const addr = ld?.location?.address;
+  if (typeof addr === 'string') return addressFromLine(addr);
   if (!addr || typeof addr !== 'object') return undefined;
   const street = cleanSourceField(addr.streetAddress);
   const postalCode = cleanSourceField(addr.postalCode);
@@ -761,6 +847,21 @@ export function extractAddress(ld) {
   const region = cleanSourceField(addr.addressRegion);
   if (!street && !postalCode && !locality && !region) return undefined;
   return { street, postalCode, locality, region };
+}
+
+/**
+ * "Sala, Via Esempio 8, 8570 Weinfelden, Switzerland, CH": the one-line address
+ * event pages write in JSON-LD. The part before the postal code is the street
+ * only when it carries a number; otherwise it names the venue.
+ */
+function addressFromLine(line) {
+  const parts = line.split(',').map((part) => cleanSourceField(part)).filter(Boolean);
+  if (!/^(?:CH|Switzerland|Schweiz|Svizzera|Suisse)$/iu.test(parts.at(-1) || '')) return undefined;
+  const postalIndex = parts.findIndex((part) => /^\d{4}\s+\p{L}/u.test(part));
+  if (postalIndex < 0) return undefined;
+  const [, postalCode, locality] = /^(\d{4})\s+(.+)$/u.exec(parts[postalIndex]);
+  const before = parts[postalIndex - 1];
+  return { street: /\p{L}.*\d/u.test(before || '') ? before : undefined, postalCode, locality, region: undefined };
 }
 
 /** Address fallback for detail pages that publish "Località" outside JSON-LD. */
@@ -882,7 +983,6 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
     detailUrl,
     detailHtml,
     detailAddress,
-    detailContactName,
     detailImageSourceUrl,
     detailPrice,
     detailPeople,
@@ -933,11 +1033,10 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
     organizer: detailPeople?.organizer || detailPeopleFromHtml.organizer || indexedPeople.organizer,
     performer: detailPeople?.performer || detailPeopleFromHtml.performer || indexedPeople.performer || indexedTitlePeople,
   };
+  // The contact block of the page is not an organizer: it holds a ticket desk,
+  // a street or the name of a contact person, which is never published.
   const organizer = normalizeEventPeople(detailLd?.organizer, detailUrl || SITE_ORIGIN)
-    || normalizeEventPeople(sourcePeople.organizer, SITE_ORIGIN)
-    || (detailContactName
-      ? normalizeEventPeople({ '@type': 'Organization', name: detailContactName }, detailUrl || SITE_ORIGIN)
-      : undefined);
+    || normalizeEventPeople(sourcePeople.organizer, SITE_ORIGIN);
   const sourcePerformer = normalizeEventPeople(detailLd?.performer, detailUrl || SITE_ORIGIN)
     || normalizeEventPeople(sourcePeople.performer, SITE_ORIGIN);
   const ldAddress = extractAddress(detailLd);
@@ -985,6 +1084,10 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
   const price = selectedPrice || selectedOfferMetadata
     ? { ...selectedOfferMetadata, ...selectedPrice }
     : undefined;
+  const detailHours = detailPageHours(detailLd, dateInfo);
+  const startTime = dateInfo.startTime || detailHours.startTime;
+  const endTime = dateInfo.endTime || (startTime === detailHours.startTime ? detailHours.endTime : undefined);
+  const ticketUrl = eventTicketUrl(price?.url, rawUrl);
 
   return {
     event: fillEventPeopleDefaults({
@@ -995,7 +1098,10 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
       descriptionByLocale: Object.keys(descriptionByLocale).length ? descriptionByLocale : undefined,
       startDate: dateInfo.startDate,
       endDate: dateInfo.endDate,
-      startTime: dateInfo.startTime,
+      startTime,
+      ...(endTime ? { endTime } : {}),
+      ...(dateInfo.occurrenceDates ? { occurrenceDates: dateInfo.occurrenceDates } : {}),
+      ...(ticketUrl ? { ticketUrl } : {}),
       category: humanizeCategory(detailLd?.['@type']) || 'Event',
       venue,
       comune: undefined,
@@ -1114,6 +1220,8 @@ export async function fetchDetailEnrichment(perLocaleHits, {
  * Stop locale detail-page fetching only after every supported optional field
  * is resolved. Source attribution and an Algolia image alone are not enough:
  * address and price can live on a different localized detail page.
+ * A contact block is not published as the organizer, but it ends the search for
+ * one: the other languages of the page repeat it, and each costs a request.
  */
 export function detailEnrichmentReady(enrichment, perLocaleHits = {}, sourcePeople = {}) {
   const imageReady = Boolean(
@@ -1222,6 +1330,18 @@ export function commitMySwitzerlandBatch({
     }
   }
   return total;
+}
+
+/** How many rows carry hours and days, and how many hours disagree with the published ones. */
+function describeScheduleRead(events, existingEvents) {
+  const published = new Map(existingEvents.map((event) => [event.id, event]));
+  const count = (test) => events.filter(test).length;
+  const changed = count((event) => {
+    const previous = published.get(event.id);
+    return event.startTime && previous?.startTime && previous.startDate === event.startDate && previous.startTime !== event.startTime;
+  });
+  return `${count((event) => event.startTime)} start time(s), ${count((event) => event.endTime)} end time(s), `
+    + `${count((event) => event.occurrenceDates)} event(s) with stated days; ${changed} start time(s) differ from the published one`;
 }
 
 async function main() {
@@ -1378,6 +1498,8 @@ async function main() {
     `[myswitzerland] visited ${visited}/${records.length} event(s) this run — ${events.length} mapped — ` +
       `detail-page enrichment ${detailOk} ok / ${detailFail} fallback (index-only fields; ${detailStats.refused} refused with HTTP 406) — comune resolved ${resolved}/${events.length}`,
   );
+
+  console.log(`[myswitzerland] schedule: ${describeScheduleRead(events, existingSlice.events)}`);
 
   // #7328: myswitzerland's own `addressRegion` plus venue/title text-matching
   // still leaves ~1200 future events with no comune AND no canton at all,

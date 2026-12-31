@@ -184,6 +184,85 @@ describe('Guidle known-event refresh', () => {
     expect(plan.map((visit) => visit.needsDescription)).toEqual([true, true, false]);
   });
 
+  it('reads once more, last and repeated first, the unchanged events whose page may hold missing schedule facts', () => {
+    const daysAgo = (days: number) => `${dayOffset(-days)}T12:00:00.000Z`;
+    const before = '2026-12-28T12:00:00.000Z'; // Before the parser learned the facts.
+    const event = (code: string, days: number, extra = {}) => ({ ...makeCurrentEvent(code, dayOffset(days)), crawledAt: daysAgo(1), ...extra });
+    const repeated = { recurring: true, endDate: dayOffset(40) };
+    const known = [
+      event('SINGLE1', 3, { crawledAt: before }),
+      event('SERIES1', 9, { crawledAt: before, ...repeated }),
+      event('HASFACT', 3, { crawledAt: before, endTime: '20:00' }),
+      event('FRESH01', 3, { crawledAt: daysAgo(1), endTime: '20:00' }),
+      event('AGEING1', 9, { ...repeated, crawledAt: daysAgo(8), occurrenceDates: [dayOffset(9), dayOffset(16)] }),
+      event('ALLDAYS', 9, { ...repeated, crawledAt: daysAgo(8), occurrenceDates: [dayOffset(9), dayOffset(40)] }),
+      event('RECENT1', 9, { ...repeated, crawledAt: daysAgo(2), occurrenceDates: [dayOffset(9), dayOffset(16)] }),
+      event('CHANGED', 5, { crawledAt: before }),
+    ];
+    const codes = known.map((entry) => entry.id.split(':')[1]);
+    const catalog = codes.map((code) => ({ code, pathSuffix: `/events/x_${code}`, locale: 'it', lastmod: '2026-12-20' }));
+    const archive = {
+      generatedAt: new Date().toISOString(),
+      events: known.map(({ id }) => ({ id, descriptionRewriteValidated: true, description: 'Testo riscritto inventato e completo.' })),
+    };
+    const seen = Object.fromEntries(codes.map((code) => [code, code === 'CHANGED' ? '2026-12-01' : '2026-12-20']));
+    const plan = planGuidleVisits(catalog, known, archive, seen);
+    expect(plan.map((visit) => visit.code)).toEqual(['CHANGED', 'AGEING1', 'SERIES1', 'SINGLE1']);
+  });
+
+  it('keeps the written description of an unchanged event read for its schedule', async () => {
+    const code = 'KEEPTXT';
+    const date = dayOffset(6);
+    const existing = { ...makeCurrentEvent(code, date), crawledAt: '2026-12-28T12:00:00.000Z', sourceDescriptionHash: 'a'.repeat(64) };
+    const visit = (lastmod: string) => collectGuidleRefreshBatch({
+      sitemapComplete: true,
+      catalogo: [{ code, pathSuffix: `/events/x_${code}`, locale: 'it', lastmod }],
+      nostri: [existing],
+      archivio: { generatedAt: new Date().toISOString(), events: [] },
+      visti: { [code]: '2026-12-20' },
+      fetchLocale: async (_pathSuffix: string, locale: string) => ({
+        status: 200, undated: false, data: { ...makeLocaleData(locale, date), endTime: '20:30' },
+      }),
+      crawledAt: new Date().toISOString(),
+    });
+    const [unchanged] = (await visit('2026-12-20')).updatedEvents;
+    expect(unchanged).toMatchObject({ endTime: '20:30', sourceDescriptionHash: existing.sourceDescriptionHash });
+    expect(unchanged).not.toHaveProperty('description');
+    const [changed] = (await visit('2026-12-24')).updatedEvents;
+    expect(changed).not.toHaveProperty('sourceDescriptionHash');
+    expect(changed.descriptionByLocale).toHaveProperty('it');
+  });
+
+  it('does not ask every day for a page that is gone', async () => {
+    const code = 'GONE003';
+    const existing = { ...makeCurrentEvent(code, dayOffset(6)), crawledAt: '2026-12-28T12:00:00.000Z' };
+    const crawledAt = `${dayOffset(0)}T13:00:00.000Z`;
+    const batch = await collectGuidleRefreshBatch({
+      sitemapComplete: true,
+      catalogo: [{ code, pathSuffix: `/events/x_${code}`, locale: 'it', lastmod: '2026-12-20' }],
+      nostri: [existing],
+      archivio: { generatedAt: crawledAt, events: [] },
+      visti: { [code]: '2026-12-20' },
+      fetchLocale: async () => ({ status: 404, undated: false, data: null }),
+      crawledAt,
+    });
+    expect(batch.goneCount).toBe(1);
+    expect(batch.updatedEvents).toEqual([{ ...existing, crawledAt }]);
+  });
+
+  it('takes the schedule facts of the page just read, and drops the ones it no longer gives', () => {
+    const code = 'FACTS01';
+    const date = dayOffset(5);
+    const facts = { endTime: '20:30', ticketUrl: 'https://tickets.example/event/5', occurrenceDates: [date, dayOffset(7)] };
+    const stale = { endTime: '19:00', ticketUrl: 'https://old.example/1', occurrenceDates: [dayOffset(-3)] };
+    const existing = { ...makeCurrentEvent(code, date), ...stale };
+    const mapped = mapGuidleEvent(code, { it: { ...makeLocaleData('it', date), ...facts } });
+    expect(mapped?.event).toMatchObject(facts);
+    expect(mergeKnownGuidleEvent(existing, mapped!, new Date().toISOString())).toMatchObject(facts);
+    const without = mergeKnownGuidleEvent(existing, mapGuidleEvent(code, { it: makeLocaleData('it', date) })!, new Date().toISOString());
+    expect([without.endTime, without.ticketUrl, without.occurrenceDates]).toEqual([undefined, undefined, undefined]);
+  });
+
   it('reports an aggregate residual no-description queue after the candidate checkpoint advances', async () => {
     const code = 'NODESC1';
     const date = dayOffset(4);
@@ -463,6 +542,23 @@ describe('Guidle known-event refresh', () => {
     expect(calls).toHaveLength(4);
     expect(new Set(calls)).toEqual(new Set(['it', 'en', 'de', 'fr']));
     expect(read.mapped?.event.startDate).toBe(updatedDate);
+  });
+
+  it('reads one page when only the past days left the list of a repeated event', async () => {
+    const code = 'SERIES2';
+    const endDate = dayOffset(30);
+    const existing = { ...makeCurrentEvent(code, dayOffset(-6)), endDate, recurring: true };
+    const read = async (data: object) => {
+      const calls: string[] = [];
+      await readGuidleKnownEvent({ code, pathSuffix: `/events/x_${code}`, locale: 'it', lastmod: null }, existing, async (_pathSuffix, locale) => {
+        calls.push(locale);
+        return { status: 200, undated: false, data: { ...makeLocaleData(locale, dayOffset(1)), endDate, recurring: true, ...data } };
+      });
+      return calls.length;
+    };
+    expect(await read({})).toBe(1);
+    expect(await read({ endDate: dayOffset(37) })).toBe(4);
+    expect(await read({ startTime: '20:00' })).toBe(4);
   });
 
   it('does not persist a partial four-locale confirmation after the run budget expires', async () => {
@@ -1109,6 +1205,40 @@ describe('extractCategory / extractPrice / extractGeoAndCanton (DOM accordion + 
   it('returns undefined geo/canton when meta tags are absent', () => {
     const doc = new JSDOM('<html><head></head><body></body></html>').window.document;
     expect(extractGeoAndCanton(doc)).toEqual({ geo: undefined, canton: undefined });
+  });
+});
+
+describe('schedule facts of a Guidle page', () => {
+  const day = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+  const occurrence = (days: number, start: string, end?: string) => ({
+    '@type': 'Event', name: 'Serata delle lanterne', startDate: `${day(days)}T${start}`, ...(end ? { endDate: `${day(days)}T${end}` } : {}),
+  });
+  const read = (occurrences: object[], extra = '') => mapDetailPageToLocaleData(
+    buildDetailHtml({ jsonLd: JSON.stringify(occurrences) }).replace('</body>', `${extra}</body>`), 'it', 'https://www.guidle.com/it/eventi/serata_AAAAAAA',
+  );
+
+  it('lists the days of a repeated event and the end hour they share', () => {
+    expect(read([occurrence(9, '20:00', '22:00'), occurrence(2, '20:00', '22:00')])).toMatchObject({
+      startDate: day(2), endDate: day(9), startTime: '20:00', endTime: '22:00', recurring: true, occurrenceDates: [day(2), day(9)],
+    });
+    const unknownEnd = read([occurrence(2, '00:00', '00:00'), occurrence(9, '00:00', '00:00')]);
+    expect(unknownEnd).toMatchObject({ occurrenceDates: [day(2), day(9)] });
+    expect(unknownEnd).not.toHaveProperty('endTime');
+    expect(read([occurrence(2, '20:00')])).not.toHaveProperty('occurrenceDates');
+  });
+
+  it('takes the ticket link the page declares', () => {
+    const link = (href: string) => read([occurrence(2, '20:00')], `<a id="ticketingUrl" href="${href}">Compra i biglietti</a>`);
+    expect(link('https://tickets.example/event/5')).toMatchObject({ ticketUrl: 'https://tickets.example/event/5' });
+    expect(link('https://tickets.example/')).not.toHaveProperty('ticketUrl');
+  });
+
+  it('reads the end hour next to the start on a page without JSON-LD', () => {
+    const page = (label: string) => mapDetailPageToLocaleData(DOM_ONLY_DETAIL_HTML.replace('19:00 - 01:00 Uhr', label), 'de');
+    expect(page('08:00 - 12:00')).toMatchObject({ startTime: '08:00', endTime: '12:00' });
+    expect(page('08:00')).not.toHaveProperty('endTime');
+    expect(page('19:00 - 01:00 Uhr')).toMatchObject({ startTime: '19:00', endDate: '2027-04-03' });
+    expect(page('19:00 - 01:00 Uhr')).not.toHaveProperty('endTime');
   });
 });
 

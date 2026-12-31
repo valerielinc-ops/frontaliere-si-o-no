@@ -111,6 +111,13 @@ describe('keepStableStart', () => {
     });
   });
 
+  it('drops the end hour that belonged to another start hour', () => {
+    const previous = { id: 'guidle:hours', startDate: '2027-02-01', endDate: '2027-02-20', recurring: true, startTime: '10:00' };
+    const incoming = { ...previous, startDate: '2027-02-03', startTime: '14:00', endTime: '16:00' };
+    expect(keepStableStart(previous, incoming)).not.toHaveProperty('endTime');
+    expect(keepStableStart(previous, { ...incoming, startTime: '10:00' })).toMatchObject({ startTime: '10:00', endTime: '16:00' });
+  });
+
   it('uses the new row when any continuity condition is missing', () => {
     const previous = { id: 'guidle:bounded', startDate: '2027-03-01', endDate: '2027-03-05' };
     const differentId = { id: 'guidle:other', startDate: '2027-03-02', endDate: '2027-03-06' };

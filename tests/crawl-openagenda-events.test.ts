@@ -34,6 +34,7 @@ import {
   eventDatesFromTimings,
   isReusableImageCredit,
   mapOpenAgendaEvent,
+  scheduleFactsFromTimings,
 } from '../scripts/crawl-openagenda-events.mjs';
 import {
   EVENT_PRICE_SOURCES,
@@ -128,6 +129,26 @@ describe('OpenAgenda: mappatura sul record evento', () => {
         expect(serialized).not.toContain(text);
       }
     }
+  });
+
+  it('elenca i giorni ancora da venire e un\'ora di fine sola, letta dalle fasce', () => {
+    const day = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+    const slot = (days: number, start: string, end: string) => ({ begin: `${day(days)}T${start}:00Z`, end: `${day(days)}T${end}:00Z` });
+    const facts = scheduleFactsFromTimings([slot(9, '16:00', '18:00'), slot(-2, '16:00', '18:00'), slot(3, '16:00', '18:00')], 'UTC');
+    expect(facts).toEqual({ endTime: '18:00', occurrenceDates: [day(3), day(9)] });
+    expect(scheduleFactsFromTimings([slot(3, '16:00', '18:00'), slot(9, '16:00', '19:00')], 'UTC')).toEqual({ occurrenceDates: [day(3), day(9)] });
+    expect(scheduleFactsFromTimings([slot(3, '16:00', '18:00')], 'UTC')).toEqual({ endTime: '18:00' });
+    expect(scheduleFactsFromTimings(undefined, 'UTC')).toEqual({});
+    expect(mapOpenAgendaEvent(raw(70000002), ACG)!.endTime).toBe('00:30');
+    expect(exhibition.endTime).toBeUndefined();
+  });
+
+  it('prende dalla registrazione solo il link, mai un recapito', () => {
+    const withLink = { ...raw(70000001), registration: [...raw(70000001).registration, { type: 'link', value: 'https://billets.example/evenement/7' }] };
+    expect(mapOpenAgendaEvent(withLink, ACG)!.ticketUrl).toBe('https://billets.example/evenement/7');
+    expect(exhibition.ticketUrl).toBeUndefined();
+    const contactAsLink = { ...raw(70000001), registration: [{ type: 'link', value: 'mailto:inscription@example.org' }] };
+    expect(mapOpenAgendaEvent(contactAsLink, ACG)!.ticketUrl).toBeUndefined();
   });
 
   it('scarta gli eventi solo online e segna quelli annullati', () => {

@@ -75,6 +75,8 @@ export function keepStableStart(previous, incoming) {
   if (typeof previous.startTime === 'string' && ISO_TIME_PATTERN.test(previous.startTime)) {
     stable.startTime = previous.startTime;
   }
+  // The end hour belongs to the start hour it was read with.
+  if (stable.startTime !== incoming.startTime) delete stable.endTime;
   return stable;
 }
 
