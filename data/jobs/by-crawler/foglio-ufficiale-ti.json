@@ -1,7 +1,7 @@
 {
   "crawlerKey": "foglio-ufficiale-ti",
-  "assembledAt": "2026-12-30T22:02:24.200Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:13:27.789Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "foglio-ufficiale-ti-5dec2838-9a27-4d40-a8d1-10132f2649c1",
@@ -47,7 +47,19 @@
       "datePosted": "2026-12-29T00:00:00.000Z",
       "postedDate": "2026-12-29T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
+        ],
+        "de": [
+          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
+        ],
+        "fr": [
+          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "experienceLevel": "junior",
       "salaryMin": 48700,
@@ -67,19 +79,7 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
-        ],
-        "de": [
-          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
-        ],
-        "fr": [
-          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-b5d59f85-77ed-4487-92b0-190383768d75",
@@ -126,10 +126,7 @@
       "datePosted": "2026-12-24T00:00:00.000Z",
       "postedDate": "2026-12-24T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
@@ -141,6 +138,9 @@
           "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
+      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "hospitality",
@@ -206,10 +206,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
@@ -221,6 +218,9 @@
           "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "hospitality",
       "experienceLevel": "junior",
@@ -285,10 +285,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
@@ -300,6 +297,9 @@
           "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -364,10 +364,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
@@ -379,6 +376,9 @@
           "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -443,10 +443,7 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
@@ -458,6 +455,9 @@
           "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -523,7 +523,8 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "salaryMin": 39600,
       "salaryMax": 59600,
       "currency": "CHF",
@@ -539,8 +540,7 @@
         }
       },
       "streetAddress": "Tenero",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-3eb146c8-200d-4c87-bd30-948a7fbf0922",
@@ -588,7 +588,19 @@
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operaio-a-comunale-per-il-servizio-approvvigionamento-idrico-sai-100-comune-di-tenero"
+        ],
+        "de": [
+          "operaio-a-comunale-per-il-servizio-approvvigionamento-idrico-sai-100-comune-di-tenero"
+        ],
+        "fr": [
+          "operaio-a-comunale-per-il-servizio-approvvigionamento-idrico-sai-100-comune-di-tenero"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -605,19 +617,7 @@
         }
       },
       "streetAddress": "Tenero",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "operaio-a-comunale-per-il-servizio-approvvigionamento-idrico-sai-100-comune-di-tenero"
-        ],
-        "de": [
-          "operaio-a-comunale-per-il-servizio-approvvigionamento-idrico-sai-100-comune-di-tenero"
-        ],
-        "fr": [
-          "operaio-a-comunale-per-il-servizio-approvvigionamento-idrico-sai-100-comune-di-tenero"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-4e7f2462-4ed4-47d1-8e2f-70c76a27aea0",
@@ -662,7 +662,7 @@
       "datePosted": "2026-12-21T00:00:00.000Z",
       "postedDate": "2026-12-21T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "experienceLevel": "mid",
@@ -682,7 +682,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:02:11.055Z",
+      "validThrough": "2027-03-21T10:13:15.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -733,7 +733,7 @@
       "datePosted": "2026-12-18T00:00:00.000Z",
       "postedDate": "2026-12-18T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -798,7 +798,19 @@
       "datePosted": "2026-12-15T00:00:00.000Z",
       "postedDate": "2026-12-15T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
+        ],
+        "de": [
+          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
+        ],
+        "fr": [
+          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -817,82 +829,6 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
-        ],
-        "de": [
-          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
-        ],
-        "fr": [
-          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
-        ]
-      }
-    },
-    {
-      "id": "foglio-ufficiale-ti-93eec102-7dc7-4423-a5c9-fc400555be66",
-      "externalId": "93eec102-7dc7-4423-a5c9-fc400555be66",
-      "slug": "annuncio-di-lavoro-per-addette-i-alle-pulizie-a-ore-locarno-citta-di-locarno-risorse-umane",
-      "slugByLocale": {
-        "it": "annuncio-di-lavoro-per-addette-i-alle-pulizie-a-ore-locarno-citta-di-locarno-risorse-umane",
-        "en": "annuncio-di-lavoro-per-addette-i-alle-pulizie-a-ore-locarno-citta-di-locarno-risorse-umane",
-        "de": "annuncio-di-lavoro-per-addette-i-alle-pulizie-a-ore-locarno-citta-di-locarno-risorse-umane",
-        "fr": "annuncio-di-lavoro-per-addette-i-alle-pulizie-a-ore-locarno-citta-di-locarno-risorse-umane"
-      },
-      "company": "Città di Locarno - Risorse Umane",
-      "companyKey": "foglio-ufficiale-ti",
-      "title": "Addette/i alle pulizie a ore",
-      "titleByLocale": {
-        "it": "Addette/i alle pulizie a ore",
-        "en": "Job Listing for Housekeepers, Locarno",
-        "de": "Stellenanzeige für Reinigungskräfte auf Stundenbasis, Locarno",
-        "fr": "Liste d'emplois pour Ménageurs, Locarno"
-      },
-      "description": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc400555be66/pdf\n\nAVVISO DI CONCORSO Il MUNICIPIO DI LOCARNO rende noto che è aperto il concorso per incarichi a tempo indeterminato di addette/i alle pulizie a ore (con percentuali lavorative variabili tra il 30% ed il 40%) presso il servizio di pulizia degli stabili comunali. L’entrata in servizio è prevista per inizio del 2027 a seconda del posto messo a concorso. I requisiti richiesti sono i seguenti:\n• esperienza quale addetto/a pulizia\n• flessibilità di servizio (ore e luoghi)\n• per necessità di servizio viene data la preferenza a persone domiciliate a Locarno Stipendio annuo La posizione è inquadrata nel ruolo di Addetto/a pulizie in classe 1 (secondo il ROC-LO). La forchetta di stipendio prevista, per un impiego al 100%, parte da CHF 43’243.- fino ad un massimo di CHF 64’864.-, cui vanno aggiunte eventuali indennità per figli (CHF 2'580.- /CHF 3'216.-). Il presente bando di concorso è pure visibile sul sito della Città al seguente indirizzo www.locarno.ch/it/albo-comunale/assunzioni-personale. Il Municipio non potrà, in nessun caso, considerare candidature e allegati trasmessi tramite altri canali (forma cartacea, email, fax, ecc.) o candidature incomplete. Le candidature devono essere inoltrate direttamente tramite il portale online entro mercoledì 30 dicembre 2026, alle ore 23:59 corredate dai seguenti documenti:\n• curriculum vitae\n• lettera di presentazione con motivazione all’assunzione della funzione\n• certificato medico o autocertificazione scaricabile sul sito www.locarno.ch - sezione sportello virtuale - formulari diversi\n• diploma o certificati di studio e di lavoro\n• fotografia formato passaporto\n• copia del documento d’identità\n• copia permesso di lavoro per le persone di nazionalità estera L’estratto del casellario giudiziale e l’attestato dell’Ufficio esecuzioni e fallimenti saranno richiesti in sede di convocazione al colloquio di selezione. Eventuali informazioni possono essere richieste al responsabile della Sezione logistica e manutenzione, arch. Marco Crippa (tel. ). IL MUNICIPIO\n\nLocarno\n\n2026-12-30\n\nAddette/i alle pulizie a ore",
-      "descriptionByLocale": {
-        "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc400555be66/pdf\n\nAVVISO DI CONCORSO Il MUNICIPIO DI LOCARNO rende noto che è aperto il concorso per incarichi a tempo indeterminato di addette/i alle pulizie a ore (con percentuali lavorative variabili tra il 30% ed il 40%) presso il servizio di pulizia degli stabili comunali. L’entrata in servizio è prevista per inizio del 2027 a seconda del posto messo a concorso. I requisiti richiesti sono i seguenti:\n• esperienza quale addetto/a pulizia\n• flessibilità di servizio (ore e luoghi)\n• per necessità di servizio viene data la preferenza a persone domiciliate a Locarno Stipendio annuo La posizione è inquadrata nel ruolo di Addetto/a pulizie in classe 1 (secondo il ROC-LO). La forchetta di stipendio prevista, per un impiego al 100%, parte da CHF 43’243.- fino ad un massimo di CHF 64’864.-, cui vanno aggiunte eventuali indennità per figli (CHF 2'580.- /CHF 3'216.-). Il presente bando di concorso è pure visibile sul sito della Città al seguente indirizzo www.locarno.ch/it/albo-comunale/assunzioni-personale. Il Municipio non potrà, in nessun caso, considerare candidature e allegati trasmessi tramite altri canali (forma cartacea, email, fax, ecc.) o candidature incomplete. Le candidature devono essere inoltrate direttamente tramite il portale online entro mercoledì 30 dicembre 2026, alle ore 23:59 corredate dai seguenti documenti:\n• curriculum vitae\n• lettera di presentazione con motivazione all’assunzione della funzione\n• certificato medico o autocertificazione scaricabile sul sito www.locarno.ch - sezione sportello virtuale - formulari diversi\n• diploma o certificati di studio e di lavoro\n• fotografia formato passaporto\n• copia del documento d’identità\n• copia permesso di lavoro per le persone di nazionalità estera L’estratto del casellario giudiziale e l’attestato dell’Ufficio esecuzioni e fallimenti saranno richiesti in sede di convocazione al colloquio di selezione. Eventuali informazioni possono essere richieste al responsabile della Sezione logistica e manutenzione, arch. Marco Crippa (tel. ). IL MUNICIPIO\n\nLocarno\n\n2026-12-30\n\nAddette/i alle pulizie a ore",
-        "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc400555be66/pdf\n\nThe MUNICIPIO DI LOCARNO makes known that the contest for indefinite-time assignments of hourly cleaning services is open (with working percentages varying between 30% and 40%) at the cleaning service of municipal buildings. The entry into service is scheduled for the beginning of 2027 depending on the place put in competition. The requirements are as follows:\n• experience as a cleaning officer\n• flexibility of service (hours and places)\n• for service needs is given preference to persons domiciled in Locarno Annual wage The position is framed in the role of Attachment/cleaning in class 1 (according to ROC-LO). The salary fork, for 100% use, starts from CHF 43’243.- up to a maximum of CHF 64’864.-, to which allowances for children must be added (CHF 2’580.- /CHF 3’216.-). This notice of competition is also visible on the website of the City at the following address www.locarno.ch/it/albo-comunale/assunzioni-personale. The City Hall cannot, in any case, consider applications and attachments transmitted through other channels (paper, email, fax, etc.) or incomplete applications. Applications must be submitted directly through the online portal by Wednesday, 30 December 2026, at 23:59 accompanied by the following documents:\n• curriculum vitae\n• presentation letter with motivation to take the function\n• medical certificate or autocertification downloadable on www.locarno.ch - virtual door section - different forms\n• diplomas or certificates of study and work\n• photo passport format\n• copy of identity document\n• copy of work permit for persons of foreign nationality The extract of the judicial box and the certificate of the Office of executions and failures will be required when convening the selection interview. Any information may be required to the Head of the Logistics and Maintenance Section, arch. Marco Crippa (tel. ). THE MUNICIPLE\n\nLocarno\n\n2026-12-30\n\nCleaning hours",
-        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc400555be66/pdf\n\nDas MUNICIPIO DI LOCARNO macht bekannt, dass der Wettbewerb für unbefristete Zuweisungen von stündlichen Reinigungsdiensten offen ist (mit Arbeitsprozentsätzen zwischen 30% und 40%) bei der Reinigung von Gemeindegebäuden. Die Inbetriebnahme ist für Anfang 2027 geplant, je nachdem, wo der Wettbewerb stattfindet. Die Anforderungen lauten wie folgt:\n• Erfahrung als Reinigungsbeauftragter\n• Flexibilität des Dienstes (Stunden und Orte)\n• Für Dienstleistungen werden Personen mit Wohnsitz in Locarno bevorzugt Jahreslohn Die Position wird in der Rolle der Anlage / Reinigung in Klasse 1 (nach ROC-LO) eingerahmt. Die Gehaltsgabel, für 100% Nutzung, beginnt bei CHF 43’243.- bis maximal CHF 64’864.-, zu denen Kindergeld hinzugerechnet werden muss (CHF 2’580.- /CHF 3’216.-). Diese Wettbewerbsbekanntmachung ist auch auf der Website der Stadt unter folgender Adresse sichtbar: www.locarno.ch/it/albo-comunale/assunzioni-personale. Das Rathaus kann in keinem Fall Anträge und Anlagen berücksichtigen, die über andere Kanäle (Papier, E-Mail, Fax usw.) oder unvollständige Anträge übermittelt werden. Anträge müssen direkt über das Online-Portal bis Mittwoch, 30. Dezember 2026, um 23:59 Uhr eingereicht werden, begleitet von folgenden Unterlagen:\n• Lebenslauf\n• Präsentationsschreiben mit Motivation, die Funktion zu übernehmen\n• Tauglichkeitszeugnis oder Autozertifizierung herunterladbar auf www.locarno.ch - virtueller Türabschnitt - verschiedene Formulare\n• Diplome oder Bescheinigungen über Studium und Arbeit\n• Fotopassformat\n• Kopie des Ausweises\n• Kopie der Arbeitserlaubnis für Personen mit ausländischer Staatsangehörigkeit Der Auszug aus der Gerichtsbox und die Bescheinigung des Amtes für Hinrichtungen und Misserfolge sind bei der Einberufung des Auswahlgesprächs erforderlich. Alle Informationen können dem Leiter der Abteilung Logistik und Wartung, arch. Marco Crippa (Tel.). DIE MUNIKATIVE\n\nLocarno\n\n2026-12-30\n\nReinigungszeiten",
-        "fr": "Document officiel signé en format PDF: https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc40555be66/pdf\n\nLe MUNICIPIO DI LOCARNO fait savoir que le concours pour des affectations indéfinies de services de nettoyage horaire est ouvert (avec des pourcentages de travail variant entre 30% et 40%) au service de nettoyage des bâtiments municipaux. La mise en service est prévue au début de 2027 selon la place mise en concurrence. Les prescriptions sont les suivantes:\n• expérience comme agent de nettoyage\n• flexibilité du service (heures et places)\n• pour les besoins de service est donné la préférence aux personnes domiciliées à Locarno Salaire annuel Le poste est encadré dans le rôle d'attachement/nettoyage dans la classe 1 (selon ROC-LO). La fourchette salariale, pour une utilisation à 100 %, commence à CHF 43'243.- jusqu'à un maximum de CHF 64'864.-, auquel les allocations pour enfants doivent être ajoutées (CHF 2'580.- /CHF 3'216.-). Cet avis de concours est également visible sur le site Web de la Ville à l'adresse suivante : www.locarno.ch/it/albo-comunale/assunzioni-personale. L'hôtel de ville ne peut en aucun cas examiner les demandes et pièces jointes transmises par d'autres voies (papier, courriel, télécopieur, etc.) ou des demandes incomplètes. Les candidatures doivent être soumises directement via le portail en ligne au plus tard le mercredi 30 décembre 2026, à 23 h 59, accompagnées des documents suivants:\n• curriculum vitae\n• lettre de présentation avec motivation pour prendre la fonction\n• certificat médical ou autocertification téléchargeable sur www.locarno.ch - section porte virtuelle - différents formulaires\n• diplômes ou certificats d'études et de travail\n• format de passeport photo\n• copie du document d'identité\n• copie du permis de travail pour les personnes de nationalité étrangère L'extrait de la boîte judiciaire et le certificat du Bureau des exécutions et des manquements seront requis lors de la convocation de l'entrevue de sélection. Toute information peut être demandée au chef de la Section de la logistique et de l'entretien, arche. Marco Crippa (tél. ). LE MUNICIPLE\n\nLocarno\n\n2026-12-30\n\nHeures de nettoyage"
-      },
-      "location": "Locarno",
-      "canton": "TI",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "addressLocality": "Locarno",
-      "deadline": "2026-12-30",
-      "validThrough": "2026-12-30T23:59:59.999Z",
-      "validThroughSource": "source",
-      "url": "https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc400555be66/pdf",
-      "applyUrl": "https://www.locarno.ch/it/albo-comunale/assunzioni-personale",
-      "officialNoticeApplicationDelivery": "electronically",
-      "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004781; PDF firmato, fa fede",
-      "sourceLang": "it",
-      "datePosted": "2026-12-11T00:00:00.000Z",
-      "postedDate": "2026-12-11T00:00:00.000Z",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "experienceLevel": "junior",
-      "salaryMin": 49500,
-      "salaryMax": 74500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 74500,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "postalCode": "6600",
-      "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich"
     },
     {
@@ -937,10 +873,7 @@
       "datePosted": "2026-12-10T00:00:00.000Z",
       "postedDate": "2026-12-10T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
@@ -952,6 +885,9 @@
           "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "admin",
       "experienceLevel": "senior",
@@ -1019,7 +955,7 @@
       "datePosted": "2026-12-09T00:00:00.000Z",
       "postedDate": "2026-12-09T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -1072,6 +1008,9 @@
       "addressRegion": "TI",
       "addressCountry": "CH",
       "addressLocality": "Bellinzona",
+      "deadline": "2027-01-04",
+      "validThrough": "2027-01-04T23:59:59.999Z",
+      "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/9279996b-5649-437b-9766-98288b96e39d/pdf",
       "applyUrl": "https://www.bellinzona.ch/assunzioni",
       "officialNoticeApplicationDelivery": "electronically",
@@ -1080,10 +1019,7 @@
       "datePosted": "2026-12-07T00:00:00.000Z",
       "postedDate": "2026-12-07T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
@@ -1095,6 +1031,9 @@
           "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
@@ -1114,10 +1053,7 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6500",
       "streetAddress": "Bellinzona",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T23:59:59.999Z",
-      "validThroughSource": "source",
-      "deadline": "2027-01-04"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-d2157ea8-c4ed-4af3-b76d-b84e549f73e6",
@@ -1164,7 +1100,7 @@
       "datePosted": "2026-12-04T00:00:00.000Z",
       "postedDate": "2026-12-04T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
@@ -1229,7 +1165,19 @@
       "datePosted": "2026-12-03T00:00:00.000Z",
       "postedDate": "2026-12-03T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
+        ],
+        "de": [
+          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
+        ],
+        "fr": [
+          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "experienceLevel": "mid",
       "salaryMin": 69500,
@@ -1249,19 +1197,7 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
-        ],
-        "de": [
-          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
-        ],
-        "fr": [
-          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-34ee5b0f-de32-472f-a8bc-d05d974cca2c",
@@ -1307,7 +1243,8 @@
       "datePosted": "2026-12-02T00:00:00.000Z",
       "postedDate": "2026-12-02T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -1326,8 +1263,7 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-63a557fe-573e-4056-a965-46d59932e8a2",
@@ -1361,6 +1297,9 @@
       "addressCountry": "CH",
       "addressLocality": "Bellinzona",
       "postalCode": "6500",
+      "deadline": "2027-01-08",
+      "validThrough": "2027-01-08T23:59:59.999Z",
+      "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/63a557fe-573e-4056-a965-46d59932e8a2/pdf",
       "applyUrl": "https://www.ti.ch/concorsiscolastici",
       "officialNoticeApplicationDelivery": "electronically",
@@ -1369,10 +1308,7 @@
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
-      ],
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
@@ -1384,6 +1320,9 @@
           "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
         ]
       },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
+      ],
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -1401,10 +1340,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Bellinzona",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-08T23:59:59.999Z",
-      "validThroughSource": "source",
-      "deadline": "2027-01-08"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-cb50cce5-4a5c-4a9f-90f3-f29272dea933",
@@ -1447,7 +1383,7 @@
       "datePosted": "2026-11-26T00:00:00.000Z",
       "postedDate": "2026-11-26T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
       ],
@@ -1526,7 +1462,7 @@
       "datePosted": "2026-10-23T00:00:00.000Z",
       "postedDate": "2026-10-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
@@ -1595,7 +1531,7 @@
       "addressLocality": "Locarno",
       "postalCode": "6600",
       "deadline": "2027-12-31",
-      "validThrough": "2027-01-29T22:02:11.055Z",
+      "validThrough": "2027-01-30T10:13:15.172Z",
       "validThroughSource": "last-observed-window",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/a176039f-afb2-412c-aa1d-b0c2fd100a4e/pdf",
       "officialNoticeApplicationDelivery": "electronically",
@@ -1604,7 +1540,7 @@
       "datePosted": "2026-10-19T00:00:00.000Z",
       "postedDate": "2026-10-19T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "previousSlugs": [
         "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
       ],
@@ -1682,7 +1618,19 @@
       "datePosted": "2026-10-16T00:00:00.000Z",
       "postedDate": "2026-10-16T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
+        ],
+        "de": [
+          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
+        ],
+        "fr": [
+          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
       "currency": "CHF",
@@ -1700,19 +1648,7 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6710",
       "streetAddress": "Biasca",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
-        ],
-        "de": [
-          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
-        ],
-        "fr": [
-          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-18fbf055-2268-440a-963f-f27742d37762",
@@ -1756,7 +1692,19 @@
       "datePosted": "2026-10-16T00:00:00.000Z",
       "postedDate": "2026-10-16T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
+        ],
+        "de": [
+          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
+        ],
+        "fr": [
+          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "hospitality",
       "salaryMin": 55000,
       "salaryMax": 68500,
@@ -1775,19 +1723,7 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6710",
       "streetAddress": "Biasca",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
-        ],
-        "de": [
-          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
-        ],
-        "fr": [
-          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-414cf684-6c9e-4f12-a1b4-8a081ddab7e6",
@@ -1829,7 +1765,19 @@
       "datePosted": "2026-10-05T00:00:00.000Z",
       "postedDate": "2026-10-05T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
+        ],
+        "de": [
+          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
+        ],
+        "fr": [
+          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "experienceLevel": "junior",
       "salaryMin": 69500,
@@ -1850,19 +1798,7 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
-        ],
-        "de": [
-          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
-        ],
-        "fr": [
-          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-6128930c-b3d0-44b5-b176-c885c7420fa1",
@@ -1910,7 +1846,19 @@
       "datePosted": "2026-09-25T00:00:00.000Z",
       "postedDate": "2026-09-25T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
+        ],
+        "de": [
+          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
+        ],
+        "fr": [
+          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "experienceLevel": "junior",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -1930,19 +1878,7 @@
         }
       },
       "streetAddress": "Giornico",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
-        ],
-        "de": [
-          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
-        ],
-        "fr": [
-          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-aeb225b2-2ff3-461d-b953-e2d4ea3c1bd7",
@@ -1984,7 +1920,7 @@
       "datePosted": "2026-08-11T00:00:00.000Z",
       "postedDate": "2026-08-11T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
+      "crawledAt": "2026-12-31T10:13:15.172Z",
       "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "salaryMin": 69500,
@@ -2005,87 +1941,6 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich"
-    },
-    {
-      "id": "foglio-ufficiale-ti-b9e1819c-d35a-4804-97d3-767571d3c082",
-      "externalId": "b9e1819c-d35a-4804-97d3-767571d3c082",
-      "slug": "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di",
-      "slugByLocale": {
-        "it": "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di",
-        "en": "work-announcement-for-the-recruitment-of-staff-at-the-social-institutes-of-the-municipality-of-chiasso-comune-di-chiasso",
-        "de": "arbeitsankundigung-fur-die-einstellung-von-personal-bei-den-sozialinstituten-der-gemeinde-chiasso-comune-di-chiasso",
-        "fr": "annonce-de-travail-pour-le-recrutement-de-personnel-aux-instituts-sociaux-de-la-municipalite-de-chiasso-comune-di"
-      },
-      "company": "Comune di Chiasso",
-      "companyKey": "foglio-ufficiale-ti",
-      "title": "Personale presso gli Istituti sociali del Comune di Chiasso",
-      "titleByLocale": {
-        "it": "Personale presso gli Istituti sociali del Comune di Chiasso",
-        "en": "Work announcement for the recruitment of staff at the Social Institutes of the Municipality of Chiasso",
-        "de": "Stellenanzeige zur Einstellung von Personal bei den Sozialinstituten der Gemeinde Chiasso",
-        "fr": "Annonce de travail pour le recrutement de personnel aux Instituts sociaux de la municipalité de Chiasso"
-      },
-      "description": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
-      "descriptionByLocale": {
-        "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
-        "en": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari\n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
-        "de": "Offizielles signiertes PDF, das authentisch ist: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nDIE GEMEINDE CHIASSO eröffnet den ständigen Wettbewerb um die Einstellung folgender Mitarbeiter in den Sozialeinrichtungen der Gemeinde (Altenheime „Giardino“ und „Soave“): Krankenschwestern, Sozial- und Gesundheitsarbeiter, Sozial- und Gesundheitsarbeiter, Pflegeassistenten, Pflegeassistenten, Assistenten für den allgemeinen Dienst, Auszubildende für Sozial- und Gesundheitsarbeiter\n• Voraussetzungen: - für Krankenpfleger: Krankenpflegediplom in allgemeiner Pflege SSSCI oder SUP oder gleichwertiger Abschluss mit Anerkennung durch das Schweizerische Rote Kreuz; - für Sozial- und Gesundheitsfachkräfte: eidgenössisches Fähigkeitszeugnis; - für Fachkräfte im Gesundheits- und Sozialwesen: eidgenössisches Berufsattest; - für Pflegehelfer: Abschluss als kantonale Pflegehelfer oder eidgenössisches Berufsattest; - für Pflegehelfer: 120-Stunden-CRS-Zertifikat; - für Hilfs- und allgemeine Dienstleistungen: nichts Besonderes; - für Lehrlinge im Sozial- und Gesundheitsbereich: Absolvierte ein mindestens 3-monatiges Praktikum bei den Sozialinstituten von Chiasso - Mindestalter 18 Jahre. Vorzulegende Unterlagen: - Motivationsschreiben für den Wettbewerb mit Angabe der Position, um die Sie sich bewerben; - Lebenslauf; - Studien- und Arbeitszeugnisse; - Selbstauskunft auf dem Strafregisterfragebogen (siehe kantonales Formular für Staatsbedienstete); * - Selbstauskunft über den Gesundheitszustand (siehe kantonales Formular für Staatsbedienstete); * - für ausländische Staatsangehörige mit Wohnsitz oder Erwerbstätigkeit in der Schweiz: Fotokopie der Ausländerbewilligung. Frist für den Wettbewerb: unbestimmt, da die Veröffentlichung des Wettbewerbs am Mittwoch, 30. Dezember 2026, endet. Informationen: Direktion der Sozialinstitute Chiasso, Tel. (058) 122 44 00.\n\nPflicht zur Einholung der Vorgaben beim Gemeindesekretariat oder der Leitung sozialer Einrichtungen. Bewerbungen, die in den Jahren 2024 und 2025 eingehen, gelten weiterhin als gültig. Angesichts der hohen Anzahl an Bewerbungen für diesen Wettbewerb möchten wir Sie darüber informieren, dass die Kommunikation nur denjenigen erfolgt, die eingestellt werden. Die anderen Bewerbungen stehen uns für weitere Zwecke weiterhin zur Verfügung. * Diese Dokumente können unter www.chiasso.ch (Verwaltung → Wettbewerbe und Rekrutierung) heruntergeladen werden.\n\n6830 Chiasso\n\n30.12.2026\n\ndie Einstellung von Personal in den sozialen Einrichtungen der Gemeinde Chiasso",
-        "fr": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari\n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso"
-      },
-      "location": "6830 Chiasso",
-      "canton": "TI",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "addressLocality": "Chiasso",
-      "postalCode": "6830",
-      "deadline": "2026-12-30",
-      "validThrough": "2026-12-30T23:59:59.999Z",
-      "validThroughSource": "source",
-      "url": "https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf",
-      "officialNoticeApplicationDelivery": "electronicallyAndWriting",
-      "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004112; PDF firmato, fa fede",
-      "sourceLang": "it",
-      "datePosted": "2026-01-09T00:00:00.000Z",
-      "postedDate": "2026-01-09T00:00:00.000Z",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-30T22:02:11.055Z",
-      "previousSlugs": [
-        "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di",
-        "arbeitsankundigung-fur-die-einstellung-von-personal-bei-den-sozialinstituten-der-gemeinde-chiasso-comune-di-chiasso-6830"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di",
-          "arbeitsankundigung-fur-die-einstellung-von-personal-bei-den-sozialinstituten-der-gemeinde-chiasso-comune-di-chiasso-6830"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "category": "health",
-      "experienceLevel": "intern",
-      "salaryMin": 69500,
-      "salaryMax": 99000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 99000,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich"
     }
   ]
