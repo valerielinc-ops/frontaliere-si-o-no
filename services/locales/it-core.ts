@@ -1392,7 +1392,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.paymentTitle': 'Completa il pagamento',
  'jobBoard.assisted.paymentResumeError': 'Non siamo riusciti a riprendere il pagamento. Riprova tra poco.',
  'jobBoard.assisted.paymentProcessing': 'Il pagamento è in verifica. Attendi qualche istante e aggiorna la pagina.',
- 'jobBoard.assisted.paymentJobUnavailable': 'Questo annuncio non è più disponibile. Non è stato avviato un nuovo pagamento.',
+ 'jobBoard.assisted.paymentJobUnavailable': 'L’annuncio è appena stato chiuso dal datore: non ti abbiamo addebitato nulla.',
  'jobBoard.assisted.paymentFailed': 'Il pagamento non è stato confermato. Non caricare dati e riprova dal link dell’annuncio.',
  'jobBoard.assisted.checkoutError': 'Non siamo riusciti ad avviare il pagamento. Riprova tra poco.',
  'jobBoard.spontaneous.badge': 'Candidatura spontanea',

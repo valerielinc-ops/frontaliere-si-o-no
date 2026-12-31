@@ -75,7 +75,12 @@ vi.mock('@/services/sumUpPaymentWidgetResources', () => ({
 vi.mock('@/components/community/RewardedApplicationOffer', () => ({
   default: (props: Record<string, any>) => {
     React.useEffect(() => { props.paidChoice?.onChoiceVisible?.(); });
-    return <div data-testid="rewarded-offer">{props.paidChoice?.paymentWidget}</div>;
+    return (
+      <div data-testid="rewarded-offer">
+        {props.paidChoice?.paymentWidget}
+        <p data-testid="offer-error">{props.paidChoice?.error}</p>
+      </div>
+    );
   },
 }));
 
@@ -203,5 +208,52 @@ describe('wallet payments on the board', () => {
     expect(assign).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/\/\?assisted_application_order_id=order-1$/));
     expect(payButton()).toBeDisabled();
     expect(submit).not.toHaveBeenCalled();
+  });
+});
+
+describe('an ad the employer closed', () => {
+  const closed = () => Object.assign(new Error('job_unavailable'), { code: 'job_unavailable', status: 409 });
+  const CLOSED_TEXT = /paymentJobUnavailable|appena stato chiuso/;
+  const openOffer = async () => {
+    render(
+      <NavigationContext.Provider value={navigation}>
+        <JobBoard key={account.uid} initialJobSlug={job.slug} authLoading={false} isLoggedIn authUser={account as never} />
+      </NavigationContext.Provider>,
+    );
+    const [apply] = await screen.findAllByRole('button', { name: /jobBoard\.apply|jobBoard\.adviceCta|Candidati/i }, { timeout: 8000 });
+    fireEvent.click(apply);
+    await screen.findByTestId('rewarded-offer', {}, { timeout: 8000 });
+  };
+
+  it('shows no payment form, card or wallet, and asks the server once', async () => {
+    mocks.checkout.mockRejectedValue(closed());
+    await openOffer();
+    await vi.waitFor(() => expect(screen.getByTestId('offer-error').textContent).toMatch(CLOSED_TEXT));
+    await settle();
+    expect(mount).not.toHaveBeenCalled();
+    expect(mocks.checkout).toHaveBeenCalledTimes(1);
+    expect(eventParams('checkout_failed')).toEqual([expect.objectContaining({ reason: 'job_unavailable', error_code: 'job_unavailable' })]);
+    expect(eventParams('checkout_started')).toEqual([]);
+  });
+
+  it('takes the form away, with nothing submitted, when it closed before the tap on «Paga»', async () => {
+    await openPaymentForm();
+    mocks.markPaymentAttempt.mockRejectedValue(closed());
+    fireEvent.click(payButton());
+    await vi.waitFor(() => expect(screen.getByTestId('offer-error').textContent).toMatch(CLOSED_TEXT));
+    expect(screen.queryByTestId('assisted-application-card-form-now')).toBeNull();
+    expect(submit).not.toHaveBeenCalled();
+    expect(eventParams('checkout_failed')).toEqual([expect.objectContaining({ reason: 'job_unavailable', payment_option: 'now' })]);
+  });
+
+  it('leaves a wallet payment under way alone when its order can no longer be marked as asked for', async () => {
+    await openPaymentForm();
+    mocks.checkout.mockRejectedValue(closed());
+    walletAnswers('sent');
+    await settle();
+    expect(mocks.checkout).toHaveBeenLastCalledWith(expect.objectContaining({ checkoutInitiation: 'explicit' }), account);
+    expect(screen.getByTestId('assisted-application-card-form-now')).toBeTruthy();
+    expect(screen.getByTestId('offer-error').textContent).toBe('');
+    expect(eventParams('checkout_failed')).toEqual([]);
   });
 });

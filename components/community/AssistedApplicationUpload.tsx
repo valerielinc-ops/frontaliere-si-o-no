@@ -9,6 +9,7 @@ import { buildPath } from '@/services/router';
 import { SumUpPaymentSheet } from '@/components/community/SumUpPaymentWidget';
 import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
+import { AssistedPostingClosedLink, POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
 import { trackAssistedApplicationOrderConfirmedOnce } from '@/services/assistedApplicationOrderConfirmationTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
@@ -671,6 +672,16 @@ export default function AssistedApplicationUpload({
     }
   };
 
+  /** The ad closed before anything was charged: the form leaves, the message and its link stay. */
+  const showPostingClosed = useCallback(() => {
+    sumUpResponseIsActive.current = null;
+    setSumUpPayment(null);
+    setSumUpPaymentBusy(false);
+    setSumUpPaymentRecoveryStatus('pending');
+    setError(t(POSTING_CLOSED_MESSAGE_KEY));
+    trackAssistedApplicationEvent('checkout_failed', { ...orderEventContext(order), reason: POSTING_CLOSED_CODE });
+  }, [order, t]);
+
   const checkSumUpPaymentStatus = useCallback(async () => {
     const payment = sumUpPayment;
     const responseIsActive = sumUpResponseIsActive.current;
@@ -730,14 +741,21 @@ export default function AssistedApplicationUpload({
       }
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
-    } catch {
+    } catch (checkError) {
+      // The server says it only once SumUp confirmed that no payment is under way.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(checkError) === POSTING_CLOSED_CODE
+        && sumUpResponseIsActive.current?.(payment)) {
+        clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+        showPostingClosed();
+        return;
+      }
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
       setError(t('jobBoard.assisted.paymentProcessing'));
     } finally {
       sumUpPaymentRecoveryCheckInFlight.current = false;
     }
-  }, [refreshOrder, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
+  }, [refreshOrder, showPostingClosed, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
 
   const closeSumUpPayment = () => {
     if (sumUpPaymentBusy) return;
@@ -1315,6 +1333,7 @@ export default function AssistedApplicationUpload({
         {error && (
           <div role="alert" className="rounded-xl border border-danger-border bg-danger-subtle p-3 text-sm text-danger">
             {error}
+            <AssistedPostingClosedLink message={error} />
             {status === 'error' && <button type="button" onClick={() => { setStatus('loading'); void refreshOrder(); }} className="ml-2 font-semibold underline">{t('jobBoard.assisted.retry')}</button>}
           </div>
         )}
@@ -1350,10 +1369,14 @@ export default function AssistedApplicationUpload({
                   sumUpPayment.orderId, sumUpPayment.checkoutId, 'now', locale, sumUpPayment.user,
                 );
                 return true;
-              } catch {
+              } catch (markerError) {
                 sumUpPaymentSubmissionLockRef.current = true;
                 setSumUpPaymentRecoveryStatus('pending');
                 setSumUpPaymentBusy(false);
+                if (getAssistedApplicationPaymentRecoveryErrorCode(markerError) === POSTING_CLOSED_CODE) {
+                  showPostingClosed();
+                  return false;
+                }
                 setSumUpPaymentError(t('jobBoard.assisted.paymentProcessing'));
                 setError(t('jobBoard.assisted.paymentProcessing'));
                 return false;

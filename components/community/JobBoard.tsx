@@ -356,6 +356,7 @@ import {
 } from '@/services/assistedApplicationExperiment';
 import {
  clearLocalAssistedApplicationPaymentAttempt,
+ getAssistedApplicationPaymentRecoveryErrorCode,
  markAssistedApplicationPaymentAttempt,
  resumeAssistedApplicationPayment,
 } from '@/services/assistedApplicationPaymentRecovery';
@@ -392,6 +393,7 @@ import {
  type AssistedCheckoutResumeSource,
 } from '@/services/assistedApplicationAuthResume';
 import AssistedApplicationSignInButton from '@/components/community/AssistedApplicationSignInButton';
+import { POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import {
  checkAssistedApplicationFit,
  createAssistedApplicationCheckout,
@@ -9069,10 +9071,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
    const spontaneousErrorKey = isSpontaneousJob(job) ? spontaneousCheckoutErrorKey(errorCode) : null;
    setAssistedCheckoutError(missingRequirement
     ? `${t('jobBoard.assisted.fitBlocked')} ${missingRequirement}`
-    : t(spontaneousErrorKey || 'jobBoard.assisted.checkoutError'));
+    : t(errorCode === POSTING_CLOSED_CODE ? POSTING_CLOSED_MESSAGE_KEY : spontaneousErrorKey || 'jobBoard.assisted.checkoutError'));
    const failureReason = errorCode === 'assisted_application_auth_required'
     ? 'auth_required'
-    : 'session_creation_failed';
+    : errorCode === POSTING_CLOSED_CODE
+     ? POSTING_CLOSED_CODE
+     : 'session_creation_failed';
    trackAssistedApplicationEvent(
     'checkout_failed',
     {
@@ -9286,6 +9290,30 @@ const JobBoard: React.FC<JobBoardProps> = ({
   const eligible = !hasUnresolvedPayment() && !rewardedApplicationFreeChosen;
   if (invalidateAssistedCheckout() && eligible) setExitQuestionRequested(true);
  }, [hasUnresolvedPayment, invalidateAssistedCheckout, sumUpPaymentBusy, rewardedApplicationFreeChosen]);
+
+ // The server found the ad closed for an order already open, before anything was charged: the payment form
+ // leaves the offer, as it does for a CV that does not fit, and the message with its link takes its place.
+ const showPostingClosed = useCallback((payment: NonNullable<typeof sumUpPayment>, option: AssistedApplicationPaymentOption) => {
+  clearSumUpPaymentResponseTimeout();
+  assistedCheckoutRequestVersionRef.current += 1;
+  sumUpPaymentRecoveryRequestRef.current += 1;
+  assistedCheckoutInFlightRef.current = false;
+  sumUpPaymentSubmissionLockRef.current = false;
+  updateSumUpPaymentRecoveryStatus('idle');
+  setAssistedCheckoutBusy(false);
+  setSumUpPayment(null);
+  setSumUpPaymentBusy(false);
+  setSumUpPaymentDismissed(false);
+  setCardSetup(null);
+  setAssistedCheckoutError(t(POSTING_CLOSED_MESSAGE_KEY));
+  trackAssistedApplicationEvent('checkout_failed', {
+   ...payment.eventContext,
+   payment_provider: 'sumup',
+   payment_option: option,
+   reason: POSTING_CLOSED_CODE,
+   error_code: POSTING_CLOSED_CODE,
+  });
+ }, [clearSumUpPaymentResponseTimeout, t, updateSumUpPaymentRecoveryStatus]);
 
  // The payment of the order is under way or done: back to the order page, which waits for the server to
  // record it (the webhook), not for this callback.
@@ -9536,12 +9564,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
     return;
    }
    updateSumUpPaymentRecoveryStatus('pending');
-  } catch {
+  } catch (error) {
    if (!isCurrent()) return;
+   if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE) {
+    clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+    showPostingClosed(payment, 'now');
+    return;
+   }
    // Legacy backend responses and provider-unknown states cannot unlock submit.
    updateSumUpPaymentRecoveryStatus('pending');
   }
- }, [activeSumUpPayment, assistedPayOption, advanceSumUpPaymentWidgetResetKey, cardSetup, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, t, updateSumUpPaymentRecoveryStatus]);
+ }, [activeSumUpPayment, assistedPayOption, advanceSumUpPaymentWidgetResetKey, cardSetup, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, showPostingClosed, t, updateSumUpPaymentRecoveryStatus]);
 
  const retryExpiredPaymentCheckout = useCallback(async () => {
   const payment = activeSumUpPayment;
@@ -9593,13 +9626,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
    }
    updateSumUpPaymentRecoveryStatus('pending');
    setSumUpPaymentBusy(false);
-  } catch {
+  } catch (error) {
    if (!isCurrent()) return;
+   if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE) {
+    showPostingClosed(payment, 'now');
+    return;
+   }
    // The same explicit retry is safe to repeat: the server reservation and reference are idempotent.
    updateSumUpPaymentRecoveryStatus('pending');
    setSumUpPaymentBusy(false);
   }
- }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, openOrderLaterAmountCents, sumUpPaymentExpiredCheckoutId, updateSumUpPaymentRecoveryStatus]);
+ }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, openOrderLaterAmountCents, showPostingClosed, sumUpPaymentExpiredCheckoutId, updateSumUpPaymentRecoveryStatus]);
 
 
  const handleSumUpReady = useCallback((readyOption: AssistedApplicationPaymentOption = assistedPayOption) => {
@@ -9684,6 +9721,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
    onFailure: (error) => {
     if (sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatusRef.current !== 'idle') return;
     const code = getAssistedApplicationCardSetupErrorCode(error);
+    if (code === POSTING_CLOSED_CODE) {
+     showPostingClosed(payment, 'on_submission');
+     return;
+    }
     trackAssistedApplicationEvent('checkout_failed', {
      ...payment.eventContext,
      payment_provider: 'sumup',
@@ -9701,7 +9742,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     }
    },
   });
- }, [activeSumUpPayment, authUser, cardSetup, cardSetupFailed, completeSumUpOrder, locale, payLaterBlock, payOnSubmissionFlag.enabled]);
+ }, [activeSumUpPayment, authUser, cardSetup, cardSetupFailed, completeSumUpOrder, locale, payLaterBlock, payOnSubmissionFlag.enabled, showPostingClosed]);
 
  const selectAssistedPayOption = useCallback((option: AssistedApplicationPaymentOption) => {
   if (sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatusRef.current !== 'idle') return;
@@ -9772,8 +9813,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
     }
     updateSumUpPaymentRecoveryStatus('pending');
     setSumUpPaymentBusy(false);
-   } catch {
+   } catch (error) {
     if (!isCurrent()) return;
+    if (getAssistedApplicationCardSetupErrorCode(error) === POSTING_CLOSED_CODE) {
+     showPostingClosed(payment, 'on_submission');
+     return;
+    }
     // The backend reuses the same reservation/reference after an uncertain create response.
     updateSumUpPaymentRecoveryStatus('pending');
     setSumUpPaymentBusy(false);
@@ -9783,7 +9828,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatusRef.current !== 'idle') return;
   setCardSetupFailed(false);
   void prepareCardSetup(true);
- }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, authUser, cardSetupExpiredCheckoutId, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, prepareCardSetup, updateSumUpPaymentRecoveryStatus]);
+ }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, authUser, cardSetupExpiredCheckoutId, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, prepareCardSetup, showPostingClosed, updateSumUpPaymentRecoveryStatus]);
 
  // The offer is counted once it is known which screen it is: the provider and the «paga dopo» switch decide it.
  const priceExperimentReady = assistedApplicationPriceVariantReady && assistedApplicationPaymentProviderReady && payOnSubmissionFlag.ready;
@@ -10610,7 +10655,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
       );
        updateSumUpPaymentRecoveryStatus('pending');
       return true;
-     } catch {
+     } catch (error) {
+      // The ad closed while the form was open: no attempt is recorded, and returning false submits nothing.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE) {
+       showPostingClosed(payment, panelPaymentOption);
+       return false;
+      }
       sumUpPaymentSubmissionLockRef.current = true;
       updateSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);

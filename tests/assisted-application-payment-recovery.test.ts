@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   applyAssistedApplicationSumUpCheckout: vi.fn(),
   handleAssistedApplicationWebhookEvent: vi.fn(),
   postingClosedForOrder: vi.fn(),
+  postingClosedForSale: vi.fn(),
   sendPendingPaymentDigest: vi.fn(),
 }));
 
@@ -42,6 +43,10 @@ vi.mock('../functions/src/assistedApplicationSumupWebhook.js', () => ({
 
 vi.mock('../functions/src/assistedApplicationAutomation.js', () => ({
   postingClosedForOrder: mocks.postingClosedForOrder,
+}));
+
+vi.mock('../functions/src/assistedApplicationSaleCheck.js', () => ({
+  postingClosedForSale: mocks.postingClosedForSale,
 }));
 
 vi.mock('../functions/src/lib/emailSuppression.js', () => ({
@@ -138,6 +143,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.defaultDb = makeDb();
   mocks.postingClosedForOrder.mockResolvedValue(false);
+  mocks.postingClosedForSale.mockReset().mockResolvedValue(false);
   mocks.verifyCaller.mockResolvedValue({ uid: 'user-1' });
   mocks.getStripe.mockResolvedValue({});
   mocks.retrieveSumUpCheckout.mockResolvedValue({});
@@ -900,6 +906,64 @@ describe('assisted-application payment recovery policy', () => {
       postingClosed: mocks.postingClosedForOrder, inspectPayment });
     expect(result).toEqual({ status: 400, body: { ok: false, error: 'invalid_quoted_price' } });
     expect(inspectPayment).not.toHaveBeenCalled();
+  });
+
+  describe('an ad the employer closed is not paid', () => {
+    const closedAnswer = { status: 409, body: { ok: false, error: 'job_unavailable' } };
+    const resume = (body: Row, inspectPayment: any, overrides: Row = {}) => {
+      const order = pendingOrder('order-closed-ad', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same', ...overrides });
+      const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+      const before = structuredClone(db.store);
+      const answer = recovery.handleResumeAssistedApplicationPayment({
+        method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents: 399, ...body },
+      }, { db: db as any, inspectPayment });
+      return { answer, untouched: () => expect(db.store).toEqual(before) };
+    };
+    beforeEach(() => mocks.postingClosedForSale.mockResolvedValue(true));
+
+    it('before anything can open a checkout: the plain resume and the retry of an expired one', async () => {
+      const inspectPayment = vi.fn(async () => ({ status: 'renewed', checkoutId: 'sumup-new' }));
+      for (const body of [{}, { verifyPaymentStatus: true, retryTerminalCheckout: true, expectedCheckoutId: 'sumup-same' }]) {
+        const { answer, untouched } = resume(body, inspectPayment);
+        expect(await answer).toEqual(closedAnswer);
+        untouched();
+      }
+      expect(inspectPayment).not.toHaveBeenCalled();
+      expect(mocks.postingClosedForSale).toHaveBeenLastCalledWith(
+        expect.objectContaining({ orderId: 'order-closed-ad' }), { entry: 'resume' },
+      );
+    });
+
+    it('before the tap on «Paga» is recorded', async () => {
+      const { answer, untouched } = resume(
+        { markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-same' },
+        vi.fn(async () => ({ status: 'retryable', checkoutId: 'sumup-same' })),
+      );
+      expect(await answer).toEqual(closedAnswer);
+      untouched();
+    });
+
+    it('when a status check would put the form back', async () => {
+      const inspectPayment = vi.fn(async () => ({ status: 'retryable', checkoutId: 'sumup-same' }));
+      expect(await resume({ verifyPaymentStatus: true }, inspectPayment).answer).toEqual(closedAnswer);
+    });
+
+    it.each([
+      ['paid', { status: 'paid' }, { status: 'paid' }],
+      ['under way', { status: 'pending' }, { status: 'pending', recoveryState: 'pending' }],
+      ['failed at the provider', { status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'FAILED' }, { status: 'terminal' }],
+      // Its replacement asks about the ad (above).
+      ['never made on an expired checkout', { status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'EXPIRED' }, { terminalStatus: 'EXPIRED' }],
+    ])('but a status check answers for a payment %s', async (_label, inspected, body) => {
+      expect(await resume({ verifyPaymentStatus: true }, vi.fn(async () => inspected)).answer).toMatchObject({ status: 200, body });
+    });
+
+    it('and an order already paid does not look at the ad', async () => {
+      const inspectPayment = vi.fn();
+      expect(await resume({}, inspectPayment, { paymentStatus: 'paid' }).answer).toMatchObject({ status: 200, body: { status: 'paid' } });
+      expect(mocks.postingClosedForSale).not.toHaveBeenCalled();
+      expect(inspectPayment).not.toHaveBeenCalled();
+    });
   });
 
   it('does not resume an order for a different Firebase user', async () => {

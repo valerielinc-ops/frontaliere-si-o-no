@@ -13,14 +13,14 @@ const { previewMock, checkoutMock, trackMock } = vi.hoisted(() => ({ previewMock
 
 vi.mock('@/services/firebase', () => ({ fetchAndActivate: async () => false, getPublicConfigValue: vi.fn(async () => 'on') }));
 vi.mock('@/services/i18n', () => ({
-  useTranslation: () => ({ t: (key: string, params?: { price?: string }) => (params?.price ? `${key} ${params.price}` : key) }),
+  useTranslation: () => ({ locale: 'it', t: (key: string, params?: { price?: string }) => (params?.price ? `${key} ${params.price}` : key) }),
   useLocale: () => ['it', () => {}],
 }));
 vi.mock('@/services/lazyRetry', () => ({ lazyRetry: (load: () => Promise<any>) => React.lazy(load) }));
 vi.mock('@/services/externalPostingPreview', () => ({ previewExternalPosting: previewMock }));
 vi.mock('@/services/assistedApplicationCheckout', () => ({
   createAssistedApplicationCheckout: checkoutMock,
-  getAssistedApplicationCheckoutErrorCode: () => 'unknown',
+  getAssistedApplicationCheckoutErrorCode: (error: { code?: string } | null) => error?.code || 'unknown',
   isAssistedPaymentStartedResponse: () => false,
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
@@ -241,6 +241,19 @@ describe('PasteLinkApplicationPage: the link survives the sign-in', () => {
     await settle();
     expect(previewMock).not.toHaveBeenCalled();
     clearPendingPasteLink();
+  });
+
+  it('takes the payment away, and points to the open ads, when the posting closed after its preview', async () => {
+    previewMock.mockResolvedValue(accepted);
+    checkoutMock.mockRejectedValue(Object.assign(new Error('job_unavailable'), { code: 'job_unavailable', status: 409 }));
+    savePendingPasteLink(LINK);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect(screen.getByTestId('paste-link-message').textContent).toContain('jobBoard.assisted.paymentJobUnavailable');
+    expect(screen.getByTestId('assisted-posting-closed-link').getAttribute('href')).toBe('/cerca-lavoro-ticino/');
+    expect(screen.queryByTestId('card-panel')).toBeNull();
+    expect(checkoutMock).toHaveBeenCalledTimes(1);
+    expect(trackMock).toHaveBeenCalledWith('checkout_failed', expect.objectContaining({ reason: 'job_unavailable' }));
   });
 
   it('draws no empty spacer under the fixed bar', async () => {
