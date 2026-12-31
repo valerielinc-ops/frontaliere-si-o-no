@@ -1170,12 +1170,12 @@
     "canton": "AG"
   },
   "AG::en::holzbau-arbeiter-m-w-aarau-ag-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-a7c089a20602",
-    "winnerCanonical": "woodworkers-m-f-yellowshark-ag-aarau-ag",
+    "winnerJobIdentifier": "yellowshark-c370120c6e1a",
+    "winnerCanonical": "timber-construction-worker-m-f-yellowshark-ag-aarau-ag",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.4,
-    "candidatesCount": 2,
+    "score": 0.3333,
+    "candidatesCount": 1,
     "canton": "AG"
   },
   "AG::en::installatore-trice-sanitario-a-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-zofingen": {
@@ -2367,12 +2367,12 @@
     "canton": "AG"
   },
   "AG::fr::holzbau-arbeiter-m-w-aarau-ag-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-a7c089a20602",
-    "winnerCanonical": "travailleurs-du-bois-h-f-yellowshark-ag-aarau-ag",
+    "winnerJobIdentifier": "yellowshark-c370120c6e1a",
+    "winnerCanonical": "travailleur-de-la-construction-en-bois-h-f-yellowshark-ag-aarau-ag",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.2308,
-    "candidatesCount": 2,
+    "score": 0.1875,
+    "candidatesCount": 1,
     "canton": "AG"
   },
   "AG::fr::infirmiere-diplomee-en-hf-fh-au-departement-de-neuropsychiatrie-psychiatrische-dienste-aargau-pdag-windisch": {
@@ -2565,12 +2565,12 @@
     "canton": "AG"
   },
   "AG::fr::medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
-    "winnerJobIdentifier": "gesundheitszentrum-fricktal-7066cac2481f",
-    "winnerCanonical": "assistant-e-medical-e-mpa-efz-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "gesundheitszentrum-fricktal-f233a1a05822",
+    "winnerCanonical": "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.3529,
-    "candidatesCount": 3,
+    "score": 0.25,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::fr::mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach": {
@@ -4761,12 +4761,12 @@
     "canton": "AG"
   },
   "AG::it::medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
-    "winnerJobIdentifier": "gesundheitszentrum-fricktal-7066cac2481f",
-    "winnerCanonical": "assistente-di-studio-medico-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden-686009",
-    "decidedAt": "2026-11-01T00:00:00.000Z",
+    "winnerJobIdentifier": "gesundheitszentrum-fricktal-f233a1a05822",
+    "winnerCanonical": "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.3889,
-    "candidatesCount": 1,
+    "score": 0.3529,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::it::medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-2": {
@@ -6668,6 +6668,15 @@
     "candidatesCount": 1,
     "canton": "BASILEA"
   },
+  "BASILEA::en::bodenleger-m-w-liestal-bl-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-1ca051bc939e",
+    "winnerCanonical": "ground-layer-m-f-yellowshark-ag-liestal-bl",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3636,
+    "candidatesCount": 2,
+    "canton": "BASILEA"
+  },
   "BASILEA::en::crew-mcdonalds-switzerland-basel-p8-319046-1": {
     "winnerJobIdentifier": "mcdonald-s-switzerland-b5a5b7cbbeb9",
     "winnerCanonical": "crew-mcdonalds-switzerland-basel-p8-319048-2",
@@ -6903,12 +6912,12 @@
     "canton": "BASILEA"
   },
   "BASILEA::en::gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-783b32328dc0",
-    "winnerCanonical": "gardeners-new-m-f-yellowshark-ag-liestal-bl",
+    "winnerJobIdentifier": "yellowshark-31b9926b3629",
+    "winnerCanonical": "gardeners-new-m-f-yellowshark-ag-liestal",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 2,
+    "score": 0.25,
+    "candidatesCount": 1,
     "canton": "BASILEA"
   },
   "BASILEA::en::installatore-sanitario-riscaldamento-m-f-yellowshark-ag-liestal-bl": {
@@ -7415,6 +7424,15 @@
     "candidatesCount": 1,
     "canton": "BASILEA"
   },
+  "BASILEA::fr::bodenleger-m-w-liestal-bl-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-1ca051bc939e",
+    "winnerCanonical": "couche-au-sol-h-f-yellowshark-ag-liestal-bl",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2308,
+    "candidatesCount": 2,
+    "canton": "BASILEA"
+  },
   "BASILEA::fr::crew-mcdonalds-switzerland-basel-p8-319046-1": {
     "winnerJobIdentifier": "mcdonald-s-switzerland-23346e12ff99",
     "winnerCanonical": "crew-mcdonald-s-switzerland-basel",
@@ -7668,12 +7686,12 @@
     "canton": "BASILEA"
   },
   "BASILEA::fr::gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-783b32328dc0",
-    "winnerCanonical": "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl",
+    "winnerJobIdentifier": "yellowshark-31b9926b3629",
+    "winnerCanonical": "jardiniers-nouveau-h-f-yellowshark-ag-liestal",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.2308,
-    "candidatesCount": 2,
+    "score": 0.1538,
+    "candidatesCount": 1,
     "canton": "BASILEA"
   },
   "BASILEA::fr::gestionnaire-de-la-demande-et-de-l-offre-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland": {
@@ -7776,12 +7794,12 @@
     "canton": "BASILEA"
   },
   "BASILEA::fr::medico-senior-medico-senior-psichiatria-e-psicoterapia-80-100-psichiatria-ambulatoriale-per-adulti-e-geriatria-con": {
-    "winnerJobIdentifier": "medimeo-c473095152f8",
-    "winnerCanonical": "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-option-8zym0k",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-b0f88b8e0da1",
+    "winnerCanonical": "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-option-sur-le",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.1304,
-    "candidatesCount": 2,
+    "score": 0.125,
+    "candidatesCount": 1,
     "canton": "BASILEA"
   },
   "BASILEA::fr::medizinische-r-praxisassistent-in-chirurgische-poliklinik-unispital-basel-ch": {
@@ -8403,6 +8421,15 @@
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 1,
+    "canton": "BASILEA"
+  },
+  "BASILEA::it::bodenleger-m-w-liestal-bl-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-1ca051bc939e",
+    "winnerCanonical": "strato-terra-m-f-yellowshark-ag-liestal-bl",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3636,
+    "candidatesCount": 2,
     "canton": "BASILEA"
   },
   "BASILEA::it::capex-project-manager-facility-management-thermo-fisher-scientific-ch": {
@@ -9126,12 +9153,12 @@
     "canton": "BASILEA"
   },
   "BASILEA::it::gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-783b32328dc0",
-    "winnerCanonical": "gartner-neuanlagen-m-w-yellowshark-ag-liestal-1cf587f585",
+    "winnerJobIdentifier": "yellowshark-31b9926b3629",
+    "winnerCanonical": "giardini-nuovi-m-f-yellowshark-ag-liestal",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.6,
-    "candidatesCount": 2,
+    "score": 0.25,
+    "candidatesCount": 1,
     "canton": "BASILEA"
   },
   "BASILEA::it::gestione-della-domanda-e-dell-offerta-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland": {
@@ -12681,12 +12708,12 @@
     "canton": "BE"
   },
   "BE::en::head-of-department-a-spital-emmental-burgdorf-69a0c5": {
-    "winnerJobIdentifier": "spital-emmental-00ae80e66da9",
-    "winnerCanonical": "head-of-department-a-spital-emmental-burgdorf",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "spital-emmental-199fd90ef034",
+    "winnerCanonical": "head-of-department-a-spital-emmental-burgdorf-bj2vk2",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.875,
-    "candidatesCount": 2,
+    "score": 0.7778,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::en::healthcare-assistant-efz-40-60-night-shift-tertianum-dotzigen": {
@@ -13437,11 +13464,11 @@
     "canton": "BE"
   },
   "BE::en::netzelektriker-in-alle-bkw-ch": {
-    "winnerJobIdentifier": "bkw-03eb32ddc4c3",
-    "winnerCanonical": "network-electrician-all-genders-bkw-wangen-an-der-aare",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
+    "winnerJobIdentifier": "bkw-5b1cd7051958",
+    "winnerCanonical": "grid-electrician-all-bkw-uetendorf",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.0769,
+    "score": 0.1111,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -13887,12 +13914,12 @@
     "canton": "BE"
   },
   "BE::en::stv-abteilungsleitung-a-spital-emmental-burgdorf": {
-    "winnerJobIdentifier": "spital-emmental-00ae80e66da9",
-    "winnerCanonical": "head-of-department-a-spital-emmental-burgdorf",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "spital-emmental-199fd90ef034",
+    "winnerCanonical": "head-of-department-a-spital-emmental-burgdorf-bj2vk2",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.4444,
-    "candidatesCount": 2,
+    "score": 0.4,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::en::stv-filialleiter-in-denner": {
@@ -15012,12 +15039,12 @@
     "canton": "BE"
   },
   "BE::fr::chef-de-departement-a-spital-emmental-burgdorf-69a0c5": {
-    "winnerJobIdentifier": "spital-emmental-00ae80e66da9",
-    "winnerCanonical": "chef-de-departement-a-spital-emmental-burgdorf",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "spital-emmental-199fd90ef034",
+    "winnerCanonical": "chef-de-departement-a-spital-emmental-burgdorf-bj2vk2",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.875,
-    "candidatesCount": 2,
+    "score": 0.7778,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::fr::chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern": {
@@ -15921,12 +15948,12 @@
     "canton": "BE"
   },
   "BE::fr::medico-senior-medico-senior-in-psichiatria-consulente-e-di-collegamento-50-100-psichiatria-nel-mezzo-della-medicina-all": {
-    "winnerJobIdentifier": "medimeo-1ed341946bad",
-    "winnerCanonical": "medecin-consultant-principal-et-psychiatrie-de-liaison-50-100-psychiatrie-au-milieu-de-la-medecine-superieure-0jyo3g",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-01b10479f6cd",
+    "winnerCanonical": "medecin-consultant-principal-et-psychiatrie-de-liaison-50-100-psychiatrie-au-milieu-de-la-medecine-superieure-medimeo-ag",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.0714,
-    "candidatesCount": 2,
+    "score": 0.069,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::fr::medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-spital-emmental-burgdorf": {
@@ -16146,11 +16173,11 @@
     "canton": "BE"
   },
   "BE::fr::netzelektriker-in-alle-bkw-ch": {
-    "winnerJobIdentifier": "bkw-03eb32ddc4c3",
-    "winnerCanonical": "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare",
-    "decidedAt": "2026-12-03T00:00:00.000Z",
+    "winnerJobIdentifier": "bkw-5b1cd7051958",
+    "winnerCanonical": "electricien-du-reseau-tous-bkw-uetendorf",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.0667,
+    "score": 0.1,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -16389,12 +16416,12 @@
     "canton": "BE"
   },
   "BE::fr::schreiner-m-w-bern-be-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-c5f5d2400b5a",
-    "winnerCanonical": "charpentier-h-f-yellowshark-ag-bern-be",
+    "winnerJobIdentifier": "yellowshark-4caf0777da16",
+    "winnerCanonical": "charpentier-h-f-yellowshark-ag-bern-be-fa432f",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.2727,
-    "candidatesCount": 2,
+    "score": 0.25,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::fr::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
@@ -16587,12 +16614,12 @@
     "canton": "BE"
   },
   "BE::fr::stv-abteilungsleitung-a-spital-emmental-burgdorf": {
-    "winnerJobIdentifier": "spital-emmental-00ae80e66da9",
-    "winnerCanonical": "chef-de-departement-a-spital-emmental-burgdorf",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "spital-emmental-199fd90ef034",
+    "winnerCanonical": "chef-de-departement-a-spital-emmental-burgdorf-bj2vk2",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.4444,
-    "candidatesCount": 2,
+    "score": 0.4,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::fr::stv-filialleiter-in-denner": {
@@ -20682,12 +20709,12 @@
     "canton": "BE"
   },
   "BE::it::metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern": {
-    "winnerJobIdentifier": "company-aduekj",
-    "winnerCanonical": "macellaio-a-specialista-della-carne-e-cuoco-a-m-f-d-coop-genossenschaft-bern",
-    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "winnerJobIdentifier": "company-xark0g",
+    "winnerCanonical": "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-w-m-d-coop-genossenschaft-bern",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.1905,
-    "candidatesCount": 2,
+    "score": 0.7857,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::it::mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern": {
@@ -21258,11 +21285,11 @@
     "canton": "BE"
   },
   "BE::it::netzelektriker-in-alle-bkw-ch": {
-    "winnerJobIdentifier": "bkw-03eb32ddc4c3",
-    "winnerCanonical": "elettricista-di-rete-tutte-le-persone-bkw-wangen-an-der-aare",
-    "decidedAt": "2026-12-25T00:00:00.000Z",
+    "winnerJobIdentifier": "bkw-5b1cd7051958",
+    "winnerCanonical": "griglia-elettricista-tutti-bkw-uetendorf",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.0667,
+    "score": 0.1111,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -21942,12 +21969,12 @@
     "canton": "BE"
   },
   "BE::it::schreiner-m-w-bern-be-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-c5f5d2400b5a",
-    "winnerCanonical": "carpenter-m-f-yellowshark-ag-bern-be",
+    "winnerJobIdentifier": "yellowshark-4caf0777da16",
+    "winnerCanonical": "carpenter-m-f-yellowshark-ag-bern",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.4,
-    "candidatesCount": 2,
+    "score": 0.3,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::it::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
@@ -23912,6 +23939,15 @@
     "candidatesCount": 2,
     "canton": "FR"
   },
+  "FR::de::case-manager-elsa-group-estavayer-le-lac": {
+    "winnerJobIdentifier": "company-hd4vff",
+    "winnerCanonical": "case-manager-elsa-group-estavayer-le-lac-hd4vff",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
+    "candidatesCount": 2,
+    "canton": "FR"
+  },
   "FR::de::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
     "winnerJobIdentifier": "bms-building-19b0ec709c30",
     "winnerCanonical": "fahrergewicht-schwerer-kran-100-m-w-d-bms-building-materials-bulle",
@@ -24135,6 +24171,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.3333,
     "candidatesCount": 1,
+    "canton": "FR"
+  },
+  "FR::en::case-manager-elsa-group-estavayer-le-lac": {
+    "winnerJobIdentifier": "company-2quc9x",
+    "winnerCanonical": "case-manager-elsa-group-estavayer-le-lac-2quc9x",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
+    "candidatesCount": 2,
     "canton": "FR"
   },
   "FR::en::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
@@ -24378,6 +24423,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.2857,
     "candidatesCount": 1,
+    "canton": "FR"
+  },
+  "FR::fr::case-manager-elsa-group-estavayer-le-lac": {
+    "winnerJobIdentifier": "company-2quc9x",
+    "winnerCanonical": "case-manager-elsa-group-estavayer-le-lac-2quc9x",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
+    "candidatesCount": 2,
     "canton": "FR"
   },
   "FR::fr::collaborateur-trice-scientifique-etat-de-fribourg-ch": {
@@ -24630,6 +24684,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.2857,
     "candidatesCount": 1,
+    "canton": "FR"
+  },
+  "FR::it::case-manager-elsa-group-estavayer-le-lac": {
+    "winnerJobIdentifier": "company-hd4vff",
+    "winnerCanonical": "case-manager-elsa-group-estavayer-le-lac-hd4vff",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
+    "candidatesCount": 2,
     "canton": "FR"
   },
   "FR::it::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
@@ -27305,6 +27368,15 @@
     "candidatesCount": 2,
     "canton": "GR"
   },
+  "GR::en::ladenleitung-m-w-d-volg-detailhandels-ag-flims-waldhaus": {
+    "winnerJobIdentifier": "seco-jobroom-b82f0d57-723a-456a-887b-295790f22fbe",
+    "winnerCanonical": "ladenleitung-w-m-d-volg-detailhandels-ag-flims-waldhaus-b82f0d57",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.9,
+    "candidatesCount": 2,
+    "canton": "GR"
+  },
   "GR::en::lehrperson-groupfitness-im-stundenlohn-genossenschaft-migros-ostschweiz-bellinzona": {
     "winnerJobIdentifier": "company-5j5mpd",
     "winnerCanonical": "teacher-pilates-reformer-on-an-hourly-wage-genossenschaft-migros-ostschweiz-chur",
@@ -28031,6 +28103,15 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.3846,
+    "candidatesCount": 2,
+    "canton": "GR"
+  },
+  "GR::fr::ladenleitung-m-w-d-volg-detailhandels-ag-flims-waldhaus": {
+    "winnerJobIdentifier": "seco-jobroom-b82f0d57-723a-456a-887b-295790f22fbe",
+    "winnerCanonical": "ladenleitung-w-m-d-volg-detailhandels-ag-flims-waldhaus-b82f0d57",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.9,
     "candidatesCount": 2,
     "canton": "GR"
   },
@@ -30185,6 +30266,15 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::de::annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2308,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::de::automatiker-in-mit-sps-kenntnissen-fur-industrielle-instandhaltung-hochdorf-luzern": {
     "winnerJobIdentifier": "fachkraft-6954531d8150",
     "winnerCanonical": "automatiker-in-mit-sps-kenntnissen-fur-industrielle-instandhaltung-fachkraft-ch-gmbh-hochdorf",
@@ -31580,6 +31670,15 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
+  "LU::en::annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "job-posting-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-yourself-flexible-working",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2333,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::en::apprenticeship-gardener-eba-schweizer-paraplegiker-zentrum-spz-nottwil": {
     "winnerJobIdentifier": "paraplegie-9e4f3a3c0386",
     "winnerCanonical": "teaching-assistant-in-health-and-social-eba-schweizer-paraplegiker-zentrum-spz-nottwil",
@@ -32040,12 +32139,12 @@
     "canton": "LU"
   },
   "LU::en::fassadenmonteur-m-w-luzern-lu-yellowshark-ch": {
-    "winnerJobIdentifier": "yellowshark-0aa62a4c02b0",
-    "winnerCanonical": "facade-installer-m-f-yellowshark-ag-luzern",
+    "winnerJobIdentifier": "yellowshark-d7a7f8955f08",
+    "winnerCanonical": "facade-fitter-m-f-yellowshark-ag-luzern",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2727,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "LU"
   },
   "LU::en::filialleiter-in-in-ausbildung-denner": {
@@ -32957,6 +33056,15 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::en::stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "job-posting-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-yourself-flexible-working",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.24,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::en::stv-teamleiter-in-betreuung-und-pflege-viva-luzern-luzern": {
     "winnerJobIdentifier": "viva-luzern-44758d48ba7e",
     "winnerCanonical": "deputy-team-leader-care-and-nursing-viva-luzern-luzern",
@@ -33657,6 +33765,15 @@
     "lastSeenAt": "2026-12-30T00:00:00.000Z",
     "score": 0,
     "candidatesCount": 1,
+    "canton": "LU"
+  },
+  "LU::fr::annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "offre-d-emploi-physiotherapeute-mobile-50-100-choisissez-vous-meme-la-region-souhaitee-dans-ag-zh-zg-lu-horaires",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2667,
+    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::fr::assistenzarzt-m-w-d-80-100-lups-luzern": {
@@ -35027,6 +35144,15 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::fr::stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "offre-d-emploi-physiotherapeute-mobile-50-100-choisissez-vous-meme-la-region-souhaitee-dans-ag-zh-zg-lu-horaires",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2308,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::fr::stv-teamleiter-in-betreuung-und-pflege-viva-luzern-luzern": {
     "winnerJobIdentifier": "viva-luzern-44758d48ba7e",
     "winnerCanonical": "chef-d-equipe-stv-en-soins-et-soins-viva-luzern-luzern",
@@ -35790,6 +35916,15 @@
     "lastSeenAt": "2026-12-03T00:00:00.000Z",
     "score": 0.5455,
     "candidatesCount": 1,
+    "canton": "LU"
+  },
+  "LU::it::annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di-lavoro-3caf37e8d8",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.95,
+    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::it::apprendistato-gartner-in-afp-schweizer-paraplegiker-gruppe-nottwil": {
@@ -38600,6 +38735,15 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
+  "LU::it::stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst": {
+    "winnerJobIdentifier": "physioswiss-55668e7ce775",
+    "winnerCanonical": "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di-lavoro-3caf37e8d8",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2222,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::it::stellvertretender-filialleiter-m-w-d-rituals-cosmetics-ch": {
     "winnerJobIdentifier": "rituals-cosmetics-b30ed11b92f4",
     "winnerCanonical": "direttore-aggiunto-m-f-d-rituals-cosmetics-switzerland-luzern",
@@ -39761,6 +39905,15 @@
     "candidatesCount": 2,
     "canton": "NE"
   },
+  "NE::de::chef-de-projets-richemont-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "projektleiter-valfleurier-buttes",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.1429,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::de::data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de-fon-2": {
     "winnerJobIdentifier": "reboot-monkey-b1af17f5414a",
     "winnerCanonical": "data-center-techniker-schweiz-la-chaux-de-fonds-vor-ort-reboot-monkey-la-chaux-de-fonds",
@@ -39779,6 +39932,15 @@
     "candidatesCount": 2,
     "canton": "NE"
   },
+  "NE::de::leader-del-progetto-valfleurier-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "projektleiter-valfleurier-buttes",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3333,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::de::menuisier-poseur-h-f-2000-neuchatel-h2r-ch-ch": {
     "winnerJobIdentifier": "h2r-ch-864452b31415",
     "winnerCanonical": "installation-schreiner-m-w-h2r-sa-neuchatel",
@@ -39786,6 +39948,24 @@
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.1538,
     "candidatesCount": 1,
+    "canton": "NE"
+  },
+  "NE::de::procedure-di-formazione-procadrans-la-chaux-de-fonds": {
+    "winnerJobIdentifier": "richemont-2bf146bf73c5",
+    "winnerCanonical": "trainee-progress-verfahren-procadrans-la-chaux-de-fonds",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.4545,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
+  "NE::de::stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds": {
+    "winnerJobIdentifier": "richemont-2bf146bf73c5",
+    "winnerCanonical": "trainee-progress-verfahren-procadrans-la-chaux-de-fonds",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3333,
+    "candidatesCount": 2,
     "canton": "NE"
   },
   "NE::de::technicien-data-center-suisse-la-chaux-de-fonds-presentiel-reboot-monkey-la-chaux-de-fonds": {
@@ -39824,6 +40004,15 @@
     "candidatesCount": 2,
     "canton": "NE"
   },
+  "NE::en::chef-de-projets-richemont-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "project-leader-valfleurier-buttes",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.125,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::en::data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de": {
     "winnerJobIdentifier": "reboot-monkey-070d21652e0f",
     "winnerCanonical": "data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de-fon",
@@ -39851,6 +40040,15 @@
     "candidatesCount": 2,
     "canton": "NE"
   },
+  "NE::en::leader-del-progetto-valfleurier-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "project-leader-valfleurier-buttes",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::en::manor-pain-patisserie-marin-epagnier": {
     "winnerJobIdentifier": "manor-a6dec7a5e129",
     "winnerCanonical": "bread-pastries-manor-ag-marin-epagnier",
@@ -39867,6 +40065,15 @@
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.25,
     "candidatesCount": 1,
+    "canton": "NE"
+  },
+  "NE::en::procedure-di-formazione-procadrans-la-chaux-de-fonds": {
+    "winnerJobIdentifier": "richemont-6aadf6cb35a4",
+    "winnerCanonical": "trainee-progress-procedures-procadrans-la-chaux-de-fonds",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.4545,
+    "candidatesCount": 2,
     "canton": "NE"
   },
   "NE::en::technicien-data-center-suisse-la-chaux-de-fonds-presentiel-reboot-monkey-la-chaux-de-fonds": {
@@ -39905,6 +40112,15 @@
     "candidatesCount": 2,
     "canton": "NE"
   },
+  "NE::fr::chef-de-projets-richemont-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "chef-de-projets-valfleurier-buttes",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.6667,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::fr::data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de-fon-2": {
     "winnerJobIdentifier": "reboot-monkey-b1af17f5414a",
     "winnerCanonical": "technicien-data-center-suisse-la-chaux-de-fonds-sur-site-reboot-monkey-la-chaux-de-fonds",
@@ -39923,6 +40139,15 @@
     "candidatesCount": 2,
     "canton": "NE"
   },
+  "NE::fr::leader-del-progetto-valfleurier-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "chef-de-projets-valfleurier-buttes",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::fr::manor-pain-patisserie-marin-epagnier": {
     "winnerJobIdentifier": "manor-a6dec7a5e129",
     "winnerCanonical": "douleur-patisserie-manor-ag-marin-epagnier",
@@ -39930,6 +40155,15 @@
     "lastSeenAt": "2026-12-08T00:00:00.000Z",
     "score": 0.5714,
     "candidatesCount": 1,
+    "canton": "NE"
+  },
+  "NE::fr::procedure-di-formazione-procadrans-la-chaux-de-fonds": {
+    "winnerJobIdentifier": "richemont-2bf146bf73c5",
+    "winnerCanonical": "stade-demarches-de-progres-procadrans-la-chaux-de-fonds",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.4545,
+    "candidatesCount": 2,
     "canton": "NE"
   },
   "NE::fr::technicien-data-center-suisse-la-chaux-de-fonds-presentiel-reboot-monkey-la-chaux-de-fonds": {
@@ -40010,6 +40244,15 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
+  "NE::it::chef-de-projets-richemont-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "leader-del-progetto-valfleurier-buttes-da1997d9fc",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.1,
     "candidatesCount": 2,
     "canton": "NE"
   },
@@ -40094,6 +40337,15 @@
     "candidatesCount": 1,
     "canton": "NE"
   },
+  "NE::it::leader-del-progetto-valfleurier-buttes": {
+    "winnerJobIdentifier": "richemont-811f8f4d25c1",
+    "winnerCanonical": "leader-del-progetto-valfleurier-buttes-da1997d9fc",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.8333,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::it::manor-pain-patisserie-marin-epagnier": {
     "winnerJobIdentifier": "manor-a6dec7a5e129",
     "winnerCanonical": "dolore-patisserie-manor-ag-marin-epagnier-d5a579",
@@ -40127,6 +40379,24 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.8571,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
+  "NE::it::procedure-di-formazione-procadrans-la-chaux-de-fonds": {
+    "winnerJobIdentifier": "richemont-2bf146bf73c5",
+    "winnerCanonical": "procedure-di-formazione-procadrans-la-chaux-de-fonds-90339ccfcb",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.8889,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
+  "NE::it::stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds": {
+    "winnerJobIdentifier": "richemont-2bf146bf73c5",
+    "winnerCanonical": "procedure-di-formazione-procadrans-la-chaux-de-fonds-90339ccfcb",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3077,
     "candidatesCount": 2,
     "canton": "NE"
   },
@@ -42740,6 +43010,15 @@
     "candidatesCount": 1,
     "canton": "SG"
   },
+  "SG::en::polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch": {
+    "winnerJobIdentifier": "sta-b77aa3232dc3",
+    "winnerCanonical": "polymechanic-cnc-manufacturing-for-individual-parts-and-prototypes-sta-personal-ag-wil-sg-st-gallen",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2609,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
   "SG::en::polymechaniker-in-cnc-fertigung-mit-fanuc-und-heidenhain-steuerungen-rapperswil-jona-st": {
     "winnerJobIdentifier": "sta-54d8185af0ea",
     "winnerCanonical": "polymechanic-cnc-production-with-fanuc-and-heidenhain-controls-sta-personal-ag-rapperswil-jona-st-gallen",
@@ -43052,6 +43331,15 @@
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2778,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
+  "SG::en::zimmermann-m-w-st-gallen-sg-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-8e695e868f1b",
+    "winnerCanonical": "zimmermann-m-w-yellowshark-ag-st-gallen",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.6667,
     "candidatesCount": 2,
     "canton": "SG"
   },
@@ -43721,6 +44009,15 @@
     "candidatesCount": 1,
     "canton": "SG"
   },
+  "SG::fr::polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch": {
+    "winnerJobIdentifier": "sta-b77aa3232dc3",
+    "winnerCanonical": "polymecanicien-ne-usinage-cnc-pour-pieces-unitaires-et-prototypes-sta-personal-ag-wil-sg-st-gallen",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
   "SG::fr::polymechaniker-in-cnc-fertigung-mit-fanuc-und-heidenhain-steuerungen-rapperswil-jona-st": {
     "winnerJobIdentifier": "sta-54d8185af0ea",
     "winnerCanonical": "polymecanique-production-cnc-avec-controles-fanuc-et-heidenhain-sta-personal-ag-rapperswil-jona-st-gallen",
@@ -44060,6 +44357,15 @@
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2105,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
+  "SG::fr::zimmermann-m-w-st-gallen-sg-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-8e695e868f1b",
+    "winnerCanonical": "zimmermann-m-w-yellowshark-ag-st-gallen",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.6667,
     "candidatesCount": 2,
     "canton": "SG"
   },
@@ -45935,6 +46241,15 @@
     "candidatesCount": 1,
     "canton": "SG"
   },
+  "SG::it::polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch": {
+    "winnerJobIdentifier": "sta-b77aa3232dc3",
+    "winnerCanonical": "polimeccanico-a-lavorazione-cnc-di-pezzi-singoli-e-prototipi-sta-personal-ag-wil-sg-st-gallen",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
   "SG::it::polymechaniker-in-cnc-fertigung-mit-cam-programmierung-wil-sg-st-gallen-fachkraft-ch": {
     "winnerJobIdentifier": "fachkraft-263e40e6dd66",
     "winnerCanonical": "polimeccanico-a-produzione-cnc-con-programmazione-cam-fachkraft-ch-gmbh-wil-sg-st-gallen",
@@ -46742,6 +47057,15 @@
     "decidedAt": "2026-10-07T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2778,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
+  "SG::it::zimmermann-m-w-st-gallen-sg-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-8e695e868f1b",
+    "winnerCanonical": "zimmermann-m-w-yellowshark-ag-st-gallen",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.6667,
     "candidatesCount": 2,
     "canton": "SG"
   },
@@ -52029,11 +52353,11 @@
     "canton": "SZ"
   },
   "SZ::en::pflegehelfer-in-altendorf-coople-com-ch": {
-    "winnerJobIdentifier": "coople-com-f16eab88279e",
-    "winnerCanonical": "nursing-assistant-coople-ag-altendorf",
+    "winnerJobIdentifier": "coople-com-67769add5823",
+    "winnerCanonical": "nursing-assistant-coople-ag-altendorf-1f2ffa",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.2222,
+    "score": 0.2,
     "candidatesCount": 1,
     "canton": "SZ"
   },
@@ -52263,8 +52587,8 @@
     "canton": "SZ"
   },
   "SZ::fr::pflegehelfer-in-altendorf-coople-com-ch": {
-    "winnerJobIdentifier": "coople-com-f16eab88279e",
-    "winnerCanonical": "aide-soignant-e-coople-ag-altendorf-c585e4",
+    "winnerJobIdentifier": "coople-com-67769add5823",
+    "winnerCanonical": "aide-soignant-e-coople-ag-altendorf-q5x727",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.1818,
@@ -52605,12 +52929,12 @@
     "canton": "SZ"
   },
   "SZ::it::pflegehelfer-in-altendorf-coople-com-ch": {
-    "winnerJobIdentifier": "coople-com-f16eab88279e",
-    "winnerCanonical": "assistente-di-cura-coople-ag-altendorf",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "coople-com-67769add5823",
+    "winnerCanonical": "assistente-di-cura-coople-ag-altendorf-1f2ffa",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.2,
-    "candidatesCount": 2,
+    "score": 0.1818,
+    "candidatesCount": 1,
     "canton": "SZ"
   },
   "SZ::it::polymechaniker-in-als-servicetechniker-fur-press-maschinen-kussnacht-am-rigi-schwyz": {
@@ -53186,6 +53510,15 @@
     "decidedAt": "2026-07-24T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.0667,
+    "candidatesCount": 2,
+    "canton": "TG"
+  },
+  "TG::de::mitarbeiter-in-gastronomie-office-coop-ristorante-rickenbach": {
+    "winnerJobIdentifier": "company-pyru7l",
+    "winnerCanonical": "mitarbeiter-in-gastronomie-office-coop-genossenschaft-rickenbach",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.75,
     "candidatesCount": 2,
     "canton": "TG"
   },
@@ -53873,6 +54206,15 @@
     "candidatesCount": 1,
     "canton": "TG"
   },
+  "TG::en::mitarbeiter-in-gastronomie-office-coop-ristorante-rickenbach": {
+    "winnerJobIdentifier": "company-7zhych",
+    "winnerCanonical": "associate-gastronomie-office-coop-ristorante-rickenbach-7zhych",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.5556,
+    "candidatesCount": 2,
+    "canton": "TG"
+  },
   "TG::en::mitarbeiter-verkauf-m-w-d-aldi-suisse": {
     "winnerJobIdentifier": "aldi-suisse-04679004cdea",
     "winnerCanonical": "sales-associate-m-w-d-aldi-suisse-frauenfeld",
@@ -54555,6 +54897,15 @@
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.4,
     "candidatesCount": 1,
+    "canton": "TG"
+  },
+  "TG::fr::mitarbeiter-in-gastronomie-office-coop-ristorante-rickenbach": {
+    "winnerJobIdentifier": "company-7zhych",
+    "winnerCanonical": "collaborateur-trice-gastronomie-office-coop-ristorante-rickenbach-7zhych",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
     "canton": "TG"
   },
   "TG::fr::mitarbeiter-verkauf-m-w-d-aldi-suisse": {
@@ -55653,6 +56004,15 @@
     "lastSeenAt": "2026-12-03T00:00:00.000Z",
     "score": 0.1429,
     "candidatesCount": 1,
+    "canton": "TG"
+  },
+  "TG::it::mitarbeiter-in-gastronomie-office-coop-ristorante-rickenbach": {
+    "winnerJobIdentifier": "company-pyru7l",
+    "winnerCanonical": "collaboratore-trice-gastronomie-office-coop-ristorante-rickenbach-pyru7l",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
     "canton": "TG"
   },
   "TG::it::mitarbeiter-in-patientenservice-stgag-ch": {
@@ -61569,11 +61929,11 @@
     "canton": "VD"
   },
   "VD::it::gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne": {
-    "winnerJobIdentifier": "etat-de-vaud-6236",
-    "winnerCanonical": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-    "decidedAt": "2026-12-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.75,
+    "winnerJobIdentifier": "seco-jobroom-601ce08d-bfd3-4432-ae00-70495009263e",
+    "winnerCanonical": "gestore-di-pratiche-specialistiche-ambito-giudiziario-etat-de-vaud-lausanne-601ce08d",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.25,
     "candidatesCount": 1,
     "canton": "VD"
   },
@@ -61740,11 +62100,11 @@
     "canton": "VD"
   },
   "VD::it::infirmiere-infirmier-responsable-d-unite-de-soins-irus-a-100-tertianum-montreux": {
-    "winnerJobIdentifier": "tertianum-cc8c2ab75c14",
-    "winnerCanonical": "100-infermiera-irus-tertianum-montreux",
+    "winnerJobIdentifier": "tertianum-0bc2cec77ec0",
+    "winnerCanonical": "100-infermiera-responsabile-dell-unita-di-cura-irus-tertianum-montreux",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.3077,
+    "score": 0.2222,
     "candidatesCount": 1,
     "canton": "VD"
   },
@@ -61818,6 +62178,15 @@
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2727,
     "candidatesCount": 1,
+    "canton": "VD"
+  },
+  "VD::it::manor-patissier-ere-manora-80-vevey": {
+    "winnerJobIdentifier": "manor-2f835f2e3158",
+    "winnerCanonical": "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.75,
+    "candidatesCount": 2,
     "canton": "VD"
   },
   "VD::it::meccanico-a-aeronautico-a-swiss-armed-forces-vtg-payerne": {
@@ -63584,6 +63953,15 @@
     "candidatesCount": 1,
     "canton": "ZG"
   },
+  "ZG::de::detailhandelsfachfrau-mann-assistent-in-coop-city-zug": {
+    "winnerJobIdentifier": "company-5su113",
+    "winnerCanonical": "detailhandelsfachfrau-mann-assistent-in-coop-city-zug-5su113",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
+    "candidatesCount": 2,
+    "canton": "ZG"
+  },
   "ZG::de::giardini-nuovi-m-f-yellowshark-ag-zug-zg": {
     "winnerJobIdentifier": "yellowshark-a2c97766ef1d",
     "winnerCanonical": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
@@ -63707,6 +64085,15 @@
     "decidedAt": "2026-11-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.8,
+    "candidatesCount": 2,
+    "canton": "ZG"
+  },
+  "ZG::en::detailhandelsfachfrau-mann-assistent-in-coop-city-zug": {
+    "winnerJobIdentifier": "company-5su113",
+    "winnerCanonical": "detailhandelsfachfrau-mann-assistent-in-coop-city-zug-5su113",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
     "candidatesCount": 2,
     "canton": "ZG"
   },
@@ -63950,6 +64337,15 @@
     "decidedAt": "2026-12-09T00:00:00.000Z",
     "lastSeenAt": "2026-12-25T00:00:00.000Z",
     "score": 0.1538,
+    "candidatesCount": 2,
+    "canton": "ZG"
+  },
+  "ZG::fr::detailhandelsfachfrau-mann-assistent-in-coop-city-zug": {
+    "winnerJobIdentifier": "company-5su113",
+    "winnerCanonical": "detailhandelsfachfrau-mann-assistent-in-coop-city-zug-5su113",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.875,
     "candidatesCount": 2,
     "canton": "ZG"
   },
@@ -64277,6 +64673,15 @@
     "candidatesCount": 1,
     "canton": "ZG"
   },
+  "ZG::it::detailhandelsfachfrau-mann-assistent-in-coop-city-zug": {
+    "winnerJobIdentifier": "company-5su113",
+    "winnerCanonical": "specialista-di-commercio-dettagliato-assistente-coop-city-zug-738f27a651",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2308,
+    "candidatesCount": 2,
+    "canton": "ZG"
+  },
   "ZG::it::detailhandelsfachfrau-mann-assistent-in-coop-city-zug-2": {
     "winnerJobIdentifier": "company-5su113",
     "winnerCanonical": "specialista-di-commercio-dettagliato-assistente-coop-city-zug",
@@ -64428,6 +64833,15 @@
     "lastSeenAt": "2026-12-15T00:00:00.000Z",
     "score": 0.2,
     "candidatesCount": 1,
+    "canton": "ZG"
+  },
+  "ZG::it::specialista-di-commercio-dettagliato-assistente-coop-city-zug": {
+    "winnerJobIdentifier": "company-5su113",
+    "winnerCanonical": "specialista-di-commercio-dettagliato-assistente-coop-city-zug-738f27a651",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.8889,
+    "candidatesCount": 2,
     "canton": "ZG"
   },
   "ZG::it::stellvertretender-filialleiter-m-w-d-aldi-suisse": {
@@ -66924,12 +67338,12 @@
     "canton": "ZH"
   },
   "ZH::de::roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich": {
-    "winnerJobIdentifier": "yellowshark-c9ca70854338",
-    "winnerCanonical": "dachdecker-flach-steildach-m-w-d-yellowshark-ag-zurich",
+    "winnerJobIdentifier": "yellowshark-99f508d7caec",
+    "winnerCanonical": "dachdecker-flach-steildach-m-w-zurich-zh-yellowshark-ch",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.2857,
-    "candidatesCount": 2,
+    "score": 0.2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::de::sales-associate-m-w-d-aldi-suisse-aadorf": {
@@ -67616,6 +68030,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::de::verkaufer-in-frischprodukte-coop-zurich-2": {
+    "winnerJobIdentifier": "company-ae9kcb",
+    "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-zurich-ae9kcb",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.625,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::de::verkaufer-in-frischprodukte-coop-zurich-8j3o1g": {
     "winnerJobIdentifier": "company-2p5fl5",
     "winnerCanonical": "verkaufer-in-frischprodukte-coop-genossenschaft-zurich",
@@ -67730,6 +68153,15 @@
     "decidedAt": "2026-12-29T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.8571,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::de::verkaufsberater-in-kosmetik-coop-genossenschaft-zurich": {
+    "winnerJobIdentifier": "company-2x2fvz",
+    "winnerCanonical": "verkaufsberater-in-kosmetik-coop-city-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.7143,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -68486,6 +68918,15 @@
     "decidedAt": "2026-10-26T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2941,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::en::automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch": {
+    "winnerJobIdentifier": "sta-e7f4ecd7dc58",
+    "winnerCanonical": "automation-technician-for-robotics-projects-sta-personal-ag-bulach-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -69645,7 +70086,7 @@
     "winnerJobIdentifier": "galenica-140c46587273",
     "winnerCanonical": "galenica-amavita-fachmann-frau-apotheke-efz-alt-pharma-assistent-in-efz-dietikon",
     "decidedAt": "2026-07-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-28T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.8333,
     "candidatesCount": 4,
     "canton": "ZH"
@@ -70178,6 +70619,15 @@
     "decidedAt": "2026-10-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.3571,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::en::luftungsmonteur-m-w-zurich-zh-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-cdb785428bbb",
+    "winnerCanonical": "luftungsmonteur-m-w-yellowshark-ag-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.625,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -70857,12 +71307,12 @@
     "canton": "ZH"
   },
   "ZH::en::oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich": {
-    "winnerJobIdentifier": "kispi-zurich-865652a694ba",
-    "winnerCanonical": "senior-physician-80-100-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "kispi-zurich-f1656769d872",
+    "winnerCanonical": "senior-physician-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.4286,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::en::oberarztin-oberarzt-puk-zuerich-zurich": {
@@ -72035,6 +72485,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::en::verkaufer-in-frischprodukte-coop-zurich-2": {
+    "winnerJobIdentifier": "company-yopn4g",
+    "winnerCanonical": "seller-fresh-products-coop-zurich-yopn4g",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::en::verkaufer-in-frischprodukte-coop-zurich-8j3o1g": {
     "winnerJobIdentifier": "company-2p5fl5",
     "winnerCanonical": "seller-fresh-products-coop-genossenschaft-zurich-0e5b56",
@@ -72980,6 +73439,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::fr::automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch": {
+    "winnerJobIdentifier": "sta-e7f4ecd7dc58",
+    "winnerCanonical": "automaticien-ne-pour-projets-de-robotique-sta-personal-ag-bulach-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.1875,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::fr::automatiker-in-fur-weltweite-maschinenmontage-mit-entwicklungsperspektive-zurich-zurich": {
     "winnerJobIdentifier": "sta-67c045acab7c",
     "winnerCanonical": "automaticien-ne-pour-le-montage-de-machines-a-l-echelle-mondiale-avec-une-perspective-d-evolution-sta-personal-ag-zurich",
@@ -73917,12 +74385,12 @@
     "canton": "ZH"
   },
   "ZH::fr::facharzt-facharztin-allgemeine-innere-medizin-fur-heimarzt-einsatze-20-80-flexibel": {
-    "winnerJobIdentifier": "medimeo-79eefc5ed915",
-    "winnerCanonical": "specialiste-specialiste-medecine-interne-generale-pour-les-taches-de-medecin-a-domicile-20-80-travailler-avec-wlqlac",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-de481e74c78a",
+    "winnerCanonical": "specialiste-specialiste-medecine-interne-generale-pour-les-taches-de-medecin-a-domicile-20-80-travailler-avec-souplesse",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.08,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::fr::facharztin-facharzt-psychiatrie-e-psychotherapie-bis-50-teilzeit-im-kanton-schaffhausen-medimeo-ag-winterthur": {
@@ -74672,6 +75140,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::fr::luftungsmonteur-m-w-zurich-zh-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-cdb785428bbb",
+    "winnerCanonical": "luftungsmonteur-m-w-yellowshark-ag-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.625,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::fr::manager-deals-tax-mergers-and-acquisitions-pwc-zurich": {
     "winnerJobIdentifier": "pwc-b3069d6d2adc",
     "winnerCanonical": "gestionnaire-taxe-des-transactions-fusions-et-acquisitions-pwc-switzerland-zurich",
@@ -75258,12 +75735,12 @@
     "canton": "ZH"
   },
   "ZH::fr::oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich": {
-    "winnerJobIdentifier": "kispi-zurich-865652a694ba",
-    "winnerCanonical": "medecin-principal-80-100-h-f-d-universitats-kinderspital-zurich-kispi-zurich",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "kispi-zurich-f1656769d872",
+    "winnerCanonical": "medecin-principal-h-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.3333,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::fr::oberarztin-oberarzt-puk-zuerich-zurich": {
@@ -75915,12 +76392,12 @@
     "canton": "ZH"
   },
   "ZH::fr::specialista-in-medicina-interna-generale-per-incarichi-medici-a-domicilio-20-80-lavoro-flessibile-medimeo-ag-zurich": {
-    "winnerJobIdentifier": "medimeo-79eefc5ed915",
-    "winnerCanonical": "specialiste-specialiste-medecine-interne-generale-pour-les-taches-de-medecin-a-domicile-20-80-travailler-avec-wlqlac",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-de481e74c78a",
+    "winnerCanonical": "specialiste-specialiste-medecine-interne-generale-pour-les-taches-de-medecin-a-domicile-20-80-travailler-avec-souplesse",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.1379,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::fr::stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst": {
@@ -76469,6 +76946,15 @@
     "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::fr::verkaufer-in-frischprodukte-coop-zurich-2": {
+    "winnerJobIdentifier": "company-ae9kcb",
+    "winnerCanonical": "vendeur-de-produits-frais-coop-genossenschaft-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.1818,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -77864,6 +78350,15 @@
     "decidedAt": "2026-10-26T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2778,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::it::automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch": {
+    "winnerJobIdentifier": "sta-e7f4ecd7dc58",
+    "winnerCanonical": "tecnico-a-di-automazione-per-progetti-di-robotica-sta-personal-ag-bulach-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.1765,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -80154,12 +80649,12 @@
     "canton": "ZH"
   },
   "ZH::it::facharzt-facharztin-allgemeine-innere-medizin-fur-heimarzt-einsatze-20-80-flexibel": {
-    "winnerJobIdentifier": "medimeo-79eefc5ed915",
-    "winnerCanonical": "specialista-in-medicina-interna-generale-per-incarichi-medici-a-domicilio-20-80-lavoro-flessibile-medimeo-ag-zurich-fda80e6be1",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-de481e74c78a",
+    "winnerCanonical": "specialista-in-medicina-interna-generale-per-incarichi-medici-a-domicilio-20-80-lavoro-flessibile-medimeo-ag-zurich-cf0ccf9cf0",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.0741,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::facharztin-facharzt-fur-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-40-100-clienia-ag": {
@@ -82098,11 +82593,11 @@
     "canton": "ZH"
   },
   "ZH::it::lernender-detailhandel-eba-oder-efz-lebensmittel-w-m-d-landi-weinland-genossenschaft-henggart": {
-    "winnerJobIdentifier": "volg-fenaco-a3c1428352bf",
-    "winnerCanonical": "apprendista-commercio-al-dettaglio-afp-o-cfc-alimentari-w-m-d-landi-weinland-genossenschaft-henggart-c715c1fa43",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
-    "lastSeenAt": "2026-12-30T00:00:00.000Z",
-    "score": 0.3182,
+    "winnerJobIdentifier": "volg-fenaco-2baf0705548c",
+    "winnerCanonical": "apprendista-commercio-al-dettaglio-afp-o-cfc-alimentari-m-w-d-landi-weinland-genossenschaft-henggart",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3333,
     "candidatesCount": 1,
     "canton": "ZH"
   },
@@ -82221,6 +82716,15 @@
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 1,
+    "canton": "ZH"
+  },
+  "ZH::it::luftungsmonteur-m-w-zurich-zh-yellowshark-ch": {
+    "winnerJobIdentifier": "yellowshark-cdb785428bbb",
+    "winnerCanonical": "luftungsmonteur-m-w-yellowshark-ag-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.625,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-winterthur": {
@@ -82413,12 +82917,12 @@
     "canton": "ZH"
   },
   "ZH::it::medico-di-base-60-100-tempo-per-i-pazienti-invece-di-lavoro-in-linea-di-montaggio-20-minuti-da-zurigo-medimeo-ag-zurich": {
-    "winnerJobIdentifier": "medimeo-b42014531aeb",
-    "winnerCanonical": "medico-di-base-60-100-tempo-per-i-pazienti-invece-di-lavoro-in-linea-di-montaggio-20-minuti-da-zurigo-medimeo-ag-zurich-3721e65464",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-bcebb1d2badd",
+    "winnerCanonical": "medico-di-base-60-100-tempo-per-i-pazienti-invece-di-lavoro-in-linea-di-montaggio-20-minuti-da-zurigo-medimeo-ag-zurich-7df23f5715",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.9545,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::medizinische-praxisassistenz-a-80-100-medbase-ch": {
@@ -82677,7 +83181,7 @@
     "winnerJobIdentifier": "company-40up5e",
     "winnerCanonical": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-zurich-ad59749128",
     "decidedAt": "2026-12-25T00:00:00.000Z",
-    "lastSeenAt": "2026-12-27T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.1538,
     "candidatesCount": 1,
     "canton": "ZH"
@@ -83259,12 +83763,12 @@
     "canton": "ZH"
   },
   "ZH::it::oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich": {
-    "winnerJobIdentifier": "kispi-zurich-865652a694ba",
-    "winnerCanonical": "medico-senior-80-100-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
-    "decidedAt": "2026-12-27T00:00:00.000Z",
+    "winnerJobIdentifier": "kispi-zurich-f1656769d872",
+    "winnerCanonical": "medico-senior-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.4286,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::oberarztin-oberarzt-medizinische-onkologie-80-100-gestalten-sie-con-uns-la-onkologie-von-morgen-gzo-spital-wetzikon": {
@@ -84285,12 +84789,12 @@
     "canton": "ZH"
   },
   "ZH::it::roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich": {
-    "winnerJobIdentifier": "yellowshark-c9ca70854338",
-    "winnerCanonical": "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-9fbb151810",
+    "winnerJobIdentifier": "yellowshark-99f508d7caec",
+    "winnerCanonical": "dachdecker-flach-steildach-m-w-yellowshark-ag-zurich-06804f0562",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.9,
-    "candidatesCount": 2,
+    "score": 0.2857,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::sachbearbeiter-in-rechnungswesen-m-w-d-50-100-clienia-ag-zurich": {
@@ -84852,12 +85356,12 @@
     "canton": "ZH"
   },
   "ZH::it::specialista-in-medicina-interna-generale-per-incarichi-medici-a-domicilio-20-80-lavoro-flessibile-medimeo-ag-zurich": {
-    "winnerJobIdentifier": "medimeo-79eefc5ed915",
-    "winnerCanonical": "specialista-in-medicina-interna-generale-per-incarichi-medici-a-domicilio-20-80-lavoro-flessibile-medimeo-ag-zurich-fda80e6be1",
-    "decidedAt": "2026-12-30T00:00:00.000Z",
+    "winnerJobIdentifier": "medimeo-de481e74c78a",
+    "winnerCanonical": "specialista-in-medicina-interna-generale-per-incarichi-medici-a-domicilio-20-80-lavoro-flessibile-medimeo-ag-zurich-cf0ccf9cf0",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.9444,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::specialista-inquisitivo-esperto-salute-spitex-gesundheitsnetz-kusnacht-ag-kusnacht": {
