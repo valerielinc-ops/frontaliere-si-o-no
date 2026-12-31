@@ -331,6 +331,12 @@ describe('eventDetailLd: the dates an event page marks up', () => {
       expect(schema.url).toBe(url);
       expect(validateEventStructuredData(schema, url)).toEqual([]);
     }
+    // What is the same on every date and is not an Event field of Google's is stated once.
+    expect(list[0].sameAs).toEqual([EVENT.url]);
+    expect(list.slice(1).some((schema) => 'sameAs' in schema || 'geo' in schema.location)).toBe(false);
+    expect(new Set(list.map((schema) => schema.location.address.addressLocality))).toEqual(new Set(['Lugano']));
+    expect(list[0].image).toMatchObject({ '@type': 'ImageObject', license: expect.stringMatching(/^https:/) });
+    expect(new Set(list.slice(1).map((schema) => schema.image))).toEqual(new Set([list[0].image.contentUrl]));
     // The only known time is the one of the first date.
     const upcoming = nodes({ recurring: true, startDate: day(7), endDate: day(21), endTime: '22:30', occurrenceDates: [day(7), day(21)] });
     expect(upcoming).toHaveLength(2);

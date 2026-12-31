@@ -2062,7 +2062,16 @@ export function eventDetailLd(
       canonicalUrl,
     ))
     .filter((schema): schema is Record<string, unknown> => schema !== null
-      && validateEventStructuredData(schema, canonicalUrl, { allowUnknownAddressCountry: true }).length === 0);
+      && validateEventStructuredData(schema, canonicalUrl, { allowUnknownAddressCountry: true }).length === 0)
+    .map((schema, index) => {
+      if (index === 0) return schema;
+      // Same place, source and picture on every date: the coordinates, the source
+      // link and the picture's licence are stated once, or the markup of ten dates
+      // would outweigh the text of the page.
+      const { sameAs: _sameAs, image, location, ...rest } = schema;
+      const { geo: _geo, ...place } = location as Record<string, unknown>;
+      return { ...rest, location: place, image: (image as ImageObjectLd | undefined)?.contentUrl ?? image };
+    });
 }
 
 /**
