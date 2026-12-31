@@ -1,7 +1,7 @@
 {
   "key": "heini-ch-heini-ch",
   "label": "Heini Conditorei AG",
-  "generatedAt": "2026-12-31T09:10:48.736Z",
+  "generatedAt": "2026-12-31T21:12:25.428Z",
   "total": 0,
   "discovered": 4,
   "parsed": 0,
@@ -12,7 +12,7 @@
       "https://www.yousty.ch/de-CH/lehrstellen/firmen/2237470-heini-conditorei-ag"
     ],
     "phase": "detail",
-    "pages": 8,
+    "pages": 7,
     "httpStatuses": [
       {
         "status": 200,
@@ -21,6 +21,10 @@
       {
         "status": 200,
         "url": "https://www.heini.ch/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.heini.ch/service/about/"
       },
       {
         "status": 200,
@@ -53,10 +57,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 7687,
-  "avgDurationMs": 7687,
+  "durationMs": 6338,
+  "avgDurationMs": 6338,
   "durationHistory": [
-    7687
+    6338
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -64,5 +68,5 @@
   "unchangedJobs": [],
   "earlyExit": false,
   "exitCode": 0,
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
