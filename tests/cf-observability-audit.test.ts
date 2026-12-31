@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { jobCanonV2ShardKey as workerJobCanonV2ShardKey } from '../infra/cloudflare-worker/locale-router.js';
 import {
   buildIssueBody,
-  buildBlockedUaFilters,
+  buildBlockedUaQueries,
   buildOriginFailureLogFilters,
   estimateMonthlyLogVolume,
   evaluateChecks,
@@ -33,6 +33,7 @@ const healthy = {
   max503PerBucket: 5,
   count404: 20_000,
   originFailureLogs: 10,
+  abrLevels: { count503: 1, originFailureLogs: 1, blockedRequests: 10, googlebot: 10 } as Record<string, number>,
   internalCrawlerRequests: 100_000,
   versionRequests: 10_000,
   blockedRequests: { Baiduspider: 0, CorsairBot: 0 },
@@ -239,39 +240,34 @@ describe('cf-observability-audit checks', () => {
       ...structuredOriginFailureLog,
       event: 'other_event',
     })).toBe(false);
+    // No free-text branch: it makes Cloudflare answer from one event in a thousand.
     expect(buildOriginFailureLogFilters()).toEqual([
-      {
-        kind: 'group',
-        filterCombination: 'or',
-        filters: [
-          { key: 'event', operation: 'eq', value: 'origin_failure', type: 'string' },
-          { key: '$metadata.message', operation: 'includes', value: '"event":"origin_failure"', type: 'string' },
-        ],
-      },
+      { key: '$metadata.level', operation: 'eq', value: 'error', type: 'string' },
+      { key: 'event', operation: 'eq', value: 'origin_failure', type: 'string' },
     ]);
   });
 
   it('keeps the leak query aligned with the WAF country scope for legacy Chrome', () => {
-    expect(buildBlockedUaFilters('Baiduspider')).toEqual([
+    const userAgentIncludes = (value: string) => ({
+      key: '$workers.event.request.headers.user-agent', operation: 'includes', value, type: 'string',
+    });
+    expect(buildBlockedUaQueries()).toEqual([
       {
-        key: '$workers.event.request.headers.user-agent',
-        operation: 'includes',
-        value: 'Baiduspider',
-        type: 'string',
-      },
-    ]);
-    expect(buildBlockedUaFilters('Chrome/99.0.4844.51')).toEqual([
-      {
-        key: '$workers.event.request.headers.user-agent',
-        operation: 'includes',
-        value: 'Chrome/99.0.4844.51',
-        type: 'string',
+        uas: ['Baiduspider', 'CorsairBot'],
+        filters: [
+          { kind: 'group', filterCombination: 'or', filters: [userAgentIncludes('Baiduspider'), userAgentIncludes('CorsairBot')] },
+        ],
       },
       {
-        key: '$workers.event.request.cf.country',
-        operation: 'eq',
-        value: 'CN',
-        type: 'string',
+        uas: ['Chrome/48.0.2564.116', 'Chrome/99.0.4844.51'],
+        filters: [
+          {
+            kind: 'group',
+            filterCombination: 'or',
+            filters: [userAgentIncludes('Chrome/48.0.2564.116'), userAgentIncludes('Chrome/99.0.4844.51')],
+          },
+          { key: '$workers.event.request.cf.country', operation: 'eq', value: 'CN', type: 'string' },
+        ],
       },
     ]);
   });
@@ -291,18 +287,48 @@ describe('cf-observability-audit checks', () => {
   });
 
   it.each([
-    ['5xx-burst', { max503PerBucket: 60 }],
-    ['origin-failure-cause', { count503: 10, originFailureLogs: 0 }],
+    ['5xx-burst', { max503PerBucket: 500 }],
+    ['origin-failure-cause', { count503: 50, originFailureLogs: 0 }],
     ['internal-crawler-share', { internalCrawlerRequests: 260_000 }],
     ['404-share', { count404: 60_000 }],
     ['version-files-share', { versionRequests: 40_000 }],
-    ['blocked-bot-leak', { blockedRequests: { Baiduspider: 101 } }],
+    ['blocked-bot-leak', { blockedRequests: { Baiduspider: 1_000 } }],
     ['unknown-bot-share', { topUserAgents: [{ ua: 'NewBot/1.0', count: 60_000 }] }],
     ['googlebot-301-share', { googlebot301: 31_000 }],
     ['log-privacy-settings', { redactQueryString: false }],
   ])('%s fails alone on its own signal', (id, change) => {
     const ids = failing({ ...healthy, ...change } as typeof healthy);
     expect(ids).toContain(id);
+  });
+
+  it('compares the counts as Cloudflare returns them, already scaled by the sampling interval', () => {
+    // Live week of 2026-12-31: 40 stored 503s at interval 10, returned as 400.
+    const week = { ...healthy, count503: 400, max503PerBucket: 400, originFailureLogs: 470, blockedRequests: { Baiduspider: 999 } };
+    expect(evaluateChecks(week, before).filter((check) => check.failed)).toEqual([]);
+    expect(evaluateChecks(week, before).find(({ id }) => id === '5xx-burst')?.value)
+      .toBe('400 503 in un bucket (totale 400)');
+  });
+
+  it.each([
+    ['5xx-burst', 'count503', { max503PerBucket: 10_000 }],
+    ['origin-failure-cause', 'originFailureLogs', { count503: 400, originFailureLogs: 0 }],
+    ['blocked-bot-leak', 'blockedRequests', { blockedRequests: { Baiduspider: 10_000 } }],
+    ['googlebot-301-share', 'googlebot', { googlebot301: 100_000 }],
+  ])('%s is not measured when its query was answered at a coarse resolution', (id, key, change) => {
+    for (const level of [1_000, Infinity]) {
+      const snapshot = { ...healthy, ...change, abrLevels: { ...healthy.abrLevels, [key]: level } };
+      expect(evaluateChecks(snapshot, before).find((check) => check.id === id)).toMatchObject({ unmeasured: true, failed: false });
+    }
+    expect(evaluateChecks({ ...healthy, ...change }, before).find((check) => check.id === id)?.failed).toBe(true);
+  });
+
+  it('needs full resolution to claim that no cause was logged, not to see one', () => {
+    const at = (originFailureLogs: number, level: number) => evaluateChecks({
+      ...healthy, count503: 400, originFailureLogs, abrLevels: { ...healthy.abrLevels, originFailureLogs: level },
+    }, before).find(({ id }) => id === 'origin-failure-cause');
+    expect(at(0, 10)).toMatchObject({ unmeasured: true, failed: false });
+    expect(at(0, 1)).toMatchObject({ unmeasured: false, failed: true });
+    expect(at(1_000, 1_000)).toMatchObject({ unmeasured: false, failed: false });
   });
 
   it('does not treat a welcomed crawler as unknown', () => {
@@ -481,6 +507,46 @@ describe('Workers Observability query transport', () => {
     expect(TELEMETRY_QUERY_BUDGET_MS).toBeLessThan(15 * 60 * 1000);
   });
 
+  it('reads the resolution of each query and sums the user-agent counts day by day', async () => {
+    const now = Date.parse('2026-12-10T12:00:00.000Z');
+    const base = snapshotDependencies({ success: true, result: { observability: {} } }, now);
+    const collect = (abrLevel: number | undefined) => collectSnapshot(now, {
+      ...base,
+      telemetryQuery: async (requestBody: { parameters: unknown; timeframe: { from: number; to: number } }) => {
+        const shape = JSON.stringify(requestBody.parameters);
+        const oneDay = requestBody.timeframe.to - requestBody.timeframe.from <= 864e5;
+        const statistics = { abr_level: abrLevel };
+        const rows = (...aggregates: object[]) => ({ statistics, calculations: [{ aggregates, series: [] }] });
+        if (shape.includes('Googlebot')) {
+          expect(oneDay).toBe(true);
+          return rows({ groupKey: '200', value: 900 }, { groupKey: '301', value: 100 });
+        }
+        if (shape.includes('Baiduspider')) {
+          expect(oneDay).toBe(true);
+          return rows({ groupKey: 'Mozilla/5.0 (compatible; Baiduspider/2.0)', value: 20 }, { groupKey: 'CorsairBot', value: 1 });
+        }
+        if (shape.includes('origin_failure')) return rows({ value: 470 });
+        return { ...rows({ value: 0, sampleInterval: 1 }), events: { events: [] } };
+      },
+    });
+
+    const snapshot = await collect(1);
+    // Seven days starting at noon touch eight UTC days.
+    expect(snapshot.googlebotTotal).toBe(8 * 1_000);
+    expect(snapshot.googlebot301).toBe(8 * 100);
+    expect(snapshot.blockedRequests).toMatchObject({ Baiduspider: 8 * 20, CorsairBot: 8, 'Chrome/99.0.4844.51': 0 });
+    expect(snapshot.originFailureLogs).toBe(470);
+    expect(snapshot.abrLevels).toEqual({ count503: 1, originFailureLogs: 1, blockedRequests: 1, googlebot: 1 });
+    expect(snapshot.jobCanonV1UnscannedDays).toEqual([]);
+
+    // Coarse or unreadable resolution: absence of v1 fallbacks is unproven too.
+    for (const level of [10, undefined]) {
+      const coarse = await collect(level);
+      expect(coarse.abrLevels.googlebot).toBe(level ?? Infinity);
+      expect(coarse.jobCanonV1UnscannedDays).toHaveLength(8);
+    }
+  });
+
   it('overrides an empty dataset list in the final request body', async () => {
     let sentBody: unknown;
     const result = await queryWorkersTelemetry(body(), {
@@ -494,7 +560,8 @@ describe('Workers Observability query transport', () => {
       },
     });
     if (!isDatasetRequestBody(sentBody)) throw new Error('Expected telemetry parameters with a dataset list');
-    expect(sentBody.parameters.datasets).toEqual(['workers']);
+    // `workers` answers 200 with zero events: the literal is the contract.
+    expect(sentBody.parameters.datasets).toEqual(['cloudflare-workers']);
     expect(result).toMatchObject({ statistics: { bytes_read: 123 } });
   });
 
