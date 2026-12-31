@@ -29,10 +29,11 @@ permissions:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    # Checkout (tetto 8) + ripristino (tetto 30) + issue (tetto 3), e 14 minuti
-    # per preparazione e confronto: la issue deve partire anche quando il
-    # ripristino arriva al suo tetto (#24237).
-    timeout-minutes: 55
+    # Ogni passo fino alla issue ha un tetto, e la loro somma sta qui dentro: la
+    # issue deve partire anche quando tutti gli altri arrivano al limite
+    # (#24237). Preparazione e confronto insieme: 101 s al massimo nelle ultime
+    # 50 esecuzioni.
+    timeout-minutes: 60
     # Non girare sui commit di revert del guard stesso (anti-ricorsione): il
     # revert restaura il file (cresce → nessuno shrink → no-op comunque), ma
     # saltarlo evita una run inutile.
@@ -77,11 +78,13 @@ jobs:
         timeout-minutes: 8
 
       - name: Setup Node
+        timeout-minutes: 3
         uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Prepare Firebase credentials for push auth
+        timeout-minutes: 1
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -93,10 +96,12 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load push credentials from Remote Config
+        timeout-minutes: 2
         run: node scripts/load-rc-env.mjs
 
       - name: Detect catastrophic truncation
         id: detect
+        timeout-minutes: 8
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
