@@ -29,7 +29,10 @@ permissions:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Checkout (tetto 8) + ripristino (tetto 22) + issue. I 40 tentativi di push
+    # del ripristino, con l'attesa crescente dello script, stanno in ~20 minuti:
+    # nei 15 di prima non ci stavano (#24237).
+    timeout-minutes: 35
     # Non girare sui commit di revert del guard stesso (anti-ricorsione): il
     # revert restaura il file (cresce → nessuno shrink → no-op comunque), ma
     # saltarlo evita una run inutile.
@@ -106,11 +109,13 @@ jobs:
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "Trovate $count violazioni."
 
-      - name: Auto-revert truncated files + open urgent issue
+      - name: Restore truncated files
+        id: restore
         if: steps.detect.outputs.count != '0'
+        # Un ripristino respinto fino all'ultimo tentativo, o fermato da questo
+        # tetto, lascia il file rotto: il passo dopo apre la issue lo stesso.
+        timeout-minutes: 22
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
           VIOLATIONS: ${{ steps.detect.outputs.violations }}
@@ -119,7 +124,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Ripristina ogni file troncato al contenuto PRE-push (ultimo buono).
+          # Ripristina ogni file troncato al suo ultimo contenuto buono.
           # Il helper aggiunge anche il gemello active/expired per ogni crawler
           # slice, così il restore normale e quello di retry usano la stessa
           # lista senza duplicare la logica nel workflow.
@@ -130,53 +135,40 @@ jobs:
           else
             git commit -m "fix(data-guard): auto-revert troncamento catastrofico dal push ${AFTER} [data-guard revert]"
             # If main advances while the guard is preparing the revert, the
-            # shared helper rebuilds the exact BEFORE blobs on the new tip
+            # shared helper rebuilds the exact good blobs on the new tip
             # instead of resetting the revert away and reporting a green run.
             bash scripts/lib/git-push-with-retry.sh \
-              --max-attempts 5 \
               --regenerate-cmd 'node scripts/ci/restore-data-integrity-files.mjs'
           fi
 
-          # Issue urgente DEDUPLICATA (titolo stabile + idempotenza per-commit).
-          culprit=$(git show -s --format='%an' "$AFTER" 2>/dev/null || echo "unknown")
-          culprit_msg=$(git show -s --format='%s' "$AFTER" 2>/dev/null || echo "?")
-          run_url="${GITHUB_SERVER_URL}/${GH_REPO}/actions/runs/${GITHUB_RUN_ID}"
-          rows=$(node -e "JSON.parse(process.argv[1]).forEach(x=>console.log('- \`'+x.file+'\`: '+x.prevBytes+' B -> '+x.newBytes+' B (-'+x.shrinkPct+'%)'))" "$VIOLATIONS")
+      - name: Open the urgent issue
+        # always(): la issue serve soprattutto quando il ripristino è fallito.
+        if: always() && steps.detect.outcome == 'success' && steps.detect.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          VIOLATIONS: ${{ steps.detect.outputs.violations }}
+          RESTORE_OUTCOME: ${{ steps.restore.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # Titolo stabile e distinto per esito: la dedup per titolo la fa il
+          # creatore condiviso, che commenta la issue già aperta.
           TITLE="Data integrity: troncamento catastrofico auto-revertato"
-          BODY="$(printf '%s\n' \
-            "## 🚨 File-dati accumulatore troncato su main — auto-revertato" \
-            "" \
-            "Il push \`${AFTER}\` (\"${culprit_msg}\", autore ${culprit}) ha ridotto uno o piu" \
-            "file-dati accumulatori oltre la soglia di sanita (>70% su file >1MB). Il guard" \
-            "li ha **ripristinati automaticamente** al contenuto pre-push (\`${BEFORE}\`)." \
-            "" \
-            "### File troncati (ripristinati)" \
-            "${rows}" \
-            "" \
-            "### Azione" \
-            "1. Trova il writer responsabile (workflow/script dietro il commit \`${AFTER}\`)." \
-            "2. Aggiungi un floor-guard al write (mai sovrascrivere l'accumulatore con un" \
-            "   fallback vuoto — vedi \`scripts/discover-404s-via-inspection.mjs\` SANITY_FLOOR)." \
-            "3. Chiudi questa issue quando il writer e hardenato." \
-            "" \
-            "Run: ${run_url}" \
-            "_Filed automatically by Guard data integrity._")"
-
-          # Il titolo era gia' stabile e la dedup gia' corretta — ma era una COPIA
-          # a mano di scripts/lib/github-issue-creator.mjs (cerca per titolo →
-          # commenta 🔁 sull'issue canonica → altrimenti crea). Due
-          # implementazioni della stessa regola divergono prima o poi (AGENTS.md
-          # #6): qui si usa l'unica condivisa, che fa esattamente questo e in
-          # piu' esce sempre 0.
+          if [ "$RESTORE_OUTCOME" != "success" ]; then
+            TITLE="Data integrity: troncamento catastrofico NON ripristinato"
+          fi
           node scripts/lib/github-issue-creator.mjs \
             --title "$TITLE" \
-            --description "$BODY" \
+            --description "$(node scripts/ci/data-integrity-report.mjs)" \
             --priority 1 \
             --label bug \
             --workflow "${{ github.workflow }}"
 
       - name: Fail the run (so the revert is visible)
-        if: steps.detect.outputs.count != '0'
+        if: always() && steps.detect.outcome == 'success' && steps.detect.outputs.count != '0'
         run: |
-          echo "Troncamento rilevato e auto-revertato — run rossa per visibilita."
+          echo "Troncamento rilevato (ripristino: ${{ steps.restore.outcome }}) — run rossa per visibilita."
           exit 1
