@@ -2885,7 +2885,12 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
       const failures = freeTextSources
         .map((entry) => typeof entry.freeTextFailure === 'string' ? entry.freeTextFailure : '')
         .filter(Boolean);
-      if (failures.length) metadata.freeTextFailure = failures.join('; ');
+      if (failures.length) {
+        metadata.freeTextFailure = failures.join('; ');
+        // The receipt keeps only `fetchDetail`: without it the summary says
+        // that the extraction failed, never why.
+        metadata.fetchDetail ??= metadata.freeTextFailure;
+      }
       if (freeTextSources.some((entry) => (
         Object.prototype.hasOwnProperty.call(entry, 'freeTextRejectedReasons')
       ))) {
