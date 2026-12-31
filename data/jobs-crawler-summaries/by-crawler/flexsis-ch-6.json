@@ -1,7 +1,7 @@
 {
   "key": "flexsis-ch-6",
   "label": "Flexsis SA",
-  "generatedAt": "2026-12-30T22:02:08.634Z",
+  "generatedAt": "2026-12-31T09:49:44.075Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,19 +34,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 4965,
-  "avgDurationMs": 4965,
+  "durationMs": 10329,
+  "avgDurationMs": 10329,
   "durationHistory": [
-    4965
+    10329
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "flexsis-ch-6-287fa620694c",
-      "slug": "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch",
+      "slug": "responsabile-dell-esploitazione-elettrica-m-f-x-flexsis-sa-lausanne",
       "company": "Flexsis SA",
       "companyKey": "flexsis-ch-6",
       "companyDomain": "flexsis.ch",
@@ -56,7 +57,7 @@
       "url": "https://www.flexsis.ch/emploi/640556444-responsable-dexploitation-electrique-h-f-x-fr",
       "source": "Flexsis SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:02:04.886Z",
+      "crawledAt": "2026-12-31T09:49:34.956Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2026-12-22T12:30:25+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://www.flexsis.ch/emploi/640556444-responsable-dexploitation-electrique-h-f-x-fr",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-30T22:02:04.886Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:02:04.886Z",
+      "validThrough": "2027-03-23T09:49:34.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:02:04.886Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
