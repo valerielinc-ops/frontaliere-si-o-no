@@ -84,6 +84,8 @@ vi.mock('../functions/src/sumupAssistedApplicationCore.js', () => ({
 }));
 vi.mock('../functions/src/assistedApplicationSumupWebhook.js', () => ({ applyAssistedApplicationSumUpCheckout: vi.fn() }));
 vi.mock('../functions/src/geminiGenerate.js', () => ({ generateServerText: vi.fn() }));
+const postingClosedForSale = vi.hoisted(() => vi.fn());
+vi.mock('../functions/src/assistedApplicationSaleCheck.js', () => ({ postingClosedForSale }));
 
 const PUBLIC = [{ address: '93.184.216.34', family: 4 }];
 const NOW = Date.UTC(2026, 11, 17, 10, 0, 0);
@@ -154,6 +156,7 @@ beforeEach(() => {
   generatedOrderNumber = 0;
   pasteLinkSwitch = 'on';
   vi.clearAllMocks();
+  postingClosedForSale.mockResolvedValue(false);
   vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));
 });
 
@@ -472,6 +475,19 @@ describe('checkout of an external posting', () => {
     store = {};
     seedPosting({}, 'user-43');
     expect(await handleCreateAssistedApplicationCheckout(checkoutRequest() as any)).toMatchObject({ status: 409, body: { error: 'external_posting_expired' } });
+    expect(store.assisted_applications).toBeUndefined();
+    expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
+  });
+
+  it('does not sell a posting closed since the preview, read at the address the server kept', async () => {
+    seedPosting();
+    postingClosedForSale.mockResolvedValue(true);
+    const { handleCreateAssistedApplicationCheckout } = await import('../functions/src/assistedApplicationCheckout.js');
+    expect(await handleCreateAssistedApplicationCheckout(checkoutRequest({ jobUrl: 'https://evil.example.com/x' }) as any))
+      .toEqual({ status: 409, body: { ok: false, error: 'job_unavailable' } });
+    expect(postingClosedForSale).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ jobId: extId, jobUrl: 'https://jobs.example.ch/addetto' }), { entry: 'pasted_link' },
+    );
     expect(store.assisted_applications).toBeUndefined();
     expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
   });

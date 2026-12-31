@@ -3,13 +3,16 @@ import { afterEach, expect, it, vi } from 'vitest';
 import CandidateProposalJobPanel from '@/components/community/CandidateProposalJobPanel';
 import { candidateProposalIdFromSearch } from '../functions/src/candidateProposalLink.js';
 
-const mocks = vi.hoisted(() => ({ loadProfile: vi.fn(), checkout: vi.fn() }));
+const mocks = vi.hoisted(() => ({ loadProfile: vi.fn(), checkout: vi.fn(), trackEvent: vi.fn() }));
 vi.mock('@/services/profileFirestore', () => ({ loadUserCvProfile: mocks.loadProfile }));
 vi.mock('@/services/i18n', () => ({ useTranslation: () => ({ locale: 'it', t: (key: string) => key }) }));
 vi.mock('@/services/router', () => ({ buildPath: () => '/cerca-lavoro-ticino/' }));
-vi.mock('@/services/analytics', () => ({ Analytics: { trackEvent: vi.fn() } }));
+vi.mock('@/services/analytics', () => ({ Analytics: { trackEvent: mocks.trackEvent } }));
 vi.mock('@/services/candidateJobProfile', () => ({ declineCandidateProposal: vi.fn() }));
-vi.mock('@/services/assistedApplicationCheckout', () => ({ createAssistedApplicationCheckout: mocks.checkout }));
+vi.mock('@/services/assistedApplicationCheckout', () => ({
+  createAssistedApplicationCheckout: mocks.checkout,
+  getAssistedApplicationCheckoutErrorCode: (error: { code?: string }) => error?.code || 'unknown',
+}));
 vi.mock('@/components/community/SumUpPaymentWidget', () => ({ default: () => <div role="dialog" aria-label="SumUp" /> }));
 
 const proposalId = 'ae68b6c7-51db-44cf-8467-b83ba63e0d25';
@@ -63,4 +66,21 @@ it.each([
   expect(await screen.findByText('profile.cv.proposal.unavailable')).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'profile.cv.proposal.assistedApply' })).toBeNull();
   expect(mocks.checkout).not.toHaveBeenCalled();
+});
+
+it('says that the employer closed the ad, nothing charged, and points to the open ones', async () => {
+  mocks.loadProfile.mockResolvedValue({ userId: user.uid, currentApplicationProposal: proposal });
+  mocks.checkout
+    .mockRejectedValueOnce(Object.assign(new Error('job_unavailable'), { code: 'job_unavailable' }))
+    .mockRejectedValueOnce(new Error('network_error'));
+  render(<CandidateProposalJobPanel jobId={jobId} jobUrl={proposal.jobUrl} proposalId={proposalId} user={user} />);
+  const apply = await screen.findByRole('button', { name: 'profile.cv.proposal.assistedApply' });
+  fireEvent.click(apply);
+  expect((await screen.findByRole('alert')).textContent).toContain('jobBoard.assisted.paymentJobUnavailable');
+  expect(screen.getByRole('link', { name: 'jobBoard.backToList' }).getAttribute('href')).toBe('/cerca-lavoro-ticino/');
+  expect(mocks.trackEvent).toHaveBeenCalledWith('candidate_proposal_checkout_failed', { reason: 'job_unavailable' });
+
+  fireEvent.click(apply);
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('jobBoard.assisted.checkoutError'));
+  expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
 });

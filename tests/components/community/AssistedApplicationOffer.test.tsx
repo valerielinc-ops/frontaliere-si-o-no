@@ -183,6 +183,18 @@ describe('AssistedApplicationOffer', () => {
     expect(screen.getByTestId('assisted-application-offer-actions')).toContainElement(screen.getByRole('alert'));
   });
 
+  it.each([true, false])('sends to the open ads when the employer closed this one (single screen: %s)', (unifiedCheckout) => {
+    renderOffer({ unifiedCheckout, error: 'jobBoard.assisted.paymentJobUnavailable' });
+    expect(screen.getByRole('alert')).toHaveTextContent('jobBoard.assisted.paymentJobUnavailable');
+    expect(screen.getByRole('link', { name: 'jobBoard.backToList' })).toHaveAttribute('href', '/cerca-lavoro-ticino/');
+    expect(screen.queryByRole('button', { name: 'jobBoard.assisted.checkoutRetry' })).toBeNull();
+    cleanup();
+
+    renderOffer({ unifiedCheckout, error: 'jobBoard.assisted.checkoutError' });
+    expect(screen.queryByRole('link', { name: 'jobBoard.backToList' })).toBeNull();
+    expect(screen.queryAllByRole('button', { name: 'jobBoard.assisted.checkoutRetry' })).toHaveLength(unifiedCheckout ? 1 : 0);
+  });
+
   it('pins both choices to the bottom of the card, so a short card never hides the free path', () => {
     // Live 2026-10-07: above Google's anchor ad the card was 550 px for 724 px of
     // content, and the free button sat below the fold.

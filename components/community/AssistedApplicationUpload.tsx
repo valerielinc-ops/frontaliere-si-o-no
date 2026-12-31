@@ -9,6 +9,7 @@ import { buildPath } from '@/services/router';
 import { SumUpPaymentSheet } from '@/components/community/SumUpPaymentWidget';
 import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
+import { AssistedPostingClosedLink, POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
 import { trackAssistedApplicationOrderConfirmedOnce } from '@/services/assistedApplicationOrderConfirmationTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
@@ -1310,6 +1311,7 @@ export default function AssistedApplicationUpload({
         {error && (
           <div role="alert" className="rounded-xl border border-danger-border bg-danger-subtle p-3 text-sm text-danger">
             {error}
+            <AssistedPostingClosedLink message={error} />
             {status === 'error' && <button type="button" onClick={() => { setStatus('loading'); void refreshOrder(); }} className="ml-2 font-semibold underline">{t('jobBoard.assisted.retry')}</button>}
           </div>
         )}
@@ -1345,12 +1347,20 @@ export default function AssistedApplicationUpload({
                   sumUpPayment.orderId, sumUpPayment.checkoutId, 'now', locale, sumUpPayment.user,
                 );
                 return true;
-              } catch {
+              } catch (markerError) {
                 sumUpPaymentSubmissionLockRef.current = true;
                 setSumUpPaymentRecoveryStatus('pending');
                 setSumUpPaymentBusy(false);
-                setSumUpPaymentError(t('jobBoard.assisted.paymentProcessing'));
-                setError(t('jobBoard.assisted.paymentProcessing'));
+                const closed = getAssistedApplicationPaymentRecoveryErrorCode(markerError) === POSTING_CLOSED_CODE;
+                const message = t(closed ? POSTING_CLOSED_MESSAGE_KEY : 'jobBoard.assisted.paymentProcessing');
+                setSumUpPaymentError(message);
+                setError(message);
+                // Nothing left the form: only the message and its link stay.
+                if (closed) {
+                  sumUpResponseIsActive.current = null;
+                  setSumUpPayment(null);
+                  trackAssistedApplicationEvent('checkout_failed', { ...orderEventContext(order), reason: POSTING_CLOSED_CODE });
+                }
                 return false;
               }
             }}

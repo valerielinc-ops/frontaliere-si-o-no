@@ -75,6 +75,8 @@ vi.mock('../functions/src/applicationConciergeEligibility.js', async (importOrig
   preflightSpy.mockImplementation(actual.preflightExistingCvEligibility);
   return { ...actual, preflightExistingCvEligibility: (...args: unknown[]) => preflightSpy(...args) };
 });
+const postingClosedForSale = vi.hoisted(() => vi.fn());
+vi.mock('../functions/src/assistedApplicationSaleCheck.js', () => ({ postingClosedForSale }));
 vi.mock('../functions/src/candidateApplicationProposals.js', () => ({
   resolveCandidateProposalCheckout: (...args: unknown[]) => resolveProposalCheckoutMock(...args),
 }));
@@ -264,6 +266,7 @@ beforeEach(async () => {
   generatedOrderNumber = 0;
   spontaneousFlag = 'on';
   vi.clearAllMocks();
+  postingClosedForSale.mockResolvedValue(false);
   getRemoteConfigValueMock.mockImplementation(async (key: string) => {
     if (key === 'STRIPE_SECRET_KEY') return 'sk_test_assisted';
     if (key === 'STRIPE_WEBHOOK_SECRET') return 'whsec_assisted';
@@ -303,6 +306,8 @@ describe('spontaneous application checkout', () => {
     });
     expect(order.jobTitle).toBe('Candidatura spontanea: Infermiere');
     expect(order.salaryMin).toBeUndefined();
+    // Its channel was just read from the published file: no second look.
+    expect(postingClosedForSale).not.toHaveBeenCalled();
   });
 
   it('needs the desired role', async () => {

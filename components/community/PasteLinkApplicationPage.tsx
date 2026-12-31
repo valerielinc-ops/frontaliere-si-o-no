@@ -6,6 +6,7 @@ import { getPublicConfigValue } from '@/services/firebase';
 import { lazyRetry } from '@/services/lazyRetry';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
+import { AssistedPostingClosedLink, POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
 import { formatAssistedApplicationPrice } from '@/services/assistedApplicationPrice';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
@@ -194,6 +195,9 @@ export default function PasteLinkApplicationPage({
       if (code === 'external_posting_expired') {
         setPosting(null);
         setMessage(t('jobBoard.pasteLink.expired'));
+      } else if (code === POSTING_CLOSED_CODE) {
+        setPosting(null);
+        setMessage(t(POSTING_CLOSED_MESSAGE_KEY));
       } else if (code === 'application_concierge_proposal_already_accepted') {
         setPosting(null);
         setMessage(t('jobBoard.pasteLink.reason.already_applied'));
@@ -205,7 +209,7 @@ export default function PasteLinkApplicationPage({
       } else {
         setPayError(t('jobBoard.assisted.checkoutError'));
       }
-      trackAssistedApplicationEvent('checkout_failed', eventContext(found.jobId, { reason: 'session_creation_failed', error_code: code }));
+      trackAssistedApplicationEvent('checkout_failed', eventContext(found.jobId, { reason: code === POSTING_CLOSED_CODE ? code : 'session_creation_failed', error_code: code }));
     }
   }, [authUser, t]);
 
@@ -433,6 +437,7 @@ export default function PasteLinkApplicationPage({
           {message && (
             <p role="alert" aria-live="assertive" className="mt-4 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-2.5 text-sm leading-relaxed text-heading" data-testid="paste-link-message">
               {message}
+              <AssistedPostingClosedLink message={message} />
             </p>
           )}
 

@@ -59,7 +59,8 @@ function makeFirestore() {
   );
 }
 
-const { generateServerTextMock, preflightSpy, resolveProposalCheckoutMock } = vi.hoisted(() => ({
+const { generateServerTextMock, postingClosedForSaleMock, preflightSpy, resolveProposalCheckoutMock } = vi.hoisted(() => ({
+  postingClosedForSaleMock: vi.fn(),
   generateServerTextMock: vi.fn(),
   preflightSpy: vi.fn(),
   resolveProposalCheckoutMock: vi.fn(),
@@ -71,6 +72,10 @@ vi.mock('../functions/src/applicationConciergeEligibility.js', async (importOrig
   preflightSpy.mockImplementation(actual.preflightExistingCvEligibility);
   return { ...actual, preflightExistingCvEligibility: (...args: unknown[]) => preflightSpy(...args) };
 });
+// The look at the employer's page has its own tests (assisted-application-sale-check.test.ts): here, its answer.
+vi.mock('../functions/src/assistedApplicationSaleCheck.js', () => ({
+  postingClosedForSale: (...args: unknown[]) => postingClosedForSaleMock(...args),
+}));
 vi.mock('../functions/src/candidateApplicationProposals.js', () => ({
   resolveCandidateProposalCheckout: (...args: unknown[]) => resolveProposalCheckoutMock(...args),
 }));
@@ -194,6 +199,7 @@ beforeEach(() => {
   generatedOrderNumber = 0;
   vi.clearAllMocks();
   generateServerTextMock.mockReset();
+  postingClosedForSaleMock.mockReset().mockResolvedValue(false);
   getRemoteConfigValueMock.mockImplementation(async (key: string) => {
     if (key === 'STRIPE_SECRET_KEY') return 'sk_test_assisted';
     if (key === 'STRIPE_WEBHOOK_SECRET') return 'whsec_assisted';
@@ -1474,6 +1480,92 @@ describe('signed project-wide Stripe webhook wiring', () => {
 
 // «Nobody pays more than they read»: the Functions go live before the site, and an open tab or a cached bundle
 // keeps showing 2,99 € for days without saying so to the server.
+describe('an ad the employer closed is not sold', () => {
+  const closedAnswer = { status: 409, body: { ok: false, error: 'job_unavailable' } };
+  const proposalRequest = () => request({ body: {
+    proposalId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    successUrl: 'https://frontaliereticino.ch/lavoro/', cancelUrl: 'https://frontaliereticino.ch/lavoro/',
+  } });
+  const nothingOpened = () => {
+    expect(sumUpCheckoutCreate).not.toHaveBeenCalled();
+    expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
+  };
+
+  it.each(['sumup', 'stripe'] as const)('from the board: no order, no request record and no %s checkout', async (provider) => {
+    assistedApplicationPaymentProvider.mockResolvedValue(provider);
+    postingClosedForSaleMock.mockResolvedValue(true);
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toEqual(closedAnswer);
+    expect(store).toEqual({});
+    nothingOpened();
+    expect(postingClosedForSaleMock).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ jobId: 'job-42', jobUrl: 'https://jobs.example.test/jobs/job-42' }), { entry: 'board' },
+    );
+  });
+
+  it('from a proposal of the profile, on the address the server knows', async () => {
+    resolveProposalCheckoutMock.mockResolvedValue({
+      id: 'job-42', url: 'https://jobs.example.test/jobs/published', title: 'Software Developer', company: 'ACME SA',
+      companyKey: 'company-acme', location: 'Lugano',
+    });
+    preflightSpy.mockResolvedValue({ status: 'compatible', reason: null, gaps: [] });
+    postingClosedForSaleMock.mockResolvedValue(true);
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    await expect(handleCreateAssistedApplicationCheckout(proposalRequest())).resolves.toEqual(closedAnswer);
+    expect(store.assisted_applications).toBeUndefined();
+    nothingOpened();
+    expect(postingClosedForSaleMock).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ jobUrl: 'https://jobs.example.test/jobs/published' }), { entry: 'proposal' },
+    );
+  });
+
+  it('leaves an open order and its checkout as they are, and sells again once the ad reads open', async () => {
+    assistedApplicationPaymentProvider.mockResolvedValue('sumup');
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    const first = await handleCreateAssistedApplicationCheckout(request());
+    const before = structuredClone(store);
+    postingClosedForSaleMock.mockResolvedValue(true);
+    for (const _repeat of [1, 2]) {
+      await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toEqual(closedAnswer);
+      expect(store).toEqual(before);
+    }
+    postingClosedForSaleMock.mockResolvedValue(false);
+    await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toMatchObject({
+      status: 200, body: { orderId: first.body.orderId, checkoutId: 'sumup_checkout_1' },
+    });
+    expect(sumUpCheckoutCreate).toHaveBeenCalledOnce();
+  });
+
+  it('never stands in front of an order already paid, on our record or only at the provider', async () => {
+    assistedApplicationPaymentProvider.mockResolvedValue('sumup');
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    const { body: { orderId } } = await handleCreateAssistedApplicationCheckout(request());
+    postingClosedForSaleMock.mockResolvedValue(true);
+    retrieveSumUpCheckoutMock.mockResolvedValue({
+      id: 'sumup_checkout_1', checkout_reference: orderId, amount: 2.99, currency: 'EUR', status: 'PAID',
+    });
+    for (const _case of ['paid at SumUp', 'paid on our record']) {
+      await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toMatchObject({
+        status: 200, body: { ok: true, orderId, resumePaidOrder: true },
+      });
+      expect(store.assisted_applications[orderId!].paymentStatus).toBe('paid');
+    }
+  });
+
+  it('reads the ad while the other reads run: a slow look adds only what is left of it', async () => {
+    const order: string[] = [];
+    postingClosedForSaleMock.mockImplementation(() => { order.push('look'); return Promise.resolve(false); });
+    assistedApplicationPaymentProvider.mockImplementation(async () => {
+      await new Promise((done) => setTimeout(done, 20));
+      order.push('provider');
+      return 'sumup';
+    });
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    await expect(handleCreateAssistedApplicationCheckout(request())).resolves.toMatchObject({ status: 200 });
+    expect(order).toEqual(['look', 'provider']);
+  });
+});
+
 describe('the price a page showed (quotedPriceEurCents)', () => {
   const quoted = (price?: unknown) => {
     const base = request();
