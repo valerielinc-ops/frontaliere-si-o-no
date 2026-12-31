@@ -4604,11 +4604,11 @@
     },
     {
       "id": "buergenstock-hotels-cf20ce93b8df",
-      "slug": "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "aiuto-capo-partita-presso-il-burgenstock-resort-100-u-d-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen",
         "fr": "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-burgenstock-collection-ch",
-        "it": "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen",
+        "it": "aiuto-capo-partita-presso-il-burgenstock-resort-100-u-d-i-burgenstock-hotels-ag-obburgen",
         "en": "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
@@ -4684,7 +4684,18 @@
       "validThrough": "2027-01-30T11:04:56.285Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-18T09:43:01.531Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      },
+      "previousSlugs": [
+        "demi-chef-de-partie-im-burgenstock-resort-100-w-m-i-buergenstock-hotels-obburgen"
+      ]
     }
   ]
 }

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "tertianum-bde47fa0f42d",
-      "slug": "leitung-service-a-tertianum-zurich",
+      "slug": "servizio-di-linea-a-tertianum-zurich",
       "slugByLocale": {
         "de": "leitung-service-a-tertianum-zurich",
-        "it": "leitung-service-a-tertianum-zurich",
-        "en": "leitung-service-a-tertianum-zurich",
-        "fr": "leitung-service-a-tertianum-zurich"
+        "it": "servizio-di-linea-a-tertianum-zurich",
+        "en": "line-service-a-tertianum-zurich",
+        "fr": "service-de-ligne-a-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:45:44.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:45:44.692Z"
+      "firstSeenAt": "2026-12-31T10:45:44.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-service-a-tertianum-zurich"
+        ],
+        "en": [
+          "leitung-service-a-tertianum-zurich"
+        ],
+        "fr": [
+          "leitung-service-a-tertianum-zurich"
+        ]
+      }
     },
     {
       "id": "tertianum-30f963372d14",

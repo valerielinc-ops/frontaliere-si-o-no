@@ -4288,8 +4288,8 @@
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-befristet-spitaeler-schaffhausen-schaffhausen",
         "it": "fachmann-frau-gesundheit-cfc-befristet-spitaler-schaffhausen",
-        "en": "fachmann-frau-gesundheit-efz-befristet-spitaeler-schaffhausen-schaffhausen",
-        "fr": "fachmann-frau-gesundheit-efz-befristet-spitaeler-schaffhausen-schaffhausen"
+        "en": "healthcare-specialist-efz-fixed-term-spitaler-schaffhausen-schaffhausen",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-a-duree-determinee-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -4337,6 +4337,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-gesundheit-efz-befristet-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-befristet-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "fr": [
           "fachmann-frau-gesundheit-efz-befristet-spitaeler-schaffhausen-schaffhausen"
         ]
       },

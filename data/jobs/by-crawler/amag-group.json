@@ -43,7 +43,7 @@
       "slugByLocale": {
         "it": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100",
         "en": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100",
-        "de": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100",
+        "de": "technischer-berater-fur-karosserie-und-werkstatt-m-w-100-amag-group-mendrisio",
         "fr": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
       },
       "id": "amag-group-6c37ecd6aa0b",
@@ -67,7 +67,12 @@
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-31T10:43:23.392Z"
+      "firstSeenAt": "2026-12-31T10:43:23.392Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
+        ]
+      }
     },
     {
       "title": "Apprendista meccanico/a di manutenzione d'auto AFC (m/f) - AMAG Sopraceneri e Coldrerio - estate 2027",

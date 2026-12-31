@@ -738,12 +738,12 @@
     },
     {
       "id": "canton-valais-091e604404c9",
-      "slug": "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
+      "slug": "segretario-a-10-per-un-periodo-a-tempo-determinato-fino-al-31-12-27-settore-assistenza-diurna-alto-vallese-canton-du",
       "slugByLocale": {
         "de": "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis",
-        "it": "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
-        "en": "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis",
-        "fr": "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
+        "it": "segretario-a-10-per-un-periodo-a-tempo-determinato-fino-al-31-12-27-settore-assistenza-diurna-alto-vallese-canton-du",
+        "en": "secretary-10-for-a-fixed-term-period-until-31-december-2027-day-care-oberwallis-division-canton-du-valais-visp",
+        "fr": "secretaire-10-pour-une-duree-determinee-jusqu-au-31-decembre-2027-secteur-de-l-accueil-de-jour-haut-valais-canton-du"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -790,10 +790,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis",
+          "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp"
+        ],
+        "en": [
+          "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
           "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
+        ],
+        "fr": [
+          "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
+          "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
+        ],
+        "de": [
+          "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp"
         ]
       },
       "previousSlugs": [
+        "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
         "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
       ],
       "salaryMin": 6100,
@@ -817,12 +830,12 @@
     },
     {
       "id": "canton-valais-9be0dd900b81",
-      "slug": "des-agents-ou-agentes-de-detention-100-canton-valais-ch",
+      "slug": "agenti-o-agenti-penitenziari-100-canton-du-valais-sion",
       "slugByLocale": {
         "fr": "des-agents-ou-agentes-de-detention-100-canton-valais-ch",
-        "it": "des-agents-ou-agentes-de-detention-100-canton-valais-ch",
-        "en": "des-agents-ou-agentes-de-detention-100-canton-valais-ch",
-        "de": "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        "it": "agenti-o-agenti-penitenziari-100-canton-du-valais-sion",
+        "en": "detention-officers-100-canton-du-valais-sion",
+        "de": "inhaftierte-100-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -884,7 +897,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:46:21.372Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:21.372Z"
+      "firstSeenAt": "2026-12-31T10:46:21.372Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        ],
+        "en": [
+          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        ],
+        "de": [
+          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        ]
+      }
     }
   ]
 }

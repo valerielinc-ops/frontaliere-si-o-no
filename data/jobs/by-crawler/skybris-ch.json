@@ -2494,12 +2494,12 @@
     },
     {
       "id": "skybris-ch-e6879fcb3128",
-      "slug": "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch",
+      "slug": "responsabile-dello-sviluppo-commerciale-ai-cloud-m-f-d-skybris-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch",
-        "it": "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch",
+        "it": "responsabile-dello-sviluppo-commerciale-ai-cloud-m-f-d-skybris-gmbh-zurich-zurich",
         "en": "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch",
-        "fr": "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch"
+        "fr": "gestionnaire-de-developpement-d-entreprise-ai-cloud-h-f-d-skybris-gmbh-zurich-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -2562,7 +2562,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:29:15.276Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:29:15.276Z"
+      "firstSeenAt": "2026-12-31T10:29:15.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "business-development-manager-ai-cloud-m-w-d-zurich-zurich-skybris-ch-ch"
+        ]
+      }
     }
   ]
 }

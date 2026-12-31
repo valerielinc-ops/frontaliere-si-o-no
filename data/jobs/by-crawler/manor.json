@@ -32,7 +32,7 @@
       "slug": "manor-collaborateur-trice-vente-parfumerie-lancome-l-oreal-prestige-50-morges",
       "slugByLocale": {
         "it": "manor-collaborateur-trice-vente-parfumerie-lancome-l-oreal-prestige-50-morges",
-        "en": "manor-collaborateur-trice-vente-parfumerie-lancome-l-oreal-prestige-50-morges",
+        "en": "collaborator-sales-parfumerie-lancome-l-oreal-prestige-50-manor-ag-morges",
         "de": "manor-collaborateur-trice-vente-parfumerie-lancome-l-oreal-prestige-50-morges",
         "fr": "manor-collaborateur-trice-vente-parfumerie-lancome-l-oreal-prestige-50-morges"
       },
@@ -63,7 +63,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T09:09:35.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-23T21:33:16.323Z"
+      "firstSeenAt": "2026-10-23T21:33:16.323Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "manor-collaborateur-trice-vente-parfumerie-lancome-l-oreal-prestige-50-morges"
+        ]
+      }
     },
     {
       "title": "Collaborateur/trice logistique 20%",
@@ -167,11 +172,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e",
+      "slug": "pasticceria-ore-manora-80-manor-ag-vevey",
       "slugByLocale": {
-        "it": "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e",
-        "en": "manor-patissier-ere-manora-80-vevey",
-        "de": "manor-patissier-ere-manora-80-vevey",
+        "it": "pasticceria-ore-manora-80-manor-ag-vevey",
+        "en": "pastry-ear-manora-80-manor-ag-vevey",
+        "de": "geback-ohr-manora-80-manor-ag-vevey",
         "fr": "manor-patissier-ere-manora-80-vevey"
       },
       "titleByLocale": {
@@ -203,11 +208,24 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T09:09:35.645Z",
       "previousSlugs": [
+        "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e",
         "manor-patissier-ere-manora-80-vevey"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "manor-patissier-ere-manora-80-vevey",
+          "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e"
+        ],
+        "en": [
+          "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e",
           "manor-patissier-ere-manora-80-vevey"
+        ],
+        "de": [
+          "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e",
+          "manor-patissier-ere-manora-80-vevey"
+        ],
+        "fr": [
+          "patissier-ere-manora-80-manor-ag-vevey-5e07f7865e"
         ]
       }
     },
@@ -237,11 +255,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-boucher-ere-50-chavannes-de-bogis",
+      "slug": "macellaio-50-manor-ag-chavannes-de-bogis",
       "slugByLocale": {
-        "it": "manor-boucher-ere-50-chavannes-de-bogis",
-        "en": "manor-boucher-ere-50-chavannes-de-bogis",
-        "de": "manor-boucher-ere-50-chavannes-de-bogis",
+        "it": "macellaio-50-manor-ag-chavannes-de-bogis",
+        "en": "butcher-50-manor-ag-chavannes-de-bogis",
+        "de": "metzger-50-manor-ag-chavannes-de-bogis",
         "fr": "manor-boucher-ere-50-chavannes-de-bogis"
       },
       "titleByLocale": {
@@ -271,7 +289,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:09:35.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:09:35.645Z"
+      "firstSeenAt": "2026-12-31T09:09:35.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-boucher-ere-50-chavannes-de-bogis"
+        ],
+        "en": [
+          "manor-boucher-ere-50-chavannes-de-bogis"
+        ],
+        "de": [
+          "manor-boucher-ere-50-chavannes-de-bogis"
+        ]
+      }
     },
     {
       "title": "Collaborateur/trice caisse (Food) 45%",
@@ -299,11 +328,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-collaborateur-trice-caisse-food-45-marin-epagnier",
+      "slug": "addetto-a-alla-cassa-food-45-manor-ag-marin-epagnier",
       "slugByLocale": {
-        "it": "manor-collaborateur-trice-caisse-food-45-marin-epagnier",
-        "en": "manor-collaborateur-trice-caisse-food-45-marin-epagnier",
-        "de": "manor-collaborateur-trice-caisse-food-45-marin-epagnier",
+        "it": "addetto-a-alla-cassa-food-45-manor-ag-marin-epagnier",
+        "en": "cash-register-associate-food-45-manor-ag-marin-epagnier",
+        "de": "mitarbeiter-in-kasse-food-45-manor-ag-marin-epagnier",
         "fr": "manor-collaborateur-trice-caisse-food-45-marin-epagnier"
       },
       "titleByLocale": {
@@ -333,7 +362,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:09:35.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:09:35.645Z"
+      "firstSeenAt": "2026-12-31T09:09:35.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-collaborateur-trice-caisse-food-45-marin-epagnier"
+        ],
+        "en": [
+          "manor-collaborateur-trice-caisse-food-45-marin-epagnier"
+        ],
+        "de": [
+          "manor-collaborateur-trice-caisse-food-45-marin-epagnier"
+        ]
+      }
     },
     {
       "title": "Pâtissier/ère (Manora) 80%",
@@ -361,11 +401,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
+      "slug": "pasticceria-ore-manora-80-manor-ag-vevey-f471f1",
       "slugByLocale": {
-        "it": "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
-        "en": "manor-patissier-ere-manora-80-vevey",
-        "de": "manor-patissier-ere-manora-80-vevey",
+        "it": "pasticceria-ore-manora-80-manor-ag-vevey-f471f1",
+        "en": "pastry-ear-manora-80-manor-ag-vevey-f471f1",
+        "de": "geback-ohr-manora-80-manor-ag-vevey-f471f1",
         "fr": "manor-patissier-ere-manora-80-vevey"
       },
       "titleByLocale": {
@@ -378,19 +418,26 @@
       "previousSlugsByLocale": {
         "it": [
           "manor-patissier-ere-manora-80-vevey-2",
-          "manor-patissier-ere-manora-80-vevey"
+          "manor-patissier-ere-manora-80-vevey",
+          "patissier-ere-manora-80-manor-ag-vevey-60b0f56735"
         ],
         "en": [
-          "manor-patissier-ere-manora-80-vevey-2"
+          "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
+          "manor-patissier-ere-manora-80-vevey-2",
+          "manor-patissier-ere-manora-80-vevey"
         ],
         "de": [
-          "manor-patissier-ere-manora-80-vevey-2"
+          "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
+          "manor-patissier-ere-manora-80-vevey-2",
+          "manor-patissier-ere-manora-80-vevey"
         ],
         "fr": [
+          "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
           "manor-patissier-ere-manora-80-vevey-2"
         ]
       },
       "previousSlugs": [
+        "patissier-ere-manora-80-manor-ag-vevey-60b0f56735",
         "manor-patissier-ere-manora-80-vevey-2",
         "manor-patissier-ere-manora-80-vevey"
       ],
@@ -442,11 +489,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion",
+      "slug": "addetto-a-al-supermercato-frutta-verdura-20-manor-ag-sion",
       "slugByLocale": {
-        "it": "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion",
-        "en": "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion",
-        "de": "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion",
+        "it": "addetto-a-al-supermercato-frutta-verdura-20-manor-ag-sion",
+        "en": "supermarket-collaborator-fruit-vegetables-20-manor-ag-sion",
+        "de": "supermarkt-mitarbeiter-obst-gemuse-20-manor-ag-sion",
         "fr": "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion"
       },
       "titleByLocale": {
@@ -476,7 +523,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:09:35.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:09:35.645Z"
+      "firstSeenAt": "2026-12-31T09:09:35.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion"
+        ],
+        "en": [
+          "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion"
+        ],
+        "de": [
+          "manor-collaborateur-trice-supermarche-fruits-legumes-20-sion"
+        ]
+      }
     },
     {
       "title": "Collaborateur/trice service (Manora) 80%",
@@ -504,10 +562,10 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-collaborateur-trice-service-manora-80-vevey",
+      "slug": "collaboratore-di-servizio-manora-80-manor-ag-vevey",
       "slugByLocale": {
-        "it": "manor-collaborateur-trice-service-manora-80-vevey",
-        "en": "manor-collaborateur-trice-service-manora-80-vevey",
+        "it": "collaboratore-di-servizio-manora-80-manor-ag-vevey",
+        "en": "service-collaborator-manora-80-manor-ag-vevey",
         "de": "manor-collaborateur-trice-service-manora-80-vevey",
         "fr": "manor-collaborateur-trice-service-manora-80-vevey"
       },
@@ -538,7 +596,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:09:35.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:09:35.645Z"
+      "firstSeenAt": "2026-12-31T09:09:35.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-collaborateur-trice-service-manora-80-vevey"
+        ],
+        "en": [
+          "manor-collaborateur-trice-service-manora-80-vevey"
+        ]
+      }
     },
     {
       "title": "Assistant/e Floor Manager (Parfumerie) 100%",
@@ -1842,9 +1908,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
+      "slug": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
       "slugByLocale": {
-        "it": "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
+        "it": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
         "en": "employee-supermarket-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
         "de": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
         "fr": "mitarbeiter-dans-supermarkt-epicerie-50-manor-ag-st-gallen"
@@ -1869,7 +1935,7 @@
           "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
           "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen",
           "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen",
-          "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt"
+          "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen"
         ],
         "en": [
           "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
@@ -2235,9 +2301,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
+      "slug": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
       "slugByLocale": {
-        "it": "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
+        "it": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
         "en": "mitarbeiter-in-sales-papeterie-accesoires-60-manor-ag-thun",
         "de": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
         "fr": "mitarbeiter-in-vente-papeterie-accesoires-60-manor-ag-thun"
@@ -2258,7 +2324,7 @@
       "previousSlugsByLocale": {
         "it": [
           "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun",
-          "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie"
+          "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun"
         ],
         "en": [
           "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
@@ -6268,9 +6334,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
+      "slug": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
       "slugByLocale": {
-        "it": "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
+        "it": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
         "en": "logistics-specialist-efz-eba-manor-ag-mohlin",
         "de": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
         "fr": "logisticien-ne-efz-eba-manor-ag-mohlin"
@@ -6291,7 +6357,7 @@
       "previousSlugsByLocale": {
         "it": [
           "manor-logistiker-in-efz-eba-mohlin",
-          "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba"
+          "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin"
         ],
         "en": [
           "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
@@ -8133,9 +8199,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "dipendente-vendite-40-manor-ag-zurich",
+      "slug": "manor-mitarbeiter-in-verkauf-40-zurich",
       "slugByLocale": {
-        "it": "dipendente-vendite-40-manor-ag-zurich",
+        "it": "manor-mitarbeiter-in-verkauf-40-zurich",
         "en": "mitarbeiter-in-sales-40-manor-ag-zurich",
         "de": "manor-mitarbeiter-in-verkauf-40-zurich",
         "fr": "mitarbeiter-in-vente-40-manor-ag-zurich"
@@ -8156,7 +8222,7 @@
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-vendita-40-manor-ag-zurich",
-          "manor-mitarbeiter-in-verkauf-40-zurich"
+          "dipendente-vendite-40-manor-ag-zurich"
         ],
         "en": [
           "dipendente-vendite-40-manor-ag-zurich",
@@ -9155,9 +9221,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
+      "slug": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
       "slugByLocale": {
-        "it": "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
+        "it": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
         "en": "detailshandelsfachmann-frau-efz-100-manor-ag-emmen-detailhandelsfachmannfrau-efz-100",
         "de": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
         "fr": "detailshandelsfachmann-frau-efz-100-manor-ag-emmen"
@@ -9180,7 +9246,7 @@
         "it": [
           "manor-detailhandelsfachmann-frau-efz-100-emmen",
           "detailhandelsfachmann-frau-cfc-100-manor-ag-emmen",
-          "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100"
+          "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen"
         ],
         "en": [
           "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
@@ -9342,9 +9408,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+      "slug": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
       "slugByLocale": {
-        "it": "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+        "it": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "en": "staff-in-logistics-100-manor-ag-hochdorf",
         "de": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "fr": "personnel-en-logistique-100-manor-ag-hochdorf"
@@ -9461,7 +9527,7 @@
           "manor-mitarbeiter-in-logistik-100-hochdorf-993df404",
           "dipendente-100-logistica-manor-ag-hochdorf",
           "collaboratore-trice-nella-logistica-100-manor-ag-hochdorf",
-          "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100"
+          "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf"
         ],
         "en": [
           "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
@@ -10661,9 +10727,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",
+      "slug": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
       "slugByLocale": {
-        "it": "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",
+        "it": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
         "en": "logistician-efz-eba-100-manor-ag-hochdorf",
         "de": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
         "fr": "logistiker-dans-efz-eba-100-manor-ag-hochdorf"
@@ -10686,7 +10752,7 @@
         "it": [
           "manor-logistiker-in-efz-eba-100-hochdorf",
           "logistiker-in-cfc-afp-100-manor-ag-hochdorf",
-          "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100"
+          "operatore-logistico-afc-cfp-100-manor-ag-hochdorf"
         ],
         "en": [
           "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",

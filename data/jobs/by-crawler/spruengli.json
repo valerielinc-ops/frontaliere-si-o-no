@@ -2097,12 +2097,12 @@
     },
     {
       "id": "spruengli-2396acb30889",
-      "slug": "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf",
+      "slug": "consulente-vendite-geneve-aeroport-60-confiserie-sprungli-ag-genf",
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf",
-        "it": "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf",
-        "en": "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf",
-        "de": "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf"
+        "it": "consulente-vendite-geneve-aeroport-60-confiserie-sprungli-ag-genf",
+        "en": "sales-advisor-geneve-aeroport-60-confiserie-sprungli-ag-genf",
+        "de": "verkaufsberater-geneve-aeroport-60-confiserie-sprungli-ag-genf"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -2166,7 +2166,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T11:02:03.384Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T11:02:03.384Z"
+      "firstSeenAt": "2026-12-31T11:02:03.384Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf"
+        ],
+        "en": [
+          "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf"
+        ],
+        "de": [
+          "conseillere-conseiller-de-vente-geneve-aeroport-60-spruengli-genf"
+        ]
+      }
     }
   ]
 }

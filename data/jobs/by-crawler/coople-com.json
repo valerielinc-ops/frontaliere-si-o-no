@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "coople-com-6438c5a45e63",
-      "slug": "aide-de-vente-fribourg-coople-com-ch",
+      "slug": "aiuti-di-stato-coople-ag-fribourg",
       "slugByLocale": {
         "fr": "aide-de-vente-fribourg-coople-com-ch",
-        "it": "aide-de-vente-fribourg-coople-com-ch",
-        "en": "aide-de-vente-fribourg-coople-com-ch",
-        "de": "aide-de-vente-fribourg-coople-com-ch"
+        "it": "aiuti-di-stato-coople-ag-fribourg",
+        "en": "sales-aid-coople-ag-fribourg",
+        "de": "verkaufsbeihilfen-coople-ag-fribourg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:22:48.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:22:48.893Z"
+      "firstSeenAt": "2026-12-31T10:22:48.893Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-de-vente-fribourg-coople-com-ch"
+        ],
+        "en": [
+          "aide-de-vente-fribourg-coople-com-ch"
+        ],
+        "de": [
+          "aide-de-vente-fribourg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-3945113a4207",
-      "slug": "housekeeping-luzern-coople-com-ch",
+      "slug": "pulizia-coople-ag-luzern",
       "slugByLocale": {
-        "de": "housekeeping-luzern-coople-com-ch",
-        "it": "housekeeping-luzern-coople-com-ch",
+        "de": "housekeeping-coople-ag-luzern",
+        "it": "pulizia-coople-ag-luzern",
         "en": "housekeeping-luzern-coople-com-ch",
-        "fr": "housekeeping-luzern-coople-com-ch"
+        "fr": "menage-coople-ag-luzern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -144,7 +155,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:22:48.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:22:48.893Z"
+      "firstSeenAt": "2026-12-31T10:22:48.893Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "housekeeping-luzern-coople-com-ch"
+        ],
+        "de": [
+          "housekeeping-luzern-coople-com-ch"
+        ],
+        "fr": [
+          "housekeeping-luzern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-d65a3385f0b3",
@@ -152,7 +174,7 @@
       "slugByLocale": {
         "de": "pizzaiolo-ittigen-coople-com-ch",
         "it": "pizzaiolo-ittigen-coople-com-ch",
-        "en": "pizzaiolo-ittigen-coople-com-ch",
+        "en": "pizza-chef-coople-ag-ittigen",
         "fr": "pizzaiolo-ittigen-coople-com-ch"
       },
       "company": "Coople AG",
@@ -216,16 +238,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:22:48.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:22:48.893Z"
+      "firstSeenAt": "2026-12-31T10:22:48.893Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "pizzaiolo-ittigen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-8d219e498b9e",
-      "slug": "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch",
+      "slug": "aiuto-nelle-5-stelle-coople-ag-bad-ragaz",
       "slugByLocale": {
         "de": "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch",
-        "it": "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch",
-        "en": "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch",
-        "fr": "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch"
+        "it": "aiuto-nelle-5-stelle-coople-ag-bad-ragaz",
+        "en": "help-in-the-5-stars-coople-ag-bad-ragaz",
+        "fr": "aide-dans-les-5-etoiles-coople-ag-bad-ragaz"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -287,16 +314,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:22:48.892Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:22:48.892Z"
+      "firstSeenAt": "2026-12-31T10:22:48.892Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch"
+        ],
+        "en": [
+          "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch"
+        ],
+        "fr": [
+          "aushilfe-im-im-5-sterne-bad-ragaz-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-4f82a9df2695",
-      "slug": "mitarbeiterin-office-gastronomie-luzern-coople-com-ch",
+      "slug": "dipendenti-da-office-gastronomie-coople-ag-luzern",
       "slugByLocale": {
         "de": "mitarbeiterin-office-gastronomie-luzern-coople-com-ch",
-        "it": "mitarbeiterin-office-gastronomie-luzern-coople-com-ch",
-        "en": "mitarbeiterin-office-gastronomie-luzern-coople-com-ch",
-        "fr": "mitarbeiterin-office-gastronomie-luzern-coople-com-ch"
+        "it": "dipendenti-da-office-gastronomie-coople-ag-luzern",
+        "en": "employee-at-office-gastronomie-coople-ag-luzern",
+        "fr": "employes-de-l-office-gastronomie-coople-ag-luzern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -358,7 +396,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:22:48.892Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:22:48.892Z"
+      "firstSeenAt": "2026-12-31T10:22:48.892Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-office-gastronomie-luzern-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiterin-office-gastronomie-luzern-coople-com-ch"
+        ],
+        "fr": [
+          "mitarbeiterin-office-gastronomie-luzern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-fbe05fa83c6b",
@@ -1342,12 +1391,12 @@
     },
     {
       "id": "coople-com-6e4ba907995d",
-      "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-uetikon-am-see-f4e74f",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-uetikon-am-see-f4e74f",
+        "en": "nursing-assistant-srk-coople-ag-uetikon-am-see-f4e74f",
+        "fr": "auxiliaire-de-sante-crs-coople-ag-uetikon-am-see-f4e74f"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1409,7 +1458,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:22:48.880Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.117Z"
+      "firstSeenAt": "2026-12-30T22:25:29.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-67769add5823",
@@ -1579,12 +1639,12 @@
     },
     {
       "id": "coople-com-b7665e337243",
-      "slug": "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf",
+      "slug": "fage-con-esperienza-e-perigon-turno-mattutino-dicembre-2026-coople-ag-regensdorf",
       "slugByLocale": {
         "de": "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch",
-        "it": "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf",
-        "en": "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch",
-        "fr": "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch"
+        "it": "fage-con-esperienza-e-perigon-turno-mattutino-dicembre-2026-coople-ag-regensdorf",
+        "en": "fage-with-experience-and-perigon-early-service-december-2026-coople-ag-regensdorf",
+        "fr": "fage-avec-experience-et-perigon-premier-service-decembre-2026-coople-ag-regensdorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1632,10 +1692,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch",
+          "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf"
+        ],
+        "en": [
+          "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf",
           "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch"
+        ],
+        "fr": [
+          "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf",
+          "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch"
+        ],
+        "de": [
+          "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf"
         ]
       },
       "previousSlugs": [
+        "fage-con-erfahrung-e-perigon-fruhdienst-dezember-2026-coople-ag-regensdorf",
         "fage-mit-erfahrung-und-perigon-fruhdienst-dezember-2026-regensdorf-coople-com-ch"
       ],
       "salaryMin": 90500,
