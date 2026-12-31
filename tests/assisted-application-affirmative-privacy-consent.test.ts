@@ -105,4 +105,23 @@ describe('placeholders are a closed multilingual list', () => {
     expect(operationalDefaultAnswer({ question: 'I have read the privacy notice', type: 'select', options: ['Bitte auswählen', 'Yes', 'No', 'Only the short version'] })).toBeNull();
     expect(operationalDefaultAnswer({ question: 'I have read the privacy notice', type: 'select', options: ['Selection of documents', 'Yes', 'No'] })).toBeNull();
   });
+
+  it('covers German AGB consent checkboxes while keeping staffing-agency success-fee AGB refused', () => {
+    expect(ownConsent({
+      id: 'f15', kind: 'checkbox', required: true,
+      label: '*Ich habe die allgemeinen Geschäftsbedingungen gelesen und akzeptiert',
+    })).toBe(true);
+    expect(ownConsent({
+      id: 'f15', kind: 'checkbox', required: true,
+      label: 'Ich akzeptiere die AGB für die Personalvermittlung auf Erfolgsbasis',
+    })).toBe(false);
+    expect(operationalDefaultAnswer({
+      id: 'f9', question: 'preferredLanguage', applicationQuestion: 'preferredLanguage', type: 'select',
+      options: ['Keine', 'Englisch', 'Französisch', 'Italienisch', 'Deutsch'],
+    }, { facts: { language: 'fr', languages: [{ code: 'fr', level: 'native' }] } })).toMatchObject({
+      topic: 'platform:correspondence_language',
+      value: 'Französisch',
+      source: 'policy_default',
+    });
+  });
 });
