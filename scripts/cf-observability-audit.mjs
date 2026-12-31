@@ -7,8 +7,12 @@
  * ten findings of the 2026-10-30 audit became the ten checks below. Each failing
  * check opens one backlog issue with a stable title; a green run closes it.
  *
- * Counts come back from a sampled log store. Absolute thresholds are compared
- * after dividing by `head_sampling_rate`, while shares need no correction.
+ * Counts come back from a sampled log store, already scaled up by Cloudflare:
+ * `value` is the number of stored events times the sampling interval, so no
+ * check multiplies it again. Cloudflare also lowers the resolution of heavy
+ * queries on its own (`statistics.abr_level`), and a rare signal then reads as
+ * zero: a check whose query was too coarse is reported as not measured, and it
+ * neither opens nor closes an issue.
  */
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
@@ -24,7 +28,14 @@ export const WINDOW_DAYS = 7;
 // window to establish the state at the left boundary. Locale-router deploys
 // normally provide several such records; without one the receipt fails closed.
 export const SAMPLING_HISTORY_LOOKBACK_DAYS = 30;
-export const WORKERS_DATASET = 'workers';
+// The dataset the Workers Logs are stored in. `workers` answers 200 with zero
+// events (probed live 2026-12-31), which blinded this audit from 2026-12-18.
+export const WORKERS_DATASET = 'cloudflare-workers';
+// `statistics.abr_level` of a telemetry query: 1 reads every stored event, 10
+// one in ten, 1000 one in a thousand. Absence is proven only at 1. Counts
+// compared with the absolute thresholds below stay readable up to 10.
+const EXACT_ABR_LEVEL = 1;
+const COUNT_MAX_ABR_LEVEL = 10;
 // The workflow has a 15-minute hard timeout. Keep telemetry retries inside a
 // shared 10-minute budget so the remaining audit/history work can finish.
 export const TELEMETRY_QUERY_BUDGET_MS = 10 * 60 * 1000;
@@ -60,7 +71,7 @@ const WELCOMED_UA_RE =
 
 const USER_AGENT = '$workers.event.request.headers.user-agent';
 const REQUEST_COUNTRY = '$workers.event.request.cf.country';
-const LOG_MESSAGE = '$metadata.message';
+const LOG_LEVEL = '$metadata.level';
 const STRUCTURED_EVENT = 'event';
 const ORIGIN_FAILURE_EVENT = 'origin_failure';
 const JOB_CANON_V2_SUCCESS_EVENT = 'job_canon_v2_success';
@@ -85,21 +96,14 @@ export function isCloudflareFullSamplingInterval(interval) {
 // `$metadata.type = "cf-worker"` with an empty `$metadata.message`; the payload
 // is indexed under the bare key `event` (probed live 2026-11-28: `event eq`
 // matches, `source.event eq` matches nothing, and `$metadata.type =
-// cf-worker-log` matches nothing). The type is therefore NOT filtered: the
-// structured key or the legacy JSON-string message identifies the signal.
+// cf-worker-log` matches nothing). The structured key alone identifies the
+// signal: adding the legacy JSON-string message as an OR branch makes Cloudflare
+// scan the text and answer from one event in a thousand, so 470 origin_failure
+// lines were counted as zero (probed live 2026-12-31).
 const STRUCTURED_LOG_EVENT_TYPES = new Set(['cf-worker', 'cf-worker-log']);
 
-function buildStructuredLogFilters(eventName, legacyMessageToken) {
-  return [
-    {
-      kind: 'group',
-      filterCombination: 'or',
-      filters: [
-        filter(STRUCTURED_EVENT, 'eq', eventName),
-        filter(LOG_MESSAGE, 'includes', legacyMessageToken),
-      ],
-    },
-  ];
+function buildStructuredLogFilters(eventName) {
+  return [filter(STRUCTURED_EVENT, 'eq', eventName)];
 }
 
 /**
@@ -121,23 +125,33 @@ export async function countInvocationEvents(count) {
   };
 }
 
-export function buildBlockedUaFilters(ua) {
-  const filters = [filter(USER_AGENT, 'includes', ua)];
-  const country = WAF_BLOCKED_UA_COUNTRY.get(ua);
-  if (country) filters.push(filter(REQUEST_COUNTRY, 'eq', country));
-  return filters;
+/**
+ * One plain count per signature. Grouping by user-agent would return only the
+ * most frequent variants, so a signature outside them would read as zero.
+ */
+export function buildBlockedUaQueries() {
+  return WAF_BLOCKED_UAS.map((ua) => {
+    const country = WAF_BLOCKED_UA_COUNTRY.get(ua);
+    return {
+      ua,
+      filters: [filter(USER_AGENT, 'includes', ua), ...(country ? [filter(REQUEST_COUNTRY, 'eq', country)] : [])],
+    };
+  });
 }
 
+// `logEdgeFailure` writes through console.error. The level predicate changes no
+// count and cuts the bytes read over seven days from 54 GB to 1 GB, which keeps
+// the query exact and the account under its query-bytes limit.
 export function buildOriginFailureLogFilters() {
-  return buildStructuredLogFilters(ORIGIN_FAILURE_EVENT, '"event":"origin_failure"');
+  return [filter(LOG_LEVEL, 'eq', 'error'), ...buildStructuredLogFilters(ORIGIN_FAILURE_EVENT)];
 }
 
 export function buildJobCanonV2SuccessLogFilters() {
-  return buildStructuredLogFilters(JOB_CANON_V2_SUCCESS_EVENT, '"event":"job_canon_v2_success"');
+  return buildStructuredLogFilters(JOB_CANON_V2_SUCCESS_EVENT);
 }
 
 export function buildJobCanonV1FallbackLogFilters() {
-  return buildStructuredLogFilters(JOB_CANON_V1_FALLBACK_EVENT, '"event":"job_canon_v1_fallback"');
+  return buildStructuredLogFilters(JOB_CANON_V1_FALLBACK_EVENT);
 }
 
 export function isOriginFailureLogEvent(event) {
@@ -463,7 +477,7 @@ function estimateStoredLogVolume(snapshot) {
 
 export function evaluateChecks(s, now = new Date()) {
   const samplingKnown = Number.isFinite(s.samplingRate) && s.samplingRate > 0;
-  const scale = samplingKnown ? 1 / s.samplingRate : 1;
+  const coarserThan = (key, maxLevel) => !(s.abrLevels?.[key] <= maxLevel);
   const volume = estimateStoredLogVolume(s);
   const blocked = Object.values(s.blockedRequests).reduce((sum, n) => sum + n, 0);
   const unknownBots = s.topUserAgents.filter(
@@ -473,15 +487,19 @@ export function evaluateChecks(s, now = new Date()) {
     {
       id: '5xx-burst',
       title: 'burst di 503 sul router',
-      failed: s.max503PerBucket * scale >= 500,
-      value: `${Math.round(s.max503PerBucket * scale)} 503 in un bucket (totale ${Math.round(s.count503 * scale)})`,
+      unmeasured: coarserThan('count503', COUNT_MAX_ABR_LEVEL),
+      failed: s.max503PerBucket >= 500,
+      value: `${Math.round(s.max503PerBucket)} 503 in un bucket (totale ${Math.round(s.count503)})`,
       target: 'meno di 500 per bucket',
       fix: 'Leggere le righe `origin_failure` del periodo per causa e path, poi correggere l\'origine o estendere lo stale-if-error.',
     },
     {
       id: 'origin-failure-cause',
       title: 'segnale origin_failure assente durante i 503',
-      failed: s.count503 * scale >= 50 && s.originFailureLogs === 0,
+      // Presence is evidence at any resolution, absence only at full resolution.
+      unmeasured: coarserThan('count503', COUNT_MAX_ABR_LEVEL)
+        || (s.originFailureLogs === 0 && coarserThan('originFailureLogs', EXACT_ABR_LEVEL)),
+      failed: s.count503 >= 50 && s.originFailureLogs === 0,
       value: `${s.count503} eventi di invocazione 503 e ${s.originFailureLogs} eventi log origin_failure strutturati (aggregati separati)`,
       target: 'con 503 nel periodo, almeno un log origin_failure strutturato; nessuna pretesa di copertura 1:1 senza join per invocazione',
       fix: 'Verificare che i percorsi di errore chiamino `logEdgeFailure` e classificare separatamente gli eventi `cf-worker-log`.',
@@ -513,7 +531,8 @@ export function evaluateChecks(s, now = new Date()) {
     {
       id: 'blocked-bot-leak',
       title: 'bot bloccati ancora serviti dal Worker',
-      failed: blocked * scale >= 1000,
+      unmeasured: coarserThan('blockedRequests', COUNT_MAX_ABR_LEVEL),
+      failed: blocked >= 1000,
       value: JSON.stringify(s.blockedRequests),
       target: 'meno di 1000 a settimana',
       fix: 'Verificare la regola locale-bot-throttle in scripts/cf-locale-failover-setup.mjs e la sua applicazione alla zona.',
@@ -531,6 +550,7 @@ export function evaluateChecks(s, now = new Date()) {
       title: 'Googlebot spreca oltre il 10% del crawl in 301',
       // Baseline 8%, measured 2026-10-30: job URLs under a former canton that Google
       // re-checks. Only 15 of 11,355 were still in the sitemaps, so it decays alone.
+      unmeasured: coarserThan('googlebot', COUNT_MAX_ABR_LEVEL),
       failed: share(s.googlebot301, s.googlebotTotal) > 0.1,
       value: pct(share(s.googlebot301, s.googlebotTotal)),
       target: 'massimo 10%',
@@ -562,7 +582,8 @@ export function evaluateChecks(s, now = new Date()) {
       fix: 'Verificare i bucket giornalieri e il campione delle dimensioni. Se il volume misurato supera la soglia, identificare le classi di eventi che contribuiscono di più.',
     },
   ];
-  return checks;
+  // A check read at too low a resolution is neither red nor green.
+  return checks.map((check) => (check.unmeasured ? { ...check, failed: false } : check));
 }
 
 export function issueTitle(check) {
@@ -832,7 +853,7 @@ export const JOB_CANON_WINDOW_LADDER_MS = [UTC_DAY_MS, 6 * 36e5, 36e5];
 export const JOB_CANON_MAX_WINDOW_REQUESTS = 160;
 
 /**
- * @param {(filters: object[], from: number, to: number) => Promise<{count: number, sampleInterval: number|null}>} measure
+ * @param {(filters: object[], from: number, to: number) => Promise<{count: number, sampleInterval: number|null, inconclusive?: boolean}>} measure
  */
 export async function collectJobCanonDailyWindows({
   measure,
@@ -887,6 +908,8 @@ export async function collectJobCanonDailyWindows({
         break;
       }
       const m = await bounded(v1Filters, leaf.from, leaf.to);
+      // A zero read below full resolution is unproven absence as well.
+      if (m.inconclusive && !v1UnscannedDays.includes(day)) v1UnscannedDays.push(day);
       v1Count += m.count;
       if (m.count > 0 && Number.isFinite(m.sampleInterval)) v1Interval = Math.max(v1Interval ?? 0, m.sampleInterval);
     }
@@ -894,6 +917,9 @@ export async function collectJobCanonDailyWindows({
   }
   return { v2Daily, v1Daily, v1UnscannedDays, requests, windowsByDay };
 }
+
+// An unreadable level counts as the coarsest one: the check stays unmeasured.
+const abrLevelOf = (result) => (Number.isFinite(result?.statistics?.abr_level) ? result.statistics.abr_level : Infinity);
 
 function workerLogSamplingBuckets(calculation) {
   if (!Array.isArray(calculation?.series)) return [];
@@ -1081,31 +1107,56 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
   };
   const service = filter('$metadata.service', 'eq', WORKER_NAME);
   let id = 0;
-  const query = async (filters, groupBy, limit = 50) => {
+  const query = async (filters, groupBy, { limit = 50, groupByType = 'string', from = timeframe.from, to = timeframe.to } = {}) => {
     const result = await runTelemetry({
       queryId: `cf-observability-audit-${++id}`,
       view: 'calculations',
       limit,
-      timeframe: { from: timeframe.from, to: timeframe.to },
+      timeframe: { from, to },
       parameters: {
         datasets: [WORKERS_DATASET],
         filters: [service, ...filters],
         calculations: [{ operator: 'count' }],
         limit,
-        groupBys: groupBy ? [{ type: 'string', value: groupBy }] : [],
+        groupBys: groupBy ? [{ type: groupByType, value: groupBy }] : [],
         ...(groupBy ? { orderBy: { value: 'count', order: 'desc' } } : {}),
       },
     }, 'calculation');
-    return result.calculations?.[0] ?? {};
+    return { ...(result.calculations?.[0] ?? {}), abrLevel: abrLevelOf(result) };
   };
+  // A user-agent substring over seven days is answered from one event in a
+  // thousand; day by day Cloudflare reads one in ten.
+  const dailyQuery = async (filters, groupBy, options) => {
+    const aggregates = [];
+    let abrLevel = 0;
+    for (const day of utcDaysInTimeframe(timeframe)) {
+      const dayStart = Date.parse(`${day}T00:00:00.000Z`);
+      const part = await query(filters, groupBy, {
+        ...options,
+        from: Math.max(dayStart, timeframe.from),
+        to: Math.min(dayStart + UTC_DAY_MS, timeframe.to),
+      });
+      aggregates.push(...(part.aggregates ?? []));
+      abrLevel = Math.max(abrLevel, part.abrLevel);
+    }
+    return { aggregates, abrLevel };
+  };
+  const sumValues = (rows) => rows.reduce((sum, row) => sum + (row.value ?? 0), 0);
   const count = async (...filters) => (await query(filters)).aggregates?.[0]?.value ?? 0;
 
   const all503 = await query([filter(STATUS, 'eq', 503, 'number')]);
   const buckets = (all503.series ?? []).map((point) =>
     (point.data ?? []).reduce((sum, row) => sum + (row.value ?? 0), 0),
   );
+  const originFailure = await query(buildOriginFailureLogFilters());
   const blockedRequests = {};
-  for (const ua of WAF_BLOCKED_UAS) blockedRequests[ua] = await count(...buildBlockedUaFilters(ua));
+  let blockedAbrLevel = 0;
+  for (const { ua, filters } of buildBlockedUaQueries()) {
+    const { aggregates, abrLevel } = await dailyQuery(filters);
+    blockedAbrLevel = Math.max(blockedAbrLevel, abrLevel);
+    blockedRequests[ua] = sumValues(aggregates);
+  }
+  const googlebot = await dailyQuery([filter(USER_AGENT, 'includes', 'Googlebot')], STATUS, { groupByType: 'number' });
   let versionRequests = 0;
   for (const path of VERSION_PATHS) versionRequests += await count(filter(PATH, 'eq', path));
   // Job-canon evidence is queried per UTC-day window (see
@@ -1125,9 +1176,11 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
       },
     }, 'job-canon-window');
     const row = result.calculations?.[0]?.aggregates?.[0];
+    const windowCount = Number.isFinite(row?.value) ? row.value : 0;
     return {
-      count: Number.isFinite(row?.value) ? row.value : 0,
+      count: windowCount,
       sampleInterval: Number.isFinite(row?.sampleInterval) ? row.sampleInterval : null,
+      inconclusive: windowCount === 0 && abrLevelOf(result) > EXACT_ABR_LEVEL,
     };
   };
   const {
@@ -1193,10 +1246,16 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
     max503PerBucket: Math.max(0, ...buckets),
     count404: await count(filter(STATUS, 'eq', 404, 'number')),
     // Invocation rows carry request-line messages (for example `GET https://…`),
-    // while console.error rows are separate `cf-worker-log` events. The query
+    // while console.error rows are separate `cf-worker` events. The query
     // therefore measures the structured signal only; it cannot claim a 1:1
     // relationship with the independently aggregated response-status rows.
-    originFailureLogs: await count(...buildOriginFailureLogFilters()),
+    originFailureLogs: originFailure.aggregates?.[0]?.value ?? 0,
+    abrLevels: {
+      count503: all503.abrLevel,
+      originFailureLogs: originFailure.abrLevel,
+      blockedRequests: blockedAbrLevel,
+      googlebot: googlebot.abrLevel,
+    },
     jobCanonV2SuccessLogs: jobCanonV2Daily.reduce((sum, row) => sum + row.count, 0),
     jobCanonV2Daily,
     jobCanonV1FallbackLogs: jobCanonV1Daily.reduce((sum, row) => sum + row.count, 0),
@@ -1212,8 +1271,8 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
     versionRequests,
     blockedRequests,
     topUserAgents: ((await query([], USER_AGENT)).aggregates ?? []).map((row) => ({ ua: row.groupKey ?? '', count: row.value })),
-    googlebotTotal: await count(filter(USER_AGENT, 'includes', 'Googlebot')),
-    googlebot301: await count(filter(USER_AGENT, 'includes', 'Googlebot'), filter(STATUS, 'eq', 301, 'number')),
+    googlebotTotal: sumValues(googlebot.aggregates),
+    googlebot301: sumValues(googlebot.aggregates.filter((row) => String(row.groupKey) === '301')),
     avgEventBytes: sizes.length ? sizes.reduce((sum, size) => sum + size, 0) / sizes.length : 0,
     samplingRate: Number.isFinite(observabilityLogs.head_sampling_rate)
       ? observabilityLogs.head_sampling_rate
@@ -1236,6 +1295,10 @@ export async function main({ dryRun = process.argv.includes('--dry-run') || isRe
   console.log(`[cf-observability-audit] receipt job-canon-v1-retirement ${JSON.stringify(jobCanonReceipt)}`);
   const checks = evaluateChecks(snapshot);
   for (const check of checks) {
+    if (check.unmeasured) {
+      console.log(`::warning::[cf-observability-audit] non misurato ${check.id}: risoluzione della query troppo bassa, nessuna issue aperta o chiusa`);
+      continue;
+    }
     console.log(`[cf-observability-audit] ${check.failed ? 'FAIL' : 'ok  '} ${check.id}: ${check.value}`);
     if (dryRun) continue;
     if (check.failed) {

@@ -18,6 +18,8 @@ import { canonicalSwissCityName } from './target-swiss-locations.mjs';
 
 const PAGE_SIZE = 10;
 const MAX_PAGES = 40;
+/** One reading of the list, plus two more when vacancies are missing. */
+const MAX_LISTING_READINGS = 3;
 
 /** «Corsier-sur-Vevey, Vaud, Switzerland» as a workplace, `null` when it is abroad. */
 function swissPlace(text) {
@@ -53,17 +55,24 @@ function categoryOf({ title, category }) {
   return byTitle === 'other' ? normalizeJobCategory(String(category || '').replace(/\boperations\b/i, ''), '') : byTitle;
 }
 
+/**
+ * The order of the results is not stable between requests: a vacancy can show
+ * on two pages while another shows on none. Read the list again and join the
+ * readings by id; a list still short after that is refused as incomplete.
+ */
 async function readListing(employer, read) {
   const entries = new Map();
   let total = null;
-  for (let page = 0; page < MAX_PAGES; page += 1) {
-    const from = page * PAGE_SIZE;
-    const { body } = await read(`${employer.boardUrl}/search-results?qcountry=Switzerland${from ? `&from=${from}` : ''}`);
-    const result = parsePhenomSearchPage(employer, body);
-    total ??= result.total;
-    if (result.total !== total) throw new Error(`${employer.key}: the total changed from ${total} to ${result.total} while reading`);
-    for (const entry of result.entries) entries.set(entry.id, entry);
-    if (entries.size >= total || !result.entries.length) break;
+  for (let reading = 0; reading < MAX_LISTING_READINGS && (total === null || entries.size < total); reading += 1) {
+    for (let page = 0; page < MAX_PAGES; page += 1) {
+      const from = page * PAGE_SIZE;
+      const { body } = await read(`${employer.boardUrl}/search-results?qcountry=Switzerland${from ? `&from=${from}` : ''}`);
+      const result = parsePhenomSearchPage(employer, body);
+      total ??= result.total;
+      if (result.total !== total) throw new Error(`${employer.key}: the total changed from ${total} to ${result.total} while reading`);
+      for (const entry of result.entries) entries.set(entry.id, entry);
+      if (entries.size >= total || from + PAGE_SIZE >= total || !result.entries.length) break;
+    }
   }
   const listed = [...entries.values()];
   assertListingComplete(employer, listed, total);
