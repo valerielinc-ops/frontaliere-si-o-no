@@ -72,6 +72,56 @@ describe('Phenom careers sites', () => {
     expect(job).toMatchObject({ location: 'Eysins', canton: 'VD' });
   });
 
+  /** A board whose order moves between requests: `order(n)` is the list as the n-th full reading sees it. */
+  function shiftingBoard(rows: Row[], order: (reading: number, page: number) => Row[]) {
+    const { read: readStable } = board(rows);
+    let reading = -1;
+    const listings: string[] = [];
+    const read = async (raw: string) => {
+      const url = new URL(raw);
+      if (!url.pathname.endsWith('/search-results')) return readStable(raw);
+      listings.push(raw);
+      const from = Number(url.searchParams.get('from') || 0);
+      if (!from) reading += 1;
+      return { body: search(order(reading, from / 10).slice(from, from + 10), rows.length) };
+    };
+    return { read, listings, readings: () => reading + 1 };
+  }
+
+  it('reads the list again when the source repeats a vacancy and hides another', async () => {
+    const rows = Array.from({ length: 28 }, (_, index) => row(1000 + index));
+    // First reading: 1019 is on the second page and again on the third, 1020 is on none.
+    const moved = [...rows.slice(0, 20), rows[19], ...rows.slice(21)];
+    const { read, readings } = shiftingBoard(rows, (reading) => (reading === 0 ? moved : rows));
+    const jobs = await fetchAllMerckJobs({ read } as never);
+    expect(jobs).toHaveLength(28);
+    expect(new Set(jobs.map((job: { url: string }) => job.url)).size).toBe(28);
+    expect(readings()).toBe(2);
+  });
+
+  it('applies the same second reading to Philip Morris', async () => {
+    const rows = Array.from({ length: 12 }, (_, index) => row(1000 + index));
+    const moved = [...rows.slice(0, 10), rows[9], rows[11]];
+    const { read } = shiftingBoard(rows, (reading) => (reading === 0 ? moved : rows));
+    await expect(fetchAllPhilipMorrisJobs({ read } as never)).resolves.toHaveLength(12);
+  });
+
+  it('gives up after two more readings and stays incomplete', async () => {
+    const rows = Array.from({ length: 12 }, (_, index) => row(1000 + index));
+    const moved = [...rows.slice(0, 10), rows[9], rows[11]];
+    const { read, readings, listings } = shiftingBoard(rows, () => moved);
+    await expect(fetchAllMerckJobs({ read } as never)).rejects.toThrow(/11 of 12/);
+    expect(readings()).toBe(3);
+    expect(listings).toHaveLength(6);
+  });
+
+  it('does not read a complete list twice', async () => {
+    const rows = Array.from({ length: 12 }, (_, index) => row(1000 + index));
+    const { read, listings } = shiftingBoard(rows, () => rows);
+    await fetchAllMerckJobs({ read } as never);
+    expect(listings).toHaveLength(2);
+  });
+
   it('stops when the list loses its country filter or its format', async () => {
     const rows = Array.from({ length: 12 }, (_, index) => row(1000 + index));
     const lost = board(rows, { total: (from) => (from ? 943 : 12) });

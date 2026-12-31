@@ -226,6 +226,67 @@ describe('Prospector free-text offers', () => {
     expect(observed.observation.sourceBackedLocationRate).toBe(1);
   });
 
+  it('gives the answer room for every opening of a long page, within the provider limit', async () => {
+    const tokensFor = async (page: string) => {
+      let maxTokens = 0;
+      await extractFreeTextOffers(page, URL, {
+        callLLM: async (_messages, options) => {
+          maxTokens = options.maxTokens;
+          return { vacancies: [], permanentApplications: [] };
+        },
+      });
+      return maxTokens;
+    };
+    const pageOf = (characters: number) => PAGE.replace('</body>', `<p>${'Mansioni e requisiti. '.repeat(Math.ceil(characters / 22))}</p></body>`);
+
+    expect(await tokensFor(PAGE)).toBe(2200);
+    const long = await tokensFor(pageOf(12_000));
+    expect(long).toBeGreaterThanOrEqual(6000);
+    expect(long).toBeLessThan(8000);
+    expect(await tokensFor(pageOf(60_000))).toBe(8000);
+  });
+
+  it('says whether an unreadable answer was cut off or was never JSON', async () => {
+    const failureOf = async (answer: unknown) => (await extractFreeTextOffers(PAGE, URL, { callLLM: async () => answer })).llmFailure;
+    const cut = JSON.stringify(llmResponse()).slice(0, 200);
+
+    expect(await failureOf(cut)).toBe('invalid_free_text_response_shape (unterminated JSON, 200 characters, maxTokens 2200)');
+    expect(await failureOf('Nessuna offerta.')).toMatch(/^invalid_free_text_response_shape \(not JSON, 16 characters/);
+    expect(await failureOf('{"vacancies":[]}')).toMatch(/^invalid_free_text_response_shape \(missing permanentApplications, 16 characters/);
+  });
+
+  it('keeps the provider errors, without the model list and the account identifier', async () => {
+    const result = await extractFreeTextOffers(PAGE, URL, {
+      callLLM: async () => {
+        throw new Error(`All AI models failed. Chain: [${'groq/model → '.repeat(60)}last]. Errors: [Groq] HTTP 429: limit reached in organization \`org_01abcDEF\``);
+      },
+    });
+    expect(result.llmFailure).toBe('All AI models failed. Errors: [Groq] HTTP 429: limit reached in organization `org_[redacted]`');
+  });
+
+  it('writes the LLM failure in the crawl receipt', async () => {
+    const spec = {
+      companyKey: 'tecno', companyName: 'Tecno Montaggi', companyHost: 'tecno.example', mode: 'free-text',
+      freeTextContractVersion: 1, seedUrls: [URL], detailEnrichment: false, sourceLocation: sourceLocation(),
+    };
+    const failure = await runSpecInProduction(spec as never, {
+      fetchImpl: async (input) => String(input).endsWith('/robots.txt')
+        ? new Response('User-agent: *\nAllow: /')
+        : new Response(PAGE),
+      callLLM: async () => '{"vacancies":[{"title":"Elettr',
+      lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+      sleepImpl: async () => {},
+      hostDelayMs: 0,
+      retries: 0,
+      disableWafProxy: true,
+    }).then(() => null, (error) => error);
+
+    expect(failure?.specFetchReceipt).toMatchObject({
+      fetchOutcome: 'free_text_llm_failure',
+      fetchDetail: 'invalid_free_text_response_shape (unterminated JSON, 30 characters, maxTokens 2200)',
+    });
+  });
+
   it('rejects a spontaneous-application title even when the model puts it in vacancies', async () => {
     const result = await extractFreeTextOffers(PAGE, URL, {
       companyName: 'Tecno Montaggi',
