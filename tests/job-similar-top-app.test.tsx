@@ -65,8 +65,10 @@ import JobBoard from '@/components/community/JobBoard';
 import { loadJobDetailRuntime } from '@/hooks/useJobDetailRuntime';
 import { StaticPageFrameProvider } from '@/components/shared/StaticPageFrame';
 import { Analytics, JOB_SIMILAR_TOP_EXPERIMENT_ID } from '@/services/analytics';
+import { loadBlogMeta } from '@/services/i18n';
 import { NavigationContext } from '@/services/NavigationContext';
 import { captureEvent } from '@/services/posthog';
+import { preloadBlogData } from '@/services/router';
 import { captureStaticPageFrame, type StaticPageFrame } from '@/services/staticPageFrame';
 import { invalidateUserAlertsCache } from '@/services/userAlertsCache';
 import { muteLateActWarnings } from './helpers/muteLateActWarnings';
@@ -118,7 +120,11 @@ async function open(group: SimilarTopGroup | null, signedIn: boolean, frame: Sta
 
 // The side column leaves the postal code out for good when its file takes more than
 // `PLACE_FACTS_MAX_WAIT_MS`: on a busy machine the first mount never showed it.
-beforeAll(async () => { await loadJobDetailRuntime(); }, 60_000);
+// The related articles wait for three files, large enough to arrive after the page has stood
+// still for a whole run of checks: the second mount showed them and the first did not.
+beforeAll(async () => {
+  await Promise.all([loadJobDetailRuntime(), loadBlogMeta(), preloadBlogData(), import('@/data/blog-articles-data')]);
+}, 60_000);
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();

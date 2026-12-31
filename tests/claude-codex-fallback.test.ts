@@ -867,6 +867,14 @@ describe('copertura workflow diretti', () => {
     expect(workflow).not.toContain('CODEX_ACCESS_TOKEN');
   });
 
+  it('allunga l’idleness dello stream solo per i tier review high', () => {
+    const workflow = readFileSync(resolve(repoRoot, '.github', 'workflows', 'tests.yml'), 'utf8');
+    const actionWith = codexFallbackWith(workflow);
+    expect(actionWith.stream_idle_timeout_ms).toBe(
+      "${{ (steps.tier.outputs.tier == 'high' || steps.tier.outputs.tier == 'high-mega') && '840000' || '' }}",
+    );
+  });
+
   it('separa l’identità del bridge dalla GITHUB_TOKEN su tutti i caller mutanti', () => {
     for (const workflowName of mutatingBridgeWorkflows) {
       const workflow = readFileSync(resolve(repoRoot, '.github', 'workflows', workflowName), 'utf8');
@@ -1294,6 +1302,75 @@ describe('watchdog Codex per caller', () => {
     }
   });
 
+  it('mantiene il provider predefinito senza override e configura il provider ChatGPT HTTP sotto il watchdog quando richiesto', () => {
+    const codexStep = codexActionStep('Run Codex primary (bounded capacity retry)');
+    const script = codexStep.run!;
+    const start = script.indexOf('codex_exec_timeout_minutes="${CODEX_EXEC_TIMEOUT_MINUTES:-15}"');
+    const end = script.indexOf('codex_exec_kill_grace_seconds=30', start);
+    const validation = script.slice(start, end);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    expect(codexActionDefinition().inputs.stream_idle_timeout_ms?.default).toBe('');
+
+    const configure = (streamTimeout: string | undefined) => {
+      const env: Record<string, string> = {
+        PATH: process.env.PATH || '/usr/bin:/bin',
+        CODEX_EXEC_TIMEOUT_MINUTES: '15',
+      };
+      if (streamTimeout !== undefined) env.CODEX_STREAM_IDLE_TIMEOUT_MS = streamTimeout;
+      const result = spawnSync('/bin/bash', ['-c', `set -euo pipefail\n${validation}\nprintf 'provider_args=%s\\n' "\${codex_provider_args[*]}"`], {
+        env,
+        encoding: 'utf8',
+      });
+      return { status: result.status, output: result.stdout };
+    };
+
+    expect(configure(undefined)).toMatchObject({ status: 0, output: expect.stringContaining('provider_args=\n') });
+    const highTier = configure('840000');
+    expect(highTier.status).toBe(0);
+    expect(highTier.output).toContain('model_provider="chatgpt_http"');
+    expect(highTier.output).toContain('model_providers.chatgpt_http.base_url="https://chatgpt.com/backend-api/codex"');
+    expect(highTier.output).toContain('model_providers.chatgpt_http.requires_openai_auth=true');
+    expect(highTier.output).toContain('model_providers.chatgpt_http.stream_idle_timeout_ms=840000');
+    expect(configure('900000').status).toBe(1);
+    expect(configure('not-a-number').status).toBe(1);
+  });
+
+});
+
+describe('conteggio riconnessioni stream al watchdog', () => {
+  const script = codexActionStep('Run Codex primary (bounded capacity retry)').run!;
+  const start = script.indexOf('codex_stream_reconnect_attempts() {');
+  const end = script.indexOf('\nset +e', start);
+  const functionSource = script.slice(start, end);
+
+  const count = (stderr: string, log: string) => {
+    const root = mkdtempSync(join(tmpdir(), 'codex-stream-reconnects-'));
+    try {
+      const stderrFile = join(root, 'stderr');
+      const logFile = join(root, 'log');
+      writeFileSync(stderrFile, stderr);
+      writeFileSync(logFile, log);
+      const result = spawnSync('/bin/bash', ['-c', `set -euo pipefail\ncodex_stderr="$CODEX_STDERR_FILE"\ncodex_log="$CODEX_LOG_FILE"\n${functionSource}\ncodex_stream_reconnect_attempts`], {
+        env: {
+          PATH: process.env.PATH || '/usr/bin:/bin',
+          CODEX_STDERR_FILE: stderrFile,
+          CODEX_LOG_FILE: logFile,
+        },
+        encoding: 'utf8',
+      });
+      return result.status === 0 ? result.stdout.trim() : `exit=${result.status}`;
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  };
+
+  it('legge il massimo contatore N/5 dai log e segnala zero quando non c’è un marker', () => {
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    expect(count('Reconnecting... 2/5\nReconnecting... 4/5\n', 'Reconnecting… 3/5\n')).toBe('4');
+    expect(count('review ended without reconnect\n', '')).toBe('0');
+  });
 });
 
 describe('retry Codex su capacità provider', () => {

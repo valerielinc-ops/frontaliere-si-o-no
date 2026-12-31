@@ -29,6 +29,11 @@ vi.mock('@/services/assistedApplicationExperiment', () => ({
 import AssistedApplicationOffer from '@/components/community/AssistedApplicationOffer';
 
 const noop = () => undefined;
+const POSTING_TEXT = `Acme è una ditta di 40 persone.
+- Gestione di ordini e fatture
+- Buona conoscenza del tedesco, inglese B2
+- Almeno 3 anni di esperienza
+`;
 
 function renderOffer(overrides: Partial<ComponentProps<typeof AssistedApplicationOffer>> = {}) {
   const onSelect = vi.fn();
@@ -47,7 +52,8 @@ function renderOffer(overrides: Partial<ComponentProps<typeof AssistedApplicatio
       location: 'Mendrisio',
       salary: 'CHF 68’000–76’000',
       contract: 'Tempo indeterminato',
-      description: 'Gestione di ordini e fatture per una ditta di 40 persone.',
+      posted: 'jobBoard.today',
+      description: POSTING_TEXT,
     },
     onChooseExternal: vi.fn(),
     onChoosePaid: vi.fn(),
@@ -194,10 +200,51 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     expect(bar.querySelector('[data-testid="assisted-application-offer-external"]')).not.toBeNull();
   });
 
-  it('on a phone sums up title, company and place on two lines and keeps the prices', () => {
+  it('sums up the ad in facts and never shows its text', () => {
+    renderOffer({ jobTitle: 'Responsabile operativo 80-100%' });
+
+    const facts = [...screen.getByTestId('assisted-application-job-facts').children]
+      .map((row) => [row.querySelector('dt')?.textContent, row.querySelector('dd')?.textContent]);
+    expect(facts).toEqual([
+      ['jobBoard.assisted.jobLocation', 'Mendrisio'],
+      ['jobBoard.assisted.jobSalary', 'CHF 68’000–76’000'],
+      ['jobBoard.assisted.jobContract', 'Tempo indeterminato · 80-100%'],
+      ['jobBoard.assisted.jobLanguages', 'Tedesco, Inglese B2'],
+      ['jobBoard.assisted.jobExperience', 'jobBoard.assisted.jobExperienceYears|3'],
+      ['jobBoard.assisted.jobPosted', 'jobBoard.today'],
+    ]);
+    expect(screen.getByTestId('assisted-application-job-details')).not.toHaveTextContent('Gestione di ordini');
+  });
+
+  it('leaves out the facts the ad does not state', () => {
+    renderOffer({ jobDetails: { location: 'Lugano', salary: null, contract: null, description: '' } });
+
+    expect(screen.getByTestId('assisted-application-job-facts').children).toHaveLength(1);
+    expect(screen.getByTestId('assisted-application-job-summary')).toHaveTextContent(/^Acme · Lugano$/);
+    cleanup();
+
+    renderOffer({ jobDetails: { location: null, salary: null, contract: null, description: '' } });
+    expect(screen.queryByTestId('assisted-application-job-facts')).toBeNull();
+  });
+
+  it('says what is being bought, and keeps the rule on a refused charge out of the option', () => {
+    renderOffer();
+
+    const steps = screen.getByTestId('assisted-application-service-steps');
+    expect([...steps.querySelectorAll('li')].map((step) => step.textContent)).toEqual([
+      'jobBoard.assisted.service.prepare', 'jobBoard.assisted.service.approve', 'jobBoard.assisted.service.send',
+    ]);
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-describedby', steps.id);
+    const rule = screen.getByTestId('assisted-application-charge-failed-rule');
+    expect(rule.closest('details')).not.toHaveAttribute('open');
+    expect(screen.getByTestId('assisted-application-payment-options')).not.toContainElement(rule);
+  });
+
+  it('on a phone sums up company, place, pay and contract on two lines and keeps the prices', () => {
     renderOffer();
 
     expect(screen.getByTestId('assisted-application-job-summary')).toHaveTextContent('Acme · Mendrisio');
+    expect(screen.getByTestId('assisted-application-job-summary')).toHaveTextContent('CHF 68’000–76’000 · Tempo indeterminato');
     expect(screen.getByTestId('assisted-application-option-now')).toHaveTextContent('3,99');
     expect(screen.getByTestId('assisted-application-option-on_submission')).toHaveTextContent('7,99');
   });

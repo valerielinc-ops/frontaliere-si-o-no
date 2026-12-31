@@ -2910,6 +2910,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : null,
   salary: formatSalary(job, locale),
   contract: contractTranslationKey(job) ? t(contractTranslationKey(job)!) : null,
+  posted: job.displayPostingDate && isNewJob(job) ? daysSincePosted(job.displayPostingDate) : null,
   description: String(job.descriptionByLocale?.[locale] ?? job.description ?? '').trim(),
  });
  // Paid offer as the fallback of an Offerwall that could not load

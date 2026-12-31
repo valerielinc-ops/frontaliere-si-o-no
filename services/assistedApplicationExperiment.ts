@@ -103,6 +103,9 @@ export interface AssistedApplicationJobDetails {
   location: string | null;
   salary: string | null;
   contract: string | null;
+  /** «3 giorni fa», only while the ad is recent. */
+  posted?: string | null;
+  /** The posting's text: the offer reads facts from it and never shows it. */
   description: string;
 }
 // v2 (2026-09-30): the mandate names the employer's terms accepted on the candidate's behalf.
