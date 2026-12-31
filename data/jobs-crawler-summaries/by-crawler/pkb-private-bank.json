@@ -1,7 +1,7 @@
 {
   "key": "pkb-private-bank",
   "label": "PKB",
-  "generatedAt": "2026-12-31T10:46:00.324Z",
+  "generatedAt": "2026-12-31T22:51:21.131Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -27,10 +27,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 12923,
-  "avgDurationMs": 12923,
+  "durationMs": 13950,
+  "avgDurationMs": 13950,
   "durationHistory": [
-    12923
+    13950
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -51,13 +51,13 @@
       "datePosted": "2026-10-23",
       "postedDate": "2026-10-23",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-30T10:45:47.636Z",
+      "validThrough": "2027-01-30T22:51:07.508Z",
       "sector": "Banca e servizi finanziari",
       "role": "Contabilità/Banca/Finanza",
       "employmentType": "FULL_TIME",
       "source": "PKB Dedicated Parser (Arca24)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T10:45:47.636Z",
+      "crawledAt": "2026-12-31T22:51:07.508Z",
       "id": "pkb-private-bank-861a521add1e",
       "firstSeenAt": "2026-10-23T09:46:10.994Z",
       "category": "finance",
@@ -94,13 +94,13 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-22T10:45:47.450Z",
+      "validThrough": "2027-03-22T22:51:07.328Z",
       "sector": "Banca e servizi finanziari",
       "role": "Contabilità/Banca/Finanza",
       "employmentType": "FULL_TIME",
       "source": "PKB Dedicated Parser (Arca24)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T10:45:47.450Z",
+      "crawledAt": "2026-12-31T22:51:07.328Z",
       "id": "pkb-private-bank-7b27f3102fe9",
       "firstSeenAt": "2026-12-25T22:37:11.312Z",
       "category": "finance",
@@ -123,5 +123,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }

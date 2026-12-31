@@ -1,14 +1,14 @@
 {
   "crawlerKey": "sicpa",
-  "assembledAt": "2026-12-31T10:45:47.949Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T22:51:17.593Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "sicpa-d3ea6f4502ec",
       "slug": "responsabile-della-sicurezza-fisica-sicpa-sa-lausanne",
       "slugByLocale": {
         "it": "responsabile-della-sicurezza-fisica-sicpa-sa-lausanne",
-        "en": "physical-security-officer-sicpa-lausanne",
+        "en": "physical-security-officer-sicpa-prilly",
         "de": "physischer-sicherheitsbeauftragter-sicpa-sa-lausanne",
         "fr": "agent-de-securite-physique-sicpa-sa-lausanne"
       },
@@ -30,17 +30,17 @@
         "fr": "Pour renforcer notre service de sécurité physique, nous cherchons à :\n\nAGENT DE LA SÉCURITÉ PHYSIQUE\n\nRÔLE:\n\n• Appui opérationnel au Groupe de la sécurité physique\n\n• Lausanne héberge un agent de sécurité physique chargé de coordonner les mesures de sécurité sur plusieurs sites autour de Lausanne\n\n• Contribuer à la prévention des intrusions, à la protection des biens essentiels et assurer le respect des normes de sécurité interne et participer à la continuité des activités (par la gestion, entre autres, de la sécurité physique, du contrôle d'accès, de la gestion des incidents et des interventions d'urgence) en fonction des politiques, normes et pratiques exemplaires de sécurité de l'entreprise\n\n• Collaborer avec les intervenants internes pour évaluer l'efficacité des pratiques de sécurité existantes, cerner les lacunes et analyser les menaces pour le personnel, le site, nos solutions, nos opérations locales et les zones sensibles\n\n• Enquêter, documenter et signaler toute question de sécurité ou de sûreté à la direction du PSG\n\n• Superviser la gestion quotidienne des sous-traitants tiers en matière de sécurité et gérer les contrats connexes, définir et évaluer les principaux indicateurs de performance propres aux fournisseurs\n\n• Établir des relations de collaboration avec les services d'application de la loi, les services d'urgence et d'autres parties externes\n\n• Concevoir et exécuter des programmes de formation avancée en matière de sécurité physique et de gestion des urgences (en étroite collaboration avec HSE), tout en menant des activités ciblées de sensibilisation du personnel en fonction de l'évolution des risques, des menaces et des scénarios opérationnels\n\n• Planification et mise en œuvre des mesures de sécurité pour les manifestations de la SICPA et sur le Domaine de Bougy\n\n• Gérer les urgences et les incidents en étroite collaboration avec HSE (évacuation / soins médicaux)\n\nPROFIL :\n\nQualifications minimales :\n\n• Au moins 2 ans de sécurité physique dans une position de responsabilité\n\n• Fortes compétences en communication orale et écrite en anglais et en français (autres langues appréciées)\n\nCompétences, expérience et capacités souhaitées :\n\n• Expérience des technologies de sécurité telles que la vidéosurveillance, le contrôle d'accès et les systèmes de détection d'intrusion\n\n• Capacité de travailler de manière indépendante et au sein d'une équipe dans un environnement dynamique\n\n• Enthousiaste et engagé, avec des relations solides fondées sur la confiance avec ses collègues et les intervenants à tous les niveaux\n\n• Expérience autonome en travaillant seul et en collaborant avec des collègues éloignés\n\n• Discrétion, intégrité, adaptabilité\n\n• Bonne condition physique\n\n• Premiers secours préférentiels, gestion des crises\n\n• Préparation 24/7 aux interventions d'urgence\n\n• Aptitude à s'adapter à divers environnements culturels"
       },
       "needsRetranslation": false,
-      "location": "Lausanne",
+      "location": "Prilly",
       "canton": "VD",
       "url": "https://jobs.sicpa.com/job/Prilly-Physical-Security-Officer/1462417633/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:35.137Z",
-      "addressLocality": "Lausanne",
+      "crawledAt": "2026-12-31T22:51:02.565Z",
+      "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "1003",
+      "postalCode": "1008",
       "category": "Produzione",
       "contract": "full-time",
       "employmentType": "OTHER",
@@ -54,20 +54,27 @@
       "applyUrl": "https://jobs.sicpa.com/talentcommunity/apply/1462417633/?locale=en_GB",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physical-security-officer-sicpa-lausanne"
-      ],
       "previousSlugsByLocale": {
-        "it": [
+        "en": [
           "physical-security-officer-sicpa-lausanne"
+        ],
+        "it": [
+          "physical-security-officer-sicpa-lausanne",
+          "physical-security-officer-sicpa-prilly"
         ],
         "de": [
-          "physical-security-officer-sicpa-lausanne"
+          "physical-security-officer-sicpa-lausanne",
+          "physical-security-officer-sicpa-prilly"
         ],
         "fr": [
-          "physical-security-officer-sicpa-lausanne"
+          "physical-security-officer-sicpa-lausanne",
+          "physical-security-officer-sicpa-prilly"
         ]
       },
+      "previousSlugs": [
+        "physical-security-officer-sicpa-lausanne",
+        "physical-security-officer-sicpa-prilly"
+      ],
       "firstSeenAt": "2026-12-02T15:21:02.907Z",
       "salaryMin": 69000,
       "salaryMax": 95000,
@@ -82,9 +89,23 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:45:35.137Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "SICPA SA",
+        "streetAddress": "Avenue de Florissant 41",
+        "postalCode": "1008",
+        "registeredName": "SICPA SA",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "1008",
+        "addressLocality": "Prilly",
+        "addressRegion": "VD",
+        "checkedAt": "2026-11-09T15:43:36.189Z"
+      },
+      "streetAddress": "Avenue de Florissant 41",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-02T22:51:02.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +140,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Legal-Trainee/1462463833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:34.771Z",
+      "crawledAt": "2026-12-31T22:51:02.144Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -182,7 +203,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T10:45:34.771Z",
+      "validThrough": "2027-03-02T22:51:02.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -217,7 +238,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Apprenti%28e%29-employ%C3%A9%28e%29-de-commerce/1458129633/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:45:34.367Z",
+      "crawledAt": "2026-12-31T22:51:01.783Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -280,7 +301,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T10:45:34.367Z",
+      "validThrough": "2027-02-15T22:51:01.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +335,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Principal-Software-Engineer-Mobile-SDK-Tooling-&-On%E2%80%91Device-Computer-Vision-%28iOSAndroid%29/1393025833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:33.934Z",
+      "crawledAt": "2026-12-31T22:51:01.403Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -377,7 +398,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-30T10:45:33.934Z",
+      "validThrough": "2027-01-30T22:51:01.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +433,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Senior-Patent-Counsel/1448011633/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:33.506Z",
+      "crawledAt": "2026-12-31T22:51:01.016Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -477,7 +498,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-30T10:45:33.506Z",
+      "validThrough": "2027-01-30T22:51:01.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -512,7 +533,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Apprenti%C2%B7e-op%C3%A9rateur%C2%B7rice-en-informatique-CFC-%28HF%29/1467663833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:45:33.141Z",
+      "crawledAt": "2026-12-31T22:51:00.631Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -582,7 +603,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:45:33.141Z",
+      "validThrough": "2027-03-18T22:51:00.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -617,7 +638,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Electronics-Engineer/1468884133/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:32.736Z",
+      "crawledAt": "2026-12-31T22:51:00.259Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -680,7 +701,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T10:45:32.736Z",
+      "validThrough": "2027-03-23T22:51:00.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -714,7 +735,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Senior-Full-Stack-Software-Engineer/1461873833/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:32.363Z",
+      "crawledAt": "2026-12-31T22:50:59.871Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -763,7 +784,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T10:45:32.363Z",
+      "validThrough": "2027-02-28T22:50:59.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -797,7 +818,7 @@
       "url": "https://jobs.sicpa.com/job/Chavornay-Op%C3%A9rateur-de-logistique-confirm%C3%A9/1400431333/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:45:31.986Z",
+      "crawledAt": "2026-12-31T22:50:59.529Z",
       "addressLocality": "Chavornay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -846,7 +867,7 @@
       },
       "streetAddress": "Chavornay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:45:31.986Z",
+      "validThrough": "2027-01-30T22:50:59.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -881,7 +902,7 @@
       "url": "https://jobs.sicpa.com/job/Prilly-Sales-Order-&-Export-Coordinator/1465594333/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:45:31.620Z",
+      "crawledAt": "2026-12-31T22:50:59.165Z",
       "addressLocality": "Prilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -973,7 +994,7 @@
       },
       "streetAddress": "Avenue de Florissant 41",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T10:45:31.620Z",
+      "validThrough": "2027-03-11T22:50:59.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1008,7 +1029,7 @@
       "url": "https://jobs.sicpa.com/job/Chavornay-Apprenti%28e%29-logisticien%28ne%29/1458132733/",
       "source": "SICPA SA Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:45:31.209Z",
+      "crawledAt": "2026-12-31T22:50:58.775Z",
       "addressLocality": "Chavornay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1057,7 +1078,7 @@
       },
       "streetAddress": "Chavornay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:45:31.209Z",
+      "validThrough": "2027-02-15T22:50:58.775Z",
       "validThroughSource": "last-observed-window"
     }
   ]

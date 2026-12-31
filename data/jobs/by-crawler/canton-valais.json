@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-valais",
-  "assembledAt": "2026-12-31T10:46:39.114Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T22:52:10.279Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "canton-valais-69b5aee78309",
@@ -34,7 +34,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21035?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:27.551Z",
+      "crawledAt": "2026-12-31T22:51:54.064Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:46:27.551Z",
+      "validThrough": "2027-03-18T22:51:54.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21075?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:46:27.183Z",
+      "crawledAt": "2026-12-31T22:51:53.657Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:46:27.183Z",
+      "validThrough": "2027-03-19T22:51:53.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=113332&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:26.779Z",
+      "crawledAt": "2026-12-31T22:51:53.215Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:46:26.779Z",
+      "validThrough": "2027-03-18T22:51:53.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108663&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:26.352Z",
+      "crawledAt": "2026-12-31T22:51:52.490Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:46:26.352Z",
+      "validThrough": "2027-01-30T22:51:52.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108351&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:25.921Z",
+      "crawledAt": "2026-12-31T22:51:51.952Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -415,7 +415,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:46:25.921Z",
+      "validThrough": "2027-03-18T22:51:51.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108924&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:24.355Z",
+      "crawledAt": "2026-12-31T22:51:50.218Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:46:24.355Z",
+      "validThrough": "2027-03-18T22:51:50.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108395&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:23.909Z",
+      "crawledAt": "2026-12-31T22:51:49.740Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -581,7 +581,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:46:23.909Z",
+      "validThrough": "2027-03-18T22:51:49.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +615,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21076?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:46:22.645Z",
+      "crawledAt": "2026-12-31T22:51:48.334Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -664,7 +664,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:46:22.645Z",
+      "validThrough": "2027-03-22T22:51:48.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100062&publication=2652",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:46:22.270Z",
+      "crawledAt": "2026-12-31T22:51:47.963Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -733,16 +733,16 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:46:22.270Z",
+      "validThrough": "2027-03-24T22:51:47.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "canton-valais-091e604404c9",
       "slug": "segretario-a-10-per-un-periodo-a-tempo-determinato-fino-al-31-12-27-settore-assistenza-diurna-alto-vallese-canton-du",
       "slugByLocale": {
-        "de": "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis",
         "it": "segretario-a-10-per-un-periodo-a-tempo-determinato-fino-al-31-12-27-settore-assistenza-diurna-alto-vallese-canton-du",
         "en": "secretary-10-for-a-fixed-term-period-until-31-december-2027-day-care-oberwallis-division-canton-du-valais-visp",
+        "de": "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis",
         "fr": "secretaire-10-pour-une-duree-determinee-jusqu-au-31-decembre-2027-secteur-de-l-accueil-de-jour-haut-valais-canton-du"
       },
       "company": "Canton du Valais",
@@ -750,16 +750,16 @@
       "companyDomain": "vs.ch",
       "title": "Sekretär/in (10% – für eine befristete Dauer bis 31.12.27, Bereich Tagesbetreuung Oberwallis)",
       "titleByLocale": {
-        "de": "Sekretär/in (10% – für eine befristete Dauer bis 31.12.27, Bereich Tagesbetreuung Oberwallis)",
         "it": "Segretario/a (10% – per un periodo a tempo determinato fino al 31/12/27, settore assistenza diurna Alto Vallese)",
         "en": "Secretary (10% – for a fixed-term period until 31 December 2027, Day Care Oberwallis division)",
+        "de": "Sekretär/in (10% – für eine befristete Dauer bis 31.12.27, Bereich Tagesbetreuung Oberwallis)",
         "fr": "Secrétaire (10% – pour une durée déterminée jusqu’au 31 décembre 2027, secteur de l’accueil de jour Haut-Valais)"
       },
       "description": "Sekretär/in (10% – für eine befristete Dauer bis 31.12.27, Bereich Tagesbetreuung Oberwallis) bei der Kantonalen Dienststelle für die Jugend, in Visp\n\nIhre Aufgaben:\n• Unterstützung der verantwortlichen Leitung des Bereichs Tagesbetreuung Oberwallis\n• Administrative Unterstützung bei der Erstellung von Berichten sowie bei Beratungen\n\nIhr Profil:\n• Handelsdiplom, Berufsmatura Wirtschaft oder gleichwertige Ausbildung Gute Informatikkenntnisse Selbstständige Arbeitsweise Deutsch als Muttersprache und gute Französischkenntnisse\n\nStellenantritt:\n1. Februar 2027 oder nach Vereinbarung\n\nInformationen:\nAuskunft zur Stelle: Kantonale Dienststelle für die Jugend (027 606 48 20) Online-Bewerbung erwünscht: www.vs.ch/jobs oder senden Sie Ihre Bewerbung sowie Ihren Strafregisterauszug bitte an: Dienststelle für Personalmanagement, Place St- Théodule 15, 1951 Sitten Eingabefrist: 8. Januar 2027 / Referenznummer: 111909",
       "descriptionByLocale": {
-        "de": "Sekretär/in (10% – für eine befristete Dauer bis 31.12.27, Bereich Tagesbetreuung Oberwallis) bei der Kantonalen Dienststelle für die Jugend, in Visp\n\nIhre Aufgaben:\n• Unterstützung der verantwortlichen Leitung des Bereichs Tagesbetreuung Oberwallis\n• Administrative Unterstützung bei der Erstellung von Berichten sowie bei Beratungen\n\nIhr Profil:\n• Handelsdiplom, Berufsmatura Wirtschaft oder gleichwertige Ausbildung Gute Informatikkenntnisse Selbstständige Arbeitsweise Deutsch als Muttersprache und gute Französischkenntnisse\n\nStellenantritt:\n1. Februar 2027 oder nach Vereinbarung\n\nInformationen:\nAuskunft zur Stelle: Kantonale Dienststelle für die Jugend (027 606 48 20) Online-Bewerbung erwünscht: www.vs.ch/jobs oder senden Sie Ihre Bewerbung sowie Ihren Strafregisterauszug bitte an: Dienststelle für Personalmanagement, Place St- Théodule 15, 1951 Sitten Eingabefrist: 8. Januar 2027 / Referenznummer: 111909",
         "it": "Segretario (10% – per un periodo limitato fino al 31.12.27, area di cura del giorno Oberwallis) presso l'Ufficio cantonale per la gioventù, a Visp\n\nI loro compiti:\n• Sostegno alla gestione responsabile del reparto di cura del giorno Oberwallis\n• Sostegno amministrativo alla preparazione di relazioni e consultazioni\n\nIl tuo profilo:\n• Diploma d'impresa, diploma professionale Economia o istruzione equivalente Buone competenze informatiche Metodo di lavoro autonomo Tedesco come lingua madre e buone competenze francesi\n\nApertura del lavoro:\n1. Febbraio 2027 o d'accordo\n\nInformazioni:\nInformazioni sulla posizione: Ufficio cantonale per la Gioventù (027 606 48 20) Richiesta online: www.vs.ch/jobs o invia la tua domanda e i tuoi documenti penali a: Ufficio per la gestione del personale, Luogo St-Théodule 15, 1951 Termine per l'iscrizione: 8 gennaio 2027 / Numero di riferimento: 111909",
         "en": "Secretary (10% – for a limited period until 31.12.27, day care area Oberwallis) at the Cantonal Office for Youth, in Visp\n\nTheir tasks:\n• Support of the responsible management of the day care department Oberwallis\n• Administrative support for the preparation of reports and consultations\n\nYour profile:\n• Business diploma, vocational diploma Economics or equivalent education Good computer science skills Independent working method German as mother tongue and good French skills\n\nJob opening:\n1. February 2027 or by agreement\n\nInformation:\nInformation about the position: Cantonal Office for Youth (027 606 48 20) Online application requested: www.vs.ch/jobs or send your application and your criminal records to: Office for Personnel Management, Place St-Théodule 15, 1951 Customs Entry deadline: 8 January 2027 / Reference number: 111909",
+        "de": "Sekretär/in (10% – für eine befristete Dauer bis 31.12.27, Bereich Tagesbetreuung Oberwallis) bei der Kantonalen Dienststelle für die Jugend, in Visp\n\nIhre Aufgaben:\n• Unterstützung der verantwortlichen Leitung des Bereichs Tagesbetreuung Oberwallis\n• Administrative Unterstützung bei der Erstellung von Berichten sowie bei Beratungen\n\nIhr Profil:\n• Handelsdiplom, Berufsmatura Wirtschaft oder gleichwertige Ausbildung Gute Informatikkenntnisse Selbstständige Arbeitsweise Deutsch als Muttersprache und gute Französischkenntnisse\n\nStellenantritt:\n1. Februar 2027 oder nach Vereinbarung\n\nInformationen:\nAuskunft zur Stelle: Kantonale Dienststelle für die Jugend (027 606 48 20) Online-Bewerbung erwünscht: www.vs.ch/jobs oder senden Sie Ihre Bewerbung sowie Ihren Strafregisterauszug bitte an: Dienststelle für Personalmanagement, Place St- Théodule 15, 1951 Sitten Eingabefrist: 8. Januar 2027 / Referenznummer: 111909",
         "fr": "Secrétaire (10% – pour une période limitée jusqu'au 31.12.27, zone d'accueil Oberwallis) à l'Office Cantonal de la Jeunesse, à Viège\n\nLeurs tâches:\n• Appui à la gestion responsable du service de garde Oberwallis\n• Appui administratif à l ' établissement des rapports et des consultations\n\nVotre profil:\n• Diplôme d'entreprise, diplôme professionnel Economie ou enseignement équivalent Bonnes compétences en informatique Méthode de travail indépendante Allemand langue maternelle et bonnes compétences en français\n\nCréation d'emplois:\n1. Février 2027 ou par accord\n\nRenseignements:\nInformations sur le poste: Bureau cantonal pour la jeunesse (027 606 48 20) Demande en ligne demandée: www.vs.ch/jobs ou envoyer votre demande et votre casier judiciaire à: Bureau de gestion du personnel, Place St-Théodule 15, 1951 Douanes Date limite d'entrée: 8 janvier 2027 / Numéro de référence: 111909"
       },
       "location": "Visp",
@@ -767,7 +767,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111909&publication=2701",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:46:21.845Z",
+      "crawledAt": "2026-12-31T22:51:47.489Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -785,9 +785,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111909&publication=2701",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
+        "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis",
@@ -797,18 +799,15 @@
           "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
           "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
         ],
+        "de": [
+          "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp"
+        ],
         "fr": [
           "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
           "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
-        ],
-        "de": [
-          "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp"
         ]
       },
-      "previousSlugs": [
-        "sekretar-in-10-per-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis-canton-du-valais-visp",
-        "sekretar-in-10-fur-eine-befristete-dauer-bis-31-12-27-bereich-tagesbetreuung-oberwallis"
-      ],
+      "firstSeenAt": "2026-12-31T10:46:21.845Z",
       "salaryMin": 6100,
       "salaryMax": 9100,
       "salarySource": "estimated",
@@ -824,42 +823,41 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:46:21.845Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:21.845Z"
+      "validThrough": "2027-03-31T22:51:47.489Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "canton-valais-9be0dd900b81",
       "slug": "agenti-o-agenti-penitenziari-100-canton-du-valais-sion",
       "slugByLocale": {
-        "fr": "des-agents-ou-agentes-de-detention-100-canton-valais-ch",
         "it": "agenti-o-agenti-penitenziari-100-canton-du-valais-sion",
         "en": "detention-officers-100-canton-du-valais-sion",
-        "de": "inhaftierte-100-canton-du-valais-sion"
+        "de": "inhaftierte-100-canton-du-valais-sion",
+        "fr": "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
       "companyDomain": "vs.ch",
       "title": "Des agents ou agentes de détention (100%)",
       "titleByLocale": {
-        "fr": "Des agents ou agentes de détention (100%)",
         "it": "Agenti o agenti penitenziari (100%)",
         "en": "Detention officers (100%)",
-        "de": "Inhaftierte (100%)"
+        "de": "Inhaftierte (100%)",
+        "fr": "Des agents ou agentes de détention (100%)"
       },
       "description": "Des agents ou agentes de détention (100%) auprès du Service de l’application des peines et mesures (SAPEM), Etablissement pénitentiaire de Crêtelongue, à Granges\n\nVos tâches:\n• Vous veillez au maintien de l’ordre et de la discipline dans l’établissement\n• Vous exercez une activité éducative auprès des détenus, par l’exemple et le dialogue\n• Vous rédigez des rapports écrits sur des événements particuliers Vous intervenez sur le site et suivez les protocoles en vigueur en cas d’alarme Vous collaborez à la prise en charge des personnes en détention avec l’équipe pluridisciplinaire et les intervenants externes Vous effectuez toutes les missions inhérentes au quotidien d’un établissement de détention Vous assurez les services de nuit et du week-end, des surveillances et des conduites de détenus Vous pouvez être amené à travailler dans tous les secteurs du domaine et dans les ateliers de l’établissement\n\nVotre profil:\n• Formation professionnelle complète (CFC ou formation jugée équivalente) Etre titulaire du brevet fédéral d’agent de détention ou s’engager à suivre la formation pour l’obtention de ce brevet Capacité à travailler en équipe, aisance dans les rapports humains et la communication écrite et orale Bonnes connaissances des outils informatiques Aptitude à prendre en charge des personnes provenant de milieux multiculturels Bonne résistance psychologique face aux situations difficiles et bonne résistance au stress Bonne aptitude physique Sens de la discrétion Disposition à travailler selon des horaires irréguliers, la nuit et le week-end Bonne connaissance des outils informatiques (MS-Office) Une expérience professionnelle avérée en milieu sécuritaire serait un atout Langue maternelle française, des connaissances dans d’autres langues sont un atout\n\nEntrée en fonction:\nDe suite ou à convenir\n\nInformations:\nRenseignements sur le poste : Le chef du secteur sécurité de l’Etablissement pénitentiaire de Crêtelongue, Monsieur Thomas Robert (027 606 04 41) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 15 janvier 2027 / Numéro de référence : 109785",
       "descriptionByLocale": {
-        "fr": "Des agents ou agentes de détention (100%) auprès du Service de l’application des peines et mesures (SAPEM), Etablissement pénitentiaire de Crêtelongue, à Granges\n\nVos tâches:\n• Vous veillez au maintien de l’ordre et de la discipline dans l’établissement\n• Vous exercez une activité éducative auprès des détenus, par l’exemple et le dialogue\n• Vous rédigez des rapports écrits sur des événements particuliers Vous intervenez sur le site et suivez les protocoles en vigueur en cas d’alarme Vous collaborez à la prise en charge des personnes en détention avec l’équipe pluridisciplinaire et les intervenants externes Vous effectuez toutes les missions inhérentes au quotidien d’un établissement de détention Vous assurez les services de nuit et du week-end, des surveillances et des conduites de détenus Vous pouvez être amené à travailler dans tous les secteurs du domaine et dans les ateliers de l’établissement\n\nVotre profil:\n• Formation professionnelle complète (CFC ou formation jugée équivalente) Etre titulaire du brevet fédéral d’agent de détention ou s’engager à suivre la formation pour l’obtention de ce brevet Capacité à travailler en équipe, aisance dans les rapports humains et la communication écrite et orale Bonnes connaissances des outils informatiques Aptitude à prendre en charge des personnes provenant de milieux multiculturels Bonne résistance psychologique face aux situations difficiles et bonne résistance au stress Bonne aptitude physique Sens de la discrétion Disposition à travailler selon des horaires irréguliers, la nuit et le week-end Bonne connaissance des outils informatiques (MS-Office) Une expérience professionnelle avérée en milieu sécuritaire serait un atout Langue maternelle française, des connaissances dans d’autres langues sont un atout\n\nEntrée en fonction:\nDe suite ou à convenir\n\nInformations:\nRenseignements sur le poste : Le chef du secteur sécurité de l’Etablissement pénitentiaire de Crêtelongue, Monsieur Thomas Robert (027 606 04 41) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 15 janvier 2027 / Numéro de référence : 109785",
         "it": "Agenti di detenzione (100%) presso il Servizio Penal Enforcement (SAPEM), prigione di Crêtelongue a Granges\n\nI vostri compiti:\n• Assicurare il mantenimento dell'ordine e della disciplina nell'istituzione\n• Avete un'attività educativa con i prigionieri, per esempio e il dialogo\n• Lei scrive relazioni scritte su eventi specifici Intervenite sul sito e seguite i protocolli attuali in caso di allarme Lavorate con il team multidisciplinare e le parti interessate esterne per prendervi cura delle persone in detenzione Eseguite tutte le mansioni inerenti alla vita quotidiana di un impianto di detenzione Fornire servizi notturni e week-end, monitoraggio e conduzione dei detenuti Potrebbe essere necessario lavorare in tutte le aree del campo e nei laboratori della struttura\n\nIl tuo profilo:\n• Formazione professionale completa (CFC o equivalente) Detentore di brevetto federale di un ufficiale di detenzione o di impegnarsi a formazione per questo certificato Capacità di lavorare come squadra, facilità nelle relazioni umane e comunicazione scritta e orale Buona conoscenza degli strumenti informatici Capacità di cura per le persone da background multiculturali Buona resistenza psicologica a situazioni difficili e buona resistenza allo stress Buona forma fisica Senso di discrezione Disposizione per lavorare su programmi irregolari, notte e fine settimana Buona conoscenza di strumenti informatici (MS-Office) Proven esperienza professionale in un ambiente sicuro madre sarebbe una conoscenza di bene francese\n\nEntrata in ufficio:\nImmediatamente o da concordare\n\nInformazioni:\nInformazioni di posizione: Thomas Robert, Chief Security Officer, Crêtelongue Prison (027 606 04 41) Desired online application: www.vs.ch/jobs o inviando offerte: Human Resources Service, Place St-Theodoule 15, 1951 Sion Deadline for application: 15 gennaio 2027 / Numero di riferimento: 109785",
         "en": "Detention officers (100%) at the Penal Enforcement Service (SAPEM), Crêtelongue Prison in Granges\n\nYour tasks:\n• You ensure the maintenance of order and discipline in the institution\n• You have an educational activity with prisoners, by example and dialogue\n• You write written reports on specific events You intervene on the site and follow the current protocols in case of alarm You work with the multidisciplinary team and external stakeholders to care for people in detention You carry out all the tasks inherent in the daily life of a detention facility You provide night and weekend services, monitoring and conduct of inmates You may have to work in all areas of the field and in the workshops of the establishment\n\nYour profile:\n• Full vocational training (CFC or equivalent) Federal patent holder of a detention officer or commit to training for this certificate Ability to work as a team, ease in human relations and written and oral communication Good knowledge of computer tools Ability to care for people from multicultural backgrounds Good psychological resistance to difficult situations and good resistance to stress Good physical fitness Sense of discretion Arrangement to work on irregular schedules, night and weekend Good knowledge of computer tools (MS-Office) Proven professional experience in a safe environment would be an asset French mother tongue, knowledge in other languages is an asset\n\nEntry into office:\nImmediately or to be agreed\n\nInformation:\nPosition Information: Thomas Robert, Chief Security Officer, Crêtelongue Prison (027 606 04 41) Desired online application: www.vs.ch/jobs or sending offers: Human Resources Service, Place St-Theodoule 15, 1951 Sion Deadline for application: January 15, 2027 / Reference Number: 109785",
-        "de": "Haftbeamte (100%) beim Strafvollzugsdienst (SAPEM), Gefängnis Crêtelongue in Granges\n\nIhre Aufgaben:\n• Sie sorgen für die Aufrechterhaltung von Ordnung und Disziplin in der Institution\n• Sie haben eine Bildungsaktivität mit Gefangenen, durch Beispiel und Dialog\n• Sie schreiben schriftliche Berichte über bestimmte Ereignisse Sie intervenieren auf der Website und befolgen die aktuellen Protokolle im Alarmfall Sie arbeiten mit dem multidisziplinären Team und externen Stakeholdern zusammen, um sich um Menschen in Haft zu kümmern Sie erfüllen alle Aufgaben, die dem täglichen Leben einer Haftanstalt innewohnen Sie bieten Nacht- und Wochenenddienste, Überwachung und Verhalten von Insassen Möglicherweise müssen Sie in allen Bereichen des Feldes und in den Werkstätten der Einrichtung arbeiten\n\nIhr Profil:\n• Vollständige Berufsausbildung (CFC oder gleichwertig) Bundespatentinhaber eines Haftbeamten oder verpflichten sich zur Ausbildung für dieses Zertifikat Fähigkeit, als Team zu arbeiten, Leichtigkeit in den menschlichen Beziehungen und schriftliche und mündliche Kommunikation Gute Kenntnisse der Computer-Tools Die Fähigkeit, sich um Menschen aus multikulturellen Hintergründen zu kümmern Gute psychologische Resistenz gegen schwierige Situationen und gute Widerstandsfähigkeit gegen Stress Gute körperliche Fitness Sinn der Diskretion Vereinbarung zur Arbeit an unregelmäßigen Zeitplänen, Nacht und Wochenende Gute Kenntnisse der Computer-Tools (MS-Office) Nachgewiesene Berufserfahrung in einer sicheren Umgebung wäre ein Vorteil Französisch Muttersprache, Kenntnisse in anderen Sprachen ist ein Vorteil\n\nAmtsantritt:\nSofort oder zu vereinbaren\n\nInformationen:\nPositionsinformation: Thomas Robert, Chief Security Officer, Crêtelongue Prison (027 606 04 41) Gewünschte Online-Bewerbung: www.vs.ch/jobs oder Versandangebote: Personaldienst, Place St-Theodoule 15, 1951 Sion Bewerbungsfrist: 15. Januar 2027 / Referenznummer: 109785"
+        "de": "Haftbeamte (100%) beim Strafvollzugsdienst (SAPEM), Gefängnis Crêtelongue in Granges\n\nIhre Aufgaben:\n• Sie sorgen für die Aufrechterhaltung von Ordnung und Disziplin in der Institution\n• Sie haben eine Bildungsaktivität mit Gefangenen, durch Beispiel und Dialog\n• Sie schreiben schriftliche Berichte über bestimmte Ereignisse Sie intervenieren auf der Website und befolgen die aktuellen Protokolle im Alarmfall Sie arbeiten mit dem multidisziplinären Team und externen Stakeholdern zusammen, um sich um Menschen in Haft zu kümmern Sie erfüllen alle Aufgaben, die dem täglichen Leben einer Haftanstalt innewohnen Sie bieten Nacht- und Wochenenddienste, Überwachung und Verhalten von Insassen Möglicherweise müssen Sie in allen Bereichen des Feldes und in den Werkstätten der Einrichtung arbeiten\n\nIhr Profil:\n• Vollständige Berufsausbildung (CFC oder gleichwertig) Bundespatentinhaber eines Haftbeamten oder verpflichten sich zur Ausbildung für dieses Zertifikat Fähigkeit, als Team zu arbeiten, Leichtigkeit in den menschlichen Beziehungen und schriftliche und mündliche Kommunikation Gute Kenntnisse der Computer-Tools Die Fähigkeit, sich um Menschen aus multikulturellen Hintergründen zu kümmern Gute psychologische Resistenz gegen schwierige Situationen und gute Widerstandsfähigkeit gegen Stress Gute körperliche Fitness Sinn der Diskretion Vereinbarung zur Arbeit an unregelmäßigen Zeitplänen, Nacht und Wochenende Gute Kenntnisse der Computer-Tools (MS-Office) Nachgewiesene Berufserfahrung in einer sicheren Umgebung wäre ein Vorteil Französisch Muttersprache, Kenntnisse in anderen Sprachen ist ein Vorteil\n\nAmtsantritt:\nSofort oder zu vereinbaren\n\nInformationen:\nPositionsinformation: Thomas Robert, Chief Security Officer, Crêtelongue Prison (027 606 04 41) Gewünschte Online-Bewerbung: www.vs.ch/jobs oder Versandangebote: Personaldienst, Place St-Theodoule 15, 1951 Sion Bewerbungsfrist: 15. Januar 2027 / Referenznummer: 109785",
+        "fr": "Des agents ou agentes de détention (100%) auprès du Service de l’application des peines et mesures (SAPEM), Etablissement pénitentiaire de Crêtelongue, à Granges\n\nVos tâches:\n• Vous veillez au maintien de l’ordre et de la discipline dans l’établissement\n• Vous exercez une activité éducative auprès des détenus, par l’exemple et le dialogue\n• Vous rédigez des rapports écrits sur des événements particuliers Vous intervenez sur le site et suivez les protocoles en vigueur en cas d’alarme Vous collaborez à la prise en charge des personnes en détention avec l’équipe pluridisciplinaire et les intervenants externes Vous effectuez toutes les missions inhérentes au quotidien d’un établissement de détention Vous assurez les services de nuit et du week-end, des surveillances et des conduites de détenus Vous pouvez être amené à travailler dans tous les secteurs du domaine et dans les ateliers de l’établissement\n\nVotre profil:\n• Formation professionnelle complète (CFC ou formation jugée équivalente) Etre titulaire du brevet fédéral d’agent de détention ou s’engager à suivre la formation pour l’obtention de ce brevet Capacité à travailler en équipe, aisance dans les rapports humains et la communication écrite et orale Bonnes connaissances des outils informatiques Aptitude à prendre en charge des personnes provenant de milieux multiculturels Bonne résistance psychologique face aux situations difficiles et bonne résistance au stress Bonne aptitude physique Sens de la discrétion Disposition à travailler selon des horaires irréguliers, la nuit et le week-end Bonne connaissance des outils informatiques (MS-Office) Une expérience professionnelle avérée en milieu sécuritaire serait un atout Langue maternelle française, des connaissances dans d’autres langues sont un atout\n\nEntrée en fonction:\nDe suite ou à convenir\n\nInformations:\nRenseignements sur le poste : Le chef du secteur sécurité de l’Etablissement pénitentiaire de Crêtelongue, Monsieur Thomas Robert (027 606 04 41) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 15 janvier 2027 / Numéro de référence : 109785"
       },
       "location": "Sion",
       "canton": "VS",
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=109785&publication=2701",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:46:21.372Z",
+      "crawledAt": "2026-12-31T22:51:47.030Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -877,9 +875,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=109785&publication=2701",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        ],
+        "en": [
+          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        ],
+        "de": [
+          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+        ]
       },
+      "previousSlugs": [
+        "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
+      ],
+      "firstSeenAt": "2026-12-31T10:46:21.372Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -895,20 +906,8 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:46:21.372Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:21.372Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
-        ],
-        "en": [
-          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
-        ],
-        "de": [
-          "des-agents-ou-agentes-de-detention-100-canton-valais-ch"
-        ]
-      }
+      "validThrough": "2027-03-31T22:51:47.030Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
