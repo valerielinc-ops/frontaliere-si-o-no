@@ -5,9 +5,9 @@
     "varese-ats-2026-2027",
     "vco-asl-2026"
   ],
-  "_fetchedAt": "2026-12-30T12:13:26.787Z",
-  "_attemptedAt": "2026-12-30T12:13:26.787Z",
-  "_lastSuccessfulFetchAt": "2026-12-30T12:13:26.787Z",
+  "_fetchedAt": "2026-12-31T12:42:38.921Z",
+  "_attemptedAt": "2026-12-31T12:42:38.921Z",
+  "_lastSuccessfulFetchAt": "2026-12-31T12:42:38.921Z",
   "_timezone": "Europe/Rome",
   "_scope": {
     "country": "IT",
@@ -19,7 +19,8 @@
   },
   "_successfulProvinces": [
     "CO",
-    "VA"
+    "VA",
+    "VB"
   ],
   "_requiredProvinces": [
     "CO",
@@ -31,7 +32,7 @@
       "province": "CO",
       "sourceKey": "como-ats-2026-2027",
       "sourceUrl": "https://www.comune.merone.co.it/novita/comunicati_stampa/novita_138.html",
-      "fetchedAt": "2026-12-30T12:13:26.787Z",
+      "fetchedAt": "2026-12-31T12:42:38.921Z",
       "dutyCount": 76,
       "observedDutyCount": 76,
       "freshness": "fresh",
@@ -49,7 +50,7 @@
       "province": "VA",
       "sourceKey": "varese-ats-2026-2027",
       "sourceUrl": "https://comune.marchirolo.varese.it/Dettaglionews?IDNews=400586",
-      "fetchedAt": "2026-12-30T12:13:26.787Z",
+      "fetchedAt": "2026-12-31T12:42:38.921Z",
       "dutyCount": 92,
       "observedDutyCount": 92,
       "freshness": "fresh",
@@ -67,33 +68,31 @@
       "province": "VB",
       "sourceKey": "vco-asl-2026",
       "sourceUrl": "https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf?x88295=",
-      "fetchedAt": "2026-12-30T12:13:26.787Z",
-      "dutyCount": 0,
-      "observedDutyCount": 0,
-      "freshness": "unknown",
-      "coverage": "not_published",
-      "state": "not_published",
+      "fetchedAt": "2026-12-31T12:42:38.921Z",
+      "dutyCount": 7,
+      "observedDutyCount": 7,
+      "freshness": "fresh",
+      "coverage": "covered",
+      "state": "fresh",
       "publication": "best-effort",
       "coverageModel": "corrections-only",
-      "observedCalendarDays": null,
+      "observedCalendarDays": 12,
       "minimumCalendarDays": null,
-      "errors": [
-        "vco-asl-2026: fetch failed (UND_ERR_CONNECT_TIMEOUT); VCO mirror failed: HTTP 401 for https://r.jina.ai/https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf"
-      ],
+      "errors": [],
       "warnings": [],
-      "fetchedVia": "unavailable"
+      "fetchedVia": "vco-mirror"
     }
   },
   "_errors": [],
-  "_bestEffortErrors": [
-    "vco-asl-2026: fetch failed (UND_ERR_CONNECT_TIMEOUT); VCO mirror failed: HTTP 401 for https://r.jina.ai/https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf"
+  "_bestEffortErrors": [],
+  "_warnings": [
+    "vco-asl-2026: fetched via configured vcoMirrorUrl after official fetch failure (fetch failed (UND_ERR_CONNECT_TIMEOUT))"
   ],
-  "_warnings": [],
   "_release": {
     "version": 1,
     "timezone": "Europe/Rome",
     "state": "fresh",
-    "evaluatedAt": "2026-12-30T12:13:26.787Z",
+    "evaluatedAt": "2026-12-31T12:42:38.921Z",
     "scope": {
       "country": "IT",
       "provinces": [
@@ -105,13 +104,13 @@
     "snapshots": {
       "duties": {
         "path": "data/pharmacy-duties-italy.json",
-        "sha256": "9afc8013c7b76178ae6c09df7ea1fbf583ae1869511f1601a9b1b3b84e54452a",
-        "fetchedAt": "2026-12-30T12:13:26.787Z"
+        "sha256": "dc82a2851e9c7ca241301299116b7cb6113d85a6ccd4ddb60b2a6537394cbe12",
+        "fetchedAt": "2026-12-31T12:42:38.921Z"
       },
       "status": {
         "path": "data/pharmacy-duties-italy-status.json",
-        "sha256": "b030052e248c77e135efe3067c12ec153fe66f685a5b0db85e3dc027e7ad1734",
-        "fetchedAt": "2026-12-30T12:13:26.787Z"
+        "sha256": "9c44100f1c9935f79e1ccf927016405cea9da3acb30a799aa6c5fed01c4d7f82",
+        "fetchedAt": "2026-12-31T12:42:38.921Z"
       }
     },
     "provinces": {
@@ -119,7 +118,7 @@
         "province": "CO",
         "sourceKey": "como-ats-2026-2027",
         "sourceUrl": "https://www.comune.merone.co.it/novita/comunicati_stampa/novita_138.html",
-        "fetchedAt": "2026-12-30T12:13:26.787Z",
+        "fetchedAt": "2026-12-31T12:42:38.921Z",
         "dutyCount": 76,
         "observedDutyCount": 76,
         "freshness": "fresh",
@@ -137,7 +136,7 @@
         "province": "VA",
         "sourceKey": "varese-ats-2026-2027",
         "sourceUrl": "https://comune.marchirolo.varese.it/Dettaglionews?IDNews=400586",
-        "fetchedAt": "2026-12-30T12:13:26.787Z",
+        "fetchedAt": "2026-12-31T12:42:38.921Z",
         "dutyCount": 92,
         "observedDutyCount": 92,
         "freshness": "fresh",
@@ -155,23 +154,21 @@
         "province": "VB",
         "sourceKey": "vco-asl-2026",
         "sourceUrl": "https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf?x88295=",
-        "fetchedAt": "2026-12-30T12:13:26.787Z",
-        "dutyCount": 0,
-        "observedDutyCount": 0,
-        "freshness": "unknown",
-        "coverage": "not_published",
-        "state": "not_published",
+        "fetchedAt": "2026-12-31T12:42:38.921Z",
+        "dutyCount": 7,
+        "observedDutyCount": 7,
+        "freshness": "fresh",
+        "coverage": "covered",
+        "state": "fresh",
         "publication": "best-effort",
         "coverageModel": "corrections-only",
-        "observedCalendarDays": null,
+        "observedCalendarDays": 12,
         "minimumCalendarDays": null,
-        "errors": [
-          "vco-asl-2026: fetch failed (UND_ERR_CONNECT_TIMEOUT); VCO mirror failed: HTTP 401 for https://r.jina.ai/https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf"
-        ],
+        "errors": [],
         "warnings": [],
-        "fetchedVia": "unavailable"
+        "fetchedVia": "vco-mirror"
       }
     },
-    "releaseId": "pharmacy-italy-v1-046bb16353b1828eb37cdf4841cc5bf44208e21580b56b9ded4cbb4f8b44a7a9"
+    "releaseId": "pharmacy-italy-v1-36a0f7fa0c53a3e818096b2d72f2e5847694fb7aacf12bce8ffa8051b6d90911"
   }
 }
