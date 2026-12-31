@@ -1,0 +1,23 @@
+{
+  "companyKey": "kilchenmann-ag",
+  "companyName": "Kilchenmann AG",
+  "companyHost": "app.jobportal.abaservices.ch",
+  "verifiedEmployerDomain": "kilchenmann.ch",
+  "platform": "abaservices.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://app.jobportal.abaservices.ch/job-advertisement/96534fcd-4f3f-4639-9c8a-7f65e3906fe3/79f41b06-1eb1-e025-d6d7-e9bdcbd506c8?jp=ABACUS"
+  ],
+  "detailTemplate": "/job-advertisement/96534fcd-4f3f-4639-9c8a-7f65e3906fe3/79f41b06-1eb1-e025-d6d7-e9bdcbd506c8",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Event Coordinator Venue Services Novartis"
+  ],
+  "canton": "BS",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-31T13:55:03.291Z",
+  "candidateKey": "kilchenmann@basel"
+}
