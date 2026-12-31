@@ -125,20 +125,18 @@ export async function countInvocationEvents(count) {
   };
 }
 
-/** One query per WAF scope: every signature that shares the same country predicate. */
+/**
+ * One plain count per signature. Grouping by user-agent would return only the
+ * most frequent variants, so a signature outside them would read as zero.
+ */
 export function buildBlockedUaQueries() {
-  const uasByCountry = new Map();
-  for (const ua of WAF_BLOCKED_UAS) {
-    const country = WAF_BLOCKED_UA_COUNTRY.get(ua) ?? null;
-    uasByCountry.set(country, [...(uasByCountry.get(country) ?? []), ua]);
-  }
-  return [...uasByCountry].map(([country, uas]) => ({
-    uas,
-    filters: [
-      { kind: 'group', filterCombination: 'or', filters: uas.map((ua) => filter(USER_AGENT, 'includes', ua)) },
-      ...(country ? [filter(REQUEST_COUNTRY, 'eq', country)] : []),
-    ],
-  }));
+  return WAF_BLOCKED_UAS.map((ua) => {
+    const country = WAF_BLOCKED_UA_COUNTRY.get(ua);
+    return {
+      ua,
+      filters: [filter(USER_AGENT, 'includes', ua), ...(country ? [filter(REQUEST_COUNTRY, 'eq', country)] : [])],
+    };
+  });
 }
 
 // `logEdgeFailure` writes through console.error. The level predicate changes no
@@ -1153,10 +1151,10 @@ export async function collectSnapshot(now = Date.now(), dependencies = {}) {
   const originFailure = await query(buildOriginFailureLogFilters());
   const blockedRequests = {};
   let blockedAbrLevel = 0;
-  for (const { uas, filters } of buildBlockedUaQueries()) {
-    const { aggregates, abrLevel } = await dailyQuery(filters, USER_AGENT);
+  for (const { ua, filters } of buildBlockedUaQueries()) {
+    const { aggregates, abrLevel } = await dailyQuery(filters);
     blockedAbrLevel = Math.max(blockedAbrLevel, abrLevel);
-    for (const ua of uas) blockedRequests[ua] = sumValues(aggregates.filter((row) => row.groupKey?.includes(ua)));
+    blockedRequests[ua] = sumValues(aggregates);
   }
   const googlebot = await dailyQuery([filter(USER_AGENT, 'includes', 'Googlebot')], STATUS, { groupByType: 'number' });
   let versionRequests = 0;

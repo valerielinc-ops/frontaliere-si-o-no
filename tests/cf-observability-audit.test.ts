@@ -251,24 +251,12 @@ describe('cf-observability-audit checks', () => {
     const userAgentIncludes = (value: string) => ({
       key: '$workers.event.request.headers.user-agent', operation: 'includes', value, type: 'string',
     });
+    const fromChina = { key: '$workers.event.request.cf.country', operation: 'eq', value: 'CN', type: 'string' };
     expect(buildBlockedUaQueries()).toEqual([
-      {
-        uas: ['Baiduspider', 'CorsairBot'],
-        filters: [
-          { kind: 'group', filterCombination: 'or', filters: [userAgentIncludes('Baiduspider'), userAgentIncludes('CorsairBot')] },
-        ],
-      },
-      {
-        uas: ['Chrome/48.0.2564.116', 'Chrome/99.0.4844.51'],
-        filters: [
-          {
-            kind: 'group',
-            filterCombination: 'or',
-            filters: [userAgentIncludes('Chrome/48.0.2564.116'), userAgentIncludes('Chrome/99.0.4844.51')],
-          },
-          { key: '$workers.event.request.cf.country', operation: 'eq', value: 'CN', type: 'string' },
-        ],
-      },
+      { ua: 'Baiduspider', filters: [userAgentIncludes('Baiduspider')] },
+      { ua: 'CorsairBot', filters: [userAgentIncludes('CorsairBot')] },
+      { ua: 'Chrome/48.0.2564.116', filters: [userAgentIncludes('Chrome/48.0.2564.116'), fromChina] },
+      { ua: 'Chrome/99.0.4844.51', filters: [userAgentIncludes('Chrome/99.0.4844.51'), fromChina] },
     ]);
   });
 
@@ -521,9 +509,18 @@ describe('Workers Observability query transport', () => {
           expect(oneDay).toBe(true);
           return rows({ groupKey: '200', value: 900 }, { groupKey: '301', value: 100 });
         }
+        if (shape.includes('CorsairBot')) {
+          expect(oneDay).toBe(true);
+          // 60 variants of the signature, one request each: a grouped query
+          // would list at most `limit` of them, a plain count has them all.
+          const { groupBys, limit } = requestBody.parameters as { groupBys: object[]; limit: number };
+          return groupBys.length === 0
+            ? rows({ value: 60 })
+            : rows(...Array.from({ length: Math.min(60, limit) }, (_, n) => ({ groupKey: `CorsairBot/${n}`, value: 1 })));
+        }
         if (shape.includes('Baiduspider')) {
           expect(oneDay).toBe(true);
-          return rows({ groupKey: 'Mozilla/5.0 (compatible; Baiduspider/2.0)', value: 20 }, { groupKey: 'CorsairBot', value: 1 });
+          return rows({ value: 20 });
         }
         if (shape.includes('origin_failure')) return rows({ value: 470 });
         return { ...rows({ value: 0, sampleInterval: 1 }), events: { events: [] } };
@@ -534,7 +531,7 @@ describe('Workers Observability query transport', () => {
     // Seven days starting at noon touch eight UTC days.
     expect(snapshot.googlebotTotal).toBe(8 * 1_000);
     expect(snapshot.googlebot301).toBe(8 * 100);
-    expect(snapshot.blockedRequests).toMatchObject({ Baiduspider: 8 * 20, CorsairBot: 8, 'Chrome/99.0.4844.51': 0 });
+    expect(snapshot.blockedRequests).toMatchObject({ Baiduspider: 8 * 20, CorsairBot: 8 * 60, 'Chrome/99.0.4844.51': 0 });
     expect(snapshot.originFailureLogs).toBe(470);
     expect(snapshot.abrLevels).toEqual({ count503: 1, originFailureLogs: 1, blockedRequests: 1, googlebot: 1 });
     expect(snapshot.jobCanonV1UnscannedDays).toEqual([]);
