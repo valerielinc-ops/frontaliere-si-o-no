@@ -1,14 +1,11 @@
 {
-  "detailCandidates": 0,
-  "detailGone": 0,
-  "detailRejected": 0,
   "key": "proman-fleurier",
   "label": "PROMAN BM-EMPLOI SA — Fleurier",
-  "generatedAt": "2026-12-31T11:05:32.324Z",
+  "generatedAt": "2026-12-31T22:51:13.103Z",
   "total": 0,
-  "discovered": 0,
+  "discovered": 157,
   "parsed": 0,
-  "lastFetchOutcome": null,
+  "lastFetchOutcome": "filtered_empty",
   "fetchReceipt": {
     "specKey": "proman-fleurier",
     "seedUrls": [
@@ -23,24 +20,29 @@
       }
     ],
     "listingTerminalStatus": 200,
-    "listingCompletion": "incomplete",
+    "listingCompletion": "complete",
     "proxiedBy": [],
-    "fetchOutcome": null,
+    "fetchOutcome": "filtered_empty",
     "fetchDetail": null
   },
+  "authoritativeEmptySnapshot": false,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "no-jobs-parsed",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 2048,
+  "avgDurationMs": 2048,
+  "durationHistory": [
+    2048
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
+  "earlyExit": false,
   "exitCode": 0,
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
