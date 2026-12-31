@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { parseRouteEvidenceJsonl, summarizeBackfillDryRun } from '../scripts/ci/summarize-backfill-dry-run.mjs';
+import { writeRouteEvidenceJsonl } from '../scripts/backfill-expired-from-history.mjs';
 
 const routes = (owner = 'id:coop-1', canton = 'TI') => [{
   routeKey: '/cerca-lavoro-ticino/contabile-lugano',
@@ -85,6 +89,63 @@ describe('backfill dry-run summary gate', () => {
     });
     expect(summary.complete).toBe(true);
     expect(summary.elapsedSeconds).toBe(4_800);
+  });
+
+  it('writes route-equivalence evidence as bounded per-route JSONL records', async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'backfill-route-evidence-'));
+    const routeFile = path.join(tempDir, 'routes.jsonl');
+    const before = new Map();
+    const after = new Map();
+    for (let index = 0; index < 2_500; index += 1) {
+      const slug = `coop-route-${index}-${'x'.repeat(180)}`;
+      const routeKey = `/cerca-lavoro-ticino/${slug}`;
+      const holder = {
+        record: { id: `coop-${index}`, slug },
+        identities: new Set([`id:coop-${index}`]),
+        locale: 'it',
+        slug,
+        canton: 'TI',
+        routeResolved: true,
+      };
+      before.set(routeKey, [holder]);
+      after.set(routeKey, [holder]);
+    }
+    try {
+      writeRouteEvidenceJsonl(routeFile, 'coop-ticino', before, after, () => false);
+      const lines = fs.readFileSync(routeFile, 'utf8').trimEnd().split('\n');
+      expect(lines).toHaveLength(2_502);
+      expect(Math.max(...lines.map((line) => line.length))).toBeLessThan(1_048_576);
+
+      const input = report({
+        routeEvidenceRecords: 1,
+        reports: [{
+          ...report().reports[0],
+          routesBefore: undefined,
+          routesAfter: undefined,
+        }],
+      });
+      const summary = await summarizeBackfillDryRun(input, {
+        routeEvidence: parseRouteEvidenceJsonl(fs.readFileSync(routeFile, 'utf8')),
+        expectedCommitsByKey: { 'coop-ticino': 672 },
+        expectedHistorySince: input.historySince,
+      });
+      expect(summary.complete).toBe(true);
+      expect(summary.lost).toBe(0);
+      expect(summary.ownerChanged).toBe(0);
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails closed when streamed route evidence has no end marker', async () => {
+    const input = report({ routeEvidenceRecords: 1 });
+    const summary = await summarizeBackfillDryRun(input, {
+      routeEvidence: [
+        { type: 'snapshot-start', schemaVersion: 2, crawlerKey: 'coop-ticino', beforeCount: 0, afterCount: 0 },
+      ],
+    });
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/end is missing/);
   });
 
   it('rejects a missing requested crawler even when the runner says complete', async () => {

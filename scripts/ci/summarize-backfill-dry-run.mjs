@@ -6,12 +6,8 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
-export function routeSnapshotDelta(before, after) {
-  if (!Array.isArray(before) || !Array.isArray(after)) {
-    return { lost: null, ownerChanged: null, cantonLost: null, unresolved: null, errors: ['route snapshots are missing'] };
-  }
-  const errors = [];
-  const valid = (route) => route && typeof route.routeKey === 'string'
+function isValidRouteSnapshot(route) {
+  return route && typeof route.routeKey === 'string'
     && typeof route.locale === 'string' && typeof route.slug === 'string'
     && typeof route.resolved === 'boolean'
     && (route.resolved
@@ -25,24 +21,32 @@ export function routeSnapshotDelta(before, after) {
       && Array.isArray(group.proven) && group.proven.every((identity) => typeof identity === 'string')
       && group.proven.every((identity) => group.identities.includes(identity))
       && Array.isArray(group.declared) && group.declared.every((identity) => typeof identity === 'string'));
-  if (before.some((route) => !valid(route)) || after.some((route) => !valid(route))) {
+}
+
+function sameRouteOwner(prior, current) {
+  if (prior.proven.length === 0 || current.proven.length === 0) return false;
+  if (prior.declared.length > 0 && current.declared.length > 0
+    && !prior.declared.some((identity) => current.declared.includes(identity))) return false;
+  return prior.proven.some((identity) => current.proven.includes(identity));
+}
+
+export function routeSnapshotDelta(before, after) {
+  if (!Array.isArray(before) || !Array.isArray(after)) {
+    return { lost: null, ownerChanged: null, cantonLost: null, unresolved: null, errors: ['route snapshots are missing'] };
+  }
+  const errors = [];
+  if (before.some((route) => !isValidRouteSnapshot(route)) || after.some((route) => !isValidRouteSnapshot(route))) {
     errors.push('route snapshot contains an invalid locale/slug/owner record');
   }
-  const beforeByKey = new Map(before.filter(valid).map((route) => [route.routeKey, route]));
-  const afterByKey = new Map(after.filter(valid).map((route) => [route.routeKey, route]));
-  if (beforeByKey.size !== before.filter(valid).length || afterByKey.size !== after.filter(valid).length) {
+  const beforeByKey = new Map(before.filter(isValidRouteSnapshot).map((route) => [route.routeKey, route]));
+  const afterByKey = new Map(after.filter(isValidRouteSnapshot).map((route) => [route.routeKey, route]));
+  if (beforeByKey.size !== before.filter(isValidRouteSnapshot).length || afterByKey.size !== after.filter(isValidRouteSnapshot).length) {
     errors.push('route snapshot contains duplicate route keys');
   }
   const lostRoutes = [...beforeByKey.keys()].filter((key) => !afterByKey.has(key));
   const ownerChangedRoutes = [];
   const cantonLostRoutes = [];
   const unresolvedRoutes = [];
-  const sameOwner = (prior, current) => {
-    if (prior.proven.length === 0 || current.proven.length === 0) return false;
-    if (prior.declared.length > 0 && current.declared.length > 0
-      && !prior.declared.some((identity) => current.declared.includes(identity))) return false;
-    return prior.proven.some((identity) => current.proven.includes(identity));
-  };
   for (const [key, prior] of beforeByKey) {
     const current = afterByKey.get(key);
     if (!current) {
@@ -50,13 +54,13 @@ export function routeSnapshotDelta(before, after) {
       continue;
     }
     if (prior.ownerGroups.some((priorGroup) => priorGroup.identities.length > 0
-      && !current.ownerGroups.some((currentGroup) => sameOwner(priorGroup, currentGroup)))) {
+      && !current.ownerGroups.some((currentGroup) => sameRouteOwner(priorGroup, currentGroup)))) {
       ownerChangedRoutes.push(key);
     }
     if (prior.cantons.some((canton) => !current.cantons.includes(canton))) cantonLostRoutes.push(key);
   }
   for (const route of after) {
-    if (valid(route) && !route.resolved && !beforeByKey.has(route.routeKey)) {
+    if (isValidRouteSnapshot(route) && !route.resolved && !beforeByKey.has(route.routeKey)) {
       unresolvedRoutes.push(route.routeKey);
     }
   }
@@ -70,6 +74,87 @@ export function routeSnapshotDelta(before, after) {
     cantonLostRoutes: cantonLostRoutes.sort(),
     unresolvedRoutes: unresolvedRoutes.sort(),
     errors,
+  };
+}
+
+function beginStreamedRouteEvidence(start) {
+  const errors = [];
+  if (start.schemaVersion !== 2) errors.push('unsupported route evidence schemaVersion');
+  if (!Number.isSafeInteger(start.beforeCount) || start.beforeCount < 0
+    || !Number.isSafeInteger(start.afterCount) || start.afterCount < 0) {
+    errors.push('route evidence snapshot counts are missing or invalid');
+  }
+  return {
+    crawlerKey: start.crawlerKey,
+    expectedBeforeCount: start.beforeCount,
+    expectedAfterCount: start.afterCount,
+    beforeCount: 0,
+    afterCount: 0,
+    routeCount: 0,
+    routeKeys: new Set(),
+    lost: 0,
+    ownerChanged: 0,
+    cantonLost: 0,
+    unresolved: 0,
+    errors,
+  };
+}
+
+function addStreamedRoutePair(snapshot, record) {
+  snapshot.routeCount += 1;
+  if (typeof record.routeKey !== 'string' || !record.routeKey) {
+    snapshot.errors.push('route evidence has a missing route key');
+    return;
+  }
+  if (snapshot.routeKeys.has(record.routeKey)) snapshot.errors.push('route evidence contains duplicate route keys');
+  snapshot.routeKeys.add(record.routeKey);
+  const beforeValid = record.before === null || isValidRouteSnapshot(record.before);
+  const afterValid = record.after === null || isValidRouteSnapshot(record.after);
+  if (!beforeValid || !afterValid) snapshot.errors.push('route evidence contains an invalid route record');
+  if (!record.before && !record.after) snapshot.errors.push('route evidence pair has no before or after route');
+  if (record.before && beforeValid) {
+    snapshot.beforeCount += 1;
+    if (record.before.routeKey !== record.routeKey) snapshot.errors.push('route evidence before key does not match its pair');
+  }
+  if (record.after && afterValid) {
+    snapshot.afterCount += 1;
+    if (record.after.routeKey !== record.routeKey) snapshot.errors.push('route evidence after key does not match its pair');
+  }
+  if (!record.before || !beforeValid || !record.after || !afterValid) {
+    if (record.before && beforeValid && !record.after) {
+      snapshot.lost += 1;
+      if (record.before.cantons.length > 0) snapshot.cantonLost += 1;
+    } else if (record.after && afterValid && !record.before && !record.after.resolved) {
+      snapshot.unresolved += 1;
+    }
+    return;
+  }
+  if (record.before.ownerGroups.some((priorGroup) => priorGroup.identities.length > 0
+    && !record.after.ownerGroups.some((currentGroup) => sameRouteOwner(priorGroup, currentGroup)))) {
+    snapshot.ownerChanged += 1;
+  }
+  if (record.before.cantons.some((canton) => !record.after.cantons.includes(canton))) snapshot.cantonLost += 1;
+}
+
+function finishStreamedRouteEvidence(snapshot, end) {
+  if (!end || end.type !== 'snapshot-end') snapshot.errors.push('route evidence snapshot end is missing');
+  else {
+    if (!Number.isSafeInteger(end.routeCount) || end.routeCount !== snapshot.routeCount) {
+      snapshot.errors.push('route evidence row count does not match its end marker');
+    }
+    if (end.beforeCount !== snapshot.expectedBeforeCount || end.afterCount !== snapshot.expectedAfterCount) {
+      snapshot.errors.push('route evidence end counts do not match its start marker');
+    }
+  }
+  if (snapshot.beforeCount !== snapshot.expectedBeforeCount || snapshot.afterCount !== snapshot.expectedAfterCount) {
+    snapshot.errors.push('route evidence does not cover every before and after route');
+  }
+  return {
+    lost: snapshot.lost,
+    ownerChanged: snapshot.ownerChanged,
+    cantonLost: snapshot.cantonLost,
+    unresolved: snapshot.unresolved,
+    errors: snapshot.errors,
   };
 }
 
@@ -126,10 +211,46 @@ export async function summarizeBackfillDryRun(report, options = {}) {
     byKey.set(item.crawlerKey, item);
   }
   const routeEvidenceByKey = new Map();
+  const openRouteEvidenceByKey = new Map();
   if (routeEvidence) {
     for await (const evidence of routeEvidence) {
       if (!evidence || typeof evidence.crawlerKey !== 'string' || !evidence.crawlerKey) {
         errors.push('a route evidence record has no crawler key');
+        continue;
+      }
+      if (evidence.type === 'snapshot-start') {
+        if (openRouteEvidenceByKey.has(evidence.crawlerKey) || routeEvidenceByKey.has(evidence.crawlerKey)) {
+          errors.push(`duplicate route evidence record: ${evidence.crawlerKey}`);
+          continue;
+        }
+        openRouteEvidenceByKey.set(evidence.crawlerKey, beginStreamedRouteEvidence(evidence));
+        continue;
+      }
+      if (evidence.type === 'route-pair') {
+        const snapshot = openRouteEvidenceByKey.get(evidence.crawlerKey);
+        if (!snapshot) {
+          errors.push(`${evidence.crawlerKey}: route evidence row has no start marker`);
+          continue;
+        }
+        addStreamedRoutePair(snapshot, evidence);
+        continue;
+      }
+      if (evidence.type === 'snapshot-end') {
+        const snapshot = openRouteEvidenceByKey.get(evidence.crawlerKey);
+        if (!snapshot) {
+          errors.push(`${evidence.crawlerKey}: route evidence end has no start marker`);
+          continue;
+        }
+        const delta = finishStreamedRouteEvidence(snapshot, evidence);
+        if (routeEvidenceByKey.has(evidence.crawlerKey)) {
+          errors.push(`duplicate route evidence record: ${evidence.crawlerKey}`);
+        }
+        routeEvidenceByKey.set(evidence.crawlerKey, { delta });
+        openRouteEvidenceByKey.delete(evidence.crawlerKey);
+        continue;
+      }
+      if (evidence.type !== undefined) {
+        errors.push(`${evidence.crawlerKey}: unsupported route evidence record type`);
         continue;
       }
       if (routeEvidenceByKey.has(evidence.crawlerKey)) {
@@ -138,6 +259,12 @@ export async function summarizeBackfillDryRun(report, options = {}) {
       routeEvidenceByKey.set(evidence.crawlerKey, {
         delta: routeSnapshotDelta(evidence.routesBefore, evidence.routesAfter),
       });
+    }
+    for (const [crawlerKey, snapshot] of openRouteEvidenceByKey) {
+      routeEvidenceByKey.set(crawlerKey, { delta: finishStreamedRouteEvidence(snapshot, null) });
+    }
+    if (report?.routeEvidenceRecords !== routeEvidenceByKey.size) {
+      errors.push('route evidence record count does not match the runner report');
     }
   }
 
