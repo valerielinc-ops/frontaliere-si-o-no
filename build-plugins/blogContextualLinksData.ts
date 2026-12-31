@@ -429,13 +429,13 @@ const RULES_DE: readonly BlogContextualLinkRule[] = [
   {
     id: 'de.lamal.krankenkasse.ticino',
     keywordPattern: /\bKrankenkassenprämien?(?:\s+(?:im\s+)?tessin)?\b/i,
-    targetUrl: '/de/krankenkassenpraemien/ticino/',
+    targetUrl: '/de/statistiken/krankenkassentraemien-nach-gemeinde/',
     priority: 12,
   },
   {
     id: 'de.lamal.krankenkasse',
     keywordPattern: /\bKrankenversicherung(?:\s+obligatorisch)?\b/i,
-    targetUrl: '/de/krankenkassenpraemien/ticino/',
+    targetUrl: '/de/statistiken/krankenkassentraemien-nach-gemeinde/',
     priority: 9,
   },
 
@@ -443,7 +443,7 @@ const RULES_DE: readonly BlogContextualLinkRule[] = [
   {
     id: 'de.jobs.arbeitsmarkt',
     keywordPattern: /\bArbeitsmarkt(?:\s+(?:im\s+)?tessin)?\b/i,
-    targetUrl: '/de/tessin-arbeitsmarkt/',
+    targetUrl: '/de/jobs-im-tessin/', // cathedral-allow: il file ha un gemello nel corpus, dove cantonSection non esiste
     priority: 11,
   },
   {
@@ -573,13 +573,13 @@ const RULES_FR: readonly BlogContextualLinkRule[] = [
   {
     id: 'fr.lamal.primes.ticino',
     keywordPattern: /\bprimes?\s+(?:d'|de\s+l')?assurance[- ]maladie(?:\s+(?:au\s+)?tessin)?\b/i,
-    targetUrl: '/fr/primes-assurance-maladie/ticino/',
+    targetUrl: '/fr/statistiques/primes-assurance-maladie-communes/',
     priority: 12,
   },
   {
     id: 'fr.lamal.caisse-maladie',
     keywordPattern: /\bcaisse[- ]maladie\b/i,
-    targetUrl: '/fr/primes-assurance-maladie/ticino/',
+    targetUrl: '/fr/statistiques/primes-assurance-maladie-communes/',
     priority: 9,
   },
 
