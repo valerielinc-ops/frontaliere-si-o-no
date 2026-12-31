@@ -66,6 +66,11 @@ export interface ItalyDutyWeekProvince {
   duties: readonly PharmacyDuty[];
 }
 
+/** False for a source-only province and for a published one without duties in the week. */
+export function hasPublishedItalyDutyIntervals(province: Pick<ItalyDutyWeekProvince, 'publishable' | 'duties'>): boolean {
+  return province.publishable && province.duties.length > 0;
+}
+
 export interface ItalyDutyWeekModel {
   weekStart: string;
   weekEnd: string;
@@ -371,7 +376,7 @@ export function buildItalyDutyWeekModel(options: BuildItalyDutyWeekOptions = {})
     fetchedAt,
   }));
   const missingProvinces = provinces
-    .filter((province) => !province.publishable || province.duties.length === 0)
+    .filter((province) => !hasPublishedItalyDutyIntervals(province))
     .map((province) => province.code);
   const indexable = publishable && Boolean(start && end) && missingProvinces.length === 0;
   if (publishable && missingProvinces.length > 0) reasons.push(`missing verified intervals: ${missingProvinces.join(', ')}`);

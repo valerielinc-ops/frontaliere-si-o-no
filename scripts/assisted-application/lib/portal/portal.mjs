@@ -911,6 +911,8 @@ const AUTH_AGENT_RESERVED_BUTTONS = [
   /^(akzeptieren|akzeptiere|ich akzeptiere|accept|i accept|agree|i agree|zustimmen|stimme zu|ich stimme zu|accetta|accetto|accettare|accepter|acceptez|j['’]accepte)\b/i,
 ];
 
+const ACCOUNT_RECOVERY_HANDOFFS = new Set(['account_recovery_timeout', 'account_recovery_rejected']);
+
 function accountFailure(code, stage) {
   return serializeAccountFailure({ code, stage }) || { code: 'unknown', stage: 'unknown' };
 }
@@ -1991,11 +1993,17 @@ export function stopReportFrom({ url, reason, step, seen, agent = [], readback =
     host = '';
   }
   const accountFailure = serializeAccountFailure(rawAccountFailure);
+  const normalizedReason = String(reason || '').normalize('NFC').trim().toLowerCase();
+  const reportReason = accountFailure?.stage === 'login'
+    && accountFailure.code === normalizedReason
+    && ACCOUNT_RECOVERY_HANDOFFS.has(normalizedReason)
+    ? 'account'
+    : reason;
   const safeDiagnostics = sanitizePortalStopDiagnostics(diagnostics);
   return {
     host,
     path: anonymizePath(url),
-    reason,
+    reason: reportReason,
     step,
     buttons: [...new Set((seen?.buttons || []).map((button) => String(button.text || '').trim()).filter(Boolean))].slice(0, 30),
     fields: (seen?.fields || []).slice(0, 30).map((field) => {

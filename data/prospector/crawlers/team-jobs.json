@@ -1,0 +1,24 @@
+{
+  "companyKey": "team-jobs",
+  "companyName": "das team ag",
+  "companyHost": "team.jobs",
+  "verifiedEmployerDomain": "team.jobs",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://team.jobs/it/jobs?professionCategoryIds=5"
+  ],
+  "detailTemplate": "/it/per-candidati/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "I vantaggi di ilteam",
+    "Candidarsi spontaneamente"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-31T13:53:45.160Z",
+  "candidateKey": "das-team@sargans"
+}

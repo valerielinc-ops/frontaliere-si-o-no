@@ -12,10 +12,9 @@ import {
   GENEVA_DUTY_RELEASE_SOURCE_KEY,
   GENEVA_DUTY_RELEASE_SOURCE_URL,
   GENEVA_DUTY_RELEASE_TIMEZONE,
-  GENEVA_DUTY_RELEASE_VALID_FROM,
-  GENEVA_DUTY_RELEASE_VALID_TO,
   validateGenevaDutySourceRegistry,
 } from '../services/pharmacies/genevaReleaseContract.mjs';
+import { yearRoundDutyWindow } from '../services/pharmacies/dutyCalendar.mjs';
 import { parseGenevaDutySource } from './lib/pharmacy-geneva-duty-parser.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
@@ -88,35 +87,20 @@ async function loadSource(source, fixtureDir) {
   return fetchSource(source);
 }
 
-function coverageFromParsed(parsed, sourceData) {
-  const declaredCoverage = sourceData?.coverage || {};
+function coverageFromParsed(parsed) {
   return {
-    validFrom: declaredCoverage.validFrom || GENEVA_DUTY_RELEASE_VALID_FROM,
-    validTo: declaredCoverage.validTo || GENEVA_DUTY_RELEASE_VALID_TO,
-    minimumCalendarDays: Number.isInteger(declaredCoverage.minimumCalendarDays)
-      ? declaredCoverage.minimumCalendarDays
-      : 0,
+    validFrom: parsed.validFrom,
+    validTo: parsed.validTo,
+    minimumCalendarDays: parsed.minimumCalendarDays,
     observedCalendarDays: parsed.observedCalendarDays,
     uncoveredCalendarDays: parsed.uncoveredCalendarDays,
     coverage: parsed.coverage,
   };
 }
 
-function baseSnapshot({ attemptedAt, source, sourceData, parsed, fetchedAt = attemptedAt, allSourcesFailed = false }) {
-  const coverage = parsed
-    ? coverageFromParsed(parsed, sourceData)
-    : {
-      validFrom: GENEVA_DUTY_RELEASE_VALID_FROM,
-      validTo: GENEVA_DUTY_RELEASE_VALID_TO,
-      minimumCalendarDays: sourceData?.coverage?.minimumCalendarDays || 0,
-      observedCalendarDays: 0,
-      uncoveredCalendarDays: 365,
-      coverage: 'not_published',
-    };
-  const errors = parsed?.errors || [];
-  const warnings = parsed?.warnings || [];
-  const unresolvedIdentities = parsed?.unresolvedIdentities || [];
-  const duties = parsed?.duties || [];
+function baseSnapshot({ attemptedAt, source, parsed, fetchedAt = attemptedAt, allSourcesFailed = false }) {
+  const coverage = coverageFromParsed(parsed);
+  const { errors, warnings, unresolvedIdentities, duties } = parsed;
   const releaseReady = source?.status === 'active'
     && duties.length > 0
     && errors.length === 0
@@ -132,7 +116,7 @@ function baseSnapshot({ attemptedAt, source, sourceData, parsed, fetchedAt = att
     _timezone: GENEVA_DUTY_RELEASE_TIMEZONE,
     _scope: { country: 'CH', canton: GENEVA_DUTY_RELEASE_CANTON },
     _coverage: coverage,
-    _observedEntryCount: parsed?.observations?.filter((entry) => entry.kind === 'dated' || entry.kind === 'permanent').length || 0,
+    _observedEntryCount: parsed.observations.filter((entry) => entry.kind === 'dated' || entry.kind === 'permanent').length,
     _resolvedDutyCount: duties.length,
     _unresolvedIdentities: unresolvedIdentities,
     _allSourcesFailed: allSourcesFailed,
@@ -143,12 +127,12 @@ function baseSnapshot({ attemptedAt, source, sourceData, parsed, fetchedAt = att
   };
 }
 
-function fetchFailureSnapshots({ attemptedAt, source, sourceData, error }) {
+function fetchFailureSnapshots({ attemptedAt, source, error }) {
+  const { validFrom, validTo, calendarDays } = yearRoundDutyWindow(attemptedAt);
   const message = `pharmageneve-garde-2026: ${error instanceof Error ? error.message : String(error)}`;
   const base = baseSnapshot({
     attemptedAt,
     source,
-    sourceData,
     fetchedAt: null,
     allSourcesFailed: true,
     parsed: {
@@ -157,8 +141,11 @@ function fetchFailureSnapshots({ attemptedAt, source, sourceData, error }) {
       unresolvedIdentities: [],
       duties: [],
       observations: [],
+      validFrom,
+      validTo,
+      minimumCalendarDays: calendarDays,
       observedCalendarDays: 0,
-      uncoveredCalendarDays: 365,
+      uncoveredCalendarDays: calendarDays,
       coverage: 'not_published',
     },
   });
@@ -174,7 +161,7 @@ export function buildGenevaDutyDatasets({ sourceData, html, attemptedAt, catalog
     asOf: attemptedAt,
     ...(catalogue === undefined ? {} : { catalogue }),
   });
-  const base = baseSnapshot({ attemptedAt, source, sourceData, parsed });
+  const base = baseSnapshot({ attemptedAt, source, parsed });
   const duties = { ...base, duties: parsed.duties };
   const status = { ...base };
   return buildAtomicGenevaDutySnapshots({ duties, status, sources: sourceData, evaluatedAt: attemptedAt });
@@ -211,7 +198,7 @@ export async function importGenevaPharmacyDuties({
     atomic = buildGenevaDutyDatasets({ sourceData, html, attemptedAt, catalogue: resolvedCatalogue });
   } catch (error) {
     fetchError = error;
-    const failed = fetchFailureSnapshots({ attemptedAt, source, sourceData, error });
+    const failed = fetchFailureSnapshots({ attemptedAt, source, error });
     atomic = buildAtomicGenevaDutySnapshots({
       duties: failed.duties,
       status: failed.status,

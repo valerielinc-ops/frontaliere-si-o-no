@@ -105,7 +105,6 @@
     "jobs:update:mabetex": "node scripts/update-mabetex-jobs.mjs",
     "jobs:update:arosa-lenzerheide": "node scripts/update-arosa-lenzerheide-jobs.mjs",
     "jobs:update:oerlikon": "node scripts/update-oerlikon-jobs.mjs",
-    "jobs:update:riri": "node scripts/update-riri-jobs.mjs",
     "jobs:update:chicco-doro": "node scripts/update-chicco-doro-jobs.mjs",
     "jobs:update:ubp": "node scripts/update-ubp-jobs.mjs",
     "jobs:update:apg-sga": "node scripts/update-apg-sga-jobs.mjs",

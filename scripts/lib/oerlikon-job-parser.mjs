@@ -78,6 +78,20 @@ export function buildOerlikonJobUrl(urlTitle = '', id = '') {
   return decodeHtmlEntitiesOnce(rawUrl);
 }
 
+/**
+ * The Swiss place of a listing. `jobLocationShort` holds every place of the vacancy
+ * ("München, DEU ", "Pfäffikon, SZ, CHE "), in no order of country.
+ *
+ * @returns {string|null} the place without its country, '' when the source states no place,
+ *   null when every stated place is abroad
+ */
+export function swissListingLocation(jobLocationShort) {
+  const places = (Array.isArray(jobLocationShort) ? jobLocationShort : []).map((place) => String(place || '').trim()).filter(Boolean);
+  const place = places.find((entry) => /,\s*(CHE|CH)$/i.test(entry)) ?? places.find((entry) => !/,\s*[A-Z]{3}$/.test(entry));
+  if (place === undefined) return places.length > 0 ? null : '';
+  return place.replace(/,?\s*(CHE|CH)$/i, '').replace(/\s+/g, ' ').trim();
+}
+
 /* ── Company Matchers ──────────────────────────────────────── */
 
 /**
@@ -255,12 +269,17 @@ export async function fetchAllOerlikonJobs() {
     const id = listing.id || '';
     if (!title || !id) continue;
 
+    const swissLocation = swissListingLocation(listing.jobLocationShort);
+    if (swissLocation === null) {
+      console.log(`  ⏭️  No Swiss place, skipped: ${title} (${listing.jobLocationShort.join(' | ')})`);
+      continue;
+    }
+
     const publicUrl = buildOerlikonJobUrl(urlTitle, id);
     console.log(`  📄 Fetching detail: ${title}`);
     const detail = await fetchJobDetail(publicUrl);
 
-    const rawLocation = Array.isArray(listing.jobLocationShort) ? listing.jobLocationShort[0] : '';
-    const location = normalizeSpace(String(rawLocation || '').replace(/,?\s*(CHE|CH)\s*$/i, '')) || HQ?.city || 'Balzers';
+    const location = swissLocation || HQ?.city || 'Balzers';
     // The API returns bare city names with no canton for most listings (e.g.
     // "Wohlen, CHE"), and "Wohlen" alone is ambiguous (exists in both Aargau
     // and Bern) so the generic inferAnyCanton() helper won't guess. Oerlikon's

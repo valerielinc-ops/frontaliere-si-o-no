@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 
+import { yearRoundDutyWindow } from '../../services/pharmacies/dutyCalendar.mjs';
+
 const MONTHS = new Map([
   ['janvier', 1],
   ['jan.', 1],
@@ -351,8 +353,9 @@ function extractAjoieRows(text, { sourceUrl, fetchedAt } = {}) {
   return { rows, pharmacies: [...pharmacies.values()] };
 }
 
-export function parseBaselStadtDutyPage({ html, sourceUrl, fetchedAt, calendarYear = new Date().getUTCFullYear() } = {}) {
-  if (!Number.isInteger(calendarYear)) throw new Error(`Invalid Basel-Stadt calendar year: ${calendarYear}`);
+export function parseBaselStadtDutyPage({ html, sourceUrl, fetchedAt } = {}) {
+  const dutyWindow = yearRoundDutyWindow(fetchedAt);
+  if (!dutyWindow) throw new Error(`Invalid Basel-Stadt fetch timestamp: ${fetchedAt}`);
   const sourceRows = [];
   const rowPattern = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
   let rowMatch;
@@ -392,9 +395,7 @@ export function parseBaselStadtDutyPage({ html, sourceUrl, fetchedAt, calendarYe
     'BS',
   );
   const rows = [];
-  const firstDate = `${calendarYear}-01-01`;
-  const lastDate = `${calendarYear}-12-31`;
-  for (let date = firstDate; date <= lastDate; date = nextDate(date)) {
+  for (let date = dutyWindow.validFrom; date <= dutyWindow.validTo; date = nextDate(date)) {
     const next = nextDate(date);
     rows.push(duty({
       id: `bs-24-stunden-${date}`,
@@ -410,8 +411,9 @@ export function parseBaselStadtDutyPage({ html, sourceUrl, fetchedAt, calendarYe
   return { rows, pharmacies: [pharmacy], coverageName: BASEL_STADT_COVERAGE_NAME };
 }
 
-export function parseZurichDutyPage({ html, sourceUrl, fetchedAt, calendarYear = new Date().getUTCFullYear() } = {}) {
-  if (!Number.isInteger(calendarYear)) throw new Error(`Invalid Zürich calendar year: ${calendarYear}`);
+export function parseZurichDutyPage({ html, sourceUrl, fetchedAt } = {}) {
+  const dutyWindow = yearRoundDutyWindow(fetchedAt);
+  if (!dutyWindow) throw new Error(`Invalid Zürich fetch timestamp: ${fetchedAt}`);
   const pageText = stripHtml(String(html || ''));
   if (!/Bellevue\s+Apotheke/i.test(pageText)) {
     throw new Error('Zürich page did not expose the allowlisted Bellevue Apotheke identity');
@@ -436,9 +438,7 @@ export function parseZurichDutyPage({ html, sourceUrl, fetchedAt, calendarYear =
     'association',
   );
   const rows = [];
-  const firstDate = `${calendarYear}-01-01`;
-  const lastDate = `${calendarYear}-12-31`;
-  for (let date = firstDate; date <= lastDate; date = nextDate(date)) {
+  for (let date = dutyWindow.validFrom; date <= dutyWindow.validTo; date = nextDate(date)) {
     const next = nextDate(date);
     rows.push(duty({
       id: `zh-bellevue-${date}`,

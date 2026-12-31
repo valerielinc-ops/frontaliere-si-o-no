@@ -24,8 +24,9 @@ vi.mock('../scripts/assisted-application/lib/portal/fill.mjs', async importOrigi
   }),
 }));
 
-import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, hasRenderedApplicationHistorySurface, inspectRecoveredApplicationHistory, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, hasRenderedApplicationHistorySurface, inspectRecoveredApplicationHistory, passwordResetRequestSurface, stopReportFrom } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { SUBMIT_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
+import { portalStopRecoveryKey, redactStopReport, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 
 const host = 'swarovski.wd3.myworkdayjobs.com';
 const url = `https://${host}/fr-FR/swarovski/job/Mendrisio-Outlet/Seasonal-Sales-Consultant_R-12345-1/apply/applyManually`;
@@ -191,6 +192,45 @@ function harnessWithUnmarkedFrenchAcceptOnly(afterForgot: any) {
 }
 
 beforeEach(() => vi.clearAllMocks());
+
+describe('password recovery stop reports', () => {
+  it.each(['account_recovery_timeout', 'account_recovery_rejected'])('%s gets the canonical account report reason with its failure detail', reason => {
+    const report = stopReportFrom({
+      url: 'https://apply.deloitte.ch/CHCareers/ResetPassword',
+      reason,
+      step: 2,
+      seen: { buttons: [{ text: 'Customise Cookies' }], fields: [], errors: [] },
+      accountFailure: { code: reason, stage: 'login' },
+    });
+
+    expect(report).toMatchObject({
+      path: '/CHCareers/ResetPassword',
+      reason: 'account',
+      accountFailure: { code: reason, stage: 'login' },
+    });
+    const recoveryKey = portalStopRecoveryKey(report);
+    const issue = stopIssue({ ...redactStopReport(report), recoveryReady: Boolean(recoveryKey) });
+    expect(issue.recoveryKey).toBe(recoveryKey);
+    expect(issue.title).toMatch(/^\[portal-stop\] \[recovery-key:/u);
+    expect(issue.description).toContain('**Motivo:** `account`');
+    expect(issue.description).toContain(`**Sottocausa account:** \`${reason}\` (fase \`login\`)`);
+  });
+
+  it.each([
+    { code: 'account_recovery_rejected', stage: 'login' },
+    { code: 'account_recovery_timeout', stage: 'application' },
+  ])('does not normalize a recovery reason without matching login failure evidence: %o', accountFailure => {
+    const report = stopReportFrom({
+      url: 'https://apply.deloitte.ch/CHCareers/ResetPassword',
+      reason: 'account_recovery_timeout',
+      step: 2,
+      seen: { buttons: [], fields: [], errors: [] },
+      accountFailure,
+    });
+
+    expect(report.reason).toBe('account_recovery_timeout');
+  });
+});
 
 describe('bounded Workday password-reset request surface', () => {
   it('uses the normalized accessible name for a multiline reset surface', () => {

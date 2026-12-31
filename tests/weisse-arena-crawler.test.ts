@@ -464,6 +464,54 @@ describe('TalentLink pagination completeness', () => {
     expect(jobs.map(({ title }) => title)).toEqual(['First role', 'Second role', 'Third role']);
   });
 
+  // With one short page of vacancies TalentLink ignores `firstResult`: every
+  // offset answers with the same rows instead of an empty page.
+  const ignoringOffset = (jobsCount: (offset: number) => number, page: (offset: number) => unknown[]) => {
+    const offsets: number[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL) => {
+      const offset = Number(new URL(String(input)).searchParams.get('firstResult'));
+      offsets.push(offset);
+      return Response.json({ globals: { jobsCount: jobsCount(offset) }, jobs: page(offset) });
+    }));
+    return offsets;
+  };
+
+  it.each([1, 2])('ends the observation when a source with %i vacancies repeats its whole list at the next offset', async (count) => {
+    const rows = Array.from({ length: count }, (_, index) => listing(index + 1, `Role ${index + 1}`));
+    const offsets = ignoringOffset(() => count, () => rows);
+
+    const jobs = await fetchAllWeisseArenaJobs();
+
+    expect(offsets).toEqual([0, count]);
+    expect(jobs.map(({ title }) => title)).toEqual(rows.map(({ jobFields }) => jobFields.jobTitle));
+    expect(jobs.sourceListingSnapshot).toMatchObject({
+      coverage: 'observed', listingCount: count, terminalOffset: count, terminalJobsCount: count, terminalJobsOmitted: false,
+    });
+  });
+
+  it('still rejects a repeated listing when the declared count was not reached', async () => {
+    ignoringOffset(() => 3, () => [listing(1, 'First role'), listing(2, 'Second role')]);
+    await expect(fetchAllWeisseArenaJobs()).rejects.toThrow(/repeated listing WAG00001 at offset 2/);
+  });
+
+  it('still rejects a repeated listing when an earlier page declared more vacancies', async () => {
+    ignoringOffset((offset) => (offset === 0 ? 3 : 1), () => [listing(1, 'First role')]);
+    await expect(fetchAllWeisseArenaJobs()).rejects.toThrow(/repeated listing WAG00001 at offset 1/);
+  });
+
+  it('still rejects a page that mixes a repeated listing with a new one', async () => {
+    ignoringOffset(() => 1, (offset) => (offset === 0
+      ? [listing(1, 'First role')]
+      : [listing(1, 'First role'), listing(2, 'Second role')]));
+    await expect(fetchAllWeisseArenaJobs()).rejects.toThrow(/repeated listing WAG00001 at offset 1/);
+  });
+
+  it('still rejects a repeated full page, where more pages may follow', async () => {
+    const full = Array.from({ length: 50 }, (_, index) => listing(index + 1, `Role ${index + 1}`));
+    ignoringOffset(() => 50, () => full);
+    await expect(fetchAllWeisseArenaJobs()).rejects.toThrow(/repeated listing WAG00001 at offset 50/);
+  });
+
   it('retries a short listing until every persisted ID appears in the observation', async () => {
     const fullListings = Array.from({ length: 11 }, (_, index) => listing(index + 1, `Role ${index + 1}`));
     const existingJobs = Array.from({ length: 11 }, (_, index) => existingJob(index + 1));

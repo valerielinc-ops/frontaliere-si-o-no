@@ -7,9 +7,7 @@
     "canton": "GE"
   },
   "coverage": {
-    "validFrom": "2026-01-01",
-    "validTo": "2026-12-31",
-    "minimumCalendarDays": 365,
+    "calendar": "source-page-years",
     "requireContiguous": true
   },
   "sources": [

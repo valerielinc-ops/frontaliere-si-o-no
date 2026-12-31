@@ -293,11 +293,10 @@ describe('decideFailureIssueClose — regola verdict-only-thread', () => {
     expect(verdict.runId).toBe(history[0].databaseId);
   });
 
-  it('una rossa OLTRE la finestra letta e successiva all\'apertura tiene aperto il thread (fail-safe)', () => {
-    // 09-30: run 36717595714, guasto vero. Uscita dalla finestra delle rosse lette non
-    // porta `verdictOnly`: nessuno ne ha letto i job, quindi non si può dire che sia un
-    // verdetto. Una rossa non classificata vale come guasto, non come verdetto.
-    const history = [verdictRun(0.2), verdictRun(1.2), verdictRun(2.2), run('failure', 3.2), verdictRun(4.2)];
+  it('una rossa non letta e successiva all\'apertura tiene aperto il thread finché le run-verdetto in testa sono meno di tre', () => {
+    // 09-30: run 36717595714, guasto vero. Senza `verdictOnly` nessuno ne ha letto i job:
+    // una rossa non classificata vale come guasto, non come verdetto.
+    const history = [verdictRun(0.2), verdictRun(1.2), run('failure', 3.2), verdictRun(4.2), verdictRun(5.2)];
     const verdict = decide({ issue: issue(CI, 14), history, comments: null });
     expect(verdict.action).toBe('keep');
     expect(verdict.reason).toBe('still-red');
@@ -308,11 +307,36 @@ describe('decideFailureIssueClose — regola verdict-only-thread', () => {
     }
   });
 
-  it('decideVerdictOnlyThread: rossa non classificata dopo l\'apertura oltre dieci rosse-verdetto → non chiude', () => {
+  // Issue 9243: monitor rosso a ogni run, 40 rosse nello storico, dieci lette. Chiedere la
+  // prova su TUTTE le rosse non si avvera mai; tre run consecutive arrivate al verdetto
+  // provano che il guasto più vecchio è rientrato.
+  it('tre run-verdetto consecutive in testa chiudono anche con rosse più vecchie non lette o miste', () => {
+    const older = [run('failure', 8), run('failure', 9, { verdictOnly: false }), ...Array.from({ length: 30 }, (_, i) => run('failure', 10 + i))];
+    const three = [verdictRun(0.2), verdictRun(1.2), verdictRun(2.2)];
+    const verdict = decide({ issue: issue(CI, 14), history: [...three, ...older], comments: null });
+    expect(verdict).toMatchObject({ action: 'close-not-planned', reason: 'verdict-only-thread', runId: three[0].databaseId });
+    // Le `skipped` non hanno eseguito niente: non interrompono la serie.
+    const withSkipped = [three[0], run('skipped', 1), ...three.slice(1), ...older];
+    expect(decide({ issue: issue(CI, 14), history: withSkipped, comments: null }).action).toBe('close-not-planned');
+  });
+
+  it('la serie deve essere in testa, consecutiva e successiva all\'apertura', () => {
+    const real = () => run('failure', 9, { verdictOnly: false });
+    const keep = (history: unknown[], opened = 14) => expect(
+      decide({ issue: issue(CI, opened), history, comments: null }).action,
+    ).toBe('keep');
+    keep([verdictRun(0.2), verdictRun(1.2), real()]);
+    keep([verdictRun(0.2), verdictRun(1.2), run('failure', 2, { verdictOnly: false }), verdictRun(3.2), real()]);
+    keep([run('failure', 0.1, { verdictOnly: false }), verdictRun(0.2), verdictRun(1.2), verdictRun(2.2), real()]);
+    // Aperta un giorno fa: solo la prima run-verdetto è successiva al guasto che racconta.
+    keep([verdictRun(0.2), verdictRun(1.2), verdictRun(2.2), real()], 1);
+  });
+
+  it('decideVerdictOnlyThread: senza rosse da provare basta una run-verdetto in testa', () => {
     const thread = { title: CI, createdAt: '2026-10-01T00:00:00Z' };
     const verdicts = [
       { verdictOnly: true, createdAt: '2026-10-11T00:00:00Z' },
-      ...Array.from({ length: 10 }, (_, i) => ({ verdictOnly: true, createdAt: `2026-10-${String(10 - i).padStart(2, '0')}T00:00:00Z` })),
+      { verdictOnly: true, createdAt: '2026-10-10T00:00:00Z' },
     ];
     const unclassifiedAfter = [...verdicts, { createdAt: '2026-10-01T01:00:00Z' }];
     expect(decideVerdictOnlyThread({ issue: thread, history: unclassifiedAfter }).close).toBe(false);
@@ -367,10 +391,9 @@ describe('decideFailureIssueClose — regola verdict-only-thread', () => {
     expect(decidingRun({ run: null, history: oldGreen })).not.toBeNull();
     expect(asMain(oldGreen).action).toBe('close-not-planned');
 
-    // Una rossa non letta nello storico, anche prima dell'apertura, non è provata di solo
-    // verdetto: tiene aperto il thread (fail-safe).
-    const unreadRed = [...tenVerdicts(), run('failure', 20)];
-    expect(asMain(unreadRed).action).toBe('keep');
+    // Una rossa più vecchia non letta blocca solo finché la serie in testa è corta.
+    expect(asMain([...tenVerdicts().slice(0, 2), run('failure', 20)]).action).toBe('keep');
+    expect(asMain([...tenVerdicts(), run('failure', 20)]).action).toBe('close-not-planned');
   });
 
   it('percorso crawler-step (senza storico): la regola non si applica', () => {

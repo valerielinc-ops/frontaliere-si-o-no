@@ -51,16 +51,12 @@ function grottoListings(doc) {
     .find((node) => /^posizioni aperte:?$/i.test(titleOf(node)));
   const list = heading?.nextElementSibling;
   if (!list?.matches('ul')) return [];
-  const conditions = [];
-  if (/^cosa offriamo/i.test(titleOf(list.nextElementSibling))) {
-    conditions.push(list.nextElementSibling.nextElementSibling);
-  }
-  if (/^chi cerchiamo/i.test(titleOf(conditions.at(-1)?.nextElementSibling))) {
-    conditions.push(conditions.at(-1).nextElementSibling.nextElementSibling);
-  }
+  // The page describes the roles together: its whole text is each role's text,
+  // the passages on one role and on how to apply included.
+  const body = textOf([...list.parentElement.children]);
   return [...list.querySelectorAll(':scope > li')].map((node) => ({
     title: titleOf(node),
-    body: textOf(conditions.filter(Boolean)),
+    body,
     location: 'Brione sopra Minusio / Magadino',
   }));
 }

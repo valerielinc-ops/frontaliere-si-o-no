@@ -279,11 +279,13 @@ function readPropertyBlock(html, propId) {
   // If we cut at the attribute position, we leave an unclosed `<span` in the
   // captured slice — and `stripHtml` only removes `<...>` pairs with a
   // closing `>`. Walk back to the previous `<` so the truncated opener is
-  // dropped cleanly.
+  // dropped cleanly. A cut that already sits between two tags stays where it
+  // is: walking back there would drop the last tag together with the text after
+  // it (`<span class="jobGeoLocation">Prilly, CH` read as an empty location).
   if (candidates.length) {
     const before = rest.slice(0, cut);
     const lastLt = before.lastIndexOf('<');
-    if (lastLt > 0) cut = lastLt;
+    if (lastLt > 0 && lastLt > before.lastIndexOf('>')) cut = lastLt;
   }
   return rest.slice(0, cut);
 }
@@ -416,8 +418,9 @@ export function parseCsbDetailPage(html) {
   } else {
     // Fallback: split on commas
     const locParts = locationRaw.split(',').map((s) => s.trim()).filter(Boolean);
-    if (locParts.length >= 1) city = locParts[0];
-    if (locParts.length >= 2 && /^[A-Z]{2}$/.test(locParts[1])) region = locParts[1];
+    // "Switzerland" alone names no town and "Prilly, CH" names no region.
+    if (locParts.length >= 1 && !isChCountry(locParts[0])) city = locParts[0];
+    if (locParts.length >= 2 && /^[A-Z]{2}$/.test(locParts[1]) && !isChCountry(locParts[1])) region = locParts[1];
     for (const p of locParts) {
       const pm = p.match(/^(\d{4})\b/);
       if (pm) { postalCode = pm[1]; break; }
