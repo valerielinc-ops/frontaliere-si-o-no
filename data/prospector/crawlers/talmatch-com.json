@@ -10,6 +10,10 @@
   ],
   "detailTemplate": "/jobs/*",
   "detailEnrichment": true,
+  "detailLocationLabel": "Arbeitsort",
+  "detailLocationCantonOverrides": {
+    "Bazenheid": "SG"
+  },
   "employerSiteLocationFallback": true,
   "detailFetchWorkers": 4,
   "sampleVacancyCount": 11,

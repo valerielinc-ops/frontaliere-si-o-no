@@ -6,6 +6,12 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/talmatch-com-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { extractRuntimeDetailFields } from '../scripts/lib/prospector/detail-extract.mjs';
+import {
+  resolveSourceBackedSwissGeography,
+  sourceBackedSwissJobAddressFields,
+} from '../scripts/lib/prospector/location-evidence.mjs';
+import { loadSpec } from '../scripts/lib/prospector/spec-crawler.mjs';
 
 describe('Talmatch GmbH crawler parser', () => {
   // ── Constants ──
@@ -57,6 +63,37 @@ describe('Talmatch GmbH crawler parser', () => {
       expect(isTrustedDomain('')).toBe(false);
       expect(isTrustedDomain('not-a-url')).toBe(false);
     });
+  });
+
+  it('uses the labelled workplace for Bazenheid while leaving broad Swiss regions unresolved', () => {
+    const spec = loadSpec(TALMATCH_COM_KEY);
+    const url = 'https://recruiting.talmatch.com/jobs/hr-business-partner-in';
+    const detailFor = (location: string) => extractRuntimeDetailFields(
+      spec,
+      `<main><h1>Senior HR Business Partner</h1><h3>Arbeitsort</h3><p>${location}</p></main>`,
+      url,
+      { recordTitle: 'Senior HR Business Partner' },
+    );
+
+    const detail = detailFor('Bazenheid');
+    const geography = resolveSourceBackedSwissGeography(detail);
+    expect(geography).toMatchObject({
+      location: 'Bazenheid',
+      canton: 'SG',
+      addressCountry: 'CH',
+    });
+    expect(sourceBackedSwissJobAddressFields(detail, geography)).toMatchObject({
+      addressLocality: 'Bazenheid',
+      addressRegion: 'SG',
+      addressCountry: 'CH',
+    });
+
+    for (const broadLocation of [
+      'Schweiz (1x pro Monat in Paris)',
+      'Mehrer Standorte schweizweit',
+    ]) {
+      expect(resolveSourceBackedSwissGeography(detailFor(broadLocation))).toBeNull();
+    }
   });
 
   // ── slugify (imported from crawler-template) ──
