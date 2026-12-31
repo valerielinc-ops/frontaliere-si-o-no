@@ -1,7 +1,7 @@
 {
   "key": "swenex-swiss-energy-exchange-ltd",
   "label": "swenex - swiss energy exchange Ltd",
-  "generatedAt": "2026-12-31T11:08:45.087Z",
+  "generatedAt": "2026-12-31T22:45:35.164Z",
   "total": 4,
   "discovered": 5,
   "parsed": 4,
@@ -12,7 +12,7 @@
       "https://swenex.jobs.personio.com/"
     ],
     "phase": "detail",
-    "pages": 10,
+    "pages": 9,
     "httpStatuses": [
       {
         "status": 200,
@@ -72,10 +72,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 22704,
-  "avgDurationMs": 22704,
+  "durationMs": 21637,
+  "avgDurationMs": 21637,
   "durationHistory": [
-    22704
+    21637
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -93,7 +93,7 @@
       "url": "https://swenex.jobs.personio.com/job/2820850",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T11:08:32.099Z",
+      "crawledAt": "2026-12-31T22:45:21.290Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -116,7 +116,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:32.099Z",
+      "validThrough": "2027-03-16T22:45:21.290Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -138,7 +138,7 @@
       "url": "https://swenex.jobs.personio.com/job/2907956",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T11:08:32.098Z",
+      "crawledAt": "2026-12-31T22:45:21.285Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -161,7 +161,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:32.098Z",
+      "validThrough": "2027-03-16T22:45:21.285Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -183,7 +183,7 @@
       "url": "https://swenex.jobs.personio.com/job/2917143",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T11:08:32.096Z",
+      "crawledAt": "2026-12-31T22:45:21.283Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -206,7 +206,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:32.096Z",
+      "validThrough": "2027-03-16T22:45:21.283Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -228,7 +228,7 @@
       "url": "https://swenex.jobs.personio.com/job/2917649",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T11:08:32.094Z",
+      "crawledAt": "2026-12-31T22:45:21.281Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -251,7 +251,7 @@
       "salaryMax": 153500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:32.094Z",
+      "validThrough": "2027-03-16T22:45:21.281Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -262,5 +262,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
