@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rero-ag",
-  "assembledAt": "2026-12-31T10:52:38.036Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T22:55:16.504Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "rero-ag-d460d14e8593",
@@ -34,7 +34,7 @@
       "url": "https://www.rero-ag.ch/karriere/lehrstelle-unterhalt",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:52:24.680Z",
+      "crawledAt": "2026-12-31T22:55:06.431Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T10:52:24.680Z",
+      "validThrough": "2027-03-26T22:55:06.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://www.rero-ag.ch/karriere/praktikum",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:52:24.679Z",
+      "crawledAt": "2026-12-31T22:55:06.430Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T10:52:24.679Z",
+      "validThrough": "2027-03-26T22:55:06.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-efz",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:52:24.679Z",
+      "crawledAt": "2026-12-31T22:55:06.430Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -280,101 +280,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T10:52:24.679Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rero-ag-07d563d9dd3a",
-      "slug": "apprendistato-formazione-commerciale-rero-ag-4437-waldenburg",
-      "slugByLocale": {
-        "it": "apprendistato-formazione-commerciale-rero-ag-4437-waldenburg",
-        "en": "apprenticeship-cv-training-rero-ag-waldenburg",
-        "de": "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-        "fr": "apprentissage-formation-au-cv-rero-ag-waldenburg"
-      },
-      "company": "RERO AG",
-      "companyKey": "rero-ag",
-      "companyDomain": "rero-ag.ch",
-      "title": "Lehrstelle: KV-Ausbildung",
-      "titleByLocale": {
-        "it": "Apprendistato: formazione commerciale",
-        "en": "Apprenticeship: CV training",
-        "de": "Lehrstelle: KV-Ausbildung",
-        "fr": "Apprentissage: formation au CV"
-      },
-      "description": "alle Stellen\nLehrstelle: KV-Ausbildung\nDie KV-Ausbildung zählt weiterhin zu den beliebtesten Ausbildungen der Schweiz – und das zu Recht! Erhalte eine breite Grundlagenkompetenz in Wirtschaft, Recht, Buchhaltung und Personalwesen. Lerne den abwechslungsreichen Alltag im Büro kennen und erlange vertiefte Kenntnisse in der Bedienung der gängigsten Computerprogramme.\n• Die Ausbildung kann auch mit der BMS kombiniert werden oder du kannst die Berufsmaturität nachträglich erwerben, um anschliessend an einer Fachhochschule zu studieren.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• ***Hinweis: für Lehrstart 2027 sind bereits alle KV-Lehrstellen besetzt.***\n• Mehr Infos\n• Jetzt bewerben",
-      "descriptionByLocale": {
-        "it": "Tutte le entità\nApprendistato: formazione CV\nLa formazione KV continua ad essere uno dei corsi di formazione più popolari della Svizzera – e proprio così! Ottenere una vasta competenza di base in affari, legge, contabilità e risorse umane. Conoscere la varia vita quotidiana in ufficio e acquisire conoscenze approfondite nel funzionamento dei programmi di computer più comuni.\n• La formazione può anche essere combinata con la BMS o si può acquisire la maturità professionale in seguito per studiare in un istituto tecnico.\n• Potete informarci del vostro interesse tramite il modulo online sottostante. Vi contatteremo in tempo.\n• *Nota: per Lehrstart 2027 tutte le posizioni di insegnamento KV sono già riempite. #\n• Maggiori informazioni\n• Applicare ora",
-        "en": "All entities\nApprenticeship: CV training\nKV training continues to be one of Switzerland’s most popular training courses – and rightly so! Obtain a broad basic competence in business, law, accounting and human resources. Get to know the varied everyday life in the office and gain in-depth knowledge in the operation of the most common computer programs.\n• The training can also be combined with the BMS or you can acquire the vocational maturity afterwards to study at a technical college.\n• You can inform us of your interest via the online form below. We will contact you in time.\n• ***Note: for Lehrstart 2027 all KV teaching positions are already filled. *** *\n• More info\n• Apply now",
-        "de": "alle Stellen\nLehrstelle: KV-Ausbildung\nDie KV-Ausbildung zählt weiterhin zu den beliebtesten Ausbildungen der Schweiz – und das zu Recht! Erhalte eine breite Grundlagenkompetenz in Wirtschaft, Recht, Buchhaltung und Personalwesen. Lerne den abwechslungsreichen Alltag im Büro kennen und erlange vertiefte Kenntnisse in der Bedienung der gängigsten Computerprogramme.\n• Die Ausbildung kann auch mit der BMS kombiniert werden oder du kannst die Berufsmaturität nachträglich erwerben, um anschliessend an einer Fachhochschule zu studieren.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• ***Hinweis: für Lehrstart 2027 sind bereits alle KV-Lehrstellen besetzt.***\n• Mehr Infos\n• Jetzt bewerben",
-        "fr": "Toutes les entités\nApprentissage: formation au CV\nLa formation KV continue d'être l'un des cours de formation les plus populaires en Suisse – et à juste titre! Obtenir une vaste compétence de base en affaires, droit, comptabilité et ressources humaines. Apprenez à connaître la vie quotidienne variée dans le bureau et acquérir une connaissance approfondie dans le fonctionnement des programmes informatiques les plus courants.\n• La formation peut également être combinée avec le BMS ou vous pouvez acquérir la maturité professionnelle par la suite pour étudier dans un collège technique.\n• Vous pouvez nous informer de votre intérêt via le formulaire en ligne ci-dessous. Nous vous contacterons à temps.\n• ***Note : pour Lehrstart 2027, tous les postes d'enseignant de KV sont déjà pourvus. *** *\n• Plus d'infos\n• Appliquer maintenant"
-      },
-      "location": "4437 Waldenburg",
-      "canton": "BL",
-      "url": "https://www.rero-ag.ch/karriere/kv-ausbildung",
-      "source": "RERO AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:52:24.678Z",
-      "addressLocality": "Waldenburg",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4437",
-      "streetAddress": "Waldenburg",
-      "category": "admin",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.rero-ag.ch/karriere/kv-ausbildung",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprendistato-kv-ausbildung-rero-ag-waldenburg",
-        "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-        "apprenticeship-cv-training-rero-ag-4437-waldenburg",
-        "apprentissage-formation-au-cv-rero-ag-4437-waldenburg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-          "apprendistato-kv-ausbildung-rero-ag-waldenburg"
-        ],
-        "en": [
-          "apprendistato-kv-ausbildung-rero-ag-waldenburg",
-          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-          "apprenticeship-cv-training-rero-ag-4437-waldenburg"
-        ],
-        "de": [
-          "apprendistato-kv-ausbildung-rero-ag-waldenburg"
-        ],
-        "fr": [
-          "apprendistato-kv-ausbildung-rero-ag-waldenburg",
-          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-          "apprentissage-formation-au-cv-rero-ag-4437-waldenburg"
-        ]
-      },
-      "firstSeenAt": "2026-12-26T16:59:41.594Z",
-      "salaryMin": 10000,
-      "salaryMax": 18200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 10000,
-          "maxValue": 18200,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T10:52:24.678Z",
+      "validThrough": "2027-03-26T22:55:06.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -408,7 +314,7 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:52:24.677Z",
+      "crawledAt": "2026-12-31T22:55:06.429Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -468,7 +374,101 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T10:52:24.677Z",
+      "validThrough": "2027-03-26T22:55:06.429Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rero-ag-07d563d9dd3a",
+      "slug": "apprendistato-formazione-commerciale-rero-ag-4437-waldenburg",
+      "slugByLocale": {
+        "it": "apprendistato-formazione-commerciale-rero-ag-4437-waldenburg",
+        "en": "apprenticeship-cv-training-rero-ag-waldenburg",
+        "de": "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
+        "fr": "apprentissage-formation-au-cv-rero-ag-waldenburg"
+      },
+      "company": "RERO AG",
+      "companyKey": "rero-ag",
+      "companyDomain": "rero-ag.ch",
+      "title": "Lehrstelle: KV-Ausbildung",
+      "titleByLocale": {
+        "it": "Apprendistato: formazione commerciale",
+        "en": "Apprenticeship: CV training",
+        "de": "Lehrstelle: KV-Ausbildung",
+        "fr": "Apprentissage: formation au CV"
+      },
+      "description": "alle Stellen\nLehrstelle: KV-Ausbildung\nDie KV-Ausbildung zählt weiterhin zu den beliebtesten Ausbildungen der Schweiz – und das zu Recht! Erhalte eine breite Grundlagenkompetenz in Wirtschaft, Recht, Buchhaltung und Personalwesen. Lerne den abwechslungsreichen Alltag im Büro kennen und erlange vertiefte Kenntnisse in der Bedienung der gängigsten Computerprogramme.\n• Die Ausbildung kann auch mit der BMS kombiniert werden oder du kannst die Berufsmaturität nachträglich erwerben, um anschliessend an einer Fachhochschule zu studieren.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• ***Hinweis: für Lehrstart 2027 sind bereits alle KV-Lehrstellen besetzt.***\n• Mehr Infos\n• Jetzt bewerben",
+      "descriptionByLocale": {
+        "it": "Tutte le entità\nApprendistato: formazione CV\nLa formazione KV continua ad essere uno dei corsi di formazione più popolari della Svizzera – e proprio così! Ottenere una vasta competenza di base in affari, legge, contabilità e risorse umane. Conoscere la varia vita quotidiana in ufficio e acquisire conoscenze approfondite nel funzionamento dei programmi di computer più comuni.\n• La formazione può anche essere combinata con la BMS o si può acquisire la maturità professionale in seguito per studiare in un istituto tecnico.\n• Potete informarci del vostro interesse tramite il modulo online sottostante. Vi contatteremo in tempo.\n• *Nota: per Lehrstart 2027 tutte le posizioni di insegnamento KV sono già riempite. #\n• Maggiori informazioni\n• Applicare ora",
+        "en": "All entities\nApprenticeship: CV training\nKV training continues to be one of Switzerland’s most popular training courses – and rightly so! Obtain a broad basic competence in business, law, accounting and human resources. Get to know the varied everyday life in the office and gain in-depth knowledge in the operation of the most common computer programs.\n• The training can also be combined with the BMS or you can acquire the vocational maturity afterwards to study at a technical college.\n• You can inform us of your interest via the online form below. We will contact you in time.\n• ***Note: for Lehrstart 2027 all KV teaching positions are already filled. *** *\n• More info\n• Apply now",
+        "de": "alle Stellen\nLehrstelle: KV-Ausbildung\nDie KV-Ausbildung zählt weiterhin zu den beliebtesten Ausbildungen der Schweiz – und das zu Recht! Erhalte eine breite Grundlagenkompetenz in Wirtschaft, Recht, Buchhaltung und Personalwesen. Lerne den abwechslungsreichen Alltag im Büro kennen und erlange vertiefte Kenntnisse in der Bedienung der gängigsten Computerprogramme.\n• Die Ausbildung kann auch mit der BMS kombiniert werden oder du kannst die Berufsmaturität nachträglich erwerben, um anschliessend an einer Fachhochschule zu studieren.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• ***Hinweis: für Lehrstart 2027 sind bereits alle KV-Lehrstellen besetzt.***\n• Mehr Infos\n• Jetzt bewerben",
+        "fr": "Toutes les entités\nApprentissage: formation au CV\nLa formation KV continue d'être l'un des cours de formation les plus populaires en Suisse – et à juste titre! Obtenir une vaste compétence de base en affaires, droit, comptabilité et ressources humaines. Apprenez à connaître la vie quotidienne variée dans le bureau et acquérir une connaissance approfondie dans le fonctionnement des programmes informatiques les plus courants.\n• La formation peut également être combinée avec le BMS ou vous pouvez acquérir la maturité professionnelle par la suite pour étudier dans un collège technique.\n• Vous pouvez nous informer de votre intérêt via le formulaire en ligne ci-dessous. Nous vous contacterons à temps.\n• ***Note : pour Lehrstart 2027, tous les postes d'enseignant de KV sont déjà pourvus. *** *\n• Plus d'infos\n• Appliquer maintenant"
+      },
+      "location": "4437 Waldenburg",
+      "canton": "BL",
+      "url": "https://www.rero-ag.ch/karriere/kv-ausbildung",
+      "source": "RERO AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T22:55:06.429Z",
+      "addressLocality": "Waldenburg",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4437",
+      "streetAddress": "Waldenburg",
+      "category": "admin",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rero-ag.ch/karriere/kv-ausbildung",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprendistato-kv-ausbildung-rero-ag-waldenburg",
+        "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
+        "apprenticeship-cv-training-rero-ag-4437-waldenburg",
+        "apprentissage-formation-au-cv-rero-ag-4437-waldenburg"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg"
+        ],
+        "en": [
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg",
+          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
+          "apprenticeship-cv-training-rero-ag-4437-waldenburg"
+        ],
+        "de": [
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg"
+        ],
+        "fr": [
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg",
+          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
+          "apprentissage-formation-au-cv-rero-ag-4437-waldenburg"
+        ]
+      },
+      "firstSeenAt": "2026-12-26T16:59:41.594Z",
+      "salaryMin": 10000,
+      "salaryMax": 18200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 10000,
+          "maxValue": 18200,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-26T22:55:06.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +502,7 @@
       "url": "https://www.rero-ag.ch/karriere/betriebsmitarbeiter-produktion-galvanik",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:52:24.676Z",
+      "crawledAt": "2026-12-31T22:55:06.427Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -557,7 +557,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T10:52:24.676Z",
+      "validThrough": "2027-03-26T22:55:06.427Z",
       "validThroughSource": "last-observed-window"
     }
   ]
