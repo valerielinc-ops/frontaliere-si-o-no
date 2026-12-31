@@ -33831,11 +33831,13 @@
         "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f"
       ],
       "en": [
-        "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f"
+        "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f",
+        "electrical-installer-fur-service-und-reparaturarbeiten-sta-personal-ag-zurich-zurich-381169b3"
       ],
       "fr": [
         "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f",
-        "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich-9d301bf7"
+        "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich-9d301bf7",
+        "installateur-trice-electricien-ne-fur-service-und-reparaturarbeiten-sta-personal-ag-zurich-zurich-d39a9ae1"
       ]
     },
     "postalCode": "8001",
@@ -33853,7 +33855,8 @@
       },
       "en": {
         "electrician-for-service-and-repair-work-sta-personal-ag-zurich-zurich-4c0b3b0a": "ZH",
-        "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f": "ZH"
+        "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f": "ZH",
+        "electrical-installer-fur-service-und-reparaturarbeiten-sta-personal-ag-zurich-zurich-381169b3": "ZH"
       },
       "de": {
         "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f": "ZH"
@@ -33861,7 +33864,8 @@
       "fr": {
         "installateur-installatrice-electricien-electricienne-pour-les-travaux-d-entretien-et-de-reparation-sta-personal-ef69d57c": "ZH",
         "elektroinstallateur-in-fur-service-und-reparaturarbeiten-zurich-zurich-sta-ch-c253067f": "ZH",
-        "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich-9d301bf7": "ZH"
+        "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich-9d301bf7": "ZH",
+        "installateur-trice-electricien-ne-fur-service-und-reparaturarbeiten-sta-personal-ag-zurich-zurich-d39a9ae1": "ZH"
       }
     },
     "routeOwners": [
@@ -33870,10 +33874,30 @@
         "slug": "installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
         "path": "/cerca-lavoro-ticino/installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
         "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
+        "path": "/en/find-jobs-zurich/installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
+        "path": "/de/jobs-in-zurich/installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
+        "path": "/fr/trouver-emploi-zurich/installatore-trice-elettrico-a-in-per-service-e-reparaturarbeiten-sta-personal-ag-zurich-ac59dc33",
+        "canton": "ZH"
       }
     ],
     "previousSlugs": [
-      "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich-9d301bf7"
+      "installateur-trice-electricien-ne-pour-travaux-de-service-et-de-reparation-sta-personal-ag-zurich-zurich-9d301bf7",
+      "electrical-installer-fur-service-und-reparaturarbeiten-sta-personal-ag-zurich-zurich-381169b3",
+      "installateur-trice-electricien-ne-fur-service-und-reparaturarbeiten-sta-personal-ag-zurich-zurich-d39a9ae1"
     ]
   },
   {
@@ -287670,5 +287694,91 @@
     "salaryCurrency": "CHF",
     "sourceIdentity": "url:https://www.sta.jobs/stellen/anlagen-und-apparatebauer-in-arbon-dauerstelle-102824",
     "firstSeenAt": "2026-09-08T14:56:12.808Z"
+  },
+  {
+    "id": "sta-43187503d546",
+    "slug": "installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+    "title": "Heizungsinstallateur/in als Fachtechniker Industrie",
+    "titleByLocale": {
+      "it": "Installatore di riscaldamento come tecnico specialistico nel settore",
+      "en": "Heating Installer as a Specialist Technician Industry",
+      "de": "Heizungsinstallateur/in als Fachtechniker Industrie",
+      "fr": "Installateur de chauffage en tant que technicien spécialisé dans l’industrie"
+    },
+    "company": "STA Personal AG",
+    "companyKey": "sta",
+    "location": "Olten, Solothurn",
+    "canton": "SO",
+    "addressLocality": "Olten",
+    "descriptionByLocale": {
+      "it": "Sistemi tecnici, veicoli e materiale rotabile rimangono affidabili grazie al vostro lavoro. Anche feedback attento nel sistema e miglioramenti in CIP fanno parte di questo. Per il nostro cliente stiamo cercando un\nAttività\n- Eseguire lavori di manutenzione su veicoli, impianti e macchinari\n- condurre con attenzione le ispezioni come specificato\n- Effettuare riparazioni di materiale rotabile e assemblaggi\n- Restituite correttamente i passaggi di lavoro nel sistema\n- Miglioramenti nel senso di CIP\nRequisiti\n- qualifica professionale come installatore sanitario\n- Corso di formazione come installatore di riscaldamento\n- Funzionamento responsabile in un ambiente di sicurezza\nOfferta\n- Ambiente di lavoro strutturato nel settore dell'ingegneria industriale\n- Vari compiti su veicoli e impianti tecnici",
+      "en": "Technical systems, vehicles and rolling stock remain reliable thanks to your work. Careful feedback in the system and improvements in CIP are also part of this. For our client we are looking for a\nActivities\n- Carry out maintenance work on vehicles, installations and machinery\n- Carefully conduct inspections as specified\n- Carry out repairs of rolling stock and assemblies\n- Correctly return work steps in the system\n- Improvements in the sense of CIP\nRequirements\n- Professional qualification as a sanitary installer\n- Training degree as heating installer\n- Responsible working in a security-relevant environment\nOffer\n- Structured working environment in the industrial engineering sector\n- Various tasks on vehicles and technical installations",
+      "de": "Technische Anlagen, Fahrzeuge und Rollmaterial bleiben dank deiner Arbeit zuverlässig im Einsatz. Sorgfältige Rückmeldungen im System und Verbesserungen im KVP gehören ebenfalls dazu. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Instandhaltungsarbeiten an Fahrzeugen, Anlagen und Maschinen ausführen\n- Inspektionen nach Vorgaben sorgfältig durchführen\n- Reparaturen an Rollmaterial und Baugruppen erledigen\n- Arbeitsschritte im System korrekt zurückmelden\n- Verbesserungen im Sinn des KVP einbringen\nAnforderungen\n- Berufsabschluss als Sanitärinstallateurin oder Sanitärinstallateur\n- Lehrabschluss als Heizungsinstallateurin oder Heizungsinstallateur\n- Verantwortungsbewusste Arbeitsweise im sicherheitsrelevanten Umfeld\nAngebot\n- Strukturiertes Arbeitsumfeld im industriellen Technikbereich\n- Vielseitige Aufgaben an Fahrzeugen und technischen Anlagen",
+      "fr": "Les systèmes techniques, les véhicules et le matériel roulant restent fiables grâce à votre travail. Une rétroaction attentive dans le système et des améliorations dans le PIC en font également partie. Pour notre client, nous cherchons\nActivités\n- Effectuer des travaux d'entretien des véhicules, des installations et des machines\n- Effectuer soigneusement les inspections prévues\n- Effectuer les réparations du matériel roulant et des assemblages\n- Étapes de retour au travail dans le système\n- Améliorations au sens du CIP\nExigences\n- Qualification professionnelle en tant qu'installateur sanitaire\n- Diplôme de formation d'installateur de chauffage\n- Travail responsable dans un environnement sécuritaire\nOffre\n- Environnement de travail structuré dans le secteur de l'ingénierie industrielle\n- Diverses tâches concernant les véhicules et les installations techniques"
+    },
+    "slugByLocale": {
+      "it": "installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+      "en": "heating-installer-as-a-specialist-technician-industry-sta-personal-ag-olten-solothurn",
+      "de": "heizungsinstallateur-in-als-fachtechniker-industrie-olten-solothurn-sta-ch",
+      "fr": "installateur-de-chauffage-en-tant-que-technicien-specialise-dans-l-industrie-sta-personal-ag-olten-solothurn"
+    },
+    "sector": "Altro",
+    "expiredAt": "2026-12-31T21:35:17.402Z",
+    "previousSlugs": [
+      "heizungsinstallateur-in-als-fachtechniker-industrie-olten-solothurn-sta-ch",
+      "heizungsinstallateur-in-come-fachtechniker-industrie-sta-personal-ag-olten",
+      "heizungsinstallateur-in-als-fachtechniker-industrie-sta-personal-ag-olten"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "heizungsinstallateur-in-als-fachtechniker-industrie-olten-solothurn-sta-ch",
+        "heizungsinstallateur-in-come-fachtechniker-industrie-sta-personal-ag-olten"
+      ],
+      "en": [
+        "heizungsinstallateur-in-als-fachtechniker-industrie-sta-personal-ag-olten",
+        "heizungsinstallateur-in-als-fachtechniker-industrie-olten-solothurn-sta-ch"
+      ],
+      "de": [
+        "heizungsinstallateur-in-als-fachtechniker-industrie-sta-personal-ag-olten"
+      ],
+      "fr": [
+        "heizungsinstallateur-in-als-fachtechniker-industrie-sta-personal-ag-olten",
+        "heizungsinstallateur-in-als-fachtechniker-industrie-olten-solothurn-sta-ch"
+      ]
+    },
+    "postalCode": "4600",
+    "streetAddress": "Olten",
+    "salaryMin": 70500,
+    "salaryMax": 105500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://www.sta.jobs/stellen/heizungsinstallateur-in-olten-temporaer-118647",
+    "firstSeenAt": "2026-12-02T15:34:17.508Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "path": "/cerca-lavoro-ticino/installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "path": "/en/find-jobs-solothurn/installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "canton": "SO"
+      },
+      {
+        "locale": "de",
+        "slug": "installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "path": "/de/jobs-in-solothurn/installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "canton": "SO"
+      },
+      {
+        "locale": "fr",
+        "slug": "installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "path": "/fr/trouver-emploi-soleure/installatore-di-riscaldamento-come-tecnico-specialistico-nel-settore-sta-personal-ag-olten-solothurn",
+        "canton": "SO"
+      }
+    ]
   }
 ]
