@@ -10,7 +10,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { normalizeSourceExpiryDate } from './source-expiry-date.mjs';
 import { textFragmentUrl } from './text-fragment-url.mjs';
 import { extractPdfJobContentFromUrl } from './pdf-job-content.mjs';
-import { isAllowed, robotsFromResponse } from './robots-policy.mjs';
+import { isAllowed, parseRobotsTxt, robotsEnforced, robotsFromResponse } from './robots-policy.mjs';
 import { TICINO_COMUNI_AGENT_TOKEN, TICINO_COMUNI_USER_AGENT } from './ticino-comuni-polite-client.mjs';
 
 const virtualConsole = new VirtualConsole();
@@ -521,7 +521,9 @@ const withoutEndSlash = (url) => url.origin + url.pathname.replace(/\/+$/, '') +
 // again (ofible.ch answered the crawler VM with a 301 on its listing). Anything
 // else stays an error: another page read in its place would look like an empty
 // listing or a wrong vacancy.
-export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), clock = Date.now } = {}) {
+// With the owner switch CRAWLER_RESPECT_ROBOTS='0' robots.txt is not read: the
+// single authorised origin and the gap between requests stay as they are.
+export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), clock = Date.now, respectRobots = robotsEnforced() } = {}) {
   let policy;
   let nextRequestAt = -Infinity;
   let lastRequest = -Infinity;
@@ -538,8 +540,9 @@ export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) =>
   }
   const read = async (url, followed = false) => {
     const target = new URL(url);
-    const robotsUrl = new URL('/robots.txt', target);
+    if (!policy && !respectRobots) policy = { origin: target.origin, rules: parseRobotsTxt('') };
     if (!policy) {
+      const robotsUrl = new URL('/robots.txt', target);
       const response = await request(robotsUrl, 0);
       if (![200, 404, 410].includes(response.status)) throw new Error(robotsUrl.href + ' HTTP ' + response.status);
       policy = { origin: target.origin, rules: robotsFromResponse(response.status, await response.text()).parsed };

@@ -25,6 +25,7 @@ import {
   buildAxaJob,
 } from '@/scripts/update-axa-jobs.mjs';
 import { fetchAxaJibeListings, parseAxaJibeDetailPage, parseAxaJibeListing } from '@/scripts/lib/axa-job-parser.mjs';
+import { isConnectionLevelFetchError } from '@/scripts/lib/transient-fetch.mjs';
 
 interface AxaRowFixture {
   url: string;
@@ -299,6 +300,13 @@ describe('AXA careers.axa.com (Jibe) source', () => {
         throw new Error('HTTP 503');
       };
       await expect(fetchAxaJibeListings({ fetchJson })).rejects.toThrow(/page 2 failed after 100\/157/);
+    });
+
+    it('names the network cause when the source gives no answer, and stays a connection-level failure', async () => {
+      const refused = Object.assign(new TypeError('fetch failed'), { cause: Object.assign(new Error('Connect Timeout Error'), { code: 'UND_ERR_CONNECT_TIMEOUT' }) });
+      const error = await fetchAxaJibeListings({ fetchJson: async () => { throw refused; } }).then(() => null, (e: Error) => e);
+      expect(error?.message).toBe('AXA listing page 1 failed after 0/? postings: fetch failed (timeout)');
+      expect(isConnectionLevelFetchError(error)).toBe(true);
     });
 
     it('fails when the listing ends before totalCount postings arrived', async () => {

@@ -102,6 +102,18 @@ describe('recording for the http family', () => {
     expect(store.entries.size).toBe(3);
   });
 
+  it('says why the source gave no answer, and records nothing', async () => {
+    const lines: string[] = [];
+    const silent = Object.assign(new TypeError('fetch failed'), { cause: Object.assign(new Error('Connect Timeout Error'), { code: 'UND_ERR_CONNECT_TIMEOUT' }) });
+    const result = await recordMember({
+      entry: ENTRY, crawl: () => crawl(), stageDir: dir, ...noWait,
+      realFetch: (async () => { throw silent; }) as never, log: (line: string) => { lines.push(line); },
+    });
+    expect(result).toMatchObject({ requests: 1, complete: false, entries: [] });
+    expect(result.recorder.networkErrorKinds).toEqual({ timeout: 1 });
+    expect(lines.join('\n')).toContain('richieste senza risposta {"timeout":1}');
+  });
+
   it('refuses a host that the member did not declare, and the store is not complete', async () => {
     const crawlForeign = async () => { await fetch(`${SITE}/stellen/`); try { await fetch('https://tracker.example.net/x'); } catch { /* refused */ } return []; };
     const result = await recordMember({ entry: ENTRY, crawl: crawlForeign, stageDir: dir, ...noWait });

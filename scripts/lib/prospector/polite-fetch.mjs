@@ -7,6 +7,10 @@
  * HOST_DELAY_MS, and robots.txt honoured for our own UA. A shop with one web
  * server in a back office must not notice us.
  *
+ * robots.txt is an owner switch (`robotsEnforced()`, CRAWLER_RESPECT_ROBOTS):
+ * with '0' the file is not even read. The switch lifts that one limit only —
+ * the per-host slot, the cooldown after a 429 and every other stop stay.
+ *
  * robots.txt is fetched once per host and cached for the process lifetime.
  * A robots.txt that cannot be fetched is treated as ALLOW — the same reading a
  * browser takes, and the alternative (deny on error) would silently zero out
@@ -16,6 +20,7 @@ import { attemptContext } from './attempt-telemetry.mjs';
 import { UA, HOST_DELAY_MS, FETCH_TIMEOUT_MS } from './config.mjs';
 import { normalizeHost } from './registrable.mjs';
 import { isCompleteStoreResponse, isStoreFronted, markStoreFronted, residentialStoreServes } from '../residential-store-gate.mjs';
+import { robotsEnforced } from '../robots-policy.mjs';
 import { RETRYABLE_STATUS, parseRetryAfterMs, transportErrorKind } from '../transient-fetch.mjs';
 import {
   createSpecUrlPolicy,
@@ -407,7 +412,7 @@ async function fetchOnce(url, opts) {
     beforeRequest: async (hopUrl, { redirectCount = 0 } = {}) => {
       const hop = new URL(hopUrl);
       const hopHost = normalizeHost(hop.hostname);
-      if (!opts.ignoreRobots) {
+      if (!opts.ignoreRobots && robotsEnforced()) {
         const robots = await raceSignal(loadRobots(hop.origin, {
           ...opts,
           host: hopHost,
