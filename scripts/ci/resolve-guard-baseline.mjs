@@ -11,10 +11,11 @@
  *
  *   - `success`: il confronto è stato fatto e non c'era niente da ripristinare;
  *   - `failure`: vale solo se il confronto è stato fatto E il ripristino è
- *     riuscito. Altrimenti il file è ancora troncato su main: ripartendo da
- *     prima, l'esecuzione successiva lo rivede e ritenta. Dopo
- *     MAX_UNRESTORED_RETRIES tentativi falliti di fila si va avanti: la issue
- *     è già aperta e dice che il file non è stato ripristinato.
+ *     riuscito. Altrimenti quei push non sono a posto: ripartendo da prima,
+ *     l'esecuzione successiva li rivede e ritenta. Dopo MAX_UNFINISHED_RUNS
+ *     confronti o ripristini non riusciti si va avanti con un avviso, o un
+ *     intervallo troppo lungo per il tetto del passo crescerebbe per sempre.
+ *     Un'esecuzione fallita prima del confronto non conta: non ha provato.
  *
  * Se la base non si trova si usa `github.event.before`, scritto nel log.
  *
@@ -28,7 +29,7 @@ import { createdSinceQuery, newestFirst } from './lib/run-listing-window.mjs';
 export const GUARD_WORKFLOW = 'guard-data-integrity.yml';
 export const DETECT_STEP = 'Detect catastrophic truncation';
 export const RESTORE_STEP = 'Restore truncated files';
-export const MAX_UNRESTORED_RETRIES = 3;
+export const MAX_UNFINISHED_RUNS = 3;
 // Senza finestra GitHub restituisce a tratti un elenco fermo a mesi prima
 // (vedi lib/run-listing-window.mjs): la base sarebbe vecchissima, e la guardia
 // ripristinerebbe file cambiati di proposito da allora.
@@ -45,7 +46,7 @@ const RUN_LISTING_WINDOW_DAYS = 3;
 export function resolveGuardBaseline({ eventBefore, after, runId, listRuns, stepConclusions, isAncestor }) {
   const fallback = (why) => ({ before: eventBefore, source: `github.event.before (${why})` });
   try {
-    const unrestored = [];
+    const unfinished = [];
     for (const run of newestFirst(listRuns())) {
       if (String(run.id) === String(runId) || run.head_sha === after) continue;
       if (run.conclusion !== 'success' && run.conclusion !== 'failure') continue;
@@ -54,10 +55,11 @@ export function resolveGuardBaseline({ eventBefore, after, runId, listRuns, step
       const inspected = { before: run.head_sha, source: `esecuzione ${run.id}, ${run.conclusion}` };
       if (run.conclusion === 'success') return inspected;
       const steps = stepConclusions(run.id);
-      if (steps[DETECT_STEP] !== 'success') continue;
-      if (steps[RESTORE_STEP] === 'success') return inspected;
-      unrestored.push(inspected);
-      if (unrestored.length >= MAX_UNRESTORED_RETRIES) return unrestored[0];
+      const detected = steps[DETECT_STEP];
+      if (!detected || detected === 'skipped') continue;
+      if (detected === 'success' && steps[RESTORE_STEP] === 'success') return inspected;
+      unfinished.push(inspected);
+      if (unfinished.length >= MAX_UNFINISHED_RUNS) return { ...unfinished[0], gaveUp: true };
     }
     return fallback('nessuna esecuzione conclusa tra gli antenati');
   } catch (error) {
@@ -85,7 +87,7 @@ function isAncestorInGit(sha, descendant) {
 function main() {
   const { GH_REPO: repo, EVENT_BEFORE: eventBefore, AFTER: after, GITHUB_RUN_ID: runId, GITHUB_OUTPUT: output } = process.env;
   if (!repo || !eventBefore || !after) throw new Error('GH_REPO, EVENT_BEFORE e AFTER sono obbligatorie');
-  const { before, source } = resolveGuardBaseline({
+  const { before, source, gaveUp } = resolveGuardBaseline({
     eventBefore,
     after,
     runId,
@@ -98,6 +100,7 @@ function main() {
     isAncestor: isAncestorInGit,
   });
   console.log(`Base del confronto: ${before} — ${source}; push: ${eventBefore}..${after}`);
+  if (gaveUp) console.log(`::warning::${MAX_UNFINISHED_RUNS} esecuzioni senza un confronto o un ripristino riuscito: i push fino a ${before} non vengono più ritentati, vanno controllati a mano.`);
   if (output) appendFileSync(output, `before=${before}\n`);
 }
 

@@ -38,7 +38,7 @@ jobs:
     # issue deve partire anche quando tutti gli altri arrivano al limite
     # (#24237). Preparazione e confronto insieme: 101 s al massimo nelle ultime
     # 50 esecuzioni.
-    timeout-minutes: 60
+    timeout-minutes: 70
     # Non girare sui commit di revert del guard stesso (anti-ricorsione): il
     # revert restaura il file (cresce → nessuno shrink → no-op comunque), ma
     # saltarlo evita una run inutile.
@@ -106,6 +106,7 @@ jobs:
 
       - name: Resolve the last inspected commit
         id: baseline
+        timeout-minutes: 3
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -115,7 +116,9 @@ jobs:
 
       - name: Detect catastrophic truncation
         id: detect
-        timeout-minutes: 8
+        # ~0,8 s a file nel clone parziale: 6 push da 127 file, il caso peggiore
+        # visto finora, sono ~10 minuti.
+        timeout-minutes: 15
         env:
           BEFORE: ${{ steps.baseline.outputs.before }}
           AFTER: ${{ github.event.after }}

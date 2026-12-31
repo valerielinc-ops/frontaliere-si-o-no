@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import YAML from 'yaml';
-import { DETECT_STEP, MAX_UNRESTORED_RETRIES, RESTORE_STEP, resolveGuardBaseline } from '../scripts/ci/resolve-guard-baseline.mjs';
+import { DETECT_STEP, MAX_UNFINISHED_RUNS, RESTORE_STEP, resolveGuardBaseline } from '../scripts/ci/resolve-guard-baseline.mjs';
 import { content, createGuardDataRepo, DATA_FILE as FILE, MB, ROOT } from './helpers/guardDataRepo';
 
 describe('la base del confronto è l\'ultimo commit controllato davvero', () => {
@@ -55,11 +55,21 @@ describe('la base del confronto è l\'ultimo commit controllato davvero', () => 
     expect(baseline([red, older], { 2: { [DETECT_STEP]: 'skipped' } }).before).toBe('c1');
   });
 
-  it('dopo tre ripristini falliti di fila va avanti invece di ritentare per sempre', () => {
-    const runs = Array.from({ length: MAX_UNRESTORED_RETRIES }, (_, n) => ({ id: 9 - n, conclusion: 'failure', head_sha: `c${9 - n}` }));
-    const steps = Object.fromEntries(runs.map((run) => [run.id, { [DETECT_STEP]: 'success', [RESTORE_STEP]: 'failure' }]));
-    expect(baseline([...runs, { id: 1, conclusion: 'success', head_sha: 'c1' }], steps).before).toBe('c9');
-    expect(baseline([...runs.slice(1), { id: 1, conclusion: 'success', head_sha: 'c1' }], steps).before).toBe('c1');
+  it.each([
+    ['ripristini falliti', { [DETECT_STEP]: 'success', [RESTORE_STEP]: 'failure' }],
+    ['confronti fermati dal tetto', { [DETECT_STEP]: 'failure', [RESTORE_STEP]: 'skipped' }],
+  ])('dopo tre %s va avanti, e lo segnala, invece di ritentare per sempre', (_, outcome) => {
+    const runs = Array.from({ length: MAX_UNFINISHED_RUNS }, (__, n) => ({ id: 9 - n, conclusion: 'failure', head_sha: `c${9 - n}` }));
+    const steps = Object.fromEntries(runs.map((run) => [run.id, outcome]));
+    const older = { id: 1, conclusion: 'success', head_sha: 'c1' };
+    expect(baseline([...runs, older], steps)).toMatchObject({ before: 'c9', gaveUp: true });
+    expect(baseline([...runs.slice(1), older], steps)).toEqual({ before: 'c1', source: expect.any(String) });
+  });
+
+  it('le esecuzioni fallite prima del confronto non fanno perdere i push', () => {
+    const runs = Array.from({ length: MAX_UNFINISHED_RUNS + 2 }, (_, n) => ({ id: 9 - n, conclusion: 'failure', head_sha: `c${9 - n}` }));
+    const steps = Object.fromEntries(runs.map((run) => [run.id, { [DETECT_STEP]: 'skipped', [RESTORE_STEP]: 'skipped' }]));
+    expect(baseline([...runs, { id: 1, conclusion: 'success', head_sha: 'c1' }], steps).before).toBe('c1');
   });
 
   it('senza uno storico leggibile usa il push che ha avviato la run, e lo scrive', () => {
