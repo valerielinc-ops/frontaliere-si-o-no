@@ -674,24 +674,43 @@ export function cronFieldValues(field, min, max, names = null) {
  * saltata in blocco quando non è ammessa, quindi per una cadenza rara il costo
  * reale è di poche decine di migliaia di iterazioni.
  *
- * La finestra CRESCE solo se serve. Una finestra fissa di 70 giorni era il
- * difetto trovato in review: un cron mensile sul giorno 29, 30 o 31 ha una sola
- * occorrenza fra il 1° gennaio e la metà di marzo — febbraio quei giorni non li
- * ha — quindi cadeva nel ramo `fires.length < 2` e quel workflow restava fuori
- * dal controllo di dormienza. Si prova 70 giorni (che copre tutto il parco
- * attuale al costo minimo), poi 400 e infine 1.500 solo per chi non ha ancora
- * due occorrenze: così un orario non paga mai la finestra lunga e un mensile
- * raro viene comunque misurato. Oltre 1.500 giorni resta `null` — il caso è un
- * `29 febbraio`, che ricorre ogni 4 anni — e chi chiama lo DICE invece di
- * inventare una cadenza.
+ * La finestra segue il ciclo di calendario, non il numero di occorrenze già
+ * viste. Fermarsi dopo due run vicine sottostima sia un cron concentrato in un
+ * mese (es. tutti i giorni di gennaio) sia un cron su più giorni di fine mese
+ * (es. 30 e 31): in entrambi i casi il vuoto più lungo può arrivare dopo la
+ * finestra breve. 70 giorni bastano per schedule giornalieri/settimanali,
+ * 400 per giorni del mese distribuiti nell'anno e 800 per mesi selezionati,
+ * così si attraversano due ricorrenze annuali anche quando il mese scelto è
+ * dicembre. Se la finestra richiesta non contiene due run, si prova infine
+ * 1.500 giorni; oltre resta `null` (il caso `29 febbraio`, ogni 4 anni), e chi
+ * chiama lo DICE invece di inventare una cadenza.
  */
 export function maxCronGapMinutes(crons, { windowDays = null } = {}) {
   if (windowDays !== null) return cronGapInWindow(crons, windowDays);
-  for (const days of [70, 400, 1500]) {
-    const gap = cronGapInWindow(crons, days);
-    if (gap !== null) return gap;
+  const requiredWindowDays = cronCalendarWindowDays(crons);
+  return cronGapInWindow(crons, requiredWindowDays)
+    ?? (requiredWindowDays < 1500 ? cronGapInWindow(crons, 1500) : null);
+}
+
+function cronCalendarWindowDays(crons) {
+  let windowDays = 70;
+  for (const expr of crons) {
+    const f = String(expr).trim().split(/\s+/);
+    if (f.length !== 5) continue;
+    const minute = cronFieldValues(f[0], 0, 59);
+    const hour = cronFieldValues(f[1], 0, 23);
+    const dom = cronFieldValues(f[2], 1, 31);
+    const month = cronFieldValues(f[3], 1, 12, MONTH_NAMES);
+    const dowRaw = cronFieldValues(f[4], 0, 7, DOW_NAMES);
+    if (!minute || !hour || !dom || !month || !dowRaw) continue;
+    const dow = new Set([...dowRaw].map((day) => (day === 7 ? 0 : day)));
+    if (month.size < 12) {
+      windowDays = Math.max(windowDays, 800);
+    } else if (dom.size < 31 && dow.size === 7) {
+      windowDays = Math.max(windowDays, 400);
+    }
   }
-  return null;
+  return windowDays;
 }
 
 function cronGapInWindow(crons, windowDays) {
